@@ -1,23 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ericswpark" <ericswpark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: audit.log rotation
-Date: Fri, 28 Jun 2024 16:05:02 +0000
-Message-ID: <44059.c2197238941@nixpkgs.nixlore.dev>
-In-Reply-To: <44059@nixpkgs.nixlore.dev>
-References: <44059@nixpkgs.nixlore.dev>
+Subject: Re: Error when printing to canon printer
+Date: Tue, 17 Dec 2024 05:15:14 +0000
+Message-ID: <44330.c2547525757@nixpkgs.nixlore.dev>
+In-Reply-To: <44330@nixpkgs.nixlore.dev>
+References: <44330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44059#issuecomment-2197238941
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44330#issuecomment-2547525757
+X-GitHub-Login: ericswpark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've tried setting up [`logrotate`](https://search.nixos.org/options?channel=24.05&from=0&size=50&sort=relevance&type=packages&query=services.logrotate) but set it to a week and don't know if it'll work yet.
+Sorry to dig up an old issue but it appears to still be relevant. Just tried setting up a MF624Cw printer on my NixOS unstable installation and while adding the printer works (through KDE printer settings or CUPS page), trying to print results in an error. Sometimes it's the same as the OP, sometimes I get the following:
 
-great, let's see what happens
+```
+src = bidiCommon.c, line = 1262, err = 0¥nI/O warning : failed to load "/usr/share/cnpkbidir/cnpkbidir_info_001.xml": No such file or directory
+```
 
-did you use `SIGHUP` as described by the upstream documentation? 
+I am not sure but maybe the driver is still looking for FHS paths as per #79689?
 
-> I don't know how easy it is but adding a simple Wiki page on how to setup `auditd` with `logrotate` could be an idea?
+Am happy to test any patches while I have access to this printer.
 
-fantastic idea! are you willing to put your findings on http://wiki.nixos.org/?
+Edit: the printer requires the ufs2 driver on other platforms. I will post the configuration I used later today.
+
+Edit2: here is the configuration I used: https://github.com/ericswpark/nixos-config/blob/master/hosts/common/hw/printers.nix
