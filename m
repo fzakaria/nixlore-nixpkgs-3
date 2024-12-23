@@ -1,28 +1,30 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qqsp: init at 1.9, qsp: init at 0-unstable-2024-11-27
-Date: Wed, 18 Dec 2024 00:47:22 +0000
-Message-ID: <363124.rc1889430937@nixpkgs.nixlore.dev>
-In-Reply-To: <363124.patch.7f87bcb87498@nixpkgs.nixlore.dev>
-References: <363124@nixpkgs.nixlore.dev> <363124.patch.7f87bcb87498@nixpkgs.nixlore.dev>
+Date: Mon, 23 Dec 2024 11:00:22 +0000
+Message-ID: <363124.rc1895613443@nixpkgs.nixlore.dev>
+In-Reply-To: <363124.patch.c4bd2b347334@nixpkgs.nixlore.dev>
+References: <363124@nixpkgs.nixlore.dev> <363124.patch.c4bd2b347334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363124#discussion_r1889430937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363124#discussion_r1895613443
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20241218004722.fkBP4g50hOLZ45zqXQO9icwfKeNeAbfFjjvYqwLe70k@z>
+Message-ID: <20241223110022.nFsVbxQhuYz3IrAtn9DzHtwQQxjHAjLI1eqpP7XJ5wQ@z>
 
-> diff --git a/pkgs/by-name/qs/qsp/package.nix b/pkgs/by-name/qs/qsp/package.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/by-name/qq/qqsp/package.nix b/pkgs/by-name/qq/qqsp/package.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +  };
-> +  buildInputs = [ oniguruma ];
-> +  nativeBuildInputs = [
-> +    cmake
-> +    pkg-config
+> +    qt5.qtwebengine
+> +    qt5.qtbase
 > +  ];
-> +  cmakeFlags = [ (lib.cmakeBool "USE_INSTALLED_ONIGURUMA" true) ];
-> +  meta = with lib; {
+> +  nativeBuildInputs = [
+> +    qt5.qmake
+> +    qt5.qtbase
+> +    qt5.qtmultimedia
+> +    qt5.qtwebengine
 
-Still need to get rid of with lib; here
+No need to duplicate these
+```suggestion
+```
