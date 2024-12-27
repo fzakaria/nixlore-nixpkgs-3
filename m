@@ -1,59 +1,177 @@
-From: "merrkry" <merrkry@users.noreply.github.com>
+From: "Merrkry" <merrkry@tsubasa.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/snapper: create subvols automatically
-Date: Fri, 27 Dec 2024 00:34:47 +0000
-Message-ID: <368449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/snapper: create missing .snapshots subvolumes on Btrfs
+Date: Fri, 27 Dec 2024 00:34:48 +0000
+Message-ID: <368449.patch.5034e3c0f693@nixpkgs.nixlore.dev>
+In-Reply-To: <368449@nixpkgs.nixlore.dev>
+References: <368449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368449/commits/5034e3c0f6939c4ad23a76db8fee6d96c6e793ef
 X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20241227003447.cdNyj0WDe8X0sLJFANUT9-9SACvkTHGc0GjaVeHZUtM@z>
 
-Snapper required `.snapshots` subvolumes under target subvolumes to exist, which is normally created by `snapper create-config`. However, in current NixOS module we generate the config files directly, causing snapper daemon to fail unless user create them manually. This is not intuitive for declarative configuration.
-
-This PR simply creates them with systemd-tmpfiles.
-
-I am a bit unsure about which type (`q`/`Q`/`v`) to use. Any suggestions are appreciated!
-
-related: #213989
-
-references:
-
-- [snapper](http://snapper.io/manpages/snapper.html) (PERMISSIONS section)
-- [tmpfiles.d](https://www.freedesktop.org/software/systemd/man/latest/tmpfiles.d.html)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Assisted-by: Codex (gpt-6.3-astra)
 ---
+ nixos/modules/services/misc/snapper.nix | 38 +++++++++++++-
+ nixos/tests/snapper.nix                 | 66 +++++++++++++++++--------
+ 2 files changed, 82 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/368449
-base-commit: f7116d89e36bcc239b3b6ac278ae28ebcfc53ab1
+diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
+index ed4d2ca317bc..e1e4c2864013 100644
+--- a/nixos/modules/services/misc/snapper.nix
++++ b/nixos/modules/services/misc/snapper.nix
+@@ -2,6 +2,7 @@
+   config,
+   pkgs,
+   lib,
++  utils,
+   ...
+ }:
+ let
+@@ -48,8 +49,9 @@ let
+       type = lib.types.path;
+       description = ''
+         Path of the subvolume or mount point.
+-        This path is a subvolume and has to contain a subvolume named
+-        .snapshots.
++        For Btrfs, NixOS creates the `.snapshots` subvolume if it is
++        missing. Existing subvolumes retain their permissions and ACLs.
++        An ordinary directory named `.snapshots` cannot be used.
+         See also man:snapper(8) section PERMISSIONS.
+       '';
+     };
+@@ -249,6 +251,9 @@ in
+         "man:snapper(8)"
+         "man:snapper-configs(5)"
+       ];
++      setupUnits = lib.mapAttrsToList (
++        _: sub: "snapper-setup@${utils.escapeSystemdPath (toString sub.SUBVOLUME)}.service"
++      ) (lib.filterAttrs (_: sub: sub.FSTYPE == "btrfs") cfg.configs);
+     in
+     {
+       environment = {
+@@ -276,9 +281,38 @@ in
+ 
+       services.dbus.packages = [ pkgs.snapper ];
+ 
++      systemd.targets.multi-user.wants = setupUnits;
++
++      # tmpfiles would create a regular directory even on Btrfs if / is on tmpfs or ext4.
++      systemd.services."snapper-setup@" = lib.mkIf (setupUnits != [ ]) {
++        description = "Prepare the Snapper snapshot subvolume for %f";
++        before = [ "snapperd.service" ];
++        unitConfig.RequiresMountsFor = "%f/.snapshots";
++        serviceConfig = {
++          Type = "oneshot";
++          RemainAfterExit = true;
++          WorkingDirectory = "%f";
++          UMask = "0027";
++        };
++        path = [ pkgs.btrfs-progs ];
++        script = ''
++          btrfs subvolume show . >/dev/null
++          if [[ -L .snapshots ]]; then
++            echo "Refusing to follow symlink $PWD/.snapshots" >&2
++            exit 1
++          elif [[ -e .snapshots ]]; then
++            btrfs subvolume show .snapshots >/dev/null
++          else
++            btrfs subvolume create .snapshots
++          fi
++        '';
++      };
++
+       systemd.services.snapperd = {
+         description = "DBus interface for snapper";
+         inherit documentation;
++        # With Requires=, one failed mount would block snapperd for all configurations.
++        wants = setupUnits;
+         serviceConfig = {
+           Type = "dbus";
+           BusName = "org.opensuse.Snapper";
+diff --git a/nixos/tests/snapper.nix b/nixos/tests/snapper.nix
+index b8a86c51d694..cd313831a816 100644
+--- a/nixos/tests/snapper.nix
++++ b/nixos/tests/snapper.nix
+@@ -3,7 +3,7 @@
+   name = "snapper";
+ 
+   nodes.machine =
+-    { pkgs, lib, ... }:
++    { pkgs, ... }:
+     {
+       virtualisation.emptyDiskImages = [
+         {
+@@ -21,25 +21,51 @@
+       };
+       services.snapper.configs.home.SUBVOLUME = "/home";
+       services.snapper.filters = "/nix";
++      environment.systemPackages = [ pkgs.acl ];
+     };
+ 
+-  testScript =
+-    { nodes, ... }:
+-    let
+-      inherit (nodes.machine.services.snapper) snapshotRootOnBoot;
+-    in
+-    ''
+-      machine.succeed("btrfs subvolume create /home/.snapshots")
+-      machine.succeed("snapper -c home list")
+-      machine.succeed("snapper -c home create --description empty")
+-      machine.succeed("echo test > /home/file")
+-      machine.succeed("snapper -c home create --description file")
+-      machine.succeed("snapper -c home status 1..2")
+-      machine.succeed("snapper -c home undochange 1..2")
+-      machine.fail("ls /home/file")
+-      machine.succeed("snapper -c home delete 2")
+-      machine.succeed("systemctl --wait start snapper-timeline.service")
+-      machine.succeed("systemctl --wait start snapper-cleanup.service")
+-      machine.${if snapshotRootOnBoot then "succeed" else "fail"}("systemctl cat snapper-boot.service")
+-    '';
++  nodes.btrfsroot = {
++    virtualisation.useDefaultFilesystems = false;
++    virtualisation.rootDevice = "/dev/vda";
++    virtualisation.fileSystems."/" = {
++      device = "/dev/vda";
++      fsType = "btrfs";
++      autoFormat = true;
++    };
++    services.snapper.configs.root.SUBVOLUME = "/";
++    services.snapper.snapshotRootOnBoot = true;
++  };
++
++  testScript = ''
++    start_all()
++
++    with subtest("Btrfs home on a non-Btrfs root"):
++        machine.wait_for_unit("multi-user.target")
++        machine.succeed("btrfs subvolume show /home/.snapshots")
++        assert machine.succeed("stat -c %u:%g:%a /home/.snapshots").strip() == "0:0:750"
++        machine.fail("systemctl cat snapper-boot.service")
++        machine.succeed("snapper -c home list")
++        machine.succeed("snapper -c home create --description empty")
++        machine.succeed("echo test > /home/file")
++        machine.succeed("snapper -c home create --description file")
++        machine.succeed("snapper -c home status 1..2")
++        machine.succeed("snapper -c home undochange 1..2")
++        machine.fail("ls /home/file")
++        machine.succeed("snapper -c home delete 2")
++        machine.succeed("systemctl --wait start snapper-timeline.service")
++        machine.succeed("systemctl --wait start snapper-cleanup.service")
++
++    with subtest("Preserve existing permissions and ACLs"):
++        machine.succeed("chgrp users /home/.snapshots")
++        machine.succeed("setfacl -m u:nobody:rx,o::x /home/.snapshots")
++        acl = machine.succeed("getfacl -p /home/.snapshots")
++        machine.succeed("systemctl stop snapperd.service snapper-setup@home.service")
++        machine.succeed("snapper -c home list")
++        machine.succeed("systemctl is-active snapper-setup@home.service")
++        assert machine.succeed("getfacl -p /home/.snapshots") == acl
++
++    with subtest("Snapshot a Btrfs root on first boot"):
++        btrfsroot.wait_for_unit("multi-user.target")
++        btrfsroot.succeed("btrfs subvolume show /.snapshots/1/snapshot")
++  '';
+ }
