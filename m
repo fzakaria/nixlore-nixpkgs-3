@@ -1,30 +1,33 @@
-From: "steve-chavez" <steve-chavez@users.noreply.github.com>
+From: "xinyifly" <xinyifly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suggestion: expose man pages of temporarily installed (nix-shell) packages
-Date: Thu, 20 Jun 2024 17:45:44 +0000
-Message-ID: <21946.c2181219510@nixpkgs.nixlore.dev>
-In-Reply-To: <21946@nixpkgs.nixlore.dev>
-References: <21946@nixpkgs.nixlore.dev>
+Subject: Re: Cbatticon has no icon
+Date: Fri, 27 Dec 2024 02:31:51 +0000
+Message-ID: <21731.c2563249134@nixpkgs.nixlore.dev>
+In-Reply-To: <21731@nixpkgs.nixlore.dev>
+References: <21731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21946#issuecomment-2181219510
-X-GitHub-Login: steve-chavez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21731#issuecomment-2563249134
+X-GitHub-Login: xinyifly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now this can be done manually. For example for enabling `openssl` man pages:
+For people still want this icon, this is an overlay that fixed it in my riverwm + waybar thanks to @ItsZariep 's fork added Ayatana AppIndicator support:
 
 ```nix
-with import(builtins.fetchTarball{
-  name = "2024-05-31";
-  url = "https://github.com/NixOS/nixpkgs/archive/refs/tags/24.05.tar.gz";
-  sha256 = "sha256:1lr1h35prqkd1mkmzriwlpvxcb34kmhc9dnr48gkm8hh089hifmx";
-}){};
-mkShell {
-  shellHook = ''
-    export MANPATH=${openssl.man}/share/man:$MANPATH
-  '';
+{
+  nixpkgs.overlays = [
+    (final: prev: {
+      cbatticon = prev.cbatticon.overrideAttrs (super: {
+        src = prev.fetchFromGitHub {
+          owner = "ItsZariep";
+          repo = super.pname;
+          rev = "b27965cb1ce4b80f23d26f87c08f7823ffb50f30";
+          sha256 = "sha256-eI2m8774YkLOstgMl2XQDC6bOZDAlorHfZ8U4dCIRQQ=";
+        };
+        buildInputs = super.buildInputs ++ [ pkgs.libayatana-appindicator ];
+      });
+    })
+  ];
 }
 ```
-
-Then doing `man SSL_new` works.
