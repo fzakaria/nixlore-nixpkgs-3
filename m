@@ -1,15 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] gimp3: init at 3.0.2
-Date: Mon, 30 Dec 2024 06:32:16 +0000
-Message-ID: <67576.r2525208306@nixpkgs.nixlore.dev>
+Date: Mon, 30 Dec 2024 12:13:15 +0000
+Message-ID: <67576.c2565404651@nixpkgs.nixlore.dev>
 In-Reply-To: <67576@nixpkgs.nixlore.dev>
 References: <67576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67576#pullrequestreview-2525208306
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67576#issuecomment-2565404651
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please fix commit message of `771cf` to be accordance of [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions)
+@Eveeifyeve That is a fixup commit that will be squashed into the previous commit when this is ready for merge, as is common Git practice. I appreciate you’re enthusiastic about helping out, but [as previously requested](https://github.com/NixOS/nixpkgs/pull/367229#issuecomment-2560956544) I’d like to suggest you please avoid leaving review feedback for things you don’t fully understand until you’ve gained more experience in Nixpkgs, as it takes up the time of experienced contributors like @jtojnar and anyone who is subscribed to this PR.
