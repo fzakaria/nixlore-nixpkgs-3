@@ -1,47 +1,961 @@
-From: "sanana" <umutinanerdogan@pm.me>
+From: "lzcunt" <lzcunt@rawr.fun>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] gccWithoutTargetLibc: enable langCC on mlibc platforms
-Date: Sun, 05 Jan 2025 09:47:48 +0000
-Message-ID: <371092.patch.375ce6c463d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] bintools,gcc: introduce mlibc support
+Date: Sun, 05 Jan 2025 09:47:49 +0000
+Message-ID: <371092.patch.86ed5ad8fa13@nixpkgs.nixlore.dev>
 In-Reply-To: <371092@nixpkgs.nixlore.dev>
 References: <371092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092/commits/375ce6c463d8b2b39da876c3a23dcf239bab7306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092/commits/86ed5ad8fa131175758708f0f843d2e445c6095f
 X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously gccWithoutTargetLibc was built with `langCC = false;`, which
-meant stdenvNoLibc had C++ support when not cross compiling or when the
-host platform toolchain is LLVM, but did not have C++ support when cross
-compiling for a non-Darwin and non-LLVM host platform. This patch
-enables langCC in gccWithoutTargetLibc for mlibc platforms, because
-mlibc is written in C++. Sadly enabling this for musl doesn't work so
-I've left a FIXME for someone else to look into it.
+In gcc, libsanitizer is disabled because mlibc doesn't support
+libsanitizer yet but upstream is working on it. Patches needed for gcc to
+support linux-mlibc targets are pulled from managarm's fork of gcc,
+patches only needed by managarm are not applied.
 
-Co-Authored-By: Artturin <Artturin@artturin.com>
+The changes to install libstdc++ freestanding headers in libgcc.nix is
+partially written by Claude Opus 4.8.
+
+Assisted-by: Claude Code w/ Claude Opus 4.8
 ---
- pkgs/top-level/all-packages.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../bintools-wrapper/default.nix              |   2 +
+ .../compilers/gcc/common/builder.nix          |   2 +-
+ .../compilers/gcc/common/configure-flags.nix  |  12 +-
+ .../compilers/gcc/common/libgcc.nix           |  32 +-
+ pkgs/development/compilers/gcc/default.nix    |   6 +-
+ .../add-loongarch64-linux-mlibc-target.patch  |  53 ++
+ .../gcc/patches/add-managarm-target.patch     | 490 ++++++++++++++++++
+ .../gcc/patches/add-mlibc-libc.patch          | 124 +++++
+ .../gcc/patches/add-mlibc-target.patch        |  75 +++
+ .../compilers/gcc/patches/default.nix         |  12 +
+ 10 files changed, 795 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/development/compilers/gcc/patches/add-loongarch64-linux-mlibc-target.patch
+ create mode 100644 pkgs/development/compilers/gcc/patches/add-managarm-target.patch
+ create mode 100644 pkgs/development/compilers/gcc/patches/add-mlibc-libc.patch
+ create mode 100644 pkgs/development/compilers/gcc/patches/add-mlibc-target.patch
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d85a9faa1bec..9cfc58cbe7a4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2938,7 +2938,14 @@ with pkgs;
-         isl = if !stdenv.hostPlatform.isDarwin then isl_0_20 else null;
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index 2b74e20ec173..28207d7db6e8 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -115,6 +115,8 @@ let
+       ""
+     else if targetPlatform.libc == "musl" then
+       "${sharedLibraryLoader}/lib/ld-musl-*"
++    else if targetPlatform.libc == "mlibc" then
++      "${sharedLibraryLoader}/lib/ld.so"
+     else if targetPlatform.libc == "uclibc" then
+       "${sharedLibraryLoader}/lib/ld*-uClibc.so.1"
+     else if (targetPlatform.libc == "bionic" && targetPlatform.is32bit) then
+diff --git a/pkgs/development/compilers/gcc/common/builder.nix b/pkgs/development/compilers/gcc/common/builder.nix
+index 8a7f7eb24045..93ba7b165843 100644
+--- a/pkgs/development/compilers/gcc/common/builder.nix
++++ b/pkgs/development/compilers/gcc/common/builder.nix
+@@ -218,7 +218,7 @@ originalAttrs:
+               # We don't want the gcc build to assume there will be a libc providing
+               # limits.h in this stage
+               makeFlagsArray+=(
+-                  'LIMITS_H_TEST=false'
++                  'LIMITS_H_TEST=${if stdenv.targetPlatform.libc == "mlibc" then "true" else "false"}'
+               )
+           else
+               makeFlagsArray+=(
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+index 4123b9b7e6d3..915f4d2e70d6 100644
+--- a/pkgs/development/compilers/gcc/common/configure-flags.nix
++++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
+@@ -97,6 +97,10 @@ let
+           # To keep ABI compatibility with upstream mingw-w64
+           "--enable-fully-dynamic-string"
+         ]
++        ++ lib.optionals (targetPlatform.libc == "mlibc") [
++          # mlibc depends on a hosted libstdc++ header when wchar_t is enabled
++          "--disable-wchar_t"
++        ]
+       else
+         [
+           (
+@@ -117,7 +121,7 @@ let
+           }"
+           "--enable-nls"
+         ]
+-        ++ lib.optionals (targetPlatform.libc == "uclibc" || targetPlatform.libc == "musl") [
++        ++ lib.optionals (targetPlatform.libc == "uclibc") [
+           # libsanitizer requires netrom/netrom.h which is not
+           # available in uclibc.
+           "--disable-libsanitizer"
+@@ -267,12 +271,16 @@ let
+       "--with-gnu-as"
+       "--without-gnu-ld"
+     ]
++    ++ lib.optional (lib.elem targetPlatform.libc [
++      # mlibc doesn't support libsanitizer yet. libsanitizer is fragile.
++      "mlibc"
++      "musl"
++    ]) "--disable-libsanitizer"
+     ++
+       lib.optional (targetPlatform.libc == "musl")
+         # musl at least, disable: https://git.buildroot.net/buildroot/commit/?id=873d4019f7fb00f6a80592224236b3ba7d657865
+         "--disable-libmpx"
+     ++ lib.optionals (hostIsTarget && targetPlatform.libc == "musl") [
+-      "--disable-libsanitizer"
+       "--disable-symvers"
+       "libat_cv_have_ifunc=no"
+       "--disable-gnu-indirect-function"
+diff --git a/pkgs/development/compilers/gcc/common/libgcc.nix b/pkgs/development/compilers/gcc/common/libgcc.nix
+index d937775d54f0..2c6cef7ba02b 100644
+--- a/pkgs/development/compilers/gcc/common/libgcc.nix
++++ b/pkgs/development/compilers/gcc/common/libgcc.nix
+@@ -25,13 +25,31 @@ lib.pipe drv
+         pkg:
+         pkg.overrideAttrs (
+           previousAttrs:
+-          lib.optionalAttrs (!hostIsTarget && (enableShared || targetPlatform.isMinGW) && withoutTargetLibc) {
+-            makeFlags = [
+-              "all-gcc"
+-              "all-target-libgcc"
+-            ];
+-            installTargets = "install-gcc install-target-libgcc";
+-          }
++          lib.optionalAttrs (!hostIsTarget && (enableShared || targetPlatform.isMinGW) && withoutTargetLibc) (
++            let
++              # mlibc is written in freestanding C++ and needs the freestanding
++              # subset of the libstdc++ headers.
++              installFreestandingCxxHeaders = targetPlatform.libc == "mlibc";
++            in
++            {
++              makeFlags = [
++                "all-gcc"
++                "all-target-libgcc"
++              ]
++              ++ lib.optionals installFreestandingCxxHeaders [
++                # Configure libstdc++-v3 without building the library.
++                "configure-target-libstdc++-v3"
++              ];
++              installTargets = "install-gcc install-target-libgcc";
++            }
++            // lib.optionalAttrs installFreestandingCxxHeaders {
++              postInstall = (previousAttrs.postInstall or "") + ''
++                libstdcxx=${targetPlatform.config}/libstdc++-v3
++                make -C "$libstdcxx/include" install-headers
++                make -C "$libstdcxx/libsupc++" install-stdHEADERS install-bitsHEADERS
++              '';
++            }
++          )
+         )
+       )
  
-         withoutTargetLibc = true;
--        langCC = stdenv.targetPlatform.isCygwin; # can't compile libcygwin1.a without C++
-+        # Enable g++ for mlibc platforms, as mlibc is written in C++.
-+        # FIXME: This would be enabled for all platforms but it seems to break
-+        #        cross compiling for musl. It does work with mlibc.
-+        #        Having no C++ support only when not using LLVM and cross
-+        #        compiling is weird, especially because if either of those
-+        #        are true, stdenvNoLibc will have C++ support.
-+        # can't compile libcygwin1.a without C++
-+        langCC = stdenv.targetPlatform.isMlibc || stdenv.targetPlatform.isCygwin;
-         libcCross = libc1;
-         targetPackages.stdenv.cc.bintools = binutilsNoLibc;
-         enableShared =
+diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
+index db707c392269..148cfbbfcf68 100644
+--- a/pkgs/development/compilers/gcc/default.nix
++++ b/pkgs/development/compilers/gcc/default.nix
+@@ -281,13 +281,13 @@ pipe
+           in
+           (
+             ''
+-              echo "fixing the {GLIBC,UCLIBC,MUSL}_DYNAMIC_LINKER macros..."
+-              for header in "gcc/config/"*-gnu.h "gcc/config/"*"/"*.h
++              echo "fixing the {GLIBC,UCLIBC,MLIBC,MUSL}_DYNAMIC_LINKER macros..."
++              for header in "gcc/config/"*-gnu.h "gcc/config/"*"/"*.h gcc/config/linux.h
+               do
+                 grep -q _DYNAMIC_LINKER "$header" || continue
+                 echo "  fixing $header..."
+                 sed -i "$header" \
+-                    -e 's|define[[:blank:]]*\([UCG]\+\)LIBC_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define \1LIBC_DYNAMIC_LINKER\2 "${libc.out}\3"|g' \
++                    -e 's|define[[:blank:]]*\([UCGM]\+\)LIBC_DYNAMIC_LINKER\(X\?[0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define \1LIBC_DYNAMIC_LINKER\2 "${libc.out}\3"|g' \
+                     -e 's|define[[:blank:]]*MUSL_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define MUSL_DYNAMIC_LINKER\1 "${libc.out}\2"|g'
+                 done
+             ''
+diff --git a/pkgs/development/compilers/gcc/patches/add-loongarch64-linux-mlibc-target.patch b/pkgs/development/compilers/gcc/patches/add-loongarch64-linux-mlibc-target.patch
+new file mode 100644
+index 000000000000..5673471ab76e
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/patches/add-loongarch64-linux-mlibc-target.patch
+@@ -0,0 +1,53 @@
++From a3952b28ca25f252ab24c6cbfda45850f945cd64 Mon Sep 17 00:00:00 2001
++From: sanana <umutinanerdogan@pm.me>
++Date: Sat, 5 Jul 2025 12:48:00 +0300
++Subject: [PATCH] gcc,libgcc: add loongarch64-linux-mlibc target
++
++---
++ gcc/config.gcc                 | 1 +
++ libgcc/config.host             | 6 ++++++
++ libgcc/config/loongarch/crti.S | 1 +
++ libgcc/config/loongarch/crtn.S | 1 +
++ 4 files changed, 9 insertions(+)
++ create mode 100644 libgcc/config/loongarch/crti.S
++ create mode 100644 libgcc/config/loongarch/crtn.S
++
++diff --git a/gcc/config.gcc b/gcc/config.gcc
++index dc350422f3961..d56088b8388a8 100644
++--- a/gcc/config.gcc
+++++ b/gcc/config.gcc
++@@ -5137,6 +5137,7 @@ case "${target}" in
++
++ 		case ${target} in
++ 		  *-linux-gnu*) triplet_os="linux-gnu";;
+++		  *-linux-mlibc*) triplet_os="linux-mlibc";;
++ 		  *-linux-musl*) triplet_os="linux-musl";;
++ 		  *-elf*) triplet_os="elf";;
++ 		  *)
++diff --git a/libgcc/config.host b/libgcc/config.host
++index 6317343ea9548..ca3f84d599c2f 100644
++--- a/libgcc/config.host
+++++ b/libgcc/config.host
++@@ -1001,3 +1001,8 @@ loongarch*-linux*)
+++	case ${host} in
+++	  *-mlibc*)
+++	    extra_parts="$extra_parts crti.o crtn.o"
+++	    ;;
+++	esac
++ 	;;
++ loongarch*-elf*)
++ 	extra_parts="$extra_parts crtfastmath.o"
++diff --git a/libgcc/config/loongarch/crti.S b/libgcc/config/loongarch/crti.S
++new file mode 100644
++index 0000000000000..89bac706c63be
++--- /dev/null
+++++ b/libgcc/config/loongarch/crti.S
++@@ -0,0 +1 @@
+++/* crti.S is empty because .init_array/.fini_array are used exclusively. */
++diff --git a/libgcc/config/loongarch/crtn.S b/libgcc/config/loongarch/crtn.S
++new file mode 100644
++index 0000000000000..ca6ee7b6fba8f
++--- /dev/null
+++++ b/libgcc/config/loongarch/crtn.S
++@@ -0,0 +1 @@
+++/* crtn.S is empty because .init_array/.fini_array are used exclusively. */
+diff --git a/pkgs/development/compilers/gcc/patches/add-managarm-target.patch b/pkgs/development/compilers/gcc/patches/add-managarm-target.patch
+new file mode 100644
+index 000000000000..605fdf0a6256
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/patches/add-managarm-target.patch
+@@ -0,0 +1,490 @@
++From 092cb31af8ed12dbecc02327444f030a7c40c344 Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Arsen=20Arsenovi=C4=87?= <arsen@aarsen.me>
++Date: Sun, 30 Apr 2023 18:48:27 +0200
++Subject: [PATCH] gcc,libgcc,libstdc++v3,libtool: add managarm target
++
++---
++ gcc/config.gcc                        | 74 +++++++++++++++++++++++++++
++ gcc/config.host                       |  2 +-
++ gcc/config/aarch64/aarch64-managarm.h | 45 ++++++++++++++++
++ gcc/config/aarch64/t-aarch64-managarm |  8 +++
++ gcc/config/i386/i386-managarm.h       | 11 ++++
++ gcc/config/i386/t-managarm-kernel64   |  5 ++
++ gcc/config/i386/t-managarm64          |  4 ++
++ gcc/config/managarm-kernel.h          |  9 ++++
++ gcc/config/managarm-mlibc.h           |  3 ++
++ gcc/config/managarm.h                 | 13 +++++
++ gcc/config/riscv/managarm.h           | 64 +++++++++++++++++++++++
++ gcc/config/riscv/t-managarm           |  3 ++
++ libgcc/config.host                    | 27 ++++++++++
++ libstdc++-v3/crossconfig.m4           | 11 ++++
++ libtool.m4                            | 14 +++++
++ 15 files changed, 292 insertions(+), 1 deletion(-)
++ create mode 100644 gcc/config/aarch64/aarch64-managarm.h
++ create mode 100644 gcc/config/aarch64/t-aarch64-managarm
++ create mode 100644 gcc/config/i386/i386-managarm.h
++ create mode 100644 gcc/config/i386/t-managarm-kernel64
++ create mode 100644 gcc/config/i386/t-managarm64
++ create mode 100644 gcc/config/managarm-kernel.h
++ create mode 100644 gcc/config/managarm-mlibc.h
++ create mode 100644 gcc/config/managarm.h
++ create mode 100644 gcc/config/riscv/managarm.h
++ create mode 100644 gcc/config/riscv/t-managarm
++
++diff --git a/gcc/config.gcc b/gcc/config.gcc
++index 95c91ee02be44..dc350422f3961 100644
++--- a/gcc/config.gcc
+++++ b/gcc/config.gcc
++@@ -970,6 +970,27 @@ case ${target} in
++       ;;
++   esac
++   ;;
+++*-*-managarm*)
+++  extra_options="$extra_options gnu-user.opt"
+++  gas=yes
+++  gnu_ld=yes
+++  default_use_cxa_atexit=yes
+++  use_gcc_stdint=wrap
+++
+++  case "${target}" in
+++    *-managarm-mlibc*)
+++      tmake_file="${tmake_file} t-slibgcc"
+++      thread_file=posix
+++      ;;
+++    *-managarm-kernel*)
+++      use_gcc_stdint=provide
+++      ;;
+++    *)
+++      echo "managarm target '${target}' unsupported."
+++      exit 1
+++      ;;
+++  esac
+++  ;;
++ *-*-netbsd*)
++   tm_p_file="${tm_p_file} netbsd-protos.h"
++   tmake_file="t-netbsd t-slibgcc"
++@@ -1233,6 +1254,24 @@ aarch64*-*-freebsd*)
++ 	tmake_file="${tmake_file} aarch64/t-aarch64 aarch64/t-aarch64-freebsd"
++ 	tm_defines="${tm_defines}  TARGET_DEFAULT_ASYNC_UNWIND_TABLES=1"
++ 	;;
+++aarch64*-*-managarm*)
+++	tm_file="${tm_file} elfos.h gnu-user.h managarm.h glibc-stdint.h"
+++	tm_file="${tm_file} aarch64/aarch64-elf.h aarch64/aarch64-managarm.h"
+++	tmake_file="${tmake_file} aarch64/t-aarch64 aarch64/t-aarch64-managarm"
+++	tm_defines="${tm_defines}  TARGET_DEFAULT_ASYNC_UNWIND_TABLES=1"
+++	case ${target} in
+++	*-managarm-mlibc*)
+++		tm_file="${tm_file} managarm-mlibc.h"
+++		;;
+++	*-managarm-kernel*)
+++		tm_file="${tm_file} managarm-kernel.h"
+++		;;
+++	*)
+++		echo "managarm target '${target}' not supported."
+++		exit 1
+++	esac
+++	TM_MULTILIB_CONFIG="lp64"
+++	;;
++ aarch64*-*-netbsd*)
++ 	tm_file="${tm_file} elfos.h ${nbsd_tm_file}"
++ 	tm_file="${tm_file} aarch64/aarch64-elf.h aarch64/aarch64-errata.h aarch64/aarch64-netbsd.h"
++@@ -1963,6 +2002,24 @@ i[34567]86-*-netbsdelf*)
++ 	tm_file="${tm_file} i386/unix.h i386/att.h elfos.h ${nbsd_tm_file} i386/netbsd-elf.h"
++ 	extra_options="${extra_options} netbsd.opt netbsd-elf.opt"
++ 	;;
+++x86_64-*-managarm*)
+++	tm_file="${tm_file} i386/unix.h i386/att.h elfos.h gnu-user.h glibc-stdint.h \
+++		 i386/x86-64.h i386/gnu-user-common.h i386/gnu-user64.h managarm.h i386/i386-managarm.h"
+++
+++	case ${target} in
+++	*-managarm-mlibc*)
+++		tmake_file="${tmake_file} i386/t-managarm64"
+++		tm_file="${tm_file} managarm-mlibc.h"
+++		;;
+++	*-managarm-kernel*)
+++		tm_file="${tm_file} managarm-kernel.h"
+++		tmake_file="${tmake_file} t-slibgcc i386/t-managarm-kernel64"
+++		;;
+++	*)
+++		echo "managarm target '${target}' not supported."
+++		exit 1
+++	esac
+++	;;
++ x86_64-*-netbsd*)
++ 	tm_file="${tm_file} i386/unix.h i386/att.h elfos.h ${nbsd_tm_file} i386/x86-64.h i386/netbsd64.h"
++ 	extra_options="${extra_options} netbsd.opt netbsd-elf.opt"
++@@ -2548,6 +2605,23 @@ riscv*-*-freebsd*)
++ 	with_tls=${with_tls:-trad}
++ 	;;
++ 
+++riscv*-*-managarm*)
+++	tm_file="${tm_file} elfos.h gnu-user.h managarm.h glibc-stdint.h"
+++	tm_file="${tm_file} riscv/managarm.h"
+++	tmake_file="${tmake_file} riscv/t-riscv riscv/t-managarm"
+++	case ${target} in
+++	*-managarm-mlibc*)
+++		tm_file="${tm_file} managarm-mlibc.h"
+++		;;
+++	*-managarm-kernel*)
+++		tm_file="${tm_file} managarm-kernel.h"
+++		;;
+++	*)
+++		echo "managarm target '${target}' not supported."
+++		exit 1
+++	esac
+++	;;
+++
++ loongarch*-*-linux*)
++ 	tm_file="elfos.h gnu-user.h linux.h linux-android.h glibc-stdint.h ${tm_file}"
++ 	case ${target} in
++diff --git a/gcc/config.host b/gcc/config.host
++index f640029b5b50a..5c4f916706aee 100644
++--- a/gcc/config.host
+++++ b/gcc/config.host
++@@ -100,7 +100,7 @@ esac
++ 
++ case ${host} in
++   aarch64*-*-freebsd* | aarch64*-*-linux* | aarch64*-*-fuchsia* |\
++-  aarch64*-*-darwin*)
+++  aarch64*-*-darwin* | aarch64*-*-managarm*)
++     case ${target} in
++       aarch64*-*-*)
++ 	host_extra_gcc_objs="driver-aarch64.o"
++diff --git a/gcc/config/aarch64/aarch64-managarm.h b/gcc/config/aarch64/aarch64-managarm.h
++new file mode 100644
++index 0000000000000..9143fa6730132
++--- /dev/null
+++++ b/gcc/config/aarch64/aarch64-managarm.h
++@@ -0,0 +1,45 @@
+++
+++#undef GCC_AARCH64_MANAGARM
+++#define GCC_AARCH64_MANAGARM 1
+++
+++#define GNU_USER_DYNAMIC_LINKER "/lib/x86_64-managarm/ld.so"
+++
+++#define MANAGARM_TARGET_LINK_SPEC  "%{h*}		\
+++   %{static:-Bstatic}				\
+++   %{shared:-shared}				\
+++   %{symbolic:-Bsymbolic}			\
+++   %{!static:%{!static-pie:			\
+++     %{rdynamic:-export-dynamic}		\
+++     %{!shared:-dynamic-linker " GNU_USER_DYNAMIC_LINKER "}}} \
+++   %{static-pie:-Bstatic -pie --no-dynamic-linker -z text} \
+++   -X						\
+++   -EL						\
+++   -maarch64managarm"
+++
+++#if TARGET_FIX_ERR_A53_835769_DEFAULT
+++#define CA53_ERR_835769_SPEC \
+++  " %{!mno-fix-cortex-a53-835769:--fix-cortex-a53-835769}"
+++#else
+++#define CA53_ERR_835769_SPEC \
+++  " %{mfix-cortex-a53-835769:--fix-cortex-a53-835769}"
+++#endif
+++
+++#if TARGET_FIX_ERR_A53_843419_DEFAULT
+++#define CA53_ERR_843419_SPEC \
+++  " %{!mno-fix-cortex-a53-843419:--fix-cortex-a53-843419}"
+++#else
+++#define CA53_ERR_843419_SPEC \
+++  " %{mfix-cortex-a53-843419:--fix-cortex-a53-843419}"
+++#endif
+++
+++#define LINK_SPEC MANAGARM_TARGET_LINK_SPEC \
+++                  CA53_ERR_835769_SPEC \
+++                  CA53_ERR_843419_SPEC
+++
+++#define GNU_USER_TARGET_MATHFILE_SPEC \
+++  "%{Ofast|ffast-math|funsafe-math-optimizations:crtfastmath.o%s}"
+++
+++#undef ENDFILE_SPEC
+++#define ENDFILE_SPEC   \
+++  GNU_USER_TARGET_MATHFILE_SPEC " " \
+++  GNU_USER_TARGET_ENDFILE_SPEC
++diff --git a/gcc/config/aarch64/t-aarch64-managarm b/gcc/config/aarch64/t-aarch64-managarm
++new file mode 100644
++index 0000000000000..eb6bd808f0afb
++--- /dev/null
+++++ b/gcc/config/aarch64/t-aarch64-managarm
++@@ -0,0 +1,8 @@
+++
+++LIB1ASMSRC   = aarch64/lib1funcs.asm
+++LIB1ASMFUNCS = _aarch64_sync_cache_range
+++
+++MULTILIB_OSDIRNAMES = mabi.lp64=../lib64$(call if_multiarch,:aarch64-managarm)
+++MULTIARCH_DIRNAME = $(call if_multiarch,aarch64-managarm)
+++
+++MULTILIB_OSDIRNAMES += mabi.ilp32=../libilp32$(call if_multiarch,:aarch64-managarm_ilp32)
++diff --git a/gcc/config/i386/i386-managarm.h b/gcc/config/i386/i386-managarm.h
++new file mode 100644
++index 0000000000000..eeba4ba008ed5
++--- /dev/null
+++++ b/gcc/config/i386/i386-managarm.h
++@@ -0,0 +1,11 @@
+++
+++#undef GCC_I386_MANAGARM
+++#define GCC_I386_MANAGARM 1
+++
+++#define GNU_USER_LINK_EMULATION32 "elf_i386"
+++#define GNU_USER_LINK_EMULATION64 "elf_x86_64"
+++#define GNU_USER_LINK_EMULATIONX32 "elf32_x86_64"
+++
+++#define GNU_USER_DYNAMIC_LINKER32 "/lib/i386-managarm/ld.so"
+++#define GNU_USER_DYNAMIC_LINKER64 "/lib/x86_64-managarm/ld.so"
+++#define GNU_USER_DYNAMIC_LINKERX32 "/lib/x86_64-managarm-x32/ld.so"
++diff --git a/gcc/config/i386/t-managarm-kernel64 b/gcc/config/i386/t-managarm-kernel64
++new file mode 100644
++index 0000000000000..3844c29fb8699
++--- /dev/null
+++++ b/gcc/config/i386/t-managarm-kernel64
++@@ -0,0 +1,5 @@
+++# -*- makefile -*-
+++MULTILIB_OPTIONS = m64/m32
+++MULTILIB_DIRNAMES  = 64 32
+++MULTILIB_OSDIRNAMES  = m64=../lib64
+++MULTILIB_OSDIRNAMES += m32=../lib
++diff --git a/gcc/config/i386/t-managarm64 b/gcc/config/i386/t-managarm64
++new file mode 100644
++index 0000000000000..80217e021030d
++--- /dev/null
+++++ b/gcc/config/i386/t-managarm64
++@@ -0,0 +1,4 @@
+++
+++MULTILIB_OPTIONS = m64
+++MULTILIB_DIRNAMES = 64
+++MULTILIB_OSDIRNAMES = m64=../lib64:x86_64-managarm
++diff --git a/gcc/config/managarm-kernel.h b/gcc/config/managarm-kernel.h
++new file mode 100644
++index 0000000000000..6b1c85a76702d
++--- /dev/null
+++++ b/gcc/config/managarm-kernel.h
++@@ -0,0 +1,9 @@
+++
+++#undef LIB_SPEC
+++#define LIB_SPEC ""
+++
+++#undef STARTFILE_SPEC
+++#define STARTFILE_SPEC "crti.o%s %{shared:crtbeginS.o%s;:crtbegin.o%s}"
+++
+++#undef ENDFILE_SPEC
+++#define ENDFILE_SPEC "%{shared:crtendS.o%s;:crtend.o%s} crtn.o%s"
++diff --git a/gcc/config/managarm-mlibc.h b/gcc/config/managarm-mlibc.h
++new file mode 100644
++index 0000000000000..ba41561d1272d
++--- /dev/null
+++++ b/gcc/config/managarm-mlibc.h
++@@ -0,0 +1,3 @@
+++
+++#undef LIB_SPEC
+++#define LIB_SPEC "-lc"
++diff --git a/gcc/config/managarm.h b/gcc/config/managarm.h
++new file mode 100644
++index 0000000000000..517e68c38c803
++--- /dev/null
+++++ b/gcc/config/managarm.h
++@@ -0,0 +1,13 @@
+++
+++#undef TARGET_MANAGARM
+++#define TARGET_MANAGARM 1
+++
+++#undef TARGET_OS_CPP_BUILTINS
+++#define TARGET_OS_CPP_BUILTINS()		\
+++  do {						\
+++    builtin_define ("__managarm__");		\
+++    builtin_define ("__unix__");		\
+++    builtin_assert ("system=managarm");		\
+++    builtin_assert ("system=unix");		\
+++    builtin_assert ("system=posix");		\
+++  } while(0);
++diff --git a/gcc/config/riscv/managarm.h b/gcc/config/riscv/managarm.h
++new file mode 100644
++index 0000000000000..2c5db55214d3c
++--- /dev/null
+++++ b/gcc/config/riscv/managarm.h
++@@ -0,0 +1,64 @@
+++/* Definitions for RISC-V Managarm systems with ELF format.
+++   Adopted from the Linux definitions.
+++   Copyright (C) 1998-2021 Free Software Foundation, Inc.
+++   Managarm-specific changes by Alexander van der Grinten.
+++
+++This file is part of GCC.
+++
+++GCC is free software; you can redistribute it and/or modify
+++it under the terms of the GNU General Public License as published by
+++the Free Software Foundation; either version 3, or (at your option)
+++any later version.
+++
+++GCC is distributed in the hope that it will be useful,
+++but WITHOUT ANY WARRANTY; without even the implied warranty of
+++MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+++GNU General Public License for more details.
+++
+++You should have received a copy of the GNU General Public License
+++along with GCC; see the file COPYING3.  If not see
+++<http://www.gnu.org/licenses/>.  */
+++
+++/* Because RISC-V only has word-sized atomics, it requries libatomic where
+++   others do not.  So link libatomic by default, as needed.  */
+++#undef LIB_SPEC
+++#ifdef LD_AS_NEEDED_OPTION
+++#define LIB_SPEC GNU_USER_TARGET_LIB_SPEC \
+++  " %{pthread:" LD_AS_NEEDED_OPTION " -latomic " LD_NO_AS_NEEDED_OPTION "}"
+++#else
+++#define LIB_SPEC GNU_USER_TARGET_LIB_SPEC " -latomic "
+++#endif
+++
+++#define ICACHE_FLUSH_FUNC "__riscv_flush_icache"
+++
+++#define CPP_SPEC "%{pthread:-D_REENTRANT}"
+++
+++#define LD_EMUL_SUFFIX \
+++  "%{mabi=lp64d:}" \
+++  "%{mabi=lp64f:_lp64f}" \
+++  "%{mabi=lp64:_lp64}" \
+++  "%{mabi=ilp32d:}" \
+++  "%{mabi=ilp32f:_ilp32f}" \
+++  "%{mabi=ilp32:_ilp32}"
+++
+++#define GNU_USER_DYNAMIC_LINKER "/lib/riscv-managarm/ld" XLEN_SPEC "-" ABI_SPEC ".so"
+++
+++#define LINK_SPEC "\
+++-melf" XLEN_SPEC DEFAULT_ENDIAN_SPEC "riscv" LD_EMUL_SUFFIX " \
+++%{mno-relax:--no-relax} \
+++%{mbig-endian:-EB} \
+++%{mlittle-endian:-EL} \
+++%{shared} \
+++  %{!shared: \
+++    %{!static: \
+++      %{rdynamic:-export-dynamic} \
+++      -dynamic-linker " GNU_USER_DYNAMIC_LINKER "} \
+++    %{static:-static}}"
+++
+++#define TARGET_ASM_FILE_END file_end_indicate_exec_stack
+++
+++#define STARTFILE_PREFIX_SPEC 			\
+++   "/lib" XLEN_SPEC "/" ABI_SPEC "/ "		\
+++   "/usr/lib" XLEN_SPEC "/" ABI_SPEC "/ "	\
+++   "/lib/ "					\
+++   "/usr/lib/ "
++diff --git a/gcc/config/riscv/t-managarm b/gcc/config/riscv/t-managarm
++new file mode 100644
++index 0000000000000..216d2776a183d
++--- /dev/null
+++++ b/gcc/config/riscv/t-managarm
++@@ -0,0 +1,3 @@
+++# Only XLEN and ABI affect Linux multilib dir names, e.g. /lib32/ilp32d/
+++MULTILIB_DIRNAMES := $(patsubst rv32%,lib32,$(patsubst rv64%,lib64,$(MULTILIB_DIRNAMES)))
+++MULTILIB_OSDIRNAMES := $(patsubst lib%,../lib%,$(MULTILIB_DIRNAMES))
++diff --git a/libgcc/config.host b/libgcc/config.host
++index e75a7af647f60..0a9867c13095c 100644
++--- a/libgcc/config.host
+++++ b/libgcc/config.host
++@@ -311,6 +311,18 @@ case ${host} in
++     extra_parts="$extra_parts vtv_start.o vtv_end.o vtv_start_preinit.o vtv_end_preinit.o"
++   fi
++   ;;
+++*-*-managarm*)
+++  extra_parts="$extra_parts crtbegin.o crtbeginS.o crtend.o crtendS.o"
+++  case "${host}" in
+++    *-*-managarm-kernel*)
+++      # In this case, we lack a runtime, so we can make use of some more parts
+++      # from libgcc.
+++      extra_parts="$extra_parts crti.o crtn.o"
+++      ;;
+++  esac
+++  tmake_file="$tmake_file t-crtstuff-pic"
+++  tmake_file="$tmake_file t-slibgcc t-slibgcc-gld t-slibgcc-elf-ver t-libgcc-pic"
+++  ;;
++ *-*-lynxos*)
++   tmake_file="$tmake_file t-lynx $cpu_type/t-crtstuff t-crtstuff-pic t-libgcc-pic"
++   extra_parts="crtbegin.o crtbeginS.o crtend.o crtendS.o"
++@@ -457,6 +469,13 @@ aarch64*-*-gnu*)
++ 	tmake_file="${tmake_file} t-dfprules"
++ 	tmake_file="${tmake_file} ${cpu_type}/t-heap-trampoline"
++ 	;;
+++aarch64*-*-managarm*)
+++	extra_parts="$extra_parts crtfastmath.o"
+++	md_unwind_header=aarch64/aarch64-unwind.h
+++	tmake_file="${tmake_file} ${cpu_type}/t-aarch64"
+++	tmake_file="${tmake_file} ${cpu_type}/t-lse t-slibgcc-libgcc"
+++	tmake_file="${tmake_file} ${cpu_type}/t-softfp t-softfp t-crtfm"
+++	;;
++ aarch64*-*-vxworks7*)
++ 	extra_parts="$extra_parts crtfastmath.o"
++ 	md_unwind_header=aarch64/aarch64-unwind.h
++@@ -785,6 +804,10 @@ i[34567]86-*-linux*)
++ 	md_unwind_header=i386/linux-unwind.h
++ 	tmake_file="${tmake_file} i386/t-heap-trampoline"
++ 	;;
+++x86_64-*-managarm*)
+++	extra_parts="$extra_parts crtprec32.o crtprec64.o crtprec80.o crtfastmath.o"
+++	tmake_file="$tmake_file i386/t-crtpc t-crtfm i386/t-crtstuff t-dfprules"
+++	;;
++ i[34567]86-*-kfreebsd*-gnu | i[34567]86-*-kopensolaris*-gnu)
++ 	extra_parts="$extra_parts crtprec32.o crtprec64.o crtprec80.o crtfastmath.o"
++ 	tmake_file="${tmake_file} i386/t-crtpc t-crtfm i386/t-crtstuff t-dfprules"
++@@ -1352,6 +1375,10 @@ riscv*-*-linux*)
++ 	extra_parts="$extra_parts crtbegin.o crtend.o crti.o crtn.o crtendS.o crtbeginT.o"
++ 	md_unwind_header=riscv/linux-unwind.h
++ 	;;
+++riscv*-*-managarm*)
+++	tmake_file="${tmake_file} riscv/t-softfp${host_address} t-softfp riscv/t-elf riscv/t-elf${host_address} t-slibgcc-libgcc"
+++	md_unwind_header=riscv/linux-unwind.h
+++	;;
++ riscv*-*-freebsd*)
++ 	tmake_file="${tmake_file} riscv/t-crtstuff riscv/t-softfp${host_address} t-softfp riscv/t-elf riscv/t-elf${host_address} t-slibgcc-libgcc"
++ 	extra_parts="$extra_parts crtbegin.o crtend.o crti.o crtn.o crtendS.o crtbeginT.o"
++diff --git a/libstdc++-v3/crossconfig.m4 b/libstdc++-v3/crossconfig.m4
++index b3269cb88e077..e34aa02d45b9d 100644
++--- a/libstdc++-v3/crossconfig.m4
+++++ b/libstdc++-v3/crossconfig.m4
++@@ -299,6 +299,17 @@ dnl # functions in the list guarded by
++ dnl # long_double_math_on_this_cpu in configure.ac, right after
++ dnl # the expansion of the present macro.
++     ;;
+++  *-managarm*)
+++    GLIBCXX_CHECK_COMPILER_FEATURES
+++    GLIBCXX_CHECK_LINKER_FEATURES
+++    GLIBCXX_CHECK_MATH_SUPPORT
+++    GLIBCXX_CHECK_STDLIB_SUPPORT
+++    AC_DEFINE([_GLIBCXX_USE_DEV_RANDOM])
+++    AC_DEFINE([_GLIBCXX_USE_RANDOM_TR1])
+++    GCC_CHECK_TLS
+++    AC_CHECK_FUNCS([aligned_alloc posix_memalign memalign _aligned_malloc])
+++    AC_CHECK_FUNCS([timespec_get])
+++    ;;
++   *)
++     AC_MSG_ERROR([No support for this host/target combination.])
++    ;;
++diff --git a/libtool.m4 b/libtool.m4
++index add2d4a1e23d1..06c06a244b7c5 100644
++--- a/libtool.m4
+++++ b/libtool.m4
++@@ -2568,6 +2568,16 @@ linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu* | uclinuxfdpiceabi)
++   dynamic_linker='GNU/Linux ld.so'
++   ;;
++ 
+++managarm*)
+++  version_type=linux
+++  need_lib_prefix=no
+++  need_version=no
+++  library_names_spec='${libname}${release}${shared_ext}$versuffix ${libname}${release}${shared_ext}${major} ${libname}${shared_ext}'
+++  soname_spec='${libname}${release}${shared_ext}$major'
+++  shlibpath_var=LD_LIBRARY_PATH
+++  hardcode_into_libs=yes
+++  ;;
+++
++ netbsd*)
++   version_type=sunos
++   need_lib_prefix=no
++@@ -3186,6 +3196,10 @@ linux* | k*bsd*-gnu | kopensolaris*-gnu | uclinuxfdpiceabi)
++   lt_cv_deplibs_check_method=pass_all
++   ;;
++ 
+++managarm*)
+++  lt_cv_deplibs_check_method=pass_all
+++  ;;
+++
++ netbsd*)
++   if echo __ELF__ | $CC -E - | $GREP __ELF__ > /dev/null; then
++     lt_cv_deplibs_check_method='match_pattern /lib[[^/]]+(\.so\.[[0-9]]+\.[[0-9]]+|_pic\.a)$'
+diff --git a/pkgs/development/compilers/gcc/patches/add-mlibc-libc.patch b/pkgs/development/compilers/gcc/patches/add-mlibc-libc.patch
+new file mode 100644
+index 000000000000..09dec8b218d5
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/patches/add-mlibc-libc.patch
+@@ -0,0 +1,124 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Dennis Bonke <admin@dennisbonke.com>
++Date: Sun, 11 Jan 2026 16:00:15 +0100
++Subject: [PATCH] gcc: define __mlibc__ and add LIBC_MLIBC
++
++diff --git a/gcc/config.gcc b/gcc/config.gcc
++index dc350422f..1d59563b2 100644
++--- a/gcc/config.gcc
+++++ b/gcc/config.gcc
++@@ -693,7 +693,7 @@ case ${target} in
++ esac
++ 
++ # Common C libraries.
++-tm_defines="$tm_defines LIBC_GLIBC=1 LIBC_UCLIBC=2 LIBC_BIONIC=3 LIBC_MUSL=4"
+++tm_defines="$tm_defines LIBC_GLIBC=1 LIBC_UCLIBC=2 LIBC_BIONIC=3 LIBC_MUSL=4 LIBC_MLIBC=5"
++ 
++ # 32-bit x86 processors supported by --with-arch=.  Each processor
++ # MUST be separated by exactly one space.
++@@ -919,6 +919,9 @@ case ${target} in
++     *-*-*musl*)
++       tm_defines="$tm_defines DEFAULT_LIBC=LIBC_MUSL"
++       ;;
+++	*-*-*mlibc*)
+++	  tm_defines="$tm_defines DEFAULT_LIBC=LIBC_MLIBC"
+++	  ;;
++     *)
++       tm_defines="$tm_defines DEFAULT_LIBC=LIBC_GLIBC"
++       ;;
++diff --git a/gcc/config/linux.h b/gcc/config/linux.h
++index a7248ac90..f6c7b8661 100644
++--- a/gcc/config/linux.h
+++++ b/gcc/config/linux.h
++@@ -34,23 +34,28 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
++ #define OPTION_BIONIC_P(opts)	(DEFAULT_LIBC == LIBC_BIONIC)
++ #undef OPTION_MUSL_P
++ #define OPTION_MUSL_P(opts)	(DEFAULT_LIBC == LIBC_MUSL)
+++#define OPTION_MLIBC_P(opts) (DEFAULT_LIBC == LIBC_MLIBC)
++ #else
++ #define OPTION_GLIBC_P(opts)	((opts)->x_linux_libc == LIBC_GLIBC)
++ #define OPTION_UCLIBC_P(opts)	((opts)->x_linux_libc == LIBC_UCLIBC)
++ #define OPTION_BIONIC_P(opts)	((opts)->x_linux_libc == LIBC_BIONIC)
++ #undef OPTION_MUSL_P
++ #define OPTION_MUSL_P(opts)	((opts)->x_linux_libc == LIBC_MUSL)
+++#define OPTION_MLIBC_P(opts) ((opts)->x_linux_libc == LIBC_MLIBC)
++ #endif
++ #define OPTION_GLIBC		OPTION_GLIBC_P (&global_options)
++ #define OPTION_UCLIBC		OPTION_UCLIBC_P (&global_options)
++ #define OPTION_BIONIC		OPTION_BIONIC_P (&global_options)
++ #undef OPTION_MUSL
++ #define OPTION_MUSL		OPTION_MUSL_P (&global_options)
+++#define OPTION_MLIBC		OPTION_MLIBC_P (&global_options)
++ 
++ #define GNU_USER_TARGET_OS_CPP_BUILTINS()			\
++     do {							\
++ 	if (OPTION_GLIBC)					\
++ 	  builtin_define ("__gnu_linux__");			\
+++	if (OPTION_MLIBC)					\
+++	  builtin_define ("__mlibc__");				\
++ 	builtin_define_std ("linux");				\
++ 	builtin_define_std ("unix");				\
++ 	builtin_assert ("system=linux");			\
++@@ -63,21 +68,24 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
++    -muclibc or -mglibc or -mbionic or -mmusl has been passed to change
++    the default.  */
++ 
++-#define CHOOSE_DYNAMIC_LINKER1(LIBC1, LIBC2, LIBC3, LIBC4, LD1, LD2, LD3, LD4)	\
++-  "%{" LIBC2 ":" LD2 ";:%{" LIBC3 ":" LD3 ";:%{" LIBC4 ":" LD4 ";:" LD1 "}}}"
+++#define CHOOSE_DYNAMIC_LINKER1(LIBC1, LIBC2, LIBC3, LIBC4, LIBC5, LD1, LD2, LD3, LD4, LD5)	\
+++  "%{" LIBC2 ":" LD2 ";:%{" LIBC3 ":" LD3 ";:%{" LIBC4 ":" LD4 ";:%{" LIBC5 ":" LD5 ";:" LD1 "}}}}"
++ 
++ #if DEFAULT_LIBC == LIBC_GLIBC
++-#define CHOOSE_DYNAMIC_LINKER(G, U, B, M) \
++-  CHOOSE_DYNAMIC_LINKER1 ("mglibc", "muclibc", "mbionic", "mmusl", G, U, B, M)
+++#define CHOOSE_DYNAMIC_LINKER(G, U, B, MU, ML) \
+++  CHOOSE_DYNAMIC_LINKER1 ("mglibc", "muclibc", "mbionic", "mmusl", "mmlibc", G, U, B, MU, ML)
++ #elif DEFAULT_LIBC == LIBC_UCLIBC
++-#define CHOOSE_DYNAMIC_LINKER(G, U, B, M) \
++-  CHOOSE_DYNAMIC_LINKER1 ("muclibc", "mglibc", "mbionic", "mmusl", U, G, B, M)
+++#define CHOOSE_DYNAMIC_LINKER(G, U, B, MU, ML) \
+++  CHOOSE_DYNAMIC_LINKER1 ("muclibc", "mglibc", "mbionic", "mmusl", "mmlibc", U, G, B, MU, ML)
++ #elif DEFAULT_LIBC == LIBC_BIONIC
++-#define CHOOSE_DYNAMIC_LINKER(G, U, B, M) \
++-  CHOOSE_DYNAMIC_LINKER1 ("mbionic", "mglibc", "muclibc", "mmusl", B, G, U, M)
+++#define CHOOSE_DYNAMIC_LINKER(G, U, B, MU, ML) \
+++  CHOOSE_DYNAMIC_LINKER1 ("mbionic", "mglibc", "muclibc", "mmusl", "mmlibc", B, G, U, MU, ML)
++ #elif DEFAULT_LIBC == LIBC_MUSL
++-#define CHOOSE_DYNAMIC_LINKER(G, U, B, M) \
++-  CHOOSE_DYNAMIC_LINKER1 ("mmusl", "mglibc", "muclibc", "mbionic", M, G, U, B)
+++#define CHOOSE_DYNAMIC_LINKER(G, U, B, MU, ML) \
+++  CHOOSE_DYNAMIC_LINKER1 ("mmusl", "mglibc", "muclibc", "mbionic", "mmlibc", MU, G, U, B, ML)
+++#elif DEFAULT_LIBC == LIBC_MLIBC
+++#define CHOOSE_DYNAMIC_LINKER(G, U, B, MU, ML) \
+++  CHOOSE_DYNAMIC_LINKER1 ("mmlibc", "mglibc", "muclibc", "mbionic", "mmusl", ML, G, U, B, MU)
++ #else
++ #error "Unsupported DEFAULT_LIBC"
++ #endif /* DEFAULT_LIBC */
++@@ -100,18 +108,23 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
++ #define MUSL_DYNAMIC_LINKER64 "/dev/null"
++ #define MUSL_DYNAMIC_LINKERX32 "/dev/null"
++ 
+++#define MLIBC_DYNAMIC_LINKER "/lib/ld.so"
+++#define MLIBC_DYNAMIC_LINKER32 "/lib/ld.so"
+++#define MLIBC_DYNAMIC_LINKER64 "/lib/ld.so"
+++#define MLIBC_DYNAMIC_LINKERX32 "/lib/ld.so"
+++
++ #define GNU_USER_DYNAMIC_LINKER						\
++   CHOOSE_DYNAMIC_LINKER (GLIBC_DYNAMIC_LINKER, UCLIBC_DYNAMIC_LINKER,	\
++-			 BIONIC_DYNAMIC_LINKER, MUSL_DYNAMIC_LINKER)
+++			 BIONIC_DYNAMIC_LINKER, MUSL_DYNAMIC_LINKER, MLIBC_DYNAMIC_LINKER)
++ #define GNU_USER_DYNAMIC_LINKER32					\
++   CHOOSE_DYNAMIC_LINKER (GLIBC_DYNAMIC_LINKER32, UCLIBC_DYNAMIC_LINKER32, \
++-			 BIONIC_DYNAMIC_LINKER32, MUSL_DYNAMIC_LINKER32)
+++			 BIONIC_DYNAMIC_LINKER32, MUSL_DYNAMIC_LINKER32, MLIBC_DYNAMIC_LINKER32)
++ #define GNU_USER_DYNAMIC_LINKER64					\
++   CHOOSE_DYNAMIC_LINKER (GLIBC_DYNAMIC_LINKER64, UCLIBC_DYNAMIC_LINKER64, \
++-			 BIONIC_DYNAMIC_LINKER64, MUSL_DYNAMIC_LINKER64)
+++			 BIONIC_DYNAMIC_LINKER64, MUSL_DYNAMIC_LINKER64, MLIBC_DYNAMIC_LINKER64)
++ #define GNU_USER_DYNAMIC_LINKERX32					\
++   CHOOSE_DYNAMIC_LINKER (GLIBC_DYNAMIC_LINKERX32, UCLIBC_DYNAMIC_LINKERX32, \
++-			 BIONIC_DYNAMIC_LINKERX32, MUSL_DYNAMIC_LINKERX32)
+++			 BIONIC_DYNAMIC_LINKERX32, MUSL_DYNAMIC_LINKERX32, MLIBC_DYNAMIC_LINKERX32)
++ 
++ /* Whether we have Bionic libc runtime */
++ #undef TARGET_HAS_BIONIC
+diff --git a/pkgs/development/compilers/gcc/patches/add-mlibc-target.patch b/pkgs/development/compilers/gcc/patches/add-mlibc-target.patch
+new file mode 100644
+index 000000000000..3cd1ec6eaa6d
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/patches/add-mlibc-target.patch
+@@ -0,0 +1,75 @@
++From b5cdfff8afc4a668e65541eec5b512d080116a43 Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Arsen=20Arsenovi=C4=87?= <arsen@aarsen.me>
++Date: Mon, 3 Jul 2023 11:38:38 +0200
++Subject: [PATCH] *: add mlibc target
++
++---
++ libstdc++-v3/configure.host |  2 +-
++ libstdc++-v3/crossconfig.m4 |  2 +-
++ libtool.m4                  | 20 ++++++++++----------
++ 3 files changed, 12 insertions(+), 12 deletions(-)
++
++diff --git a/libstdc++-v3/configure.host b/libstdc++-v3/configure.host
++index 7bc4307161687..8ebd90eb91699 100644
++--- a/libstdc++-v3/configure.host
+++++ b/libstdc++-v3/configure.host
++@@ -255,7 +255,7 @@ case "${host_os}" in
++   freebsd*)
++     os_include_dir="os/bsd/freebsd"
++     ;;
++-  linux-musl*)
+++  linux-musl* | linux-mlibc*)
++     os_include_dir="os/generic"
++     ;;
++   gnu* | linux* | kfreebsd*-gnu | uclinux*)
++diff --git a/libstdc++-v3/crossconfig.m4 b/libstdc++-v3/crossconfig.m4
++index e34aa02d45b9d..e6bc6dd50e687 100644
++--- a/libstdc++-v3/crossconfig.m4
+++++ b/libstdc++-v3/crossconfig.m4
++@@ -299,7 +299,7 @@ dnl # functions in the list guarded by
++ dnl # long_double_math_on_this_cpu in configure.ac, right after
++ dnl # the expansion of the present macro.
++     ;;
++-  *-managarm*)
+++  *-mlibc*)
++     GLIBCXX_CHECK_COMPILER_FEATURES
++     GLIBCXX_CHECK_LINKER_FEATURES
++     GLIBCXX_CHECK_MATH_SUPPORT
++diff --git a/libtool.m4 b/libtool.m4
++index 06c06a244b7c5..aed5e51febf19 100644
++--- a/libtool.m4
+++++ b/libtool.m4
++@@ -2517,6 +2517,16 @@ linux*oldld* | linux*aout* | linux*coff*)
++   dynamic_linker=no
++   ;;
++ 
+++managarm* | linux*-mlibc*)
+++  version_type=linux
+++  need_lib_prefix=no
+++  need_version=no
+++  library_names_spec='${libname}${release}${shared_ext}$versuffix ${libname}${release}${shared_ext}${major} ${libname}${shared_ext}'
+++  soname_spec='${libname}${release}${shared_ext}$major'
+++  shlibpath_var=LD_LIBRARY_PATH
+++  hardcode_into_libs=yes
+++  ;;
+++
++ # This must be Linux ELF.
++ 
++ # uclinux* changes (here and below) have been submitted to the libtool
++@@ -2568,16 +2578,6 @@ linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu* | uclinuxfdpiceabi)
++   dynamic_linker='GNU/Linux ld.so'
++   ;;
++ 
++-managarm*)
++-  version_type=linux
++-  need_lib_prefix=no
++-  need_version=no
++-  library_names_spec='${libname}${release}${shared_ext}$versuffix ${libname}${release}${shared_ext}${major} ${libname}${shared_ext}'
++-  soname_spec='${libname}${release}${shared_ext}$major'
++-  shlibpath_var=LD_LIBRARY_PATH
++-  hardcode_into_libs=yes
++-  ;;
++-
++ netbsd*)
++   version_type=sunos
++   need_lib_prefix=no
+diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
+index 6b7284111006..23c19af40872 100644
+--- a/pkgs/development/compilers/gcc/patches/default.nix
++++ b/pkgs/development/compilers/gcc/patches/default.nix
+@@ -125,6 +125,18 @@ optionals noSysDirs (
+   hash = "sha256-p8fyIcAx8CvLtQboXPevw/J3LsvkSZp36bHtGHjxsiQ=";
+ })
+ 
++## mlibc
++++ optionals (stdenv.targetPlatform.isMlibc && atLeast14) [
++  # Only the second patch adds support for linux-mlibc, but it needs
++  # the first one to apply cleanly.
++  ./add-managarm-target.patch
++  ./add-mlibc-target.patch
++  ./add-loongarch64-linux-mlibc-target.patch
++  # Set DEFAULT_LIBC=LIBC_MLIBC for *-mlibc* targets and define `__mlibc__`,
++  # so software can detect mlibc.
++  ./add-mlibc-libc.patch
++]
++
+ ## Darwin
+ 
+ # Here we apply patches by Iains (https://github.com/iains)
