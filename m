@@ -1,38 +1,33 @@
-From: "lzcunt" <lzcunt@rawr.fun>
+From: "sanana" <umutinanerdogan@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] maintainers: update lzcunt
-Date: Sun, 05 Jan 2025 09:47:53 +0000
-Message-ID: <371092.patch.8f63cfba4b03@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] libc: remove outdated comment
+Date: Sun, 05 Jan 2025 09:47:54 +0000
+Message-ID: <371092.patch.23cb800370ec@nixpkgs.nixlore.dev>
 In-Reply-To: <371092@nixpkgs.nixlore.dev>
 References: <371092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092/commits/8f63cfba4b03d79ecc6a02040f5a03e7d0d21e7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092/commits/23cb800370ec1a5a786ee8dcd9e84594f88e59d6
 X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This hack was removed recently. The comment doesn't describe anything
+useful now.
 ---
- maintainers/maintainer-list.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1ab980c01ed2..f637cbaa1ef7 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18137,12 +18137,12 @@
-     name = "Lynn Dong";
-   };
-   lzcunt = {
--    email = "umutinanerdogan@proton.me";
-+    email = "lzcunt@rawr.fun";
-     github = "lzcunt";
-     githubId = 40492846;
--    keys = [ { fingerprint = "B766 7717 1644 5ABC DE82  94AA 4679 BF7D CC04 4783"; } ];
-+    keys = [ { fingerprint = "E6C7 B310 AA16 EF21 6FEC  ABCB 88DE 9D76 00BC 7937"; } ];
-     matrix = "@sananatheskenana:matrix.org";
--    name = "sanana the skenana";
-+    name = "lzcunt";
-   };
-   m00wl = {
-     name = "Moritz Lumme";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9cfc58cbe7a4..6a1ca983f227 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5112,8 +5112,6 @@ with pkgs;
+   libc =
+     let
+       inherit (stdenv.hostPlatform) libc;
+-      # libc is hackily often used from the previous stage. This `or`
+-      # hack fixes the hack, *sigh*.
+     in
+     if libc == null then
+       null
