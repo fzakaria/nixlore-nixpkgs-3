@@ -1,19 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "elikoga" <elikoga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.GitPython: set path to git executable
-Date: Mon, 06 Jan 2025 14:47:50 +0000
-Message-ID: <41844.c2573265278@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jan 2025 14:50:51 +0000
+Message-ID: <41844.c2573271377@nixpkgs.nixlore.dev>
 In-Reply-To: <41844@nixpkgs.nixlore.dev>
 References: <41844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41844#issuecomment-2573265278
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41844#issuecomment-2573271377
+X-GitHub-Login: elikoga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > differences are expected
-> 
-> why
+In that case it seems to me like this is patched to allow for better packaging of nixpkgs downstream dependants of gitpython.
 
-Another package manager would solve this problem by making git a dependency of GitPython. Nix can't do that (unless we propagate git, which is a hack) so we have a, in my opinion, better solution.
+For `poetry2nix` for example. I expected this patch not to be there, since I am doing the "providing-git-binary" myself at the end of the package application step. Or am I understanding this wrong.
