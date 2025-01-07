@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zim: fix missing app name and icon on Wayland
-Date: Fri, 20 Dec 2024 22:24:12 +0000
-Message-ID: <73528.closed.1734733452@nixpkgs.nixlore.dev>
-In-Reply-To: <73528@nixpkgs.nixlore.dev>
-References: <73528@nixpkgs.nixlore.dev>
+Subject: Re: Split gettext into multiple packages
+Date: Tue, 07 Jan 2025 01:48:06 +0000
+Message-ID: <73288.c2574236757@nixpkgs.nixlore.dev>
+In-Reply-To: <73288@nixpkgs.nixlore.dev>
+References: <73288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73528
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73288#issuecomment-2574236757
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/trying-to-package-binary-which-needs-libintl-so-8/58416/1
