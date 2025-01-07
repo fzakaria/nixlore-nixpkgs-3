@@ -1,17 +1,18 @@
-From: "ejpcmac" <ejpcmac@users.noreply.github.com>
+From: "Sackbuoy" <Sackbuoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Container network interfaces dependency loop
-Date: Wed, 01 Jan 2025 18:46:20 +0000
-Message-ID: <75951.c2567109248@nixpkgs.nixlore.dev>
-In-Reply-To: <75951@nixpkgs.nixlore.dev>
-References: <75951@nixpkgs.nixlore.dev>
+Subject: Re: Conflicting definitions for programs.ssh.askPassword in plasma5 and seahorse
+Date: Tue, 07 Jan 2025 16:38:05 +0000
+Message-ID: <75867.c2575753502@nixpkgs.nixlore.dev>
+In-Reply-To: <75867@nixpkgs.nixlore.dev>
+References: <75867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75951#issuecomment-2567109248
-X-GitHub-Login: ejpcmac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75867#issuecomment-2575753502
+X-GitHub-Login: Sackbuoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m seeing this issue as well for GitLab for quite some time, and I need to run a `systemctl start gitlab.target` in the container after it has finished to start to fully start GitLab.
-
-I’ve read that some people use a timer to work around the issue, and let the container start before actually starting the services that need networking.
+January 2025, I was able to work around this with:
+```
+  programs.ssh.askPassword = pkgs.lib.mkForce "${pkgs.kdePackages.ksshaskpass.out}/bin/ksshaskpass";
+```
