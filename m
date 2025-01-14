@@ -1,16 +1,17 @@
-From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
+From: "BBArikL" <BBArikL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: audit.log rotation
-Date: Wed, 18 Dec 2024 09:35:20 +0000
-Message-ID: <44059.c2550833185@nixpkgs.nixlore.dev>
-In-Reply-To: <44059@nixpkgs.nixlore.dev>
-References: <44059@nixpkgs.nixlore.dev>
+Subject: Re: Error when printing to canon printer
+Date: Tue, 14 Jan 2025 01:31:29 +0000
+Message-ID: <44330.c2588569908@nixpkgs.nixlore.dev>
+In-Reply-To: <44330@nixpkgs.nixlore.dev>
+References: <44330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44059#issuecomment-2550833185
-X-GitHub-Login: ljxfstorm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44330#issuecomment-2588569908
+X-GitHub-Login: BBArikL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used the `environment.etc."audit/auditd.conf"` way to utilize the built-in log rotation of `auditd` as aanderse metioned above. It worked well. It should also need a `reload` of `auditd.service`.
-It might be a quick solution to just include the default config `init.d/auditd.conf` shipped by upstream.
+Adding a comment here to bump this issue! Seems like not all FHS paths are covered (even weirder that sometimes it gets past that error, I could not get it it past it). My configuration is similar to eric, but without avahi (my printer is connected by usb) and without gutenprint. I would also be happy to test any PR.
+OS: Nixos 24.11 stable
+Printer: Canon MF210
