@@ -1,15 +1,15 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Net-SSLeay fails to cross compile
-Date: Sat, 29 Oct 2022 22:43:09 +0000
-Message-ID: <53021.closed.1667083389@nixpkgs.nixlore.dev>
-In-Reply-To: <53021@nixpkgs.nixlore.dev>
-References: <53021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/amazon-init: add ec2.userData option to copy config only once (closes #41826)
+Date: Sun, 19 Jan 2025 06:30:52 +0000
+Message-ID: <52945.closed.1737268252@nixpkgs.nixlore.dev>
+In-Reply-To: <52945@nixpkgs.nixlore.dev>
+References: <52945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53021
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52945
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
