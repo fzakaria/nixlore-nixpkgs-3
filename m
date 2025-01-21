@@ -1,35 +1,31 @@
-From: "ggian00" <ggian00@users.noreply.github.com>
+From: "nicdumz" <nicdumz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openssh: Toggling PasswordAuthentication via Match config doesn't work.
-Date: Sun, 17 Nov 2024 19:24:17 +0000
-Message-ID: <12867.c2481439345@nixpkgs.nixlore.dev>
-In-Reply-To: <12867@nixpkgs.nixlore.dev>
-References: <12867@nixpkgs.nixlore.dev>
+Subject: Re: Gnome Activities icons should appear on app install
+Date: Tue, 21 Jan 2025 20:17:30 +0000
+Message-ID: <12757.c2605654661@nixpkgs.nixlore.dev>
+In-Reply-To: <12757@nixpkgs.nixlore.dev>
+References: <12757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12867#issuecomment-2481439345
-X-GitHub-Login: ggian00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12757#issuecomment-2605654661
+X-GitHub-Login: nicdumz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS disables `unixAuth` in pam for ssh when `passwordAuthentication = false`. That's why you can't login when enabling `PasswordAuthentication` inside a `Match` block. 
+I adjusted that fix to something like
 
-The solution for now is to force enable it:
+```nix
+home.activation.linkDesktopFiles = lib.hm.dag.entryAfter ["installPackages"] ''
+    if [ -d "${config.home.profileDirectory}/share/applications" ]; then
+      rm -rf ${config.home.homeDirectory}/.local/share/applications
+      mkdir -p ${config.home.homeDirectory}/.local/share/applications
+      for file in ${config.home.profileDirectory}/share/applications/*; do
+        ln -sf "$file" ${config.home.homeDirectory}/.local/share/applications/
+      done
+    fi
+  '';
 ```
-{ config, pkgs, lib, ... }
 
-{
-  # ...
-  security.pam.services.sshd.unixAuth = lib.mkForce true;
-  # ...
-}
-```
+because `profileDirectory` is not always `${config.home.homeDirectory}/.local`. I think that for extra points we should also consider changing `${config.home.homeDirectory}/.local/share` in favor of `$XDG_DATA_HOME`.
 
-Ideally, the SSH wiki should be updated with this notice or a special option to be added in the configuration for this use case.
-
-The culprit:
-https://github.com/NixOS/nixpkgs/blob/a41e0a31092d0df083fa8a1f61ceba969e3c12cb/nixos/modules/services/networking/ssh/sshd.nix#L648-L655
-
-Inspired by:
-- https://github.com/NixOS/nixpkgs/issues/119710
-- https://github.com/NixOS/nixpkgs/pull/289363
+(And last, `XDG_CURRENT_DESKTOP` isn't current set for me during activation ...)
