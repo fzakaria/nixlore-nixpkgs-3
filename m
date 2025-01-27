@@ -1,15 +1,17 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-synapse: 1.9.1 -> 1.11.1
-Date: Sat, 21 Sep 2024 01:50:49 +0000
-Message-ID: <80447.c2364892415@nixpkgs.nixlore.dev>
-In-Reply-To: <80447@nixpkgs.nixlore.dev>
-References: <80447@nixpkgs.nixlore.dev>
+Subject: Re: pyplot not working in ipython
+Date: Mon, 27 Jan 2025 07:58:25 +0000
+Message-ID: <80147.c2615058062@nixpkgs.nixlore.dev>
+In-Reply-To: <80147@nixpkgs.nixlore.dev>
+References: <80147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80447#issuecomment-2364892415
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80147#issuecomment-2615058062
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please have a look at this PR https://github.com/NixOS/nixpkgs/pull/339195 ?  I need some help since I haven't write a unit test for postgresql (especially in nixpkgs) before
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/python-matplotlib-can-t-show-plot-in-non-nixos/59372/3
