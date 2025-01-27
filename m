@@ -1,15 +1,15 @@
-From: "physics-enthusiast" <physics-enthusiast@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild should use nix.* options when building nixpkgs
-Date: Mon, 11 Mar 2024 13:29:59 +0000
-Message-ID: <8160.c1988447267@nixpkgs.nixlore.dev>
-In-Reply-To: <8160@nixpkgs.nixlore.dev>
-References: <8160@nixpkgs.nixlore.dev>
+Subject: Re: SSL certificates: figure out how libs/apps find them by default
+Date: Mon, 27 Jan 2025 21:03:31 +0000
+Message-ID: <8247.c2616888313@nixpkgs.nixlore.dev>
+In-Reply-To: <8247@nixpkgs.nixlore.dev>
+References: <8247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8160#issuecomment-1988447267
-X-GitHub-Login: physics-enthusiast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8247#issuecomment-2616888313
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still relevant. Also affects "cross"-compilation via binfmt emulation (due to [this line](https://github.com/NixOS/nixpkgs/blob/b94a96839afcc56de3551aa7472b8d9a3e77e05d/nixos/modules/system/boot/binfmt.nix#L305)) in situations where ```boot.binfmt.emulatedSystems``` is set at the same time as the packages to be built are first introduced without having to do an intermediate rebuild (e.g. for declarative cross-arch VMs).
+Hi, I'm not proposing a silver bullet but the pattern proposed by this [pre-RFC](https://discourse.nixos.org/t/pre-rfc-decouple-services-using-structured-typing/58257/27) could help in dealing with this.
