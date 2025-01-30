@@ -1,44 +1,52 @@
-From: "dependabot" <dependabot@users.noreply.github.com>
+From: "anstylian" <anstylian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github: Bump peter-evans/create-pull-request from 8.1.4 to 8.1.5
-Date: Fri, 01 Jan 2027 11:51:35 +0000
-Message-ID: <610120.patch.94fd085239d8@nixpkgs.nixlore.dev>
-In-Reply-To: <610120@nixpkgs.nixlore.dev>
-References: <610120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snarkos: 2.2.7 -> 5.1.1
+Date: Thu, 30 Jan 2025 18:49:44 +0000
+Message-ID: <378092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610120/commits/94fd085239d8dc3854c2455f6c9f455363bdedc4
-X-GitHub-Login: dependabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378092
+X-GitHub-Login: anstylian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20250130184944.CNiCHTOCeYc9LCeEXVCX7hzo_h55TEgd-3SqpUQDHMw@z>
 
-Bumps [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) from 8.1.4 to 8.1.5.
-- [Release notes](https://github.com/peter-evans/create-pull-request/releases)
-- [Commits](https://github.com/peter-evans/create-pull-request/compare/197560e40247a4a511e4a792e6dbcfbcabd37b03...e5b5aa8e18f676760a46ca8f5678522165749f77)
+This commit updates the snarkos
+
+## Things done
+
+Update package
+Update links.
+Change the way openssl is included
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-updated-dependencies:
-- dependency-name: peter-evans/create-pull-request
-  dependency-version: 8.1.5
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
 
-Signed-off-by: dependabot[bot] <support@github.com>
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- .github/workflows/teams.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/.github/workflows/teams.yml b/.github/workflows/teams.yml
-index c52e26084e38..b24cd71030ef 100644
---- a/.github/workflows/teams.yml
-+++ b/.github/workflows/teams.yml
-@@ -66,7 +66,7 @@ jobs:
-           echo "git-string=$name <$email>" >> "$GITHUB_OUTPUT"
- 
-       - name: Create Pull Request
--        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
-+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
-         with:
-           token: ${{ steps.app-token.outputs.token }}
-           add-paths: maintainers/github-teams.json
+GitHub: https://github.com/NixOS/nixpkgs/pull/378092
+base-commit: faa9f75f61999660bb508151f86dfa8868851d0c
