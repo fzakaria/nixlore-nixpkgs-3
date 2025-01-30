@@ -1,50 +1,28 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "anstylian" <anstylian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snarkos: 2.2.7 -> 5.1.1
-Date: Thu, 30 Jan 2025 19:41:45 +0000
-Message-ID: <378092.c2625416711@nixpkgs.nixlore.dev>
-In-Reply-To: <378092@nixpkgs.nixlore.dev>
-References: <378092@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jan 2025 20:34:21 +0000
+Message-ID: <378092.rc1936244065@nixpkgs.nixlore.dev>
+In-Reply-To: <378092.rc1936137345@nixpkgs.nixlore.dev>
+References: <378092@nixpkgs.nixlore.dev> <378092.rc1936137345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378092#issuecomment-2625416711
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378092#discussion_r1936244065
+X-GitHub-Login: anstylian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20250130194145.0DJB5odE7HaOusww3J3qO84UJ5wNGEpKzIEBEuGG7Lk@z>
+Message-ID: <20250130203421.7gkYKtAEnmfYQy6-0XCcqZOmaAoQnOQkbX0tjCzV6V0@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/blockchains/snarkos/default.nix b/pkgs/applications/blockchains/snarkos/default.nix
+> @@ -1,62 +1,30 @@
+> [...]
+> -  #   "--skip=rpc::rpc::tests::test_send_transaction_large"
+> -  #   # flaky test
+> -  #   "--skip=helpers::block_requests::tests::test_block_requests_case_2ca"
+> -  # ];
+> +  buildInputs = [ openssl ]
+> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security curl ];
+>  
+>    meta = with lib; {
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 378092`
-
-Logs: https://github.com/theobori/nixpkgs-review-gha/actions/runs/13059475705
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- snarkos
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- snarkos
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- snarkos
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- snarkos
+ok, I will remove it, but to understand, why are you avoiding `with` expressions?
