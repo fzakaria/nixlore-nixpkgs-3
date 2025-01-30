@@ -1,28 +1,29 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "anstylian" <anstylian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snarkos: 2.2.7 -> 5.1.1
-Date: Thu, 30 Jan 2025 20:41:01 +0000
-Message-ID: <378092.rc1936251010@nixpkgs.nixlore.dev>
-In-Reply-To: <378092.rc1936137345@nixpkgs.nixlore.dev>
-References: <378092@nixpkgs.nixlore.dev> <378092.rc1936137345@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jan 2025 23:06:29 +0000
+Message-ID: <378092.c2625807502@nixpkgs.nixlore.dev>
+In-Reply-To: <378092@nixpkgs.nixlore.dev>
+References: <378092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378092#discussion_r1936251010
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378092#issuecomment-2625807502
+X-GitHub-Login: anstylian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20250130204101.uQZD_i15QBNEGN7OlXihutYVXf1AZxZONJcMMDXcgFY@z>
+Message-ID: <20250130230629.dKIwpGI6gTEwKRUMhS7lDfDiczjWAKoectJR98QUBf0@z>
 
-> diff --git a/pkgs/applications/blockchains/snarkos/default.nix b/pkgs/applications/blockchains/snarkos/default.nix
-> @@ -1,62 +1,30 @@
-> [...]
-> -  #   "--skip=rpc::rpc::tests::test_send_transaction_large"
-> -  #   # flaky test
-> -  #   "--skip=helpers::block_requests::tests::test_block_requests_case_2ca"
-> -  # ];
-> +  buildInputs = [ openssl ]
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security curl ];
->  
->    meta = with lib; {
+At snarkos they have an update subcommand :
+```bash
+snarkos update --help
+Update snarkOS
 
-To avoid name conflicts and namespace pollution, the whole `with` attrset does not need `lib`.
+Usage: snarkos update [OPTIONS]
+
+Options:
+  -l, --list               Lists all available versions of snarkOS
+  -q, --quiet              Suppress outputs to terminal
+  -v, --version <VERSION>  Update to specified version
+  -h, --help               Print help
+  ```
+  This I assume should not be used when running on nix, how should I handle it?
