@@ -1,15 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djvulibre: add {lib, man} outputs
-Date: Tue, 19 Nov 2024 01:13:01 +0000
-Message-ID: <70040.merged.1731978781@nixpkgs.nixlore.dev>
-In-Reply-To: <70040@nixpkgs.nixlore.dev>
-References: <70040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtk3-nocsd: init at 3.0.1
+Date: Mon, 03 Feb 2025 07:35:13 +0000
+Message-ID: <70030.c2630177244@nixpkgs.nixlore.dev>
+In-Reply-To: <70030@nixpkgs.nixlore.dev>
+References: <70030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70040
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70030#issuecomment-2630177244
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3d310dfd9b987b8676083fe8fef149e257de905c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/any-way-to-patch-gtk3-systemwide/59737/1
