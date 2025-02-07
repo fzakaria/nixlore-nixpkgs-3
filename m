@@ -1,15 +1,16 @@
-From: "avrahamappel" <avrahamappel@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use nix-prefetch-git on a private repository over HTTPS
-Date: Tue, 10 Dec 2024 21:13:02 +0000
-Message-ID: <71246.c2532903245@nixpkgs.nixlore.dev>
-In-Reply-To: <71246@nixpkgs.nixlore.dev>
-References: <71246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/containers: custom network namespaces
+Date: Fri, 07 Feb 2025 15:42:28 +0000
+Message-ID: <71328.c2643280474@nixpkgs.nixlore.dev>
+In-Reply-To: <71328@nixpkgs.nixlore.dev>
+References: <71328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71246#issuecomment-2532903245
-X-GitHub-Login: avrahamappel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71328#issuecomment-2643280474
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you have a `.netrc` file, exporting `NETRC=/path/to/.netrc` seems to work
+without declarative creation of netns done in https://github.com/NixOS/nixpkgs/pull/359352
+I'm using [ifstate.nix](https://codeberg.org/m4rc3l/ifstate.nix/) to manage my network settings (including netns, see [ifstate.com](https://ifstate.net/) for more information)
