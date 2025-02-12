@@ -1,17 +1,108 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "smacz42" <smacz42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [NixOS] Missing after= and requires=/wants= in some systemd units
-Date: Mon, 30 Dec 2024 15:31:54 +0000
-Message-ID: <30903.c2565628656@nixpkgs.nixlore.dev>
-In-Reply-To: <30903@nixpkgs.nixlore.dev>
-References: <30903@nixpkgs.nixlore.dev>
+Subject: Re: Trying to package Manager.io
+Date: Wed, 12 Feb 2025 04:34:07 +0000
+Message-ID: <30926.c2652642462@nixpkgs.nixlore.dev>
+In-Reply-To: <30926@nixpkgs.nixlore.dev>
+References: <30926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30903#issuecomment-2565628656
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30926#issuecomment-2652642462
+X-GitHub-Login: smacz42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This seems to be working for me:
+```
+{ config, pkgs, lib, ... }:
 
-https://discourse.nixos.org/t/how-can-i-delay-a-systemd-service/57812/7
+let
+  managerServer = pkgs.stdenv.mkDerivation rec {
+    pname = "ManagerServer";
+    version = "{{ args['app_template_args']['managerserver_version'] }}";
+
+    src = pkgs.fetchurl {
+      url = "https://github.com/Manager-io/Manager/releases/download/{{ args['app_template_args']['managerserver_version'] }}/ManagerServer-linux-x64.tar.gz";
+      hash = "{{ args['app_template_args']['managerserver_hash'] }}";
+    };
+
+    buildInputs = [ pkgs.patchelf pkgs.dotnet-runtime_8 ];
+
+    unpackPhase = ''
+      # Create the destination directory and move everything there
+      mkdir -p $out
+      tar -xzf $src -C $out
+    '';
+
+    installPhase = let
+      # we prepare our library path in the let clause to avoid it becoming part of the input of mkDerivation
+      rpath = lib.makeLibraryPath [
+        pkgs.stdenv.cc.cc # Correct reference for libgcc
+        pkgs.icu # Globalization support
+        pkgs.openssl # SSL support
+      ];
+    in ''
+      # Apply patchelf
+      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+               --set-rpath "${rpath}" $out/ManagerServer
+
+      # Create bin directory
+      mkdir -p $out/bin
+
+      # Create a wrapper script in $out/bin
+      cat > $out/bin/ManagerServer <<EOF
+      #!${pkgs.bash}/bin/bash
+      cd $out
+      exec ./ManagerServer "\$@"
+      EOF
+
+      chmod +x $out/bin/ManagerServer
+    '';
+
+    # Optionally, you can set executable permissions
+    meta = {
+      description = "ManagerServer (manager.io) Accounting Software";
+      homepage = "https://manager.io/server";
+      license = pkgs.lib.licenses.unfree; # Adjust license as appropriate
+    };
+  };
+in
+{
+  nixpkgs.config.allowUnfree = true;
+  environment.systemPackages = with pkgs; [
+    managerServer
+  ];
+
+  users.groups.managerserver.gid = 9002;
+
+  users.users.managerserver = {
+    uid = 9002;
+    group = "managerserver";
+    isSystemUser = true;
+    description = "ManagerServer User";
+    home = "/var/lib/managerserver";
+    createHome = true;
+  };
+
+  systemd.services.managerServer = {
+    description = "ManagerServer Service";
+    after = [ "network.target" ];
+    wantedBy = [ "multi-user.target" ];
+
+    serviceConfig = {
+      User = "managerserver";
+      Group = "managerserver";
+      ExecStart = "${managerServer}/bin/ManagerServer -path /var/lib/managerserver -port 8080";
+      WorkingDirectory = "/var/lib/managerserver";
+      Restart = "always";
+      RestartSec = "5s";
+      Environment = [
+        "ASPNETCORE_ENVIRONMENT=Production"
+        "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=0"
+        "LD_LIBRARY_PATH=${lib.makeLibraryPath [ pkgs.icu pkgs.openssl ]}"
+      ];
+      ReadWritePaths = [ "/var/lib/managerserver" ];
+    };
+  };
+```
+This gets templated with jinja2 before it's deployed onto the server, so, the version and hash that are surrounded in `{{ ... }}` should be replaced with the version and the hash you want.
