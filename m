@@ -1,36 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Himadri Bhattacharjee" <107522312+lavafroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.ktextaddons: 2.3.0 -> 2.3.1
-Date: Sat, 26 Dec 2026 13:59:38 +0000
-Message-ID: <607647.patch.bc710241b6c9@nixpkgs.nixlore.dev>
-In-Reply-To: <607647@nixpkgs.nixlore.dev>
-References: <607647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] space-grotesk: init at 2.0.0
+Date: Fri, 14 Feb 2025 11:44:56 +0000
+Message-ID: <382019.patch.c39c8b8445be@nixpkgs.nixlore.dev>
+In-Reply-To: <382019@nixpkgs.nixlore.dev>
+References: <382019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607647/commits/bc710241b6c9156e59f40d8c05a340b74c8d5404
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382019/commits/c39c8b8445be2f18f3f7efbc922ee21b4d610335
+X-GitHub-Login: lavafroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/kde/misc/ktextaddons/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sp/space-grotesk/package.nix | 38 +++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/sp/space-grotesk/package.nix
 
-diff --git a/pkgs/kde/misc/ktextaddons/default.nix b/pkgs/kde/misc/ktextaddons/default.nix
-index d421ed161221..66b8f5f846d5 100644
---- a/pkgs/kde/misc/ktextaddons/default.nix
-+++ b/pkgs/kde/misc/ktextaddons/default.nix
-@@ -8,11 +8,11 @@
- }:
- mkKdeDerivation rec {
-   pname = "ktextaddons";
--  version = "2.3.0";
-+  version = "2.3.1";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/ktextaddons/ktextaddons-${version}.tar.xz";
--    hash = "sha256-26YMWHLmsxl7TjQnypUumvfQcX/2UDrFLCp1Yv9ivDQ=";
-+    hash = "sha256-k9KGYmx1psS+dujyWZpT0L0wku+4+hWlYeLtqp84Hjo=";
-   };
- 
-   extraBuildInputs = [
+diff --git a/pkgs/by-name/sp/space-grotesk/package.nix b/pkgs/by-name/sp/space-grotesk/package.nix
+new file mode 100644
+index 000000000000..7f8a2f335e0b
+--- /dev/null
++++ b/pkgs/by-name/sp/space-grotesk/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchzip,
++  installFonts,
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "space-grotesk";
++  version = "2.0.0";
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchzip {
++    url = "https://github.com/floriankarsten/space-grotesk/releases/download/${version}/SpaceGrotesk-${version}.zip";
++    stripRoot = false;
++    hash = "sha256-niwd5E3rJdGmoyIFdNcK5M9A9P2rCbpsyZCl7CDv7I8=";
++  };
++
++  nativeBuildHook = [
++    installFonts
++  ];
++
++  meta = {
++    homepage = "https://floriankarsten.github.io/space-grotesk";
++    description = "A proportional sans-serif typeface retaining monospace's idiosyncratic details while optimizing for improved readability";
++    longDescription = ''
++      Space Grotesk is a proportional sans-serif typeface variant based on Colophon
++      Foundry's fixed-width Space Mono family (2016). Originally designed by Florian
++      Karsten in 2018, Space Grotesk retains the monospace's idiosyncratic details
++      while optimizing for improved readability at non-display sizes.
++    '';
++    changelog = "https://github.com/floriankarsten/space-grotesk/releases/tag/${version}/CHANGELOG.md";
++    license = lib.licenses.ofl;
++    platforms = lib.platforms.all;
++    maintainers = [ lib.maintainers.lavafroth ];
++  };
++}
