@@ -2,14 +2,14 @@ From: "tekeri" <tekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: enrich systemd.nspawn.* options
 Date: Wed, 19 Feb 2025 12:51:48 +0000
-Message-ID: <74316.c2668566855@nixpkgs.nixlore.dev>
+Message-ID: <74316.closed.1739969508@nixpkgs.nixlore.dev>
 In-Reply-To: <74316@nixpkgs.nixlore.dev>
 References: <74316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74316#issuecomment-2668566855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74316
 X-GitHub-Login: tekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it seems out of date.
+Closed without merging.
