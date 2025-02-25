@@ -1,16 +1,17 @@
-From: "the-entelechy" <the-entelechy@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome Activities icons should appear on app install
-Date: Wed, 12 Feb 2025 08:26:10 +0000
-Message-ID: <12757.c2652974200@nixpkgs.nixlore.dev>
-In-Reply-To: <12757@nixpkgs.nixlore.dev>
-References: <12757@nixpkgs.nixlore.dev>
+Subject: Re: udev rules not triggered after activating a config?
+Date: Tue, 25 Feb 2025 19:17:34 +0000
+Message-ID: <12790.c2683032943@nixpkgs.nixlore.dev>
+In-Reply-To: <12790@nixpkgs.nixlore.dev>
+References: <12790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12757#issuecomment-2652974200
-X-GitHub-Login: the-entelechy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12790#issuecomment-2683032943
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would also like to add for newbies like myself to add lib to the arguments at the top when using the above script like so:
-{ config, pkgs, **lib,** ...}:
+In my case I had to run `udevadm trigger` to actually cause the reloaded rules to come into effect. Is that intended?
+
+This violated the principle of least surprise for me. I'd assumed that udev rules that I changed would actually come into effect upon activation.
