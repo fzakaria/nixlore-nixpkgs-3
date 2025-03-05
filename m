@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hfsprogs: 332.25 -> 540.1.linux3
-Date: Fri, 01 Nov 2024 20:10:39 +0000
-Message-ID: <77867.closed.1730491839@nixpkgs.nixlore.dev>
-In-Reply-To: <77867@nixpkgs.nixlore.dev>
-References: <77867@nixpkgs.nixlore.dev>
+Subject: Re: firenvim: use neovim within your browser
+Date: Wed, 05 Mar 2025 22:32:26 +0000
+Message-ID: <77633.c2702227914@nixpkgs.nixlore.dev>
+In-Reply-To: <77633@nixpkgs.nixlore.dev>
+References: <77633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77867
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77633#issuecomment-2702227914
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I am closing this since I beleive nix has everything available to configure firenvim (home-manager can setup native messenging software as well). I dont have time to investigate it yet so if anyone managed to successfully do it, please comment here with the different steps you took.
