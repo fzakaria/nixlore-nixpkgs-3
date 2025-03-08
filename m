@@ -1,29 +1,18 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scarab: Add version test
-Date: Sun, 29 Sep 2024 07:26:07 +0000
-Message-ID: <345209.c2381190493@nixpkgs.nixlore.dev>
+Date: Sat, 08 Mar 2025 14:47:28 +0000
+Message-ID: <345209.r2669202938@nixpkgs.nixlore.dev>
 In-Reply-To: <345209@nixpkgs.nixlore.dev>
 References: <345209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345209#issuecomment-2381190493
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345209#pullrequestreview-2669202938
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20240929072607.bXyV3uLxMoBIrh7FdttMjWGaBmSWrlKZPSeOo5rgK8c@z>
+Message-ID: <20250308144728.udiCbKcsqyIOByCcRy8W547FMjvsN_Dfnu_55jnyhUg@z>
 
-ngl I'm not too familiar with nix test conventions haha, I'll check later more 
+Changes requested.
 
-Are we now sorting arguments alphabetically? I thought we sorted them by first usage... I have no idea where this convention is defined though.
-
-We should probably set
-```nix
-projectFile = "Scarab/Scarab.csproj";
-testProjectFile = "Scarab.Tests/Scarab.Tests.csproj";
-```
-to stop including the unit tests in the release build and also set
-```nix
-doCheck = true;
-``` 
-to actually run the unit tests, in a separate commit.
+That's overkill. You'll want `testers.testVersion` instead.
