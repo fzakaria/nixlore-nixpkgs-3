@@ -1,19 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Smona" <Smona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ease the use of `perf probe`
-Date: Sun, 02 Feb 2025 11:03:51 +0000
-Message-ID: <66924.c2629346737@nixpkgs.nixlore.dev>
-In-Reply-To: <66924@nixpkgs.nixlore.dev>
-References: <66924@nixpkgs.nixlore.dev>
+Subject: Re: Building emacs-packages-deps fails: subdirs.el is missing
+Date: Sun, 09 Mar 2025 07:21:12 +0000
+Message-ID: <66706.c2708710869@nixpkgs.nixlore.dev>
+In-Reply-To: <66706@nixpkgs.nixlore.dev>
+References: <66706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66924#issuecomment-2629346737
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66706#issuecomment-2708710869
+X-GitHub-Login: Smona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for looking into this @krzysiek4321!
-
-To be honest, I'd like for our perf to work well on NixOS and non-NixOS Linux, but with the `substituteInplace` patching only one of the two will be supported. Did you consider adding proper patches to find paths to the required files at runtime?
-
-You could also take a look at how something similar is done with `gdb` and the `enableDebugInfo` NixOS option. Ideally we can make the interface consistent.
+I've been using @mcwitt's workaround successfully for quite a while, but after updating to latest nixpkgs unstable and installing `emacs-pgtk` (version 30) it looks like the workaround is no longer needed. maybe this issue can be closed?
