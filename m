@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building android apps with Gradle
-Date: Wed, 11 Dec 2024 23:11:45 +0000
-Message-ID: <78218.c2537390255@nixpkgs.nixlore.dev>
-In-Reply-To: <78218@nixpkgs.nixlore.dev>
-References: <78218@nixpkgs.nixlore.dev>
+Subject: Re: mercurial is packaged only as a application
+Date: Wed, 12 Mar 2025 17:22:17 +0000
+Message-ID: <78509.c2718598254@nixpkgs.nixlore.dev>
+In-Reply-To: <78509@nixpkgs.nixlore.dev>
+References: <78509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78218#issuecomment-2537390255
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78509#issuecomment-2718598254
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have [a bunch of Android tooling](https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/mobile/androidenv) and [a new way of building Gradle packages](https://nixos.org/manual/nixpkgs/unstable/#building-a-gradle-package). Can anyone familiar with both areas comment on whether or not they work well together?
+Fixed in 8deb97c2108bdd970d8b44ab276d33c9345d36c1
