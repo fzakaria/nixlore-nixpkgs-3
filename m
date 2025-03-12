@@ -1,17 +1,18 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS for Pentesting Overview
-Date: Wed, 12 Mar 2025 09:27:23 +0000
-Message-ID: <81418.c2717210743@nixpkgs.nixlore.dev>
+Date: Wed, 12 Mar 2025 11:38:57 +0000
+Message-ID: <81418.c2717583520@nixpkgs.nixlore.dev>
 In-Reply-To: <81418@nixpkgs.nixlore.dev>
 References: <81418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-2717210743
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-2717583520
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If a package manager does not provide a `groups` functionality as in Arch, the other distros can use metapackages, but it is not an effective solution imho. If Nix provides something like `groups` would be great.
+We could do something like groups but as I said, I expect the eval time for working backwards from group identifiers on all packages would be pretty slow. We could build out this info in hydra for caching but still pretty painful IMO.
+If we were to maintain a list it'd be more like a metapackage likely leveraging `linkFarm` or one of the other nixpkgs trivial builders which can group together files/packages.
 
-Unfortunately it doesn't or at least I don't think based on the documentation I am reading. One possible way is symbolic link like modrinth (owned by @getchoo) uses modrinth-unwrapped so in total there is a couple of ways of doing it one which I already suggested (json file) and two symbolic link example which I just mentioned in this comment but I can't think or see anymore suggestions than this, if you have a better way of doing this please add some feedback.
+You could leverage a lot of the same code used by this package tracker to get the kali list, the nixpkgs name mappings, and throw those packages into a metapackage. IMO it should live in a separate repo 🤷
