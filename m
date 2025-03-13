@@ -1,15 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Rua" <Rua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unicode not displaying correctly in notmuch-bower-0.11
-Date: Wed, 19 Feb 2025 01:40:41 +0000
-Message-ID: <73896.c2667309690@nixpkgs.nixlore.dev>
-In-Reply-To: <73896@nixpkgs.nixlore.dev>
-References: <73896@nixpkgs.nixlore.dev>
+Subject: Re: Autoupgrade fails on laptops with wi-fi
+Date: Thu, 13 Mar 2025 09:06:12 +0000
+Message-ID: <73945.c2720504561@nixpkgs.nixlore.dev>
+In-Reply-To: <73945@nixpkgs.nixlore.dev>
+References: <73945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73896#issuecomment-2667309690
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73945#issuecomment-2720504561
+X-GitHub-Login: Rua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jasom Do you still have this issue? If not please close it
+I just installed NixOS on my laptop and ran into this. Even worse, because of #274146 the service isn't even registered as failed. I don't know if `download-attempts` would fix it here, because if the Wifi is just not there (roaming) then it'll fail regardless. It should really retry once there is a network connection.
+
+I suppose I could set the upgrade frequency higher, maybe every hour or so. Not ideal, but that would at least increase the likelyhood that it runs at a time when the laptop has internet.
