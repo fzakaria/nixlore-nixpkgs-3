@@ -1,23 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] gimp3: init at 3.0.2
-Date: Tue, 18 Mar 2025 09:53:13 +0000
-Message-ID: <67576.c2732406438@nixpkgs.nixlore.dev>
-In-Reply-To: <67576@nixpkgs.nixlore.dev>
-References: <67576@nixpkgs.nixlore.dev>
+Date: Tue, 18 Mar 2025 10:44:47 +0000
+Message-ID: <67576.rc2000736137@nixpkgs.nixlore.dev>
+In-Reply-To: <67576.patch.79e6d159bf96@nixpkgs.nixlore.dev>
+References: <67576@nixpkgs.nixlore.dev> <67576.patch.79e6d159bf96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67576#issuecomment-2732406438
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67576#discussion_r2000736137
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Applied your changes after skimming the upstream diffs:
+> diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
+> @@ -80,40 +101,57 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      # for docs
+> +      gi-docgen
+> +
+> +      # for tests
+> +      desktop-file-utils
+> +      dbus
+> +    ]
+> +    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
 
-- https://github.com/GNOME/babl/compare/BABL_0_1_110...BABL_0_1_112
-- https://gitlab.gnome.org/GNOME/gegl/-/compare/GEGL_0_4_54...GEGL_0_4_56
-- https://github.com/GNOME/gimp/compare/GIMP_3_0_0_RC1...GIMP_3_0_0_RC2
-
-The main thing that remains is going through the plug-ins and checking if they work or marking them as broken. (Or updating them if a new version is available.)
-
-**Edit:** It looks like GIMP now starts much slower for me (20+ seconds compared to 3 on GIMP 2, most of the time appears to be stuck on loading gradients, need to investigate)
+```suggestion
+    ++ lib.optionals stdenv.hostPlatform.isLinux [
+```
+that one is linux only https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/misc/xvfb-run/default.nix#L74
