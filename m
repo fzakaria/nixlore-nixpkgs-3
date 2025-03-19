@@ -1,30 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ruro" <ruro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] gimp3: init at 3.0.2
-Date: Tue, 18 Mar 2025 10:50:54 +0000
-Message-ID: <67576.rc2000748017@nixpkgs.nixlore.dev>
-In-Reply-To: <67576.patch.328415ccd674@nixpkgs.nixlore.dev>
-References: <67576@nixpkgs.nixlore.dev> <67576.patch.328415ccd674@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2025 16:20:22 +0000
+Message-ID: <67576.c2737275062@nixpkgs.nixlore.dev>
+In-Reply-To: <67576@nixpkgs.nixlore.dev>
+References: <67576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67576#discussion_r2000748017
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67576#issuecomment-2737275062
+X-GitHub-Login: ruro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/gimp/wrapper.nix b/pkgs/applications/graphics/gimp/wrapper.nix
-> @@ -13,8 +13,14 @@ let
-> [...]
-> +  extraArgs =
-> +    map (x: x.wrapArgs or "") selectedPlugins
-> +    ++ lib.optionals (gimp.majorVersion == "2.0") [
-> +      ''--prefix GTK_PATH : "${gnome-themes-extra}/lib/gtk-2.0"''
-> +    ];
-> +  exeVersion =
-> +    if gimp.majorVersion == "2.0" then lib.versions.majorMinor gimp.version else gimp.majorVersion;
-> +  majorVersion = if gimp.majorVersion == "2.0" then "2" else "3";
+Sorry, if this was already discussed somewhere and I just missed it.
 
-```suggestion
-  majorVersion = lib.versions.major gimp.version;
-```
-we can now also probably simplify the above line
+Since GIMP 3.0 is not backward compatible with GIMP 2.10 and earlier versions (in terms of plugins and user scripts and API), could it be desirable to release GIMP 3.0 as `gimp`, but keep GIMP 2.10 available as `gimp_2` or something at least for a short while?
+
+I understand that nixpkgs generally discourages keeping multiple versions of the same software, but the contributing guidelines say that multiple versions can be packaged if "there is a good reason to do so". And the given examples seem applicable to this case.
