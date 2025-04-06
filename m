@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Find a solution to distribute `mongodb` despite its license restrictions
-Date: Mon, 30 Dec 2024 09:19:30 +0000
-Message-ID: <83433.c2565225389@nixpkgs.nixlore.dev>
+Date: Sun, 06 Apr 2025 14:35:54 +0000
+Message-ID: <83433.c2781454845@nixpkgs.nixlore.dev>
 In-Reply-To: <83433@nixpkgs.nixlore.dev>
 References: <83433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83433#issuecomment-2565225389
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83433#issuecomment-2781454845
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: unfree packages are available today in the https://nix-community.cachix.org cache. For more context see https://nix-community.org/package-sets/
+@zimbatm This seems to have broken? https://hydra.nix-community.org/zkv8wrbiz6r8q4pvs0z95wrw3kaw2y49.narinfo is present, but https://nix-community.cachix.org/zkv8wrbiz6r8q4pvs0z95wrw3kaw2y49.narinfo isn't.
