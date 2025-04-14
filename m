@@ -1,15 +1,17 @@
-From: "zzantares" <zzantares@users.noreply.github.com>
+From: "Masrkai" <Masrkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: next-browser : UI is blank
-Date: Sun, 16 Mar 2025 22:40:31 +0000
-Message-ID: <81367.c2727690183@nixpkgs.nixlore.dev>
-In-Reply-To: <81367@nixpkgs.nixlore.dev>
-References: <81367@nixpkgs.nixlore.dev>
+Subject: Re: NixOS for Pentesting Overview
+Date: Mon, 14 Apr 2025 08:25:03 +0000
+Message-ID: <81418.c2800857313@nixpkgs.nixlore.dev>
+In-Reply-To: <81418@nixpkgs.nixlore.dev>
+References: <81418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81367#issuecomment-2727690183
-X-GitHub-Login: zzantares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-2800857313
+X-GitHub-Login: Masrkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me it started working when wrapping the derivation with [NixGL](https://github.com/nix-community/nixGL) `config.lib.nixGL.wrap nyxt` (I'm using HomeManager).
+I tried to contribute as of #398510 previously #398446 to merge `Jsql-injection` package but as the workspace was broken and couldn't fix #398446 I closed it.
+
+please look into #398510
