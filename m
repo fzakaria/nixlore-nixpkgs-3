@@ -1,25 +1,28 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "amadaluzia" <amadaluzia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: /etc/skel is not being used for createHome
-Date: Sun, 21 Apr 2024 05:44:48 +0000
-Message-ID: <33586.c2067915400@nixpkgs.nixlore.dev>
+Date: Wed, 16 Apr 2025 01:57:10 +0000
+Message-ID: <33586.c2807986634@nixpkgs.nixlore.dev>
 In-Reply-To: <33586@nixpkgs.nixlore.dev>
 References: <33586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33586#issuecomment-2067915400
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33586#issuecomment-2807986634
+X-GitHub-Login: amadaluzia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of issue spring cleaning, I came by this issue.
-
-The two implementations were both rejected. I dont know of other efforts for having mutable files as initial content for newly created home dirs. I still see both implementations as viable solutions to this issue.
-
-There was [a workaround mentioned](https://github.com/NixOS/nixpkgs/pull/78648#issuecomment-605695857) to avoid Nix from creating the homedir instead let pam take over this task. Counter-intuitively pam does support having a skel directory. The average user just won't come up with such a solution on their own 😅.
-
-An alternative to a clean solution is settling with the pam-workaround and marking this issue as wontfix so that is can be closed, just to make it explicit.
-
-Keeping this open while no other solutions seem possible doesn't make sense anymore.
-
-@edolstra could you give your opinion? Or mention another maintainer to decide on this?
+Kind of hacky, you can probably simulate /etc/skel with tmpfiles. Mind you, I haven't tried this myself but I have a bit of a tmpfiles symlink farm myself and I have done things like this to make it.
+```nix
+{
+  systemd.user.tmpfiles.rules = [
+    "C %h - - - - ${./skel}"
+    # a breakdown of this could sound as follows:
+    # `C` -> Create file/directory
+    # `%h` -> The alias tmpfiles uses for home directories.
+    # `- - - -` These handle the mode (presumably something like 0777, lucky files!), owner, group, and age (before it expires and dies.)
+    # ${./skel} -> You know it already.
+  ];
+}
+```
+I won't drag on about the imperativity of /etc/skel (you heard enough of that already) but I do think there should be a way to initialise the home directory. Currently, I am kind of caught up on other things at the moment but I could look into trying something like that.
