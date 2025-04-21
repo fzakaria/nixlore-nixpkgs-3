@@ -1,20 +1,15 @@
-From: "Occhioverde" <Occhioverde@users.noreply.github.com>
+From: "dxcently" <dxcently@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: K3b doesn't work
-Date: Mon, 11 Nov 2024 19:48:36 +0000
-Message-ID: <19154.c2468912624@nixpkgs.nixlore.dev>
+Date: Mon, 21 Apr 2025 04:44:22 +0000
+Message-ID: <19154.c2817618891@nixpkgs.nixlore.dev>
 In-Reply-To: <19154@nixpkgs.nixlore.dev>
 References: <19154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19154#issuecomment-2468912624
-X-GitHub-Login: Occhioverde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19154#issuecomment-2817618891
+X-GitHub-Login: dxcently
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this still broken? I managed to make it work by following these steps:
-
-1. Enabled the `programs.k3b` module in the system configuration (Note: as of today this is actually [broken](https://github.com/NixOS/nixpkgs/issues/348919), and you'll need to manually add `kdePackages.k3b` to your system packages and [these lines](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/programs/k3b.nix#L32-L47) to your config)
-2. Enabled the `services.udisks2` module in the system configuration
-3. Added my user to the `cdrom` group by appending it to my `users.users.[name].extraGroups` list
-4. Launched K3b, navigated to `Settings > Configure K3b... > Programs` and checked `/run/wrappers/bin/cdrdao` along with `/run/wrappers/bin/cdrecord`
+Still broken. I've solved this problem before by doing what @Occhioverde mentioned a few months back with `programs.k3b`. Using `kdePackages.k3b` though does not have the option to choose alternative paths from the nix store.
