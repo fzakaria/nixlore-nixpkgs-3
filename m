@@ -1,51 +1,159 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "Patrick" <patrick@failmail.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] firefly-pico: init at 1.13.0/init module
-Date: Sat, 26 Apr 2025 13:45:58 +0000
-Message-ID: <402036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] firefly-pico: init at 1.13.0
+Date: Sat, 26 Apr 2025 13:45:59 +0000
+Message-ID: <402036.patch.152ad91e50b4@nixpkgs.nixlore.dev>
+In-Reply-To: <402036@nixpkgs.nixlore.dev>
+References: <402036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402036/commits/152ad91e50b48031e2f0ab8cf7b2d644d5aa7c96
 X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20250426134558.ZGf_Uzr-dpirkjfE_3sz8wZ-7UMiwEUV10L2_DCALlo@z>
-
-
-Package and module for Firefly-pico, a self described "delightful Firefly III companion web app for effortless transaction tracking".
-
-Largely based on the firefly-iii modules already available.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
+ pkgs/by-name/fi/firefly-pico/frontend.nix | 52 ++++++++++++++++
+ pkgs/by-name/fi/firefly-pico/package.nix  | 74 +++++++++++++++++++++++
+ 2 files changed, 126 insertions(+)
+ create mode 100644 pkgs/by-name/fi/firefly-pico/frontend.nix
+ create mode 100644 pkgs/by-name/fi/firefly-pico/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/402036
-base-commit: 8cb46a3993fbcd71e717222ba9f3d427147d50fd
+diff --git a/pkgs/by-name/fi/firefly-pico/frontend.nix b/pkgs/by-name/fi/firefly-pico/frontend.nix
+new file mode 100644
+index 000000000000..65302e67b04b
+--- /dev/null
++++ b/pkgs/by-name/fi/firefly-pico/frontend.nix
+@@ -0,0 +1,52 @@
++{
++  src,
++  version,
++  stdenvNoCC,
++  nodejs,
++  fetchNpmDeps,
++  buildPackages,
++  php84,
++  nixosTests,
++  nix-update-script,
++  meta,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "firefly-pico-frontend";
++  inherit version src;
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  sourceRoot = "source/front";
++
++  nativeBuildInputs = [
++    nodejs
++    nodejs.python
++    buildPackages.npmHooks.npmConfigHook
++  ];
++
++  npmDeps = fetchNpmDeps {
++    inherit (finalAttrs) src;
++    sourceRoot = "source/front";
++    name = "${finalAttrs.pname}-npm-deps";
++    hash = "sha256-CtniuLg9vOV+f+NQPzdKjYXWhPkaWubm+lGpjkvO0gM=";
++  };
++
++  passthru = {
++    phpPackage = php84;
++    tests = nixosTests.firefly-pico;
++    updateScript = nix-update-script { };
++  };
++  env.NUXT_TELEMETRY_DISABLED = 1;
++  buildPhase = ''
++    runHook preBuild
++    npm run generate
++    runHook postBuild
++  '';
++  postInstall = ''
++    mkdir -p $out/share/firefly-pico
++    cp -r .output/public $out/share/firefly-pico/
++  '';
++
++  inherit meta;
++})
+diff --git a/pkgs/by-name/fi/firefly-pico/package.nix b/pkgs/by-name/fi/firefly-pico/package.nix
+new file mode 100644
+index 000000000000..a994c7cdbffd
+--- /dev/null
++++ b/pkgs/by-name/fi/firefly-pico/package.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  fetchFromGitHub,
++  stdenvNoCC,
++  nodejs,
++  callPackage,
++  php84,
++  nix-update-script,
++  dataDir ? "/var/lib/firefly-pico",
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "firefly-pico";
++  version = "1.13.0";
++
++  src = fetchFromGitHub {
++    owner = "cioraneanu";
++    repo = "firefly-pico";
++    tag = "${finalAttrs.version}";
++    hash = "sha256-w0AvdhL3F9GQ8uGp+McjnxUZrvO8jn1pFvh5mX3XYKE=";
++  };
++  sourceRoot = "source/back";
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  buildInputs = [ php84 ];
++
++  nativeBuildInputs = [
++    nodejs
++    nodejs.python
++    php84.packages.composer
++    php84.composerHooks2.composerInstallHook
++  ];
++
++  composerVendor = php84.mkComposerVendor {
++    inherit (finalAttrs) pname src version;
++    sourceRoot = "source/back";
++    composerNoDev = true;
++    composerNoPlugins = true;
++    composerNoScripts = true;
++    composerStrictValidation = true;
++    strictDeps = true;
++    vendorHash = "sha256-W6mRJGTAUoBwBbqUGFR6iivmK6keAPKuzxzlAgh1oPY=";
++  };
++
++  passthru = {
++    phpPackage = php84;
++    updateScript = nix-update-script { };
++    frontend = callPackage ./frontend.nix {
++      inherit (finalAttrs)
++        src
++        version
++        meta
++        ;
++    };
++  };
++  postInstall = ''
++    chmod +x $out/share/php/firefly-pico/artisan
++    rm -R $out/share/php/firefly-pico/{storage,bootstrap/cache}
++    ln -s ${dataDir}/storage $out/share/php/firefly-pico/storage
++    ln -s ${dataDir}/cache $out/share/php/firefly-pico/bootstrap/cache
++  '';
++
++  meta = {
++    changelog = "https://github.com/cioraneanu/firefly-pico/releases/tag/${finalAttrs.version}";
++    description = "Delightful Firefly III companion web app for effortless transaction tracking";
++    homepage = "https://github.com/cioraneanu/firefly-pico";
++    license = lib.licenses.agpl3Only;
++    maintainers = [
++      lib.maintainers.patrickdag
++    ];
++    hydraPlatforms = lib.platforms.all;
++  };
++})
