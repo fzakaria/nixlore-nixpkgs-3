@@ -1,15 +1,15 @@
-From: "Wohlstand" <Wohlstand@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Default linux headers do not match the linux kernel
-Date: Thu, 09 Jan 2025 22:53:50 +0000
-Message-ID: <2832.c2581398110@nixpkgs.nixlore.dev>
-In-Reply-To: <2832@nixpkgs.nixlore.dev>
-References: <2832@nixpkgs.nixlore.dev>
+Subject: Re: Get rid of grub timeout
+Date: Sun, 04 May 2025 16:11:39 +0000
+Message-ID: <2776.c2849295311@nixpkgs.nixlore.dev>
+In-Reply-To: <2776@nixpkgs.nixlore.dev>
+References: <2776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2832#issuecomment-2581398110
-X-GitHub-Login: Wohlstand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2776#issuecomment-2849295311
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I installed the pure latest NixOS on VirtualBox, and I trying to install linuxHeaders pacakge, it installs of 6.10 version, but actual kernel is 6.6.69. Attempt to find the package of kernelHeaders 6.6.69 fails.
+[This](https://github.com/mightyiam/infra/commit/8473a1a9d1528759ce10c7377df0949b316debfd) is pretty much all it takes, but note that this does not cause GRUB to never show its ugly face during boot. I don't think that's supported by current options. At least not when EFI support is enabled (didn't try otherwise).
