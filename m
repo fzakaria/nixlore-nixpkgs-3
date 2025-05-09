@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: can't forward port to vm
-Date: Sun, 23 Feb 2025 22:24:35 +0000
-Message-ID: <39908.c2677148290@nixpkgs.nixlore.dev>
-In-Reply-To: <39908@nixpkgs.nixlore.dev>
-References: <39908@nixpkgs.nixlore.dev>
+Subject: Re: (nixos-install & nixos-enter) Chroot cannot resolve dns names
+Date: Fri, 09 May 2025 02:07:08 +0000
+Message-ID: <39665.c2864882437@nixpkgs.nixlore.dev>
+In-Reply-To: <39665@nixpkgs.nixlore.dev>
+References: <39665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39908#issuecomment-2677148290
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39665#issuecomment-2864882437
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I just experienced this on unstable 25.05....
 
-https://discourse.nixos.org/t/is-containers-name-forwardports-for-different-host-container-ports-working/60786/1
+Was replacing/recovering my root drive because zfs was panicking on mount, so had to drop to a live usb, and as I was reinstalling my bootloader, this happened (dns not working, cache inaccesible, inside of nixos-enter)
+
+`mount -o bind,ro /etc/resolv.conf /mnt/etc/resolv.conf` worked for me.
