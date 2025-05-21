@@ -1,15 +1,27 @@
-From: "nonetrix" <nonetrix@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox missing Narrate feature
-Date: Wed, 19 Feb 2025 07:15:54 +0000
-Message-ID: <78880.c2667701513@nixpkgs.nixlore.dev>
-In-Reply-To: <78880@nixpkgs.nixlore.dev>
-References: <78880@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_speechd:_0.8.8_=E2=86=92_0.9.1?=
+Date: Wed, 21 May 2025 13:29:21 +0000
+Message-ID: <78918.rc2100305325@nixpkgs.nixlore.dev>
+In-Reply-To: <78918.patch.9d886869cba7@nixpkgs.nixlore.dev>
+References: <78918@nixpkgs.nixlore.dev> <78918.patch.9d886869cba7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78880#issuecomment-2667701513
-X-GitHub-Login: nonetrix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78918#discussion_r2100305325
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Brave has this issue too I think unless I am doing something dumb
+> diff --git a/pkgs/development/libraries/speechd/default.nix b/pkgs/development/libraries/speechd/default.nix
+> @@ -28,18 +39,43 @@ let
+> [...]
+>    pname = "speech-dispatcher";
+> -  version = "0.8.8";
+> +  version = "0.9.1";
+>  
+>    src = fetchurl {
+> -    url = "http://www.freebsoft.org/pub/projects/speechd/${pname}-${version}.tar.gz";
+> -    sha256 = "1wvck00w9ixildaq6hlhnf6wa576y02ac96lp6932h3k1n08jaiw";
+> +    url = "https://github.com/brailcom/speechd/releases/download/${version}/${pname}-${version}.tar.gz";
+
+Why are the source tarball chosen over a `fetchFromGitHub`-based one? The latter seems easier to update automatically.
