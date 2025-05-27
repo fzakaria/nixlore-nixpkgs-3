@@ -1,73 +1,40 @@
-From: "ODAncona" <ODAncona@users.noreply.github.com>
+From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kubernetes support is missing some documentation
-Date: Thu, 01 May 2025 17:33:14 +0000
-Message-ID: <39327.c2845324908@nixpkgs.nixlore.dev>
-In-Reply-To: <39327@nixpkgs.nixlore.dev>
-References: <39327@nixpkgs.nixlore.dev>
+Subject: Re: [RFC] Structured patches
+Date: Tue, 27 May 2025 05:22:14 +0000
+Message-ID: <39392.c2911136135@nixpkgs.nixlore.dev>
+In-Reply-To: <39392@nixpkgs.nixlore.dev>
+References: <39392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39327#issuecomment-2845324908
-X-GitHub-Login: ODAncona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39392#issuecomment-2911136135
+X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arianvp thank you for your support this is really useful 😃 I can now connect with community in GitHub !
+Since I’ve stumbled across this issue, I’m going to note some of my thoughts on it.
 
-I finally found a well [written doc here](https://www.youtube.com/watch?v=dQw4w9WgXcQ).
+I’m going to classify this into two different categories of concerns:
+#### Vulnerability tracking
+I believe CVE tracking is entirely resolved by convention established in #15660.
+We know the package `version`, and we can see what `patches` are applied. So as long as patch files are named after the CVEs they resolve, we don’t need to maintain additional metadata for this.
 
-I managed to found a workaround using `avahi` and set your hostname instead of the IP:
+I’m not certain whether ‘severity: security’ is still appropriate for this issue.
 
-```nix
-  services.avahi = {
-    enable = true;
-    nssmdns4 = true;
-    publish = {
-      enable = true;
-      addresses = true;
-      domain = true;
-      workstation = true;
-    };
-  };
-```
+#### Other information
+In general, I believe the patch description should detail why a patch exists.
+I am quite opinionated about this—I strongly dislike bare diffs.
+Why does this patch exist? Is it still needed? Does it have security implications? Is it Nixpkgs-specific?
 
-control plane:
-```nix
-let
-  apiserverHost = "k8s-master.local";
-in
-{
+Benefits of writing a patch description:
+- You get to explain _why_ a patch exists, bound directly to the patch itself.
+- it is easy to classify a patch as NixOS-specific or upstreamable—if you need to reference Nix within the description, it likely only belongs in Nixpkgs; otherwise, you’ve already written the PR/commit message and can easily send the patch to upstream.
+- You can link to any relevant issues, discussions, commits, PRs, etc.. This makes it _far_ easier to later determine if a patch is still necessary.
 
-  # Packages
-  environment.systemPackages = with pkgs; [
-    kompose
-    kubernetes
-    # ethtool
-    # containerd
-    # cri-tools
-    # conntrack-tools
-  ];
+(Of course, this isn’t relevant to retrieving existing patches with `fetchpatch`. Besides setting the name to the CVE number for security fixes, I recommend commenting `fetchpatch` uses with any relevant information.)
 
-  networking.hostName = apiserverHost;
-  services.kubernetes.masterAddress = apiserverHost;
-  services.kubernetes.apiserverAddress = "https://${apiserverHost}:6443";
-```
+---
 
-Nix just don't love the `.` in the address
-
-```nix
-       error: A definition for option `networking.hostName' is not of type `string matching the pattern ^$|^[[:alnum:]]([[:alnum:]_-]{0,61}[[:alnum:]])?$'. Definition values:
-       - In `/nix/store/awpp2khiqgx8hvw0zd95qihg8kxvz9hr-source/scheduler_benchmark/nix/modules/kubernetes/master.nix': "k8s-master.local"
-```
-
-Nevertheless, I still have no clue how it's supposed to be working properly.
-
-Someone once told me: nix files are the documentation.
-
-Let's agree to disagree on this.
-
-Technical documentation should follow good practice such as [diataxis](https://diataxis.fr)
-
-Otherwise, the learning path will be slowed down for every crafters.
-
-As I am in this simple examples. It's always easy when you know. I just hope someone that already did it could relate or write it anywhere.
+For those new to writing patch messages, instead of using `git diff > foo.patch`, you can commit your modifications and then use `git format-patch -1` to generate a patch file with your commit message and other metadata included. Just rename it to remove the numbered prefix.
+- If the source isn’t a git repo, make an initial commit of the unmodified state first.
+- Add `--no-encode-email-headers` if your title is non-ASCII. (Or set`format.encodeEmailHeaders false` if you never email patches.) It’s also fine to manually fix it with your text editor.
