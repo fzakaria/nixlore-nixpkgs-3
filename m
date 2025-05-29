@@ -1,32 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jeremyschlatter" <jeremyschlatter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] nixos: add environment.gnome3.enableExtensions
-Date: Sun, 15 Dec 2024 17:43:25 +0000
-Message-ID: <46433.c2543971973@nixpkgs.nixlore.dev>
-In-Reply-To: <46433@nixpkgs.nixlore.dev>
-References: <46433@nixpkgs.nixlore.dev>
+Subject: Re: open-vm-tools: Shared folders not working
+Date: Thu, 29 May 2025 00:03:28 +0000
+Message-ID: <46529.c2917874957@nixpkgs.nixlore.dev>
+In-Reply-To: <46529@nixpkgs.nixlore.dev>
+References: <46529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46433#issuecomment-2543971973
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46529#issuecomment-2917874957
+X-GitHub-Login: jeremyschlatter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You would need to interpolate it with `${pkgs.gnomeExtensions.system-monitor.extensionUuid}`, otherwise the attribute set would contain something like the following:
+> Yes, works like this in the config:
+> 
+> ```
+> "/mnt" = {
+>   device = ".host:/";
+>   fsType = "fuse./run/current-system/sw/bin/vmhgfs-fuse";
+>   options = ["umask=22" "uid=1000" "gid=1000" "allow_other" "defaults" "auto_unmount"];
+> };
+> ```
+> 
+> Thanks!
 
-```nix
-{
-  pkgs = {
-    gnomeExtensions = {
-      system-monitor = { extensionUuid = { key = "value"; }; };
-      user-themes = { extensionUuid = { key = "value"; }; };
-    };
-  };
-}
+For anyone else who makes the same mistake I did, the above config does not go in the top level of your NixOS config. It goes under `fileSystems`, eg:
+
 ```
-
-But I do not think there is a relation between the UUID and schema id for most extensions.
-
----
-
-Also, I generally prefer generic options instead of creating specific options (in line with [RFC42](https://github.com/NixOS/rfcs/pull/42)). `enableExtensions` would probably be fine since we can just redirect it to `programs.gsettings.settings."org.gnome.shell".enabled-extensions` + `programs.gsettings.schemaPackages` once that is implemented. It would be harder to do that for random extensions without somehow keeping track of the UUID → package mapping.
+fileSystems."/mnt" = {
+  device = ".host:/";
+  fsType = "fuse./run/current-system/sw/bin/vmhgfs-fuse";
+  options = ["umask=22" "uid=1000" "gid=1000" "allow_other" "defaults" "auto_unmount"];
+};
+```
