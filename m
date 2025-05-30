@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Collision between gotools and coreutils
-Date: Mon, 28 Oct 2024 14:19:35 +0000
-Message-ID: <31708.closed.1730125175@nixpkgs.nixlore.dev>
-In-Reply-To: <31708@nixpkgs.nixlore.dev>
-References: <31708@nixpkgs.nixlore.dev>
+Subject: Re: wyrd: missing dependency on remind
+Date: Fri, 30 May 2025 06:33:23 +0000
+Message-ID: <31837.c2921367936@nixpkgs.nixlore.dev>
+In-Reply-To: <31837@nixpkgs.nixlore.dev>
+References: <31837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31708
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31837#issuecomment-2921367936
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+fixed by 376e9ceeadc4c4e06f34b33bf347a504a4b3bd65 which adds remind due to strict deps.
