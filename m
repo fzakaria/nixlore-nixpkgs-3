@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: manual: "python modules using pip in a virtualenv" example don't work
-Date: Wed, 12 Mar 2025 17:17:42 +0000
-Message-ID: <43737.closed.1741799862@nixpkgs.nixlore.dev>
-In-Reply-To: <43737@nixpkgs.nixlore.dev>
-References: <43737@nixpkgs.nixlore.dev>
+Subject: Re: Add missing licenses
+Date: Sat, 31 May 2025 17:30:06 +0000
+Message-ID: <43716.c2925482972@nixpkgs.nixlore.dev>
+In-Reply-To: <43716@nixpkgs.nixlore.dev>
+References: <43716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43737
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43716#issuecomment-2925482972
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+podofo was fixed 7 years ago in https://github.com/NixOS/nixpkgs/commit/91eea7482dfe6318a2037fada9ad28b77deaaa36
