@@ -1,28 +1,17 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LIBCLANG_PATH environment variable from inside .nix expression
-Date: Mon, 10 Mar 2025 22:49:58 +0000
-Message-ID: <52447.c2712020466@nixpkgs.nixlore.dev>
-In-Reply-To: <52447@nixpkgs.nixlore.dev>
-References: <52447@nixpkgs.nixlore.dev>
+Subject: Re: metrics job: requiring more RAM now
+Date: Mon, 02 Jun 2025 15:58:25 +0000
+Message-ID: <52436.c2931378751@nixpkgs.nixlore.dev>
+In-Reply-To: <52436@nixpkgs.nixlore.dev>
+References: <52436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52447#issuecomment-2712020466
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52436#issuecomment-2931378751
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is what worked for me:
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```nix
-nativeBuildInputs = with pkgs; [
-  llvmPackages.libclang
-  llvmPackages.libcxxClang
-  clang
-];
-
-LIBCLANG_PATH = with pkgs; "${llvmPackages.libclang.lib}/lib";
-BINDGEN_EXTRA_CLANG_ARGS =
-  with pkgs;
-  "-isystem ${llvmPackages.libclang.lib}/lib/clang/${lib.versions.major (lib.getVersion clang)}/include";
-```
+https://discourse.nixos.org/t/a-look-at-nixos-nixpkgs-evaluation-times-over-the-years/65114/7
