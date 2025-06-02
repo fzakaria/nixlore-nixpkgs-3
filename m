@@ -1,15 +1,15 @@
-From: "ismell" <ismell@users.noreply.github.com>
+From: "glyh" <glyh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opendkim: unix domain sockets
-Date: Mon, 30 Dec 2024 21:45:02 +0000
-Message-ID: <27260.c2565945177@nixpkgs.nixlore.dev>
-In-Reply-To: <27260@nixpkgs.nixlore.dev>
-References: <27260@nixpkgs.nixlore.dev>
+Subject: Re: roaming laptop: network proxy configuration
+Date: Mon, 02 Jun 2025 11:50:54 +0000
+Message-ID: <27535.c2930297470@nixpkgs.nixlore.dev>
+In-Reply-To: <27535@nixpkgs.nixlore.dev>
+References: <27535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27260#issuecomment-2565945177
-X-GitHub-Login: ismell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27535#issuecomment-2930297470
+X-GitHub-Login: glyh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This just bit me. Can we change the default umask in the `[service]`? The one thing I'm unsure of is if `opendkim-pre-start` will also run with that umask. We don't want the keys being readable by anyone in the group. So maybe writing a config with `UMask 0002` is better?
+@ryan4yin This sounds like a non-solution for non-NixOS user
