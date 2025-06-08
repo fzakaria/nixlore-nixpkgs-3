@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: gnome: can't edit user profile
-Date: Sat, 07 Jun 2025 23:18:14 +0000
-Message-ID: <10025.c2953201410@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jun 2025 12:58:32 +0000
+Message-ID: <10025.c2954058428@nixpkgs.nixlore.dev>
 In-Reply-To: <10025@nixpkgs.nixlore.dev>
 References: <10025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10025#issuecomment-2953201410
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10025#issuecomment-2954058428
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changed name resets back to the username of the user after a reboot but the image is preserved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/removing-profile-picture-freaks-out-gnome/65358/2
