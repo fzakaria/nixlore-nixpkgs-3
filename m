@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd-initrd: key sharing for encryption services
-Date: Sat, 15 Mar 2025 19:46:47 +0000
-Message-ID: <32279.c2726962728@nixpkgs.nixlore.dev>
-In-Reply-To: <32279@nixpkgs.nixlore.dev>
-References: <32279@nixpkgs.nixlore.dev>
+Subject: Re: Possible to exclude some package from environment.systemPackages?
+Date: Wed, 11 Jun 2025 08:58:55 +0000
+Message-ID: <32405.c2961804273@nixpkgs.nixlore.dev>
+In-Reply-To: <32405@nixpkgs.nixlore.dev>
+References: <32405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32279#issuecomment-2726962728
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32405#issuecomment-2961804273
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The one thing we can (and probably should) do is add `pam_keyinit.so` to more PAM services, like `login`. That would, I think, fix the issue pretty broadly.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/glf-os-cant-figure-out-how-to-remove-some-of-the-included-programs/65426/6
