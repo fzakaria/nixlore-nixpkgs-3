@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC 55 - Remove inactive Nixpkgs committers
-Date: Tue, 21 Jan 2025 14:25:29 +0000
-Message-ID: <88867.c2604880629@nixpkgs.nixlore.dev>
-In-Reply-To: <88867@nixpkgs.nixlore.dev>
-References: <88867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Request ZFS/LUKS passwords via Plymouth
+Date: Wed, 11 Jun 2025 20:37:10 +0000
+Message-ID: <88789.c2964081937@nixpkgs.nixlore.dev>
+In-Reply-To: <88789@nixpkgs.nixlore.dev>
+References: <88789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88867#issuecomment-2604880629
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88789#issuecomment-2964081937
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would guess that somewhere some quoting or escaping is missing because of the trailing dash.
+bumping
