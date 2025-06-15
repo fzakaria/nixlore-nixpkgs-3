@@ -1,18 +1,15 @@
-From: "Sackbuoy" <Sackbuoy@users.noreply.github.com>
+From: "DemiMarie" <DemiMarie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Conflicting definitions for programs.ssh.askPassword in plasma5 and seahorse
-Date: Tue, 07 Jan 2025 16:38:05 +0000
-Message-ID: <75867.c2575753502@nixpkgs.nixlore.dev>
-In-Reply-To: <75867@nixpkgs.nixlore.dev>
-References: <75867@nixpkgs.nixlore.dev>
+Subject: Re: Build Android tools from source (adb, SDK, Android Studio, etc.)
+Date: Sun, 15 Jun 2025 05:43:16 +0000
+Message-ID: <75603.c2973516276@nixpkgs.nixlore.dev>
+In-Reply-To: <75603@nixpkgs.nixlore.dev>
+References: <75603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75867#issuecomment-2575753502
-X-GitHub-Login: Sackbuoy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75603#issuecomment-2973516276
+X-GitHub-Login: DemiMarie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-January 2025, I was able to work around this with:
-```
-  programs.ssh.askPassword = pkgs.lib.mkForce "${pkgs.kdePackages.ksshaskpass.out}/bin/ksshaskpass";
-```
+Would checking out all of AOSP be acceptable in nixpkgs?
