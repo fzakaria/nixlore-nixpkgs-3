@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ant: missing dependency on JRE, needed at runtime
-Date: Tue, 26 Nov 2024 23:02:45 +0000
-Message-ID: <4105.c2502137281@nixpkgs.nixlore.dev>
-In-Reply-To: <4105@nixpkgs.nixlore.dev>
-References: <4105@nixpkgs.nixlore.dev>
+Subject: Re: nixos/{firewall,nat}: Standardize around an iptables-restore / nftables solution
+Date: Sat, 21 Jun 2025 10:14:15 +0000
+Message-ID: <4155.c2993503955@nixpkgs.nixlore.dev>
+In-Reply-To: <4155@nixpkgs.nixlore.dev>
+References: <4155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4105#issuecomment-2502137281
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4155#issuecomment-2993503955
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will be fixed by #359451, since we elect to hard-code values like the path to `JAVA_HOME` (we use the JRE in this case).
+Is this issue still relevant? We now have nftables backend that allows individual tables to be replaced (implemented by #207758)
