@@ -1,17 +1,16 @@
-From: "BBArikL" <BBArikL@users.noreply.github.com>
+From: "minnten" <minnten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Error when printing to canon printer
-Date: Tue, 14 Jan 2025 01:31:29 +0000
-Message-ID: <44330.c2588569908@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jun 2025 08:48:42 +0000
+Message-ID: <44330.c3003951094@nixpkgs.nixlore.dev>
 In-Reply-To: <44330@nixpkgs.nixlore.dev>
 References: <44330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44330#issuecomment-2588569908
-X-GitHub-Login: BBArikL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44330#issuecomment-3003951094
+X-GitHub-Login: minnten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding a comment here to bump this issue! Seems like not all FHS paths are covered (even weirder that sometimes it gets past that error, I could not get it it past it). My configuration is similar to eric, but without avahi (my printer is connected by usb) and without gutenprint. I would also be happy to test any PR.
-OS: Nixos 24.11 stable
-Printer: Canon MF210
+I get the exact same Error even on 25.05 with an Image Runner ADV 6555 III on the UFR2 Driver. 
+Is there somebody who could teach me, how to add the missing files?
