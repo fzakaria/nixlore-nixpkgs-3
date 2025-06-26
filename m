@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bluetooth MIDI support
-Date: Sat, 14 Jun 2025 00:09:21 +0000
-Message-ID: <36406.c2972008615@nixpkgs.nixlore.dev>
-In-Reply-To: <36406@nixpkgs.nixlore.dev>
-References: <36406@nixpkgs.nixlore.dev>
+Subject: Re: makeFontsConf and extra include directories
+Date: Thu, 26 Jun 2025 18:00:20 +0000
+Message-ID: <36116.c3009342309@nixpkgs.nixlore.dev>
+In-Reply-To: <36116@nixpkgs.nixlore.dev>
+References: <36116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36406#issuecomment-2972008615
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36116#issuecomment-3009342309
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/bluetooth-midi/65625/1
+it now can https://github.com/NixOS/nixpkgs/blob/24d9d8b1fcca3074e83a8874ca413872faaaea23/pkgs/development/libraries/fontconfig/make-fonts-conf.nix#L41
