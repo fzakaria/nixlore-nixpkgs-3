@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stripPrefix logic in nixpkgs/nixos/doc/manual/default.nix doesn't properly handle symlinks in NIX_PATH
-Date: Sun, 29 May 2022 01:06:15 +0000
-Message-ID: <1459.c1140352781@nixpkgs.nixlore.dev>
-In-Reply-To: <1459@nixpkgs.nixlore.dev>
-References: <1459@nixpkgs.nixlore.dev>
+Subject: Re: libc: purity problems with `/bin/sh` used to implement `system(3)`
+Date: Thu, 26 Jun 2025 08:43:50 +0000
+Message-ID: <1424.c3007689893@nixpkgs.nixlore.dev>
+In-Reply-To: <1424@nixpkgs.nixlore.dev>
+References: <1424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1459#issuecomment-1140352781
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1424#issuecomment-3007689893
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/the-manual-appears-to-depend-on-the-location-of-nixpkgs/19183/5
+Did anything happen during the last decade? It seems the libcs are still using `/bin/sh` to implement `system()`.
+Can't we simply follow [what Guix does](https://codeberg.org/guix/guix/src/branch/master/gnu/packages/base.scm#L1005) and replace /bin/sh with a statically-linked bash?
