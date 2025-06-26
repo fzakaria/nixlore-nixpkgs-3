@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: libc: purity problems with `/bin/sh` used to implement `system(3)`
-Date: Thu, 26 Jun 2025 08:43:50 +0000
-Message-ID: <1424.c3007689893@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jun 2025 16:15:19 +0000
+Message-ID: <1424.c3009031239@nixpkgs.nixlore.dev>
 In-Reply-To: <1424@nixpkgs.nixlore.dev>
 References: <1424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1424#issuecomment-3007689893
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1424#issuecomment-3009031239
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did anything happen during the last decade? It seems the libcs are still using `/bin/sh` to implement `system()`.
-Can't we simply follow [what Guix does](https://codeberg.org/guix/guix/src/branch/master/gnu/packages/base.scm#L1005) and replace /bin/sh with a statically-linked bash?
+Note that [even Nix itself ships statically linked busybox](https://github.com/search?q=repo%3ANixOS%2Fnix%20sandbox%20shell&type=code) `/bin/sh` to execute builds due to madness in NixOS, I've noticed this when recently implementing a fix in [snix](https://github.com/cachix/snix/pull/2).
