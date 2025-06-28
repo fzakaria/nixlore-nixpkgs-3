@@ -1,22 +1,19 @@
-From: "n0rad" <n0rad@users.noreply.github.com>
+From: "MatthiasvB" <MatthiasvB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Show IP in login prompt (?)
-Date: Mon, 18 Nov 2024 09:50:47 +0000
-Message-ID: <63322.c2482457265@nixpkgs.nixlore.dev>
-In-Reply-To: <63322@nixpkgs.nixlore.dev>
-References: <63322@nixpkgs.nixlore.dev>
+Subject: Re: option request: services.baloo.enable
+Date: Sat, 28 Jun 2025 10:47:19 +0000
+Message-ID: <63489.c3015178192@nixpkgs.nixlore.dev>
+In-Reply-To: <63489@nixpkgs.nixlore.dev>
+References: <63489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63322#issuecomment-2482457265
-X-GitHub-Login: n0rad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63489#issuecomment-3015178192
+X-GitHub-Login: MatthiasvB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you are on a wifi connection, there is good chances that the prompt will be displayed before having the IP. In such cases it will display 127.0.0.1.
+> I came through here looking to outright remove Baloo. I found there's a [environment.plasma6.excludePackages](https://search.nixos.org/options?channel=unstable&show=environment.plasma6.excludePackages&from=0&size=50&sort=relevance&type=packages&query=environment.plasma6.excludePackages) which can be set to a list like `[ pkgs.kdePackages.baloo ]`. There's a matching version for plasma5 also.
+> 
+> I'm not even sure how I came across this option but it's worked for me so thought I ought to post it in case it's what anyone else is looking for.
 
-I get around it by introducing a delay with 
-```
-services.getty.extraArgs = [ "--delay=5" ];
-```
-
-This is pretty dirty and will display a black screen during the delay, but can be good enough on some cases like mine, for the iso install usb key.
+This worked for me on NixOS 24.11 with Plasma 5. On NixOS 25.05 with Plasma 6 the (equivalent) option does not seem to have an effect
