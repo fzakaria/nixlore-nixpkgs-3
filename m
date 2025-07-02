@@ -1,52 +1,154 @@
-From: "Peter3579" <Peter3579@users.noreply.github.com>
+From: "Peter3579" <170885528+Peter3579@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.slycot: init at 0.7.0
-Date: Wed, 02 Jul 2025 11:53:22 +0000
-Message-ID: <421765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.slycot: init at 0.7.1
+Date: Wed, 02 Jul 2025 11:53:23 +0000
+Message-ID: <421765.patch.164815bda4e0@nixpkgs.nixlore.dev>
+In-Reply-To: <421765@nixpkgs.nixlore.dev>
+References: <421765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421765/commits/164815bda4e0eada9c9a6fb12b9a11d6b17cf2ee
 X-GitHub-Login: Peter3579
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20250702115322.3GZF0nTtdxqFs4VWE4nmBV2s8EGVTYeT4qwd5OFaIlw@z>
-
-Python wrapper for included SLICOT Fortran library. The slycot library is needed for full functionality of the Python Control package.
-homepage: https://github.com/python-control/slycot
-
-Finally resolves: https://github.com/NixOS/nixpkgs/issues/416787
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
+ .../python-modules/control/default.nix        |  4 +-
+ .../python-modules/slycot/default.nix         | 91 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 95 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/python-modules/slycot/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421765
-base-commit: 32dbab6fb46eae24c367ac76c17dde1bd4a2e6cf
+diff --git a/pkgs/development/python-modules/control/default.nix b/pkgs/development/python-modules/control/default.nix
+index 15d5c048ef43..0d0cb6d1dbbd 100644
+--- a/pkgs/development/python-modules/control/default.nix
++++ b/pkgs/development/python-modules/control/default.nix
+@@ -16,6 +16,7 @@
+ 
+   # optional-dependencies
+   cvxopt,
++  slycot,
+ 
+   # tests
+   numpydoc,
+@@ -60,9 +61,8 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   optional-dependencies = {
+-    # slycot is not in nixpkgs
+-    # slycot = [ slycot ];
+     cvxopt = [ cvxopt ];
++    slycot = [ slycot ];
+   };
+ 
+   nativeCheckInputs = [
+diff --git a/pkgs/development/python-modules/slycot/default.nix b/pkgs/development/python-modules/slycot/default.nix
+new file mode 100644
+index 000000000000..520989fed21b
+--- /dev/null
++++ b/pkgs/development/python-modules/slycot/default.nix
+@@ -0,0 +1,91 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  scikit-build-core,
++  setuptools-scm,
++
++  # nativeBuildInputs
++  cmake,
++  gfortran,
++  ninja,
++
++  # buildInputs
++  blas,
++  lapack,
++
++  # dependencies
++  numpy,
++
++  # tests
++  pytestCheckHook,
++  pytest-timeout,
++  scipy,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "slycot";
++  version = "0.7.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "python-control";
++    repo = "slycot";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-PAG7K4RF5fE+dF9WspvIxNXxJYW3KtKjSQlo/VNIJX0=";
++    fetchSubmodules = true;
++  };
++
++  build-system = [
++    scikit-build-core
++    setuptools-scm
++  ];
++  dontUseCmakeConfigure = true;
++
++  nativeBuildInputs = [
++    cmake
++    gfortran
++    ninja
++  ];
++
++  buildInputs = [
++    blas
++    lapack
++  ];
++
++  dependencies = [
++    numpy
++  ];
++
++  nativeCheckInputs = [
++    pytest-timeout
++    pytestCheckHook
++    scipy
++  ];
++
++  preCheck = ''
++    rm -rf slycot
++  '';
++
++  pytestFlags = [
++    "--pyargs"
++    "slycot"
++  ];
++
++  pythonImportsCheck = [ "slycot" ];
++
++  meta = {
++    description = "Python wrapper for included SLICOT Fortran library";
++    changelog = "https://github.com/python-control/slycot/releases/tag/${finalAttrs.src.tag}";
++    homepage = "https://github.com/python-control/slycot";
++    license = with lib.licenses; [
++      gpl2Only # slycot wrapper
++      bsd3 # Fortran SLICOT library
++      gpl3Plus # GPL-3.0 for the GCC-exception runtime parts
++      bsd2 # BSD-2-Clause for specific build utilities
++    ];
++    maintainers = with lib.maintainers; [ Peter3579 ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cdc115489fe4..6137a6d1d255 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19793,6 +19793,8 @@ self: super: with self; {
+ 
+   sly = callPackage ../development/python-modules/sly { };
+ 
++  slycot = callPackage ../development/python-modules/slycot { };
++
+   smart-meter-texas = callPackage ../development/python-modules/smart-meter-texas { };
+ 
+   smart-open = callPackage ../development/python-modules/smart-open { };
