@@ -1,33 +1,28 @@
-From: "sanana" <umutinanerdogan@pm.me>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] libc: remove outdated comment
-Date: Sun, 05 Jan 2025 09:47:54 +0000
-Message-ID: <371092.patch.23cb800370ec@nixpkgs.nixlore.dev>
-In-Reply-To: <371092@nixpkgs.nixlore.dev>
-References: <371092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] mlibc: init at 7.0.0
+Date: Sat, 05 Jul 2025 09:43:06 +0000
+Message-ID: <371092.rc2187026545@nixpkgs.nixlore.dev>
+In-Reply-To: <371092.patch.387fdf343c75@nixpkgs.nixlore.dev>
+References: <371092@nixpkgs.nixlore.dev> <371092.patch.387fdf343c75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092/commits/23cb800370ec1a5a786ee8dcd9e84594f88e59d6
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#discussion_r2187026545
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20250705094306.5_rgsItsZwFzFxSF0rtdQN3LACBVK6aK0hzUXSKCU5I@z>
 
-This hack was removed recently. The comment doesn't describe anything
-useful now.
----
- pkgs/top-level/all-packages.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/by-name/ml/mlibc/package.nix b/pkgs/by-name/ml/mlibc/package.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +    repo = "mlibc";
+> +    rev = "dee33115c03f2d80023651881e3814cb2d495c8d";
+> +    sha256 = "sha256-Qc6VTaG34A/2uh8We0INwK753MQQ0vUloleiFsfDZRE=";
+> +  };
+> +
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/managarm/mlibc/pull/1280.patch";
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9cfc58cbe7a4..6a1ca983f227 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5112,8 +5112,6 @@ with pkgs;
-   libc =
-     let
-       inherit (stdenv.hostPlatform) libc;
--      # libc is hackily often used from the previous stage. This `or`
--      # hack fixes the hack, *sigh*.
-     in
-     if libc == null then
-       null
+Please read the guidance for patches in pkgs/README.md.  Unmerged patches should be vendored.
