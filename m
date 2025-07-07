@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "ymrtech" <ymrtech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdgpu-pro don't work with mainline linux kernel
-Date: Thu, 12 Dec 2024 07:20:50 +0000
-Message-ID: <87986.closed.1733988050@nixpkgs.nixlore.dev>
-In-Reply-To: <87986@nixpkgs.nixlore.dev>
-References: <87986@nixpkgs.nixlore.dev>
+Subject: Re: networking.enableIPv6 is broken
+Date: Mon, 07 Jul 2025 21:32:39 +0000
+Message-ID: <87802.c3046579334@nixpkgs.nixlore.dev>
+In-Reply-To: <87802@nixpkgs.nixlore.dev>
+References: <87802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87986
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87802#issuecomment-3046579334
+X-GitHub-Login: ymrtech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Still an issue, as networking.enableIPv6 = false; does not seem to disable ipv6 but adding the kernel param does
