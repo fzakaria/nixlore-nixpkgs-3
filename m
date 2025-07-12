@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] powerpipe: 1.2.7 -> 1.9.4
-Date: Thu, 10 Jul 2025 14:39:43 +0000
-Message-ID: <424067.patch.599861964ce5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerpipe: 1.2.7 -> 1.9.4
+Date: Sat, 12 Jul 2025 17:55:30 +0000
+Message-ID: <424067.c3065913921@nixpkgs.nixlore.dev>
 In-Reply-To: <424067@nixpkgs.nixlore.dev>
 References: <424067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424067/commits/599861964ce5c932e8e36831d2dec0f82027bf13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424067#issuecomment-3065913921
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20250712175530.751ogeZ2L1SuxWH7DcQF6RyN1PtremWq2upfKkkyFC0@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 424067 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16240454961
 
 ---
- pkgs/by-name/po/powerpipe/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/po/powerpipe/package.nix b/pkgs/by-name/po/powerpipe/package.nix
-index 73ba753006b0..1464d7cfaafb 100644
---- a/pkgs/by-name/po/powerpipe/package.nix
-+++ b/pkgs/by-name/po/powerpipe/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "powerpipe";
--  version = "1.2.7";
-+  version = "1.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "turbot";
-     repo = "powerpipe";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+8XgYi3ewso+UELkaUsghkOxYF58j1/cbo2wgKIeuIY=";
-+    hash = "sha256-LBk+ZQHDPCVfCK153LOQBjOkl2G3sa5YuFAtSi4rkyk=";
-   };
- 
--  vendorHash = "sha256-cTCgBCbXogd/5LYaXUVUc3nWZTJXMeRFB0hHWQfFi1g=";
-+  vendorHash = "sha256-oWMMGlAvOUJXo4JWGOY9LXb8/dBwlidOnsVD4i1grV4=";
-   proxyVendor = true;
- 
-   nativeBuildInputs = [
+  :white_check_mark: 1 package built:
+
+- powerpipe
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- powerpipe
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- powerpipe
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- powerpipe
