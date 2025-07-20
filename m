@@ -1,18 +1,18 @@
-From: "merrkry" <merrkry@users.noreply.github.com>
+From: "Electrostasy" <Electrostasy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/snapper: create subvols automatically
-Date: Sun, 20 Jul 2025 20:23:55 +0000
-Message-ID: <368449.c3094754966@nixpkgs.nixlore.dev>
+Date: Sun, 20 Jul 2025 20:53:15 +0000
+Message-ID: <368449.c3094789199@nixpkgs.nixlore.dev>
 In-Reply-To: <368449@nixpkgs.nixlore.dev>
 References: <368449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368449#issuecomment-3094754966
-X-GitHub-Login: merrkry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368449#issuecomment-3094789199
+X-GitHub-Login: Electrostasy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20250720202355.nb2rcY_tJ0FH_fWE_bSxbAJRfaVrseRdrB-MIvOhU-k@z>
+Message-ID: <20250720205315.oa0MiYukHxOxhXTfYQTb7BxcIX1ivtlajfoEGi5Ln1I@z>
 
-> root filesystem does not support subvolumes
+Based on what is said in the manpage, systemd-tmpfiles by default seems to only look at `/` when deciding whether to create a subvolume or directory.
 
-then why would it appear in snapper config? afaik in config it should be something like `/persist`, which is the "real" btrfs subvol.
+See https://github.com/NixOS/nixpkgs/pull/78046#discussion_r925814040 and [this discussion](https://discourse.nixos.org/t/snapper-should-snapshots-subvolumes-be-created-automatically/22329/9).
