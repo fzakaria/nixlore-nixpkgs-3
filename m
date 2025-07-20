@@ -1,13 +1,13 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Key-Value pairs in the Yabar configuration
-Date: Mon, 16 Jun 2025 01:57:01 +0000
-Message-ID: <59883.closed.1750039021@nixpkgs.nixlore.dev>
-In-Reply-To: <59883@nixpkgs.nixlore.dev>
-References: <59883@nixpkgs.nixlore.dev>
+Subject: Re: concatImapStrings(Sep) should be renamed to concatImap1Strings(Sep)
+Date: Sun, 20 Jul 2025 21:59:55 +0000
+Message-ID: <59886.closed.1753048795@nixpkgs.nixlore.dev>
+In-Reply-To: <59886@nixpkgs.nixlore.dev>
+References: <59886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59883
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59886
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
