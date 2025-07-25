@@ -1,31 +1,16 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ionosctl: init at 6.10.5
-Date: Fri, 25 Jul 2025 00:47:31 +0000
-Message-ID: <428115.rc2229862730@nixpkgs.nixlore.dev>
-In-Reply-To: <428115.patch.1c92f5abf3c8@nixpkgs.nixlore.dev>
-References: <428115@nixpkgs.nixlore.dev> <428115.patch.1c92f5abf3c8@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2025 01:36:56 +0000
+Message-ID: <428115.c3115744405@nixpkgs.nixlore.dev>
+In-Reply-To: <428115@nixpkgs.nixlore.dev>
+References: <428115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428115#discussion_r2229862730
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428115#issuecomment-3115744405
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20250725004731.ToUScqtTGZadn0dOVlbgtlUJjP6gEUSKMTuvQDto1A8@z>
+Message-ID: <20250725013656.fQvQgGvfb5bUXa74diIJaF4lKPXwTXnJGXg5S-7CEdk@z>
 
-> diff --git a/pkgs/by-name/io/ionosctl/package.nix b/pkgs/by-name/io/ionosctl/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +buildGoModule rec {
-> +  pname = "ionosctl";
-> +  version = "6.9.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "ionos-cloud";
-> +    repo = "ionosctl";
-> +    rev = "v${version}";
-
-
-```suggestion
-    tag = "v${version}";
-```
+Ideally, maintainer commit should go before the package addition.
