@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "42willow" <42willow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: system.autoUpgrade causes high cpu and memory load
-Date: Fri, 18 Apr 2025 19:29:31 +0000
-Message-ID: <77971.c2816071487@nixpkgs.nixlore.dev>
-In-Reply-To: <77971@nixpkgs.nixlore.dev>
-References: <77971@nixpkgs.nixlore.dev>
+Subject: Re: Gparted unable to use exfat filesystem
+Date: Sat, 26 Jul 2025 23:32:54 +0000
+Message-ID: <77599.c3123531789@nixpkgs.nixlore.dev>
+In-Reply-To: <77599@nixpkgs.nixlore.dev>
+References: <77599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77971#issuecomment-2816071487
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77599#issuecomment-3123531789
+X-GitHub-Login: 42willow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is `--max-jobs 0` fine to prevent local builds?
+I am also having this issue, should this issue be reopened? Otherwise I can open a new issue.
