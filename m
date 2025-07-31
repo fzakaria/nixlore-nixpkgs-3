@@ -1,15 +1,16 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] Update pkgs/by-name/fa/fail2ban-dashboard/package.nix
-Date: Thu, 31 Jul 2025 08:49:37 +0000
-Message-ID: <429780.patch.5aa5a7589799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fail2ban-dashboard: init at 0.6.5, add service module
+Date: Thu, 31 Jul 2025 08:50:37 +0000
+Message-ID: <429780.c3139090885@nixpkgs.nixlore.dev>
 In-Reply-To: <429780@nixpkgs.nixlore.dev>
 References: <429780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780/commits/5aa5a7589799a036ba053f0ecb5a6bbbe91317f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#issuecomment-3139090885
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20250731085037.92KzzS0DZmWlM0oZKE_LbhgAtPklUHRFYeC0ao8XHSE@z>
 
-[nixlore: commit 5aa5a7589799a036ba053f0ecb5a6bbbe91317f9 is not available, so this message has no patch.]
+Ah, and I am also not sure whether the service module belongs to `nixos/modules/services/security` or rather into `nixos/modules/services/web-apps` ... kinda both, right?
