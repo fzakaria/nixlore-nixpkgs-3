@@ -1,12 +1,12 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] Update nixos/modules/services/security/fail2ban-dashboard.nix
-Date: Thu, 31 Jul 2025 08:49:39 +0000
-Message-ID: <429780.patch.702ef9bc7cec@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] Update nixos/modules/services/security/fail2ban-dashboard.nix
+Date: Thu, 31 Jul 2025 08:49:40 +0000
+Message-ID: <429780.patch.94f79d239489@nixpkgs.nixlore.dev>
 In-Reply-To: <429780@nixpkgs.nixlore.dev>
 References: <429780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780/commits/702ef9bc7cecb38d1d6b3364266104d43b4e4a99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780/commits/94f79d2394898bcffdf6a7de2d7ae101c33035b3
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: h7x4 <h7x4@nani.wtf>
 ---
- nixos/modules/services/security/fail2ban-dashboard.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../services/security/fail2ban-dashboard.nix  | 21 ++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/security/fail2ban-dashboard.nix b/nixos/modules/services/security/fail2ban-dashboard.nix
-index e8714f575e23..668be35f8e88 100644
+index 668be35f8e88..7cc65101b236 100644
 --- a/nixos/modules/services/security/fail2ban-dashboard.nix
 +++ b/nixos/modules/services/security/fail2ban-dashboard.nix
-@@ -119,6 +119,9 @@ in
-         UMask = "0077";
-         CacheDirectory = "fail2ban-dashboard";
-         CacheDirectoryMode = "0700";
-+        RuntimeDirectory = "fail2ban-dashboard";
-+        RuntimeDirectoryMode = "0700";
-+        WorkingDirectory = "/run/fail2ban-dashboard";
+@@ -110,7 +110,26 @@ in
+               socket = config.services.fail2ban.daemonSettings.Definition.socket;
+             };
+           in
+-          "${lib.getExe cfg.package} ${args}";
++        ExecStartPre = let
++          authPasswordPlaceholder = "@AUTH_PASSWORD@";
++          configFile = settingsFormat.generate "fail2ban-dashboard-config.toml" (
++            if cfg.authPasswordFile != null then
++              cfg.settings // { auth-password = authPasswordPlaceholder; }
++            else
++              cfg.settings
++          );
++        in
++          [
++            "${lib.getExe' pkgs.coreutils "install"} -m 0600 '${configFile}' /run/fail2ban-dashboard/config.toml"
++          ]
++          ++ lib.optional (cfg.authPasswordFile != null) (
++            "${lib.getExe pkgs.replace-secret} '${authPasswordPlaceholder}' \${CREDENTIALS_DIRECTORY}/auth-password /run/fail2ban-dashboard/config.toml"
++          );
++        ExecStart = lib.getExe cfg.package;
++        
++        LoadCredential = lib.optional (
++          cfg.authPasswordFile != null
++        ) "auth-password:${cfg.authPasswordFile}";
  
-         LockPersonality = true;
-         MemoryDenyWriteExecute = true;
+         DynamicUser = true;
+         User = "fail2ban-dashboard";
