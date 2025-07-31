@@ -1,56 +1,51 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] fail2ban-dashboard: init at 0.6.3
-Date: Thu, 31 Jul 2025 08:49:32 +0000
-Message-ID: <429780.patch.e97f91750240@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] fail2ban-dashboard: 0.6.3 -> 0.6.5
+Date: Thu, 31 Jul 2025 08:49:33 +0000
+Message-ID: <429780.patch.adc71eda38af@nixpkgs.nixlore.dev>
 In-Reply-To: <429780@nixpkgs.nixlore.dev>
 References: <429780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780/commits/e97f917502407de4e0591b4a17c13175557975b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780/commits/adc71eda38af9c385f4de19aac23a6be39ee0881
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20250731084932.C9lj_uWI53ZzY1WIjofbN81dft8HtVZuSYQtZKSLYO8@z>
+Message-ID: <20250731084933.we5MXnO80zHMQcnpEJAdoGgJMS35UlzLuqmBXiAsNSs@z>
 
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- .../by-name/fa/fail2ban-dashboard/package.nix | 29 +++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/fa/fail2ban-dashboard/package.nix
+ pkgs/by-name/fa/fail2ban-dashboard/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/fa/fail2ban-dashboard/package.nix b/pkgs/by-name/fa/fail2ban-dashboard/package.nix
-new file mode 100644
-index 000000000000..6b2cc4057ed8
---- /dev/null
+index 6b2cc4057ed8..bcb942cc5501 100644
+--- a/pkgs/by-name/fa/fail2ban-dashboard/package.nix
 +++ b/pkgs/by-name/fa/fail2ban-dashboard/package.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule rec {
-+  pname = "fail2ban-dashboard";
-+  version = "0.6.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "webishdev";
-+    repo = "fail2ban-dashboard";
-+    tag = "v${version}";
-+    hash = "sha256-z1zsymP9HAd9q7wCdJJ0622kcGhI9FtuxovbWo7sKf8=";
-+  };
-+
-+  vendorHash = "sha256-puQ8BPuKzUXBDwr2qBvV2KclfxpSrtCTQSCfGaaxKqc=";
-+
-+  meta = {
-+    description = "Web based dashboard for fail2ban";
-+    homepage = "https://github.com/webishdev/fail2ban-dashboard";
-+    changelog = "https://github.com/webishdev/fail2ban-dashboard/releases/tag/${src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ matthiasbeyer ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "fail2ban-dashboard";
-+  };
-+}
+@@ -1,21 +1,21 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo125Module,
+   fetchFromGitHub,
+ }:
+ 
+-buildGoModule rec {
++buildGo125Module rec {
+   pname = "fail2ban-dashboard";
+-  version = "0.6.3";
++  version = "0.6.5";
+ 
+   src = fetchFromGitHub {
+     owner = "webishdev";
+     repo = "fail2ban-dashboard";
+     tag = "v${version}";
+-    hash = "sha256-z1zsymP9HAd9q7wCdJJ0622kcGhI9FtuxovbWo7sKf8=";
++    hash = "sha256-MQ0gPdMcdPDtXMOULLZ1cU8HuDioGi47wmcZ2/iClug=";
+   };
+ 
+-  vendorHash = "sha256-puQ8BPuKzUXBDwr2qBvV2KclfxpSrtCTQSCfGaaxKqc=";
++  vendorHash = "sha256-HYCr0tZebhBE7jTB/ec1JZr4dT1WUsCjpdXN97r1Jes=";
+ 
+   meta = {
+     description = "Web based dashboard for fail2ban";
