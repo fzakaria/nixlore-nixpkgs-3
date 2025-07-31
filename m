@@ -1,140 +1,89 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] fail2ban-dashboard: Add service module
-Date: Thu, 31 Jul 2025 08:49:34 +0000
-Message-ID: <429780.patch.3cc674dbe05d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] fail2ban-dashboard: Add nixos test
+Date: Thu, 31 Jul 2025 08:49:35 +0000
+Message-ID: <429780.patch.07c67dd6b729@nixpkgs.nixlore.dev>
 In-Reply-To: <429780@nixpkgs.nixlore.dev>
 References: <429780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780/commits/3cc674dbe05db35e461fa8172c07a896a7d3a71b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780/commits/07c67dd6b729e455fcb0c479059abc532a1b4e32
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20250731084934.wqhXBLHPo4U4Clc6IM8tfWSytr4m8TzHSbsbnQkJEtc@z>
+Message-ID: <20250731084935._k_2CwY1VQz5AKqSxdRERLodUXKBY3kefvQ7wevS80o@z>
 
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../services/security/fail2ban-dashboard.nix  | 100 ++++++++++++++++++
- 2 files changed, 101 insertions(+)
- create mode 100644 nixos/modules/services/security/fail2ban-dashboard.nix
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/fail2ban-dashboard.nix            | 27 +++++++++++++++++++
+ .../by-name/fa/fail2ban-dashboard/package.nix |  3 +++
+ 3 files changed, 31 insertions(+)
+ create mode 100644 nixos/tests/fail2ban-dashboard.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index e74de035e663..ca7a0932a0ab 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1559,6 +1559,7 @@
-   ./services/security/endlessh-go.nix
-   ./services/security/endlessh.nix
-   ./services/security/esdm.nix
-+  ./services/security/fail2ban-dashboard.nix
-   ./services/security/fail2ban.nix
-   ./services/security/fprintd.nix
-   ./services/security/haveged.nix
-diff --git a/nixos/modules/services/security/fail2ban-dashboard.nix b/nixos/modules/services/security/fail2ban-dashboard.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 02ed0d9ed077..4c05fd55c19b 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -580,6 +580,7 @@ in
+   };
+   facter = runTest ./facter;
+   fail2ban = runTest ./fail2ban.nix;
++  fail2ban-dashboard = runTest ./fail2ban-dashboard.nix;
+   fakeroute = runTest ./fakeroute.nix;
+   fancontrol = runTest ./fancontrol.nix;
+   fanout = runTest ./fanout.nix;
+diff --git a/nixos/tests/fail2ban-dashboard.nix b/nixos/tests/fail2ban-dashboard.nix
 new file mode 100644
-index 000000000000..1ba4b51367fc
+index 000000000000..3be055254db2
 --- /dev/null
-+++ b/nixos/modules/services/security/fail2ban-dashboard.nix
-@@ -0,0 +1,100 @@
++++ b/nixos/tests/fail2ban-dashboard.nix
+@@ -0,0 +1,27 @@
++{ pkgs, ... }:
 +{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  cfg = config.services.fail2ban-dashboard;
-+in
++  name = "fail2ban-dashboard";
 +
-+{
-+  options = {
++  nodes.machine = _: {
++    services.fail2ban = {
++      enable = true;
++      bantime-increment.enable = true;
++    };
++
 +    services.fail2ban-dashboard = {
-+      enable = lib.mkEnableOption "fail2ban-dashboard";
-+
-+      package = lib.mkPackageOption pkgs "fail2ban-dashboard" { };
-+
-+      port = lib.mkOption {
-+        type = lib.types.port;
-+        description = "The port to listen on";
-+        default = 3000;
-+        example = 3001;
-+      };
++      enable = true;
++      port = 5123;
 +    };
++
++    environment.systemPackages = [ pkgs.curl ];
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion = config.services.fail2ban.enable;
-+        message = ''
-+          fail2ban-dashboard cannot function without fail2ban.
-+        '';
-+      }
-+    ];
++  testScript = ''
++    start_all()
 +
-+    systemd.services.fail2ban-dashboard = {
-+      description = "Web dashboard for fail2ban";
-+      requires = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "fail2ban.socket" ];
-+      requires = [ "fail2ban.socket" ];
++    machine.wait_for_unit("fail2ban.service")
++    machine.wait_for_unit("fail2ban-dashboard.service")
 +
-+      partOf = lib.optional config.networking.firewall.enable "firewall.service";
-+
-+      serviceConfig = {
-+        Restart = "always";
-+        ExecStart =
-+          let
-+            args = lib.cli.toGNUCommandLineShell { } {
-+              port = cfg.port;
-+              cache-dir = "/var/cache/fail2ban-dashboard";
-+              socket = config.services.fail2ban.daemonSettings.Definition.socket;
-+            };
-+          in
-+          "${lib.getExe cfg.package} ${args}";
-+
-+        DynamicUser = true;
-+        User = "fail2ban-dashboard";
-+        SupplementaryGroups = [ "fail2ban" ];
-+
-+        UMask = "0077";
-+        CacheDirectory = "fail2ban-dashboard";
-+        CacheDirectoryMode = "0700";
-+
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute = true;
-+        NoNewPrivileges = true;
-+        PrivateDevices = true;
-+        PrivateTmp = true;
-+        PrivateUsers = true;
-+        ProcSubset = "pid";
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "noaccess";
-+        ProtectSystem = "strict";
-+        RemoveIPC = true;
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_UNIX"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [ "@system-service" ];
-+      };
-+    };
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [
-+    matthiasbeyer
-+  ];
++    machine.succeed("curl --fail http://localhost:5123")
++  '';
 +}
+diff --git a/pkgs/by-name/fa/fail2ban-dashboard/package.nix b/pkgs/by-name/fa/fail2ban-dashboard/package.nix
+index bcb942cc5501..f3ef0319b4f3 100644
+--- a/pkgs/by-name/fa/fail2ban-dashboard/package.nix
++++ b/pkgs/by-name/fa/fail2ban-dashboard/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildGo125Module,
+   fetchFromGitHub,
++  nixosTests,
+ }:
+ 
+ buildGo125Module rec {
+@@ -17,6 +18,8 @@ buildGo125Module rec {
+ 
+   vendorHash = "sha256-HYCr0tZebhBE7jTB/ec1JZr4dT1WUsCjpdXN97r1Jes=";
+ 
++  passthru.tests.nixos = nixosTests.fail2ban-dashboard;
++
+   meta = {
+     description = "Web based dashboard for fail2ban";
+     homepage = "https://github.com/webishdev/fail2ban-dashboard";
