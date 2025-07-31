@@ -1,30 +1,16 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] fixup! fail2ban-dashboard: init at 0.14.1
-Date: Thu, 31 Jul 2025 08:49:36 +0000
-Message-ID: <429780.patch.43f9cd880899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fail2ban-dashboard: init at 0.6.5, add service module
+Date: Thu, 31 Jul 2025 08:50:37 +0000
+Message-ID: <429780.c3139090885@nixpkgs.nixlore.dev>
 In-Reply-To: <429780@nixpkgs.nixlore.dev>
 References: <429780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780/commits/43f9cd88089969c71200355304c0b6f4fcbfec8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#issuecomment-3139090885
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20250731085037.VvRMZwDn7z83GRE3pq6ppAaimNbWAVtXG2b8cqf4XlA@z>
 
----
- pkgs/by-name/fa/fail2ban-dashboard/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/fa/fail2ban-dashboard/package.nix b/pkgs/by-name/fa/fail2ban-dashboard/package.nix
-index 80ba52a09411..bd233ce15cb9 100644
---- a/pkgs/by-name/fa/fail2ban-dashboard/package.nix
-+++ b/pkgs/by-name/fa/fail2ban-dashboard/package.nix
-@@ -8,6 +8,7 @@
- buildGo127Module rec {
-   pname = "fail2ban-dashboard";
-   version = "0.14.1";
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "webishdev";
+Ah, and I am also not sure whether the service module belongs to `nixos/modules/services/security` or rather into `nixos/modules/services/web-apps` ... kinda both, right?
