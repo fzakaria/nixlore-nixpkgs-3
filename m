@@ -1,89 +1,38 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] fail2ban-dashboard: Add nixos test
-Date: Thu, 31 Jul 2025 08:49:35 +0000
-Message-ID: <429780.patch.07c67dd6b729@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] Update nixos/modules/services/security/fail2ban-dashboard.nix
+Date: Thu, 31 Jul 2025 08:49:36 +0000
+Message-ID: <429780.patch.81e24bbe34ed@nixpkgs.nixlore.dev>
 In-Reply-To: <429780@nixpkgs.nixlore.dev>
 References: <429780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780/commits/07c67dd6b729e455fcb0c479059abc532a1b4e32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780/commits/81e24bbe34ed5e78a08d61d33f26c23f774a706f
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20250731084935._k_2CwY1VQz5AKqSxdRERLodUXKBY3kefvQ7wevS80o@z>
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
+Co-authored-by: h7x4 <h7x4@nani.wtf>
 ---
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/fail2ban-dashboard.nix            | 27 +++++++++++++++++++
- .../by-name/fa/fail2ban-dashboard/package.nix |  3 +++
- 3 files changed, 31 insertions(+)
- create mode 100644 nixos/tests/fail2ban-dashboard.nix
+ nixos/modules/services/security/fail2ban-dashboard.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 02ed0d9ed077..4c05fd55c19b 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -580,6 +580,7 @@ in
-   };
-   facter = runTest ./facter;
-   fail2ban = runTest ./fail2ban.nix;
-+  fail2ban-dashboard = runTest ./fail2ban-dashboard.nix;
-   fakeroute = runTest ./fakeroute.nix;
-   fancontrol = runTest ./fancontrol.nix;
-   fanout = runTest ./fanout.nix;
-diff --git a/nixos/tests/fail2ban-dashboard.nix b/nixos/tests/fail2ban-dashboard.nix
-new file mode 100644
-index 000000000000..3be055254db2
---- /dev/null
-+++ b/nixos/tests/fail2ban-dashboard.nix
-@@ -0,0 +1,27 @@
-+{ pkgs, ... }:
-+{
-+  name = "fail2ban-dashboard";
-+
-+  nodes.machine = _: {
-+    services.fail2ban = {
-+      enable = true;
-+      bantime-increment.enable = true;
-+    };
-+
-+    services.fail2ban-dashboard = {
-+      enable = true;
-+      port = 5123;
-+    };
-+
-+    environment.systemPackages = [ pkgs.curl ];
-+  };
-+
-+  testScript = ''
-+    start_all()
-+
-+    machine.wait_for_unit("fail2ban.service")
-+    machine.wait_for_unit("fail2ban-dashboard.service")
-+
-+    machine.succeed("curl --fail http://localhost:5123")
-+  '';
-+}
-diff --git a/pkgs/by-name/fa/fail2ban-dashboard/package.nix b/pkgs/by-name/fa/fail2ban-dashboard/package.nix
-index bcb942cc5501..f3ef0319b4f3 100644
---- a/pkgs/by-name/fa/fail2ban-dashboard/package.nix
-+++ b/pkgs/by-name/fa/fail2ban-dashboard/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildGo125Module,
-   fetchFromGitHub,
-+  nixosTests,
- }:
+diff --git a/nixos/modules/services/security/fail2ban-dashboard.nix b/nixos/modules/services/security/fail2ban-dashboard.nix
+index 1ba4b51367fc..76b3a8713aa1 100644
+--- a/nixos/modules/services/security/fail2ban-dashboard.nix
++++ b/nixos/modules/services/security/fail2ban-dashboard.nix
+@@ -36,10 +36,12 @@ in
  
- buildGo125Module rec {
-@@ -17,6 +18,8 @@ buildGo125Module rec {
+     systemd.services.fail2ban-dashboard = {
+       description = "Web dashboard for fail2ban";
+-      requires = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+       after = [ "fail2ban.socket" ];
+-      requires = [ "fail2ban.socket" ];
++      requires = [
++        "network.target"
++        "fail2ban.socket" 
++      ];
  
-   vendorHash = "sha256-HYCr0tZebhBE7jTB/ec1JZr4dT1WUsCjpdXN97r1Jes=";
+       partOf = lib.optional config.networking.firewall.enable "firewall.service";
  
-+  passthru.tests.nixos = nixosTests.fail2ban-dashboard;
-+
-   meta = {
-     description = "Web based dashboard for fail2ban";
-     homepage = "https://github.com/webishdev/fail2ban-dashboard";
