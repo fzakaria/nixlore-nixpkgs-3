@@ -1,22 +1,23 @@
-From: "coderofsalvation" <coderofsalvation@users.noreply.github.com>
+From: "TheRedstoneDEV-DE" <TheRedstoneDEV-DE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: FOSS music trackers packaging effort
-Date: Fri, 01 Aug 2025 08:59:13 +0000
-Message-ID: <81815.c3143794534@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 14:04:13 +0000
+Message-ID: <81815.c3160319432@nixpkgs.nixlore.dev>
 In-Reply-To: <81815@nixpkgs.nixlore.dev>
 References: <81815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81815#issuecomment-3143794534
-X-GitHub-Login: coderofsalvation
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81815#issuecomment-3160319432
+X-GitHub-Login: TheRedstoneDEV-DE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> UPDATE: tried to nix-compile shaketracker:
+> great news: [@TheRedstoneDEV-DE](https://github.com/TheRedstoneDEV-DE) nix-nixified tutka here: https://github.com/TheRedstoneDEV-DE/tutka-qt6
 
-https://github.com/coderofsalvation/shaketracker/commit/2e76698f31d5a7018cc82d62398db73d98670021
+Hi,
+I've also already got a `package.nix` for tutka-qt6 (my fork) right here: [nix-overrides/pkgs/tutka-qt6](https://github.com/TheRedstoneDEV-DE/nix-overrides/blob/main/pkgs/tutka-qt6/package.nix)
+There still might be something wrong or missing in it, since I just set it up for me personally. 
 
-I've got various old compiler shenanigans out of the way, unfortunately I got stuck on the gtkmm dependency, as mentioned in the README.md (Feel free to have a stab at it).
-iirc shaketracker had an interesting unique concept of 'variables', so would be awesome to have as a nixpkg at some point:
-
-![](https://dl.acm.org/cms/attachment/6ec80b08-a915-4357-a03a-05960d5dcc44/4349f4.jpg)
+I'd be happy to submit/maintain the tutka package in nixpkgs. I plan on submitting my changes in that fork to upstream, so we wouldn't need to add a second package just for qt6 support. 
+The only question that I have now is: *"Should I create a `package.nix` for the current upstream right now and submit it to nixpkgs or should I only start submitting it to nixpkgs once my changes have been accepted?"*
+I'm just a bit unsure since my last contribution to nixpkgs took quite a while (6 months) and I don't want to waste (a reviewers) time with a PR I'd have to change once upstream changes got approved (In case they get approved earlier than the nixpkg).
