@@ -1,17 +1,19 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Provide middle-ground overlay between pkgsMusl and pkgsStatic
-Date: Wed, 06 Aug 2025 08:34:46 +0000
-Message-ID: <61575.c3158242149@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 08:36:59 +0000
+Message-ID: <61575.c3158258908@nixpkgs.nixlore.dev>
 In-Reply-To: <61575@nixpkgs.nixlore.dev>
 References: <61575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61575#issuecomment-3158242149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61575#issuecomment-3158258908
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1. We treat it as cross-compiling, but many compilers don't. They can't make a distinction between a host and a target that have the same arch, os and libc, and only differ in whether they compile static or not.
+> * [pkgs/top-level/stage.nix: move most nixpkgs sets to variants #400351](https://github.com/NixOS/nixpkgs/pull/400351) - to move `pkgsStatic` to a variant, we need to get rid of in-tree usage of it. Its use is widespread, though - which indicates that this should not be a separate package set / variant, but a core feature.
+> 
+> * [busybox-static: init #341780](https://github.com/NixOS/nixpkgs/pull/341780) which is one of these cases of using `pkgsStatic` inside `pkgs`.
 
-On Matrix we recently had the idea of fixing this by setting the vendor component of a triple differently whenever Nixpkgs platforms differ.  Initial experiments suggest it would solve this problem.
+IIRC the reason I opened that PR was that it was actually one of the only uses of pkgsStatic in pkgs/ that was blocking moving it to a variant.  There were a handful of uses, not widespread at all.
