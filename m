@@ -1,15 +1,15 @@
-From: "socatlolmeow" <socatlolmeow@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] driftmusic: 1.7.0 -> 1.8.0
-Date: Fri, 18 Dec 2026 17:18:36 +0000
-Message-ID: <604307.reopened.1797614316@nixpkgs.nixlore.dev>
-In-Reply-To: <604307@nixpkgs.nixlore.dev>
-References: <604307@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sdformat: init at 16.1.0
+Date: Sun, 10 Aug 2025 13:34:58 +0000
+Message-ID: <432526.patch.9f0f66dec212@nixpkgs.nixlore.dev>
+In-Reply-To: <432526@nixpkgs.nixlore.dev>
+References: <432526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604307
-X-GitHub-Login: socatlolmeow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432526/commits/9f0f66dec212bf64323c3a95e2892be1b7ce6771
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+[nixlore: commit 9f0f66dec212bf64323c3a95e2892be1b7ce6771 is not available, so this message has no patch.]
