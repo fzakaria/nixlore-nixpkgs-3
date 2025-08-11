@@ -1,141 +1,32 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] toolbox: 0.2 -> 0.4
-Date: Mon, 11 Aug 2025 13:59:22 +0000
-Message-ID: <432812.patch.ef6bae2922ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] toolbox: add onny as maintainer
+Date: Mon, 11 Aug 2025 13:59:23 +0000
+Message-ID: <432812.patch.4642db9fe674@nixpkgs.nixlore.dev>
 In-Reply-To: <432812@nixpkgs.nixlore.dev>
 References: <432812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432812/commits/ef6bae2922ee9018fe8bae588a2e4745e837bc6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432812/commits/4642db9fe674abb970e5718e813b4c5c71cbb720
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/containers/toolbox/releases/tag/0.4
 Assisted-by: OpenCode (Muse Ember 1.1 Free)
 ---
- .../to/toolbox/fix-cmd-init-cgroup.patch      | 20 +++++++++++
- pkgs/by-name/to/toolbox/glibc.patch           |  5 ++-
- pkgs/by-name/to/toolbox/package.nix           | 34 +++++++++++++++----
- 3 files changed, 50 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/by-name/to/toolbox/fix-cmd-init-cgroup.patch
+ pkgs/by-name/to/toolbox/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/to/toolbox/fix-cmd-init-cgroup.patch b/pkgs/by-name/to/toolbox/fix-cmd-init-cgroup.patch
-new file mode 100644
-index 000000000000..e677a1087db0
---- /dev/null
-+++ b/pkgs/by-name/to/toolbox/fix-cmd-init-cgroup.patch
-@@ -0,0 +1,20 @@
-+diff --git a/src/cmd/root.go b/src/cmd/root.go
-+--- a/src/cmd/root.go
-++++ b/src/cmd/root.go
-+@@ -349,7 +349,15 @@ func setUpGlobals() error {
-+ 	if !utils.IsInsideContainer() {
-+ 		cgroupsVersion, err = utils.GetCgroupsVersion()
-+ 		if err != nil {
-+-			return fmt.Errorf("failed to get the cgroups version: %w", err)
-++			// Completion generation and unit tests do not need a
-++			// cgroups mount (e.g. in a build sandbox where
-++			// /sys/fs/cgroup is unavailable); assume v2 there.
-++			isCompletion := len(os.Args) > 1 && os.Args[1] == "completion"
-++			isTest := strings.HasSuffix(os.Args[0], ".test")
-++			if !isCompletion && !isTest {
-++				return fmt.Errorf("failed to get the cgroups version: %w", err)
-++			}
-++			cgroupsVersion = 2
-+ 		}
-+ 	}
-+ 
-diff --git a/pkgs/by-name/to/toolbox/glibc.patch b/pkgs/by-name/to/toolbox/glibc.patch
-index 1055dc965a0b..57c70b5f36c1 100644
---- a/pkgs/by-name/to/toolbox/glibc.patch
-+++ b/pkgs/by-name/to/toolbox/glibc.patch
-@@ -1,10 +1,9 @@
- diff --git a/src/cmd/create.go b/src/cmd/create.go
--index 74e90b1..113ef80 100644
- --- a/src/cmd/create.go
- +++ b/src/cmd/create.go
--@@ -423,6 +425,7 @@ func createContainer(container, image, release string, showCommandToEnter bool)
-+@@ -464,6 +464,7 @@ func createContainer(container, image, release, authFile string, showCommandToEn
-+ 		"--volume", homeDirMountArg,
-  		"--volume", toolboxPathMountArg,
-- 		"--volume", usrMountArg,
-  		"--volume", runtimeDirectoryMountArg,
- +		"--volume", "@glibc@:@glibc@:ro",
-  	}...)
 diff --git a/pkgs/by-name/to/toolbox/package.nix b/pkgs/by-name/to/toolbox/package.nix
-index 0de2130901be..0960c42b4a37 100644
+index 0960c42b4a37..c1d53ccd0a15 100644
 --- a/pkgs/by-name/to/toolbox/package.nix
 +++ b/pkgs/by-name/to/toolbox/package.nix
-@@ -5,25 +5,36 @@
-   glibc,
-   go-md2man,
-   installShellFiles,
-+  shadow,
-+  stdenv,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "toolbox";
--  version = "0.2";
-+  version = "0.4";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "toolbox";
-     rev = finalAttrs.version;
--    hash = "sha256-0RSnCZQP0KzsrX5L7I8kwCxqTICbpixByQOdq3+pYPY=";
-+    hash = "sha256-qUsmytbKY1vUzJvQ9lm148jU1ZvDCXcFHwNPkZ/Ri7k=";
+@@ -78,7 +78,7 @@ buildGoModule (finalAttrs: {
+     changelog = "https://github.com/containers/toolbox/releases/tag/${finalAttrs.version}";
+     description = "Tool for containerized command line environments on Linux";
+     license = lib.licenses.asl20;
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.onny ];
+     mainProgram = "toolbox";
    };
- 
--  patches = [ ./glibc.patch ];
-+  patches = [
-+    ./glibc.patch
-+    ./fix-cmd-init-cgroup.patch
-+  ];
-+
-+  vendorHash = "sha256-VaHqSUJenRMJYDsRTH2FDW8Hi4Fsgnp0IyfCHwhGDwc=";
- 
--  vendorHash = "sha256-q7CN9uNxGMNggMyuDmAchQBSOMH+cxiO11qU6W5p3C8=";
-+  # shadow provides shadow/subid.h (needed since 0.1); libsubid is dlopened
-+  # at runtime via the store path patched in postPatch below.
-+  buildInputs = [ shadow ];
- 
-   postPatch = ''
-     substituteInPlace src/cmd/create.go --subst-var-by glibc ${glibc}
-+    substituteInPlace src/pkg/utils/libsubid-wrappers.c \
-+      --replace-fail '"libsubid.so." TOOLBOX_STRINGIZE (SUBID_ABI_VERSION)' '"${shadow}/lib/libsubid.so." TOOLBOX_STRINGIZE (SUBID_ABI_VERSION)'
-   '';
- 
-   modRoot = "src";
-@@ -34,6 +45,9 @@ buildGoModule (finalAttrs: {
-   ];
- 
-   ldflags = [
-+    # Required with the incomplete NVML stub library (upstream uses -z,lazy
-+    # in src/go-build-wrapper, -z,now fails with undefined NVML symbols).
-+    "-extldflags=-Wl,-z,lazy"
-     "-s"
-     "-w"
-     "-X github.com/containers/toolbox/pkg/version.currentVersion=${finalAttrs.version}"
-@@ -47,9 +61,17 @@ buildGoModule (finalAttrs: {
-       go-md2man -in $d -out ''${d%.md}
-     done
-     installManPage doc/*.[1-9]
--    installShellCompletion --bash completion/bash/toolbox
-     install profile.d/toolbox.sh -Dt $out/share/profile.d
--  '';
-+  ''
-+  +
-+    lib.optionalString
-+      (stdenv.hostPlatform.isLinux && stdenv.buildPlatform.canExecute stdenv.hostPlatform)
-+      ''
-+        installShellCompletion --cmd toolbox \
-+          --bash <($out/bin/toolbox completion bash) \
-+          --fish <($out/bin/toolbox completion fish) \
-+          --zsh <($out/bin/toolbox completion zsh)
-+      '';
- 
-   meta = {
-     homepage = "https://containertoolbx.org";
+ })
