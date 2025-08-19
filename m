@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] nixos-option C++ rewrite with --all
-Date: Thu, 05 Jun 2025 03:56:33 +0000
-Message-ID: <68193.c2942657408@nixpkgs.nixlore.dev>
-In-Reply-To: <68193@nixpkgs.nixlore.dev>
-References: <68193@nixpkgs.nixlore.dev>
+Subject: Re: localtimed fails to set time zone
+Date: Tue, 19 Aug 2025 08:29:37 +0000
+Message-ID: <68489.c3199766470@nixpkgs.nixlore.dev>
+In-Reply-To: <68489@nixpkgs.nixlore.dev>
+References: <68489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68193#issuecomment-2942657408
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68489#issuecomment-3199766470
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume aviallon is talking about the new new version, https://github.com/NixOS/nixpkgs/pull/369151
+Currently neither of the daemons that use geoclue to set the timezone work for me. They have issues with polkit or something and don't talk to geoclue
