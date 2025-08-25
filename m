@@ -1,19 +1,34 @@
-From: "RastislavKish" <RastislavKish@users.noreply.github.com>
+From: "mhussaincov93" <mhussaincov93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Accessibility: blind user unable to install nixos
-Date: Sun, 11 May 2025 11:34:52 +0000
-Message-ID: <30760.c2869778982@nixpkgs.nixlore.dev>
+Date: Mon, 25 Aug 2025 17:53:10 +0000
+Message-ID: <30760.c3221197521@nixpkgs.nixlore.dev>
 In-Reply-To: <30760@nixpkgs.nixlore.dev>
 References: <30760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30760#issuecomment-2869778982
-X-GitHub-Login: RastislavKish
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30760#issuecomment-3221197521
+X-GitHub-Login: mhussaincov93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note while this article has *some* fair points, I very much dislike its tone and quite a few of its comments / conclusions are strongly misleading or straight incorrect.
-
-The good news for NixOS is that GNOME 48 made it into the staging process. If there are no major issues and it appears in 25.05, this will be a major jump forward in accessibility, because GNOME 48 got a lot of a11y work. We will be able to use the terminal as well as the text editor, so blind users will be able to install directly from a config file again without needing to introduce additional packages.
-
-I'm not sure whether there has been any work on including speakup into the headless distribution of NixOS, this will hopefully be the last major challenge to tackle. All the components already do exist, Debian or Archlinux are some good and working examples of how can it be done.
+hello,
+if the gnome de is selected via the installer, you get accessibility.
+if mate is selected in the installer, the accessibility is not enabled.
+orca is not present.
+so,
+could we have orca added to the mate profile?
+along with speech-dispatcher and espeak-ng?
+if this will help here's my accessibility segment from my configuration.nix.
+  services.gnome.at-spi2-core.enable = true;
+services.speechd.enable = true;
+services.orca.enable = true;
+could anyone tell me if i'm missing any accessibility flaggs?
+would it be possible to have a service enablement for espeakup?
+so that it can run on boot?
+like
+services.espeakup.enable = true;
+this is not valid.
+currently.
+thanks.
+Majid
