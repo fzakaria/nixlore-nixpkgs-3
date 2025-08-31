@@ -1,48 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sub-store: 2.44.37 -> 2.44.51
-Date: Mon, 21 Dec 2026 23:40:47 +0000
-Message-ID: <605769.patch.6667f987e58a@nixpkgs.nixlore.dev>
-In-Reply-To: <605769@nixpkgs.nixlore.dev>
-References: <605769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pika: 1.5.1 -> 1.5.2
+Date: Sun, 31 Aug 2025 14:45:17 +0000
+Message-ID: <438934.patch.d66cc4807049@nixpkgs.nixlore.dev>
+In-Reply-To: <438934@nixpkgs.nixlore.dev>
+References: <438934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605769/commits/6667f987e58a662d157ce351c879fe777c7eb1c5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438934/commits/d66cc4807049e291d069a543184b084c3a4f6ec3
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20250831144517.PiJf70HpatkIhdq4QhNLdKmeBjxMiG7O9yRiL5xCG8M@z>
 
-(cherry picked from commit d4cc4d3e7c8bad42775fa63b43e1befd2829b0dc)
 ---
- pkgs/by-name/su/sub-store/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pika/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/su/sub-store/package.nix b/pkgs/by-name/su/sub-store/package.nix
-index 1fc1a08b7f63..a805eee38d96 100644
---- a/pkgs/by-name/su/sub-store/package.nix
-+++ b/pkgs/by-name/su/sub-store/package.nix
-@@ -16,13 +16,13 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "sub-store";
--  version = "2.44.37";
-+  version = "2.44.51";
+diff --git a/pkgs/development/python-modules/pika/default.nix b/pkgs/development/python-modules/pika/default.nix
+index 0c39403099b4..2751f0d03fe5 100644
+--- a/pkgs/development/python-modules/pika/default.nix
++++ b/pkgs/development/python-modules/pika/default.nix
+@@ -22,14 +22,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pika";
+-  version = "1.5.1";
++  version = "1.5.2";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "sub-store-org";
-     repo = "Sub-Store";
-     tag = finalAttrs.version;
--    hash = "sha256-A917WORSAETD3uHtwGJ8OV1r8jSdKqfJpge8jOJtTtQ=";
-+    hash = "sha256-P+H2FQrGz0qmLMP2q8Go7TyvLZW/oqiK+fnXy8eK+GY=";
+     owner = "pika";
+     repo = "pika";
+     tag = version;
+-    hash = "sha256-PEQEIQdl1Aztiho6mYLGsA3iZE+6vBOfwYCm8GBhr8g=";
++    hash = "sha256-ucZj8hSTDo9mRrzHY6HAM9bD7zbfMw82+RBVF7J7tdU=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/backend";
-@@ -49,7 +49,7 @@ buildNpmPackage (finalAttrs: {
-       ;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-CmAmZycO/ObCChi3vUOK+WofPrzgPOQfyuhsHmK9lNg=";
-+    hash = "sha256-oGSuTF2mVg9Cy3wvwYMENlrCdmWzJzvhPgOe9RiQWps=";
-   };
- 
-   npmConfigHook = pnpmConfigHook;
+   nativeBuildInputs = [ setuptools ];
