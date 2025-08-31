@@ -1,31 +1,16 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] toolbox: add onny as maintainer
-Date: Mon, 11 Aug 2025 13:59:23 +0000
-Message-ID: <432812.patch.39b0973bb421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] toolbox: 0.0.99.3 -> 0.4
+Date: Sun, 31 Aug 2025 13:34:18 +0000
+Message-ID: <432812.c3240150897@nixpkgs.nixlore.dev>
 In-Reply-To: <432812@nixpkgs.nixlore.dev>
 References: <432812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432812/commits/39b0973bb42125a0ea6ef36981989be4c44525f5
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432812#issuecomment-3240150897
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20250831133418.eW_xcjgCELEtkb31lA3tNPwJg49d3Qm20y0n5Lo6ICQ@z>
 
----
- pkgs/by-name/to/toolbox/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/to/toolbox/package.nix b/pkgs/by-name/to/toolbox/package.nix
-index d486990f1ec7..894cf337202a 100644
---- a/pkgs/by-name/to/toolbox/package.nix
-+++ b/pkgs/by-name/to/toolbox/package.nix
-@@ -76,7 +76,7 @@ buildGoModule (finalAttrs: {
-     changelog = "https://github.com/containers/toolbox/releases/tag/${finalAttrs.version}";
-     description = "Tool for containerized command line environments on Linux";
-     license = lib.licenses.asl20;
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.onny ];
-     mainProgram = "toolbox";
-   };
- })
+Draft why?
