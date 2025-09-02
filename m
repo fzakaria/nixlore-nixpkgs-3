@@ -1,19 +1,24 @@
-From: "carlthome" <carlthome@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add various Music Information Retrieval python libraries
-Date: Mon, 09 Jun 2025 20:01:09 +0000
-Message-ID: <82892.c2956873765@nixpkgs.nixlore.dev>
-In-Reply-To: <82892@nixpkgs.nixlore.dev>
-References: <82892@nixpkgs.nixlore.dev>
+Subject: Re: MineClone 2
+Date: Tue, 02 Sep 2025 16:37:58 +0000
+Message-ID: <82680.c3246055057@nixpkgs.nixlore.dev>
+In-Reply-To: <82680@nixpkgs.nixlore.dev>
+References: <82680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82892#issuecomment-2956873765
-X-GitHub-Login: carlthome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82680#issuecomment-3246055057
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bit late to this but actually did add mir_eval to nixpkgs, and librosa is also in so it's getting better.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-https://github.com/NixOS/nixpkgs/pull/231901
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-I have some experimental packaging ongoing in https://github.com/carlthome/mirpkgs as well.
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
