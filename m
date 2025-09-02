@@ -1,15 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_idea-ultimate:_cannot_create_directory_=E2=80=98/nix/store/?= =?utf-8?q?a7x16dw57q0q99yddady95a7z76qbkjb-idea-ultimate-2018.3.4/idea-ul?= =?utf-8?q?timate-2018.3.4/plugins/terminal/.cache=E2=80=99:_Read-only_fil?= =?utf-8?q?e_system?=
-Date: Sun, 20 Jul 2025 21:56:16 +0000
-Message-ID: <58998.closed.1753048576@nixpkgs.nixlore.dev>
-In-Reply-To: <58998@nixpkgs.nixlore.dev>
-References: <58998@nixpkgs.nixlore.dev>
+Subject: Re: package request: gallium nine standalone
+Date: Tue, 02 Sep 2025 16:38:02 +0000
+Message-ID: <58701.c3246055262@nixpkgs.nixlore.dev>
+In-Reply-To: <58701@nixpkgs.nixlore.dev>
+References: <58701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58998
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58701#issuecomment-3246055262
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
