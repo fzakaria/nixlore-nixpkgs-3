@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: PrestaShop (webshop written in PHP)
-Date: Tue, 02 Sep 2025 15:39:10 +0000
-Message-ID: <87390.c3245863426@nixpkgs.nixlore.dev>
-In-Reply-To: <87390@nixpkgs.nixlore.dev>
-References: <87390@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Frappe Books (looking for maintainer)
+Date: Tue, 02 Sep 2025 15:39:11 +0000
+Message-ID: <87160.c3245863455@nixpkgs.nixlore.dev>
+In-Reply-To: <87160@nixpkgs.nixlore.dev>
+References: <87160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87390#issuecomment-3245863426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/87160#issuecomment-3245863455
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
