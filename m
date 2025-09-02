@@ -1,52 +1,24 @@
-From: "landure" <landure@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Implement permittedUnfreePackages
-Date: Fri, 22 Aug 2025 18:15:04 +0000
-Message-ID: <55674.c3215219392@nixpkgs.nixlore.dev>
-In-Reply-To: <55674@nixpkgs.nixlore.dev>
-References: <55674@nixpkgs.nixlore.dev>
+Subject: Re: Package request: slackeventsapi
+Date: Tue, 02 Sep 2025 15:39:21 +0000
+Message-ID: <55996.c3245864057@nixpkgs.nixlore.dev>
+In-Reply-To: <55996@nixpkgs.nixlore.dev>
+References: <55996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55674#issuecomment-3215219392
-X-GitHub-Login: landure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55996#issuecomment-3245864057
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I post to unstall this ticket.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-In [Installing insecure packages @ Nixpkgs documentation](https://nixos.org/manual/nixpkgs/stable/#sec-allow-insecure),
-it's possible to allow an insecure package with:
-```nix
-{ permittedInsecurePackages = [ "hello-1.2.3" ]; }
-```
-This allows to write something like:
-```nix
-{ permittedInsecurePackages = [ (builtins.toString pkgs.hello) ]; }
-```
-According to [Installing unfree packages @ Nixpkgs documentation](https://nixos.org/manual/nixpkgs/stable/#sec-allow-unfree), there's no equivalent option for unfree packages.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-A possible solution to this ticket is adding the `permittedUnfreePackages` option:
-```nix
-{ permittedUnfreePackages = [ "hello-1.2.3" ]; }
-```
-This allows to write something like:
-```nix
-{ permittedUnfreePackages = [ (builtins.toString pkgs.hello) ]; }
-```
-This is a more readable alternative to `allowUnfreePredicate`, and it has the benefit that it works for permitted unfree packages defined in separates files.
-
-A solution to the `allowUnfreePredicate` problem is given on the linked discourse. See the code below.
-(source: <https://codeberg.org/AndrewKvalheim/configuration/src/commit/11794e595144500a6c2be706e42ed698b1788bb8/packages/nixpkgs-issue-55674.nix>)
-```nix
-{ config, lib, ... }:
-let
-  inherit (builtins) elem;
-  inherit (lib) getName mkOption;
-  inherit (lib.types) listOf str;
-in
-{
-  # Pending https://github.com/NixOS/nixpkgs/issues/55674
-  options.allowedUnfree = mkOption { type = listOf str; default = [ ]; };
-  config.nixpkgs.config.allowUnfreePredicate = p: elem (getName p) config.allowedUnfree;
-}
-```
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
