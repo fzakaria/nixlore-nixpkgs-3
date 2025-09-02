@@ -1,17 +1,24 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: enable PGRP_PIPE when building on recent kernels as well #77055
-Date: Wed, 23 Jul 2025 13:25:30 +0000
-Message-ID: <77196.c3108394175@nixpkgs.nixlore.dev>
-In-Reply-To: <77196@nixpkgs.nixlore.dev>
-References: <77196@nixpkgs.nixlore.dev>
+Subject: Re: PureDarwin
+Date: Tue, 02 Sep 2025 15:39:16 +0000
+Message-ID: <77388.c3245863777@nixpkgs.nixlore.dev>
+In-Reply-To: <77388@nixpkgs.nixlore.dev>
+References: <77388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77196#issuecomment-3108394175
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77388#issuecomment-3245863777
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This has been fixed upstream in bash 5.0
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-for reference: the patch for bash 5.x in this PR is still an improvement over the upstream fix: the upstream fix makes sure bash is built with `PGRP_PIPE` when it's being built with new kernel versions. Our fix makes sure it's built with `PGRP_PIPE` even in the (unlikely) case that you'd be building this package on a really old (<2.5, I think) kernel.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
