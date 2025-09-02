@@ -1,15 +1,24 @@
-From: "xyakimo1" <xyakimo1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openvpn: update-resolve-conf.sh not found
-Date: Sat, 12 Apr 2025 12:47:05 +0000
-Message-ID: <73822.c2798819113@nixpkgs.nixlore.dev>
-In-Reply-To: <73822@nixpkgs.nixlore.dev>
-References: <73822@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mu editor
+Date: Tue, 02 Sep 2025 16:37:59 +0000
+Message-ID: <73975.c3246055096@nixpkgs.nixlore.dev>
+In-Reply-To: <73975@nixpkgs.nixlore.dev>
+References: <73975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73822#issuecomment-2798819113
-X-GitHub-Login: xyakimo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73975#issuecomment-3246055096
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tslug thank you, it was my case too (i.e. the .ovpn file itself contained the `up` and `down` commands)
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
