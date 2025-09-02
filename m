@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PureDarwin
+Subject: Re: Package gtherm
 Date: Tue, 02 Sep 2025 15:39:16 +0000
-Message-ID: <77388.c3245863777@nixpkgs.nixlore.dev>
-In-Reply-To: <77388@nixpkgs.nixlore.dev>
-References: <77388@nixpkgs.nixlore.dev>
+Message-ID: <77441.c3245863734@nixpkgs.nixlore.dev>
+In-Reply-To: <77441@nixpkgs.nixlore.dev>
+References: <77441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77388#issuecomment-3245863777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77441#issuecomment-3245863734
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
