@@ -1,15 +1,15 @@
-From: "DemiMarie" <DemiMarie@users.noreply.github.com>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build Android tools from source (adb, SDK, Android Studio, etc.)
-Date: Mon, 16 Jun 2025 18:05:43 +0000
-Message-ID: <75603.c2977548966@nixpkgs.nixlore.dev>
-In-Reply-To: <75603@nixpkgs.nixlore.dev>
-References: <75603@nixpkgs.nixlore.dev>
+Subject: Re: Blender segfaults on start
+Date: Wed, 10 Sep 2025 06:51:06 +0000
+Message-ID: <75868.c3273542333@nixpkgs.nixlore.dev>
+In-Reply-To: <75868@nixpkgs.nixlore.dev>
+References: <75868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75603#issuecomment-2977548966
-X-GitHub-Login: DemiMarie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75868#issuecomment-3273542333
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve wanted to build Android apps in the past and might want to again.  It would be preferable to do that without having to agree to the Google EULA.
+Seems like a solved issue. Please reopen if needed.
