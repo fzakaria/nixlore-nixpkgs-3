@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Customization of idea.vmoptions
-Date: Sun, 20 Jul 2025 21:56:51 +0000
-Message-ID: <20870.closed.1753048611@nixpkgs.nixlore.dev>
-In-Reply-To: <20870@nixpkgs.nixlore.dev>
-References: <20870@nixpkgs.nixlore.dev>
+Subject: Re: hp-setup does not work (GPG command not found)
+Date: Sun, 14 Sep 2025 20:42:45 +0000
+Message-ID: <20892.c3289880981@nixpkgs.nixlore.dev>
+In-Reply-To: <20892@nixpkgs.nixlore.dev>
+References: <20892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20870
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20892#issuecomment-3289880981
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://wiki.nixos.org/wiki/Printing#Setting_up_HP_printers_with_proprietary_drivers I think this would help
