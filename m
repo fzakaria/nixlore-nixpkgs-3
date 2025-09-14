@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of "darwin.usr-include"
-Date: Sat, 31 May 2025 18:35:52 +0000
-Message-ID: <26010.closed.1748716552@nixpkgs.nixlore.dev>
-In-Reply-To: <26010@nixpkgs.nixlore.dev>
-References: <26010@nixpkgs.nixlore.dev>
+Subject: Re: 3Q UN50 wireless adapter doesn't work
+Date: Sun, 14 Sep 2025 20:52:43 +0000
+Message-ID: <25963.c3289887391@nixpkgs.nixlore.dev>
+In-Reply-To: <25963@nixpkgs.nixlore.dev>
+References: <25963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26010
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25963#issuecomment-3289887391
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is either fixed by newer version or will never be fixed
