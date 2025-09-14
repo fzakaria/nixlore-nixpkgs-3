@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xarchiver fails to open a zip file due to missing binary `zipinfo`
-Date: Mon, 28 Oct 2024 14:11:58 +0000
-Message-ID: <34933.closed.1730124718@nixpkgs.nixlore.dev>
-In-Reply-To: <34933@nixpkgs.nixlore.dev>
-References: <34933@nixpkgs.nixlore.dev>
+Subject: Re: Keep LVM Cache configuration persistent between reboots
+Date: Sun, 14 Sep 2025 23:07:25 +0000
+Message-ID: <34951.closed.1757891245@nixpkgs.nixlore.dev>
+In-Reply-To: <34951@nixpkgs.nixlore.dev>
+References: <34951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34933
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34951
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as a duplicate.
