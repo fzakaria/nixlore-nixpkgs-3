@@ -1,15 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: fcitx sogou pinyin
-Date: Sun, 16 Feb 2025 13:28:55 +0000
-Message-ID: <53085.closed.1739712535@nixpkgs.nixlore.dev>
-In-Reply-To: <53085@nixpkgs.nixlore.dev>
-References: <53085@nixpkgs.nixlore.dev>
+Subject: Re: Some packages do not use absolute gapplication path in desktop files
+Date: Sun, 14 Sep 2025 20:17:33 +0000
+Message-ID: <53111.c3289862385@nixpkgs.nixlore.dev>
+In-Reply-To: <53111@nixpkgs.nixlore.dev>
+References: <53111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53085
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53111#issuecomment-3289862385
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+It seems consensus now is to remove absolute paths, closing as duplicate for now
