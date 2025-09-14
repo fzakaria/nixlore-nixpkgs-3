@@ -1,16 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchpatch: ignores file renames
-Date: Fri, 29 Aug 2025 16:27:52 +0000
-Message-ID: <32084.c3237594803@nixpkgs.nixlore.dev>
-In-Reply-To: <32084@nixpkgs.nixlore.dev>
-References: <32084@nixpkgs.nixlore.dev>
+Subject: Re: nixos/doc/manual: incompatibilities are not reflected
+Date: Sun, 14 Sep 2025 22:45:28 +0000
+Message-ID: <32156.c3289990233@nixpkgs.nixlore.dev>
+In-Reply-To: <32156@nixpkgs.nixlore.dev>
+References: <32156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32084#issuecomment-3237594803
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32156#issuecomment-3289990233
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be fixed in https://github.com/twaugh/patchutils/pull/103 (same upstream issue is https://github.com/twaugh/patchutils/issues/22)
-Most likely we'd need a new `fetchpatch3`.
+Making this tracking for now
