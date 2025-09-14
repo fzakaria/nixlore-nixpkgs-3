@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] make nixos.stateVersion mandatory
-Date: Fri, 20 Dec 2024 22:02:02 +0000
-Message-ID: <65314.closed.1734732122@nixpkgs.nixlore.dev>
-In-Reply-To: <65314@nixpkgs.nixlore.dev>
-References: <65314@nixpkgs.nixlore.dev>
+Subject: Re: Python script packaged with (python3.withPackages ...) as build input not working on Darwin (shebang issue?)
+Date: Sun, 14 Sep 2025 21:48:38 +0000
+Message-ID: <65351.closed.1757886518@nixpkgs.nixlore.dev>
+In-Reply-To: <65351@nixpkgs.nixlore.dev>
+References: <65351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65314
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65351
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed as a duplicate.
