@@ -1,15 +1,24 @@
-From: "rht" <rht@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: vpn-gate
-Date: Thu, 12 Dec 2024 11:33:37 +0000
-Message-ID: <54397.c2538636492@nixpkgs.nixlore.dev>
+Date: Thu, 18 Sep 2025 15:49:53 +0000
+Message-ID: <54397.c3308243975@nixpkgs.nixlore.dev>
 In-Reply-To: <54397@nixpkgs.nixlore.dev>
 References: <54397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54397#issuecomment-2538636492
-X-GitHub-Login: rht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54397#issuecomment-3308243975
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I remembered seeing the Go version and used it for a while too. There is also https://github.com/Hayao0819/nm-vpngate, already packaged in AUR.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
