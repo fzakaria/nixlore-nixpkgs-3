@@ -1,18 +1,24 @@
-From: "NicolasGuilloux" <NicolasGuilloux@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sidequest No GSettings schemas
-Date: Tue, 15 Jul 2025 09:38:04 +0000
-Message-ID: <88781.c3072909177@nixpkgs.nixlore.dev>
-In-Reply-To: <88781@nixpkgs.nixlore.dev>
-References: <88781@nixpkgs.nixlore.dev>
+Subject: Re: Python - huggingface's neuralcoref for spaCy
+Date: Thu, 18 Sep 2025 15:49:38 +0000
+Message-ID: <88910.c3308242374@nixpkgs.nixlore.dev>
+In-Reply-To: <88910@nixpkgs.nixlore.dev>
+References: <88910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88781#issuecomment-3072909177
-X-GitHub-Login: NicolasGuilloux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/88910#issuecomment-3308242374
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello! Sorry, I didn't see the first comment.
-It has been a long time, and I don't remember how I had it fixed. From what I can remember, just an update fixed it. Maybe it was a side effect from another program installed on the machine.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-I'm sorry, I don't have more information but feel free to open another issue :)
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
