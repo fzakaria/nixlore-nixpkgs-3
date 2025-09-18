@@ -1,47 +1,24 @@
-From: "foopub" <foopub@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotifyd service doesn't work
-Date: Mon, 26 May 2025 20:36:17 +0000
-Message-ID: <71362.c2910594334@nixpkgs.nixlore.dev>
-In-Reply-To: <71362@nixpkgs.nixlore.dev>
-References: <71362@nixpkgs.nixlore.dev>
+Subject: Re: chromium versions that match `puppeteer` release versions.
+Date: Thu, 18 Sep 2025 16:00:18 +0000
+Message-ID: <71179.c3308295207@nixpkgs.nixlore.dev>
+In-Reply-To: <71179@nixpkgs.nixlore.dev>
+References: <71179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71362#issuecomment-2910594334
-X-GitHub-Login: foopub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71179#issuecomment-3308295207
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use pipewire. Since sudo -u spotifyd speaker-test gave the same error, the problem is clearly with pipewire user control, not spotifyd itself.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Solution here WORKS for me:
-https://discourse.nixos.org/t/pipewire-host-not-found-and-is-inactive/41533
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-```
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    systemWide = true;
-  };
-  services.spotifyd = {
-    enable = true;
-    settings.global = {
-      device_name = "Spotifyd_NixOS";
-      device_type = "home_thing";
-      backend = "alsa";
-      volume_controller = "none";
-      initial_volume = 100;
-      audio_format = "S32";
-      bitrate = 320;
-      no_audio_cache = false;
-      volume_normalisation = false;
-      autoplay = false;
-      disable_discovery = true;
-      use_mpris = false;
-    };
-  };
-  systemd.services.spotifyd.serviceConfig.SupplementaryGroups = [ "pipewire" ];
-```
-I ran spotifyd as user to create the credentials.json and simply copied the file from my user cache to the one that's hardcoded in the package. On that note the cache dir in the spotifyd config gets overridden by the command line --cache-path arg https://github.com/NixOS/nixpkgs/blob/7c43f080a7f28b2774f3b3f43234ca11661bf334/nixos/modules/services/audio/spotifyd.nix#L67
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
