@@ -1,15 +1,24 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (nixos-install & nixos-enter) Chroot cannot resolve dns names
-Date: Fri, 09 May 2025 19:34:44 +0000
-Message-ID: <39665.c2867700131@nixpkgs.nixlore.dev>
-In-Reply-To: <39665@nixpkgs.nixlore.dev>
-References: <39665@nixpkgs.nixlore.dev>
+Subject: Re: package request: eureka
+Date: Thu, 18 Sep 2025 15:49:56 +0000
+Message-ID: <39719.c3308244400@nixpkgs.nixlore.dev>
+In-Reply-To: <39719@nixpkgs.nixlore.dev>
+References: <39719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39665#issuecomment-2867700131
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39719#issuecomment-3308244400
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philipwilk: It might be a good idea to create a new issue, for visibility. Linking back here is good.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
