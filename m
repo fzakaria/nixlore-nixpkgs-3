@@ -1,15 +1,24 @@
-From: "yVieta" <yVieta@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make the Erlang and Java grades optional for Mercury
-Date: Fri, 12 Sep 2025 07:56:45 +0000
-Message-ID: <74142.c3284188308@nixpkgs.nixlore.dev>
-In-Reply-To: <74142@nixpkgs.nixlore.dev>
-References: <74142@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Prospect Mail
+Date: Thu, 18 Sep 2025 15:49:44 +0000
+Message-ID: <74257.c3308242905@nixpkgs.nixlore.dev>
+In-Reply-To: <74257@nixpkgs.nixlore.dev>
+References: <74257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74142#issuecomment-3284188308
-X-GitHub-Login: yVieta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74257#issuecomment-3308242905
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I check to rebuild with beamMinimalPackages.erlang.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
