@@ -1,15 +1,37 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: onlyoffice-documentserver
-Date: Wed, 30 Dec 2026 03:00:05 +0000
-Message-ID: <607576.c8208047625@nixpkgs.nixlore.dev>
-In-Reply-To: <607576@nixpkgs.nixlore.dev>
-References: <607576@nixpkgs.nixlore.dev>
+Subject: documentation: General advice on handling package name conflicts
+Date: Thu, 18 Sep 2025 09:04:41 +0000
+Message-ID: <443984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607576#issuecomment-8208047625
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443984
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20250918090441.3GRnI6BzrZAQv3UgmijEezlhJbf_Khr58dt0Y34T140@z>
 
-got it to build again but when testing it turns out it fails with a puzzling javascript problems (something is undefined that really shouldn't be, don't see why, doesn't seem to be anywhere near something that changed...)
+Generally when two unrelated softwares have the same name by coincidence, how to name their packages respectively? There does not seem to be a clear documentation on this.
+
+I encountered this at https://github.com/NixOS/nixpkgs/pull/389345#issuecomment-3091505635.
+
+---
+
+Seems that this issue has effectively become a tracking issue for naming conflicts, so I am adding the tracking label.
+
+Packages with naming conflicts:
+
+- `celeste` (dropped in #562439) `celestegame`
+- `chatgpt-cli` `kardolus-chatgpt-cli`
+- `github-copilot-cli` https://github.com/NixOS/nixpkgs/issues/455655#issuecomment-3447838202
+- `lux` `lux-cli`
+- `vesta` `vesta-viewer`
+
+Unmerged packages with naming conflicts:
+
+- `bonsai` `bonsai-tui` #590588
+- `nexus` `matrix-nexus` #589765
+- `deepseek-harness-desktop` https://github.com/NixOS/nixpkgs/pull/567080#issuecomment-8163437976
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/443984
