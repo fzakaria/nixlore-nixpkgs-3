@@ -1,29 +1,21 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "farnoy" <farnoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: SUID wrappers (i.e. `sudo`) do not work in FHSEnvs
-Date: Tue, 22 Apr 2025 14:45:51 +0000
-Message-ID: <69338.c2821578170@nixpkgs.nixlore.dev>
+Date: Sun, 21 Sep 2025 21:04:50 +0000
+Message-ID: <69338.c3316261996@nixpkgs.nixlore.dev>
 In-Reply-To: <69338@nixpkgs.nixlore.dev>
 References: <69338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69338#issuecomment-2821578170
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69338#issuecomment-3316261996
+X-GitHub-Login: farnoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nix-shell -E '{pkgs ? import <nixpkgs> {} }: (pkgs.buildFHSUserEnv { name = "test"; targetPkgs = _: [];}).env'
+Has anyone figured out a replacement with systemd-run/run0? I wanted to create a policy so that commands with a prefix:
 
-FWIW you can use `sudo` *before* entering that shell, and then you'll be `root` within it. However, you still won't be able to run `sudo`. Not sure if it helps:
-```shell
- yajo  sudo nix-shell -E '{pkgs ? import <nixpkgs> {} }: (pkgs.buildFHSUserEnv { name = "test"; targetPkgs = pkgs: (with pkgs; [ sudo ]);}).env'
-
-[root@iceland:/home/yajo]# whoami
-root
-
-[root@iceland:/home/yajo]# sudo whoami
-sudo: unable to initialize PAM: Error crítico: cancelación inmediata
-
-[root@iceland:/home/yajo]# 
-exit
 ```
+systemd-run --scope -p AllowedCPUs=0-7 --slice=whatever.slice -- chrt -f 1 sudo -Eu $USER ...
+```
+
+Would be auto-accepted by polkit (I think that should be secure except for the denial of service if you misconfigure AllowedCPUs? maybe needs hardcoded binary paths to /run/current-system/sw/bin?), but systemd-run uses the generic `org.freedesktop.systemd1.manage-units` policy which just exposes the unit name and verb - `start` in this case. So there's no way to match on the prefix and validate the specific command being run as far as I can see.
