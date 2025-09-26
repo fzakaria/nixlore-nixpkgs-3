@@ -1,19 +1,31 @@
-From: "sorpaas" <sorpaas@users.noreply.github.com>
+From: "furdiburd" <furdiburd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Container network interfaces dependency loop
-Date: Tue, 16 Sep 2025 13:14:45 +0000
-Message-ID: <75951.c3298721800@nixpkgs.nixlore.dev>
-In-Reply-To: <75951@nixpkgs.nixlore.dev>
-References: <75951@nixpkgs.nixlore.dev>
+Subject: Re: BD+ decoding library does not work
+Date: Fri, 26 Sep 2025 17:26:26 +0000
+Message-ID: <75646.c3339750615@nixpkgs.nixlore.dev>
+In-Reply-To: <75646@nixpkgs.nixlore.dev>
+References: <75646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75951#issuecomment-3298721800
-X-GitHub-Login: sorpaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75646#issuecomment-3339750615
+X-GitHub-Login: furdiburd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What worked well for me is to change this line:
+I had the same issue today, in short all you need to do to get vlc working with blurays is adding this code to your config from asininemonkey 
 
-https://github.com/NixOS/nixpkgs/blob/e762586fba363ce93bf0e4f549e6d44c024dd71e/nixos/modules/virtualisation/nixos-containers.nix#L193
+> { config, pkgs, ... }:
+> 
+> let
+>   libbluray = pkgs.libbluray.override {
+>     withAACS = true;
+>     withBDplus = true;
+>     withJava = true;
+>   };
+> 
+>   vlc = pkgs.vlc.override { inherit libbluray; };
+> in
+> 
+> { environment.systemPackages = [ vlc ] }` 
 
-From `--notify-ready=yes` to `--notify-ready=no`. This will then run the post start script immediately after the container init process is started. Unless you have complicated inter-dependency between containers / services, I would argue this is almost always the better choice.
+then download the keydb.cfg from somewhere (you can find sources for it easily with a search engine) then create the folder aacs  in config then copy the keydb.cfg  there (~/.config/aacs/) and rename it to KEYDB.cfg
