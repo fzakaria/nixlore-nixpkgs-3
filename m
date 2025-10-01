@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X won't start with Nvidia or Nouveau drivers on GTX 860M
-Date: Tue, 22 Oct 2024 09:40:11 +0000
-Message-ID: <7696.c2428792733@nixpkgs.nixlore.dev>
-In-Reply-To: <7696@nixpkgs.nixlore.dev>
-References: <7696@nixpkgs.nixlore.dev>
+Subject: Re: crontab not able to read a user crontab from a file
+Date: Wed, 01 Oct 2025 08:03:02 +0000
+Message-ID: <7730.c3355201131@nixpkgs.nixlore.dev>
+In-Reply-To: <7730@nixpkgs.nixlore.dev>
+References: <7730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7696#issuecomment-2428792733
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7730#issuecomment-3355201131
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If any one comes across this, I was able to get mine working with `videoDrivers = [ "modesetting" "nvidia" ];` instead of `["intel" "nvidia"]`
+i believe this is duplicate of #54827
