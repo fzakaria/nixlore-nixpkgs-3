@@ -1,15 +1,15 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecate packageOverrides?
-Date: Wed, 14 May 2025 10:28:09 +0000
-Message-ID: <43266.c2879668649@nixpkgs.nixlore.dev>
-In-Reply-To: <43266@nixpkgs.nixlore.dev>
-References: <43266@nixpkgs.nixlore.dev>
+Subject: Re: heavy screen flickering in recording
+Date: Wed, 01 Oct 2025 11:47:32 +0000
+Message-ID: <43434.c3355951323@nixpkgs.nixlore.dev>
+In-Reply-To: <43434@nixpkgs.nixlore.dev>
+References: <43434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43266#issuecomment-2879668649
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43434#issuecomment-3355951323
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overlays cannot be used with nixops (as far as I know), whereas packageOverrides can.
+Closing as stale, if still an issue please comment
