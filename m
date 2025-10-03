@@ -1,25 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] mlibc: init at 7.0.0
-Date: Tue, 12 Aug 2025 13:16:11 +0000
-Message-ID: <371092.rc2269813664@nixpkgs.nixlore.dev>
-In-Reply-To: <371092.patch.7b1703988bee@nixpkgs.nixlore.dev>
-References: <371092@nixpkgs.nixlore.dev> <371092.patch.7b1703988bee@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 08:02:49 +0000
+Message-ID: <371092.rc2401134474@nixpkgs.nixlore.dev>
+In-Reply-To: <371092.patch.387fdf343c75@nixpkgs.nixlore.dev>
+References: <371092@nixpkgs.nixlore.dev> <371092.patch.387fdf343c75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#discussion_r2269813664
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#discussion_r2401134474
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20250812131611.rjqKVJ5kdxHyOnrft39iKTnNxq7lxN1t-v8-DbelFnM@z>
+Message-ID: <20251003080249.3za8TArVjI5QhWjYldp3vyCK9c9fYEOnMcJ71TTOD-g@z>
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -241,7 +243,8 @@ let
->              (
->                isAndroid
->                || isGnu
-> -              || isMusl # Linux (allows multiple libcs)
-> +              || isMusl
-> +              || isMlibc # Linux (allows multiple libcs)
+> diff --git a/pkgs/by-name/ml/mlibc/package.nix b/pkgs/by-name/ml/mlibc/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +      # These are the only platforms supported by both mlibc and nixpkgs
+> +      "aarch64-linux"
+> +      "i686-linux"
+> +      "loongarch64-linux"
+> +      "m68k-linux"
+> +      "riscv64-linux"
+> +      "x86_64-linux"
+> +    ];
 
-The comment should probably stay at musl, right?
+So it's a portable libc, but only supports Linux?
