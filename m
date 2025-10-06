@@ -1,15 +1,15 @@
-From: "0009-0009-1013-986X" <0009-0009-1013-986X@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package abrt & co.
-Date: Thu, 18 Sep 2025 16:07:42 +0000
-Message-ID: <40550.c3308330162@nixpkgs.nixlore.dev>
-In-Reply-To: <40550@nixpkgs.nixlore.dev>
-References: <40550@nixpkgs.nixlore.dev>
+Subject: Re: tt-rss: Postgres database connection fails
+Date: Mon, 06 Oct 2025 15:35:08 +0000
+Message-ID: <40437.c3372341846@nixpkgs.nixlore.dev>
+In-Reply-To: <40437@nixpkgs.nixlore.dev>
+References: <40437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40550#issuecomment-3308330162
-X-GitHub-Login: 0009-0009-1013-986X
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40437#issuecomment-3372341846
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar, do you intend to?
+closing because [tt-rss was removed](https://github.com/NixOS/nixpkgs/pull/448401)
