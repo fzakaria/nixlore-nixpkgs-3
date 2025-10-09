@@ -1,28 +1,33 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fail2ban-dashboard: init at 0.6.5, add service module
-Date: Thu, 09 Oct 2025 13:26:52 +0000
-Message-ID: <429780.rc2416797654@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 13:27:58 +0000
+Message-ID: <429780.rc2416801152@nixpkgs.nixlore.dev>
 In-Reply-To: <429780.patch.88d70c44e1b1@nixpkgs.nixlore.dev>
 References: <429780@nixpkgs.nixlore.dev> <429780.patch.88d70c44e1b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r2416797654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r2416801152
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20251009132652.m048UFMGLle2hXmDH5wFAGthGQpZ6cWrk2435qcycxg@z>
+Message-ID: <20251009132758.Q3mjD28lLeEA_7ABzlbNdY0sbLkrD4P-90nNaDrfCik@z>
 
 > diff --git a/nixos/modules/services/security/fail2ban-dashboard.nix b/nixos/modules/services/security/fail2ban-dashboard.nix
 > @@ -0,0 +1,100 @@
 > [...]
+> +        ProtectKernelModules = true;
+> +        ProtectKernelTunables = true;
+> +        ProtectProc = "noaccess";
+> +        ProtectSystem = "strict";
+> +        RemoveIPC = true;
+> +        RestrictAddressFamilies = [
 > +          "AF_INET"
 > +          "AF_INET6"
-> +        ];
-> +        RestrictNamespaces = true;
-> +        RestrictRealtime = true;
-> +        RestrictSUIDSGID = true;
-> +        RuntimeDirectory = "fail2ban-dashboard";
-> +        RuntimeDirectoryMode = "0750";
 
-This doesn't seem to be used anywhere: https://github.com/search?q=repo%3Awebishdev%2Ffail2ban-dashboard%20%2Frun&type=code
+It's probably going to want to talk `AF_UNIX` if it wants access to fail2ban's socket.
+
+```suggestion
+          "AF_INET6"
+          "AF_UNIX"
+```
