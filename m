@@ -1,16 +1,18 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fail2ban-dashboard: init at 0.6.5, add service module
-Date: Thu, 09 Oct 2025 14:18:59 +0000
-Message-ID: <429780.c3386105527@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 15:35:51 +0000
+Message-ID: <429780.c3386339706@nixpkgs.nixlore.dev>
 In-Reply-To: <429780@nixpkgs.nixlore.dev>
 References: <429780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#issuecomment-3386105527
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#issuecomment-3386339706
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20251009141859.2PYfrH6UJadQi4CtpOa0fk_3dB5fqaOm_MbWtAs9EC8@z>
+Message-ID: <20251009153551.Q9nFqFL_Cj3GcvhcOaZr5bOZIE9Ch_Y60cqpgC2d0Dw@z>
 
-Here we go.
+> If you care, feel free to push patches
+
+Pushed the rest of the suggested updates, and squashed the commits :+1:
