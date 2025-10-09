@@ -1,28 +1,28 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fail2ban-dashboard: init at 0.6.5, add service module
-Date: Thu, 09 Oct 2025 13:32:46 +0000
-Message-ID: <429780.rc2416816495@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 13:35:48 +0000
+Message-ID: <429780.rc2416825608@nixpkgs.nixlore.dev>
 In-Reply-To: <429780.patch.88d70c44e1b1@nixpkgs.nixlore.dev>
 References: <429780@nixpkgs.nixlore.dev> <429780.patch.88d70c44e1b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r2416816495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r2416825608
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20251009133246.ISXNSbw1g8w94BV8dMdkxhSwK7sl_JHJHzJn6hldgYQ@z>
+Message-ID: <20251009133548.87FiYCPEVya25r-q2ngJNv8Z5iW_Cm9n9MHgTXcyJxY@z>
 
 > diff --git a/nixos/modules/services/security/fail2ban-dashboard.nix b/nixos/modules/services/security/fail2ban-dashboard.nix
 > @@ -0,0 +1,100 @@
 > [...]
+> +      partOf = lib.optional config.networking.firewall.enable "firewall.service";
+> +
+> +      serviceConfig = {
 > +        Restart = "always";
 > +        ExecStart = "${cfg.package} --port ${cfg.port} --cache-dir ${cfg.cacheLocation}";
 > +
 > +        DynamicUser = true;
 > +        UMask = "0077";
-> +        LockPersonality = true;
-> +        LogsDirectory = "fail2ban-dashboard";
-> +        LogsDirectoryMode = "0750";
 
-This is not used anywhere either, right?
+It is a bit weird to set UMask to `0077` and then set all the directory modes to `0750`. I suppose since the service is `DynamicUser` and has no group defined, it would be better to just set all directory modes to `0700` instead?
