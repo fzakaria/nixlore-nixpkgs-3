@@ -1,108 +1,30 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fail2ban-dashboard: Add nixos test
-Date: Thu, 31 Jul 2025 08:49:34 +0000
-Message-ID: <429780.patch.168890035bef@nixpkgs.nixlore.dev>
-In-Reply-To: <429780@nixpkgs.nixlore.dev>
-References: <429780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fail2ban-dashboard: init at 0.6.5, add service module
+Date: Thu, 09 Oct 2025 13:12:59 +0000
+Message-ID: <429780.rc2416756286@nixpkgs.nixlore.dev>
+In-Reply-To: <429780.patch.168890035bef@nixpkgs.nixlore.dev>
+References: <429780@nixpkgs.nixlore.dev> <429780.patch.168890035bef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780/commits/168890035befe612b7e5402843a0666367dfd0b3
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r2416756286
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20251009131259.u3NhbSm4TGvtI0DAX9QDgVRPOiT7LlhC13YnTp-_oJg@z>
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/fail2ban-dashboard.nix            | 42 +++++++++++++++++++
- .../by-name/fa/fail2ban-dashboard/package.nix |  8 ++++
- 3 files changed, 51 insertions(+)
- create mode 100644 nixos/tests/fail2ban-dashboard.nix
+> diff --git a/pkgs/by-name/fa/fail2ban-dashboard/package.nix b/pkgs/by-name/fa/fail2ban-dashboard/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    tag = "v${version}";
+> +    hash = "sha256-MQ0gPdMcdPDtXMOULLZ1cU8HuDioGi47wmcZ2/iClug=";
+> +  };
+> +
+> +  vendorHash = "sha256-HYCr0tZebhBE7jTB/ec1JZr4dT1WUsCjpdXN97r1Jes=";
+> +
+> +  meta = {
+> +    description = "web based dashboard for fail2ban";
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 5a752dc1ff57..b19ef551be16 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -640,6 +640,7 @@ in
-   extra-initrd = import ./extra-initrd.nix { inherit runTest; };
-   facter = runTest ./facter;
-   fail2ban = runTest ./fail2ban.nix;
-+  fail2ban-dashboard = runTest ./fail2ban-dashboard.nix;
-   fakeroute = runTest ./fakeroute.nix;
-   falco = runTest ./falco.nix;
-   fancontrol = runTest ./fancontrol.nix;
-diff --git a/nixos/tests/fail2ban-dashboard.nix b/nixos/tests/fail2ban-dashboard.nix
-new file mode 100644
-index 000000000000..8bac74ba57b1
---- /dev/null
-+++ b/nixos/tests/fail2ban-dashboard.nix
-@@ -0,0 +1,42 @@
-+{ pkgs, ... }:
-+{
-+  name = "fail2ban-dashboard";
-+
-+  nodes.machine = _: {
-+    services.fail2ban = {
-+      enable = true;
-+      bantime-increment.enable = true;
-+    };
-+
-+    services.fail2ban-dashboard = {
-+      enable = true;
-+      authPasswordFile = pkgs.writeText "auth-password" "hunter2";
-+      settings = {
-+        address = "127.0.0.1:5123";
-+        auth-user = "admin";
-+        metrics = true;
-+        metrics-address = "127.0.0.1:9101";
-+      };
-+    };
-+
-+    environment.systemPackages = [ pkgs.curl ];
-+  };
-+
-+  testScript = ''
-+    start_all()
-+
-+    machine.wait_for_unit("fail2ban.service")
-+    machine.wait_for_unit("fail2ban-dashboard.service")
-+
-+    machine.wait_until_succeeds(
-+        "journalctl -u fail2ban-dashboard --no-pager | grep -q 'fail2ban version found'"
-+    )
-+    machine.fail(
-+        "journalctl -u fail2ban-dashboard --no-pager | grep -q 'Could not connect to fail2ban socket'"
-+    )
-+
-+    machine.fail("curl --fail http://localhost:5123")
-+    machine.succeed("curl --fail -u admin:hunter2 http://localhost:5123")
-+    machine.succeed("curl --fail http://localhost:9101/metrics")
-+  '';
-+}
-diff --git a/pkgs/by-name/fa/fail2ban-dashboard/package.nix b/pkgs/by-name/fa/fail2ban-dashboard/package.nix
-index d3fdeee26e67..bd233ce15cb9 100644
---- a/pkgs/by-name/fa/fail2ban-dashboard/package.nix
-+++ b/pkgs/by-name/fa/fail2ban-dashboard/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildGo127Module,
-   fetchFromGitHub,
-+  nixosTests,
- }:
- 
- buildGo127Module rec {
-@@ -18,6 +19,13 @@ buildGo127Module rec {
- 
-   vendorHash = "sha256-aCQ8KhoQ27pjjce5CpYNX4817EXDyDLCB+/1M0plQnc=";
- 
-+  ldflags = [
-+    "-s"
-+    "-X main.Version=${version}"
-+  ];
-+
-+  passthru.tests.nixos = nixosTests.fail2ban-dashboard;
-+
-   meta = {
-     description = "Web based dashboard for fail2ban";
-     homepage = "https://github.com/webishdev/fail2ban-dashboard";
+```suggestion
+    description = "Web based dashboard for fail2ban";
+```
