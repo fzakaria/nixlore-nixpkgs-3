@@ -1,31 +1,33 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fail2ban-dashboard: init at 0.6.5, add service module
-Date: Thu, 09 Oct 2025 13:13:52 +0000
-Message-ID: <429780.rc2416758777@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 13:15:32 +0000
+Message-ID: <429780.rc2416763773@nixpkgs.nixlore.dev>
 In-Reply-To: <429780.patch.43f9cd880899@nixpkgs.nixlore.dev>
 References: <429780@nixpkgs.nixlore.dev> <429780.patch.43f9cd880899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r2416758777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r2416763773
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20251009131352.CZ0XXq1BSj6a2Kglffj1nS2lNNFh9o7DC6FkmJx13yI@z>
+Message-ID: <20251009131532.FPOjiaX3uA1YYEMpGz8ZggsllBqYK1CSZ_moLT_kGcs@z>
 
 > diff --git a/pkgs/by-name/fa/fail2ban-dashboard/package.nix b/pkgs/by-name/fa/fail2ban-dashboard/package.nix
 > @@ -0,0 +1,27 @@
 > [...]
-> +    hash = "sha256-MQ0gPdMcdPDtXMOULLZ1cU8HuDioGi47wmcZ2/iClug=";
-> +  };
 > +
 > +  vendorHash = "sha256-HYCr0tZebhBE7jTB/ec1JZr4dT1WUsCjpdXN97r1Jes=";
 > +
 > +  meta = {
 > +    description = "web based dashboard for fail2ban";
 > +    homepage = "https://github.com/webishdev/fail2ban-dashboard";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ matthiasbeyer ];
+
+I think it's fair to assume linux is the only intended platform, considering the `--socket` default and binary distributions.
 
 ```suggestion
-    homepage = "https://github.com/webishdev/fail2ban-dashboard";
-    changelog = "https://github.com/webishdev/fail2ban-dashboard/releases/tag/${src.tag}";
+    maintainers = with lib.maintainers; [ matthiasbeyer ];
+    platforms = lib.platforms.linux;
 ```
