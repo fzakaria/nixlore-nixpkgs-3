@@ -1,30 +1,30 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fail2ban-dashboard: init at 0.6.5, add service module
-Date: Thu, 09 Oct 2025 13:22:21 +0000
-Message-ID: <429780.rc2416783360@nixpkgs.nixlore.dev>
-In-Reply-To: <429780.patch.86a610e57de0@nixpkgs.nixlore.dev>
-References: <429780@nixpkgs.nixlore.dev> <429780.patch.86a610e57de0@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 13:23:11 +0000
+Message-ID: <429780.rc2416785808@nixpkgs.nixlore.dev>
+In-Reply-To: <429780.patch.88d70c44e1b1@nixpkgs.nixlore.dev>
+References: <429780@nixpkgs.nixlore.dev> <429780.patch.88d70c44e1b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r2416783360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r2416785808
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20251009132221.W033GsnZbDuOfq0W-ySRU94OvdBogyfBhmmOogJVoew@z>
+Message-ID: <20251009132311.t4CQLuevhb2IHITRHiIfbjIF9Vt0AmRlcUOK1m7mDDQ@z>
 
-> diff --git a/nixos/tests/fail2ban-dashboard.nix b/nixos/tests/fail2ban-dashboard.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/nixos/modules/services/security/fail2ban-dashboard.nix b/nixos/modules/services/security/fail2ban-dashboard.nix
+> @@ -0,0 +1,100 @@
 > [...]
+> +      enable = lib.mkEnableOption "fail2ban-dashboard";
 > +
-> +  testScript = ''
-> +    start_all()
+> +      package = lib.mkPackageOption pkgs "fail2ban-dashboard" { };
 > +
-> +    machine.wait_for_unit("fail2ban.service")
-> +    machine.wait_for_unit("fail2ban-dashboard.service")
-> +
-> +    machine.succeed("curl localhost:5123")
+> +      port = lib.mkOption {
+> +        type = lib.types.port;
+> +        description = "The port to listen on";
+> +        default = 3000; # This is not configurable right now: https://github.com/webishdev/fail2ban-dashboard/issues/1
 
 ```suggestion
-    machine.succeed("curl --fail http://localhost:5123")
+        default = 3000;
 ```
