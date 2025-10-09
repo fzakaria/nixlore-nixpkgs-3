@@ -1,33 +1,32 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] fail2ban-dashboard: init at 0.6.5, add service module
-Date: Thu, 09 Oct 2025 13:27:58 +0000
-Message-ID: <429780.rc2416801152@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 13:29:00 +0000
+Message-ID: <429780.rc2416804521@nixpkgs.nixlore.dev>
 In-Reply-To: <429780.patch.c93224d0bc9f@nixpkgs.nixlore.dev>
 References: <429780@nixpkgs.nixlore.dev> <429780.patch.c93224d0bc9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r2416801152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r2416804521
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20251009132758.8_XAD2T20_EB9_NfWXSvCiJ4aF4ZuRPCaR_izEMcDmw@z>
+Message-ID: <20251009132900.uuSBeocXQfqw9fhugizgop5Bcft3dqnfr6I7XVBt8j0@z>
 
 > diff --git a/nixos/modules/services/security/fail2ban-dashboard.nix b/nixos/modules/services/security/fail2ban-dashboard.nix
 > @@ -0,0 +1,100 @@
 > [...]
-> +        ProtectKernelModules = true;
-> +        ProtectKernelTunables = true;
-> +        ProtectProc = "noaccess";
-> +        ProtectSystem = "strict";
-> +        RemoveIPC = true;
-> +        RestrictAddressFamilies = [
-> +          "AF_INET"
-> +          "AF_INET6"
+> +      }
+> +    ];
+> +
+> +    systemd.services.fail2ban-dashboard = {
+> +      description = "fail2ban-dashboard";
+> +      requires = [ "network.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      after = lib.optionals config.services.fail2ban.enable [ "fail2ban.service" ];
 
-It's probably going to want to talk `AF_UNIX` if it wants access to fail2ban's socket.
+Due to the assertion, this should always be true, right?
 
 ```suggestion
-          "AF_INET6"
-          "AF_UNIX"
+      after = [ "fail2ban.service" ];
 ```
