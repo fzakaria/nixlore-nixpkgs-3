@@ -1,31 +1,31 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fail2ban-dashboard: init at 0.6.5, add service module
-Date: Thu, 09 Oct 2025 13:45:23 +0000
-Message-ID: <429780.rc2416855568@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2025 13:45:47 +0000
+Message-ID: <429780.rc2416856965@nixpkgs.nixlore.dev>
 In-Reply-To: <429780.patch.278912a48d29@nixpkgs.nixlore.dev>
 References: <429780@nixpkgs.nixlore.dev> <429780.patch.278912a48d29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r2416855568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r2416856965
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20251009134523.LxPBHIlEVVzGTVvJFvoYFm2JUYh562P58JfRD7Ln3cM@z>
+Message-ID: <20251009134547.0fOufe1doOeOLty-0jHfZemWpyYJg_D2JSN2XFWtt7o@z>
 
 > diff --git a/nixos/modules/services/security/fail2ban-dashboard.nix b/nixos/modules/services/security/fail2ban-dashboard.nix
 > @@ -0,0 +1,100 @@
 > [...]
-> +}:
-> +let
-> +  cfg = config.services.fail2ban-dashboard;
-> +in
+> +        description = "The path of the folder where fail2ban-dashboard caches data in";
+> +        default = "/var/lib/fail2ban-dashboard/cache";
+> +      };
+> +    };
+> +  };
 > +
-> +{
-> +  ###### interface
+> +  ###### implementation
 > +
 
-I believe these comments are a legacy artifact, although I can't find out why atm.
+See `##### interface`
 
 ```suggestion
 ```
