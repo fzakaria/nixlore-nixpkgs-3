@@ -1,8 +1,8 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: gitlab-rake is broken as non-root
-Date: Wed, 15 Oct 2025 03:24:58 +0000
-Message-ID: <54490.closed.1760498698@nixpkgs.nixlore.dev>
+Date: Wed, 15 Oct 2025 03:26:19 +0000
+Message-ID: <54490.reopened.1760498779@nixpkgs.nixlore.dev>
 In-Reply-To: <54490@nixpkgs.nixlore.dev>
 References: <54490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Reopened.
