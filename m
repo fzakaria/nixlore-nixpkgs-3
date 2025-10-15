@@ -1,15 +1,15 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemtap: --ldd skipped: unsupported interpreter
-Date: Wed, 15 Oct 2025 03:29:24 +0000
-Message-ID: <54503.closed.1760498964@nixpkgs.nixlore.dev>
-In-Reply-To: <54503@nixpkgs.nixlore.dev>
-References: <54503@nixpkgs.nixlore.dev>
+Subject: Re: Default grub2 installer doesn't install correctly on macbook pro
+Date: Wed, 15 Oct 2025 03:34:34 +0000
+Message-ID: <54372.c3404391202@nixpkgs.nixlore.dev>
+In-Reply-To: <54372@nixpkgs.nixlore.dev>
+References: <54372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54372#issuecomment-3404391202
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closing as stale
