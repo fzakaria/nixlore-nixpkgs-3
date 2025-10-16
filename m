@@ -1,52 +1,272 @@
-From: "Peter3579" <Peter3579@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.slycot: init at 0.7.1
-Date: Wed, 02 Jul 2025 11:53:22 +0000
-Message-ID: <421765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slycot: init at 0.7.1
+Date: Thu, 16 Oct 2025 01:17:21 +0000
+Message-ID: <421765.c3408800985@nixpkgs.nixlore.dev>
+In-Reply-To: <421765@nixpkgs.nixlore.dev>
+References: <421765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421765
-X-GitHub-Login: Peter3579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421765#issuecomment-3408800985
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20250702115322.7vTW7Tlswv5-T8WJDbGDY5dMRazOUQ6HTiBlnU2PPtw@z>
+Message-ID: <20251016011721.dLueUVC-mMW71tsOwpDU2TakyUrBp8qei47vMvdY-mE@z>
 
-Python wrapper for included SLICOT Fortran library. The slycot library is needed for full functionality of the Python Control package.
-homepage: https://github.com/python-control/slycot
+## `nixpkgs-review` result
 
-Finally resolves: https://github.com/NixOS/nixpkgs/issues/416787
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-## Things done
+Command: `nixpkgs-review pr 421765`
+Commit: [`1e45e807152f0b2bd7c6822a9258cb11d092a4de`](https://github.com/NixOS/nixpkgs/commit/1e45e807152f0b2bd7c6822a9258cb11d092a4de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e45e807152f0b2bd7c6822a9258cb11d092a4de..pull/421765/head))
+Merge: [`246cece7f8a2a94a6ce2427d03b10adc52e4364c`](https://github.com/NixOS/nixpkgs/commit/246cece7f8a2a94a6ce2427d03b10adc52e4364c)
 
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18546248573
+
+---
+### `x86_64-linux`
+
+  :x: 8 packages failed to build:
+
+- python312Packages.control
+- python312Packages.control.dist
+- python312Packages.slycot
+- python312Packages.slycot.dist
+- python313Packages.control
+- python313Packages.control.dist
+- python313Packages.slycot
+- python313Packages.slycot.dist
 
 ---
 
-Add a :+1: [reaction] to [pull requests you find important].
+Error logs: `x86_64-linux`
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+python312Packages.slycot
+<pre>shrinking RPATHs of ELF executables and libraries in /nix/store/65p8jpxpy47rllcvcsmwhmf3vsad9y8b-python3.12-slycot-0.6.0-dist
+checking for references to /build/ in /nix/store/65p8jpxpy47rllcvcsmwhmf3vsad9y8b-python3.12-slycot-0.6.0-dist...
+patching script interpreter paths in /nix/store/65p8jpxpy47rllcvcsmwhmf3vsad9y8b-python3.12-slycot-0.6.0-dist
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: slycot
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+Disabled tests path glob &quot;doc/test_sphinxdocs.py&quot; does not match any paths. Aborting</pre>
+
+python313Packages.slycot
+<pre>shrinking RPATHs of ELF executables and libraries in /nix/store/k0qyhxgv9li0imll6ia7maraqbwkkya1-python3.13-slycot-0.6.0-dist
+checking for references to /build/ in /nix/store/k0qyhxgv9li0imll6ia7maraqbwkkya1-python3.13-slycot-0.6.0-dist...
+patching script interpreter paths in /nix/store/k0qyhxgv9li0imll6ia7maraqbwkkya1-python3.13-slycot-0.6.0-dist
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: slycot
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+Disabled tests path glob &quot;doc/test_sphinxdocs.py&quot; does not match any paths. Aborting</pre>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/421765
-base-commit: 32dbab6fb46eae24c367ac76c17dde1bd4a2e6cf
+### `aarch64-linux`
+
+  :x: 8 packages failed to build:
+
+- python312Packages.control
+- python312Packages.control.dist
+- python312Packages.slycot
+- python312Packages.slycot.dist
+- python313Packages.control
+- python313Packages.control.dist
+- python313Packages.slycot
+- python313Packages.slycot.dist
+
+---
+
+Error logs: `aarch64-linux`
+
+python312Packages.slycot
+<pre>shrinking RPATHs of ELF executables and libraries in /nix/store/a2j886kikj1nyw6qyd5w5k8id0m4vg93-python3.12-slycot-0.6.0-dist
+checking for references to /build/ in /nix/store/a2j886kikj1nyw6qyd5w5k8id0m4vg93-python3.12-slycot-0.6.0-dist...
+patching script interpreter paths in /nix/store/a2j886kikj1nyw6qyd5w5k8id0m4vg93-python3.12-slycot-0.6.0-dist
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: slycot
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+Disabled tests path glob &quot;doc/test_sphinxdocs.py&quot; does not match any paths. Aborting</pre>
+
+python313Packages.slycot
+<pre>shrinking RPATHs of ELF executables and libraries in /nix/store/x4nj8lqznms9rgzw5b2pd97lv1n6qhn7-python3.13-slycot-0.6.0-dist
+checking for references to /build/ in /nix/store/x4nj8lqznms9rgzw5b2pd97lv1n6qhn7-python3.13-slycot-0.6.0-dist...
+patching script interpreter paths in /nix/store/x4nj8lqznms9rgzw5b2pd97lv1n6qhn7-python3.13-slycot-0.6.0-dist
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: slycot
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+Disabled tests path glob &quot;doc/test_sphinxdocs.py&quot; does not match any paths. Aborting</pre>
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 8 packages failed to build:
+
+- python312Packages.control
+- python312Packages.control.dist
+- python312Packages.slycot
+- python312Packages.slycot.dist
+- python313Packages.control
+- python313Packages.control.dist
+- python313Packages.slycot
+- python313Packages.slycot.dist
+
+---
+
+Error logs: `x86_64-darwin`
+
+python312Packages.slycot
+<pre>stripping (with command strip and flags -S) in  /nix/store/2q5xnc44dwcz9kmq3xp6vzyr3h56zwm3-python3.12-slycot-0.6.0/lib
+checking for references to /nix/build/nix-45544-3837066782/ in /nix/store/78yfyisdx1slgwkc38gwlkppkf5vpabj-python3.12-slycot-0.6.0-dist...
+patching script interpreter paths in /nix/store/78yfyisdx1slgwkc38gwlkppkf5vpabj-python3.12-slycot-0.6.0-dist
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: slycot
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+Disabled tests path glob &quot;doc/test_sphinxdocs.py&quot; does not match any paths. Aborting</pre>
+
+python313Packages.slycot
+<pre>stripping (with command strip and flags -S) in  /nix/store/mp8yiqvhx80j5yv723fmx4r4c99wpfdd-python3.13-slycot-0.6.0/lib
+checking for references to /nix/build/nix-45544-3837066783/ in /nix/store/dl6pa7n2g2vxdxqwmmwbwkwsl0zfnm11-python3.13-slycot-0.6.0-dist...
+patching script interpreter paths in /nix/store/dl6pa7n2g2vxdxqwmmwbwkwsl0zfnm11-python3.13-slycot-0.6.0-dist
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: slycot
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+Disabled tests path glob &quot;doc/test_sphinxdocs.py&quot; does not match any paths. Aborting</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 8 packages failed to build:
+
+- python312Packages.control
+- python312Packages.control.dist
+- python312Packages.slycot
+- python312Packages.slycot.dist
+- python313Packages.control
+- python313Packages.control.dist
+- python313Packages.slycot
+- python313Packages.slycot.dist
+
+---
+
+Error logs: `aarch64-darwin`
+
+python312Packages.slycot
+<pre>stripping (with command strip and flags -S) in  /nix/store/8yn8y11k2kw9k66qvzd2ygpd8hyf719j-python3.12-slycot-0.6.0/lib
+checking for references to /nix/build/nix-6282-982646313/ in /nix/store/rrr3b4iyswmrmgfs4lsq7a6xc3b3kwk4-python3.12-slycot-0.6.0-dist...
+patching script interpreter paths in /nix/store/rrr3b4iyswmrmgfs4lsq7a6xc3b3kwk4-python3.12-slycot-0.6.0-dist
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: slycot
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+Disabled tests path glob &quot;doc/test_sphinxdocs.py&quot; does not match any paths. Aborting</pre>
+
+python313Packages.slycot
+<pre>stripping (with command strip and flags -S) in  /nix/store/875zcds06qqdxz30kx2pxz6j42grvl2k-python3.13-slycot-0.6.0/lib
+checking for references to /nix/build/nix-6282-982646314/ in /nix/store/hah58gmwni70dyls9r6nrw6mbl4djpy6-python3.13-slycot-0.6.0-dist...
+patching script interpreter paths in /nix/store/hah58gmwni70dyls9r6nrw6mbl4djpy6-python3.13-slycot-0.6.0-dist
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: slycot
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+Disabled tests path glob &quot;doc/test_sphinxdocs.py&quot; does not match any paths. Aborting</pre>
