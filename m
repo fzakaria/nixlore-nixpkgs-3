@@ -1,30 +1,17 @@
-From: "Golbinex" <Golbinex@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: environment.memoryAllocator no longer sets LD_PRELOAD. How can it now be disabled for specific commands?
-Date: Wed, 09 Apr 2025 10:38:47 +0000
-Message-ID: <65000.c2789223612@nixpkgs.nixlore.dev>
-In-Reply-To: <65000@nixpkgs.nixlore.dev>
-References: <65000@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager with L2TP and IPSec VPN is tricky to configure under sway, and sometimes doesn't work
+Date: Fri, 17 Oct 2025 16:13:37 +0000
+Message-ID: <64965.c3416216365@nixpkgs.nixlore.dev>
+In-Reply-To: <64965@nixpkgs.nixlore.dev>
+References: <64965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65000#issuecomment-2789223612
-X-GitHub-Login: Golbinex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64965#issuecomment-3416216365
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Chromium recently stopped working with scudo. Same situation with Firefox.
-Firejail wrap is the only solution I found except disabling system-wide scudo altogether.
-```
-programs.firejail = {
-  enable = true;
-  wrappedBinaries = {
-    chromium = {
-      executable = "${pkgs.chromium}/bin/chromium-browser";
-      profile = "${pkgs.firejail}/etc/firejail/chromium-browser.profile";
-      extraArgs = [
-        "--blacklist=/etc/ld-nix.so.preload"
-      ];
-    };
-  };
-};
-```
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/need-help-setting-up-networkmanager-as-a-vpn-client-please/67678/2
