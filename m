@@ -1,15 +1,15 @@
-From: "MoltenMonster" <MoltenMonster@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gparted unable to use exfat filesystem
-Date: Fri, 26 Sep 2025 18:28:48 +0000
-Message-ID: <77599.c3339956877@nixpkgs.nixlore.dev>
-In-Reply-To: <77599@nixpkgs.nixlore.dev>
-References: <77599@nixpkgs.nixlore.dev>
+Subject: Re: system.autoUpgrade causes high cpu and memory load
+Date: Mon, 20 Oct 2025 13:57:21 +0000
+Message-ID: <77971.c3422177946@nixpkgs.nixlore.dev>
+In-Reply-To: <77971@nixpkgs.nixlore.dev>
+References: <77971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77599#issuecomment-3339956877
-X-GitHub-Login: MoltenMonster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77971#issuecomment-3422177946
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DavHau Can you reopen it?
+with nix-weather or nix-forecast, one could also check the number of required builds before switching.
