@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Centzilius" <Centzilius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kismet:missing kismet_capture binary
-Date: Sun, 14 Sep 2025 18:02:24 +0000
-Message-ID: <30885.closed.1757872944@nixpkgs.nixlore.dev>
-In-Reply-To: <30885@nixpkgs.nixlore.dev>
-References: <30885@nixpkgs.nixlore.dev>
+Subject: Re: [gdm] LDAP authentication does not work
+Date: Tue, 21 Oct 2025 11:32:33 +0000
+Message-ID: <30743.closed.1761046353@nixpkgs.nixlore.dev>
+In-Reply-To: <30743@nixpkgs.nixlore.dev>
+References: <30743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30885
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30743
+X-GitHub-Login: Centzilius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
