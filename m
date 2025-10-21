@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: add StartLimitIntervalSec to unit config
-Date: Sat, 10 Aug 2024 17:22:04 +0000
-Message-ID: <50849.c2282217251@nixpkgs.nixlore.dev>
-In-Reply-To: <50849@nixpkgs.nixlore.dev>
-References: <50849@nixpkgs.nixlore.dev>
+Subject: Re: KVM, libvirt, VirtManager ES1370 audio broken
+Date: Tue, 21 Oct 2025 02:12:38 +0000
+Message-ID: <50888.closed.1761012758@nixpkgs.nixlore.dev>
+In-Reply-To: <50888@nixpkgs.nixlore.dev>
+References: <50888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50849#issuecomment-2282217251
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50888
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/module-with-a-systemd-service-option/50421/1
+Closed as not planned.
