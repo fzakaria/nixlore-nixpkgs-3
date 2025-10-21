@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dropbox requires firefox in nixpkgs
-Date: Sun, 20 Jul 2025 22:02:30 +0000
-Message-ID: <53004.closed.1753048950@nixpkgs.nixlore.dev>
-In-Reply-To: <53004@nixpkgs.nixlore.dev>
-References: <53004@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config: Kernel module `hid_cherry` for Cherry keyboards not detected
+Date: Tue, 21 Oct 2025 01:27:22 +0000
+Message-ID: <52962.c3424320166@nixpkgs.nixlore.dev>
+In-Reply-To: <52962@nixpkgs.nixlore.dev>
+References: <52962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53004
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52962#issuecomment-3424320166
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+Added by default now https://github.com/NixOS/nixpkgs/blob/b43c43d64210a5ca78b0bc87578ec1fda625fdfa/nixos/modules/system/boot/kernel.nix#L369
