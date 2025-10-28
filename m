@@ -1,527 +1,403 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] authentik: 2026.5.6 -> 2026.8.7
-Date: Tue, 28 Oct 2025 16:37:05 +0000
-Message-ID: <456491.patch.031303382326@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/authentik: init module
+Date: Tue, 28 Oct 2025 16:37:06 +0000
+Message-ID: <456491.patch.18b61d8e8ece@nixpkgs.nixlore.dev>
 In-Reply-To: <456491@nixpkgs.nixlore.dev>
 References: <456491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456491/commits/0313033823269e8e00fb76da15f3f3e4a7907588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456491/commits/18b61d8e8ece5c51e6e8310d568f591a16819565
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Jan van Brügge <supermanitu@gmail.com>
 ---
- pkgs/by-name/au/authentik/ldap.nix     |   4 +-
- pkgs/by-name/au/authentik/outposts.nix |   3 +-
- pkgs/by-name/au/authentik/package.nix  | 239 +++++++++++++------------
- pkgs/by-name/au/authentik/proxy.nix    |  34 +++-
- pkgs/by-name/au/authentik/radius.nix   |   4 +-
- 5 files changed, 154 insertions(+), 130 deletions(-)
+ .../manual/release-notes/rl-2611.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/security/authentik.nix | 351 ++++++++++++++++++
+ 3 files changed, 354 insertions(+)
+ create mode 100644 nixos/modules/services/security/authentik.nix
 
-diff --git a/pkgs/by-name/au/authentik/ldap.nix b/pkgs/by-name/au/authentik/ldap.nix
-index bf6b88202e11..daf995aad535 100644
---- a/pkgs/by-name/au/authentik/ldap.nix
-+++ b/pkgs/by-name/au/authentik/ldap.nix
-@@ -1,11 +1,11 @@
- {
--  buildGoModule,
-+  buildGo127Module,
-   authentik,
-   apiGoVendorHook,
-   vendorHash,
- }:
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index d4db3c192897..ff75cbcb9784 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -125,6 +125,8 @@
  
--buildGoModule {
-+buildGo127Module {
-   pname = "authentik-ldap-outpost";
-   inherit (authentik) version src;
-   inherit vendorHash;
-diff --git a/pkgs/by-name/au/authentik/outposts.nix b/pkgs/by-name/au/authentik/outposts.nix
-index 0548c36e888d..7eea7f9c9f77 100644
---- a/pkgs/by-name/au/authentik/outposts.nix
-+++ b/pkgs/by-name/au/authentik/outposts.nix
-@@ -3,9 +3,10 @@
-   authentik,
-   apiGoVendorHook ? authentik.apiGoVendorHook,
-   vendorHash ? authentik.proxy.vendorHash,
-+  cargoHash ? authentik.worker.cargoHash,
- }:
- {
-   ldap = callPackage ./ldap.nix { inherit apiGoVendorHook vendorHash; };
--  proxy = callPackage ./proxy.nix { inherit apiGoVendorHook vendorHash; };
-+  proxy = callPackage ./proxy.nix { inherit cargoHash; };
-   radius = callPackage ./radius.nix { inherit apiGoVendorHook vendorHash; };
- }
-diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-index 76499e757bb0..9a5b09289e35 100644
---- a/pkgs/by-name/au/authentik/package.nix
-+++ b/pkgs/by-name/au/authentik/package.nix
-@@ -2,43 +2,49 @@
-   lib,
-   stdenvNoCC,
-   callPackages,
--  cacert,
-   clangStdenv,
-   cmake,
-   fetchFromGitHub,
--  buildGoModule,
--  buildNpmPackage,
-+  fetchPnpmDeps,
-+  aws-lc,
-+  buildGo127Module,
-   bash,
-   chromedriver,
--  nodejs_24,
-+  nodejs_26,
-   python314,
-   makeWrapper,
-   openapi-generator-cli,
-   perl,
-+  pnpm_12,
-+  pnpmBuildHook,
-+  pnpmConfigHook,
-+  pkg-config,
-   rustPlatform,
-   go,
-   typescript_7,
-+  zstd,
-   makeSetupHook,
-   writeShellScript,
- }:
+ - [OnlyOffice](https://www.onlyoffice.com), a free and open-source office suite. Available as [programs.onlyoffice](#opt-programs.onlyoffice.enable).
  
- let
--  nodejs = nodejs_24;
-+  nodejs = nodejs_26;
-+  pnpm = pnpm_12;
- 
--  version = "2026.5.6";
--
--  cargoPackageFlags = [
--    "--package"
--    "authentik"
--  ];
-+  version = "2026.8.7";
- 
-   src = fetchFromGitHub {
-     owner = "goauthentik";
-     repo = "authentik";
-     tag = "version/${version}";
--    hash = "sha256-/HdXzjjvuSW7zjbCNJKm3Fj8gvIwfrDf8mOYev0yuIg=";
-+    hash = "sha256-O76dXzlBCc5L7Ewry7Kl2FRhYZ/GBw7O5JCKgLRVI6M=";
-   };
- 
-+  cargoHash = "sha256-I54bGW6e6Mv/8AQAbRyCcL7AZgdgfvaFZkqypMPMzPA=";
-+  websiteHash = "sha256-jABdo9uLHj01CGxOSmt1kqsL6EZ1fABwXGuhDXBaHbM=";
-+  webuiHash = "sha256-b7zWY1iDqjfnlAWtPBefkhJzaZNl4H7eNHReXTauINc=";
-+  proxyVendorHash = "sha256-iFcZo1ZeIAKu58/5YTNyN3H47jGdmD+pLcJCqEe50Zo=";
++- [authentik](https://goauthentik.io), an open-source Identity Provider (IdP) for modern SSO. Available as [services.authentik](#opt-services.authentik.enable).
 +
-   meta = {
-     description = "Authentication glue you need";
-     changelog = "https://github.com/goauthentik/authentik/releases/tag/version%2F${version}";
-@@ -122,101 +128,69 @@ let
-     '';
-   };
+ - [mail-tlsa-check-exporter](https://github.com/ietf-tools/mail-tlsa-check-exporter), validates SMTP / IMAP server certificates against a TLSA record as a Prometheus exporter. Available as [services.prometheus.exporters.mail-tlsa-check](#opt-services.prometheus.exporters.mail-tlsa-check.enable).
  
--  website-deps = buildNpmPackage {
-+  website-deps = fetchPnpmDeps {
-     pname = "authentik-website-deps";
--    inherit src version meta;
-+    inherit
-+      src
-+      version
-+      meta
-+      pnpm
-+      ;
- 
-     sourceRoot = "${src.name}/website";
-+    pnpmRoot = "website";
-+    fetcherVersion = 5;
- 
--    inherit nodejs;
--    npmDepsHash = "sha256-5zAsS+Jw/hcBOws+MvFGZMMSn+NNKcpUmmkd9NO9fTY=";
--    npmDepsFetcherVersion = 2;
--    makeCacheWritable = true;
--    npmInstallFlags = [ "--legacy-peer-deps" ];
--    npmRebuildFlags = [ "--ignore-scripts" ];
--    dontNpmBuild = true;
--
--    # dependencies of workspace projects are installed into separate node_modules folders with
--    # symlinks between them, so we have to copy all of them
--    installPhase = ''
--      mkdir $out
--      echo "Copying node_modules folders:"
--      find -type d -name node_modules -prune -print -exec mkdir -p $out/{} \; -exec cp -rT {} $out/{} \;
--    '';
--
--    dontCheckForBrokenSymlinks = true;
--    dontPatchShebangs = true;
-+    hash = websiteHash;
-   };
- 
-   website = stdenvNoCC.mkDerivation {
-     pname = "authentik-website";
-     inherit src version meta;
- 
--    nativeBuildInputs = [ nodejs ];
--
--    sourceRoot = "${src.name}/website";
--
--    buildPhase = ''
--      runHook preBuild
--
--      buildRoot=$PWD
--      pushd ${website-deps}
--      find -type d -name node_modules -prune -print -exec cp -rT {} $buildRoot/{} \;
--      popd
-+    nativeBuildInputs = [
-+      nodejs
-+      pnpm
-+      pnpmConfigHook
-+      pnpmBuildHook
-+    ];
- 
--      chmod -R +w node_modules
-+    pnpmBuildScript = "build:api";
-+    pnpmRoot = "website";
-+    pnpmDeps = website-deps;
- 
--      pushd node_modules/.bin
--      patchShebangs $(readlink docusaurus) $(readlink run-s)
--      popd
--      npm run build:api
-+    preBuild = ''
-+      patchShebangs --build website/node_modules/.bin/docusaurus
- 
--      runHook postBuild
-+      mkdir -p packages/docusaurus-config/node_modules/@goauthentik
-+      ln -s ../../../website/node_modules/deepmerge-ts packages/docusaurus-config/node_modules/deepmerge-ts
-+      ln -s ../../../website/node_modules/prism-react-renderer packages/docusaurus-config/node_modules/prism-react-renderer
-+      ln -s ../../../fonts packages/docusaurus-config/node_modules/@goauthentik/fonts
-     '';
- 
-     installPhase = ''
-+      runHook preInstall
+ - [snowflake-prometheus-exporter](https://github.com/grafana/snowflake-prometheus-exporter), a Prometheus exporter for Snowflake metrics. Available as [services.prometheus.exporters.snowflake](#opt-services.prometheus.exporters.snowflake.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 27a7e6fa98b7..f759a32a6477 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1588,6 +1588,7 @@
+   ./services/search/typesense.nix
+   ./services/security/aesmd.nix
+   ./services/security/authelia.nix
++  ./services/security/authentik.nix
+   ./services/security/bitwarden-directory-connector-cli.nix
+   ./services/security/canaille.nix
+   ./services/security/certmgr.nix
+diff --git a/nixos/modules/services/security/authentik.nix b/nixos/modules/services/security/authentik.nix
+new file mode 100644
+index 000000000000..affcb2bb9915
+--- /dev/null
++++ b/nixos/modules/services/security/authentik.nix
+@@ -0,0 +1,351 @@
++{
++  lib,
++  pkgs,
++  config,
++  ...
++}:
 +
-       mkdir $out
--      cp -r api/build $out/help
-+      cp -r website/api/build $out/help
++let
++  cfg = config.services.authentik;
 +
-+      runHook postInstall
-     '';
-   };
- 
--  # prefetch-npm-deps does not save all dependencies even though the lockfile is fine
--  webui-deps = stdenvNoCC.mkDerivation {
-+  webui-deps = fetchPnpmDeps {
-     pname = "authentik-webui-deps";
--    inherit src version meta;
-+    inherit
-+      src
-+      version
-+      meta
-+      pnpm
-+      ;
- 
-     sourceRoot = "${src.name}/web";
-+    fetcherVersion = 5;
- 
--    outputHash =
--      {
--        "aarch64-linux" = "sha256-ZdfDKrrcVpNImY8cYa9CPEwI7tuaoPn3kM6MXGGio2U=";
--        "x86_64-linux" = "sha256-p6xjAinU2Isl/uYgoJuacqHN7jBnbWam40J6AQudbtQ=";
--      }
--      .${stdenvNoCC.hostPlatform.system} or (throw "authentik-webui-deps: unsupported host platform");
--    outputHashMode = "recursive";
--
--    nativeBuildInputs = [
--      nodejs
--      cacert
--    ];
--
--    buildPhase = ''
--      chmod -R +w . ../packages/client-ts
--      npm ci --cache ./cache --ignore-scripts
--
--      rm -r ./cache node_modules/.package-lock.json
--    '';
--
--    # dependencies of workspace projects are installed into separate node_modules folders with
--    # symlinks between them, so we have to copy all of them
--    installPhase = ''
--      mkdir $out
--      echo "Copying node_modules folders:"
--      find -type d -name node_modules -prune -print -exec mkdir -p $out/{} \; -exec cp -rT {} $out/{} \;
--    '';
--
--    dontCheckForBrokenSymlinks = true;
--    dontPatchShebangs = true;
-+    hash = webuiHash;
-   };
- 
-   webui = stdenvNoCC.mkDerivation {
-@@ -227,39 +201,24 @@ let
- 
-     nativeBuildInputs = [
-       nodejs
-+      pnpm
-+      pnpmConfigHook
-+      pnpmBuildHook
-     ];
- 
-+    pnpmDeps = webui-deps;
++  after = [ "network-online.target" ] ++ lib.optional cfg.database.createLocally "postgresql.service";
 +
-     postPatch = ''
-       substituteInPlace packages/core/version/node.js \
-         --replace-fail 'import PackageJSON from "../../../../package.json" with { type: "json" };' "" \
-         --replace-fail '(PackageJSON.version);' '"${version}";'
-     '';
- 
--    buildPhase = ''
--      runHook preBuild
--
--      buildRoot=$PWD
--      pushd ${webui-deps}
--      find -type d -name node_modules -prune -print -exec cp -rT {} $buildRoot/{} \;
--      popd
--
--      chmod -R +w node_modules/@goauthentik
--      rm -R node_modules/@goauthentik/api
-+    preBuild = ''
-+      rm node_modules/@goauthentik/api
-       ln -sn ${client-ts} node_modules/@goauthentik/api
--
--      pushd node_modules/.bin
--      patchShebangs $(readlink rollup)
--      patchShebangs $(readlink wireit)
--      patchShebangs $(readlink lit-localize)
--      popd
--
--      npm run build
--
--      runHook postBuild
-     '';
- 
--    CHROMEDRIVER_FILEPATH = lib.getExe chromedriver;
--
-     installPhase = ''
-       runHook preInstall
-       mkdir $out
-@@ -268,8 +227,10 @@ let
-       runHook postInstall
-     '';
- 
--    NODE_ENV = "production";
--    NODE_OPTIONS = "--openssl-legacy-provider";
-+    env = {
-+      NODE_ENV = "production";
-+      CHROMEDRIVER_FILEPATH = lib.getExe chromedriver;
++  inherit (lib)
++    mkEnableOption
++    mkPackageOption
++    mkOption
++    types
++    mkIf
++    ;
++
++  secretsFor =
++    path: secretFiles:
++    secretFiles // (lib.attrsets.attrByPath path { secretFiles = { }; } cfg).secretFiles;
++
++  credentialsEnv =
++    path: secretFiles: lib.mapAttrs (name: file: "file:%d/${name}") (secretsFor path secretFiles);
++
++  credentials =
++    path: secretFiles: lib.mapAttrsToList (name: file: "${name}:${file}") (secretsFor path secretFiles);
++
++  commonServiceConfig = {
++    Type = "simple";
++    Restart = "always";
++    RestartSec = 3;
++    NoNewPrivileges = true;
++    PrivateTmp = true;
++    ProtectHome = true;
++    ProtectSystem = "full";
++    ProtectKernelTunables = true;
++    ProtectKernelModules = true;
++    ProtectControlGroups = true;
++    SystemCallFilter = "~@cpu-emulation @keyring @module @obsolete @raw-io @reboot @swap @sync";
++    ConfigurationDirectory = "authentik";
++  };
++
++  secret = types.nullOr (
++    types.str
++    // {
++      # We don't want users to be able to pass a path literal here but
++      # it should look like a path.
++      check = it: lib.isString it && lib.types.path.check it;
++    }
++  );
++
++  mkEnvOptions = name: global: {
++    environment = mkOption {
++      type = types.attrsOf types.str;
++      default = { };
++      example = {
++        AUTHENTIK_LISTEN__METRICS = "localhost:9300";
++      };
++      description = ''
++        Extra configuration environment variables for the authentik ${name}.${lib.optionalString global " These overwrite the global environment variables."}
++        Refer to the [documentation](https://docs.goauthentik.io/install-config/configuration) for options.
++      '';
 +    };
- 
-     npmInstallFlags = [
-       "--include=dev"
-@@ -340,6 +301,7 @@ let
-         nativeBuildInputs = with final; [ pyprojectVersionPatchHook ];
- 
-         pythonRelaxDeps = [
-+          "cron-converter"
-           "structlog"
-         ];
- 
-@@ -440,6 +402,7 @@ let
-             ldap3
-             lxml
-             msgraph-sdk
-+            msgspec
-             opencontainers
-             packaging
-             paramiko
-@@ -448,6 +411,7 @@ let
-             pydantic-scim
-             pyjwt
-             pyrad
-+            pyroscope-io
-             python-kadmin-rs
-             pyyaml
-             requests-oauthlib
-@@ -488,30 +452,68 @@ let
- 
-   inherit (python.pkgs) authentik-django;
- 
--  worker = (rustPlatform.buildRustPackage.override { stdenv = clangStdenv; }) {
-+  # Upstream builds the bundled AWS-LC FIPS 4 module, which has no release Nixpkgs can package yet.
-+  # authentik needs it only when `compliance.fips.enabled` is set; drop this once FIPS 4 is packaged.
-+  # Cargo drops the now-unused aws-lc-fips-sys from Cargo.lock itself: the build runs without --locked.
-+  disableFips = ''
-+    sed -i -E 's/"fips",? ?//' Cargo.toml
-+    if grep -q '"fips"' Cargo.toml; then
-+      echo "Cargo.toml still enables fips" >&2
-+      exit 1
-+    fi
-+  '';
 +
-+  worker = (rustPlatform.buildRustPackage.override { stdenv = clangStdenv; }) (finalAttrs: {
-     pname = "authentik-worker";
--    inherit version src meta;
-+    inherit
-+      version
-+      src
-+      meta
-+      cargoHash
-+      ;
-+
-+    postPatch = disableFips + ''
-+      substituteInPlace src/server/mod.rs \
-+        --replace-fail './lifecycle' "${authentik-django}/lifecycle"
-+    '';
- 
--    cargoHash = "sha256-bpS1cXIG8srVE4tTS1rXL6R+ZBE65BZTlMghSPiAJy4=";
-+    preBuild = ''
-+      ln -s ${webui}/dist web/dist
-+    '';
- 
-     nativeBuildInputs = [
-       cmake
-       go
-       perl
-+      pkg-config
-     ];
- 
--    buildInputs = [ python ];
-+    buildInputs = [
-+      aws-lc
-+      python
-+      zstd
-+    ];
- 
-     env = {
-       PYO3_PYTHON = lib.getExe python;
-       RUSTFLAGS = "--cfg tokio_unstable";
-+      GOTOOLCHAIN = "local";
-+      AWS_LC_FIPS_SYS_HOST_CC = "${clangStdenv.cc}/bin/${clangStdenv.cc.targetPrefix}cc";
-     };
- 
--    cargoBuildFlags = cargoPackageFlags;
-+    cargoBuildFlags = [
-+      "--package"
-+      "authentik"
-+    ];
-+
-+    passthru = {
-+      inherit (finalAttrs) env;
-+      inherit disableFips;
++    secretFiles = mkOption {
++      type = types.attrsOf secret;
++      example = {
++        AUTHENTIK_POSTGRESQL__PASSWORD = "/run/secrets/authentik_postgress_passwd";
++      };
++      default = { };
++      description = ''
++        Attribute set containing paths to files to add to the environment of the authentik ${name}.${lib.optionalString global " These overwrite the global secret files."}
++        The files are not added to the nix store, so they can be used to pass secrets.
++        Refer to the [documentation](https://docs.goauthentik.io/install-config/configuration/) for options.
++      '';
 +    };
- 
-     # Upstream currently has no Rust tests in this package.
-     doCheck = false;
--  };
-+  });
- 
-   # Provide a setup-hook to configure the Go source tree with up-to-date API bindings.
-   # This is done to avoid the `vendorHash` depending on anything in the `client-go` build (e.g.
-@@ -539,7 +541,7 @@ let
-         ''
-       );
- 
--  proxy = buildGoModule {
-+  proxy = buildGo127Module {
-     pname = "authentik-proxy";
-     inherit version src meta;
- 
-@@ -559,7 +561,7 @@ let
-     # calculate the vendorHash without other dependencies, so it is only based on the `go.sum` file
-     overrideModAttrs.postPatch = "";
- 
--    vendorHash = "sha256-EVDOZ4USaJoIBDB8mM4ZSBfsSc1d/NOm1Qv/hUJ+8f4=";
-+    vendorHash = proxyVendorHash;
- 
-     postInstall = ''
-       mv $out/bin/server $out/bin/authentik-server
-@@ -601,7 +603,12 @@ stdenvNoCC.mkDerivation {
-   '';
- 
-   passthru = {
--    inherit proxy worker apiGoVendorHook;
-+    inherit
-+      proxy
-+      worker
-+      apiGoVendorHook
-+      cargoHash
-+      ;
-     outposts = callPackages ./outposts.nix {
-       inherit (proxy) vendorHash;
-       inherit apiGoVendorHook;
-diff --git a/pkgs/by-name/au/authentik/proxy.nix b/pkgs/by-name/au/authentik/proxy.nix
-index f1db56006460..7f8ca192ea9d 100644
---- a/pkgs/by-name/au/authentik/proxy.nix
-+++ b/pkgs/by-name/au/authentik/proxy.nix
-@@ -1,24 +1,40 @@
- {
--  buildGoModule,
-+  rustPlatform,
-   authentik,
--  apiGoVendorHook,
--  vendorHash,
-+  pkg-config,
-+  aws-lc,
-+  cacert,
-+  zstd,
-+  cargoHash,
- }:
- 
--buildGoModule {
-+rustPlatform.buildRustPackage {
-   pname = "authentik-proxy-outpost";
-   inherit (authentik) version src;
--  inherit vendorHash;
-+  inherit (authentik.worker) env nativeBuildInputs;
- 
--  nativeBuildInputs = [ apiGoVendorHook ];
-+  postPatch = authentik.worker.disableFips;
-+  inherit cargoHash;
- 
--  env.CGO_ENABLED = 0;
-+  buildInputs = [
-+    aws-lc
-+    zstd
-+  ];
- 
--  subPackages = [ "cmd/proxy" ];
-+  nativeCheckInputs = [
-+    cacert
-+  ];
++  };
 +
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = [ "proxy" ];
-+  cargoBuildFlags = [
-+    "--package"
-+    "authentik"
++  mkOutpost =
++    name:
++    {
++      enable = mkEnableOption "the authentik ${name} outpost";
++      package = mkPackageOption pkgs "authentik.outposts.${name}" {
++        default = [
++          "authentik"
++          "outposts"
++          name
++        ];
++      };
++      environmentFile = mkOption {
++        type = secret;
++        example = "/run/secrets/authentik_${name}";
++        default = null;
++        description = ''
++          Path of a file with extra environment variables to be loaded from disk.
++          This file is not added to the nix store, so it can be used to pass secrets to authentik ${name} outpost.
++          Refer to the [documentation](https://docs.goauthentik.io/install-config/configuration/) for options.
++        '';
++      };
++    }
++    // mkEnvOptions "${name} outpost" false;
++
++  mkOutpostConfig =
++    name:
++    mkIf cfg.outposts.${name}.enable {
++      description = "authentik ${name} outpost";
++      after = [ "network-online.target" ];
++      requires = [ "network-online.target" ];
++      wantedBy = [ "multi-user.target" ];
++      environment = cfg.outposts.${name}.environment // (credentialsEnv [ "outposts" name ] { });
++      serviceConfig = commonServiceConfig // {
++        ExecStart = lib.getExe cfg.outposts.${name}.package;
++        EnvironmentFile = cfg.outposts.${name}.environmentFile;
++        LoadCredential = credentials [ "outposts" name ] { };
++        DynamicUser = true;
++      };
++    };
++in
++{
++  options.services.authentik = {
++    enable = mkEnableOption "authentik, the open-source Identity Provider that emphasizes flexibility and versatility";
++    package = mkPackageOption pkgs "authentik" {
++      default = [ "authentik" ];
++    };
++
++    user = mkOption {
++      type = types.str;
++      default = "authentik";
++      description = "The user authentik should run as";
++    };
++    group = mkOption {
++      type = types.str;
++      default = "authentik";
++      description = "The group authentik should run as.";
++    };
++
++    database = {
++      createLocally = mkEnableOption "a local PostgreSQL instance for authentik." // {
++        default = true;
++      };
++      host = mkOption {
++        type = types.str;
++        default = "/run/postgresql";
++        example = "localhost";
++        description = "Hostname or IP address of your PostgreSQL server";
++      };
++      port = mkOption {
++        type = types.port;
++        default = 5432;
++        description = "Port on which PostgreSQL is listening";
++      };
++      user = mkOption {
++        type = types.str;
++        default = "authentik";
++        description = "Username that authentik will use to authenticate with PostgreSQL";
++      };
++      name = mkOption {
++        type = types.str;
++        default = "authentik";
++        description = "The name of the database for authentik to use";
++      };
++    };
++
++    environment = mkOption {
++      type = types.attrsOf types.str;
++      default = { };
++      example = {
++        AUTHENTIK_LOG_LEVEL = "warning";
++      };
++      description = ''
++        Extra configuration environment variables. Refer to the [documentation](https://docs.goauthentik.io/install-config/configuration) for options. These variables are shared between the authentik worker and server.
++      '';
++    };
++
++    server = {
++      host = mkOption {
++        type = types.str;
++        default = "127.0.0.1"; # Authentik errors on `localhost`
++        description = "Host on which the authentik server will listen";
++      };
++      port = mkOption {
++        type = types.port;
++        default = 9000;
++        description = "Port on which the authentik server will listen";
++      };
++      metricsPort = mkOption {
++        type = types.port;
++        default = 9300;
++        description = "The port on which the authentik server exposes prometheus metrics";
++      };
++    }
++    // mkEnvOptions "server" true;
++
++    worker = {
++      host = mkOption {
++        type = types.str;
++        default = "127.0.0.1"; # Authentik errors on `localhost`
++        description = "Host on which the authentik worker will listen";
++      };
++      port = mkOption {
++        type = types.port;
++        default = 9001;
++        description = "Port on which the authentik worker will listen";
++      };
++      metricsPort = mkOption {
++        type = types.port;
++        default = 9301;
++        description = "The port on which the authentik worker exposes prometheus metrics";
++      };
++    }
++    // mkEnvOptions "worker" true;
++
++    environmentFile = mkOption {
++      type = secret;
++      example = "/run/secrets/authentik";
++      default = null;
++      description = ''
++        Path of a file with extra environment variables to be loaded from disk. They are shared between the authentik server and worker.
++        This file is not added to the nix store, so it can be used to pass secrets to authentik.
++        Refer to the [documentation](https://docs.goauthentik.io/install-config/configuration/) for options.
++        Authentik needs at least a secret key. To set a database password use AUTHENTIK_POSTGRESQL__PASSWORD:
++        ```
++        AUTHENTIK_SECRET_KEY=<secret>
++        AUTHENTIK_POSTGRESQL__PASSWORD=<pass>
++        ```
++      '';
++    };
++
++    secretFiles = mkOption {
++      type = types.attrsOf secret;
++      example = {
++        AUTHENTIK_SECRET_KEY = "/run/secrets/authentik_secret_key";
++        AUTHENTIK_POSTGRESQL__PASSWORD = "/run/secrets/authentik_postgress_passwd";
++      };
++      default = { };
++      description = ''
++        Attribute set containing paths to files to add to the environment of authentik. They are shared between the authentik server and worker.
++        The files are not added to the nix store, so they can be used to pass secrets to authentik.
++        Refer to the [documentation](https://docs.goauthentik.io/install-config/configuration/) for options.
++        Authentik needs at least a secret key. To set a database password use AUTHENTIK_POSTGRESQL__PASSWORD.
++      '';
++    };
++
++    outposts = {
++      ldap = mkOutpost "ldap";
++      radius = mkOutpost "radius";
++      proxy = mkOutpost "proxy";
++    };
++  };
++
++  config = mkIf cfg.enable {
++    assertions = [
++      {
++
++        assertion = cfg.database.createLocally -> cfg.database.name == cfg.database.user;
++        message = "The postgres module requires the database name and the database user name to be the same.";
++      }
++      {
++        assertion = cfg.environmentFile == null -> cfg.secretFiles ? "AUTHENTIK_SECRET_KEY";
++        message = ''
++          Authentik needs at least a secret key to run.
++          Use either the environmentFile or secretFiles.AUTHENTIK_SECRET_KEY to provide one.
++        '';
++      }
++    ];
++
++    services.authentik.environment = {
++      AUTHENTIK_POSTGRESQL__HOST = cfg.database.host;
++      AUTHENTIK_POSTGRESQL__PORT = toString cfg.database.port;
++      AUTHENTIK_POSTGRESQL__USER = cfg.database.user;
++      AUTHENTIK_POSTGRESQL__NAME = cfg.database.name;
++      AUTHENTIK_OUTPOSTS__DISCOVER = "false";
++    };
++
++    services.authentik.server.environment = {
++      AUTHENTIK_LISTEN__HTTP = "${cfg.server.host}:${toString cfg.server.port}";
++      AUTHENTIK_LISTEN__METRICS = "${cfg.server.host}:${toString cfg.server.metricsPort}";
++    };
++
++    services.authentik.worker.environment = {
++      AUTHENTIK_LISTEN__HTTP = "${cfg.worker.host}:${toString cfg.worker.port}";
++      AUTHENTIK_LISTEN__METRICS = "${cfg.worker.host}:${toString cfg.worker.metricsPort}";
++    };
++
++    systemd.services.authentik-server = {
++      description = "authentik server";
++      requires = after;
++      inherit after;
++      wantedBy = [ "multi-user.target" ];
++      environment =
++        cfg.environment // cfg.server.environment // (credentialsEnv [ "server" ] cfg.secretFiles);
++      serviceConfig = commonServiceConfig // {
++        ExecStart = "${lib.getExe cfg.package} server";
++        EnvironmentFile = cfg.environmentFile;
++        LoadCredential = credentials [ "server" ] cfg.secretFiles;
++        User = cfg.user;
++        Group = cfg.group;
++        RuntimeDirectory = "authentik";
++      };
++    };
++
++    systemd.services.authentik-worker = {
++      description = "authentik worker";
++      requires = after;
++      inherit after;
++      wantedBy = [ "multi-user.target" ];
++      environment =
++        cfg.environment // cfg.worker.environment // (credentialsEnv [ "worker" ] cfg.secretFiles);
++      serviceConfig = commonServiceConfig // {
++        ExecStart = "${lib.getExe cfg.package} worker";
++        EnvironmentFile = cfg.environmentFile;
++        LoadCredential = credentials [ "server" ] cfg.secretFiles;
++        User = cfg.user;
++        Group = cfg.group;
++        RuntimeDirectory = "authentik";
++      };
++    };
++
++    systemd.services.authentik-ldap-outpost = mkOutpostConfig "ldap";
++    systemd.services.authentik-proxy-outpost = mkOutpostConfig "proxy";
++    systemd.services.authentik-radius-outpost = mkOutpostConfig "radius";
++
++    services.postgresql = mkIf cfg.database.createLocally {
++      enable = true;
++      ensureDatabases = [ cfg.database.name ];
++      ensureUsers = [
++        {
++          name = cfg.database.user;
++          ensureDBOwnership = true;
++          ensureClauses.login = true;
++        }
++      ];
++    };
++
++    users.users = mkIf (cfg.user == "authentik") {
++      authentik = {
++        name = "authentik";
++        group = cfg.group;
++        isSystemUser = true;
++      };
++    };
++    users.groups = mkIf (cfg.group == "authentik") { authentik = { }; };
++  };
++
++  meta.maintainers = with lib.maintainers; [
++    jvanbruegge
 +  ];
- 
-   meta = authentik.meta // {
-     description = "Authentik proxy outpost which is used for HTTP reverse proxy authentication";
-     homepage = "https://goauthentik.io/docs/providers/proxy/";
--    mainProgram = "proxy";
-+    mainProgram = "authentik";
-   };
- }
-diff --git a/pkgs/by-name/au/authentik/radius.nix b/pkgs/by-name/au/authentik/radius.nix
-index ba348a72515f..54bc30ffea54 100644
---- a/pkgs/by-name/au/authentik/radius.nix
-+++ b/pkgs/by-name/au/authentik/radius.nix
-@@ -1,11 +1,11 @@
- {
--  buildGoModule,
-+  buildGo127Module,
-   authentik,
-   apiGoVendorHook,
-   vendorHash,
- }:
- 
--buildGoModule {
-+buildGo127Module {
-   pname = "authentik-radius-outpost";
-   inherit (authentik) version src;
-   inherit vendorHash;
++}
