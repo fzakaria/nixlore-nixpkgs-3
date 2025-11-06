@@ -1,15 +1,15 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config: respect discard, noatime for filesystems
-Date: Tue, 21 Oct 2025 01:24:26 +0000
-Message-ID: <33028.closed.1761009866@nixpkgs.nixlore.dev>
-In-Reply-To: <33028@nixpkgs.nixlore.dev>
-References: <33028@nixpkgs.nixlore.dev>
+Subject: Re: Build failing due to use of github's unstable archives
+Date: Thu, 06 Nov 2025 12:11:16 +0000
+Message-ID: <32780.c3496945325@nixpkgs.nixlore.dev>
+In-Reply-To: <32780@nixpkgs.nixlore.dev>
+References: <32780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32780#issuecomment-3496945325
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+Should be reported with issue per package instead
