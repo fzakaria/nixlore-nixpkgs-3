@@ -1,15 +1,15 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Two users with shared home dir should not be allowed
-Date: Wed, 24 Sep 2025 06:35:10 +0000
-Message-ID: <37695.closed.1758695710@nixpkgs.nixlore.dev>
-In-Reply-To: <37695@nixpkgs.nixlore.dev>
-References: <37695@nixpkgs.nixlore.dev>
+Subject: Re: terminus not found by fontconfig in 18.03
+Date: Thu, 06 Nov 2025 11:37:02 +0000
+Message-ID: <38017.c3496758313@nixpkgs.nixlore.dev>
+In-Reply-To: <38017@nixpkgs.nixlore.dev>
+References: <38017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38017#issuecomment-3496758313
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closing as stale, 18.03 release was long time ago
