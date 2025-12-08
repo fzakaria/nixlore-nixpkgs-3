@@ -1,15 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Plasma widget installer needs GPG
-Date: Wed, 01 Oct 2025 11:40:31 +0000
-Message-ID: <10979.c3355930581@nixpkgs.nixlore.dev>
-In-Reply-To: <10979@nixpkgs.nixlore.dev>
-References: <10979@nixpkgs.nixlore.dev>
+Subject: Re: Incorrect Home Directory Permissions
+Date: Mon, 08 Dec 2025 21:57:54 +0000
+Message-ID: <10888.c3629167754@nixpkgs.nixlore.dev>
+In-Reply-To: <10888@nixpkgs.nixlore.dev>
+References: <10888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10979#issuecomment-3355930581
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10888#issuecomment-3629167754
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[triage] Is this still an issue?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/home-manager-fails-because-home-dir-is-owned-by-root/43689/6
