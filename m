@@ -1,31 +1,42 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/19] nixos/nginx: allow 'proxy_buffering off' in gixy checks
-Date: Tue, 16 Dec 2025 21:41:51 +0000
-Message-ID: <471466.patch.d58165a14867@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/19] nixos/selfoss: fix nginx config
+Date: Tue, 16 Dec 2025 21:41:52 +0000
+Message-ID: <471466.patch.e8069b09d350@nixpkgs.nixlore.dev>
 In-Reply-To: <471466@nixpkgs.nixlore.dev>
 References: <471466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471466/commits/d58165a14867f86c7e516a940badd67e16da6286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471466/commits/e8069b09d350b69538b0075b4225819da2968e11
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The `\\ (gif|jpg|png)` doesn't make much sense, I'm pretty sure it's
+just a typo and should've been `.ext`.
 ---
- nixos/modules/services/web-servers/nginx/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/services/web-apps/selfoss.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index adfed0faa42e..f5f2500ee662 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -1453,6 +1453,8 @@ in
-             "default_server_flag"
-             # open_file_cache vs stat syscalls
-             "try_files_is_evil_too"
-+            # not proxy buffering is sensible for some services
-+            "proxy_buffering_off"
-           ];
-           example = [ "version_disclosure" ];
-           description = ''
+diff --git a/nixos/modules/services/web-apps/selfoss.nix b/nixos/modules/services/web-apps/selfoss.nix
+index 2b8ab4663b84..893c10932166 100644
+--- a/nixos/modules/services/web-apps/selfoss.nix
++++ b/nixos/modules/services/web-apps/selfoss.nix
+@@ -251,7 +251,7 @@ in
+       virtualHosts.${cfg.nginx.virtualHost} = {
+         root = dataDir;
+         locations = {
+-          "~* \\ (gif|jpg|png)".extraConfig = ''
++          "~* \\.(gif|jpg|png)$".extraConfig = ''
+             expires 30d;
+           '';
+           "~ ^/(favicons|thumbnails)/.*$".tryFiles = "$uri /data/$uri";
+@@ -262,7 +262,7 @@ in
+             index = "index.php";
+             tryFiles = "$uri /public/$uri /index.php$is_args$args";
+           };
+-          "~ \\.php$".extraConfig = ''
++          "~ ^/.*\\.php$".extraConfig = ''
+             fastcgi_pass unix:${config.services.phpfpm.pools.${cfg.pool}.socket};
+             fastcgi_index index.php;
+             include ${config.services.nginx.package}/conf/fastcgi.conf;
