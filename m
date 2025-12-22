@@ -1,47 +1,84 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freelens-bin: 2.1.0 -> 2.2.0
-Date: Fri, 01 Jan 2027 10:26:23 +0000
-Message-ID: <610100.patch.ddaf837b14cd@nixpkgs.nixlore.dev>
-In-Reply-To: <610100@nixpkgs.nixlore.dev>
-References: <610100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jelu: init at 0.90.5
+Date: Mon, 22 Dec 2025 12:55:08 +0000
+Message-ID: <473285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610100/commits/ddaf837b14cd3997bc7416d99b72e1616aa876c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20251222125508.yjiP0FAH5xRaQX-liVKQ3Z8GxFXfikcujYzksxTu6lQ@z>
+
+This PR introduces [Jelu](https://github.com/bayang/jelu), a self-hosted read and to-read list book tracker (a "personal Goodreads").
+
+### Changes
+
+- Package: `jelu` (v0.90.5), built entirely from upstream source.
+- Module: `services.jelu`, providing declarative configuration, systemd hardening, database initialization and optional Calibre integration.
+- Test: A container-based NixOS integration test verifying service startup, frontend availability, the PWA service worker and SQLite database creation.
+
+### Packaging
+
+- The Vue frontend is built separately using `buildNpmPackage` and embedded into the Spring Boot JAR.
+- Gradle dependencies are pinned using `gradle.fetchDeps`.
+- The upstream Gradle test suite is enabled.
+- A minimal Java 17 runtime is used.
+- Build timestamps are excluded for reproducibility.
+
+### Validation
+
+Successfully tested locally on `x86_64-linux`:
+
+- `nix-build -A jelu --no-out-link`
+- `nix-build -A nixosTests.jelu --no-out-link`
+- `nix-build -A jelu --check --no-out-link`
+
+The package closure is 524.6 MiB, approximately 40.7% smaller than the full JDK baseline.
+
+The branch has been rebased against upstream master, and the NixOS 27.05 release notes have been updated.
+
+**Note:** I've never contributed to a module addition before, so feel free to point out any flaws and advise me on how to make it better. Thanks for the understanding. :)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- pkgs/by-name/fr/freelens-bin/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/fr/freelens-bin/package.nix b/pkgs/by-name/fr/freelens-bin/package.nix
-index 588f1018e932..a583313a4131 100644
---- a/pkgs/by-name/fr/freelens-bin/package.nix
-+++ b/pkgs/by-name/fr/freelens-bin/package.nix
-@@ -16,20 +16,20 @@
- let
- 
-   pname = "freelens-bin";
--  version = "2.1.0";
-+  version = "2.2.0";
- 
-   sources = {
-     x86_64-linux = {
-       url = "https://github.com/freelensapp/freelens/releases/download/v${version}/Freelens-${version}-linux-amd64.AppImage";
--      hash = "sha256-D3xaJA7e5mTSXxwYKDp6Z62Y3PM/TQPMMZv1gb/tG9I=";
-+      hash = "sha256-C7rz86/g7k9EmOcf93p2L4mvdmjTOjgoMO8DQydzcr4=";
-     };
-     aarch64-linux = {
-       url = "https://github.com/freelensapp/freelens/releases/download/v${version}/Freelens-${version}-linux-arm64.AppImage";
--      hash = "sha256-yrYLSKDR/SryOLGfAXzALi/Oe/14M/b4dLWQxvsJ9gY=";
-+      hash = "sha256-L9/j6YbxVBalWN+COskmix1k9mqVwnAQiGROf6Fm0wc=";
-     };
-     aarch64-darwin = {
-       url = "https://github.com/freelensapp/freelens/releases/download/v${version}/Freelens-${version}-macos-arm64.dmg";
--      hash = "sha256-1OAVXEKego7dXA/dER4N/SGBDmONK6rJUaZ399ieYwA=";
-+      hash = "sha256-J2ri6IrRbolVQBqFcLFKThqB/alhvYztRD+jYuILcm8=";
-     };
-   };
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473285
+base-commit: 4ea4d77c876478c7753bf43f36af6f6eabf483d9
