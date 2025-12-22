@@ -1,15 +1,15 @@
 From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jelu: init at 0.90.5
-Date: Mon, 22 Dec 2025 12:55:09 +0000
-Message-ID: <473285.patch.be935b1d6bb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/jelu: init module
+Date: Mon, 22 Dec 2025 12:55:10 +0000
+Message-ID: <473285.patch.f4696406cf1b@nixpkgs.nixlore.dev>
 In-Reply-To: <473285@nixpkgs.nixlore.dev>
 References: <473285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285/commits/be935b1d6bb72cf5aa0a57a545b497b37d719661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285/commits/f4696406cf1b0e08451cb8ef0687af35c0e6c0d5
 X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit be935b1d6bb72cf5aa0a57a545b497b37d719661 is not available, so this message has no patch.]
+[nixlore: commit f4696406cf1b0e08451cb8ef0687af35c0e6c0d5 is not available, so this message has no patch.]
