@@ -1,96 +1,78 @@
 From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Trying to package Manager.io
-Date: Thu, 25 Dec 2025 07:45:35 +0000
-Message-ID: <30926.c3691088798@nixpkgs.nixlore.dev>
+Date: Thu, 25 Dec 2025 07:49:16 +0000
+Message-ID: <30926.c3691092633@nixpkgs.nixlore.dev>
 In-Reply-To: <30926@nixpkgs.nixlore.dev>
 References: <30926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30926#issuecomment-3691088798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30926#issuecomment-3691092633
 X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I got a proper derivation for this, and it works. This can be submitted to Nixpkgs proper under `ManagerServer/default.nix` somewhere.
+I have a generated ManagerDesktop version that I haven't tried, someone else can package this into nixpkgs and test it.
 
 ```nix
 { lib
-, stdenvNoCC
 , fetchurl
-, patchelf
-, makeWrapper
-, bash
-, icu
-, openssl
-, zlib
-, stdenv
+, appimageTools
+, makeDesktopItem
 }:
 
 let
-  pname = "manager-server";
-  version = "25.12.21.3153";
-
-  arch =
-    if stdenvNoCC.hostPlatform.isAarch64 then "arm64"
-    else if stdenvNoCC.hostPlatform.isx86_64 then "x64"
-    else throw "Unsupported platform: ${stdenvNoCC.hostPlatform.system}";
+  pname = "manager-io";
+  # Manager releases are very frequent; pin an explicit version for reproducibility.
+  # Example version/hash below taken from GitHub releases listing. :contentReference[oaicite:2]{index=2}
+  version = "25.12.18.3151";
 
   src = fetchurl {
-    url = "https://github.com/Manager-io/Manager/releases/download/${version}/ManagerServer-linux-${arch}.tar.gz";
-    hash = "sha256-JbdFJzFOdik2bfp6xNIOPi50Vru8YAqskSqX+a2fJ/4=";
+    url = "https://github.com/Manager-io/Manager/releases/download/${version}/Manager-x86_64.AppImage";
+    hash = "sha256-j8MjgpBtVGwKcqsiIcRPsjkNItSBWjD9D9hQiQgwXnE=";
   };
 
-  rpath = lib.makeLibraryPath [
-    stdenv.cc.cc
-    icu
-    openssl
-    zlib
-  ];
+  desktopItem = makeDesktopItem {
+    name = "manager";
+    desktopName = "Manager";
+    comment = "Accounting software";
+    exec = "manager %U";
+    icon = "manager";
+    categories = [ "Office" "Finance" ];
+  };
+
+  appimageContents = appimageTools.extractType2 { inherit pname version src; };
 in
-stdenvNoCC.mkDerivation {
+appimageTools.wrapType2 {
   inherit pname version src;
 
-  nativeBuildInputs = [ patchelf makeWrapper ];
-  # Important: don't let generic fixups strip/patch more than we intend.
-  dontStrip = true;
-  dontPatchELF = true;
+  # If you hit missing-lib issues at runtime, you can add e.g.:
+  # extraPkgs = pkgs: with pkgs; [ gtk3 webkitgtk icu ];
 
-  unpackPhase = "true";
+  extraInstallCommands = ''
+    # Stable CLI name (so Exec=manager works)
+    ln -s "$out/bin/${pname}" "$out/bin/manager"
 
-  installPhase = ''
-    runHook preInstall
+    # Desktop entry
+    mkdir -p "$out/share/applications"
+    cp ${desktopItem}/share/applications/*.desktop "$out/share/applications/"
 
-    mkdir -p "$out/libexec/${pname}"
-    tar -xzf "$src" -C "$out/libexec/${pname}"
-
-    chmod +x "$out/libexec/${pname}/ManagerServer"
-
-    runHook postInstall
-  '';
-
-  postFixup = ''
-    appDir="$out/libexec/${pname}"
-    bin="$appDir/ManagerServer"
-
-    patchelf --set-interpreter "$(cat ${stdenv.cc}/nix-support/dynamic-linker)" "$bin"
-    patchelf --set-rpath "${rpath}" "$bin"
-
-    mkdir -p "$out/bin"
-
-    # Primary entrypoint matches upstream name
-    makeWrapper "$bin" "$out/bin/ManagerServer" \
-      --set ASPNETCORE_ENVIRONMENT Production \
-      --set DOTNET_SYSTEM_GLOBALIZATION_INVARIANT 0 \
-      --prefix LD_LIBRARY_PATH : "$appDir:${rpath}"
+    # Best-effort icon extraction from AppImage
+    mkdir -p "$out/share/pixmaps"
+    icon="$(find ${appimageContents} -type f \( -iname '*manager*.png' -o -iname '*Manager*.png' \) | head -n1)"
+    if [ -n "$icon" ]; then
+      install -m444 "$icon" "$out/share/pixmaps/manager.png"
+    fi
   '';
 
   meta = with lib; {
-    description = "Manager.io Server Edition (ManagerServer)";
-    homepage = "https://www.manager.io/server-edition";
+    description = "Manager.io Desktop Edition (free accounting software)";
+    homepage = "https://www.manager.io/";
+    # Manager is proprietary/freeware; nixpkgs typically marks this unfree.
     license = licenses.unfree;
-    platforms = [ "x86_64-linux" "aarch64-linux" ];
-    mainProgram = "ManagerServer";
+    platforms = [ "x86_64-linux" ];
+    mainProgram = "manager";
+    sourceProvenance = [ sourceTypes.binaryNativeCode ];
   };
 }
 ```
