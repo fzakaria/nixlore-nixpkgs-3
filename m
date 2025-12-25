@@ -1,36 +1,39 @@
 From: "Noah Markert" <RamReso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: added RamReso
-Date: Thu, 25 Dec 2025 12:58:00 +0000
-Message-ID: <474093.patch.5bd44e516036@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] candle: 11.2 -> 11.11
+Date: Thu, 25 Dec 2025 12:58:01 +0000
+Message-ID: <474093.patch.33ba4d104990@nixpkgs.nixlore.dev>
 In-Reply-To: <474093@nixpkgs.nixlore.dev>
 References: <474093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474093/commits/5bd44e51603649ed982604b1f9aa2533a9840181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474093/commits/33ba4d1049908fb21bbc83e58c17fe0103c4145d
 X-GitHub-Login: RamReso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/Denvi/Candle/compare/v11.2...v11.11
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ca/candle/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1b5f60b91d2a..cacfe51b3632 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -25179,6 +25179,13 @@
-     githubId = 5653911;
-     name = "Rampoina";
+diff --git a/pkgs/by-name/ca/candle/package.nix b/pkgs/by-name/ca/candle/package.nix
+index 519a7a654a1e..9a450612720c 100644
+--- a/pkgs/by-name/ca/candle/package.nix
++++ b/pkgs/by-name/ca/candle/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "candle";
+-  version = "11.2";
++  version = "11.11";
+ 
+   src = fetchFromGitHub {
+     owner = "Denvi";
+     repo = "Candle";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-WSy5ld5UiIycGO9VrcKij0YTdoP9wauFgYOMGR33xzY=";
++    sha256 = "sha256-lShUXMXsMHx5ufbZPVQWHmSygp3lwHdHJivlsRURf4Q=";
    };
-+  RamReso = {
-+    email = "RamReso@gmail.com";
-+    matrix = "@nmarkert:next-side.de";
-+    github = "RamReso";
-+    githubId = 33570732;
-+    name = "Noah Markert";
-+  };
-   randomdude = {
-     name = "Random Dude";
-     email = "randomdude16671@proton.me";
+ 
+   cmakeFlags = [ "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}/bin" ];
