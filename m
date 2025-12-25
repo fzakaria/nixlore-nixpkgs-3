@@ -1,112 +1,96 @@
 From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Trying to package Manager.io
-Date: Wed, 29 Oct 2025 21:15:03 +0000
-Message-ID: <30926.c3464078266@nixpkgs.nixlore.dev>
+Date: Thu, 25 Dec 2025 07:45:35 +0000
+Message-ID: <30926.c3691088798@nixpkgs.nixlore.dev>
 In-Reply-To: <30926@nixpkgs.nixlore.dev>
 References: <30926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30926#issuecomment-3464078266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30926#issuecomment-3691088798
 X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This seems to be working for me:
->
-> ```
-> { config, pkgs, lib, ... }:
-> 
-> let
->   managerServer = pkgs.stdenv.mkDerivation rec {
->     pname = "ManagerServer";
->     version = "{{ args['app_template_args']['managerserver_version'] }}";
-> 
->     src = pkgs.fetchurl {
->       url = "https://github.com/Manager-io/Manager/releases/download/{{ args['app_template_args']['managerserver_version'] }}/ManagerServer-linux-x64.tar.gz";
->       hash = "{{ args['app_template_args']['managerserver_hash'] }}";
->     };
-> 
->     buildInputs = [ pkgs.patchelf pkgs.dotnet-runtime_8 ];
-> 
->     unpackPhase = ''
->       # Create the destination directory and move everything there
->       mkdir -p $out
->       tar -xzf $src -C $out
->     '';
-> 
->     installPhase = let
->       # we prepare our library path in the let clause to avoid it becoming part of the input of mkDerivation
->       rpath = lib.makeLibraryPath [
->         pkgs.stdenv.cc.cc # Correct reference for libgcc
->         pkgs.icu # Globalization support
->         pkgs.openssl # SSL support
->       ];
->     in ''
->       # Apply patchelf
->       patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
->                --set-rpath "${rpath}" $out/ManagerServer
-> 
->       # Create bin directory
->       mkdir -p $out/bin
-> 
->       # Create a wrapper script in $out/bin
->       cat > $out/bin/ManagerServer <<EOF
->       #!${pkgs.bash}/bin/bash
->       cd $out
->       exec ./ManagerServer "\$@"
->       EOF
-> 
->       chmod +x $out/bin/ManagerServer
->     '';
-> 
->     # Optionally, you can set executable permissions
->     meta = {
->       description = "ManagerServer (manager.io) Accounting Software";
->       homepage = "https://manager.io/server";
->       license = pkgs.lib.licenses.unfree; # Adjust license as appropriate
->     };
->   };
-> in
-> {
->   nixpkgs.config.allowUnfree = true;
->   environment.systemPackages = with pkgs; [
->     managerServer
->   ];
-> 
->   users.groups.managerserver.gid = 9002;
-> 
->   users.users.managerserver = {
->     uid = 9002;
->     group = "managerserver";
->     isSystemUser = true;
->     description = "ManagerServer User";
->     home = "/var/lib/managerserver";
->     createHome = true;
->   };
-> 
->   systemd.services.managerServer = {
->     description = "ManagerServer Service";
->     after = [ "network.target" ];
->     wantedBy = [ "multi-user.target" ];
-> 
->     serviceConfig = {
->       User = "managerserver";
->       Group = "managerserver";
->       ExecStart = "${managerServer}/bin/ManagerServer -path /var/lib/managerserver -port 8080";
->       WorkingDirectory = "/var/lib/managerserver";
->       Restart = "always";
->       RestartSec = "5s";
->       Environment = [
->         "ASPNETCORE_ENVIRONMENT=Production"
->         "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=0"
->         "LD_LIBRARY_PATH=${lib.makeLibraryPath [ pkgs.icu pkgs.openssl ]}"
->       ];
->       ReadWritePaths = [ "/var/lib/managerserver" ];
->     };
->   };
-> ```
->
-> This gets templated with jinja2 before it's deployed onto the server, so, the version and hash that are surrounded in `{{ ... }}` should be replaced with the version and the hash you want.
+So I got a proper derivation for this, and it works. This can be submitted to Nixpkgs proper under `ManagerServer/default.nix` somewhere.
 
-That's cool, I realise the desktop app is just a browser wrapper looking at the server. Is that something you could submit a PR to nixpkgs for?
+```nix
+{ lib
+, stdenvNoCC
+, fetchurl
+, patchelf
+, makeWrapper
+, bash
+, icu
+, openssl
+, zlib
+, stdenv
+}:
+
+let
+  pname = "manager-server";
+  version = "25.12.21.3153";
+
+  arch =
+    if stdenvNoCC.hostPlatform.isAarch64 then "arm64"
+    else if stdenvNoCC.hostPlatform.isx86_64 then "x64"
+    else throw "Unsupported platform: ${stdenvNoCC.hostPlatform.system}";
+
+  src = fetchurl {
+    url = "https://github.com/Manager-io/Manager/releases/download/${version}/ManagerServer-linux-${arch}.tar.gz";
+    hash = "sha256-JbdFJzFOdik2bfp6xNIOPi50Vru8YAqskSqX+a2fJ/4=";
+  };
+
+  rpath = lib.makeLibraryPath [
+    stdenv.cc.cc
+    icu
+    openssl
+    zlib
+  ];
+in
+stdenvNoCC.mkDerivation {
+  inherit pname version src;
+
+  nativeBuildInputs = [ patchelf makeWrapper ];
+  # Important: don't let generic fixups strip/patch more than we intend.
+  dontStrip = true;
+  dontPatchELF = true;
+
+  unpackPhase = "true";
+
+  installPhase = ''
+    runHook preInstall
+
+    mkdir -p "$out/libexec/${pname}"
+    tar -xzf "$src" -C "$out/libexec/${pname}"
+
+    chmod +x "$out/libexec/${pname}/ManagerServer"
+
+    runHook postInstall
+  '';
+
+  postFixup = ''
+    appDir="$out/libexec/${pname}"
+    bin="$appDir/ManagerServer"
+
+    patchelf --set-interpreter "$(cat ${stdenv.cc}/nix-support/dynamic-linker)" "$bin"
+    patchelf --set-rpath "${rpath}" "$bin"
+
+    mkdir -p "$out/bin"
+
+    # Primary entrypoint matches upstream name
+    makeWrapper "$bin" "$out/bin/ManagerServer" \
+      --set ASPNETCORE_ENVIRONMENT Production \
+      --set DOTNET_SYSTEM_GLOBALIZATION_INVARIANT 0 \
+      --prefix LD_LIBRARY_PATH : "$appDir:${rpath}"
+  '';
+
+  meta = with lib; {
+    description = "Manager.io Server Edition (ManagerServer)";
+    homepage = "https://www.manager.io/server-edition";
+    license = licenses.unfree;
+    platforms = [ "x86_64-linux" "aarch64-linux" ];
+    mainProgram = "ManagerServer";
+  };
+}
+```
