@@ -1,51 +1,57 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "RamReso" <RamReso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv/freebsd: update gnu-config scripts of autotools packages
-Date: Mon, 21 Dec 2026 12:17:57 +0000
-Message-ID: <605489.patch.0057e94395b3@nixpkgs.nixlore.dev>
-In-Reply-To: <605489@nixpkgs.nixlore.dev>
-References: <605489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] candle: 1.1.8 -> 11.11
+Date: Thu, 25 Dec 2025 12:57:58 +0000
+Message-ID: <474093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605489/commits/0057e94395b3a615a5e16d31a2a289d0a5cdd163
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474093
+X-GitHub-Login: RamReso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20251225125758.FSIQbk-woEVxbskIJmbwQZgSM0Zk3eenJluQgOhdTPA@z>
 
-Assisted-by: T3 Code (Claude Opus 5.5)
+## Things done
+resolves #448897
+
+This is a successor PR to #451878
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/stdenv/freebsd/default.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/freebsd/default.nix b/pkgs/stdenv/freebsd/default.nix
-index 0192238b7ae8..89fc7f01da3f 100644
---- a/pkgs/stdenv/freebsd/default.nix
-+++ b/pkgs/stdenv/freebsd/default.nix
-@@ -412,7 +412,14 @@ let
-         extraNativeBuildInputs = [
-           ./unpack-source.sh
-           ./always-patchelf.sh
--        ];
-+        ]
-+        # Many tarballs come with obsolete config.guess and config.sub scripts,
-+        # which run programs missing from the build sandbox, such as
-+        # /usr/bin/uname.  The first stage goes without, as its previous stage
-+        # holds only the bootstrap tools.
-+        ++ lib.optional (
-+          prevStage ? updateAutotoolsGnuConfigScriptsHook
-+        ) prevStage.updateAutotoolsGnuConfigScriptsHook;
-         cc = lib.makeOverridable (import ../../build-support/cc-wrapper) {
-           inherit lib stdenvNoCC;
-           name = "${name}-cc";
-@@ -561,6 +568,11 @@ in
-         ninja
-         ;
-       fetchurlReal = super.fetchurl;
-+      # The final stdenv copies these scripts into source trees, and some
-+      # packages, such as automake and libtool, install them with their
-+      # #! line as it is.  Keep it #! /bin/sh, as in the bootstrap stages of
-+      # the GNU/Linux and Darwin stdenvs, rather than the bootstrap shell.
-+      gnu-config = super.gnu-config.overrideAttrs { dontPatchShebangs = true; };
-       freebsd = super.freebsd.overrideScope (
-         self': super': {
-           locales = prevStage.freebsd.locales;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474093
+base-commit: dadf0ec5a2e8594dac4cad32839a6a24c33ef994
