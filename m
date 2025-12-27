@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager with L2TP and IPSec VPN is tricky to configure under sway, and sometimes doesn't work
-Date: Fri, 17 Oct 2025 16:13:37 +0000
-Message-ID: <64965.c3416216365@nixpkgs.nixlore.dev>
-In-Reply-To: <64965@nixpkgs.nixlore.dev>
-References: <64965@nixpkgs.nixlore.dev>
+Subject: Re: environment.memoryAllocator no longer sets LD_PRELOAD. How can it now be disabled for specific commands?
+Date: Sat, 27 Dec 2025 03:01:10 +0000
+Message-ID: <65000.c3693601928@nixpkgs.nixlore.dev>
+In-Reply-To: <65000@nixpkgs.nixlore.dev>
+References: <65000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64965#issuecomment-3416216365
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65000#issuecomment-3693601928
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Same situation with Firefox.
 
-https://discourse.nixos.org/t/need-help-setting-up-networkmanager-as-a-vpn-client-please/67678/2
+https://github.com/NixOS/nixpkgs/issues/243554#issuecomment-1643547984
+> Alternatively, build Firefox with `jemallocSupport = false` or try out `--enable-replace-malloc`.
