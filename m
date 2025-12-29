@@ -1,44 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sinavir" <sinavir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cashu-cdk: 0.18.7 -> 0.18.8
-Date: Mon, 14 Dec 2026 08:01:51 +0000
-Message-ID: <602232.patch.d18b8816b735@nixpkgs.nixlore.dev>
-In-Reply-To: <602232@nixpkgs.nixlore.dev>
-References: <602232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lappverk: init at 0.1.0
+Date: Mon, 29 Dec 2025 06:15:03 +0000
+Message-ID: <474975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602232/commits/d18b8816b735e69655a2a1b040fecdffd342edf2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474975
+X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20251229061503.NLSJS-zjqtk8ChbvcqCwLP5jhsjGWKi7pEQOREkHNyU@z>
+
+init lappverk, a patch management system, at unstable-2025-08-15 and add myself (sinavir) as maintainer.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- pkgs/by-name/ca/cashu-cdk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cashu-cdk/package.nix b/pkgs/by-name/ca/cashu-cdk/package.nix
-index 6214ab2ce835..549e5e182a72 100644
---- a/pkgs/by-name/ca/cashu-cdk/package.nix
-+++ b/pkgs/by-name/ca/cashu-cdk/package.nix
-@@ -16,7 +16,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cashu-cdk";
--  version = "0.18.7";
-+  version = "0.18.8";
- 
-   __structuredAttrs = true;
- 
-@@ -24,10 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "cashubtc";
-     repo = "cdk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pdigSS2S0Z1yh5pYzO5+Fgn1xNcA5WKq2hRqENXoroA=";
-+    hash = "sha256-E3ERvokZPBQEgaAcTxRQeFufbzjTRpmzFXpJkQIHQzg=";
-   };
- 
--  cargoHash = "sha256-uYK+KhoDEzZVkleoUvtc17f3QOiLZ1zUkXwDDp3Ga7M=";
-+  cargoHash = "sha256-xHejqrwxCUpOUZJUcZwnkXxwgjj57PA8Oc0/9u//Vc4=";
- 
-   cargoBuildFlags = [
-     "--package=cdk-cli"
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474975
+base-commit: e1488a905d7907f4f93bae3a75dc8b5863e3fddc
