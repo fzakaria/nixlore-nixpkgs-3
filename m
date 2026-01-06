@@ -1,25 +1,33 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dockerTools: Refactor common writing code into writeImageStream
-Date: Mon, 20 Oct 2025 18:19:21 +0000
-Message-ID: <453923.rc2445769861@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jan 2026 14:31:08 +0000
+Message-ID: <453923.rc2665121926@nixpkgs.nixlore.dev>
 In-Reply-To: <453923.patch.65ac888ccc32@nixpkgs.nixlore.dev>
 References: <453923@nixpkgs.nixlore.dev> <453923.patch.65ac888ccc32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453923#discussion_r2445769861
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453923#discussion_r2665121926
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20251020181921.bbj9JhuJD9_2ptKAhvZhxhF5YpElenbecw_H9GQpAG4@z>
+Message-ID: <20260106143108.X_1oYy2R7PIb7yj62YfC5U1ZK0XTbmwhsPzNBpP4td0@z>
 
-> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-> @@ -575,24 +575,18 @@ rec {
->        '';
->      };
+> diff --git a/doc/build-helpers/images/dockertools.section.md b/doc/build-helpers/images/dockertools.section.md
+> @@ -1508,6 +1516,81 @@ The environment in the image doesn't match `nix-shell` or `nix-build` exactly, a
 >  
-> +  # Wrapper around `streamLayeredImage` to build an image from the result.
-> +  #
-> +  # Deprecated. Use `streamLayeredImage` and `writeImageStream` instead.
+>    _Default value:_ `null`.
+>  
+> +## writeImageStream {#ssec-pkgs-dockerTools-writeImageStream}
+> +
+> +`writeImageStream` takes an executable that outputs an image stream (e.g. `streamLayeredImage`, `streamNixShellImage`) and writes a Docker-compatible repository tarball with optional compression.
+> +
+> +This is preferred over helpers that create an image stream internally and return its compressor derivation (e.g. `buildLayeredImage`, `buildNixShellImage`) because streams can be composed with overrides.
 
-Nit: Use `and` or `+` consistently in both deprecation notices (up to you which one. I used `+` in the original commits).
+It's not entirely obvious what "compressor derivation" is.
+Also let's pull those helpers to the front.
+
+```suggestion
+While helper functions are available that both configure the image and write it out, these do not support configuration overrides, so it may be preferable to use `writeImageStream` at the boundary of your expressions, while working with streaming derivations internally.
+This way, you have more opportunities to override the image configurations.
+```
