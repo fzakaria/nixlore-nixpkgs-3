@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: document how to install dictionaries
-Date: Wed, 01 Oct 2025 08:30:09 +0000
-Message-ID: <71278.c3355288155@nixpkgs.nixlore.dev>
-In-Reply-To: <71278@nixpkgs.nixlore.dev>
-References: <71278@nixpkgs.nixlore.dev>
+Subject: Re: CMake can't find gdkconfig.h and glibconfig.h
+Date: Wed, 07 Jan 2026 23:19:32 +0000
+Message-ID: <71091.c3721239799@nixpkgs.nixlore.dev>
+In-Reply-To: <71091@nixpkgs.nixlore.dev>
+References: <71091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71278#issuecomment-3355288155
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71091#issuecomment-3721239799
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-triaged, still an issue
+This fix has been merged upstream: https://gitlab.kitware.com/cmake/cmake/-/merge_requests/9417
