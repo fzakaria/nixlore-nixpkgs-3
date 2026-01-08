@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "louwers" <louwers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: add mkUnset, mkOverrideUnset
-Date: Tue, 16 Dec 2025 04:22:44 +0000
-Message-ID: <63553.c3658719282@nixpkgs.nixlore.dev>
-In-Reply-To: <63553@nixpkgs.nixlore.dev>
-References: <63553@nixpkgs.nixlore.dev>
+Subject: Re: option request: services.baloo.enable
+Date: Thu, 08 Jan 2026 21:41:04 +0000
+Message-ID: <63489.c3725957239@nixpkgs.nixlore.dev>
+In-Reply-To: <63489@nixpkgs.nixlore.dev>
+References: <63489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63553#issuecomment-3658719282
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63489#issuecomment-3725957239
+X-GitHub-Login: louwers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/from-a-nixos-module-is-it-possible-to-delete-an-entry-from-an-attrset-defined-by-a-different-module/73289/9
+Any chance this could be reopened? Not sure what is happening but Baloo is trashing my system, and given the amount of upvotes there seems to be a high interest in this.
