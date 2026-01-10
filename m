@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde5 bluedevil plasmoid : enable bluez5 bluetooth functionality
-Date: Sun, 04 Jan 2026 20:58:51 +0000
-Message-ID: <12683.c3708420368@nixpkgs.nixlore.dev>
-In-Reply-To: <12683@nixpkgs.nixlore.dev>
-References: <12683@nixpkgs.nixlore.dev>
+Subject: Re: Can't change config to reflect new boot device
+Date: Sat, 10 Jan 2026 17:29:30 +0000
+Message-ID: <12789.c3733259271@nixpkgs.nixlore.dev>
+In-Reply-To: <12789@nixpkgs.nixlore.dev>
+References: <12789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12683#issuecomment-3708420368
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12789#issuecomment-3733259271
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/bluetooth-devices-with-plasma-6-desktop/73983/1
+I assume this is fixed, if not please comment
