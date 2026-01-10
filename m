@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot change 'channels(root)' using NixOps
-Date: Wed, 15 Oct 2025 00:47:04 +0000
-Message-ID: <41316.closed.1760489224@nixpkgs.nixlore.dev>
-In-Reply-To: <41316@nixpkgs.nixlore.dev>
-References: <41316@nixpkgs.nixlore.dev>
+Subject: Re: NixOS zsh configuration clobbers $PATH in /etc/profile by default
+Date: Sat, 10 Jan 2026 17:33:20 +0000
+Message-ID: <41290.c3733262874@nixpkgs.nixlore.dev>
+In-Reply-To: <41290@nixpkgs.nixlore.dev>
+References: <41290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41316
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41290#issuecomment-3733262874
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing as stale, if still an issue please comment
