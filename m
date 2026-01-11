@@ -1,44 +1,129 @@
-From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] stalwart_1.webui: 2.2.0 -> 2.3.1
-Date: Sun, 11 Jan 2026 05:17:38 +0000
-Message-ID: <478929.patch.a3f6ffc16a7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] cuenv: init at 0.94.0
+Date: Sun, 11 Jan 2026 05:17:39 +0000
+Message-ID: <478929.patch.c21ea4016699@nixpkgs.nixlore.dev>
 In-Reply-To: <478929@nixpkgs.nixlore.dev>
 References: <478929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/a3f6ffc16a7d13dba8b93f84c65ce7e5f617da51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/c21ea40166991f6e6b8bbc535bb16c3964711262
 X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* diff: https://github.com/stalwartlabs/webui/compare/v2.2.0...v2.3.1
-* changelog: https://github.com/stalwartlabs/webui/releases/tag/v2.3.1
 ---
- pkgs/by-name/st/stalwart_1/webui.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/cu/cuenv/package.nix | 104 ++++++++++++++++++++++++++++++
+ 1 file changed, 104 insertions(+)
+ create mode 100644 pkgs/by-name/cu/cuenv/package.nix
 
-diff --git a/pkgs/by-name/st/stalwart_1/webui.nix b/pkgs/by-name/st/stalwart_1/webui.nix
-index e8bfc3a8472b..1115eadbf2d1 100644
---- a/pkgs/by-name/st/stalwart_1/webui.nix
-+++ b/pkgs/by-name/st/stalwart_1/webui.nix
-@@ -8,16 +8,16 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "webui";
--  version = "2.2.0";
-+  version = "2.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "stalwartlabs";
-     repo = "webui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UfEFU37BGCzpN8nnGrMebjHPmKIFsiYbZXhzErqb6lE=";
-+    hash = "sha256-s/zH/Zw6gSF7A38QFqWSVS26QFt5yVkbcqS/xLqRhxI=";
-   };
- 
--  npmDepsHash = "sha256-GRWQDcd/5t5oUasnDTaEQ7KMSKZVfcS9mRa4EDc0uAY=";
-+  npmDepsHash = "sha256-BvXx90KIli3s3WQ/bFNHxTJjGmE0H5vZjSzUlS+NQFA=";
-   __structuredAttrs = true;
- 
-   env = {
+diff --git a/pkgs/by-name/cu/cuenv/package.nix b/pkgs/by-name/cu/cuenv/package.nix
+new file mode 100644
+index 000000000000..b402721ca39f
+--- /dev/null
++++ b/pkgs/by-name/cu/cuenv/package.nix
+@@ -0,0 +1,104 @@
++{
++  lib,
++  stdenv,
++  rustPackages_1_100,
++  fetchFromGitHub,
++  pkg-config,
++  sqlite,
++  xz,
++  zstd,
++  versionCheckHook,
++  cacert,
++  cue,
++  fish,
++  gitMinimal,
++  util-linux,
++  zsh,
++  nix-update-script,
++}:
++
++rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "cuenv";
++  version = "0.94.0";
++  __structuredAttrs = true;
++  __darwinAllowLocalNetworking = true;
++
++  src = fetchFromGitHub {
++    owner = "cuenv";
++    repo = "cuenv";
++    tag = finalAttrs.version;
++    hash = "sha256-NHiK/3W1H9u5YseyRyzawVILPoHoTd7d+xx7H2hn6+U=";
++  };
++
++  cargoHash = "sha256-QOQW6Y5W7fA+g+TfJTMycNCkBaoSDXovEPoNGllMr64=";
++
++  cargoBuildFlags = [ "--package=cuenv" ];
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    sqlite
++    xz
++    zstd
++  ];
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  # Build test binaries with upstream's lightweight `ci` profile (no LTO, no
++  # debuginfo) so compiling the workspace test binaries stays fast.
++  checkType = "ci";
++  env.CARGO_PROFILE_CI_DEBUG = "0";
++
++  # Upstream runs tests with nextest; its process-per-test model avoids
++  # ETXTBSY ("Text file busy") races when parallel tests write and exec
++  # temporary shell scripts (and isolates process-global state like cwd).
++  useNextest = true;
++
++  # nextest's libtest emulation takes `--skip PATTERN`, not `--skip=`
++  checkFlags = [
++    # Requires network
++    "--skip"
++    "every_instance_of_the_repository_evaluates"
++    # Requires PowerShell (`CUENV_TEST_PWSH`)
++    "--skip"
++    "powershell_export_keeps_quotes_and_expressions_literal"
++    "--skip"
++    "powershell_preserves_empty_values_and_rejects_older_versions_before_mutation"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # FSEvents (via `notify::RecommendedWatcher`) does not deliver events in the Darwin sandbox
++    "--skip"
++    "supervisor::tests::a_watched_change_restarts_only_after_its_rebuild_succeeds"
++    "--skip"
++    "supervisor::tests::sync_watch_signals_without_respawning"
++  ];
++
++  nativeCheckInputs = [
++    cacert
++    cue
++    fish
++    gitMinimal
++    zsh
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    util-linux
++  ];
++
++  preCheck = ''
++    export CUENV_EXECUTABLE="$PWD/target/${stdenv.hostPlatform.rust.rustcTargetSpec}/$cargoBuildType/cuenv"
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "";
++    homepage = "https://github.com/cuenv/cuenv";
++    changelog = "https://github.com/cuenv/cuenv/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ drupol ];
++    mainProgram = "cuenv";
++  };
++})
