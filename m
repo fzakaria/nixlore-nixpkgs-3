@@ -1,47 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adam St. Amand" <adam.stamand@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] music-assistant-desktop: 0.8.2 -> 0.8.3
-Date: Sun, 11 Jan 2026 05:18:15 +0000
-Message-ID: <478929.patch.013d894729e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] xilinx-bootgen: xilinx_v2024.2 -> xilinx_v2026.2
+Date: Sun, 11 Jan 2026 05:18:16 +0000
+Message-ID: <478929.patch.92191c0f0237@nixpkgs.nixlore.dev>
 In-Reply-To: <478929@nixpkgs.nixlore.dev>
 References: <478929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/013d894729e3908c1c031de025f587a10ccc3197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/92191c0f0237cc7dac9d34363a83d2f41a5c1067
 X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/music-assistant-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Release: https://github.com/Xilinx/bootgen/releases/tag/xilinx_v2026.2
 
-diff --git a/pkgs/by-name/mu/music-assistant-desktop/package.nix b/pkgs/by-name/mu/music-assistant-desktop/package.nix
-index 76c804859d71..efe83ad15eb1 100644
---- a/pkgs/by-name/mu/music-assistant-desktop/package.nix
-+++ b/pkgs/by-name/mu/music-assistant-desktop/package.nix
-@@ -33,13 +33,13 @@
+The binary is now built into build/bin/. The package description now
+lists Versal and Spartan UltraScale+, which `bootgen -arch` accepts.
+---
+ pkgs/by-name/xi/xilinx-bootgen/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/xi/xilinx-bootgen/package.nix b/pkgs/by-name/xi/xilinx-bootgen/package.nix
+index 57abaf0e36d6..37deea287b42 100644
+--- a/pkgs/by-name/xi/xilinx-bootgen/package.nix
++++ b/pkgs/by-name/xi/xilinx-bootgen/package.nix
+@@ -8,13 +8,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "music-assistant-desktop";
--  version = "0.8.2";
-+  version = "0.8.3";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xilinx-bootgen";
+-  version = "xilinx_v2024.2";
++  version = "xilinx_v2026.2";
  
    src = fetchFromGitHub {
-     owner = "music-assistant";
-     repo = "desktop-app";
-     tag = finalAttrs.version;
--    hash = "sha256-tFDQxmH3Gg7Tmwkj7nzf507r/woFGB7o78RX+mGYWis=";
-+    hash = "sha256-ywweRmC8k/rulkVXZPu2i9O0QxLvapljSCqXgKxjBFg=";
+     owner = "xilinx";
+     repo = "bootgen";
+     rev = finalAttrs.version;
+-    hash = "sha256-t165nTG4IkI3WrcS3ZryINmAOVzfctxg5zY3oqmNtLw=";
++    hash = "sha256-OWevI0fckwRmEnezKIbPu9gR1Ku2aVgZeyItehnEQ3g=";
    };
  
-   patches = [
-@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoRoot = "src-tauri";
-   buildAndTestSubdir = finalAttrs.cargoRoot;
+   buildInputs = [ openssl ];
+@@ -22,13 +22,13 @@ stdenv.mkDerivation (finalAttrs: {
+   enableParallelBuilding = true;
  
--  cargoHash = "sha256-2pLvJc8+Voikk8h03ybi6QGbC4NaKhzp/PTW4BSX+mQ=";
-+  cargoHash = "sha256-f2CfX+AkzLFeY/ij4bA5r9CLnLbmtl9UqSeW5idWgLM=";
+   installPhase = ''
+-    install -Dm755 bootgen $out/bin/bootgen
++    install -Dm755 build/bin/bootgen $out/bin/bootgen
+   '';
  
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+-    description = "Generate Boot Images for Xilinx Zynq and ZU+ SoCs";
++    description = "Generate Boot Images for Xilinx Zynq, ZU+, Versal and Spartan UltraScale+ SoCs";
+     longDescription = ''
+       Bootgen for Xilinx Zynq and ZU+ SoCs, without code related to generating
+       obfuscated key and without code to support FPGA encryption and
