@@ -1,31 +1,31 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] steam: use glibc_multi only on x86_64
-Date: Sun, 11 Jan 2026 05:18:45 +0000
-Message-ID: <478929.patch.edd04a28ca72@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] nixos/steam: only enable 32-bit graphics on x86_64
+Date: Sun, 11 Jan 2026 05:18:46 +0000
+Message-ID: <478929.patch.6fbbd1cd1753@nixpkgs.nixlore.dev>
 In-Reply-To: <478929@nixpkgs.nixlore.dev>
 References: <478929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/edd04a28ca7254885706ad21c59ab2f52d6f907e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/6fbbd1cd1753d5162bf54cf9c86476de36b14b30
 X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/steam/package.nix | 2 +-
+ nixos/modules/programs/steam.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/st/steam/package.nix b/pkgs/by-name/st/steam/package.nix
-index d6dcc756c7ff..9f196cdd9191 100644
---- a/pkgs/by-name/st/steam/package.nix
-+++ b/pkgs/by-name/st/steam/package.nix
-@@ -50,7 +50,7 @@ let
-             file
-             lsb-release # not documented, called from Big Picture
-             pciutils # not documented, complains about lspci on startup
--            glibc_multi.bin
-+            (if stdenv.hostPlatform.isx86_64 then glibc_multi.bin else glibc.bin)
-             usbutils # not documented, complains about lsusb on startup (needed for the 'Enter VR Mode' button to appear)
-             xdg-utils # calls xdg-open occasionally
-             xz
+diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+index 7f03504f9ad3..f5872ffaee4a 100644
+--- a/nixos/modules/programs/steam.nix
++++ b/nixos/modules/programs/steam.nix
+@@ -206,7 +206,7 @@ in
+     hardware.graphics = {
+       # this fixes the "glXChooseVisual failed" bug, context: https://github.com/NixOS/nixpkgs/issues/47932
+       enable = true;
+-      enable32Bit = true;
++      enable32Bit = pkgs.stdenv.hostPlatform.isx86_64;
+     };
+ 
+     programs.steam.extraPackages = cfg.fontPackages;
