@@ -1,81 +1,42 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] gotenberg: 9.11.1 -> 9.16.0
-Date: Sun, 11 Jan 2026 05:18:41 +0000
-Message-ID: <478929.patch.440c742a0e02@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] fabric-ai: 1.4.595 -> 1.4.619
+Date: Sun, 11 Jan 2026 05:18:42 +0000
+Message-ID: <478929.patch.eb0de750d4ca@nixpkgs.nixlore.dev>
 In-Reply-To: <478929@nixpkgs.nixlore.dev>
 References: <478929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/440c742a0e02c5f9a5d8378df68dbd30aabe442c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/eb0de750d4ca4817efef0bdc338f4d6f575cb247
 X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gotenberg/gotenberg/compare/v9.11.1...v9.16.0
-
-Changelog: https://github.com/gotenberg/gotenberg/releases/tag/v9.16.0
 ---
- pkgs/by-name/go/gotenberg/package.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/by-name/fa/fabric-ai/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/go/gotenberg/package.nix b/pkgs/by-name/go/gotenberg/package.nix
-index 2e8bac3865d3..c60130135cd5 100644
---- a/pkgs/by-name/go/gotenberg/package.nix
-+++ b/pkgs/by-name/go/gotenberg/package.nix
-@@ -18,23 +18,24 @@ let
+diff --git a/pkgs/by-name/fa/fabric-ai/package.nix b/pkgs/by-name/fa/fabric-ai/package.nix
+index a8b1b34714e7..073d6680cacf 100644
+--- a/pkgs/by-name/fa/fabric-ai/package.nix
++++ b/pkgs/by-name/fa/fabric-ai/package.nix
+@@ -8,16 +8,16 @@
  
-   lok = buildGoModule (finalAttrs: {
-     pname = "lok";
--    version = "0.0.9";
-+    version = "0.0.16";
- 
-     src = fetchFromGitHub {
-       owner = "gotenberg";
-       repo = "lok";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-mVXBJEaF2oudK0l+9eKKk/1jkXw2CP1B62ye3EOJ3C4=";
-+      hash = "sha256-gz5/i5KdvJolwwOauobHCKtNLRaQrZ+mfe7LRsfMGcc=";
-     };
- 
-     patches = [ ./lok-script-xlb-writable.patch ];
- 
-     postPatch = ''
-+      substituteInPlace go.mod --replace-fail 'go 1.27.5' 'go 1.27.4'
-       substituteInPlace pkg/lok/internal/cgo/lokbridge.c \
-         --replace-fail 'dlopen("libnss3.so",' 'dlopen("${lib.getLib nss}/lib/libnss3.so",'
-     '';
- 
--    vendorHash = "sha256-lFHOhmkkcCuh8apZZURReuYhPPSasgpyifWLDPMXIOg=";
-+    vendorHash = "sha256-ZMcvoAnp/8D/YEgeDfH04IG8CcMfWG5RPHICSw5BlQg=";
- 
-     buildInputs = [ libreoffice-unwrapped ];
- 
-@@ -50,7 +51,7 @@ let
- in
  buildGoModule (finalAttrs: {
-   pname = "gotenberg";
--  version = "9.11.1";
-+  version = "9.16.0";
+   pname = "fabric-ai";
+-  version = "1.4.595";
++  version = "1.4.619";
  
-   outputs = [
-     "out"
-@@ -61,14 +62,14 @@ buildGoModule (finalAttrs: {
-     owner = "gotenberg";
-     repo = "gotenberg";
+   src = fetchFromGitHub {
+     owner = "danielmiessler";
+     repo = "fabric";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-H3mQHTSSGQPKXO3eFtxrCtjVn3WiqH21oXCJIjYDr8Q=";
-+    hash = "sha256-XKDezWpT3vi1YQ0OMZXPLJWD03PGO/2Ci80M88Pz5qg=";
+-    hash = "sha256-2JoDdFcWoSRZoTxPl6C0M5QKPwcF4ksZfyo+Skgbbfw=";
++    hash = "sha256-Lc/mUyWMYya8FLKmhkZriw6FaY6E6xXonRTiOmRWHjU=";
    };
  
--  vendorHash = "sha256-b1fDgU89ab5RXRsbu5gDJCXEcbri3VTa+91PDcYWfz4=";
-+  vendorHash = "sha256-i2iK3UWV3WeMgqODFDT9cbbmb7zD5hVFr9/LLBO83ok=";
+-  vendorHash = "sha256-xOX7fpvJxVvcfgWYRhA93FyXhT2lSsPLB+/MryMqv00=";
++  vendorHash = "sha256-rx5lMRkx4QtQ0gZxS1goVocGlhO+AwOVM0gkR+bjcNE=";
  
-   postPatch = ''
--    # github.com/gotenberg/litho explicitly requires Go 1.27.3
--    substituteInPlace go.mod --replace-fail 'go 1.27.4' 'go 1.27.3'
-+    # github.com/gotenberg/litho explicitly requires Go 1.27.4
-+    substituteInPlace go.mod --replace-fail 'go 1.27.5' 'go 1.27.4'
- 
-     find ./pkg -name '*_test.go' -exec sed -i -e 's#/tests#${finalAttrs.src}#g' {} \;
- 
+   # Fabric introduced plugin tests that fail in the nix build sandbox.
+   doCheck = false;
