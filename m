@@ -1,36 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] fcitx5-anthy: 5.1.11 -> 5.1.12
-Date: Sun, 11 Jan 2026 05:17:59 +0000
-Message-ID: <478929.patch.5540130d4a39@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] tremotesf: 2.10.1 -> 2.11.0
+Date: Sun, 11 Jan 2026 05:18:00 +0000
+Message-ID: <478929.patch.71923be7bafe@nixpkgs.nixlore.dev>
 In-Reply-To: <478929@nixpkgs.nixlore.dev>
 References: <478929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/5540130d4a39f6c3ccacc59d9ee20a958ac49e8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/71923be7bafe9454ef95b2387e90cc8fef342c56
 X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fc/fcitx5-anthy/package.nix | 4 ++--
+ pkgs/by-name/tr/tremotesf/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fc/fcitx5-anthy/package.nix b/pkgs/by-name/fc/fcitx5-anthy/package.nix
-index 919c6870b0d6..52f427643bbb 100644
---- a/pkgs/by-name/fc/fcitx5-anthy/package.nix
-+++ b/pkgs/by-name/fc/fcitx5-anthy/package.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/by-name/tr/tremotesf/package.nix b/pkgs/by-name/tr/tremotesf/package.nix
+index 255283e2f0bc..bfd5af503ede 100644
+--- a/pkgs/by-name/tr/tremotesf/package.nix
++++ b/pkgs/by-name/tr/tremotesf/package.nix
+@@ -12,13 +12,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "fcitx5-anthy";
--  version = "5.1.11";
-+  version = "5.1.12";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tremotesf";
+-  version = "2.10.1";
++  version = "2.11.0";
  
-   src = fetchurl {
-     url = "https://download.fcitx-im.org/fcitx5/fcitx5-anthy/${pname}-${version}.tar.zst";
--    hash = "sha256-nlmhUat8OmE/zhN+09vSeKVu+H9ptsHsKVyDWxl381Y=";
-+    hash = "sha256-Cqfm39+VlNzUyFql6CtkqznqXAqlPVdsTi9QELkHr48=";
+   src = fetchFromGitHub {
+     owner = "equeim";
+     repo = "tremotesf2";
+     tag = finalAttrs.version;
+-    hash = "sha256-x7OH6aWL9+8s7HdX8HZfwQQA10m5MByD+TPsdkeDSV0=";
++    hash = "sha256-X/QgDG7SjIHXYXwCFJGIp/kts1UnD7G/2kW2YbTN5BQ=";
+     # We need this for src/libtremotesf
+     fetchSubmodules = true;
    };
- 
-   nativeBuildInputs = [
