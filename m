@@ -1,44 +1,43 @@
-From: "Daniel McCarney" <daniel@binaryparadox.net>
+From: "Ralph Seichter" <ralph@seichter.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] rustls-ffi: 0.15.7 -> 0.15.8
-Date: Sun, 11 Jan 2026 05:18:37 +0000
-Message-ID: <478929.patch.75580bd98106@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] stown: 1.2.1 -> 1.3.1
+Date: Sun, 11 Jan 2026 05:18:38 +0000
+Message-ID: <478929.patch.337573f644e7@nixpkgs.nixlore.dev>
 In-Reply-To: <478929@nixpkgs.nixlore.dev>
 References: <478929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/75580bd9810699bc1441241142968304f0e8a338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/337573f644e7b425b22ba988a1b27cc1ac176f02
 X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the upstream changelog for more detail:
-  https://github.com/rustls/rustls-ffi/releases/tag/v0.15.8
----
- pkgs/by-name/ru/rustls-ffi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update by maintainer, manually triggered.
 
-diff --git a/pkgs/by-name/ru/rustls-ffi/package.nix b/pkgs/by-name/ru/rustls-ffi/package.nix
-index d8f92c8c622f..629c29b95e59 100644
---- a/pkgs/by-name/ru/rustls-ffi/package.nix
-+++ b/pkgs/by-name/ru/rustls-ffi/package.nix
-@@ -15,16 +15,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustls-ffi";
--  version = "0.15.7";
-+  version = "0.15.8";
- 
-   src = fetchFromGitHub {
-     owner = "rustls";
-     repo = "rustls-ffi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HwcK6av6LKZ34QK41izBXGrGS3p5E819yw4TUuqdHEo=";
-+    hash = "sha256-oAROy4ntKN21FRHySOyxrBdkHeaD0EcL6gfe+DoUUuM=";
+Signed-off-by: Ralph Seichter <github@seichter.de>
+---
+ pkgs/by-name/st/stown/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/st/stown/package.nix b/pkgs/by-name/st/stown/package.nix
+index 7c8458f61a50..ec5374d30fa0 100644
+--- a/pkgs/by-name/st/stown/package.nix
++++ b/pkgs/by-name/st/stown/package.nix
+@@ -7,7 +7,7 @@
+   nix-update-script,
+ }:
+ let
+-  version = "1.2.1";
++  version = "1.3.1";
+ in
+ python3Packages.buildPythonApplication {
+   pname = "stown";
+@@ -18,7 +18,7 @@ python3Packages.buildPythonApplication {
+     owner = "rseichter";
+     repo = "stown";
+     tag = version;
+-    hash = "sha256-B3gNFVeMRvN+bqBNCBLU1YqjGVz9wCbHUknWTTU8S6A=";
++    hash = "sha256-B3INefRtae4o9sN1RCccWgEdFQWWux/q3H+BZiBfGpE=";
    };
  
--  cargoHash = "sha256-kzAvxC1YAlzXJD0ku99ASJ7wbBJ3dI/d8h7VIT+vBSo=";
-+  cargoHash = "sha256-XOHePa8HACYOe81flIaW8ctAsjWwkYqOuzpKfGPjspI=";
- 
-   buildInputs = [
-     aws-lc
+   build-system = [
