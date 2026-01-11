@@ -1,289 +1,182 @@
 From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] immich: 3.4.3 -> 4.0.0
-Date: Sun, 11 Jan 2026 05:18:33 +0000
-Message-ID: <478929.patch.e21a5fc9b98f@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] immich: support ignoring config from database
+Date: Sun, 11 Jan 2026 05:18:34 +0000
+Message-ID: <478929.patch.c5436604d154@nixpkgs.nixlore.dev>
 In-Reply-To: <478929@nixpkgs.nixlore.dev>
 References: <478929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/e21a5fc9b98fd9d7a319756a3b5b282be7ba42de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/c5436604d154bd3e07fa4d4fb5ee03d05c2e606f
 X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/immich.nix    | 43 +++++++-----------
- .../web-apps/immich-vectorchord-reindex.nix   |  2 +-
- nixos/tests/web-apps/immich.nix               |  2 +-
- pkgs/by-name/im/immich-ml/immich-model.nix    |  6 +--
- pkgs/by-name/im/immich/package.nix            | 45 ++++++++++++-------
- 5 files changed, 51 insertions(+), 47 deletions(-)
+ nixos/modules/services/web-apps/immich.nix    |  10 ++
+ .../0001-add-config-ignore-db-env.patch       | 111 ++++++++++++++++++
+ pkgs/by-name/im/immich/package.nix            |   5 +
+ 3 files changed, 126 insertions(+)
+ create mode 100644 pkgs/by-name/im/immich/0001-add-config-ignore-db-env.patch
 
 diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-index 67d0be54b965..b4d663f44ceb 100644
+index b4d663f44ceb..84b09923ef8e 100644
 --- a/nixos/modules/services/web-apps/immich.nix
 +++ b/nixos/modules/services/web-apps/immich.nix
-@@ -136,7 +136,7 @@ in
-       type = types.submodule { freeformType = types.attrsOf types.str; };
-       default = { };
-       example = {
--        IMMICH_LOG_LEVEL = "verbose";
-+        IMMICH_CONFIG_LOGGING_LEVEL = "verbose";
+@@ -218,6 +218,15 @@ in
+         };
        };
-       description = ''
-         Extra configuration environment variables. Refer to the [documentation](https://immich.app/docs/install/environment-variables) for options tagged with 'server', 'api' or 'microservices'.
-@@ -197,35 +197,26 @@ in
      };
- 
-     settings = mkOption {
--      default = null;
-       description = ''
-         Configuration for Immich.
-         See <https://immich.app/docs/install/config-file/> or navigate to
-         <https://my.immich.app/admin/system-settings> for
-         options and defaults.
--        Setting it to `null` allows configuring Immich in the web interface.
-         You can load secret values from a file in this configuration by setting `somevalue._secret = "/path/to/file"` instead of setting `somevalue` directly.
-       '';
--      type = types.nullOr (
--        types.submodule {
--          freeformType = format.type;
--          options = {
--            newVersionCheck.enabled = mkOption {
--              type = types.bool;
--              default = false;
--              description = ''
--                Check for new versions.
--                This feature relies on periodic communication with github.com.
--              '';
--            };
--            server.externalDomain = mkOption {
--              type = types.str;
--              default = "";
--              description = "Domain for publicly shared links, including `http(s)://`.";
--            };
-+      type = types.submodule {
-+        freeformType = format.type;
-+        options = {
-+          newVersionCheck.enabled = mkOption {
-+            type = types.bool;
-+            default = false;
-+            description = ''
-+              Check for new versions.
-+              This feature relies on periodic communication with github.com.
-+            '';
-           };
--        }
--      );
-+        };
-+      };
-     };
++    ignoreDBConfig = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Force declarative configuration via {option}`services.immich.settings`.
++        When true, the settings stored in the database are ignored
++        and editing settings via the web UI is disabled.
++      '';
++    };
  
      machine-learning = {
-@@ -429,13 +420,11 @@ in
-         IMMICH_HOST = cfg.host;
-         IMMICH_PORT = toString cfg.port;
-         IMMICH_MEDIA_LOCATION = cfg.mediaLocation;
--        IMMICH_MACHINE_LEARNING_URL = "http://${
-+        IMMICH_CONFIG_MACHINE_LEARNING_URLS = "http://${
-           # The host may be "" (representing all interfaces), in which case we
-           # should replace it with localhost to form a valid URL
+       enable =
+@@ -426,6 +435,7 @@ in
            if cfg.machine-learning.host == "" then "localhost" else cfg.machine-learning.host
          }:${toString cfg.machine-learning.port}";
--      }
--      // lib.optionalAttrs (cfg.settings != null) {
          IMMICH_CONFIG_FILE = "/run/immich/config.json";
++        IMMICH_CONFIG_IGNORE_DB = lib.boolToString cfg.ignoreDBConfig;
        };
  
-@@ -463,9 +452,11 @@ in
-         # gzip and pg_dumpall are used by the backup service
-         pkgs.gzip
-         cfg.database.package
-+        # FUTO backups needs restic
-+        cfg.package.restic
-       ];
- 
--      preStart = mkIf (cfg.settings != null) secretsReplacement.script;
-+      preStart = secretsReplacement.script;
- 
-       serviceConfig = commonServiceConfig // {
-         LoadCredential = secretsReplacement.credentials;
-diff --git a/nixos/tests/web-apps/immich-vectorchord-reindex.nix b/nixos/tests/web-apps/immich-vectorchord-reindex.nix
-index c709b873fbcb..5946307c22a1 100644
---- a/nixos/tests/web-apps/immich-vectorchord-reindex.nix
-+++ b/nixos/tests/web-apps/immich-vectorchord-reindex.nix
-@@ -14,7 +14,7 @@
- 
-       services.immich = {
-         enable = true;
--        environment.IMMICH_LOG_LEVEL = "verbose";
-+        environment.IMMICH_CONFIG_LOGGING_LEVEL = "verbose";
-       };
- 
-       services.postgresql.extensions = lib.mkForce (
-diff --git a/nixos/tests/web-apps/immich.nix b/nixos/tests/web-apps/immich.nix
-index ed45621924da..4e697251e812 100644
---- a/nixos/tests/web-apps/immich.nix
-+++ b/nixos/tests/web-apps/immich.nix
-@@ -16,7 +16,7 @@
- 
-       services.immich = {
-         enable = true;
--        environment.IMMICH_LOG_LEVEL = "verbose";
-+        environment.IMMICH_CONFIG_LOGGING_LEVEL = "verbose";
-         host = ""; # all interfaces (example from module option)
-         settings = {
-           backup.database = {
-diff --git a/pkgs/by-name/im/immich-ml/immich-model.nix b/pkgs/by-name/im/immich-ml/immich-model.nix
-index 9cd2e6f0a14f..005be7df2bc8 100644
---- a/pkgs/by-name/im/immich-ml/immich-model.nix
-+++ b/pkgs/by-name/im/immich-ml/immich-model.nix
-@@ -14,14 +14,14 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "immich-model";
--  version = "0-unstable-2026-10-20";
-+  version = "0-unstable-2026-11-10";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "immich-app";
-     repo = "ml-models";
--    rev = "a1eeff2c2118d76067efecf4cc4630998eac519a";
--    hash = "sha256-q6J+QxyqQACkjoqEQk4YoKR0eP8vSzkihu5R+5oTXE0=";
-+    rev = "0de5234e6cc35ebc24edf6251e151df784559cb9";
-+    hash = "sha256-uTMvd6ST0pC2IRWGv/GB/c6bYlklrCEIGLyRcc4aR60=";
-   };
- 
-   pythonRelaxDeps = [
+     services.immich.machine-learning.environment = {
+diff --git a/pkgs/by-name/im/immich/0001-add-config-ignore-db-env.patch b/pkgs/by-name/im/immich/0001-add-config-ignore-db-env.patch
+new file mode 100644
+index 000000000000..2aa58f637b38
+--- /dev/null
++++ b/pkgs/by-name/im/immich/0001-add-config-ignore-db-env.patch
+@@ -0,0 +1,111 @@
++diff --git a/server/src/dtos/env.dto.ts b/server/src/dtos/env.dto.ts
++index d5275c14c..f7c12c3a6 100644
++--- a/server/src/dtos/env.dto.ts
+++++ b/server/src/dtos/env.dto.ts
++@@ -43,6 +43,7 @@ export const EnvSchema = z
++     IMMICH_BUILD_IMAGE: z.string().optional(),
++     IMMICH_BUILD_IMAGE_URL: z.string().optional(),
++     IMMICH_CONFIG_FILE: z.string().optional(),
+++    IMMICH_CONFIG_IGNORE_DB: stringBool.optional(),
++     IMMICH_CONFIG_LOGGING_LEVEL: LogLevelSchema.optional(),
++     IMMICH_HELMET_FILE: z.string().optional(),
++     IMMICH_ENV: ImmichEnvironmentSchema.optional(),
++diff --git a/server/src/repositories/config.repository.ts b/server/src/repositories/config.repository.ts
++index fe451eaab..e6f28898b 100644
++--- a/server/src/repositories/config.repository.ts
+++++ b/server/src/repositories/config.repository.ts
++@@ -30,6 +30,7 @@ export interface EnvData {
++   port: number;
++   environment: ImmichEnvironment;
++   configFile?: string;
+++  configIgnoreDb: boolean;
++   configOverrides: Record<string, string>;
++   deprecatedConfigVariables: { name: string; replacement: string }[];
++   logLevel?: LogLevel;
++@@ -287,6 +288,7 @@ const getEnv = (): EnvData => {
++     port: dto.IMMICH_PORT || 2283,
++     environment,
++     configFile: dto.IMMICH_CONFIG_FILE,
+++    configIgnoreDb: dto.IMMICH_CONFIG_IGNORE_DB ?? false,
++     configOverrides,
++     deprecatedConfigVariables,
++     logLevel: dto.IMMICH_CONFIG_LOGGING_LEVEL,
++diff --git a/server/src/services/system-config.service.ts b/server/src/services/system-config.service.ts
++index 89c3f8a42..8174e2fb3 100644
++--- a/server/src/services/system-config.service.ts
+++++ b/server/src/services/system-config.service.ts
++@@ -47,13 +47,14 @@ export class SystemConfigService extends BaseService {
++   }
++ 
++   async getAdminConfigFields(): Promise<AdminConfigFieldDto[]> {
+++    const { configIgnoreDb } = this.configRepository.getEnv();
++     const { config, fields } = await this.getResolvedConfig({ withCache: false });
++     return configFields.map(({ key }) => ({
++       key,
++       envName: getConfigEnvName(key),
++       value: get(config, key),
++       sources: fields[key].sources,
++-      isEditable: !isLocked(fields[key]),
+++      isEditable: !configIgnoreDb && !isLocked(fields[key]),
++     }));
++   }
++ 
++@@ -94,6 +95,13 @@ export class SystemConfigService extends BaseService {
++   }
++ 
++   async updateAdminConfig(dto: AdminConfigDto): Promise<AdminConfigDto> {
+++    const { configIgnoreDb } = this.configRepository.getEnv();
+++    if (configIgnoreDb) {
+++      throw new BadRequestException(
+++        `Cannot update properties because database config is ignored`,
+++      );
+++    }
+++
++     const { config: oldConfig, fields } = await this.getResolvedConfig({ withCache: false });
++ 
++     const lockedChanges = configFields
++diff --git a/server/src/utils/config.ts b/server/src/utils/config.ts
++index 81595d9a5..b20e04447 100644
++--- a/server/src/utils/config.ts
+++++ b/server/src/utils/config.ts
++@@ -60,12 +60,13 @@ export const isLocked = ({ sources }: ConfigField) =>
++   ![ConfigSource.Default, ConfigSource.Database].includes(sources.at(-1)!.source);
++ 
++ export const updateConfig = async (repos: RepoDeps, newConfig: SystemConfig): Promise<SystemConfig> => {
++-  const { metadataRepo } = repos;
+++  const { configRepo, metadataRepo } = repos;
+++  const { configIgnoreDb } = configRepo.getEnv();
++   const { fields } = await getResolvedConfig(repos, { withCache: false });
++   // get the difference between the new config and the default config
++   const partialConfig: DeepPartial<SystemConfig> = {};
++   for (const { key: property } of configFields) {
++-    if (isLocked(fields[property])) {
+++    if (configIgnoreDb || isLocked(fields[property])) {
++       const database = fields[property].sources.find(({ source }) => source === ConfigSource.Database);
++       if (database) {
++         set(partialConfig, property, database.value);
++@@ -104,17 +105,19 @@ const loadFromFile = async ({ metadataRepo, logger }: RepoDeps, filepath: string
++ 
++ const buildConfig = async (repos: RepoDeps) => {
++   const { configRepo, metadataRepo, logger } = repos;
++-  const { configFile, configOverrides } = configRepo.getEnv();
+++  const { configFile, configIgnoreDb, configOverrides } = configRepo.getEnv();
++ 
++   const rawConfig = cloneDeep(defaults);
++   const fields = Object.fromEntries(
++     configFields.map(({ key }) => [key, { sources: [{ source: ConfigSource.Default, value: get(defaults, key) }] }]),
++   );
++ 
++-  const databaseConfig = await metadataRepo.get(SystemMetadataKey.SystemConfig);
++-  const databaseErrors = mergeLayer(repos, rawConfig, fields, databaseConfig, ConfigSource.Database);
++-  if (databaseErrors.length > 0) {
++-    logger.warn(['Ignoring invalid database config:', ...databaseErrors].join('\n'));
+++  if (!configIgnoreDb) {
+++    const databaseConfig = await metadataRepo.get(SystemMetadataKey.SystemConfig);
+++    const databaseErrors = mergeLayer(repos, rawConfig, fields, databaseConfig, ConfigSource.Database);
+++    if (databaseErrors.length > 0) {
+++      logger.warn(['Ignoring invalid database config:', ...databaseErrors].join('\n'));
+++    }
++   }
++ 
++   if (configFile) {
 diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-index ea63e9393add..3ccccc26331d 100644
+index 3ccccc26331d..8ae500958686 100644
 --- a/pkgs/by-name/im/immich/package.nix
 +++ b/pkgs/by-name/im/immich/package.nix
-@@ -4,11 +4,11 @@
-   fetchFromGitHub,
-   fetchPnpmDeps,
-   pnpmConfigHook,
--  pnpm_11,
-+  pnpm_12,
-   python3,
-   nodejs,
--  node-gyp,
-   runCommand,
-+  rustPlatform,
-   nix-update-script,
-   nixosTests,
-   immich-ml,
-@@ -34,12 +34,13 @@
-   pango,
-   perl,
-   pixman,
-+  restic,
-   runtimeShellPackage,
-   vips,
-   buildPackages,
- }:
- let
--  pnpm = pnpm_11;
-+  pnpm = pnpm_12;
- 
-   esbuild' = buildPackages.esbuild.override {
-     buildGoModule =
-@@ -112,7 +113,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "immich";
--  version = "3.4.3";
-+  version = "4.0.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -121,19 +122,35 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "immich-app";
-     repo = "immich";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VRvivPBG5gx8EoJo5wVnWssHW7NoGYAgotaezHrGM5k=";
-+    hash = "sha256-NfzI++Jtn06baiAoOML4N89Tne2g+TMTPY5U9a+haHo=";
+@@ -143,6 +143,11 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-AgCk9zjWUhJfFvw5TWCcPWQlW6/LdRJbLNWKEvYTqTg=";
    };
  
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-dDGolfTZ8sa/MXsjcVEYxaBV5DRAdmMukAMDw9qvEj4=";
-+    hash = "sha256-zt4C/JcFldbZKox57ESXHkt95+ONMqaHzzUO19j128s=";
-+  };
++  patches = [
++    # Add env var to disable the database config layer
++    ./0001-add-config-ignore-db-env.patch
++  ];
 +
-+  cargoRoot = "native";
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      cargoRoot
-+      ;
-+    hash = "sha256-AgCk9zjWUhJfFvw5TWCcPWQlW6/LdRJbLNWKEvYTqTg=";
-   };
- 
    postPatch = ''
      substituteInPlace server/src/services/database-backup.service.ts \
        --replace-fail '`/usr/lib/postgresql/''${databaseMajorVersion}/bin/''${bin}`' '`''${bin}`'
-+    # Disable builds for better-sqlite3.
-+    # Only needed by @futo-org/backups-orchestrator-api for migrations from old versions
-+    # that immich never used.
-+    substituteInPlace pnpm-workspace.yaml \
-+      --replace-fail 'better-sqlite3: true' 'better-sqlite3: false'
-   '';
- 
-   nativeBuildInputs = [
-@@ -145,7 +162,10 @@ stdenv.mkDerivation (finalAttrs: {
-     pnpm
-     python3
-     makeWrapper
--    node-gyp # for building node_modules/sharp from source
-+    # rust needed for building `native`
-+    rustPlatform.rust.cargo
-+    rustPlatform.rust.rustc
-+    rustPlatform.cargoSetupHook
-   ];
- 
-   buildInputs = [
-@@ -161,18 +181,13 @@ stdenv.mkDerivation (finalAttrs: {
-     librsvg
-     pango
-     pixman
--    # Required for sharp
-+    # Required for native module
-     vips
-     # Required for some packages in node_modules
-     runtimeShellPackage
-   ];
- 
--  env.SHARP_FORCE_GLOBAL_LIBVIPS = 1;
-   env.ESBUILD_BINARY_PATH = lib.getExe esbuild';
--  # fix for node-gyp, see https://github.com/nodejs/node-gyp/issues/1191#issuecomment-301243919
--  env.npm_config_nodedir = nodejs;
--  # Prevent Python (via node-gyp) from writing bytecode to ensure build determinism
--  env.PYTHONDONTWRITEBYTECODE = "1";
- 
-   buildPhase = ''
-     runHook preBuild
-@@ -191,9 +206,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # upstream uses pnpm deploy to build their docker images
-     pnpm --filter immich deploy --prod --no-optional "$packageOut"
- 
--    # build sharp from source
--    pnpm --dir "$packageOut/node_modules/sharp" exec npm run build
--
-     # remove build artifacts that bloat the closure
-     find "$packageOut/node_modules" \( \
-       -name config.gypi \
-@@ -247,6 +259,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit
-       geodata
-       pnpm
-+      restic
-       ;
-   };
- 
