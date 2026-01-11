@@ -1,56 +1,38 @@
-From: "everdro1d" <everdro1d-github@pm.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] inkycap: 26.10.8 -> 26.12.2
-Date: Sun, 11 Jan 2026 05:17:34 +0000
-Message-ID: <478929.patch.e44986d4aef7@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.pyx: 0.17 -> 0.18
+Date: Sun, 11 Jan 2026 05:17:35 +0000
+Message-ID: <478929.patch.331305082fa2@nixpkgs.nixlore.dev>
 In-Reply-To: <478929@nixpkgs.nixlore.dev>
 References: <478929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/e44986d4aef760299db55e7f37e844a0d483551b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/331305082fa280427980541e3ad8fcaf409b92b7
 X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/in/inkycap/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pyx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/in/inkycap/package.nix b/pkgs/by-name/in/inkycap/package.nix
-index 2327c3f8f566..df248ca1900a 100644
---- a/pkgs/by-name/in/inkycap/package.nix
-+++ b/pkgs/by-name/in/inkycap/package.nix
-@@ -28,7 +28,7 @@ assert (builtins.compareVersions requiredTinymistVersion tinymist.version) <= 0;
+diff --git a/pkgs/development/python-modules/pyx/default.nix b/pkgs/development/python-modules/pyx/default.nix
+index 958cc1c2e6e0..4a9c17e72a6e 100644
+--- a/pkgs/development/python-modules/pyx/default.nix
++++ b/pkgs/development/python-modules/pyx/default.nix
+@@ -7,13 +7,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "inkycap";
--  version = "26.10.8";
-+  version = "26.12.2";
-   __structuredAttrs = true;
+ buildPythonPackage rec {
+   pname = "pyx";
+-  version = "0.17";
++  version = "0.18";
+   format = "setuptools";
+   disabled = !isPy3k;
  
-   src = fetchFromForgejo {
-@@ -36,13 +36,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "InkyCap";
-     repo = "app";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9+VvDR9bq2PD4n6k2eGN/9g8EpXpiT5402gRaP4ZuLc=";
-+    hash = "sha256-XZqg6soPDfiB5w4UaEtE/tJrSoYtzbAq/ux+gQj0Wbg=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-O8iqgJExVZ96XA4fESm0LHGt423wMyET9cV3k4SjmvE=";
++    hash = "sha256-lm2mtRhuBv04ScIQ2uksiOEgJ5wLvs/gO9o/dj6S18w=";
    };
  
-   cargoRoot = "src-tauri";
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src cargoRoot;
--    hash = "sha256-RiIKrRH71DDo2dy0EdXys/CB7wM3hLYCb+FZRl8Lsv8=";
-+    hash = "sha256-gniOVfZbtfQ/FoSMKGGHKRvm4dXLkOVju4YtbdNNgsA=";
-   };
-   buildAndTestSubdir = "src-tauri";
- 
-@@ -86,7 +86,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     pname = "inkycap-frontend";
-     inherit (finalAttrs) version src;
- 
--    npmDepsHash = "sha256-MAFqX8nNW9qFAQp/db0k1OUULwlT8AtP0COz/N6r8qY=";
-+    npmDepsHash = "sha256-NJCZQry0BeLLN59piOme2DskRfthLVpZbpSWa2ryxeY=";
- 
-     # The npm hook installs with `npm ci --ignore-scripts`, so the
-     # postinstall script (patch-package) never runs. Apply the patches
+   # No tests in archive
