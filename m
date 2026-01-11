@@ -1,129 +1,47 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] cuenv: init at 0.94.0
-Date: Sun, 11 Jan 2026 05:17:39 +0000
-Message-ID: <478929.patch.c21ea4016699@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] sandbox-runtime: 0.0.83 -> 0.0.84
+Date: Sun, 11 Jan 2026 05:17:40 +0000
+Message-ID: <478929.patch.641974aef80b@nixpkgs.nixlore.dev>
 In-Reply-To: <478929@nixpkgs.nixlore.dev>
 References: <478929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/c21ea40166991f6e6b8bbc535bb16c3964711262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/641974aef80ba264cb26cd429fe2fc7fa85ed080
 X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/cuenv/package.nix | 104 ++++++++++++++++++++++++++++++
- 1 file changed, 104 insertions(+)
- create mode 100644 pkgs/by-name/cu/cuenv/package.nix
+Diff: https://github.com/anthropics/sandbox-runtime/compare/v0.0.83...v0.0.84
 
-diff --git a/pkgs/by-name/cu/cuenv/package.nix b/pkgs/by-name/cu/cuenv/package.nix
-new file mode 100644
-index 000000000000..b402721ca39f
---- /dev/null
-+++ b/pkgs/by-name/cu/cuenv/package.nix
-@@ -0,0 +1,104 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPackages_1_100,
-+  fetchFromGitHub,
-+  pkg-config,
-+  sqlite,
-+  xz,
-+  zstd,
-+  versionCheckHook,
-+  cacert,
-+  cue,
-+  fish,
-+  gitMinimal,
-+  util-linux,
-+  zsh,
-+  nix-update-script,
-+}:
-+
-+rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "cuenv";
-+  version = "0.94.0";
-+  __structuredAttrs = true;
-+  __darwinAllowLocalNetworking = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cuenv";
-+    repo = "cuenv";
-+    tag = finalAttrs.version;
-+    hash = "sha256-NHiK/3W1H9u5YseyRyzawVILPoHoTd7d+xx7H2hn6+U=";
-+  };
-+
-+  cargoHash = "sha256-QOQW6Y5W7fA+g+TfJTMycNCkBaoSDXovEPoNGllMr64=";
-+
-+  cargoBuildFlags = [ "--package=cuenv" ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    sqlite
-+    xz
-+    zstd
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  # Build test binaries with upstream's lightweight `ci` profile (no LTO, no
-+  # debuginfo) so compiling the workspace test binaries stays fast.
-+  checkType = "ci";
-+  env.CARGO_PROFILE_CI_DEBUG = "0";
-+
-+  # Upstream runs tests with nextest; its process-per-test model avoids
-+  # ETXTBSY ("Text file busy") races when parallel tests write and exec
-+  # temporary shell scripts (and isolates process-global state like cwd).
-+  useNextest = true;
-+
-+  # nextest's libtest emulation takes `--skip PATTERN`, not `--skip=`
-+  checkFlags = [
-+    # Requires network
-+    "--skip"
-+    "every_instance_of_the_repository_evaluates"
-+    # Requires PowerShell (`CUENV_TEST_PWSH`)
-+    "--skip"
-+    "powershell_export_keeps_quotes_and_expressions_literal"
-+    "--skip"
-+    "powershell_preserves_empty_values_and_rejects_older_versions_before_mutation"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # FSEvents (via `notify::RecommendedWatcher`) does not deliver events in the Darwin sandbox
-+    "--skip"
-+    "supervisor::tests::a_watched_change_restarts_only_after_its_rebuild_succeeds"
-+    "--skip"
-+    "supervisor::tests::sync_watch_signals_without_respawning"
-+  ];
-+
-+  nativeCheckInputs = [
-+    cacert
-+    cue
-+    fish
-+    gitMinimal
-+    zsh
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    util-linux
-+  ];
-+
-+  preCheck = ''
-+    export CUENV_EXECUTABLE="$PWD/target/${stdenv.hostPlatform.rust.rustcTargetSpec}/$cargoBuildType/cuenv"
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "";
-+    homepage = "https://github.com/cuenv/cuenv";
-+    changelog = "https://github.com/cuenv/cuenv/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "cuenv";
-+  };
-+})
+Changelog: https://github.com/anthropics/sandbox-runtime/releases/tag/v0.0.84
+---
+ pkgs/by-name/sa/sandbox-runtime/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sa/sandbox-runtime/package.nix b/pkgs/by-name/sa/sandbox-runtime/package.nix
+index da9a14616be1..6a0962bb1c65 100644
+--- a/pkgs/by-name/sa/sandbox-runtime/package.nix
++++ b/pkgs/by-name/sa/sandbox-runtime/package.nix
+@@ -18,7 +18,7 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "sandbox-runtime";
+-  version = "0.0.83";
++  version = "0.0.84";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -27,10 +27,10 @@ buildNpmPackage (finalAttrs: {
+     owner = "anthropics";
+     repo = "sandbox-runtime";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-t+Xky8dJXu11C9Zdl2dAWl5FryYGbZDTdxVTm3xOfNc=";
++    hash = "sha256-QgUfIEF83XEmQzLOXjPwGh6T5zJj5uHG/Q3duxlFfTc=";
+   };
+ 
+-  npmDepsHash = "sha256-di2CbKfrlpiJWUgqSmklG3Uz+yxVFsSU2kBVb0U2cy0=";
++  npmDepsHash = "sha256-iHuClEHotxIzuN1HDUExwBvonfEgpA90ocjJZNOT3wU=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+     stdenv.cc
