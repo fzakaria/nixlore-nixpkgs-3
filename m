@@ -1,60 +1,37 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] ci/treefmt: exclude default files recursively
-Date: Sun, 11 Jan 2026 05:17:30 +0000
-Message-ID: <478929.patch.0034c7e58bea@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] valeStyles.alex: 0.3.0 -> 0.3.1
+Date: Sun, 11 Jan 2026 05:17:31 +0000
+Message-ID: <478929.patch.5c57e3cef5c4@nixpkgs.nixlore.dev>
 In-Reply-To: <478929@nixpkgs.nixlore.dev>
 References: <478929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/0034c7e58bea09f277d10d76448e7c6c195cc655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/5c57e3cef5c48f84c9ad9e316977f64ef3cc358c
 X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to
-https://treefmt.com/latest/getting-started/configure/#glob-patterns-format
-the values for `excludes` need to be proper glob patterns to match sub
-directories. `*/<file>` works here recursively.
-
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- ci/treefmt.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/by-name/va/vale/styles.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/ci/treefmt.nix b/ci/treefmt.nix
-index e338593f9a81..3e152d457a78 100644
---- a/ci/treefmt.nix
-+++ b/ci/treefmt.nix
-@@ -10,20 +10,20 @@
-   ];
- 
-   settings = {
--    # Based on numtide/treefmt-nix defaults
-+    # Modified from numtide/treefmt-nix defaults
-     excludes = [
--      "*.lock"
--      "*.patch"
--      "*.diff"
--      "package-lock.json"
--      "pnpm-lock.yaml"
--      "go.mod"
--      "go.sum"
-+      "*/*.diff"
-+      "*/*.lock"
-+      "*/*.patch"
-+      "*/.gitignore"
-+      "*/COPYING"
-+      "*/LICENSE"
-+      "*/go.mod"
-+      "*/go.sum"
-+      "*/package-lock.json"
-+      "*/pnpm-lock.yaml"
-       ".gitattributes"
--      ".gitignore"
-       ".gitmodules"
--      "COPYING"
--      "LICENSE"
-     ];
- 
-     # Be a bit more verbose by default, so we can see progress happening
+diff --git a/pkgs/by-name/va/vale/styles.nix b/pkgs/by-name/va/vale/styles.nix
+index 9189100aac25..d9b878cb5b51 100644
+--- a/pkgs/by-name/va/vale/styles.nix
++++ b/pkgs/by-name/va/vale/styles.nix
+@@ -46,12 +46,12 @@ in
+ {
+   alex = buildStyle rec {
+     name = "alex";
+-    version = "0.3.0";
++    version = "0.3.1";
+     src = fetchFromGitHub {
+       owner = "errata-ai";
+       repo = "alex";
+       rev = "v${version}";
+-      hash = "sha256-mCkk50GwmiI4mVClWWCSMj/e3IBKOBej5tUDi2UG6U8=";
++      hash = "sha256-f00U01wEruK+2Da30vytgCcqk6GDzK+21cLwWy43JGI=";
+     };
+     meta = {
+       description = "Vale-compatible implementation of the guidelines enforced by the alex linter";
