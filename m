@@ -1,46 +1,40 @@
 From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] stalwart_1: 1.2.4 -> 1.3.1
-Date: Sun, 11 Jan 2026 05:17:36 +0000
-Message-ID: <478929.patch.05f0aac1beeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] stalwart_1.spam-filter: 3.0.5 -> 3.0.7
+Date: Sun, 11 Jan 2026 05:17:37 +0000
+Message-ID: <478929.patch.5f27bb09fb57@nixpkgs.nixlore.dev>
 In-Reply-To: <478929@nixpkgs.nixlore.dev>
 References: <478929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/05f0aac1beeb960ed2873444246f01d5e43b135a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/5f27bb09fb574879e39e231f348c60541ba63ab4
 X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* diff: https://github.com/stalwartlabs/stalwart/compare/v1.2.4...v1.3.1
-* changelog: https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.1
+* diff: https://github.com/stalwartlabs/spam-filter/compare/v3.0.5...v3.0.7
+* changelog: https://github.com/stalwartlabs/spam-filter/releases/tag/v3.0.7
 ---
- pkgs/by-name/st/stalwart_1/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/st/stalwart_1/spam-filter.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/st/stalwart_1/package.nix b/pkgs/by-name/st/stalwart_1/package.nix
-index d731cdb74fdb..5d157ec22402 100644
---- a/pkgs/by-name/st/stalwart_1/package.nix
-+++ b/pkgs/by-name/st/stalwart_1/package.nix
-@@ -22,7 +22,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stalwart" + (lib.optionalString stalwartEnterprise "-enterprise");
--  version = "1.2.4";
-+  version = "1.3.1";
+diff --git a/pkgs/by-name/st/stalwart_1/spam-filter.nix b/pkgs/by-name/st/stalwart_1/spam-filter.nix
+index 4ac69691d362..1025cd314fd7 100644
+--- a/pkgs/by-name/st/stalwart_1/spam-filter.nix
++++ b/pkgs/by-name/st/stalwart_1/spam-filter.nix
+@@ -9,13 +9,13 @@
  
-   __structuredAttrs = true;
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "spam-filter";
+-  version = "3.0.5";
++  version = "3.0.7";
  
-@@ -30,10 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "stalwartlabs";
-     repo = "stalwart";
+     repo = "spam-filter";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-bppWkXSE4sbDEcv5iOP/MJfov0PP3QLcKF+wxk1sf0c=";
-+    hash = "sha256-FTjwADmT/qzSVoCoWCrRk7vMAxudMrtwxrmqyjivQO4=";
+-    hash = "sha256-uIcO0VX1c0UfKlqk0Q4dUpm+RIaYcr1xpPSx7SQZcIY=";
++    hash = "sha256-KDuAD76GLbsbhzGhuvwpkrSVoLmuzIA6afW46au0aTc=";
    };
  
--  cargoHash = "sha256-gLD4CWx53wsktQVZ9eZ1S8XeW9CwDSXWvRkbO9J+Kck=";
-+  cargoHash = "sha256-3iakyzAJCv0u/iBrS28kM95noTV7mX/faURMgWONx90=";
- 
-   env = {
-     ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
+   __structuredAttrs = true;
