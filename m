@@ -1,50 +1,48 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] protontricks: support all Linux platforms
-Date: Sun, 11 Jan 2026 05:18:52 +0000
-Message-ID: <478929.patch.10bf1482b991@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] irori-unwrapped: use umu-launcher on all Linux platforms
+Date: Sun, 11 Jan 2026 05:18:53 +0000
+Message-ID: <478929.patch.cf6a4a41a112@nixpkgs.nixlore.dev>
 In-Reply-To: <478929@nixpkgs.nixlore.dev>
 References: <478929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/10bf1482b9911154c5d226e3e339f77d40bd7a3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/cf6a4a41a112e8539b58d2096abbd579bd38f862
 X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/protontricks/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/by-name/ir/irori-unwrapped/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/pr/protontricks/package.nix b/pkgs/by-name/pr/protontricks/package.nix
-index 9e69231ad518..771e8d87634d 100644
---- a/pkgs/by-name/pr/protontricks/package.nix
-+++ b/pkgs/by-name/pr/protontricks/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   python3Packages,
-   fetchFromGitHub,
-   replaceVars,
-@@ -100,7 +101,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     # bubblewrap requires unprivileged user namespaces, which means this fails in some environments
-     # with hardened kernels or restrictive distros, such as GitHub Actions (Ubuntu 24.04).
-     "test_get_runtime_library_paths"
--  ];
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isAarch64 [ "test_find_compat_tool_not_arm64" ];
- 
-   pythonImportsCheck = [ "protontricks" ];
- 
-@@ -112,9 +114,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     changelog = "https://github.com/Matoking/protontricks/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ kira-bruneau ];
--    platforms = [
--      "x86_64-linux"
--      "i686-linux"
--    ];
-+    platforms = lib.platforms.linux;
-   };
- })
+diff --git a/pkgs/by-name/ir/irori-unwrapped/package.nix b/pkgs/by-name/ir/irori-unwrapped/package.nix
+index 96738db338e1..f402c1d7245c 100644
+--- a/pkgs/by-name/ir/irori-unwrapped/package.nix
++++ b/pkgs/by-name/ir/irori-unwrapped/package.nix
+@@ -186,13 +186,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+               grim # screenshots
+               pciutils # system info
+               pulseaudio # volume controls (pactl)
++              umu-launcher # Proton games
+               vulkan-tools # system info
+               xdg-utils # opening links, irori:// and nxm:// handlers
+               zenity # winetricks
+             ]
+-            ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64) [
+-              umu-launcher # Proton games
+-            ]
+           )
+         }
+     ''
+@@ -221,8 +219,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   meta = {
+     description = "Native game launcher for Epic, GOG, Amazon, itch.io, Steam and emulators";
+     longDescription = ''
+-      On x86_64-linux, use the `irori` package, which runs Irori inside the Steam runtime.
+-      On aarch64-linux, use `irori-unwrapped`. Irori downloads arm64 Proton builds with FEX
++      On Linux, use the `irori` package, which runs Irori inside the Steam runtime.
++      On aarch64-linux, Irori downloads arm64 Proton builds with FEX
+       built in, so Windows games need no extra setup. x86 programs need an x86 emulator
+       registered through binfmt_misc, such as `boot.binfmt.emulatedSystems = [ "x86_64-linux" ];`
+       for qemu-user, or FEX or Box64 via `boot.binfmt.registrations`.
