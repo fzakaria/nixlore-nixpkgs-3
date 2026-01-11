@@ -1,15 +1,15 @@
-From: "eode" <eode@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env uses a ton of memory
-Date: Fri, 02 Jan 2026 01:33:21 +0000
-Message-ID: <38635.c3704308466@nixpkgs.nixlore.dev>
-In-Reply-To: <38635@nixpkgs.nixlore.dev>
-References: <38635@nixpkgs.nixlore.dev>
+Subject: Re: Segfault importing certificates from "darwin.security_tool"
+Date: Sun, 11 Jan 2026 12:29:51 +0000
+Message-ID: <38633.c3734491125@nixpkgs.nixlore.dev>
+In-Reply-To: <38633@nixpkgs.nixlore.dev>
+References: <38633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38635#issuecomment-3704308466
-X-GitHub-Login: eode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38633#issuecomment-3734491125
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ancient.
+Closing as stale, if still an issue pleas comment
