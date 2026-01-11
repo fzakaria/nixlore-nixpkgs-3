@@ -1,31 +1,46 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] nixosTests.geoserver: fix test
-Date: Sun, 11 Jan 2026 05:18:13 +0000
-Message-ID: <478929.patch.cb32240bab26@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] openbsd: fix man page installation paths
+Date: Sun, 11 Jan 2026 05:18:14 +0000
+Message-ID: <478929.patch.f28512ae6dd3@nixpkgs.nixlore.dev>
 In-Reply-To: <478929@nixpkgs.nixlore.dev>
 References: <478929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/cb32240bab263b23cca1153ca75aff6e54c430dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/f28512ae6dd3518558ee1526694db8b66647eeba
 X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
- nixos/tests/geoserver.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/bsd/openbsd/pkgs/libc.nix                     | 3 ---
+ .../bsd/openbsd/pkgs/openbsdSetupHook/setup-hook.sh            | 2 +-
+ 2 files changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/nixos/tests/geoserver.nix b/nixos/tests/geoserver.nix
-index 06bc8ec5a54c..95579c77dfae 100644
---- a/nixos/tests/geoserver.nix
-+++ b/nixos/tests/geoserver.nix
-@@ -71,7 +71,7 @@ in
-       service_name = "geoserver"
-       try:
-         print(f"Launching service {service_name}...")
--        machine.execute(f"systemctl start {service_name} > tee {log_file} 2>&1")
-+        machine.succeed(f"systemctl start {service_name}")
-         machine.wait_until_succeeds(f"{CURL_CMD} {BASE_URL_SERVICE} 2>&1", timeout=60)
-         yield
-       finally:
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/libc.nix b/pkgs/os-specific/bsd/openbsd/pkgs/libc.nix
+index 77a86619f0ba..f4817d246392 100644
+--- a/pkgs/os-specific/bsd/openbsd/pkgs/libc.nix
++++ b/pkgs/os-specific/bsd/openbsd/pkgs/libc.nix
+@@ -45,9 +45,6 @@ symlinkJoin {
+ 
+   postBuild = ''
+     rm -r "$out/nix-support"
+-    mkdir -p "$man/share/man"
+-    mv "$out/share"/man* "$man/share/man"
+-    rmdir "$out/share"
+     fixupPhase
+   '';
+ 
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/openbsdSetupHook/setup-hook.sh b/pkgs/os-specific/bsd/openbsd/pkgs/openbsdSetupHook/setup-hook.sh
+index dbd016fcb59c..64922a2049df 100644
+--- a/pkgs/os-specific/bsd/openbsd/pkgs/openbsdSetupHook/setup-hook.sh
++++ b/pkgs/os-specific/bsd/openbsd/pkgs/openbsdSetupHook/setup-hook.sh
+@@ -1,6 +1,6 @@
+ addOpenBSDMakeFlags() {
+   prependToVar makeFlags "INCSDIR=${!outputDev}/include"
+-  prependToVar makeFlags "MANDIR=${!outputMan}/share/man"
++  prependToVar makeFlags "MANDIR=${!outputMan}/share/man/man"
+   # Variables are used to declare dependencies, but we handle them with cc-wrapper
+   prependToVar makeFlags "CRTBEGIN="
+   prependToVar makeFlags "CRTEND="
