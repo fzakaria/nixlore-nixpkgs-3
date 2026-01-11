@@ -1,38 +1,45 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] nagiosPlugins.check_ssl_cert: 2.103.8 -> 2.104.0
-Date: Sun, 11 Jan 2026 05:18:31 +0000
-Message-ID: <478929.patch.3b5bc8b43944@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python3Packages.evtx: 0.17.0 -> 0.18.0
+Date: Sun, 11 Jan 2026 05:18:32 +0000
+Message-ID: <478929.patch.4f0b78bcfe41@nixpkgs.nixlore.dev>
 In-Reply-To: <478929@nixpkgs.nixlore.dev>
 References: <478929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/3b5bc8b4394453b2e3e3f360be7b9083f6bd562a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/4f0b78bcfe4108cb589e8620ee1e530cb162a79c
 X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../monitoring/nagios-plugins/check_ssl_cert/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/evtx/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/nagios-plugins/check_ssl_cert/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_ssl_cert/default.nix
-index 82de1c78b984..1557c32a8b3a 100644
---- a/pkgs/servers/monitoring/nagios-plugins/check_ssl_cert/default.nix
-+++ b/pkgs/servers/monitoring/nagios-plugins/check_ssl_cert/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/development/python-modules/evtx/default.nix b/pkgs/development/python-modules/evtx/default.nix
+index 79b23233f8d1..e448a12ab8d7 100644
+--- a/pkgs/development/python-modules/evtx/default.nix
++++ b/pkgs/development/python-modules/evtx/default.nix
+@@ -10,19 +10,19 @@
  
- stdenv.mkDerivation rec {
-   pname = "check_ssl_cert";
--  version = "2.103.8";
-+  version = "2.104.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "evtx";
+-  version = "0.17.0";
++  version = "0.18.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "matteocorti";
-     repo = "check_ssl_cert";
-     tag = "v${version}";
--    hash = "sha256-/9MCu7BvxNJEfnynDvhcfCQaGtw/wpQW+rOFaS2syWI=";
-+    hash = "sha256-f/rk8WkYK0J9tMxtjQhktS+covr+IDNprwORGIUgXxY=";
+     owner = "omerbenamram";
+     repo = "pyevtx-rs";
+     tag = finalAttrs.version;
+-    hash = "sha256-I6lPD6D7bPLaqAf85ZFQM709r7Fp3ZZW1yJb5XSk7vY=";
++    hash = "sha256-MgDD3+54V78PVfMeJn0GC37hXQrwlA63eqPXtO07yUY=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-k74shHBR+hO05lguxpwS8p+20+x41yxrCjRL815Erwc=";
++    hash = "sha256-Rhshj7GkWalrsSNByjTovcNQk6DJx7hxEsFFAijDEnE=";
+   };
+ 
+   nativeBuildInputs = with rustPlatform; [
