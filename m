@@ -1,35 +1,66 @@
 From: "qacow37" <daily.cow37@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] maintainers: add qacow37
-Date: Sun, 11 Jan 2026 05:17:20 +0000
-Message-ID: <478929.patch.776302f40f74@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] vimPlugins.cord-nvim: 2.2.7 -> 2.3.29
+Date: Sun, 11 Jan 2026 05:17:21 +0000
+Message-ID: <478929.patch.48a2fe65ddf9@nixpkgs.nixlore.dev>
 In-Reply-To: <478929@nixpkgs.nixlore.dev>
 References: <478929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/776302f40f74401c3a305fdfc3a733a3053a89f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/48a2fe65ddf9a2373dfa0aca5b2ad8001bc466ab
 X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Changelog: https://github.com/vyfor/cord.nvim/releases/tag/v2.3.29
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6a3b68dc0a2b..1b5f60b91d2a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24747,6 +24747,12 @@
-     githubId = 315234;
-     name = "Serge Bazanski";
+Added nvimSkipModule for "cord.api.log.file" because it requires an ENV
+variable to pass the check.
+---
+ .../vim/plugins/non-generated/cord-nvim/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/cord-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/cord-nvim/default.nix
+index d0fc34aa2514..44432116683d 100644
+--- a/pkgs/applications/editors/vim/plugins/non-generated/cord-nvim/default.nix
++++ b/pkgs/applications/editors/vim/plugins/non-generated/cord-nvim/default.nix
+@@ -7,12 +7,12 @@
+   vimUtils,
+ }:
+ let
+-  version = "2.2.7";
++  version = "2.3.29";
+   src = fetchFromGitHub {
+     owner = "vyfor";
+     repo = "cord.nvim";
+     tag = "v${version}";
+-    hash = "sha256-SONErPOIaRltx51+GCsGtR0FDSWp/36x3lDbYLSMxXM=";
++    hash = "sha256-zQNkfw3YrEvs9JMgC5UnVE09S/bCIRT+R1j4KaAA0Kc=";
    };
-+  qacow37 = {
-+    name = "qacow37";
-+    email = "daily.cow37@proton.me";
-+    github = "qacow37";
-+    githubId = 147836833;
-+  };
-   qaidvoid = {
-     email = "contact@qaidvoid.dev";
-     github = "qaidvoid";
+   cord-server = rustPlatform.buildRustPackage {
+     pname = "cord";
+@@ -23,10 +23,10 @@ let
+     # The version in .github/server-version.txt differs from the one in Cargo.toml
+     postPatch = ''
+       substituteInPlace .github/server-version.txt \
+-        --replace-fail "2.2.6" "${version}"
++        --replace-fail "2.3.13" "${version}"
+     '';
+ 
+-    cargoHash = "sha256-14u3rhpDYNKZ4YLoGp6OPeeXDo3EzGYO3yhE9BkDSC0=";
++    cargoHash = "sha256-f2bYDfWFfOm2H4iy0FS4g3NFW7uTB5/1CE7AQSr5llM=";
+ 
+     # cord depends on nightly features
+     env.RUSTC_BOOTSTRAP = 1;
+@@ -62,6 +62,11 @@ vimUtils.buildVimPlugin {
+     inherit cord-server;
+   };
+ 
++  # The lua file `lua/cord/api/log/file.lua` requires
++  # the ENV `CORD_LOG_FILE` to be set,
++  # without the ENV requiring the file fails.
++  nvimSkipModule = [ "cord.api.log.file" ];
++
+   meta = {
+     homepage = "https://github.com/vyfor/cord.nvim";
+     license = lib.licenses.asl20;
