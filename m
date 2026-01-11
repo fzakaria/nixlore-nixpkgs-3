@@ -1,48 +1,30 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] irori-unwrapped: use umu-launcher on all Linux platforms
-Date: Sun, 11 Jan 2026 05:18:53 +0000
-Message-ID: <478929.patch.cf6a4a41a112@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] irori: support all Linux platforms
+Date: Sun, 11 Jan 2026 05:18:54 +0000
+Message-ID: <478929.patch.81b16e09052a@nixpkgs.nixlore.dev>
 In-Reply-To: <478929@nixpkgs.nixlore.dev>
 References: <478929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/cf6a4a41a112e8539b58d2096abbd579bd38f862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/81b16e09052ac415a7f698ca5bd04aa846dc16ba
 X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ir/irori-unwrapped/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/by-name/ir/irori/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ir/irori-unwrapped/package.nix b/pkgs/by-name/ir/irori-unwrapped/package.nix
-index 96738db338e1..f402c1d7245c 100644
---- a/pkgs/by-name/ir/irori-unwrapped/package.nix
-+++ b/pkgs/by-name/ir/irori-unwrapped/package.nix
-@@ -186,13 +186,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-               grim # screenshots
-               pciutils # system info
-               pulseaudio # volume controls (pactl)
-+              umu-launcher # Proton games
-               vulkan-tools # system info
-               xdg-utils # opening links, irori:// and nxm:// handlers
-               zenity # winetricks
-             ]
--            ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64) [
--              umu-launcher # Proton games
--            ]
-           )
-         }
-     ''
-@@ -221,8 +219,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   meta = {
-     description = "Native game launcher for Epic, GOG, Amazon, itch.io, Steam and emulators";
-     longDescription = ''
--      On x86_64-linux, use the `irori` package, which runs Irori inside the Steam runtime.
--      On aarch64-linux, use `irori-unwrapped`. Irori downloads arm64 Proton builds with FEX
-+      On Linux, use the `irori` package, which runs Irori inside the Steam runtime.
-+      On aarch64-linux, Irori downloads arm64 Proton builds with FEX
-       built in, so Windows games need no extra setup. x86 programs need an x86 emulator
-       registered through binfmt_misc, such as `boot.binfmt.emulatedSystems = [ "x86_64-linux" ];`
-       for qemu-user, or FEX or Box64 via `boot.binfmt.registrations`.
+diff --git a/pkgs/by-name/ir/irori/package.nix b/pkgs/by-name/ir/irori/package.nix
+index 032ddd60f895..476a5dd0b0a7 100644
+--- a/pkgs/by-name/ir/irori/package.nix
++++ b/pkgs/by-name/ir/irori/package.nix
+@@ -73,6 +73,6 @@ steam.buildRuntimeEnv {
+   passthru = { inherit (irori-unwrapped) providedSessions; };
+ 
+   meta = irori-unwrapped.meta // {
+-    platforms = [ "x86_64-linux" ];
++    platforms = lib.platforms.linux;
+   };
+ }
