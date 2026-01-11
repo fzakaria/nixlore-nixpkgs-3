@@ -1,15 +1,15 @@
-From: "tomasharkema" <tomasharkema@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package abrt & co.
-Date: Fri, 07 Nov 2025 02:34:42 +0000
-Message-ID: <40550.c3500245168@nixpkgs.nixlore.dev>
-In-Reply-To: <40550@nixpkgs.nixlore.dev>
-References: <40550@nixpkgs.nixlore.dev>
+Subject: Re: runInLinuxVM fails if preVM creates $out as a regular file
+Date: Sun, 11 Jan 2026 12:27:32 +0000
+Message-ID: <40383.c3734489378@nixpkgs.nixlore.dev>
+In-Reply-To: <40383@nixpkgs.nixlore.dev>
+References: <40383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40550#issuecomment-3500245168
-X-GitHub-Login: tomasharkema
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40383#issuecomment-3734489378
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I must say that I have a work in progress adding abrt to nix. The packages are working as far as i can see, the only thing is making it configurable through nix. the config structure is a bit all-over. https://github.com/tomasharkema/nix-config/blob/main/packages/abrt/default.nix
+Code is very different now, i doubt this is still an issue, please comment if you still have it
