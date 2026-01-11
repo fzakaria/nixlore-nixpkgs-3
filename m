@@ -1,42 +1,81 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] postgrest: 16.4 -> 16.8
-Date: Sun, 11 Jan 2026 05:18:40 +0000
-Message-ID: <478929.patch.9536cfed7d17@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] gotenberg: 9.11.1 -> 9.16.0
+Date: Sun, 11 Jan 2026 05:18:41 +0000
+Message-ID: <478929.patch.440c742a0e02@nixpkgs.nixlore.dev>
 In-Reply-To: <478929@nixpkgs.nixlore.dev>
 References: <478929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/9536cfed7d172a2f72c46b0a2e57e8933ab3c035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929/commits/440c742a0e02c5f9a5d8378df68dbd30aabe442c
 X-GitHub-Login: DeimElias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes:
-- https://github.com/PostgREST/postgrest/releases#release-v16.5
-- https://github.com/PostgREST/postgrest/releases#release-v16.6
-- https://github.com/PostgREST/postgrest/releases#release-v16.7
-- https://github.com/PostgREST/postgrest/releases#release-v16.8
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/gotenberg/gotenberg/compare/v9.11.1...v9.16.0
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index ae203085b098..681a8e1ab6f7 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2757,12 +2757,12 @@ with haskellLib;
-         ])
-         # 2022-12-02: Hackage release lags behind actual releases: https://github.com/PostgREST/postgrest/issues/2275
-         (overrideSrc rec {
--          version = "16.4";
-+          version = "16.8";
-           src = pkgs.fetchFromGitHub {
-             owner = "PostgREST";
-             repo = "postgrest";
-             rev = "v${version}";
--            hash = "sha256-5hAVzFbbkgMiEjq/3/vwBjfFW2560RugNgAR6sns9dE=";
-+            hash = "sha256-3KOEm95tknnYnZMzCOFJf9wnKtwlsPC9vS1RVxSajaE=";
-           };
-         })
-       ];
+Changelog: https://github.com/gotenberg/gotenberg/releases/tag/v9.16.0
+---
+ pkgs/by-name/go/gotenberg/package.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/go/gotenberg/package.nix b/pkgs/by-name/go/gotenberg/package.nix
+index 2e8bac3865d3..c60130135cd5 100644
+--- a/pkgs/by-name/go/gotenberg/package.nix
++++ b/pkgs/by-name/go/gotenberg/package.nix
+@@ -18,23 +18,24 @@ let
+ 
+   lok = buildGoModule (finalAttrs: {
+     pname = "lok";
+-    version = "0.0.9";
++    version = "0.0.16";
+ 
+     src = fetchFromGitHub {
+       owner = "gotenberg";
+       repo = "lok";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-mVXBJEaF2oudK0l+9eKKk/1jkXw2CP1B62ye3EOJ3C4=";
++      hash = "sha256-gz5/i5KdvJolwwOauobHCKtNLRaQrZ+mfe7LRsfMGcc=";
+     };
+ 
+     patches = [ ./lok-script-xlb-writable.patch ];
+ 
+     postPatch = ''
++      substituteInPlace go.mod --replace-fail 'go 1.27.5' 'go 1.27.4'
+       substituteInPlace pkg/lok/internal/cgo/lokbridge.c \
+         --replace-fail 'dlopen("libnss3.so",' 'dlopen("${lib.getLib nss}/lib/libnss3.so",'
+     '';
+ 
+-    vendorHash = "sha256-lFHOhmkkcCuh8apZZURReuYhPPSasgpyifWLDPMXIOg=";
++    vendorHash = "sha256-ZMcvoAnp/8D/YEgeDfH04IG8CcMfWG5RPHICSw5BlQg=";
+ 
+     buildInputs = [ libreoffice-unwrapped ];
+ 
+@@ -50,7 +51,7 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "gotenberg";
+-  version = "9.11.1";
++  version = "9.16.0";
+ 
+   outputs = [
+     "out"
+@@ -61,14 +62,14 @@ buildGoModule (finalAttrs: {
+     owner = "gotenberg";
+     repo = "gotenberg";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-H3mQHTSSGQPKXO3eFtxrCtjVn3WiqH21oXCJIjYDr8Q=";
++    hash = "sha256-XKDezWpT3vi1YQ0OMZXPLJWD03PGO/2Ci80M88Pz5qg=";
+   };
+ 
+-  vendorHash = "sha256-b1fDgU89ab5RXRsbu5gDJCXEcbri3VTa+91PDcYWfz4=";
++  vendorHash = "sha256-i2iK3UWV3WeMgqODFDT9cbbmb7zD5hVFr9/LLBO83ok=";
+ 
+   postPatch = ''
+-    # github.com/gotenberg/litho explicitly requires Go 1.27.3
+-    substituteInPlace go.mod --replace-fail 'go 1.27.4' 'go 1.27.3'
++    # github.com/gotenberg/litho explicitly requires Go 1.27.4
++    substituteInPlace go.mod --replace-fail 'go 1.27.5' 'go 1.27.4'
+ 
+     find ./pkg -name '*_test.go' -exec sed -i -e 's#/tests#${finalAttrs.src}#g' {} \;
+ 
