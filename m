@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cmake default install prefix is wrong
-Date: Mon, 22 Dec 2025 11:49:55 +0000
-Message-ID: <24215.closed.1766404195@nixpkgs.nixlore.dev>
-In-Reply-To: <24215@nixpkgs.nixlore.dev>
-References: <24215@nixpkgs.nixlore.dev>
+Subject: Re: Python: wrapPythonPrograms should not add (propagated) build inputs to wrappers
+Date: Thu, 15 Jan 2026 13:33:05 +0000
+Message-ID: <24128.c3754856383@nixpkgs.nixlore.dev>
+In-Reply-To: <24128@nixpkgs.nixlore.dev>
+References: <24128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24215
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24128#issuecomment-3754856383
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> > And I see no .dev references there.
+> 
+> Right. That's because it has been fixed since then for _this case_.
+
+Closing.
