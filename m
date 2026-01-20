@@ -1,19 +1,17 @@
-From: "SMFloris" <SMFloris@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support declarative container options in imperative setup
-Date: Tue, 13 Jan 2026 14:15:59 +0000
-Message-ID: <18355.c3744578725@nixpkgs.nixlore.dev>
-In-Reply-To: <18355@nixpkgs.nixlore.dev>
-References: <18355@nixpkgs.nixlore.dev>
+Subject: Re: Enable debug symbols for all packages
+Date: Tue, 20 Jan 2026 15:33:21 +0000
+Message-ID: <18530.c3773484498@nixpkgs.nixlore.dev>
+In-Reply-To: <18530@nixpkgs.nixlore.dev>
+References: <18530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18355#issuecomment-3744578725
-X-GitHub-Login: SMFloris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18530#issuecomment-3773484498
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Made a PR that should alleviate most of the things in this issue [#478888 ](https://github.com/NixOS/nixpkgs/pull/478888).
-
-Could also work for NixOps.
+https://discourse.nixos.org/t/on-the-difficulty-of-reliably-getting-debug-info/74500/3
