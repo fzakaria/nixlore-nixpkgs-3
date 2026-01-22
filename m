@@ -1,31 +1,18 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "sephalon" <sephalon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] change to dash
-Date: Mon, 29 Dec 2025 02:05:55 +0000
-Message-ID: <474939.patch.908d5caff434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-credential-*: remove top-level expressions
+Date: Thu, 22 Jan 2026 07:21:00 +0000
+Message-ID: <474939.c3782915673@nixpkgs.nixlore.dev>
 In-Reply-To: <474939@nixpkgs.nixlore.dev>
 References: <474939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474939/commits/908d5caff4343b00da9ac00e98abefc2fbf95b16
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474939#issuecomment-3782915673
+X-GitHub-Login: sephalon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260122072100.r0ZvwBGbRsrqromOyJ_DVtjrCCpb5XE-nZPrhGGImoI@z>
 
----
- nixos/modules/config/shells-environment.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@qweered I had the same idea when doing the original packaging, but nixpkgs-vet does not like it:
 
-diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
-index 0623ae6fdaeb..10a090e1a55b 100644
---- a/nixos/modules/config/shells-environment.nix
-+++ b/nixos/modules/config/shells-environment.nix
-@@ -222,7 +222,7 @@ in
-   config = lib.mkIf cfg.shell.enable {
- 
-     # Set this here so its enabled only when shell support is enabled
--    environment.binsh = lib.mkDefault "${pkgs.bashInteractive}/bin/sh";
-+    environment.binsh = lib.mkDefault "${pkgs.dash}/bin/dash";
- 
-     # Set session variables in the shell as well. This is usually
-     # unnecessary, but it allows changes to session variables to take
+    - pkgs/by-name/gi/git-credential-aol: File package.nix at line 6 contains the path expression "../git-credential-email/package.nix" which may point outside the directory of that package.
