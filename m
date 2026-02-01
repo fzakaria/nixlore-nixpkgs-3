@@ -1,72 +1,88 @@
 From: "cjshearer" <cjshearer@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] python3Packages.trame-common: init at 1.3.2
-Date: Sun, 01 Feb 2026 22:45:30 +0000
-Message-ID: <486070.patch.bb31f2188fb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] python3Packages.trame-client: init at 4.1.5
+Date: Sun, 01 Feb 2026 22:45:31 +0000
+Message-ID: <486070.patch.c2a071f4ba4c@nixpkgs.nixlore.dev>
 In-Reply-To: <486070@nixpkgs.nixlore.dev>
 References: <486070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486070/commits/bb31f2188fb6ee3d94dfa2b19e45fd5880b139cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486070/commits/c2a071f4ba4cd6ace5461187e89faf68b413c39e
 X-GitHub-Login: cjshearer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/trame-common/default.nix   | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/trame-common/default.nix
+ .../python-modules/trame-client/default.nix   | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/trame-client/default.nix
 
-diff --git a/pkgs/development/python-modules/trame-common/default.nix b/pkgs/development/python-modules/trame-common/default.nix
+diff --git a/pkgs/development/python-modules/trame-client/default.nix b/pkgs/development/python-modules/trame-client/default.nix
 new file mode 100644
-index 000000000000..8e47b370de06
+index 000000000000..9dcb9107628a
 --- /dev/null
-+++ b/pkgs/development/python-modules/trame-common/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/trame-client/default.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
 +  nix-update-script,
 +
-+  # build
++  # build-system
 +  hatchling,
++
++  # dependencies
++  trame-common,
 +}:
 +buildPythonPackage (finalAttrs: {
-+  pname = "trame-common";
-+  version = "1.3.2";
++  pname = "trame-client";
++  version = "4.1.5";
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit (finalAttrs) version;
-+    pname = "trame_common";
-+    hash = "sha256-8aUoIEVp06eZbGo+/rT+OJPrBZ4oXnT8mw/JE8qSvds=";
++    pname = "trame_client";
++    hash = "sha256-tRd1ii7nl5IvaAXYSCA1u9TQHJDblrfuhq+NusZtgTE=";
 +  };
 +
 +  build-system = [ hatchling ];
 +
-+  pythonImportsCheck = [ "trame_common" ];
++  dependencies = [ trame-common ];
++
++  postPatch = ''
++    find src/trame -type f -name '__init__.py' -delete
++  '';
++
++  pythonImportsCheck = [
++    "trame_client"
++    "trame_client.encoders"
++    "trame_client.module"
++    "trame_client.ui"
++    "trame_client.utils"
++    "trame_client.widgets"
++  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Dependency less classes and functions for trame";
-+    homepage = "https://github.com/Kitware/trame-common";
-+    license = lib.licenses.asl20;
++    description = "Internal client of trame";
++    homepage = "https://github.com/Kitware/trame-client";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ cjshearer ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4cb297ca1033..9049883982ff 100644
+index 9049883982ff..d54f9e2abd65 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -21586,6 +21586,8 @@ self: super: with self; {
  
    trakit = callPackage ../development/python-modules/trakit { };
  
-+  trame-common = callPackage ../development/python-modules/trame-common { };
++  trame-client = callPackage ../development/python-modules/trame-client { };
 +
-   trampoline = callPackage ../development/python-modules/trampoline { };
+   trame-common = callPackage ../development/python-modules/trame-common { };
  
-   transaction = callPackage ../development/python-modules/transaction { };
+   trampoline = callPackage ../development/python-modules/trampoline { };
