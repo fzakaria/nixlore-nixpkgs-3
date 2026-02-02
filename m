@@ -1,8 +1,8 @@
 From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Krita crashes when using Wacom stylus in drawing area (similiar to #54470)
-Date: Mon, 02 Feb 2026 05:35:20 +0000
-Message-ID: <73477.closed.1770010520@nixpkgs.nixlore.dev>
+Date: Mon, 02 Feb 2026 05:35:31 +0000
+Message-ID: <73477.closed.1770010531@nixpkgs.nixlore.dev>
 In-Reply-To: <73477@nixpkgs.nixlore.dev>
 References: <73477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
