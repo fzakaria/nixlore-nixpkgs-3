@@ -1,19 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eduhoribe" <eduhoribe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: option request: services.baloo.enable
-Date: Fri, 09 Jan 2026 05:05:40 +0000
-Message-ID: <63489.c3727209792@nixpkgs.nixlore.dev>
+Date: Wed, 04 Feb 2026 12:33:05 +0000
+Message-ID: <63489.c3847178525@nixpkgs.nixlore.dev>
 In-Reply-To: <63489@nixpkgs.nixlore.dev>
 References: <63489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63489#issuecomment-3727209792
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63489#issuecomment-3847178525
+X-GitHub-Login: eduhoribe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-baloo is a userland service managed by KDE, not systemd. Unless we overwrite the KDE defaults and mess with peoples existing configs, I don't think there is much we can do.
+Another option (and possibly the less invasive if you already use Home Manager) would be using `plasma-manager`.
+There is an example from them [here](https://github.com/nix-community/plasma-manager/blob/fe54ea85c6e4413fba03b84d50f2b431d2f7c831/examples/home.nix#L287). It is even possible to lock this setting from being changed by the **System Settings** window if you do something like this:
 
-This is a general problem with baloo performance which needs to be fixed by upstream.
+```nix
+{ ... }:
 
-For me it worked pretty well to only index files and exclude the directories where I store my development work (git repos, compile artifacts, etc.)
+{
+  # ...
+
+  programs.plasma = {
+    # ...
+    configFile = {
+      # ...
+      baloofilerc."Basic Settings"."Indexing-Enabled" = {
+        value = false;
+        # Forces kde to not change this value (even through the settings app).
+        immutable = true;
+      };
+    };
+  };
+}
+```
