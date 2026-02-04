@@ -1,18 +1,28 @@
 From: "anstylian" <anstylian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snarkos: 2.2.7 -> 5.1.1
-Date: Tue, 03 Feb 2026 22:51:04 +0000
-Message-ID: <378092.c3844202582@nixpkgs.nixlore.dev>
+Date: Wed, 04 Feb 2026 02:03:10 +0000
+Message-ID: <378092.c3844819897@nixpkgs.nixlore.dev>
 In-Reply-To: <378092@nixpkgs.nixlore.dev>
 References: <378092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378092#issuecomment-3844202582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378092#issuecomment-3844819897
 X-GitHub-Login: anstylian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260203225104.oTO6S68DAIGrRQBssiLUSd6rfo-InK2c5IuxeaUcO30@z>
+Message-ID: <20260204020310.cQE_yPr8qnsy1WfRgaJXQ90mL_UjCxPRpir0kL-VHLA@z>
 
-> This looks good, can you run a nixpkgs-review when you have a moment?
+## `nixpkgs-review` result
 
-Thanks! I just ran it, turns out the hash needed to be updated.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378092`
+Commit: `73b0ee21f675ffbb8df031a6df1fdcfaa0b4e772`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- snarkos
