@@ -1,15 +1,15 @@
-From: "Kynson" <Kynson@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd's PermissionsStartOnly is deprecated
-Date: Wed, 28 Jan 2026 05:03:47 +0000
-Message-ID: <53852.c3808974189@nixpkgs.nixlore.dev>
-In-Reply-To: <53852@nixpkgs.nixlore.dev>
-References: <53852@nixpkgs.nixlore.dev>
+Subject: Re: Add `-fstack-clash-protection` hardening (and enable by default?)
+Date: Fri, 06 Feb 2026 23:35:54 +0000
+Message-ID: <53753.c3863033550@nixpkgs.nixlore.dev>
+In-Reply-To: <53753@nixpkgs.nixlore.dev>
+References: <53753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53852#issuecomment-3808974189
-X-GitHub-Login: Kynson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53753#issuecomment-3863033550
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I realized the CoreDNS module is also using `PermissionStartOnly`, filed a PR for it. (This is my first time contribution, I am not sure who should I notify, so I decide to comment here)
+This was enabled by default in 25.05 (https://github.com/NixOS/nixpkgs/pull/374893).
