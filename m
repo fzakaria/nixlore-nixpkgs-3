@@ -1,51 +1,41 @@
-From: "SaltedFishesNG" <SaltedFishesNG@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cryptsetup: make systemd token modules discoverable
-Date: Fri, 06 Feb 2026 02:06:41 +0000
-Message-ID: <487497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.python-discovery: undo rebuild on Linux
+Date: Fri, 06 Feb 2026 02:06:42 +0000
+Message-ID: <487497.patch.3b192323b670@nixpkgs.nixlore.dev>
+In-Reply-To: <487497@nixpkgs.nixlore.dev>
+References: <487497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487497/commits/3b192323b670b1501406d81660dd537ab113bf04
 X-GitHub-Login: SaltedFishesNG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260206020641.gp8qUB96Cxiur9T0bjCzQ3Tjz1SV4nXpDuwAXRaw5dY@z>
-
-Fix: https://github.com/NixOS/nixpkgs/issues/265366
-
-Make systemd-provided cryptsetup token modules (TPM2 / FIDO2 / PKCS11) discoverable when invoking cryptsetup directly.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487497
-base-commit: 720311c84d901c5776d9048c8b37273f352acbb4
+ .../python-modules/python-discovery/default.nix      | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-discovery/default.nix b/pkgs/development/python-modules/python-discovery/default.nix
+index 8b9a26bfe820..277cec9c7abb 100644
+--- a/pkgs/development/python-modules/python-discovery/default.nix
++++ b/pkgs/development/python-modules/python-discovery/default.nix
+@@ -50,10 +50,14 @@ buildPythonPackage (finalAttrs: {
+     vermin
+   ];
+ 
+-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+-    # PermissionError: [Errno 13] Permission denied
+-    "test_shim_unsearchable_directory_is_skipped"
+-  ];
++  disabledTests =
++    if stdenv.hostPlatform.isDarwin then
++      [
++        # PermissionError: [Errno 13] Permission denied
++        "test_shim_unsearchable_directory_is_skipped"
++      ]
++    else
++      null;
+ 
+   meta = {
+     description = "Python interpreter discovery";
