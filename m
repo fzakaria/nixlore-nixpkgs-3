@@ -1,41 +1,52 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: fix cross compilation
-Date: Tue, 29 Dec 2026 02:54:17 +0000
-Message-ID: <607805.c8172284983@nixpkgs.nixlore.dev>
-In-Reply-To: <607805@nixpkgs.nixlore.dev>
-References: <607805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bcc.libbpf-tools: init at 0.37.0
+Date: Sun, 08 Feb 2026 06:38:54 +0000
+Message-ID: <488231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607805#issuecomment-8172284983
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488231
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260208063854.mqV65YCbEvpwD30bKmGHCs01DY-ZNCTQEMKitYWKhYs@z>
 
-Hit the same issue with `pkgsCross.ppc64-elfv1.valgrind-light` (needed for `pkgsCross.ppc64-elfv1.mesa`, which I'm trying to fix). Have more or less the same change, just with the patch in a different spot of the list & applied unconditionally to avoid bitrot (new release from 2 weeks ago didn't have the fix backported).
+AI-disclosure: Implemented with the Pi agent using GLM 5.3 Flash.
 
-```patch
-diff --git a/pkgs/by-name/va/valgrind/package.nix b/pkgs/by-name/va/valgrind/package.nix
-index 1ff9b06ef834..61fa740f4a56 100644
---- a/pkgs/by-name/va/valgrind/package.nix
-+++ b/pkgs/by-name/va/valgrind/package.nix
-@@ -28,6 +28,14 @@ stdenv.mkDerivation (finalAttrs: {
-       hash = "sha256-WfkLKR/h1J1NBHUFv0rlfhuWP4mc3SsQzTnTo7ij9Ps=";
-     })
- 
-+    # Fix cross-compilation
-+    (fetchpatch {
-+      name = "do-not-fail-the-arm64-test-probes-when-cross-compiling.patch";
-+      url = "https://sourceware.org/git/?p=valgrind.git;a=patch;h=74e91f2970fc90a76f616c679a81b98e1f303257";
-+      excludes = [ "NEWS" ];
-+      hash = "sha256-ESIF3kvjtBKT21IY5u9P25oS18gj/Hvw3ZY+SUDWC8s=";
-+    })
-+
-     # Fix checks on Musl.
-     # https://bugs.kde.org/show_bug.cgi?id=453929
-     (fetchpatch {
-```
+## Things done
 
-I'd prefer to have the patch applied unconditionally, but I don't rely on this getting fixed very urgently. Merging this as-is to master then dropping the condition in a change to staging wouldn't be to hard either…
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Letting the maintainer have a chance to review this. If they're unavailable, ping me and I'll approve this for merging.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488231
+base-commit: 08af76ed2fae78e2e5956c54e4d87b001aed79a5
