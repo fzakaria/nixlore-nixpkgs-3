@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Plasma 5.16.5 notification area crash.
-Date: Sat, 20 Dec 2025 04:48:35 +0000
-Message-ID: <75674.closed.1766206115@nixpkgs.nixlore.dev>
-In-Reply-To: <75674@nixpkgs.nixlore.dev>
-References: <75674@nixpkgs.nixlore.dev>
+Subject: Re: BD+ decoding library does not work
+Date: Tue, 10 Feb 2026 21:14:07 +0000
+Message-ID: <75646.c3880749843@nixpkgs.nixlore.dev>
+In-Reply-To: <75646@nixpkgs.nixlore.dev>
+References: <75646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75674
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75646#issuecomment-3880749843
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/blu-ray-not-playing-and-no-menus/75210/2
