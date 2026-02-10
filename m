@@ -1,18 +1,16 @@
 From: "sephalon" <sephalon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] git-credential-*: remove top-level expressions
-Date: Thu, 22 Jan 2026 07:21:00 +0000
-Message-ID: <474939.c3782915673@nixpkgs.nixlore.dev>
+Date: Tue, 10 Feb 2026 06:59:53 +0000
+Message-ID: <474939.c3875730964@nixpkgs.nixlore.dev>
 In-Reply-To: <474939@nixpkgs.nixlore.dev>
 References: <474939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474939#issuecomment-3782915673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474939#issuecomment-3875730964
 X-GitHub-Login: sephalon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260122072100.r0ZvwBGbRsrqromOyJ_DVtjrCCpb5XE-nZPrhGGImoI@z>
+Message-ID: <20260210065953.Q9qNVCoCFLoiQE4CJlmrvDMIIFp21k8hZiLrK7I_NNQ@z>
 
-@qweered I had the same idea when doing the original packaging, but nixpkgs-vet does not like it:
-
-    - pkgs/by-name/gi/git-credential-aol: File package.nix at line 6 contains the path expression "../git-credential-email/package.nix" which may point outside the directory of that package.
+@qweered Any further ideas? Otherwise I will close the PR.
