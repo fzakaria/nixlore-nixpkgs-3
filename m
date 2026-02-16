@@ -1,42 +1,24 @@
-From: "Luc Perkins" <lucperkins@gmail.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pumpkin: fix start limit settings
-Date: Tue, 29 Dec 2026 16:49:41 +0000
-Message-ID: <609007.patch.72195e39126f@nixpkgs.nixlore.dev>
-In-Reply-To: <609007@nixpkgs.nixlore.dev>
-References: <609007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xs: init at 0.11.0
+Date: Mon, 16 Feb 2026 22:55:08 +0000
+Message-ID: <491073.r3810825137@nixpkgs.nixlore.dev>
+In-Reply-To: <491073@nixpkgs.nixlore.dev>
+References: <491073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609007/commits/72195e39126f7fc1305fdef700712b1126696ecb
-X-GitHub-Login: lucperkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491073#pullrequestreview-3810825137
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260216225508.FdVwd_ceW_IQl8MBAvQXnnFkEmhg5L1JtLBZ_yaVwew@z>
 
-Assisted-by: Claude Code (Claude Opus 5.6)
----
- nixos/modules/services/games/pumpkin.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Thanks for the contribution and for packaging xs!
 
-diff --git a/nixos/modules/services/games/pumpkin.nix b/nixos/modules/services/games/pumpkin.nix
-index 115ef8a3ca8e..625e313c6c25 100644
---- a/nixos/modules/services/games/pumpkin.nix
-+++ b/nixos/modules/services/games/pumpkin.nix
-@@ -857,6 +857,9 @@ in
-       after = [ "network-online.target" ];
-       wants = [ "network-online.target" ];
- 
-+      startLimitIntervalSec = 120;
-+      startLimitBurst = 5;
-+
-       preStart = ''
-         install -m600 ${configFile} "${cfg.dataDir}/pumpkin.toml"
-       ''
-@@ -889,8 +892,6 @@ in
-             ) "velocity-secret:${cfg.settings.networking.proxy.velocity.secretFile}";
-           Restart = "on-failure";
-           RestartSec = 5;
--          StartLimitIntervalSec = 120;
--          StartLimitBurst = 5;
-           TimeoutStopSec = 120;
-           LimitNOFILE = 65536;
- 
+Quick question: I noticed this PR is opened by you @schlich, but the maintainer entry added appears to correspond to a different GitHub account. The upstream repo is owned by @cablehead. 
+
+Could you clarify the relationship here? Per the [maintainers README](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md), the maintainer entry should represent the person who will be responsible for keeping the package up to date in nixpkgs, and the github and githubId fields should match the account of that person. 
+
+If you're adding yourself as maintainer, the entry should match your own GitHub account (schlich). If you're adding someone else, they would typically submit that themselves or at least confirm they're willing to take on the maintainer role.
+
+Could you clarify this? Thanks!
