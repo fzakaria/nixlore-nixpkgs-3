@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kubernetes.addons.dns: Intermittent name resolution with Alpine
-Date: Mon, 15 Sep 2025 02:06:38 +0000
-Message-ID: <61023.closed.1757901998@nixpkgs.nixlore.dev>
-In-Reply-To: <61023@nixpkgs.nixlore.dev>
-References: <61023@nixpkgs.nixlore.dev>
+Subject: Re: node-packages' generate.sh makes many duplicate requests
+Date: Thu, 19 Feb 2026 18:12:07 +0000
+Message-ID: <60864.c3928991620@nixpkgs.nixlore.dev>
+In-Reply-To: <60864@nixpkgs.nixlore.dev>
+References: <60864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61023
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60864#issuecomment-3928991620
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+`nodePackages` is nearly fully gone so I'm closing this.
