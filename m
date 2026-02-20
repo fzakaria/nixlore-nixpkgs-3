@@ -1,47 +1,79 @@
-From: "dshatz" <dshatz@users.noreply.github.com>
+From: =?utf-8?q?Daniels_=C5=A0atcs?= <dev@dshatz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kraft-invoicing: init at 2.1.0
-Date: Fri, 20 Feb 2026 19:44:46 +0000
-Message-ID: <492567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kraft-invoicing: init at 2.1.0
+Date: Fri, 20 Feb 2026 19:44:47 +0000
+Message-ID: <492567.patch.7c1ea96fd70c@nixpkgs.nixlore.dev>
+In-Reply-To: <492567@nixpkgs.nixlore.dev>
+References: <492567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567/commits/7c1ea96fd70c936c0933252ce1ae04c0cd6cc60f
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260220194446.xdF8Hw6C4xxzW-4JxgYbbi8JA8wihoiHXSOM_tE4pWA@z>
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/492567
-base-commit: f9a4bc42de9c0203b7ef1feb2a11c2bd5a778d2f
+ pkgs/by-name/kr/kraft-invoicing/package.nix | 54 +++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/kr/kraft-invoicing/package.nix
+
+diff --git a/pkgs/by-name/kr/kraft-invoicing/package.nix b/pkgs/by-name/kr/kraft-invoicing/package.nix
+new file mode 100644
+index 000000000000..65a7d793a0a4
+--- /dev/null
++++ b/pkgs/by-name/kr/kraft-invoicing/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  fetchFromGitHub,
++  libgit2,
++  kdePackages,
++  stdenv,
++  cmake,
++  nix-update-script
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "kraft-invoicing";
++  version = "2.1.0";
++  src = fetchFromGitHub {
++    owner = "dragotin";
++    repo = "kraft";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-mrgzlqJfr7QLFku1DaDpv5L6v9KCXWTBKQQJnDBQMEc=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    kdePackages.wrapQtAppsHook
++  ];
++
++  buildInputs =
++    with kdePackages;
++    [
++      extra-cmake-modules
++      kio
++      kidletime
++      kxmlgui
++      kcmutils
++      libplasma
++      plasma5support
++      kcontacts
++      ktexttemplate
++      akonadi
++      akonadi-contacts
++    ]
++    ++ [ libgit2 ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    license = lib.licenses.gpl2Plus;
++    homepage = "https://volle-kraft-voraus.de";
++    description = "Kraft helps to handle your daily quotes and invoices in your small business.";
++    maintainers = [ lib.maintainers.dshatz ];
++    mainProgram = "kraft";
++  };
++})
