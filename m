@@ -1,28 +1,28 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jelu: init at 0.90.5
-Date: Tue, 17 Feb 2026 11:38:02 +0000
-Message-ID: <473285.rc2816589190@nixpkgs.nixlore.dev>
-In-Reply-To: <473285.patch.be935b1d6bb7@nixpkgs.nixlore.dev>
-References: <473285@nixpkgs.nixlore.dev> <473285.patch.be935b1d6bb7@nixpkgs.nixlore.dev>
+Date: Fri, 20 Feb 2026 00:20:05 +0000
+Message-ID: <473285.rc2830769710@nixpkgs.nixlore.dev>
+In-Reply-To: <473285.patch.f4696406cf1b@nixpkgs.nixlore.dev>
+References: <473285@nixpkgs.nixlore.dev> <473285.patch.f4696406cf1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#discussion_r2816589190
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#discussion_r2830769710
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260217113802.iEndYr4kg11-bLoC-uUTlIXirQE07FPF_CSjOA0GCeI@z>
+Message-ID: <20260220002005.0mGQGxieAeIa5yg2mLU2_4DDeTEr1Sy0IHiJ2kNZJAQ@z>
 
-> diff --git a/pkgs/by-name/je/jelu/package.nix b/pkgs/by-name/je/jelu/package.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/nixos/modules/services/web-apps/jelu.nix b/nixos/modules/services/web-apps/jelu.nix
+> @@ -0,0 +1,254 @@
 > [...]
-> +  lib,
-> +  stdenv,
-> +  fetchurl,
-> +  makeWrapper,
-> +  jre_headless,
-> +  nixosTests,
-> +}:
-> +stdenv.mkDerivation (finalAttrs: {
+> +        XDG_CACHE_HOME = "${cfg.dataDir}/.cache";
+> +      };
+> +
+> +      preStart = ''
+> +        mkdir -p "${cfg.settings.jelu.database.path}"
+> +        mkdir -p "${cfg.settings.jelu.files.images}"
+> +        mkdir -p "${cfg.settings.jelu.files.imports}"
+> +      '';
 
-Can we make this use `stdenvNoCC`?
+Please use tmpfiles to create directories
