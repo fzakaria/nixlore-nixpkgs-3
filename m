@@ -1,16 +1,23 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kraft-invoicing: init at 2.1.0
-Date: Sat, 21 Feb 2026 07:24:34 +0000
-Message-ID: <492567.c3938359828@nixpkgs.nixlore.dev>
+Date: Sat, 21 Feb 2026 07:25:14 +0000
+Message-ID: <492567.rc2835939797@nixpkgs.nixlore.dev>
 In-Reply-To: <492567@nixpkgs.nixlore.dev>
 References: <492567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#issuecomment-3938359828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#discussion_r2835939797
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260221072434.Cp24mn8PWMsFOniV4zD4UB7M7DMq8mDEd8QW8i3P2E8@z>
+Message-ID: <20260221072514.ldpNYGa7R2WDW0mJTQeObWs4qqR_kPYWKtBOvWzuaeE@z>
 
-Please fix the PR title.
+> diff --git a/pkgs/kde/default.nix b/pkgs/kde/default.nix
+> @@ -80,6 +80,7 @@ let
+>          klevernotes = self.callPackage ./misc/klevernotes { };
+>          ktextaddons = self.callPackage ./misc/ktextaddons { };
+>          kup = self.callPackage ./misc/kup { };
+> +        kraft = self.callPackage ./misc/kraft { };
+
+Please try to keep things sorted alphabetically.
