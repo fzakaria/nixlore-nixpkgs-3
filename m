@@ -1,79 +1,16 @@
-From: =?utf-8?q?Daniels_=C5=A0atcs?= <dev@dshatz.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kraft-invoicing: init at 2.1.0
-Date: Fri, 20 Feb 2026 19:44:47 +0000
-Message-ID: <492567.patch.7c1ea96fd70c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kraft-invoicing: init at 2.1.0
+Date: Sat, 21 Feb 2026 07:24:34 +0000
+Message-ID: <492567.c3938359828@nixpkgs.nixlore.dev>
 In-Reply-To: <492567@nixpkgs.nixlore.dev>
 References: <492567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567/commits/7c1ea96fd70c936c0933252ce1ae04c0cd6cc60f
-X-GitHub-Login: dshatz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#issuecomment-3938359828
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260221072434.Cp24mn8PWMsFOniV4zD4UB7M7DMq8mDEd8QW8i3P2E8@z>
 
----
- pkgs/by-name/kr/kraft-invoicing/package.nix | 54 +++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/kr/kraft-invoicing/package.nix
-
-diff --git a/pkgs/by-name/kr/kraft-invoicing/package.nix b/pkgs/by-name/kr/kraft-invoicing/package.nix
-new file mode 100644
-index 000000000000..65a7d793a0a4
---- /dev/null
-+++ b/pkgs/by-name/kr/kraft-invoicing/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  libgit2,
-+  kdePackages,
-+  stdenv,
-+  cmake,
-+  nix-update-script
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "kraft-invoicing";
-+  version = "2.1.0";
-+  src = fetchFromGitHub {
-+    owner = "dragotin";
-+    repo = "kraft";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-mrgzlqJfr7QLFku1DaDpv5L6v9KCXWTBKQQJnDBQMEc=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    kdePackages.wrapQtAppsHook
-+  ];
-+
-+  buildInputs =
-+    with kdePackages;
-+    [
-+      extra-cmake-modules
-+      kio
-+      kidletime
-+      kxmlgui
-+      kcmutils
-+      libplasma
-+      plasma5support
-+      kcontacts
-+      ktexttemplate
-+      akonadi
-+      akonadi-contacts
-+    ]
-+    ++ [ libgit2 ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    license = lib.licenses.gpl2Plus;
-+    homepage = "https://volle-kraft-voraus.de";
-+    description = "Kraft helps to handle your daily quotes and invoices in your small business.";
-+    maintainers = [ lib.maintainers.dshatz ];
-+    mainProgram = "kraft";
-+  };
-+})
+Please fix the PR title.
