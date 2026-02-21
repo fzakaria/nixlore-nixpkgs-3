@@ -1,15 +1,16 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Trying to package Manager.io
-Date: Sun, 01 Feb 2026 09:45:18 +0000
-Message-ID: <30926.c3830735876@nixpkgs.nixlore.dev>
-In-Reply-To: <30926@nixpkgs.nixlore.dev>
-References: <30926@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage: found duplicate version of package
+Date: Sat, 21 Feb 2026 18:33:09 +0000
+Message-ID: <30742.c3939216380@nixpkgs.nixlore.dev>
+In-Reply-To: <30742@nixpkgs.nixlore.dev>
+References: <30742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30926#issuecomment-3830735876
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30742#issuecomment-3939216380
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/367590 <- this was someone's attempt.
+Closed via https://github.com/NixOS/nixpkgs/pull/387337 (merged into staging)
+See https://nixpk.gs/pr-tracker.html?pr=387337 for progress towards reaching master.
