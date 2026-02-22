@@ -1,28 +1,18 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kraft-invoicing: init at 2.1.0
-Date: Sun, 22 Feb 2026 08:11:59 +0000
-Message-ID: <492567.rc2837346840@nixpkgs.nixlore.dev>
-In-Reply-To: <492567.rc2835940704@nixpkgs.nixlore.dev>
-References: <492567@nixpkgs.nixlore.dev> <492567.rc2835940704@nixpkgs.nixlore.dev>
+Date: Sun, 22 Feb 2026 08:13:18 +0000
+Message-ID: <492567.c3940460960@nixpkgs.nixlore.dev>
+In-Reply-To: <492567@nixpkgs.nixlore.dev>
+References: <492567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#discussion_r2837346840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#issuecomment-3940460960
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260222081159.pd-jPZlm18UY1mioPHIsmYsvSBXu7-46jj9g_nPEE4E@z>
+Message-ID: <20260222081318.Qde_Lwf_0_E2ibGNl6uhs5pC1qkJ_ew6oMuYqfKKFfc@z>
 
-> diff --git a/pkgs/kde/misc/kraft/default.nix b/pkgs/kde/misc/kraft/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    plasma5support
-> +    kcontacts
-> +    ktexttemplate
-> +    akonadi
-> +    akonadi-contacts
-> +  ];
-> +
-> +  meta = {
+One thing, there must be 2 commits in this PR. 
 
-I guess it's enough. Thanks.
+The first one adding you in the maintainer list, the second for Kraft.
