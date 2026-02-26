@@ -1,19 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/authentik: init module, nixosTests/authentik: init tests
-Date: Mon, 02 Feb 2026 18:22:30 +0000
-Message-ID: <456491.r3741161718@nixpkgs.nixlore.dev>
+Date: Thu, 26 Feb 2026 14:25:44 +0000
+Message-ID: <456491.c3966975021@nixpkgs.nixlore.dev>
 In-Reply-To: <456491@nixpkgs.nixlore.dev>
 References: <456491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456491#pullrequestreview-3741161718
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456491#issuecomment-3966975021
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260202182230.ZU6hGM_XkycKR-PfQo_HJXP6QWKqaRuG2opDkkTk50U@z>
+Message-ID: <20260226142544.24So1r4kpyRaIO4ZrNTr7Z8dhTE36HZAjjERwrX2P9o@z>
 
-Is there an advantage to having a different environment for server and worker?
-
-I suggest putting the package update in a separate PR so it isn't held up by the module.
-Also, we usually use `nixos/tests/authentik` for the commit message.
+Removing the security flag, the update was handled in #490694
