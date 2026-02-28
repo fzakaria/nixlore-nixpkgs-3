@@ -1,16 +1,16 @@
-From: "ern775" <ern775@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] seanime.denshi: init at 3.10.5
-Date: Fri, 27 Feb 2026 12:15:17 +0000
-Message-ID: <494341.c3972643966@nixpkgs.nixlore.dev>
+Date: Sat, 28 Feb 2026 16:20:49 +0000
+Message-ID: <494341.c3977374072@nixpkgs.nixlore.dev>
 In-Reply-To: <494341@nixpkgs.nixlore.dev>
 References: <494341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494341#issuecomment-3972643966
-X-GitHub-Login: ern775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494341#issuecomment-3977374072
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260227121517.OoRJThJCbYLdfqizg0pSY8LmspA6FSgqmX4BUy_EMmg@z>
+Message-ID: <20260228162049.BSvdxsvaTIdN85S92Y3iaaqGTsbpd0U5Vcvf4Le4DkQ@z>
 
-As for the darwin build failures, I think it's due to something to do with app signing? I honestly have no clue, if anyone knows how to get this to work it'd be great but until then I think we just mark it as linux only.
+I believe the issue might be related to a sign error on Darwin. However, I also noticed the entries "identity: -" and "notarize: false" in the `seanime-denshi/package.json`, which suggests that the signing process in electron-builder should be disabled. I'm not very familiar with Electron building on Darwin, but I agree with marking it as `platforms = electron.meta.platforms` and `broken = !stdenv.hostPlatform.isX86_64 || !stdenv.hostPlatform.isLinux`.
