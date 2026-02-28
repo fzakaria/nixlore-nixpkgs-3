@@ -1,20 +1,16 @@
 From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/{systemd,console}: fix `localectl list-keymaps`
-Date: Wed, 11 Feb 2026 08:17:57 +0000
-Message-ID: <445146.c3882965166@nixpkgs.nixlore.dev>
+Date: Sat, 28 Feb 2026 06:16:37 +0000
+Message-ID: <445146.c3976492006@nixpkgs.nixlore.dev>
 In-Reply-To: <445146@nixpkgs.nixlore.dev>
 References: <445146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445146#issuecomment-3882965166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445146#issuecomment-3976492006
 X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260211081757.SQtF4VuOV2nwRtFfyeKsh0m9OSq2CMjtZeCxSUuvjz0@z>
+Message-ID: <20260228061637.5DnSg_4Jqu40lM6YkJ_Oy3bYPjp8ZW8RueLuJ04E7b8@z>
 
-I rebased the PR on top of that PR and reworked the patch to instead allow setting the locale directory via an environment variable.
-
-The patch has been included temporarily in this PR until it's merged upstream: https://github.com/systemd/systemd/pull/40635
-
-If/when that patch gets merged then the fix will just be the `consoleEnv` patch and setting the two environment variables `SYSTEMD_KEYMAP_DIRECTORIES` and `SYSTEMD_LOCALE_DIR`.
+The upstream patch has been merged in time for v260, I'm marking the PR a draft until it's released and lands in nixpkgs, since now this PR is simplified where it just sets the environment variables.
