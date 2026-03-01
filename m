@@ -1,64 +1,516 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidromePlugins.listenbrainz-sync: init at 1.0.1
-Date: Wed, 16 Dec 2026 23:04:07 +0000
-Message-ID: <603119.c7788663669@nixpkgs.nixlore.dev>
-In-Reply-To: <603119@nixpkgs.nixlore.dev>
-References: <603119@nixpkgs.nixlore.dev>
+Subject: Lets use the new `installFonts` hook
+Date: Sun, 01 Mar 2026 23:12:39 +0000
+Message-ID: <495640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603119#issuecomment-7788663669
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495640
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260301231239.cDqefvjie2ooVqcCRPXYtmRrey-wB-nBYW67iulAT90@z>
 
-uhhh huh 🤔 
-```
---------- Impacted packages on 'x86_64-linux' ---------
-$ nix-eval-jobs --workers 13 --max-memory-size 2048 --extra-experimental-features nix-command --option lint-url-literals fatal --nix-path 'nixpkgs=/home/tebriel/.cache/nixpkgs-review/pr-603119-2/nixpkgs nixpkgs-overlays=/tmp/tmp9um5n4pv' --no-allow-import-from-derivation --expr '(import /nix/store/zmx045j5sg52v0pjdcgnv72ppfd8fixh-nixpkgs-review-4.0.0/lib/python3.14/site-packages/nixpkgs_review/nix/evalAttrs.nix { attr-json = /tmp/tmp2l7uwpcx; include-tests = false; })' --apply 'd: { inherit (d) exists broken; }'
-$ nom build --extra-experimental-features nix-command --option lint-url-literals fatal --nix-path 'nixpkgs=/home/tebriel/.cache/nixpkgs-review/pr-603119-2/nixpkgs nixpkgs-overlays=/tmp/tmp9um5n4pv' --no-allow-import-from-derivation --no-link --keep-going --stdin --option build-use-sandbox relaxed
-these 6 derivations will be built:
-  /nix/store/sb93l0m2dkch8wv7x1k529qvpi9mr7fj-source.drv
-  /nix/store/y3xpcgnpmkwfgscrn0icpq2ii1yf1w04-listenbrainz-sync-1.0.1-vendor-staging.drv
-  /nix/store/afmmdr560g85fgmrld9bxpp0l14dx73f-listenbrainz-sync-1.0.1-vendor.drv
-  /nix/store/ym41lfdhyy9qb5s6ffr8gb5j7dzln8d6-listenbrainz-sync-1.0.1-vendor.drv
-  /nix/store/x27szc63v5rhxlw8sppib53snkm1xqqc-listenbrainz-sync-1.0.1.drv
-  /nix/store/q4yd040fzhrwrm6g2xk98ky6d9c31xxp-listenbrainz-sync-static-wasm32-unknown-wasip1-1.0.1.drv
-source> building '/nix/store/sb93l0m2dkch8wv7x1k529qvpi9mr7fj-source.drv'
-source>
-source> trying https://github.com/egecelikci/navidrome-listenbrainz-plugin/archive/refs/tags/v1.0.1.tar.gz
-source>   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
-source>                                  Dload  Upload  Total   Spent   Left   Speed
-source>
-source>   0      0   0      0   0      0      0      0                              0
-source>   0      0   0      0   0      0      0      0                              0
-source>   0      0   0      0   0      0      0      0                              0
-source>
-source>   0      0   0      0   0      0      0      0                              0
-source> curl: (22) The requested URL returned error: 404
-source> Warning: Problem (retrying all errors). Retrying in 1 second. 3 retries left.
-source>
-source>   0      0   0      0   0      0      0      0                              0
-source>   0      0   0      0   0      0      0      0                              0
-source>   0      0   0      0   0      0      0      0                              0
-source>
-source>   0      0   0      0   0      0      0      0                              0
-source> curl: (22) The requested URL returned error: 404
-source> Warning: Problem (retrying all errors). Retrying in 2 seconds. 2 retries left.
-source>
-source>   0      0   0      0   0      0      0      0                              0
-source>   0      0   0      0   0      0      0      0                              0
-source>   0      0   0      0   0      0      0      0                              0
-source>
-source>   0      0   0      0   0      0      0      0                              0
-source> curl: (22) The requested URL returned error: 404
-source> Warning: Problem (retrying all errors). Retrying in 4 seconds. 1 retry left.
-source>
-source>   0      0   0      0   0      0      0      0                              0
-source>   0      0   0      0   0      0      0      0                              0
-source>   0      0   0      0   0      0      0      0                              0
-source>
-source>   0      0   0      0   0      0      0      0                              0
-source> curl: (22) The requested URL returned error: 404
-source> error: cannot download source from any mirror
-```
+- [x] https://github.com/NixOS/nixpkgs/pull/484477
+- [x] write hook documention: https://github.com/NixOS/nixpkgs/pull/495663
+
+### Migrating packages
+
+Here is a list, generated using `grep -r "\$out/share/fonts" pkgs --files-with-matches | sort `
+
+- [x] pkgs/development/python-modules/powerline/default.nix #562765
+- [x] pkgs/by-name/bl/blackout/package.nix #496049
+- [x] pkgs/by-name/cm/cm_unicode/package.nix #496050
+- [ ] pkgs/by-name/my/myrica/package.nix #513516
+- [x] pkgs/by-name/en/encode-sans/package.nix #513529
+- [x] pkgs/by-name/en/envypn-font/package.nix #513541
+- [x] pkgs/by-name/li/linux-libertine-g/package.nix #513555
+- [x] pkgs/by-name/li/line-awesome/package.nix #513559
+- [x] pkgs/by-name/li/literata/package.nix #513581
+- [x] pkgs/by-name/li/libre-baskerville/package.nix #513584
+- [x] pkgs/by-name/li/lilex/package.nix #513590
+- [x] pkgs/by-name/li/libre-franklin/package.nix #495715
+- [x] pkgs/by-name/li/liberation-sans-narrow/package.nix #495715
+- [x] pkgs/by-name/li/liberastika/package.nix #495715
+- [x] pkgs/by-name/li/linja-pi-pu-lukin/package.nix #495715
+- [ ] pkgs/by-name/li/libre-bodoni/package.nix
+- [ ] pkgs/by-name/li/libre-caslon/package.nix #513799
+- [x] pkgs/by-name/li/linden-hill/package.nix #513800
+- [ ] pkgs/by-name/li/libertine/package.nix
+- [x] pkgs/by-name/li/linearicons-free/package.nix #560595
+- [x] pkgs/by-name/li/libertinus/package.nix #515634
+- [x] pkgs/by-name/li/linja-sike/package.nix #515643
+- [x] pkgs/by-name/rh/rhodium-libre/package.nix #525524
+- [x] pkgs/by-name/ip/ipafont/package.nix #516624
+- [x] pkgs/by-name/ip/ipamjfont/package.nix #505684
+- [x] pkgs/by-name/ip/ipaexfont/package.nix #515602
+- [x] pkgs/by-name/co/cooper/package.nix #496406
+- [x] pkgs/by-name/co/commit-mono/package.nix #502765
+- [x] pkgs/by-name/co/courier-prime/package.nix #502765
+- [x] pkgs/by-name/co/comic-neue/package.nix #502765
+- [x] pkgs/by-name/co/cooper-hewitt/package.nix #515599
+- [x] pkgs/by-name/co/comic-mono/package.nix #502765
+- [x] pkgs/by-name/co/cozette/package.nix #502765
+- [x] pkgs/by-name/co/comfortaa/package.nix #502765
+- [x] pkgs/by-name/co/comic-relief/package.nix #502765
+- [x] pkgs/by-name/co/corefonts/package.nix #530489
+- [x] pkgs/by-name/xk/xkcd-font/package.nix #505701
+- [x] pkgs/by-name/al/alegreya-sans/package.nix #515603
+- [x] pkgs/by-name/al/aleo-fonts/package.nix #505699
+- [x] pkgs/by-name/al/alice/package.nix #517793
+- [x] pkgs/by-name/al/alkalami/package.nix #522826
+- [x] pkgs/by-name/al/alegreya/package.nix #517477
+- [x] pkgs/by-name/sm/smc-manjari/package.nix #560601
+- [ ] pkgs/by-name/sm/smc-chilanka/package.nix
+- [x] pkgs/by-name/sm/smiley-sans/package.nix #505696
+- [x] pkgs/by-name/ta/takao/package.nix #505691
+- [ ] pkgs/by-name/ta/tamzen/package.nix #522827
+- [ ] pkgs/by-name/ta/tamsyn/package.nix
+- [ ] pkgs/by-name/ta/tai-ahom/package.nix
+- [x] pkgs/by-name/se/seshat/package.nix #505686
+- [ ] pkgs/by-name/se/serenityos-emoji-font/package.nix
+- [x] pkgs/by-name/hu/hubot-sans/package.nix #505705
+- [x] pkgs/by-name/mi/mitimasu/package.nix #525352
+- [ ] pkgs/by-name/mi/miracode/package.nix
+- [ ] pkgs/by-name/mi/migmix/package.nix
+- [x] pkgs/by-name/mi/minecraftia/package.nix #504832
+- [ ] pkgs/by-name/mi/migu/package.nix #525358
+- [x] pkgs/by-name/ma/martian-mono/package.nix #547332
+- [x] pkgs/by-name/ma/material-design-icons/package.nix #525355
+- [x] pkgs/by-name/ma/marathi-cursive/package.nix #525361
+- [x] pkgs/by-name/ma/major-mono-display/package.nix #517784
+- [x] pkgs/by-name/ma/material-symbols/package.nix #521778
+- [x] pkgs/by-name/ma/material-icons/package.nix #505707
+- [x] pkgs/by-name/bo/borg-sans-mono/package.nix #505708
+- [x] pkgs/by-name/bo/bodoni-moda/package.nix #505709
+- [ ] pkgs/by-name/ha/hachimarupop/package.nix
+- [x] pkgs/by-name/ha/hannom/package.nix #495716
+- [ ] pkgs/by-name/ha/hanken-grotesk/package.nix
+- [x] pkgs/by-name/ha/hanazono/package.nix #562714
+- [ ] pkgs/by-name/ha/hasklig/package.nix
+- [ ] pkgs/by-name/ha/hackgen-font/package.nix
+- [x] pkgs/by-name/ha/hack-font/package.nix #504355
+- [ ] pkgs/by-name/ha/hackgen-nf-font/package.nix
+- [x] pkgs/by-name/ud/udev-gothic/package.nix #523743
+- [x] pkgs/by-name/ud/udev-gothic-nf/package.nix #523744
+- [x] pkgs/by-name/ol/oldsindhi/package.nix #523749
+- [x] pkgs/by-name/ol/oldstandard/package.nix #562704
+- [ ] pkgs/by-name/ir/ir-standard-fonts/package.nix
+- [x] pkgs/by-name/we/weather-icons/package.nix #560637
+- [x] pkgs/by-name/fe/ferrum/package.nix #505780
+- [x] pkgs/by-name/da/dancing-script/package.nix #516230
+- [x] pkgs/by-name/wq/wqy_microhei/package.nix #505780
+- [x] pkgs/by-name/wq/wqy_zenhei/package.nix #523776
+- [x] pkgs/by-name/mp/mph_2b_damase/package.nix #505780
+- [x] pkgs/by-name/mp/mpv/scripts/modernz.nix #495852
+- [x] pkgs/by-name/mp/mpv/scripts/mpv-osc-modern.nix #495852
+- [x] pkgs/by-name/mp/mpv/scripts/modernx.nix #495852
+- [x] pkgs/by-name/mp/mpv/scripts/modernx-zydezu.nix #495852
+- [x] pkgs/by-name/uw/uw-ttyp0/package.nix (not needed, makefile has install target)
+- [x] pkgs/by-name/i-/i-dot-ming/package.nix #532775
+- [ ] pkgs/by-name/fr/freenukum/package.nix
+- [ ] pkgs/by-name/fr/fraunces/package.nix
+- [ ] pkgs/by-name/fr/freefont_ttf/package.nix #523782
+- [x] pkgs/by-name/fr/fragment-mono/package.nix #523184
+- [ ] pkgs/by-name/tt/tt2020/package.nix
+- [ ] pkgs/by-name/tt/ttf-indic/package.nix
+- [x] pkgs/by-name/tt/ttf-bitstream-vera/package.nix #568192 (renamed from ttf_bitstream_vera)
+- [x] pkgs/by-name/tt/ttf-envy-code-r/package.nix #539721
+- [ ] pkgs/by-name/tt/ttf-tw-moe/package.nix
+- [x] pkgs/by-name/ji/jigmo/package.nix #505780
+- [x] pkgs/by-name/be/behdad-fonts/package.nix #505780
+- [x] pkgs/by-name/be/besley/package.nix #505780
+- [x] pkgs/by-name/be/beon/package.nix #524169
+- [x] pkgs/by-name/be/beedii/package.nix #505679
+- [x] pkgs/by-name/sn/sniglet/package.nix #505780
+- [x] pkgs/by-name/sn/sn-pro/package.nix #523724
+- [x] pkgs/by-name/pu/public-sans/package.nix #516635
+- [ ] pkgs/by-name/br/brygada-1918/package.nix #515230
+- [x] pkgs/by-name/br/bront_fonts/package.nix #505780
+- [x] pkgs/by-name/br/brill/package.nix #515680
+- [x] pkgs/by-name/et/et-book/package.nix #528309
+- [ ] pkgs/by-name/lx/lxgw-wenkai-screen/package.nix (not migrated by #496109; single-file src)
+- [x] pkgs/by-name/lx/lxgw-wenkai-tc/package.nix #496109
+- [ ] pkgs/by-name/lx/lxgw-neoxihei/package.nix (not migrated by #496109; single-file src)
+- [x] pkgs/by-name/lx/lxgw-fusionkai/package.nix #496109
+- [x] pkgs/by-name/lx/lxgw-wenkai/package.nix #496109
+- [x] pkgs/by-name/au/aurulent-sans/package.nix #521735
+- [x] pkgs/by-name/cc/ccsymbols/package.nix #521744
+- [x] pkgs/by-name/pi/pixel-code/package.nix #527795
+- [ ] pkgs/by-name/fo/font-bitstream-type1/package.nix
+- [x] pkgs/by-name/st/stix-two/package.nix #504970
+- [x] pkgs/by-name/st/stix-otf/package.nix #504970
+- [x] pkgs/by-name/cr/crimson/package.nix #519116
+- [ ] pkgs/by-name/cr/creep/package.nix
+- [x] pkgs/by-name/cr/crimson-pro/package.nix #546887
+- [x] pkgs/by-name/me/meslo-lgs-nf/package.nix #505780
+- [x] pkgs/by-name/me/melete/package.nix #505780
+- [ ] pkgs/by-name/me/meslo-lg/package.nix
+- [x] pkgs/by-name/me/merriweather/package.nix #505780
+- [x] pkgs/by-name/me/merriweather-sans/package.nix #505780
+- [x] pkgs/by-name/me/medio/package.nix #505780
+- [ ] pkgs/by-name/ia/ia-writer-mono/package.nix
+- [ ] pkgs/by-name/ia/ia-writer-duospace/package.nix
+- [ ] pkgs/by-name/ia/ia-writer-quattro/package.nix
+- [x] pkgs/by-name/sa/sahel-fonts/package.nix #523190
+- [ ] pkgs/by-name/sa/saman_ttf/package.nix
+- [ ] pkgs/by-name/sa/sampradaya/package.nix
+- [x] pkgs/by-name/sa/sarabun-font/package.nix #564908
+- [x] pkgs/by-name/sa/samim-fonts/package.nix #531796
+- [x] pkgs/by-name/sa/sarasa-gothic/package.nix #495848
+- [ ] pkgs/by-name/ag/agave/package.nix
+- [ ] pkgs/by-name/ni/nika-fonts/package.nix
+- [x] pkgs/by-name/b6/b612/package.nix #528144
+- [x] pkgs/by-name/lm/lmmath/package.nix #528313
+- [ ] pkgs/by-name/lm/lmodern/package.nix
+- [x] pkgs/by-name/eb/eb-garamond/package.nix #496174
+- [x] pkgs/by-name/ve/vegur/package.nix #498949
+- [ ] pkgs/by-name/ya/yasashisa-gothic/package.nix
+- [ ] pkgs/by-name/ya/yanone-kaffeesatz/package.nix #603444
+- [x] pkgs/by-name/gu/gubbi-font/package.nix #519979
+- [ ] pkgs/by-name/lu/lucide/package.nix
+- [ ] pkgs/by-name/lu/luculent/package.nix
+- [x] pkgs/by-name/lu/ludusavi/package.nix (not needed, no longer installs fonts)
+- [x] pkgs/by-name/mo/mononoki/package.nix #529044
+- [ ] pkgs/by-name/mo/moralerspace/package.nix
+- [ ] pkgs/by-name/mo/monocraft/package.nix
+- [ ] pkgs/by-name/mo/moralerspace-jpdoc/package.nix
+- [ ] pkgs/by-name/mo/moralerspace-hw/package.nix
+- [ ] pkgs/by-name/mo/montserrat/package.nix
+- [ ] pkgs/by-name/mo/moralerspace-hwjpdoc/package.nix
+- [ ] pkgs/by-name/mo/monaspace/package.nix
+- [x] pkgs/by-name/mo/mona-sans/package.nix #506923
+- [ ] pkgs/by-name/mo/monoid/package.nix
+- [x] pkgs/by-name/do/doulos-sil/package.nix #517548
+- [ ] pkgs/by-name/do/dosis/package.nix #527776
+- [ ] pkgs/by-name/do/dosemu_fonts/package.nix
+- [x] pkgs/by-name/so/source-code-pro/package.nix #577497
+- [ ] pkgs/by-name/so/sorts-mill-goudy/package.nix
+- [ ] pkgs/by-name/so/source-serif-pro/package.nix
+- [ ] pkgs/by-name/so/source-sans-pro/package.nix
+- [ ] pkgs/by-name/so/source-han-code-jp/package.nix (not migrated by #528954)
+- [ ] pkgs/by-name/so/source-serif/package.nix
+- [x] pkgs/by-name/so/source-sans/package.nix #528317
+- [ ] pkgs/by-name/sp/spleen/package.nix
+- [ ] pkgs/by-name/vv/vvvvvv/package.nix
+- [ ] pkgs/by-name/di/dina-font/package.nix
+- [ ] pkgs/by-name/di/dinish/package.nix #528161
+- [ ] pkgs/by-name/in/input-fonts/package.nix
+- [x] pkgs/by-name/in/inconsolata-lgc/package.nix
+- [x] pkgs/by-name/in/inter-nerdfont/package.nix #579096
+- [x] pkgs/by-name/in/inconsolata/package.nix #551267
+- [ ] pkgs/by-name/in/intel-one-mono/package.nix
+- [x] pkgs/by-name/in/inter/package.nix #528264
+- [ ] pkgs/by-name/in/inriafonts/package.nix
+- [ ] pkgs/by-name/in/inter-alia/package.nix
+- [ ] pkgs/by-name/gy/gyre-fonts/package.nix
+- [ ] pkgs/by-name/no/noto-fonts-cjk-serif/package.nix #513540
+- [x] pkgs/by-name/no/nomnatong/package.nix #495716
+- [x] ~~pkgs/by-name/no/notonoto-hs-35/package.nix~~ (now a `notonoto.override`)
+- [ ] pkgs/by-name/no/notonoto/package.nix
+- [ ] pkgs/by-name/no/noto-fonts-emoji-blob-bin/package.nix
+- [ ] pkgs/by-name/no/noto-fonts-monochrome-emoji/package.nix #513776
+- [ ] pkgs/by-name/no/noto-fonts-color-emoji/package.nix
+- [x] ~~pkgs/by-name/no/notonoto-35/package.nix~~ (now a `notonoto.override`)
+- [x] ~~pkgs/by-name/no/notonoto-hs/package.nix~~ (now a `notonoto.override`)
+- [ ] pkgs/by-name/no/noto-fonts/package.nix
+- [x] ~~pkgs/by-name/no/notonoto-hs-console/package.nix~~ (now a `notonoto.override`)
+- [ ] pkgs/by-name/no/noto-fonts-cjk-sans/package.nix #513780
+- [x] ~~pkgs/by-name/no/notonoto-console/package.nix~~ (now a `notonoto.override`)
+- [ ] pkgs/by-name/no/norwester-font/package.nix
+- [ ] pkgs/by-name/eu/eunomia/package.nix
+- [ ] pkgs/by-name/eu/eurofurence/package.nix
+- [ ] pkgs/by-name/bq/bqn386/package.nix
+- [ ] pkgs/by-name/an/antonio-font/package.nix
+- [ ] pkgs/by-name/an/anakron/package.nix
+- [ ] pkgs/by-name/an/annotation-mono/package.nix
+- [ ] pkgs/by-name/an/ankacoder-condensed/package.nix
+- [ ] pkgs/by-name/an/annapurna-sil/package.nix
+- [ ] pkgs/by-name/an/anonymous-pro-fonts/package.nix
+- [x] pkgs/by-name/an/andika/package.nix #560702
+- [x] pkgs/by-name/an/ankacoder/package.nix #528044
+- [x] pkgs/by-name/an/andagii/package.nix #529229
+- [x] pkgs/by-name/or/orbitron/package.nix #548634
+- [ ] pkgs/by-name/ui/uiua386/package.nix
+- [x] pkgs/by-name/lo/lora/package.nix #505780
+- [ ] pkgs/by-name/_3/_3270font/package.nix
+- [x] ~~pkgs/by-name/xi/xits-math/package.nix~~ (removed, archived upstream)
+- [x] pkgs/by-name/jo/jost/package.nix #505780
+- [ ] pkgs/by-name/jo/joypixels/package.nix
+- [x] pkgs/by-name/su/sudo-font/package.nix #505780
+- [ ] pkgs/by-name/si/sil-abyssinica/package.nix
+- [ ] pkgs/by-name/si/sitelen-seli-kiwen/package.nix
+- [ ] pkgs/by-name/si/signwriting/package.nix
+- [ ] pkgs/by-name/si/sil-padauk/package.nix
+- [ ] pkgs/by-name/si/siji/package.nix
+- [x] pkgs/by-name/sc/scientifica/package.nix #506022
+- [ ] pkgs/by-name/sc/scid-vs-pc/package.nix
+- [ ] pkgs/by-name/sc/scheherazade/package.nix
+- [ ] pkgs/by-name/te/tenderness/package.nix
+- [ ] pkgs/by-name/te/tempora_lgc/package.nix
+- [ ] pkgs/by-name/te/terminus_font_ttf/package.nix
+- [ ] pkgs/by-name/te/termsyn/package.nix
+- [ ] pkgs/by-name/uc/ucs-fonts/package.nix
+- [ ] pkgs/by-name/cl/clearly-u/package.nix
+- [ ] pkgs/by-name/cl/clarity-city/package.nix
+- [ ] pkgs/by-name/f1/f1_8/package.nix
+- [x] pkgs/by-name/ju/julia-mono/package.nix #528259
+- [ ] pkgs/by-name/ju/junction-font/package.nix
+- [ ] pkgs/by-name/ju/junicode/package.nix
+- [ ] pkgs/by-name/fg/fg-virgil/package.nix
+- [ ] pkgs/by-name/cu/curie/package.nix
+- [ ] pkgs/by-name/cu/culmus/package.nix
+- [ ] pkgs/by-name/mr/mro-unicode/package.nix
+- [ ] pkgs/by-name/_0/_0xproto/package.nix
+- [ ] pkgs/by-name/_0/_0xpropo/package.nix
+- [ ] pkgs/by-name/at/atkinson-monolegible/package.nix
+- [x] pkgs/by-name/at/atkinson-hyperlegible-mono/package.nix
+- [x] pkgs/by-name/at/atkinson-hyperlegible-next/package.nix
+- [ ] pkgs/by-name/at/atkinson-hyperlegible/package.nix
+- [ ] pkgs/by-name/tw/twemoji-color-font/package.nix
+- [ ] pkgs/by-name/tw/twitter-color-emoji/package.nix
+- [x] pkgs/by-name/ed/edwin/package.nix #508405
+- [x] pkgs/by-name/ed/edusong/package.nix #508543
+- [x] pkgs/by-name/ed/eduli/package.nix #508543
+- [x] pkgs/by-name/ed/edukai/package.nix #508543
+- [ ] pkgs/by-name/th/the-neue-black/package.nix
+- [ ] pkgs/by-name/th/theano/package.nix
+- [ ] pkgs/by-name/ci/cinzel/package.nix
+- [ ] pkgs/by-name/f5/f5_6/package.nix
+- [x] pkgs/by-name/kn/knewave/package.nix #523796
+- [x] pkgs/by-name/ra/raleway/package.nix #519116
+- [x] pkgs/by-name/un/unfonts-core/package.nix #561341
+- [ ] pkgs/by-name/un/unscii/package.nix
+- [ ] pkgs/by-name/un/uni-vga/package.nix
+- [ ] pkgs/by-name/un/unifont-csur/package.nix
+- [ ] pkgs/by-name/un/undefined-medium/package.nix
+- [ ] pkgs/by-name/un/unifont_upper/package.nix
+- [ ] pkgs/by-name/un/unifont/package.nix (not migrated; no longer matched by the grep because of `"$out"/share/fonts` quoting)
+- [ ] pkgs/by-name/_7/_7-segment-font/package.nix
+- [ ] pkgs/by-name/iw/iwona/package.nix
+- [x] pkgs/by-name/ru/rubik/package.nix #515698
+- [ ] pkgs/by-name/ru/ruwudu/package.nix
+- [x] pkgs/by-name/fi/fira-go/package.nix #496780
+- [x] pkgs/by-name/fi/fira-mono/package.nix #496780
+- [x] pkgs/by-name/fi/fira-code/package.nix #496780
+- [x] pkgs/by-name/fi/fira-math/package.nix #496780
+- [x] pkgs/by-name/fi/fira-code-symbols/package.nix #496780
+- [x] pkgs/by-name/fi/figtree/package.nix #496271
+- [x] pkgs/by-name/fi/fira-sans/package.nix #496780
+- [ ] pkgs/by-name/fi/fixedsys-excelsior/package.nix
+- [ ] pkgs/by-name/la/lato/package.nix
+- [ ] pkgs/by-name/la/lalezar-fonts/package.nix
+- [ ] pkgs/by-name/la/lao/package.nix
+- [ ] pkgs/by-name/la/last-resort/package.nix
+- [ ] pkgs/by-name/ne/newcomputermodern/package.nix
+- [ ] pkgs/by-name/ne/nebula-sans/package.nix
+- [x] pkgs/by-name/dm/dm-mono/package.nix #551511
+- [ ] pkgs/by-name/dm/dm-sans/package.nix
+- [ ] pkgs/by-name/az/azeret-mono/package.nix
+- [ ] pkgs/by-name/az/azuki/package.nix
+- [ ] pkgs/by-name/wo/work-sans/package.nix
+- [x] pkgs/by-name/op/openttd-ttf/package.nix #561400
+- [x] pkgs/by-name/op/open-dyslexic/package.nix #561413
+- [x] pkgs/by-name/op/open-fonts/package.nix #561350
+- [x] pkgs/by-name/op/open-sans/package.nix #561401
+- [x] pkgs/by-name/ul/ultimate-oldschool-pc-font-pack/package.nix #561061
+- [ ] pkgs/by-name/oc/ocr-a/package.nix
+- [ ] pkgs/by-name/sk/sketchybar-app-font/package.nix
+- [x] pkgs/by-name/qu/quinze/package.nix #529233
+- [x] pkgs/by-name/qu/quicksand/package.nix #527777
+- [ ] pkgs/by-name/qu/quivira/package.nix
+- [ ] pkgs/by-name/qu/quattrocento-sans/package.nix
+- [ ] pkgs/by-name/qu/quattrocento/package.nix
+- [ ] pkgs/by-name/ex/excalifont/package.nix
+- [ ] pkgs/by-name/ex/explex/package.nix
+- [ ] pkgs/by-name/ex/explex-nf/package.nix
+- [ ] pkgs/by-name/nu/nunito/package.nix
+- [ ] pkgs/by-name/nu/nunito-sans/package.nix
+- [x] pkgs/by-name/vi/vista-fonts-chs/package.nix #561435
+- [ ] pkgs/by-name/vi/vista-fonts/package.nix
+- [x] pkgs/by-name/vi/victor-mono/package.nix #528081
+- [x] pkgs/by-name/vi/vista-fonts-cht/package.nix #561433
+- [x] pkgs/by-name/vi/vintagestory/package.nix #561045
+- [x] pkgs/by-name/ti/times-newer-roman/package.nix #506333
+- [ ] pkgs/by-name/ti/tibetan-machine/package.nix
+- [ ] pkgs/by-name/ez/ezra-sil/package.nix
+- [ ] pkgs/by-name/ga/gandom-fonts/package.nix
+- [ ] pkgs/by-name/ga/garamond-libre/package.nix
+- [ ] pkgs/by-name/ga/galatia-sil/package.nix
+- [ ] pkgs/by-name/ca/caladea/package.nix
+- [ ] pkgs/by-name/ca/catamaran/package.nix
+- [ ] pkgs/by-name/ca/camingo-code/package.nix
+- [ ] pkgs/by-name/ca/carlito/package.nix
+- [ ] pkgs/by-name/ca/cardo/package.nix
+- [ ] pkgs/by-name/ca/cabin/package.nix
+- [ ] pkgs/by-name/ca/cascadia-code/package.nix
+- [ ] pkgs/by-name/vd/vdrsymbols/package.nix
+- [ ] pkgs/by-name/mn/mno16/package.nix
+- [ ] pkgs/by-name/po/poppins/package.nix
+- [ ] pkgs/by-name/po/powerline-fonts/package.nix
+- [ ] pkgs/by-name/po/powerline-symbols/package.nix
+- [x] pkgs/by-name/po/poly/package.nix #586539
+- [x] pkgs/by-name/ov/overpass/package.nix #560632
+- [x] pkgs/by-name/va/vazir-code-font/package.nix #532554
+- [x] pkgs/by-name/va/vazirmatn/package.nix #531957 (renamed from vazir-fonts)
+- [ ] pkgs/by-name/u0/u001-font/package.nix
+- [ ] pkgs/by-name/ka/karla/package.nix
+- [ ] pkgs/by-name/ka/kanit-font/package.nix
+- [ ] pkgs/by-name/ka/kacst/package.nix
+- [x] pkgs/by-name/ka/kanji-stroke-order-font/package.nix #515748
+- [ ] pkgs/by-name/ka/kawkab-mono-font/package.nix
+- [ ] pkgs/by-name/gl/glasstty-ttf/package.nix
+- [ ] pkgs/by-name/zp/zpix-pixel-font/package.nix
+- [ ] pkgs/by-name/cn/cns11643-kai/package.nix
+- [ ] pkgs/by-name/cn/cnstrokeorder/package.nix
+- [x] pkgs/by-name/ba/baekmuk-ttf/package.nix #561366
+- [x] pkgs/by-name/ba/bakoma_ttf/package.nix #561358
+- [x] pkgs/by-name/ba/babelstone-han/package.nix #527774
+- [x] pkgs/by-name/pl/plemoljp/package.nix #505755
+- [x] pkgs/by-name/pl/plemoljp-nf/package.nix #505755
+- [x] pkgs/by-name/pl/plemoljp-hs/package.nix #505755
+- [ ] pkgs/by-name/pl/plus-jakarta-sans/package.nix
+- [x] pkgs/by-name/ib/ibm-plex/package.nix #512780
+- [ ] pkgs/by-name/of/office-code-pro/package.nix
+- [ ] pkgs/by-name/em/emacs-all-the-icons-fonts/package.nix
+- [ ] pkgs/by-name/na/nasin-nanpa-ucsur/package.nix
+- [ ] pkgs/by-name/na/nanum-gothic-coding/package.nix
+- [ ] pkgs/by-name/na/nanum/package.nix
+- [ ] pkgs/by-name/na/national-park-typeface/package.nix
+- [ ] pkgs/by-name/na/nasin-nanpa-helvetica/package.nix
+- [ ] pkgs/by-name/na/nahid-fonts/package.nix
+- [ ] pkgs/by-name/na/navilu-font/package.nix
+- [ ] pkgs/by-name/na/nasin-nanpa/package.nix
+- [ ] pkgs/by-name/na/nafees/package.nix
+- [ ] pkgs/by-name/na/nacelle/package.nix
+- [x] pkgs/by-name/je/jetbrains-mono/package.nix #558855
+- [x] ~~pkgs/by-name/ty/typodermic-free-fonts/package.nix~~ (removed)
+- [x] ~~pkgs/by-name/ty/typodermic-public-domain/package.nix~~ (removed)
+- [ ] pkgs/by-name/ge/gentium/package.nix
+- [x] pkgs/by-name/ge/geist-font/package.nix #519116
+- [ ] pkgs/by-name/ge/gelasio/package.nix
+- [ ] pkgs/by-name/ge/gentium-book/package.nix
+- [ ] pkgs/by-name/ge/gentium-book-basic/package.nix
+- [ ] pkgs/by-name/ge/gentium-plus/package.nix
+- [ ] pkgs/by-name/ic/icomoon-feather/package.nix
+- [ ] pkgs/by-name/de/departure-mono/package.nix
+- [ ] pkgs/by-name/ch/chicago95/package.nix
+- [ ] pkgs/by-name/ch/cherry/package.nix
+- [ ] pkgs/by-name/ch/charis/package.nix
+- [x] pkgs/by-name/ch/chunk/package.nix #528959
+- [ ] pkgs/by-name/ch/chonburi-font/package.nix
+- [x] pkgs/by-name/vt/vt323/package.nix #525524
+- [x] pkgs/by-name/ko/komika-fonts/package.nix #495675
+- [x] pkgs/by-name/ko/koruri/package.nix #560712
+- [x] pkgs/by-name/ko/komikahuna/package.nix #495675
+- [x] pkgs/by-name/ko/komikazoom/package.nix #495675
+- [x] pkgs/by-name/ko/komikandy/package.nix #495675
+- [x] pkgs/by-name/ko/komikaze/package.nix #495675
+- [ ] pkgs/by-name/ko/kochi-substitute-naga10/package.nix
+- [ ] pkgs/by-name/ko/kochi-substitute/package.nix
+- [x] pkgs/by-name/ko/komikazba/package.nix #495675
+- [x] pkgs/by-name/ko/kode-mono/package.nix #517559
+- [x] pkgs/by-name/fa/fanwood/package.nix #518127
+- [x] pkgs/by-name/fa/fantasque-sans-mono/package.nix #500553
+- [x] pkgs/by-name/fa/fa_1/package.nix #534395
+- [ ] pkgs/by-name/d2/d2coding/package.nix
+- [ ] pkgs/by-name/go/googlesans-code/package.nix
+- [x] pkgs/by-name/go/go-font/package.nix #518127
+- [ ] pkgs/by-name/go/google-fonts/package.nix
+- [ ] pkgs/by-name/go/gohufont/package.nix
+- [ ] pkgs/by-name/go/goudy-bookletter-1911/package.nix
+- [ ] pkgs/by-name/hy/hyperscrypt-font/package.nix
+- [x] pkgs/by-name/os/ostrich-sans/package.nix #525524
+- [x] pkgs/by-name/os/oswald/package.nix #517552
+- [ ] pkgs/by-name/io/iosevka/package.nix
+- [ ] pkgs/by-name/io/iosevka-bin/package.nix
+- [ ] pkgs/by-name/ki/kirsch/package.nix
+- [ ] pkgs/by-name/ri/ricty/package.nix
+- [ ] pkgs/by-name/ri/rictydiminished-with-firacode/package.nix
+- [ ] pkgs/by-name/re/readexpro/package.nix
+- [ ] pkgs/by-name/re/redhat-official-fonts/package.nix
+- [ ] pkgs/by-name/re/recursive/package.nix
+- [x] pkgs/by-name/pa/paratype-pt-serif/package.nix #495675
+- [x] pkgs/by-name/pa/paratype-pt-mono/package.nix #495675
+- [x] pkgs/by-name/pa/paratype-pt-sans/package.nix #495675
+- [x] pkgs/by-name/pa/parastoo-fonts/package.nix #561416
+- [x] pkgs/by-name/lk/lklug-sinhala/package.nix #518876
+- [x] pkgs/by-name/ap/apl386/package.nix #495644
+- [x] pkgs/by-name/ap/apl2741-unicode/package.nix #495708
+- [ ] pkgs/by-name/ap/aporetic-bin/package.nix #495715
+- [x] pkgs/by-name/sh/shrikhand/package.nix #515692
+- [x] pkgs/by-name/sh/shabnam-fonts/package.nix #495715
+- [ ] pkgs/by-name/sh/shanggu-fonts/package.nix
+- [x] pkgs/by-name/am/amiri/package.nix #495715
+- [x] pkgs/by-name/le/league-spartan/package.nix #495715
+- [x] pkgs/by-name/le/league-gothic/package.nix #495715
+- [ ] pkgs/by-name/le/lexend/package.nix
+- [ ] pkgs/by-name/le/league-script-number-one/package.nix
+- [ ] pkgs/by-name/le/league-mono/package.nix
+- [ ] pkgs/by-name/ar/ark-pixel-font/package.nix
+- [ ] pkgs/by-name/ar/arcticons-sans/package.nix
+- [ ] pkgs/by-name/ar/arkpandora_ttf/package.nix
+- [ ] pkgs/by-name/ar/arphic-uming/package.nix #577343
+- [ ] pkgs/by-name/ar/arphic-ukai/package.nix #577343
+- [x] pkgs/by-name/kh/khmeros/package.nix #495715
+- [x] pkgs/by-name/vo/vollkorn/package.nix #532863
+- [x] pkgs/by-name/ub/ubuntu-classic/package.nix #495715
+- [ ] pkgs/by-name/ub/ubuntu-sans/package.nix
+- [ ] pkgs/by-name/ub/ubuntu-sans-mono/package.nix
+- [ ] pkgs/by-name/pe/pecita/package.nix
+- [x] pkgs/by-name/pe/penna/package.nix #506918
+- [x] pkgs/by-name/he/hermit/package.nix #529059
+- [x] pkgs/by-name/he/helvetica-neue-lt-std/package.nix #495715
+- [x] pkgs/by-name/ro/roboto-mono/package.nix #496974
+- [x] pkgs/by-name/ro/roboto-serif/package.nix #496974
+- [x] pkgs/by-name/ro/rounded-mgenplus/package.nix #544411
+- [x] pkgs/by-name/ro/roboto/package.nix #496974
+- [x] pkgs/by-name/ro/roboto-flex/package.nix #496974
+- [x] pkgs/by-name/ro/roboto-slab/package.nix #496974
+- [x] pkgs/by-name/ro/route159/package.nix #513216
+- [x] pkgs/by-name/bi/biz-ud-gothic/package.nix #505683
+- [x] pkgs/by-name/ox/oxygenfonts/package.nix #512963
+- [x] pkgs/by-name/zi/zilla-slab/package.nix #525524
+- [x] pkgs/by-name/dr/drafting-mono/package.nix #525524
+- [x] pkgs/by-name/pr/prociono/package.nix #528955
+- [ ] pkgs/by-name/pr/profont/package.nix
+- [x] pkgs/by-name/pr/proggyfonts/package.nix #560778
+- [x] pkgs/by-name/ai/aileron/package.nix #518127
+- [x] pkgs/by-name/ap/apl387/package.nix
+- [ ] pkgs/by-name/co/cormorant/package.nix
+- [x] pkgs/by-name/cr/craft-fonts/package.nix
+- [ ] pkgs/by-name/fo/font-smc-anjalioldlipi/package.nix
+- [ ] pkgs/by-name/fo/font-smc-chilanka/package.nix
+- [ ] pkgs/by-name/fo/font-smc-dyuthi/package.nix
+- [ ] pkgs/by-name/fo/font-smc-gayathri/package.nix
+- [ ] pkgs/by-name/fo/font-smc-karumbi/package.nix
+- [ ] pkgs/by-name/fo/font-smc-keraleeyam/package.nix
+- [ ] pkgs/by-name/fo/font-smc-malini/package.nix
+- [ ] pkgs/by-name/fo/font-smc-manjari/package.nix
+- [ ] pkgs/by-name/fo/font-smc-meera/package.nix
+- [ ] pkgs/by-name/fo/font-smc-nupuram/package.nix
+- [ ] pkgs/by-name/fo/font-smc-rachana/package.nix
+- [ ] pkgs/by-name/fo/font-smc-raghumalayalamsans/package.nix
+- [ ] pkgs/by-name/fo/font-smc-suruma/package.nix
+- [ ] pkgs/by-name/fo/font-smc-uroob/package.nix
+- [x] pkgs/by-name/pl/plangothic/package.nix
+- [ ] pkgs/by-name/tw/twemoji-color-font-src/package.nix
+- [x] pkgs/applications/emulators/wine/fonts.nix #519005
+- [x] pkgs/data/fonts/liberation-fonts/default.nix #521626
+- [ ] pkgs/data/fonts/pretendard/default.nix #525009
+- [x] pkgs/data/fonts/mplus-outline-fonts/default.nix #521626
+- [x] pkgs/data/fonts/gdouros/default.nix
+- [x] pkgs/data/fonts/nerd-fonts/default.nix #560611
+- [x] pkgs/data/fonts/font-awesome/default.nix #560619
+- [x] pkgs/data/fonts/source-han/default.nix #528954
+- [x] pkgs/data/fonts/lohit-fonts/default.nix #521626
+- [x] pkgs/data/fonts/tex-gyre-math/default.nix #519004
+- [ ] pkgs/data/fonts/dejavu-fonts/default.nix #500040
+- [x] pkgs/data/fonts/maple-font/default.nix #560629
+- [x] pkgs/data/fonts/open-relay/default.nix
+- [x] pkgs/data/fonts/tex-gyre/default.nix #519004
+- [ ] pkgs/data/fonts/openmoji/default.nix #520425
+- [ ] pkgs/desktops/pantheon/artwork/elementary-redacted-script/default.nix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/495640
