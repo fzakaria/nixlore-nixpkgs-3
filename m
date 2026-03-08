@@ -1,15 +1,34 @@
-From: "MishowHD" <MishowHD@users.noreply.github.com>
+From: "Ragr3n" <robin@ragren.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dux-search: 2.2.1 -> 2.2.2
-Date: Thu, 31 Dec 2026 09:43:22 +0000
-Message-ID: <609616.c8250422318@nixpkgs.nixlore.dev>
-In-Reply-To: <609616@nixpkgs.nixlore.dev>
-References: <609616@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/borgmatic: added to tests
+Date: Sun, 08 Mar 2026 21:17:06 +0000
+Message-ID: <498026.patch.983740396ede@nixpkgs.nixlore.dev>
+In-Reply-To: <498026@nixpkgs.nixlore.dev>
+References: <498026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609616#issuecomment-8250422318
-X-GitHub-Login: MishowHD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498026/commits/983740396edeecf00d0366e855651fe4faee583b
+X-GitHub-Login: Ragr3n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Added new repository to test that includes encryption and omits the label.
+---
+ nixos/tests/borgmatic.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/tests/borgmatic.nix b/nixos/tests/borgmatic.nix
+index e89e2b05e4ef..4404930915f8 100644
+--- a/nixos/tests/borgmatic.nix
++++ b/nixos/tests/borgmatic.nix
+@@ -13,6 +13,10 @@
+               label = "local";
+               path = "/var/backup";
+             }
++            {
++              path = "/var/backup2";
++              encryption = "repokey-blake2";
++            }
+           ];
+           keep_daily = 7;
+         };
