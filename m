@@ -1,455 +1,339 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] dotnet-sdk: add withWorkloads builder
-Date: Sun, 08 Mar 2026 21:25:32 +0000
-Message-ID: <498033.patch.11ba7a59a015@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] dotnet-sdk: expose and test withWorkloads
+Date: Sun, 08 Mar 2026 21:25:33 +0000
+Message-ID: <498033.patch.59386c434ce4@nixpkgs.nixlore.dev>
 In-Reply-To: <498033@nixpkgs.nixlore.dev>
 References: <498033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498033/commits/11ba7a59a015efd312c6563821782e64d80f1fca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498033/commits/59386c434ce49f0a56bbea9d4751ddb47a5548c7
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/dotnet/combine-packages.nix     |   6 +
- .../compilers/dotnet/dotnet-workload-hook.sh  |   9 +
- .../compilers/dotnet/patch-nupkgs.nix         |   6 +-
- .../compilers/dotnet/with-workloads.nix       | 230 ++++++++++++++++++
- pkgs/development/compilers/dotnet/wrapper.nix |  79 +++---
- 5 files changed, 297 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/development/compilers/dotnet/dotnet-workload-hook.sh
- create mode 100644 pkgs/development/compilers/dotnet/with-workloads.nix
+ doc/languages-frameworks/dotnet.section.md    |  56 ++++++++
+ pkgs/development/compilers/dotnet/default.nix |   2 +
+ .../compilers/dotnet/tests/default.nix        | 120 ++++++++++++++++++
+ .../compilers/dotnet/tests/wasm/Program.cs    |   1 +
+ .../compilers/dotnet/tests/wasm/main.mjs      |   2 +
+ .../compilers/dotnet/tests/wasm/test.csproj   |   8 ++
+ pkgs/development/compilers/dotnet/update.sh   |  10 ++
+ pkgs/development/compilers/dotnet/wrapper.nix |  40 +++++-
+ 8 files changed, 238 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/compilers/dotnet/tests/default.nix
+ create mode 100644 pkgs/development/compilers/dotnet/tests/wasm/Program.cs
+ create mode 100644 pkgs/development/compilers/dotnet/tests/wasm/main.mjs
+ create mode 100644 pkgs/development/compilers/dotnet/tests/wasm/test.csproj
 
-diff --git a/pkgs/development/compilers/dotnet/combine-packages.nix b/pkgs/development/compilers/dotnet/combine-packages.nix
-index f6070922365e..bacdbb193bf7 100644
---- a/pkgs/development/compilers/dotnet/combine-packages.nix
-+++ b/pkgs/development/compilers/dotnet/combine-packages.nix
-@@ -14,6 +14,9 @@ dotnetPackages:
- let
-   cli = builtins.head dotnetPackages;
-   mkWrapper = callPackage ./wrapper.nix { };
-+  workloadRoot = lib.optionalString (lib.any (package: package ? workloadIds) dotnetPackages) ''
-+    --set DOTNET_ROOT "$out/share/dotnet"
-+  '';
- in
- assert lib.assertMsg ((builtins.length dotnetPackages) > 0) ''
-   You must include at least one package, e.g
-@@ -26,6 +29,7 @@ mkWrapper "sdk" (
-     paths = dotnetPackages;
-     pathsToLink = map (x: "/share/dotnet/${x}") [
-       "host"
-+      "library-packs"
-       "metadata"
-       "packs"
-       "sdk"
-@@ -41,6 +45,7 @@ mkWrapper "sdk" (
-       cp "${cli}"/share/dotnet/dotnet "$out"/share/dotnet
-       # dotnet won't run if it's renamed, so we can't wrap it in-place
-       makeWrapper "$out"/share/dotnet/dotnet "$out"/share/dotnet/.dotnet-wrapper \
-+        ${lib.trim workloadRoot} \
-         --set-default DOTNET_HOST_PATH "$out"/share/dotnet/dotnet
-       # the wrapper itself can't be in $out/bin, because things follow symlinks
-       # to find DOTNET_ROOT
-@@ -48,6 +53,7 @@ mkWrapper "sdk" (
-       if [[ -e "${cli}"/share/dotnet/dnx ]]; then
-         cp "${cli}"/share/dotnet/dnx "$out"/share/dotnet
-         makeWrapper "$out"/share/dotnet/dnx "$out"/share/dotnet/.dnx-wrapper \
-+          ${lib.trim workloadRoot} \
-           --set-default DOTNET_HOST_PATH "$out"/share/dotnet/dotnet
-         ln -s "$out"/share/dotnet/.dnx-wrapper "$out"/bin/dnx
-       fi
-diff --git a/pkgs/development/compilers/dotnet/dotnet-workload-hook.sh b/pkgs/development/compilers/dotnet/dotnet-workload-hook.sh
-new file mode 100644
-index 000000000000..4e2a425e00ec
---- /dev/null
-+++ b/pkgs/development/compilers/dotnet/dotnet-workload-hook.sh
-@@ -0,0 +1,9 @@
-+# shellcheck shell=bash
-+# Setup hook for .NET workload packs.
-+# Sets DOTNETSDK_WORKLOAD_PACK_ROOTS so the SDK can find pre-installed workload packs.
+diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
+index abd08b98b95c..0f8722d048e6 100644
+--- a/doc/languages-frameworks/dotnet.section.md
++++ b/doc/languages-frameworks/dotnet.section.md
+@@ -87,6 +87,62 @@ Download .NET:
+   https://aka.ms/dotnet/download
+ ```
+ 
++### SDK workloads {#dotnet-sdk-workloads}
 +
-+addWorkloadPackRoot() {
-+    local sep=${DOTNETSDK_WORKLOAD_PACK_ROOTS:+:}
-+    export DOTNETSDK_WORKLOAD_PACK_ROOTS="${DOTNETSDK_WORKLOAD_PACK_ROOTS:-}${sep}@workloadPackRoot@/share/dotnet"
++Workloads are optional SDK components for specific development targets.
++`withWorkloads` supports the .NET 10 and 11 SDKs.
++Use `withWorkloads` to install workload packages through Nix:
++
++```nix
++with import <nixpkgs> { };
++
++mkShell {
++  packages = [
++    (dotnetCorePackages.sdk_10_0.withWorkloads [ "wasm-tools" ])
++  ];
 +}
-+addWorkloadPackRoot
-diff --git a/pkgs/development/compilers/dotnet/patch-nupkgs.nix b/pkgs/development/compilers/dotnet/patch-nupkgs.nix
-index ca830830b495..6044f7a15269 100644
---- a/pkgs/development/compilers/dotnet/patch-nupkgs.nix
-+++ b/pkgs/development/compilers/dotnet/patch-nupkgs.nix
-@@ -11,6 +11,7 @@
-   patchelf,
-   writeShellScriptBin,
-   fetchurl,
-+  preserveAndroidExecutables ? false,
- }:
- 
- let
-@@ -39,6 +40,9 @@ let
-     )
-   );
- 
-+  # Keep the default script unchanged: it is also used to bootstrap the SDK.
-+  androidFilter = lib.optionalString preserveAndroidExecutables " && [[ $interpreter != /system/bin/linker && $interpreter != /system/bin/linker64 ]]";
++```
 +
- in
- writeShellScriptBin "patch-nupkgs" (
-   ''
-@@ -65,7 +69,7 @@ writeShellScriptBin "patch-nupkgs" (
-         if [[ "$p" != *.nix-patched ]] \
-           && isELF "$p" \
-           && interpreter=$(${patchelf}/bin/patchelf --print-interpreter "$p") \
--          && [ -n "$interpreter" ]; then
-+          && [ -n "$interpreter" ]${androidFilter}; then
-           tmp="$p".$$.nix-patched
-           # if this fails to copy then another process must have patched it
-           cp --reflink=auto "$p" "$tmp" || continue
-diff --git a/pkgs/development/compilers/dotnet/with-workloads.nix b/pkgs/development/compilers/dotnet/with-workloads.nix
++The available workloads depend on the SDK's bundled manifests, which describe workload packages and their versions.
++Availability can differ between SDK releases and platforms.
++For example, the .NET 10 SDK does not bundle an Aspire workload.
++
++If you need several SDKs, apply `withWorkloads` before combining them:
++
++```nix
++with import <nixpkgs> { };
++
++dotnetCorePackages.combinePackages [
++  (dotnetCorePackages.sdk_10_0.withWorkloads [ "wasm-tools" ])
++  (dotnetCorePackages.sdk_11_0.withWorkloads [ "wasm-tools" ])
++]
++```
++
++A `global.json` file selects the SDK for each project.
++The Nix store is read-only.
++Change the Nix expression instead of running `dotnet workload install`, `update`, or `restore` to modify this SDK.
++Workload template discovery is not supported by `withWorkloads`.
++
++The workload generator uses the SDK's resolver to select manifest versions.
++SDK variants of the same major/minor release must have compatible manifests before they can share generated data.
++If their manifests differ or a required NuGet package is unavailable, generation fails and preserves the existing workload data.
++
++From the root of a Nixpkgs checkout, regenerate workload data with:
++
++```sh
++./pkgs/development/compilers/dotnet/update-workloads.sh
++```
++
++To regenerate specific releases, pass their major/minor versions:
++
++```sh
++./pkgs/development/compilers/dotnet/update-workloads.sh 10.0 11.0
++```
++
++The SDK update script also runs workload generation after updating the binary and source release metadata.
++Workload generation stages all requested files before replacing existing data.
++A failure in this stage does not undo changes that the SDK release updater already made.
++
+ ## dotnet-sdk vs dotnetCorePackages.sdk {#dotnet-sdk-vs-dotnetcorepackages.sdk}
+ 
+ The `dotnetCorePackages.sdk_X_Y` is preferred over the old dotnet-sdk as both major and minor version are very important for a dotnet environment. If a given minor version isn't present (or was changed), then this will likely break your ability to build a project.
+diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
+index fda1f9b4f654..25009a5aabcf 100644
+--- a/pkgs/development/compilers/dotnet/default.nix
++++ b/pkgs/development/compilers/dotnet/default.nix
+@@ -66,6 +66,8 @@ makeScopeWithSplicing' {
+ 
+         combinePackages = attrs: callPackage (import ./combine-packages.nix attrs) { };
+ 
++        withWorkloads = sdk: workloadIds: callPackage (import ./with-workloads.nix sdk workloadIds) { };
++
+         patchNupkgs = buildPackages.callPackage ./patch-nupkgs.nix { };
+         nugetPackageHook = callPackage ./nuget-package-hook.nix { };
+         autoPatchcilHook = callPackage ../../../build-support/dotnet/auto-patchcil-hook { };
+diff --git a/pkgs/development/compilers/dotnet/tests/default.nix b/pkgs/development/compilers/dotnet/tests/default.nix
 new file mode 100644
-index 000000000000..7e7668cc8f9b
+index 000000000000..4b4f2f404ce8
 --- /dev/null
-+++ b/pkgs/development/compilers/dotnet/with-workloads.nix
-@@ -0,0 +1,230 @@
-+# Compose a .NET SDK with workload packs pre-installed.
-+#
-+# Usage:
-+#   withWorkloads sdk ["wasm-tools"]
-+#
-+# Workload packs live in a separate derivation. The SDK overlay links them
-+# and exports DOTNETSDK_WORKLOAD_PACK_ROOTS for the workload resolver.
-+sdk: workloadIds:
-+
++++ b/pkgs/development/compilers/dotnet/tests/default.nix
+@@ -0,0 +1,120 @@
 +{
-+  stdenvNoCC,
 +  lib,
-+  buildEnv,
-+  fetchNupkg,
-+  patchNupkgs,
++  stdenv,
++  hello,
++  patchelf,
++  runCommand,
++  python3,
 +  callPackage,
-+  systemToDotnetRid,
-+  lndir,
++  dotnetCorePackages,
++  sdk,
 +}:
 +
 +let
-+  mkWrapper = callPackage ./wrapper.nix { };
-+  hostRid = systemToDotnetRid stdenvNoCC.hostPlatform.system;
-+
-+  sdkVersion =
-+    workloadData.featureBands.${sdk.version}
-+      or (throw "No verified workload data for SDK ${sdk.version}; run pkgs/development/compilers/dotnet/update-workloads.sh ${majorMinor}");
-+
-+  majorMinor = lib.concatStringsSep "." (lib.take 2 (lib.splitVersion sdk.version));
-+
-+  # Load the workload data for this SDK band.
-+  workloadData =
-+    let
-+      dataFile = ./workloads/${majorMinor}.nix;
-+    in
-+    assert lib.assertMsg (builtins.pathExists dataFile)
-+      "No workload data for .NET ${majorMinor}. Supported: 10.0, 11.0.";
-+    import dataFile;
-+
-+  # Resolve the list of pack keys needed for the requested workloads on this RID.
-+  ridWorkloads =
-+    workloadData.workloadPackNames.${hostRid} or (throw "No workload data for RID ${hostRid}");
-+
-+  resolvedPackKeys = lib.unique (
-+    lib.concatMap (
-+      wid:
-+      ridWorkloads.${wid}
-+        or (throw "Unknown workload '${wid}'. Available: ${builtins.concatStringsSep ", " (builtins.attrNames ridWorkloads)}")
-+    ) workloadIds
-+  );
-+
-+  # Look up each pack's fetch info from the hash table.
-+  packInfos = map (key: workloadData.packHashes.${key}) resolvedPackKeys;
-+
-+  # Fetch each pack as a nupkg and relocate it into the SDK packs layout.
-+  # fetchNupkg handles download, extraction, signature removal, and native patching.
-+  mkPack =
-+    {
-+      pname,
-+      version,
-+      hash,
-+      kind ? "sdk",
-+    }:
-+    let
-+      # The Android SDK ships device-side Fast Deployment helpers alongside host tools.
-+      fetchPack =
-+        if stdenvNoCC.hostPlatform.isLinux && pname == "Microsoft.Android.Sdk.Linux" then
-+          fetchNupkg.override {
-+            patchNupkgs = patchNupkgs.override { preserveAndroidExecutables = true; };
++  resolver = callPackage ../workload-manifest-resolver { inherit sdk; };
++  withWasm = sdk.withWorkloads [ "wasm-tools" ];
++  otherSdk =
++    if lib.versions.major sdk.version == "10" then
++      dotnetCorePackages.sdk_11_0
++    else
++      dotnetCorePackages.sdk_10_0;
++  nugetSource = dotnetCorePackages.mkNugetSource {
++    name = "dotnet-workload-test-nuget-source-${sdk.version}";
++    deps = sdk.packages;
++  };
++  mkDirectTest =
++    name: dotnet:
++    runCommand "dotnet-workload-${name}-test-${sdk.version}"
++      {
++        propagatedSandboxProfile = toString sdk.__propagatedSandboxProfile;
++      }
++      ''
++        export HOME="$TMPDIR/home"
++        export DOTNET_CLI_TELEMETRY_OPTOUT=1
++        export DOTNET_NOLOGO=1
++        export NUGET_PACKAGES="$TMPDIR/nuget"
++        unset DOTNETSDK_WORKLOAD_PACK_ROOTS
++        mkdir -p "$HOME"
++        cp ${./wasm}/* .
++        chmod u+w test.csproj
++        substituteInPlace test.csproj \
++          --replace-fail "@targetFramework@" "${lib.versions.majorMinor sdk.version}"
++        cat > global.json <<EOF
++        {
++          "sdk": {
++            "version": "${sdk.version}",
++            "rollForward": "disable",
++            "allowPrerelease": true
 +          }
-+        else
-+          fetchNupkg;
-+      nupkg = fetchPack {
-+        inherit pname version hash;
-+        installable = kind == "library";
-+      };
-+    in
-+    stdenvNoCC.mkDerivation {
-+      pname = "dotnet-workload-pack-${lib.toLower pname}";
-+      inherit version;
-+
-+      dontUnpack = true;
-+
-+      # Relocate from the NuGet cache layout to the SDK packs layout.
-+      # fetchNupkg installs to share/nuget/packages/<lower-pname>/<lower-version>/
-+      # but MSBuild expects share/dotnet/packs/<OriginalCase-pname>/<version>/
-+      installPhase =
-+        if kind == "library" then
-+          ''
-+            runHook preInstall
-+            mkdir -p "$out/share/dotnet/library-packs"
-+            cp "${nupkg}"/share/nuget/source/${lib.toLower pname}/${lib.toLower version}/*.nupkg \
-+              "$out/share/dotnet/library-packs/"
-+            runHook postInstall
-+          ''
-+        else
-+          ''
-+            runHook preInstall
-+            local packDir="$out/share/dotnet/packs/${pname}/${version}"
-+            mkdir -p "$packDir"
-+            cp -r "${nupkg}"/share/nuget/packages/${lib.toLower pname}/${lib.toLower version}/* "$packDir"/
-+            runHook postInstall
-+          '';
-+
-+    };
-+
-+  packDerivations = map mkPack packInfos;
-+
-+  # Combine all packs into a single root.
-+  # Used both in the buildEnv (for MSBuild's direct path lookups) and
-+  # exposed as WORKLOAD_PACK_ROOTS (for the C# WorkloadResolver).
-+  workloadPackRoot = buildEnv {
-+    name = "dotnet-workload-packs-${majorMinor}";
-+    paths = packDerivations;
-+    pathsToLink = map (x: "/share/dotnet/${x}") [
-+      "packs"
-+      "template-packs"
-+      "library-packs"
-+      "tool-packs"
-+    ];
-+  };
-+
-+  # Create the workload installation metadata so `dotnet workload list` works.
-+  # This goes into the SDK tree via buildEnv.
-+  workloadMetadata = stdenvNoCC.mkDerivation {
-+    pname = "dotnet-workload-metadata";
-+    version = sdk.version;
-+
-+    dontUnpack = true;
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      local metaDir="$out/share/dotnet/metadata/workloads/${sdkVersion}"
-+      mkdir -p "$metaDir/InstalledWorkloads"
-+
-+      ${lib.concatMapStringsSep "\n" (wid: ''
-+        touch "$metaDir/InstalledWorkloads/${wid}"
-+      '') workloadIds}
-+
-+      # Mark as file-based install so `dotnet workload list` doesn't warn
-+      # about unverified workloads.
-+      echo "FileBased" > "$metaDir/InstallType"
-+
-+      runHook postInstall
-+    '';
-+
-+    dontFixup = true;
-+  };
-+
++        }
++        EOF
++        cat > NuGet.Config <<EOF
++        <configuration>
++          <packageSources>
++            <clear />
++            <add key="offline" value="${nugetSource}/lib" />
++          </packageSources>
++        </configuration>
++        EOF
++        test "$(${dotnet}/bin/dotnet --version)" = "${sdk.version}"
++        ${dotnet}/bin/dotnet build --output "$out"
++        test -f "$out/test.dll"
++      '';
 +in
-+assert lib.assertMsg (workloadIds != [ ]) "withWorkloads: must specify at least one workload ID";
-+assert lib.assertMsg (
-+  sdk ? unwrapped
-+) "withWorkloads: expected a wrapped SDK (with .unwrapped attribute)";
-+mkWrapper "sdk" (
-+  (buildEnv {
-+    name = "dotnet-sdk-with-workloads-${sdk.version}";
-+    paths = [
-+      sdk.unwrapped
-+      workloadMetadata
-+      workloadPackRoot
-+    ];
-+    pathsToLink = map (x: "/share/dotnet/${x}") [
-+      "host"
-+      "library-packs"
-+      "metadata"
-+      "packs"
-+      "sdk"
-+      "sdk-manifests"
-+      "shared"
-+      "template-packs"
-+      "templates"
-+      "tool-packs"
-+    ];
-+    ignoreCollisions = true;
-+    nativeBuildInputs = [ lndir ];
-+    postBuild = ''
-+      # SDK directory symlinks make MSBuild resolve NetCoreRoot to the bare SDK,
-+      # hiding the workload library feed. Keep files linked, but materialize directories.
-+      sdkDir="$out/share/dotnet/sdk/${sdk.version}"
-+      unlink "$sdkDir"
-+      mkdir "$sdkDir"
-+      lndir -silent "${sdk.unwrapped}/share/dotnet/sdk/${sdk.version}" "$sdkDir"
-+      # Managed entry points also determine the CLI and MSBuild base directories.
-+      for entryPoint in dotnet.dll MSBuild.dll; do
-+        unlink "$sdkDir/$entryPoint"
-+        cp "${sdk.unwrapped}/share/dotnet/sdk/${sdk.version}/$entryPoint" "$sdkDir/"
-+      done
-+      if [[ -e "$sdkDir/MSBuild" ]]; then
-+        unlink "$sdkDir/MSBuild"
-+        cp "${sdk.unwrapped}/share/dotnet/sdk/${sdk.version}/MSBuild" "$sdkDir/"
-+      fi
-+      mkdir -p "$out"/share/dotnet
-+      cp "${sdk.unwrapped}"/share/dotnet/dotnet "$out"/share/dotnet
-+      cp -R "${sdk.unwrapped}"/nix-support "$out"/ 2>/dev/null || true
-+      mkdir -p "$out"/bin
-+      ln -s "$out"/share/dotnet/dotnet "$out"/bin/dotnet
++{
++  generator = runCommand "dotnet-workload-generator-tests" { nativeBuildInputs = [ python3 ]; } ''
++    mkdir tests
++    cp ${../generate-workload-data.py} generate-workload-data.py
++    cp ${./test-workloads.py} tests/test-workloads.py
++    python3 tests/test-workloads.py
++    touch "$out"
++  '';
 +
-+      # Remove the userlocal sentinel — it tells the SDK to look in ~/.dotnet/
-+      # for workloads instead of DOTNET_ROOT. Since we pre-install workloads
-+      # into the store, we want the SDK to find them here.
-+      find "$out"/share/dotnet/metadata -name userlocal -delete 2>/dev/null || true
-+    '';
++  resolver =
++    runCommand "dotnet-workload-resolver-tests-${sdk.version}"
++      {
++        nativeBuildInputs = [ python3 ];
++        propagatedSandboxProfile = toString sdk.__propagatedSandboxProfile;
++      }
++      ''
++        python3 ${./test-resolver.py} ${resolver}/bin/dotnet-workload-manifest-resolver
++        touch "$out"
++      '';
 +
-+    passthru = {
-+      pname = "dotnet-sdk";
-+      inherit (sdk)
-+        version
-+        icu
-+        packages
-+        targetPackages
-+        ;
-+      inherit (sdk.unwrapped) hasILCompiler;
-+      inherit (sdk) hasCrossTargetBug;
-+      runtime = sdk.runtime or null;
-+      aspnetcore = sdk.aspnetcore or null;
-+      inherit workloadIds workloadPackRoot;
-+    };
++  wasm = withWasm.tests.wasm;
++  direct = mkDirectTest "direct-wrapper" withWasm;
++  combined = mkDirectTest "combined" (
++    dotnetCorePackages.combinePackages [
++      withWasm
++      otherSdk
++    ]
++  );
++}
++// lib.optionalAttrs stdenv.hostPlatform.isLinux {
++  androidInterpreters =
++    runCommand "dotnet-workload-android-interpreters"
++      {
++        nativeBuildInputs = [
++          (dotnetCorePackages.patchNupkgs.override { preserveAndroidExecutables = true; })
++          patchelf
++        ];
++      }
++      ''
++        pack=packages/example/1.0.0
++        mkdir -p "$pack"
++        touch "$pack/.nupkg.metadata"
++        for loader in linker linker64; do
++          install -m755 ${hello}/bin/hello "$loader"
++          patchelf --set-interpreter "/system/bin/$loader" "$loader"
++          cp "$loader" "$pack/"
++        done
++        install -m755 ${hello}/bin/hello "$pack/host"
++        patchelf --set-interpreter "/lib/${baseNameOf stdenv.cc.bintools.dynamicLinker}" "$pack/host"
 +
-+    meta = sdk.meta // {
-+      description = "${
-+        sdk.meta.description or "dotnet"
-+      } (with workloads: ${builtins.concatStringsSep ", " workloadIds})";
-+    };
-+  }).overrideAttrs
-+    {
-+      propagatedSandboxProfile = toString (sdk.__propagatedSandboxProfile or [ ]);
-+    }
-+)
++        patch-nupkgs packages
++        cmp linker "$pack/linker"
++        cmp linker64 "$pack/linker64"
++        test "$(patchelf --print-interpreter "$pack/host")" = "${stdenv.cc.bintools.dynamicLinker}"
++        touch "$out"
++      '';
++}
+diff --git a/pkgs/development/compilers/dotnet/tests/wasm/Program.cs b/pkgs/development/compilers/dotnet/tests/wasm/Program.cs
+new file mode 100644
+index 000000000000..c2309e883449
+--- /dev/null
++++ b/pkgs/development/compilers/dotnet/tests/wasm/Program.cs
+@@ -0,0 +1 @@
++System.Console.WriteLine("Hello from wasm-tools!");
+diff --git a/pkgs/development/compilers/dotnet/tests/wasm/main.mjs b/pkgs/development/compilers/dotnet/tests/wasm/main.mjs
+new file mode 100644
+index 000000000000..14e40aa99066
+--- /dev/null
++++ b/pkgs/development/compilers/dotnet/tests/wasm/main.mjs
+@@ -0,0 +1,2 @@
++import { dotnet } from "./_framework/dotnet.js";
++await dotnet.create();
+diff --git a/pkgs/development/compilers/dotnet/tests/wasm/test.csproj b/pkgs/development/compilers/dotnet/tests/wasm/test.csproj
+new file mode 100644
+index 000000000000..fcd37065d6cc
+--- /dev/null
++++ b/pkgs/development/compilers/dotnet/tests/wasm/test.csproj
+@@ -0,0 +1,8 @@
++<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
++  <PropertyGroup>
++    <TargetFramework>net@targetFramework@</TargetFramework>
++    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
++    <WasmMainJSPath>main.mjs</WasmMainJSPath>
++    <OutputType>Exe</OutputType>
++  </PropertyGroup>
++</Project>
+diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
+index 408899d2da7f..1c958ae858e3 100755
+--- a/pkgs/development/compilers/dotnet/update.sh
++++ b/pkgs/development/compilers/dotnet/update.sh
+@@ -5,3 +5,13 @@ set -Eeuo pipefail
+ 
+ pkgs/development/compilers/dotnet/binary/update.sh "$@"
+ pkgs/development/compilers/dotnet/source/update.sh "$@"
++
++workload_channels=()
++for channel in "$@"; do
++  if [[ -f "pkgs/development/compilers/dotnet/workloads/$channel.nix" ]]; then
++    workload_channels+=("$channel")
++  fi
++done
++if (( ${#workload_channels[@]} > 0 )); then
++  pkgs/development/compilers/dotnet/update-workloads.sh "${workload_channels[@]}"
++fi
 diff --git a/pkgs/development/compilers/dotnet/wrapper.nix b/pkgs/development/compilers/dotnet/wrapper.nix
-index 7a0e5ddeb7fb..4d2aab687a61 100644
+index 4d2aab687a61..c1d423cd375f 100644
 --- a/pkgs/development/compilers/dotnet/wrapper.nix
 +++ b/pkgs/development/compilers/dotnet/wrapper.nix
-@@ -2,7 +2,7 @@
-   stdenv,
-   stdenvNoCC,
-   lib,
--  writeText,
-+  makeWrapper,
-   testers,
-   runCommand,
-   runCommandWith,
-@@ -47,13 +47,21 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     replaceVars ./dotnet-sdk-setup-hook.sh {
-       inherit lndir xmlstarlet;
+@@ -135,6 +135,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
      }
-+  )
-+  ++ lib.optional (unwrapped.passthru ? workloadPackRoot) (
-+    replaceVars ./dotnet-workload-hook.sh {
-+      inherit (unwrapped.passthru) workloadPackRoot;
-+    }
-   );
- 
-   propagatedSandboxProfile = toString unwrapped.__propagatedSandboxProfile;
- 
-   propagatedBuildInputs = lib.optional (type == "sdk") nugetPackageHook;
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ]
-+  ++ lib.optional (unwrapped.passthru ? workloadPackRoot) makeWrapper;
- 
-   outputs = [ "out" ] ++ lib.optional (unwrapped ? man) "man";
- 
-@@ -66,37 +74,44 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   '';
- 
-   # completions are SDK-only
--  postInstall = lib.optionalString (type == "sdk") (
--    # `dotnet completions script <shell>` was added in .NET 10
--    if
--      lib.versionAtLeast unwrapped.version "10"
--      && stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform
--    then
--      let
--        completions = "$out/bin/dotnet completions script";
--        # Nushell output was only fixed in .NET 11: https://github.com/dotnet/sdk/pull/54743
--        withNu = lib.versionAtLeast unwrapped.version "11";
--      in
--      ''
--        (
--          source ${./dotnet-setup-hook.sh}
-+  postInstall =
-+    lib.optionalString (type == "sdk") (
-+      # `dotnet completions script <shell>` was added in .NET 10
-+      if
-+        lib.versionAtLeast unwrapped.version "10"
-+        && stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform
-+      then
-+        let
-+          completions = "$out/bin/dotnet completions script";
-+          # Nushell output was only fixed in .NET 11: https://github.com/dotnet/sdk/pull/54743
-+          withNu = lib.versionAtLeast unwrapped.version "11";
-+        in
-+        ''
-+          (
-+            source ${./dotnet-setup-hook.sh}
-+            installShellCompletion --cmd dotnet \
-+              --powershell <(${completions} pwsh) \
-+              --bash <(${completions} bash) \
-+              --zsh <(${completions} zsh) \
-+              --fish <(${completions} fish) \
-+              ${lib.optionalString withNu "--nushell <(${completions} nushell)"}
-+          )
-+        ''
-+      else
-+        ''
-+          # completions snippets taken from https://learn.microsoft.com/en-us/dotnet/core/tools/enable-tab-autocomplete#dynamic-completion-scripts-all-versions
-           installShellCompletion --cmd dotnet \
--            --powershell <(${completions} pwsh) \
--            --bash <(${completions} bash) \
--            --zsh <(${completions} zsh) \
--            --fish <(${completions} fish) \
--            ${lib.optionalString withNu "--nushell <(${completions} nushell)"}
--        )
--      ''
--    else
--      ''
--        # completions snippets taken from https://learn.microsoft.com/en-us/dotnet/core/tools/enable-tab-autocomplete#dynamic-completion-scripts-all-versions
--        installShellCompletion --cmd dotnet \
--          --bash ${./completions/dotnet.bash} \
--          --zsh ${./completions/dotnet.zsh} \
--          --fish ${./completions/dotnet.fish}
--      ''
--  );
-+            --bash ${./completions/dotnet.bash} \
-+            --zsh ${./completions/dotnet.zsh} \
-+            --fish ${./completions/dotnet.fish}
-+        ''
-+    )
-+    + lib.optionalString (unwrapped.passthru ? workloadPackRoot) ''
-+      wrapProgram "$out"/bin/dotnet \
-+        --set DOTNET_ROOT "${unwrapped}/share/dotnet" \
-+        --set DOTNET_HOST_PATH "${unwrapped}/share/dotnet/dotnet" \
-+        --prefix DOTNETSDK_WORKLOAD_PACK_ROOTS : "${unwrapped.passthru.workloadPackRoot}/share/dotnet"
-+    '';
- 
-   doInstallCheck = true;
- 
+     // {
+       inherit unwrapped;
++      withWorkloads =
++        workloadIds: callPackage (import ./with-workloads.nix finalAttrs.finalPackage workloadIds) { };
+       tests =
+         let
+           mkDotnetTest =
+@@ -353,6 +355,42 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+             cs = mkWebTest "C#" "cs";
+             fs = mkWebTest "F#" "fs";
+           };
+-        };
++        }
++        //
++          lib.optionalAttrs
++            (
++              type == "sdk"
++              && !(unwrapped.passthru ? workloadIds)
++              && lib.elem (lib.versions.major unwrapped.version) [
++                "10"
++                "11"
++              ]
++              && lib.elem stdenv.hostPlatform.system [
++                "x86_64-linux"
++                "aarch64-linux"
++                "aarch64-darwin"
++              ]
++            )
++            {
++              workloads = lib.recurseIntoAttrs (callPackage ./tests { sdk = finalAttrs.finalPackage; });
++            }
++        //
++          lib.optionalAttrs
++            (type == "sdk" && builtins.elem "wasm-tools" (unwrapped.passthru.workloadIds or [ ]))
++            {
++              wasm = mkDotnetTest {
++                name = "wasm-build";
++                template = "web";
++                usePackageSource = true;
++                build = ''
++                  cp ${./tests/wasm}/* .
++                  chmod u+w test.csproj
++                  substituteInPlace test.csproj \
++                    --replace-fail "@targetFramework@" "${lib.versions.majorMinor unwrapped.version}"
++                  dotnet build -o $out
++                  test -f "$out/test.dll"
++                '';
++              };
++            };
+     };
+ })
