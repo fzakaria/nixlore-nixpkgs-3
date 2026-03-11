@@ -1,28 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kraft-invoicing: init at 2.1.0
-Date: Sun, 22 Feb 2026 09:25:35 +0000
-Message-ID: <492567.rc2837438222@nixpkgs.nixlore.dev>
+Date: Wed, 11 Mar 2026 13:18:03 +0000
+Message-ID: <492567.c4039153670@nixpkgs.nixlore.dev>
 In-Reply-To: <492567@nixpkgs.nixlore.dev>
 References: <492567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#discussion_r2837438222
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#issuecomment-4039153670
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260222092535.i2FHSf7YFHx_4m5M6Ljemgdq0sSZ3DpLEgiXgplr_dc@z>
+Message-ID: <20260311131803.h5T07_EEBw9zEUs-7853dnXstIAVD1YIJSujsr39M2w@z>
 
-> diff --git a/pkgs/kde/misc/kraft/default.nix b/pkgs/kde/misc/kraft/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    ktexttemplate
-> +    akonadi
-> +    akonadi-contacts
-> +  ];
-> +
-> +  meta = {
-> +    license = lib.licenses.gpl2Plus;
-> +    teams = [ ];
-
-Remove the empty `team` attribute
+This doesn't use any of the custom kdePackages infrastructure, so it should not be in kdePackages.
