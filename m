@@ -1,20 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kraft-invoicing: init at 2.1.0
-Date: Wed, 11 Mar 2026 13:23:17 +0000
-Message-ID: <492567.r3929574145@nixpkgs.nixlore.dev>
+Date: Wed, 11 Mar 2026 13:24:34 +0000
+Message-ID: <492567.r3929581665@nixpkgs.nixlore.dev>
 In-Reply-To: <492567@nixpkgs.nixlore.dev>
 References: <492567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#pullrequestreview-3929574145
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#pullrequestreview-3929581665
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260311132317.ZWo9xWgIuk4pdHGKH9ZeQNAfVehnQy9pI1D2mh7rkFo@z>
+Message-ID: <20260311132434.mMxij8QW7NIbb59ADJbUohjewlTB8pKkuAMqoLwK4Y4@z>
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Please move out of kdePackages.
