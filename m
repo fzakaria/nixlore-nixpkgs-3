@@ -1,57 +1,26 @@
-From: "dramforever" <dramforever@live.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: Disable pie if -static-pie/pie is broken
-Date: Sun, 15 Mar 2026 11:00:30 +0000
-Message-ID: <500039.patch.3eae56b58fb1@nixpkgs.nixlore.dev>
-In-Reply-To: <500039@nixpkgs.nixlore.dev>
-References: <500039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: Disable pie if -static-pie/pie is broken
+Date: Sun, 15 Mar 2026 11:38:01 +0000
+Message-ID: <500039.rc2936628560@nixpkgs.nixlore.dev>
+In-Reply-To: <500039.patch.3eae56b58fb1@nixpkgs.nixlore.dev>
+References: <500039@nixpkgs.nixlore.dev> <500039.patch.3eae56b58fb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500039/commits/3eae56b58fb139f621f886248bbe580a0f7f3069
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500039#discussion_r2936628560
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260315113801.HJbSQHdoozMRMKHPYllvU_VYyCtIpxj0ZQUjP6gQd8g@z>
 
-While building pkgsStatic.qemu-user for aarch64, -static-pie is broken
-in a way that the configure script does not detect, since it still it
-still compiles and links, but the resulting executable crashes at
-runtime. This causes PIE to still be enabled, resulting in linker errors
-and/or broken executables, depending on exact configuration.
+> diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
+> @@ -333,7 +333,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    ++ lib.optional (!pluginsSupport) "--disable-plugins"
+>    ++ lib.optional (!enableBlobs) "--disable-install-blobs"
+>    ++ lib.optional userOnly "--disable-system"
+> -  ++ lib.optional stdenv.hostPlatform.isStatic "--static";
+> +  ++ lib.optional stdenv.hostPlatform.isStatic "--static"
+> +  # See: https://github.com/NixOS/nixpkgs/issues/464805
+> +  ++ lib.optional (stdenv.hostPlatform.isStatic && stdenv.hostPlatform.isAarch64) "--disable-pie";
 
-Add a specific workaround to check if -static-pie/-pie (depending on
-isStatic) is broken, and add --disable-pie to configureFlagsArray if it
-is.
----
- pkgs/by-name/qe/qemu/package.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
-
-diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
-index be5822e4ef36..ae8dfcf91f23 100644
---- a/pkgs/by-name/qe/qemu/package.nix
-+++ b/pkgs/by-name/qe/qemu/package.nix
-@@ -310,6 +310,25 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail "'../VERSION'" "'../QEMU_VERSION'"
-     substituteInPlace python/qemu/machine/machine.py \
-       --replace-fail /var/tmp "$TMPDIR"
-+  ''
-+  # Works around: https://github.com/NixOS/nixpkgs/issues/464805
-+  # See also: https://gitlab.com/qemu-project/qemu/-/blob/v10.2.1/meson.build?ref_type=tags#L462-482
-+  #
-+  # QEMU meson.build checks if PIE works by testing if compiling and linking a program works.
-+  # On e.g. aarch64, this is insufficient, since the program may still fail at runtime.
-+  # Add our own explicit runtime check here.
-+  + lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
-+    pieFlag="${if stdenv.hostPlatform.isStatic then "-static-pie" else "-pie"}"
-+
-+    cat > tmp-pie-test.c <<END
-+      int main() {}
-+    END
-+
-+    if ! $CC -fPIE "$pieFlag" -o tmp-pie-test tmp-pie-test.c \
-+        || ! ${stdenv.hostPlatform.emulator buildPackages} ./tmp-pie-test; then
-+      # Nope, PIE doesn't work
-+      configureFlagsArray+=(--disable-pie)
-+    fi
-   '';
- 
-   configureFlags = [
+We could just always do this, which would mean pie is enabled or not based on our usual hardening flags mechanism, which already has an exception for aarch64.  I think that's nicer?
