@@ -1,51 +1,36 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qemu: Disable pie if -static-pie/pie is broken
-Date: Sun, 15 Mar 2026 11:00:29 +0000
-Message-ID: <500039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] terraform-providers.huaweicloud_huaweicloud: 1.101.0 -> 1.103.0
+Date: Sun, 15 Mar 2026 11:00:30 +0000
+Message-ID: <500039.patch.7370ee9217e0@nixpkgs.nixlore.dev>
+In-Reply-To: <500039@nixpkgs.nixlore.dev>
+References: <500039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500039/commits/7370ee9217e0317009476c5efcdb82507b5475ec
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260315110029.G3mRkI2Oy34hlF1jouiwwhtPfUZWfqxIzDfMTA7d7WE@z>
-
-This seems to be broken in a way that the configure script does not detect, causing PIE to still be enabled, resulting in linker errors and/or broken executables, depending on exact configuration. Add a specific workaround in this case.
-
-Works around #464805
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [X] aarch64-linux (`pkgStatic.qemu-user`)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`. (`qemu-x86_64` from `pkgStatic.qemu-user`)
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500039
-base-commit: b8697b4fbc2b6ef0a9d02a6911be2b4eea5c4763
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 84725222631b..80e0e4678340 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -714,11 +714,11 @@
+     "vendorHash": "sha256-4zwcIk0+WJSvqSutNvFtG9jn4frvALPcwZWleMgKdnY="
+   },
+   "huaweicloud_huaweicloud": {
+-    "hash": "sha256-gOKsuyZuHdeRjWHWe2RAhYDWJprngJao2wov8q5qS54=",
++    "hash": "sha256-JjZOCiz6GvpjJvtThVx6O5j0sPConpJsEW95THJOeYI=",
+     "homepage": "https://registry.terraform.io/providers/huaweicloud/huaweicloud",
+     "owner": "huaweicloud",
+     "repo": "terraform-provider-huaweicloud",
+-    "rev": "v1.101.0",
++    "rev": "v1.103.0",
+     "spdx": "MPL-2.0",
+     "vendorHash": null
+   },
