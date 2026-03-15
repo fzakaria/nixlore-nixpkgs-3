@@ -1,51 +1,41 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "dramforever" <dramforever@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: Add --disable-pie if isStatic && isAarch64
-Date: Sun, 15 Mar 2026 11:00:29 +0000
-Message-ID: <500039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: Add --disable-pie if isStatic && isAarch64
+Date: Sun, 15 Mar 2026 11:00:30 +0000
+Message-ID: <500039.patch.ce330a1a9556@nixpkgs.nixlore.dev>
+In-Reply-To: <500039@nixpkgs.nixlore.dev>
+References: <500039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500039/commits/ce330a1a95566362e62662900e519288c9b76acc
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260315110029.i8P4xbrAHZ473nCAftUEV-6Oa2pFRQCbSJ1wsztaF7M@z>
 
-This seems to be broken in a way that the configure script does not detect, causing PIE to still be enabled, resulting in linker errors and/or broken executables, depending on exact configuration. Add a specific workaround in this case.
-
-Works around #464805
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [X] aarch64-linux (`pkgStatic.qemu-user`)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`. (`qemu-x86_64` from `pkgStatic.qemu-user`)
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This seems to be broken in a way that the configure script does not
+detect, causing PIE to still be enabled, resulting in linker errors
+and/or broken executables, depending on exact configuration. Add a
+specific workaround in this case.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/500039
-base-commit: 1e83e8e5beccf2eef383524261d1558225a3d083
+ pkgs/by-name/qe/qemu/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
+index be5822e4ef36..6bbbd1970891 100644
+--- a/pkgs/by-name/qe/qemu/package.nix
++++ b/pkgs/by-name/qe/qemu/package.nix
+@@ -350,7 +350,13 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional (!pluginsSupport) "--disable-plugins"
+   ++ lib.optional (!enableBlobs) "--disable-install-blobs"
+   ++ lib.optional userOnly "--disable-system"
+-  ++ lib.optional stdenv.hostPlatform.isStatic "--static";
++  ++ lib.optional stdenv.hostPlatform.isStatic "--static"
++  # Works around: https://github.com/NixOS/nixpkgs/issues/464805
++  # We should revisit this when pkgsStatic is static-pie by default.
++  # (Note that --disable-pie causes -fno-pie -no-pie to be passed, overriding Nixpkg's hardening handling.
++  # Therefore it should be limited to affected platforms.
++  # See: https://gitlab.com/qemu-project/qemu/-/blob/v10.2.1/meson.build?ref_type=tags#L462-482 for details.)
++  ++ lib.optional (stdenv.hostPlatform.isStatic && stdenv.hostPlatform.isAarch64) "--disable-pie";
+ 
+   dontWrapGApps = true;
+ 
