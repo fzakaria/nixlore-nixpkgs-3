@@ -1,36 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dramforever" <dramforever@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] terraform-providers.huaweicloud_huaweicloud: 1.101.0 -> 1.103.0
-Date: Sun, 15 Mar 2026 11:00:30 +0000
-Message-ID: <500039.patch.7370ee9217e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qemu: Disable pie if -static-pie/pie is broken
+Date: Sun, 15 Mar 2026 11:00:31 +0000
+Message-ID: <500039.patch.8d876aa5ceaa@nixpkgs.nixlore.dev>
 In-Reply-To: <500039@nixpkgs.nixlore.dev>
 References: <500039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500039/commits/7370ee9217e0317009476c5efcdb82507b5475ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500039/commits/8d876aa5ceaae794db7a4b4d4bd5aa78eea2b527
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+While building pkgsStatic.qemu-user for aarch64, -static-pie is broken
+in a way that the configure script does not detect, since it still it
+still compiles and links, but the resulting executable crashes at
+runtime. This causes PIE to still be enabled, resulting in linker errors
+and/or broken executables, depending on exact configuration.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 84725222631b..80e0e4678340 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -714,11 +714,11 @@
-     "vendorHash": "sha256-4zwcIk0+WJSvqSutNvFtG9jn4frvALPcwZWleMgKdnY="
-   },
-   "huaweicloud_huaweicloud": {
--    "hash": "sha256-gOKsuyZuHdeRjWHWe2RAhYDWJprngJao2wov8q5qS54=",
-+    "hash": "sha256-JjZOCiz6GvpjJvtThVx6O5j0sPConpJsEW95THJOeYI=",
-     "homepage": "https://registry.terraform.io/providers/huaweicloud/huaweicloud",
-     "owner": "huaweicloud",
-     "repo": "terraform-provider-huaweicloud",
--    "rev": "v1.101.0",
-+    "rev": "v1.103.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+Add a specific workaround to check if -static-pie/-pie (depending on
+isStatic) is broken, and add --disable-pie to configureFlagsArray if it
+is.
+---
+ pkgs/by-name/qe/qemu/package.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
+index be5822e4ef36..ae8dfcf91f23 100644
+--- a/pkgs/by-name/qe/qemu/package.nix
++++ b/pkgs/by-name/qe/qemu/package.nix
+@@ -310,6 +310,25 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "'../VERSION'" "'../QEMU_VERSION'"
+     substituteInPlace python/qemu/machine/machine.py \
+       --replace-fail /var/tmp "$TMPDIR"
++  ''
++  # Works around: https://github.com/NixOS/nixpkgs/issues/464805
++  # See also: https://gitlab.com/qemu-project/qemu/-/blob/v10.2.1/meson.build?ref_type=tags#L462-482
++  #
++  # QEMU meson.build checks if PIE works by testing if compiling and linking a program works.
++  # On e.g. aarch64, this is insufficient, since the program may still fail at runtime.
++  # Add our own explicit runtime check here.
++  + lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
++    pieFlag="${if stdenv.hostPlatform.isStatic then "-static-pie" else "-pie"}"
++
++    cat > tmp-pie-test.c <<END
++      int main() {}
++    END
++
++    if ! $CC -fPIE "$pieFlag" -o tmp-pie-test tmp-pie-test.c \
++        || ! ${stdenv.hostPlatform.emulator buildPackages} ./tmp-pie-test; then
++      # Nope, PIE doesn't work
++      configureFlagsArray+=(--disable-pie)
++    fi
+   '';
+ 
+   configureFlags = [
