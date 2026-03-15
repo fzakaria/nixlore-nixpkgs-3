@@ -1,97 +1,51 @@
-From: "ETCaton" <ETCaton@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zap: add darwin support
-Date: Fri, 01 Jan 2027 06:21:44 +0000
-Message-ID: <581227.c8274774615@nixpkgs.nixlore.dev>
-In-Reply-To: <581227@nixpkgs.nixlore.dev>
-References: <581227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: Add --disable-pie if isStatic && isAarch64
+Date: Sun, 15 Mar 2026 11:00:29 +0000
+Message-ID: <500039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581227#issuecomment-8274774615
-X-GitHub-Login: ETCaton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500039
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260315110029.i8P4xbrAHZ473nCAftUEV-6Oa2pFRQCbSJ1wsztaF7M@z>
 
-## `nixpkgs-review` result
+This seems to be broken in a way that the configure script does not detect, causing PIE to still be enabled, resulting in linker errors and/or broken executables, depending on exact configuration. Add a specific workaround in this case.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Works around #464805
 
-Command: `nixpkgs-review pr 581227`
-Commit: `149965f9019c04965f13c0987fb2b790d8c0fb8b`
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [X] aarch64-linux (`pkgStatic.qemu-user`)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`. (`qemu-x86_64` from `pkgStatic.qemu-user`)
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  ❌ 1 package failed to build:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- open-suite
-
-  ✅ 1 package built:
-
-- zap
-
----
-### `aarch64-linux`
-
-  ❌ 1 package failed to build:
-
-- open-suite
-
-  ✅ 1 package built:
-
-- zap
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- zap
-
----
-
-open-suite
-<pre>Note: src/opensuite/core/FreezeWatch.java uses or overrides a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-Note: src/opensuite/session/SessionPanel.java uses unchecked or unsafe operations.
-Note: Recompile with -Xlint:unchecked for details.
-/build/source/build /build/source
-/build/source
-buildPhase completed in 1 minutes 50 seconds
-Running phase: installPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;installPhase&quot;}
-
-Builder called die: Cannot wrap &#x27;/nix/store/9vyb90f6lgx61ccrld2gyqkjdwysx7r3-zap-2.17.0/bin/zap&#x27; because it is not an executable file
-Backtrace:
-9 assertExecutable /nix/store/wsrjppa03d98j2ikqbg33j0q100axcj1-make-shell-wrapper-hook/nix-support/setup-hook
-50 makeShellWrapper /nix/store/wsrjppa03d98j2ikqbg33j0q100axcj1-make-shell-wrapper-hook/nix-support/setup-hook
-43 makeWrapper /nix/store/wsrjppa03d98j2ikqbg33j0q100axcj1-make-shell-wrapper-hook/nix-support/setup-hook
-1805 runPhase /nix/store/9vvp8fjajfjvsr57v3d3prhcpj53242y-stdenv-linux/setup
-1825 genericBuild /nix/store/9vvp8fjajfjvsr57v3d3prhcpj53242y-stdenv-linux/setup
-1 source /nix/store/shkw4qm9qcw5sc5n1k5jznc83ny02r39-default-builder.sh
-3 main /nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh
-</pre>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-open-suite
-<pre>@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;buildPhase&quot;}
-Note: src/opensuite/core/FreezeWatch.java uses or overrides a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-Note: src/opensuite/session/SessionPanel.java uses unchecked or unsafe operations.
-Note: Recompile with -Xlint:unchecked for details.
-/build/source/build /build/source
-/build/source
-Running phase: installPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;installPhase&quot;}
-
-Builder called die: Cannot wrap &#x27;/nix/store/l5axwr2cqzpqn5dczwdnajmabg4vy806-zap-2.17.0/bin/zap&#x27; because it is not an executable file
-Backtrace:
-9 assertExecutable /nix/store/j03as9szdzknp5i247dwg7b3a1hp4kan-make-shell-wrapper-hook/nix-support/setup-hook
-50 makeShellWrapper /nix/store/j03as9szdzknp5i247dwg7b3a1hp4kan-make-shell-wrapper-hook/nix-support/setup-hook
-43 makeWrapper /nix/store/j03as9szdzknp5i247dwg7b3a1hp4kan-make-shell-wrapper-hook/nix-support/setup-hook
-1805 runPhase /nix/store/z0l49smzl36ka6f1b8yb8zivr3bgjd4l-stdenv-linux/setup
-1825 genericBuild /nix/store/z0l49smzl36ka6f1b8yb8zivr3bgjd4l-stdenv-linux/setup
-1 source /nix/store/shkw4qm9qcw5sc5n1k5jznc83ny02r39-default-builder.sh
-3 main /nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh
-</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/500039
+base-commit: 1e83e8e5beccf2eef383524261d1558225a3d083
