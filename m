@@ -1,94 +1,51 @@
-From: =?utf-8?q?Daniels_=C5=A0atcs?= <dev@dshatz.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kraft-invoicing: init at 2.1.0
-Date: Fri, 20 Feb 2026 19:44:47 +0000
-Message-ID: <492567.patch.6ecfb7613f3a@nixpkgs.nixlore.dev>
-In-Reply-To: <492567@nixpkgs.nixlore.dev>
-References: <492567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kraft-invoicing: init at 2.1.0
+Date: Sun, 15 Mar 2026 02:47:22 +0000
+Message-ID: <492567.rc2936157467@nixpkgs.nixlore.dev>
+In-Reply-To: <492567.patch.6ecfb7613f3a@nixpkgs.nixlore.dev>
+References: <492567@nixpkgs.nixlore.dev> <492567.patch.6ecfb7613f3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567/commits/6ecfb7613f3a6359371fa1461334995ee815edba
-X-GitHub-Login: dshatz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#discussion_r2936157467
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260315024722.KAU3LYzACP6gX8aKyY67ZuyDGcGJX3VoKpngvmFGqEA@z>
 
----
- pkgs/by-name/kr/kraft-invoicing/package.nix | 69 +++++++++++++++++++++
- 1 file changed, 69 insertions(+)
- create mode 100644 pkgs/by-name/kr/kraft-invoicing/package.nix
+> diff --git a/pkgs/by-name/kr/kraft-invoicing/package.nix b/pkgs/by-name/kr/kraft-invoicing/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  lib,
+> +  fetchFromGitHub,
+> +  libgit2,
+> +  kdePackages,
+> +  stdenv,
+> +  cmake,
+> +}:
+> +stdenv.mkDerivation rec {
 
-diff --git a/pkgs/by-name/kr/kraft-invoicing/package.nix b/pkgs/by-name/kr/kraft-invoicing/package.nix
-new file mode 100644
-index 000000000000..dca9c83a3212
---- /dev/null
-+++ b/pkgs/by-name/kr/kraft-invoicing/package.nix
-@@ -0,0 +1,69 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  libgit2,
-+  kdePackages,
-+  stdenv,
-+  cmake,
-+  python3,
-+  nix-update-script,
-+}:
-+let
-+  pythonEnv = python3.withPackages (
-+    p: with p; [
-+      weasyprint
-+    ]
-+  );
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "kraft-invoicing";
-+  version = "2.1.0";
-+  src = fetchFromGitHub {
-+    owner = "dragotin";
-+    repo = "kraft";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-mrgzlqJfr7QLFku1DaDpv5L6v9KCXWTBKQQJnDBQMEc=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    kdePackages.wrapQtAppsHook
-+  ];
-+
-+  buildInputs =
-+    with kdePackages;
-+    [
-+      extra-cmake-modules
-+      kio
-+      kidletime
-+      kxmlgui
-+      kcmutils
-+      libplasma
-+      plasma5support
-+      kcontacts
-+      ktexttemplate
-+      akonadi
-+      akonadi-contacts
-+    ]
-+    ++ [ libgit2 ];
-+
-+  qtWrapperArgs = [
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath [ pythonEnv ])
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    license = lib.licenses.gpl2Plus;
-+    homepage = "https://volle-kraft-voraus.de";
-+    description = "Kraft helps to handle your daily quotes and invoices in your small business.";
-+    maintainers = [ lib.maintainers.dshatz ];
-+    mainProgram = "kraft";
-+  };
-+})
+I think we should use the `finalAttrs` pattern here.
+
+The `finalAttrs` pattern will let you remove the `rec` keyword ([see its implementation in Nix](https://github.com/NixOS/nix/blob/2d1d81114d72ace89ce08cd3bc93f4eb27a2975d/src/libexpr/nixexpr.cc#L121)).
+
+Why is this pattern preferred to `rec` ?
+
+Let's take this simple code example:
+
+```nix
+mkDerivation rec {
+   foo = 1;
+   bar = foo + 1;
+}
+```
+
+And then `.overrideAttrs(old: { foo = 2; })`, you'll get `{ foo = 2; bar = 2; }` while with `finalAttrs` pattern, it would work correctly because it's a real fixed point.
+
+Let me share a couple of useful links regarding the `finalAttrs` pattern:
+
+1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
+2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+3. Recent examples of implementations: https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aclosed+finalAttrs+pattern+
+
+Feel free to reach out if you need some assistance.
