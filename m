@@ -1,30 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sesav" <sesav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age-plugin-fido2prf: 0.3.1 -> 0.4.0
-Date: Fri, 25 Dec 2026 13:24:03 +0000
-Message-ID: <605190.c8067403533@nixpkgs.nixlore.dev>
-In-Reply-To: <605190@nixpkgs.nixlore.dev>
-References: <605190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] python3Packages.django-modern-rest: init at 0.18.0
+Date: Wed, 25 Mar 2026 11:51:09 +0000
+Message-ID: <503348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605190#issuecomment-8067403533
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503348
+X-GitHub-Login: sesav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260325115109.96UTBs3dF3MAoMvB0IsuXAPXVX54o5gpaRrdJAdnT_0@z>
 
-@claraphyll wants to merge this PR.
+Adds [django-modern-rest 0.18.0](https://github.com/wemake-services/django-modern-rest/releases/tag/0.18.0), a REST framework for Django with type hints and async support.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: claraphyll is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: claraphyll is a maintainer of all touched packages on the master branch.
+Also adds punq 0.9.0 for its test app.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+`staging` · [msgspec 0.22.0](https://github.com/NixOS/nixpkgs/blob/2de195175b9611988047c47c6d90d9f50256b405/pkgs/development/python-modules/msgspec/default.nix#L26)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503348
+base-commit: 9f305e88f4093b2cb41e538d99143480b4ec8804
