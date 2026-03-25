@@ -1,15 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sesav" <sesav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.gw: 0-unstable-2026-04-20 -> 0-unstable-2026-12-15
-Date: Mon, 21 Dec 2026 17:28:42 +0000
-Message-ID: <605237.merged.1797874122@nixpkgs.nixlore.dev>
-In-Reply-To: <605237@nixpkgs.nixlore.dev>
-References: <605237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python3Packages.django-modern-rest: init at 0.17.0
+Date: Wed, 25 Mar 2026 11:51:09 +0000
+Message-ID: <503348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605237
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503348
+X-GitHub-Login: sesav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260325115109.5l-rZzELqvsvAr5sYLKeh_xQZd_8blFnhVwbtgNO2j4@z>
 
-Merged into master as 4195a8b4c088bed6a6806fa752a60cc032e4d920.
+Adds [django-modern-rest 0.17.0](https://github.com/wemake-services/django-modern-rest/releases/tag/0.17.0), a REST framework for Django with type hints and async support.
+
+Also adds punq 0.9.0 for its test app.
+
+`staging` · [msgspec 0.22.0](https://github.com/NixOS/nixpkgs/blob/2de195175b9611988047c47c6d90d9f50256b405/pkgs/development/python-modules/msgspec/default.nix#L26)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/503348
+base-commit: 9f305e88f4093b2cb41e538d99143480b4ec8804
