@@ -1,154 +1,84 @@
 From: "Kevin Deldycke" <kevin@deldycke.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.click-extra: init at 10.3.1
-Date: Thu, 02 Apr 2026 22:12:02 +0000
-Message-ID: <506145.patch.178be12bb1d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] meta-package-manager: init at 8.3.1
+Date: Thu, 02 Apr 2026 22:12:03 +0000
+Message-ID: <506145.patch.9539eb6edc6f@nixpkgs.nixlore.dev>
 In-Reply-To: <506145@nixpkgs.nixlore.dev>
 References: <506145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506145/commits/178be12bb1d879e73500239ed899c975f4351537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506145/commits/9539eb6edc6f3f9689f4fcf71c49d9fa44dbaaeb
 X-GitHub-Login: kdeldycke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/click-extra/default.nix    | 115 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 117 insertions(+)
- create mode 100644 pkgs/development/python-modules/click-extra/default.nix
+ .../me/meta-package-manager/package.nix       | 59 +++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/me/meta-package-manager/package.nix
 
-diff --git a/pkgs/development/python-modules/click-extra/default.nix b/pkgs/development/python-modules/click-extra/default.nix
+diff --git a/pkgs/by-name/me/meta-package-manager/package.nix b/pkgs/by-name/me/meta-package-manager/package.nix
 new file mode 100644
-index 000000000000..4d882d8f9325
+index 000000000000..26a450ac487e
 --- /dev/null
-+++ b/pkgs/development/python-modules/click-extra/default.nix
-@@ -0,0 +1,115 @@
++++ b/pkgs/by-name/me/meta-package-manager/package.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  gitMinimal,
-+  pythonOlder,
-+  pytestCheckHook,
-+  hjson,
-+  jsonschema,
-+  myst-parser,
-+  packaging,
-+  ps,
-+  pygments,
-+  pytest-httpserver,
-+  pyyaml,
-+  requests,
-+  sphinx,
-+  tomlrt,
-+  uv-build,
-+  click,
-+  cloup,
-+  extra-platforms,
-+  tabulate,
-+  wcmatch,
-+  wcwidth,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "click-extra";
-+  version = "10.3.1";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "meta-package-manager";
++  version = "8.3.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "kdeldycke";
-+    repo = "click-extra";
++    repo = "meta-package-manager";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-H5KNfhl4DtAkoe0Yo9F158m7ivnCU0B6t7Ngm8Wxtbk=";
++    hash = "sha256-tIRTAE6CbuXKpH19FkvFnpm4b+UG2RBn+H861kbq5zo=";
 +  };
 +
-+  build-system = [ uv-build ];
++  build-system = with python3Packages; [ uv-build ];
 +
-+  # wcwidth backs the ``tabulate[widechars]`` extra pinned in pyproject.toml
-+  # and is also a direct runtime dependency since 8.4.
-+  dependencies = [
-+    click
-+    cloup
++  dependencies = with python3Packages; [
++    click-extra
 +    extra-platforms
-+    tabulate
-+    wcmatch
-+    wcwidth
++    tomli-w
 +  ];
 +
-+  nativeCheckInputs = [
++  nativeCheckInputs = with python3Packages; [
 +    pytestCheckHook
-+    # Optional libraries imported at module level by the test files.
-+    gitMinimal
-+    hjson
-+    jsonschema
-+    myst-parser
-+    packaging
-+    pygments
-+    pytest-httpserver
++    # Registers the `xdist_group` marker the suite applies, which the strict
++    # marker check of 8.3.0 refuses to collect unregistered. Its setup hook
++    # also spreads the suite over every build core.
++    pytest-xdist
++    # tests/test_docs.py parses the GitHub workflow YAML files and loads
++    # docs/docs_update.py, which round-trips pyproject.toml with tomlrt.
 +    pyyaml
-+    requests
-+    sphinx
-+    # The `toml` extra, which the TOML rendering and configuration export tests
-+    # call into.
 +    tomlrt
-+    # Outside Linux, click-extra reads the process table with `ps`, which the
-+    # build environment lacks. Without it, the process-group kill tests find no
-+    # descendant to stop.
-+    ps
++    # The SBOM unit tests import the `[sbom-offline]` and `[sbom-online]`
++    # extras: the CycloneDX renderer and its JSON/XML schema validators, the
++    # purl and SPDX writers, and the mocked HTTP client of the OSV adapter.
++    cyclonedx-python-lib
++    httpx
++    jsonschema
++    lxml
++    packageurl-python
++    respx
++    spdx-tools
 +  ];
 +
-+  # Tests marked ``network`` make HTTPS requests; the build sandbox has no
-+  # system TLS CA bundle.
-+  disabledTestMarks = [ "network" ];
-+
-+  disabledTests = [
-+    # nixpkgs ships myst-parser 5.1.0, below the 5.2 floor of the `sphinx`
-+    # extra. These cases test the `content_offset` fix of 5.2.0, and fail one
-+    # line off on 5.1.0. Drop them once nixpkgs ships myst-parser 5.2.0 or
-+    # newer.
-+    "test_directive_variable_conflict and MYST"
-+    "test_generated_block_is_attributed_to_the_directive_body and body-ending-on-blank-lines-MYST"
-+    # Bounds the startup time to a ratio of Click's, which flaps on busy shared
-+    # builders.
-+    "test_startup_time_stays_within_a_ratio_of_click"
-+  ]
-+  ++ lib.optionals (pythonOlder "3.14") [
-+    # cloup 4.0.0 imports `importlib.metadata` at module scope. Below Python
-+    # 3.14, that import also loads `tempfile` through `importlib.abc`, and this
-+    # test forbids `tempfile` at startup. Drop it once nixpkgs ships a cloup
-+    # above 4.0.0, which no longer makes that import.
-+    "test_no_heavy_dependency_ballast_on_startup"
-+  ];
-+
-+  # The configuration tests are served over HTTP by a local pytest-httpserver.
-+  # It bound to ``localhost`` until 8.9.0 moved it to ``127.0.0.1``, which drops
-+  # the name lookup the Darwin build sandbox refuses (a ``gaierror``). Only that
-+  # lookup was ever proven to fail: whether the sandbox also gates the loopback
-+  # socket itself is untested, so the flag stays until a build without it comes
-+  # back green.
-+  __darwinAllowLocalNetworking = true;
-+
-+  pythonImportsCheck = [ "click_extra" ];
++  pythonImportsCheck = [ "meta_package_manager" ];
 +
 +  meta = {
-+    description = "Drop-in replacement for Click to build colorful CLI";
-+    homepage = "https://github.com/kdeldycke/click-extra";
-+    changelog = "https://github.com/kdeldycke/click-extra/blob/v${finalAttrs.version}/changelog.md";
++    description = "Package managers abstraction and unification tool";
++    homepage = "https://mpm.run/";
++    changelog = "https://github.com/kdeldycke/meta-package-manager/blob/v${finalAttrs.version}/changelog.md";
 +    license = lib.licenses.gpl2Plus;
 +    maintainers = with lib.maintainers; [ kdeldycke ];
++    mainProgram = "mpm";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4e42c567c975..62d58bf7431a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3296,6 +3296,8 @@ self: super: with self; {
- 
-   click-didyoumean = callPackage ../development/python-modules/click-didyoumean { };
- 
-+  click-extra = callPackage ../development/python-modules/click-extra { };
-+
-   click-help-colors = callPackage ../development/python-modules/click-help-colors { };
- 
-   click-log = callPackage ../development/python-modules/click-log { };
