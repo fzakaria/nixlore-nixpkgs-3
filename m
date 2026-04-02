@@ -1,84 +1,38 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "kdeldycke" <kdeldycke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/openssh: default to post-quantum key exchange and ECDSA host keys
-Date: Mon, 14 Dec 2026 12:41:21 +0000
-Message-ID: <602306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] meta-package-manager: init at 8.3.1
+Date: Thu, 02 Apr 2026 22:11:59 +0000
+Message-ID: <506145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506145
+X-GitHub-Login: kdeldycke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214124121.Al5nLcsfJuODvGFXSnXNg0tRpbjYTDC3MfYKJCwDXmY@z>
+Message-ID: <20260402221159.p6Y8KXhl6Bz2Ky45EfYxWTQHTly-L1K6RLOSCoqXWZA@z>
 
-Follow recent recommendations about weak encryption algorithms.
+## Summary
 
-Some upstream projects are already stopping to recommend Ed25519. No official exploit exists AFAIK, but I think these links are enough to prove we better turn it off by default:
-- https://github.com/github/docs/commit/fc210608563fa9aa1a5a0d46d64148116291baf9
-- https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8
-- https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF
-- https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/
+Add [meta-package-manager](https://github.com/kdeldycke/meta-package-manager) (`mpm`), a CLI that wraps multiple package managers (Homebrew, apt, pip, npm, etc.) behind a unified interface.
 
-Current recommendations are:
-- PQC algorithms (ML-KEM and ML-DSA)
-- For backwards, compatibility: 
-  - ECDSA >= P-384. Here I use P-521 just to be extra careful.
-  - RSA >= 3072. We already had 4096 by default, so it stays.
+This PR includes two new dependency packages:
+- `python3Packages.extra-platforms` (`14.0.1`): platform and OS detection library
+- `python3Packages.click-extra` (`10.3.1`): drop-in replacement for Click with colorful CLI support
 
-Commits:
+It also duplicates https://github.com/NixOS/nixpkgs/pull/592082 and depends on it to upgrade Cloup to its latest 4.0.0.
 
-1. `nixos/openssh`: the default `KexAlgorithms` keeps only hybrid post-quantum key exchanges (`mlkem768x25519-sha256`, `sntrup761x25519-sha512` and `sntrup761x25519-sha512@openssh.com`). `sntrup761x25519` stays for clients older than OpenSSH 9.9, and it is not insecure on its own.
-2. `nixos/openssh`: the default `hostKeys` drops Ed25519 and serves an ECDSA NIST P-521 key, which also supersedes the P-384 key from #598101.
-3. `nixos/nix-builder`: the profile ships a fixed ECDSA NIST P-521 host key instead of the fixed Ed25519 one.
-4. Docs and option examples stop recommending Ed25519 and classical-only key exchange.
+Both are used as dependencies by `meta-package-manager` and have no other consumers in nixpkgs yet.
 
-## Breaking changes
+## Checklist
 
-- `services.openssh.settings.KexAlgorithms` no longer allows classical-only key exchanges. Clients older than OpenSSH 8.5 cannot connect. Set it to `null` to restore the previous behavior.
-- The default host key is now ECDSA P-521 instead of Ed25519, so existing hosts present a new key and clients warn about it. Add the Ed25519 key back to `services.openssh.hostKeys` to keep serving it.
-- The `nix-builder` profile ships a new fixed host key. Pinned keys, for example `nix.buildMachines.*.publicHostKey`, must point to `nixos/modules/profiles/keys/ssh_host_ecdsa_nistp521_key.pub`.
-
-## Testing
-
-- `nixosTests.openssh` and `nixosTests.selinux` pass on x86_64-linux.
-- `nixosTests.ssh-audit` is red on master and stays red: ssh-audit 3.9.0 flags every NIST curve as backdoored (upstream dropped that in 471930e, after the curve seeds were reverse engineered) and does not know the ML-DSA host keys yet. 3.9.1 brings both fixes. The test client now uses the new key exchange list, so its login checks match the new server defaults.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-Assisted-by: Goose (Claude Sonnet 5.5)
+- [x] Package paths follow `pkgs/by-name/` and `pkgs/development/python-modules/` conventions
+- [x] `meta.maintainers` set (new maintainer entry in separate commit)
+- [x] `meta.mainProgram` set to `mpm`
+- [x] `meta.license`, `meta.homepage`, `meta.changelog` set
+- [x] `pythonImportsCheck` included
+- [x] Source fetched from GitHub release tags
+- [x] Library packages bundled with their dependent (per `pkgs/README.md` guidelines)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602306
-base-commit: e10367cb75036e89858574327b0cadf0cb097e9f
+GitHub: https://github.com/NixOS/nixpkgs/pull/506145
+base-commit: 3921a0704ab2b7589fe9a587712866c0ea44c385
