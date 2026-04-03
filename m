@@ -1,16 +1,29 @@
 From: "kdeldycke" <kdeldycke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] meta-package-manager: init at 8.3.1
-Date: Fri, 03 Apr 2026 10:19:42 +0000
-Message-ID: <506145.c4182888128@nixpkgs.nixlore.dev>
-In-Reply-To: <506145@nixpkgs.nixlore.dev>
-References: <506145@nixpkgs.nixlore.dev>
+Date: Fri, 03 Apr 2026 10:20:36 +0000
+Message-ID: <506145.rc3032334252@nixpkgs.nixlore.dev>
+In-Reply-To: <506145.rc3032025527@nixpkgs.nixlore.dev>
+References: <506145@nixpkgs.nixlore.dev> <506145.rc3032025527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506145#issuecomment-4182888128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506145#discussion_r3032334252
 X-GitHub-Login: kdeldycke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260403101942.eTlclEBIhH92CWl-L6_ymT5vZJt-94UNjysFyDf3G7s@z>
+Message-ID: <20260403102036.zAC1VEQL-AQxsRBViqjOLTqOEqaucy_VHLZe2xl39xY@z>
 
-Thanks @yzhou216 for the review. Just fixed everything and switched to `finalAttrs` and `fetchFromGitHub` for all packages. The PR is ready for a final review.
+> diff --git a/pkgs/by-name/me/meta-package-manager/package.nix b/pkgs/by-name/me/meta-package-manager/package.nix
+> @@ -0,0 +1,45 @@
+> +{
+> +  lib,
+> +  python3Packages,
+> +  fetchPypi,
+> +}:
+> +
+> +python3Packages.buildPythonApplication rec {
+
+Done at:
+- https://github.com/NixOS/nixpkgs/pull/506145/changes#diff-7a96244b381d36e256c74ce498d8a8a50461d15fff302d712627afa12be19849R7
+- https://github.com/NixOS/nixpkgs/pull/506145/changes#diff-18ed56ca39596fceafd2c147ef17f3dcea1d77f4b3fb5f2cd5be6eb34c3cf1b5R17
+- https://github.com/NixOS/nixpkgs/pull/506145/changes#diff-79f75b2022f3b25dfa5475b76c26ffdf4f1e2bca57b83a22fb5476499538606fR9
