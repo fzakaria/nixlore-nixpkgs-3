@@ -1,15 +1,18 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS for Pentesting Overview
-Date: Mon, 16 Feb 2026 07:05:02 +0000
-Message-ID: <81418.c3906796625@nixpkgs.nixlore.dev>
+Date: Sat, 04 Apr 2026 21:47:39 +0000
+Message-ID: <81418.c4187799105@nixpkgs.nixlore.dev>
 In-Reply-To: <81418@nixpkgs.nixlore.dev>
 References: <81418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-3906796625
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-4187799105
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was surprised to find that Athena OS is not mentioned here https://athenaos.org as it is a nix-compilation / specialization aimed at InfoSec professionals.
+I wrote a Home-Manager Module for declaratively configuring and setting up Burpsuite:
+https://github.com/Red-Flake/burpsuite-nix
+You can install Extensions, configure settings, extension settings and set the cacertificate declaratively!
+Also added some other nice features like setting wordlists and cli flags
