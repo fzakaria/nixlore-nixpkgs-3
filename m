@@ -1,18 +1,28 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.connector-x: init at 0.4.5
-Date: Mon, 23 Mar 2026 10:06:10 +0000
-Message-ID: <478929.r3990617670@nixpkgs.nixlore.dev>
+Date: Sat, 11 Apr 2026 20:09:20 +0000
+Message-ID: <478929.c4230102686@nixpkgs.nixlore.dev>
 In-Reply-To: <478929@nixpkgs.nixlore.dev>
 References: <478929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929#pullrequestreview-3990617670
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478929#issuecomment-4230102686
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260323100610.OUKOEtKQeTLPIHujiQh_jT2aT1_Je2LL6Uq9B5_10lI@z>
+Message-ID: <20260411200920.sTWS4RZQVjScA2WCgK7_RyV56UDXXAl-ImlDPyNCZQ4@z>
 
-Approved.
+This review has been done with [warden](https://github.com/iogamaster/warden), please report any issues!
 
-Reviewed-by: ilkecan <ilkecan@users.noreply.github.com>
+Packages built
+
+✅ python3Packages.connector-x
+
+### `nix-info -m`
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.5-xanmod1, NixOS, 25.05 (Warbler), 25.05.20241219.d70bd19`
+ - multi-user?: `yes`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.25.3`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
