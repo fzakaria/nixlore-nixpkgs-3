@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zenroom: 5.38.1 -> 6.0.0
-Date: Fri, 01 Jan 2027 14:40:24 +0000
-Message-ID: <610172.patch.452eb2a02bc3@nixpkgs.nixlore.dev>
-In-Reply-To: <610172@nixpkgs.nixlore.dev>
-References: <610172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] linuxcnc: module init
+Date: Sat, 25 Apr 2026 13:03:09 +0000
+Message-ID: <513364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610172/commits/452eb2a02bc3c4be8839d09cf6e8ea3202c97254
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260425130309.GXuq2RsGSPMi00lYjEWdcmL-JPUjHz-LqR-EfIC4nBk@z>
+
+This adds a LinuxCNC package and module to NixOS, making NixOS a viable alternative to Debian based distros for CNC machine control. The module and package have been developed for my local hackerspace, and have seen a bit of real world testing with a machine that uses an Ethernet based MESA IO card (MESA 7i76EU).
+
+This addresses https://github.com/NixOS/nixpkgs/issues/376539 .
+
+@mattywillo I started with your work over on but deviateted quite a bit in a few places. I would appreciate feedback :)
+
+@crabdance & @vetsin you showed interest in this in the past, of course I'm also eager to hear from you what you think.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- pkgs/by-name/ze/zenroom/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ze/zenroom/package.nix b/pkgs/by-name/ze/zenroom/package.nix
-index d49e0ceec30c..fc50d085318a 100644
---- a/pkgs/by-name/ze/zenroom/package.nix
-+++ b/pkgs/by-name/ze/zenroom/package.nix
-@@ -30,13 +30,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zenroom";
--  version = "5.38.1";
-+  version = "6.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "dyne";
-     repo = "Zenroom";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FDGIMeWzhHSLsVUAH/y3cgJbkXzzX3yiHjXeSL2xnto=";
-+    hash = "sha256-nuW9flFbV+Fy85l/TJDdXyeUVTOt8WBJt4oaDj2iF1E=";
-     postFetch = ''
-       # conflict on case-insensitive filesystems
-       pushd $out/docs/examples/zencode_cookbook/cookbook_when
+GitHub: https://github.com/NixOS/nixpkgs/pull/513364
+base-commit: 109c549d9c61d1759c53b6e034434b98a319e377
