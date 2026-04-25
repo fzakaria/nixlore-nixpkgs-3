@@ -1,83 +1,78 @@
 From: "wucke13" <wucke13+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] mesaflash: init at 3.4.9-unstable-2025-08-10
-Date: Sat, 25 Apr 2026 13:03:10 +0000
-Message-ID: <513364.patch.d48a01a23cd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.yapps: init at 2.2.0
+Date: Sat, 25 Apr 2026 13:03:11 +0000
+Message-ID: <513364.patch.f0adde121fe2@nixpkgs.nixlore.dev>
 In-Reply-To: <513364@nixpkgs.nixlore.dev>
 References: <513364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364/commits/d48a01a23cd1dc509d1a2f7a510153bbf6e1ebba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364/commits/f0adde121fe23dc2fcd6ba71c6e13c41fd9c2c05
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260425130310.AXICNSqyRlHmD5a2B_IWZFvGbXGICrfzri1qw2p4FW8@z>
+Message-ID: <20260425130311.rt83SVFswTq1BRuryU-IEyfjvKuSOKKvVSS-cnTZVtE@z>
 
-This is small CLI utility to interface with MESA IO cards for LinuxCNC.
+This is a parser generator required for LinuxCNC to compile.
 
 Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 Signed-off-by: wucke13 <wucke13+github@gmail.com>
 ---
- pkgs/by-name/me/mesaflash/package.nix | 53 +++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/me/mesaflash/package.nix
+ .../python-modules/yapps/default.nix          | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/yapps/default.nix
 
-diff --git a/pkgs/by-name/me/mesaflash/package.nix b/pkgs/by-name/me/mesaflash/package.nix
+diff --git a/pkgs/development/python-modules/yapps/default.nix b/pkgs/development/python-modules/yapps/default.nix
 new file mode 100644
-index 000000000000..fbd6c83c46f7
+index 000000000000..6ab2f8d3ac24
 --- /dev/null
-+++ b/pkgs/by-name/me/mesaflash/package.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/yapps/default.nix
+@@ -0,0 +1,34 @@
 +{
 +  lib,
-+  stdenv,
++  buildPythonPackage,
 +  fetchFromGitHub,
-+  pkg-config,
-+  libmd,
-+  pciutils,
++  setuptools,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  __structuredAttrs = true;
-+  pname = "mesaflash";
-+  # The latest release doesn't work with the 7i76EU
-+  version = "3.4.9-unstable-2025-08-10";
++buildPythonPackage (finalAttrs: {
++  pname = "yapps2";
++  version = "2.2.0";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "LinuxCNC";
-+    repo = "mesaflash";
-+    rev = "26bdc39f250db327237828f4c54ff2943f1193f9";
-+    hash = "sha256-Wu9FisTH5+eDGiyyJuLkwZ0iL30lGmYT0I4KKRjHieQ=";
++    owner = "smurfix";
++    repo = "yapps";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-v4LqxIt7pi3FAUs8ZkPJiJ9cUWn8Rx7+GLwS8OFOf8E=";
++    fetchSubmodules = true;
 +  };
 +
-+  strictDeps = true;
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+  buildInputs = [
-+    libmd
-+    pciutils
-+  ];
++  build-system = [ setuptools ];
 +
-+  env.NIX_CFLAGS_COMPILE = lib.strings.concatStringsSep " " [
-+    # the makefile uses `-o0`, which doesn't work with fortify hardening
-+    "-O1"
++  # has no tests
++  doCheck = false;
 +
-+    # bitfile.c ignores return value of `fgets`
-+    "-Wno-error=unused-result"
-+  ];
-+
-+  makeFlags = [
-+    "DESTDIR=${placeholder "out"}"
-+    "OWNERSHIP=" # defaults to root, which fails as the Nix builder doesn't run as root
-+  ];
++  pythonImportsCheck = [ "yapps" ];
 +
 +  meta = {
-+    description = "Configuration and diagnostic tool for Mesa Electronics PCI(E)/ETH/EPP/USB/SPI boards";
-+    homepage = "https://github.com/LinuxCNC/mesaflash";
-+    mainProgram = "mesaflash";
-+    license = lib.licenses.gpl2Plus;
++    description = "Parser generator, written in Python, generates Python code";
++    homepage = "https://theory.stanford.edu/~amitp/yapps/";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ wucke13 ];
-+    platforms = lib.platforms.linux;
 +  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 942cb346511f..657e49cbbd7a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -23401,6 +23401,8 @@ self: super: with self; {
+ 
+   yappi = callPackage ../development/python-modules/yappi { };
+ 
++  yapps = callPackage ../development/python-modules/yapps { };
++
+   yapsy = callPackage ../development/python-modules/yapsy { };
+ 
+   yara-python = callPackage ../development/python-modules/yara-python { };
