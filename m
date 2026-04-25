@@ -1,32 +1,24 @@
-From: "wucke13" <wucke13+github@mailbox.org>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Update pkgs/by-name/li/linuxcnc/package.nix
-Date: Sat, 25 Apr 2026 13:03:14 +0000
-Message-ID: <513364.patch.ed6ebdb1540f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linuxcnc: module init
+Date: Sat, 25 Apr 2026 16:18:08 +0000
+Message-ID: <513364.rc3142225952@nixpkgs.nixlore.dev>
 In-Reply-To: <513364@nixpkgs.nixlore.dev>
 References: <513364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364/commits/ed6ebdb1540f15db88f6825c7f5e0bfbe5336c1b
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#discussion_r3142225952
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260425161808.o4lJSUjFLhk2J8WMe3u25cFHAieGYBHqgXUxac_5SCo@z>
 
-Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
----
- pkgs/by-name/li/linuxcnc/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tcl-modules/by-name/bl/blt/package.nix b/pkgs/development/tcl-modules/by-name/bl/blt/package.nix
+> @@ -0,0 +1,117 @@
+> +# SPDX-FileCopyrightText: 2026 wucke13
+> +#
+> +# SPDX-License-Identifier: Apache-2.0
 
-diff --git a/pkgs/by-name/li/linuxcnc/package.nix b/pkgs/by-name/li/linuxcnc/package.nix
-index e59a9cf6c41f..46e0a622a591 100644
---- a/pkgs/by-name/li/linuxcnc/package.nix
-+++ b/pkgs/by-name/li/linuxcnc/package.nix
-@@ -276,7 +276,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   __structuredAttrs = true;
-   hardeningDisable = [ "all" ];
--  enableParalellBuilding = true;
-+  enableParallelBuilding = true;
- 
-   installTargets = "install install-menu";
- 
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-create-pull-requests
+
+> Be aware that contributing implies licensing those contributions under the terms of [COPYING](https://github.com/NixOS/nixpkgs/blob/master/COPYING), an MIT-like license.
