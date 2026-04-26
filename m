@@ -1,39 +1,30 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "repparw" <ubritos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] task-master-ai: 0.25.1 -> 0.43.1
-Date: Sun, 26 Apr 2026 16:56:12 +0000
-Message-ID: <513740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] task-master-ai: 0.25.1 -> 0.43.1
+Date: Sun, 26 Apr 2026 16:56:13 +0000
+Message-ID: <513740.patch.4335c48c6d4b@nixpkgs.nixlore.dev>
+In-Reply-To: <513740@nixpkgs.nixlore.dev>
+References: <513740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513740/commits/4335c48c6d4b217c26662c6a4b525d6c9c361599
 X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260426165612.M0AZx1T9og6or8e4P3V3x_o4CxUy3LNvq_MhBEZI-BU@z>
+Message-ID: <20260426165613.2Y8rM0R4w5FAXkfgWA0IrtjpcabcASWExYC3IikkGe0@z>
 
-## Summary
+Preserve the Darwin broken flag from current nixpkgs.
 
-Update `task-master-ai` from 0.25.1 to 0.43.1.
-
-## Changes
-
-- Switched source from GitHub to npm registry tarball — upstream npm tarball contains pre-built `dist/`, avoiding the need to build from a workspace monorepo
-- Vendored `package-lock.json` — the npm tarball does not include a lockfile, and the GitHub lockfile is a workspace lockfile with broken entries for standalone use. A generated standalone lockfile is vendored for reproducible dependency resolution
-- Patched the tarball's `package.json` with `jq` to remove `.workspaces`, `.devDependencies`, and `.scripts` — these fields break `buildNpmPackage` when installing from a flat tarball
-- Removed obsolete `postInstall` step that copied `apps/extension` and `apps/docs` — no longer needed with the npm tarball
-- Updated hashes accordingly
-
-## Notes
-
-The upstream GitHub repository is a workspace monorepo (`apps/*`, `packages/*`). The published npm tarball is the built, flat output of that monorepo. Attempting to build from the GitHub source results in peer dependency resolution failures due to the workspace lockfile. The vendored `package-lock.json` was generated from the tarball's `package.json` to capture the correct standalone dependency tree.
-
-## Build
-
-- [x] Built and tested on `x86_64-linux`
-- [x] Binary `task-master --version` returns `0.43.1`
-- [x] `task-master init` works correctly
-- [x] `versionCheckHook` passes
-
+Assisted-by: ChatGPT (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513740
-base-commit: 77c718b28b149f353baf5230f8a4e45455944738
+ .../ta/task-master-ai/package-lock.json       | 12168 ++++++++++++++++
+ pkgs/by-name/ta/task-master-ai/package.nix    |    38 +-
+ 2 files changed, 12189 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/by-name/ta/task-master-ai/package-lock.json
+
+[nixlore: this patch is 433676 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/by-name/ta/task-master-ai/package-lock.json b/pkgs/by-name/ta/task-master-ai/package-lock.json
+diff --git a/pkgs/by-name/ta/task-master-ai/package.nix b/pkgs/by-name/ta/task-master-ai/package.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/4335c48c6d4b217c26662c6a4b525d6c9c361599.patch
