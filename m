@@ -1,101 +1,119 @@
 From: "Paul Fariello" <paul@fariello.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.mempalace: init at 3.12.0
-Date: Tue, 28 Apr 2026 10:46:01 +0000
-Message-ID: <514385.patch.386f26818b98@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.mempalace: run upstream tests
+Date: Tue, 28 Apr 2026 10:46:02 +0000
+Message-ID: <514385.patch.6b55361c9327@nixpkgs.nixlore.dev>
 In-Reply-To: <514385@nixpkgs.nixlore.dev>
 References: <514385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514385/commits/386f26818b987a57912c4545997037b4e7e94b49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514385/commits/6b55361c93270a13c3ba51a9518a974a5fd5f6fb
 X-GitHub-Login: paulfariello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code:claude-sonnet-5-5
 ---
- pkgs/by-name/me/mempalace/package.nix         |  5 ++
- .../python-modules/mempalace/default.nix      | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/me/mempalace/package.nix
- create mode 100644 pkgs/development/python-modules/mempalace/default.nix
+ .../python-modules/mempalace/default.nix      | 75 +++++++++++++++++++
+ 1 file changed, 75 insertions(+)
 
-diff --git a/pkgs/by-name/me/mempalace/package.nix b/pkgs/by-name/me/mempalace/package.nix
-new file mode 100644
-index 000000000000..de0ab560d5c1
---- /dev/null
-+++ b/pkgs/by-name/me/mempalace/package.nix
-@@ -0,0 +1,5 @@
-+{
-+  python3Packages,
-+}:
-+
-+python3Packages.toPythonApplication python3Packages.mempalace
 diff --git a/pkgs/development/python-modules/mempalace/default.nix b/pkgs/development/python-modules/mempalace/default.nix
-new file mode 100644
-index 000000000000..12266d5f0b17
---- /dev/null
+index 12266d5f0b17..b494447d3e2b 100644
+--- a/pkgs/development/python-modules/mempalace/default.nix
 +++ b/pkgs/development/python-modules/mempalace/default.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
+@@ -2,6 +2,9 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  writableTmpDirAsHomeHook,
++  bash,
++  git,
+ 
+   # build-system
+   hatchling,
+@@ -13,6 +16,14 @@
+   python-dateutil,
+   pyyaml,
+   tokenizers,
 +
-+  # build-system
-+  hatchling,
++  # tests
++  hypothesis,
++  pillow,
++  psutil,
++  pytest-xdist,
++  pytestCheckHook,
++  scipy,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -39,6 +50,70 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "mempalace" ];
+ 
++  preCheck = ''
++    # mempalace drops every PYTHONPATH entry from sys.path on import, which
++    # removes all dependencies from the test environment. The tests import the
++    # source tree (pythonpath = ["."]), so patching it does not alter the
++    # installed package.
++    substituteInPlace mempalace/__init__.py \
++      --replace-fail 'leaked = os.environ.get("PYTHONPATH", None)' 'leaked = None'
++  '';
 +
-+  # dependencies
-+  chromadb,
-+  huggingface-hub,
-+  numpy,
-+  python-dateutil,
-+  pyyaml,
-+  tokenizers,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "mempalace";
-+  version = "3.12.0";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-9UzTHQUPyMdrqCK8ML6TWA7LuDinpQozXZoRkr0n0zU=";
-+  };
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    chromadb
-+    huggingface-hub
-+    numpy
-+    python-dateutil
-+    pyyaml
-+    tokenizers
++  nativeCheckInputs = [
++    bash
++    git
++    hypothesis
++    pillow
++    psutil
++    pytest-xdist
++    pytestCheckHook
++    scipy
++    writableTmpDirAsHomeHook
 +  ];
 +
-+  pythonImportsCheck = [ "mempalace" ];
++  disabledTests = [
++    # Require network access to download the embedding model
++    "test_an_interrupted_move_keeps_the_closet_copy_until_the_aaak_copy_is_stored"
++    "test_a_failed_write_keeps_the_previous_entries"
++    "test_minilm_embeds_a_bare_string_as_one_vector"
++  ];
 +
-+  meta = with lib; {
-+    description = "Give your AI a memory — mine projects and conversations into a searchable palace";
-+    homepage = "https://github.com/MemPalace/mempalace";
-+    license = licenses.mit;
-+    mainProgram = "mempalace";
-+    maintainers = with lib.maintainers; [ paulfariello ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 759840c3e107..078654769240 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11003,6 +11003,8 @@ self: super: with self; {
- 
-   memory-tempfile = callPackage ../development/python-modules/memory-tempfile { };
- 
-+  mempalace = callPackage ../development/python-modules/mempalace { };
++  disabledTestPaths = [
++    # Needs the coverage module and is only relevant to upstream's CI
++    "tests/test_coverage_gate.py"
++    # Timing budget, flaky in the build sandbox
++    "tests/benchmarks/test_performance_budgets.py"
 +
-   memray = callPackage ../development/python-modules/memray { };
- 
-   menshen-client = callPackage ../development/python-modules/menshen-client { };
++    # Spawn python in isolated mode or with a scrubbed environment, which
++    # drops the PYTHONPATH that provides every dependency in the Nix build
++    "tests/mcp/test_protocol.py"
++    "tests/mcp/test_stale_library.py"
++    "tests/test_antigravity_hooks_shell.py"
++    "tests/test_cli.py"
++    "tests/test_closet_llm.py"
++    "tests/test_embeddinggemma2_chroma_warning.py"
++    "tests/test_hook_resolver.py"
++    "tests/test_hooks_bash_compat.py"
++    "tests/test_hooks_shell.py"
++    "tests/test_init.py"
++    "tests/test_kg_path.py"
++    "tests/test_mcp_light_server.py"
++    "tests/test_mcp_server_eof.py"
++    "tests/test_mcp_server_package.py"
++    "tests/test_mcp_stdio_protection.py"
++    "tests/test_mine_hub_include_ignored.py"
++    "tests/test_mine_hub_include_subagents.py"
++    "tests/test_non_regular_file_guards.py"
++    "tests/test_proc_safe_child.py"
++    "tests/test_repair_encoding_cli.py"
++    "tests/test_revision_write_failures.py"
++    "tests/test_rooms_journal_members.py"
++    "tests/test_rooms_pending_snapshot_contract.py"
++    "tests/test_serve.py"
++    "tests/test_sqlite_exact_backend.py"
++    "tests/test_wing_split_plan_pin.py"
++  ];
++
+   meta = with lib; {
+     description = "Give your AI a memory — mine projects and conversations into a searchable palace";
+     homepage = "https://github.com/MemPalace/mempalace";
