@@ -1,50 +1,41 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] remmina: fix missing sidebar icons on macOS
-Date: Wed, 29 Apr 2026 05:50:12 +0000
-Message-ID: <514651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] freerdp: use the macOS 15 SDK for NSPasteboard access on Darwin
+Date: Wed, 29 Apr 2026 05:50:13 +0000
+Message-ID: <514651.patch.7ca6d7ae5197@nixpkgs.nixlore.dev>
+In-Reply-To: <514651@nixpkgs.nixlore.dev>
+References: <514651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514651/commits/7ca6d7ae5197edc565f6bdf828014669e7865095
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260429055012.GTc4XpPnv9c5UoG7gloJa3wyOjfaY1vkd9Qt3DtRk08@z>
-
-Fix missing Remmina sidebar icons on macOS by making the SVG pixbuf loader available and loadable.
-This adds librsvg and fixes Darwin gdk-pixbuf/librsvg loader handling for .dylib modules and `@rpath`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514651
-base-commit: fa5cd055a6edd81835467900c009fa72bc86ddee
+ pkgs/by-name/fr/freerdp/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fr/freerdp/package.nix b/pkgs/by-name/fr/freerdp/package.nix
+index 840ea1a3ae03..6f03b55dab8e 100644
+--- a/pkgs/by-name/fr/freerdp/package.nix
++++ b/pkgs/by-name/fr/freerdp/package.nix
+@@ -8,6 +8,7 @@
+   libxslt,
+   pkg-config,
+   alsa-lib,
++  apple-sdk_15,
+   faac,
+   faad2,
+   ffmpeg,
+@@ -166,7 +167,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals withUnfree [
+     faac
+-  ];
++  ]
++  # The shadow server uses NSPasteboard.accessBehavior, introduced in macOS 15.4.
++  ++ lib.optional stdenv.hostPlatform.isDarwin apple-sdk_15;
+ 
+   # https://github.com/FreeRDP/FreeRDP/issues/8526#issuecomment-1357134746
+   cmakeFlags = [
