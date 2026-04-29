@@ -1,16 +1,50 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.switchboard-plug-pantheon-shell: 8.3.0 -> 9.0.0
-Date: Sun, 20 Dec 2026 05:19:00 +0000
-Message-ID: <603522.c7881070847@nixpkgs.nixlore.dev>
-In-Reply-To: <603522@nixpkgs.nixlore.dev>
-References: <603522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] remmina: fix missing sidebar icons on macOS
+Date: Wed, 29 Apr 2026 05:50:12 +0000
+Message-ID: <514651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603522#issuecomment-7881070847
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514651
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220051900.ihRUX5C05hHzJdKlSRWxipjFFEkCvf6tBca_DVzKP2I@z>
+Message-ID: <20260429055012.GTc4XpPnv9c5UoG7gloJa3wyOjfaY1vkd9Qt3DtRk08@z>
 
-https://github.com/elementary/settings-desktop/commit/09f49bbc19e3ed9d2f11bf399199011853196c8c depends on e-s-d 9.0.0 (note that e-s-d 9.1.0 depends on gala 9.0.0).
+Fix missing Remmina sidebar icons on macOS by making the SVG pixbuf loader available and loadable.
+This adds librsvg and fixes Darwin gdk-pixbuf/librsvg loader handling for .dylib modules and `@rpath`.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514651
+base-commit: fa5cd055a6edd81835467900c009fa72bc86ddee
