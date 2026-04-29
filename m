@@ -1,39 +1,18 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] remmina: add librsvg for SVG icons
-Date: Wed, 29 Apr 2026 05:50:14 +0000
-Message-ID: <514651.patch.15850192eba1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remmina: fix missing sidebar icons on macOS
+Date: Wed, 29 Apr 2026 05:55:14 +0000
+Message-ID: <514651.r4194492337@nixpkgs.nixlore.dev>
 In-Reply-To: <514651@nixpkgs.nixlore.dev>
 References: <514651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514651/commits/15850192eba1506d7d6bc5d09dc0050e82424b5d
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514651#pullrequestreview-4194492337
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260429055514.FJ12Z8nSmsbrUYBay9-CPpd7t7WygL4jadhh5pSj47A@z>
 
-Assisted-by: Pi (gpt-6.1-sol)
----
- pkgs/by-name/re/remmina/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/re/remmina/package.nix b/pkgs/by-name/re/remmina/package.nix
-index 1ea806ff6d53..f543422278d4 100644
---- a/pkgs/by-name/re/remmina/package.nix
-+++ b/pkgs/by-name/re/remmina/package.nix
-@@ -24,6 +24,7 @@
-   libappindicator,
-   libvncserver,
-   libpthread-stubs,
-+  librsvg,
-   libxdmcp,
-   libxkbcommon,
-   libsecret,
-@@ -85,6 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pcre2
-     libvncserver
-     libpthread-stubs
-+    librsvg
-     libxdmcp
-     libxkbcommon
-     libsoup_3
+The PR's base branch is set to `master`, but this PR causes 20824 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
