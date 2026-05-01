@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell.compiler.ghcjs install fails on darwin
-Date: Sat, 06 Sep 2025 13:08:40 +0000
-Message-ID: <33768.closed.1757164120@nixpkgs.nixlore.dev>
-In-Reply-To: <33768@nixpkgs.nixlore.dev>
-References: <33768@nixpkgs.nixlore.dev>
+Subject: Re: [RFC][Fun] Prototype Nix 1.12 fetchFromGitHubWithUpdater
+Date: Fri, 01 May 2026 01:12:30 +0000
+Message-ID: <33848.c4357230722@nixpkgs.nixlore.dev>
+In-Reply-To: <33848@nixpkgs.nixlore.dev>
+References: <33848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33768
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33848#issuecomment-4357230722
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Implemented via update scripts, closing as stale anyway
