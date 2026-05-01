@@ -1,15 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME Clocks registered multiple times as Shell search provider
-Date: Thu, 23 Apr 2026 01:27:56 +0000
-Message-ID: <14718.c4301088633@nixpkgs.nixlore.dev>
-In-Reply-To: <14718@nixpkgs.nixlore.dev>
-References: <14718@nixpkgs.nixlore.dev>
+Subject: Re: /tmp tmpfs is using the systemd upstream mount.
+Date: Fri, 01 May 2026 01:26:50 +0000
+Message-ID: <14777.c4357277072@nixpkgs.nixlore.dev>
+In-Reply-To: <14777@nixpkgs.nixlore.dev>
+References: <14777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14718#issuecomment-4301088633
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14777#issuecomment-4357277072
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The settings duplication of this still happening, important to me
+Resolved: `boot.tmp.useTmpfs` now generates a NixOS-managed `tmp.mount` via `systemd.mounts` (see `nixos/modules/system/boot/tmp.nix`), with size/huge-pages exposed as options and full overrides available through `systemd.mounts`. Closing as stale.
