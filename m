@@ -1,28 +1,20 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lute: init at 1.0.0
-Date: Tue, 05 May 2026 17:35:15 +0000
-Message-ID: <511134.rc3190384908@nixpkgs.nixlore.dev>
-In-Reply-To: <511134.rc3190161218@nixpkgs.nixlore.dev>
-References: <511134@nixpkgs.nixlore.dev> <511134.rc3190161218@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2026 05:57:01 +0000
+Message-ID: <511134.c4394458098@nixpkgs.nixlore.dev>
+In-Reply-To: <511134@nixpkgs.nixlore.dev>
+References: <511134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511134#discussion_r3190384908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511134#issuecomment-4394458098
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260505173515.TIAbU9wiPaa77lqmQV8Zs548G_JEsXGalDd8AqUKg7k@z>
+Message-ID: <20260507055701.dnJGPR0FHtb_JwcAELqdXHZRvbiNMiAln_3jn6EjjO0@z>
 
-> diff --git a/pkgs/by-name/lu/lute/package.nix b/pkgs/by-name/lu/lute/package.nix
-> @@ -0,0 +1,196 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    ninja
-> +
-> +    # Luthier invokes git to fetch version
-> +    gitMinimal
+> we cannot vendor all those libraries
 
-Sorry for the confusion, luthier invokes git to get *git's version*, not Lute's version 😂 It does this at startup (so it requires git to run successfully), but it only makes use of the version when it is asked to fetch dependencies to determine the flags to invoke git with (which it never does because we already fetched everything ourselves).
+Hm this is difficult then because the upstream build system currently builds all dependencies directly and links against them statically with no support for linking against system libraries. I'll have to patch it quite a bit in this case.
+
+I'll try it out and see if I can get it into upstream later on.
