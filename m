@@ -1,58 +1,127 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "repparw" <ubritos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tasks-org: init at 15.15
-Date: Fri, 08 May 2026 23:51:54 +0000
-Message-ID: <518221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tasks-org: init at 15.15
+Date: Fri, 08 May 2026 23:51:55 +0000
+Message-ID: <518221.patch.122a09c3db42@nixpkgs.nixlore.dev>
+In-Reply-To: <518221@nixpkgs.nixlore.dev>
+References: <518221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518221/commits/122a09c3db42ae44d03356f54a587e33d2eee6b1
 X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260508235154.28ZNAdFnoL_MW9PllDnTiV5elCSMISQD-7lfJJzwHEk@z>
 
-Add Tasks.org desktop application.
-
-Tasks.org is a cross-platform task management app and successor to Astrid Tasks.
-This packages the Linux desktop release (Compose Desktop/JVM) at 15.15.
-
-Built and tested on x86_64-linux.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-### Disclosure
-
-This contribution was prepared with the assistance of [opencode](https://opencode.ai) using the `deepseek-v4-flash-free` model. It has been reviewed by the maintainer before submission.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
+Assisted-by: opencode (deepseek-v4-flash-free)
+Assisted-by: ChatGPT (GPT-6)
+Assisted-by: Codex (gpt-6.2-sol)
+Assisted-by: Codex (gpt-6.3-astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518221
-base-commit: 9cceb980fbbdd90ea132ef36bb73cd4b7257d1f3
+ pkgs/by-name/ta/tasks-org/package.nix | 98 +++++++++++++++++++++++++++
+ 1 file changed, 98 insertions(+)
+ create mode 100644 pkgs/by-name/ta/tasks-org/package.nix
+
+diff --git a/pkgs/by-name/ta/tasks-org/package.nix b/pkgs/by-name/ta/tasks-org/package.nix
+new file mode 100644
+index 000000000000..dcf2c1daaae7
+--- /dev/null
++++ b/pkgs/by-name/ta/tasks-org/package.nix
+@@ -0,0 +1,98 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  autoPatchelfHook,
++  makeWrapper,
++  zlib,
++  libgcc,
++  libGL,
++  fontconfig,
++  freetype,
++  wayland,
++  alsa-lib,
++  libx11,
++  libxext,
++  libxrender,
++  libxtst,
++  libxi,
++  glib,
++  libxkbcommon,
++  dbus,
++}:
++
++let
++  version = "15.15";
++  fullVersion = if lib.length (lib.splitVersion version) == 2 then "${version}.0" else version;
++in
++stdenv.mkDerivation {
++  pname = "tasks-org";
++  inherit version;
++
++  src = fetchurl {
++    url = "https://github.com/tasks/tasks/releases/download/${version}/tasks-org-${fullVersion}-linux-amd64.tar.gz";
++    hash = "sha256-tVYGJycaDd1M5ytVUSkWnSbWCiUCM6bc3h4PnukNQck=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    makeWrapper
++  ];
++
++  buildInputs = [
++    zlib
++    libgcc
++    stdenv.cc.cc.lib
++    libGL
++    fontconfig
++    freetype
++    wayland
++    alsa-lib
++    libx11
++    libxext
++    libxrender
++    libxtst
++    libxi
++    glib
++    libxkbcommon
++  ];
++
++  sourceRoot = "tasks-org-${fullVersion}";
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/lib $out/share
++
++    cp bin/tasks-org $out/bin/
++    cp -r lib/* $out/lib/
++    cp -r share/* $out/share/
++
++    # Fix hardcoded path in desktop entry
++    substituteInPlace $out/share/applications/org.tasks.desktop \
++      --replace-fail "/usr/lib/tasksorg-llc/tasks-org/bin/tasks-org" "$out/bin/tasks-org"
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    wrapProgram $out/bin/tasks-org \
++      --prefix LD_LIBRARY_PATH : "$out/lib/runtime/lib:$out/lib/runtime/lib/server:${lib.makeLibraryPath [ dbus ]}"
++  '';
++
++  meta = {
++    description = "Tasks.org - Astrid Tasks successor, task management app";
++    homepage = "https://tasks.org";
++    license = lib.licenses.gpl3Only;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = [ lib.maintainers.repparw ];
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "tasks-org";
++  };
++}
