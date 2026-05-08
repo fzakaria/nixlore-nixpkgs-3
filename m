@@ -1,127 +1,27 @@
-From: "repparw" <ubritos@gmail.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tasks-org: init at 15.15
-Date: Fri, 08 May 2026 23:51:55 +0000
-Message-ID: <518221.patch.122a09c3db42@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tasks-org: init at 15.15
+Date: Fri, 08 May 2026 23:57:04 +0000
+Message-ID: <518221.r4256051314@nixpkgs.nixlore.dev>
 In-Reply-To: <518221@nixpkgs.nixlore.dev>
 References: <518221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518221/commits/122a09c3db42ae44d03356f54a587e33d2eee6b1
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518221#pullrequestreview-4256051314
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260508235704.-MQYZHtpD47ANJE5RE89cVfZR5WupX4ByXYv6GeG0hM@z>
 
-Assisted-by: opencode (deepseek-v4-flash-free)
-Assisted-by: ChatGPT (GPT-6)
-Assisted-by: Codex (gpt-6.2-sol)
-Assisted-by: Codex (gpt-6.3-astra)
+## Pull request overview
+
+Adds a new Nixpkgs package for the Tasks.org Linux desktop release (Compose Desktop/JVM), enabling installation and launching via Nix/NixOS.
+
+**Changes:**
+- Introduces `pkgs/by-name/ta/tasks-org/package.nix` to fetch and install the upstream prebuilt `linux-amd64` tarball for version 15.4.1.
+- Uses `autoPatchelfHook` plus a wrapper to help the bundled runtime find required shared libraries.
+- Patches the upstream desktop entry to point at the Nix store-installed executable path.
+
 ---
- pkgs/by-name/ta/tasks-org/package.nix | 98 +++++++++++++++++++++++++++
- 1 file changed, 98 insertions(+)
- create mode 100644 pkgs/by-name/ta/tasks-org/package.nix
 
-diff --git a/pkgs/by-name/ta/tasks-org/package.nix b/pkgs/by-name/ta/tasks-org/package.nix
-new file mode 100644
-index 000000000000..dcf2c1daaae7
---- /dev/null
-+++ b/pkgs/by-name/ta/tasks-org/package.nix
-@@ -0,0 +1,98 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  autoPatchelfHook,
-+  makeWrapper,
-+  zlib,
-+  libgcc,
-+  libGL,
-+  fontconfig,
-+  freetype,
-+  wayland,
-+  alsa-lib,
-+  libx11,
-+  libxext,
-+  libxrender,
-+  libxtst,
-+  libxi,
-+  glib,
-+  libxkbcommon,
-+  dbus,
-+}:
-+
-+let
-+  version = "15.15";
-+  fullVersion = if lib.length (lib.splitVersion version) == 2 then "${version}.0" else version;
-+in
-+stdenv.mkDerivation {
-+  pname = "tasks-org";
-+  inherit version;
-+
-+  src = fetchurl {
-+    url = "https://github.com/tasks/tasks/releases/download/${version}/tasks-org-${fullVersion}-linux-amd64.tar.gz";
-+    hash = "sha256-tVYGJycaDd1M5ytVUSkWnSbWCiUCM6bc3h4PnukNQck=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    zlib
-+    libgcc
-+    stdenv.cc.cc.lib
-+    libGL
-+    fontconfig
-+    freetype
-+    wayland
-+    alsa-lib
-+    libx11
-+    libxext
-+    libxrender
-+    libxtst
-+    libxi
-+    glib
-+    libxkbcommon
-+  ];
-+
-+  sourceRoot = "tasks-org-${fullVersion}";
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/lib $out/share
-+
-+    cp bin/tasks-org $out/bin/
-+    cp -r lib/* $out/lib/
-+    cp -r share/* $out/share/
-+
-+    # Fix hardcoded path in desktop entry
-+    substituteInPlace $out/share/applications/org.tasks.desktop \
-+      --replace-fail "/usr/lib/tasksorg-llc/tasks-org/bin/tasks-org" "$out/bin/tasks-org"
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/tasks-org \
-+      --prefix LD_LIBRARY_PATH : "$out/lib/runtime/lib:$out/lib/runtime/lib/server:${lib.makeLibraryPath [ dbus ]}"
-+  '';
-+
-+  meta = {
-+    description = "Tasks.org - Astrid Tasks successor, task management app";
-+    homepage = "https://tasks.org";
-+    license = lib.licenses.gpl3Only;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    maintainers = [ lib.maintainers.repparw ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "tasks-org";
-+  };
-+}
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
