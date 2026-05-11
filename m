@@ -1,117 +1,98 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] make-desktopitem: inherit lib functions into global scope
-Date: Mon, 11 May 2026 20:14:56 +0000
-Message-ID: <519141.patch.5d3dda23759a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] replaceVarsWith: inherit lib functions into global scope
+Date: Mon, 11 May 2026 20:14:57 +0000
+Message-ID: <519141.patch.a9feb0d8eaad@nixpkgs.nixlore.dev>
 In-Reply-To: <519141@nixpkgs.nixlore.dev>
 References: <519141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141/commits/5d3dda23759a6c3e7ef51443f55111bfec2b2b32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141/commits/a9feb0d8eaad7364a6981504c30468e32855149d
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../make-desktopitem/default.nix              | 41 +++++++++++++------
- 1 file changed, 28 insertions(+), 13 deletions(-)
+ .../replace-vars/replace-vars-with.nix        | 42 ++++++++++++-------
+ 1 file changed, 27 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/build-support/make-desktopitem/default.nix b/pkgs/build-support/make-desktopitem/default.nix
-index 2d301e4e1a5c..812c2714107d 100644
---- a/pkgs/build-support/make-desktopitem/default.nix
-+++ b/pkgs/build-support/make-desktopitem/default.nix
-@@ -72,7 +72,22 @@
-   When adding a new value, don't forget to update the Version field below!
-   See https://specifications.freedesktop.org/desktop-entry-spec/latest
- */
--lib.makeOverridable (
+diff --git a/pkgs/build-support/replace-vars/replace-vars-with.nix b/pkgs/build-support/replace-vars/replace-vars-with.nix
+index 340c37186908..bb23521093a0 100644
+--- a/pkgs/build-support/replace-vars/replace-vars-with.nix
++++ b/pkgs/build-support/replace-vars/replace-vars-with.nix
+@@ -1,5 +1,25 @@
+ { lib, stdenvNoCC }:
+ 
 +let
 +  inherit (lib)
-+    any
 +    attrNames
-+    boolToString
++    attrsToList
++    concatLists
 +    concatStringsSep
++    defaultTo
++    escapeShellArg
 +    filter
-+    hasInfix
-+    isBool
-+    isList
-+    makeOverridable
++    intersectAttrs
++    length
 +    mapAttrsToList
-+    pipe
 +    ;
++  # We use `--replace-fail` instead of `--subst-var-by` so that if the thing isn't there, we fail.
++  subst-var-by = name: value: [
++    "--replace-fail"
++    (escapeShellArg "@${name}@")
++    (escapeShellArg (defaultTo "@${name}@" value))
++  ];
 +in
-+makeOverridable (
-   {
-     name, # The name of the desktop file
-     destination ? "/share/applications",
-@@ -111,8 +126,8 @@ lib.makeOverridable (
-       value:
-       if value == null then
-         null
--      else if builtins.isBool value then
--        lib.boolToString value
-+      else if isBool value then
-+        boolToString value
-       else
-         throw "makeDesktopItem: value must be a boolean or null!";
+ /**
+   `replaceVarsWith` is a wrapper around the [bash function `substitute`](https://nixos.org/manual/nixpkgs/stable/#fun-substitute)
+   in the stdenv. It allows for terse replacement of names in the specified path, while checking
+@@ -57,24 +77,17 @@
+ }@attrs:
  
-@@ -120,14 +135,14 @@ lib.makeOverridable (
-     # Technically, it's possible to escape semicolons in values with \;, but this is currently not implemented.
-     renderList =
-       key: value:
--      if !builtins.isList value then
-+      if !isList value then
-         throw "makeDesktopItem: value for ${key} must be a list!"
--      else if builtins.any (item: lib.hasInfix ";" item) value then
-+      else if any (item: hasInfix ";" item) value then
-         throw "makeDesktopItem: values in ${key} list must not contain semicolons!"
-       else if value == [ ] then
-         null
-       else
--        builtins.concatStringsSep ";" value;
-+        concatStringsSep ";" value;
+ let
+-  # We use `--replace-fail` instead of `--subst-var-by` so that if the thing isn't there, we fail.
+-  subst-var-by = name: value: [
+-    "--replace-fail"
+-    (lib.escapeShellArg "@${name}@")
+-    (lib.escapeShellArg (lib.defaultTo "@${name}@" value))
+-  ];
+-
+-  substitutions = lib.concatLists (lib.mapAttrsToList subst-var-by replacements);
++  substitutions = concatLists (mapAttrsToList subst-var-by replacements);
  
-     # The [Desktop Entry] section of the desktop file, as an attribute set.
-     # Please keep in spec order.
-@@ -146,7 +161,7 @@ lib.makeOverridable (
-       "Exec" = exec;
-       "Path" = path;
-       "Terminal" = boolOrNullToString terminal;
--      "Actions" = renderList "actions" (builtins.attrNames actions);
-+      "Actions" = renderList "actions" (attrNames actions);
-       "MimeType" = renderList "mimeTypes" mimeTypes;
-       "Categories" = renderList "categories" categories;
-       "Implements" = renderList "implements" implements;
-@@ -168,10 +183,10 @@ lib.makeOverridable (
-     # Null values are intentionally left out.
-     renderSection =
-       sectionName: attrs:
--      lib.pipe attrs [
--        (lib.mapAttrsToList renderLine)
--        (builtins.filter (v: v != null))
--        (builtins.concatStringsSep "\n")
-+      pipe attrs [
-+        (mapAttrsToList renderLine)
-+        (filter (v: v != null))
-+        (concatStringsSep "\n")
-         (section: ''
-           [${sectionName}]
-           ${section}
-@@ -193,7 +208,7 @@ lib.makeOverridable (
-         "Exec" = exec;
-       };
-     renderAction = name: attrs: renderSection "Desktop Action ${name}" (preprocessAction attrs);
--    actionsRendered = lib.mapAttrsToList renderAction actions;
-+    actionsRendered = mapAttrsToList renderAction actions;
+   left-overs = map ({ name, ... }: name) (
+-    builtins.filter ({ value, ... }: value == null) (lib.attrsToList replacements)
++    filter ({ value, ... }: value == null) (attrsToList replacements)
+   );
  
-     extension = if type == "Directory" then "directory" else "desktop";
-     content = [ mainSectionRendered ] ++ actionsRendered;
-@@ -201,7 +216,7 @@ lib.makeOverridable (
-   writeTextFile {
-     name = "${name}.${extension}";
-     destination = "${destination}/${name}.${extension}";
--    text = builtins.concatStringsSep "\n" content;
-+    text = concatStringsSep "\n" content;
-     checkPhase = ''${buildPackages.desktop-file-utils}/bin/desktop-file-validate "$target"'';
-   }
- )
+   optionalAttrs =
+-    if (builtins.intersectAttrs attrs forcedAttrs == { }) then
++    if (intersectAttrs attrs forcedAttrs == { }) then
+       removeAttrs attrs [ "replacements" ]
+     else
+-      throw "Passing any of ${builtins.concatStringsSep ", " (builtins.attrNames forcedAttrs)} to replaceVarsWith is not supported.";
++      throw "Passing any of ${concatStringsSep ", " (attrNames forcedAttrs)} to replaceVarsWith is not supported.";
+ 
+   forcedAttrs = {
+     doCheck = true;
+@@ -93,7 +106,7 @@ let
+           mkdir -p $out/$dir
+       fi
+ 
+-      substitute "$src" "$target" ${lib.concatStringsSep " " substitutions}
++      substitute "$src" "$target" ${concatStringsSep " " substitutions}
+ 
+       if test -n "$isExecutable"; then
+           chmod +x $target
+@@ -105,9 +118,8 @@ let
+     # Look for Nix identifiers surrounded by `@` that aren't substituted.
+     checkPhase =
+       let
+-        lookahead =
+-          if builtins.length left-overs == 0 then "" else "(?!${builtins.concatStringsSep "|" left-overs}@)";
+-        regex = lib.escapeShellArg "@${lookahead}[a-zA-Z_][0-9A-Za-z_'-]*@";
++        lookahead = if length left-overs == 0 then "" else "(?!${concatStringsSep "|" left-overs}@)";
++        regex = escapeShellArg "@${lookahead}[a-zA-Z_][0-9A-Za-z_'-]*@";
+       in
+       ''
+         runHook preCheck
