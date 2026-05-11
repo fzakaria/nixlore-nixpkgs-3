@@ -1,539 +1,149 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] fetchgit: inherit lib functions into global scope
-Date: Mon, 11 May 2026 20:14:54 +0000
-Message-ID: <519141.patch.bc83813710c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] fetchurl: inherit lib functions into global scope
+Date: Mon, 11 May 2026 20:14:55 +0000
+Message-ID: <519141.patch.be500fc18574@nixpkgs.nixlore.dev>
 In-Reply-To: <519141@nixpkgs.nixlore.dev>
 References: <519141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141/commits/bc83813710c19ead16124bccfeda665c596d940c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141/commits/be500fc185740fab3ff4dd6a956760f75f89e73b
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchgit/default.nix | 466 +++++++++++++-----------
- 1 file changed, 244 insertions(+), 222 deletions(-)
+ pkgs/build-support/fetchurl/default.nix | 41 +++++++++++++------------
+ 1 file changed, 22 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-index d3cfa441c50c..6024ac557cec 100644
---- a/pkgs/build-support/fetchgit/default.nix
-+++ b/pkgs/build-support/fetchgit/default.nix
-@@ -8,17 +8,41 @@
- }:
+diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+index 19aa80517f38..e33d391730cb 100644
+--- a/pkgs/build-support/fetchurl/default.nix
++++ b/pkgs/build-support/fetchurl/default.nix
+@@ -9,18 +9,22 @@
  
  let
-+  inherit (lib)
-+    concatStringsSep
-+    defaultTo
-+    elemAt
-+    extendMkDerivation
-+    fakeHash
-+    hasInfix
-+    hasPrefix
-+    head
-+    isList
-+    makeOverridable
-+    match
-+    optional
-+    optionalString
-+    optionals
-+    revOrTag
-+    ;
-+  inherit (lib.fetchers) withNormalizedHash proxyImpureEnvVars;
-+  inherit (lib.strings) sanitizeDerivationName;
-+  inherit (lib.sources) shortRev;
+   defaultNativeBuildInputs = [ curl ];
 +
-   urlToName =
-+    let
-+      inherit (lib.sources) urlToName;
-+    in
-     {
-       url,
-       rev,
-       append,
-     }:
-     let
--      shortRev = lib.sources.shortRev rev;
--      appendShort = lib.optionalString ((builtins.match "[a-f0-9]*" rev) != null) "-${shortRev}";
-+      rev' = shortRev rev;
-+      appendShort = optionalString ((match "[a-f0-9]*" rev) != null) "-${rev'}";
-     in
--    "${lib.sources.urlToName url}${if append == "" then appendShort else append}";
-+    "${urlToName url}${if append == "" then appendShort else append}";
+   inherit (lib)
++    attrNames
+     concatMap
++    concatMapStringsSep
+     elemAt
++    extendMkDerivation
+     fakeHash
+     fakeSha256
+     fakeSha512
+     filter
++    genAttrs
+     hasPrefix
+     head
+     isList
+     isString
+-    length
+     mapAttrs'
+     match
+     nameValuePair
+@@ -28,6 +32,9 @@ let
+     toShellVars
+     warn
+     ;
++  inherit (lib.fetchers) proxyImpureEnvVars;
++  inherit (lib.generators) toPretty;
++  inherit (lib.strings) escapeNixString;
+   nixpkgsVersion = lib.trivial.release;
  
-   getRevWithTag =
-     {
-@@ -35,254 +59,252 @@ let
-       # FIXME fetching HEAD if no rev or tag is provided is problematic at best
-       "HEAD";
+   mirrors = import ./mirrors.nix // {
+@@ -48,12 +55,12 @@ let
  
--  hasColonInfix = lib.hasInfix ":";
-+  hasColonInfix = hasInfix ":";
+   # Names of the master sites that are mirrored (i.e., "sourceforge",
+   # "gnu", etc.).
+-  sites = builtins.attrNames mirrors;
++  sites = attrNames mirrors;
+ 
+   # partially applied set of functions for each hash type
+   # this is indexed into with a prefix to avoid re-calling hasPrefix, since it
+   # takes advantage of partial application for performance reasons
+-  hasAlgoPrefix = lib.genAttrs [ "sha256" "sha1" "sha512" ] hasPrefix;
++  hasAlgoPrefix = genAttrs [ "sha256" "sha1" "sha512" ] hasPrefix;
+ 
+   matchColonInfix = match ".*:.*";
+   splitOnColon = match "([^:]+)[:](.*)";
+@@ -112,7 +119,7 @@ let
+       if u == [ ] then throw "urls is empty after rewriteURL (was ${toString urls})" else u;
+ 
+   impureEnvVars =
+-    lib.fetchers.proxyImpureEnvVars
++    proxyImpureEnvVars
+     ++ [
+       # This variable allows the user to pass additional options to curl
+       "NIX_CURL_FLAGS"
+@@ -129,7 +136,7 @@ let
+ 
  in
  
--lib.makeOverridable (
--  lib.extendMkDerivation {
--    constructDrv = stdenvNoCC.mkDerivation;
-+makeOverridable (extendMkDerivation {
-+  constructDrv = stdenvNoCC.mkDerivation;
+-lib.extendMkDerivation {
++extendMkDerivation {
+   constructDrv = stdenvNoCC.mkDerivation;
  
--    excludeDrvArgNames = [
--      # Additional stdenv.mkDerivation arguments from derived fetchers.
--      "derivationArgs"
-+  excludeDrvArgNames = [
-+    # Additional stdenv.mkDerivation arguments from derived fetchers.
-+    "derivationArgs"
+   excludeDrvArgNames = [
+@@ -228,13 +235,11 @@ lib.extendMkDerivation {
+     let
+       urls_ = rewriteAllUrls (
+         if urls == [ ] && url != "" then
+-          (
+-            if isString url then [ url ] else throw "`url` is not a string: ${lib.generators.toPretty { } urls}"
+-          )
++          (if isString url then [ url ] else throw "`url` is not a string: ${toPretty { } urls}")
+         else if urls != [ ] && url == "" then
+-          (if isList urls then urls else throw "`urls` is not a list: ${lib.generators.toPretty { } urls}")
++          (if isList urls then urls else throw "`urls` is not a list: ${toPretty { } urls}")
+         else
+-          throw "fetchurl requires either `url` or `urls` to be set: ${lib.generators.toPretty { } args}"
++          throw "fetchurl requires either `url` or `urls` to be set: ${toPretty { } args}"
+       );
  
--      # Hashes, handled by `lib.fetchers.withNormalizedHash`
--      # whose outputs contain outputHash* attributes.
--      # Use `hash` when overriding with `<pkg>.overrideAttrs`.
--      "sha256"
--    ];
-+    # Hashes, handled by `lib.fetchers.withNormalizedHash`
-+    # whose outputs contain outputHash* attributes.
-+    # Use `hash` when overriding with `<pkg>.overrideAttrs`.
-+    "sha256"
-+  ];
+       # If any hash is set, ensure all the others aren't set. Make sure that each
+@@ -254,7 +259,7 @@ lib.extendMkDerivation {
+           if outputHashAlgo != "" then
+             { inherit outputHashAlgo outputHash; }
+           else
+-            throw "fetchurl was passed outputHash without outputHashAlgo: ${lib.generators.toPretty { } urls_}"
++            throw "fetchurl was passed outputHash without outputHashAlgo: ${toPretty { } urls_}"
+         else if sha512 != "" && (hash == "" && outputHash == "" && sha1 == "" && sha256 == "") then
+           {
+             outputHashAlgo = "sha512";
+@@ -274,14 +279,14 @@ lib.extendMkDerivation {
+             sha512
+           ] != [ ]
+         then
+-          throw "multiple hashes passed to fetchurl: ${lib.generators.toPretty { } urls_}"
++          throw "multiple hashes passed to fetchurl: ${toPretty { } urls_}"
+         else if cacert != null then
+           {
+             outputHashAlgo = null;
+             outputHash = fakeHash;
+           }
+         else
+-          throw "fetchurl requires a hash for fixed-output derivation: ${lib.generators.toPretty { } urls_}";
++          throw "fetchurl requires a hash for fixed-output derivation: ${toPretty { } urls_}";
  
--    extendDrvArgs =
--      finalAttrs:
--      lib.fetchers.withNormalizedHash { } (
--        # NOTE Please document parameter additions or changes in
--        #   ../../../doc/build-helpers/fetchers.chapter.md
--        {
--          url,
--          tag ? null,
--          rev ? null,
--          name ? urlToName {
--            inherit url;
--            rev = lib.revOrTag finalAttrs.revCustom finalAttrs.tag;
--            # when rootDir is specified, avoid invalidating the result when rev changes
--            append = if rootDir != "" then "-${lib.strings.sanitizeDerivationName rootDir}" else "";
--          },
--          # When null, will default to: `deepClone || fetchTags`
--          leaveDotGit ? null,
--          outputHash ? lib.fakeHash,
--          outputHashAlgo ? null,
--          fetchSubmodules ? true,
--          deepClone ? false,
--          branchName ? null,
--          # When null, will default to: `lib.optional (rootdir != "") rootdir`
--          sparseCheckout ? null,
--          # When null, will default to: `rootDir != ""`
--          nonConeMode ? null,
--          nativeBuildInputs ? [ ],
--          # Shell code executed before the file has been fetched.  This, in
--          # particular, can do things like set NIX_PREFETCH_GIT_CHECKOUT_HOOK to
--          # run operations between the checkout completing and deleting the .git
--          # directory.
--          preFetch ? "",
--          # Shell code executed after `git checkout` and before .git directory removal/sanitization.
--          postCheckout ? "",
--          # Shell code executed after the file has been fetched
--          # successfully. This can do things like check or transform the file.
--          postFetch ? "",
--          preferLocalBuild ? true,
--          fetchLFS ? false,
--          # Shell code to build a netrc file for BASIC auth
--          netrcPhase ? null,
--          # Impure env vars (https://nixos.org/nix/manual/#sec-advanced-attributes)
--          # needed for netrcPhase
--          netrcImpureEnvVars ? [ ],
--          passthru ? { },
--          meta ? { },
--          allowedRequisites ? null,
--          # fetch all tags after tree (useful for git describe)
--          fetchTags ? false,
--          # make this subdirectory the root of the result
--          rootDir ? "",
--          # GIT_CONFIG_GLOBAL (as a file)
--          gitConfigFile ? config.gitConfigFile,
--          # Additional stdenvNoCC.mkDerivation arguments.
--          # It is typically for derived fetchers to pass down additional arguments,
--          # and the specified arguments have lower precedence than other mkDerivation arguments.
--          derivationArgs ? { },
--        }:
-+  extendDrvArgs =
-+    finalAttrs:
-+    withNormalizedHash { } (
-+      # NOTE Please document parameter additions or changes in
-+      #   ../../../doc/build-helpers/fetchers.chapter.md
-+      {
-+        url,
-+        tag ? null,
-+        rev ? null,
-+        name ? urlToName {
-+          inherit url;
-+          rev = revOrTag finalAttrs.revCustom finalAttrs.tag;
-+          # when rootDir is specified, avoid invalidating the result when rev changes
-+          append = if rootDir != "" then "-${sanitizeDerivationName rootDir}" else "";
-+        },
-+        # When null, will default to: `deepClone || fetchTags`
-+        leaveDotGit ? null,
-+        outputHash ? fakeHash,
-+        outputHashAlgo ? null,
-+        fetchSubmodules ? true,
-+        deepClone ? false,
-+        branchName ? null,
-+        # When null, will default to: `lib.optional (rootdir != "") rootdir`
-+        sparseCheckout ? null,
-+        # When null, will default to: `rootDir != ""`
-+        nonConeMode ? null,
-+        nativeBuildInputs ? [ ],
-+        # Shell code executed before the file has been fetched.  This, in
-+        # particular, can do things like set NIX_PREFETCH_GIT_CHECKOUT_HOOK to
-+        # run operations between the checkout completing and deleting the .git
-+        # directory.
-+        preFetch ? "",
-+        # Shell code executed after `git checkout` and before .git directory removal/sanitization.
-+        postCheckout ? "",
-+        # Shell code executed after the file has been fetched
-+        # successfully. This can do things like check or transform the file.
-+        postFetch ? "",
-+        preferLocalBuild ? true,
-+        fetchLFS ? false,
-+        # Shell code to build a netrc file for BASIC auth
-+        netrcPhase ? null,
-+        # Impure env vars (https://nixos.org/nix/manual/#sec-advanced-attributes)
-+        # needed for netrcPhase
-+        netrcImpureEnvVars ? [ ],
-+        passthru ? { },
-+        meta ? { },
-+        allowedRequisites ? null,
-+        # fetch all tags after tree (useful for git describe)
-+        fetchTags ? false,
-+        # make this subdirectory the root of the result
-+        rootDir ? "",
-+        # GIT_CONFIG_GLOBAL (as a file)
-+        gitConfigFile ? config.gitConfigFile,
-+        # Additional stdenvNoCC.mkDerivation arguments.
-+        # It is typically for derived fetchers to pass down additional arguments,
-+        # and the specified arguments have lower precedence than other mkDerivation arguments.
-+        derivationArgs ? { },
-+      }:
- 
--        /*
--          NOTE:
--          fetchgit has one problem: git fetch only works for refs.
--          This is because fetching arbitrary (maybe dangling) commits creates garbage collection risks
--          and checking whether a commit belongs to a ref is expensive. This may
--          change in the future when some caching is added to git (?)
--          Usually refs are either tags (refs/tags/*) or branches (refs/heads/*)
--          Cloning branches will make the hash check fail when there is an update.
--          But not all patches we want can be accessed by tags.
-+      /*
-+        NOTE:
-+        fetchgit has one problem: git fetch only works for refs.
-+        This is because fetching arbitrary (maybe dangling) commits creates garbage collection risks
-+        and checking whether a commit belongs to a ref is expensive. This may
-+        change in the future when some caching is added to git (?)
-+        Usually refs are either tags (refs/tags/*) or branches (refs/heads/*)
-+        Cloning branches will make the hash check fail when there is an update.
-+        But not all patches we want can be accessed by tags.
- 
--          The workaround is getting the last n commits so that it's likely that they
--          still contain the hash we want.
-+        The workaround is getting the last n commits so that it's likely that they
-+        still contain the hash we want.
- 
--          for now : increase depth iteratively (TODO)
-+        for now : increase depth iteratively (TODO)
- 
--          real fix: ask git folks to add a
--          git fetch $HASH contained in $BRANCH
--          facility because checking that $HASH is contained in $BRANCH is less
--          expensive than fetching --depth $N.
--          Even if git folks implemented this feature soon it may take years until
--          server admins start using the new version?
--        */
-+        real fix: ask git folks to add a
-+        git fetch $HASH contained in $BRANCH
-+        facility because checking that $HASH is contained in $BRANCH is less
-+        expensive than fetching --depth $N.
-+        Even if git folks implemented this feature soon it may take years until
-+        server admins start using the new version?
-+      */
- 
--        let
--          finalHashHasColon = hasColonInfix finalAttrs.hash;
--          finalHashColonMatch = lib.match "([^:]+)[:](.*)" finalAttrs.hash;
--        in
-+      let
-+        finalHashHasColon = hasColonInfix finalAttrs.hash;
-+        finalHashColonMatch = match "([^:]+)[:](.*)" finalAttrs.hash;
-+      in
- 
--        derivationArgs
--        // {
--          __structuredAttrs = true;
-+      derivationArgs
-+      // {
-+        __structuredAttrs = true;
- 
--          inherit name;
-+        inherit name;
- 
--          builder = ./builder.sh;
--          fetcher = ./nix-prefetch-git;
-+        builder = ./builder.sh;
-+        fetcher = ./nix-prefetch-git;
- 
--          nativeBuildInputs = [
--            git
--            cacert
--          ]
--          ++ lib.optionals fetchLFS [ git-lfs ]
--          ++ nativeBuildInputs;
-+        nativeBuildInputs = [
-+          git
-+          cacert
-+        ]
-+        ++ optionals fetchLFS [ git-lfs ]
-+        ++ nativeBuildInputs;
- 
--          strictDeps = true;
-+        strictDeps = true;
- 
--          hash =
--            if outputHashAlgo == null || outputHash == "" || lib.hasPrefix outputHashAlgo outputHash then
--              outputHash
--            else
--              "${outputHashAlgo}:${outputHash}";
-+        hash =
-+          if outputHashAlgo == null || outputHash == "" || hasPrefix outputHashAlgo outputHash then
-+            outputHash
-+          else
-+            "${outputHashAlgo}:${outputHash}";
- 
--          outputHash =
--            if finalAttrs.hash == "" then
--              lib.fakeHash
--            else if finalHashHasColon then
--              lib.elemAt finalHashColonMatch 1
--            else
--              finalAttrs.hash;
--          outputHashAlgo = if finalHashHasColon then lib.head finalHashColonMatch else null;
--          outputHashMode = "recursive";
-+        outputHash =
-+          if finalAttrs.hash == "" then
-+            fakeHash
-+          else if finalHashHasColon then
-+            elemAt finalHashColonMatch 1
-+          else
-+            finalAttrs.hash;
-+        outputHashAlgo = if finalHashHasColon then head finalHashColonMatch else null;
-+        outputHashMode = "recursive";
- 
--          sparseCheckout =
--            let
--              default = lib.optional (finalAttrs.rootDir != "") finalAttrs.rootDir;
--            in
--            lib.defaultTo default sparseCheckout;
--          sparseCheckoutText =
--            # Changed to throw on 2023-06-04
--            assert (
--              lib.isList finalAttrs.sparseCheckout
--              || throw "Please provide directories/patterns for sparse checkout as a list of strings. Passing a (multi-line) string is not supported any more."
--            );
--            assert finalAttrs.nonConeMode -> (finalAttrs.sparseCheckout != [ ]);
--            # git-sparse-checkout(1) says:
--            # > When the --stdin option is provided, the directories or patterns are read
--            # > from standard in as a newline-delimited list instead of from the arguments.
--            builtins.concatStringsSep "\n" finalAttrs.sparseCheckout;
-+        sparseCheckout =
-+          let
-+            default = optional (finalAttrs.rootDir != "") finalAttrs.rootDir;
-+          in
-+          defaultTo default sparseCheckout;
-+        sparseCheckoutText =
-+          # Changed to throw on 2023-06-04
-+          assert (
-+            isList finalAttrs.sparseCheckout
-+            || throw "Please provide directories/patterns for sparse checkout as a list of strings. Passing a (multi-line) string is not supported any more."
-+          );
-+          assert finalAttrs.nonConeMode -> (finalAttrs.sparseCheckout != [ ]);
-+          # git-sparse-checkout(1) says:
-+          # > When the --stdin option is provided, the directories or patterns are read
-+          # > from standard in as a newline-delimited list instead of from the arguments.
-+          concatStringsSep "\n" finalAttrs.sparseCheckout;
- 
--          inherit
--            url
--            fetchLFS
--            fetchSubmodules
--            deepClone
--            branchName
--            preFetch
--            postCheckout
--            postFetch
--            fetchTags
--            rootDir
--            gitConfigFile
--            ;
--          leaveDotGit =
--            if leaveDotGit != null then
--              assert rootDir != "" -> !leaveDotGit;
--              leaveDotGit
--            else
--              deepClone || fetchTags;
--          nonConeMode = lib.defaultTo (finalAttrs.rootDir != "") nonConeMode;
--          inherit tag;
--          revCustom = rev;
--          rev = getRevWithTag {
--            inherit (finalAttrs) tag;
--            rev = finalAttrs.revCustom;
--          };
-+        inherit
-+          url
-+          fetchLFS
-+          fetchSubmodules
-+          deepClone
-+          branchName
-+          preFetch
-+          postCheckout
-+          postFetch
-+          fetchTags
-+          rootDir
-+          gitConfigFile
-+          ;
-+        leaveDotGit =
-+          if leaveDotGit != null then
-+            assert rootDir != "" -> !leaveDotGit;
-+            leaveDotGit
-+          else
-+            deepClone || fetchTags;
-+        nonConeMode = defaultTo (finalAttrs.rootDir != "") nonConeMode;
-+        inherit tag;
-+        revCustom = rev;
-+        rev = getRevWithTag {
-+          inherit (finalAttrs) tag;
-+          rev = finalAttrs.revCustom;
-+        };
- 
--          postHook =
--            if netrcPhase == null then
--              null
--            else
--              ''
--                ${netrcPhase}
--                # required that git uses the netrc file
--                mv {,.}netrc
--                export NETRC=$PWD/.netrc
--                export HOME=$PWD
--              '';
-+        postHook =
-+          if netrcPhase == null then
-+            null
-+          else
-+            ''
-+              ${netrcPhase}
-+              # required that git uses the netrc file
-+              mv {,.}netrc
-+              export NETRC=$PWD/.netrc
-+              export HOME=$PWD
-+            '';
- 
--          impureEnvVars =
--            lib.fetchers.proxyImpureEnvVars
--            ++ netrcImpureEnvVars
--            ++ [
--              "GIT_PROXY_COMMAND"
--              "NIX_GIT_SSL_CAINFO"
--              "SOCKS_SERVER"
-+        impureEnvVars =
-+          proxyImpureEnvVars
-+          ++ netrcImpureEnvVars
-+          ++ [
-+            "GIT_PROXY_COMMAND"
-+            "NIX_GIT_SSL_CAINFO"
-+            "SOCKS_SERVER"
- 
--              # This is a parameter intended to be set by setup hooks or preFetch
--              # scripts that want per-URL control over HTTP proxies used by Git
--              # (if per-URL control isn't needed, `http_proxy` etc. will
--              # suffice). It must be a whitespace-separated (with backslash as an
--              # escape character) list of pairs like this:
--              #
--              #   http://domain1/path1 proxy1 https://domain2/path2 proxy2
--              #
--              # where the URLs are as documented in the `git-config` manual page
--              # under `http.<url>.*`, and the proxies are as documented on the
--              # same page under `http.proxy`.
--              "FETCHGIT_HTTP_PROXIES"
--            ];
-+            # This is a parameter intended to be set by setup hooks or preFetch
-+            # scripts that want per-URL control over HTTP proxies used by Git
-+            # (if per-URL control isn't needed, `http_proxy` etc. will
-+            # suffice). It must be a whitespace-separated (with backslash as an
-+            # escape character) list of pairs like this:
-+            #
-+            #   http://domain1/path1 proxy1 https://domain2/path2 proxy2
-+            #
-+            # where the URLs are as documented in the `git-config` manual page
-+            # under `http.<url>.*`, and the proxies are as documented on the
-+            # same page under `http.proxy`.
-+            "FETCHGIT_HTTP_PROXIES"
-+          ];
- 
--          outputChecks.out = {
--            ${if allowedRequisites != null then "allowedRequisites" else null} = allowedRequisites;
--          };
-+        outputChecks.out = {
-+          ${if allowedRequisites != null then "allowedRequisites" else null} = allowedRequisites;
-+        };
- 
--          inherit preferLocalBuild;
-+        inherit preferLocalBuild;
- 
--          meta = meta // {
--            identifiers = {
--              purlParts = {
--                type = "generic";
--                # https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/types-doc/generic-definition.md
--                spec = "${name}?vcs_url=${url}@${(lib.revOrTag rev tag)}";
--              };
--            }
--            // meta.identifiers or { };
--          };
-+        meta = meta // {
-+          identifiers = {
-+            purlParts = {
-+              type = "generic";
-+              # https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/types-doc/generic-definition.md
-+              spec = "${name}?vcs_url=${url}@${(revOrTag rev tag)}";
-+            };
-+          }
-+          // meta.identifiers or { };
-+        };
- 
--          env = derivationArgs.env or { } // {
--            NIX_PREFETCH_GIT_CHECKOUT_HOOK = finalAttrs.postCheckout;
--          };
-+        env = derivationArgs.env or { } // {
-+          NIX_PREFETCH_GIT_CHECKOUT_HOOK = finalAttrs.postCheckout;
-+        };
- 
--          passthru = {
--            gitRepoUrl = url;
--          }
--          // passthru;
-+        passthru = {
-+          gitRepoUrl = url;
-         }
--      );
-+        // passthru;
-+      }
-+    );
- 
--    # No ellipsis.
--    inheritFunctionArgs = false;
--  }
--)
-+  # No ellipsis.
-+  inheritFunctionArgs = false;
-+})
- // {
-   inherit getRevWithTag;
- }
+       finalHashHasColon = matchColonInfix finalAttrs.hash != null;
+       finalHashColonMatch = splitOnColon finalAttrs.hash;
+@@ -357,12 +362,10 @@ lib.extendMkDerivation {
+         if isList curlOpts then
+           warn (
+             let
+-              url = toString (builtins.head urls_);
+-              curlOptsRepresentation = lib.generators.toPretty { multiline = false; } curlOpts;
+-              curlOptsAsStringRepresentation = lib.strings.escapeNixString (toString curlOpts);
+-              curlOptsListElementsRepresentation =
+-                lib.concatMapStringsSep " " lib.strings.escapeNixString
+-                  curlOpts;
++              url = toString (head urls_);
++              curlOptsRepresentation = toPretty { multiline = false; } curlOpts;
++              curlOptsAsStringRepresentation = escapeNixString (toString curlOpts);
++              curlOptsListElementsRepresentation = concatMapStringsSep " " escapeNixString curlOpts;
+             in
+             ''
+               fetchurl for ${url}: curlOpts is a list (${curlOptsRepresentation}), which is not supported anymore.
