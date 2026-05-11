@@ -1,125 +1,539 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] cc-wrapper: inherit lib functions into global scope
-Date: Mon, 11 May 2026 20:14:53 +0000
-Message-ID: <519141.patch.c0fc24aeadf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] fetchgit: inherit lib functions into global scope
+Date: Mon, 11 May 2026 20:14:54 +0000
+Message-ID: <519141.patch.bc83813710c1@nixpkgs.nixlore.dev>
 In-Reply-To: <519141@nixpkgs.nixlore.dev>
 References: <519141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141/commits/c0fc24aeadf32cd0a891636a68d2f716c81d0566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141/commits/bc83813710c19ead16124bccfeda665c596d940c
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/cc-wrapper/default.nix | 29 ++++++++++-------------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+ pkgs/build-support/fetchgit/default.nix | 466 +++++++++++++-----------
+ 1 file changed, 244 insertions(+), 222 deletions(-)
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 96671a6ea383..dd6976bd5f2a 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -92,23 +92,23 @@ let
-     escapeShellArgs
-     getBin
-     getDev
-+    getExe
-+    getExe'
-     getLib
-     getName
-     getVersion
--    hasPrefix
-     mapAttrsToList
-     optional
-     optionalAttrs
-     optionals
-     optionalString
-     removePrefix
--    removeSuffix
-     replaceStrings
-     toList
-     versionAtLeast
-     ;
+diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+index d3cfa441c50c..6024ac557cec 100644
+--- a/pkgs/build-support/fetchgit/default.nix
++++ b/pkgs/build-support/fetchgit/default.nix
+@@ -8,17 +8,41 @@
+ }:
  
--  inherit (stdenvNoCC) buildPlatform hostPlatform targetPlatform;
-+  inherit (stdenvNoCC) hostPlatform targetPlatform;
+ let
++  inherit (lib)
++    concatStringsSep
++    defaultTo
++    elemAt
++    extendMkDerivation
++    fakeHash
++    hasInfix
++    hasPrefix
++    head
++    isList
++    makeOverridable
++    match
++    optional
++    optionalString
++    optionals
++    revOrTag
++    ;
++  inherit (lib.fetchers) withNormalizedHash proxyImpureEnvVars;
++  inherit (lib.strings) sanitizeDerivationName;
++  inherit (lib.sources) shortRev;
++
+   urlToName =
++    let
++      inherit (lib.sources) urlToName;
++    in
+     {
+       url,
+       rev,
+       append,
+     }:
+     let
+-      shortRev = lib.sources.shortRev rev;
+-      appendShort = lib.optionalString ((builtins.match "[a-f0-9]*" rev) != null) "-${shortRev}";
++      rev' = shortRev rev;
++      appendShort = optionalString ((match "[a-f0-9]*" rev) != null) "-${rev'}";
+     in
+-    "${lib.sources.urlToName url}${if append == "" then appendShort else append}";
++    "${urlToName url}${if append == "" then appendShort else append}";
  
-   includeFortifyHeaders' =
-     if includeFortifyHeaders != null then
-@@ -131,9 +131,6 @@ let
-   cc_solib =
-     optionalString (!nativeTools) (getLib cc)
-     + optionalString (targetPlatform != hostPlatform) "/${targetPlatform.config}";
--  cc_bin =
--    optionalString (!nativeTools) (getBin cc)
--    + optionalString (targetPlatform != hostPlatform) "/${targetPlatform.config}";
+   getRevWithTag =
+     {
+@@ -35,254 +59,252 @@ let
+       # FIXME fetching HEAD if no rev or tag is provided is problematic at best
+       "HEAD";
  
-   # The wrapper scripts use 'cat' and 'grep', so we may need coreutils.
-   coreutils_bin = optionalString (!nativeTools) (getBin coreutils);
-@@ -145,7 +142,7 @@ let
-   # unstable implementation detail, however.
-   suffixSalt =
-     replaceStrings [ "-" "." ] [ "_" "_" ] targetPlatform.config
--    + lib.optionalString (targetPlatform.isDarwin && targetPlatform.isStatic) "_static";
-+    + optionalString (targetPlatform.isDarwin && targetPlatform.isStatic) "_static";
+-  hasColonInfix = lib.hasInfix ":";
++  hasColonInfix = hasInfix ":";
+ in
  
-   useGccForLibs =
-     useCcForLibs
-@@ -522,7 +519,7 @@ stdenvNoCC.mkDerivation {
+-lib.makeOverridable (
+-  lib.extendMkDerivation {
+-    constructDrv = stdenvNoCC.mkDerivation;
++makeOverridable (extendMkDerivation {
++  constructDrv = stdenvNoCC.mkDerivation;
  
-     include() {
-       printf -- '%s %s\n' "$1" "$2"
--      ${lib.optionalString useMacroPrefixMap ''
-+      ${optionalString useMacroPrefixMap ''
-         local scrubbed="$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-''${2#"$NIX_STORE"/*-}"
-         printf -- '-fmacro-prefix-map=%s=%s\n' "$2" "$scrubbed"
-       ''}
-@@ -764,7 +761,7 @@ stdenvNoCC.mkDerivation {
-         done
-       ''
-       + optionalString (libc.w32api or null != null) ''
--        include "${systemIncludeFlag}" "${lib.getDev libc.w32api}${
-+        include "${systemIncludeFlag}" "${getDev libc.w32api}${
-           libc.incdir or "/include/w32api"
-         }" >> $out/nix-support/libc-cflags
-       ''
-@@ -931,7 +928,7 @@ stdenvNoCC.mkDerivation {
+-    excludeDrvArgNames = [
+-      # Additional stdenv.mkDerivation arguments from derived fetchers.
+-      "derivationArgs"
++  excludeDrvArgNames = [
++    # Additional stdenv.mkDerivation arguments from derived fetchers.
++    "derivationArgs"
  
-     # For clang, this is handled in add-clang-cc-cflags-before.sh
-     + optionalString (!isClang && machineFlags != [ ]) ''
--      printf "%s\n" ${lib.escapeShellArgs machineFlags} >> $out/nix-support/cc-cflags-before
-+      printf "%s\n" ${escapeShellArgs machineFlags} >> $out/nix-support/cc-cflags-before
-     ''
+-      # Hashes, handled by `lib.fetchers.withNormalizedHash`
+-      # whose outputs contain outputHash* attributes.
+-      # Use `hash` when overriding with `<pkg>.overrideAttrs`.
+-      "sha256"
+-    ];
++    # Hashes, handled by `lib.fetchers.withNormalizedHash`
++    # whose outputs contain outputHash* attributes.
++    # Use `hash` when overriding with `<pkg>.overrideAttrs`.
++    "sha256"
++  ];
  
-     # TODO: categorize these and figure out a better place for them
-@@ -1022,14 +1019,14 @@ stdenvNoCC.mkDerivation {
+-    extendDrvArgs =
+-      finalAttrs:
+-      lib.fetchers.withNormalizedHash { } (
+-        # NOTE Please document parameter additions or changes in
+-        #   ../../../doc/build-helpers/fetchers.chapter.md
+-        {
+-          url,
+-          tag ? null,
+-          rev ? null,
+-          name ? urlToName {
+-            inherit url;
+-            rev = lib.revOrTag finalAttrs.revCustom finalAttrs.tag;
+-            # when rootDir is specified, avoid invalidating the result when rev changes
+-            append = if rootDir != "" then "-${lib.strings.sanitizeDerivationName rootDir}" else "";
+-          },
+-          # When null, will default to: `deepClone || fetchTags`
+-          leaveDotGit ? null,
+-          outputHash ? lib.fakeHash,
+-          outputHashAlgo ? null,
+-          fetchSubmodules ? true,
+-          deepClone ? false,
+-          branchName ? null,
+-          # When null, will default to: `lib.optional (rootdir != "") rootdir`
+-          sparseCheckout ? null,
+-          # When null, will default to: `rootDir != ""`
+-          nonConeMode ? null,
+-          nativeBuildInputs ? [ ],
+-          # Shell code executed before the file has been fetched.  This, in
+-          # particular, can do things like set NIX_PREFETCH_GIT_CHECKOUT_HOOK to
+-          # run operations between the checkout completing and deleting the .git
+-          # directory.
+-          preFetch ? "",
+-          # Shell code executed after `git checkout` and before .git directory removal/sanitization.
+-          postCheckout ? "",
+-          # Shell code executed after the file has been fetched
+-          # successfully. This can do things like check or transform the file.
+-          postFetch ? "",
+-          preferLocalBuild ? true,
+-          fetchLFS ? false,
+-          # Shell code to build a netrc file for BASIC auth
+-          netrcPhase ? null,
+-          # Impure env vars (https://nixos.org/nix/manual/#sec-advanced-attributes)
+-          # needed for netrcPhase
+-          netrcImpureEnvVars ? [ ],
+-          passthru ? { },
+-          meta ? { },
+-          allowedRequisites ? null,
+-          # fetch all tags after tree (useful for git describe)
+-          fetchTags ? false,
+-          # make this subdirectory the root of the result
+-          rootDir ? "",
+-          # GIT_CONFIG_GLOBAL (as a file)
+-          gitConfigFile ? config.gitConfigFile,
+-          # Additional stdenvNoCC.mkDerivation arguments.
+-          # It is typically for derived fetchers to pass down additional arguments,
+-          # and the specified arguments have lower precedence than other mkDerivation arguments.
+-          derivationArgs ? { },
+-        }:
++  extendDrvArgs =
++    finalAttrs:
++    withNormalizedHash { } (
++      # NOTE Please document parameter additions or changes in
++      #   ../../../doc/build-helpers/fetchers.chapter.md
++      {
++        url,
++        tag ? null,
++        rev ? null,
++        name ? urlToName {
++          inherit url;
++          rev = revOrTag finalAttrs.revCustom finalAttrs.tag;
++          # when rootDir is specified, avoid invalidating the result when rev changes
++          append = if rootDir != "" then "-${sanitizeDerivationName rootDir}" else "";
++        },
++        # When null, will default to: `deepClone || fetchTags`
++        leaveDotGit ? null,
++        outputHash ? fakeHash,
++        outputHashAlgo ? null,
++        fetchSubmodules ? true,
++        deepClone ? false,
++        branchName ? null,
++        # When null, will default to: `lib.optional (rootdir != "") rootdir`
++        sparseCheckout ? null,
++        # When null, will default to: `rootDir != ""`
++        nonConeMode ? null,
++        nativeBuildInputs ? [ ],
++        # Shell code executed before the file has been fetched.  This, in
++        # particular, can do things like set NIX_PREFETCH_GIT_CHECKOUT_HOOK to
++        # run operations between the checkout completing and deleting the .git
++        # directory.
++        preFetch ? "",
++        # Shell code executed after `git checkout` and before .git directory removal/sanitization.
++        postCheckout ? "",
++        # Shell code executed after the file has been fetched
++        # successfully. This can do things like check or transform the file.
++        postFetch ? "",
++        preferLocalBuild ? true,
++        fetchLFS ? false,
++        # Shell code to build a netrc file for BASIC auth
++        netrcPhase ? null,
++        # Impure env vars (https://nixos.org/nix/manual/#sec-advanced-attributes)
++        # needed for netrcPhase
++        netrcImpureEnvVars ? [ ],
++        passthru ? { },
++        meta ? { },
++        allowedRequisites ? null,
++        # fetch all tags after tree (useful for git describe)
++        fetchTags ? false,
++        # make this subdirectory the root of the result
++        rootDir ? "",
++        # GIT_CONFIG_GLOBAL (as a file)
++        gitConfigFile ? config.gitConfigFile,
++        # Additional stdenvNoCC.mkDerivation arguments.
++        # It is typically for derived fetchers to pass down additional arguments,
++        # and the specified arguments have lower precedence than other mkDerivation arguments.
++        derivationArgs ? { },
++      }:
  
-     # for substitution in utils.bash
-     # TODO(@sternenseemann): invent something cleaner than passing in "" in case of absence
--    expandResponseParams = lib.optionalString (expand-response-params != "") (
--      lib.getExe expand-response-params
-+    expandResponseParams = optionalString (expand-response-params != "") (
-+      getExe expand-response-params
-     );
-     # TODO(@sternenseemann): rename env var via stdenv rebuild
-     shell = getBin runtimeShell + runtimeShell.shellPath or "";
-     gnugrep_bin = optionalString (!nativeTools) gnugrep;
--    rm = if nativeTools then "rm" else lib.getExe' coreutils "rm";
--    mktemp = if nativeTools then "mktemp" else lib.getExe' coreutils "mktemp";
-+    rm = if nativeTools then "rm" else getExe' coreutils "rm";
-+    mktemp = if nativeTools then "mktemp" else getExe' coreutils "mktemp";
-     # stdenv.cc.cc should not be null and we have nothing better for now.
-     # if the native impure bootstrap is gotten rid of this can become `inherit cc;` again.
-     cc = optionalString (!nativeTools) cc;
-@@ -1040,8 +1037,8 @@ stdenvNoCC.mkDerivation {
-     default_hardening_flags_str = toString defaultHardeningFlags;
-     inherit useMacroPrefixMap;
-     # These will become empty strings when not targeting Darwin.
--    darwinMinVersion = lib.optionalString targetPlatform.isDarwin targetPlatform.darwinMinVersion;
--    darwinMinVersionVariable = lib.optionalString targetPlatform.isDarwin targetPlatform.darwinMinVersionVariable;
-+    darwinMinVersion = optionalString targetPlatform.isDarwin targetPlatform.darwinMinVersion;
-+    darwinMinVersionVariable = optionalString targetPlatform.isDarwin targetPlatform.darwinMinVersionVariable;
-     # Wrapped compilers should do something useful even when no SDK is provided at `DEVELOPER_DIR`.
-     ${if stdenvNoCC.targetPlatform.isDarwin && apple-sdk != null then "fallback_sdk" else null} =
-       apple-sdk.__spliced.buildTarget or apple-sdk;
+-        /*
+-          NOTE:
+-          fetchgit has one problem: git fetch only works for refs.
+-          This is because fetching arbitrary (maybe dangling) commits creates garbage collection risks
+-          and checking whether a commit belongs to a ref is expensive. This may
+-          change in the future when some caching is added to git (?)
+-          Usually refs are either tags (refs/tags/*) or branches (refs/heads/*)
+-          Cloning branches will make the hash check fail when there is an update.
+-          But not all patches we want can be accessed by tags.
++      /*
++        NOTE:
++        fetchgit has one problem: git fetch only works for refs.
++        This is because fetching arbitrary (maybe dangling) commits creates garbage collection risks
++        and checking whether a commit belongs to a ref is expensive. This may
++        change in the future when some caching is added to git (?)
++        Usually refs are either tags (refs/tags/*) or branches (refs/heads/*)
++        Cloning branches will make the hash check fail when there is an update.
++        But not all patches we want can be accessed by tags.
+ 
+-          The workaround is getting the last n commits so that it's likely that they
+-          still contain the hash we want.
++        The workaround is getting the last n commits so that it's likely that they
++        still contain the hash we want.
+ 
+-          for now : increase depth iteratively (TODO)
++        for now : increase depth iteratively (TODO)
+ 
+-          real fix: ask git folks to add a
+-          git fetch $HASH contained in $BRANCH
+-          facility because checking that $HASH is contained in $BRANCH is less
+-          expensive than fetching --depth $N.
+-          Even if git folks implemented this feature soon it may take years until
+-          server admins start using the new version?
+-        */
++        real fix: ask git folks to add a
++        git fetch $HASH contained in $BRANCH
++        facility because checking that $HASH is contained in $BRANCH is less
++        expensive than fetching --depth $N.
++        Even if git folks implemented this feature soon it may take years until
++        server admins start using the new version?
++      */
+ 
+-        let
+-          finalHashHasColon = hasColonInfix finalAttrs.hash;
+-          finalHashColonMatch = lib.match "([^:]+)[:](.*)" finalAttrs.hash;
+-        in
++      let
++        finalHashHasColon = hasColonInfix finalAttrs.hash;
++        finalHashColonMatch = match "([^:]+)[:](.*)" finalAttrs.hash;
++      in
+ 
+-        derivationArgs
+-        // {
+-          __structuredAttrs = true;
++      derivationArgs
++      // {
++        __structuredAttrs = true;
+ 
+-          inherit name;
++        inherit name;
+ 
+-          builder = ./builder.sh;
+-          fetcher = ./nix-prefetch-git;
++        builder = ./builder.sh;
++        fetcher = ./nix-prefetch-git;
+ 
+-          nativeBuildInputs = [
+-            git
+-            cacert
+-          ]
+-          ++ lib.optionals fetchLFS [ git-lfs ]
+-          ++ nativeBuildInputs;
++        nativeBuildInputs = [
++          git
++          cacert
++        ]
++        ++ optionals fetchLFS [ git-lfs ]
++        ++ nativeBuildInputs;
+ 
+-          strictDeps = true;
++        strictDeps = true;
+ 
+-          hash =
+-            if outputHashAlgo == null || outputHash == "" || lib.hasPrefix outputHashAlgo outputHash then
+-              outputHash
+-            else
+-              "${outputHashAlgo}:${outputHash}";
++        hash =
++          if outputHashAlgo == null || outputHash == "" || hasPrefix outputHashAlgo outputHash then
++            outputHash
++          else
++            "${outputHashAlgo}:${outputHash}";
+ 
+-          outputHash =
+-            if finalAttrs.hash == "" then
+-              lib.fakeHash
+-            else if finalHashHasColon then
+-              lib.elemAt finalHashColonMatch 1
+-            else
+-              finalAttrs.hash;
+-          outputHashAlgo = if finalHashHasColon then lib.head finalHashColonMatch else null;
+-          outputHashMode = "recursive";
++        outputHash =
++          if finalAttrs.hash == "" then
++            fakeHash
++          else if finalHashHasColon then
++            elemAt finalHashColonMatch 1
++          else
++            finalAttrs.hash;
++        outputHashAlgo = if finalHashHasColon then head finalHashColonMatch else null;
++        outputHashMode = "recursive";
+ 
+-          sparseCheckout =
+-            let
+-              default = lib.optional (finalAttrs.rootDir != "") finalAttrs.rootDir;
+-            in
+-            lib.defaultTo default sparseCheckout;
+-          sparseCheckoutText =
+-            # Changed to throw on 2023-06-04
+-            assert (
+-              lib.isList finalAttrs.sparseCheckout
+-              || throw "Please provide directories/patterns for sparse checkout as a list of strings. Passing a (multi-line) string is not supported any more."
+-            );
+-            assert finalAttrs.nonConeMode -> (finalAttrs.sparseCheckout != [ ]);
+-            # git-sparse-checkout(1) says:
+-            # > When the --stdin option is provided, the directories or patterns are read
+-            # > from standard in as a newline-delimited list instead of from the arguments.
+-            builtins.concatStringsSep "\n" finalAttrs.sparseCheckout;
++        sparseCheckout =
++          let
++            default = optional (finalAttrs.rootDir != "") finalAttrs.rootDir;
++          in
++          defaultTo default sparseCheckout;
++        sparseCheckoutText =
++          # Changed to throw on 2023-06-04
++          assert (
++            isList finalAttrs.sparseCheckout
++            || throw "Please provide directories/patterns for sparse checkout as a list of strings. Passing a (multi-line) string is not supported any more."
++          );
++          assert finalAttrs.nonConeMode -> (finalAttrs.sparseCheckout != [ ]);
++          # git-sparse-checkout(1) says:
++          # > When the --stdin option is provided, the directories or patterns are read
++          # > from standard in as a newline-delimited list instead of from the arguments.
++          concatStringsSep "\n" finalAttrs.sparseCheckout;
+ 
+-          inherit
+-            url
+-            fetchLFS
+-            fetchSubmodules
+-            deepClone
+-            branchName
+-            preFetch
+-            postCheckout
+-            postFetch
+-            fetchTags
+-            rootDir
+-            gitConfigFile
+-            ;
+-          leaveDotGit =
+-            if leaveDotGit != null then
+-              assert rootDir != "" -> !leaveDotGit;
+-              leaveDotGit
+-            else
+-              deepClone || fetchTags;
+-          nonConeMode = lib.defaultTo (finalAttrs.rootDir != "") nonConeMode;
+-          inherit tag;
+-          revCustom = rev;
+-          rev = getRevWithTag {
+-            inherit (finalAttrs) tag;
+-            rev = finalAttrs.revCustom;
+-          };
++        inherit
++          url
++          fetchLFS
++          fetchSubmodules
++          deepClone
++          branchName
++          preFetch
++          postCheckout
++          postFetch
++          fetchTags
++          rootDir
++          gitConfigFile
++          ;
++        leaveDotGit =
++          if leaveDotGit != null then
++            assert rootDir != "" -> !leaveDotGit;
++            leaveDotGit
++          else
++            deepClone || fetchTags;
++        nonConeMode = defaultTo (finalAttrs.rootDir != "") nonConeMode;
++        inherit tag;
++        revCustom = rev;
++        rev = getRevWithTag {
++          inherit (finalAttrs) tag;
++          rev = finalAttrs.revCustom;
++        };
+ 
+-          postHook =
+-            if netrcPhase == null then
+-              null
+-            else
+-              ''
+-                ${netrcPhase}
+-                # required that git uses the netrc file
+-                mv {,.}netrc
+-                export NETRC=$PWD/.netrc
+-                export HOME=$PWD
+-              '';
++        postHook =
++          if netrcPhase == null then
++            null
++          else
++            ''
++              ${netrcPhase}
++              # required that git uses the netrc file
++              mv {,.}netrc
++              export NETRC=$PWD/.netrc
++              export HOME=$PWD
++            '';
+ 
+-          impureEnvVars =
+-            lib.fetchers.proxyImpureEnvVars
+-            ++ netrcImpureEnvVars
+-            ++ [
+-              "GIT_PROXY_COMMAND"
+-              "NIX_GIT_SSL_CAINFO"
+-              "SOCKS_SERVER"
++        impureEnvVars =
++          proxyImpureEnvVars
++          ++ netrcImpureEnvVars
++          ++ [
++            "GIT_PROXY_COMMAND"
++            "NIX_GIT_SSL_CAINFO"
++            "SOCKS_SERVER"
+ 
+-              # This is a parameter intended to be set by setup hooks or preFetch
+-              # scripts that want per-URL control over HTTP proxies used by Git
+-              # (if per-URL control isn't needed, `http_proxy` etc. will
+-              # suffice). It must be a whitespace-separated (with backslash as an
+-              # escape character) list of pairs like this:
+-              #
+-              #   http://domain1/path1 proxy1 https://domain2/path2 proxy2
+-              #
+-              # where the URLs are as documented in the `git-config` manual page
+-              # under `http.<url>.*`, and the proxies are as documented on the
+-              # same page under `http.proxy`.
+-              "FETCHGIT_HTTP_PROXIES"
+-            ];
++            # This is a parameter intended to be set by setup hooks or preFetch
++            # scripts that want per-URL control over HTTP proxies used by Git
++            # (if per-URL control isn't needed, `http_proxy` etc. will
++            # suffice). It must be a whitespace-separated (with backslash as an
++            # escape character) list of pairs like this:
++            #
++            #   http://domain1/path1 proxy1 https://domain2/path2 proxy2
++            #
++            # where the URLs are as documented in the `git-config` manual page
++            # under `http.<url>.*`, and the proxies are as documented on the
++            # same page under `http.proxy`.
++            "FETCHGIT_HTTP_PROXIES"
++          ];
+ 
+-          outputChecks.out = {
+-            ${if allowedRequisites != null then "allowedRequisites" else null} = allowedRequisites;
+-          };
++        outputChecks.out = {
++          ${if allowedRequisites != null then "allowedRequisites" else null} = allowedRequisites;
++        };
+ 
+-          inherit preferLocalBuild;
++        inherit preferLocalBuild;
+ 
+-          meta = meta // {
+-            identifiers = {
+-              purlParts = {
+-                type = "generic";
+-                # https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/types-doc/generic-definition.md
+-                spec = "${name}?vcs_url=${url}@${(lib.revOrTag rev tag)}";
+-              };
+-            }
+-            // meta.identifiers or { };
+-          };
++        meta = meta // {
++          identifiers = {
++            purlParts = {
++              type = "generic";
++              # https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/types-doc/generic-definition.md
++              spec = "${name}?vcs_url=${url}@${(revOrTag rev tag)}";
++            };
++          }
++          // meta.identifiers or { };
++        };
+ 
+-          env = derivationArgs.env or { } // {
+-            NIX_PREFETCH_GIT_CHECKOUT_HOOK = finalAttrs.postCheckout;
+-          };
++        env = derivationArgs.env or { } // {
++          NIX_PREFETCH_GIT_CHECKOUT_HOOK = finalAttrs.postCheckout;
++        };
+ 
+-          passthru = {
+-            gitRepoUrl = url;
+-          }
+-          // passthru;
++        passthru = {
++          gitRepoUrl = url;
+         }
+-      );
++        // passthru;
++      }
++    );
+ 
+-    # No ellipsis.
+-    inheritFunctionArgs = false;
+-  }
+-)
++  # No ellipsis.
++  inheritFunctionArgs = false;
++})
+ // {
+   inherit getRevWithTag;
+ }
