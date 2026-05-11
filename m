@@ -1,49 +1,57 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] trivial-builders: inherit lib functions into global scope
-Date: Mon, 11 May 2026 20:14:51 +0000
-Message-ID: <519141@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] buildenv: inherit lib functions into global scope
+Date: Mon, 11 May 2026 20:14:52 +0000
+Message-ID: <519141.patch.f85d744458c5@nixpkgs.nixlore.dev>
+In-Reply-To: <519141@nixpkgs.nixlore.dev>
+References: <519141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141/commits/f85d744458c5621fef3006811c4f521ec9eb55af
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260511201451.hbWXJ_1u4kAQ0M9WEdoXsfj3l3-r4cxM6ypBv4DJrfg@z>
-
-Should have a nice global effect on the number of attrset lookups. After I put this up, I'll profile the real-time impact.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519141
-base-commit: 651cbd1ea1094e0a8f2a46fbf2512c436de01682
+ pkgs/build-support/buildenv/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
+index 797126aa7644..4eeb819d7e65 100644
+--- a/pkgs/build-support/buildenv/default.nix
++++ b/pkgs/build-support/buildenv/default.nix
+@@ -10,10 +10,15 @@
+ }:
+ 
+ let
++  inherit (lib)
++    concatMap
++    optionalString
++    ;
++  inherit (lib.meta) defaultPriority;
++
+   builder = replaceVars ./builder.pl {
+     inherit (builtins) storeDir;
+   };
+-  inherit (lib) concatMap;
+ in
+ 
+ # Backward compatibility for deprecated custom overrider <env-pkg>.override
+@@ -128,14 +133,14 @@ lib.makeOverridable (
+             ++ concatMap (
+               outName: if drv ? ${outName} then [ drv.${outName} ] else [ ]
+             ) finalAttrs.extraOutputsToInstall;
+-          priority = drv.meta.priority or lib.meta.defaultPriority;
++          priority = drv.meta.priority or defaultPriority;
+           # Silently use the original `paths` if `passthru.paths` is missing.
+         }) finalAttrs.passthru.paths or paths;
+ 
+-        extraPathsFrom = lib.optionalString finalAttrs.includeClosures (
++        extraPathsFrom = optionalString finalAttrs.includeClosures (
+           # filter all null elements and concatenate the output paths together
+           # in the final closure
+-          writeClosure (lib.concatMap (p: if p == null then [ ] else p.paths) finalAttrs.chosenOutputs)
++          writeClosure (concatMap (p: if p == null then [ ] else p.paths) finalAttrs.chosenOutputs)
+         );
+ 
+         preferLocalBuild = derivationArgs.preferLocalBuild or true;
