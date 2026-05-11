@@ -1,149 +1,117 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] fetchurl: inherit lib functions into global scope
-Date: Mon, 11 May 2026 20:14:55 +0000
-Message-ID: <519141.patch.d5a169e80849@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] make-desktopitem: inherit lib functions into global scope
+Date: Mon, 11 May 2026 20:14:56 +0000
+Message-ID: <519141.patch.5d3dda23759a@nixpkgs.nixlore.dev>
 In-Reply-To: <519141@nixpkgs.nixlore.dev>
 References: <519141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141/commits/d5a169e80849cdaf7abc7facdcc891931d778f73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141/commits/5d3dda23759a6c3e7ef51443f55111bfec2b2b32
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchurl/default.nix | 41 +++++++++++++------------
- 1 file changed, 22 insertions(+), 19 deletions(-)
+ .../make-desktopitem/default.nix              | 41 +++++++++++++------
+ 1 file changed, 28 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-index 19aa80517f38..e33d391730cb 100644
---- a/pkgs/build-support/fetchurl/default.nix
-+++ b/pkgs/build-support/fetchurl/default.nix
-@@ -9,18 +9,22 @@
- 
- let
-   defaultNativeBuildInputs = [ curl ];
-+
-   inherit (lib)
+diff --git a/pkgs/build-support/make-desktopitem/default.nix b/pkgs/build-support/make-desktopitem/default.nix
+index 2d301e4e1a5c..812c2714107d 100644
+--- a/pkgs/build-support/make-desktopitem/default.nix
++++ b/pkgs/build-support/make-desktopitem/default.nix
+@@ -72,7 +72,22 @@
+   When adding a new value, don't forget to update the Version field below!
+   See https://specifications.freedesktop.org/desktop-entry-spec/latest
+ */
+-lib.makeOverridable (
++let
++  inherit (lib)
++    any
 +    attrNames
-     concatMap
-+    concatMapStringsSep
-     elemAt
-+    extendMkDerivation
-     fakeHash
-     fakeSha256
-     fakeSha512
-     filter
-+    genAttrs
-     hasPrefix
-     head
-     isList
-     isString
--    length
-     mapAttrs'
-     match
-     nameValuePair
-@@ -28,6 +32,9 @@ let
-     toShellVars
-     warn
-     ;
-+  inherit (lib.fetchers) proxyImpureEnvVars;
-+  inherit (lib.generators) toPretty;
-+  inherit (lib.strings) escapeNixString;
-   nixpkgsVersion = lib.trivial.release;
++    boolToString
++    concatStringsSep
++    filter
++    hasInfix
++    isBool
++    isList
++    makeOverridable
++    mapAttrsToList
++    pipe
++    ;
++in
++makeOverridable (
+   {
+     name, # The name of the desktop file
+     destination ? "/share/applications",
+@@ -111,8 +126,8 @@ lib.makeOverridable (
+       value:
+       if value == null then
+         null
+-      else if builtins.isBool value then
+-        lib.boolToString value
++      else if isBool value then
++        boolToString value
+       else
+         throw "makeDesktopItem: value must be a boolean or null!";
  
-   mirrors = import ./mirrors.nix // {
-@@ -48,12 +55,12 @@ let
+@@ -120,14 +135,14 @@ lib.makeOverridable (
+     # Technically, it's possible to escape semicolons in values with \;, but this is currently not implemented.
+     renderList =
+       key: value:
+-      if !builtins.isList value then
++      if !isList value then
+         throw "makeDesktopItem: value for ${key} must be a list!"
+-      else if builtins.any (item: lib.hasInfix ";" item) value then
++      else if any (item: hasInfix ";" item) value then
+         throw "makeDesktopItem: values in ${key} list must not contain semicolons!"
+       else if value == [ ] then
+         null
+       else
+-        builtins.concatStringsSep ";" value;
++        concatStringsSep ";" value;
  
-   # Names of the master sites that are mirrored (i.e., "sourceforge",
-   # "gnu", etc.).
--  sites = builtins.attrNames mirrors;
-+  sites = attrNames mirrors;
+     # The [Desktop Entry] section of the desktop file, as an attribute set.
+     # Please keep in spec order.
+@@ -146,7 +161,7 @@ lib.makeOverridable (
+       "Exec" = exec;
+       "Path" = path;
+       "Terminal" = boolOrNullToString terminal;
+-      "Actions" = renderList "actions" (builtins.attrNames actions);
++      "Actions" = renderList "actions" (attrNames actions);
+       "MimeType" = renderList "mimeTypes" mimeTypes;
+       "Categories" = renderList "categories" categories;
+       "Implements" = renderList "implements" implements;
+@@ -168,10 +183,10 @@ lib.makeOverridable (
+     # Null values are intentionally left out.
+     renderSection =
+       sectionName: attrs:
+-      lib.pipe attrs [
+-        (lib.mapAttrsToList renderLine)
+-        (builtins.filter (v: v != null))
+-        (builtins.concatStringsSep "\n")
++      pipe attrs [
++        (mapAttrsToList renderLine)
++        (filter (v: v != null))
++        (concatStringsSep "\n")
+         (section: ''
+           [${sectionName}]
+           ${section}
+@@ -193,7 +208,7 @@ lib.makeOverridable (
+         "Exec" = exec;
+       };
+     renderAction = name: attrs: renderSection "Desktop Action ${name}" (preprocessAction attrs);
+-    actionsRendered = lib.mapAttrsToList renderAction actions;
++    actionsRendered = mapAttrsToList renderAction actions;
  
-   # partially applied set of functions for each hash type
-   # this is indexed into with a prefix to avoid re-calling hasPrefix, since it
-   # takes advantage of partial application for performance reasons
--  hasAlgoPrefix = lib.genAttrs [ "sha256" "sha1" "sha512" ] hasPrefix;
-+  hasAlgoPrefix = genAttrs [ "sha256" "sha1" "sha512" ] hasPrefix;
- 
-   matchColonInfix = match ".*:.*";
-   splitOnColon = match "([^:]+)[:](.*)";
-@@ -112,7 +119,7 @@ let
-       if u == [ ] then throw "urls is empty after rewriteURL (was ${toString urls})" else u;
- 
-   impureEnvVars =
--    lib.fetchers.proxyImpureEnvVars
-+    proxyImpureEnvVars
-     ++ [
-       # This variable allows the user to pass additional options to curl
-       "NIX_CURL_FLAGS"
-@@ -129,7 +136,7 @@ let
- 
- in
- 
--lib.extendMkDerivation {
-+extendMkDerivation {
-   constructDrv = stdenvNoCC.mkDerivation;
- 
-   excludeDrvArgNames = [
-@@ -228,13 +235,11 @@ lib.extendMkDerivation {
-     let
-       urls_ = rewriteAllUrls (
-         if urls == [ ] && url != "" then
--          (
--            if isString url then [ url ] else throw "`url` is not a string: ${lib.generators.toPretty { } urls}"
--          )
-+          (if isString url then [ url ] else throw "`url` is not a string: ${toPretty { } urls}")
-         else if urls != [ ] && url == "" then
--          (if isList urls then urls else throw "`urls` is not a list: ${lib.generators.toPretty { } urls}")
-+          (if isList urls then urls else throw "`urls` is not a list: ${toPretty { } urls}")
-         else
--          throw "fetchurl requires either `url` or `urls` to be set: ${lib.generators.toPretty { } args}"
-+          throw "fetchurl requires either `url` or `urls` to be set: ${toPretty { } args}"
-       );
- 
-       # If any hash is set, ensure all the others aren't set. Make sure that each
-@@ -254,7 +259,7 @@ lib.extendMkDerivation {
-           if outputHashAlgo != "" then
-             { inherit outputHashAlgo outputHash; }
-           else
--            throw "fetchurl was passed outputHash without outputHashAlgo: ${lib.generators.toPretty { } urls_}"
-+            throw "fetchurl was passed outputHash without outputHashAlgo: ${toPretty { } urls_}"
-         else if sha512 != "" && (hash == "" && outputHash == "" && sha1 == "" && sha256 == "") then
-           {
-             outputHashAlgo = "sha512";
-@@ -274,14 +279,14 @@ lib.extendMkDerivation {
-             sha512
-           ] != [ ]
-         then
--          throw "multiple hashes passed to fetchurl: ${lib.generators.toPretty { } urls_}"
-+          throw "multiple hashes passed to fetchurl: ${toPretty { } urls_}"
-         else if cacert != null then
-           {
-             outputHashAlgo = null;
-             outputHash = fakeHash;
-           }
-         else
--          throw "fetchurl requires a hash for fixed-output derivation: ${lib.generators.toPretty { } urls_}";
-+          throw "fetchurl requires a hash for fixed-output derivation: ${toPretty { } urls_}";
- 
-       finalHashHasColon = matchColonInfix finalAttrs.hash != null;
-       finalHashColonMatch = splitOnColon finalAttrs.hash;
-@@ -357,12 +362,10 @@ lib.extendMkDerivation {
-         if isList curlOpts then
-           warn (
-             let
--              url = toString (builtins.head urls_);
--              curlOptsRepresentation = lib.generators.toPretty { multiline = false; } curlOpts;
--              curlOptsAsStringRepresentation = lib.strings.escapeNixString (toString curlOpts);
--              curlOptsListElementsRepresentation =
--                lib.concatMapStringsSep " " lib.strings.escapeNixString
--                  curlOpts;
-+              url = toString (head urls_);
-+              curlOptsRepresentation = toPretty { multiline = false; } curlOpts;
-+              curlOptsAsStringRepresentation = escapeNixString (toString curlOpts);
-+              curlOptsListElementsRepresentation = concatMapStringsSep " " escapeNixString curlOpts;
-             in
-             ''
-               fetchurl for ${url}: curlOpts is a list (${curlOptsRepresentation}), which is not supported anymore.
+     extension = if type == "Directory" then "directory" else "desktop";
+     content = [ mainSectionRendered ] ++ actionsRendered;
+@@ -201,7 +216,7 @@ lib.makeOverridable (
+   writeTextFile {
+     name = "${name}.${extension}";
+     destination = "${destination}/${name}.${extension}";
+-    text = builtins.concatStringsSep "\n" content;
++    text = concatStringsSep "\n" content;
+     checkPhase = ''${buildPackages.desktop-file-utils}/bin/desktop-file-validate "$target"'';
+   }
+ )
