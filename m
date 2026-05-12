@@ -1,19 +1,71 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: prevent VNC workers from restarting containers
-Date: Thu, 24 Dec 2026 14:27:00 +0000
-Message-ID: <578580.c8036177209@nixpkgs.nixlore.dev>
-In-Reply-To: <578580@nixpkgs.nixlore.dev>
-References: <578580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] linuxPackages.nvidiaPackages: move the driver derivation into binaries.nix, find nvidia-settings data via XDG
+Date: Tue, 12 May 2026 09:28:53 +0000
+Message-ID: <519313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578580#issuecomment-8036177209
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519313
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260512092853.qNxQj9NqPE8GF3T6Bc6D1etXHwjp7FT1vt6WNI_Yo0E@z>
 
-> [@tfc](https://github.com/tfc) do you happen to know if the "execute() starts instance" thing was something you just took over from the old Perl codebase or if there was a reason for introducing it in the past few years? I'm wondering if we should just throw and for foundational code like the VNC client we catch and shut the vnc client down too.
+## Review stack
 
-took over from the perl codebase. 
+This is one of three PRs that go together. All three target `master`, so each
+PR includes the commits from the ones below it:
 
-removing this behavior with a loud throw might be the right thing to do. This will annoy a lot of people who depend on this behavior but a good explanation in the exception will make it easy to fix.
+1. [#566223](https://github.com/NixOS/nixpkgs/pull/566223): fetch the open kernel module sources from NVIDIA, and move `nvidia-modprobe` into `nvidiaPackages`
+2. [#519313](https://github.com/NixOS/nixpkgs/pull/519313): move the driver derivation into binaries.nix, and find `nvidia-settings` data via XDG
+3. [#570177](https://github.com/NixOS/nixpkgs/pull/570177): build each driver in a scope, and expose the userspace tools without a kernel
+
+This PR is 2 of 3.
+
+This step has no breaking changes of its own; they are in #566223 and #570177.
+
+The driver derivation moves from `generic.nix` to `binaries.nix`, and the tool
+files take plain arguments instead of the curried `nvidia_x11: sha256: { ... }`
+shape. `nvidia-settings` now looks for its application-profile key
+documentation in the XDG data directories, and the module keeps linking
+`share/nvidia` into the profile.
+
+Disclosure: drafted with assistance from Zed Agent (DeepSeek V4 Pro) and omp
+(DeepSeek V4.1 Flash), recorded in the commits as `Assisted-by:` trailers.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking. The `nvidia-settings` entry is in `doc/release-notes`.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519313
+base-commit: e65348fc760aa5b070e0ad0081c16b6b6a27d39d
