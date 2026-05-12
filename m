@@ -1,16 +1,34 @@
-From: "JohnMolotov" <JohnMolotov@users.noreply.github.com>
+From: "dotboris" <dotboris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fastflowlm: init at 1.0.16
-Date: Mon, 27 Apr 2026 08:48:19 +0000
-Message-ID: <513841.c4325516223@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 23:19:32 +0000
+Message-ID: <513841.r4276914523@nixpkgs.nixlore.dev>
 In-Reply-To: <513841@nixpkgs.nixlore.dev>
 References: <513841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#issuecomment-4325516223
-X-GitHub-Login: JohnMolotov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#pullrequestreview-4276914523
+X-GitHub-Login: dotboris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260427084819.CLLo1eDiNqogFKEc78sPzCVsPVi6XGH8CWLad740aQg@z>
+Message-ID: <20260512231932.zz0GhP2i4lTCtO9EMLxLBDlpNwkmxeW2YWvBH4Z78AA@z>
 
-@liberodark xrt not building on aarch64 makes sense, as it's a runtime for AMD (x86) hardware. I assume fastflowlm doesn't build on aarch64 due to requiring it as a dependency.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513841 --package tokenizers-cpp --package fastflowlm --package xrt`
+Commit: `f14aeddb7a0ab0b19cdcbced2ca840f0de578ca8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- fastflowlm
+- tokenizers-cpp
+- xrt
+
+Reviewed-by: dotboris <dotboris@users.noreply.github.com>
