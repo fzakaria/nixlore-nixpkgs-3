@@ -1,18 +1,16 @@
 From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] linuxcnc: module init
-Date: Sun, 10 May 2026 18:38:45 +0000
-Message-ID: <513364.c4416041213@nixpkgs.nixlore.dev>
+Date: Thu, 14 May 2026 10:49:53 +0000
+Message-ID: <513364.c4450003253@nixpkgs.nixlore.dev>
 In-Reply-To: <513364@nixpkgs.nixlore.dev>
 References: <513364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#issuecomment-4416041213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#issuecomment-4450003253
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260510183845.pVlIAwEWOjWzPTPGCDUsm6hikDZ3gDT3DCDhNu5hOxw@z>
+Message-ID: <20260514104953.-BzgtFvpj0nYZgZzFII-pM2airBj_cIDz7rnD6eyXKo@z>
 
-Re-based onto current master.
-
-Also added a patch to make detection of modern `PREEMPT_RT` kernels (6.12 and newer) work. Said addition is verified using a 6.18 kernel with PREEMPT_RT enabled --- it works.
+Added a fix for the `image-to-gcode.py` script.
