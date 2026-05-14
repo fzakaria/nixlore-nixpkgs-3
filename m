@@ -1,93 +1,164 @@
 From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.mcap-ros2-support: init at 0.6.0
-Date: Thu, 14 May 2026 20:29:26 +0000
-Message-ID: <520196.patch.a68d1f432574@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.rosbag-resurrector: init at 0.9.0
+Date: Thu, 14 May 2026 20:29:27 +0000
+Message-ID: <520196.patch.42109ec70dfe@nixpkgs.nixlore.dev>
 In-Reply-To: <520196@nixpkgs.nixlore.dev>
 References: <520196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196/commits/a68d1f432574ab6d764fa64c96487c994d6b49b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196/commits/42109ec70dfe81d56675c06d6c626d5ddf563ce8
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+co-authored by: doronbehar doron.behar@gmail.com
 ---
- .../mcap-ros2-support/default.nix             | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/mcap-ros2-support/default.nix
+ .../rosbag-resurrector/default.nix            | 124 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 126 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rosbag-resurrector/default.nix
 
-diff --git a/pkgs/development/python-modules/mcap-ros2-support/default.nix b/pkgs/development/python-modules/mcap-ros2-support/default.nix
+diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
 new file mode 100644
-index 000000000000..1e82be278cb5
+index 000000000000..4182c6e73186
 --- /dev/null
-+++ b/pkgs/development/python-modules/mcap-ros2-support/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+@@ -0,0 +1,124 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  fetchNpmDeps,
 +
-+  #build-system
++  # build-system
 +  setuptools,
 +
-+  #dependencies
++  # dependencies
++  duckdb,
++  fastapi,
++  h5py,
++  httpx,
 +  mcap,
++  mcap-ros2-support,
++  numpy,
++  pandas,
++  pillow,
++  plotly,
++  polars,
++  pyarrow,
++  rich,
++  typer,
++  uvicorn,
++  websockets,
 +
-+  #tests-inputs
++  # nativeBuildInputs
++  nodejs,
++  npmHooks,
++
++  # tests
++  psutil,
++  pytest-asyncio,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "mcap-ros2-support";
-+  version = "0.6.0";
++  pname = "rosbag-resurrector";
++  version = "0.9.0";
 +  pyproject = true;
 +
++  # fetchers
 +  src = fetchFromGitHub {
-+    owner = "foxglove";
-+    repo = "mcap";
-+    tag = "releases/python/mcap-ros2-support/v${finalAttrs.version}";
-+    hash = "sha256-mQyZ5cvaYXutYWfU/EdxA2LbmYzZEXDd0glyKq1r+o4=";
-+    fetchLFS = true;
-+    sparseCheckout = [
-+      "python/mcap-ros2-support"
-+    ];
++    owner = "vikramnagashoka";
++    repo = "rosbag-resurrector";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-r1GwP9ObqtOTkQ41h4+GbiNgTfepvKhGywRv8/wPgk4=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/python/mcap-ros2-support";
++  # this dashboard appears if you write resurrector dashboard
++  npmDeps = fetchNpmDeps {
++    inherit (finalAttrs) src;
++    sourceRoot = "${finalAttrs.src.name}/${finalAttrs.npmRoot}";
++    hash = "sha256-n1oPgRiC5UKeFVZQVh6l1x5CqUXf5PqmI1yUpA+yziY=";
++  };
 +
-+  build-system = [ setuptools ];
++  npmRoot = "resurrector/dashboard/app";
 +
-+  dependencies = [ mcap ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "mcap_ros2" ];
-+
-+  enabledTestPaths = [
-+    "tests/"
++  # python dependencies
++  build-system = [
++    setuptools
 +  ];
 +
++  dependencies = [
++    duckdb
++    fastapi
++    h5py
++    httpx
++    mcap
++    mcap-ros2-support
++    numpy
++    pandas
++    pillow
++    plotly
++    polars
++    pyarrow
++    rich
++    typer
++    uvicorn
++    websockets
++  ];
++
++  # dashboard specific dependencies
++  nativeBuildInputs = [
++    nodejs
++    npmHooks.npmConfigHook
++  ];
++
++  # dashboard specific build process
++  preBuild = ''
++    npm --prefix $npmRoot run build
++  '';
++
++  # The prebuilt dashboard was not functional
++  postPatch = ''
++    rm -rf resurrector/dashboard/static
++  '';
++
++  nativeCheckInputs = [
++    psutil
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # 3 Flaky tests
++    "bridge_keeps_serving_past_a_pipe_buffer_of_access_log"
++    "start_works_when_log_dir_cannot_be_created"
++    "bridge_streams_what_it_can_with_the_loaded_definitions"
++  ];
++
++  pythonImportsCheck = [ "resurrector" ];
++
 +  meta = {
-+    changelog = "https://github.com/foxglove/mcap/releases/tag/${finalAttrs.src.tag}";
-+    description = "ROS2 support for the Python MCAP log file format reader";
-+    homepage = "https://mcap.dev/";
-+    downloadPage = "https://github.com/foxglove/mcap/tree/main/python/mcap-ros2-support";
++    changelog = "https://github.com/vikramnagashoka/rosbag-resurrector/releases/tag/${finalAttrs.src.tag}";
++    description = "Pandas-like analysis for robotics bag files with health checks, sync, ML export, semantic search, and WebSocket bridge";
++    homepage = "https://github.com/vikramnagashoka/rosbag-resurrector/";
++    downloadPage = "https://github.com/vikramnagashoka/rosbag-resurrector/";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ guelakais ];
++    mainProgram = "resurrector";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8a7eeed4f56a..93c63492a3bb 100644
+index 93c63492a3bb..51b6f805527c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10885,6 +10885,8 @@ self: super: with self; {
+@@ -18832,6 +18832,8 @@ self: super: with self; {
  
-   mcap-protobuf-support = callPackage ../development/python-modules/mcap-protobuf-support { };
+   ropper = callPackage ../development/python-modules/ropper { };
  
-+  mcap-ros2-support = callPackage ../development/python-modules/mcap-ros2-support { };
++  rosbag-resurrector = callPackage ../development/python-modules/rosbag-resurrector { };
 +
-   mccabe = callPackage ../development/python-modules/mccabe { };
+   rosbags = callPackage ../development/python-modules/rosbags { };
  
-   mcdreforged = callPackage ../development/python-modules/mcdreforged { };
+   rospkg = callPackage ../development/python-modules/rospkg { };
