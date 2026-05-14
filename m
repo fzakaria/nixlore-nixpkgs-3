@@ -1,66 +1,15 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] rosbag-resurrector: init at 0.9.0
-Date: Thu, 14 May 2026 20:29:29 +0000
-Message-ID: <520196.patch.3e2e83737b6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Merge branch 'master' into rosbag-resurrector
+Date: Thu, 14 May 2026 20:29:30 +0000
+Message-ID: <520196.patch.720f73d9d311@nixpkgs.nixlore.dev>
 In-Reply-To: <520196@nixpkgs.nixlore.dev>
 References: <520196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196/commits/3e2e83737b6d2c9a8b486c4e6cfafe9859ead402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196/commits/720f73d9d3112b6f0cba44ac5fc6fbfe7f50e0b6
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260514202929.ueZVGFaD7JYwHz5eIK9qz6UECcQmAKp1VW7-wuEZjIo@z>
 
----
- pkgs/by-name/ro/rosbag-resurrector/package.nix       |  1 +
- .../python-modules/rosbag-resurrector/default.nix    | 12 +++++++++---
- 2 files changed, 10 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/ro/rosbag-resurrector/package.nix
-
-diff --git a/pkgs/by-name/ro/rosbag-resurrector/package.nix b/pkgs/by-name/ro/rosbag-resurrector/package.nix
-new file mode 100644
-index 000000000000..cf746d4bcfd5
---- /dev/null
-+++ b/pkgs/by-name/ro/rosbag-resurrector/package.nix
-@@ -0,0 +1 @@
-+{ python3Packages }: with python3Packages; toPythonApplication rosbag-resurrector
-diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
-index f25a97dc4754..1c48b0e41351 100644
---- a/pkgs/development/python-modules/rosbag-resurrector/default.nix
-+++ b/pkgs/development/python-modules/rosbag-resurrector/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  buildNpmPackage,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -43,6 +44,11 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-r1GwP9ObqtOTkQ41h4+GbiNgTfepvKhGywRv8/wPgk4=";
-   };
- 
-+  postPatch = ''
-+    rm -rf resurrector/dashboard/static
-+    cp -r ${finalAttrs.passthru.dashboard} resurrector/dashboard/static
-+  '';
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
-@@ -72,11 +78,11 @@ buildPythonPackage (finalAttrs: {
- 
-   disabledTests = [
-     # Flaky in the Nix sandbox: bridge subprocess may not bind/listen within the 10s startup timeout
--    "bridge_api"
-+    "bridge_keeps_serving_past_a_pipe_buffer_of_access_log"
-+    "start_works_when_log_dir_cannot_be_created"
-+    "bridge_streams_what_it_can_with_the_loaded_definitions"
-   ];
- 
--  enabledTestPaths = [ "tests/" ];
--
-   pythonImportsCheck = [ "resurrector" ];
- 
-   passthru = {
+[nixlore: commit 720f73d9d3112b6f0cba44ac5fc6fbfe7f50e0b6 is not available, so this message has no patch.]
