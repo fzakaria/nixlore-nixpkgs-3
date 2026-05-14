@@ -1,49 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] river-channel: 0.5.2 -> 0.5.3
-Date: Sun, 20 Dec 2026 12:03:35 +0000
-Message-ID: <605046.patch.790337f72b78@nixpkgs.nixlore.dev>
-In-Reply-To: <605046@nixpkgs.nixlore.dev>
-References: <605046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
+Date: Thu, 14 May 2026 20:29:25 +0000
+Message-ID: <520196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605046/commits/790337f72b78c71d527227adc9719f458c5a7560
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260514202925.4ZUbF4JuN54jYbxw9xXFB9PCmNkkl4uXJ6E9dfylXYQ@z>
+
+Actually, I had intended to package this up because I wanted to read some rosbags. I’ve since managed to do that a different way. Yeah, I also thought it was annoying that it had dependencies on other modules. Unfortunately, that’s beyond my control. Up until now, I had assumed it wouldn’t really be an issue. I’m just done with it.
+
+## Things done
+- python314Packages.rosbag-resurrector: init at 0.9.0;
+- python314Packages.mcap-ros2-support: init at 0.6.0
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- pkgs/by-name/ri/river-channel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ri/river-channel/package.nix b/pkgs/by-name/ri/river-channel/package.nix
-index 18523e56ca31..1ab4022c3f2c 100644
---- a/pkgs/by-name/ri/river-channel/package.nix
-+++ b/pkgs/by-name/ri/river-channel/package.nix
-@@ -17,7 +17,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "river-channel";
--  version = "0.5.2";
-+  version = "0.5.3";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "Sivecano";
-     repo = "channel";
-     tag = finalAttrs.version;
--    hash = "sha256-4OhtFcveAYuolOedTWetDDHffaFPmLsPieBWyUE5nvw=";
-+    hash = "sha256-DlfzMGysfn+5tkA9Cj3UqkAYbkeV5/oL7MgAo4kcYsk=";
-   };
- 
-   nativeBuildInputs = [
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   zigDeps = zig.fetchDeps {
-     inherit (finalAttrs) src pname version;
--    hash = "sha256-bKADg3LwI3ehAyIGRX6vw9dutOXXmrDQ0NkDotI6eZw=";
-+    hash = "sha256-RCnXEJnnHgMf4GH6L+1DCBW8c/KBNuAnosgvkkhkSHk=";
-   };
- 
-   postConfigure = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/520196
+base-commit: b7b7893e82167ab1278ed999147324d6bb68f707
