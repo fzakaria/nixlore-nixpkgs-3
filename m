@@ -1,51 +1,186 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python314Packages.mcap-ros2-support: init at 0.6.0; python314Packages.rosbag-resurrector: init at 0.9.0;
-Date: Thu, 14 May 2026 20:29:25 +0000
-Message-ID: <520196@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.rosbag-resurrector: init at 0.9.0
+Date: Thu, 14 May 2026 20:29:27 +0000
+Message-ID: <520196.patch.688ff5c6cd33@nixpkgs.nixlore.dev>
+In-Reply-To: <520196@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196/commits/688ff5c6cd331a08379da83d8919e1ca7b9409b0
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260514202925.5VgjSlk11Jp48qLzU_CVHx5kX3_mqP2aRgqIg2EcqvA@z>
-
-Actually, I had intended to package this up because I wanted to read some rosbags. I’ve since managed to do that a different way. Yeah, I also thought it was annoying that it had dependencies on other modules. Unfortunately, that’s beyond my control. Up until now, I had assumed it wouldn’t really be an issue. I’m just done with it.
-
-## Things done
-- python314Packages.rosbag-resurrector: init at 0.9.0;
-- python314Packages.mcap-ros2-support: init at 0.6.0
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520196
-base-commit: 6c8da56fdef93b06cde7bbbe73630aa565b7aea1
+ .../by-name/ro/rosbag-resurrector/package.nix |   1 +
+ .../rosbag-resurrector/default.nix            | 130 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   3 +
+ 3 files changed, 134 insertions(+)
+ create mode 100644 pkgs/by-name/ro/rosbag-resurrector/package.nix
+ create mode 100644 pkgs/development/python-modules/rosbag-resurrector/default.nix
+
+diff --git a/pkgs/by-name/ro/rosbag-resurrector/package.nix b/pkgs/by-name/ro/rosbag-resurrector/package.nix
+new file mode 100644
+index 000000000000..cf746d4bcfd5
+--- /dev/null
++++ b/pkgs/by-name/ro/rosbag-resurrector/package.nix
+@@ -0,0 +1 @@
++{ python3Packages }: with python3Packages; toPythonApplication rosbag-resurrector
+diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+new file mode 100644
+index 000000000000..51a7aba59c0f
+--- /dev/null
++++ b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+@@ -0,0 +1,130 @@
++{
++  lib,
++  buildNpmPackage,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  duckdb,
++  fastapi,
++  h5py,
++  httpx,
++  mcap,
++  mcap-ros2-support,
++  numpy,
++  pandas,
++  pillow,
++  plotly,
++  polars,
++  pyarrow,
++  rich,
++  typer,
++  uvicorn,
++  websockets,
++
++  # tests
++  psutil,
++  pytest-asyncio,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "rosbag-resurrector";
++  version = "0.9.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "vikramnagashoka";
++    repo = "rosbag-resurrector";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-r1GwP9ObqtOTkQ41h4+GbiNgTfepvKhGywRv8/wPgk4=";
++  };
++
++  #The Prebuild dashboard was not functional
++  postPatch = ''
++    rm -rf resurrector/dashboard/static
++    cp -r ${finalAttrs.passthru.dashboard} resurrector/dashboard/static
++  '';
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    duckdb
++    fastapi
++    h5py
++    httpx
++    mcap
++    mcap-ros2-support
++    numpy
++    pandas
++    pillow
++    plotly
++    polars
++    pyarrow
++    rich
++    typer
++    uvicorn
++    websockets
++  ];
++
++  nativeCheckInputs = [
++    psutil
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # Flaky in the Nix sandbox: bridge subprocess may not bind/listen within the 10s startup timeout
++    "bridge_keeps_serving_past_a_pipe_buffer_of_access_log"
++    "start_works_when_log_dir_cannot_be_created"
++    "bridge_streams_what_it_can_with_the_loaded_definitions"
++  ];
++
++  pythonImportsCheck = [ "resurrector" ];
++
++  passthru = {
++    dashboard = buildNpmPackage {
++      pname = "rosbag-resurrector-dashboard";
++      inherit (finalAttrs) version src;
++
++      sourceRoot = "${finalAttrs.src.name}/resurrector/dashboard/app";
++
++      npmDepsHash = "sha256-n1oPgRiC5UKeFVZQVh6l1x5CqUXf5PqmI1yUpA+yziY=";
++
++      preBuild = ''
++        chmod -R u+w ..
++        mkdir -p ../static
++      '';
++
++      installPhase = ''
++        runHook preInstall
++        cp -r ../static $out
++        runHook postInstall
++      '';
++    };
++
++    tests = {
++      flaky = finalAttrs.finalPackage.overrideAttrs {
++        disabledTests = [ ];
++        enabledTests = [
++          "bridge_keeps_serving_past_a_pipe_buffer_of_access_log"
++          "start_works_when_log_dir_cannot_be_created"
++          "bridge_streams_what_it_can_with_the_loaded_definitions"
++        ];
++      };
++    };
++  };
++
++  meta = {
++    changelog = "https://github.com/vikramnagashoka/rosbag-resurrector/releases/tag/${finalAttrs.src.tag}";
++    description = "Pandas-like analysis for robotics bag files with health checks, sync, ML export, semantic search, and WebSocket bridge";
++    homepage = "https://github.com/vikramnagashoka/rosbag-resurrector/";
++    downloadPage = "https://github.com/vikramnagashoka/rosbag-resurrector/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ guelakais ];
++    mainProgram = "resurrector";
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6d6be9a2c5eb..59c0e28fc9eb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10884,6 +10884,7 @@ self: super: with self; {
+   mcap = callPackage ../development/python-modules/mcap { };
+ 
+   mcap-protobuf-support = callPackage ../development/python-modules/mcap-protobuf-support { };
++
+   mcap-ros2-support = callPackage ../development/python-modules/mcap-ros2-support { };
+ 
+   mccabe = callPackage ../development/python-modules/mccabe { };
+@@ -18827,6 +18828,8 @@ self: super: with self; {
+ 
+   ropper = callPackage ../development/python-modules/ropper { };
+ 
++  rosbag-resurrector = callPackage ../development/python-modules/rosbag-resurrector { };
++
+   rosbags = callPackage ../development/python-modules/rosbags { };
+ 
+   rospkg = callPackage ../development/python-modules/rospkg { };
