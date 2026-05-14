@@ -1,41 +1,89 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.limnoria: 2026.5.8 -> 2026.12.19
-Date: Sun, 20 Dec 2026 22:58:15 +0000
-Message-ID: <605254.patch.bc3ff2923bc2@nixpkgs.nixlore.dev>
-In-Reply-To: <605254@nixpkgs.nixlore.dev>
-References: <605254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.mcap-ros2-support: init at 0.6.0
+Date: Thu, 14 May 2026 20:29:26 +0000
+Message-ID: <520196.patch.24c75b533add@nixpkgs.nixlore.dev>
+In-Reply-To: <520196@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605254/commits/bc3ff2923bc2c8414e696fd40051a0fa71f59640
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196/commits/24c75b533addea2078b5008183896b36a4f72fb2
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/progval/Limnoria/security/advisories/GHSA-p5r4-9hm8-f583
-
-Fixes: GHSA-p5r4-9hm8-f583
-(cherry picked from commit 89cb005243ca8e9f24df4abdb84a6f40f5c8c83f)
 ---
- pkgs/development/python-modules/limnoria/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../mcap-ros2-support/default.nix             | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mcap-ros2-support/default.nix
 
-diff --git a/pkgs/development/python-modules/limnoria/default.nix b/pkgs/development/python-modules/limnoria/default.nix
-index 6f476bed7fcd..ddfc22dfe8e0 100644
---- a/pkgs/development/python-modules/limnoria/default.nix
-+++ b/pkgs/development/python-modules/limnoria/default.nix
-@@ -16,12 +16,12 @@
+diff --git a/pkgs/development/python-modules/mcap-ros2-support/default.nix b/pkgs/development/python-modules/mcap-ros2-support/default.nix
+new file mode 100644
+index 000000000000..52a72b57c259
+--- /dev/null
++++ b/pkgs/development/python-modules/mcap-ros2-support/default.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  #build-system
++  setuptools,
++
++  #dependencies
++  mcap,
++
++  #tests-inputs
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "mcap-ros2-support";
++  version = "0.6.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "foxglove";
++    repo = "mcap";
++    tag = "releases/python/mcap-ros2-support/v${finalAttrs.version}";
++    hash = "sha256-mQyZ5cvaYXutYWfU/EdxA2LbmYzZEXDd0glyKq1r+o4=";
++    fetchLFS = true;
++    sparseCheckout = [
++      "python/mcap-ros2-support"
++    ];
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/python/mcap-ros2-support";
++
++  build-system = [ setuptools ];
++
++  dependencies = [ mcap ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "mcap_ros2" ];
++
++  meta = {
++    changelog = "https://github.com/foxglove/mcap/releases/tag/${finalAttrs.src.tag}";
++    description = "ROS2 support for the Python MCAP log file format reader";
++    homepage = "https://mcap.dev/";
++    downloadPage = "https://github.com/foxglove/mcap/tree/main/python/mcap-ros2-support";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ guelakais ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8a7eeed4f56a..93c63492a3bb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10885,6 +10885,8 @@ self: super: with self; {
  
- buildPythonPackage (finalAttrs: {
-   pname = "limnoria";
--  version = "2026.5.8";
-+  version = "2026.12.19";
-   pyproject = true;
+   mcap-protobuf-support = callPackage ../development/python-modules/mcap-protobuf-support { };
  
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-rJzXMC98+SNQlNnkdMK/YL7jln0UYL57rmzHQetUrvk=";
-+    hash = "sha256-6YYi4XgN+fcRKfjly2HKSPkBieUE0Pggq7h8YzpoQbs=";
-   };
++  mcap-ros2-support = callPackage ../development/python-modules/mcap-ros2-support { };
++
+   mccabe = callPackage ../development/python-modules/mccabe { };
  
-   postPatch = ''
+   mcdreforged = callPackage ../development/python-modules/mcdreforged { };
