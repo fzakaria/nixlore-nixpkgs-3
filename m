@@ -1,51 +1,51 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.socket: accept Darwin broadcast connection errno
-Date: Sun, 20 Dec 2026 07:59:23 +0000
-Message-ID: <604972.patch.703a2ac89a7b@nixpkgs.nixlore.dev>
-In-Reply-To: <604972@nixpkgs.nixlore.dev>
-References: <604972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
+Date: Thu, 14 May 2026 20:29:25 +0000
+Message-ID: <520196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604972/commits/703a2ac89a7b5dcea0142a7d0601e81835daabf1
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260514202925.1AfOcH-00W_4FieV_SaVXqDcHqggnpikgn_RFqw3-Lw@z>
+
+Actually, I had intended to package this up because I wanted to read some rosbags. I’ve since managed to do that a different way. Yeah, I also thought it was annoying that it had dependencies on other modules. Unfortunately, that’s beyond my control. Up until now, I had assumed it wouldn’t really be an issue. I’m just done with it.
+
+## Things done
+- python314Packages.rosbag-resurrector: init at 0.9.0;
+- python314Packages.mcap-ros2-support: init at 0.6.0
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- .../haskell-modules/configuration-darwin.nix           |  4 ++++
- .../patches/socket-darwin-broadcast-connect.patch      | 10 ++++++++++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/development/haskell-modules/patches/socket-darwin-broadcast-connect.patch
-
-diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-index 44a0baff0e67..a92212a155ed 100644
---- a/pkgs/development/haskell-modules/configuration-darwin.nix
-+++ b/pkgs/development/haskell-modules/configuration-darwin.nix
-@@ -24,6 +24,10 @@ self: super:
- 
-     double-conversion = addExtraLibrary pkgs.libcxx super.double-conversion;
- 
-+    # Darwin rejects TCP connections to INADDR_NONE (the broadcast address)
-+    # with EAFNOSUPPORT. Keep the failed-connect assertion and both suites.
-+    socket = appendPatch ./patches/socket-darwin-broadcast-connect.patch super.socket;
-+
-     # darwin doesn't have sub-second resolution
-     # https://github.com/hspec/mockery/issues/11
-     mockery = overrideCabal (drv: {
-diff --git a/pkgs/development/haskell-modules/patches/socket-darwin-broadcast-connect.patch b/pkgs/development/haskell-modules/patches/socket-darwin-broadcast-connect.patch
-new file mode 100644
-index 000000000000..e11e05d5b7d7
---- /dev/null
-+++ b/pkgs/development/haskell-modules/patches/socket-darwin-broadcast-connect.patch
-@@ -0,0 +1,10 @@
-+--- a/test/test.hs
-++++ b/test/test.hs
-+@@ -99,6 +99,7 @@
-+               case r of
-+                 Left e   | e == eNetworkUnreachable  -> return ()
-+                          | e == eAddressNotAvailable -> return ()
-++                         | e == eAddressFamilyNotSupported -> return ()
-+                          | otherwise                 -> throwIO e
-+                 Right () -> assertFailure "connection should have failed"
-+           )
+GitHub: https://github.com/NixOS/nixpkgs/pull/520196
+base-commit: c94845abce388da775e617a354cf0042f9154d00
