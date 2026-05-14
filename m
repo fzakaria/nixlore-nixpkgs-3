@@ -1,15 +1,51 @@
-From: "cpreh" <cpreh@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] gitlab: 19.5.10 -> 19.5.11
-Date: Sun, 20 Dec 2026 12:07:20 +0000
-Message-ID: <603930.c7886394249@nixpkgs.nixlore.dev>
-In-Reply-To: <603930@nixpkgs.nixlore.dev>
-References: <603930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
+Date: Thu, 14 May 2026 20:29:25 +0000
+Message-ID: <520196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603930#issuecomment-7886394249
-X-GitHub-Login: cpreh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260514202925.BVAZ5RkER24gKAGX-lMUJecsCnB2n05bhpqq9CkbA34@z>
 
-Hi, could someone please merge this?
+Actually, I had intended to package this up because I wanted to read some rosbags. I’ve since managed to do that a different way. Yeah, I also thought it was annoying that it had dependencies on other modules. Unfortunately, that’s beyond my control. Up until now, I had assumed it wouldn’t really be an issue. I’m just done with it.
+
+## Things done
+- python314Packages.rosbag-resurrector: init at 0.9.0;
+- python314Packages.mcap-ros2-support: init at 0.6.0
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520196
+base-commit: ee2fbf66ea844f6ad14830dd3ea0b6a6a073e8e0
