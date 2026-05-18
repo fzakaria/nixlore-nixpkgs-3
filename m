@@ -1,53 +1,142 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] neverball: update to 1.7.0-alpha.3 and add Darwin support
-Date: Mon, 18 May 2026 22:50:57 +0000
-Message-ID: <521749@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] neverball: 1.7.0-alpha.3 -> 2026.1-alpha.2
+Date: Mon, 18 May 2026 22:51:00 +0000
+Message-ID: <521749.patch.215088e017ea@nixpkgs.nixlore.dev>
+In-Reply-To: <521749@nixpkgs.nixlore.dev>
+References: <521749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521749/commits/215088e017eaa67f87a1a327ffcdee21bae85921
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260518225057.Raj1xE9USicEiNLMVN93EYJQ-WIdKKa-qgph-K7nnK0@z>
-
-## Things done
-- Got fully up and working on Darwin with nice app bundle
-- Did a lot of maintenance on readability and all of that so super swell!
-- Updated as well!
-- Meta section is expanded but unsure if mainProgram should be neverball (there's also neverputt)
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521749
-base-commit: dd422a19cabbd3ccc4c81902b93ac2ecb1772f8d
+ .../neverball/curl-multi-serialization.patch  | 16 ------
+ pkgs/by-name/ne/neverball/package.nix         | 56 +++++++++----------
+ 2 files changed, 25 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/by-name/ne/neverball/curl-multi-serialization.patch
+
+diff --git a/pkgs/by-name/ne/neverball/curl-multi-serialization.patch b/pkgs/by-name/ne/neverball/curl-multi-serialization.patch
+deleted file mode 100644
+index 9fe50a389be8..000000000000
+--- a/pkgs/by-name/ne/neverball/curl-multi-serialization.patch
++++ /dev/null
+@@ -1,16 +0,0 @@
+---- a/share/fetch_curl.c
+-+++ b/share/fetch_curl.c
+-@@ -445,3 +445,4 @@
+-         CURLMcode code;
+--
+-+        /* Serialize access to the multi handle with fetch_url(). */
+-+        SDL_LockMutex(fetch_mutex);
+-         code = curl_multi_poll(multi_handle, NULL, 0u, 1000 / 30, NULL);
+-@@ -450,3 +451,2 @@
+-         {
+--            SDL_LockMutex(fetch_mutex);
+-             fetch_step();
+-@@ -457,2 +457,3 @@
+-             log_printf("libcurl poll failure: %s\n", curl_multi_strerror(code));
+-+            SDL_UnlockMutex(fetch_mutex);
+-             SDL_AtomicSet(&fetch_thread_running, 0);
+diff --git a/pkgs/by-name/ne/neverball/package.nix b/pkgs/by-name/ne/neverball/package.nix
+index 0d7bc0c67af8..8342f419e130 100644
+--- a/pkgs/by-name/ne/neverball/package.nix
++++ b/pkgs/by-name/ne/neverball/package.nix
+@@ -15,29 +15,30 @@
+   iconv,
+   makeBinaryWrapper,
+   copyDesktopItems,
++  pkg-config,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "neverball";
+-  version = "1.7.0-alpha.3";
++  version = "2026.1-alpha.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Neverball";
+     repo = "neverball";
+     tag = "neverball-${finalAttrs.version}";
+-    hash = "sha256-C6zXAQEjaiuo3v/ihvyXnJhK0kTPzC0sxLOgY9bFdgk=";
++    hash = "sha256-cj0a5/n+6mVC2SnzVnYS4Tr3fAqWpqBAlveP0Woie+Y=";
+   };
+ 
+-  patches = [ ./curl-multi-serialization.patch ];
+-
+-  nativeBuildInputs =
+-    lib.optionals stdenv.hostPlatform.isDarwin [
+-      iconv
+-      makeBinaryWrapper
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [
+-      copyDesktopItems
+-    ];
++  nativeBuildInputs = [
++    pkg-config
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    iconv
++    makeBinaryWrapper
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    copyDesktopItems
++  ];
+ 
+   buildInputs = [
+     libpng
+@@ -67,18 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ''
+   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     substituteInPlace Makefile --replace-fail '-lvorbisfile' '-lvorbisfile -liconv'
+-
+-    for game in ball putt; do
+-      pushd macosx/xcode/''${game}_items/
+-        substituteInPlace Info.plist --replace-fail '1.5.3' "$version"
+-        iconv -f UTF-16LE -t UTF-8 English.lproj/InfoPlist.strings > English.lproj/InfoPlist.strings.tmp
+-
+-        substituteInPlace English.lproj/InfoPlist.strings.tmp --replace-fail '1.5.3' "$version"
+-        iconv -f UTF-8 -t UTF-16LE English.lproj/InfoPlist.strings.tmp > English.lproj/InfoPlist.strings
+-
+-        rm English.lproj/InfoPlist.strings.tmp
+-      popd
+-    done
+   '';
+ 
+   # The map generation code requires a writable HOME
+@@ -91,13 +80,18 @@ stdenv.mkDerivation (finalAttrs: {
+     cp -R data locale $out/share/neverball
+ 
+     ${lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      mkdir -p $out/Applications/Never{ball,putt}.app/Contents/{MacOS,Resources}
+-
+       for game in ball putt; do
+-        cp never$game $out/Applications/Never$game.app/Contents/MacOS/Never$game
+-        makeWrapper $out/Applications/Never$game.app/Contents/MacOS/Never$game $out/bin/never$game
+-        cp macosx/xcode/''${game}_items/Info.plist $out/Applications/Never$game.app/Contents/Info.plist
+-        cp -r macosx/icons/never$game.icns macosx/xcode/''${game}_items/English.lproj $out/Applications/Never$game.app/Contents/Resources/
++        app=$out/Applications/Never$game.app
++        mkdir -p $app/Contents/{MacOS,Resources}
++
++        cp never$game $app/Contents/MacOS/never$game
++        makeWrapper $app/Contents/MacOS/never$game $out/bin/never$game
++
++        sed -e "s/@VERSION@/$version/g" \
++            -e "s/Neverball/Never$game/g" \
++            -e "s/neverball/never$game/g" \
++            dist/macos/Info.plist.in > $app/Contents/Info.plist
++        cp dist/macos/neverball.icns $app/Contents/Resources/never$game.icns
+       done
+     ''}
+ 
+@@ -115,7 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
+             $out/share/icons/hicolor/''${size}x''${size}/apps/neverputt.png
+       done
+ 
+-      install -Dm644 dist/neverball.appdata.xml $out/share/metainfo/neverball.metainfo.xml
++      install -Dm644 dist/neverball.metainfo.xml $out/share/metainfo/neverball.metainfo.xml
+     ''}
+ 
+     install -Dm644 dist/neverball.6 $out/share/man/man6/neverball.6
