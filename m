@@ -1,89 +1,53 @@
-From: "Alexander Stage" <abs@stubbe.dev>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xilo: init at 2.0.5
-Date: Mon, 14 Dec 2026 20:20:21 +0000
-Message-ID: <602465.patch.8dd5aa14a904@nixpkgs.nixlore.dev>
-In-Reply-To: <602465@nixpkgs.nixlore.dev>
-References: <602465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] neverball: update to 1.7.0-alpha.3 and add Darwin support
+Date: Mon, 18 May 2026 22:50:57 +0000
+Message-ID: <521749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602465/commits/8dd5aa14a904ba95ac44730a2571727febf2a314
-X-GitHub-Login: stubbedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521749
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260518225057.Raj1xE9USicEiNLMVN93EYJQ-WIdKKa-qgph-K7nnK0@z>
 
-Assisted-by: Claude Code (claude-opus-5-5)
+## Things done
+- Got fully up and working on Darwin with nice app bundle
+- Did a lot of maintenance on readability and all of that so super swell!
+- Updated as well!
+- Meta section is expanded but unsure if mainProgram should be neverball (there's also neverputt)
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/xi/xilo/package.nix | 63 ++++++++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/xi/xilo/package.nix
-
-diff --git a/pkgs/by-name/xi/xilo/package.nix b/pkgs/by-name/xi/xilo/package.nix
-new file mode 100644
-index 000000000000..b6fedb21cd74
---- /dev/null
-+++ b/pkgs/by-name/xi/xilo/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+  withServer ? true,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "xilo";
-+  version = "2.0.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "stubbedev";
-+    repo = "xilo";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-TYyxdVJkHD2nEPFCkLoCAlVOB/G/x6mVFhGW1r/dD4k=";
-+  };
-+
-+  # templui is imported only from the views `templ generate` writes, which a
-+  # vendor/ tree built before generation would miss.
-+  proxyVendor = true;
-+  vendorHash = "sha256-ZbMC8YXplrhJLWzgZFhVmf7HwYu4liUSqglhl1f59Is=";
-+
-+  __structuredAttrs = true;
-+
-+  subPackages = [ "cmd/xilo" ];
-+
-+  # Client-only build without `xilo serve` and the admin UI.
-+  tags = lib.optionals (!withServer) [ "noserver" ];
-+
-+  # The templ views are generated, not committed; templ comes from go.mod's
-+  # tool directive so its output matches the runtime library it pins.
-+  preBuild = lib.optionalString withServer ''
-+    go tool templ generate
-+  '';
-+
-+  overrideModAttrs = _: { preBuild = null; };
-+
-+  env.CGO_ENABLED = 0;
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${finalAttrs.version}"
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Self-hosted Nix binary cache with chunk-level deduplication";
-+    homepage = "https://github.com/stubbedev/xilo";
-+    changelog = "https://github.com/stubbedev/xilo/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ stubbedev ];
-+    mainProgram = "xilo";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin ++ lib.platforms.freebsd;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/521749
+base-commit: dd422a19cabbd3ccc4c81902b93ac2ecb1772f8d
