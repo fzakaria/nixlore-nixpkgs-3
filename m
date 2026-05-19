@@ -1,142 +1,28 @@
-From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] neverball: 1.7.0-alpha.3 -> 2026.1-alpha.2
-Date: Mon, 18 May 2026 22:51:00 +0000
-Message-ID: <521749.patch.215088e017ea@nixpkgs.nixlore.dev>
-In-Reply-To: <521749@nixpkgs.nixlore.dev>
-References: <521749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neverball: update to 1.7.0-alpha.3 and add Darwin support
+Date: Tue, 19 May 2026 02:21:57 +0000
+Message-ID: <521749.rc3263287976@nixpkgs.nixlore.dev>
+In-Reply-To: <521749.patch.215088e017ea@nixpkgs.nixlore.dev>
+References: <521749@nixpkgs.nixlore.dev> <521749.patch.215088e017ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521749/commits/215088e017eaa67f87a1a327ffcdee21bae85921
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521749#discussion_r3263287976
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260519022157._H7aREtuL_bBFYRcUvNkttmazjJecSoXH7-QxobInn8@z>
 
----
- .../neverball/curl-multi-serialization.patch  | 16 ------
- pkgs/by-name/ne/neverball/package.nix         | 56 +++++++++----------
- 2 files changed, 25 insertions(+), 47 deletions(-)
- delete mode 100644 pkgs/by-name/ne/neverball/curl-multi-serialization.patch
+> diff --git a/pkgs/by-name/ne/neverball/package.nix b/pkgs/by-name/ne/neverball/package.nix
+> @@ -77,40 +79,62 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +        makeWrapper $out/Applications/Never$game.app/Contents/MacOS/Never$game $out/bin/never$game
+> +        cp macosx/xcode/''${game}_items/Info.plist $out/Applications/Never$game.app/Contents/Info.plist
+> +        cp -r macosx/icons/never$game.icns macosx/xcode/''${game}_items/English.lproj $out/Applications/Never$game.app/Contents/Resources/
+> +      done
+> +    ''}
+> +
+> +    cp neverball $out/bin
+> +    cp neverputt $out/bin
 
-diff --git a/pkgs/by-name/ne/neverball/curl-multi-serialization.patch b/pkgs/by-name/ne/neverball/curl-multi-serialization.patch
-deleted file mode 100644
-index 9fe50a389be8..000000000000
---- a/pkgs/by-name/ne/neverball/curl-multi-serialization.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
----- a/share/fetch_curl.c
--+++ b/share/fetch_curl.c
--@@ -445,3 +445,4 @@
--         CURLMcode code;
---
--+        /* Serialize access to the multi handle with fetch_url(). */
--+        SDL_LockMutex(fetch_mutex);
--         code = curl_multi_poll(multi_handle, NULL, 0u, 1000 / 30, NULL);
--@@ -450,3 +451,2 @@
--         {
---            SDL_LockMutex(fetch_mutex);
--             fetch_step();
--@@ -457,2 +457,3 @@
--             log_printf("libcurl poll failure: %s\n", curl_multi_strerror(code));
--+            SDL_UnlockMutex(fetch_mutex);
--             SDL_AtomicSet(&fetch_thread_running, 0);
-diff --git a/pkgs/by-name/ne/neverball/package.nix b/pkgs/by-name/ne/neverball/package.nix
-index 0d7bc0c67af8..8342f419e130 100644
---- a/pkgs/by-name/ne/neverball/package.nix
-+++ b/pkgs/by-name/ne/neverball/package.nix
-@@ -15,29 +15,30 @@
-   iconv,
-   makeBinaryWrapper,
-   copyDesktopItems,
-+  pkg-config,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "neverball";
--  version = "1.7.0-alpha.3";
-+  version = "2026.1-alpha.2";
- 
-   src = fetchFromGitHub {
-     owner = "Neverball";
-     repo = "neverball";
-     tag = "neverball-${finalAttrs.version}";
--    hash = "sha256-C6zXAQEjaiuo3v/ihvyXnJhK0kTPzC0sxLOgY9bFdgk=";
-+    hash = "sha256-cj0a5/n+6mVC2SnzVnYS4Tr3fAqWpqBAlveP0Woie+Y=";
-   };
- 
--  patches = [ ./curl-multi-serialization.patch ];
--
--  nativeBuildInputs =
--    lib.optionals stdenv.hostPlatform.isDarwin [
--      iconv
--      makeBinaryWrapper
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isLinux [
--      copyDesktopItems
--    ];
-+  nativeBuildInputs = [
-+    pkg-config
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    iconv
-+    makeBinaryWrapper
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    copyDesktopItems
-+  ];
- 
-   buildInputs = [
-     libpng
-@@ -67,18 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ''
-   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     substituteInPlace Makefile --replace-fail '-lvorbisfile' '-lvorbisfile -liconv'
--
--    for game in ball putt; do
--      pushd macosx/xcode/''${game}_items/
--        substituteInPlace Info.plist --replace-fail '1.5.3' "$version"
--        iconv -f UTF-16LE -t UTF-8 English.lproj/InfoPlist.strings > English.lproj/InfoPlist.strings.tmp
--
--        substituteInPlace English.lproj/InfoPlist.strings.tmp --replace-fail '1.5.3' "$version"
--        iconv -f UTF-8 -t UTF-16LE English.lproj/InfoPlist.strings.tmp > English.lproj/InfoPlist.strings
--
--        rm English.lproj/InfoPlist.strings.tmp
--      popd
--    done
-   '';
- 
-   # The map generation code requires a writable HOME
-@@ -91,13 +80,18 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -R data locale $out/share/neverball
- 
-     ${lib.optionalString stdenv.hostPlatform.isDarwin ''
--      mkdir -p $out/Applications/Never{ball,putt}.app/Contents/{MacOS,Resources}
--
-       for game in ball putt; do
--        cp never$game $out/Applications/Never$game.app/Contents/MacOS/Never$game
--        makeWrapper $out/Applications/Never$game.app/Contents/MacOS/Never$game $out/bin/never$game
--        cp macosx/xcode/''${game}_items/Info.plist $out/Applications/Never$game.app/Contents/Info.plist
--        cp -r macosx/icons/never$game.icns macosx/xcode/''${game}_items/English.lproj $out/Applications/Never$game.app/Contents/Resources/
-+        app=$out/Applications/Never$game.app
-+        mkdir -p $app/Contents/{MacOS,Resources}
-+
-+        cp never$game $app/Contents/MacOS/never$game
-+        makeWrapper $app/Contents/MacOS/never$game $out/bin/never$game
-+
-+        sed -e "s/@VERSION@/$version/g" \
-+            -e "s/Neverball/Never$game/g" \
-+            -e "s/neverball/never$game/g" \
-+            dist/macos/Info.plist.in > $app/Contents/Info.plist
-+        cp dist/macos/neverball.icns $app/Contents/Resources/never$game.icns
-       done
-     ''}
- 
-@@ -115,7 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
-             $out/share/icons/hicolor/''${size}x''${size}/apps/neverputt.png
-       done
- 
--      install -Dm644 dist/neverball.appdata.xml $out/share/metainfo/neverball.metainfo.xml
-+      install -Dm644 dist/neverball.metainfo.xml $out/share/metainfo/neverball.metainfo.xml
-     ''}
- 
-     install -Dm644 dist/neverball.6 $out/share/man/man6/neverball.6
+These overwrite the wrappers created on line 91 in the Darwin case. I had done it that way (real executables in the bundle, wrappers in `bin`) to try and make sure the games showed up with the correct icons in the Dock even when started from the command line, but I don't know whether that was worth it or not. Either way, either this or the wrapper line needs to come out for Darwin.
