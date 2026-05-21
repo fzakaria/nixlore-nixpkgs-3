@@ -1,38 +1,57 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] libsForQt5.qtbase: add fedora patch for openssl 4
-Date: Thu, 21 May 2026 14:27:23 +0000
-Message-ID: <522675.patch.f8bf11422e51@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.syrupy: drop superfluous patch
+Date: Thu, 21 May 2026 14:27:24 +0000
+Message-ID: <522675.patch.d7cba9bf74bf@nixpkgs.nixlore.dev>
 In-Reply-To: <522675@nixpkgs.nixlore.dev>
 References: <522675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522675/commits/f8bf11422e51e42efd34bd1583c0467cb45e540d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522675/commits/d7cba9bf74bf43b008b7e8ddad5450714d81a2c9
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-openssl 4 makes many types opaque and makes lots of return types
-constant, which needs adjustment in qt 5. fedora already did the work
-with some very straightforward patches, so borrow their work.
 ---
- pkgs/development/libraries/qt-5/5.15/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/syrupy/default.nix            |  4 ----
+ .../syrupy/pytest-9.2-compat.patch               | 16 ----------------
+ 2 files changed, 20 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/syrupy/pytest-9.2-compat.patch
 
-diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index 1d2ec39d77dc..506527dd2c80 100644
---- a/pkgs/development/libraries/qt-5/5.15/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -52,6 +52,12 @@ let
-         url = "https://salsa.debian.org/qt-kde-team/qt/qtbase/-/raw/6910758e1141f8ea65a8f2359ac30163d65bf6e2/debian/patches/cross_build_mysql.diff";
-         hash = "sha256-tzmmLmMXmeDwRVjdpWekDJvSkrIIlslC12HP7XPcm3E=";
-       })
-+      # use appropriate accessors for types made opaque and preserve constness
-+      (fetchpatch {
-+        name = "openssl4-compat.patch";
-+        url = "https://src.fedoraproject.org/rpms/qt5-qtbase/raw/5733a2aeafe2753113b4311536cf5a88f90df1ad/f/qtbase-openssl4-opaque-structs.patch";
-+        hash = "sha256-o7DDoxYAS+wPcU4JeyGm976Llu49D+NEe2yiBwrPbhQ=";
-+      })
-     ];
-     qtdeclarative = [
-       ./qtdeclarative.patch
+diff --git a/pkgs/development/python-modules/syrupy/default.nix b/pkgs/development/python-modules/syrupy/default.nix
+index 4413dc04e961..5238973d9854 100644
+--- a/pkgs/development/python-modules/syrupy/default.nix
++++ b/pkgs/development/python-modules/syrupy/default.nix
+@@ -22,10 +22,6 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-JGMT3YZATFmO+QUg+ZHmRfYAPmTc00ptSLtIWGMA+xU=";
+   };
+ 
+-  patches = [
+-    ./pytest-9.2-compat.patch
+-  ];
+-
+   build-system = [ hatchling ];
+ 
+   buildInputs = [ pytest ];
+diff --git a/pkgs/development/python-modules/syrupy/pytest-9.2-compat.patch b/pkgs/development/python-modules/syrupy/pytest-9.2-compat.patch
+deleted file mode 100644
+index 01feac34846b..000000000000
+--- a/pkgs/development/python-modules/syrupy/pytest-9.2-compat.patch
++++ /dev/null
+@@ -1,16 +0,0 @@
+-diff --git a/tests/integration/test_pytest_extension.py b/tests/integration/test_pytest_extension.py
+-index e2469ac..d211169 100644
+---- a/tests/integration/test_pytest_extension.py
+-+++ b/tests/integration/test_pytest_extension.py
+-@@ -5,7 +5,10 @@ def test_ignores_non_function_nodes(testdir, plugin_args):
+-         class CustomItem(pytest.Item):
+-             def __init__(self, name, **kwargs):
+-                 super().__init__(name, **kwargs)
+--                self._nodeid += "::CUSTOM"
+-+
+-+            @property
+-+            def nodeid(self):
+-+                return super().nodeid + "::CUSTOM"
+- 
+-             def runtest(self):
+-                 pass
