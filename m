@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] rdocker: fix version date
-Date: Thu, 21 May 2026 14:28:25 +0000
-Message-ID: <522675.patch.e68d0086602b@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] qcom-diag: fix version date
+Date: Thu, 21 May 2026 14:28:26 +0000
+Message-ID: <522675.patch.a5e3e5bbe324@nixpkgs.nixlore.dev>
 In-Reply-To: <522675@nixpkgs.nixlore.dev>
 References: <522675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522675/commits/e68d0086602b4b41caa2364288f5ee31aa7724e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522675/commits/a5e3e5bbe324074bb1c24ad91517b20837b65340
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dvddarias/rdocker/commit/949377de0154ade2d28c6d4c4ec33b65ea813b5a was made at 2018-04-25
+https://github.com/linux-msm/diag/commit/23c12c167e93215853af4e59c021551767f6fec8 was made at 2026-07-09
 ---
- pkgs/by-name/rd/rdocker/package.nix | 2 +-
+ pkgs/by-name/qc/qcom-diag/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/rd/rdocker/package.nix b/pkgs/by-name/rd/rdocker/package.nix
-index 3dacf276700e..5a7c769a943c 100644
---- a/pkgs/by-name/rd/rdocker/package.nix
-+++ b/pkgs/by-name/rd/rdocker/package.nix
-@@ -8,7 +8,7 @@
- 
+diff --git a/pkgs/by-name/qc/qcom-diag/package.nix b/pkgs/by-name/qc/qcom-diag/package.nix
+index 862f722b4530..0a91534a118d 100644
+--- a/pkgs/by-name/qc/qcom-diag/package.nix
++++ b/pkgs/by-name/qc/qcom-diag/package.nix
+@@ -9,7 +9,7 @@
+ }:
  stdenv.mkDerivation {
-   pname = "rdocker";
--  version = "0-unstable-2018-07-17";
-+  version = "0-unstable-2018-04-25";
+   pname = "qcom-diag";
+-  version = "unstable-2026-04-18";
++  version = "unstable-2026-07-09";
  
    src = fetchFromGitHub {
-     owner = "dvddarias";
+     owner = "linux-msm";
