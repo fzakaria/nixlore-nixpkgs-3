@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] primus-lib: fix version date
-Date: Thu, 21 May 2026 14:28:55 +0000
-Message-ID: <522675.patch.f17d45253638@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] linux_zen.rtl8814au: fix version date
+Date: Thu, 21 May 2026 14:28:56 +0000
+Message-ID: <522675.patch.6ac7535baf12@nixpkgs.nixlore.dev>
 In-Reply-To: <522675@nixpkgs.nixlore.dev>
 References: <522675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522675/commits/f17d45253638360565f9dc3d76268e2440bb8687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522675/commits/6ac7535baf1264482ea16003ceda8beba6ae3568
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/amonakov/primus/commit/d1afbf6fce2778c0751eddf19db9882e04f18bfd was made at 2015-03-28
+https://github.com/morrownr/8814au/commit/810573647b837d88c4191597a0ea6d226f69f64c was made at 2024-04-25
 ---
- pkgs/by-name/pr/primus-lib/package.nix | 2 +-
+ pkgs/os-specific/linux/rtl8814au/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pr/primus-lib/package.nix b/pkgs/by-name/pr/primus-lib/package.nix
-index 9294249a419b..1a4625c04873 100644
---- a/pkgs/by-name/pr/primus-lib/package.nix
-+++ b/pkgs/by-name/pr/primus-lib/package.nix
-@@ -22,7 +22,7 @@ let
- in
+diff --git a/pkgs/os-specific/linux/rtl8814au/default.nix b/pkgs/os-specific/linux/rtl8814au/default.nix
+index 3e6a8d61be14..d4054d973b47 100644
+--- a/pkgs/os-specific/linux/rtl8814au/default.nix
++++ b/pkgs/os-specific/linux/rtl8814au/default.nix
+@@ -8,7 +8,7 @@
+ 
  stdenv.mkDerivation {
-   pname = "primus-lib";
--  version = "unstable-2015-04-28";
-+  version = "unstable-2015-03-28";
+   pname = "rtl8814au";
+-  version = "${kernel.version}-unstable-2024-05-26";
++  version = "${kernel.version}-unstable-2024-04-25";
  
    src = fetchFromGitHub {
-     owner = "amonakov";
+     owner = "morrownr";
