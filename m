@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] ia-writer-duospace: fix version date
-Date: Thu, 21 May 2026 14:28:49 +0000
-Message-ID: <522675.patch.55764a39f767@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] bsp-layout: fix version date
+Date: Thu, 21 May 2026 14:28:50 +0000
+Message-ID: <522675.patch.92c5650cf487@nixpkgs.nixlore.dev>
 In-Reply-To: <522675@nixpkgs.nixlore.dev>
 References: <522675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522675/commits/55764a39f767ed0e425af400e583eb2e9f4d81b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522675/commits/92c5650cf487e0c602043b2e5314de3dc98a4673
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/iaolo/iA-Fonts/commit/55edf60f544078ab1e14987bc67e9029a200e0eb was made at 2018-06-12
+https://github.com/phenax/bsp-layout/commit/9d60fc271454ea1bfca598575207a06d8d172d3e was made at 2022-07-27
 ---
- pkgs/by-name/ia/ia-writer-duospace/package.nix | 2 +-
+ pkgs/by-name/bs/bsp-layout/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ia/ia-writer-duospace/package.nix b/pkgs/by-name/ia/ia-writer-duospace/package.nix
-index aea39c017bd5..83d42ae41872 100644
---- a/pkgs/by-name/ia/ia-writer-duospace/package.nix
-+++ b/pkgs/by-name/ia/ia-writer-duospace/package.nix
-@@ -6,7 +6,7 @@
+diff --git a/pkgs/by-name/bs/bsp-layout/package.nix b/pkgs/by-name/bs/bsp-layout/package.nix
+index a273fe92234b..283657f4145a 100644
+--- a/pkgs/by-name/bs/bsp-layout/package.nix
++++ b/pkgs/by-name/bs/bsp-layout/package.nix
+@@ -10,7 +10,7 @@
  
- stdenvNoCC.mkDerivation {
-   pname = "ia-writer-duospace";
--  version = "0-unstable-2018-07-21";
-+  version = "0-unstable-2018-06-12";
+ stdenv.mkDerivation {
+   pname = "bsp-layout";
+-  version = "0.0.10-unstable-2022-06-19";
++  version = "0.0.10-unstable-2022-07-27";
  
    src = fetchFromGitHub {
-     owner = "iaolo";
+     owner = "phenax";
