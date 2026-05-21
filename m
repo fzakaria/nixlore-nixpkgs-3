@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] luajitPackages.awesome-wm-widgets: fix version date
-Date: Thu, 21 May 2026 14:28:06 +0000
-Message-ID: <522675.patch.f78280066e60@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] syzkaller: fix version date
+Date: Thu, 21 May 2026 14:28:07 +0000
+Message-ID: <522675.patch.01200cf90062@nixpkgs.nixlore.dev>
 In-Reply-To: <522675@nixpkgs.nixlore.dev>
 References: <522675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522675/commits/f78280066e605bea5c94eff1e4c0abc3b4c54035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522675/commits/01200cf90062fc65d7c4d89e75bf5ca1b73ddf06
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/streetturtle/awesome-wm-widgets/commit/2a27e625056c50b40b1519eed623da253d36cc27 was made at 2025-02-16
+https://github.com/google/syzkaller/commit/67d7ec0a69193b2acbb8cdb5109d5505a9128ac5 was made at 2025-01-09
 ---
- pkgs/top-level/lua-packages.nix | 2 +-
+ pkgs/by-name/sy/syzkaller/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index 873e872640ab..5f7ee8c342cf 100644
---- a/pkgs/top-level/lua-packages.nix
-+++ b/pkgs/top-level/lua-packages.nix
-@@ -83,7 +83,7 @@ rec {
+diff --git a/pkgs/by-name/sy/syzkaller/package.nix b/pkgs/by-name/sy/syzkaller/package.nix
+index 278d68fd7b04..530708edf4b0 100644
+--- a/pkgs/by-name/sy/syzkaller/package.nix
++++ b/pkgs/by-name/sy/syzkaller/package.nix
+@@ -18,7 +18,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "syzkaller";
+-  version = "0-unstable-2024-01-09";
++  version = "0-unstable-2025-01-09";
  
-     stdenv.mkDerivation {
-       pname = "awesome-wm-widgets";
--      version = "0-unstable-2024-02-15";
-+      version = "0-unstable-2025-02-16";
- 
-       src = fetchFromGitHub {
-         owner = "streetturtle";
+   src = fetchFromGitHub {
+     owner = "google";
