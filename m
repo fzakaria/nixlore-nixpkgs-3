@@ -1,37 +1,56 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "tomhesse" <tomhesse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wifi-qr: fix hash after upstream re-tagged v0.5
-Date: Wed, 16 Dec 2026 19:51:39 +0000
-Message-ID: <603196.c7783685705@nixpkgs.nixlore.dev>
-In-Reply-To: <603196@nixpkgs.nixlore.dev>
-References: <603196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] musivault: init at 1.16.2 with NixOS module
+Date: Fri, 22 May 2026 17:01:46 +0000
+Message-ID: <523085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603196#issuecomment-7783685705
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523085
+X-GitHub-Login: tomhesse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260522170146.hq6-M6pnlqjfH5wsgf1307yuYWmWjExU3ruPuAAFFq8@z>
 
-## :white_check_mark: `nixpkgs-review` result
+[Musivault](https://github.com/Jeanball/Musivault) is a web application to catalog and explore your vinyl and CD collection. It provides a Node.js backend with MongoDB and a frontend SPA served via nginx.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f69e9dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/f69e9dd3a835f490ecfe1c2a41b936d5c637113c))
+This PR adds:
+- New maintainer: `tomhesse`
+- Package `musivault` at version 1.16.2
+- NixOS module `services.musivault` with optional local MongoDB and nginx reverse proxy
 
-Command: `nixpkgs-review pr 603196 --tests`
-Commit: [`26b6cdd3a6abfdddd99f9b74217ead690f8ce1dd`](https://github.com/NixOS/nixpkgs/commit/26b6cdd3a6abfdddd99f9b74217ead690f8ce1dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/26b6cdd3a6abfdddd99f9b74217ead690f8ce1dd..pull/603196/head))
-Merge: [`5f93c250a25ef596b95ba52ecd1e3d3f4707d687`](https://github.com/NixOS/nixpkgs/commit/5f93c250a25ef596b95ba52ecd1e3d3f4707d687)
+## Things done
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/49889150540/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wifi-qr
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wifi-qr
+GitHub: https://github.com/NixOS/nixpkgs/pull/523085
+base-commit: 01230fc3576cf720eef6979818fadb388e1b60b1
