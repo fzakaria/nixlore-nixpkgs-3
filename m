@@ -1,43 +1,43 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sglglot: 28.9.0 -> 30.8.0
-Date: Fri, 22 May 2026 08:43:08 +0000
-Message-ID: <522957.patch.32e604b3ad82@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sqlite3-to-mysql: 2.5.6 -> 2.6.0
+Date: Fri, 22 May 2026 08:43:09 +0000
+Message-ID: <522957.patch.11f6cbffbe6b@nixpkgs.nixlore.dev>
 In-Reply-To: <522957@nixpkgs.nixlore.dev>
 References: <522957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522957/commits/32e604b3ad8216b9fe6ca281abb1e75dc0828a5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522957/commits/11f6cbffbe6b171933baa48d5673e4038c361bdd
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/tobymao/sqlglot/blob/main/CHANGELOG.md
-Diff: https://github.com/tobymao/sqlglot/compare/v28.9.0...v30.8.0
+Changelog: https://github.com/techouse/sqlite3-to-mysql/releases/tag/v2.6.1
+Diff: https://github.com/techouse/sqlite3-to-mysql/compare/v2.5.6...v2.6.1
 
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- pkgs/development/python-modules/sqlglot/default.nix | 4 ++--
+ pkgs/by-name/sq/sqlite3-to-mysql/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlglot/default.nix b/pkgs/development/python-modules/sqlglot/default.nix
-index 9c1e78387ffc..8242959a51a2 100644
---- a/pkgs/development/python-modules/sqlglot/default.nix
-+++ b/pkgs/development/python-modules/sqlglot/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/by-name/sq/sqlite3-to-mysql/package.nix b/pkgs/by-name/sq/sqlite3-to-mysql/package.nix
+index 7506be3517c5..c52445c45076 100644
+--- a/pkgs/by-name/sq/sqlite3-to-mysql/package.nix
++++ b/pkgs/by-name/sq/sqlite3-to-mysql/package.nix
+@@ -10,14 +10,14 @@
  
- buildPythonPackage rec {
-   pname = "sqlglot";
--  version = "28.9.0";
-+  version = "30.8.0";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "sqlite3-to-mysql";
+-  version = "2.5.6";
++  version = "2.6.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     repo = "sqlglot";
-     owner = "tobymao";
-     tag = "v${version}";
--    hash = "sha256-2AmHKGAoDF8w9k8VN9d25Js3UiSh8YNqdGRHN7VqRpw=";
-+    hash = "sha256-N5eUcaJHRINbOyF23f3wfGTcSzpJ7/gcMtFFbhPRkcE=";
+     owner = "techouse";
+     repo = "sqlite3-to-mysql";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6WIGQVZZBWVGP8nr7Gxvd3j9wrt08EcCmb9ljRMkUgc=";
++    hash = "sha256-pztm/B9bogIMNSN6P08T6BKAKda+S79k/T3hCubPPBQ=";
    };
  
-   build-system = [
+   build-system = with python3Packages; [
