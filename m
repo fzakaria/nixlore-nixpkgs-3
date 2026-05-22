@@ -1,42 +1,49 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stubble: init at 0-unstable-2026-12-13
-Date: Thu, 31 Dec 2026 00:44:44 +0000
-Message-ID: <609649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sqlite3-to-mysql: 2.5.6 -> 2.6.1, sglglot: 28.9.0 -> 30.8.0
+Date: Fri, 22 May 2026 08:43:07 +0000
+Message-ID: <522957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609649
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522957
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231004444.8RUCrxVU2C3YrTMH9z_lNf7oQFwpXwLI-DcX0paB9bc@z>
+Message-ID: <20260522084307.2egM7vIhRLFiqwArwNjdytO1_17oK67LMaOeD5NEixI@z>
 
-This package is used in Ubuntu and Fedora distros for automatic DTB discovery, I decided to split https://github.com/NixOS/nixpkgs/pull/608396 onto several PRs for simplification
+Update both packages (due to requirement increase of sqlite3-to-mysql)
 
-P.S. Unstable branch was chosen because I'd like to ship new devices support ASAP (while current v14 tag is old enouh and has critical bugs)
+`sqlite3-to-mysql`:
+Changelog: https://github.com/techouse/sqlite3-to-mysql/releases/tag/v2.6.1
+Diff: https://github.com/techouse/sqlite3-to-mysql/compare/v2.5.6...v2.6.1
+
+`sglplot`:
+Changelog: https://github.com/tobymao/sqlglot/blob/main/CHANGELOG.md
+Diff: https://github.com/tobymao/sqlglot/compare/v28.9.0...v30.8.0
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
+- NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
@@ -46,9 +53,7 @@ P.S. Unstable branch was chosen because I'd like to ship new devices support ASA
 [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609649
-base-commit: 4cd8bc23a113a85c022ce05aa77ac9dc062d56d1
+GitHub: https://github.com/NixOS/nixpkgs/pull/522957
+base-commit: 4d37393ff01f4d6bc855122fc4222fb3020ceb15
