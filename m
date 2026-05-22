@@ -1,37 +1,56 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "tomhesse" <tomhesse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxer-canary-bin: 2026.1205.230414 -> 2026.1213.22758
-Date: Wed, 16 Dec 2026 19:50:04 +0000
-Message-ID: <603328.c7783639917@nixpkgs.nixlore.dev>
-In-Reply-To: <603328@nixpkgs.nixlore.dev>
-References: <603328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] musivault: init at 1.13.0 with NixOS module
+Date: Fri, 22 May 2026 17:01:46 +0000
+Message-ID: <523085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603328#issuecomment-7783639917
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523085
+X-GitHub-Login: tomhesse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260522170146.CFqBuxsAa3mdnccqnXok8MNVT4c_dsJxAGQQ7okDYCk@z>
 
-## :white_check_mark: `nixpkgs-review` result
+[Musivault](https://github.com/Jeanball/Musivault) is a web application to catalog and explore your vinyl and CD collection. It provides a Node.js backend with MongoDB and a frontend SPA served via nginx.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f69e9dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/f69e9dd3a835f490ecfe1c2a41b936d5c637113c))
+This PR adds:
+- New maintainer: `tomhesse`
+- Package `musivault` at version 1.13.0
+- NixOS module `services.musivault` with optional local MongoDB and nginx reverse proxy
 
-Command: `nixpkgs-review pr 603328 --tests`
-Commit: [`00eea32f6ab4acbba2609c1d7c9fc78cb5cbaf1e`](https://github.com/NixOS/nixpkgs/commit/00eea32f6ab4acbba2609c1d7c9fc78cb5cbaf1e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/00eea32f6ab4acbba2609c1d7c9fc78cb5cbaf1e..pull/603328/head))
-Merge: [`49bffa6ff889c09dc3a2ceb5459bbac71217e0e7`](https://github.com/NixOS/nixpkgs/commit/49bffa6ff889c09dc3a2ceb5459bbac71217e0e7)
+## Things done
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/49888882279/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fluxer-canary-bin
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fluxer-canary-bin
+GitHub: https://github.com/NixOS/nixpkgs/pull/523085
+base-commit: 01230fc3576cf720eef6979818fadb388e1b60b1
