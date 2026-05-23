@@ -1,31 +1,30 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/19] nginx: don't lint config in failing config specialisation
-Date: Tue, 16 Dec 2025 21:41:57 +0000
-Message-ID: <471466.patch.d488ea2fb205@nixpkgs.nixlore.dev>
-In-Reply-To: <471466@nixpkgs.nixlore.dev>
-References: <471466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] gixy: 0.1.21 -> 0.13.0; RFC: switch to maintained fork
+Date: Sat, 23 May 2026 22:24:36 +0000
+Message-ID: <471466.rc3293561517@nixpkgs.nixlore.dev>
+In-Reply-To: <471466.patch.8f3eaebb1148@nixpkgs.nixlore.dev>
+References: <471466@nixpkgs.nixlore.dev> <471466.patch.8f3eaebb1148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471466/commits/d488ea2fb20559b242bc62a0fc7a576a5d9dace8
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471466#discussion_r3293561517
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260523222436.ctlborHhed_GVWcwxB9HIOVvQbA9oD_yxHycg3aR9hI@z>
 
-This is a test for the nginx reload behavior, not for gixy.
----
- nixos/tests/nginx/basic.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/gi/gixy/package.nix b/pkgs/by-name/gi/gixy/package.nix
+> @@ -1,80 +1,52 @@
+> [...]
+> -
+> -  build-system = [ python.pkgs.setuptools ];
+> +  build-system = [ python3Packages.setuptools ];
+>  
+> -  dependencies = with python.pkgs; [
+> +  dependencies = with python3Packages; [
+> +    crossplane
+>      cached-property
 
-diff --git a/nixos/tests/nginx/basic.nix b/nixos/tests/nginx/basic.nix
-index 65d9ea872e04..e050c5b0f403 100644
---- a/nixos/tests/nginx/basic.nix
-+++ b/nixos/tests/nginx/basic.nix
-@@ -83,6 +83,7 @@
-             };
- 
-             reloadWithErrorsSystem.configuration = {
-+              services.nginx.checkConfig.enable = false;
-               services.nginx.package = lib.mkForce pkgs.nginxMainline;
-               services.nginx.virtualHosts."!@$$(#*%".locations."~@#*$*!)".proxyPass = ";;;";
-             };
+```suggestion
+```
+only required for python 3.8 or less
