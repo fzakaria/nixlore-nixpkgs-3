@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "cxandru" <cxandru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-udev-settle.service is overused
-Date: Thu, 09 Apr 2026 21:44:22 +0000
-Message-ID: <73095.closed.1775771062@nixpkgs.nixlore.dev>
-In-Reply-To: <73095@nixpkgs.nixlore.dev>
-References: <73095@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us: Sign In with SSO hangs on "Connecting..."
+Date: Wed, 27 May 2026 12:35:47 +0000
+Message-ID: <73532.c4554548861@nixpkgs.nixlore.dev>
+In-Reply-To: <73532@nixpkgs.nixlore.dev>
+References: <73532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73095
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73532#issuecomment-4554548861
+X-GitHub-Login: cxandru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is again an issue for me
