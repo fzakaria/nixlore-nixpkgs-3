@@ -1,57 +1,122 @@
-From: "Darks1de42" <Darks1de42@users.noreply.github.com>
+From: "Darks1de" <git@darks1de.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Autorecon: init at 0-unstable-2025-11-16
-Date: Thu, 28 May 2026 21:23:20 +0000
-Message-ID: <525356@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] autorecon: init at 0-unstable-2025-11-16
+Date: Thu, 28 May 2026 21:23:22 +0000
+Message-ID: <525356.patch.561a3f3c211d@nixpkgs.nixlore.dev>
+In-Reply-To: <525356@nixpkgs.nixlore.dev>
+References: <525356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525356/commits/561a3f3c211df791490f5deb24ec9cee7c14f992
 X-GitHub-Login: Darks1de42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260528212320.FPg58kArz9C6UO7t2UfYcbSsQa1CoIhtcNub-f6B8uk@z>
-
-Adds the autorecon package. AutoRecon is a multi-threaded network reconnaissance tool which performs automated enumeration of services.
-It scans with nmap one or multiple targets and then based on the results starts other programms like feroxbuster for directory bruteforcing and other scans.
-It is a penetration testing tool and developed for CTFs.
-**Not all tools that autorecon is using are available in nixpkgs, but the most important are.**
-So when running it fails, to disable this check a special flag must be used, as seen in this example command:
-```bash
-autorecon --ignore-plugin-checks scanme.nmap.org
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525356
-base-commit: 7182c63051d5ac89f43c77423c1df07a82e93f27
+ pkgs/by-name/au/autorecon/package.nix | 97 +++++++++++++++++++++++++++
+ 1 file changed, 97 insertions(+)
+ create mode 100644 pkgs/by-name/au/autorecon/package.nix
+
+diff --git a/pkgs/by-name/au/autorecon/package.nix b/pkgs/by-name/au/autorecon/package.nix
+new file mode 100644
+index 000000000000..9ce2f9430d39
+--- /dev/null
++++ b/pkgs/by-name/au/autorecon/package.nix
+@@ -0,0 +1,97 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  dnsrecon,
++  enum4linux-ng,
++  whatweb,
++  nikto,
++  nbtscan,
++  onesixtyone,
++  seclists,
++  curl,
++  smbmap,
++  sslscan,
++  redis,
++  smbclient-ng,
++  net-snmp,
++  feroxbuster,
++  nfs-utils,
++  openldap,
++  dig,
++}:
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "autorecon";
++  version = "0-unstable-2025-11-16";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "AutoRecon";
++    repo = "AutoRecon";
++    rev = "e7e98f60bdc5fb1695159c1bbcdfdf2746d30fa6";
++    hash = "sha256-xSRfsfLRYt7jS5Jpp6fz5/Kj2DiNI3hgUbUI9w3AHkw=";
++  };
++
++  postPatch = ''
++    substituteInPlace autorecon/global.toml autorecon/config.toml \
++      --replace-fail "/usr/share/seclists" "${seclists}/share/wordlists/seclists"
++
++    substituteInPlace autorecon/default-plugins/*.py \
++      --replace-quiet "/usr/share/seclists" "${seclists}/share/wordlists/seclists"
++  '';
++
++  pythonRelaxDeps = [
++    "impacket"
++    "psutil"
++  ];
++
++  build-system = [python3Packages.poetry-core];
++
++  dependencies = with python3Packages; [
++    unidecode
++    colorama
++    impacket
++    platformdirs
++    psutil
++    requests
++    toml
++  ];
++
++  propagatedBuildInputs = [
++    net-snmp
++    smbclient-ng
++    redis
++    sslscan
++    smbmap
++    curl
++    seclists
++    onesixtyone
++    nbtscan
++    nikto
++    whatweb
++    enum4linux-ng
++    dnsrecon
++    feroxbuster
++    nfs-utils
++    openldap
++    dig
++    # the following optional deps are not packaged in nix
++    # oscanner
++    # oracle-scanner
++    # svwar
++    # tnscmd10g
++  ];
++
++  pythonImportsCheck = ["autorecon"];
++
++  meta = {
++    description = "Multi-threaded network reconnaissance tool which performs automated enumeration of services";
++    license = lib.licenses.gpl3Only;
++    homepage = "https://github.com/AutoRecon/AutoRecon";
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
++      Darks1de42
++    ];
++    mainProgram = "autorecon";
++  };
++})
