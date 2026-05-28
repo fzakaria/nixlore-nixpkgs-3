@@ -1,17 +1,28 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] google-cloud-cpp: 2.44.0 -> 3.15.0
-Date: Sun, 17 May 2026 17:39:58 +0000
-Message-ID: <492506.c4471861458@nixpkgs.nixlore.dev>
+Date: Thu, 28 May 2026 14:35:35 +0000
+Message-ID: <492506.c4565149046@nixpkgs.nixlore.dev>
 In-Reply-To: <492506@nixpkgs.nixlore.dev>
 References: <492506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492506#issuecomment-4471861458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492506#issuecomment-4565149046
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260517173958.pG8rrg3ciDrrboYXiJZNBtiHDMH_KY34scKQ52pZA4s@z>
+Message-ID: <20260528143535.la6M3FqiCEoi4bWlZtzSbxl1m-djW1Dx_EJASDOwU3Q@z>
 
-Bumped to 3.5.0.
-I had to open https://github.com/googleapis/google-cloud-cpp/pull/16101 to fix the build. Now it should be working.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 492506 --package google-cloud-cpp`
+Commit: `cf19fbc311053fce4cff96c63fbbf38afc148d1c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- google-cloud-cpp
