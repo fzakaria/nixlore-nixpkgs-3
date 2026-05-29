@@ -1,18 +1,23 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] linuxPackages.nvidiaPackages: move the driver derivation into binaries.nix, find nvidia-settings data via XDG
-Date: Tue, 26 May 2026 17:10:08 +0000
-Message-ID: <519313.rc3305546649@nixpkgs.nixlore.dev>
-In-Reply-To: <519313.patch.a031eddc1942@nixpkgs.nixlore.dev>
-References: <519313@nixpkgs.nixlore.dev> <519313.patch.a031eddc1942@nixpkgs.nixlore.dev>
+Date: Fri, 29 May 2026 17:06:05 +0000
+Message-ID: <519313.rc3325834752@nixpkgs.nixlore.dev>
+In-Reply-To: <519313.r4372136387@nixpkgs.nixlore.dev>
+References: <519313@nixpkgs.nixlore.dev> <519313.r4372136387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519313#discussion_r3305546649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519313#discussion_r3325834752
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260526171008.ZZz8lc_mZycZlRaGu10meb1Ad8bz4HLwHp-V0VhxMRc@z>
+Message-ID: <20260529170605.CIzTq2v0Xx9dGfrod9sNtwLDGVa-VfGCNMIXqpNhRBM@z>
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix b/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
+> @@ -8,23 +6,26 @@ nvidia_x11: sha256:
+>    zlib,
+>    glibc,
+>    versionCheckHook,
+> +  nvidia_x11,
 
-This doesn't work, these sources produce a different hash due to the `.github` directory added on github
+This is now only used for `meta.platforms`, but technically this can probably be compiled for more platforms than the driver supports. So we can remove it.
