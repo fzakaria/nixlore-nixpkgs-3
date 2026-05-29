@@ -1,18 +1,16 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] python3Packages.unittestCheckHook: add some structural flag support
-Date: Fri, 29 May 2026 05:34:22 +0000
-Message-ID: <525430.r4386872082@nixpkgs.nixlore.dev>
+Date: Fri, 29 May 2026 06:11:42 +0000
+Message-ID: <525430.closed.1780035102@nixpkgs.nixlore.dev>
 In-Reply-To: <525430@nixpkgs.nixlore.dev>
 References: <525430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525430#pullrequestreview-4386872082
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525430
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260529053422.87GX4lstbSHwybrBvX57FK_SmBnjcrFs8ldhLa1uHKA@z>
+Message-ID: <20260529061142.-97IKwKNBShR9noBAhSdhO7BRjHtr08zxFsqr7tlOtk@z>
 
-The PR's base branch is set to `master`, but this PR causes 56177 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Closed without merging.
