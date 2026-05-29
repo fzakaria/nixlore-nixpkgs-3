@@ -1,42 +1,41 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "GirardR1006" <GirardR1006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] writers.writeFSharp: create HOME before running dotnet
-Date: Mon, 21 Dec 2026 21:27:21 +0000
-Message-ID: <605722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.odep: add (0.2.2)
+Date: Fri, 29 May 2026 19:58:46 +0000
+Message-ID: <525689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605722
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525689
+X-GitHub-Login: GirardR1006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221212721.rWCLzE0k0A6mjcTLnO6ovxzOrQr8rlhuJ3VG-xib7IQ@z>
+Message-ID: <20260529195846.PFmayAFRh1S5sFC1wU0q8p_FNgvv4KR8tppsborGYHI@z>
 
-The fsi wrapper points `HOME` at a directory that does not exist, and dotnet 10 then aborts with "The user's home directory could not be determined". This fixes `tests.writers.simple.fsharpNoNugetDeps`.
-
-tested via `nix-build -A tests.writers.simple.fsharpNoNugetDeps`
+Adding odep,  a dependency graphs generator for OCaml modules, libraries and packages 
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
+  - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
+- NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
@@ -46,9 +45,7 @@ tested via `nix-build -A tests.writers.simple.fsharpNoNugetDeps`
 [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605722
-base-commit: efdebbee251d09c87c475cbae68acb32e5dee5ec
+GitHub: https://github.com/NixOS/nixpkgs/pull/525689
+base-commit: ab68999a9f371cad6ae8edefa641ccd4794db8e9
