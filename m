@@ -1,60 +1,66 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] python3Packages.unittestCheckHook: add some structural flag support
-Date: Fri, 29 May 2026 05:29:01 +0000
-Message-ID: <525430@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] unittestCheckHook: reformat
+Date: Fri, 29 May 2026 05:29:02 +0000
+Message-ID: <525430.patch.d330abb1ec77@nixpkgs.nixlore.dev>
+In-Reply-To: <525430@nixpkgs.nixlore.dev>
+References: <525430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525430/commits/d330abb1ec77b3d6242ef9eea5c54b7d19927595
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260529052901.dexU3E4NibHaxYKbkAu6N9-ZUVHoCCP4Tx_fvPHWKmg@z>
-
-This PR teaches `python3Packages.unittestCheckHook` the following attributes/variables:
-- Common attributes:
-  - `disabledTests` translates to the `-k` flag.
-  - `enabledTests` is implemented with a custom test loader.
-- For `dostUseUnittestDiscover == true`:
-  - `enabledTestPaths` translates to positional arguments after expanding path globs.
-- For `dontUseUnittestDiscover == false`:
-  - `unittestStartDir` translates to the `--start-directory` flag.
-  - `unittestFilePattern` translates to the `--pattern` flag.
-  - `unittestTopDir` translates to the `--top-level-directory` flag.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] ~x86_64-darwin~
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525430
-base-commit: 03f270c72e1890b0fa56a47784b34d81c2fdd3f4
+ .../python/hooks/unittest-check-hook.sh       | 30 +++++++++----------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh b/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
+index 151ea81cf134..ba71a2f57f34 100644
+--- a/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
+@@ -4,28 +4,28 @@
+ echo "Sourcing unittest-check-hook"
+ 
+ unittestCheckPhase() {
+-    echo "Executing unittestCheckPhase"
+-    runHook preCheck
++  echo "Executing unittestCheckPhase"
++  runHook preCheck
+ 
+-    local -a flagsArray=()
++  local -a flagsArray=()
+ 
+-    # Compatibility layer to the obsolete unittestFlagsArray
+-    if [[ -z "${dontUseUnittestDiscover-}" ]]; then
+-      flagsArray+=("discover")
+-    fi
++  # Compatibility layer to the obsolete unittestFlagsArray
++  if [[ -z "${dontUseUnittestDiscover-}" ]]; then
++    flagsArray+=("discover")
++  fi
+ 
+-    eval "flagsArray+=(${unittestFlagsArray[*]-})"
++  eval "flagsArray+=(${unittestFlagsArray[*]-})"
+ 
+-    concatTo flagsArray unittestFlags
++  concatTo flagsArray unittestFlags
+ 
+-    echoCmd 'unittest flags' "${flagsArray[@]}"
+-    @pythonCheckInterpreter@ -m unittest "${flagsArray[@]}"
++  echoCmd 'unittest flags' "${flagsArray[@]}"
++  @pythonCheckInterpreter@ -m unittest "${flagsArray[@]}"
+ 
+-    runHook postCheck
+-    echo "Finished executing unittestCheckPhase"
++  runHook postCheck
++  echo "Finished executing unittestCheckPhase"
+ }
+ 
+ if [[ -z "${dontUseUnittestCheck-}" ]] && [[ -z "${installCheckPhase-}" ]]; then
+-    echo "Using unittestCheckPhase"
+-    appendToVar preDistPhases unittestCheckPhase
++  echo "Using unittestCheckPhase"
++  appendToVar preDistPhases unittestCheckPhase
+ fi
