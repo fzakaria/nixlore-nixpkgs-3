@@ -1,23 +1,24 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] linuxPackages.nvidiaPackages: move the driver derivation into binaries.nix, find nvidia-settings data via XDG
-Date: Fri, 29 May 2026 17:06:05 +0000
-Message-ID: <519313.rc3325834752@nixpkgs.nixlore.dev>
-In-Reply-To: <519313.patch.11464ecf7dc7@nixpkgs.nixlore.dev>
-References: <519313@nixpkgs.nixlore.dev> <519313.patch.11464ecf7dc7@nixpkgs.nixlore.dev>
+Date: Fri, 29 May 2026 17:06:16 +0000
+Message-ID: <519313.rc3325835772@nixpkgs.nixlore.dev>
+In-Reply-To: <519313.patch.b21d4278ed61@nixpkgs.nixlore.dev>
+References: <519313@nixpkgs.nixlore.dev> <519313.patch.b21d4278ed61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519313#discussion_r3325834752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519313#discussion_r3325835772
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260529170605.pSu_JnNmR4nsPY8FiB9_-X_wIht9jG9j_zJePoTU5_Y@z>
+Message-ID: <20260529170616.ls2A6e10vRrJD0o2lt2NdPzhoWz3jIg14lja8Fmzcu8@z>
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
-> @@ -8,23 +6,26 @@ nvidia_x11: sha256:
->    zlib,
->    glibc,
->    versionCheckHook,
-> +  nvidia_x11,
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix b/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
+> @@ -19,10 +19,14 @@ stdenv.mkDerivation {
+>  
+>    src =
+>      if open then
+> -      fetchFromGitHub {
+> +      fetchFromGithubOrNvidia {
 
-This is now only used for `meta.platforms`, but technically this can probably be compiled for more platforms than the driver supports. So we can remove it.
+This will break all existing hashes for `mkDriver`. I'd hesitant to accept such a large breaking change
