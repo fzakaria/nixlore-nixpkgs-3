@@ -1,12 +1,12 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] logstash: 7.17.27 -> 8.19.25
-Date: Sat, 30 May 2026 12:43:27 +0000
-Message-ID: <525946.patch.8d9f0dc01c68@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] beats: 7.17.27 -> 8.19.25
+Date: Sat, 30 May 2026 12:43:28 +0000
+Message-ID: <525946.patch.175c641fc71d@nixpkgs.nixlore.dev>
 In-Reply-To: <525946@nixpkgs.nixlore.dev>
 References: <525946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946/commits/8d9f0dc01c687d6505fc726d78130a6806e977b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946/commits/175c641fc71d06db48f312c7496b483f8b94af90
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,142 +16,214 @@ Signed-off-by: cinereal <cinereal@riseup.net>
 Assisted-by: Claude:claude-opus-5-5
 Claude-Session: https://claude.ai/code/session_017HyDVPqU9bvNVjMiv6yPnV
 ---
- pkgs/by-name/lo/logstash8/package.nix |  7 +++
- pkgs/tools/misc/logstash/7.x.nix      | 80 ---------------------------
- pkgs/top-level/all-packages.nix       | 11 +---
- 3 files changed, 8 insertions(+), 90 deletions(-)
- delete mode 100644 pkgs/tools/misc/logstash/7.x.nix
+ nixos/modules/services/logging/filebeat.nix   |  4 +-
+ nixos/modules/services/logging/heartbeat.nix  |  2 +-
+ .../services/monitoring/metricbeat.nix        |  2 +-
+ pkgs/misc/logging/beats/7.x.nix               | 77 -------------------
+ pkgs/misc/logging/beats/8.x.nix               |  6 ++
+ pkgs/top-level/all-packages.nix               | 22 ++----
+ 6 files changed, 15 insertions(+), 98 deletions(-)
+ delete mode 100644 pkgs/misc/logging/beats/7.x.nix
 
-diff --git a/pkgs/by-name/lo/logstash8/package.nix b/pkgs/by-name/lo/logstash8/package.nix
-index 6568bdfee052..7e262a05d22a 100644
---- a/pkgs/by-name/lo/logstash8/package.nix
-+++ b/pkgs/by-name/lo/logstash8/package.nix
-@@ -6,6 +6,7 @@
-   bash,
-   coreutils,
-   gnused,
-+  nixosTests,
-   jre_headless,
-   versionCheckHook,
- }:
-@@ -77,6 +78,12 @@ stdenv.mkDerivation (finalAttrs: {
-   versionCheckProgramArg = "--version";
-   doInstallCheck = true;
+diff --git a/nixos/modules/services/logging/filebeat.nix b/nixos/modules/services/logging/filebeat.nix
+index 53a00be860d7..163b6c4d751a 100644
+--- a/nixos/modules/services/logging/filebeat.nix
++++ b/nixos/modules/services/logging/filebeat.nix
+@@ -29,7 +29,7 @@ in
+       enable = mkEnableOption "filebeat";
  
-+  passthru = {
-+    tests = {
-+      elk = nixosTests.elk.ELK-8;
-+    };
-+  };
-+
-   meta = {
-     description = "Data pipeline that helps you process logs and other event data from a variety of systems";
-     homepage = "https://www.elastic.co/products/logstash";
-diff --git a/pkgs/tools/misc/logstash/7.x.nix b/pkgs/tools/misc/logstash/7.x.nix
+       package = mkPackageOption pkgs "filebeat" {
+-        example = "filebeat7";
++        example = "filebeat8";
+       };
+ 
+       inputs = mkOption {
+@@ -72,7 +72,7 @@ in
+         );
+         example = literalExpression ''
+           {
+-            journald.id = "everything";  # Only for filebeat7
++            journald.id = "everything";
+             log = {
+               enabled = true;
+               paths = [
+diff --git a/nixos/modules/services/logging/heartbeat.nix b/nixos/modules/services/logging/heartbeat.nix
+index 8cc99e84c9bf..3658ed2fa9d8 100644
+--- a/nixos/modules/services/logging/heartbeat.nix
++++ b/nixos/modules/services/logging/heartbeat.nix
+@@ -23,7 +23,7 @@ in
+       enable = lib.mkEnableOption "heartbeat, uptime monitoring";
+ 
+       package = lib.mkPackageOption pkgs "heartbeat" {
+-        example = "heartbeat7";
++        example = "heartbeat8";
+       };
+ 
+       name = lib.mkOption {
+diff --git a/nixos/modules/services/monitoring/metricbeat.nix b/nixos/modules/services/monitoring/metricbeat.nix
+index b3ff2ce85910..5df00b17794f 100644
+--- a/nixos/modules/services/monitoring/metricbeat.nix
++++ b/nixos/modules/services/monitoring/metricbeat.nix
+@@ -27,7 +27,7 @@ in
+       enable = mkEnableOption "metricbeat";
+ 
+       package = mkPackageOption pkgs "metricbeat" {
+-        example = "metricbeat7";
++        example = "metricbeat8";
+       };
+ 
+       modules = mkOption {
+diff --git a/pkgs/misc/logging/beats/7.x.nix b/pkgs/misc/logging/beats/7.x.nix
 deleted file mode 100644
-index c7475a74f9c9..000000000000
---- a/pkgs/tools/misc/logstash/7.x.nix
+index 8f31122c6b35..000000000000
+--- a/pkgs/misc/logging/beats/7.x.nix
 +++ /dev/null
-@@ -1,80 +0,0 @@
+@@ -1,77 +0,0 @@
 -{
--  elk7Version,
--  enableUnfree ? true,
 -  lib,
--  stdenv,
--  fetchurl,
--  makeWrapper,
--  jre,
+-  fetchFromGitHub,
+-  elk7Version,
+-  buildGoModule,
+-  libpcap,
+-  systemdLibs,
 -}:
 -
 -let
--  info = lib.splitString "-" stdenv.hostPlatform.system;
--  arch = lib.elemAt info 0;
--  plat = lib.elemAt info 1;
--  hashes =
--    if enableUnfree then
+-  beat =
+-    package: extraArgs:
+-    buildGoModule (
+-      finalAttrs:
 -      {
--        x86_64-linux = "sha512-9JzopnY43Osoy4/0G9gxJYlbCl1a9Qy2pL4GL1uyjJ3uSNoOskEBhhsqLp9BhtJXOaquuRDgbJnXhbBrlE0rKg==";
--        aarch64-linux = "sha512-V2Nt/lup4ofgoMqpAH3OHF8Fp0PvC1M8nl6sCKmTf+ZXQYHNjAJkJwGJwHeQQ0L/348JHyCkeWL43dS7Jr6ZJQ==";
+-        pname = package;
+-        version = elk7Version;
+-
+-        src = fetchFromGitHub {
+-          owner = "elastic";
+-          repo = "beats";
+-          tag = "v${finalAttrs.version}";
+-          hash = "sha256-TzcKB1hIHe1LNZ59GcvR527yvYqPKNXPIhpWH2vyMTY=";
+-        };
+-
+-        vendorHash = "sha256-JOCcceYYutC5MI+/lXBqcqiET+mcrG1e3kWySo3+NIk=";
+-
+-        subPackages = [ package ];
+-
+-        meta = {
+-          homepage = "https://www.elastic.co/products/beats";
+-          license = lib.licenses.asl20;
+-          maintainers = with lib.maintainers; [
+-            basvandijk
+-            dfithian
+-          ];
+-          platforms = lib.platforms.linux;
+-        }
+-        // (extraArgs.meta or { });
 -      }
--    else
--      {
--        x86_64-linux = "sha512-L11ZUdXC8VDiSEVDBMous2OaMlAFgvkQ+eDbmbA9r/sDIXY8W7dx3jgPNXoorDtatTemwy8aXw1XJGaVmj4T3Q==";
--        aarch64-linux = "sha512-iVft0kZYhvFJ1NKCfdePhRxDljPTwV+3G7wV94iykYISgLTVoehzDTMdxUyfK/mmQhu3hmmHbVpw1jXjTrS7ng==";
--      };
--  this = stdenv.mkDerivation rec {
--    version = elk7Version;
--    pname = "logstash${lib.optionalString (!enableUnfree) "-oss"}";
--
--    src = fetchurl {
--      url = "https://artifacts.elastic.co/downloads/logstash/${pname}-${version}-${plat}-${arch}.tar.gz";
--      hash = hashes.${stdenv.hostPlatform.system} or (throw "Unknown architecture");
--    };
--
--    dontBuild = true;
--    dontPatchELF = true;
--    dontStrip = true;
--    dontPatchShebangs = true;
--
--    nativeBuildInputs = [
--      makeWrapper
--    ];
--
--    buildInputs = [
--      jre
--    ];
--
--    installPhase = ''
--      runHook preInstall
--      mkdir -p $out
--      cp -r {Gemfile*,modules,vendor,lib,bin,config,data,logstash-core,logstash-core-plugin-api} $out
--
--      patchShebangs $out/bin/logstash
--      patchShebangs $out/bin/logstash-plugin
--
--      wrapProgram $out/bin/logstash \
--         --set JAVA_HOME "${jre}"
--
--      wrapProgram $out/bin/logstash-plugin \
--         --set JAVA_HOME "${jre}"
--      runHook postInstall
--    '';
--
--    meta = {
--      description = "Logstash is a data pipeline that helps you process logs and other event data from a variety of systems";
--      homepage = "https://www.elastic.co/products/logstash";
--      sourceProvenance = with lib.sourceTypes; [
--        fromSource
--        binaryBytecode # source bundles dependencies as jars
--        binaryNativeCode # bundled jruby includes native code
--      ];
--      license = if enableUnfree then lib.licenses.elastic20 else lib.licenses.asl20;
--      platforms = lib.platforms.unix;
--      maintainers = with lib.maintainers; [
--        basvandijk
--      ];
--    };
--  };
+-      // removeAttrs extraArgs [
+-        "meta"
+-      ]
+-    );
 -in
--this
+-rec {
+-  auditbeat7 = beat "auditbeat" {
+-    meta.description = "Lightweight shipper for audit data";
+-  };
+-  filebeat7 = beat "filebeat" {
+-    meta.description = "Lightweight shipper for logfiles";
+-    buildInputs = [ systemdLibs ];
+-    tags = [ "withjournald" ];
+-    postFixup = ''
+-      patchelf --set-rpath ${lib.makeLibraryPath [ (lib.getLib systemdLibs) ]} "$out/bin/filebeat"
+-    '';
+-  };
+-  heartbeat7 = beat "heartbeat" {
+-    meta.description = "Lightweight shipper for uptime monitoring";
+-  };
+-  metricbeat7 = beat "metricbeat" {
+-    meta.description = "Lightweight shipper for metrics";
+-  };
+-  packetbeat7 = beat "packetbeat" {
+-    buildInputs = [ libpcap ];
+-    meta.description = "Network packet analyzer that ships data to Elasticsearch";
+-    meta.longDescription = ''
+-      Packetbeat is an open source network packet analyzer that ships the
+-      data to Elasticsearch.
+-
+-      Think of it like a distributed real-time Wireshark with a lot more
+-      analytics features. The Packetbeat shippers sniff the traffic between
+-      your application processes, parse on the fly protocols like HTTP, MySQL,
+-      PostgreSQL, Redis or Thrift and correlate the messages into transactions.
+-    '';
+-  };
+-}
+diff --git a/pkgs/misc/logging/beats/8.x.nix b/pkgs/misc/logging/beats/8.x.nix
+index 0fe3b43a6164..05d804d36acc 100644
+--- a/pkgs/misc/logging/beats/8.x.nix
++++ b/pkgs/misc/logging/beats/8.x.nix
+@@ -3,6 +3,7 @@
+   fetchFromGitHub,
+   buildGoModule,
+   libpcap,
++  nixosTests,
+ }:
+ 
+ let
+@@ -58,6 +59,11 @@ in
+   };
+   metricbeat8 = beat "metricbeat" {
+     meta.description = "Lightweight shipper for metrics";
++    passthru = {
++      tests = {
++        elk = nixosTests.elk.ELK-8;
++      };
++    };
+   };
+   packetbeat8 = beat "packetbeat" {
+     buildInputs = [ libpcap ];
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f71e5f9ec0b7..5ed07b656549 100644
+index 5ed07b656549..d2965918cb07 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2076,16 +2076,7 @@ with pkgs;
+@@ -1332,14 +1332,6 @@ with pkgs;
  
-   logseq = logseq-og;
+   beautysh = with python3.pkgs; toPythonApplication beautysh;
  
--  logstash7 = callPackage ../tools/misc/logstash/7.x.nix {
--    # https://www.elastic.co/support/matrix#logstash-and-jvm
--    jre = jdk11_headless;
--  };
--  logstash7-oss = callPackage ../tools/misc/logstash/7.x.nix {
--    enableUnfree = false;
--    # https://www.elastic.co/support/matrix#logstash-and-jvm
--    jre = jdk11_headless;
--  };
--  logstash = logstash7;
-+  logstash = logstash8;
+-  inherit (callPackages ../misc/logging/beats/7.x.nix { })
+-    auditbeat7
+-    filebeat7
+-    heartbeat7
+-    metricbeat7
+-    packetbeat7
+-    ;
+-
+   inherit (callPackages ../misc/logging/beats/8.x.nix { })
+     auditbeat8
+     heartbeat8
+@@ -1347,11 +1339,11 @@ with pkgs;
+     packetbeat8
+     ;
  
-   matrix-synapse-plugins = recurseIntoAttrs matrix-synapse-unwrapped.plugins;
+-  auditbeat = auditbeat7;
+-  filebeat = filebeat7;
+-  heartbeat = heartbeat7;
+-  metricbeat = metricbeat7;
+-  packetbeat = packetbeat7;
++  auditbeat = auditbeat8;
++  filebeat = filebeat8;
++  heartbeat = heartbeat8;
++  metricbeat = metricbeat8;
++  packetbeat = packetbeat8;
  
+   biliass = with python3.pkgs; toPythonApplication biliass;
+ 
+@@ -1823,10 +1815,6 @@ with pkgs;
+     mkDerivation = buildEmscriptenPackage;
+   };
+ 
+-  # The latest version used by logstash and the beats from elastic.
+-  # When updating make sure to update all plugins or they will break!
+-  elk7Version = "7.17.27";
+-
+   elasticsearch = elasticsearch8;
+ 
+   elasticsearchPlugins = recurseIntoAttrs (
