@@ -1,15 +1,15 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "nelind3" <nelind3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: runInLinuxVM combined with runCommand fails
-Date: Thu, 29 Jan 2026 22:06:25 +0000
-Message-ID: <16742.c3820680518@nixpkgs.nixlore.dev>
-In-Reply-To: <16742@nixpkgs.nixlore.dev>
-References: <16742@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Unified PAM settings for different display managers
+Date: Sat, 30 May 2026 23:32:33 +0000
+Message-ID: <17044.c4585151792@nixpkgs.nixlore.dev>
+In-Reply-To: <17044@nixpkgs.nixlore.dev>
+References: <17044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16742#issuecomment-3820680518
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17044#issuecomment-4585151792
+X-GitHub-Login: nelind3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have also encountered with this error with podman+nix/nixos container. But, after leaving "nix develop"/shell and rebooting the container the issue is gone. It comes back if I enter the nix shell and try to build a static rust package.
+This could likely also avoid instances like #526154 where multiple display managers copy bad practice from each other. Though lemures also now highlights how we would still need to allow display managers to tweak the common default. We already have the default display manager module providing options that are relevant for all display managers. Seems sensible to have some default PAM stack in there too.
