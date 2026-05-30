@@ -1,229 +1,137 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] beats: 7.17.27 -> 8.19.25
-Date: Sat, 30 May 2026 12:43:28 +0000
-Message-ID: <525946.patch.175c641fc71d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] nixos/journalbeat: remove
+Date: Sat, 30 May 2026 12:43:29 +0000
+Message-ID: <525946.patch.15d41dddc72d@nixpkgs.nixlore.dev>
 In-Reply-To: <525946@nixpkgs.nixlore.dev>
 References: <525946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946/commits/175c641fc71d06db48f312c7496b483f8b94af90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946/commits/15d41dddc72d4ec73247d63f9404b7f71c91b94f
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Journalbeat is not available in 8.x.
+
 Signed-off-by: cinereal <cinereal@riseup.net>
 Assisted-by: Claude:claude-opus-5-5
 Claude-Session: https://claude.ai/code/session_017HyDVPqU9bvNVjMiv6yPnV
 ---
- nixos/modules/services/logging/filebeat.nix   |  4 +-
- nixos/modules/services/logging/heartbeat.nix  |  2 +-
- .../services/monitoring/metricbeat.nix        |  2 +-
- pkgs/misc/logging/beats/7.x.nix               | 77 -------------------
- pkgs/misc/logging/beats/8.x.nix               |  6 ++
- pkgs/top-level/all-packages.nix               | 22 ++----
- 6 files changed, 15 insertions(+), 98 deletions(-)
- delete mode 100644 pkgs/misc/logging/beats/7.x.nix
+ .../manual/release-notes/rl-2611.section.md   |  2 +
+ .../modules/services/logging/journalbeat.nix  | 93 ++-----------------
+ 2 files changed, 8 insertions(+), 87 deletions(-)
 
-diff --git a/nixos/modules/services/logging/filebeat.nix b/nixos/modules/services/logging/filebeat.nix
-index 53a00be860d7..163b6c4d751a 100644
---- a/nixos/modules/services/logging/filebeat.nix
-+++ b/nixos/modules/services/logging/filebeat.nix
-@@ -29,7 +29,7 @@ in
-       enable = mkEnableOption "filebeat";
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index b13b33c3a9c5..8bcd2c96602e 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -642,6 +642,8 @@
  
-       package = mkPackageOption pkgs "filebeat" {
--        example = "filebeat7";
-+        example = "filebeat8";
-       };
+ - `elasticsearch`, `logstash`, `auditbeat`, `filebeat`, `heartbeat`, `metricbeat` and `packetbeat` have been updated from 7.17 to 8.19. The `ingest-attachment`, `repository-s3` and `repository-gcs` plugins are now part of Elasticsearch, so their `elasticsearchPlugins` attributes have been removed.
  
-       inputs = mkOption {
-@@ -72,7 +72,7 @@ in
-         );
-         example = literalExpression ''
-           {
--            journald.id = "everything";  # Only for filebeat7
-+            journald.id = "everything";
-             log = {
-               enabled = true;
-               paths = [
-diff --git a/nixos/modules/services/logging/heartbeat.nix b/nixos/modules/services/logging/heartbeat.nix
-index 8cc99e84c9bf..3658ed2fa9d8 100644
---- a/nixos/modules/services/logging/heartbeat.nix
-+++ b/nixos/modules/services/logging/heartbeat.nix
-@@ -23,7 +23,7 @@ in
-       enable = lib.mkEnableOption "heartbeat, uptime monitoring";
++- `services.journalbeat` has been removed, as journalbeat is not available in 8.x. Use the journald input of `services.filebeat` instead.
++
+ ## Other Notable Changes {#sec-release-26.11-notable-changes}
  
-       package = lib.mkPackageOption pkgs "heartbeat" {
--        example = "heartbeat7";
-+        example = "heartbeat8";
-       };
- 
-       name = lib.mkOption {
-diff --git a/nixos/modules/services/monitoring/metricbeat.nix b/nixos/modules/services/monitoring/metricbeat.nix
-index b3ff2ce85910..5df00b17794f 100644
---- a/nixos/modules/services/monitoring/metricbeat.nix
-+++ b/nixos/modules/services/monitoring/metricbeat.nix
-@@ -27,7 +27,7 @@ in
-       enable = mkEnableOption "metricbeat";
- 
-       package = mkPackageOption pkgs "metricbeat" {
--        example = "metricbeat7";
-+        example = "metricbeat8";
-       };
- 
-       modules = mkOption {
-diff --git a/pkgs/misc/logging/beats/7.x.nix b/pkgs/misc/logging/beats/7.x.nix
-deleted file mode 100644
-index 8f31122c6b35..000000000000
---- a/pkgs/misc/logging/beats/7.x.nix
-+++ /dev/null
-@@ -1,77 +0,0 @@
--{
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/services/logging/journalbeat.nix b/nixos/modules/services/logging/journalbeat.nix
+index acd178234ab7..5fccbd30de77 100644
+--- a/nixos/modules/services/logging/journalbeat.nix
++++ b/nixos/modules/services/logging/journalbeat.nix
+@@ -1,89 +1,8 @@
++{ lib, ... }:
+ {
+-  config,
 -  lib,
--  fetchFromGitHub,
--  elk7Version,
--  buildGoModule,
--  libpcap,
--  systemdLibs,
+-  pkgs,
+-  ...
 -}:
--
 -let
--  beat =
--    package: extraArgs:
--    buildGoModule (
--      finalAttrs:
--      {
--        pname = package;
--        version = elk7Version;
+-  cfg = config.services.journalbeat;
 -
--        src = fetchFromGitHub {
--          owner = "elastic";
--          repo = "beats";
--          tag = "v${finalAttrs.version}";
--          hash = "sha256-TzcKB1hIHe1LNZ59GcvR527yvYqPKNXPIhpWH2vyMTY=";
--        };
+-  journalbeatYml = pkgs.writeText "journalbeat.yml" ''
+-    name: ${cfg.name}
+-    tags: ${builtins.toJSON cfg.tags}
 -
--        vendorHash = "sha256-JOCcceYYutC5MI+/lXBqcqiET+mcrG1e3kWySo3+NIk=";
+-    ${cfg.extraConfig}
+-  '';
 -
--        subPackages = [ package ];
--
--        meta = {
--          homepage = "https://www.elastic.co/products/beats";
--          license = lib.licenses.asl20;
--          maintainers = with lib.maintainers; [
--            basvandijk
--            dfithian
--          ];
--          platforms = lib.platforms.linux;
--        }
--        // (extraArgs.meta or { });
--      }
--      // removeAttrs extraArgs [
--        "meta"
--      ]
--    );
 -in
--rec {
--  auditbeat7 = beat "auditbeat" {
--    meta.description = "Lightweight shipper for audit data";
--  };
--  filebeat7 = beat "filebeat" {
--    meta.description = "Lightweight shipper for logfiles";
--    buildInputs = [ systemdLibs ];
--    tags = [ "withjournald" ];
--    postFixup = ''
--      patchelf --set-rpath ${lib.makeLibraryPath [ (lib.getLib systemdLibs) ]} "$out/bin/filebeat"
--    '';
--  };
--  heartbeat7 = beat "heartbeat" {
--    meta.description = "Lightweight shipper for uptime monitoring";
--  };
--  metricbeat7 = beat "metricbeat" {
--    meta.description = "Lightweight shipper for metrics";
--  };
--  packetbeat7 = beat "packetbeat" {
--    buildInputs = [ libpcap ];
--    meta.description = "Network packet analyzer that ships data to Elasticsearch";
--    meta.longDescription = ''
--      Packetbeat is an open source network packet analyzer that ships the
--      data to Elasticsearch.
+-{
+-  options = {
 -
--      Think of it like a distributed real-time Wireshark with a lot more
--      analytics features. The Packetbeat shippers sniff the traffic between
--      your application processes, parse on the fly protocols like HTTP, MySQL,
--      PostgreSQL, Redis or Thrift and correlate the messages into transactions.
--    '';
+-    services.journalbeat = {
+-
+-      enable = lib.mkEnableOption "journalbeat";
+-
+-      package = lib.mkPackageOption pkgs "journalbeat" { };
+-
+-      name = lib.mkOption {
+-        type = lib.types.str;
+-        default = "journalbeat";
+-        description = "Name of the beat";
+-      };
+-
+-      tags = lib.mkOption {
+-        type = lib.types.listOf lib.types.str;
+-        default = [ ];
+-        description = "Tags to place on the shipped log messages";
+-      };
+-
+-      stateDir = lib.mkOption {
+-        type = lib.types.str;
+-        default = "journalbeat";
+-        description = ''
+-          Directory below `/var/lib/` to store journalbeat's
+-          own logs and other data. This directory will be created automatically
+-          using systemd's StateDirectory mechanism.
+-        '';
+-      };
+-
+-      extraConfig = lib.mkOption {
+-        type = lib.types.lines;
+-        default = "";
+-        description = "Any other configuration options you want to add";
+-      };
+-
+-    };
 -  };
--}
-diff --git a/pkgs/misc/logging/beats/8.x.nix b/pkgs/misc/logging/beats/8.x.nix
-index 0fe3b43a6164..05d804d36acc 100644
---- a/pkgs/misc/logging/beats/8.x.nix
-+++ b/pkgs/misc/logging/beats/8.x.nix
-@@ -3,6 +3,7 @@
-   fetchFromGitHub,
-   buildGoModule,
-   libpcap,
-+  nixosTests,
- }:
- 
- let
-@@ -58,6 +59,11 @@ in
-   };
-   metricbeat8 = beat "metricbeat" {
-     meta.description = "Lightweight shipper for metrics";
-+    passthru = {
-+      tests = {
-+        elk = nixosTests.elk.ELK-8;
-+      };
-+    };
-   };
-   packetbeat8 = beat "packetbeat" {
-     buildInputs = [ libpcap ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5ed07b656549..d2965918cb07 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1332,14 +1332,6 @@ with pkgs;
- 
-   beautysh = with python3.pkgs; toPythonApplication beautysh;
- 
--  inherit (callPackages ../misc/logging/beats/7.x.nix { })
--    auditbeat7
--    filebeat7
--    heartbeat7
--    metricbeat7
--    packetbeat7
--    ;
 -
-   inherit (callPackages ../misc/logging/beats/8.x.nix { })
-     auditbeat8
-     heartbeat8
-@@ -1347,11 +1339,11 @@ with pkgs;
-     packetbeat8
-     ;
- 
--  auditbeat = auditbeat7;
--  filebeat = filebeat7;
--  heartbeat = heartbeat7;
--  metricbeat = metricbeat7;
--  packetbeat = packetbeat7;
-+  auditbeat = auditbeat8;
-+  filebeat = filebeat8;
-+  heartbeat = heartbeat8;
-+  metricbeat = metricbeat8;
-+  packetbeat = packetbeat8;
- 
-   biliass = with python3.pkgs; toPythonApplication biliass;
- 
-@@ -1823,10 +1815,6 @@ with pkgs;
-     mkDerivation = buildEmscriptenPackage;
-   };
- 
--  # The latest version used by logstash and the beats from elastic.
--  # When updating make sure to update all plugins or they will break!
--  elk7Version = "7.17.27";
+-  config = lib.mkIf cfg.enable {
 -
-   elasticsearch = elasticsearch8;
- 
-   elasticsearchPlugins = recurseIntoAttrs (
+-    assertions = [
+-      {
+-        assertion = !lib.hasPrefix "/" cfg.stateDir;
+-        message =
+-          "The option services.journalbeat.stateDir shouldn't be an absolute directory."
+-          + " It should be a directory relative to /var/lib/.";
+-      }
+-    ];
+-
+-    systemd.services.journalbeat = {
+-      description = "Journalbeat log shipper";
+-      wantedBy = [ "multi-user.target" ];
+-      wants = [ "elasticsearch.service" ];
+-      after = [ "elasticsearch.service" ];
+-      serviceConfig = {
+-        StateDirectory = cfg.stateDir;
+-        ExecStartPre = [
+-          "${lib.getExe' pkgs.coreutils "mkdir"} -p ${cfg.stateDir}/data"
+-          "${lib.getExe' pkgs.coreutils "mkdir"} -p ${cfg.stateDir}/logs"
+-        ];
+-        ExecStart = ''
+-          ${cfg.package}/bin/journalbeat \
+-            -c ${journalbeatYml} \
+-            -path.data /var/lib/${cfg.stateDir}/data \
+-            -path.logs /var/lib/${cfg.stateDir}/logs'';
+-        Restart = "always";
+-      };
+-    };
+-  };
++  imports = [
++    (lib.mkRemovedOptionModule [ "services" "journalbeat" "enable" ]
++      "'services.journalbeat' has been removed; journalbeat was deprecated upstream in 7.15 and removed in 8.0. Use 'services.filebeat' with the journald input instead."
++    )
++  ];
+ }
