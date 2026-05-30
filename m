@@ -1,91 +1,40 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] elasticsearch8: init at 8.19.25
-Date: Sat, 30 May 2026 12:43:22 +0000
-Message-ID: <525946.patch.68b4bb9fd21c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] logstash8: init at 8.19.25
+Date: Sat, 30 May 2026 12:43:23 +0000
+Message-ID: <525946.patch.2b4e312bffca@nixpkgs.nixlore.dev>
 In-Reply-To: <525946@nixpkgs.nixlore.dev>
 References: <525946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946/commits/68b4bb9fd21cc82caaa0bbe4fd60089346e1f055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946/commits/2b4e312bffcaa749125e825a2b6ebbbbd5a0cb14
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Elasticsearch can upgrade to 9.x only from 8.x.
-
 Signed-off-by: cinereal <cinereal@riseup.net>
 Assisted-by: Claude:claude-opus-5-5
 Claude-Session: https://claude.ai/code/session_017HyDVPqU9bvNVjMiv6yPnV
 ---
- .../el/elasticsearch8/elasticsearch-env.patch |  37 +++++++
- pkgs/by-name/el/elasticsearch8/package.nix    | 100 ++++++++++++++++++
- 2 files changed, 137 insertions(+)
- create mode 100644 pkgs/by-name/el/elasticsearch8/elasticsearch-env.patch
- create mode 100644 pkgs/by-name/el/elasticsearch8/package.nix
+ pkgs/by-name/lo/logstash8/package.nix | 101 ++++++++++++++++++++++++++
+ 1 file changed, 101 insertions(+)
+ create mode 100644 pkgs/by-name/lo/logstash8/package.nix
 
-diff --git a/pkgs/by-name/el/elasticsearch8/elasticsearch-env.patch b/pkgs/by-name/el/elasticsearch8/elasticsearch-env.patch
+diff --git a/pkgs/by-name/lo/logstash8/package.nix b/pkgs/by-name/lo/logstash8/package.nix
 new file mode 100644
-index 000000000000..e7293782150e
+index 000000000000..6568bdfee052
 --- /dev/null
-+++ b/pkgs/by-name/el/elasticsearch8/elasticsearch-env.patch
-@@ -0,0 +1,37 @@
-+--- a/bin/elasticsearch-env
-++++ b/bin/elasticsearch-env
-+@@ -19,18 +19,25 @@
-+   fi
-+ done
-+ 
-+-# determine Elasticsearch home; to do this, we strip from the path until we find
-+-# bin, and then strip bin (there is an assumption here that there is no nested
-+-# directory under bin also named bin)
-+-ES_HOME=`dirname "$SCRIPT"`
-++# determine the install directory; to do this, we strip from the path until we
-++# find bin, and then strip bin (there is an assumption here that there is no
-++# nested directory under bin also named bin)
-++ES_INSTALL_DIR=`dirname "$SCRIPT"`
-+ 
-+-# now make ES_HOME absolute
-+-ES_HOME=`cd "$ES_HOME"; pwd`
-++# now make ES_INSTALL_DIR absolute
-++ES_INSTALL_DIR=`cd "$ES_INSTALL_DIR"; pwd`
-+ 
-+-while [ "`basename "$ES_HOME"`" != "bin" ]; do
-+-  ES_HOME=`dirname "$ES_HOME"`
-++while [ "`basename "$ES_INSTALL_DIR"`" != "bin" ]; do
-++  ES_INSTALL_DIR=`dirname "$ES_INSTALL_DIR"`
-+ done
-+-ES_HOME=`dirname "$ES_HOME"`
-++ES_INSTALL_DIR=`dirname "$ES_INSTALL_DIR"`
-++
-++# keep an ES_HOME from the environment: the NixOS module sets it to the data
-++# directory, because the install directory is in the read-only Nix store
-++ES_HOME="${ES_HOME:-$ES_INSTALL_DIR}"
-++
-++# use the JDK from Nixpkgs unless the environment selects a different one
-++ES_JAVA_HOME="${ES_JAVA_HOME:-@jdk@}"
-+ 
-+ # now set the path to java
-+ if [ ! -z "$ES_JAVA_HOME" ]; then
-diff --git a/pkgs/by-name/el/elasticsearch8/package.nix b/pkgs/by-name/el/elasticsearch8/package.nix
-new file mode 100644
-index 000000000000..15e29c764fd0
---- /dev/null
-+++ b/pkgs/by-name/el/elasticsearch8/package.nix
-@@ -0,0 +1,100 @@
++++ b/pkgs/by-name/lo/logstash8/package.nix
+@@ -0,0 +1,101 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
-+  replaceVars,
 +  makeWrapper,
 +  bash,
-+  util-linuxMinimal,
-+  gnugrep,
 +  coreutils,
-+  autoPatchelfHook,
-+  zlib,
-+  jdk25_headless,
++  gnused,
++  jre_headless,
 +  versionCheckHook,
 +}:
 +
@@ -94,57 +43,61 @@ index 000000000000..15e29c764fd0
 +  arch = lib.elemAt info 0;
 +  plat = lib.elemAt info 1;
 +  hashes = {
-+    x86_64-linux = "sha512-hgj4DQNyljGxJ27S8Of+ana/jGA8bNAz+1MSFM5O6qwgMRTk8DojLWBsJIxGUKpx7eu8Zv06qDtK7/1QOEjKNA==";
-+    aarch64-linux = "sha512-dEBWBGyAtvCPxyGmCQQHFu92LtQGz1gA+3O2nBBBqkyrJp7p6w9bZ0VnkB27Vv9xUssyd47ElhLMZdPl4EGlAw==";
-+    aarch64-darwin = "sha512-fkNT0mhFQz5G497DieAohC1MpUqHu5jUg3wT8Bk+WBvCcdq9C0tH1XvNJSM3AdFOs5LmJwaUa/rtoDc1GW999A==";
++    x86_64-linux = "sha512-653G62HoctxeUzp/JKh60x4E386h5F4EubsglKOOZraQ2doKYLaWh5+A0tDJRsaQg5Gt3V/9eyACyso5UoxkPQ==";
++    aarch64-linux = "sha512-ACTzgaQQcwRBb2OHRRhMJxV8tqZa6KRrFd7N/DVI2o2zRihwxPzkLQiidMgwXMHfkGfGhdgQ8istjNEAkdOuYw==";
++    aarch64-darwin = "sha512-4IIijDdcZ76LE+mlBpUCwNeY6IrL5pVFEKGGsADepwaii1mX+sjb/5WrzXmfEu7wU1kljn8lLp3nUcK69JDLLA==";
 +  };
 +in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "elasticsearch";
 +  version = "8.19.25";
++  pname = "logstash";
 +
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
 +  src = fetchurl {
-+    url = "https://artifacts.elastic.co/downloads/elasticsearch/${finalAttrs.pname}-${finalAttrs.version}-${plat}-${arch}.tar.gz";
++    url = "https://artifacts.elastic.co/downloads/logstash/${finalAttrs.pname}-${finalAttrs.version}-${plat}-${arch}.tar.gz";
 +    hash = hashes.${stdenv.hostPlatform.system} or (throw "Unknown architecture");
 +  };
 +
++  dontBuild = true;
++  dontPatchELF = true;
++  dontStrip = true;
++  dontPatchShebangs = true;
++
 +  nativeBuildInputs = [
 +    makeWrapper
-+  ]
-+  ++ lib.optional (!stdenv.hostPlatform.isDarwin) autoPatchelfHook;
++  ];
 +
 +  buildInputs = [
 +    bash
-+    util-linuxMinimal
-+    zlib
-+  ];
-+
-+  runtimeDependencies = [ zlib ];
-+
-+  patches = [
-+    (replaceVars ./elasticsearch-env.patch { jdk = jdk25_headless; })
++    jre_headless
 +  ];
 +
 +  installPhase = ''
 +    runHook preInstall
-+
 +    mkdir -p $out
-+    cp -R bin config lib modules plugins $out
++    cp -r {Gemfile*,modules,vendor,lib,bin,config,data,logstash-core,logstash-core-plugin-api,x-pack} $out
 +
-+    chmod +x $out/bin/*
++    patchShebangs --host $out/bin/logstash $out/bin/logstash-plugin
 +
-+    wrapProgram $out/bin/elasticsearch \
-+      --prefix PATH : "${
-+        lib.makeBinPath [
-+          util-linuxMinimal
-+          coreutils
-+          gnugrep
-+        ]
-+      }"
++    wrapProgram $out/bin/logstash \
++       --prefix PATH : "${
++         lib.makeBinPath [
++           coreutils
++           gnused
++         ]
++       }" \
++       --set LS_JAVA_HOME "${jre_headless}"
 +
++    wrapProgram $out/bin/logstash-plugin \
++       --prefix PATH : "${
++         lib.makeBinPath [
++           coreutils
++           gnused
++         ]
++       }" \
++       --set LS_JAVA_HOME "${jre_headless}"
 +    runHook postInstall
 +  '';
 +
@@ -153,10 +106,12 @@ index 000000000000..15e29c764fd0
 +  doInstallCheck = true;
 +
 +  meta = {
-+    description = "Open Source, Distributed, RESTful Search Engine";
++    description = "Data pipeline that helps you process logs and other event data from a variety of systems";
++    homepage = "https://www.elastic.co/products/logstash";
 +    sourceProvenance = with lib.sourceTypes; [
-+      binaryBytecode
-+      binaryNativeCode
++      fromSource
++      binaryBytecode # source bundles dependencies as jars
++      binaryNativeCode # bundled jruby includes native code
 +    ];
 +    license =
 +      with lib.licenses;
@@ -165,11 +120,10 @@ index 000000000000..15e29c764fd0
 +        elastic20
 +        sspl
 +      ];
-+    platforms = lib.attrNames hashes;
++    platforms = lib.platforms.unix;
 +    maintainers = with lib.maintainers; [
-+      kiara
 +      basvandijk
 +    ];
-+    mainProgram = "elasticsearch";
++    mainProgram = "logstash";
 +  };
 +})
