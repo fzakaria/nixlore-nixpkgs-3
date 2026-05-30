@@ -1,114 +1,93 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] nixos/logstash: run as dedicated user
-Date: Sat, 30 May 2026 12:43:31 +0000
-Message-ID: <525946.patch.5ad31e6b0be2@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] elasticsearch8: add update script
+Date: Sat, 30 May 2026 12:43:32 +0000
+Message-ID: <525946.patch.25ae6e1c57ef@nixpkgs.nixlore.dev>
 In-Reply-To: <525946@nixpkgs.nixlore.dev>
 References: <525946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946/commits/5ad31e6b0be2d0b1b59e82870bc7a35087840372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946/commits/25ae6e1c57ef773d7037bf58fc0af3975cfa24ac
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Logstash 8 does not run as root unless `allow_superuser` is set.
+The script updates the package and the plugins in `plugins.nix` to the latest 8.x release. It reads the hashes from the `.sha512` files that Elastic publishes.
 
 Signed-off-by: cinereal <cinereal@riseup.net>
-Assisted-by: Claude:claude-opus-5-5
-Claude-Session: https://claude.ai/code/session_017HyDVPqU9bvNVjMiv6yPnV
+Assisted-by: Claude:claude-fable-5-2
 ---
- .../manual/release-notes/rl-2611.section.md   |  2 +
- nixos/modules/services/logging/logstash.nix   | 37 ++++++++++++++++++-
- nixos/tests/elk.nix                           |  5 ---
- 3 files changed, 38 insertions(+), 6 deletions(-)
+ pkgs/by-name/el/elasticsearch8/package.nix |  2 +
+ pkgs/by-name/el/elasticsearch8/update.sh   | 50 ++++++++++++++++++++++
+ 2 files changed, 52 insertions(+)
+ create mode 100755 pkgs/by-name/el/elasticsearch8/update.sh
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 8bcd2c96602e..e6b882ed1c15 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -642,6 +642,8 @@
+diff --git a/pkgs/by-name/el/elasticsearch8/package.nix b/pkgs/by-name/el/elasticsearch8/package.nix
+index 15e29c764fd0..0177217bc7be 100644
+--- a/pkgs/by-name/el/elasticsearch8/package.nix
++++ b/pkgs/by-name/el/elasticsearch8/package.nix
+@@ -77,6 +77,8 @@ stdenv.mkDerivation (finalAttrs: {
+   versionCheckProgramArg = "--version";
+   doInstallCheck = true;
  
- - `elasticsearch`, `logstash`, `auditbeat`, `filebeat`, `heartbeat`, `metricbeat` and `packetbeat` have been updated from 7.17 to 8.19. The `ingest-attachment`, `repository-s3` and `repository-gcs` plugins are now part of Elasticsearch, so their `elasticsearchPlugins` attributes have been removed.
- 
-+- `services.logstash` now runs as the `logstash` user instead of root. To use a different user, set `services.logstash.user` and `services.logstash.group`.
++  passthru.updateScript = ./update.sh;
 +
- - `services.journalbeat` has been removed, as journalbeat is not available in 8.x. Use the journald input of `services.filebeat` instead.
- 
- ## Other Notable Changes {#sec-release-26.11-notable-changes}
-diff --git a/nixos/modules/services/logging/logstash.nix b/nixos/modules/services/logging/logstash.nix
-index 1bf3e6f81eaa..6f91ddbe6618 100644
---- a/nixos/modules/services/logging/logstash.nix
-+++ b/nixos/modules/services/logging/logstash.nix
-@@ -84,6 +84,22 @@ in
-         '';
-       };
- 
-+      user = lib.mkOption {
-+        type = lib.types.str;
-+        default = "logstash";
-+        description = ''
-+          User under which logstash runs. The module creates the user only if this is `"logstash"`.
-+        '';
-+      };
+   meta = {
+     description = "Open Source, Distributed, RESTful Search Engine";
+     sourceProvenance = with lib.sourceTypes; [
+diff --git a/pkgs/by-name/el/elasticsearch8/update.sh b/pkgs/by-name/el/elasticsearch8/update.sh
+new file mode 100755
+index 000000000000..79345ccaea98
+--- /dev/null
++++ b/pkgs/by-name/el/elasticsearch8/update.sh
+@@ -0,0 +1,50 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p coreutils curl gnused jq xxd
 +
-+      group = lib.mkOption {
-+        type = lib.types.str;
-+        default = "logstash";
-+        description = ''
-+          Group under which logstash runs. The module creates the group only if this is `"logstash"`.
-+        '';
-+      };
++# Update `elasticsearch8` and the Elasticsearch plugins to the latest 8.x release.
++# The hashes come from the `.sha512` files that Elastic publishes.
 +
-       logLevel = lib.mkOption {
-         type = lib.types.enum [
-           "debug"
-@@ -185,12 +201,31 @@ in
-   ###### implementation
- 
-   config = lib.mkIf cfg.enable {
-+    users.users = lib.mkIf (cfg.user == "logstash") {
-+      logstash = {
-+        isSystemUser = true;
-+        inherit (cfg) group;
-+        home = cfg.dataDir;
-+      };
-+    };
-+    users.groups = lib.mkIf (cfg.group == "logstash") { logstash = { }; };
++set -euo pipefail
 +
-+    systemd.tmpfiles.settings.logstash.${cfg.dataDir} = {
-+      d = {
-+        inherit (cfg) user group;
-+        mode = "0700";
-+      };
-+      # Earlier versions of this module ran logstash as root.
-+      Z = { inherit (cfg) user group; };
-+    };
++cd "$(dirname "${BASH_SOURCE[0]}")"
++nixpkgs=$(git rev-parse --show-toplevel)
++pkgFile=package.nix
++pluginsFile=$nixpkgs/pkgs/servers/search/elasticsearch/plugins.nix
 +
-     systemd.services.logstash = {
-       description = "Logstash Daemon";
-       wantedBy = [ "multi-user.target" ];
-       path = [ pkgs.bash ];
-       serviceConfig = {
--        ExecStartPre = ''${pkgs.coreutils}/bin/mkdir -p "${cfg.dataDir}" ; ${pkgs.coreutils}/bin/chmod 700 "${cfg.dataDir}"'';
-+        User = cfg.user;
-+        Group = cfg.group;
-         ExecStart = lib.concatStringsSep " " (
-           lib.filter (s: lib.stringLength s != 0) [
-             "${cfg.package}/bin/logstash"
-diff --git a/nixos/tests/elk.nix b/nixos/tests/elk.nix
-index 12307cf75d9e..5ecdefe37a41 100644
---- a/nixos/tests/elk.nix
-+++ b/nixos/tests/elk.nix
-@@ -115,11 +115,6 @@ let
-               logstash = {
-                 enable = true;
-                 package = elk.logstash;
--                # The NixOS module runs logstash as root, which logstash 8+
--                # refuses by default.
--                extraSettings = ''
--                  allow_superuser: true
--                '';
-                 inputConfig = ''
-                   exec { command => "echo -n flowers" interval => 1 type => "test" }
-                   exec { command => "echo -n dragons" interval => 1 type => "test" }
++oldVersion=$(sed -n 's/^  version = "\(.*\)";$/\1/p' "$pkgFile")
++newVersion=$(curl -sfL ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} \
++  "https://api.github.com/repos/elastic/elasticsearch/releases?per_page=100" |
++  jq -r '.[] | select(.prerelease | not) | .tag_name | ltrimstr("v") | select(startswith("8."))' |
++  sort -V | tail -n1)
++
++if [[ "$oldVersion" == "$newVersion" ]]; then
++  echo "elasticsearch8 is up to date: $oldVersion"
++  exit 0
++fi
++
++sri() {
++  curl -sfL "$1.sha512" | cut -d' ' -f1 | xxd -r -p | base64 -w0 | sed 's/^/sha512-/'
++}
++
++replaceHash() {
++  local file=$1 oldUrl=$2 newUrl=$3 old new
++  old=$(sri "$oldUrl")
++  new=$(sri "$newUrl")
++  sed -i "s|$old|$new|" "$file"
++}
++
++base=https://artifacts.elastic.co/downloads/elasticsearch
++for platform in linux-x86_64 linux-aarch64 darwin-aarch64; do
++  replaceHash "$pkgFile" \
++    "$base/elasticsearch-$oldVersion-$platform.tar.gz" \
++    "$base/elasticsearch-$newVersion-$platform.tar.gz"
++done
++
++pluginBase=https://artifacts.elastic.co/downloads/elasticsearch-plugins
++for plugin in analysis-icu analysis-kuromoji analysis-phonetic analysis-smartcn discovery-ec2; do
++  replaceHash "$pluginsFile" \
++    "$pluginBase/$plugin/$plugin-$oldVersion.zip" \
++    "$pluginBase/$plugin/$plugin-$newVersion.zip"
++done
++
++sed -i "s|\"$oldVersion\"|\"$newVersion\"|" "$pkgFile" "$pluginsFile"
