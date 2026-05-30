@@ -1,56 +1,44 @@
 From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/25] elk: 7.x -> 8.19.25 (elasticsearch, logstash, beats); drop journalbeat
-Date: Sat, 30 May 2026 12:43:21 +0000
-Message-ID: <525946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] elk: 7.x -> 8.19.25 (elasticsearch, logstash, beats); drop journalbeat
+Date: Sat, 30 May 2026 12:56:57 +0000
+Message-ID: <525946.c4582885806@nixpkgs.nixlore.dev>
+In-Reply-To: <525946@nixpkgs.nixlore.dev>
+References: <525946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946#issuecomment-4582885806
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260530124321.fiAu-XR_-nWsd1wqrJmwIM-I2hTsIvafkKHa75xzqiE@z>
+Message-ID: <20260530125657.lab8j56uaWpKiIKPdHAS3knXNfGmk6WhKAgBsW9BCVE@z>
 
-Bumps the entire ELK stack from the EOL 7.17.x line to 8.19.16 and retargets the bare aliases (`elasticsearch`, `logstash`, `filebeat`, `metricbeat`, `heartbeat`, `auditbeat`, `packetbeat`) at the new major.
+## `nixpkgs-review` result
 
-Closes #245430.
-Stop-gap to #518825 to facilitate upgrading from 7.x, see https://github.com/NixOS/nixpkgs/pull/518825#issuecomment-4517747443.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Disclaimer: I used a coding agent in the creation of this patch.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Command: `nixpkgs-review pr 525946`
+Commit: `21efee06982972ca212f5842d57a25e0cc0bcf5e`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525946
-base-commit: 2b909cb1722b945e3dc93295da6972b6bc20cfb6
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 12 packages built:
+
+- auditbeat (auditbeat8)
+- elasticsearch (elasticsearch8)
+- elasticsearchPlugins.analysis-icu
+- elasticsearchPlugins.analysis-kuromoji
+- elasticsearchPlugins.analysis-phonetic
+- elasticsearchPlugins.analysis-smartcn
+- elasticsearchPlugins.discovery-ec2
+- filebeat (filebeat8)
+- heartbeat (heartbeat8)
+- logstash (logstash8)
+- metricbeat (metricbeat8)
+- packetbeat (packetbeat8)
