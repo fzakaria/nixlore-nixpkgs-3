@@ -1,12 +1,12 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] logstash8: init at 8.19.25
-Date: Sat, 30 May 2026 12:43:23 +0000
-Message-ID: <525946.patch.2b4e312bffca@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] auditbeat8, heartbeat8, metricbeat8, packetbeat8: init at 8.19.25
+Date: Sat, 30 May 2026 12:43:24 +0000
+Message-ID: <525946.patch.35900dd635fc@nixpkgs.nixlore.dev>
 In-Reply-To: <525946@nixpkgs.nixlore.dev>
 References: <525946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946/commits/2b4e312bffcaa749125e825a2b6ebbbbd5a0cb14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946/commits/35900dd635fce93e958ded887e23563972c1a5cb
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,114 +16,107 @@ Signed-off-by: cinereal <cinereal@riseup.net>
 Assisted-by: Claude:claude-opus-5-5
 Claude-Session: https://claude.ai/code/session_017HyDVPqU9bvNVjMiv6yPnV
 ---
- pkgs/by-name/lo/logstash8/package.nix | 101 ++++++++++++++++++++++++++
- 1 file changed, 101 insertions(+)
- create mode 100644 pkgs/by-name/lo/logstash8/package.nix
+ pkgs/misc/logging/beats/8.x.nix | 75 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  7 +++
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/misc/logging/beats/8.x.nix
 
-diff --git a/pkgs/by-name/lo/logstash8/package.nix b/pkgs/by-name/lo/logstash8/package.nix
+diff --git a/pkgs/misc/logging/beats/8.x.nix b/pkgs/misc/logging/beats/8.x.nix
 new file mode 100644
-index 000000000000..6568bdfee052
+index 000000000000..0fe3b43a6164
 --- /dev/null
-+++ b/pkgs/by-name/lo/logstash8/package.nix
-@@ -0,0 +1,101 @@
++++ b/pkgs/misc/logging/beats/8.x.nix
+@@ -0,0 +1,75 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchurl,
-+  makeWrapper,
-+  bash,
-+  coreutils,
-+  gnused,
-+  jre_headless,
-+  versionCheckHook,
++  fetchFromGitHub,
++  buildGoModule,
++  libpcap,
 +}:
 +
 +let
-+  info = lib.splitString "-" stdenv.hostPlatform.system;
-+  arch = lib.elemAt info 0;
-+  plat = lib.elemAt info 1;
-+  hashes = {
-+    x86_64-linux = "sha512-653G62HoctxeUzp/JKh60x4E386h5F4EubsglKOOZraQ2doKYLaWh5+A0tDJRsaQg5Gt3V/9eyACyso5UoxkPQ==";
-+    aarch64-linux = "sha512-ACTzgaQQcwRBb2OHRRhMJxV8tqZa6KRrFd7N/DVI2o2zRihwxPzkLQiidMgwXMHfkGfGhdgQ8istjNEAkdOuYw==";
-+    aarch64-darwin = "sha512-4IIijDdcZ76LE+mlBpUCwNeY6IrL5pVFEKGGsADepwaii1mX+sjb/5WrzXmfEu7wU1kljn8lLp3nUcK69JDLLA==";
-+  };
++  beat =
++    package: extraArgs:
++    buildGoModule (
++      finalAttrs:
++      {
++        pname = package;
++        version = "8.19.25";
++
++        __structuredAttrs = true;
++
++        src = fetchFromGitHub {
++          owner = "elastic";
++          repo = "beats";
++          tag = "v${finalAttrs.version}";
++          hash = "sha256-2wpagQ5/jbalZgsflf2gxsBNv3YOff04vx5eNboJC3Q=";
++        };
++
++        vendorHash = "sha256-G4MmTHKUq87UkZQaFZviMixIsb0hKQignwqxhzMsUGQ=";
++
++        subPackages = [ package ];
++
++        meta = {
++          homepage = "https://www.elastic.co/products/beats";
++          license =
++            with lib.licenses;
++            OR [
++              agpl3Only
++              elastic20
++              sspl
++            ];
++          maintainers = with lib.maintainers; [
++            basvandijk
++            dfithian
++          ];
++          platforms = lib.platforms.linux;
++        }
++        // (extraArgs.meta or { });
++      }
++      // removeAttrs extraArgs [
++        "meta"
++      ]
++    );
 +in
-+stdenv.mkDerivation (finalAttrs: {
-+  version = "8.19.25";
-+  pname = "logstash";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchurl {
-+    url = "https://artifacts.elastic.co/downloads/logstash/${finalAttrs.pname}-${finalAttrs.version}-${plat}-${arch}.tar.gz";
-+    hash = hashes.${stdenv.hostPlatform.system} or (throw "Unknown architecture");
++{
++  auditbeat8 = beat "auditbeat" {
++    meta.description = "Lightweight shipper for audit data";
 +  };
-+
-+  dontBuild = true;
-+  dontPatchELF = true;
-+  dontStrip = true;
-+  dontPatchShebangs = true;
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    bash
-+    jre_headless
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out
-+    cp -r {Gemfile*,modules,vendor,lib,bin,config,data,logstash-core,logstash-core-plugin-api,x-pack} $out
-+
-+    patchShebangs --host $out/bin/logstash $out/bin/logstash-plugin
-+
-+    wrapProgram $out/bin/logstash \
-+       --prefix PATH : "${
-+         lib.makeBinPath [
-+           coreutils
-+           gnused
-+         ]
-+       }" \
-+       --set LS_JAVA_HOME "${jre_headless}"
-+
-+    wrapProgram $out/bin/logstash-plugin \
-+       --prefix PATH : "${
-+         lib.makeBinPath [
-+           coreutils
-+           gnused
-+         ]
-+       }" \
-+       --set LS_JAVA_HOME "${jre_headless}"
-+    runHook postInstall
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Data pipeline that helps you process logs and other event data from a variety of systems";
-+    homepage = "https://www.elastic.co/products/logstash";
-+    sourceProvenance = with lib.sourceTypes; [
-+      fromSource
-+      binaryBytecode # source bundles dependencies as jars
-+      binaryNativeCode # bundled jruby includes native code
-+    ];
-+    license =
-+      with lib.licenses;
-+      OR [
-+        agpl3Only
-+        elastic20
-+        sspl
-+      ];
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [
-+      basvandijk
-+    ];
-+    mainProgram = "logstash";
++  heartbeat8 = beat "heartbeat" {
++    meta.description = "Lightweight shipper for uptime monitoring";
 +  };
-+})
++  metricbeat8 = beat "metricbeat" {
++    meta.description = "Lightweight shipper for metrics";
++  };
++  packetbeat8 = beat "packetbeat" {
++    buildInputs = [ libpcap ];
++    meta.description = "Network packet analyzer that ships data to Elasticsearch";
++    meta.longDescription = ''
++      Packetbeat is an open source network packet analyzer that ships the
++      data to Elasticsearch.
++
++      Think of it like a distributed real-time Wireshark with a lot more
++      analytics features. The Packetbeat shippers sniff the traffic between
++      your application processes, parse on the fly protocols like HTTP, MySQL,
++      PostgreSQL, Redis or Thrift and correlate the messages into transactions.
++    '';
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 770898bbc053..39ff38edf62f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1340,6 +1340,13 @@ with pkgs;
+     packetbeat7
+     ;
+ 
++  inherit (callPackages ../misc/logging/beats/8.x.nix { })
++    auditbeat8
++    heartbeat8
++    metricbeat8
++    packetbeat8
++    ;
++
+   auditbeat = auditbeat7;
+   filebeat = filebeat7;
+   heartbeat = heartbeat7;
