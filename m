@@ -1,16 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] elk: 7.x -> 8.19.25 (elasticsearch, logstash, beats); drop journalbeat
-Date: Sat, 30 May 2026 15:01:21 +0000
-Message-ID: <525946.c4583175805@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 05:24:48 +0000
+Message-ID: <525946.c4589789647@nixpkgs.nixlore.dev>
 In-Reply-To: <525946@nixpkgs.nixlore.dev>
 References: <525946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946#issuecomment-4583175805
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946#issuecomment-4589789647
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260530150121.IpfPdmQqkb4MOao2QK762BUZ_SDTa4IM8ORDV5HpnZc@z>
+Message-ID: <20260601052448.btqvYxs5lh_j-_lA1K7YfbiH_1gE3T9IQv5jfQlnujs@z>
 
-Please follow the commit guidelines. Each package bump should be one commit and the drop, too.
+Commenting solely on the filebeat changes: This looks fine to me
