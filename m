@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dshatz" <dshatz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kraft-invoicing: init at 2.1.0
-Date: Mon, 01 Jun 2026 13:51:37 +0000
-Message-ID: <492567.rc3334632923@nixpkgs.nixlore.dev>
-In-Reply-To: <492567.patch.4be568f1eaaa@nixpkgs.nixlore.dev>
-References: <492567@nixpkgs.nixlore.dev> <492567.patch.4be568f1eaaa@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 16:22:39 +0000
+Message-ID: <492567.rc3335621432@nixpkgs.nixlore.dev>
+In-Reply-To: <492567.rc3334632923@nixpkgs.nixlore.dev>
+References: <492567@nixpkgs.nixlore.dev> <492567.rc3334632923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#discussion_r3334632923
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#discussion_r3335621432
+X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260601135137.wwEV-THeZogmGa3imbFn7Or4YGFwPf82t74pPjzaOxc@z>
+Message-ID: <20260601162239.Oxa9U9qsHrqR63-OMhvX_mRAs3AbbDibrURDawBw8pc@z>
 
 > diff --git a/pkgs/by-name/kr/kraft-invoicing/package.nix b/pkgs/by-name/kr/kraft-invoicing/package.nix
 > @@ -0,0 +1,51 @@
@@ -25,4 +25,16 @@ Message-ID: <20260601135137.wwEV-THeZogmGa3imbFn7Or4YGFwPf82t74pPjzaOxc@z>
 > +    ++ [ libgit2 ];
 > +
 
-No `versionCheckHook` ? Would be nice to have.
+`Did not find version 2.0.0 in the output of the command /nix/store/janvlb4j4ps08zyd4ili5wqg5mv5bv3j-kraft-invoicing-2.0.0/bin/kraft --version
+`
+
+```
+/nix/store/janvlb4j4ps08zyd4ili5wqg5mv5bv3j-kraft-invoicing-2.0.0/bin/kraft --version
+Setting additional Locale path: "/nix/store/janvlb4j4ps08zyd4ili5wqg5mv5bv3j-kraft-invoicing-2.0.0/bin/../share/locale"
+kraft version 2.0.0
+QThreadStorage: entry 3 destroyed before end of thread 0x5b562835cd00
+QThreadStorage: entry 2 destroyed before end of thread 0x5b562835cd00
+```
+
+
+What's the deal here?
