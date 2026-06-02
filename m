@@ -1,28 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fastflowlm: init at 1.0.16
-Date: Mon, 18 May 2026 21:47:59 +0000
-Message-ID: <513841.rc3262400511@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jun 2026 14:31:02 +0000
+Message-ID: <513841.rc3341995861@nixpkgs.nixlore.dev>
 In-Reply-To: <513841.patch.de5b1564c121@nixpkgs.nixlore.dev>
 References: <513841@nixpkgs.nixlore.dev> <513841.patch.de5b1564c121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#discussion_r3262400511
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#discussion_r3341995861
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260518214759.CHO7WW3JpnuKKpEtVX0p1wIYGHhWfZVysiQ1G8THAXA@z>
+Message-ID: <20260602143102.m9ixAcj-Oww9pV5D-zZECxMFr-sUGwykbgpEWIWpRoI@z>
 
 > diff --git a/pkgs/by-name/xr/xrt/xdna.nix b/pkgs/by-name/xr/xrt/xdna.nix
 > @@ -0,0 +1,134 @@
 > [...]
-> +      fi
-> +    '';
+> +  xrt-amdxdna-plugin = stdenv.mkDerivation {
+> +    pname = "xrt-amdxdna-plugin";
+> +    version = xrt.version;
 > +
-> +    meta = {
-> +      description = "AMD XDNA driver userspace plugin for XRT";
-> +      homepage = "https://github.com/amd/xdna-driver";
-> +      license = lib.licenses.asl20;
-> +      maintainers = [ ];
+> +    src = fetchFromGitHub {
+> +      owner = "amd";
+> +      repo = "xdna-driver";
+> +      tagv = xrt.version;
 
-same
+```suggestion
+      tag = xrt.version;
+```
