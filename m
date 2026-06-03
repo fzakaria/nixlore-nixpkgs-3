@@ -1,37 +1,40 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] mailcatcher: pin ruby to 3.4
-Date: Wed, 03 Jun 2026 06:03:48 +0000
-Message-ID: <527421.patch.e6fb91bf0b2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] gollum: pin to ruby 3.4
+Date: Wed, 03 Jun 2026 06:03:49 +0000
+Message-ID: <527421.patch.c63ad870fd16@nixpkgs.nixlore.dev>
 In-Reply-To: <527421@nixpkgs.nixlore.dev>
 References: <527421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527421/commits/e6fb91bf0b2dfd12c5cf6ad6d5a3ed7cb802d37b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527421/commits/c63ad870fd1655774591cb9df53a5f2b478a25e9
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mailcatcher/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/go/gollum/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mailcatcher/package.nix b/pkgs/by-name/ma/mailcatcher/package.nix
-index 9b1bc86bc080..e1d0f7939341 100644
---- a/pkgs/by-name/ma/mailcatcher/package.nix
-+++ b/pkgs/by-name/ma/mailcatcher/package.nix
-@@ -1,5 +1,5 @@
- {
--  ruby,
-+  ruby_3_4,
+diff --git a/pkgs/by-name/go/gollum/package.nix b/pkgs/by-name/go/gollum/package.nix
+index a574ba1ae073..348ec6ef1d12 100644
+--- a/pkgs/by-name/go/gollum/package.nix
++++ b/pkgs/by-name/go/gollum/package.nix
+@@ -2,7 +2,7 @@
    lib,
    bundlerApp,
    bundlerUpdateScript,
-@@ -8,6 +8,7 @@
+-  ruby,
++  ruby_3_4,
+   makeWrapper,
+   nixosTests,
+ }:
+@@ -11,7 +11,7 @@ bundlerApp {
+   pname = "gollum";
+   exes = [ "gollum" ];
  
- bundlerApp {
-   pname = "mailcatcher";
+-  inherit ruby;
 +  ruby = ruby_3_4;
    gemdir = ./.;
-   exes = [
-     "mailcatcher"
+ 
+   nativeBuildInputs = [ makeWrapper ];
