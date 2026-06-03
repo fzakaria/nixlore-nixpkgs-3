@@ -1,31 +1,49 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/30] solargraph: pin to ruby 3.4
-Date: Wed, 03 Jun 2026 06:04:09 +0000
-Message-ID: <527421.patch.a5f0b8917a03@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/30] haiti: pin to ruby 3.4
+Date: Wed, 03 Jun 2026 06:04:10 +0000
+Message-ID: <527421.patch.db3b0f323e33@nixpkgs.nixlore.dev>
 In-Reply-To: <527421@nixpkgs.nixlore.dev>
 References: <527421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527421/commits/a5f0b8917a03a7e9d456114a5bde1af0a2b83648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527421/commits/db3b0f323e33d0145f2dfea751853c875b1d5931
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ha/haiti/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7c8a19de5bbe..6c6fb1fec099 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4162,7 +4162,7 @@ with pkgs;
-   bundlerApp = callPackage ../development/ruby-modules/bundler-app { };
-   bundlerUpdateScript = callPackage ../development/ruby-modules/bundler-update-script { };
+diff --git a/pkgs/by-name/ha/haiti/package.nix b/pkgs/by-name/ha/haiti/package.nix
+index b6719923ecd5..2ca9864ff16b 100644
+--- a/pkgs/by-name/ha/haiti/package.nix
++++ b/pkgs/by-name/ha/haiti/package.nix
+@@ -2,7 +2,7 @@
+   fetchFromGitHub,
+   lib,
+   makeWrapper,
+-  ruby,
++  ruby_3_4,
+   stdenv,
+   versionCheckHook,
+ }:
+@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
  
--  solargraph = rubyPackages.solargraph;
-+  solargraph = rubyPackages_3_4.solargraph;
+   nativeBuildInputs = [
+     makeWrapper
+-    ruby
++    ruby_3_4
+   ];
  
-   inherit
-     (callPackage ../development/interpreters/ruby {
+   paintSrc = fetchFromGitHub {
+@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+     for i in $out/lib/bin/*;
+     do
+       filename=$(basename $i)
+-      makeWrapper ${lib.getExe ruby} $out/bin/$filename \
++      makeWrapper ${lib.getExe ruby_3_4} $out/bin/$filename \
+       --set GEM_PATH $out/lib \
+       --add-flags $out/lib/bin/$filename
+     done
