@@ -1,51 +1,48 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/30] ruby: 3_4 -> 4_0
-Date: Wed, 03 Jun 2026 06:03:40 +0000
-Message-ID: <527421@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/30] ruby: ruby_3_4 -> ruby_4_0
+Date: Wed, 03 Jun 2026 06:03:41 +0000
+Message-ID: <527421.patch.014eb9115c91@nixpkgs.nixlore.dev>
+In-Reply-To: <527421@nixpkgs.nixlore.dev>
+References: <527421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527421/commits/014eb9115c91ce952b1a96a6253cab962faea58d
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260603060340.8Ps6ZCa7VbtbzJzHU5no8j5Kqp25bNfj9VTLfkiajWU@z>
-
-targeting master while rebuilding and testing
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Message-ID: <20260603060341.XwwTj1uo_OOpAtgRwpufFV1kiE3QbQVJG2WAouMFysM@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527421
-base-commit: 7c5c55f53232a292ad0a363d4b5389c983d8aa6f
+ nixos/doc/manual/release-notes/rl-2705.section.md | 2 +-
+ pkgs/top-level/all-packages.nix                   | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index ef7f58096dcb..62d656ed4f51 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -4,7 +4,7 @@
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
+-- Create the first release note entry in this section!
++- Ruby now defaults to 4.0. For more information, see the [official Ruby 4.0.0 release notes](https://www.ruby-lang.org/en/news/2025/12/25/ruby-4-0-0-released/).
+ 
+ ## New Modules {#sec-release-27.05-new-modules}
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f7aed8e3c32c..fb85b7351a95 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4174,8 +4174,8 @@ with pkgs;
+     ruby_4_0
+     ;
+ 
+-  ruby = ruby_3_4;
+-  rubyPackages = rubyPackages_3_4;
++  ruby = ruby_4_0;
++  rubyPackages = rubyPackages_4_0;
+ 
+   rubyPackages_3_4 = recurseIntoAttrs ruby_3_4.gems;
+   rubyPackages_4_0 = recurseIntoAttrs ruby_4_0.gems;
