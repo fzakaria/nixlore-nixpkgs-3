@@ -1,51 +1,37 @@
 From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] _90secondportraits: modernize derivation
-Date: Wed, 03 Jun 2026 15:02:10 +0000
-Message-ID: <527612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] _90secondportraits: modernize derivation
+Date: Wed, 03 Jun 2026 15:07:50 +0000
+Message-ID: <527612.c4613822641@nixpkgs.nixlore.dev>
+In-Reply-To: <527612@nixpkgs.nixlore.dev>
+References: <527612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527612#issuecomment-4613822641
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260603150210.gGKdzZaLySQJ0mXn_6g3C2-LoLKjdHwb0pEc-7Ad6F8@z>
+Message-ID: <20260603150750.nI_KSqbrHX17W27DshCT7A5ay5k1oufCb1fUNnD3KZo@z>
 
-switch to finalAttrs pattern and move pname and desktopItems out of let binding, use SRI hash for icons, move out of treewide PR #524874
+## `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+Command: `nixpkgs-review pr 527612`
+Commit: [`b85c329b6e491b5a54aef516c0e7257664b5ca90`](https://github.com/NixOS/nixpkgs/commit/b85c329b6e491b5a54aef516c0e7257664b5ca90) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b85c329b6e491b5a54aef516c0e7257664b5ca90..pull/527612/head))
+Merge: [`8d7b328a3a6a3b0bd80cfc7608f99dac4364960b`](https://github.com/NixOS/nixpkgs/commit/8d7b328a3a6a3b0bd80cfc7608f99dac4364960b)
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26893518284
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527612
-base-commit: ac09882257a6a58c2bfafd56225b0185adca5574
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
