@@ -1,53 +1,48 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] openvox: use default ruby
-Date: Wed, 03 Jun 2026 06:03:45 +0000
-Message-ID: <527421.patch.735bce585790@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] timetrap: use default ruby
+Date: Wed, 03 Jun 2026 06:03:46 +0000
+Message-ID: <527421.patch.2259964db521@nixpkgs.nixlore.dev>
 In-Reply-To: <527421@nixpkgs.nixlore.dev>
 References: <527421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527421/commits/735bce585790c4f3b8b0e47613e819695f344996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527421/commits/2259964db521569e18ef8e57613332c298cbf2f7
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lo/lolcat/package.nix  | 3 +--
- pkgs/by-name/op/openvox/package.nix | 3 +--
- 2 files changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/ti/timetrap/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/lo/lolcat/package.nix b/pkgs/by-name/lo/lolcat/package.nix
-index 8301ca611771..ed1306f3acee 100644
---- a/pkgs/by-name/lo/lolcat/package.nix
-+++ b/pkgs/by-name/lo/lolcat/package.nix
-@@ -1,11 +1,10 @@
+diff --git a/pkgs/by-name/ti/timetrap/package.nix b/pkgs/by-name/ti/timetrap/package.nix
+index 08f983baa1d7..599403501ea1 100644
+--- a/pkgs/by-name/ti/timetrap/package.nix
++++ b/pkgs/by-name/ti/timetrap/package.nix
+@@ -1,7 +1,6 @@
  {
+   stdenv,
    lib,
+-  ruby_3_4,
+   bundlerEnv,
    bundlerApp,
--  ruby_3_4,
    bundlerUpdateScript,
- }:
+@@ -11,7 +10,7 @@
+ let
+   pname = "timetrap";
  
--(bundlerApp.override { ruby = ruby_3_4; }) {
-+bundlerApp {
-   pname = "lolcat";
-   gemdir = ./.;
-   exes = [ "lolcat" ];
-diff --git a/pkgs/by-name/op/openvox/package.nix b/pkgs/by-name/op/openvox/package.nix
-index 503a54d8da7f..9f24521c31c2 100644
---- a/pkgs/by-name/op/openvox/package.nix
-+++ b/pkgs/by-name/op/openvox/package.nix
-@@ -3,11 +3,10 @@
-   bundlerUpdateScript,
-   lib,
-   openvox,
--  ruby_3_4,
-   testers,
- }:
+-  ttBundlerApp = (bundlerApp.override { ruby = ruby_3_4; }) {
++  ttBundlerApp = bundlerApp {
+     inherit pname;
+     gemdir = ./.;
+     exes = [
+@@ -22,7 +21,7 @@ let
+     passthru.updateScript = bundlerUpdateScript "timetrap";
+   };
  
--(bundlerApp.override { ruby = ruby_3_4; }) {
-+bundlerApp {
-   pname = "openvox";
-   gemdir = ./.;
-   exes = [ "puppet" ];
+-  ttGem = (bundlerEnv.override { ruby = ruby_3_4; }) {
++  ttGem = bundlerEnv {
+     inherit pname;
+     gemdir = ./.;
+   };
