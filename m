@@ -1,39 +1,18 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] schleuder: pin to ruby 3.4
-Date: Wed, 03 Jun 2026 06:03:50 +0000
-Message-ID: <527421.patch.9e15367233c9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] ruby: 3_4 -> 4_0
+Date: Wed, 03 Jun 2026 06:08:40 +0000
+Message-ID: <527421.r4415948957@nixpkgs.nixlore.dev>
 In-Reply-To: <527421@nixpkgs.nixlore.dev>
 References: <527421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527421/commits/9e15367233c9729ef7e97a8451bec2504da4a21a
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527421#pullrequestreview-4415948957
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260603060840.eFwmJWYQwt2atAGJ18JdDqR3lUGaA6N4-rLuSlDxf0s@z>
 
----
- pkgs/by-name/sc/schleuder/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sc/schleuder/package.nix b/pkgs/by-name/sc/schleuder/package.nix
-index 26ac51ddeedf..74ec166258ac 100644
---- a/pkgs/by-name/sc/schleuder/package.nix
-+++ b/pkgs/by-name/sc/schleuder/package.nix
-@@ -1,14 +1,14 @@
- {
-   lib,
-   bundlerApp,
--  ruby,
-+  ruby_3_4,
-   stdenv,
-   bundlerUpdateScript,
-   nixosTests,
- }:
- 
- bundlerApp {
--  inherit ruby;
-+  ruby = ruby_3_4;
- 
-   pname = "schleuder";
- 
+The PR's base branch is set to `master`, but this PR causes 14539 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
