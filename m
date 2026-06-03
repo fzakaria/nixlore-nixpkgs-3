@@ -1,37 +1,18 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] mailcatcher: pin ruby to 3.4
-Date: Wed, 03 Jun 2026 06:03:48 +0000
-Message-ID: <527421.patch.62a07ed01193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ruby: 3_4 -> 4_0
+Date: Wed, 03 Jun 2026 06:08:40 +0000
+Message-ID: <527421.r4415948957@nixpkgs.nixlore.dev>
 In-Reply-To: <527421@nixpkgs.nixlore.dev>
 References: <527421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527421/commits/62a07ed011937497dea76a2f8a4591d24777fad3
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527421#pullrequestreview-4415948957
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260603060840.xdTFQMONbvwwfQWQpJSKvUO27MBkB1_IXkTaD75wZfY@z>
 
----
- pkgs/by-name/ma/mailcatcher/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ma/mailcatcher/package.nix b/pkgs/by-name/ma/mailcatcher/package.nix
-index 9b1bc86bc080..e1d0f7939341 100644
---- a/pkgs/by-name/ma/mailcatcher/package.nix
-+++ b/pkgs/by-name/ma/mailcatcher/package.nix
-@@ -1,5 +1,5 @@
- {
--  ruby,
-+  ruby_3_4,
-   lib,
-   bundlerApp,
-   bundlerUpdateScript,
-@@ -8,6 +8,7 @@
- 
- bundlerApp {
-   pname = "mailcatcher";
-+  ruby = ruby_3_4;
-   gemdir = ./.;
-   exes = [
-     "mailcatcher"
+The PR's base branch is set to `master`, but this PR causes 14539 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
