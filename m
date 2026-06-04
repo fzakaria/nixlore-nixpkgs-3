@@ -1,137 +1,167 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] nixos-init: only emit journal priority prefixes when stderr is the journal
-Date: Thu, 04 Jun 2026 11:17:19 +0000
-Message-ID: <527922.patch.2a62230a8069@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] nixos-init: use rustix for mount syscalls instead of shelling out
+Date: Thu, 04 Jun 2026 11:17:20 +0000
+Message-ID: <527922.patch.1dcdf7e86fa3@nixpkgs.nixlore.dev>
 In-Reply-To: <527922@nixpkgs.nixlore.dev>
 References: <527922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922/commits/2a62230a8069561189a2dae8cf1a52f468c74bff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922/commits/1dcdf7e86fa3547d2d26564eeb1ff3c23a50e2c0
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Removes the dependency on a `mount` binary on PATH.
 ---
- nixos/tests/activation/nixos-init.nix  |  6 +++
- pkgs/by-name/ni/nixos-init/Cargo.lock  |  1 +
- pkgs/by-name/ni/nixos-init/Cargo.toml  |  1 +
- pkgs/by-name/ni/nixos-init/src/main.rs | 55 +++++++++++++++++++-------
- 4 files changed, 48 insertions(+), 15 deletions(-)
+ pkgs/by-name/ni/nixos-init/Cargo.toml  |  2 +-
+ pkgs/by-name/ni/nixos-init/src/fs.rs   | 54 ++++++++++++++++++++++++++
+ pkgs/by-name/ni/nixos-init/src/init.rs | 45 ++++++++++-----------
+ 3 files changed, 76 insertions(+), 25 deletions(-)
 
-diff --git a/nixos/tests/activation/nixos-init.nix b/nixos/tests/activation/nixos-init.nix
-index 9f6ce5d03de5..3419cba14c27 100644
---- a/nixos/tests/activation/nixos-init.nix
-+++ b/nixos/tests/activation/nixos-init.nix
-@@ -38,6 +38,12 @@
- 
-       with subtest("activation"):
-         t.assertEqual("${nodes.machine.system.build.toplevel}", machine.succeed("readlink /run/current-system").strip())
-+
-+        # Verify journal priority prefixes are emitted (and parsed) when stderr
-+        # is the journal: the message should be at info level (6) and the
-+        # message text should not contain a literal "<6>".
-+        machine.succeed("journalctl -b -p info..info -o cat | grep -F 'Setting up /run/current-system'")
-+        machine.fail("journalctl -b -o cat | grep -F '<6>Setting up'")
-         t.assertEqual("${nodes.machine.hardware.firmware}/lib/firmware", machine.succeed("cat /sys/module/firmware_class/parameters/path").strip())
-         t.assertEqual("${pkgs.kmod}/bin/modprobe", machine.succeed("cat /proc/sys/kernel/modprobe").strip())
-         t.assertEqual("${nodes.machine.environment.usrbinenv}", machine.succeed("readlink /usr/bin/env").strip())
-diff --git a/pkgs/by-name/ni/nixos-init/Cargo.lock b/pkgs/by-name/ni/nixos-init/Cargo.lock
-index c04064ab1d96..caad44faaa0b 100644
---- a/pkgs/by-name/ni/nixos-init/Cargo.lock
-+++ b/pkgs/by-name/ni/nixos-init/Cargo.lock
-@@ -127,6 +127,7 @@ dependencies = [
-  "indoc",
-  "log",
-  "pathrs",
-+ "rustix",
-  "serde",
-  "serde_json",
-  "tempfile",
 diff --git a/pkgs/by-name/ni/nixos-init/Cargo.toml b/pkgs/by-name/ni/nixos-init/Cargo.toml
-index 1476283b66e1..6bf08e16a327 100644
+index 6bf08e16a327..cd6a69065715 100644
 --- a/pkgs/by-name/ni/nixos-init/Cargo.toml
 +++ b/pkgs/by-name/ni/nixos-init/Cargo.toml
-@@ -8,6 +8,7 @@ anyhow = "1.0.98"
+@@ -8,7 +8,7 @@ anyhow = "1.0.98"
  log = "0.4.27"
  env_logger = { version = "0.11.8", default-features = false }
  pathrs = "0.2.2"
-+rustix = { version = "1.1.3", features = ["fs"] }
+-rustix = { version = "1.1.3", features = ["fs"] }
++rustix = { version = "1.1.3", features = ["fs", "mount"] }
  serde = { version = "1.0.228", features = ["derive"] }
  serde_json = "1.0.145"
  xattr = "1.6.1"
-diff --git a/pkgs/by-name/ni/nixos-init/src/main.rs b/pkgs/by-name/ni/nixos-init/src/main.rs
-index 574f7f45e4b9..789016908ef5 100644
---- a/pkgs/by-name/ni/nixos-init/src/main.rs
-+++ b/pkgs/by-name/ni/nixos-init/src/main.rs
-@@ -1,4 +1,4 @@
--use std::{env, io::Write, process::ExitCode};
-+use std::{env, io::Write, os::fd::AsFd, process::ExitCode};
+diff --git a/pkgs/by-name/ni/nixos-init/src/fs.rs b/pkgs/by-name/ni/nixos-init/src/fs.rs
+index 249cce1e2191..bc1503cf9fb1 100644
+--- a/pkgs/by-name/ni/nixos-init/src/fs.rs
++++ b/pkgs/by-name/ni/nixos-init/src/fs.rs
+@@ -1,6 +1,35 @@
+ use std::{fs, path::Path};
  
- use log::Level;
+ use anyhow::{Context, Result, anyhow};
++use rustix::mount::MountFlags;
++
++/// Convert mount options into the per-mount flags for a bind remount.
++///
++/// Also returns the unsupported options. The kernel ignores filesystem options and superblock flags
++/// (e.g. `sync`) in a bind remount.
++pub fn bind_mount_flags(opts: &[String]) -> (MountFlags, Vec<&str>) {
++    let mut flags = MountFlags::empty();
++    let mut unsupported = Vec::new();
++    for opt in opts {
++        match opt.as_str() {
++            "ro" => flags |= MountFlags::RDONLY,
++            "rw" => flags.remove(MountFlags::RDONLY),
++            "nosuid" => flags |= MountFlags::NOSUID,
++            "suid" => flags.remove(MountFlags::NOSUID),
++            "nodev" => flags |= MountFlags::NODEV,
++            "dev" => flags.remove(MountFlags::NODEV),
++            "noexec" => flags |= MountFlags::NOEXEC,
++            "exec" => flags.remove(MountFlags::NOEXEC),
++            "nosymfollow" => flags |= MountFlags::NOSYMFOLLOW,
++            "noatime" => flags |= MountFlags::NOATIME,
++            "nodiratime" => flags |= MountFlags::NODIRATIME,
++            "relatime" => flags |= MountFlags::RELATIME,
++            "strictatime" => flags |= MountFlags::STRICTATIME,
++            other => unsupported.push(other),
++        }
++    }
++    (flags, unsupported)
++}
  
-@@ -35,25 +35,50 @@ fn main() -> ExitCode {
-     }
- }
+ /// Atomically symlink a file.
+ ///
+@@ -48,3 +77,28 @@ pub fn atomic_symlink(original: impl AsRef<Path>, link: impl AsRef<Path>) -> Res
  
--// Setup the logger to use the kernel's `printk()` scheme.
-+// Setup the logger.
- //
--// This way, systemd can interpret the levels correctly.
-+// When stderr is connected to the journal, use the kernel `printk()` scheme
-+// so systemd can interpret the levels. Otherwise (interactive switch, plain
-+// terminal) use a plain format without the `<N>` prefix.
- fn setup_logger() {
-     let env = env_logger::Env::default().filter_or("LOG_LEVEL", "info");
-+    let to_journal = stderr_is_journal();
- 
-     env_logger::Builder::from_env(env)
--        .format(|buf, record| {
--            writeln!(
--                buf,
--                "<{}>{}",
--                match record.level() {
--                    Level::Error => 3,
--                    Level::Warn => 4,
--                    Level::Info => 6,
--                    Level::Debug | Level::Trace => 7,
--                },
--                record.args()
--            )
-+        .format(move |buf, record| {
-+            if to_journal {
-+                writeln!(
-+                    buf,
-+                    "<{}>{}",
-+                    match record.level() {
-+                        Level::Error => 3,
-+                        Level::Warn => 4,
-+                        Level::Info => 6,
-+                        Level::Debug | Level::Trace => 7,
-+                    },
-+                    record.args()
-+                )
-+            } else {
-+                writeln!(buf, "{}", record.args())
-+            }
-         })
-         .init();
+     Ok(())
  }
 +
-+// Check whether stderr is connected to the systemd journal.
-+//
-+// Per systemd.exec(5), $JOURNAL_STREAM holds the dev:ino of the journal
-+// stream and must be compared against stderr's actual dev:ino, since the
-+// variable is inherited across exec.
-+fn stderr_is_journal() -> bool {
-+    let Ok(var) = env::var("JOURNAL_STREAM") else {
-+        return false;
-+    };
-+    let Some((dev, ino)) = var.split_once(':') else {
-+        return false;
-+    };
-+    let (Ok(dev), Ok(ino)) = (dev.parse::<u64>(), ino.parse::<u64>()) else {
-+        return false;
-+    };
-+    rustix::fs::fstat(std::io::stderr().as_fd()).is_ok_and(|s| s.st_dev == dev && s.st_ino == ino)
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn bind_mount_flags_reports_unsupported_options() {
++        let opts = ["ro", "nosuid", "nosymfollow", "sync", "compress=zstd"].map(String::from);
++
++        let (flags, unsupported) = bind_mount_flags(&opts);
++
++        assert_eq!(
++            flags,
++            MountFlags::RDONLY | MountFlags::NOSUID | MountFlags::NOSYMFOLLOW
++        );
++        assert_eq!(unsupported, ["sync", "compress=zstd"]);
++    }
++
++    #[test]
++    fn bind_mount_flags_last_option_wins() {
++        let opts = ["ro", "noexec", "rw", "exec"].map(String::from);
++
++        assert_eq!(bind_mount_flags(&opts), (MountFlags::empty(), vec![]));
++    }
 +}
+diff --git a/pkgs/by-name/ni/nixos-init/src/init.rs b/pkgs/by-name/ni/nixos-init/src/init.rs
+index 44af1979f4b2..40bc49b9cd49 100644
+--- a/pkgs/by-name/ni/nixos-init/src/init.rs
++++ b/pkgs/by-name/ni/nixos-init/src/init.rs
+@@ -1,8 +1,14 @@
+-use std::{fs, os::unix::fs::PermissionsExt, path::Path, process::Command};
++use std::{fs, os::unix::fs::PermissionsExt, path::Path};
+ 
+ use anyhow::{Context, Result};
++use rustix::mount::{MountFlags, mount_bind, mount_remount};
+ 
+-use crate::{activate::activate, config::Config, fs::atomic_symlink, proc_mounts::Mounts};
++use crate::{
++    activate::activate,
++    config::Config,
++    fs::{atomic_symlink, bind_mount_flags},
++    proc_mounts::Mounts,
++};
+ 
+ const NIX_STORE_PATH: &str = "/nix/store";
+ 
+@@ -77,29 +83,20 @@ fn remount_nix_store(prefix: &str, nix_store_mount_opts: &[String]) -> Result<()
+     if !missing_opts.is_empty() {
+         log::info!("Remounting /nix/store with {}...", missing_opts.join(","));
+ 
+-        mount(&["--bind", &nix_store_path, &nix_store_path])?;
+-        mount(&[
+-            "-o",
+-            &format!("remount,bind,{}", missing_opts.join(",")),
+-            &nix_store_path,
+-        ])?;
+-    }
+-
+-    Ok(())
+-}
++        mount_bind(&nix_store_path, &nix_store_path)
++            .with_context(|| format!("Failed to bind-mount {nix_store_path}"))?;
+ 
+-/// Call `mount` with the provided `args`.
+-fn mount(args: &[&str]) -> Result<()> {
+-    let output = Command::new("mount")
+-        .args(args)
+-        .output()
+-        .context("Failed to run mount. Most likely, the binary is not on PATH")?;
+-
+-    if !output.status.success() {
+-        return Err(anyhow::anyhow!(
+-            "mount executed unsuccessfully: {}",
+-            String::from_utf8_lossy(&output.stdout)
+-        ));
++        // MS_REMOUNT|MS_BIND sets the per-mount flags to exactly what is
++        // passed; any flag not included here is cleared.
++        let (flags, unsupported) = bind_mount_flags(nix_store_mount_opts);
++        if !unsupported.is_empty() {
++            log::warn!(
++                "Ignoring mount options that can't be set on /nix/store: {}.",
++                unsupported.join(",")
++            );
++        }
++        mount_remount(&nix_store_path, MountFlags::BIND | flags, c"")
++            .with_context(|| format!("Failed to remount {nix_store_path}"))?;
+     }
+ 
+     Ok(())
