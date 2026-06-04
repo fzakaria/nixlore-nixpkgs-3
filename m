@@ -1,117 +1,112 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] nixos-init: clear stale /.bin.tmp when migrating /bin, see #603960
-Date: Thu, 04 Jun 2026 11:17:13 +0000
-Message-ID: <527922.patch.0cf199813432@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] nixos-init: add activate entrypoint
+Date: Thu, 04 Jun 2026 11:17:14 +0000
+Message-ID: <527922.patch.c1fb269e11f6@nixpkgs.nixlore.dev>
 In-Reply-To: <527922@nixpkgs.nixlore.dev>
 References: <527922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922/commits/0cf1998134327679a432f482990454009d04b51a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922/commits/c1fb269e11f65c3bb1b7e87b01735f07a0b6fc76
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Expose activate() as a standalone bin/activate entrypoint so it can
+be invoked from outside the initrd.
 ---
- pkgs/by-name/ni/nixos-init/src/activate.rs | 65 +++++++++++++++++++---
- 1 file changed, 57 insertions(+), 8 deletions(-)
+ pkgs/by-name/ni/nixos-init/package.nix     |  1 +
+ pkgs/by-name/ni/nixos-init/src/activate.rs | 24 ++++++++++++++++++++--
+ pkgs/by-name/ni/nixos-init/src/lib.rs      |  2 +-
+ pkgs/by-name/ni/nixos-init/src/main.rs     |  5 ++++-
+ 4 files changed, 28 insertions(+), 4 deletions(-)
 
+diff --git a/pkgs/by-name/ni/nixos-init/package.nix b/pkgs/by-name/ni/nixos-init/package.nix
+index 85d394e10485..752f57d0b328 100644
+--- a/pkgs/by-name/ni/nixos-init/package.nix
++++ b/pkgs/by-name/ni/nixos-init/package.nix
+@@ -45,6 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   };
+ 
+   binaries = [
++    "activate"
+     "initrd-init"
+     "find-etc"
+     "clear-etc-opaque"
 diff --git a/pkgs/by-name/ni/nixos-init/src/activate.rs b/pkgs/by-name/ni/nixos-init/src/activate.rs
-index 834c8e152fad..304d8a9400ad 100644
+index 304d8a9400ad..ff0c8b3825fc 100644
 --- a/pkgs/by-name/ni/nixos-init/src/activate.rs
 +++ b/pkgs/by-name/ni/nixos-init/src/activate.rs
-@@ -149,30 +149,39 @@ fn setup_binsh(prefix: &str, sh_binary: impl AsRef<Path>) -> Result<()> {
+@@ -1,14 +1,34 @@
+ use std::{
+-    fs,
++    env, fs,
+     os::unix::fs::PermissionsExt,
+     path::{Path, PathBuf},
+ };
  
- /// Make `/bin` a symlink to `usr/bin`.
- ///
--/// Older generations created `/bin` as a directory that only contains `sh`. Atomically exchange it
--/// with the symlink so that `/bin/sh` never disappears.
-+/// Older generations created `/bin` as a directory. Atomically exchange it with the symlink so that
-+/// `/bin/sh` never disappears.
- fn setup_bin_symlink(prefix: &str) -> Result<()> {
-     let bin_path = PathBuf::from(prefix).join("bin");
-+    let tmp_path = PathBuf::from(prefix).join(".bin.tmp");
+-use anyhow::{Context, Result};
++use anyhow::{Context, Result, bail};
+ use pathrs::{Root, flags::RenameFlags};
+ 
+ use crate::{config::Config, fs::atomic_symlink};
+ 
++/// Entrypoint for the `activate` binary.
++///
++/// Activate a `NixOS` system configuration on the running system.
++pub fn activate_main() -> Result<()> {
++    let args: Vec<String> = env::args().collect();
 +
-+    // A previous failed activation can leave this behind.
-+    remove_old_bin(&tmp_path);
- 
-     if bin_path.is_symlink() || !bin_path.is_dir() {
-         return atomic_symlink("usr/bin", bin_path);
-     }
- 
--    let tmp_path = PathBuf::from(prefix).join(".bin.tmp");
-     std::os::unix::fs::symlink("usr/bin", &tmp_path)
-         .with_context(|| format!("Failed to create {}", tmp_path.display()))?;
-     Root::open(prefix)
-         .with_context(|| format!("Failed to open prefix {prefix}"))?
-         .rename(".bin.tmp", "bin", RenameFlags::RENAME_EXCHANGE)
-         .context("Failed to exchange /bin with a symlink")?;
--    // /bin is already migrated at this point, so failing to clean up must not fail the boot.
--    if let Err(err) = fs::remove_file(tmp_path.join("sh")).and_then(|()| fs::remove_dir(&tmp_path))
--    {
--        log::warn!("Failed to remove old /bin at {}: {err}", tmp_path.display());
--    }
-+    remove_old_bin(&tmp_path);
-     Ok(())
- }
- 
-+/// Failing to clean up only logs a warning, because it must not fail the boot.
-+fn remove_old_bin(path: &Path) {
-+    match fs::remove_dir_all(path) {
-+        Err(err) if err.kind() != std::io::ErrorKind::NotFound => {
-+            log::warn!("Failed to remove old /bin at {}: {err}", path.display());
-+        }
-+        _ => {}
++    if args.len() != 2 {
++        bail!("Usage: {} <toplevel>", args[0]);
 +    }
++
++    // Canonicalize so /run/current-system points at the resolved store path.
++    let toplevel = fs::canonicalize(&args[1])
++        .with_context(|| format!("Failed to canonicalize toplevel path {}", args[1]))?;
++
++    let config =
++        Config::from_toplevel(&toplevel, "/").context("Failed to load nixos-init config")?;
++
++    activate("/", &toplevel, &config)
 +}
 +
- #[cfg(test)]
- mod tests {
-     use super::*;
-@@ -202,6 +211,46 @@ mod tests {
-         Ok(())
-     }
+ /// Activate the system.
+ ///
+ /// This runs both during boot and during re-activation initiated by switch-to-configuration.
+diff --git a/pkgs/by-name/ni/nixos-init/src/lib.rs b/pkgs/by-name/ni/nixos-init/src/lib.rs
+index bbb4abdb829b..1f66486d9921 100644
+--- a/pkgs/by-name/ni/nixos-init/src/lib.rs
++++ b/pkgs/by-name/ni/nixos-init/src/lib.rs
+@@ -15,7 +15,7 @@ use std::path::{Path, PathBuf};
+ use anyhow::{Context, Result, bail};
  
-+    #[test]
-+    fn binsh_migrates_bin_dir_with_extra_entries() -> Result<()> {
-+        let prefix = tempdir()?;
-+        fs::create_dir(prefix.path().join("bin"))?;
-+        std::os::unix::fs::symlink(SH, prefix.path().join("bin/sh"))?;
-+        std::os::unix::fs::symlink(ENV, prefix.path().join("bin/env"))?;
-+
-+        setup_usr_layout(prefix.path().to_str().unwrap(), None, Some(SH))?;
-+
-+        assert_eq!(
-+            fs::read_link(prefix.path().join("bin"))?,
-+            Path::new("usr/bin")
-+        );
-+        assert!(!prefix.path().join(".bin.tmp").exists());
-+        Ok(())
-+    }
-+
-+    #[test]
-+    fn binsh_clears_stale_tmp_dir() -> Result<()> {
-+        for bin_is_dir in [true, false] {
-+            let prefix = tempdir()?;
-+            if bin_is_dir {
-+                fs::create_dir(prefix.path().join("bin"))?;
-+            } else {
-+                std::os::unix::fs::symlink("usr/bin", prefix.path().join("bin"))?;
-+            }
-+            fs::create_dir(prefix.path().join(".bin.tmp"))?;
-+            fs::write(prefix.path().join(".bin.tmp/leftover"), "")?;
-+
-+            setup_usr_layout(prefix.path().to_str().unwrap(), None, Some(SH))?;
-+
-+            assert_eq!(
-+                fs::read_link(prefix.path().join("bin"))?,
-+                Path::new("usr/bin")
-+            );
-+            assert!(!prefix.path().join(".bin.tmp").exists());
-+        }
-+        Ok(())
-+    }
-+
-     #[test]
-     fn no_sh_leaves_usr_and_bin_alone() -> Result<()> {
-         let prefix = tempdir()?;
+ pub use crate::{
+-    activate::activate,
++    activate::{activate, activate_main},
+     env_generator::env_generator,
+     etc_overlay::clear_etc_opaque,
+     find_etc::find_etc,
+diff --git a/pkgs/by-name/ni/nixos-init/src/main.rs b/pkgs/by-name/ni/nixos-init/src/main.rs
+index bef10017f1ea..574f7f45e4b9 100644
+--- a/pkgs/by-name/ni/nixos-init/src/main.rs
++++ b/pkgs/by-name/ni/nixos-init/src/main.rs
+@@ -2,7 +2,9 @@ use std::{env, io::Write, process::ExitCode};
+ 
+ use log::Level;
+ 
+-use nixos_init::{clear_etc_opaque, env_generator, find_etc, initrd_init, resolve_in_root};
++use nixos_init::{
++    activate_main, clear_etc_opaque, env_generator, find_etc, initrd_init, resolve_in_root,
++};
+ 
+ fn main() -> ExitCode {
+     let arg0 = env::args()
+@@ -12,6 +14,7 @@ fn main() -> ExitCode {
+ 
+     setup_logger();
+     let entrypoint = match arg0.as_str() {
++        "activate" => activate_main,
+         "clear-etc-opaque" => clear_etc_opaque,
+         "find-etc" => find_etc,
+         "resolve-in-root" => resolve_in_root,
