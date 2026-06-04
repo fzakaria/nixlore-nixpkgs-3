@@ -1,142 +1,81 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] nixos-init: remove /bin/sh and /usr/bin/env when configured as empty
-Date: Thu, 04 Jun 2026 11:17:16 +0000
-Message-ID: <527922.patch.538f3ae46c20@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] nixos/nixos-init: add options to decide whether to set /bin/sh and /usr/bin/env during activation
+Date: Thu, 04 Jun 2026 11:17:17 +0000
+Message-ID: <527922.patch.4b05a36a1bb5@nixpkgs.nixlore.dev>
 In-Reply-To: <527922@nixpkgs.nixlore.dev>
 References: <527922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922/commits/538f3ae46c20f3742d504fc0a6c3d0a578750de8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922/commits/4b05a36a1bb5d734f4dadefcfb743d8bfa2398e8
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nixos-init/src/activate.rs | 84 ++++++++++++++++++----
- 1 file changed, 69 insertions(+), 15 deletions(-)
+ nixos/modules/config/shells-environment.nix        |  7 ++++---
+ .../system/activation/activation-script.nix        |  3 ++-
+ nixos/modules/system/activation/nixos-init.nix     | 14 +++++++++-----
+ 3 files changed, 15 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixos-init/src/activate.rs b/pkgs/by-name/ni/nixos-init/src/activate.rs
-index 2469587358fe..11e230669c5b 100644
---- a/pkgs/by-name/ni/nixos-init/src/activate.rs
-+++ b/pkgs/by-name/ni/nixos-init/src/activate.rs
-@@ -60,31 +60,44 @@ pub fn activate(prefix: &str, toplevel: impl AsRef<Path>, config: &Config) -> Re
+diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
+index d477709b20d2..940ca525e930 100644
+--- a/nixos/modules/config/shells-environment.nix
++++ b/nixos/modules/config/shells-environment.nix
+@@ -200,9 +200,10 @@ in
+       visible = false;
+       description = ''
+         The shell executable that is linked system-wide to
+-        `/bin/sh`. Please note that NixOS assumes all
+-        over the place that shell to be Bash, so override the default
+-        setting only if you know exactly what you're doing.
++        `/bin/sh`. When set to `null`, `/bin/sh` is removed at
++        activation. Please note that NixOS assumes all over the place
++        that shell to be Bash, so override the default setting only if
++        you know exactly what you're doing.
+       '';
+     };
  
- /// Set up `/usr/bin/env`, `/usr/bin/sh` and the `/bin` symlink.
- ///
--/// `/usr` is only touched when at least one of them is configured, so systems without a writable
--/// `/usr` (e.g. verity) or with a `/usr/bin` provided by a filesystem (e.g. envfs) can opt out.
-+/// `None` leaves the path alone and an empty string removes it. `/usr` is only touched when at
-+/// least one of them is managed, so systems without a writable `/usr` (e.g. verity) or with a
-+/// `/usr/bin` provided by a filesystem (e.g. envfs) can opt out.
- fn setup_usr_layout(prefix: &str, env_binary: Option<&str>, sh_binary: Option<&str>) -> Result<()> {
-     if env_binary.is_some() || sh_binary.is_some() {
-         log::info!("Setting up /usr/bin...");
-         setup_usrbin(prefix)?;
-     }
+diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
+index 529b7e96c953..0d7d167e933e 100644
+--- a/nixos/modules/system/activation/activation-script.nix
++++ b/nixos/modules/system/activation/activation-script.nix
+@@ -237,7 +237,8 @@ in
+       visible = false;
+       description = ''
+         The {manpage}`env(1)` executable that is linked system-wide to
+-        `/usr/bin/env`.
++        `/usr/bin/env`. When set to `null`, `/usr/bin/env` is removed
++        at activation.
+       '';
+     };
  
--    if let Some(env_path) = env_binary {
--        log::info!("Setting up /usr/bin/env...");
--        setup_usrbinenv(prefix, env_path)?;
--    } else {
--        log::info!("No env binary provided. Not setting up /usr/bin/env.");
-+    match env_binary {
-+        None => log::info!("/usr/bin/env not managed by nixos-init."),
-+        Some("") => {
-+            log::info!("Removing /usr/bin/env...");
-+            remove_usrbinenv(prefix)?;
+diff --git a/nixos/modules/system/activation/nixos-init.nix b/nixos/modules/system/activation/nixos-init.nix
+index 1838b4330d07..be49b0135f4a 100644
+--- a/nixos/modules/system/activation/nixos-init.nix
++++ b/nixos/modules/system/activation/nixos-init.nix
+@@ -24,15 +24,19 @@ in
+     {
+       boot.bootspec.extensions = {
+         "org.nixos.nixos-init.v1" = {
++          nix_store_mount_opts = config.boot.nixStoreMountOpts;
 +        }
-+        Some(path) => {
-+            log::info!("Setting up /usr/bin/env...");
-+            setup_usrbinenv(prefix, path)?;
++        // lib.optionalAttrs config.boot.kernel.enable {
+           firmware = "${config.hardware.firmware}/lib/firmware";
 +        }
-     }
- 
--    if let Some(sh_path) = sh_binary {
--        log::info!("Setting up /bin/sh...");
--        setup_binsh(prefix, sh_path)?;
--        log::info!("Setting up /bin...");
--        setup_bin_symlink(prefix)?;
--    } else {
--        log::info!("No sh binary provided. Not setting up /bin/sh.");
-+    match sh_binary {
-+        None => {
-+            log::info!("/bin/sh not managed by nixos-init.");
-+            return Ok(());
-+        }
-+        Some("") => {
-+            log::info!("Removing /bin/sh...");
-+            remove_binsh(prefix)?;
-+        }
-+        Some(path) => {
-+            log::info!("Setting up /bin/sh...");
-+            setup_binsh(prefix, path)?;
-+        }
-     }
- 
--    Ok(())
-+    log::info!("Setting up /bin...");
-+    setup_bin_symlink(prefix)
- }
- 
- /// Create `/usr/bin` if it doesn't exist.
-@@ -163,6 +176,14 @@ fn setup_usrbinenv(prefix: &str, env_binary: impl AsRef<Path>) -> Result<()> {
-     atomic_symlink(&env_binary, usrbin_path.join("env"))
- }
- 
-+/// Remove `/usr/bin/env`.
-+///
-+/// `/usr/bin` itself is kept by `setup_usrbin` so that `/usr` is never empty, which systemd
-+/// treats as a fatal boot error.
-+fn remove_usrbinenv(prefix: &str) -> Result<()> {
-+    remove_if_exists(&PathBuf::from(prefix).join("usr/bin/env"))
-+}
-+
- /// Setup /bin/sh.
- ///
- /// `/bin/sh` is an essential part of a Linux system as this path is hardcoded in the `system()` call
-@@ -175,6 +196,22 @@ fn setup_binsh(prefix: &str, sh_binary: impl AsRef<Path>) -> Result<()> {
-     atomic_symlink(&sh_binary, usrbin_path.join("sh"))
- }
- 
-+/// Remove `/bin/sh`.
-+///
-+/// The symlink lives in `/usr/bin`. A `sh` left in an old `/bin` directory is removed when
-+/// `setup_bin_symlink` migrates it.
-+fn remove_binsh(prefix: &str) -> Result<()> {
-+    remove_if_exists(&PathBuf::from(prefix).join("usr/bin/sh"))
-+}
-+
-+fn remove_if_exists(path: &Path) -> Result<()> {
-+    match fs::remove_file(path) {
-+        Ok(()) => Ok(()),
-+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
-+        Err(e) => Err(e).with_context(|| format!("Failed to remove {}", path.display())),
-+    }
-+}
-+
- /// Make `/bin` a symlink to `usr/bin`.
- ///
- /// Older generations created `/bin` as a directory. Atomically exchange it with the symlink so that
-@@ -327,4 +364,21 @@ mod tests {
-         assert_eq!(fs::metadata(&usrbin)?.permissions().mode() & 0o777, 0o755);
-         Ok(())
-     }
-+
-+    #[test]
-+    fn remove_binsh_migrates_bin_dir() -> Result<()> {
-+        let prefix = tempdir()?;
-+        fs::create_dir(prefix.path().join("bin"))?;
-+        std::os::unix::fs::symlink(SH, prefix.path().join("bin/sh"))?;
-+
-+        setup_usr_layout(prefix.path().to_str().unwrap(), None, Some(""))?;
-+
-+        assert_eq!(
-+            fs::read_link(prefix.path().join("bin"))?,
-+            Path::new("usr/bin")
-+        );
-+        assert!(!prefix.path().join("usr/bin/sh").exists());
-+        assert!(!prefix.path().join(".bin.tmp").exists());
-+        Ok(())
-+    }
- }
++        // lib.optionalAttrs config.boot.modprobeConfig.enable {
+           modprobe_binary = "${pkgs.kmod}/bin/modprobe";
+-          nix_store_mount_opts = config.boot.nixStoreMountOpts;
+         }
+-        // lib.optionalAttrs (config.environment.createBinSh && config.environment.binsh != null) {
+-          sh_binary = config.environment.binsh;
++        // lib.optionalAttrs config.environment.createBinSh {
++          sh_binary = toString config.environment.binsh;
+         }
+-        // lib.optionalAttrs (config.environment.createUsrBinEnv && config.environment.usrbinenv != null) {
+-          env_binary = config.environment.usrbinenv;
++        // lib.optionalAttrs config.environment.createUsrBinEnv {
++          env_binary = toString config.environment.usrbinenv;
+         }
+         // lib.optionalAttrs config.system.etc.overlay.enable {
+           etc_metadata_image = config.system.build.etcMetadataImage;
