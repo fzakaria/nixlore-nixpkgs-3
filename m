@@ -1,174 +1,33 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] nixos/activation: run nixos-init activate from the bash script
-Date: Thu, 04 Jun 2026 11:17:19 +0000
-Message-ID: <527922.patch.7db758ed2af3@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] nixos/release-notes: document nixos-init activate changes
+Date: Thu, 04 Jun 2026 11:17:20 +0000
+Message-ID: <527922.patch.cabda2910460@nixpkgs.nixlore.dev>
 In-Reply-To: <527922@nixpkgs.nixlore.dev>
 References: <527922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922/commits/7db758ed2af36712f0fabb6e56612b24e2808ca4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922/commits/cabda29104600884e3216f1afaa5f354602c9edb
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace the activation script snippets that are covered by
-`nixos-init activate` by calling that, to reduce duplication between
-the bash and rust implementations.
-The main change is that we switch /run/current-system earlier, which
-is noted in the release notes.
-We provide a variable that contains the store path of the old generation.
 ---
- nixos/modules/config/shells-environment.nix   | 20 ++---------
- nixos/modules/services/hardware/udev.nix      | 13 ++------
- .../system/activation/activation-script.nix   | 33 +++++++------------
- nixos/modules/system/boot/modprobe.nix        |  9 ++---
- nixos/modules/system/etc/etc.nix              |  2 +-
- 5 files changed, 19 insertions(+), 58 deletions(-)
+ nixos/doc/manual/release-notes/rl-2705.section.md | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
-index 940ca525e930..62677c7ebbcf 100644
---- a/nixos/modules/config/shells-environment.nix
-+++ b/nixos/modules/config/shells-environment.nix
-@@ -280,24 +280,8 @@ in
-       ''}
-     '';
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 51392f0dee79..7bfe10e993e8 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -54,6 +54,10 @@
  
--    # /bin/sh is required by e.g. system(). /bin is a symlink to usr/bin to
--    # avoid the unmerged-usr taint.
--    system.activationScripts.binsh = lib.stringAfter [ "stdio" ] (
--      lib.optionalString cfg.createBinSh ''
--        mkdir -p -m 0755 /usr/bin
--        ln -sfn "${cfg.binsh}" /usr/bin/.sh.tmp
--        mv /usr/bin/.sh.tmp /usr/bin/sh # atomically replace /usr/bin/sh
--
--        rm -rf /.bin.tmp # clear stale dir from a previous failed activation
--        ln -sfn usr/bin /.bin.tmp
--        if [ -d /bin ] && [ ! -L /bin ]; then
--          mv --exchange --no-target-directory /.bin.tmp /bin
--          rm -rf /.bin.tmp
--        else
--          mv --no-target-directory /.bin.tmp /bin # atomically replace /bin
--        fi
--      ''
--    );
-+    # Handled by nixos-init activate, kept as an empty stub for deps compat.
-+    system.activationScripts.binsh = lib.stringAfter [ "stdio" ] "";
+ - `bootvine` was updated to 0.5.0. It now draws with the colours of the terminal it runs on: the keys under `colors` in [](#opt-services.bootvine.settings) take terminal palette indices such as `11`, and `console-palette` was removed. Set the colours themselves with [](#opt-console.colors) or [](#opt-services.kmscon.config). The settings are now written to {file}`/etc/bootvine.toml`, and the units come from the package. `nix run nixpkgs#bootvine -- defaults --format nix` prints every key with its default.
  
-   };
- 
-diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-index f9d145507f53..c43380d7983a 100644
---- a/nixos/modules/services/hardware/udev.nix
-+++ b/nixos/modules/services/hardware/udev.nix
-@@ -519,17 +519,8 @@ in
-       (isYes "NET")
-     ];
- 
--    system.activationScripts.udevd = lib.mkIf config.boot.kernel.enable ''
--      # The deprecated hotplug uevent helper is not used anymore
--      if [ -e /proc/sys/kernel/hotplug ]; then
--        echo "" > /proc/sys/kernel/hotplug
--      fi
--
--      # Allow the kernel to find our firmware.
--      if [ -e /sys/module/firmware_class/parameters/path ]; then
--        echo -n "${config.hardware.firmware}/lib/firmware" > /sys/module/firmware_class/parameters/path
--      fi
--    '';
-+    # Handled by nixos-init activate, kept as an empty stub for deps compat.
-+    system.activationScripts.udevd = "";
- 
-     systemd.services.systemd-udevd = {
-       restartTriggers = [ config.environment.etc."udev/rules.d".source ];
-diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
-index 0d7d167e933e..cb1a550e1d22 100644
---- a/nixos/modules/system/activation/activation-script.nix
-+++ b/nixos/modules/system/activation/activation-script.nix
-@@ -65,6 +65,16 @@ let
-       # Ensure a consistent umask.
-       umask 0022
- 
-+      # Capture the previous system before nixos-init updates
-+      # /run/current-system, so snippets that need to compare against
-+      # the old generation can use $oldSystemConfig.
-+      oldSystemConfig="$(readlink -f /run/current-system 2>/dev/null || true)"
-+      export oldSystemConfig
++- The core system activation steps (`/run/current-system`, `/bin/sh`, `/usr/bin/env`, the kernel modprobe and firmware paths) are now performed by `nixos-init` instead of `system.activationScripts` snippets. As a result, `/run/current-system` already points at the *new* generation while activation scripts run. Scripts that need the previous generation can read it from the exported `$oldSystemConfig` variable, but the recommended replacement for the common closure-diff pattern (`nvd`, `nix store diff-closures`) is [`system.preSwitchChecks`](#opt-system.preSwitchChecks), where `/run/current-system` still points at the old generation and `$1` is the new toplevel. `system.activationScripts` is deprecated.
 +
-+      ${lib.optionalString (!onlyDry) ''
-+        ${config.system.nixos-init.package}/bin/activate "$systemConfig"
-+      ''}
++- Configurations that previously suppressed the `/bin/sh` or `/usr/bin/env` symlinks via `system.activationScripts.binsh = lib.mkForce ""` or `system.activationScripts.usrbinenv = lib.mkForce ""` (typically appliance images with a read-only `/usr`, or filesystems that provide `/bin` themselves) must now set `environment.createBinSh = false` or `environment.createUsrBinEnv = false` instead.
 +
-       ${lib.concatStringsSep "\n" (
-         lib.filter (v: v != "") (
-           textClosureList withDrySnippets (attrNames (lib.filterAttrs (_: v: v.text != "") withDrySnippets))
-@@ -72,12 +82,6 @@ let
-       )}
-     ''
-     + optionalString (!onlyDry) ''
--      # Make this configuration the current configuration.
--      # The readlink is there to ensure that when $systemConfig = /system
--      # (which is a symlink to the store), /run/current-system is still
--      # used as a garbage collection root.
--      ln -sfn "$(readlink -f "$systemConfig")" /run/current-system
--
-       exit $_status
-     '';
+ - `runc` was removed from the default runtime list of `podman`. To keep the previous behavior, set `virtualisation.podman.extraRuntimes = [ pkgs.runc ]`.
  
-@@ -296,21 +300,8 @@ in
-       "L+ /nix/var/nix/gcroots/current-system - - - - /run/current-system"
-     ];
- 
--    system.activationScripts.usrbinenv = lib.optionalString config.environment.createUsrBinEnv (
--      if config.environment.usrbinenv != null then
--        ''
--          mkdir -p /usr/bin
--          chmod 0755 /usr/bin
--          ln -sfn ${config.environment.usrbinenv} /usr/bin/.env.tmp
--          mv /usr/bin/.env.tmp /usr/bin/env # atomically replace /usr/bin/env
--        ''
--      else
--        ''
--          rm -f /usr/bin/env
--          if test -d /usr/bin; then rmdir --ignore-fail-on-non-empty /usr/bin; fi
--          if test -d /usr; then rmdir --ignore-fail-on-non-empty /usr; fi
--        ''
--    );
-+    # Handled by nixos-init activate, kept as an empty stub for deps compat.
-+    system.activationScripts.usrbinenv = "";
- 
-     systemd.user = lib.mkIf config.system.activatable {
-       services.nixos-activation = {
-diff --git a/nixos/modules/system/boot/modprobe.nix b/nixos/modules/system/boot/modprobe.nix
-index c8df4aa9cce9..dd66ff78eae2 100644
---- a/nixos/modules/system/boot/modprobe.nix
-+++ b/nixos/modules/system/boot/modprobe.nix
-@@ -89,13 +89,8 @@ in
- 
-     environment.systemPackages = [ pkgs.kmod ];
- 
--    system.activationScripts.modprobe = ''
--      # Allow the kernel to find our wrapped modprobe (which searches
--      # in the right location in the Nix store for kernel modules).
--      # We need this when the kernel (or some module) auto-loads a
--      # module.
--      echo ${pkgs.kmod}/bin/modprobe > /proc/sys/kernel/modprobe
--    '';
-+    # Handled by nixos-init activate, kept as an empty stub for deps compat.
-+    system.activationScripts.modprobe = "";
- 
-   };
- 
-diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
-index d680e7215c9c..543a1a2b683e 100644
---- a/nixos/modules/system/etc/etc.nix
-+++ b/nixos/modules/system/etc/etc.nix
-@@ -285,7 +285,7 @@ in
-           # it's relatively simple, however, we avoid the composefs dependency.
-           # Since this script is not idempotent, it should not run when etc hasn't
-           # changed.
--          if [[ ! $IN_NIXOS_SYSTEMD_STAGE1 ]] && [[ "${config.system.build.etc}/etc" != "$(readlink -f /run/current-system/etc)" ]]; then
-+          if [[ ! $IN_NIXOS_SYSTEMD_STAGE1 ]] && [[ "${config.system.build.etc}/etc" != "$(readlink -f "''${oldSystemConfig:-/nonexistent}/etc" 2>/dev/null)" ]]; then
-             echo "remounting /etc..."
- 
-             ${lib.optionalString config.system.etc.overlay.mutable ''
+ - `services.prosody.muc.*.roomDefaultPublic` now defaults to `false` instead of `true` to match the upstream Prosody default (`muc_room_default_public`).
