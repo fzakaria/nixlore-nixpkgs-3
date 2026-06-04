@@ -1,99 +1,64 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geos: 3.14.1 -> 3.15.1
-Date: Fri, 25 Dec 2026 17:04:25 +0000
-Message-ID: <607302.patch.e5118e1f542f@nixpkgs.nixlore.dev>
-In-Reply-To: <607302@nixpkgs.nixlore.dev>
-References: <607302@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] nixos/activation: use nixos-init during activation to deduplicate logic
+Date: Thu, 04 Jun 2026 11:17:10 +0000
+Message-ID: <527922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607302/commits/e5118e1f542fff6ea93cf714c08fc1feceb4b573
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260604111710.Zl8zhz9biRHBww-W3Oj09-hWK-sOP14PIhar1bakOs8@z>
 
-Diff: https://github.com/libgeos/geos/compare/3.14.1...3.15.1
+Part of #475305.
+Stacked on top of #595252.
 
-Changelog: https://github.com/libgeos/geos/releases/tag/3.15.1
+We add an `activate` entrypoint to nixos-init that calls into the same code path as the initrd activation but with the appropriate arguments. We also add an extra function to setup special filesystems (which is done by systemd in initrd).
+
+In order to be able to handle systems without bootspec, like containers, we extend the config generation and parsing such that without bootspec we generate and parse a dedicated nixos-init.json file. Bootspec enabled systems still use boot.json.
+
+See the commit messages for more detail on the changes.
+
+With this change we deduplicate the bash and rust implementations of a big part of the default nixos activation logic.
+
+After this PR, the only in-tree activation scripts left are the etc setup and the user/group setup, which will be handled separately.
+
+I ran the switch test, activation test, and container tests, and have been running this on my laptop for a couple of days now.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ge/geos/darwin-fe-invalid.patch | 31 ++++++++++++++++++++
- pkgs/by-name/ge/geos/package.nix             | 13 ++++++--
- 2 files changed, 41 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/ge/geos/darwin-fe-invalid.patch
-
-diff --git a/pkgs/by-name/ge/geos/darwin-fe-invalid.patch b/pkgs/by-name/ge/geos/darwin-fe-invalid.patch
-new file mode 100644
-index 000000000000..e84635600104
---- /dev/null
-+++ b/pkgs/by-name/ge/geos/darwin-fe-invalid.patch
-@@ -0,0 +1,31 @@
-+diff --git a/tests/unit/geom/EnvelopeTest.cpp b/tests/unit/geom/EnvelopeTest.cpp
-+index f4f95ff..ddc17e2 100644
-+--- a/tests/unit/geom/EnvelopeTest.cpp
-++++ b/tests/unit/geom/EnvelopeTest.cpp
-+@@ -103,8 +103,15 @@ struct test_envelope_data {
-+         //ensure("FE_INEXACT raised", !std::fetestexcept(FE_INEXACT));
-+ //#endif
-+ #ifdef FE_INVALID
-++        // Skip FE_INVALID check on optimized Apple Clang builds (macOS).
-++        // Clang's optimizer fuses/reorders NaN-safe comparisons in a way that
-++        // spuriously raises FE_INVALID.
-++        // See: https://github.com/libgeos/geos/issues/1555
-++        //      https://github.com/libgeos/geos/issues/1554
-++#if !( defined(__OPTIMIZE__) && defined(__clang__) && defined(__apple_build_version__) )
-+         ensure("FE_INVALID raised", !std::fetestexcept(FE_INVALID));
-+ #endif
-++#endif
-+ #ifdef FE_OVERFLOW
-+         ensure("FE_OVERFLOW raised", !std::fetestexcept(FE_OVERFLOW));
-+ #endif
-+@@ -265,8 +272,8 @@ void object::test<6>
-+     check_intersects(small, {-1, -1}, true);
-+     check_intersects(small, {5, 5}, false);
-+ 
-+-#if !( defined(__OPTIMIZE__) && defined(__x86_64__) && defined(__clang__) && (__clang_major__ >= 15) )
-+-//  Exclude optimized Clang 15 or later on x86_64 - raises FE_INVALID
-++#if !( defined(__OPTIMIZE__) && (defined(__x86_64__) || defined(__aarch64__)) && defined(__clang__) && (__clang_major__ >= 15) )
-++//  Exclude optimized Clang 15 or later on x86_64/aarch64 - raises FE_INVALID
-+     check_intersects(empty, {0, 0}, false);
-+ #endif
-+ 
-diff --git a/pkgs/by-name/ge/geos/package.nix b/pkgs/by-name/ge/geos/package.nix
-index 7d34f8ee7afb..d88abde0e89d 100644
---- a/pkgs/by-name/ge/geos/package.nix
-+++ b/pkgs/by-name/ge/geos/package.nix
-@@ -10,17 +10,24 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "geos";
--  version = "3.14.1";
-+  version = "3.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "libgeos";
-     repo = "geos";
-     tag = finalAttrs.version;
--    hash = "sha256-lOf14Qva/bbbiywbSE7GbkDQftjY0RudTOaqjllnsj4=";
-+    hash = "sha256-VBEWOMDQ2jWYBUkxXWDqtXaR3gSJmdShBs4hYhyAR1w=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
- 
-+  patches = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Skip FE_INVALID check on optimized Apple Clang builds.
-+    # Clang's optimizer spuriously raises FE_INVALID during NaN comparisons.
-+    # Upstream fix only covers x86_64: https://github.com/libgeos/geos/pull/1555
-+    ./darwin-fe-invalid.patch
-+  ];
-+
-   strictDeps = true;
- 
-   doCheck = true;
-@@ -39,6 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "geosop";
-     teams = [ lib.teams.geospatial ];
-     pkgConfigModules = [ "geos" ];
--    changelog = "https://github.com/libgeos/geos/releases/tag/${finalAttrs.finalPackage.version}";
-+    changelog = "https://github.com/libgeos/geos/releases/tag/${finalAttrs.src.tag}";
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/527922
+base-commit: fa07c2cb5f55ca1e87c77ad02f89b9d789ac39a4
