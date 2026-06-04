@@ -1,309 +1,174 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] nixos-init: read the config from boot.json on containers too
-Date: Thu, 04 Jun 2026 11:17:18 +0000
-Message-ID: <527922.patch.2809a14c6e59@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] nixos/activation: run nixos-init activate from the bash script
+Date: Thu, 04 Jun 2026 11:17:19 +0000
+Message-ID: <527922.patch.7db758ed2af3@nixpkgs.nixlore.dev>
 In-Reply-To: <527922@nixpkgs.nixlore.dev>
 References: <527922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922/commits/2809a14c6e599d1897af1331a62eac07666f7af8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922/commits/7db758ed2af36712f0fabb6e56612b24e2808ca4
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Containers did not get a boot.json, so nixos-init could not load its
-config there. Write the bootspec for containers as well.
-
-Their bootspec has no kernel, which the bootspec crate requires. So
-only parse the nixos-init extension instead of the whole document.
+Replace the activation script snippets that are covered by
+`nixos-init activate` by calling that, to reduce duplication between
+the bash and rust implementations.
+The main change is that we switch /run/current-system earlier, which
+is noted in the release notes.
+We provide a variable that contains the store path of the old generation.
 ---
- .../modules/system/activation/nixos-init.nix  | 42 ++++-----
- nixos/modules/system/activation/top-level.nix |  6 +-
- pkgs/by-name/ni/nixos-init/Cargo.lock         | 36 +------
- pkgs/by-name/ni/nixos-init/Cargo.toml         |  1 -
- pkgs/by-name/ni/nixos-init/src/config.rs      | 93 +++++++++++++++++--
- 5 files changed, 108 insertions(+), 70 deletions(-)
+ nixos/modules/config/shells-environment.nix   | 20 ++---------
+ nixos/modules/services/hardware/udev.nix      | 13 ++------
+ .../system/activation/activation-script.nix   | 33 +++++++------------
+ nixos/modules/system/boot/modprobe.nix        |  9 ++---
+ nixos/modules/system/etc/etc.nix              |  2 +-
+ 5 files changed, 19 insertions(+), 58 deletions(-)
 
-diff --git a/nixos/modules/system/activation/nixos-init.nix b/nixos/modules/system/activation/nixos-init.nix
-index be49b0135f4a..7ec9349c1ad4 100644
---- a/nixos/modules/system/activation/nixos-init.nix
-+++ b/nixos/modules/system/activation/nixos-init.nix
-@@ -7,6 +7,26 @@
+diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
+index 940ca525e930..62677c7ebbcf 100644
+--- a/nixos/modules/config/shells-environment.nix
++++ b/nixos/modules/config/shells-environment.nix
+@@ -280,24 +280,8 @@ in
+       ''}
+     '';
  
- let
-   cfg = config.system.nixos-init;
-+
-+  nixosInitConfig = {
-+    nix_store_mount_opts = config.boot.nixStoreMountOpts;
-+  }
-+  // lib.optionalAttrs config.boot.kernel.enable {
-+    firmware = "${config.hardware.firmware}/lib/firmware";
-+  }
-+  // lib.optionalAttrs config.boot.modprobeConfig.enable {
-+    modprobe_binary = "${pkgs.kmod}/bin/modprobe";
-+  }
-+  // lib.optionalAttrs config.environment.createBinSh {
-+    sh_binary = toString config.environment.binsh;
-+  }
-+  // lib.optionalAttrs config.environment.createUsrBinEnv {
-+    env_binary = toString config.environment.usrbinenv;
-+  }
-+  // lib.optionalAttrs config.system.etc.overlay.enable {
-+    etc_metadata_image = config.system.build.etcMetadataImage;
-+    etc_basedir = config.system.build.etcBasedir;
-+  };
- in
- {
-   options.system.nixos-init = {
-@@ -22,27 +42,7 @@ in
- 
-   config = lib.mkMerge [
-     {
--      boot.bootspec.extensions = {
--        "org.nixos.nixos-init.v1" = {
--          nix_store_mount_opts = config.boot.nixStoreMountOpts;
--        }
--        // lib.optionalAttrs config.boot.kernel.enable {
--          firmware = "${config.hardware.firmware}/lib/firmware";
--        }
--        // lib.optionalAttrs config.boot.modprobeConfig.enable {
--          modprobe_binary = "${pkgs.kmod}/bin/modprobe";
--        }
--        // lib.optionalAttrs config.environment.createBinSh {
--          sh_binary = toString config.environment.binsh;
--        }
--        // lib.optionalAttrs config.environment.createUsrBinEnv {
--          env_binary = toString config.environment.usrbinenv;
--        }
--        // lib.optionalAttrs config.system.etc.overlay.enable {
--          etc_metadata_image = config.system.build.etcMetadataImage;
--          etc_basedir = config.system.build.etcBasedir;
--        };
--      };
-+      boot.bootspec.extensions."org.nixos.nixos-init.v1" = nixosInitConfig;
-     }
-     (lib.mkIf cfg.enable {
-       assertions = [
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index 02c2158c25c8..5607d38988c3 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -44,10 +44,8 @@ let
- 
-     printf "%s " "''${extraDependencies[@]}" > "$out/extra-dependencies"
- 
--    ${optionalString (!config.boot.isContainer) ''
--      ${config.boot.bootspec.writer}
--      ${optionalString config.boot.bootspec.enableValidation ''${config.boot.bootspec.validator} "$out/${config.boot.bootspec.filename}"''}
--    ''}
-+    ${config.boot.bootspec.writer}
-+    ${optionalString config.boot.bootspec.enableValidation ''${config.boot.bootspec.validator} "$out/${config.boot.bootspec.filename}"''}
-   '';
- 
-   # Putting it all together.  This builds a store path containing
-diff --git a/pkgs/by-name/ni/nixos-init/Cargo.lock b/pkgs/by-name/ni/nixos-init/Cargo.lock
-index e9d0c98cb115..c04064ab1d96 100644
---- a/pkgs/by-name/ni/nixos-init/Cargo.lock
-+++ b/pkgs/by-name/ni/nixos-init/Cargo.lock
-@@ -14,17 +14,6 @@ version = "2.9.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "1b8e56985ec62d17e9c1001dc89c88ecd7dc08e47eba5ec7c29c7b5eeecde967"
- 
--[[package]]
--name = "bootspec"
--version = "2.0.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "75726e2aa2b4c5a9d5c4cf3cb7f24658b6ec861616088f3ef3fb72edc0599286"
--dependencies = [
-- "serde",
-- "serde_json",
-- "thiserror 1.0.69",
--]
+-    # /bin/sh is required by e.g. system(). /bin is a symlink to usr/bin to
+-    # avoid the unmerged-usr taint.
+-    system.activationScripts.binsh = lib.stringAfter [ "stdio" ] (
+-      lib.optionalString cfg.createBinSh ''
+-        mkdir -p -m 0755 /usr/bin
+-        ln -sfn "${cfg.binsh}" /usr/bin/.sh.tmp
+-        mv /usr/bin/.sh.tmp /usr/bin/sh # atomically replace /usr/bin/sh
 -
- [[package]]
- name = "cfg-if"
- version = "1.0.1"
-@@ -134,7 +123,6 @@ name = "nixos-init"
- version = "0.1.0"
- dependencies = [
-  "anyhow",
-- "bootspec",
-  "env_logger",
-  "indoc",
-  "log",
-@@ -166,7 +154,7 @@ dependencies = [
-  "rustversion",
-  "static_assertions",
-  "tempfile",
-- "thiserror 2.0.18",
-+ "thiserror",
- ]
+-        rm -rf /.bin.tmp # clear stale dir from a previous failed activation
+-        ln -sfn usr/bin /.bin.tmp
+-        if [ -d /bin ] && [ ! -L /bin ]; then
+-          mv --exchange --no-target-directory /.bin.tmp /bin
+-          rm -rf /.bin.tmp
+-        else
+-          mv --no-target-directory /.bin.tmp /bin # atomically replace /bin
+-        fi
+-      ''
+-    );
++    # Handled by nixos-init activate, kept as an empty stub for deps compat.
++    system.activationScripts.binsh = lib.stringAfter [ "stdio" ] "";
  
- [[package]]
-@@ -291,33 +279,13 @@ dependencies = [
-  "windows-sys 0.59.0",
- ]
+   };
  
--[[package]]
--name = "thiserror"
--version = "1.0.69"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52"
--dependencies = [
-- "thiserror-impl 1.0.69",
--]
+diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+index f9d145507f53..c43380d7983a 100644
+--- a/nixos/modules/services/hardware/udev.nix
++++ b/nixos/modules/services/hardware/udev.nix
+@@ -519,17 +519,8 @@ in
+       (isYes "NET")
+     ];
+ 
+-    system.activationScripts.udevd = lib.mkIf config.boot.kernel.enable ''
+-      # The deprecated hotplug uevent helper is not used anymore
+-      if [ -e /proc/sys/kernel/hotplug ]; then
+-        echo "" > /proc/sys/kernel/hotplug
+-      fi
 -
- [[package]]
- name = "thiserror"
- version = "2.0.18"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "4288b5bcbc7920c07a1149a35cf9590a2aa808e0bc1eafaade0b80947865fbc4"
- dependencies = [
-- "thiserror-impl 2.0.18",
--]
+-      # Allow the kernel to find our firmware.
+-      if [ -e /sys/module/firmware_class/parameters/path ]; then
+-        echo -n "${config.hardware.firmware}/lib/firmware" > /sys/module/firmware_class/parameters/path
+-      fi
+-    '';
++    # Handled by nixos-init activate, kept as an empty stub for deps compat.
++    system.activationScripts.udevd = "";
+ 
+     systemd.services.systemd-udevd = {
+       restartTriggers = [ config.environment.etc."udev/rules.d".source ];
+diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
+index 0d7d167e933e..cb1a550e1d22 100644
+--- a/nixos/modules/system/activation/activation-script.nix
++++ b/nixos/modules/system/activation/activation-script.nix
+@@ -65,6 +65,16 @@ let
+       # Ensure a consistent umask.
+       umask 0022
+ 
++      # Capture the previous system before nixos-init updates
++      # /run/current-system, so snippets that need to compare against
++      # the old generation can use $oldSystemConfig.
++      oldSystemConfig="$(readlink -f /run/current-system 2>/dev/null || true)"
++      export oldSystemConfig
++
++      ${lib.optionalString (!onlyDry) ''
++        ${config.system.nixos-init.package}/bin/activate "$systemConfig"
++      ''}
++
+       ${lib.concatStringsSep "\n" (
+         lib.filter (v: v != "") (
+           textClosureList withDrySnippets (attrNames (lib.filterAttrs (_: v: v.text != "") withDrySnippets))
+@@ -72,12 +82,6 @@ let
+       )}
+     ''
+     + optionalString (!onlyDry) ''
+-      # Make this configuration the current configuration.
+-      # The readlink is there to ensure that when $systemConfig = /system
+-      # (which is a symlink to the store), /run/current-system is still
+-      # used as a garbage collection root.
+-      ln -sfn "$(readlink -f "$systemConfig")" /run/current-system
 -
--[[package]]
--name = "thiserror-impl"
--version = "1.0.69"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1"
--dependencies = [
-- "proc-macro2",
-- "quote",
-- "syn",
-+ "thiserror-impl",
- ]
+       exit $_status
+     '';
  
- [[package]]
-diff --git a/pkgs/by-name/ni/nixos-init/Cargo.toml b/pkgs/by-name/ni/nixos-init/Cargo.toml
-index 6955ab5f091b..1476283b66e1 100644
---- a/pkgs/by-name/ni/nixos-init/Cargo.toml
-+++ b/pkgs/by-name/ni/nixos-init/Cargo.toml
-@@ -10,7 +10,6 @@ env_logger = { version = "0.11.8", default-features = false }
- pathrs = "0.2.2"
- serde = { version = "1.0.228", features = ["derive"] }
- serde_json = "1.0.145"
--bootspec = "2.0.0"
- xattr = "1.6.1"
+@@ -296,21 +300,8 @@ in
+       "L+ /nix/var/nix/gcroots/current-system - - - - /run/current-system"
+     ];
  
- [dev-dependencies]
-diff --git a/pkgs/by-name/ni/nixos-init/src/config.rs b/pkgs/by-name/ni/nixos-init/src/config.rs
-index eb93ff34ed86..2b1491e412dd 100644
---- a/pkgs/by-name/ni/nixos-init/src/config.rs
-+++ b/pkgs/by-name/ni/nixos-init/src/config.rs
-@@ -3,7 +3,6 @@ use std::fs;
- use std::path::{Path, PathBuf};
+-    system.activationScripts.usrbinenv = lib.optionalString config.environment.createUsrBinEnv (
+-      if config.environment.usrbinenv != null then
+-        ''
+-          mkdir -p /usr/bin
+-          chmod 0755 /usr/bin
+-          ln -sfn ${config.environment.usrbinenv} /usr/bin/.env.tmp
+-          mv /usr/bin/.env.tmp /usr/bin/env # atomically replace /usr/bin/env
+-        ''
+-      else
+-        ''
+-          rm -f /usr/bin/env
+-          if test -d /usr/bin; then rmdir --ignore-fail-on-non-empty /usr/bin; fi
+-          if test -d /usr; then rmdir --ignore-fail-on-non-empty /usr; fi
+-        ''
+-    );
++    # Handled by nixos-init activate, kept as an empty stub for deps compat.
++    system.activationScripts.usrbinenv = "";
  
- use anyhow::{Context, Result};
--use bootspec::BootJson;
+     systemd.user = lib.mkIf config.system.activatable {
+       services.nixos-activation = {
+diff --git a/nixos/modules/system/boot/modprobe.nix b/nixos/modules/system/boot/modprobe.nix
+index c8df4aa9cce9..dd66ff78eae2 100644
+--- a/nixos/modules/system/boot/modprobe.nix
++++ b/nixos/modules/system/boot/modprobe.nix
+@@ -89,13 +89,8 @@ in
  
- #[derive(Deserialize)]
- pub struct Config {
-@@ -16,8 +15,18 @@ pub struct Config {
-     pub etc_metadata_image: Option<String>,
- }
+     environment.systemPackages = [ pkgs.kmod ];
  
-+/// The part of `boot.json` that nixos-init reads.
-+///
-+/// Only the nixos-init extension is parsed. The bootspec of systems without a kernel (e.g.
-+/// containers) has no `kernel` field, which the `bootspec` crate requires.
-+#[derive(Deserialize)]
-+struct BootJson {
-+    #[serde(rename = "org.nixos.nixos-init.v1")]
-+    nixos_init: Config,
-+}
-+
- impl Config {
--    /// Read the config from the metadata file in the toplevel directory.
-+    /// Read the config from the bootspec in the toplevel directory.
-     pub fn from_toplevel(toplevel: impl AsRef<Path>, prefix: &str) -> Result<Self> {
-         let bootspec_path =
-             PathBuf::from(prefix).join(toplevel.as_ref().join("boot.json").strip_prefix("/")?);
-@@ -26,14 +35,78 @@ impl Config {
-             .context("Failed to read bootspec file")
-             .and_then(|raw| serde_json::from_slice(&raw).context("Failed to read bootspec JSON"))?;
+-    system.activationScripts.modprobe = ''
+-      # Allow the kernel to find our wrapped modprobe (which searches
+-      # in the right location in the Nix store for kernel modules).
+-      # We need this when the kernel (or some module) auto-loads a
+-      # module.
+-      echo ${pkgs.kmod}/bin/modprobe > /proc/sys/kernel/modprobe
+-    '';
++    # Handled by nixos-init activate, kept as an empty stub for deps compat.
++    system.activationScripts.modprobe = "";
  
--        let config = boot_json
--            .extensions
--            .get("org.nixos.nixos-init.v1")
--            .context("Failed to extract nixos-init bootspec extension")
--            .and_then(|v| {
--                serde_json::from_value(v.clone()).context("Failed to deserialise config")
--            })?;
-+        Ok(boot_json.nixos_init)
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    use indoc::indoc;
-+    use tempfile::tempdir;
-+
-+    const TOPLEVEL: &str = "/nix/store/xxx-nixos-system";
-+
-+    fn write_boot_json(prefix: &Path, content: &str) -> Result<()> {
-+        let dir = prefix.join(TOPLEVEL.strip_prefix('/').unwrap());
-+        fs::create_dir_all(&dir)?;
-+        fs::write(dir.join("boot.json"), content)?;
-+        Ok(())
-+    }
-+
-+    /// Containers get a bootspec without kernel, kernelParams and initrd.
-+    #[test]
-+    fn kernelless_boot_json() -> Result<()> {
-+        let prefix = tempdir()?;
-+        write_boot_json(
-+            prefix.path(),
-+            indoc! {r#"
-+                {
-+                  "org.nixos.bootspec.v1": {
-+                    "init": "/nix/store/xxx-nixos-system/init",
-+                    "label": "NixOS 27.05 (Linux 6.18.67)",
-+                    "system": "x86_64-linux",
-+                    "toplevel": "/nix/store/xxx-nixos-system"
-+                  },
-+                  "org.nixos.nixos-init.v1": {
-+                    "env_binary": "/nix/store/xxx-coreutils/bin/env",
-+                    "nix_store_mount_opts": ["ro"],
-+                    "sh_binary": "/nix/store/xxx-bash/bin/sh"
-+                  },
-+                  "org.nixos.specialisation.v1": {}
-+                }
-+            "#},
-+        )?;
-+
-+        let config = Config::from_toplevel(TOPLEVEL, prefix.path().to_str().unwrap())?;
-+
-+        assert_eq!(config.nix_store_mount_opts, ["ro"]);
-+        assert_eq!(
-+            config.sh_binary.as_deref(),
-+            Some("/nix/store/xxx-bash/bin/sh")
-+        );
-+        assert_eq!(config.firmware, None);
-+        assert_eq!(config.modprobe_binary, None);
-+        Ok(())
-+    }
-+
-+    #[test]
-+    fn missing_extension() -> Result<()> {
-+        let prefix = tempdir()?;
-+        write_boot_json(
-+            prefix.path(),
-+            r#"{"org.nixos.bootspec.v1": {"system": "x86_64-linux"}}"#,
-+        )?;
-+
-+        let err = Config::from_toplevel(TOPLEVEL, prefix.path().to_str().unwrap())
-+            .err()
-+            .expect("config without the nixos-init extension must not load");
+   };
  
--        Ok(config)
-+        assert!(
-+            format!("{err:#}").contains("org.nixos.nixos-init.v1"),
-+            "unexpected error: {err:#}"
-+        );
-+        Ok(())
-     }
- }
+diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
+index d680e7215c9c..543a1a2b683e 100644
+--- a/nixos/modules/system/etc/etc.nix
++++ b/nixos/modules/system/etc/etc.nix
+@@ -285,7 +285,7 @@ in
+           # it's relatively simple, however, we avoid the composefs dependency.
+           # Since this script is not idempotent, it should not run when etc hasn't
+           # changed.
+-          if [[ ! $IN_NIXOS_SYSTEMD_STAGE1 ]] && [[ "${config.system.build.etc}/etc" != "$(readlink -f /run/current-system/etc)" ]]; then
++          if [[ ! $IN_NIXOS_SYSTEMD_STAGE1 ]] && [[ "${config.system.build.etc}/etc" != "$(readlink -f "''${oldSystemConfig:-/nonexistent}/etc" 2>/dev/null)" ]]; then
+             echo "remounting /etc..."
+ 
+             ${lib.optionalString config.system.etc.overlay.mutable ''
