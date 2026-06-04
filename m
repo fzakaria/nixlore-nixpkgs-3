@@ -1,64 +1,142 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] nixos-init: make firmware and modprobe_binary optional
-Date: Thu, 04 Jun 2026 11:17:15 +0000
-Message-ID: <527922.patch.a69fff8e7233@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] nixos-init: remove /bin/sh and /usr/bin/env when configured as empty
+Date: Thu, 04 Jun 2026 11:17:16 +0000
+Message-ID: <527922.patch.538f3ae46c20@nixpkgs.nixlore.dev>
 In-Reply-To: <527922@nixpkgs.nixlore.dev>
 References: <527922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922/commits/a69fff8e7233ca89fa591355cbb697679719e5f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922/commits/538f3ae46c20f3742d504fc0a6c3d0a578750de8
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow to opt out of these steps when something else manages them or
-they don't apply, for instance in a container without its own kernel.
 ---
- pkgs/by-name/ni/nixos-init/src/activate.rs | 16 ++++++++++++----
- pkgs/by-name/ni/nixos-init/src/config.rs   |  4 ++--
- 2 files changed, 14 insertions(+), 6 deletions(-)
+ pkgs/by-name/ni/nixos-init/src/activate.rs | 84 ++++++++++++++++++----
+ 1 file changed, 69 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/by-name/ni/nixos-init/src/activate.rs b/pkgs/by-name/ni/nixos-init/src/activate.rs
-index ff0c8b3825fc..2469587358fe 100644
+index 2469587358fe..11e230669c5b 100644
 --- a/pkgs/by-name/ni/nixos-init/src/activate.rs
 +++ b/pkgs/by-name/ni/nixos-init/src/activate.rs
-@@ -37,11 +37,19 @@ pub fn activate(prefix: &str, toplevel: impl AsRef<Path>, config: &Config) -> Re
-     let system_path = PathBuf::from(prefix).join("run/current-system");
-     atomic_symlink(&toplevel, system_path)?;
+@@ -60,31 +60,44 @@ pub fn activate(prefix: &str, toplevel: impl AsRef<Path>, config: &Config) -> Re
  
--    log::info!("Setting up modprobe...");
--    setup_modprobe(&config.modprobe_binary)?;
-+    if let Some(modprobe_binary) = &config.modprobe_binary {
-+        log::info!("Setting up modprobe...");
-+        setup_modprobe(modprobe_binary)?;
-+    } else {
-+        log::info!("No modprobe binary provided. Not setting up modprobe.");
+ /// Set up `/usr/bin/env`, `/usr/bin/sh` and the `/bin` symlink.
+ ///
+-/// `/usr` is only touched when at least one of them is configured, so systems without a writable
+-/// `/usr` (e.g. verity) or with a `/usr/bin` provided by a filesystem (e.g. envfs) can opt out.
++/// `None` leaves the path alone and an empty string removes it. `/usr` is only touched when at
++/// least one of them is managed, so systems without a writable `/usr` (e.g. verity) or with a
++/// `/usr/bin` provided by a filesystem (e.g. envfs) can opt out.
+ fn setup_usr_layout(prefix: &str, env_binary: Option<&str>, sh_binary: Option<&str>) -> Result<()> {
+     if env_binary.is_some() || sh_binary.is_some() {
+         log::info!("Setting up /usr/bin...");
+         setup_usrbin(prefix)?;
+     }
+ 
+-    if let Some(env_path) = env_binary {
+-        log::info!("Setting up /usr/bin/env...");
+-        setup_usrbinenv(prefix, env_path)?;
+-    } else {
+-        log::info!("No env binary provided. Not setting up /usr/bin/env.");
++    match env_binary {
++        None => log::info!("/usr/bin/env not managed by nixos-init."),
++        Some("") => {
++            log::info!("Removing /usr/bin/env...");
++            remove_usrbinenv(prefix)?;
++        }
++        Some(path) => {
++            log::info!("Setting up /usr/bin/env...");
++            setup_usrbinenv(prefix, path)?;
++        }
+     }
+ 
+-    if let Some(sh_path) = sh_binary {
+-        log::info!("Setting up /bin/sh...");
+-        setup_binsh(prefix, sh_path)?;
+-        log::info!("Setting up /bin...");
+-        setup_bin_symlink(prefix)?;
+-    } else {
+-        log::info!("No sh binary provided. Not setting up /bin/sh.");
++    match sh_binary {
++        None => {
++            log::info!("/bin/sh not managed by nixos-init.");
++            return Ok(());
++        }
++        Some("") => {
++            log::info!("Removing /bin/sh...");
++            remove_binsh(prefix)?;
++        }
++        Some(path) => {
++            log::info!("Setting up /bin/sh...");
++            setup_binsh(prefix, path)?;
++        }
+     }
+ 
+-    Ok(())
++    log::info!("Setting up /bin...");
++    setup_bin_symlink(prefix)
+ }
+ 
+ /// Create `/usr/bin` if it doesn't exist.
+@@ -163,6 +176,14 @@ fn setup_usrbinenv(prefix: &str, env_binary: impl AsRef<Path>) -> Result<()> {
+     atomic_symlink(&env_binary, usrbin_path.join("env"))
+ }
+ 
++/// Remove `/usr/bin/env`.
++///
++/// `/usr/bin` itself is kept by `setup_usrbin` so that `/usr` is never empty, which systemd
++/// treats as a fatal boot error.
++fn remove_usrbinenv(prefix: &str) -> Result<()> {
++    remove_if_exists(&PathBuf::from(prefix).join("usr/bin/env"))
++}
++
+ /// Setup /bin/sh.
+ ///
+ /// `/bin/sh` is an essential part of a Linux system as this path is hardcoded in the `system()` call
+@@ -175,6 +196,22 @@ fn setup_binsh(prefix: &str, sh_binary: impl AsRef<Path>) -> Result<()> {
+     atomic_symlink(&sh_binary, usrbin_path.join("sh"))
+ }
+ 
++/// Remove `/bin/sh`.
++///
++/// The symlink lives in `/usr/bin`. A `sh` left in an old `/bin` directory is removed when
++/// `setup_bin_symlink` migrates it.
++fn remove_binsh(prefix: &str) -> Result<()> {
++    remove_if_exists(&PathBuf::from(prefix).join("usr/bin/sh"))
++}
++
++fn remove_if_exists(path: &Path) -> Result<()> {
++    match fs::remove_file(path) {
++        Ok(()) => Ok(()),
++        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
++        Err(e) => Err(e).with_context(|| format!("Failed to remove {}", path.display())),
 +    }
- 
--    log::info!("Setting up firmware search paths...");
--    setup_firmware_search_path(&config.firmware)?;
-+    if let Some(firmware) = &config.firmware {
-+        log::info!("Setting up firmware search paths...");
-+        setup_firmware_search_path(firmware)?;
-+    } else {
-+        log::info!("No firmware path provided. Not setting up firmware search paths.");
++}
++
+ /// Make `/bin` a symlink to `usr/bin`.
+ ///
+ /// Older generations created `/bin` as a directory. Atomically exchange it with the symlink so that
+@@ -327,4 +364,21 @@ mod tests {
+         assert_eq!(fs::metadata(&usrbin)?.permissions().mode() & 0o777, 0o755);
+         Ok(())
+     }
++
++    #[test]
++    fn remove_binsh_migrates_bin_dir() -> Result<()> {
++        let prefix = tempdir()?;
++        fs::create_dir(prefix.path().join("bin"))?;
++        std::os::unix::fs::symlink(SH, prefix.path().join("bin/sh"))?;
++
++        setup_usr_layout(prefix.path().to_str().unwrap(), None, Some(""))?;
++
++        assert_eq!(
++            fs::read_link(prefix.path().join("bin"))?,
++            Path::new("usr/bin")
++        );
++        assert!(!prefix.path().join("usr/bin/sh").exists());
++        assert!(!prefix.path().join(".bin.tmp").exists());
++        Ok(())
 +    }
- 
-     setup_usr_layout(
-         prefix,
-diff --git a/pkgs/by-name/ni/nixos-init/src/config.rs b/pkgs/by-name/ni/nixos-init/src/config.rs
-index fa5eea0d3605..eb93ff34ed86 100644
---- a/pkgs/by-name/ni/nixos-init/src/config.rs
-+++ b/pkgs/by-name/ni/nixos-init/src/config.rs
-@@ -7,8 +7,8 @@ use bootspec::BootJson;
- 
- #[derive(Deserialize)]
- pub struct Config {
--    pub firmware: String,
--    pub modprobe_binary: String,
-+    pub firmware: Option<String>,
-+    pub modprobe_binary: Option<String>,
-     pub nix_store_mount_opts: Vec<String>,
-     pub env_binary: Option<String>,
-     pub sh_binary: Option<String>,
+ }
