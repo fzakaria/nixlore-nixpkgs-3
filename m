@@ -1,16 +1,28 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "KeyZox71" <KeyZox71@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] elk: 7.x -> 8.19.25 (elasticsearch, logstash, beats); drop journalbeat
-Date: Mon, 01 Jun 2026 05:24:48 +0000
-Message-ID: <525946.c4589789647@nixpkgs.nixlore.dev>
-In-Reply-To: <525946@nixpkgs.nixlore.dev>
-References: <525946@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jun 2026 10:38:45 +0000
+Message-ID: <525946.rc3369169486@nixpkgs.nixlore.dev>
+In-Reply-To: <525946.patch.54c1d8c916ab@nixpkgs.nixlore.dev>
+References: <525946@nixpkgs.nixlore.dev> <525946.patch.54c1d8c916ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946#issuecomment-4589789647
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946#discussion_r3369169486
+X-GitHub-Login: KeyZox71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260601052448.btqvYxs5lh_j-_lA1K7YfbiH_1gE3T9IQv5jfQlnujs@z>
+Message-ID: <20260607103845._BqoRFQC31I_UHlpyZ5LP-p3HJPwbgNX4c5KpPPnK_c@z>
 
-Commenting solely on the filebeat changes: This looks fine to me
+> diff --git a/nixos/modules/services/search/elasticsearch.nix b/nixos/modules/services/search/elasticsearch.nix
+> @@ -11,16 +11,24 @@ let
+> [...]
+>      transport.port: ${toString cfg.tcp_port}
+>  
+> +    ${lib.optionalString es8 ''
+> +      xpack.security.enabled: false
+> +      xpack.security.enrollment.enabled: false
+> +      xpack.security.http.ssl.enabled: false
+> +      xpack.security.transport.ssl.enabled: false
+> +    ''}
+
+Why would you disable all those by default ? This does not seem secure
