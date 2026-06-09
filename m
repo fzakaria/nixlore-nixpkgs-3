@@ -1,77 +1,18 @@
-From: "Nidhish Chauhan" <solemnsquire@gmail.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yfklog: init at 0.7.0
-Date: Tue, 09 Jun 2026 11:55:27 +0000
-Message-ID: <529899.patch.c5cb5851aacd@nixpkgs.nixlore.dev>
-In-Reply-To: <529899@nixpkgs.nixlore.dev>
-References: <529899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yfklog: init at 0.7.0
+Date: Tue, 09 Jun 2026 20:01:23 +0000
+Message-ID: <529899.rc3383488280@nixpkgs.nixlore.dev>
+In-Reply-To: <529899.patch.c5cb5851aacd@nixpkgs.nixlore.dev>
+References: <529899@nixpkgs.nixlore.dev> <529899.patch.c5cb5851aacd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529899/commits/c5cb5851aacd16527a6d16d097ead07d8a9b306b
-X-GitHub-Login: yet-another-npc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529899#discussion_r3383488280
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260609200123.d6P4HWYa4B_kF4E-iO54tpDRpB29ei1nFeD-x994gKA@z>
 
----
- pkgs/by-name/yf/yfklog/package.nix | 52 ++++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/yf/yfklog/package.nix
+> diff --git a/pkgs/by-name/yf/yfklog/package.nix b/pkgs/by-name/yf/yfklog/package.nix
 
-diff --git a/pkgs/by-name/yf/yfklog/package.nix b/pkgs/by-name/yf/yfklog/package.nix
-new file mode 100644
-index 000000000000..6a14836ffd4f
---- /dev/null
-+++ b/pkgs/by-name/yf/yfklog/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  perl,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "yfklog";
-+  version = "0.7.0";
-+
-+  src = fetchurl {
-+    url = "https://fkurz.net/ham/yfklog/yfklog-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-P18Iq7bPgC/zndPjyAsPQ0jO6I0H2Bi9MttRvYQNFmg=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  buildInputs = [
-+    (perl.withPackages (
-+      ps: with ps; [
-+        Curses
-+        DBDSQLite
-+        DBI
-+        IOSocketTimeout
-+        NetTelnet
-+        libwwwperl
-+      ]
-+    ))
-+  ];
-+
-+  #in upstream Makefile DESTDIR only need during installation
-+  installFlags = [ "DESTDIR=$(out)" ];
-+
-+  #yfksubs.pl is installed as non-executable
-+  postInstall = ''
-+    chmod +x $out/share/yfklog/yfksubs.pl
-+    patchShebangs $out/share/yfklog/yfksubs.pl
-+    chmod 044 $out/share/yfklog/yfksubs.pl
-+  '';
-+
-+  meta = {
-+    description = "General purpose ham radio logbook";
-+    homepage = "https://fkurz.net/ham/yfklog.html";
-+    changelog = "https://fkurz.net/ham/yfklog/CHANGELOG";
-+    mainProgram = "yfk";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ castorNova2 ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
+Add `perl` to your build outputs and they will be patched automatically.
