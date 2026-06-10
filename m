@@ -1,18 +1,18 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pyoxigraph: merge definitions with oxigraph package
-Date: Sun, 07 Jun 2026 19:16:46 +0000
-Message-ID: <529198.c4643739547@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 15:31:12 +0000
+Message-ID: <529198.r4469297679@nixpkgs.nixlore.dev>
 In-Reply-To: <529198@nixpkgs.nixlore.dev>
 References: <529198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529198#issuecomment-4643739547
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529198#pullrequestreview-4469297679
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260607191646.1B-wXhVBF_Kt7Y9sSF1X2-9rA9EXWA35WIumn9Sf0W0@z>
+Message-ID: <20260610153112.R4H_2hZRcjDa4_qNP1rFyZNYawFVIvmKlVMWG_Wy-F4@z>
 
-Building (`nix build .#oxigraph`) with and without the patch results in identical results. I diffed them using diffoscope.
+Approved.
 
-When I find the time there will be a more detailed review.
+Reviewed-by: astro <astro@users.noreply.github.com>
