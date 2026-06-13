@@ -1,31 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] linuxcnc: module init
-Date: Sat, 13 Jun 2026 21:42:56 +0000
-Message-ID: <513364.rc3408649666@nixpkgs.nixlore.dev>
-In-Reply-To: <513364.patch.d48a01a23cd1@nixpkgs.nixlore.dev>
-References: <513364@nixpkgs.nixlore.dev> <513364.patch.d48a01a23cd1@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jun 2026 21:57:07 +0000
+Message-ID: <513364.rc3408664805@nixpkgs.nixlore.dev>
+In-Reply-To: <513364.patch.ed6ebdb1540f@nixpkgs.nixlore.dev>
+References: <513364@nixpkgs.nixlore.dev> <513364.patch.ed6ebdb1540f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#discussion_r3408649666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#discussion_r3408664805
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260613214256.Qx0MOAPGUREkFr_1ywvZi5kKXHY1R4LQYrrX3HvMPCU@z>
+Message-ID: <20260613215707.lVCt2AkRpbgdbVLDElk-WB3i8xQ5FS3PEafS-hbd-bE@z>
 
-> diff --git a/pkgs/by-name/me/mesaflash/package.nix b/pkgs/by-name/me/mesaflash/package.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/by-name/li/linuxcnc/package.nix b/pkgs/by-name/li/linuxcnc/package.nix
+> @@ -0,0 +1,414 @@
 > [...]
-> +  pkg-config,
-> +  libmd,
-> +  pciutils,
-> +}:
+> +    Whether to compile the user-space implementation for use on Linux with PREEMPT_RT. See
+> +    https://linuxcnc.org/docs/html/code/building-linuxcnc.html#_building_for_run_in_place for more
+> +    details.
+> +  */
+> +  enableUspace ? true,
 > +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  __structuredAttrs = true;
-> +  pname = "mesaflash";
+> +  /*
+> +    LinuxCNC uses a couple of executable files with the setuid bit set to elevate privileges. It
 
-```suggestion
-  pname = "mesaflash";
-  # The latest release doesn't work with the 7i76EU
-```
+Can't we patch in code?
