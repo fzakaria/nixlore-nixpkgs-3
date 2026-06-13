@@ -1,31 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] linuxcnc: module init
-Date: Sat, 13 Jun 2026 22:01:21 +0000
-Message-ID: <513364.rc3408668984@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jun 2026 22:01:47 +0000
+Message-ID: <513364.rc3408669434@nixpkgs.nixlore.dev>
 In-Reply-To: <513364.patch.fac049f32561@nixpkgs.nixlore.dev>
 References: <513364@nixpkgs.nixlore.dev> <513364.patch.fac049f32561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#discussion_r3408668984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#discussion_r3408669434
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260613220121.rpCf3xemhH8kub1ShKCIc6SRHgRvMDl4RyK0ha2A_X4@z>
+Message-ID: <20260613220147.vShiFg8tyIOQyOvYFfH0MJ5SbcyKimDuSNsIIP8xraA@z>
 
 > diff --git a/pkgs/by-name/li/linuxcnc/package.nix b/pkgs/by-name/li/linuxcnc/package.nix
 > @@ -0,0 +1,414 @@
 > [...]
-> +    "DESTDIR=${placeholder "out"}"
-> +    "SITEPY=${placeholder "out"}/${pythonEnv.sitePackages}"
-> +  ];
+> +  dontWrapQtApps = true;
 > +
-> +  # for some installabales, the `--prefix` configure flag and `DESTDIR` makeflag are concatenated.
-> +  postInstall = ''
-> +    cp --archive --link --update=none-fail -- "$out$out/"* "$out/"
-> +    rm --recursive -- "$out/nix" # TODO don't hardcode /nix as store path
+> +  preFixup =
+> +    let
+> +      inherit (lib.strings) concatMapStringsSep escapeShellArgs optionalString;
+> +
+> +      ldLibraryPath = lib.strings.makeLibraryPath [ libx11 ];
+> +      path = lib.strings.makeBinPath [
 
 ```suggestion
-    cp --archive --link --update=none-fail -- "$out$out/"* "$out/"
-    rm --recursive -- "$out/${builtins.storeDir}"
+      ldLibraryPath = lib.makeLibraryPath [ libx11 ];
+      path = lib.makeBinPath [
 ```
