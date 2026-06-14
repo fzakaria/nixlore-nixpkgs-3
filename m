@@ -1,42 +1,60 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgrest: 16.4 -> 16.8
-Date: Sun, 20 Dec 2026 18:46:03 +0000
-Message-ID: <605160.patch.37e5be977d69@nixpkgs.nixlore.dev>
-In-Reply-To: <605160@nixpkgs.nixlore.dev>
-References: <605160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] fetchPnpmCache: init
+Date: Sun, 14 Jun 2026 13:38:23 +0000
+Message-ID: <531657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605160/commits/37e5be977d6963c7fe5727e306527d05f33c530d
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260614133823.GQC6mwjRDYKPP9CZKdtnKPyTCZ3oAzXGDqvSFSm-zaY@z>
 
-Release Notes:
-- https://github.com/PostgREST/postgrest/releases#release-v16.5
-- https://github.com/PostgREST/postgrest/releases#release-v16.6
-- https://github.com/PostgREST/postgrest/releases#release-v16.7
-- https://github.com/PostgREST/postgrest/releases#release-v16.8
+`fetchPnpmCache` is an alternative way to support pnpm builds within nixpkgs. The initial idea came from [importPnpmLock.nix][ipl] which generates a derivation for mitm-cache by parsing the pnpm-lock.yaml using IFD and fetching all declared dependencies. Once the derivation has been built its `iplConfigHook` takes over during `configurePhase` of the actual derivation and instructs `pnpm` to download its packages from the HTTP cache provided by `mitm-cache`'s config hook.
+
+This implementation is very similar (in fact, the config hook is basically identical) to `importPnpmLock.nix`. The primary difference is that the cache is built in a fixed-output-derivation, exchanging the need for IFD for a fixed output hash.
+
+The primary motivation for this implementation is that the existing fetcher `fetchPnpmDeps` is prone to breakage every time pnpm is updated. While future updates may break `fetchPnpmCache` as well (e.g. by requiring additional files from registries), we may be able to configure pnpm to skip these accordingly.
+
+Implementation is at https://github.com/Scrumplex/pnpm-mirror
+
+Might move it to nix-community, though technically the project is not Nix-specific.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[ipl]: https://tangled.org/scrumplex.net/importPnpmLock.nix
+
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index ae203085b098..681a8e1ab6f7 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2757,12 +2757,12 @@ with haskellLib;
-         ])
-         # 2022-12-02: Hackage release lags behind actual releases: https://github.com/PostgREST/postgrest/issues/2275
-         (overrideSrc rec {
--          version = "16.4";
-+          version = "16.8";
-           src = pkgs.fetchFromGitHub {
-             owner = "PostgREST";
-             repo = "postgrest";
-             rev = "v${version}";
--            hash = "sha256-5hAVzFbbkgMiEjq/3/vwBjfFW2560RugNgAR6sns9dE=";
-+            hash = "sha256-3KOEm95tknnYnZMzCOFJf9wnKtwlsPC9vS1RVxSajaE=";
-           };
-         })
-       ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/531657
+base-commit: b87fffca28fef043178c5905473482f72c08f152
