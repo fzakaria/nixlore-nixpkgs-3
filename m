@@ -1,19 +1,28 @@
-From: "pestctrl" <pestctrl@users.noreply.github.com>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfs-replicate: add pkgs.zfs to PATH
-Date: Sun, 12 Apr 2026 16:02:59 +0000
-Message-ID: <509297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.crytic-compile: enable __structuredAttrs, use finalAttrs
+Date: Sun, 14 Jun 2026 20:46:34 +0000
+Message-ID: <531784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509297
-X-GitHub-Login: pestctrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531784
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260412160259.OUf4U8f1AId5ceSsB6yQd5_JAIFLEEh4L0TJk6PZ-eo@z>
+Message-ID: <20260614204634.WEBhGPPZYgOdx9xM8EyTa-uMFn-jleZRl6i-GRtMndg@z>
 
-zfs-replicate is written in a tricky way where zfs is invoked both on the local machine *and* some remote machine, which makes the program a little tricky to patch.
+Most of this became obsolete through #554025
 
-Instead of patching the program, the problem can be solved by adding zfs to the path.
+- ~~https://github.com/NixOS/nixpkgs/issues/515974~~
+- ~~use `finalAttrs`~~
+- enable `__structuredAttrs`
+- ~~0.3.11 -> 0.4.1, [changelog 0.4.0](https://github.com/crytic/crytic-compile/releases/tag/0.4.0), [changelog 0.4.1](https://github.com/crytic/crytic-compile/releases/tag/0.4.1), 0.4.0 also changed the build system to use `uv_build` `pyproject.toml` with `pyproject.toml` `uv_build` instead of `setuptools` with `setup.py`~~
+- enable most tests
+
+Also for `python3Packages.slither-analyzer`:
+- ~~relax `crytic-compile` dependency~~
+- enable most tests, the ones that are broken already are on master
+- enable `__structuredAttrs`
 
 ## Things done
 
@@ -33,13 +42,15 @@ Instead of patching the program, the problem can be solved by adding zfs to the 
 - NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
 [lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
 [maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
 [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
@@ -47,5 +58,5 @@ Instead of patching the program, the problem can be solved by adding zfs to the 
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/509297
-base-commit: 8f8c863f709180757a5eb84a0eb7cbdcc75abe22
+GitHub: https://github.com/NixOS/nixpkgs/pull/531784
+base-commit: 9af8d5918c547227bc0b3b692948064e7bd26faf
