@@ -1,74 +1,20 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] vesktop: switch to fetchPnpmCache
-Date: Sun, 14 Jun 2026 13:38:29 +0000
-Message-ID: <531657.patch.1a2720c3f6ad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fetchPnpmCache: init
+Date: Sun, 14 Jun 2026 13:44:18 +0000
+Message-ID: <531657.c4701932760@nixpkgs.nixlore.dev>
 In-Reply-To: <531657@nixpkgs.nixlore.dev>
 References: <531657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657/commits/1a2720c3f6adb0a8a9d63102dc01ea70a9b95d3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#issuecomment-4701932760
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260614134418.hKTeudsXdX4VcDQ0AQo7x3rK5t8fXM63IVKwDQEk_wI@z>
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/ve/vesktop/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+CC @gepbird
 
-diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-index 03e7a8e25a83..d92859b0a790 100644
---- a/pkgs/by-name/ve/vesktop/package.nix
-+++ b/pkgs/by-name/ve/vesktop/package.nix
-@@ -18,8 +18,8 @@
-   libxtst,
-   autoPatchelfHook,
-   pnpm_12,
--  fetchPnpmDeps,
--  pnpmConfigHook,
-+  fetchPnpmCache,
-+  pnpmCacheConfigHook,
-   nodejs,
-   jq,
-   nix-update-script,
-@@ -43,21 +43,18 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-BvUcoCNUj+O5Qs3V2V4hvZJI6RwcxfmwmPFNYNQXX4U=";
-   };
- 
--  pnpmDeps = fetchPnpmDeps {
-+  mitmCache = fetchPnpmCache {
-     inherit (finalAttrs)
-       pname
--      version
-       src
-       patches
-       ;
--    pnpm = pnpm_12;
--    fetcherVersion = 5;
--    hash = "sha256-sPc/crZsQM2CNmCiwnxWKLDNMk/Vnsaao97NrUnwdow=";
-+    hash = "sha256-i9g8yttLqNBBbPgsLhbLcGeWMG1R/eygkU9SB8GjhmM=";
-   };
- 
-   nativeBuildInputs = [
-     nodejs
--    pnpmConfigHook
-+    pnpmCacheConfigHook
-     pnpm_12
-     jq
-   ]
-@@ -190,10 +187,13 @@ stdenv.mkDerivation (finalAttrs: {
-   });
- 
-   passthru = {
--    inherit (finalAttrs) pnpmDeps;
-     updateScript = nix-update-script { };
-   };
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Alternative Discord client with Vencord built-in";
-     homepage = "https://github.com/Vencord/Vesktop";
+I am sure you are interested in this :D
+
+We could offer this either as an escape hatch for `fetchPnpmDeps`, or decide to transition to this approach for the future.
