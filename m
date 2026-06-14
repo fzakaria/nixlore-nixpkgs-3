@@ -1,274 +1,55 @@
-From: "Plamper" <Plamper@users.noreply.github.com>
+From: "samhatter" <samhatter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdovi: 3.4.0 -> 3.5.0
-Date: Tue, 29 Dec 2026 20:27:20 +0000
-Message-ID: <609039.c8198866598@nixpkgs.nixlore.dev>
-In-Reply-To: <609039@nixpkgs.nixlore.dev>
-References: <609039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex-desktop: adding libxcursor
+Date: Sun, 14 Jun 2026 02:35:20 +0000
+Message-ID: <531540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609039#issuecomment-8198866598
-X-GitHub-Login: Plamper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531540
+X-GitHub-Login: samhatter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260614023520.TfHvQ2Av0m9LL3Ndw7xP7WtoRIeqQjTHz7wPnfqJKi0@z>
 
-## `nixpkgs-review` result
+Added libxcursor to plex desktop fhs env. This fixes cursor weirdness on my machine.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I can tell plex-desktop needs this package because it tries to open it as evidenced by this strace output:
 
-Command: `nixpkgs-review`
-Commit: `e434653ada0e4272220be2dcd9f9c5a6c49472e8`
+`407904 openat(AT_FDCWD, "libXcursor.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)`
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ⏩ 4 packages marked as broken and skipped:
-
-- animeko
-- python314Packages.flet-cli
-- python314Packages.flet-desktop
-- python314Packages.flet-web
-
-  ❌ 5 packages failed to build:
-
-- flet-client-flutter
-- ki-ng
-- szurubooru.server
-- tplay
-- vidcutter
-
-  ✅ 233 packages built:
-
-- anilibria-winmaclinux
-- arcan-wrapped
-- arcan-all-wrapped
-- arcan
-- cantata
-- anki
-- cat9-wrapped
-- ani-cli
-- bilibili-tui
-- chiaki-ng
-- auto-editor
-- cplay-ng
-- cine
-- curseradio
-- delfin
-- ctune
-- castero
-- dmlive
-- driftmusic
-- durden-wrapped
-- displaycal
-- eaglemode
-- celluloid
-- escrotum
-- ff2mpv
-- ff2mpv-go
-- ffcast
-- ffmpeg-full (ffmpeg_9-full)
-- ffmpeg_4-full
-- ffmpeg_6-full
-- ffmpeg_7-full
-- ffmpeg_8-full
-- feishin
-- dispatcharr
-- commet-chat
-- bluebubbles
-- ente-auth
-- gemrb
-- giph
-- finamp
-- gonic
-- gophertube
-- gopro-tool
-- gtk-pipe-viewer
-- handbrake
-- harmonoid
-- fladder
-- hydrus
-- ideamaker
-- git-sim
-- hypnotix
-- haruna
-- invidtui
-- imagination
-- jellyfin-desktop
-- jellyfin-ffmpeg
-- jellyfin-mpv-shim
-- jellyfin-tui
-- jellyfin
-- fluffychat
-- jftui
-- fluffychat-web
-- interstellar
-- kage
-- jellytui
-- kdePackages.kasts
-- kdePackages.elisa
-- kdePackages.mpvqt
-- kdePackages.phonon-vlc
-- kdePackages.plasmatube
-- kdePackages.wallpaper-engine-plugin
-- kdePackages.kdenlive
-- kikoplay
-- klipperscreen
-- kphotoalbum
-- libdovi
-- libplacebo
-- libplacebo_5
-- libvlc
-- libvlcpp
-- linux-wallpaperengine
-- losange
-- kdePackages.kalarm
-- kazumi
-- jellyflix
-- megaglest
-- memento
-- mfaomp
-- midivisualizer
-- minitube
-- liquidsoap
-- mnemosyne
-- moonlight-qt
-- mov-cli
-- mpc-qt
-- mpv
-- mpv-handler
-- mpv-unwrapped
-- mpvScripts.inhibit-gnome
-- mpvScripts.mpris
-- mpvpaper
-- manim (python314Packages.manim)
-- manim-slides
-- obs-studio
-- obs-studio-plugins.advanced-scene-switcher
-- obs-studio-plugins.distroav
-- obs-studio-plugins.droidcam-obs
-- obs-studio-plugins.input-overlay
-- obs-studio-plugins.looking-glass-obs
-- obs-studio-plugins.obs-3d-effect
-- obs-studio-plugins.obs-advanced-masks
-- obs-studio-plugins.obs-aitum-multistream
-- obs-studio-plugins.obs-aitum-stream-suite
-- obs-studio-plugins.obs-audio-monitor
-- obs-studio-plugins.obs-backgroundremoval
-- obs-studio-plugins.obs-bilibili-stream
-- obs-studio-plugins.obs-browser-transition
-- obs-studio-plugins.obs-color-monitor
-- obs-studio-plugins.obs-command-source
-- obs-studio-plugins.obs-composite-blur
-- obs-studio-plugins.obs-dir-watch-media
-- obs-studio-plugins.obs-downstream-keyer
-- obs-studio-plugins.obs-dvd-screensaver
-- obs-studio-plugins.obs-face-tracker
-- obs-studio-plugins.obs-freeze-filter
-- obs-studio-plugins.obs-gradient-source
-- obs-studio-plugins.obs-gstreamer
-- obs-studio-plugins.obs-hyperion
-- obs-studio-plugins.obs-image-reaction
-- obs-studio-plugins.obs-livesplit-one
-- obs-studio-plugins.obs-markdown
-- obs-studio-plugins.obs-media-controls
-- obs-studio-plugins.obs-move-transition
-- obs-studio-plugins.obs-multi-rtmp
-- obs-studio-plugins.obs-mute-filter
-- obs-studio-plugins.obs-noise
-- obs-studio-plugins.obs-pipewire-audio-capture
-- obs-studio-plugins.obs-plugin-countdown
-- obs-studio-plugins.obs-ptz
-- obs-studio-plugins.obs-recursion-effect
-- obs-studio-plugins.obs-replay-source
-- obs-studio-plugins.obs-retro-effects
-- obs-studio-plugins.obs-rgb-levels
-- obs-studio-plugins.obs-scale-to-sound
-- mangayomi
-- obs-studio-plugins.obs-scene-as-transition
-- obs-studio-plugins.obs-source-clone
-- obs-studio-plugins.obs-source-copy
-- obs-studio-plugins.obs-source-dock
-- obs-studio-plugins.obs-source-record
-- obs-studio-plugins.obs-source-switcher
-- obs-studio-plugins.obs-stroke-glow-shadow
-- obs-studio-plugins.obs-studio-exporter
-- obs-studio-plugins.obs-shaderfilter
-- obs-studio-plugins.obs-teleport
-- obs-studio-plugins.obs-text-pthread
-- obs-studio-plugins.obs-transition-table
-- obs-studio-plugins.obs-tuna
-- obs-studio-plugins.obs-vaapi
-- obs-studio-plugins.obs-vertical-canvas
-- obs-studio-plugins.obs-vintage-filter
-- obs-studio-plugins.obs-vnc
-- obs-studio-plugins.obs-wayland-hotkeys
-- obs-studio-plugins.obs-websocket
-- obs-studio-plugins.pixel-art
-- obs-studio-plugins.svg-source
-- obs-studio-plugins.waveform
-- obs-studio-plugins.wlrobs
-- moonfin
-- ostui
-- peek
-- photoqt
-- oneanime
-- pipe-viewer
-- pipeworld-wrapped
-- plex-mpv-shim
-- immich
-- musicpod
-- previewqt
-- printrun
-- pympress
-- prio-wrapped
-- python314Packages.manimgl
-- python314Packages.moderngl-window
-- python314Packages.mpv
-- python314Packages.pyglet
-- plezy
-- python314Packages.python-mpv-jsonipc
-- python314Packages.python-vlc
-- python314Packages.pyrender
-- python314Packages.pytmx
-- nightcap
-- obs-studio-plugins.obs-vkcapture
-- piliplus
-- python315Packages.python-mpv-jsonipc
-- python315Packages.python-vlc
-- python315Packages.moderngl-window
-- radiance-vj
-- qtgreet
-- radio-cli
-- qimgv
-- radioboat
-- restream
-- rofi-screenshot
-- rssguard
-- rusty-teams
-- python315Packages.pyglet
-- somafm-cli
-- spotube
-- stremio-linux-shell
-- stremio-service
-- supersonic
-- reaper
-- svt-av1-hdr
-- switchfin
-- svp
-- termusic
-- tdarr
-- tsukimi
-- tone
-- vlc-bittorrent
-- wiliwili
-- wlr-layout-ui
-- wtwitch
-- python315Packages.pytmx
-- xarcan
-- youtube-tui
-- vlc
-- ytui-music
-- ytfzf
-- recon
-- simple-live-app
-- python314Packages.vmas
+GitHub: https://github.com/NixOS/nixpkgs/pull/531540
+base-commit: c5721529216cea09ca03fab53556e8fd84f0c49a
