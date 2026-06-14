@@ -1,44 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluebuild: 0.9.42 -> 0.9.44
-Date: Fri, 25 Dec 2026 17:33:52 +0000
-Message-ID: <607316.patch.e4acf22983a7@nixpkgs.nixlore.dev>
-In-Reply-To: <607316@nixpkgs.nixlore.dev>
-References: <607316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] fetchPnpmCache: init
+Date: Sun, 14 Jun 2026 13:38:23 +0000
+Message-ID: <531657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607316/commits/e4acf22983a7fb9f44d3593f241cd80d1836a598
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260614133823.cmJT6HhOenellegq_LSfpeuBEpOzRpJOVOQR6kF3GQk@z>
+
+`fetchPnpmCache` is an alternative way to support pnpm builds within nixpkgs. The initial idea came from [importPnpmLock.nix][ipl] which generates a derivation for mitm-cache by parsing the pnpm-lock.yaml using IFD and fetching all declared dependencies. Once the derivation has been built its `iplConfigHook` takes over during `configurePhase` of the actual derivation and instructs `pnpm` to download its packages from the HTTP cache provided by `mitm-cache`'s config hook.
+
+This implementation is very similar (in fact, the config hook is basically identical) to `importPnpmLock.nix`. The primary difference is that the cache is built in a fixed-output-derivation, exchanging the need for IFD for a fixed output hash.
+
+The primary motivation for this implementation is that the existing fetcher `fetchPnpmDeps` is prone to breakage every time pnpm is updated. While future updates may break `fetchPnpmCache` as well (e.g. by requiring additional files from registries), we may be able to configure pnpm to skip these accordingly.
+
+Implementation is at https://github.com/Scrumplex/pnpm-mirror
+
+Might move it to nix-community, though technically the project is not Nix-specific.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[ipl]: https://tangled.org/scrumplex.net/importPnpmLock.nix
 
 ---
- pkgs/by-name/bl/bluebuild/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/bl/bluebuild/package.nix b/pkgs/by-name/bl/bluebuild/package.nix
-index a2e976176fc3..3d24e6c54e65 100644
---- a/pkgs/by-name/bl/bluebuild/package.nix
-+++ b/pkgs/by-name/bl/bluebuild/package.nix
-@@ -19,7 +19,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "bluebuild";
--  version = "0.9.42";
-+  version = "0.9.44";
- 
-   __structuredAttrs = true;
- 
-@@ -27,10 +27,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "blue-build";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aak/kKlTuv+SMU63s7okejvdCH+aIOHTE2798wTT46s=";
-+    hash = "sha256-kAxnRoKIuLZURi2Vkv9ZBkR8vs5DmBpPkjprcuBaToo=";
-   };
- 
--  cargoHash = "sha256-TSkPhKPnduaOPOyqdxCvaLO+TSAwsyJROaSqO4gF0tM=";
-+  cargoHash = "sha256-ekKhmUIcfIv8eKZQwmDy7CjJ2Qp/RvAh/jLm5JZmALk=";
- 
-   buildFeatures = [ "v1_0_0" ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/531657
+base-commit: dbab80c21cf8ebb1d14ebb8db17374080540e192
