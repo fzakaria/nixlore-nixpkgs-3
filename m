@@ -1,52 +1,54 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gomacro: 2.7-unstable-2024-01-07 -> 2.7-unstable-2026-12-13
-Date: Tue, 16 Jun 2026 07:49:15 +0000
-Message-ID: <532222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gomacro: 2.7-unstable-2024-01-07 -> 2.7-unstable-2026-12-13
+Date: Tue, 16 Jun 2026 07:49:16 +0000
+Message-ID: <532222.patch.ec5b5a99cc85@nixpkgs.nixlore.dev>
+In-Reply-To: <532222@nixpkgs.nixlore.dev>
+References: <532222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532222/commits/ec5b5a99cc85cf8edae12715eceaf772049417ae
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260616074915.2FKtHN3C3T0iyeZIZGT5p5uNY1p7y72eIKAWIkzpyX0@z>
-
-Update gomacro to latest upstream revision (`2026-12-13`), which fixes the build with newer Go versions.
-
-## Things done
-
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532222
-base-commit: 50b05776ca9d0f78c2a3410b434da8d4b54a6561
+ pkgs/by-name/go/gomacro/package.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/go/gomacro/package.nix b/pkgs/by-name/go/gomacro/package.nix
+index 9d494f5abcd5..e601904201ea 100644
+--- a/pkgs/by-name/go/gomacro/package.nix
++++ b/pkgs/by-name/go/gomacro/package.nix
+@@ -4,18 +4,18 @@
+   fetchFromGitHub,
+ }:
+ 
+-buildGoModule {
++buildGoModule (finalAttrs: {
+   pname = "gomacro";
+-  version = "2.7-unstable-2024-01-07";
++  version = "2.7-unstable-2026-12-13";
+ 
+   src = fetchFromGitHub {
+     owner = "cosmos72";
+     repo = "gomacro";
+-    rev = "bf232d031933810d4a5382e17ce6c4b042a24304";
+-    hash = "sha256-16u3eByFmnY12M2CEhSJKLIT0KP9nbvTv+BnqWwNTcg=";
++    rev = "866f68373d781a0b66d8e231e54a28efa7908e74";
++    hash = "sha256-iL3+bQdgmyCCLJxSQgzkR4pMCakiggNHy8k1k+N2YgM=";
+   };
+ 
+-  vendorHash = "sha256-ok71QlBHGasGVt+CGwGqhgmx5JLkQcdlU/KX+W1A5Ws=";
++  vendorHash = "sha256-vCW5DedZVSVt/rzTTQ0O5esH5pKLYrjnC2DAMcaEOtA=";
+ 
+   subPackages = [ "." ];
+ 
+@@ -25,6 +25,5 @@ buildGoModule {
+     homepage = "https://github.com/cosmos72/gomacro";
+     license = lib.licenses.mpl20;
+     maintainers = with lib.maintainers; [ shofius ];
+-    broken = true;
+   };
+-}
++})
