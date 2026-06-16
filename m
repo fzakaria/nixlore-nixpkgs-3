@@ -1,51 +1,28 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] fetchPnpmCache: init
-Date: Sun, 14 Jun 2026 21:07:28 +0000
-Message-ID: <531657.c4703055585@nixpkgs.nixlore.dev>
-In-Reply-To: <531657@nixpkgs.nixlore.dev>
-References: <531657@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jun 2026 13:45:57 +0000
+Message-ID: <531657.rc3421214730@nixpkgs.nixlore.dev>
+In-Reply-To: <531657.patch.a1fad2e001f2@nixpkgs.nixlore.dev>
+References: <531657@nixpkgs.nixlore.dev> <531657.patch.a1fad2e001f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#issuecomment-4703055585
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r3421214730
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260614210728.DlZScCQHxm5CBxloinAc1P0xR3Vm55Yhy0OE4CkDnkQ@z>
+Message-ID: <20260616134557.HdsagGWyL5H81vUp9kzOCiyOgV6e0-xq4_wP8dWOAYU@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/build-support/node/fetch-pnpm-cache/default.nix b/pkgs/build-support/node/fetch-pnpm-cache/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  cacert,
+> +  makeSetupHook,
+> +  writableTmpDirAsHomeHook,
+> +  pnpm-fetch-cache,
+> +  mitm-cache,
+> +}:
+> +{
+> +  fetchPnpmCache = lib.makeOverridable (
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 531657`
-Commit: `850aed2ac45c5d8d8d80d20d6d61c12426bf16bd`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 8 packages built:
-
-- nixpkgs-manual
-- pnpm-fetch-cache
-- pnpmCacheConfigHook
-- tests.pnpm.cache-simple
-- vencord
-- vencord-web-extension
-- vesktop
-- webcord-vencord
-
-### `aarch64-darwin`
-
-  :white_check_mark: 7 packages built:
-
-- nixpkgs-manual
-- pnpm-fetch-cache
-- pnpmCacheConfigHook
-- tests.pnpm.cache-simple
-- vencord
-- vencord-web-extension
-- vesktop
+This should really use `lib.extendMkDerivation` and not `makeOverridable`. Let me know if you want some examples for reference.
