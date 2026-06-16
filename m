@@ -1,74 +1,28 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] vesktop: switch to fetchPnpmCache
-Date: Sun, 14 Jun 2026 13:38:29 +0000
-Message-ID: <531657.patch.f80775bc7cdc@nixpkgs.nixlore.dev>
-In-Reply-To: <531657@nixpkgs.nixlore.dev>
-References: <531657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fetchPnpmCache: init
+Date: Tue, 16 Jun 2026 13:45:57 +0000
+Message-ID: <531657.rc3421214730@nixpkgs.nixlore.dev>
+In-Reply-To: <531657.patch.f3a36b2a6266@nixpkgs.nixlore.dev>
+References: <531657@nixpkgs.nixlore.dev> <531657.patch.f3a36b2a6266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657/commits/f80775bc7cdc8a489dbf0058306a67cb6f0bb660
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r3421214730
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260616134557.ZpbAAB1y8ybZCipySIB8RZyfMPfXTh2x8o7JxRucvKI@z>
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/ve/vesktop/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/build-support/node/fetch-pnpm-cache/default.nix b/pkgs/build-support/node/fetch-pnpm-cache/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  cacert,
+> +  makeSetupHook,
+> +  writableTmpDirAsHomeHook,
+> +  pnpm-fetch-cache,
+> +  mitm-cache,
+> +}:
+> +{
+> +  fetchPnpmCache = lib.makeOverridable (
 
-diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-index 03e7a8e25a83..d92859b0a790 100644
---- a/pkgs/by-name/ve/vesktop/package.nix
-+++ b/pkgs/by-name/ve/vesktop/package.nix
-@@ -18,8 +18,8 @@
-   libxtst,
-   autoPatchelfHook,
-   pnpm_12,
--  fetchPnpmDeps,
--  pnpmConfigHook,
-+  fetchPnpmCache,
-+  pnpmCacheConfigHook,
-   nodejs,
-   jq,
-   nix-update-script,
-@@ -43,21 +43,18 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-BvUcoCNUj+O5Qs3V2V4hvZJI6RwcxfmwmPFNYNQXX4U=";
-   };
- 
--  pnpmDeps = fetchPnpmDeps {
-+  mitmCache = fetchPnpmCache {
-     inherit (finalAttrs)
-       pname
--      version
-       src
-       patches
-       ;
--    pnpm = pnpm_12;
--    fetcherVersion = 5;
--    hash = "sha256-sPc/crZsQM2CNmCiwnxWKLDNMk/Vnsaao97NrUnwdow=";
-+    hash = "sha256-i9g8yttLqNBBbPgsLhbLcGeWMG1R/eygkU9SB8GjhmM=";
-   };
- 
-   nativeBuildInputs = [
-     nodejs
--    pnpmConfigHook
-+    pnpmCacheConfigHook
-     pnpm_12
-     jq
-   ]
-@@ -190,10 +187,13 @@ stdenv.mkDerivation (finalAttrs: {
-   });
- 
-   passthru = {
--    inherit (finalAttrs) pnpmDeps;
-     updateScript = nix-update-script { };
-   };
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Alternative Discord client with Vencord built-in";
-     homepage = "https://github.com/Vencord/Vesktop";
+This should really use `lib.extendMkDerivation` and not `makeOverridable`. Let me know if you want some examples for reference.
