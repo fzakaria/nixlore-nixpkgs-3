@@ -1,54 +1,94 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "tbutterbot" <tbutterbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gomacro: 2.7-unstable-2024-01-07 -> 2.7-unstable-2026-12-13
-Date: Tue, 16 Jun 2026 07:49:16 +0000
-Message-ID: <532222.patch.ec5b5a99cc85@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gomacro: 2.7-unstable-2024-01-07 -> 2.7-unstable-2026-12-13
+Date: Tue, 16 Jun 2026 07:58:29 +0000
+Message-ID: <532222.c4716248002@nixpkgs.nixlore.dev>
 In-Reply-To: <532222@nixpkgs.nixlore.dev>
 References: <532222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532222/commits/ec5b5a99cc85cf8edae12715eceaf772049417ae
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532222#issuecomment-4716248002
+X-GitHub-Login: tbutterbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260616075829.Mz5DivmiBvXd3rRe-xf9RGd_j_oq-TsGP0vU7qOQ3Kw@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 532222`
+Commit: [`01d12cd814f7d4031fe11dd599d50f21a01b2350`](https://github.com/NixOS/nixpkgs/commit/01d12cd814f7d4031fe11dd599d50f21a01b2350) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/01d12cd814f7d4031fe11dd599d50f21a01b2350..pull/532222/head))
+Merge: [`ca65fafaf00e2d289a3a99c159847fcf808b8de5`](https://github.com/NixOS/nixpkgs/commit/ca65fafaf00e2d289a3a99c159847fcf808b8de5)
+
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/27602539749
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-532222-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/3wcrrjhmvf5q683fd2kny2032q7ayqi9-gomacro-2.7-unstable-2024-01-07
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-532222-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/w71dkmhjvsdbz3x4fxfmdsxxc81cs09y-gomacro-2.7-unstable-2024-01-07
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-532222-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/x27vzqyc02szcq18c1rxa4xvj3vy6bwh-gomacro-2.7-unstable-2024-01-07
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-532222-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/8sg26x3q11j034hcp7x4lr28kg3fq0ci-gomacro-2.7-unstable-2024-01-07
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gomacro
 
 ---
- pkgs/by-name/go/gomacro/package.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/go/gomacro/package.nix b/pkgs/by-name/go/gomacro/package.nix
-index 9d494f5abcd5..e601904201ea 100644
---- a/pkgs/by-name/go/gomacro/package.nix
-+++ b/pkgs/by-name/go/gomacro/package.nix
-@@ -4,18 +4,18 @@
-   fetchFromGitHub,
- }:
- 
--buildGoModule {
-+buildGoModule (finalAttrs: {
-   pname = "gomacro";
--  version = "2.7-unstable-2024-01-07";
-+  version = "2.7-unstable-2026-12-13";
- 
-   src = fetchFromGitHub {
-     owner = "cosmos72";
-     repo = "gomacro";
--    rev = "bf232d031933810d4a5382e17ce6c4b042a24304";
--    hash = "sha256-16u3eByFmnY12M2CEhSJKLIT0KP9nbvTv+BnqWwNTcg=";
-+    rev = "866f68373d781a0b66d8e231e54a28efa7908e74";
-+    hash = "sha256-iL3+bQdgmyCCLJxSQgzkR4pMCakiggNHy8k1k+N2YgM=";
-   };
- 
--  vendorHash = "sha256-ok71QlBHGasGVt+CGwGqhgmx5JLkQcdlU/KX+W1A5Ws=";
-+  vendorHash = "sha256-vCW5DedZVSVt/rzTTQ0O5esH5pKLYrjnC2DAMcaEOtA=";
- 
-   subPackages = [ "." ];
- 
-@@ -25,6 +25,5 @@ buildGoModule {
-     homepage = "https://github.com/cosmos72/gomacro";
-     license = lib.licenses.mpl20;
-     maintainers = with lib.maintainers; [ shofius ];
--    broken = true;
-   };
--}
-+})
+  :white_check_mark: 1 package built:
+
+- gomacro
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gomacro
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gomacro
