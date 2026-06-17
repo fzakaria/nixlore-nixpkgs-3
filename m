@@ -1,18 +1,18 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "archer-65" <archer-65@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mongoc_2: init at 2.6.1
-Date: Tue, 16 Jun 2026 22:20:36 +0000
-Message-ID: <411219.rc3424374413@nixpkgs.nixlore.dev>
-In-Reply-To: <411219.patch.b3c4e5ac7482@nixpkgs.nixlore.dev>
-References: <411219@nixpkgs.nixlore.dev> <411219.patch.b3c4e5ac7482@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jun 2026 16:36:48 +0000
+Message-ID: <411219.rc3429886890@nixpkgs.nixlore.dev>
+In-Reply-To: <411219.rc3424374413@nixpkgs.nixlore.dev>
+References: <411219@nixpkgs.nixlore.dev> <411219.rc3424374413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411219#discussion_r3424374413
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411219#discussion_r3429886890
+X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260616222036.xSIC5kmdR2fZUndIrm8s8yWXNe6XHFaqcFfv3my1fCw@z>
+Message-ID: <20260617163648.LGb8Ss2OzayB31r3e438zwSUqLNABMhmw3Qs-zgLUa4@z>
 
 > diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
 
-I would rather do this as an override or inheriting almost everything from mongoc inside by-name, we are moving away from all-packages.nix file
+Not sure if it's what you had in mind 😄
