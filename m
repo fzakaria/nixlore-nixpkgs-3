@@ -1,28 +1,29 @@
-From: "KirilMihaylov" <KirilMihaylov@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] waterfox: init at 6.7.11
-Date: Sat, 20 Jun 2026 18:40:06 +0000
-Message-ID: <475318.rc3447287088@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jun 2026 19:11:27 +0000
+Message-ID: <475318.rc3447370186@nixpkgs.nixlore.dev>
 In-Reply-To: <475318.rc3441371663@nixpkgs.nixlore.dev>
 References: <475318@nixpkgs.nixlore.dev> <475318.rc3441371663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475318#discussion_r3447287088
-X-GitHub-Login: KirilMihaylov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475318#discussion_r3447370186
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260620184006.4sERcM9dG-Yf4piJoY6jScNSHi_eZXA4tGSrrY_JpAQ@z>
+Message-ID: <20260620191127.UvZHqfXLh92xk8hKvNk_s-qOqhHz_ejxRzxWPs5aOd8@z>
 
 > diff --git a/pkgs/by-name/wa/waterfox-unwrapped/package.nix b/pkgs/by-name/wa/waterfox-unwrapped/package.nix
 
-In order, the important options are the following:
-* `--disable-crashreporter`, can be done with `.override { ... }`,
-* `export MOZ_REQUIRE_SIGNING=`, ditto,
-* `MOZ_TELEMETRY_REPORTING=`, can only be applied via configuration file or patching like Librewolf does it;
+> `--disable-crashreporter`, can be done with `.override { ... },`
 
-There are others less important like:
-* `--disable-dmd`, can be passed via `extraConfiguration`,
-* `--disable-geckodriver`, ditto,
-* `--enable-jxl`, ditto;
+Already done in `.override`.
+> `export MOZ_REQUIRE_SIGNING=`, ditto,
 
-The rest aren't exactly interesting and/or applicable.
+Already done with `requireSigning = false;`.
+> `MOZ_TELEMETRY_REPORTING=`, can only be applied via configuration file or patching like Librewolf does it;
+ 
+Should already be off by default. All of the features it is supposed to enabled / disabled are setup correctly.
+> There are others less important like:
+
+Should only be build optimizations which we can enable but that I personally don't really want to mess with. We had some issues with them on the LibreWolf browser. They shouldn't affect the fingerprinting / have any difference on the users end. JPEG XL is already enabled by default so the flag isn't necessary.
