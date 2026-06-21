@@ -1,20 +1,19 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin CF framework shenanigans don't help with python and interpreters
-Date: Sat, 09 May 2026 15:30:59 +0000
-Message-ID: <31865.c4412875446@nixpkgs.nixlore.dev>
-In-Reply-To: <31865@nixpkgs.nixlore.dev>
-References: <31865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: support for native messaging hosts in wrapper
+Date: Sun, 21 Jun 2026 21:53:58 +0000
+Message-ID: <31572.c4763402205@nixpkgs.nixlore.dev>
+In-Reply-To: <31572@nixpkgs.nixlore.dev>
+References: <31572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31865#issuecomment-4412875446
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31572#issuecomment-4763402205
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still relevant as of 2026-05. The original `hupper`/`watchdog` workaround is still in tree:
+> Nice.
+> 
+> I will prepare cleaner version of the patch for firefox. Instead of overriding system dir, it will extend search path for native mess. hosts as `MOZ_PLUGIN_PATH` for plugins. It should have higher chance to get merged into the upstream. And if not, I have working proof of concept patching `omni.ja` in the firefox wrapper only.
 
-- `pkgs/development/python-modules/hupper/default.nix` disables `watchdog` on Darwin with a `FIXME` explicitly pointing to this issue.
-- `pkgs/development/python-modules/watchdog/default.nix` carries ~20 Darwin-specific test exclusions, several annotated as segfaults.
-
-#12346 was closed as completed in 2025-09 but the dlopen/interpreter case described here is clearly not covered by that fix.
+Whatever happened to this by the way of merging this patch upstream?
