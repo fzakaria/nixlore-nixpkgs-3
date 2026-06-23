@@ -1,15 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Harden and update to use the new features in systemd-232
-Date: Wed, 04 Mar 2026 07:33:28 +0000
-Message-ID: <20186.closed.1772609608@nixpkgs.nixlore.dev>
-In-Reply-To: <20186@nixpkgs.nixlore.dev>
-References: <20186@nixpkgs.nixlore.dev>
+Subject: Re: Missing a device specified in a fileSystem entry will crash the system
+Date: Tue, 23 Jun 2026 17:06:19 +0000
+Message-ID: <20353.c4781610039@nixpkgs.nixlore.dev>
+In-Reply-To: <20353@nixpkgs.nixlore.dev>
+References: <20353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20186
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20353#issuecomment-4781610039
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+Still an issue
