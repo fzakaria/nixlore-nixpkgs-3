@@ -1,28 +1,28 @@
-From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
+From: "fooker" <fooker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yfklog: init at 0.7.0
-Date: Tue, 09 Jun 2026 11:55:26 +0000
-Message-ID: <529899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dovecot: fix loading plugins in doveadm
+Date: Mon, 29 Jun 2026 14:26:41 +0000
+Message-ID: <536678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529899
-X-GitHub-Login: yet-another-npc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536678
+X-GitHub-Login: fooker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260609115526.9ONP0-aU509eq4PGuQv0anADNNekvUyjHz-kG1-VpEA@z>
+Message-ID: <20260629142641.zKZo2Z_bt2oSrNrBB9Y0O9RnAP35EyHm3_nP9fagAUo@z>
 
-Add a package of [yfklog](https://fkurz.net/ham/yfklog.html) which is a ham radio logbook.
+doveadm does not respect the plugin path from configuration.
+This patch sets the plugin search path to the current environment allowing plugins to be found.
 
 ## Things done
 
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
@@ -47,5 +47,5 @@ Add a package of [yfklog](https://fkurz.net/ham/yfklog.html) which is a ham radi
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529899
+GitHub: https://github.com/NixOS/nixpkgs/pull/536678
 base-commit: 8bd08312ad6d39b8e96eb4fb4cf0b63f3ac551f7
