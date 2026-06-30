@@ -1,54 +1,67 @@
-From: "KaiStarkk" <KaiStarkk@users.noreply.github.com>
+From: "Kieran Hannigan" <overyonderstudios@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro.emuscv: init at 0-unstable-2026-10-14
-Date: Tue, 30 Jun 2026 23:05:39 +0000
-Message-ID: <537214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro.emuscv: init at 0-unstable-2026-10-14
+Date: Tue, 30 Jun 2026 23:05:40 +0000
+Message-ID: <537214.patch.a1b0fc12c34a@nixpkgs.nixlore.dev>
+In-Reply-To: <537214@nixpkgs.nixlore.dev>
+References: <537214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537214/commits/a1b0fc12c34a085d54e1991034c2d553ff21dad8
 X-GitHub-Login: KaiStarkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260630230539.ut_YjZDbR3sKtkDsDpTQSTntTnEK4UmuKKiJJA1-7i4@z>
 
-Adds the `emuscv` libretro core.
-
-Built on x86_64-linux with `nix build --no-link -f . libretro.emuscv`.
-
-Disclosure: AI was used to assist with this PR body, disclosed separately from commits as required by [CONTRIBUTING.md line 932](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#L932). I am responsible for this contribution under [CONTRIBUTING.md line 908](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#L908).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenAI Codex (GPT-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537214
-base-commit: c2698eb1935d3a8a4fa753ff23287dd7b7cafdd9
+ .../li/libretroPackages/cores/emuscv.nix      | 27 +++++++++++++++++++
+ pkgs/by-name/li/libretroPackages/packages.nix |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/emuscv.nix
+
+diff --git a/pkgs/by-name/li/libretroPackages/cores/emuscv.nix b/pkgs/by-name/li/libretroPackages/cores/emuscv.nix
+new file mode 100644
+index 000000000000..2c0b75faed5d
+--- /dev/null
++++ b/pkgs/by-name/li/libretroPackages/cores/emuscv.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  fetchFromGitLab,
++  mkLibretroCore,
++  stdenv,
++}:
++mkLibretroCore {
++  core = "emuscv";
++  version = "0-unstable-2026-10-14";
++
++  src = fetchFromGitLab {
++    owner = "MaaaX-EPOCH84";
++    repo = "libretro-emuscv";
++    rev = "33900ce24f45c429b533fdae7844e04d64a9a1b9";
++    hash = "sha256-TuhEeKAKZym4bUlKfhWCdZIqdOrynd3eut1qcTaBgvk=";
++  };
++
++  # Uses gcc by default, which doesn't link libstdc++
++  makeFlags = [ "CXX=${stdenv.cc.targetPrefix}c++" ];
++
++  meta = {
++    description = "Epoch/Yeno Super Cassette Vision emulator core for libretro";
++    homepage = "https://gitlab.com/MaaaX-EPOCH84/libretro-emuscv";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ kaistarkk ];
++  };
++}
+diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
+index 0a8296d5d411..681ad120dfce 100644
+--- a/pkgs/by-name/li/libretroPackages/packages.nix
++++ b/pkgs/by-name/li/libretroPackages/packages.nix
+@@ -64,6 +64,8 @@ lib.makeScope newScope (self: {
+ 
+   eightyone = self.callPackage ./cores/eightyone.nix { };
+ 
++  emuscv = self.callPackage ./cores/emuscv.nix { };
++
+   fbalpha2012 = self.callPackage ./cores/fbalpha2012.nix { };
+ 
+   fbneo = self.callPackage ./cores/fbneo.nix { };
