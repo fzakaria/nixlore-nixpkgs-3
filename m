@@ -1,122 +1,28 @@
-From: "Darks1de" <git@darks1de.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] autorecon: init at 0-unstable-2025-11-16
-Date: Thu, 28 May 2026 21:23:22 +0000
-Message-ID: <525356.patch.491d2eb7a45c@nixpkgs.nixlore.dev>
-In-Reply-To: <525356@nixpkgs.nixlore.dev>
-References: <525356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Autorecon: init at 0-unstable-2025-11-16
+Date: Thu, 02 Jul 2026 19:32:47 +0000
+Message-ID: <525356.rc3515647678@nixpkgs.nixlore.dev>
+In-Reply-To: <525356.patch.491d2eb7a45c@nixpkgs.nixlore.dev>
+References: <525356@nixpkgs.nixlore.dev> <525356.patch.491d2eb7a45c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525356/commits/491d2eb7a45c79de95abd2f862b21ccb8a6bdd72
-X-GitHub-Login: Darks1de42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525356#discussion_r3515647678
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260702193247.Hgvo5H-qwtW21LoDQSz6A6EBqY00-b6FMaAqCaVzqkw@z>
 
----
- pkgs/by-name/au/autorecon/package.nix | 97 +++++++++++++++++++++++++++
- 1 file changed, 97 insertions(+)
- create mode 100644 pkgs/by-name/au/autorecon/package.nix
+> diff --git a/pkgs/by-name/au/autorecon/package.nix b/pkgs/by-name/au/autorecon/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +      }
+> +  '';
+> +
+> +  pythonImportsCheck = [ "autorecon" ];
+> +
+> +  meta = {
+> +    description = "AutoRecon is a multi-threaded network reconnaissance tool which performs automated enumeration of services. ";
+> +    license = lib.licenses.gpl3;
 
-diff --git a/pkgs/by-name/au/autorecon/package.nix b/pkgs/by-name/au/autorecon/package.nix
-new file mode 100644
-index 000000000000..9170935d8e07
---- /dev/null
-+++ b/pkgs/by-name/au/autorecon/package.nix
-@@ -0,0 +1,97 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  dnsrecon,
-+  enum4linux-ng,
-+  whatweb,
-+  nikto,
-+  nbtscan,
-+  onesixtyone,
-+  seclists,
-+  curl,
-+  smbmap,
-+  sslscan,
-+  redis,
-+  smbclient-ng,
-+  net-snmp,
-+  feroxbuster,
-+  nfs-utils,
-+  openldap,
-+  dig,
-+}:
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "autorecon";
-+  version = "0-unstable-2025-11-16";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "AutoRecon";
-+    repo = "AutoRecon";
-+    rev = "e7e98f60bdc5fb1695159c1bbcdfdf2746d30fa6";
-+    hash = "sha256-xSRfsfLRYt7jS5Jpp6fz5/Kj2DiNI3hgUbUI9w3AHkw=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace autorecon/global.toml autorecon/config.toml \
-+      --replace-fail "/usr/share/seclists" "${seclists}/share/wordlists/seclists"
-+
-+    substituteInPlace autorecon/default-plugins/*.py \
-+      --replace-quiet "/usr/share/seclists" "${seclists}/share/wordlists/seclists"
-+  '';
-+
-+  pythonRelaxDeps = [
-+    "impacket"
-+    "psutil"
-+  ];
-+
-+  build-system = [ python3Packages.poetry-core ];
-+
-+  dependencies = with python3Packages; [
-+    unidecode
-+    colorama
-+    impacket
-+    platformdirs
-+    psutil
-+    requests
-+    toml
-+  ];
-+
-+  propagatedBuildInputs = [
-+    net-snmp
-+    smbclient-ng
-+    redis
-+    sslscan
-+    smbmap
-+    curl
-+    seclists
-+    onesixtyone
-+    nbtscan
-+    nikto
-+    whatweb
-+    enum4linux-ng
-+    dnsrecon
-+    feroxbuster
-+    nfs-utils
-+    openldap
-+    dig
-+    # the following optional deps are not packaged in nix
-+    # oscanner
-+    # oracle-scanner
-+    # svwar
-+    # tnscmd10g
-+  ];
-+
-+  pythonImportsCheck = [ "autorecon" ];
-+
-+  meta = {
-+    description = "Multi-threaded network reconnaissance tool which performs automated enumeration of services";
-+    license = lib.licenses.gpl3Only;
-+    homepage = "https://github.com/AutoRecon/AutoRecon";
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [
-+      Darks1de42
-+    ];
-+    mainProgram = "autorecon";
-+  };
-+})
+Is this gpl3Plus or gpl3Only?
