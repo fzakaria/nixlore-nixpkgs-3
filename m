@@ -1,45 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rumdl: 0.3.10 -> 0.4.2
-Date: Thu, 24 Dec 2026 05:23:22 +0000
-Message-ID: <606782.patch.69d18b5b9c63@nixpkgs.nixlore.dev>
-In-Reply-To: <606782@nixpkgs.nixlore.dev>
-References: <606782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove happy-river
+Date: Fri, 03 Jul 2026 20:53:20 +0000
+Message-ID: <538233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606782/commits/69d18b5b9c63df616dd48ccd8ca5e07007fc4e92
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538233
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260703205320.KB6iPZ9nxrPFzLiqyAb8u4wqb8WsObACbDuiOyBhS3s@z>
 
-(cherry picked from commit 4e33156d46ec9bb57c7c38c33bed6bd76ad83c73)
+## Reasons
+
+- Last commented in [April 2026](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Ahappy-river)
+- Hasn't created any PRs / Issues since [June 2025](https://github.com/NixOS/nixpkgs/issues?q=author%3Ahappy-river)
+- About 5 [unanswered](https://github.com/NixOS/nixpkgs/issues?q=involves%3Ahappy-river%20-commenter%3Ahappy-river%20-author%3Ahappy-river%20-reviewed-by%3Ahappy-river%20created%3A%3E2025-06-01) PRs / Issues (the number is probably higher as they aren't in the NixOS org anymore)
+
+See [losing maintainer status](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status) in the docs. You have one week to respond to this if you don't want to be removed from the maintainer list.
+
 ---
- pkgs/by-name/ru/rumdl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
-index b80e06e5c8ed..45df31b02935 100644
---- a/pkgs/by-name/ru/rumdl/package.nix
-+++ b/pkgs/by-name/ru/rumdl/package.nix
-@@ -13,7 +13,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rumdl";
--  version = "0.3.10";
-+  version = "0.4.2";
- 
-   __structuredAttrs = true;
- 
-@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "rvben";
-     repo = "rumdl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wRG1K+nrlGoDhNO2jxKZyBmaBuF6KLyHiyAkdSlyEpU=";
-+    hash = "sha256-lo/Ib6s/aV+ys3j2xhvYyrXXRT9WuJcQ8sswm5goy04=";
-   };
- 
--  cargoHash = "sha256-huLWBltrsjKfxYjPFqA+QWSnMlAQ+uXPKk7nL4Nmrp8=";
-+  cargoHash = "sha256-a8JbdafxFNvQ5IbQxOrlGm4cE+3iMzyMcs0kn+uz29I=";
- 
-   cargoBuildFlags = [
-     "--bin=rumdl"
+GitHub: https://github.com/NixOS/nixpkgs/pull/538233
+base-commit: 2f4da791d2262b5ad13a5d7dc64a2d7cecc7279b
