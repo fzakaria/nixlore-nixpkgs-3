@@ -1,15 +1,16 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperhdr: switch from unused mbedtls to openssl
-Date: Thu, 31 Dec 2026 18:59:16 +0000
-Message-ID: <608529.c8262905168@nixpkgs.nixlore.dev>
-In-Reply-To: <608529@nixpkgs.nixlore.dev>
-References: <608529@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Packaging CUPS v3
+Date: Fri, 03 Jul 2026 08:31:36 +0000
+Message-ID: <533054.c4874329059@nixpkgs.nixlore.dev>
+In-Reply-To: <533054@nixpkgs.nixlore.dev>
+References: <533054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608529#issuecomment-8262905168
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533054#issuecomment-4874329059
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260703083136.Tf01Nxp-P0oNNHswFLZxu6YRc7bL4KjSF3UvWTNSnSk@z>
 
-@NixOS/nixpkgs-merge-bot merge
+Shouldn't this issue stay open until the pr is merged?
