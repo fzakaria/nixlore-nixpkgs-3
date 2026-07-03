@@ -1,19 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `fetchgit` with `leaveDotGit = true` is still not completely deterministic
-Date: Thu, 27 Nov 2025 05:03:25 +0000
-Message-ID: <8567.c3584216381@nixpkgs.nixlore.dev>
-In-Reply-To: <8567@nixpkgs.nixlore.dev>
-References: <8567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Xen related stuff
+Date: Fri, 03 Jul 2026 08:55:53 +0000
+Message-ID: <8603.c4874516115@nixpkgs.nixlore.dev>
+In-Reply-To: <8603@nixpkgs.nixlore.dev>
+References: <8603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8567#issuecomment-3584216381
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8603#issuecomment-4874516115
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there,
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I opened PR #465497 to facilitate the `NIX_PREFETCH_GIT_CHECKOUT_HOOK` with a new `fetchgit` argument `postCheckout`. Please take a look!
-
-- #465497
+https://discourse.nixos.org/t/iso-of-virtio-win-is-found-extracted-how-to-find-a-mountable-one/51862/9
