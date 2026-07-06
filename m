@@ -1,26 +1,47 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "np" <np@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beadwork: fix tests on aarch64-linux
-Date: Wed, 16 Dec 2026 10:18:26 +0000
-Message-ID: <602925.rc4944175987@nixpkgs.nixlore.dev>
-In-Reply-To: <602925.patch.34cef75100e5@nixpkgs.nixlore.dev>
-References: <602925@nixpkgs.nixlore.dev> <602925.patch.34cef75100e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.trezor-agent: modernize and fix packaging
+Date: Mon, 06 Jul 2026 07:36:59 +0000
+Message-ID: <538899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602925#discussion_r4944175987
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538899
+X-GitHub-Login: np
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216101826.C3vj8vzwRt5qwAvbZrb4LoFdajucGbGDFSIqV6aorJ4@z>
+Message-ID: <20260706073659.pLzAsdgLYv-u00gGuIP51tpphToJ1i09aZsCx7fcWvc@z>
 
-> diff --git a/pkgs/by-name/be/beadwork/package.nix b/pkgs/by-name/be/beadwork/package.nix
-> @@ -20,6 +21,14 @@ buildGoModule (finalAttrs: {
->  
->    vendorHash = "sha256-LjqZSI7F3C8GyNrPK/BwG9QTmNg89hFAvhUuBjmbHTU=";
->  
-> +  patches = [
-> +    # TestFindAsset's fake release has no linux_arm64 asset
-> +    (fetchpatch {
-> +      url = "https://github.com/jallum/beadwork/commit/d018fa5b5d1a8220aa02224080174aa127214cf4.patch";
+## Summary
 
-Since this patch is from an open PR, why not vendor the patch and add a link to the open PR in a comment instead? per https://github.com/NixOS/nixpkgs/blob/f0df55943214461da2f625deef47871c488578d7/pkgs/README.md?plain=1#L648-L649
+The 0.13.0 bump originally in this PR has since landed on master via #554025, so this is now a packaging cleanup only.
+
+- Fetch from GitHub instead of PyPI, and add an `updateScript`
+- Use `pyproject = true` with `build-system`/`dependencies`
+- Remove unused dependencies (including `pinentry` and its callsite override, as pinentry is handled in `libagent`) and the obsolete `postPatch`
+- Add `keyrings-alt` for headless keyring backends (prevents `NoKeyringError` in minimal environments)
+- Fix `pythonImportsCheck` to `trezor_agent` (was `libagent`)
+- Fix license to `lgpl3Only` (matches upstream)
+- Update description to reflect GPG/age support
+
+Supersedes #499028 — builds on @amozeo's work, whose commit is kept here.
+
+pbsds edit: closes https://github.com/NixOS/nixpkgs/pull/499028
+
+## Note on `ecdsa`
+
+`ecdsa` is marked insecure (CVE-2024-23342) and is pulled in through `libagent`, so `trezor-agent` does not evaluate without permitting it. This is already the case on master and is not changed by this PR.
+
+## Test plan
+
+- [x] Build `python3Packages.trezor-agent` and `trezor-agent` on x86_64-linux, with `python3.14-ecdsa-0.19.2` permitted
+- [x] `trezor-agent`, `trezor-gpg-agent` and `age-plugin-trezor` run with `--help`
+- [ ] Verify SSH agent functionality with a Trezor device
+- [ ] Verify GPG agent functionality
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01NeFHfieyJDRjqSXWZmYZ4m
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538899
+base-commit: d1500c6f1c515db171197cc41d204d4b8a957cc1
