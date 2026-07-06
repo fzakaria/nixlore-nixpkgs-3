@@ -1,44 +1,37 @@
 From: "Nicolas Pouillard" <nicolas.pouillard@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.trezor-agent: remove keyrings-alt
-Date: Mon, 06 Jul 2026 07:37:04 +0000
-Message-ID: <538899.patch.82cd71e3bae0@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] maintainers: add vojczejk
+Date: Mon, 06 Jul 2026 07:37:05 +0000
+Message-ID: <538899.patch.592970a85643@nixpkgs.nixlore.dev>
 In-Reply-To: <538899@nixpkgs.nixlore.dev>
 References: <538899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538899/commits/82cd71e3bae0cda56470bd69ed269269c8ffe164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538899/commits/592970a856432b9ee0d7d0167db9f8852f20a7fe
 X-GitHub-Login: np
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260706073704.E8IhVEFLNHEN_IkAH5ynfBwylw2Is6cylqazQcjx46I@z>
-
-Neither trezor-agent nor libagent uses keyring; in trezorlib only the
-trezorctl command line does.
+Message-ID: <20260706073705.9vpW7oKxLrujEQf8qERhyQ5AT1eDvv0wPoj61t_oRpM@z>
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01NeFHfhm6NVcGqr4U6Yw6iv
 ---
- pkgs/development/python-modules/trezor-agent/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/trezor-agent/default.nix b/pkgs/development/python-modules/trezor-agent/default.nix
-index 2afeac644302..4b92465828aa 100644
---- a/pkgs/development/python-modules/trezor-agent/default.nix
-+++ b/pkgs/development/python-modules/trezor-agent/default.nix
-@@ -5,7 +5,6 @@
-   setuptools,
-   trezor,
-   libagent,
--  keyrings-alt,
-   nix-update-script,
- }:
- 
-@@ -28,7 +27,6 @@ buildPythonPackage (finalAttrs: {
-   dependencies = [
-     libagent
-     trezor
--    keyrings-alt
-   ];
- 
-   doCheck = false;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e12c0eea6b3c..86e8548ada7e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -31892,6 +31892,11 @@
+     githubId = 83523507;
+     name = "voidnoi";
+   };
++  vojczejk = {
++    name = "Vojtěch Nevřela";
++    github = "vojczejk";
++    githubId = 32034885;
++  };
+   vojta001 = {
+     email = "vojtech.kane@gmail.com";
+     github = "vojta001";
