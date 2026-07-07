@@ -1,48 +1,65 @@
-From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
+From: "kruziikrel13" <dev@michaelpetersen.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] antec-flux-pro-display: init at 1.2
-Date: Tue, 07 Jul 2026 06:02:44 +0000
-Message-ID: <539162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] antec-flux-pro-display: init at 1.2
+Date: Tue, 07 Jul 2026 06:02:45 +0000
+Message-ID: <539162.patch.668cbf931c14@nixpkgs.nixlore.dev>
+In-Reply-To: <539162@nixpkgs.nixlore.dev>
+References: <539162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539162/commits/668cbf931c14a0d7b398db7f47589e9f7a68c086
 X-GitHub-Login: Kruziikrel13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260707060244.QavI5okzlisYZSYEBza3bo8RLGJvZHlTTd2tP24n8po@z>
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539162
-base-commit: cbad8f115b9871f0bf1b5fa494726099056702eb
+ .../an/antec-flux-pro-display/package.nix     | 40 +++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/an/antec-flux-pro-display/package.nix
+
+diff --git a/pkgs/by-name/an/antec-flux-pro-display/package.nix b/pkgs/by-name/an/antec-flux-pro-display/package.nix
+new file mode 100644
+index 000000000000..036514be7833
+--- /dev/null
++++ b/pkgs/by-name/an/antec-flux-pro-display/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  lm_sensors,
++  udevCheckHook,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "antec-flux-pro-display";
++  version = "1.2";
++
++  src = fetchFromGitHub {
++    owner = "Reikooters";
++    repo = "antec-flux-pro-display";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-trRSo1SBR2hGXyaDmIz2Ul2JuASzQkq16sQ78Y9kfg8=";
++  };
++  cargoHash = "sha256-Jl06uXEkkd4z7t8VVf1knr33c8MDiMD9nj1X3XPbEh4=";
++
++  buildInputs = [ lm_sensors ];
++
++  nativeBuildInputs = [ udevCheckHook ];
++
++  postInstall = ''
++    mkdir -p $out/etc/udev/rules.d
++    cp ${finalAttrs.src}/sample/udev/*.rules $out/etc/udev/rules.d
++
++    # Remove plugdev group in favor of uaccess tag
++    sed -i 's/, GROUP="plugdev"//' $out/etc/udev/rules.d/*.rules
++  '';
++
++  meta = {
++    homepage = "https://github.com/Reikooters/antec-flux-pro-display";
++    description = "Antec Flux Pro Hardware Display Service";
++    mainProgram = "antec-flux-pro-display";
++    license = lib.licenses.gpl3Only;
++    maintainers = [ lib.maintainers.kruziikrel13 ];
++    platforms = lib.platforms.linux;
++  };
++})
