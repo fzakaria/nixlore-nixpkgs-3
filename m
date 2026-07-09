@@ -1,19 +1,19 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: "alunduil" <alunduil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: *** abort because of serious configure-time warning from Cabal
-Date: Wed, 01 Jul 2026 06:29:37 +0000
-Message-ID: <32586.c4850921716@nixpkgs.nixlore.dev>
-In-Reply-To: <32586@nixpkgs.nixlore.dev>
-References: <32586@nixpkgs.nixlore.dev>
+Subject: Re: fcron fails to start
+Date: Thu, 09 Jul 2026 15:38:27 +0000
+Message-ID: <32882.c4926892652@nixpkgs.nixlore.dev>
+In-Reply-To: <32882@nixpkgs.nixlore.dev>
+References: <32882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32586#issuecomment-4850921716
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32882#issuecomment-4926892652
+X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I think I ran into this problem when trying to build a package with a certain version of process. What I find confusing is that cabal, using the same ghc, was able to build without any overrides.
-
-How come with the same ghc, nix fails with cabal saying ghc uses a different process version, but running `cabal build` directly works?
-
-Thanks.
+  Looks resolved. /var/spool gets created 0755 by systemd's var.conf
+  tmpfiles rule now (symlinked in through the tmpfiles module), so the
+  parent-directory permission problem I hit is gone, and the fcron
+  module creates /var/spool/fcron with the right owner in preStart
+  anyway. Checked against current master with systemd 261. Closing.
