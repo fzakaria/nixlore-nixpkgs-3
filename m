@@ -1,40 +1,41 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] icingaweb2-ipl: use strictDeps and structuredAttrs, switch to finalAttrs
-Date: Mon, 13 Jul 2026 21:36:33 +0000
-Message-ID: <541605.patch.96c918fc97ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] icinga2web-thirdparty: use strictDeps and structuredAttrs, use finalAttrs
+Date: Mon, 13 Jul 2026 21:36:34 +0000
+Message-ID: <541605.patch.adb447ab435a@nixpkgs.nixlore.dev>
 In-Reply-To: <541605@nixpkgs.nixlore.dev>
 References: <541605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541605/commits/96c918fc97adb8c04e6a636cb708720e9a269aca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541605/commits/adb447ab435ae8fee37a7597438a614577411ea2
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ic/icingaweb2-ipl/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/ic/icingaweb2-thirdparty/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ic/icingaweb2-ipl/package.nix b/pkgs/by-name/ic/icingaweb2-ipl/package.nix
-index e9ce1708e08e..87a33cfaa4e4 100644
---- a/pkgs/by-name/ic/icingaweb2-ipl/package.nix
-+++ b/pkgs/by-name/ic/icingaweb2-ipl/package.nix
+diff --git a/pkgs/by-name/ic/icingaweb2-thirdparty/package.nix b/pkgs/by-name/ic/icingaweb2-thirdparty/package.nix
+index d0edf98497a7..289a6d26c176 100644
+--- a/pkgs/by-name/ic/icingaweb2-thirdparty/package.nix
++++ b/pkgs/by-name/ic/icingaweb2-thirdparty/package.nix
 @@ -5,17 +5,20 @@
    nixosTests,
  }:
  
 -stdenvNoCC.mkDerivation rec {
 +stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "icingaweb2-ipl";
-   version = "0.17.0";
+   pname = "icingaweb2-thirdparty";
+   version = "0.13.1";
  
    src = fetchFromGitHub {
      owner = "Icinga";
-     repo = "icinga-php-library";
+     repo = "icinga-php-thirdparty";
 -    rev = "v${version}";
+-    sha256 = "sha256-vPr6rh/X5G///rqmgIdCYKDLeZMQVNK7FoINONO7Cw8=";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-rtaXcJGguVZrdH7y3Ex/hgb+5oC+rrkrhllYHMQr9ns=";
++    hash = "sha256-vPr6rh/X5G///rqmgIdCYKDLeZMQVNK7FoINONO7Cw8=";
    };
  
 +  strictDeps = true;
