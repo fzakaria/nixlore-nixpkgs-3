@@ -1,58 +1,59 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.lkrg: install module through modules_install
-Date: Sun, 20 Dec 2026 02:02:20 +0000
-Message-ID: <604881.c7878681855@nixpkgs.nixlore.dev>
-In-Reply-To: <604881@nixpkgs.nixlore.dev>
-References: <604881@nixpkgs.nixlore.dev>
+Subject: tracking: invalid unstable version scheme
+Date: Tue, 14 Jul 2026 14:42:41 +0000
+Message-ID: <541820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604881#issuecomment-7878681855
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541820
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260714144241.o8l9MLR5x_odUmtVNx97CcNMk6pyBpxSHvJ-FUKCj3U@z>
 
-## `nixpkgs-review` result
+## Why? (motivation)
+Following [nixpkgs' documentation on how to correctly set versions for unstable packages](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning): after some brief scanning, I found that many packages do not follow this convention. So here it is, another tracking issue (˶ˆᗜˆ˵)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This was first discovered in the conversation between me and @Sigmanificient. Thanks!
 
-Command: `nixpkgs-review pr 604881`
-Commit: `a989aca0004410da63d02ec62b05a7bb3c8107aa`
+## How to?
+
+--> For anyone interested in fixing packages in this tracking issue:
+Make sure that the package you are interested in follows the documented unstable version scheme(see below!), then open a PR referencing this tracking issue (or mention this tracking issue in any pr that fixes the issue).
+
+Please mention this tracking issue in PRs instead of mentioning PRs in this tracking issue's comment. (This would help with how i maintain this tracking issue, thanks!)
+
+👉Documented version scheme👈
+- It _must_ start with a digit.
+  This is required for backwards-compatibility with [how `nix-env` parses derivation names](https://nix.dev/manual/nix/latest/command-ref/nix-env#selectors).
+
+  Example: `"0.3.1rc2"` or `"0-unstable-1970-01-01"`
+
+- If a package is a commit from a repository without a version assigned, then the `version` attribute _should_ be the latest upstream version preceding that commit, followed by `-unstable-` and the date of the (fetched) commit.
+  The date _must_ be in `"YYYY-MM-DD"` format.
+
+  Example: Given a project had its latest releases `2.2` in November 2021 and `3.0` in January 2022, a commit authored on March 15, 2022 for an upcoming bugfix release `2.2.1` would have `version = "2.2-unstable-2022-03-15"`.
+
+- If a project has no suitable preceding releases - e.g., no versions at all, or an incompatible versioning or tagging scheme - then the latest upstream version in the above schema should be `0`.
+
+  Example: Given a project that has no tags or released versions at all, or applies versionless tags like `latest` or `YYYY-MM-DD-Build`, a commit authored on March 15, 2022 would have `version = "0-unstable-2022-03-15"`.
+
+## Funny Stats
+
+Tracking: NixOS/nixpkgs#541820
+Baseline revision: `b1bd76124a60a81341f984594c945b0d591c9606`
+Last checked against master: `afa63c1c3ff9b0b589df8d6c04948f9e25ee2217`
+Last updated: 2026-12-20 01:35 UTC
+
+- Total: **579**
+- Done: **400** (69%)
+- Remaining: **179**
+- In-flight (open PR linked): **17**
+- Comment chunks: **1**
+
+## Footnotes
+Regex used: `[0-9].*-unstable-[0-9]{4}-[0-9]{2}-[0-9]{2}`
+The package list is generated using: https://github.com/MiniHarinn/nixpkgs-inspector/blob/main/scripts/invalid-unstable-version-scheme/default.nix
 
 ---
-### `aarch64-linux`
-
-  ❌ 1 package failed to build:
-
-- linuxPackages_latest.lkrg (linuxKernel.packages.linux_7_3.lkrg)
-
-  ✅ 4 packages built:
-
-- linuxKernel.packages.linux_6_1.lkrg
-- linuxKernel.packages.linux_6_6.lkrg
-- linuxPackages.lkrg (linuxKernel.packages.linux_6_18.lkrg)
-- linuxKernel.packages.linux_6_12.lkrg
-
----
-
-linuxPackages_latest.lkrg
-<pre>src/modules/exploit_detection/p_exploit_detection.c: In function &#x27;p_update_ed_process&#x27;:
-src/modules/exploit_detection/p_exploit_detection.c:452:4: error: implicit declaration of function &#x27;strncpy&#x27; [8;;https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Wimplicit-function-declaration8;;]
-  452 |    strncpy(p_source-&gt;p_ed_task.p_comm, p_task-&gt;comm, TASK_COMM_LEN);
-      |    ^~~~~~~
-src/modules/exploit_detection/p_exploit_detection.c:19:1: note: include &#x27;&lt;string.h&gt;&#x27; or provide a declaration of &#x27;strncpy&#x27;
-   18 | #include &quot;../../p_lkrg_main.h&quot;
-  +++ |+#include &lt;string.h&gt;
-   19 |
-src/modules/exploit_detection/p_exploit_detection.c:452:4: warning: incompatible implicit declaration of built-in function &#x27;strncpy&#x27; [8;;https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Warning-Options.html#index-Wbuiltin-declaration-mismatch-Wbuiltin-declaration-mismatch8;;]
-  452 |    strncpy(p_source-&gt;p_ed_task.p_comm, p_task-&gt;comm, TASK_COMM_LEN);
-      |    ^~~~~~~
-src/modules/exploit_detection/p_exploit_detection.c:452:4: note: include &#x27;&lt;string.h&gt;&#x27; or provide a declaration of &#x27;strncpy&#x27;
-make[4]: *** [/nix/store/2d1fixsg22j818vbv57cb3sdx6cj1k13-linux-7.3.10-dev/lib/modules/7.3.10/source/scripts/Makefile.build:290: src/modules/exploit_detection/p_exploit_detection.o] Error 1
-make[4]: *** Waiting for unfinished jobs....
-make[3]: *** [/nix/store/2d1fixsg22j818vbv57cb3sdx6cj1k13-linux-7.3.10-dev/lib/modules/7.3.10/source/Makefile:2230: .] Error 2
-make[2]: *** [/nix/store/2d1fixsg22j818vbv57cb3sdx6cj1k13-linux-7.3.10-dev/lib/modules/7.3.10/source/Makefile:248: __sub-make] Error 2
-make[2]: Leaving directory &#x27;/build/source&#x27;
-make[1]: *** [/nix/store/2d1fixsg22j818vbv57cb3sdx6cj1k13-linux-7.3.10-dev/lib/modules/7.3.10/source/Makefile:248: __sub-make] Error 2
-make[1]: Leaving directory &#x27;/nix/store/2d1fixsg22j818vbv57cb3sdx6cj1k13-linux-7.3.10-dev/lib/modules/7.3.10/build&#x27;
-make: *** [Makefile:109: all] Error 2</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/541820
