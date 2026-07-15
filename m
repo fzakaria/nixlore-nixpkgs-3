@@ -1,47 +1,54 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.osxphotos: patch for CVE-2026-151931
-Date: Sat, 19 Dec 2026 00:21:52 +0000
-Message-ID: <604459.patch.37b240de0126@nixpkgs.nixlore.dev>
-In-Reply-To: <604459@nixpkgs.nixlore.dev>
-References: <604459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cake-wallet: init at 6.7.0
+Date: Wed, 15 Jul 2026 04:26:45 +0000
+Message-ID: <542066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604459/commits/37b240de012616f0bd121625bbb1b23c191e13a9
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542066
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260715042645.9NhktXzKNBLuerxxl5srzyuOufosqwt5hnkkeR-HWMo@z>
+
+Add cake wallet https://github.com/cake-tech/cake_wallet
+
+Related to old issue https://github.com/NixOS/nixpkgs/issues/373488
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/osxphotos/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/osxphotos/default.nix b/pkgs/development/python-modules/osxphotos/default.nix
-index ec87c02b4d62..ca527f55ca11 100644
---- a/pkgs/development/python-modules/osxphotos/default.nix
-+++ b/pkgs/development/python-modules/osxphotos/default.nix
-@@ -4,7 +4,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
--
-+  fetchpatch2,
-   beautifulsoup4,
-   bitmath,
-   bpylist2,
-@@ -53,6 +53,15 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-nqNM5Y1+PTFybs2aouLW8UnI9BWbbZU0kD2Whfel7ng=";
-   };
- 
-+  patches = [
-+    # https://github.com/RhetTbull/osxphotos/issues/2339
-+    (fetchpatch2 {
-+      name = "CVE-2026-151931.patch";
-+      url = "https://github.com/RhetTbull/osxphotos/commit/a26af51168f7fb4c9eba50aeff7673182556536f.patch?full_index=1";
-+      hash = "sha256-dW14Xd1ASzxsO7r+W3nwMEfRRbKW4Y0dfTA1zK+GobA=";
-+    })
-+  ];
-+
-   pythonRelaxDeps = [
-     "bitmath"
-     "mako"
+GitHub: https://github.com/NixOS/nixpkgs/pull/542066
+base-commit: c51eb27753fcbc9e276c553513896e4fc5c791d0
