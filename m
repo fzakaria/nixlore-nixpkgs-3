@@ -1,41 +1,86 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] dart.sqlite3: add SQLCipher hashes for 3.5.1
-Date: Wed, 15 Jul 2026 04:26:46 +0000
-Message-ID: <542066.patch.287dfbf45357@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] dart: respect packageRoot in SQLite and XDG source builders
+Date: Wed, 15 Jul 2026 04:26:47 +0000
+Message-ID: <542066.patch.b8d56989f81b@nixpkgs.nixlore.dev>
 In-Reply-To: <542066@nixpkgs.nixlore.dev>
 References: <542066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542066/commits/287dfbf4535771d315c524950910ba216c76e295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542066/commits/b8d56989f81bf4eda446e49afd63005dcc9a9b8d
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Assisted-by: Cursor (GPT-5.6 Sol)
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
- .../dart/package-source-builders/sqlite3/default.nix          | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../dart/package-source-builders/sqlite3/default.nix   | 10 +++++-----
+ .../sqlite3_flutter_libs/default.nix                   |  2 +-
+ .../xdg_directories/default.nix                        |  3 ++-
+ 3 files changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix b/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix
-index 33288509712a..0a8b470079a5 100644
+index 0a8b470079a5..c2ee99edc419 100644
 --- a/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix
 +++ b/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix
-@@ -23,7 +23,7 @@ let
-             Please add the system alias mapping if it exists, note that you will also have to add used version hashes for that system below'')
-         }.so";
-         sha256 =
--          {
-+          rec {
-             _3_9_2-aarch64-linux = "sha256-J0qIEIBmr+Q/+XNKuiAl8KVZWnvI2sGiwXJZTiO/bQQ=";
-             _3_9_2-x86_64-linux = "sha256-nqFuWMFINfKJNuBPI51NolZuZ7fS8T+2y36K2rZiyYw=";
-             _3_9_1-aarch64-linux = "sha256-scnT0Lcjjc1YKwLNTbyh3x7FtN2HhpJaTauHQOZevVk=";
-@@ -32,6 +32,8 @@ let
-             _3_7_0-x86_64-linux = "sha256-ncTXhpLnz7shUSvmBkmLknrRpxPAexho/wMEp1Sja3I=";
-             _3_5_0-aarch64-linux = "sha256-m2Op1KowdxErQ9nFa1+0TIshwjBSdXdrnlsyO4mULos=";
-             _3_5_0-x86_64-linux = "sha256-GH+3MhYXTwWD7WmEHzc8wecYcaOcCXsy93UWiEjh6Eo=";
-+            _3_5_1-aarch64-linux = _3_5_0-aarch64-linux;
-+            _3_5_1-x86_64-linux = _3_5_0-x86_64-linux;
-             _3_5_2-aarch64-linux = "sha256-LMKxM9hJXdCGytVuYSro3iYbMuDwDk6fcqvzVYHD7s0=";
-             _3_5_2-x86_64-linux = "sha256-RdsYQ+ujyR16Ip72A7u2o7uavqtDC72V26pAJAxxOAk=";
-           }
+@@ -7,6 +7,8 @@
+ }:
+ { version, src, ... }:
+ let
++  hookDir = lib.escapeShellArg (lib.removePrefix "./" "${src.packageRoot}/lib/src/hook");
++
+   sqlcipher =
+     let
+       system-alias = {
+@@ -65,15 +67,13 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch =
+     if lib.versionAtLeast version "3.5.0" then
+       ''
+-        substituteInPlace lib/src/hook/compile/description.dart \
+-          --replace-fail "return fromGitHub(LibraryType.sqlite3);" "return LookupSystem('sqlite3');"
+-
+-        substituteInPlace lib/src/hook/compile/description.dart \
++        substituteInPlace ${hookDir}/compile/description.dart \
++          --replace-fail "return fromGitHub(LibraryType.sqlite3);" "return LookupSystem('sqlite3');" \
+           --replace-fail "return fromGitHub(LibraryType.sqlcipher);" "return LookupSystem('sqlcipher');"
+       ''
+     else
+       lib.optionalString (lib.versionAtLeast version "3.2.0") ''
+-        substituteInPlace lib/src/hook/description.dart \
++        substituteInPlace ${hookDir}/description.dart \
+           --replace-fail "return PrecompiledFromGithubAssets(LibraryType.sqlite3);" "return LookupSystem('sqlite3');"
+       '';
+ 
+diff --git a/pkgs/development/compilers/dart/package-source-builders/sqlite3_flutter_libs/default.nix b/pkgs/development/compilers/dart/package-source-builders/sqlite3_flutter_libs/default.nix
+index 1a25574fe992..1e88690dbd51 100644
+--- a/pkgs/development/compilers/dart/package-source-builders/sqlite3_flutter_libs/default.nix
++++ b/pkgs/development/compilers/dart/package-source-builders/sqlite3_flutter_libs/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation {
+   inherit (src) passthru;
+ 
+   postPatch = lib.optionalString (lib.versionOlder version "0.6.0") ''
+-    cp ${./CMakeLists.txt} linux/CMakeLists.txt
++    cp ${./CMakeLists.txt} ${lib.escapeShellArg (lib.removePrefix "./" "${src.packageRoot}/linux/CMakeLists.txt")}
+   '';
+ 
+   installPhase = ''
+diff --git a/pkgs/development/compilers/dart/package-source-builders/xdg_directories/default.nix b/pkgs/development/compilers/dart/package-source-builders/xdg_directories/default.nix
+index e0bcece7995d..1882d02fbfed 100644
+--- a/pkgs/development/compilers/dart/package-source-builders/xdg_directories/default.nix
++++ b/pkgs/development/compilers/dart/package-source-builders/xdg_directories/default.nix
+@@ -1,4 +1,5 @@
+ {
++  lib,
+   stdenv,
+   xdg-user-dirs,
+ }:
+@@ -11,7 +12,7 @@ stdenv.mkDerivation {
+   inherit (src) passthru;
+ 
+   postPatch = ''
+-    substituteInPlace ./lib/xdg_directories.dart \
++    substituteInPlace ${lib.escapeShellArg src.packageRoot}/lib/xdg_directories.dart \
+       --replace-fail "'xdg-user-dir'," "'${xdg-user-dirs}/bin/xdg-user-dir',"
+   '';
+ 
