@@ -1,20 +1,25 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Use mrustc to bootstrap Rust compiler
-Date: Thu, 16 Jul 2026 12:55:10 +0000
-Message-ID: <72606.c4992104911@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jul 2026 19:11:14 +0000
+Message-ID: <72606.c5006658830@nixpkgs.nixlore.dev>
 In-Reply-To: <72606@nixpkgs.nixlore.dev>
 References: <72606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72606#issuecomment-4992104911
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72606#issuecomment-5006658830
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just as an update on what we've gathered from various discussions over time:
-- this is easily technically *feasible*. there have been many proofs of concept over the years, and we have plenty of work to base on from guix, stagex, etc. many people have implemented this in nix as well.
-- this is not *maintainable*: in particular, as a predominantly single-person project, mrustc often gets far behind rustc in versions. before the release of mrustc 0.12 adding support for rustc 1.90, the current rust version was 1.93, which means that the bootstrap chain from mrustc → latest stable would have required 20 rust versions (1.74..1.93) and five llvm versions (17..21), some of which had already been removed from nixpkgs. we try not to keep llvm versions around for too long, and have enough trouble removing them (and keeping them working as the rest of nixpkgs updates, etc.) as it is. we do not want to make this situation worse. thus, until mrustc has a history of keeping up better, we have no reason to believe that this wouldn't be maintenance hell.
-- (personally) this would be very annoying, as currently rustc takes 40-60 minutes to build on my machine. this is something i do regularly for various purposes on `staging`. if we add ten rustc versions (close to where we are now!), that trivially becomes at least a five hour chain on our machine (we've tested this before), and nearly ten hours in the pre-mrustc-0.12 state. it'd be slightly less bad on hydra since it has much better builders, but selfishly we'd rather not lock ourselves out from being able to do this testing on a regular basis.
+> * five llvm versions (17..21), some of which had already been removed from nixpkgs.
 
-tl;dr we'd really like to see source bootstraps of rust as well, but it doesn't seem particularly maintainable and reasonable in the current state of things.
+A thought I had related to this is that this isn't necessarily a huge issue as these would exclusively be used for bootstrap and not otherwise exposed; just as we also use ancient gcc versions for our C compiler bootstrap. These would also only need to be able to compile rust and nothing else which I imagine allows for quite some trimming down.
+
+> * currently rustc takes 40-60 minutes to build on my machine. this is something i do regularly for various purposes on `staging`. if we add ten rustc versions (close to where we are now!), that trivially becomes at least a five hour chain on our machine (we've tested this before)
+
+May I ask which CPU this is? I'm asking because we need some baseline to compare when discussing perf.
+
+I'd say a 6 y/o mid-range chip like the 5800X would be a decent baseline for the minimum that we can expect a contributor to use when regularly doing such builds.
+
+Has this rustc chain been optimised for build time? Only the last stage would need to be tuned to generate fast binaries. The slop PR author claimed to have had 7min per intermediate rustc on a quite fast CPU. If it took twice that on a less performant CPU, that wouldn't be nearly as bad?
