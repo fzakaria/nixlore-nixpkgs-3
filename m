@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/luksroot: copy gpg key paths to store first
-Date: Mon, 16 Feb 2026 01:21:51 +0000
-Message-ID: <67582.closed.1771204911@nixpkgs.nixlore.dev>
-In-Reply-To: <67582@nixpkgs.nixlore.dev>
-References: <67582@nixpkgs.nixlore.dev>
+Subject: Re: Can't start 200 nixos-containers
+Date: Sat, 18 Jul 2026 14:41:25 +0000
+Message-ID: <67970.c5011661840@nixpkgs.nixlore.dev>
+In-Reply-To: <67970@nixpkgs.nixlore.dev>
+References: <67970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67582
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67970#issuecomment-5011661840
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+dbus-broker is now the default; so it would be interesting to run the experiment again. I am curious what the limits are now
