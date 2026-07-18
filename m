@@ -1,86 +1,48 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nobody/nogroup shouldn't be used
-Date: Fri, 10 Apr 2026 10:26:51 +0000
-Message-ID: <55370.c4222850034@nixpkgs.nixlore.dev>
-In-Reply-To: <55370@nixpkgs.nixlore.dev>
-References: <55370@nixpkgs.nixlore.dev>
+Subject: Re: emacsclient does not work in Nix shells due to changed TMPDIR
+Date: Sat, 18 Jul 2026 21:33:04 +0000
+Message-ID: <55201.c5013006949@nixpkgs.nixlore.dev>
+In-Reply-To: <55201@nixpkgs.nixlore.dev>
+References: <55201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55370#issuecomment-4222850034
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55201#issuecomment-5013006949
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated list as of 2026-04-10
+> I'm affected by the issue _on Mac_ using direnv — Macs default to a per-user TMPDIR in `/var/folders/...`, but Nix resets TMPDIR to `/tmp`. I see this both using `nix-shell` and when just using `direnv` to load the same configuration.
 
-### legitimate use, but could use a dedicated user
+Yeah, on macOS, setting `TMPDIR` to static `/tmp` doesn't work because the location of default `TMPDIR` is not static. I'm using the following workaround in a wrapper script to allow e.g. `emacsclient` to find the server file.
 
-- [ ] nixos/modules/tasks/filesystems/nfs.nix
-- [ ] nixos/modules/services/network-filesystems/diod.nix
-- [ ] nixos/modules/services/network-filesystems/rsyncd.nix
+```console
+TMPDIR="$(getconf DARWIN_USER_TEMP_DIR)"
+```
 
-### provides nobody/nogroup (eventually should be removed by default)
+## Example of the issue
 
-- [ ] nixos/modules/config/users-groups.nix
-- [ ] nixos/modules/misc/ids.nix
-- [ ] pkgs/by-name/fa/fakeNss/package.nix
-- [ ] nixos/tests/gitlab/runner/podman-runner/nix-image.nix
+I'm not sure how much of this is nix shell and how much is direnv, but this is what `TMPDIR` vs `getconf DARWIN_USER_TEMP_DIR` looks like in a nix shell env created by direnv's `use flake` on macOS:
 
-### bad examples using nobody/nogroup
+```console
+$ echo $IN_NIX_SHELL
+impure
 
-- [x] nixos/modules/hardware/cpu/x86-msr.nix
-- [x] nixos/modules/services/web-servers/mighttpd2.nix
-- [x] nixos/modules/virtualisation/oci-containers.nix
-- [x] pkgs/build-support/docker/examples.nix
-- [x] nixos/modules/services/networking/nftables.nix
-- [x] nixos/modules/services/networking/ocserv.nix
+$ echo $TMPDIR
+/var/folders/m4/gwvz5s8j6mg02fgcm7zr28100000gn/T/nix-shell.A1dFsu
 
-### nobody/nogroup used for one-shot command
+$ getconf DARWIN_USER_TEMP_DIR
+/var/folders/m4/gwvz5s8j6mg02fgcm7zr28100000gn/T/
+```
 
-- [x] nixos/tests/wpa_supplicant.nix
-- [x] pkgs/build-support/fetchfossil/builder.sh
-- [x] pkgs/build-support/fetchfossil/nix-prefetch-fossil
-- [ ] pkgs/os-specific/linux/iptables/default.nix
-- [x] pkgs/by-name/ro/rofi-unwrapped/package.nix
-- [x] pkgs/by-name/po/povray/package.nix
-- [x] pkgs/by-name/ne/nexusmods-app/package.nix (deprecated)
+Outside:
 
-### nobody/nogroup used for daemons/file ownership
+```
+$ echo $TMPDIR
+/var/folders/m4/gwvz5s8j6mg02fgcm7zr28100000gn/T/
 
-- [ ] nixos/modules/programs/cpu-energy-meter.nix
-- [ ] nixos/modules/programs/pqos-wrapper.nix
-- [ ] nixos/modules/services/backup/mysql-backup.nix
-- [ ] nixos/modules/services/finance/taler/common.nix
-- [ ] nixos/modules/services/hardware/triggerhappy.nix
-- [ ] nixos/modules/services/logging/heartbeat.nix
-- [ ] nixos/modules/services/mail/mailhog.nix
-- [ ] nixos/modules/services/mail/postfix.nix
-- [ ] nixos/modules/services/misc/cpuminer-cryptonight.nix
-- [ ] nixos/modules/services/misc/sssd.nix
-- [ ] nixos/modules/services/misc/tautulli.nix
-- [ ] pkgs/applications/networking/sync/rsync/default.nix
-- [ ] nixos/modules/services/network-filesystems/u9fs.nix
-- [ ] nixos/modules/services/network-filesystems/yandex-disk.nix
-- [ ] nixos/modules/services/networking/atftpd.nix
-- [ ] nixos/modules/services/networking/cjdns.nix
-- [ ] nixos/modules/services/networking/htpdate.nix
-- [ ] nixos/modules/services/networking/hylafax/default.nix
-- [ ] nixos/modules/services/networking/oidentd.nix
-- [ ] nixos/modules/services/networking/quicktun.nix
-- [ ] nixos/modules/services/networking/rpcbind.nix
-- [ ] nixos/modules/services/networking/shadowsocks.nix
-- [ ] nixos/tests/shadowsocks/common.nix
-- [ ] nixos/modules/services/networking/smokeping.nix
-- [ ] nixos/modules/services/networking/ssh/sshd.nix
-- [ ] nixos/modules/services/networking/stunnel.nix
-- [ ] nixos/modules/services/networking/unbound.nix
-- [ ] nixos/modules/services/networking/xinetd.nix
-- [ ] nixos/modules/services/web-apps/mattermost.nix
-- [ ] nixos/modules/services/web-servers/jboss/default.nix
-- [ ] nixos/tests/taler/common/scripts.nix
-- [ ] nixos/tests/tandoor-recipes-script-name.nix
-- [ ] pkgs/build-support/docker/default.nix
-- [ ] pkgs/by-name/ll/lldpd/package.nix
-- [ ] pkgs/by-name/le/leafnode/package.nix
-- [ ] pkgs/by-name/ex/exim/package.nix
+$ getconf DARWIN_USER_TEMP_DIR
+/var/folders/m4/gwvz5s8j6mg02fgcm7zr28100000gn/T/
+```
+
+https://github.com/direnv/direnv/issues/1057
