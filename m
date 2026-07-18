@@ -1,29 +1,50 @@
-From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
+From: "lunagl" <lunagl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radiance: init at 2.13.0
-Date: Wed, 30 Dec 2026 19:30:34 +0000
-Message-ID: <606316.rc5102209637@nixpkgs.nixlore.dev>
-In-Reply-To: <606316.rc5037413049@nixpkgs.nixlore.dev>
-References: <606316@nixpkgs.nixlore.dev> <606316.rc5037413049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvm: enable zstd support
+Date: Sat, 18 Jul 2026 10:06:45 +0000
+Message-ID: <543183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606316#discussion_r5102209637
-X-GitHub-Login: GZGavinZhao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543183
+X-GitHub-Login: lunagl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260718100645.L47hjCtr75ux0O2yqfMLEJijFRCX8IRtOFKPRI_2B4c@z>
 
-> diff --git a/pkgs/by-name/ra/radiance/package.nix b/pkgs/by-name/ra/radiance/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +  rocmPackages,
-> +  rocmGpuTargets ? rocmPackages.clr.localGpuTargets or rocmPackages.clr.gpuTargets,
-> +
-> +  ffmpeg,
-> +  openssl,
-> +}:
-> +let
-> +  # Remove unsupported targets - maybe this should be an explicit list instead?
+Fixes #347795
 
-Sorry for the delay. Opinion not strongly held but I still think list/set intersection is the right approach. Plus, since we already have the `meta.broken = supportedRocmGpuTargets == [ ];` check in place, I think @Wulfsta's `lib.intersectLists` change above is the correct one to have.
+## Things done
 
-There is a `selectGpuTargets` helper function from `clr` but currently it's not being used anywhere and it intersects against `clr.localGpuTargets`, which is by default / oftentimes null 😅 Even if it works, we still need to include the `radianceGpuTargets` list either way. Maybe we'll find a better API in the future, but I think after applying @Wulfsta's change above `radiance` is already working and we don't need perfect to be the enemy of good.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543183
+base-commit: fd8f7feeae55d5fa5cf2ddf6b9e439e1dd1fad5e
