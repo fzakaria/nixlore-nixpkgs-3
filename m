@@ -1,648 +1,897 @@
 From: "Andreas Hartmann" <hartan@7x.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] doc/stdenv: Document all shell functions from `setup.sh` in stdenv
-Date: Mon, 20 Jul 2026 09:50:11 +0000
-Message-ID: <543787.patch.5999a2060182@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] doc/stdenv: Document more shell functions from `setup.sh` in stdenv
+Date: Mon, 20 Jul 2026 09:50:12 +0000
+Message-ID: <543787.patch.d11559feca8d@nixpkgs.nixlore.dev>
 In-Reply-To: <543787@nixpkgs.nixlore.dev>
 References: <543787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543787/commits/5999a2060182d9b2824f81aee57d3f3177825b66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543787/commits/d11559feca8db25e2a70c4246596d503141adbf3
 X-GitHub-Login: har7an
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260720095011.-PL-MFf6bInqOwWpn36-yhZzg6TbC7J68R6E7dEkSw4@z>
 
-Add references to the bash code pointing to the Markdown docs. Provide
-extensive, reproducible examples to all functions and explain how users
-can interactively explore all mentioned functions.
+Includes default builder phases and hooks that are explained elsewhere
+in the docs in greater detail. Add notes to fully internal functions
+that they are internal (despite not beginning with a `_`).
 ---
- doc/redirects.json           |  30 +++
- doc/stdenv/stdenv.chapter.md | 364 +++++++++++++++++++++++++++++++----
- pkgs/stdenv/generic/setup.sh |  85 ++++----
- 3 files changed, 388 insertions(+), 91 deletions(-)
+ doc/redirects.json           |  27 +++
+ doc/stdenv/stdenv.chapter.md | 428 +++++++++++++++++++++++++++++------
+ pkgs/stdenv/generic/setup.sh |  96 ++++++--
+ 3 files changed, 473 insertions(+), 78 deletions(-)
 
 diff --git a/doc/redirects.json b/doc/redirects.json
-index 636b8db76084..da2c11898ecb 100644
+index da2c11898ecb..425db3e587b8 100644
 --- a/doc/redirects.json
 +++ b/doc/redirects.json
-@@ -158,6 +158,36 @@
+@@ -158,6 +158,9 @@
    "friction-graphics-wayland": [
      "index.html#friction-graphics-wayland"
    ],
-+  "fun-addToSearchPath": [
-+    "index.html#fun-addToSearchPath"
++  "fun-addEnvHooks": [
++    "index.html#fun-addEnvHooks"
 +  ],
-+  "fun-addToSearchPathWithCustomDelimiter": [
-+    "index.html#fun-addToSearchPathWithCustomDelimiter"
+   "fun-addToSearchPath": [
+     "index.html#fun-addToSearchPath"
+   ],
+@@ -170,6 +173,12 @@
+   "fun-concatTo": [
+     "index.html#fun-concatTo"
+   ],
++  "fun-consumeEntire": [
++    "index.html#fun-consumeEntire"
 +  ],
-+  "fun-concatStringsSep": [
-+    "index.html#fun-concatStringsSep"
++  "fun-dumpVars": [
++    "index.html#fun-dumpVars"
 +  ],
-+  "fun-concatTo": [
-+    "index.html#fun-concatTo"
+   "fun-getAllOutputNames": [
+     "index.html#fun-getAllOutputNames"
+   ],
+@@ -185,9 +194,27 @@
+   "fun-printLines": [
+     "index.html#fun-printLines"
+   ],
++  "fun-printPhases": [
++    "index.html#fun-printPhases"
 +  ],
-+  "fun-getAllOutputNames": [
-+    "index.html#fun-getAllOutputNames"
+   "fun-printWords": [
+     "index.html#fun-printWords"
+   ],
++  "fun-recordPropagatedDependencies": [
++    "index.html#fun-recordPropagatedDependencies"
 +  ],
-+  "fun-isELF": [
-+    "index.html#fun-isELF"
++  "fun-runPhase": [
++    "index.html#fun-runPhase"
 +  ],
-+  "fun-isMachO": [
-+    "index.html#fun-isMachO"
++  "fun-substituteAllStream": [
++    "index.html#fun-substituteAllStream"
 +  ],
-+  "fun-isScript": [
-+    "index.html#fun-isScript"
++  "fun-substituteStream": [
++    "index.html#fun-substituteStream"
 +  ],
-+  "fun-printLines": [
-+    "index.html#fun-printLines"
-+  ],
-+  "fun-printWords": [
-+    "index.html#fun-printWords"
++  "fun-unpackFile": [
++    "index.html#fun-unpackFile"
 +  ],
    "getting-started": [
      "index.html#getting-started"
    ],
 diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-index 2b7a62772800..667c8ce6ca77 100644
+index 667c8ce6ca77..ecb942628f1a 100644
 --- a/doc/stdenv/stdenv.chapter.md
 +++ b/doc/stdenv/stdenv.chapter.md
-@@ -1168,6 +1168,329 @@ Hook executed at the end of the distribution phase.
- ## Shell functions and utilities {#ssec-stdenv-functions}
- 
- The standard environment provides a number of useful functions.
-+You can explore these functions interactively in a development shell for any derivation that uses the standard environment.
-+All following code examples, unless noted otherwise, run in the development shell of the GNU hello package.
-+You can start the development shell using your currently configured nixpkgs channel like this:
-+
-+```bash
-+nix-shell '<nixpkgs>' -A hello
-+```
-+
-+If you're working with a checkout of the nixpkgs sources, run the following command instead:
-+
-+```bash
-+nix-shell . -A hello
-+```
-+
-+If, at any point inside the shell, you want to inspect a functions source code directly, run the following command:
-+
-+```bash
-+declare -pf "$FUNCTION"
-+# Concrete example:
-+#    declare -pf runHook
-+```
-+
-+
-+### `getAllOutputNames` {#fun-getAllOutputNames}
-+
-+Get all outputs created by the derivation.
-+
-+See also [split derivations](#sec-multiple-outputs-).
-+
-+Here's an example usage:
-+
-+```shellSession
-+$ getAllOutputNames
-+out
-+```
-+
-+
-+### `runHook` \<hook\> {#fun-runHook}
-+
-+Execute \<hook\> and the values in the array associated with it.
-+
-+The array's name is determined by removing `Hook` from the end of \<hook\> and appending `Hooks`.
-+Execution aborts on the first failing hook.
-+For example, `runHook preBuild` runs, in order:
-+
-+- `preBuild`
-+- each entry in `preBuildHooks`
-+
-+It stops at the first failure.
-+
-+Here's an example usage:
-+
-+```shellSession
-+$ runHook preBuild
-+
-+$ preBuild="echo 1"
-+$ runHook preBuild
-+1
-+$ preBuildHooks+=("echo 2" "return 1" "echo 3")
-+$ runHook preBuild
-+1
-+2
-+```
-+
-+
-+### `runOneHook` \<hook\> {#fun-runOneHook}
-+
-+Run all hooks that [`runHook`](#fun-runHook) would, but exit after the first successful hook.
-+
-+Failing hooks are ignored.
-+
-+Here's an example usage:
-+
-+```shellSession
-+$ runOneHook preBuild
-+
-+$ preBuildHooks+=("return 1" "echo 1" "echo 2")
-+$ runOneHook preBuild
-+1
-+```
-+
-+
-+### `echoCmd` \<cmd\> \<args...\> {#fun-echoCmd}
-+
-+Print a command without running it and mark word splits.
-+
-+Here's an example usage:
-+
-+```shellSession
-+$ echoCmd find . -type f -name "has spaces*"
-+find: . -type f -name has\ spaces\*
-+```
-+
-+
-+### `addToSearchPathWithCustomDelimiter` \<delimiter\> \<varName\> \<dir\> {#fun-addToSearchPathWithCustomDelimiter}
-+
-+Add an existing directory to a search-path-like variable using a custom delimiter.
-+
-+Here's an example usage:
-+
-+```shellSession
-+$ MYPATH="a:b"
-+$ addToSearchPathWithCustomDelimiter ":" MYPATH "/nix"
-+$ echo "$MYPATH"
-+a:b:/nix
-+```
-+
-+Note that the directory to add must exist, otherwise the variable isn't modified:
-+
-+```shellSession
-+$ MYPATH="a:b"
-+$ addToSearchPathWithCustomDelimiter ":" MYPATH "nonexistent-dir"
-+$ echo "$MYPATH"
-+a:b
-+```
-+
-+Empty variables are correctly handled, too:
-+
-+```shellSession
-+$ unset MYPATH
-+$ addToSearchPathWithCustomDelimiter ":" MYPATH "/nix"
-+$ echo "$MYPATH"
-+/nix
-+```
-+
-+
-+### `addToSearchPath` \<varName\> \<dir\> {#fun-addToSearchPath}
-+
-+Add an existing directory to a search-path-like variable.
-+
-+This behaves like [`addToSearchPathWithCustomDelimiter`](#fun-addToSearchPathWithCustomDelimiter) with the delimiter preconfigured as ":".
-+
-+Here's an example usage:
-+
-+```shellSession
-+$ MYPATH="a:b"
-+$ addToSearchPath MYPATH "/nix"
-+$ echo "$MYPATH"
-+a:b:/nix
-+```
-+
-+
-+### `prependToVar` \<variableName\> \<elements...\> {#fun-prependToVar}
-+
-+Prepend elements to a variable.
-+
-+This function handles both array variables and space-separated strings.
-+This makes it useful for generic setup code with must support both derivations with and without `__structuredAttrs` set.
-+For code using `__structuredAttrs = true`, prefer using array notation directly.
-+
-+Here's an example usage for string variables:
-+
-+```shellSession
-+$ unset configureFlags
-+$ configureFlags="--disable-static"
-+$ prependToVar configureFlags --disable-dependency-tracking --enable-foo
-+$ echo $configureFlags
-+--disable-dependency-tracking --enable-foo --disable-static
-+```
-+
-+Likewise for an array variable:
-+
-+```shellSession
-+$ unset configureFlags
-+$ configureFlags=("--disable-static")
-+$ prependToVar configureFlags --disable-dependency-tracking --enable-foo
-+$ echo "${configureFlags[@]}"
-+--disable-dependency-tracking --enable-foo --disable-static
-+```
-+
-+
-+### `appendToVar` \<variableName\> \<elements...\> {#fun-appendToVar}
-+
-+Append elements to a variable.
-+
-+As with [`prependToVar`](#fun-prependToVar), both array variables and space-separated strings are supported.
-+This makes it useful for generic setup code with must support both derivations with and without `__structuredAttrs` set.
-+
-+Here's an example usage for string variables:
-+
-+```shellSession
-+$ unset configureFlags
-+$ configureFlags="--disable-static"
-+$ appendToVar configureFlags --disable-dependency-tracking --enable-foo
-+$ echo $configureFlags
-+--disable-static --disable-dependency-tracking --enable-foo
-+```
-+
-+Likewise for an array variable:
-+
-+```shellSession
-+$ unset configureFlags
-+$ configureFlags=("--disable-static")
-+$ appendToVar configureFlags --disable-dependency-tracking --enable-foo
-+$ echo "${configureFlags[@]}"
-+--disable-static --disable-dependency-tracking --enable-foo
-+```
-+
-+
-+### `concatTo` \<arrayVar\> \<variable\[=default\]...\> {#fun-concatTo}
-+
-+Collect values from the named variables in an array variable.
-+The first argument must name an array variable to collect results in.
-+All following arguments are either plain names or name-value pairs defining variables to collect.
-+If a name-value pair is given, the value is used as default value in case the named variable doesn't exist.
-+
-+Here's an example usage:
-+
-+```shellSession
-+$ target=("my" "name" "is")
-+$ interlude="and I live in"
-+$ concatTo target USER=nobody interlude XXHOME=nowhere
-+$ echo "${target[@]}"
-+my name is nixos and I live in nowhere
-+$ echo "With quotes for clarity: ${target[@]@Q}"
-+With quotes for clarity: 'my' 'name' 'is' 'nixos' 'and' 'I' 'live' 'in' 'nowhere'
-+```
-+
-+Arrays can be concatenated, too:
-+
-+```shellSession
-+$ one_array=("a" "b")
-+$ other_array=("c" "d")
-+$ concatTo one_array other_array third_array="e f"
-+$ echo "${one_array[@]}"
-+a b c d e f
-+```
-+
-+
-+### `concatStringsSep` \<separator\> \<list\> {#fun-concatStringsSep}
-+
-+Concatenate a list of strings with a separator between each element.
-+
-+String variables are split on whitespace, as shown here:
-+
-+```shellSession
-+$ flags="lorem ipsum dolor sit amet"
-+$ concatStringsSep ";" flags
-+lorem;ipsum;dolor;sit;amet
-+```
-+
-+Array variables are also supported:
-+
-+```shellSession
-+$ flags=("lorem ipsum" "dolor" "sit amet")
-+$ concatStringsSep ";" flags
-+lorem ipsum;dolor;sit amet
-+```
-+
-+The separator can be a multi-character sequence:
-+
-+```shellSession
-+$ flags=("lorem ipsum" "dolor" "sit amet")
-+$ concatStringsSep " and " flags
-+lorem ipsum and dolor and sit amet
-+```
-+
-+
-+### `isELF` \<file\> {#fun-isELF}
-+
-+Return success if the specified file is an ELF object.
-+
-+Here's an example usage:
-+
-+```shellSession
-+$ isELF "$SHELL"
-+$ echo $?
-+0
-+```
-+
-+
-+### `isMachO` \<file\> {#fun-isMachO}
-+
-+Return success if the specified file is a Mach-O object.
-+
-+Here's an example usage:
-+
-+```shellSession
-+$ isMachO "$SHELL"
-+$ echo $?
-+1
-+```
-+
-+
-+### `isScript` \<file\> {#fun-isScript}
-+
-+Return success if the specified file is a script starting with a shebang (`#!...`).
-+
-+Here's an example usage:
-+
-+```shellSession
-+$ isScript "$SHELL"
-+$ echo $?
-+1
-+```
-+
-+
-+### `printLines` \<arg...\> {#fun-printLines}
-+
-+Print each argument on a separate line.
-+
-+Here's an example usage:
-+
-+```shellSession
-+$ printLines a b c d
-+a
-+b
-+c
-+d
-+```
-+
-+
-+### `printWords` \<arg...\> {#fun-printWords}
-+
-+Print each argument separated by a space character.
-+
-+Here's an example usage:
-+
-+```shellSession
-+$ printWords a "b c" d
-+a b c d
-+```
-+
- 
- ### `makeWrapper` \<executable\> \<wrapperfile\> \<args\> {#fun-makeWrapper}
- 
-@@ -1222,21 +1545,6 @@ Example removing all references to the compiler in the output:
- }
+@@ -1492,132 +1492,296 @@ a b c d
  ```
  
--### `runHook` \<hook\> {#fun-runHook}
--
--Execute \<hook\> and the values in the array associated with it. The array's name is determined by removing `Hook` from the end of \<hook\> and appending `Hooks`. Execution aborts on the first failing hook.
--
--For example, `runHook postHook` would run the hook `postHook` and all of the values contained in the `postHooks` array, if it exists.
--
--### `runOneHook` \<hook\> {#fun-runOneHook}
--
--Run all hooks that [`runHook`](#fun-runHook) would, but exit after the first successful hook.
--Failing hooks are ignored.
--
--### `echoCmd` \<cmd\> \<args...\> {#fun-echoCmd}
--
--Print (but don't execute) a command and unambiguously mark word splits.
--
- ### `substitute` \<infile\> \<outfile\> \<subs\> {#fun-substitute}
  
- Performs string substitution on the contents of \<infile\>, writing the result to \<outfile\>. The substitutions in \<subs\> are of the following form:
-@@ -1325,32 +1633,6 @@ Convenience function for `makeWrapper` that replaces `<executable>` with a wrapp
+-### `makeWrapper` \<executable\> \<wrapperfile\> \<args\> {#fun-makeWrapper}
++### `addEnvHooks` \<offset\> \<hooks...\> {#fun-addEnvHooks}
  
- If you will apply it multiple times, it will overwrite the wrapper file and you will end up with double wrapping, which should be avoided.
+-Constructs a wrapper for a program with various possible arguments. It is defined as part of 2 setup-hooks named `makeWrapper` and `makeBinaryWrapper` that implement the same bash functions. Hence, to use it you have to add `makeWrapper` to your `nativeBuildInputs`. Here's an example usage:
++Inject a shell hook into a derivations build environment.
  
--### `prependToVar` \<variableName\> \<elements...\> {#fun-prependToVar}
--
--Prepend elements to a variable.
--
+-```bash
+-# adds `FOOBAR=baz` to `$out/bin/foo`’s environment
+-makeWrapper $out/bin/foo $wrapperfile --set FOOBAR baz
++This function is part of the [Package setup hooks mechanism](#ssec-setup-hooks).
++Refer to [the docs for Package setup hooks](#ssec-setup-hooks) for an explanation of the concept and possible side-effects.
+ 
+-# Prefixes the binary paths of `hello` and `git`
+-# and suffixes the binary path of `xdg-utils`.
+-# Be advised that paths often should be patched in directly
+-# (via string replacements or in `configurePhase`).
+-makeWrapper $out/bin/foo $wrapperfile \
+-  --prefix PATH : ${lib.makeBinPath [ hello git ]} \
+-  --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
++The injected shell hook is called once for each dependent derivation and receives the nix store path of each derivation as single argument.
++The shell hooks should be idempotent and always yield the same result when called more than once.
++
++Here's an example usage:
++
++```shellSession
++$ myBashFunction() {
++    # Does this dependent derivation have the output path we expect?
++    if [[ -d "$1/lib/my_modules" ]]; then
++      # Then add it to a special variable required during building.
++      addToSearchPath MY_SPECIAL_VAR "$1/lib/my_modules"
++    fi
++  }
++$ addEnvHooks "$hostOffset" myBashFunction
+ ```
+ 
+-Packages may expect or require other utilities to be available at runtime.
+-`makeWrapper` can be used to add packages to a `PATH` environment variable local to a wrapper.
+ 
+-Use `--prefix` to explicitly set dependencies in `PATH`.
++### `substituteStream` \<variable\> \<description\> \<substitutions\> {#fun-substituteStream}
+ 
+-::: {.note}
+-`--prefix` essentially hard-codes dependencies into the wrapper.
+-They cannot be overridden without rebuilding the package.
+-:::
++Perform literal substitutions in the string content of a variable and write the output to stdout.
+ 
+-If dependencies should be resolved at runtime, use `--suffix` to append fallback values to `PATH`.
++The first argument is the name of a variable whose content should be substituted.
++The second argument provides a description that is shown in warning and error messages.
++You can treat this like an identifier to tell users e.g. where the variable originated if desired.
++All remaining arguments describe what substitutions to apply.
++Substitutions are [explained below](#fun-substitute).
++The result with all substitutions applied is printed to stdout.
+ 
+-There’s many more kinds of arguments, they are documented in `nixpkgs/pkgs/build-support/setup-hooks/make-wrapper.sh` for the `makeWrapper` implementation and in `nixpkgs/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh` for the `makeBinaryWrapper` implementation.
++If you require substitutions for file contents instead of variables, refer to [`substitute`](#fun-substitute) or [`substituteInPlace`](#fun-substituteInPlace).
+ 
+-`wrapProgram` is a convenience function you probably want to use most of the time, implemented by both `makeWrapper` and `makeBinaryWrapper`.
++Here's an example usage:
+ 
+-Using the `makeBinaryWrapper` implementation is usually preferred, as it creates a tiny _compiled_ wrapper executable, that can be used as a shebang interpreter. This is needed mostly on Darwin, where shebangs cannot point to scripts, [due to a limitation with the `execve`-syscall](https://stackoverflow.com/questions/67100831/macos-shebang-with-absolute-path-not-working). Compiled wrappers generated by `makeBinaryWrapper` can be inspected with `less <path-to-wrapper>` - by scrolling past the binary data you should be able to see the shell command that generated the executable and there see the environment variables that were injected into the wrapper.
++```shellSession
++$ text="stdenv is great"
++$ substituteStream text "variable 'text'" --replace-fail great amazing
++stdenv is amazing
++```
+ 
+-However, `makeWrapper` is more flexible and implements more arguments.
+-Use `makeWrapper` if you need the wrapper to use shell features (e.g. look up environment variables) at runtime.
+ 
+-### `remove-references-to -t` \<storepath\> [ `-t` \<storepath\> ... ] \<file\> ... {#fun-remove-references-to}
++### `consumeEntire` \<variable\> {#fun-consumeEntire}
+ 
+-Removes the references of the specified files to the specified store files. This is done without changing the size of the file by replacing the hash by `eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee`, and should work on compiled executables. This is meant to be used to remove the dependency of the output on inputs that are known to be unnecessary at runtime. Of course, reckless usage will break the patched programs.
+-To use this, add `removeReferencesTo` to `nativeBuildInputs`.
++Read the contents of standard input into a variable.
+ 
+-As `remove-references-to` is an actual executable and not a shell function, it can be used with `find`.
+-Example removing all references to the compiler in the output:
+-```nix
+-{
+-  postInstall = ''
+-    find "$out" -type f -exec remove-references-to -t ${stdenv.cc} '{}' +
+-  '';
+-}
++This function cannot be used to read binary files into variables.
++Due to how `bash` works, this function cannot be used in pipes either.
++
++Here's an example usage:
++
++```shellSession
++$ consumeEntire text <<< "Hello world!"
++$ echo "$text"
++Hello world!
+ ```
+ 
+-### `substitute` \<infile\> \<outfile\> \<subs\> {#fun-substitute}
++Multiline strings can be processed, too:
+ 
+-Performs string substitution on the contents of \<infile\>, writing the result to \<outfile\>. The substitutions in \<subs\> are of the following form:
++```shellSession
++$ consumeEntire more_text <<TEXT
++Here is a bunch of text!
++It may span multiple lines, too.
++TEXT
++$ echo "$more_text" | wc -l
++3
++```
++
++Usage in pipes is not possible:
++
++```shellSession
++$ echo "This is invalid" | consumeEntire piped_text
++$ echo "$piped_text"
++
++```
++
++
++### `substitute` \<infile\> \<outfile\> \<substitutions\> {#fun-substitute}
++
++Perform literal substitutions in the content of a file and write the output to another file.
++
++Performs string substitution on the contents of \<infile\>, writing the result to \<outfile\>.
++This is a dependency-free replacement for `sed -i ...`, unless you require regular expressions for substitutions.
++
++The substitutions in \<substitutions\> are of the following form:
+ 
+ #### `--replace-fail` \<s1\> \<s2\> {#fun-substitute-replace-fail}
+ 
+ Replace every occurrence of the string \<s1\> by \<s2\>.
+ Will error if no change is made.
+ 
++Here's an example usage:
++
++```shellSession
++$ echo "stdenv is pretty useful!" >| infile
++$ substitute infile outfile1 --replace-fail "pretty" "very"
++$ cat outfile1
++stdenv is very useful!
++$ substitute infile outfile2 --replace-fail "not" "very"
++substituteStream() in derivation hello-2.12.3: ERROR: pattern not doesn't match anything in file 'infile'
++$ cat outfile2
++
++```
++
+ #### `--replace-warn` \<s1\> \<s2\> {#fun-substitute-replace-warn}
+ 
+ Replace every occurrence of the string \<s1\> by \<s2\>.
+ Will print a warning if no change is made.
+ 
++Here's an example usage:
++
++```shellSession
++$ echo "stdenv is pretty useful!" >| infile
++$ substitute infile outfile1 --replace-warn "pretty" "very"
++$ cat outfile1
++stdenv is very useful!
++$ substitute infile outfile2 --replace-warn "not" "very"
++substituteStream() in derivation hello-2.12.3: WARNING: pattern not doesn't match anything in file 'infile'
++$ cat outfile2
++stdenv is pretty useful!
++```
++
+ #### `--replace-quiet` \<s1\> \<s2\> {#fun-substitute-replace-quiet}
+ 
+ Replace every occurrence of the string \<s1\> by \<s2\>.
+ Will do nothing if no change can be made.
+ 
++Here's an example usage:
++
++```shellSession
++$ echo "stdenv is pretty useful!" >| infile
++$ substitute infile outfile1 --replace-quiet "pretty" "very"
++$ cat outfile1
++stdenv is very useful!
++$ substitute infile outfile2 --replace-quiet "not" "very"
++$ cat outfile2
++stdenv is pretty useful!
++```
++
+ #### `--subst-var` \<varName\> {#fun-substitute-subst-var}
+ 
+-Replace every occurrence of `@varName@` by the contents of the environment variable \<varName\>. This is useful for generating files from templates, using `@...@` in the template as placeholders.
++Replace every occurrence of `@varName@` by the contents of the environment variable \<varName\>.
++This is useful for generating files from templates, using `@...@` in the template as placeholders.
++
++Here's an example usage:
++
++```shellSession
++$ echo "I like @LANGUAGE@" >| infile
++$ export LANGUAGE="nix"
++$ substitute infile outfile1 --subst-var LANGUAGE
++$ cat outfile1
++I like nix
++$ substitute infile outfile2 --subst-var LANGUAGE_X
++substituteStream() in derivation hello-2.12.3: ERROR: variable $LANGUAGE_X is unset
++$ cat outfile2
++
++```
+ 
+ #### `--subst-var-by` \<varName\> \<s\> {#fun-substitute-subst-var-by}
+ 
+ Replace every occurrence of `@varName@` by the string \<s\>.
+ 
 -Example:
--
--```shellSession
--$ configureFlags="--disable-static"
--$ prependToVar configureFlags --disable-dependency-tracking --enable-foo
--$ echo $configureFlags
----disable-dependency-tracking --enable-foo --disable-static
--```
--
--### `appendToVar` \<variableName\> \<elements...\> {#fun-appendToVar}
--
--Append elements to a variable.
--
--Example:
--
--```shellSession
--$ configureFlags="--disable-static"
--$ appendToVar configureFlags --disable-dependency-tracking --enable-foo
--$ echo $configureFlags
----disable-static --disable-dependency-tracking --enable-foo
--```
--
- ## Package setup hooks {#ssec-setup-hooks}
++Here's an example usage:
  
- Nix itself considers a build-time dependency as merely something that should previously be built and accessible at build time—packages themselves are on their own to perform any additional setup. In most cases, that is fine, and the downstream derivation can deal with its own dependencies. But for a few common tasks, that would result in almost every package doing the same sort of setup work—depending not on the package itself, but entirely on which dependencies were used.
+-```shell
+-substitute ./foo.in ./foo.out \
+-    --replace-fail /usr/bin/bar $bar/bin/bar \
+-    --replace-fail "a string containing spaces" "some other text" \
+-    --subst-var someVar
++```shellSession
++$ echo "I like @LANGUAGE@" >| infile
++$ substitute infile outfile1 --subst-var-by LANGUAGE nix
++$ cat outfile1
++I like nix
++```
++
++This is fully equivalent to:
++
++```shellSession
++$ echo "I like @LANGUAGE@" >| infile
++$ export LANGUAGE="nix"
++$ substitute infile outfile2 --subst-var LANGUAGE
++$ cat outfile2
++I like nix
+ ```
+ 
+ ### `substituteInPlace` \<multiple files\> \<subs\> {#fun-substituteInPlace}
+ 
+ Like `substitute`, but performs the substitutions in place on the files passed.
+ 
+-### `substituteAll` \<infile\> \<outfile\> {#fun-substituteAll}
++Here's an example usage:
++
++```shellSession
++$ cat <<TEXT >| infile
++stdenv is pretty useful!
++I like @LANGUAGE@
++TEXT
++$ substituteInPlace infile --replace-fail "pretty" "very" \
++    --subst-var-by "LANGUAGE" "nix"
++$ cat infile
++stdenv is very useful!
++I like nix
++```
+ 
+-Replaces every occurrence of `@varName@`, where \<varName\> is any environment variable, in \<infile\>, writing the result to \<outfile\>. For instance, if \<infile\> has the contents
+ 
+-```bash
+-#! @bash@/bin/sh
+-PATH=@coreutils@/bin
+-echo @foo@
++### `substituteAllStream` \<variable\> \<description\> {#fun-substituteAllStream}
++
++Perform placeholder substitutions from the environment in the string content of a variable and write the output to stdout.
++
++This function behaves like [`substituteStream`](#fun-substituteStream), but works with `@...@` placeholders and the environment only.
++It will replace every mention of `@...@` with the string content of the environment variable named after the word between `@`.
++
++Here's an example usage:
++```shellSession
++$ export real_home="your PC"
++$ text="I live in @real_home@"
++$ substituteAllStream text "variable 'text'"
++I live in your PC
+ ```
+ 
+-and the environment contains `bash=/nix/store/bmwp0q28cf21...-bash-3.2-p39` and `coreutils=/nix/store/68afga4khv0w...-coreutils-6.12`, but does not contain the variable `foo`, then the output will be
++Only variables names beginning with a lowercase letter are recognized:
+ 
+-```bash
+-#! /nix/store/bmwp0q28cf21...-bash-3.2-p39/bin/sh
+-PATH=/nix/store/68afga4khv0w...-coreutils-6.12/bin
+-echo @foo@
++```shellSession
++$ text="I live in @HOME@"
++$ substituteAllStream text "variable 'text'"
++I live in @HOME@
++```
++
++
++### `substituteAll` \<infile\> \<outfile\> {#fun-substituteAll}
++
++Perform placeholder substitutions from the environment in the content of a file and write the output to another file.
++
++This function behaves like [`substitute`](#fun-substitute), but works with `@...@` placeholders and the environment only.
++It will replace every mention of `@...@` with the string content of the environment variable named after the word between `@`.
++
++Here's an example usage:
++
++```shellSession
++$ export real_home="your PC"
++$ echo "I live in @real_home@" >| infile
++$ substituteAll infile outfile1
++$ cat outfile1
++I live in your PC
+ ```
+ 
+-That is, no substitution is performed for undefined variables.
++Only variables names beginning with a lowercase letter are recognized.
++
++```shellSession
++$ echo "I live in @HOME@" >| infile
++$ substituteAll infile outfile2
++$ cat outfile2
++I live in @HOME@
++```
+ 
+-Environment variables that start with an uppercase letter or an underscore are filtered out, to prevent global variables (like `HOME`) or private variables (like `__ETC_PROFILE_DONE`) from accidentally getting substituted. The variables also have to be valid bash "names", as defined in the bash manpage (alphanumeric or `_`, must not start with a number).
+ 
+ ### `substituteAllInPlace` \<file\> {#fun-substituteAllInPlace}
+ 
+-Like `substituteAll`, but performs the substitutions in place on the file \<file\>.
++Like [`substituteAll()`](#fun-substituteAll), but performs the substitutions in place on the file \<file\>.
++
++
++### `dumpVars` {#fun-dumpVars}
++
++Dump all environment variables to a file `env-vars` in the nix build directory.
++
++This function is useful for debugging broken Nix builds.
++If the build fails and the `-K` option is used, you can then go to the build directory and source the `env-vars` file to reproduce the environment used for building.
++Set `noDumpEnvVars` in the derivation to avoid this, and if for whatever reason `$NIX_BUILD_TOP` is not a directory, this function also does nothing.
++
++Here's an example usage:
++
++```shellSession
++$ dumpVars
++$ head -n3 "$NIX_BUILD_TOP/env-vars"
++declare -x NIX_ATTRS_JSON_FILE="/tmp/nix-shell-3367130-4226599534/.attrs.json"
++declare -x NIX_ATTRS_SH_FILE="/tmp/nix-shell-3367130-4226599534/.attrs.sh"
++declare -x NIX_BINTOOLS="/nix/store/gh235l7qzslq8lbmmldf1x7s90lvkqdh-binutils-wrapper-2.46"
++```
++
+ 
+ ### `stripHash` \<path\> {#fun-stripHash}
+ 
+-Strips the directory and hash part of a store path, outputting the name part to `stdout`. For example:
++Strips the directory and hash part of a store path, outputting the name part to `stdout`.
+ 
+-```bash
+-# prints coreutils-8.24
+-stripHash "/nix/store/9s9r019176g7cvn2nvcw41gsp862y6b4-coreutils-8.24"
++Here's an example usage:
++
++```shellSession
++$ echo "$NIX_CC"
++/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0
++$ stripHash "$NIX_CC"
++gcc-wrapper-16.2.0
+ ```
+ 
+ If you wish to store the result in another variable, then the following idiom may be useful:
+@@ -1627,6 +1791,144 @@ name="/nix/store/9s9r019176g7cvn2nvcw41gsp862y6b4-coreutils-8.24"
+ someVar=$(stripHash $name)
+ ```
+ 
++
++### `recordPropagatedDependencies` {#fun-recordPropagatedDependencies}
++
++Explicitly record propagated build dependencies in the derivations output files.
++
++This function is automatically called as part of [`fixupPhase`](#ssec-fixup-phase).
++It's part of the [dependency propagation mechanism](#ssec-stdenv-dependencies-propagated).
++You shouldn't normally need to call this on your own.
++
++
++### `unpackFile` \<archivefile\> {#fun-unpackFile}
++
++Unpack a source archive or nix store path.
++
++Archives with well-known extensions (like `.tar.gz`) are unpacked without touching the archives contents.
++Nix store paths are copied to a directory named after the store path.
++
++Here's an example usage for archives:
++
++```shellSession
++$ echo "$src"
++/nix/store/wj7phsmi7ncidl8k00p489krqss7n9sd-hello-2.12.3.tar.gz
++$ unpackFile "$src"
++unpacking source archive /nix/store/wj7phsmi7ncidl8k00p489krqss7n9sd-hello-2.12.3.tar.gz
++$ ls hello-2.12.3
++ABOUT-NLS  ChangeLog    INSTALL      NEWS        THANKS      build-aux  configure.ac  lib       man  tests
++AUTHORS    ChangeLog.O  Makefile.am  README      TODO        config.in  doc           m4        po
++COPYING    GNUmakefile  Makefile.in  README-dev  aclocal.m4  configure  hello.1       maint.mk  src
++```
++
++Here's an example usage for store paths:
++
++```shellSession
++$ echo "$NIX_CC"
++/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0
++$ unpackFile "$NIX_CC"
++unpacking source archive /nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0
++$ ls $(stripHash "$NIX_CC")
++bin  nix-support
++```
++
++
++### `runPhase` \<phase\> {#fun-runPhase}
++
++Run a specific phase of the standard environment build process.
++
++Compared to calling the phases directly, this function handles phase-specific variables (e.g. `dontUnpack`, `doCheck`, ...) and skips phases as requested.
++During the `unpackPhase`, it will also `cd` into the unpacked directory.
++
++Here's an example usage:
++
++```shellShession
++$ runPhase unpackPhase
++Running phase: unpackPhase
++unpacking source archive /nix/store/wj7phsmi7ncidl8k00p489krqss7n9sd-hello-2.12.3.tar.gz
++source root is hello-2.12.3
++setting SOURCE_DATE_EPOCH to timestamp 1773804383 of file "hello-2.12.3/ChangeLog
++$ runPhase patchPhase
++Running phase: patchPhase
++```
++
++
++### `printPhases` {#fun-printPhases}
++
++Print a list of all defined phases.
++
++This function is useful to interactively explore which phases will be run when realizing a derivation.
++
++Here's an example usage:
++
++```shellSession
++$ printPhases
++unpackPhase
++patchPhase
++updateAutotoolsGnuConfigScriptsPhase
++configurePhase
++buildPhase
++checkPhase
++installPhase
++fixupPhase
++installCheckPhase
++distPhase
++```
++
++
++### `makeWrapper` \<executable\> \<wrapperfile\> \<args\> {#fun-makeWrapper}
++
++Constructs a wrapper for a program with various possible arguments. It is defined as part of 2 setup-hooks named `makeWrapper` and `makeBinaryWrapper` that implement the same bash functions. Hence, to use it you have to add `makeWrapper` to your `nativeBuildInputs`. Here's an example usage:
++
++```bash
++# adds `FOOBAR=baz` to `$out/bin/foo`’s environment
++makeWrapper $out/bin/foo $wrapperfile --set FOOBAR baz
++
++# Prefixes the binary paths of `hello` and `git`
++# and suffixes the binary path of `xdg-utils`.
++# Be advised that paths often should be patched in directly
++# (via string replacements or in `configurePhase`).
++makeWrapper $out/bin/foo $wrapperfile \
++  --prefix PATH : ${lib.makeBinPath [ hello git ]} \
++  --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
++```
++
++Packages may expect or require other utilities to be available at runtime.
++`makeWrapper` can be used to add packages to a `PATH` environment variable local to a wrapper.
++
++Use `--prefix` to explicitly set dependencies in `PATH`.
++
++::: {.note}
++`--prefix` essentially hard-codes dependencies into the wrapper.
++They cannot be overridden without rebuilding the package.
++:::
++
++If dependencies should be resolved at runtime, use `--suffix` to append fallback values to `PATH`.
++
++There’s many more kinds of arguments, they are documented in `nixpkgs/pkgs/build-support/setup-hooks/make-wrapper.sh` for the `makeWrapper` implementation and in `nixpkgs/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh` for the `makeBinaryWrapper` implementation.
++
++`wrapProgram` is a convenience function you probably want to use most of the time, implemented by both `makeWrapper` and `makeBinaryWrapper`.
++
++Using the `makeBinaryWrapper` implementation is usually preferred, as it creates a tiny _compiled_ wrapper executable, that can be used as a shebang interpreter. This is needed mostly on Darwin, where shebangs cannot point to scripts, [due to a limitation with the `execve`-syscall](https://stackoverflow.com/questions/67100831/macos-shebang-with-absolute-path-not-working). Compiled wrappers generated by `makeBinaryWrapper` can be inspected with `less <path-to-wrapper>` - by scrolling past the binary data you should be able to see the shell command that generated the executable and there see the environment variables that were injected into the wrapper.
++
++However, `makeWrapper` is more flexible and implements more arguments.
++Use `makeWrapper` if you need the wrapper to use shell features (e.g. look up environment variables) at runtime.
++
++### `remove-references-to -t` \<storepath\> [ `-t` \<storepath\> ... ] \<file\> ... {#fun-remove-references-to}
++
++Removes the references of the specified files to the specified store files. This is done without changing the size of the file by replacing the hash by `eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee`, and should work on compiled executables. This is meant to be used to remove the dependency of the output on inputs that are known to be unnecessary at runtime. Of course, reckless usage will break the patched programs.
++To use this, add `removeReferencesTo` to `nativeBuildInputs`.
++
++As `remove-references-to` is an actual executable and not a shell function, it can be used with `find`.
++Example removing all references to the compiler in the output:
++```nix
++{
++  postInstall = ''
++    find "$out" -type f -exec remove-references-to -t ${stdenv.cc} '{}' +
++  '';
++}
++```
++
+ ### `wrapProgram` \<executable\> \<makeWrapperArgs\> {#fun-wrapProgram}
+ 
+ Convenience function for `makeWrapper` that replaces `<executable>` with a wrapper that executes the original program. It takes all the same arguments as `makeWrapper`, except for `--inherit-argv0` (used by the `makeBinaryWrapper` implementation) and `--argv0` (used by both `makeWrapper` and `makeBinaryWrapper` wrapper implementations).
 diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 93445dd2dc1c..d98529e08e48 100644
+index d98529e08e48..b9439a238eba 100644
 --- a/pkgs/stdenv/generic/setup.sh
 +++ b/pkgs/stdenv/generic/setup.sh
-@@ -43,6 +43,9 @@ else
-     : "${outputs:=out}"
- fi
+@@ -662,6 +662,8 @@ declare -a pkgHookVarVars=(pkgBuildHookVars pkgHostHookVars pkgTargetHookVars)
+ declare -a preFixupHooks fixupOutputHooks preConfigureHooks postFixupHooks postUnpackHooks unpackCmdHooks
  
-+# Get all outputs created by the derivation.
+ # Add env hooks for all sorts of deps with the specified host offset.
 +#
-+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-getAllOutputNames`
- getAllOutputNames() {
-     if [ -n "$__structuredAttrs" ]; then
-         echo "${!outputs[*]}"
-@@ -196,15 +199,9 @@ _logHook() {
- ######################################################################
- # Hook handling.
- 
--# Run all hooks with the specified name in the order in which they
--# were added, stopping if any fails (returns a non-zero exit
--# code). The hooks for <hookName> are the shell function or variable
--# <hookName>, and the values of the shell array ‘<hookName>Hooks’.
-+# Execute `hook` and the values in the array associated with it.
- #
--# Documented in:
--# - source: `doc/stdenv/stdenv.chapter.md`
--# - stable docs: https://nixos.org/manual/nixpkgs/stable/#fun-runHook
--# - unstable docs: https://nixos.org/manual/nixpkgs/unstable/#fun-runHook
-+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-runHook`
- runHook() {
-     local hookName="$1"
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-addEnvHooks`
+ addEnvHooks() {
+     local depHostOffset="$1"
      shift
-@@ -222,13 +219,9 @@ runHook() {
+@@ -700,6 +702,8 @@ declare -a allPlatOffsets=(-1 0 1)
+ # Mutually-recursively find all build inputs. See the dependency section of the
+ # stdenv chapter of the Nixpkgs manual for the specification this algorithm
+ # implements.
++#
++# This function is only used internally and not meant to be used by package authors.
+ findInputs() {
+     local -r pkg="$1"
+     local -r hostOffset="$2"
+@@ -832,6 +836,8 @@ for pkg in ${defaultBuildInputs[@]}; do
+ done
+ 
+ # Add package to the future PATH and run setup hooks
++#
++# This function is only used internally and not meant to be used by package authors.
+ activatePackage() {
+     local pkg="$1"
+     local -r hostOffset="$2"
+@@ -1016,6 +1022,9 @@ fi
+ # only log once, due to max logging limit on hydra
+ _substituteStream_has_warned_replace_deprecation=false
+ 
++# Perform literal substitutions in the string content of a variable and write the output to stdout.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-substituteStream`
+ substituteStream() {
+     local var=$1
+     local description=$2
+@@ -1082,8 +1091,9 @@ substituteStream() {
+     printf "%s" "${!var}"
  }
  
+-# put the content of a file in a variable
+-# fail loudly if provided with a binary (containing null bytes)
++# Read the contents of standard input into a variable.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-consumeEntire`
+ consumeEntire() {
+     # read returns non-0 on EOF, so we want read to fail
+     if IFS='' read -r -d '' "$1" ; then
+@@ -1092,6 +1102,9 @@ consumeEntire() {
+     fi
+ }
  
--# Run all hooks with the specified name, until one succeeds (returns a
--# zero exit code). If none succeed, return a non-zero exit code.
-+# Run all hooks that `runHook` would, but exit after the first successful hook.
- #
--# Documented in:
--# - source: `doc/stdenv/stdenv.chapter.md`
--# - stable docs: https://nixos.org/manual/nixpkgs/stable/#fun-runOneHook
--# - unstable docs: https://nixos.org/manual/nixpkgs/unstable/#fun-runOneHook
-+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-runOneHook`
- runOneHook() {
-     local hookName="$1"
-     shift
-@@ -289,15 +282,9 @@ _eval() {
- ######################################################################
- # Logging.
++# Perform literal substitutions in the content of a file and write the output to another file.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-substitute`
+ substitute() {
+     local input="$1"
+     local output="$2"
+@@ -1109,6 +1122,9 @@ substitute() {
+     substituteStream content "file '$input'" "$@" > "$output"
+ }
  
--# Prints a command such that all word splits are unambiguous. We need
--# to split the command in three parts because the middle format string
--# will be, and must be, repeated for each argument. The first argument
--# goes before the ':' and is just for convenience.
-+# Print a command without running it and mark word splits.
- #
--# Documented in:
--# - source: `doc/stdenv/stdenv.chapter.md`
--# - stable docs: https://nixos.org/manual/nixpkgs/stable/#fun-echoCmd
--# - unstable docs: https://nixos.org/manual/nixpkgs/unstable/#fun-echoCmd
-+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-echoCmd`
- echoCmd() {
-     printf "%s:" "$1"
-     shift
-@@ -349,7 +336,9 @@ trap "exitHandler" EXIT
- ######################################################################
- # Helper functions.
++# Like `substitute()` above, but performs the substitutions in place on the files passed.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-substituteInPlace`
+ substituteInPlace() {
+     local -a fileNames=()
+     for arg in "$@"; do
+@@ -1138,6 +1154,10 @@ _allFlags() {
+     done < <(awk 'BEGIN { for (v in ENVIRON) if (v ~ /^[a-z][a-zA-Z0-9_]*$/) print v }')
+ }
+ 
++# Perform placeholder substitutions from the environment in the string content of a variable and
++# write the output to stdout.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-substituteAllStream`
+ substituteAllStream() {
+     local -a args=()
+     _allFlags
+@@ -1145,8 +1165,10 @@ substituteAllStream() {
+     substituteStream "$1" "$2" "${args[@]}"
+ }
+ 
+-# Substitute all environment variables that start with a lowercase character and
+-# are valid Bash names.
++# Perform placeholder substitutions from the environment in the content of a file and write the
++# output to another file.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-substituteAll`
+ substituteAll() {
+     local input="$1"
+     local output="$2"
+@@ -1157,7 +1179,9 @@ substituteAll() {
+     substitute "$input" "$output" "${args[@]}"
+ }
  
 -
-+# Add an existing directory to a search-path-like variable using a custom delimiter.
++# Like `substituteAll()`, but performs the substitutions in place on the file.
 +#
-+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-addToSearchPathWithCustomDelimiter`
- addToSearchPathWithCustomDelimiter() {
-     local delimiter="$1"
-     local varName="$2"
-@@ -360,18 +349,16 @@ addToSearchPathWithCustomDelimiter() {
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-substituteAllInPlace`
+ substituteAllInPlace() {
+     local fileName="$1"
+     shift
+@@ -1169,11 +1193,9 @@ substituteAllInPlace() {
+ # What follows is the generic builder.
+ 
+ 
+-# This function is useful for debugging broken Nix builds. It dumps all environment variables to a
+-# file `env-vars' in the Nix build directory. If the build fails and the `-K' option is used,
+-# you can then go to the build directory and source the `env-vars' file to reproduce the environment
+-# used for building. Set `noDumpEnvVars` in the derivation to avoid this, and if for whatever reason
+-# `$NIX_BUILD_TOP` is not a directory, this function also does nothing.
++# Dump all environment variables to a file `env-vars` in the nix build directory.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-dumpVars`
+ dumpVars() {
+     if [[ "${noDumpEnvVars:-0}" != 1 && -d "$NIX_BUILD_TOP" ]]; then
+         # Set umask to create env-vars file with 0600 permissions (owner read/write only)
+@@ -1190,8 +1212,9 @@ dumpVars() {
+ }
+ 
+ 
+-# Utility function: echo the base name of the given path, with the
+-# prefix `HASH-' removed, if present.
++# Strips the directory and hash part of a store path, outputting the name part to stdout.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-stripHash`
+ stripHash() {
+     local strippedName casematchOpt=0
+     # On separate line for `set -e`
+@@ -1207,6 +1230,9 @@ stripHash() {
+ }
+ 
+ 
++# Explicitly record propagated build dependencies in the derivations output files.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-recordPropagatedDependencies`
+ recordPropagatedDependencies() {
+     # Propagate dependencies into the development output.
+     declare -ra flatVars=(
+@@ -1289,6 +1315,9 @@ _defaultUnpack() {
+ }
+ 
+ 
++# Unpack a source archive or nix store path.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-unpackFile`
+ unpackFile() {
+     curSrc="$1"
+     echo "unpacking source archive $curSrc"
+@@ -1299,6 +1328,9 @@ unpackFile() {
+ }
+ 
+ 
++# Unpack the source code of a package.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `ssec-unpack-phase`
+ unpackPhase() {
+     runHook preUnpack
+ 
+@@ -1374,6 +1406,9 @@ unpackPhase() {
+ }
+ 
+ 
++# Apply the list of patches defined in the `patches` variable.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `ssec-patch-phase`
+ patchPhase() {
+     runHook prePatch
+ 
+@@ -1410,6 +1445,7 @@ patchPhase() {
+ }
+ 
+ 
++# This function is only used internally and not meant to be used by package authors.
+ fixLibtool() {
+     local search_path
+     for flag in $NIX_LDFLAGS; do
+@@ -1426,6 +1462,9 @@ fixLibtool() {
+ }
+ 
+ 
++# Prepare the source tree for building.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `ssec-configure-phase`
+ configurePhase() {
+     runHook preConfigure
+ 
+@@ -1509,6 +1548,9 @@ configurePhase() {
+ }
+ 
+ 
++# Build (e.g. compile) the package.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `build-phase`
+ buildPhase() {
+     runHook preBuild
+ 
+@@ -1533,6 +1575,9 @@ buildPhase() {
+ }
+ 
+ 
++# Check whether the package was built correctly by running its test suite.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `ssec-check-phase`
+ checkPhase() {
+     runHook preCheck
+ 
+@@ -1573,6 +1618,9 @@ checkPhase() {
+ }
+ 
+ 
++# Install the package in the nix store under `out`.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `ssec-install-phase`
+ installPhase() {
+     runHook preInstall
+ 
+@@ -1605,9 +1653,9 @@ installPhase() {
+ }
+ 
+ 
+-# The fixup phase performs generic, package-independent stuff, like
+-# stripping binaries, running patchelf and setting
+-# propagated-build-inputs.
++# Perform (Nix-specific) post-processing actions on the files installed under `$out`.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `ssec-fixup-phase`
+ fixupPhase() {
+     # Make sure everything is writable so "strip" et al. work.
+     local output
+@@ -1660,6 +1708,9 @@ fixupPhase() {
+ }
+ 
+ 
++# Check whether the package was installed correctly.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `ssec-installCheck-phase`
+ installCheckPhase() {
+     runHook preInstallCheck
+ 
+@@ -1689,6 +1740,9 @@ installCheckPhase() {
+ }
+ 
+ 
++# Produce a source distribution of the package.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `ssec-distribution-phase`
+ distPhase() {
+     runHook preDist
+ 
+@@ -1711,6 +1765,7 @@ distPhase() {
+ }
+ 
+ 
++# This function is only used internally and not meant to be used by package authors.
+ showPhaseHeader() {
+     local phase="$1"
+     echo "Running phase: $phase"
+@@ -1724,6 +1779,7 @@ showPhaseHeader() {
+ }
+ 
+ 
++# This function is only used internally and not meant to be used by package authors.
+ showPhaseFooter() {
+     local phase="$1"
+     local startTime="$2"
+@@ -1741,6 +1797,9 @@ showPhaseFooter() {
+ }
+ 
+ 
++# Run a specific phase of the standard environment build process.
++#
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-runPhase`
+ runPhase() {
+     local curPhase="$*"
+     if [[ "$curPhase" = unpackPhase && -n "${dontUnpack:-}" ]]; then return; fi
+@@ -1775,6 +1834,7 @@ runPhase() {
      fi
  }
  
-+# Add an existing directory to a search-path-like variable.
-+#
-+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-addToSearchPath`
- addToSearchPath() {
-     addToSearchPathWithCustomDelimiter ":" "$@"
- }
- 
--# Prepend elements to variable "$1", which may come from an attr.
-+# Prepend elements to a variable.
- #
--# This is useful in generic setup code, which must (for now) support
--# both derivations with and without __structuredAttrs true, so the
--# variable may be an array or a space-separated string.
--#
--# Expressions for individual packages should simply switch to array
--# syntax when they switch to setting __structuredAttrs = true.
-+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-prependToVar`
- prependToVar() {
-     local -n nameref="$1"
-     local useArray type
-@@ -404,7 +391,9 @@ prependToVar() {
++# This function is only used internally and not meant to be used by package authors.
+ definePhases() {
+     # only defines phases if it is not already defined
+     if [ -z "${phases[*]:-}" ]; then
+@@ -1785,6 +1845,9 @@ definePhases() {
      fi
  }
  
--# Same as above
-+# Append elements to a variable.
++# Print a list of all defined phases.
 +#
-+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-appendToVar`
- appendToVar() {
-     local -n nameref="$1"
-     local useArray type
-@@ -439,8 +428,7 @@ appendToVar() {
- 
- # Accumulate flags from the named variables $2+ into the indexed array $1.
- #
--# Arrays are simply concatenated, strings are split on whitespace.
--# Default values can be passed via name=default.
-+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-concatTo`
- concatTo() {
-     local -
-     set -o noglob
-@@ -474,21 +462,8 @@ concatTo() {
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-printPhases`
+ printPhases() {
+     definePhases
+     # one phase per line, to make it easy to consume with tools like xargs
+@@ -1795,6 +1858,9 @@ printPhases() {
+     done
  }
  
- # Concatenate a list of strings ($2) with a separator ($1) between each element.
--# The list can be an indexed array of strings or a single string. A single string
--# is split on spaces and then concatenated with the separator.
--#
--# $ flags="lorem ipsum dolor sit amet"
--# $ concatStringsSep ";" flags
--# lorem;ipsum;dolor;sit;amet
- #
--# $ flags=("lorem ipsum" "dolor" "sit amet")
--# $ concatStringsSep ";" flags
--# lorem ipsum;dolor;sit amet
--#
--# Also supports multi-character separators;
--# $ flags=("lorem ipsum" "dolor" "sit amet")
--# $ concatStringsSep " and " flags
--# lorem ipsum and dolor and sit amet
-+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-concatStringsSep`
- concatStringsSep() {
-     local sep="$1"
-     local name="$2"
-@@ -524,6 +499,8 @@ _addRpathPrefix() {
- }
- 
- # Return success if the specified file is an ELF object.
++# Manually build a package.
 +#
-+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-isELF`
- isELF() {
-     local fn="$1"
-     local fd
-@@ -535,6 +512,8 @@ isELF() {
- }
- 
- # Return success if the specified file is a Mach-O object.
-+#
-+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-isMachO`
- isMachO() {
-     local fn="$1"
-     local fd
-@@ -562,8 +541,9 @@ isMachO() {
-     fi
- }
- 
--# Return success if the specified file is a script (i.e. starts with
--# "#!").
-+# Return success if the specified file is a script (i.e. starts with "#!").
-+#
-+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-isScript`
- isScript() {
-     local fn="$1"
-     local fd
-@@ -574,12 +554,17 @@ isScript() {
-     if [[ "$magic" =~ \#! ]]; then return 0; else return 1; fi
- }
- 
--# printf unfortunately will print a trailing newline regardless
-+# Print each argument on a separate line.
-+#
-+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-printLines`
- printLines() {
-     (( "$#" > 0 )) || return 0
-     printf '%s\n' "$@"
- }
- 
-+# Print each argument separated by a space character.
-+#
-+# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `fun-printWords`
- printWords() {
-     (( "$#" > 0 )) || return 0
-     printf '%s ' "$@"
++# Documented in: `../../../doc/stdenv/stdenv.chapter.md`, see `sec-building-stdenv-package-in-nix-shell`
+ genericBuild() {
+     # variable used by our gzip wrapper to add -n.
+     # gzip is in common-path.nix and is added to nix-shell but we only want to change its behaviour in nix builds. do not move to a setupHook in gzip.
