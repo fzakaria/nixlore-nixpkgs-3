@@ -1,275 +1,282 @@
 From: "OliMoli" <olimoli@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/scroll: init
-Date: Wed, 22 Jul 2026 19:27:51 +0000
-Message-ID: <544657.patch.c2886fde3489@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/scroll: add scroll
+Date: Wed, 22 Jul 2026 19:27:52 +0000
+Message-ID: <544657.patch.05cd813c9787@nixpkgs.nixlore.dev>
 In-Reply-To: <544657@nixpkgs.nixlore.dev>
 References: <544657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657/commits/c2886fde34895619f99bde1f595f050a7c141fde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657/commits/05cd813c9787c4fd03d3232608ca3841102b883f
 X-GitHub-Login: Diax170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2611.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/programs/wayland/scroll.nix     | 223 ++++++++++++++++++
- 3 files changed, 226 insertions(+)
- create mode 100644 nixos/modules/programs/wayland/scroll.nix
+ nixos/tests/all-tests.nix                    |   1 +
+ nixos/tests/scroll.nix                       | 222 +++++++++++++++++++
+ pkgs/by-name/sc/scroll-unwrapped/package.nix |   3 +-
+ 3 files changed, 225 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/scroll.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index d4db3c192897..6d8b4210004b 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -87,6 +87,8 @@
- 
- - [compsize](https://github.com/kilobyte/compsize), a setcap wrapper for the `compsize` package, a CLI utility to inspect compression types and ratios on Btrfs filesystems. Available as [programs.compsize](#opt-programs.compsize.enable).
- 
-+- [scroll](https://github.com/dawsers/scroll), a [Sway](https://swaywm.org) fork with a scrolling tiling layout. Available as [programs.scroll](#opt-programs.scroll.enable)
-+
- - [tranquil](https://tangled.org/tranquil.farm/tranquil-pds) is an ATProto PDS (personal data server) implementation in Rust. A featureful, spec conscious and community driven alternative to the Bluesky reference implementation PDS. Available as [services.tranquil-pds](#opt-services.tranquil-pds.enable).
- 
- - [Zerobyte](https://github.com/nicotsx/zerobyte), backup automation for self-hosters built on top of restic, with a web interface to schedule, manage and monitor encrypted backups. Available as [services.zerobyte](#opt-services.zerobyte.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 9aa75d68218f..3b39bd8e7dff 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -383,6 +383,7 @@
-   ./programs/wayland/noctalia.nix
-   ./programs/wayland/pinnacle.nix
-   ./programs/wayland/river.nix
-+  ./programs/wayland/scroll.nix
-   ./programs/wayland/sway.nix
-   ./programs/wayland/umbriel.nix
-   ./programs/wayland/uwsm.nix
-diff --git a/nixos/modules/programs/wayland/scroll.nix b/nixos/modules/programs/wayland/scroll.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index d428fc904590..e0fcc2256c54 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1700,6 +1700,7 @@ in
+   scanservjs = runTest ./scanservjs.nix;
+   schleuder = runTest ./schleuder.nix;
+   scion-freestanding-deployment = runTest ./scion/freestanding-deployment;
++  scroll = runTest ./scroll.nix;
+   scrutiny = runTest ./scrutiny.nix;
+   scx-loader = runTest ./scx-loader.nix;
+   sddm = import ./sddm.nix { inherit runTest; };
+diff --git a/nixos/tests/scroll.nix b/nixos/tests/scroll.nix
 new file mode 100644
-index 000000000000..0e9b43a85b35
+index 000000000000..7454b7e660f1
 --- /dev/null
-+++ b/nixos/modules/programs/wayland/scroll.nix
-@@ -0,0 +1,223 @@
++++ b/nixos/tests/scroll.nix
+@@ -0,0 +1,222 @@
++{ pkgs, lib, ... }:
 +{
-+  config,
-+  lib,
-+  pkgs,
-+  modulesPath,
-+  ...
-+}:
-+let
-+  cfg = config.programs.scroll;
-+
-+  wayland-lib = import (modulesPath + "/programs/wayland/lib.nix") { inherit lib; };
-+in
-+{
-+  options.programs.scroll = {
-+    enable = lib.mkEnableOption ''
-+      scroll, a fork of Sway (an i3-compatible Wayland compositor) with a scrolling
-+      tiling layout.
-+    '';
-+
-+    package =
-+      lib.mkPackageOption pkgs "scroll" {
-+        nullable = true;
-+        extraDescription = ''
-+          If the package is not overridable with `extraSessionCommands`, `extraOptions`,
-+          `withBaseWrapper`, `withGtkWrapper`, `enableXWayland` and `isNixOS`,
-+          then the module options {option}`wrapperFeatures`, {option}`extraSessionCommands`,
-+          {option}`extraOptions` and {option}`xwayland` will have no effect.
-+
-+          Set to `null` to not add any scroll package to your path.
-+          This should be done if you want to use the Home Manager module to install scroll.
-+        '';
-+      }
-+      // {
-+        apply =
-+          p:
-+          if p == null then
-+            null
-+          else
-+            wayland-lib.genFinalPackage p {
-+              extraSessionCommands = cfg.extraSessionCommands;
-+              extraOptions = cfg.extraOptions;
-+              withBaseWrapper = cfg.wrapperFeatures.base;
-+              withGtkWrapper = cfg.wrapperFeatures.gtk;
-+              enableXWayland = cfg.xwayland.enable;
-+              isNixOS = true;
-+            };
-+      };
-+
-+    wrapperFeatures = {
-+      base =
-+        lib.mkEnableOption ''
-+          the base wrapper to execute extra session commands and prepend a
-+          dbus-run-session to the scroll command''
-+        // {
-+          default = true;
-+        };
-+      gtk = lib.mkEnableOption ''
-+        the wrapGAppsHook wrapper to execute scroll with required environment
-+        variables for GTK applications'';
-+    };
-+
-+    extraSessionCommands = lib.mkOption {
-+      type = lib.types.lines;
-+      default = "";
-+      example = ''
-+        # Sway/Scroll needs its environment variables here
-+        # Set GTK theme
-+        export GTK_THEME=Adwaita-dark
-+        # Tell QT, GDK and others to use the Wayland backend by default, X11 if not available
-+        export QT_QPA_PLATFORM="wayland;xcb"
-+        export GDK_BACKEND="wayland,x11"
-+        export SDL_VIDEODRIVER=wayland
-+        export CLUTTER_BACKEND=wayland
-+
-+        # XDG desktop variables to set scroll as the desktop
-+        export XDG_CURRENT_DESKTOP=scroll
-+        export XDG_SESSION_TYPE=wayland
-+        export XDG_SESSION_DESKTOP=scroll
-+
-+        # Configure Electron to use Wayland instead of X11
-+        export ELECTRON_OZONE_PLATFORM_HINT=wayland
-+
-+        export QT_WAYLAND_DISABLE_WINDOWDECORATION=1 # Disables window decorations on Qt applications
-+        export QT_QPA_PLATFORMTHEME=qt6ct
-+        # This is to (temporarily) fix font rendering on QWebEngineView 6
-+        # (qutebrowser, goldendict etc.)
-+        # https://bugreports.qt.io/browse/QTBUG-113574
-+        export QT_SCALE_FACTOR_ROUNDING_POLICY=RoundPreferFloor
-+
-+        # If you use a Nvidia card
-+        # NVIDIA environment variables
-+        export LIBVA_DRIVER_NAME=nvidia
-+        export GBM_BACKEND=nvidia-drm
-+        export __GLX_VENDOR_LIBRARY_NAME=nvidia
-+
-+        export XCURSOR_THEME=Adwaita
-+        export XCURSOR_SIZE=24
-+      '';
-+      description = ''
-+        Shell commands executed just before scroll is started. See
-+        <https://github.com/swaywm/sway/wiki/Running-programs-natively-under-wayland>,
-+        <https://github.com/swaywm/wlroots/blob/master/docs/env_vars.md>
-+        and <https://github.com/dawsers/scroll#environment-variables>
-+        for some useful environment variables.
-+      '';
-+    };
-+
-+    extraOptions = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-+      default = [ ];
-+      example = [
-+        "--verbose"
-+        "--debug"
-+        # --unsupported-gpu isn't required on Scroll
-+      ];
-+      description = ''
-+        Command line arguments passed to launch scroll.
-+      '';
-+    };
-+
-+    xwayland.enable = lib.mkEnableOption "XWayland" // {
-+      default = true;
-+    };
-+
-+    extraPackages = lib.mkOption {
-+      type = with lib.types; listOf package;
-+      # Packages used in default config + portals recommended by the readme
-+      default = with pkgs; [
-+        brightnessctl
-+        kitty
-+        grim
-+        pulseaudio
-+        swayidle
-+        swaylock
-+        wmenu
-+      ];
-+      defaultText = lib.literalExpression ''
-+        with pkgs; [ brightnessctl kitty grim pulseaudio swayidle swaylock wmenu xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr slurp ];
-+      '';
-+      example = lib.literalExpression ''
-+        with pkgs; [ i3status i3status-rust termite rofi light ]
-+      '';
-+      description = ''
-+        Extra packages to be installed system wide. See
-+        <https://github.com/swaywm/sway/wiki/Useful-add-ons-for-sway> and
-+        <https://github.com/swaywm/sway/wiki/i3-Migration-Guide#common-x11-apps-used-on-i3-with-wayland-alternatives>
-+        for a list of useful software.
-+      '';
-+    };
++  name = "scroll";
++  meta = {
++    maintainers = with lib.maintainers; [ olimoli ];
 +  };
 +
-+  config = lib.mkIf cfg.enable (
-+    lib.mkMerge [
-+      {
-+        assertions = [
-+          {
-+            assertion = cfg.extraSessionCommands != "" -> cfg.wrapperFeatures.base;
-+            message = ''
-+              The extraSessionCommands for scroll will not be run if wrapperFeatures.base is disabled.
-+            '';
-+          }
++  # testScriptWithTypes:49: error: Cannot call function of unknown type
++  #           (machine.succeed if succeed else machine.execute)(
++  #           ^
++  # Found 1 error in 1 file (checked 1 source file)
++  skipTypeCheck = true;
++
++  nodes.machine =
++    { config, ... }:
++    {
++      # Automatically login on tty1 as a normal user:
++      imports = [ ./common/user-account.nix ];
++      services.getty.autologinUser = "alice";
++
++      environment = {
++        # For glinfo and wayland-info:
++        systemPackages = with pkgs; [
++          mesa-demos
++          wayland-utils
++          alacritty
++          foot
++          swaylock
 +        ];
++        # Use a fixed SWAYSOCK path (for swaymsg):
++        variables = {
++          "SWAYSOCK" = "/tmp/scroll-ipc.sock";
++          "SCROLLSOCK" = "/tmp/scroll-ipc.sock";
++          # TODO: Investigate if we can get hardware acceleration to work (via
++          # virtio-gpu and Virgil). We currently have to use the Pixman software
++          # renderer since the GLES2 renderer doesn't work inside the VM (even
++          # with WLR_RENDERER_ALLOW_SOFTWARE):
++          # "WLR_RENDERER_ALLOW_SOFTWARE" = "1";
++          "WLR_RENDERER" = "pixman";
++        };
++        # For convenience:
++        shellAliases = {
++          test-x11 = "glinfo | tee /tmp/test-x11.out && touch /tmp/test-x11-exit-ok";
++          test-wayland = "wayland-info | tee /tmp/test-wayland.out && touch /tmp/test-wayland-exit-ok";
++        };
 +
-+        warnings =
-+          lib.mkIf
-+            (
-+              (lib.elem "nvidia" config.services.xserver.videoDrivers)
-+              && (lib.versionOlder (lib.versions.major (lib.getVersion config.hardware.nvidia.package)) "551")
-+            )
-+            [
-+              "Using scroll with Nvidia driver version <= 550 may result in a poor experience. Configure hardware.nvidia.package to use a newer version, or alternatively switch to using Nouveau."
-+            ];
-+
-+        environment = {
-+          systemPackages = lib.optional (cfg.package != null) cfg.package ++ cfg.extraPackages;
-+
-+          # include the default sway wallpapers because they're apparently still here
-+          pathsToLink = lib.optional (cfg.package != null) "/share/backgrounds/scroll";
-+
-+          etc = {
-+            "scroll/config.d/nixos.conf".source = pkgs.writeText "nixos.conf" ''
-+              # Import the most important environment variables into the D-Bus and systemd
-+              # user environments (e.g. required for screen sharing and Pinentry prompts):
-+              exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY I3SOCK SWAYSOCK SCROLLSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE PATH NIXOS_OZONE_WL XCURSOR_THEME XCURSOR_SIZE
-+              # enable systemd-integration
-+              exec "systemctl --user import-environment {,WAYLAND_}DISPLAY I3SOCK SWAYSOCK SCROLLSOCK; systemctl --user start scroll-session.target"
-+              exec scrollmsg -t subscribe '["shutdown"]' && systemctl --user stop scroll-session.target
-+            '';
-+          }
-+          // lib.optionalAttrs (cfg.package != null) {
-+            "scroll/config".source = lib.mkOptionDefault "${cfg.package}/etc/scroll/config";
++        # To help with OCR:
++        etc."xdg/foot/foot.ini".text = lib.generators.toINI { } {
++          main = {
++            font = "inconsolata:size=14";
++          };
++          colors = rec {
++            foreground = "000000";
++            background = "ffffff";
++            regular2 = foreground;
 +          };
 +        };
 +
-+        systemd.user.targets.scroll-session = {
-+          description = "scroll compositor session";
-+          documentation = [ "man:systemd.special(7)" ];
-+          bindsTo = [ "graphical-session.target" ];
-+          wants = [ "graphical-session-pre.target" ];
-+          after = [ "graphical-session-pre.target" ];
-+        };
++        etc."gpg-agent.conf".text = ''
++          pinentry-timeout 86400
++        '';
++      };
 +
-+        # To make a scroll session available if a display manager like SDDM is enabled:
-+        services.displayManager.sessionPackages = lib.optional (cfg.package != null) cfg.package;
++      fonts.packages = [ pkgs.inconsolata ];
 +
-+        # Set up XDG portal config how it's suggested in the readme
-+        xdg.portal.config.scroll = {
-+          default = [ "gtk" ];
-+          "org.freedesktop.impl.portal.ScreenCast" = "wlr";
-+          "org.freedesktop.impl.portal.Screenshot" = "wlr";
-+          "org.freedesktop.impl.portal.Inhibit" = "none";
-+        };
-+      }
++      # Automatically configure and start scroll when logging in on tty1:
++      programs.bash.loginShellInit = ''
++        if [ "$(tty)" = "/dev/tty1" ]; then
++          set -e
 +
-+      (import ./wayland-session.nix {
-+        inherit lib pkgs;
-+        enableXWayland = cfg.xwayland.enable;
-+      })
-+    ]
-+  );
++          # Create custom minimal config to prevent conflicts
++          # Heredocs wouldn't work for some reason
++          mkdir -p ~/.config/scroll
++          echo 'bindsym Mod1+3 workspace 3' > ~/.config/scroll/config
++          echo 'bindsym Mod1+Return exec foot' >> ~/.config/scroll/config
++          echo 'bindsym Mod1+Backspace kill' >> ~/.config/scroll/config
++          echo 'bar position top' >> ~/.config/scroll/config
++          echo 'include /etc/scroll/config.d/*.conf' >> ~/.config/scroll/config
 +
-+  meta.maintainers = with lib.maintainers; [ olimoli ];
++          scroll --validate
++          scroll && touch /tmp/scroll-exit-ok
++        fi
++      '';
++
++      programs.scroll = {
++        enable = true;
++        extraPackages = [ ];
++      };
++
++      # To test pinentry via gpg-agent:
++      programs.gnupg.agent.enable = true;
++
++      # Need to switch to a different GPU driver than the default one (-vga std) so that scroll can launch:
++      virtualisation.qemu.options = [ "-vga none -device virtio-gpu-pci" ];
++    };
++
++  testScript =
++    { nodes, ... }:
++    ''
++      import shlex
++      import json
++
++      q = shlex.quote
++      NODE_GROUPS = ["nodes", "floating_nodes"]
++
++
++      def scrollmsg(command: str = "", succeed=True, type="command"):
++          assert command != "" or type != "command", "Must specify command or type"
++          shell = q(f"scrollmsg -t {q(type)} -- {q(command)}")
++          with machine.nested(
++              f"sending scrollmsg {shell!r}" + " (allowed to fail)" * (not succeed)
++          ):
++              ret = (machine.succeed if succeed else machine.execute)(
++                  f"su - alice -c {shell}"
++              )
++
++          # execute also returns a status code, but disregard.
++          if not succeed:
++              _, ret = ret
++
++          if not succeed and not ret:
++              return None
++
++          parsed = json.loads(ret)
++          return parsed
++
++
++      def walk(tree):
++          yield tree
++          for group in NODE_GROUPS:
++              for node in tree.get(group, []):
++                  yield from walk(node)
++
++
++      def wait_for_window(pattern):
++          def func(last_chance):
++              nodes = (
++                  node["name"]
++                  for node in walk(scrollmsg(type="get_tree"))
++                  if node.get("name") is not None
++              )
++
++              if last_chance:
++                  nodes = list(nodes)
++                  machine.log(f"Last call! Current list of windows: {nodes}")
++
++              return any(pattern in name for name in nodes)
++
++          retry(func)
++
++      start_all()
++      machine.wait_for_unit("multi-user.target")
++
++      # To check the version:
++      print(machine.succeed("scroll --version"))
++
++      # Wait for scroll to complete startup:
++      machine.wait_for_file("/run/user/1000/wayland-1")
++      machine.wait_for_file("/tmp/scroll-ipc.sock")
++
++      # Test XWayland (foot does not support X):
++      scrollmsg("exec WINIT_UNIX_BACKEND=x11 WAYLAND_DISPLAY= alacritty")
++      wait_for_window("alice@machine")
++      machine.send_chars("test-x11\n")
++      machine.wait_for_file("/tmp/test-x11-exit-ok")
++      print(machine.succeed("cat /tmp/test-x11.out"))
++      machine.copy_from_machine("/tmp/test-x11.out")
++      machine.screenshot("alacritty_glinfo")
++      machine.succeed("pkill alacritty")
++
++      # Start a terminal (foot) on workspace 3:
++      machine.send_key("alt-3")
++      machine.sleep(3)
++      machine.send_key("alt-ret")
++      wait_for_window("alice@machine")
++      machine.send_chars("test-wayland\n")
++      machine.wait_for_file("/tmp/test-wayland-exit-ok")
++      print(machine.succeed("cat /tmp/test-wayland.out"))
++      machine.copy_from_machine("/tmp/test-wayland.out")
++      machine.screenshot("foot_wayland_info")
++      machine.send_key("alt-backspace")
++      machine.wait_until_fails("pgrep foot")
++
++      # Test gpg-agent starting pinentry-gnome3 via D-Bus (tests if
++      # $WAYLAND_DISPLAY is correctly imported into the D-Bus user env):
++      scrollmsg("exec mkdir -p ~/.gnupg")
++      scrollmsg("exec cp /etc/gpg-agent.conf ~/.gnupg")
++
++      scrollmsg("exec DISPLAY=INVALID gpg --no-tty --yes --quick-generate-key test", succeed=False)
++      machine.wait_until_succeeds("pgrep --exact gpg")
++      wait_for_window("gpg")
++      machine.succeed("pgrep --exact gpg")
++      machine.screenshot("gpg_pinentry")
++      machine.send_key("alt-backspace")
++      machine.wait_until_fails("pgrep --exact gpg")
++
++
++      ${lib.optionalString pkgs.stdenv.hostPlatform.isx86_64 ''
++        # Test scrollnag:
++        # Broken on aarch64-linux, see https://github.com/NixOS/nixpkgs/issues/416217
++        def get_height():
++            return [node['rect']['height'] for node in walk(scrollmsg(type="get_tree")) if node['focused']][0]
++
++        before = get_height()
++        scrollmsg("exec scrollnag -m testing")
++        retry(lambda _: get_height() < before)
++        machine.screenshot("scroll_exit")
++      ''}
++
++      scrollmsg("exec swaylock")
++      machine.wait_until_succeeds("pgrep -xf swaylock")
++      machine.sleep(3)
++      machine.send_chars("${nodes.machine.users.users.alice.password}")
++      machine.send_key("ret")
++      machine.wait_until_fails("pgrep -xf swaylock")
++
++      # Exit scroll and verify process exit status 0:
++      scrollmsg("exit", succeed=False)
++      machine.wait_until_fails("pgrep -xf scroll")
++      machine.wait_for_file("/tmp/scroll-exit-ok")
++    '';
 +}
+diff --git a/pkgs/by-name/sc/scroll-unwrapped/package.nix b/pkgs/by-name/sc/scroll-unwrapped/package.nix
+index 59db7472c503..d97dd12952c0 100644
+--- a/pkgs/by-name/sc/scroll-unwrapped/package.nix
++++ b/pkgs/by-name/sc/scroll-unwrapped/package.nix
+@@ -4,6 +4,7 @@
+   stdenv,
+   fetchFromGitHub,
+   wlroots_0_20,
++  nixosTests,
+   # Scroll-specific:
+   glslang,
+   hwdata,
+@@ -73,7 +74,7 @@ sway-unwrapped.overrideAttrs (
+       "-Dc_args=-Wno-error=maybe-uninitialized"
+     ];
+ 
+-    passthru.tests = { };
++    passthru.tests.basic = nixosTests.scroll;
+ 
+     meta = {
+       description = "Sway fork with a scrolling tiling layout";
