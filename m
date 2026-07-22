@@ -1,154 +1,275 @@
 From: "OliMoli" <olimoli@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] scroll: init at 1.12.22
-Date: Wed, 22 Jul 2026 19:27:50 +0000
-Message-ID: <544657.patch.6df6669a4ba9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/scroll: init
+Date: Wed, 22 Jul 2026 19:27:51 +0000
+Message-ID: <544657.patch.a918967fe616@nixpkgs.nixlore.dev>
 In-Reply-To: <544657@nixpkgs.nixlore.dev>
 References: <544657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657/commits/6df6669a4ba930d159a25092b0c5c00f5617668b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657/commits/a918967fe616c620429b5006e6c53f0ce1de0dc1
 X-GitHub-Login: Diax170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scroll-unwrapped/package.nix | 96 ++++++++++++++++++++
- pkgs/by-name/sc/scroll/package.nix           | 25 +++++
- 2 files changed, 121 insertions(+)
- create mode 100644 pkgs/by-name/sc/scroll-unwrapped/package.nix
- create mode 100644 pkgs/by-name/sc/scroll/package.nix
+ .../manual/release-notes/rl-2611.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/programs/wayland/scroll.nix     | 223 ++++++++++++++++++
+ 3 files changed, 226 insertions(+)
+ create mode 100644 nixos/modules/programs/wayland/scroll.nix
 
-diff --git a/pkgs/by-name/sc/scroll-unwrapped/package.nix b/pkgs/by-name/sc/scroll-unwrapped/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index d4db3c192897..6d8b4210004b 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -87,6 +87,8 @@
+ 
+ - [compsize](https://github.com/kilobyte/compsize), a setcap wrapper for the `compsize` package, a CLI utility to inspect compression types and ratios on Btrfs filesystems. Available as [programs.compsize](#opt-programs.compsize.enable).
+ 
++- [scroll](https://github.com/dawsers/scroll), a [Sway](https://swaywm.org) fork with a scrolling tiling layout. Available as [programs.scroll](#opt-programs.scroll.enable)
++
+ - [tranquil](https://tangled.org/tranquil.farm/tranquil-pds) is an ATProto PDS (personal data server) implementation in Rust. A featureful, spec conscious and community driven alternative to the Bluesky reference implementation PDS. Available as [services.tranquil-pds](#opt-services.tranquil-pds.enable).
+ 
+ - [Zerobyte](https://github.com/nicotsx/zerobyte), backup automation for self-hosters built on top of restic, with a web interface to schedule, manage and monitor encrypted backups. Available as [services.zerobyte](#opt-services.zerobyte.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 9aa75d68218f..3b39bd8e7dff 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -383,6 +383,7 @@
+   ./programs/wayland/noctalia.nix
+   ./programs/wayland/pinnacle.nix
+   ./programs/wayland/river.nix
++  ./programs/wayland/scroll.nix
+   ./programs/wayland/sway.nix
+   ./programs/wayland/umbriel.nix
+   ./programs/wayland/uwsm.nix
+diff --git a/nixos/modules/programs/wayland/scroll.nix b/nixos/modules/programs/wayland/scroll.nix
 new file mode 100644
-index 000000000000..59db7472c503
+index 000000000000..0e9b43a85b35
 --- /dev/null
-+++ b/pkgs/by-name/sc/scroll-unwrapped/package.nix
-@@ -0,0 +1,96 @@
++++ b/nixos/modules/programs/wayland/scroll.nix
+@@ -0,0 +1,223 @@
 +{
-+  sway-unwrapped,
++  config,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  wlroots_0_20,
-+  # Scroll-specific:
-+  glslang,
-+  hwdata,
-+  lua54Packages,
-+  vulkan-loader,
-+  xwayland,
-+  seatd,
-+  lcms,
-+  libdisplay-info,
-+  libxcb-render-util,
-+  libxcb-errors,
-+  libliftoff,
-+  libgbm,
-+  readline,
-+  # Used by the NixOS module:
-+  isNixOS ? false,
-+  enableXWayland ? true,
-+  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
-+  systemd,
-+  trayEnabled ? systemdSupport,
++  pkgs,
++  modulesPath,
++  ...
 +}:
-+sway-unwrapped.overrideAttrs (
-+  finalAttrs: prevAttrs: {
-+    pname = "scroll-unwrapped";
-+    version = "1.12.22";
++let
++  cfg = config.programs.scroll;
 +
-+    inherit
-+      enableXWayland
-+      isNixOS
-+      systemdSupport
-+      trayEnabled
-+      ;
-+    src = fetchFromGitHub {
-+      owner = "dawsers";
-+      repo = "scroll";
-+      rev = finalAttrs.version;
-+      hash = "sha256-nG49it/WSl0q1j8EjB9g16xFbGuJziTtx8/G61GdPik=";
-+    };
-+
-+    patches = [ ];
-+
-+    nativeBuildInputs = prevAttrs.nativeBuildInputs ++ [
-+      glslang
-+      lcms
-+      hwdata
-+      libliftoff
-+    ];
-+
-+    buildInputs =
-+      # scroll bundles its own wlroots fork
-+      (lib.remove (wlroots_0_20.override { inherit (finalAttrs) enableXWayland; }) prevAttrs.buildInputs)
-+      ++ [
-+        lua54Packages.lua
-+        vulkan-loader
-+        xwayland
-+        seatd
-+        lcms
-+        libdisplay-info
-+        libxcb-render-util
-+        libxcb-errors
-+        libliftoff
-+        libgbm
-+        readline
-+      ];
-+
-+    mesonFlags = prevAttrs.mesonFlags ++ [
-+      "-Dc_args=-Wno-error=maybe-uninitialized"
-+    ];
-+
-+    passthru.tests = { };
-+
-+    meta = {
-+      description = "Sway fork with a scrolling tiling layout";
-+      longDescription = ''
-+        Scroll is a Wayland compositor forked from Sway. The main difference is
-+        scroll only supports a scrolling layout similar to PaperWM.
-+        scroll works very similarly to hyprscroller and is mostly compatible with
-+        Sway configurations aside from the window layout. It adds some features
-+        such as animations, overview and jump modes, Lua scripting, trails and
-+        trailmarks or pinning windows.
-+      '';
-+      homepage = "https://github.com/dawsers/scroll";
-+      changelog = "https://github.com/dawsers/scroll/tag/${finalAttrs.version}";
-+      license = lib.licenses.mit;
-+      platforms = lib.platforms.linux ++ lib.platforms.freebsd;
-+      maintainers = with lib.maintainers; [ olimoli ];
-+      mainProgram = "scroll";
-+    };
-+  }
-+)
-diff --git a/pkgs/by-name/sc/scroll/package.nix b/pkgs/by-name/sc/scroll/package.nix
-new file mode 100644
-index 000000000000..a06e1c98227b
---- /dev/null
-+++ b/pkgs/by-name/sc/scroll/package.nix
-@@ -0,0 +1,25 @@
++  wayland-lib = import (modulesPath + "/programs/wayland/lib.nix") { inherit lib; };
++in
 +{
-+  sway,
-+  scroll-unwrapped,
-+  withBaseWrapper ? true,
-+  extraSessionCommands ? "",
-+  withGtkWrapper ? false,
-+  extraOptions ? [ ], # E.g.: [ "--verbose" ]
-+  # Used by the NixOS module:
-+  isNixOS ? false,
++  options.programs.scroll = {
++    enable = lib.mkEnableOption ''
++      scroll, a fork of Sway (an i3-compatible Wayland compositor) with a scrolling
++      tiling layout.
++    '';
 +
-+  enableXWayland ? true,
-+  dbusSupport ? true,
-+}:
-+sway.override {
-+  sway-unwrapped = scroll-unwrapped;
-+  inherit
-+    withBaseWrapper
-+    extraSessionCommands
-+    withGtkWrapper
-+    extraOptions
-+    isNixOS
-+    enableXWayland
-+    dbusSupport
-+    ;
++    package =
++      lib.mkPackageOption pkgs "scroll" {
++        nullable = true;
++        extraDescription = ''
++          If the package is not overridable with `extraSessionCommands`, `extraOptions`,
++          `withBaseWrapper`, `withGtkWrapper`, `enableXWayland` and `isNixOS`,
++          then the module options {option}`wrapperFeatures`, {option}`extraSessionCommands`,
++          {option}`extraOptions` and {option}`xwayland` will have no effect.
++
++          Set to `null` to not add any scroll package to your path.
++          This should be done if you want to use the Home Manager module to install scroll.
++        '';
++      }
++      // {
++        apply =
++          p:
++          if p == null then
++            null
++          else
++            wayland-lib.genFinalPackage p {
++              extraSessionCommands = cfg.extraSessionCommands;
++              extraOptions = cfg.extraOptions;
++              withBaseWrapper = cfg.wrapperFeatures.base;
++              withGtkWrapper = cfg.wrapperFeatures.gtk;
++              enableXWayland = cfg.xwayland.enable;
++              isNixOS = true;
++            };
++      };
++
++    wrapperFeatures = {
++      base =
++        lib.mkEnableOption ''
++          the base wrapper to execute extra session commands and prepend a
++          dbus-run-session to the scroll command''
++        // {
++          default = true;
++        };
++      gtk = lib.mkEnableOption ''
++        the wrapGAppsHook wrapper to execute scroll with required environment
++        variables for GTK applications'';
++    };
++
++    extraSessionCommands = lib.mkOption {
++      type = lib.types.lines;
++      default = "";
++      example = ''
++        # Sway/Scroll needs its environment variables here
++        # Set GTK theme
++        export GTK_THEME=Adwaita-dark
++        # Tell QT, GDK and others to use the Wayland backend by default, X11 if not available
++        export QT_QPA_PLATFORM="wayland;xcb"
++        export GDK_BACKEND="wayland,x11"
++        export SDL_VIDEODRIVER=wayland
++        export CLUTTER_BACKEND=wayland
++
++        # XDG desktop variables to set scroll as the desktop
++        export XDG_CURRENT_DESKTOP=scroll
++        export XDG_SESSION_TYPE=wayland
++        export XDG_SESSION_DESKTOP=scroll
++
++        # Configure Electron to use Wayland instead of X11
++        export ELECTRON_OZONE_PLATFORM_HINT=wayland
++
++        export QT_WAYLAND_DISABLE_WINDOWDECORATION=1 # Disables window decorations on Qt applications
++        export QT_QPA_PLATFORMTHEME=qt6ct
++        # This is to (temporarily) fix font rendering on QWebEngineView 6
++        # (qutebrowser, goldendict etc.)
++        # https://bugreports.qt.io/browse/QTBUG-113574
++        export QT_SCALE_FACTOR_ROUNDING_POLICY=RoundPreferFloor
++
++        # If you use a Nvidia card
++        # NVIDIA environment variables
++        export LIBVA_DRIVER_NAME=nvidia
++        export GBM_BACKEND=nvidia-drm
++        export __GLX_VENDOR_LIBRARY_NAME=nvidia
++
++        export XCURSOR_THEME=Adwaita
++        export XCURSOR_SIZE=24
++      '';
++      description = ''
++        Shell commands executed just before scroll is started. See
++        <https://github.com/swaywm/sway/wiki/Running-programs-natively-under-wayland>,
++        <https://github.com/swaywm/wlroots/blob/master/docs/env_vars.md>
++        and <https://github.com/dawsers/scroll#environment-variables>
++        for some useful environment variables.
++      '';
++    };
++
++    extraOptions = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
++      default = [ ];
++      example = [
++        "--verbose"
++        "--debug"
++        # --unsupported-gpu isn't required on Scroll
++      ];
++      description = ''
++        Command line arguments passed to launch scroll.
++      '';
++    };
++
++    xwayland.enable = lib.mkEnableOption "XWayland" // {
++      default = true;
++    };
++
++    extraPackages = lib.mkOption {
++      type = with lib.types; listOf package;
++      # Packages used in default config + portals recommended by the readme
++      default = with pkgs; [
++        brightnessctl
++        kitty
++        grim
++        pulseaudio
++        swayidle
++        swaylock
++        wmenu
++      ];
++      defaultText = lib.literalExpression ''
++        with pkgs; [ brightnessctl kitty grim pulseaudio swayidle swaylock wmenu xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr slurp ];
++      '';
++      example = lib.literalExpression ''
++        with pkgs; [ i3status i3status-rust termite rofi light ]
++      '';
++      description = ''
++        Extra packages to be installed system wide. See
++        <https://github.com/swaywm/sway/wiki/Useful-add-ons-for-sway> and
++        <https://github.com/swaywm/sway/wiki/i3-Migration-Guide#common-x11-apps-used-on-i3-with-wayland-alternatives>
++        for a list of useful software.
++      '';
++    };
++  };
++
++  config = lib.mkIf cfg.enable (
++    lib.mkMerge [
++      {
++        assertions = [
++          {
++            assertion = cfg.extraSessionCommands != "" -> cfg.wrapperFeatures.base;
++            message = ''
++              The extraSessionCommands for scroll will not be run if wrapperFeatures.base is disabled.
++            '';
++          }
++        ];
++
++        warnings =
++          lib.mkIf
++            (
++              (lib.elem "nvidia" config.services.xserver.videoDrivers)
++              && (lib.versionOlder (lib.versions.major (lib.getVersion config.hardware.nvidia.package)) "551")
++            )
++            [
++              "Using scroll with Nvidia driver version <= 550 may result in a poor experience. Configure hardware.nvidia.package to use a newer version, or alternatively switch to using Nouveau."
++            ];
++
++        environment = {
++          systemPackages = lib.optional (cfg.package != null) cfg.package ++ cfg.extraPackages;
++
++          # include the default sway wallpapers because they're apparently still here
++          pathsToLink = lib.optional (cfg.package != null) "/share/backgrounds/scroll";
++
++          etc = {
++            "scroll/config.d/nixos.conf".source = pkgs.writeText "nixos.conf" ''
++              # Import the most important environment variables into the D-Bus and systemd
++              # user environments (e.g. required for screen sharing and Pinentry prompts):
++              exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY I3SOCK SWAYSOCK SCROLLSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE PATH NIXOS_OZONE_WL XCURSOR_THEME XCURSOR_SIZE
++              # enable systemd-integration
++              exec "systemctl --user import-environment {,WAYLAND_}DISPLAY I3SOCK SWAYSOCK SCROLLSOCK; systemctl --user start scroll-session.target"
++              exec scrollmsg -t subscribe '["shutdown"]' && systemctl --user stop scroll-session.target
++            '';
++          }
++          // lib.optionalAttrs (cfg.package != null) {
++            "scroll/config".source = lib.mkOptionDefault "${cfg.package}/etc/scroll/config";
++          };
++        };
++
++        systemd.user.targets.scroll-session = {
++          description = "scroll compositor session";
++          documentation = [ "man:systemd.special(7)" ];
++          bindsTo = [ "graphical-session.target" ];
++          wants = [ "graphical-session-pre.target" ];
++          after = [ "graphical-session-pre.target" ];
++        };
++
++        # To make a scroll session available if a display manager like SDDM is enabled:
++        services.displayManager.sessionPackages = lib.optional (cfg.package != null) cfg.package;
++
++        # Set up XDG portal config how it's suggested in the readme
++        xdg.portal.config.scroll = {
++          default = [ "gtk" ];
++          "org.freedesktop.impl.portal.ScreenCast" = "wlr";
++          "org.freedesktop.impl.portal.Screenshot" = "wlr";
++          "org.freedesktop.impl.portal.Inhibit" = "none";
++        };
++      }
++
++      (import ./wayland-session.nix {
++        inherit lib pkgs;
++        enableXWayland = cfg.xwayland.enable;
++      })
++    ]
++  );
++
++  meta.maintainers = with lib.maintainers; [ olimoli ];
 +}
