@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtlcss: 4.1.0 -> 4.7.0
-Date: Sat, 02 Jan 2027 02:40:38 +0000
-Message-ID: <610401.patch.0977bf66913c@nixpkgs.nixlore.dev>
-In-Reply-To: <610401@nixpkgs.nixlore.dev>
-References: <610401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/dawarich: add environmentSecrets option; other misc env changes
+Date: Tue, 28 Jul 2026 22:48:22 +0000
+Message-ID: <546856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610401/commits/0977bf66913c6798106c9d96ef9d6b19fe8a8a6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546856
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260728224822.E-n_VDCIpnkunjN6SQUv4hNJfryHV01Q4Z3H_qr8RKc@z>
+
+Closes #545545
+
+See commit descriptions for reasoning.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- pkgs/by-name/rt/rtlcss/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/rt/rtlcss/package.nix b/pkgs/by-name/rt/rtlcss/package.nix
-index 9bec84c85389..f3a2032b3333 100644
---- a/pkgs/by-name/rt/rtlcss/package.nix
-+++ b/pkgs/by-name/rt/rtlcss/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "rtlcss";
--  version = "4.1.0";
-+  version = "4.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "MohammadYounes";
-     repo = "rtlcss";
-     rev = "v${version}";
--    hash = "sha256-KdAf7jzt8o/YEzT/bLCXj546HX0oC90kr44u3p3qv/k=";
-+    hash = "sha256-nzvwsl/7FXPJNtvGwVpzD3ghmbkjF1bOsNzqfsDd+Xk=";
-   };
- 
--  npmDepsHash = "sha256-ghVgvw55w7T9WxokYtlFSgCfGvcOxFzm2wQIFi+6uBY=";
-+  npmDepsHash = "sha256-3E2jskrFBM9+m/wmk4lt0wvuj0f+fncST5vt2BN3Ths=";
- 
-   dontNpmBuild = true;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/546856
+base-commit: 8c59a3b4ffbac844840f757bb7ba96126542fd11
