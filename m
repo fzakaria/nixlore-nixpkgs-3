@@ -1,18 +1,16 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] various: inherit lib functions into global scope
-Date: Tue, 28 Jul 2026 00:50:06 +0000
-Message-ID: <519141.c5098573608@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jul 2026 03:56:18 +0000
+Message-ID: <519141.r4793567429@nixpkgs.nixlore.dev>
 In-Reply-To: <519141@nixpkgs.nixlore.dev>
 References: <519141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141#issuecomment-5098573608
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141#pullrequestreview-4793567429
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260728005006.DzDqWGOs-LxsZE42OdtUGxUww94ana3GtBOP8s4L2VY@z>
+Message-ID: <20260728035618.hGUmt2Gkz6n3m8Hp8TR_jmB7RxYper8_rWkwk8AvgfE@z>
 
-> [philiptaron/nixpkgs@pr-519141](https://github.com/philiptaron/nixpkgs/tree/pr-519141) if you want to compare (I think that's the right rebase)
-
-Diffed this one compared to mine. My rebase appears to be a strict superset, with a few extra inherits for some builtins, and some logic moved to higher scopes.
+#542030 self-conflicted.
