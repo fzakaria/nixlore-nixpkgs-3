@@ -1,17 +1,18 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "AWildLeon" <AWildLeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: live kernel patching using kexec
-Date: Fri, 19 Jun 2026 23:26:53 +0000
-Message-ID: <10726.c4755439191@nixpkgs.nixlore.dev>
-In-Reply-To: <10726@nixpkgs.nixlore.dev>
-References: <10726@nixpkgs.nixlore.dev>
+Subject: Re: KDE Plasma widget installer needs GPG
+Date: Wed, 29 Jul 2026 19:31:54 +0000
+Message-ID: <10979.c5122597077@nixpkgs.nixlore.dev>
+In-Reply-To: <10979@nixpkgs.nixlore.dev>
+References: <10979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10726#issuecomment-4755439191
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10979#issuecomment-5122597077
+X-GitHub-Login: AWildLeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is still going to require some work on the systemd+CRIU side
+> [triage] Is this still an issue?
 
-Systemd v261 now supports LUO, so it seems like at least some of that work has been done.
+I cant reproduce it in the latest version in 26.05 on nixos.
+Soo i'd say no its not.
