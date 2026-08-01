@@ -1,59 +1,59 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_tg:_0.22.0_=E2=86=92_0.37.0?=
-Date: Sat, 01 Aug 2026 10:03:10 +0000
-Message-ID: <548030.patch.5a9ca82456f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-telegram: 0.19.0 -> 2.0.0
+Date: Sat, 01 Aug 2026 11:03:29 +0000
+Message-ID: <548030.c5151141569@nixpkgs.nixlore.dev>
 In-Reply-To: <548030@nixpkgs.nixlore.dev>
 References: <548030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548030/commits/5a9ca82456f3e09383744fdebeb2e7781ed47f75
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548030#issuecomment-5151141569
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260801110329.6Qb48iOuwu-ILUl6tnXr_sUPzWTKNDvCs2QMU-j47YY@z>
+
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 548030`
+Commit: [`713756a51676f4d39556e90a02555143c4614bea`](https://github.com/NixOS/nixpkgs/commit/713756a51676f4d39556e90a02555143c4614bea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/713756a51676f4d39556e90a02555143c4614bea..pull/548030/head))
+Merge: [`e80d51f633e9819caeede2b0c5081dd697458dd6`](https://github.com/NixOS/nixpkgs/commit/e80d51f633e9819caeede2b0c5081dd697458dd6)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/30696812790/attempts/1
 
 ---
- pkgs/by-name/tg/tg/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+### `x86_64-linux`
+:x: 1 package failed to build:
 
-diff --git a/pkgs/by-name/tg/tg/package.nix b/pkgs/by-name/tg/tg/package.nix
-index c5e6eb585096..96d900da75d1 100644
---- a/pkgs/by-name/tg/tg/package.nix
-+++ b/pkgs/by-name/tg/tg/package.nix
-@@ -8,30 +8,31 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "tg";
--  version = "0.22.0";
-+  version = "0.37.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "paul-nameless";
-     repo = "tg";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qzqYkksocR86QFmP75ZE93kMSVmdel+OTxPgt9uZHLI=";
-+    hash = "sha256-BjWK7/P/xQ6M/JVBr+wulfFC89zN0DrnPT2n91GGmQU=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "poetry-core>=1.0.0,<2.0.0" "poetry-core"
-+      --replace-fail "uv_build>=0.13.7,<0.14" "uv_build"
-   ''
-   + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-     # Fix notifications on platforms other than darwin by providing notify-send
-     sed -i 's|^NOTIFY_CMD = .*|NOTIFY_CMD = "${libnotify}/bin/notify-send {title} {message} -i {icon_path}"|' tg/config.py
-   '';
- 
--  build-system = [ python3Packages.poetry-core ];
-+  build-system = [ python3Packages.uv-build ];
- 
-   dependencies = with python3Packages; [
--    mailcap-fix
-     python-telegram
-+    qrcode
-+    standard-mailcap
-   ];
- 
-   doCheck = false; # No tests
+- tg
+:white_check_mark: 2 packages built:
+
+- python313Packages.python-telegram
+- python314Packages.python-telegram
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- tg
+:white_check_mark: 2 packages built:
+
+- python313Packages.python-telegram
+- python314Packages.python-telegram
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- tg
+:white_check_mark: 2 packages built:
+
+- python313Packages.python-telegram
+- python314Packages.python-telegram
