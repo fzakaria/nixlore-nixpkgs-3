@@ -1,73 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-telegram: 0.19.0 -> 2.0.0
-Date: Sat, 01 Aug 2026 10:03:09 +0000
-Message-ID: <548030.patch.19ca53bc28eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-telegram: 0.19.0 -> 2.0.0
+Date: Sat, 01 Aug 2026 11:03:29 +0000
+Message-ID: <548030.c5151141569@nixpkgs.nixlore.dev>
 In-Reply-To: <548030@nixpkgs.nixlore.dev>
 References: <548030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548030/commits/19ca53bc28ebaa39d9337c1bc3debec466f8fcbb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548030#issuecomment-5151141569
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260801110329.nry4BOU-tDrb_OFrmXSZhQSyy6FEPnqKD69zR74qm2o@z>
+
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 548030`
+Commit: [`713756a51676f4d39556e90a02555143c4614bea`](https://github.com/NixOS/nixpkgs/commit/713756a51676f4d39556e90a02555143c4614bea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/713756a51676f4d39556e90a02555143c4614bea..pull/548030/head))
+Merge: [`e80d51f633e9819caeede2b0c5081dd697458dd6`](https://github.com/NixOS/nixpkgs/commit/e80d51f633e9819caeede2b0c5081dd697458dd6)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/30696812790/attempts/1
 
 ---
- .../python-telegram/default.nix               | 25 +++++--------------
- 1 file changed, 6 insertions(+), 19 deletions(-)
+### `x86_64-linux`
+:x: 1 package failed to build:
 
-diff --git a/pkgs/development/python-modules/python-telegram/default.nix b/pkgs/development/python-modules/python-telegram/default.nix
-index 68f9de681e7b..ca64dee82315 100644
---- a/pkgs/development/python-modules/python-telegram/default.nix
-+++ b/pkgs/development/python-modules/python-telegram/default.nix
-@@ -4,44 +4,31 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytestCheckHook,
--  setuptools-scm,
--  setuptools,
-+  hatchling,
-   tdlib,
-   telegram-text,
- }:
- 
- buildPythonPackage rec {
-   pname = "python-telegram";
--  version = "0.19.0";
-+  version = "2.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "alexander-akhmetov";
-     repo = "python-telegram";
-     tag = version;
--    hash = "sha256-JnU59DZXpnaZXIY/apXQ2gBgiwT12rJIeVqzaP0l7Zk=";
-+    hash = "sha256-bufPl4gf8AGkIrJV+AsHLX7wTbq4+1akFok+OVvvYA4=";
-   };
- 
--  postPatch = ''
--    # Remove bundled libtdjson
--    rm -fr telegram/lib
-+  env.PYTHON_TELEGRAM_TDLIB_PATH = "${tdlib}/lib/libtdjson${stdenv.hostPlatform.extensions.sharedLibrary}";
- 
--    substituteInPlace telegram/tdjson.py \
--      --replace-fail "ctypes.util.find_library(\"tdjson\")" \
--                "\"${tdlib}/lib/libtdjson${stdenv.hostPlatform.extensions.sharedLibrary}\""
--  '';
-+  build-system = [ hatchling ];
- 
--  build-inputs = [ setuptools ];
--
--  dependencies = [
--    setuptools-scm
--    telegram-text
--  ];
-+  dependencies = [ telegram-text ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  disabledTests = [ "TestGetTdjsonTdlibPath" ];
--
-   pythonImportsCheck = [ "telegram.client" ];
- 
-   meta = {
+- tg
+:white_check_mark: 2 packages built:
+
+- python313Packages.python-telegram
+- python314Packages.python-telegram
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- tg
+:white_check_mark: 2 packages built:
+
+- python313Packages.python-telegram
+- python314Packages.python-telegram
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- tg
+:white_check_mark: 2 packages built:
+
+- python313Packages.python-telegram
+- python314Packages.python-telegram
