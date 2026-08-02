@@ -1,27 +1,45 @@
-From: "tlvince" <tlvince@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fastflowlm: init at 1.0.16
-Date: Tue, 28 Jul 2026 12:30:09 +0000
-Message-ID: <513841.c5104158216@nixpkgs.nixlore.dev>
+Date: Sun, 02 Aug 2026 11:19:37 +0000
+Message-ID: <513841.c5157474912@nixpkgs.nixlore.dev>
 In-Reply-To: <513841@nixpkgs.nixlore.dev>
 References: <513841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#issuecomment-5104158216
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#issuecomment-5157474912
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260728123009.hknSLxGR2YX1ocZmIe7musXGYEfVxO8euZhLg-xitks@z>
+Message-ID: <20260802111937.TCdjvfGhy5Lf3Egds1MwdANfRvBQuKjXu0oMocn6IaU@z>
 
-Could this be updated to 0.9.45? Current model versions are incompatible with older versions of the server:
+## `nixpkgs-review` result
 
-```
-[FLM]  New version detected! (current v0.9.37, latest v0.9.45)
-[FLM]  Download link: https://github.com/FastFlowLM/FastFlowLM/releases/latest/download/flm-setup.exe
-[FLM]  Using user-specified port: 52625
-[FLM]  Loading model: /var/lib/flm/models/Whisper-V3-Turbo-NPU2
-[WARNING]  Local model version: 0.9.45 > 0.9.37
-[WARNING]  This model may not be compatible with the current FLM version.
-[WARNING]  Please update FLM to the latest version.
-flm.service: Deactivated successfully.
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513841`
+Commit: `b9206c514356099e2f77d55b51c813a9f744a949`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- fastflowlm
+- tokenizers-cpp
+- xrt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tokenizers-cpp
+- xrt
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tokenizers-cpp
