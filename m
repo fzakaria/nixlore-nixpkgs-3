@@ -1,52 +1,44 @@
 From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] qmplay2: 26.06.27 -> 26.12.21
-Date: Sun, 02 Aug 2026 19:02:50 +0000
-Message-ID: <548515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qmplay2: 26.06.27 -> 26.12.21
+Date: Sun, 02 Aug 2026 19:17:19 +0000
+Message-ID: <548515.c5159931223@nixpkgs.nixlore.dev>
+In-Reply-To: <548515@nixpkgs.nixlore.dev>
+References: <548515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515#issuecomment-5159931223
 X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260802190250.Y3mlmu55LViIajJdfhFwxm9BlDYygNuKbv_9HGxm_Wg@z>
+Message-ID: <20260802191719.QkH7NXA2hZOx3ebvdAM3-MIoeh9F7S5I7JUEqQkogNw@z>
 
-Diff: https://github.com/zaps166/QMPlay2/compare/26.06.27...26.12.21
-## Things done
-Changed hashes for qmplay2 and vulkan-headers. Basic test passed
-Migrating to use vulkan-headers from nixpkgs
-Fixes #548478
+## :white_check_mark: `nixpkgs-review` result for [#548515](https://github.com/NixOS/nixpkgs/pull/548515)
 
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Command: `nixpkgs-review pr 548515`
+Commit: [`baf1d1644918b3b49c100b7f49b2cbfb619c9483`](https://github.com/NixOS/nixpkgs/commit/baf1d1644918b3b49c100b7f49b2cbfb619c9483) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/baf1d1644918b3b49c100b7f49b2cbfb619c9483..pull/548515/head))
+Merge: [`3c305a69351a732c29f9673923af50c1dadf6de6`](https://github.com/NixOS/nixpkgs/commit/3c305a69351a732c29f9673923af50c1dadf6de6)
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Logs: https://github.com/ShowhyT/nixpkgs-review-gha/actions/runs/30762585256/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548515
-base-commit: 76da7bb6dcb4cf064096acd60b4f8326929fb0ca
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qmplay2 (qmplay2-qt6)
+- qmplay2-qt5
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qmplay2 (qmplay2-qt6)
+- qmplay2-qt5
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
