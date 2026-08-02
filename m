@@ -1,83 +1,44 @@
-From: "sh0uv1" <mirantuten@yandex.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] qmplay2: use yt-dlp from nixpkgs, disable auto-updates and enable QML
-Date: Sun, 02 Aug 2026 19:02:54 +0000
-Message-ID: <548515.patch.86393f78a0cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qmplay2: 26.06.27 -> 26.08.02
+Date: Sun, 02 Aug 2026 19:17:19 +0000
+Message-ID: <548515.c5159931223@nixpkgs.nixlore.dev>
 In-Reply-To: <548515@nixpkgs.nixlore.dev>
 References: <548515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515/commits/86393f78a0cb01a070ea61ede15a727368cf7d9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515#issuecomment-5159931223
 X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260802191719.Ja3lnm6Th9fUNLjcZMo34XIMy3hdgF-Cp9VaQ-CFxUE@z>
+
+## :white_check_mark: `nixpkgs-review` result for [#548515](https://github.com/NixOS/nixpkgs/pull/548515)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 548515`
+Commit: [`baf1d1644918b3b49c100b7f49b2cbfb619c9483`](https://github.com/NixOS/nixpkgs/commit/baf1d1644918b3b49c100b7f49b2cbfb619c9483) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/baf1d1644918b3b49c100b7f49b2cbfb619c9483..pull/548515/head))
+Merge: [`3c305a69351a732c29f9673923af50c1dadf6de6`](https://github.com/NixOS/nixpkgs/commit/3c305a69351a732c29f9673923af50c1dadf6de6)
+
+Logs: https://github.com/ShowhyT/nixpkgs-review-gha/actions/runs/30762585256/attempts/1
 
 ---
- pkgs/by-name/qm/qmplay2/package.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/qm/qmplay2/package.nix b/pkgs/by-name/qm/qmplay2/package.nix
-index 2cfc80016ca9..5598610829ec 100644
---- a/pkgs/by-name/qm/qmplay2/package.nix
-+++ b/pkgs/by-name/qm/qmplay2/package.nix
-@@ -8,6 +8,7 @@
-   fribidi,
-   game-music-emu,
-   libxdmcp,
-+  libx11,
-   libxv,
-   libass,
-   libcddb,
-@@ -33,6 +34,7 @@
-   libvorbis,
-   pipewire,
-   rubberband,
-+  yt-dlp,
-   # Configurable options
-   qtVersion ? "6", # Can be 5 or 6
- }:
-@@ -53,6 +55,22 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -va ${sources.qmvk.src}/* qmvk/
-     chmod --recursive 744 qmvk
-     popd
-+
-+    # Use yt-dlp in nixpkgs
-+    substituteInPlace src/qmplay2/YouTubeDL.cpp \
-+      --replace-fail 'QMPlay2Core.getSettingsDir() + getYtDlpFileName()' \
-+                      '"${lib.getExe yt-dlp}"' \
-+      --replace-fail 'if (!getCustomFilePath().isEmpty())' \
-+                      'if (true) // nix managed' \
-+      --replace-fail 'tr("\"youtube-dl\" has been successfully updated!")' \
-+                      'tr("\"yt-dlp\" is managed by your package manager, please update your system")' \
-+      --replace-fail 'if (QMPlay2Core.getSettings().getBool("YtDl/DontAutoUpdate"))' \
-+                      'if (true) // nix managed'
-+
-+    substituteInPlace src/gui/MainWidget.cpp \
-+      --replace-fail \
-+        'if (settings.getBool("AutoUpdates"))' \
-+        'if (false) // nix disabled, updates are managed by nixpkgs'
-   '';
- 
-   nativeBuildInputs = [
-@@ -71,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
-     game-music-emu
-     libxdmcp
-     libxv
-+    libx11
-     libass
-     libcddb
-     libcdio
-@@ -94,11 +113,13 @@ stdenv.mkDerivation (finalAttrs: {
-     rubberband
-     qt6.qt5compat
-     qt6.qtbase
-+    qt6.qtdeclarative
-     qt6.qtsvg
-     qt6.qttools
-   ]
-   ++ lib.optionals (qtVersion == "5") [
-     qt5.qtbase
-+    qt5.qtdeclarative
-     qt5.qttools
-   ];
- 
+  :white_check_mark: 2 packages built:
+
+- qmplay2 (qmplay2-qt6)
+- qmplay2-qt5
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qmplay2 (qmplay2-qt6)
+- qmplay2-qt5
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
