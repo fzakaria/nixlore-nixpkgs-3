@@ -1,52 +1,186 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "sh0uv1" <mirantuten@yandex.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] qmplay2: 26.06.27 -> 26.12.21
-Date: Sun, 02 Aug 2026 19:02:50 +0000
-Message-ID: <548515@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] qmplay2: use yt-dlp from nixpkgs, disable auto-updates and enable QML
+Date: Sun, 02 Aug 2026 19:02:54 +0000
+Message-ID: <548515.patch.4a442086501b@nixpkgs.nixlore.dev>
+In-Reply-To: <548515@nixpkgs.nixlore.dev>
+References: <548515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515/commits/4a442086501b37bbc2b9442ff965b7f92153a9ca
 X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260802190250.iAUyz3bw8zOAHKtrW-55To-RPwVFTan9LsDoOcZEYkg@z>
 
-Diff: https://github.com/zaps166/QMPlay2/compare/26.06.27...26.12.21
-## Things done
-Changed hashes for qmplay2 and vulkan-headers. Basic test passed
-Migrating to use vulkan-headers from nixpkgs
-Fixes #548478
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: blurrq <137473539+blurrq@github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548515
-base-commit: 9ca3406ea94d0ded07809a14d044bf88f730cac3
+ pkgs/by-name/qm/qmplay2/package.nix | 94 ++++++++++++++++++-----------
+ 1 file changed, 60 insertions(+), 34 deletions(-)
+
+diff --git a/pkgs/by-name/qm/qmplay2/package.nix b/pkgs/by-name/qm/qmplay2/package.nix
+index 2cfc80016ca9..a9ff4712211d 100644
+--- a/pkgs/by-name/qm/qmplay2/package.nix
++++ b/pkgs/by-name/qm/qmplay2/package.nix
+@@ -7,32 +7,31 @@
+   ffmpeg,
+   fribidi,
+   game-music-emu,
+-  libxdmcp,
+-  libxv,
+   libass,
+   libcddb,
+   libcdio,
++  libmpg123,
++  libogg,
++  libopenmpt,
+   libpulseaudio,
+   libsidplayfp,
++  libsysprof-capture,
+   libva,
++  libvorbis,
++  libx11,
+   libxcb,
++  libxdmcp,
++  libxv,
+   ninja,
++  pipewire,
+   pkg-config,
+-  shaderc,
+   qt5,
+   qt6,
++  rubberband,
++  shaderc,
+   taglib,
+   vulkan-headers,
+-  vulkan-tools,
+-  deno,
+-  expat,
+-  libmpg123,
+-  libogg,
+-  libopenmpt,
+-  libsysprof-capture,
+-  libvorbis,
+-  pipewire,
+-  rubberband,
++  yt-dlp,
+   # Configurable options
+   qtVersion ? "6", # Can be 5 or 6
+ }:
+@@ -51,8 +50,21 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+     pushd src
+     cp -va ${sources.qmvk.src}/* qmvk/
+-    chmod --recursive 744 qmvk
+     popd
++
++    # Use nixpkgs vulkan-headers instead of the empty git submodule
++    substituteInPlace CMakeLists.txt \
++        --replace-fail 'set(Vulkan_INCLUDE_DIRS "''${CMAKE_SOURCE_DIR}/src/qmplay2/vulkan/headers/include")' \
++                       'set(Vulkan_INCLUDE_DIRS "${vulkan-headers}/include")'
++
++    # Use yt-dlp in nixpkgs
++    substituteInPlace src/qmplay2/YouTubeDL.cpp \
++      --replace-fail 'QMPlay2Core.getSettingsDir() + getYtDlpFileName()' \
++                      '"${lib.getExe yt-dlp}"' \
++      --replace-fail 'if (!getCustomFilePath().isEmpty())' \
++                     'if (true) // nix managed' \
++      --replace-fail 'if (QMPlay2Core.getSettings().getBool("YtDl/DontAutoUpdate"))' \
++                     'if (true) // nix managed'
+   '';
+ 
+   nativeBuildInputs = [
+@@ -61,60 +73,74 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     shaderc
+   ]
+-  ++ lib.optionals (qtVersion == "6") [ qt6.wrapQtAppsHook ]
+-  ++ lib.optionals (qtVersion == "5") [ qt5.wrapQtAppsHook ];
++  ++ lib.optionals (qtVersion == "6") [
++    qt6.wrapQtAppsHook
++    qt6.qttools
++  ]
++  ++ lib.optionals (qtVersion == "5") [
++    qt5.wrapQtAppsHook
++    qt5.qttools
++  ];
+ 
+   buildInputs = [
+     alsa-lib
+     ffmpeg
+     fribidi
+     game-music-emu
+-    libxdmcp
+-    libxv
+     libass
+     libcddb
+     libcdio
+-    libpulseaudio
+-    libsidplayfp
+-    libva
+-    libxcb
+-    taglib
+-    vulkan-headers
+-    vulkan-tools
+-    deno
+-    expat
+     libmpg123
+     libogg
+     libopenmpt
++    libpulseaudio
++    libsidplayfp
+     libsysprof-capture
++    libva
+     libvorbis
++    libx11
++    libxcb
++    libxdmcp
++    libxv
+     pipewire
++    rubberband
++    taglib
+   ]
+   ++ lib.optionals (qtVersion == "6") [
+-    rubberband
+     qt6.qt5compat
+     qt6.qtbase
++    qt6.qtdeclarative
+     qt6.qtsvg
+-    qt6.qttools
++    vulkan-headers
+   ]
+   ++ lib.optionals (qtVersion == "5") [
+     qt5.qtbase
+-    qt5.qttools
++    qt5.qtdeclarative
++    qt5.qtsvg
+   ];
+ 
+-  cmakeFlags = lib.optionals (qtVersion == "5") [
++  cmakeFlags = [
++    (lib.cmakeBool "USE_GIT_VERSION" false)
++    (lib.cmakeBool "USE_UPDATES" false)
++  ]
++  ++ lib.optionals (qtVersion == "5") [
+     (lib.cmakeBool "BUILD_WITH_QT6" false)
+   ];
+ 
++  qtWrapperArgs = [
++    # QMPlay2 loads libX11 dynamically.
++    "--prefix"
++    "LD_LIBRARY_PATH"
++    ":"
++    (lib.makeLibraryPath [ libx11 ])
++  ];
++
+   strictDeps = true;
+ 
+   # Because we think it is better to use only lowercase letters!
+   # But sometimes we come across case-insensitive filesystems...
+   postInstall = ''
+     [ -e $out/bin/qmplay2 ] || ln -s $out/bin/QMPlay2 $out/bin/qmplay2
+-
+-    wrapQtApp $out/bin/qmplay2 \
+-      --prefix PATH : ${lib.makeBinPath [ deno ]}
+   '';
+ 
+   passthru = {
