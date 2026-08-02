@@ -1,55 +1,83 @@
 From: "sh0uv1" <mirantuten@yandex.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] qmplay2: 26.08.02 -> 26.12.21
-Date: Sun, 02 Aug 2026 19:02:53 +0000
-Message-ID: <548515.patch.9ffe85d8a7b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] qmplay2: use yt-dlp from nixpkgs, disable auto-updates and enable QML
+Date: Sun, 02 Aug 2026 19:02:54 +0000
+Message-ID: <548515.patch.86393f78a0cb@nixpkgs.nixlore.dev>
 In-Reply-To: <548515@nixpkgs.nixlore.dev>
 References: <548515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515/commits/9ffe85d8a7b4c7d1dbb1c187cae264e2d319b92a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515/commits/86393f78a0cb01a070ea61ede15a727368cf7d9f
 X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qm/qmplay2/sources.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/qm/qmplay2/package.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/pkgs/by-name/qm/qmplay2/sources.nix b/pkgs/by-name/qm/qmplay2/sources.nix
-index 3712dfdd6682..ba25a9067135 100644
---- a/pkgs/by-name/qm/qmplay2/sources.nix
-+++ b/pkgs/by-name/qm/qmplay2/sources.nix
-@@ -5,13 +5,13 @@
-     let
-       self = {
-         pname = "qmplay2";
--        version = "26.08.02";
-+        version = "26.12.21";
+diff --git a/pkgs/by-name/qm/qmplay2/package.nix b/pkgs/by-name/qm/qmplay2/package.nix
+index 2cfc80016ca9..5598610829ec 100644
+--- a/pkgs/by-name/qm/qmplay2/package.nix
++++ b/pkgs/by-name/qm/qmplay2/package.nix
+@@ -8,6 +8,7 @@
+   fribidi,
+   game-music-emu,
+   libxdmcp,
++  libx11,
+   libxv,
+   libass,
+   libcddb,
+@@ -33,6 +34,7 @@
+   libvorbis,
+   pipewire,
+   rubberband,
++  yt-dlp,
+   # Configurable options
+   qtVersion ? "6", # Can be 5 or 6
+ }:
+@@ -53,6 +55,22 @@ stdenv.mkDerivation (finalAttrs: {
+     cp -va ${sources.qmvk.src}/* qmvk/
+     chmod --recursive 744 qmvk
+     popd
++
++    # Use yt-dlp in nixpkgs
++    substituteInPlace src/qmplay2/YouTubeDL.cpp \
++      --replace-fail 'QMPlay2Core.getSettingsDir() + getYtDlpFileName()' \
++                      '"${lib.getExe yt-dlp}"' \
++      --replace-fail 'if (!getCustomFilePath().isEmpty())' \
++                      'if (true) // nix managed' \
++      --replace-fail 'tr("\"youtube-dl\" has been successfully updated!")' \
++                      'tr("\"yt-dlp\" is managed by your package manager, please update your system")' \
++      --replace-fail 'if (QMPlay2Core.getSettings().getBool("YtDl/DontAutoUpdate"))' \
++                      'if (true) // nix managed'
++
++    substituteInPlace src/gui/MainWidget.cpp \
++      --replace-fail \
++        'if (settings.getBool("AutoUpdates"))' \
++        'if (false) // nix disabled, updates are managed by nixpkgs'
+   '';
  
-         src = fetchFromGitHub {
-           owner = "zaps166";
-           repo = "QMPlay2";
-           tag = self.version;
--          hash = "sha256-5y39RylYa+dvgAtxg1fh4y8UOJwPoKRfmrc0gGwL7vk=";
-+          hash = "sha256-yid5YijRVVN74R9uUg8ORdZYK/+hSn7UL+Fs69w1axk=";
-         };
-       };
-     in
-@@ -19,13 +19,13 @@
+   nativeBuildInputs = [
+@@ -71,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+     game-music-emu
+     libxdmcp
+     libxv
++    libx11
+     libass
+     libcddb
+     libcdio
+@@ -94,11 +113,13 @@ stdenv.mkDerivation (finalAttrs: {
+     rubberband
+     qt6.qt5compat
+     qt6.qtbase
++    qt6.qtdeclarative
+     qt6.qtsvg
+     qt6.qttools
+   ]
+   ++ lib.optionals (qtVersion == "5") [
+     qt5.qtbase
++    qt5.qtdeclarative
+     qt5.qttools
+   ];
  
-   qmvk = {
-     pname = "qmvk";
--    version = "0-unstable-2026-06-21";
-+    version = "0-unstable-2026-11-25";
- 
-     src = fetchFromGitHub {
-       owner = "zaps166";
-       repo = "QmVk";
--      rev = "26ef419a3b91bc11856c714b3b932c62db098bf9";
--      hash = "sha256-EaOGXYjon1brDQx+l7C2jvUkYgkW+D1qP52JPiMr3H0=";
-+      rev = "2869bea693bd6351c2166bdb17a8e648ab1395d5";
-+      hash = "sha256-LXxwL0jDpV5V/pSf+5NiqG5tTj9/kmN4HW8IZjsVm2E=";
-     };
-   };
- }
