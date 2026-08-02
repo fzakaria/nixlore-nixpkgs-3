@@ -1,50 +1,42 @@
-From: "ProxyVT" <ProxyVT@users.noreply.github.com>
+From: "ProxyVT" <tikit.us@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] aria2-next: init at 3.1.4
-Date: Sun, 02 Aug 2026 12:18:07 +0000
-Message-ID: <548401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/aria2: add package option
+Date: Sun, 02 Aug 2026 12:18:08 +0000
+Message-ID: <548401.patch.1bd3de6a4e72@nixpkgs.nixlore.dev>
+In-Reply-To: <548401@nixpkgs.nixlore.dev>
+References: <548401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548401/commits/1bd3de6a4e723ad59351eec30e8c423fef3fc595
 X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260802121807.JEWHGKJrnVevabQI3WdxOfCXnP7_forry-2F5Onpdzs@z>
 
-https://github.com/AnInsomniacy/aria2-next
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Allows the use of alternative packages such as aria2-next.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548401
-base-commit: 32b40177b8fac30a89cc4b8cf1ef5117bedb1946
+ nixos/modules/services/networking/aria2.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/aria2.nix b/nixos/modules/services/networking/aria2.nix
+index 23f69cd7e050..6bf2e083a64b 100644
+--- a/nixos/modules/services/networking/aria2.nix
++++ b/nixos/modules/services/networking/aria2.nix
+@@ -66,6 +66,9 @@ in
+           accessible to users in the `aria2` group.
+         '';
+       };
++      package = lib.mkPackageOption pkgs "aria2" {
++        example = "aria2-next";
++      };
+       openPorts = lib.mkOption {
+         type = lib.types.bool;
+         default = false;
+@@ -218,7 +221,7 @@ in
+ 
+       serviceConfig = {
+         Restart = "on-abort";
+-        ExecStart = "${pkgs.aria2}/bin/aria2c --conf-path=${cfg.settings.conf-path}";
++        ExecStart = "${lib.getExe cfg.package} --conf-path=${cfg.settings.conf-path}";
+         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+         User = "aria2";
+         Group = "aria2";
