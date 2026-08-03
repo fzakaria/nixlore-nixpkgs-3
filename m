@@ -1,95 +1,161 @@
 From: "Zack Weinberg" <zack@owlfolio.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] services/chrony: new option `keyFile`
-Date: Mon, 03 Aug 2026 18:54:04 +0000
-Message-ID: <548902.patch.e4152f4e66da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] services/chrony: add a validation script for the configuration
+Date: Mon, 03 Aug 2026 18:54:05 +0000
+Message-ID: <548902.patch.0f99714a7a4e@nixpkgs.nixlore.dev>
 In-Reply-To: <548902@nixpkgs.nixlore.dev>
 References: <548902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548902/commits/e4152f4e66da8d37596d15c366df75ac5b9a22bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548902/commits/0f99714a7a4ef59b080e78d020c5220b77c7ad10
 X-GitHub-Login: zackw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For people who actually need it, this makes chrony’s symmetric packet
-authentication feature usable.  For everyone else, it eliminates an
-annoying warning message from chronyd on every boot.
-
-Fixes #445035.
+Right now this mainly checks for upgrade breakage caused by the
+changes in the previous commit.
 ---
- .../manual/release-notes/rl-2705.section.md   |  4 ++++
- .../services/networking/ntp/chrony.nix        | 24 ++++++++++++++++---
- 2 files changed, 25 insertions(+), 3 deletions(-)
+ .../services/networking/ntp/chrony.nix        | 116 ++++++++++++++++++
+ 1 file changed, 116 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 2a3ad5109485..ad3c30d74c11 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -87,6 +87,10 @@
-   - `clockenstein` replaces `gnome-calendar`, `unfold` replaces `file-roller`, `velocitty` replaces `gnome-terminal`, and `cinnamon-screenshot` replaces `gnome-screenshot`.
-   - `nemo-seahorse` is now a Nemo action instead of a Nemo extension. Install it directly with `environment.systemPackages` instead of overriding `nemo-with-extensions`.
- 
-+- `services.chrony` now offers an option to control the location of the file containing symmetric packet authentication keys, [`services.chrony.keyFile`](#opt-services.chrony.keyFile).  By default, symmetric packet authentication is turned off (public NTP pools do not use this feature of the protocol) and regardless of how the option is set, the module will no longer create an empty keyfile.
-+   If you manually added keys to the empty file that older versions of this module would create, you will need to set the option, or the keys will not be used.  You should also move the file to a more suitable location, and verify it has appropriate permissions; for security reasons, it’s not supposed to be inside the chrony state directory, and the chrony service user is not supposed to be able to modify it.
-+   If the file [`${services.chrony.directory}`](#opt-services.chrony.directory)`/chrony.keys` (usually `/var/lib/chrony/chrony.keys`) exists and is empty, it is safe to delete it after the upgrade.
-+
- - The `services.tayga` module was reworked to use an RFC 42 style [](#opt-services.tayga.settings) option that maps directly to {manpage}`tayga.conf(5)`. Several options moved into it, e.g. `services.tayga.ipv4.address` is now `services.tayga.settings.ipv4-addr`. The old option names still work but emit a warning.
- 
- - `limine-install-ng`, a Rust rewrite of the Limine bootloader installer, is available for testing. It removes Python from the installer closure and can be enabled with {option}`boot.loader.limine.enableNg`. Unlike the Python installer, it fails the installation when `limine bios-install`, `limine enroll-config` or `sbctl` fail instead of ignoring the error. The Python installer is deprecated and is planned to be replaced by `limine-install-ng` in a future release, so please report any issues.
 diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
-index d8d49552aa51..57d5bf8b21f2 100644
+index 57d5bf8b21f2..1dec8009d38c 100644
 --- a/nixos/modules/services/networking/ntp/chrony.nix
 +++ b/nixos/modules/services/networking/ntp/chrony.nix
-@@ -11,7 +11,6 @@ let
+@@ -50,6 +50,108 @@ let
+   ++ lib.optional cfg.enableMemoryLocking "-m"
+   ++ cfg.extraFlags;
  
-   stateDir = cfg.directory;
-   driftFile = "${stateDir}/chrony.drift";
--  keyFile = "${stateDir}/chrony.keys";
-   rtcFile = "${stateDir}/chrony.rtc";
++  checkConfigScriptFile = pkgs.writeShellScript "chrony-check-config.sh" ''
++    set -eu
++
++    # NB these assume stderr is connected to the journal
++    note () {
++      local IFS=" "
++      printf '<5>%s\n' "$*" >&2
++    }
++    warn () {
++      local IFS=" "
++      printf '<4>%s\n' "$*" >&2
++    }
++    err () {
++      local IFS=" "
++      printf '<3>%s\n' "$*" >&2
++    }
++    fatal () {
++      err "$@"
++      exit 1
++    }
++
++    # Very basic validation of the setup.
++    # It might be nice to check for appropriate permissions, but this is
++    # difficult to do accurately without assuming the existence of a
++    # sudo-like program, and chrony already does those checks itself
++    config_file="${configFile}"
++    state_dir="${stateDir}"
++    [[ -f "$config_file" ]] ||
++      fatal "chrony config file '$config_file' is missing"
++    [[ -d "$state_dir" ]] ||
++      fatal "chrony state directory '$state_dir' is missing or not a directory"
++
++    # Check for migration problems related to the removal of the auto-created
++    # empty keyfile in 27.05.
++    state_dir=$(realpath -- "$state_dir")
++    old_keyfile="$state_dir/chrony.keys"
++    cfg_keyfile=$(sed -ne 's/^[[:blank:]]*keyfile[[:blank:]]*//p' "$config_file")
++
++    if [[ -z "$cfg_keyfile" ]]; then
++      # No explicitly configured keyfile post-migration.
++
++      if [[ -h "$old_keyfile" ]]; then
++          warn "Potential breakage due to 27.05 upgrade: shared-key packet authentication"
++          warn "is not enabled in the chrony configuration, but $old_keyfile"
++          warn "is a symlink.  Did you manually replace the empty file created by the NixOS"
++          warn "chrony module with a symlink to a file containing packet authentication"
++          warn "keys?  If so, see the release notes for instructions on how to correct your"
++          warn "configuration and reactivate packet authentication."
++          warn "If you aren't using shared-key packet authentication, $old_keyfile"
++          warn "can probably be removed, but check what it points to first."
++      elif [[ -s "$old_keyfile" ]]; then
++          warn "Potential breakage due to 27.05 upgrade: shared-key packet authentication"
++          warn "is not enabled in the chrony configuration, but $old_keyfile"
++          warn "exists and is not empty.  Did you manually add packet authentication keys"
++          warn "to this file?  If so, see the release notes for instructions on how to"
++          warn "correct your configuration and reactivate packet authentication.  If you"
++          warn "aren't using shared-key packet authentication, $old_keyfile can probably be"
++          warn "removed, but check its contents first."
++      elif [[ -f "$old_keyfile" ]]; then
++          note "Manual cleanup needed after 27.05 upgrade: shared-key packet authentication"
++          note "is not enabled in the chrony configuration, but $old_keyfile"
++          note "exists and is empty.  The empty file was probably created by an"
++          note "older version of the NixOS chrony module; it should be deleted."
++      elif [[ -e "$old_keyfile" ]]; then
++          warn "Potential breakage due to 27.05 upgrade: shared-key packet authentication"
++          warn "is not enabled in the chrony configuration, but $old_keyfile"
++          warn "exists and is not a regular file.  chrony was probably ignoring it before."
++          warn "If you aren't using shared-key packet authentication, $old_keyfile"
++          warn "can probably be removed, but check what it is first.  If you meant to"
++          warn "use shared-key packet authentication, consult the chrony manual for"
++          warn "how to configure it correctly."
++      fi
++
++    else
++      # expand symlinks in the directory part of cfg_keyfile, but not in the
++      # name itself
++      cfg_keyfile_dir=''${cfg_keyfile%/*}
++      cfg_keyfile_base=''${cfg_keyfile##*/}
++      cfg_keyfile=$(realpath -m "$cfg_keyfile_dir")/$cfg_keyfile_base
++
++      if ! [[ $(realpath --relative-base="$state_dir" -- "$cfg_keyfile") =~ ^/ ]]; then
++        warn "Insecure configuration detected: NTP packet authentication keys are"
++        warn "symmetric keys that must be kept secret.  They should not be stored in"
++        warn "the chrony state directory, or any other directory that is writable by"
++        warn "the chrony user.  Relocate $cfg_keyfile to a location suitable"
++        warn "for storing secrets.  Make sure it is writable only by root, and readable only"
++        warn "by root and the chrony group.  Then update the NixOS configuration option"
++        warn "\`services.chrony.keyFile\` to refer to it in its new location."
++        warn "If you did not intend to use shared-key NTP packet authentication, remove"
++        warn "the option \`services.chrony.keyFile\` from your NixOS configuration."
++        warn "$cfg_keyfile should probably also be removed, but check its contents first."
++      elif [[ ! -s "$cfg_keyfile" ]]; then
++        note "Packet authentication key file '$cfg_keyfile' is empty, missing,"
++        note "or not a regular file.  Shared-key NTP packet authentication will not be active."
++        note "If you did not intend to use shared-key NTP packet authentication,"
++        note "remove the file and remove the option \`services.chrony.keyFile\`"
++        note "from your NixOS configuration.  Otherwise, consult the chrony manual and"
++        note "the administrators of your NTP servers to learn what to put in this file."
++      fi
++    fi
++  '';
++
+   dispatcherScriptFile = pkgs.callPackage (
+     {
+       runCommand,
+@@ -319,6 +421,7 @@ in
+       serviceConfig = {
+         Type = "notify";
+         ExecStart = "${chronyPkg}/bin/chronyd ${toString chronyFlags}";
++        ExecStartPre = checkConfigScriptFile;
+         Restart = "on-failure";
  
-   configFile = pkgs.writeText "chrony.conf" ''
-@@ -31,7 +30,7 @@ let
-     ${lib.optionalString cfg.makestep.enable "makestep ${toString cfg.makestep.threshold} ${toString cfg.makestep.limit}"}
- 
-     driftfile ${driftFile}
--    keyfile ${keyFile}
-+    ${lib.optionalString (cfg.keyFile != null && cfg.keyFile != "") "keyfile ${cfg.keyFile}"}
-     ${lib.optionalString (cfg.enableRTCTrimming) "rtcfile ${rtcFile}"}
-     ${lib.optionalString (cfg.enableNTS) "ntsdumpdir ${stateDir}"}
- 
-@@ -152,6 +151,26 @@ in
+         # Proc filesystem
+@@ -399,6 +502,19 @@ in
+           Alternatively, disable this behaviour by `services.chrony.enableRTCTrimming = false;`
          '';
-       };
- 
-+      keyFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-+        default = null;
-+        description = ''
-+          Absolute pathname of a file containing NTP packet authentication keys.
-+
-+          Because these keys are shared secrets, chronyd requires this file to be owned by
-+          root (*not* the chrony user), writable only by root, and readable only by root
-+          and the chrony group.  Also, it should *not* be stored within chrony's state
-+          directory ([](#opt-services.chrony.directory)), because the chrony user can
-+          clobber any file in this directory, regardless of ownership.
-+
-+          ::: {.note}
-+          Packet authentication keys have to be shared with all configured NTP servers.
-+          If you're not running your own private NTP pool, you probably want the
-+          [](#opt-services.chrony.enableNTS) option instead.
-+          :::
+       }
++      {
++        # TODO it can't be inside a *subdirectory* of stateDir either;
++        # the check-config script catches that, but this assertion should too.
++        assertion =
++          cfg.keyFile == null || cfg.keyFile == "" || (lib.filesystem.dirOf cfg.keyFile) != cfg.stateDir;
++        message = ''
++          The shared-key packet authentication file (`keyFile`) should not be
++          stored inside chrony's state directory (`stateDir`), as this makes it
++          possible for a process running as the chrony user to replace the file.
++          It should be provided by a secrets service, or else kept in a location
++          where only root can alter it.
 +        '';
-+      };
-+
-       initstepslew = {
-         enabled = lib.mkOption {
-           type = lib.types.bool;
-@@ -272,7 +291,6 @@ in
-     systemd.tmpfiles.rules = [
-       "d ${stateDir} 0750 chrony chrony - -"
-       "f ${driftFile} 0640 chrony chrony - -"
--      "f ${keyFile} 0640 root chrony - -"
-     ]
-     ++ lib.optionals cfg.enableRTCTrimming [
-       "f ${rtcFile} 0640 chrony chrony - -"
++      }
+     ];
+   };
+ }
