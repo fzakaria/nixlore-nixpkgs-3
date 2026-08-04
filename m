@@ -1,50 +1,71 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "Sam Estep" <sam@samestep.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.reditorsupport.r: prefer R from PATH
-Date: Tue, 04 Aug 2026 04:40:59 +0000
-Message-ID: <549025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.reditorsupport.r: prefer R from PATH
+Date: Tue, 04 Aug 2026 04:41:00 +0000
+Message-ID: <549025.patch.60a618b537b8@nixpkgs.nixlore.dev>
+In-Reply-To: <549025@nixpkgs.nixlore.dev>
+References: <549025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549025/commits/60a618b537b858c6db98f95612c364f19cda4a0d
 X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260804044059._lfycO1YAcM4ze5TYEa5bjwsEu5kyZuYEvbcelEb4xU@z>
 
-This PR addresses #548951 for the `reditorsupport.r` VS Code extension by wrapping binaries in a shell script that first checks to see if that binary is available on `PATH`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude:opus-5
+Assisted-by: Codex:gpt-6.3-astra
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549025
-base-commit: 8a7fb3bc7c62b0b5a1df5d8b2a231a44bc9c6d48
+ .../extensions/reditorsupport.r/default.nix   | 26 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix b/pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix
+index 7ef6373ad2fb..db0e7add4c44 100644
+--- a/pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix
+@@ -1,15 +1,28 @@
+ {
+   lib,
++  writeShellScript,
+   vscode-utils,
+   jq,
+   moreutils,
+   languageserver ? rPackages.languageserver,
+-  R,
++  rWrapper,
+   radian,
+-
+   rPackages,
+ }:
+ 
++let
++  rWithLanguageServer = rWrapper.override { packages = [ languageserver ]; };
++  preferPath =
++    pkg: name:
++    writeShellScript "${name}-path-first" ''
++      if command -v ${lib.escapeShellArg name} > /dev/null 2>&1; then
++        exec ${lib.escapeShellArg name} "$@"
++      fi
++      exec ${lib.escapeShellArg (lib.getExe' pkg name)} "$@"
++    '';
++  rPathFirst = preferPath rWithLanguageServer "R";
++  radianPathFirst = preferPath radian "radian";
++in
+ vscode-utils.buildVscodeMarketplaceExtension {
+   mktplcRef = {
+     name = "r";
+@@ -23,11 +36,10 @@ vscode-utils.buildVscodeMarketplaceExtension {
+   ];
+   postInstall = ''
+     cd "$out/$installPrefix"
+-    jq '.contributes.configuration.properties."r.rpath.mac".default = "${lib.getExe' R "R"}"' package.json | sponge package.json
+-    jq '.contributes.configuration.properties."r.rpath.linux".default = "${lib.getExe' R "R"}"' package.json | sponge package.json
+-    jq '.contributes.configuration.properties."r.rterm.mac".default = "${lib.getExe radian}"' package.json | sponge package.json
+-    jq '.contributes.configuration.properties."r.rterm.linux".default = "${lib.getExe radian}"' package.json | sponge package.json
+-    jq '.contributes.configuration.properties."r.libPaths".default = [ "${languageserver}/library" ]' package.json | sponge package.json
++    jq '.contributes.configuration.properties."r.rpath.mac".default = "${rPathFirst}"' package.json | sponge package.json
++    jq '.contributes.configuration.properties."r.rpath.linux".default = "${rPathFirst}"' package.json | sponge package.json
++    jq '.contributes.configuration.properties."r.rterm.mac".default = "${radianPathFirst}"' package.json | sponge package.json
++    jq '.contributes.configuration.properties."r.rterm.linux".default = "${radianPathFirst}"' package.json | sponge package.json
+   '';
+   meta = {
+     changelog = "https://marketplace.visualstudio.com/items/REditorSupport.r/changelog";
