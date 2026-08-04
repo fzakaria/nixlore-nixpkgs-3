@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "lunagl" <lunagl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use mrustc to bootstrap Rust compiler
-Date: Fri, 17 Jul 2026 20:50:39 +0000
-Message-ID: <72606.c5007363982@nixpkgs.nixlore.dev>
-In-Reply-To: <72606@nixpkgs.nixlore.dev>
-References: <72606@nixpkgs.nixlore.dev>
+Subject: Re: Containers with private networking + host's NAT enabled does not have external connectivity
+Date: Tue, 04 Aug 2026 12:28:09 +0000
+Message-ID: <72580.c5179024149@nixpkgs.nixlore.dev>
+In-Reply-To: <72580@nixpkgs.nixlore.dev>
+References: <72580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72606#issuecomment-5007363982
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72580#issuecomment-5179024149
+X-GitHub-Login: lunagl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, that's using a binary rustc that is optimized(the one downloaded from rust-lang.org), so I imagine that building rustc with a non-optimized previous rustc may change the results(not that I know how much the impact would be, it's still something to keep in mind)
+NAT with nftables and `ve-*` in `internalInterfaces` was actually working for me without any further modifications up until maybe a few weeks/months (I don't remember exactly) ago, when it failed again like described in this issue. Any idea why that could be, were there any relevant commits recently?
