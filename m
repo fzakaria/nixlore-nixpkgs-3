@@ -1,61 +1,33 @@
-From: "repparw" <ubritos@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/86] t3code: bake T3 Connect public identifiers into the web client
-Date: Sat, 08 Aug 2026 19:58:21 +0000
-Message-ID: <550583.patch.87a8ba61646e@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/86] vscode-extensions.streetsidesoftware.code-spell-checker-german: 3.0.2 -> 3.0.4
+Date: Sat, 08 Aug 2026 19:58:22 +0000
+Message-ID: <550583.patch.344d87984383@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/87a8ba61646edbc3028d7d9a43bf9fe8784f99a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/344d8798438304ca45414e955e0161336a7ba688
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Retain the public production identifiers on the current 0.1.17 nixpkgs package.
-
-Assisted-by: ChatGPT (GPT-6)
-Assisted-by: Codex (GPT-6.3-Astra)
 ---
- pkgs/by-name/t3/t3code/package.nix   | 4 +++-
- pkgs/by-name/t3/t3code/unwrapped.nix | 5 +++++
- 2 files changed, 8 insertions(+), 1 deletion(-)
+ .../streetsidesoftware.code-spell-checker-german/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
-index 7c4a4143df4b..6a3285caa862 100644
---- a/pkgs/by-name/t3/t3code/package.nix
-+++ b/pkgs/by-name/t3/t3code/package.nix
-@@ -6,6 +6,7 @@
-   cloudflared,
-   symlinkJoin,
-   makeBinaryWrapper,
-+  xdg-utils,
-   enableAzureDevOps ? false,
-   azure-cli,
-   azure-cli-extensions,
-@@ -51,7 +52,8 @@ let
-     if browser ? browser then "${browser.browser}/libexec/chromium/chromium" else lib.getExe browser;
- 
-   runtimePackages =
--    lib.optionals enableAzureDevOps [
-+    lib.optionals stdenv.hostPlatform.isLinux [ xdg-utils ]
-+    ++ lib.optionals enableAzureDevOps [
-       (azure-cli.withExtensions [ azure-cli-extensions.azure-devops ])
-     ]
-     ++ lib.optionals enableBitbucket [ bitbucket-cli ]
-diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
-index 9d364c58d63c..dacb53685812 100644
---- a/pkgs/by-name/t3/t3code/unwrapped.nix
-+++ b/pkgs/by-name/t3/t3code/unwrapped.nix
-@@ -66,6 +66,11 @@ stdenv.mkDerivation (
- 
-     patches = lib.optional stdenv.hostPlatform.isLinux ./use-system-browser.patch;
- 
-+    postPatch = ''
-+      # The public identifiers are baked into the web client at build time.
-+      cp .env.example .env
-+    '';
-+
-     nativeBuildInputs = [
-       installShellFiles
-       jq
+diff --git a/pkgs/applications/editors/vscode/extensions/streetsidesoftware.code-spell-checker-german/default.nix b/pkgs/applications/editors/vscode/extensions/streetsidesoftware.code-spell-checker-german/default.nix
+index 9b219ec5e480..660fd8ba06ed 100644
+--- a/pkgs/applications/editors/vscode/extensions/streetsidesoftware.code-spell-checker-german/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/streetsidesoftware.code-spell-checker-german/default.nix
+@@ -4,8 +4,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
+   mktplcRef = {
+     name = "code-spell-checker-german";
+     publisher = "streetsidesoftware";
+-    version = "3.0.2";
+-    hash = "sha256-oWTS5AwaqAzE9+OjX4XWjhqddcbLGstiYh8bE9COk3M=";
++    version = "3.0.4";
++    hash = "sha256-FbtIepjqHsT5NeR1WFHx4BWfwd8LPFlLe80/Lrt3E1E=";
+   };
+   meta = {
+     changelog = "https://marketplace.visualstudio.com/items/streetsidesoftware.code-spell-checker-german/changelog";
