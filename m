@@ -1,43 +1,38 @@
-From: "Abreu" <316380489+o-abreu@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/86] vimPlugins.vim-slime-cells: fix sort order in overrides.nix
-Date: Sat, 08 Aug 2026 19:58:38 +0000
-Message-ID: <550583.patch.f60e8e9de569@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/86] sope: 5.12.14 -> 5.12.15
+Date: Sat, 08 Aug 2026 19:58:39 +0000
+Message-ID: <550583.patch.5900e10f5ad1@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/f60e8e9de569a8829c88a7c91bde093729502f82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/5900e10f5ad1f553e4c0cb8ef04ec26f7be5907a
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/so/sope/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index e1a2ae1cc0d1..b13a3acd60fc 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -5695,16 +5695,16 @@ assertNoAdditions {
-     };
-   });
+diff --git a/pkgs/by-name/so/sope/package.nix b/pkgs/by-name/so/sope/package.nix
+index dc1f0de15f75..7a61f06e53be 100644
+--- a/pkgs/by-name/so/sope/package.nix
++++ b/pkgs/by-name/so/sope/package.nix
+@@ -14,13 +14,13 @@
  
--  vim-slime-cells = super.vim-slime-cells.overrideAttrs {
--    dependencies = [ self.vim-slime ];
--  };
--
-   vim-sleuth = super.vim-sleuth.overrideAttrs (old: {
-     meta = old.meta // {
-       license = lib.licenses.vim;
-     };
-   });
+ clangStdenv.mkDerivation rec {
+   pname = "sope";
+-  version = "5.12.14";
++  version = "5.12.15";
  
-+  vim-slime-cells = super.vim-slime-cells.overrideAttrs {
-+    dependencies = [ self.vim-slime ];
-+  };
-+
-   vim-smalls = super.vim-smalls.overrideAttrs (old: {
-     meta = old.meta // {
-       license = lib.licenses.cc-by-30;
+   src = fetchFromGitHub {
+     owner = "Alinto";
+     repo = "sope";
+     rev = "SOPE-${version}";
+-    hash = "sha256-vvjvnSQSwnmD1K/YQmBU5jZr0OmBUNqCzhPRRZmZ4qo=";
++    hash = "sha256-D9ohjuO+Mvd0o79jqgeVqJ7PlniY2aSUBIXASIMlOdg=";
+   };
+ 
+   postPatch = ''
