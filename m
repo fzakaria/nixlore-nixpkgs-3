@@ -1,40 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/45] xray-rules-dat: 26.11.9 -> 26.12.22
-Date: Sat, 08 Aug 2026 19:58:25 +0000
-Message-ID: <550583.patch.2feb96a3d78f@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/45] zapzap: 7.5.1 -> 7.5.3
+Date: Sat, 08 Aug 2026 19:58:26 +0000
+Message-ID: <550583.patch.b35cde2d6ad4@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/2feb96a3d78f5f630455e66543b54149dd31b5a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/b35cde2d6ad4f04198c5cddaadab9590e3254176
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xr/xray-rules-dat/package.nix | 4 ++--
+ pkgs/by-name/za/zapzap/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xr/xray-rules-dat/package.nix b/pkgs/by-name/xr/xray-rules-dat/package.nix
-index f001b4c7c2d1..d0b26540cbe4 100644
---- a/pkgs/by-name/xr/xray-rules-dat/package.nix
-+++ b/pkgs/by-name/xr/xray-rules-dat/package.nix
-@@ -7,7 +7,7 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "xray-rules-dat";
--  version = "26.11.9";
-+  version = "26.12.22";
+diff --git a/pkgs/by-name/za/zapzap/package.nix b/pkgs/by-name/za/zapzap/package.nix
+index 1b04629b54a2..024e5bfe32bf 100644
+--- a/pkgs/by-name/za/zapzap/package.nix
++++ b/pkgs/by-name/za/zapzap/package.nix
+@@ -26,14 +26,14 @@ let
+ in
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "zapzap";
+-  version = "7.5.1";
++  version = "7.5.3";
+   pyproject = true;
  
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     # We cannot use Xray-rules-dat releases directly because they are only kept for 7 days.
-     # The architecture doesn't matter since we only use geoip.dat and geosite.dat, so the smallest bundle is chosen.
-     url = "https://github.com/XTLS/Xray-core/releases/download/v${finalAttrs.version}/Xray-openbsd-arm64-v8a.zip";
--    hash = "sha256-4HJt0q0bDWJCvY790gHwp2QFDs9xKJLxzXoVEH2pvwA=";
-+    hash = "sha256-cphA9kbTyPptgQLAlPG5KMOCzdS71Myof7HdkY7qrds=";
-     stripRoot = false;
+   src = fetchFromGitHub {
+     owner = "rafatosta";
+     repo = "zapzap";
+     tag = finalAttrs.version;
+-    hash = "sha256-11XHhb7uwygcCIPV1mQydMtj4mXnjtzxxd+JNftHx7w=";
++    hash = "sha256-h4RlEWlg1tF0xszm+YqFG49k72OUks6B5aXEYrcf8qs=";
    };
  
+   nativeBuildInputs = [
