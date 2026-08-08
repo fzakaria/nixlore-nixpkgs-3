@@ -1,85 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/86] cve-mcp-server: init at 0.2.0
-Date: Sat, 08 Aug 2026 19:58:29 +0000
-Message-ID: <550583.patch.15f8fb676ec7@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/86] dyff: 1.12.0 -> 1.13.0
+Date: Sat, 08 Aug 2026 19:58:30 +0000
+Message-ID: <550583.patch.a3bb047895c4@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/15f8fb676ec746c5f426e225a326460342df70c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/a3bb047895c45c7cacbaf41b58b299c466072965
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MCP server giving Claude security intelligence tools across multiple
-sources
-
-https://github.com/mukul975/cve-mcp-server
 ---
- pkgs/by-name/cv/cve-mcp-server/package.nix | 56 ++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/cv/cve-mcp-server/package.nix
+ pkgs/by-name/dy/dyff/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/cv/cve-mcp-server/package.nix b/pkgs/by-name/cv/cve-mcp-server/package.nix
-new file mode 100644
-index 000000000000..83f0a19a063c
---- /dev/null
-+++ b/pkgs/by-name/cv/cve-mcp-server/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "cve-mcp-server";
-+  version = "0.2.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "mukul975";
-+    repo = "cve-mcp-server";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-PoPSveI3bgsTVn2WS4LlSMBan3YZfsr1agUlEeFMrAo=";
-+  };
-+
-+  build-system = with python3Packages; [ hatchling ];
-+
-+  dependencies = with python3Packages; [
-+    aiosqlite
-+    cvss
-+    defusedxml
-+    httpx
-+    mcp_1
-+    pydantic
-+    pydantic-settings
-+    python-dotenv
-+  ];
-+
-+  nativeCheckInputs = with python3Packages; [
-+    anyio
-+    pytestCheckHook
-+    pytest-asyncio
-+    pytest-httpx
-+    respx
-+  ];
-+
-+  disabledTestPaths = [
-+    # Tests require network access
-+    "tests/test_tools.py"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "MCP server giving Claude security intelligence tools across multiple sources";
-+    homepage = "https://github.com/mukul975/cve-mcp-server";
-+    changelog = "https://github.com/mukul975/cve-mcp-server/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "cve-mcp";
-+  };
-+})
+diff --git a/pkgs/by-name/dy/dyff/package.nix b/pkgs/by-name/dy/dyff/package.nix
+index 6ae1214b2676..cf5e36789b78 100644
+--- a/pkgs/by-name/dy/dyff/package.nix
++++ b/pkgs/by-name/dy/dyff/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "dyff";
+-  version = "1.12.0";
++  version = "1.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "homeport";
+     repo = "dyff";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-4d6FP6k1atqCRw4rB1l1N9x8G1MFJiNCfyun85KY4FI=";
++    sha256 = "sha256-cmPy9VTNukSzv3q+2DP1uWpTOIE58TRgUaDkTwIhw4A=";
+   };
+ 
+-  vendorHash = "sha256-NJ/ekcYUT2DUdQygg41tnPRMWtZwNGrZDxbsp2tih9w=";
++  vendorHash = "sha256-8SUsdmY2qltZeFDPV/Tw4ryu0fqy2s935EkzoZbWb30=";
+ 
+   subPackages = [
+     "cmd/dyff"
