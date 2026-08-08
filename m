@@ -1,49 +1,50 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/86] vscode-extensions.visualjj.visualjj: 0.37.3 -> 0.38.1
-Date: Sat, 08 Aug 2026 19:58:16 +0000
-Message-ID: <550583.patch.6314f35c3787@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/86] vscode-extensions.ms-python.python: 2026.10.0 -> 2026.14.0
+Date: Sat, 08 Aug 2026 19:58:17 +0000
+Message-ID: <550583.patch.fd180a788895@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/6314f35c3787ab586aa5543d972f121bd415a120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/fd180a788895da8a69621602beaf62078b537a67
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../vscode/extensions/visualjj.visualjj/default.nix       | 8 ++++----
+ .../vscode/extensions/ms-python.python/default.nix        | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix b/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-index 2548b0dc809d..269175a01b23 100644
---- a/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-@@ -13,22 +13,22 @@ vscode-utils.buildVscodeMarketplaceExtension {
-       sources = {
-         "x86_64-linux" = {
-           arch = "linux-x64";
--          hash = "sha256-9R3JR4IZF2MYwOshepbdTRjycmXeFKlD6AnTmFS1lxc=";
-+          hash = "sha256-WXBVqOKrLrDB2T//Odjnr6OZtVly2bCaaom3WAJ6QxU=";
-         };
-         "aarch64-linux" = {
-           arch = "linux-arm64";
--          hash = "sha256-BSsXaakM/SmeujiBL5ZZ9QrAYdw4R0ldEa5emHMEPq4=";
-+          hash = "sha256-WP97YIq1ZRCWTQLAfLXtgEkR4JNL5sHd6q1KVptxejU=";
-         };
-         "aarch64-darwin" = {
-           arch = "darwin-arm64";
--          hash = "sha256-wRUBX4Nhfr8fX094gS/CX8T9uP90g2td77DjcUE9EWw=";
-+          hash = "sha256-kV6+Myb++i8tAoYQoYv9yZeQNioehs9gUij0pvtVfvw=";
-         };
-       };
-     in
-     {
-       name = "visualjj";
-       publisher = "visualjj";
--      version = "0.37.3";
-+      version = "0.38.1";
-     }
-     // sources.${stdenvNoCC.hostPlatform.system}
-       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
+index d88989b0b40d..a903d22a747d 100644
+--- a/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
+@@ -15,15 +15,15 @@
+ let
+   supported = {
+     x86_64-linux = {
+-      hash = "sha256-moTecxtiLuRA4L2XmWX2p1d6+ki+psPUJX2IZe/HR4A=";
++      hash = "sha256-PFmvXxQUN5MCpYRDb+I8FzXOKGn+7wY1Bdhb+WnARAo=";
+       arch = "linux-x64";
+     };
+     aarch64-linux = {
+-      hash = "sha256-IYRyvDR4HCCcK1TpUNPZ7GjHelefPBi0xPHJlG14uDg=";
++      hash = "sha256-6FOBwgYnGXIWbDaN92/AuS8K9h93KnrZ8QrOXS4nyEA=";
+       arch = "linux-arm64";
+     };
+     aarch64-darwin = {
+-      hash = "sha256-HA3Fo+p4Y9y2ZzMY2OL1d/G8yDmRRm+hizKGI+V2qC8=";
++      hash = "sha256-GM5cBeyGjwexlZZg/qWaXX3Nt0LsmyMVnpwtQTaqJmk=";
+       arch = "darwin-arm64";
+     };
+   };
+@@ -37,7 +37,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+   mktplcRef = base // {
+     name = "python";
+     publisher = "ms-python";
+-    version = "2026.10.0";
++    version = "2026.14.0";
+   };
+ 
+   buildInputs = [ icu ];
