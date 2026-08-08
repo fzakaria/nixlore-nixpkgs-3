@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/45] sope: 5.12.14 -> 5.12.15
-Date: Sat, 08 Aug 2026 19:58:22 +0000
-Message-ID: <550583.patch.cc56227cffd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/45] python3Packages.pytibber: 0.39.1 -> 0.41.0
+Date: Sat, 08 Aug 2026 19:58:23 +0000
+Message-ID: <550583.patch.186f10986855@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/cc56227cffd0afdce9cdf9d209d8eb6a3716c17e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/186f1098685564c9141fdf5e42048b76ac836074
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/sope/package.nix | 4 ++--
+ pkgs/development/python-modules/pytibber/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/so/sope/package.nix b/pkgs/by-name/so/sope/package.nix
-index dc1f0de15f75..7a61f06e53be 100644
---- a/pkgs/by-name/so/sope/package.nix
-+++ b/pkgs/by-name/so/sope/package.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/development/python-modules/pytibber/default.nix b/pkgs/development/python-modules/pytibber/default.nix
+index 2f0c2b76f6d5..657d9f20002d 100644
+--- a/pkgs/development/python-modules/pytibber/default.nix
++++ b/pkgs/development/python-modules/pytibber/default.nix
+@@ -13,14 +13,14 @@
  
- clangStdenv.mkDerivation rec {
-   pname = "sope";
--  version = "5.12.14";
-+  version = "5.12.15";
+ buildPythonPackage (finalAttrs: {
+   pname = "pytibber";
+-  version = "0.39.1";
++  version = "0.41.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Alinto";
-     repo = "sope";
-     rev = "SOPE-${version}";
--    hash = "sha256-vvjvnSQSwnmD1K/YQmBU5jZr0OmBUNqCzhPRRZmZ4qo=";
-+    hash = "sha256-D9ohjuO+Mvd0o79jqgeVqJ7PlniY2aSUBIXASIMlOdg=";
+     owner = "Danielhiversen";
+     repo = "pyTibber";
+     tag = finalAttrs.version;
+-    hash = "sha256-Yac69G3ZQfeeZ1NNzlONmXS6buYALMCCCpdVnSU56N8=";
++    hash = "sha256-QOYr3VxZgBEsijpZ67ocmWxzsswHk2zpFLcbnsMXK8A=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];
