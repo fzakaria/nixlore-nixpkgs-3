@@ -1,53 +1,34 @@
 From: "Ragr3n" <robin@ragren.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/45] nixos/borgmatic: improved repository options
-Date: Sat, 08 Aug 2026 19:58:38 +0000
-Message-ID: <550583.patch.8ef243672b4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/45] nixos/borgmatic: added to tests
+Date: Sat, 08 Aug 2026 19:58:39 +0000
+Message-ID: <550583.patch.1ee524aca6a7@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/8ef243672b4f18be2c5cc196852ca1d5f4dcd7e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/1ee524aca6a7c770532581f846a076cec5c6d612
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed the label option which is not required by borgmatic and added freeformType = settingsFormat.type to allow for more flexible repository definitions (fixes #483610)
+Added new repository to test that includes encryption and omits the label.
 ---
- nixos/modules/services/backup/borgmatic.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ nixos/tests/borgmatic.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/services/backup/borgmatic.nix b/nixos/modules/services/backup/borgmatic.nix
-index d23ecc2cbdde..22e2cfc5dc4c 100644
---- a/nixos/modules/services/backup/borgmatic.nix
-+++ b/nixos/modules/services/backup/borgmatic.nix
-@@ -69,6 +69,7 @@ let
-   repository =
-     with lib.types;
-     submodule {
-+      freeformType = settingsFormat.type;
-       options = {
-         path = lib.mkOption {
-           type = str;
-@@ -76,12 +77,6 @@ let
-             Path to the repository
-           '';
-         };
--        label = lib.mkOption {
--          type = str;
--          description = ''
--            Label to the repository
--          '';
--        };
-       };
-     };
-   cfgType =
-@@ -119,7 +114,7 @@ let
-           example = [
-             {
-               path = "ssh://user@backupserver/./sourcehostname.borg";
--              label = "backupserver";
-+              encryption = "repokey-blake2";
+diff --git a/nixos/tests/borgmatic.nix b/nixos/tests/borgmatic.nix
+index e89e2b05e4ef..4404930915f8 100644
+--- a/nixos/tests/borgmatic.nix
++++ b/nixos/tests/borgmatic.nix
+@@ -13,6 +13,10 @@
+               label = "local";
+               path = "/var/backup";
              }
-             {
-               path = "/mnt/backup";
++            {
++              path = "/var/backup2";
++              encryption = "repokey-blake2";
++            }
+           ];
+           keep_daily = 7;
+         };
