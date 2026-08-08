@@ -1,38 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "repparw" <ubritos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/86] librecad: 2.2.1.6 -> 2.2.1.7
-Date: Sat, 08 Aug 2026 19:58:20 +0000
-Message-ID: <550583.patch.cd29c7929093@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/86] t3code: bake T3 Connect public identifiers into the web client
+Date: Sat, 08 Aug 2026 19:58:21 +0000
+Message-ID: <550583.patch.87a8ba61646e@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/cd29c7929093d90ce1b60b55b0cf015856a015e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/87a8ba61646edbc3028d7d9a43bf9fe8784f99a7
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librecad/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Retain the public production identifiers on the current 0.1.17 nixpkgs package.
 
-diff --git a/pkgs/by-name/li/librecad/package.nix b/pkgs/by-name/li/librecad/package.nix
-index 1cce5d66dadc..7a01ad5ae405 100644
---- a/pkgs/by-name/li/librecad/package.nix
-+++ b/pkgs/by-name/li/librecad/package.nix
-@@ -12,13 +12,13 @@
+Assisted-by: ChatGPT (GPT-6)
+Assisted-by: Codex (GPT-6.3-Astra)
+---
+ pkgs/by-name/t3/t3code/package.nix   | 4 +++-
+ pkgs/by-name/t3/t3code/unwrapped.nix | 5 +++++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
+index 7c4a4143df4b..6a3285caa862 100644
+--- a/pkgs/by-name/t3/t3code/package.nix
++++ b/pkgs/by-name/t3/t3code/package.nix
+@@ -6,6 +6,7 @@
+   cloudflared,
+   symlinkJoin,
+   makeBinaryWrapper,
++  xdg-utils,
+   enableAzureDevOps ? false,
+   azure-cli,
+   azure-cli-extensions,
+@@ -51,7 +52,8 @@ let
+     if browser ? browser then "${browser.browser}/libexec/chromium/chromium" else lib.getExe browser;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "librecad";
--  version = "2.2.1.6";
-+  version = "2.2.1.7";
+   runtimePackages =
+-    lib.optionals enableAzureDevOps [
++    lib.optionals stdenv.hostPlatform.isLinux [ xdg-utils ]
++    ++ lib.optionals enableAzureDevOps [
+       (azure-cli.withExtensions [ azure-cli-extensions.azure-devops ])
+     ]
+     ++ lib.optionals enableBitbucket [ bitbucket-cli ]
+diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
+index 9d364c58d63c..dacb53685812 100644
+--- a/pkgs/by-name/t3/t3code/unwrapped.nix
++++ b/pkgs/by-name/t3/t3code/unwrapped.nix
+@@ -66,6 +66,11 @@ stdenv.mkDerivation (
  
-   src = fetchFromGitHub {
-     owner = "LibreCAD";
-     repo = "LibreCAD";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-84VHKXzGPTd5fZbtCjCXrnBbNOmFz9eSIUvnkDZKXFM=";
-+    hash = "sha256-uvz3LwXYOGRDEacrAc6rJgo1i+t1pgufnaKWZKNLrmI=";
-   };
+     patches = lib.optional stdenv.hostPlatform.isLinux ./use-system-browser.patch;
  
-   buildInputs = [
++    postPatch = ''
++      # The public identifiers are baked into the web client at build time.
++      cp .env.example .env
++    '';
++
+     nativeBuildInputs = [
+       installShellFiles
+       jq
