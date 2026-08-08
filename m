@@ -1,68 +1,43 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/86] nixos/matrix/continuwuity: correct docs to use services.matrix-continuwuity instead of services.continuwuity
-Date: Sat, 08 Aug 2026 19:58:10 +0000
-Message-ID: <550583.patch.a8209e9b689b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/86] lfk: 0.14.19 -> 0.19.18
+Date: Sat, 08 Aug 2026 19:58:11 +0000
+Message-ID: <550583.patch.1b57dd41d86e@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/a8209e9b689b800b7e26f830c97a36ca5ddaaeb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/1b57dd41d86eb81e50ddd540dd075aa44a2f2094
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/matrix/continuwuity.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/by-name/lf/lfk/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/matrix/continuwuity.nix b/nixos/modules/services/matrix/continuwuity.nix
-index dfa782fa01eb..ea9e0ad7cb5f 100644
---- a/nixos/modules/services/matrix/continuwuity.nix
-+++ b/nixos/modules/services/matrix/continuwuity.nix
-@@ -21,6 +21,7 @@ in
-     nyabinary
-     snaki
-   ];
-+
-   options.services.matrix-continuwuity = {
-     enable = lib.mkEnableOption "continuwuity";
+diff --git a/pkgs/by-name/lf/lfk/package.nix b/pkgs/by-name/lf/lfk/package.nix
+index f3de7966005c..62157ab70ab0 100644
+--- a/pkgs/by-name/lf/lfk/package.nix
++++ b/pkgs/by-name/lf/lfk/package.nix
+@@ -6,17 +6,17 @@
  
-@@ -89,12 +90,12 @@ in
-             description = ''
-               Listen on a UNIX socket at the specified path. If listening on a UNIX socket,
-               listening on an address will be disabled. The `address` option must be set to
--              `null` (the default value). The option {option}`services.continuwuity.group` must
-+              `null` (the default value). The option {option}`services.matrix-continuwuity.group` must
-               be set to a group your reverse proxy is part of.
+ buildGoModule (finalAttrs: {
+   pname = "lfk";
+-  version = "0.14.19";
++  version = "0.19.18";
+   __structuredAttrs = true;
  
-               This will automatically add a system user "continuwuity" to your system if
--              {option}`services.continuwuity.user` is left at the default, and a "continuwuity"
--              group if {option}`services.continuwuity.group` is left at the default.
-+              {option}`services.matrix-continuwuity.user` is left at the default, and a "continuwuity"
-+              group if {option}`services.matrix-continuwuity.group` is left at the default.
-             '';
-           };
-           global.unix_socket_perms = lib.mkOption {
-@@ -193,18 +194,18 @@ in
-       {
-         assertion = !(cfg.settings ? global.unix_socket_path) || !(cfg.settings ? global.address);
-         message = ''
--          In `services.continuwuity.settings.global`, `unix_socket_path` and `address` cannot be set at the
-+          In `services.matrix-continuwuity.settings.global`, `unix_socket_path` and `address` cannot be set at the
-           same time.
-           Leave one of the two options unset or explicitly set them to `null`.
-         '';
-       }
-       {
-         assertion = cfg.user != defaultUser -> config ? users.users.${cfg.user};
--        message = "If `services.continuwuity.user` is changed, the configured user must already exist.";
-+        message = "If `services.matrix-continuwuity.user` is changed, the configured user must already exist.";
-       }
-       {
-         assertion = cfg.group != defaultGroup -> config ? users.groups.${cfg.group};
--        message = "If `services.continuwuity.group` is changed, the configured group must already exist.";
-+        message = "If `services.matrix-continuwuity.group` is changed, the configured group must already exist.";
-       }
-     ];
+   src = fetchFromGitHub {
+     owner = "janosmiko";
+     repo = "lfk";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-57bAYTU6/Fv7jbKK+RAbITECl4hYQzS2kkn7bytnW+Y=";
++    hash = "sha256-94fSJOQ+BOwHtvT9H+rBh1vFwdUoGK+mMMjRBHS/V9M=";
+   };
+ 
+-  vendorHash = "sha256-WYx/eMArAsiyfEvrBZmTfK2ABxX2X1VQEtDCxC+UyP8=";
++  vendorHash = "sha256-e6+7h3r8vbghd9OEsGTklUYqo/UoZ6giebJY2YMszwU=";
+ 
+   ldflags = [ "-s" ];
  
