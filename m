@@ -1,46 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/86] dux-calendar: 2.2.1 -> 2.2.2
-Date: Sat, 08 Aug 2026 19:58:34 +0000
-Message-ID: <550583.patch.191b3f39c22a@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/86] libretro.nestopia: 0-unstable-2026-12-13 -> 0-unstable-2026-12-26
+Date: Sat, 08 Aug 2026 19:58:35 +0000
+Message-ID: <550583.patch.bc899bc4b881@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/191b3f39c22a74763c46ed8518f2aeb9d236d490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/bc899bc4b881b5b9cb9fc9a2a86f2cac2f9414c6
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/dux-calendar/package.nix | 6 +++---
+ pkgs/by-name/li/libretroPackages/cores/nestopia.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/du/dux-calendar/package.nix b/pkgs/by-name/du/dux-calendar/package.nix
-index e6fa3211ac8f..7138a447a7c8 100644
---- a/pkgs/by-name/du/dux-calendar/package.nix
-+++ b/pkgs/by-name/du/dux-calendar/package.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/by-name/li/libretroPackages/cores/nestopia.nix b/pkgs/by-name/li/libretroPackages/cores/nestopia.nix
+index 3c62d1ef1813..6732d3905df6 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/nestopia.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/nestopia.nix
+@@ -5,13 +5,13 @@
+ }:
+ mkLibretroCore {
+   core = "nestopia";
+-  version = "0-unstable-2026-12-13";
++  version = "0-unstable-2026-12-26";
  
- buildGo127Module (finalAttrs: {
-   pname = "dux-calendar";
--  version = "2.2.1";
-+  version = "2.2.2";
- 
-   __structuredAttrs = true;
- 
-@@ -20,12 +20,12 @@ buildGo127Module (finalAttrs: {
-     repo = "dux-calendar";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-AEk8m1ohz6RUCKsi4ggbSIAE9oeX3u95lDczeKjLwhc=";
-+    hash = "sha256-F+buZlmR6ajqagLafM4MB8eBD9SvzifUzC+V47kAmyc=";
+   src = fetchFromGitHub {
+     owner = "libretro";
+     repo = "nestopia";
+-    rev = "d071ee07c39b5501bb7de5122beae05e11649fc6";
+-    hash = "sha256-BouH1W1xthYsVZunM+D9ME5U1p6nrAs6GqamG1I0x7o=";
++    rev = "f7f5868259ded630f4d6a6cb5837d11425b37864";
++    hash = "sha256-QClpsOUxKG4tPOacjEAxFWfOblQKfPEyv/ydWtYA7ws=";
    };
  
-   modRoot = "core";
- 
--  vendorHash = "sha256-N15SmKrJABfSvU4kfw9bhw7Jh9eQ9KafdHWxQ71wG6s=";
-+  vendorHash = "sha256-wxK8zVF97MeVIcx7DeB4f/q7dkxiA7LrTeWaadUyGxM=";
- 
-   subPackages = [ "cmd/dcal" ];
- 
+   makefile = "Makefile";
