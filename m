@@ -1,40 +1,46 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/45] dux-search: 2.2.1 -> 2.2.2
-Date: Sat, 08 Aug 2026 19:58:40 +0000
-Message-ID: <550583.patch.4346f6660604@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/45] dux-calendar: 2.2.1 -> 2.2.2
+Date: Sat, 08 Aug 2026 19:58:41 +0000
+Message-ID: <550583.patch.0060517c0d1f@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/4346f66606041093775504a1cdd44936a1e1133c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/0060517c0d1f2317e8bc5325134a01f2a1632cc2
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/dux-search/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/du/dux-calendar/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/du/dux-search/package.nix b/pkgs/by-name/du/dux-search/package.nix
-index 0bc4973961d7..be1cadc77d45 100644
---- a/pkgs/by-name/du/dux-search/package.nix
-+++ b/pkgs/by-name/du/dux-search/package.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/by-name/du/dux-calendar/package.nix b/pkgs/by-name/du/dux-calendar/package.nix
+index e6fa3211ac8f..7138a447a7c8 100644
+--- a/pkgs/by-name/du/dux-calendar/package.nix
++++ b/pkgs/by-name/du/dux-calendar/package.nix
+@@ -11,7 +11,7 @@
  
  buildGo127Module (finalAttrs: {
-   pname = "dux-search";
+   pname = "dux-calendar";
 -  version = "2.2.1";
 +  version = "2.2.2";
  
    __structuredAttrs = true;
  
-@@ -16,7 +16,7 @@ buildGo127Module (finalAttrs: {
-     owner = "duxlabs-dev";
-     repo = "dux-search";
+@@ -20,12 +20,12 @@ buildGo127Module (finalAttrs: {
+     repo = "dux-calendar";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-ArFmwc9zkU9XXVNuNIlnuUolahhMDUIhG0/sSJ//m/E=";
-+    hash = "sha256-tC9ie2mz2bu0j3chQeBaWzAEk4TRJMfXagOnT9hGGWQ=";
+     fetchSubmodules = true;
+-    hash = "sha256-AEk8m1ohz6RUCKsi4ggbSIAE9oeX3u95lDczeKjLwhc=";
++    hash = "sha256-F+buZlmR6ajqagLafM4MB8eBD9SvzifUzC+V47kAmyc=";
    };
  
-   vendorHash = "sha256-MkRBJPsHHgH2z/hTt8Z6SM/+KNQ8PuipBALW8qbJldE=";
+   modRoot = "core";
+ 
+-  vendorHash = "sha256-N15SmKrJABfSvU4kfw9bhw7Jh9eQ9KafdHWxQ71wG6s=";
++  vendorHash = "sha256-wxK8zVF97MeVIcx7DeB4f/q7dkxiA7LrTeWaadUyGxM=";
+ 
+   subPackages = [ "cmd/dcal" ];
+ 
