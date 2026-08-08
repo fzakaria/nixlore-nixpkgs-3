@@ -1,57 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/86] copperhound: 1.0.2 -> 1.0.3
-Date: Sat, 08 Aug 2026 19:58:26 +0000
-Message-ID: <550583.patch.902be97507d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/86] d2: 0.12.0 -> 0.12.1
+Date: Sat, 08 Aug 2026 19:58:27 +0000
+Message-ID: <550583.patch.0cc3104cea50@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/902be97507d0f24713a921c963009c9c3e482341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/0cc3104cea50259a7242270d85ce8a0f3a94e8c4
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/BenTheCyberOne/Copperhound/blob/refs/tags/v1.0.3/CHANGELOG.md
 ---
- pkgs/by-name/co/copperhound/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/d2/d2/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/copperhound/package.nix b/pkgs/by-name/co/copperhound/package.nix
-index 35ecd2c089f6..64e86b72a8f3 100644
---- a/pkgs/by-name/co/copperhound/package.nix
-+++ b/pkgs/by-name/co/copperhound/package.nix
-@@ -11,12 +11,12 @@
- }:
+diff --git a/pkgs/by-name/d2/d2/package.nix b/pkgs/by-name/d2/d2/package.nix
+index 3e2f5de945bc..785ebf893d27 100644
+--- a/pkgs/by-name/d2/d2/package.nix
++++ b/pkgs/by-name/d2/d2/package.nix
+@@ -12,13 +12,13 @@
  
- let
--  version = "1.0.2";
-+  version = "1.0.3";
+ buildGo127Module (finalAttrs: {
+   pname = "d2";
+-  version = "0.12.0";
++  version = "0.12.1";
+ 
    src = fetchFromGitHub {
-     owner = "BenTheCyberOne";
-     repo = "Copperhound";
-     tag = "v${version}";
--    hash = "sha256-tzEvmwG/lboKK79x64yY6HUHfmCEEFzqQvmB4FuI/7Y=";
-+    hash = "sha256-lc6Oh8T4eCnOmbsDorWJevhyxp8VrSJ0JL//nI012hE=";
+     owner = "d2lang";
+     repo = "d2";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Ct+8Qnwj9jgkpDDGYW+h/6G12vCaZdHWBfyCcSLebIo=";
++    hash = "sha256-U8d+wzybt0vFP8N8EEYM6pS4WbNQmlmWFsbuG7QfuRo=";
    };
  
-   web = buildNpmPackage {
-@@ -25,7 +25,7 @@ let
+   postPatch = ''
+@@ -30,7 +30,7 @@ buildGo127Module (finalAttrs: {
+   # `go list -mod=readonly -deps`, which bypasses the vendor directory and needs
+   # a populated module cache.
+   proxyVendor = true;
+-  vendorHash = "sha256-H+VQhlGwjC/ZhL/dHxsegGTs1XEamLozEyO05ingmvg=";
++  vendorHash = "sha256-66BW57Snk8o73seU/UVITuWQBgNW+YLDe9zhwWfP08Y=";
  
-     sourceRoot = "${src.name}/web";
- 
--    npmDepsHash = "sha256-wNVW1I8nG3rJuHaWHTRVhxrhEW/wy7Vh6tOHEPSAqHY=";
-+    npmDepsHash = "sha256-6wjWNkfQyztZZ2Qh6dM4eAi1AZQbAwttRPZhglCl0mw=";
- 
-     installPhase = ''
-       runHook preInstall
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   __structuredAttrs = true;
- 
--  cargoHash = "sha256-LBjLlfpShiDeWljaTn1m7be6yRTaCafC/u6+Z477Y6w=";
-+  cargoHash = "sha256-BAPE1LGGuVwy7TOnvS7wwX+yVh/5UTdajeT91OdLmp8=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+   # Allow localhost binding in tests on Darwin sandbox (TestMCPImageAccess uses httptest).
+   __darwinAllowLocalNetworking = true;
