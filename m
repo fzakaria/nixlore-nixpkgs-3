@@ -1,42 +1,33 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/86] crowdsec: 1.8.2 -> 1.8.3
-Date: Sat, 08 Aug 2026 19:58:14 +0000
-Message-ID: <550583.patch.3c0da1efd387@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/86] vscode-extensions.github.github-vscode-theme: 6.3.5 -> 6.5.0
+Date: Sat, 08 Aug 2026 19:58:15 +0000
+Message-ID: <550583.patch.4ba12f3a34aa@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/3c0da1efd387bb20c366334fe8d48b45d2940906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/4ba12f3a34aabd7d7bf14d874d72a0a831309784
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cr/crowdsec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cr/crowdsec/package.nix b/pkgs/by-name/cr/crowdsec/package.nix
-index b6dcac36b949..8d0d7acac6b6 100644
---- a/pkgs/by-name/cr/crowdsec/package.nix
-+++ b/pkgs/by-name/cr/crowdsec/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "crowdsec";
--  version = "1.8.2";
-+  version = "1.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "crowdsecurity";
-     repo = "crowdsec";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KFwsU2JVqdsEUUamjaTg0gCeAIgLwZBxACoMM4624Dg=";
-+    hash = "sha256-4x6rkZ+1RR2/vWj90I6TmYlKQYY85tbJvkw9K78ACo0=";
-   };
- 
--  vendorHash = "sha256-XAPB2KZAyAv7PGBtMxEbVaRzmDrjc9mwe9lpQV4Cem4=";
-+  vendorHash = "sha256-YCRb8GsjOICEDjC2S+o5mF+PMdLiW02kp8L0HsHoVaw=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 1320bd884123..9d574ac64a2b 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -1990,8 +1990,8 @@ let
+         mktplcRef = {
+           name = "github-vscode-theme";
+           publisher = "github";
+-          version = "6.3.5";
+-          hash = "sha256-dOadoYBPcYrpzmqOpJwG+/nPwTfJtlsOFDU3FctdR0o=";
++          version = "6.5.0";
++          hash = "sha256-NWSfa6zWN2lysBAsgsMNCxT9ITTj6tI8TX1ysc7WXXs=";
+         };
+         meta = {
+           description = "GitHub theme for VS Code";
