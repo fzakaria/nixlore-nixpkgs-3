@@ -1,28 +1,28 @@
-From: "crimeminister" <crimeminister@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eca: init at 0.173.1
-Date: Sun, 26 Jul 2026 14:40:30 +0000
-Message-ID: <479537.rc3652724800@nixpkgs.nixlore.dev>
-In-Reply-To: <479537.rc3652169233@nixpkgs.nixlore.dev>
-References: <479537@nixpkgs.nixlore.dev> <479537.rc3652169233@nixpkgs.nixlore.dev>
+Date: Sat, 08 Aug 2026 09:07:01 +0000
+Message-ID: <479537.c5225446096@nixpkgs.nixlore.dev>
+In-Reply-To: <479537@nixpkgs.nixlore.dev>
+References: <479537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479537#discussion_r3652724800
-X-GitHub-Login: crimeminister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479537#issuecomment-5225446096
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260726144030._HK_qsyyd9Wo5k_kjQ7FGyBOqlFRvfEAIzQAS6LNDTA@z>
+Message-ID: <20260808090701.vWfO2aLtHY7XHKmxMrZNsIiNi6fENYfMiqdem-hPDwg@z>
 
-> diff --git a/pkgs/by-name/ec/eca/package.nix b/pkgs/by-name/ec/eca/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +  writableTmpDirAsHomeHook,
-> +  versionCheckHook,
-> +  testers,
-> +}:
-> +
-> +buildGraalvmNativeImage (finalAttrs: {
-> +  pname = "eca";
-> +  version = "0.105.0";
+## `nixpkgs-review` result
 
-I plan to send an follow-up PR as soon as this merges to update to the latest version.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479537`
+Commit: `34fab13b66815a7e9f48299d780e50213a31d3de`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eca
