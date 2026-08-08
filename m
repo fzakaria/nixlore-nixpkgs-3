@@ -1,41 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Abreu" <316380489+o-abreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/86] nerva: 1.94.16 -> 1.94.23
-Date: Sat, 08 Aug 2026 19:58:37 +0000
-Message-ID: <550583.patch.c68eac740711@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/86] vimPlugins.vim-slime-cells: fix sort order in overrides.nix
+Date: Sat, 08 Aug 2026 19:58:38 +0000
+Message-ID: <550583.patch.f60e8e9de569@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/c68eac74071176188c22830c5d73b1e69209fab2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/f60e8e9de569a8829c88a7c91bde093729502f82
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/praetorian-inc/nerva/compare/v1.94.16...v1.94.23
-
-Changelog: https://github.com/praetorian-inc/nerva/blob/v1.94.23/CHANGELOG.md
 ---
- pkgs/by-name/ne/nerva/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ne/nerva/package.nix b/pkgs/by-name/ne/nerva/package.nix
-index 84adb0ebc31c..109475a6df07 100644
---- a/pkgs/by-name/ne/nerva/package.nix
-+++ b/pkgs/by-name/ne/nerva/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index e1a2ae1cc0d1..b13a3acd60fc 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -5695,16 +5695,16 @@ assertNoAdditions {
+     };
+   });
  
- buildGo127Module (finalAttrs: {
-   pname = "nerva";
--  version = "1.94.16";
-+  version = "1.94.23";
+-  vim-slime-cells = super.vim-slime-cells.overrideAttrs {
+-    dependencies = [ self.vim-slime ];
+-  };
+-
+   vim-sleuth = super.vim-sleuth.overrideAttrs (old: {
+     meta = old.meta // {
+       license = lib.licenses.vim;
+     };
+   });
  
-   src = fetchFromGitHub {
-     owner = "praetorian-inc";
-     repo = "nerva";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hRsfPsOrXlBRWYS5kwvMS0thoo8RlFWOfJYYmSX66zo=";
-+    hash = "sha256-ONu0iXbLHdXuOX9tdIBMTwVBb6GGlSAYsSBJhmAiD0E=";
-   };
- 
-   vendorHash = "sha256-kViiNlP3IaHyTQ/WqlV+CfJ7fdyhl1YtPONZYFOVcMw=";
++  vim-slime-cells = super.vim-slime-cells.overrideAttrs {
++    dependencies = [ self.vim-slime ];
++  };
++
+   vim-smalls = super.vim-smalls.overrideAttrs (old: {
+     meta = old.meta // {
+       license = lib.licenses.cc-by-30;
