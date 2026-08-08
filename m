@@ -1,45 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/45] dux-greeter: 2.2.1 -> 2.2.2
-Date: Sat, 08 Aug 2026 19:58:27 +0000
-Message-ID: <550583.patch.a003eae3edb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/45] scalingo: 1.54.0 -> 1.55.0
+Date: Sat, 08 Aug 2026 19:58:28 +0000
+Message-ID: <550583.patch.25d1f983ee8b@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/a003eae3edb34a59235cd1b3e042984ec4e868cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/25d1f983ee8b60acb720385a5b811a4ee7fd5044
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/dux-greeter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sc/scalingo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/du/dux-greeter/package.nix b/pkgs/by-name/du/dux-greeter/package.nix
-index 223221a6a283..7a2824db6708 100644
---- a/pkgs/by-name/du/dux-greeter/package.nix
-+++ b/pkgs/by-name/du/dux-greeter/package.nix
-@@ -10,7 +10,7 @@
- }:
- buildGo127Module (finalAttrs: {
-   pname = "dux-greeter";
--  version = "2.2.1";
-+  version = "2.2.2";
+diff --git a/pkgs/by-name/sc/scalingo/package.nix b/pkgs/by-name/sc/scalingo/package.nix
+index 3bfbb0931da0..d634f2093ebb 100644
+--- a/pkgs/by-name/sc/scalingo/package.nix
++++ b/pkgs/by-name/sc/scalingo/package.nix
+@@ -8,13 +8,13 @@
  
-   __structuredAttrs = true;
+ buildGoModule rec {
+   pname = "scalingo";
+-  version = "1.54.0";
++  version = "1.55.0";
  
-@@ -18,11 +18,11 @@ buildGo127Module (finalAttrs: {
-     owner = "duxlabs-dev";
-     repo = "dux-greeter";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LWb1Pz5Ns6rwtGbxheZhI+N1RnOUrGzf51T1PtKphRY=";
-+    hash = "sha256-o3S+3Av0MBvf6g1IGv64QZvFyFRRB55vqmLsSqzbgU4=";
-     fetchSubmodules = true;
+   src = fetchFromGitHub {
+     owner = "scalingo";
+     repo = "cli";
+     rev = version;
+-    hash = "sha256-q8isetRXppwZH86Ri7W9BCyxzCx5zuPdq3fTHBJNTZU=";
++    hash = "sha256-s1PJrx9P59+bOczRfOuYvcYHyCwCIdZNdBN8sVe4qt4=";
    };
  
--  vendorHash = "sha256-MTl6SVQQ24cOLMUSINdCFwD/XmaI4jGDexLl3vDLbQ0=";
-+  vendorHash = "sha256-woqG5FkLqVUeZt1dmdCAtrSf616WAaYAIsLX3meGjzc=";
- 
-   modRoot = "core";
-   subPackages = [ "cmd/dms-greeter" ];
+   vendorHash = null;
