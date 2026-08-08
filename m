@@ -1,39 +1,45 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/45] zapzap: 7.5.1 -> 7.5.3
-Date: Sat, 08 Aug 2026 19:58:26 +0000
-Message-ID: <550583.patch.b35cde2d6ad4@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/45] dux-greeter: 2.2.1 -> 2.2.2
+Date: Sat, 08 Aug 2026 19:58:27 +0000
+Message-ID: <550583.patch.a003eae3edb3@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/b35cde2d6ad4f04198c5cddaadab9590e3254176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/a003eae3edb34a59235cd1b3e042984ec4e868cd
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/za/zapzap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/du/dux-greeter/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/za/zapzap/package.nix b/pkgs/by-name/za/zapzap/package.nix
-index 1b04629b54a2..024e5bfe32bf 100644
---- a/pkgs/by-name/za/zapzap/package.nix
-+++ b/pkgs/by-name/za/zapzap/package.nix
-@@ -26,14 +26,14 @@ let
- in
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "zapzap";
--  version = "7.5.1";
-+  version = "7.5.3";
-   pyproject = true;
+diff --git a/pkgs/by-name/du/dux-greeter/package.nix b/pkgs/by-name/du/dux-greeter/package.nix
+index 223221a6a283..7a2824db6708 100644
+--- a/pkgs/by-name/du/dux-greeter/package.nix
++++ b/pkgs/by-name/du/dux-greeter/package.nix
+@@ -10,7 +10,7 @@
+ }:
+ buildGo127Module (finalAttrs: {
+   pname = "dux-greeter";
+-  version = "2.2.1";
++  version = "2.2.2";
  
-   src = fetchFromGitHub {
-     owner = "rafatosta";
-     repo = "zapzap";
-     tag = finalAttrs.version;
--    hash = "sha256-11XHhb7uwygcCIPV1mQydMtj4mXnjtzxxd+JNftHx7w=";
-+    hash = "sha256-h4RlEWlg1tF0xszm+YqFG49k72OUks6B5aXEYrcf8qs=";
+   __structuredAttrs = true;
+ 
+@@ -18,11 +18,11 @@ buildGo127Module (finalAttrs: {
+     owner = "duxlabs-dev";
+     repo = "dux-greeter";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LWb1Pz5Ns6rwtGbxheZhI+N1RnOUrGzf51T1PtKphRY=";
++    hash = "sha256-o3S+3Av0MBvf6g1IGv64QZvFyFRRB55vqmLsSqzbgU4=";
+     fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [
+-  vendorHash = "sha256-MTl6SVQQ24cOLMUSINdCFwD/XmaI4jGDexLl3vDLbQ0=";
++  vendorHash = "sha256-woqG5FkLqVUeZt1dmdCAtrSf616WAaYAIsLX3meGjzc=";
+ 
+   modRoot = "core";
+   subPackages = [ "cmd/dms-greeter" ];
