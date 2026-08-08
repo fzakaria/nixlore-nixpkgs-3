@@ -1,43 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "repparw" <ubritos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/45] lfk: 0.14.19 -> 0.19.18
-Date: Sat, 08 Aug 2026 19:58:36 +0000
-Message-ID: <550583.patch.62c033a4100c@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/45] t3code: bake T3 Connect public identifiers into the web client
+Date: Sat, 08 Aug 2026 19:58:37 +0000
+Message-ID: <550583.patch.20bca3d6afb9@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/62c033a4100cb4cc5faea9a8400bc93646b78b89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/20bca3d6afb99274a3eb66ab5b5d846e9ba86efb
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lf/lfk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Retain the public production identifiers on the current 0.1.17 nixpkgs package.
 
-diff --git a/pkgs/by-name/lf/lfk/package.nix b/pkgs/by-name/lf/lfk/package.nix
-index f3de7966005c..62157ab70ab0 100644
---- a/pkgs/by-name/lf/lfk/package.nix
-+++ b/pkgs/by-name/lf/lfk/package.nix
-@@ -6,17 +6,17 @@
+Assisted-by: ChatGPT (GPT-6)
+Assisted-by: Codex (GPT-6.3-Astra)
+---
+ pkgs/by-name/t3/t3code/package.nix   | 4 +++-
+ pkgs/by-name/t3/t3code/unwrapped.nix | 5 +++++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
+index 7c4a4143df4b..6a3285caa862 100644
+--- a/pkgs/by-name/t3/t3code/package.nix
++++ b/pkgs/by-name/t3/t3code/package.nix
+@@ -6,6 +6,7 @@
+   cloudflared,
+   symlinkJoin,
+   makeBinaryWrapper,
++  xdg-utils,
+   enableAzureDevOps ? false,
+   azure-cli,
+   azure-cli-extensions,
+@@ -51,7 +52,8 @@ let
+     if browser ? browser then "${browser.browser}/libexec/chromium/chromium" else lib.getExe browser;
  
- buildGoModule (finalAttrs: {
-   pname = "lfk";
--  version = "0.14.19";
-+  version = "0.19.18";
-   __structuredAttrs = true;
+   runtimePackages =
+-    lib.optionals enableAzureDevOps [
++    lib.optionals stdenv.hostPlatform.isLinux [ xdg-utils ]
++    ++ lib.optionals enableAzureDevOps [
+       (azure-cli.withExtensions [ azure-cli-extensions.azure-devops ])
+     ]
+     ++ lib.optionals enableBitbucket [ bitbucket-cli ]
+diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
+index 9d364c58d63c..dacb53685812 100644
+--- a/pkgs/by-name/t3/t3code/unwrapped.nix
++++ b/pkgs/by-name/t3/t3code/unwrapped.nix
+@@ -66,6 +66,11 @@ stdenv.mkDerivation (
  
-   src = fetchFromGitHub {
-     owner = "janosmiko";
-     repo = "lfk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-57bAYTU6/Fv7jbKK+RAbITECl4hYQzS2kkn7bytnW+Y=";
-+    hash = "sha256-94fSJOQ+BOwHtvT9H+rBh1vFwdUoGK+mMMjRBHS/V9M=";
-   };
+     patches = lib.optional stdenv.hostPlatform.isLinux ./use-system-browser.patch;
  
--  vendorHash = "sha256-WYx/eMArAsiyfEvrBZmTfK2ABxX2X1VQEtDCxC+UyP8=";
-+  vendorHash = "sha256-e6+7h3r8vbghd9OEsGTklUYqo/UoZ6giebJY2YMszwU=";
- 
-   ldflags = [ "-s" ];
- 
++    postPatch = ''
++      # The public identifiers are baked into the web client at build time.
++      cp .env.example .env
++    '';
++
+     nativeBuildInputs = [
+       installShellFiles
+       jq
