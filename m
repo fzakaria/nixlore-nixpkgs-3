@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/45] scalingo: 1.54.0 -> 1.55.0
-Date: Sat, 08 Aug 2026 19:58:28 +0000
-Message-ID: <550583.patch.25d1f983ee8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/45] crowdsec: 1.8.2 -> 1.8.3
+Date: Sat, 08 Aug 2026 19:58:29 +0000
+Message-ID: <550583.patch.e4b296cbe58a@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/25d1f983ee8b60acb720385a5b811a4ee7fd5044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/e4b296cbe58a07c560011128411371ceb306fdbc
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scalingo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/cr/crowdsec/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sc/scalingo/package.nix b/pkgs/by-name/sc/scalingo/package.nix
-index 3bfbb0931da0..d634f2093ebb 100644
---- a/pkgs/by-name/sc/scalingo/package.nix
-+++ b/pkgs/by-name/sc/scalingo/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/cr/crowdsec/package.nix b/pkgs/by-name/cr/crowdsec/package.nix
+index b6dcac36b949..8d0d7acac6b6 100644
+--- a/pkgs/by-name/cr/crowdsec/package.nix
++++ b/pkgs/by-name/cr/crowdsec/package.nix
+@@ -8,16 +8,16 @@
  
- buildGoModule rec {
-   pname = "scalingo";
--  version = "1.54.0";
-+  version = "1.55.0";
+ buildGo127Module (finalAttrs: {
+   pname = "crowdsec";
+-  version = "1.8.2";
++  version = "1.8.3";
  
    src = fetchFromGitHub {
-     owner = "scalingo";
-     repo = "cli";
-     rev = version;
--    hash = "sha256-q8isetRXppwZH86Ri7W9BCyxzCx5zuPdq3fTHBJNTZU=";
-+    hash = "sha256-s1PJrx9P59+bOczRfOuYvcYHyCwCIdZNdBN8sVe4qt4=";
+     owner = "crowdsecurity";
+     repo = "crowdsec";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KFwsU2JVqdsEUUamjaTg0gCeAIgLwZBxACoMM4624Dg=";
++    hash = "sha256-4x6rkZ+1RR2/vWj90I6TmYlKQYY85tbJvkw9K78ACo0=";
    };
  
-   vendorHash = null;
+-  vendorHash = "sha256-XAPB2KZAyAv7PGBtMxEbVaRzmDrjc9mwe9lpQV4Cem4=";
++  vendorHash = "sha256-YCRb8GsjOICEDjC2S+o5mF+PMdLiW02kp8L0HsHoVaw=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
