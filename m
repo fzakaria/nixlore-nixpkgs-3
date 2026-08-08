@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/45] libretro.nestopia: 0-unstable-2026-12-13 -> 0-unstable-2026-12-26
-Date: Sat, 08 Aug 2026 19:58:42 +0000
-Message-ID: <550583.patch.beaff206abba@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/45] nerva: 1.94.16 -> 1.94.23
+Date: Sat, 08 Aug 2026 19:58:43 +0000
+Message-ID: <550583.patch.9347123c18a7@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/beaff206abbaced23ee22a5cedf62b685584ff30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/9347123c18a7d6469e3b8ad65976e3d3949812f8
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/nestopia.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/praetorian-inc/nerva/compare/v1.94.16...v1.94.23
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/nestopia.nix b/pkgs/by-name/li/libretroPackages/cores/nestopia.nix
-index 3c62d1ef1813..6732d3905df6 100644
---- a/pkgs/by-name/li/libretroPackages/cores/nestopia.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/nestopia.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "nestopia";
--  version = "0-unstable-2026-12-13";
-+  version = "0-unstable-2026-12-26";
+Changelog: https://github.com/praetorian-inc/nerva/blob/v1.94.23/CHANGELOG.md
+---
+ pkgs/by-name/ne/nerva/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nerva/package.nix b/pkgs/by-name/ne/nerva/package.nix
+index 84adb0ebc31c..109475a6df07 100644
+--- a/pkgs/by-name/ne/nerva/package.nix
++++ b/pkgs/by-name/ne/nerva/package.nix
+@@ -6,13 +6,13 @@
+ 
+ buildGo127Module (finalAttrs: {
+   pname = "nerva";
+-  version = "1.94.16";
++  version = "1.94.23";
  
    src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "nestopia";
--    rev = "d071ee07c39b5501bb7de5122beae05e11649fc6";
--    hash = "sha256-BouH1W1xthYsVZunM+D9ME5U1p6nrAs6GqamG1I0x7o=";
-+    rev = "f7f5868259ded630f4d6a6cb5837d11425b37864";
-+    hash = "sha256-QClpsOUxKG4tPOacjEAxFWfOblQKfPEyv/ydWtYA7ws=";
+     owner = "praetorian-inc";
+     repo = "nerva";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-hRsfPsOrXlBRWYS5kwvMS0thoo8RlFWOfJYYmSX66zo=";
++    hash = "sha256-ONu0iXbLHdXuOX9tdIBMTwVBb6GGlSAYsSBJhmAiD0E=";
    };
  
-   makefile = "Makefile";
+   vendorHash = "sha256-kViiNlP3IaHyTQ/WqlV+CfJ7fdyhl1YtPONZYFOVcMw=";
