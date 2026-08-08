@@ -1,34 +1,40 @@
-From: "Ragr3n" <robin@ragren.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/45] nixos/borgmatic: added to tests
-Date: Sat, 08 Aug 2026 19:58:39 +0000
-Message-ID: <550583.patch.1ee524aca6a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/45] dux-search: 2.2.1 -> 2.2.2
+Date: Sat, 08 Aug 2026 19:58:40 +0000
+Message-ID: <550583.patch.4346f6660604@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/1ee524aca6a7c770532581f846a076cec5c6d612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/4346f66606041093775504a1cdd44936a1e1133c
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added new repository to test that includes encryption and omits the label.
 ---
- nixos/tests/borgmatic.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/du/dux-search/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/borgmatic.nix b/nixos/tests/borgmatic.nix
-index e89e2b05e4ef..4404930915f8 100644
---- a/nixos/tests/borgmatic.nix
-+++ b/nixos/tests/borgmatic.nix
-@@ -13,6 +13,10 @@
-               label = "local";
-               path = "/var/backup";
-             }
-+            {
-+              path = "/var/backup2";
-+              encryption = "repokey-blake2";
-+            }
-           ];
-           keep_daily = 7;
-         };
+diff --git a/pkgs/by-name/du/dux-search/package.nix b/pkgs/by-name/du/dux-search/package.nix
+index 0bc4973961d7..be1cadc77d45 100644
+--- a/pkgs/by-name/du/dux-search/package.nix
++++ b/pkgs/by-name/du/dux-search/package.nix
+@@ -8,7 +8,7 @@
+ 
+ buildGo127Module (finalAttrs: {
+   pname = "dux-search";
+-  version = "2.2.1";
++  version = "2.2.2";
+ 
+   __structuredAttrs = true;
+ 
+@@ -16,7 +16,7 @@ buildGo127Module (finalAttrs: {
+     owner = "duxlabs-dev";
+     repo = "dux-search";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ArFmwc9zkU9XXVNuNIlnuUolahhMDUIhG0/sSJ//m/E=";
++    hash = "sha256-tC9ie2mz2bu0j3chQeBaWzAEk4TRJMfXagOnT9hGGWQ=";
+   };
+ 
+   vendorHash = "sha256-MkRBJPsHHgH2z/hTt8Z6SM/+KNQ8PuipBALW8qbJldE=";
