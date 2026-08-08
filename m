@@ -1,43 +1,116 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/86] lfk: 0.14.19 -> 0.19.18
-Date: Sat, 08 Aug 2026 19:58:11 +0000
-Message-ID: <550583.patch.1b57dd41d86e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/86] woof-doom: cleanup
+Date: Sat, 08 Aug 2026 19:58:12 +0000
+Message-ID: <550583.patch.6609c1211ee2@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/1b57dd41d86eb81e50ddd540dd075aa44a2f2094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/6609c1211ee2a6e9ba5a88b240080ef08f6d98f3
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lf/lfk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/wo/woof-doom/package.nix | 44 ++++++++++++++-------------
+ 1 file changed, 23 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/by-name/lf/lfk/package.nix b/pkgs/by-name/lf/lfk/package.nix
-index f3de7966005c..62157ab70ab0 100644
---- a/pkgs/by-name/lf/lfk/package.nix
-+++ b/pkgs/by-name/lf/lfk/package.nix
-@@ -6,17 +6,17 @@
+diff --git a/pkgs/by-name/wo/woof-doom/package.nix b/pkgs/by-name/wo/woof-doom/package.nix
+index 8281f62602c5..c20ac63e3795 100644
+--- a/pkgs/by-name/wo/woof-doom/package.nix
++++ b/pkgs/by-name/wo/woof-doom/package.nix
+@@ -2,22 +2,22 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  alsa-lib,
+   cmake,
+-  pkg-config,
+-  sdl3,
+-  openal,
+-  libsndfile,
++  discord-rpc,
+   fluidsynth,
+-  alsa-lib,
+-  libxmp,
+   libebur128,
++  libsndfile,
+   libspng,
++  libxmp,
+   miniz,
+-  python3,
+-  yyjson,
+-  discord-rpc,
+   nix-update-script,
++  openal,
++  pkg-config,
++  python3,
++  sdl3,
+   versionCheckHook,
++  yyjson,
+   withDiscordRpc ? true,
+ }:
  
- buildGoModule (finalAttrs: {
-   pname = "lfk";
--  version = "0.14.19";
-+  version = "0.19.18";
-   __structuredAttrs = true;
+@@ -25,6 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "woof-doom";
+   version = "16.0.0";
  
++  __structuredAttrs = true;
++  strictDeps = true;
++
    src = fetchFromGitHub {
-     owner = "janosmiko";
-     repo = "lfk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-57bAYTU6/Fv7jbKK+RAbITECl4hYQzS2kkn7bytnW+Y=";
-+    hash = "sha256-94fSJOQ+BOwHtvT9H+rBh1vFwdUoGK+mMMjRBHS/V9M=";
+     owner = "fabiangreffrath";
+     repo = "woof";
+@@ -39,28 +42,27 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    sdl3
+     fluidsynth
++    libebur128
+     libsndfile
+     libspng
+     libxmp
+-    libebur128
+     miniz
+     openal
++    sdl3
+     yyjson
+   ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    alsa-lib
+-  ]
+-  ++ lib.optional withDiscordRpc discord-rpc;
+-
+-  __structuredAttrs = true;
+-  strictDeps = true;
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ]
++  ++ lib.optionals withDiscordRpc [ discord-rpc ];
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "WITH_DISCORD_RPC" withDiscordRpc)
++    (lib.cmakeBool "WITH_FLUIDSYNTH" true)
++    (lib.cmakeBool "WITH_SNDFILE" true)
++    (lib.cmakeBool "WITH_XMP" true)
+   ];
+ 
++  doCheck = false;
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+@@ -73,11 +75,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Doom source port based on Boom/MBF";
+-    homepage = "https://github.com/fabiangreffrath/woof";
+-    changelog = "https://github.com/fabiangreffrath/woof/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    homepage = "https://fabiangreffrath.github.io/woof/";
++    changelog = "https://github.com/fabiangreffrath/woof/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ keenanweaver ];
+-    mainProgram = "woof";
+     platforms = lib.platforms.unix;
++    mainProgram = "woof";
    };
- 
--  vendorHash = "sha256-WYx/eMArAsiyfEvrBZmTfK2ABxX2X1VQEtDCxC+UyP8=";
-+  vendorHash = "sha256-e6+7h3r8vbghd9OEsGTklUYqo/UoZ6giebJY2YMszwU=";
- 
-   ldflags = [ "-s" ];
- 
+ })
