@@ -1,116 +1,63 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/45] woof-doom: cleanup
-Date: Sat, 08 Aug 2026 19:58:17 +0000
-Message-ID: <550583.patch.d4bd3cafe2f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/45] notifymuch: migrate to pyproject
+Date: Sat, 08 Aug 2026 19:58:18 +0000
+Message-ID: <550583.patch.7545387fe105@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/d4bd3cafe2f490f680421e5d63e50a04e0d61fa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/7545387fe105227a0b53b03d63d9dbd47d4dfa00
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wo/woof-doom/package.nix | 44 ++++++++++++++-------------
- 1 file changed, 23 insertions(+), 21 deletions(-)
+ pkgs/by-name/no/notifymuch/package.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/wo/woof-doom/package.nix b/pkgs/by-name/wo/woof-doom/package.nix
-index 8281f62602c5..c20ac63e3795 100644
---- a/pkgs/by-name/wo/woof-doom/package.nix
-+++ b/pkgs/by-name/wo/woof-doom/package.nix
-@@ -2,22 +2,22 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  alsa-lib,
-   cmake,
--  pkg-config,
--  sdl3,
--  openal,
--  libsndfile,
-+  discord-rpc,
-   fluidsynth,
--  alsa-lib,
--  libxmp,
-   libebur128,
-+  libsndfile,
-   libspng,
-+  libxmp,
-   miniz,
+diff --git a/pkgs/by-name/no/notifymuch/package.nix b/pkgs/by-name/no/notifymuch/package.nix
+index ee9b6d6176e0..83bad5c6a084 100644
+--- a/pkgs/by-name/no/notifymuch/package.nix
++++ b/pkgs/by-name/no/notifymuch/package.nix
+@@ -5,30 +5,33 @@
+   libnotify,
+   wrapGAppsHook3,
+   gtk3,
 -  python3,
--  yyjson,
--  discord-rpc,
-   nix-update-script,
-+  openal,
-+  pkg-config,
-+  python3,
-+  sdl3,
-   versionCheckHook,
-+  yyjson,
-   withDiscordRpc ? true,
++  python3Packages,
  }:
  
-@@ -25,6 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "woof-doom";
-   version = "16.0.0";
+-python3.pkgs.buildPythonApplication {
++python3Packages.buildPythonApplication {
+   pname = "notifymuch";
+   version = "0.1";
+-  format = "setuptools";
++  pyproject = true;
  
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
    src = fetchFromGitHub {
-     owner = "fabiangreffrath";
-     repo = "woof";
-@@ -39,28 +42,27 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    sdl3
-     fluidsynth
-+    libebur128
-     libsndfile
-     libspng
-     libxmp
--    libebur128
-     miniz
-     openal
-+    sdl3
-     yyjson
-   ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
--    alsa-lib
--  ]
--  ++ lib.optional withDiscordRpc discord-rpc;
--
--  __structuredAttrs = true;
--  strictDeps = true;
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ]
-+  ++ lib.optionals withDiscordRpc [ discord-rpc ];
- 
-   cmakeFlags = [
-     (lib.cmakeBool "WITH_DISCORD_RPC" withDiscordRpc)
-+    (lib.cmakeBool "WITH_FLUIDSYNTH" true)
-+    (lib.cmakeBool "WITH_SNDFILE" true)
-+    (lib.cmakeBool "WITH_XMP" true)
-   ];
- 
-+  doCheck = false;
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
-@@ -73,11 +75,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "Doom source port based on Boom/MBF";
--    homepage = "https://github.com/fabiangreffrath/woof";
--    changelog = "https://github.com/fabiangreffrath/woof/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    homepage = "https://fabiangreffrath.github.io/woof/";
-+    changelog = "https://github.com/fabiangreffrath/woof/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [ keenanweaver ];
--    mainProgram = "woof";
-     platforms = lib.platforms.unix;
-+    mainProgram = "woof";
+     owner = "kspi";
+     repo = "notifymuch";
+     # https://github.com/kspi/notifymuch/issues/11
+     rev = "9d4aaf54599282ce80643b38195ff501120807f0";
+-    sha256 = "1lssr7iv43mp5v6nzrfbqlfzx8jcc7m636wlfyhhnd8ydd39n6k4";
++    hash = "sha256-ZBqbRmseNQuhd5SbYephTKL+HcXL5W/NLrcOsuPJWtM=";
    };
- })
+ 
++  build-system = with python3Packages; [ setuptools ];
++
+   propagatedBuildInputs = [
+     libnotify
+     gtk3
+-  ]
+-  ++ (with python3.pkgs; [
++  ];
++
++  dependencies = with python3Packages; [
+     notmuch
+     pygobject3
+-  ]);
++  ];
+ 
+   nativeBuildInputs = [
+     gobject-introspection
