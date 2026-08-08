@@ -1,33 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/45] vscode-extensions.github.github-vscode-theme: 6.3.5 -> 6.5.0
-Date: Sat, 08 Aug 2026 19:58:15 +0000
-Message-ID: <550583.patch.193ea6f6ad6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/45] d2: 0.12.0 -> 0.12.1
+Date: Sat, 08 Aug 2026 19:58:16 +0000
+Message-ID: <550583.patch.4f097d9253db@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/193ea6f6ad6ce8b6b3795a896a4d003799934a78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/4f097d9253db7b73c9a24fbb301b3d14496b4272
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/d2/d2/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 4a88f6cb3cb9..48cf4698c6f1 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1986,8 +1986,8 @@ let
-         mktplcRef = {
-           name = "github-vscode-theme";
-           publisher = "github";
--          version = "6.3.5";
--          hash = "sha256-dOadoYBPcYrpzmqOpJwG+/nPwTfJtlsOFDU3FctdR0o=";
-+          version = "6.5.0";
-+          hash = "sha256-NWSfa6zWN2lysBAsgsMNCxT9ITTj6tI8TX1ysc7WXXs=";
-         };
-         meta = {
-           description = "GitHub theme for VS Code";
+diff --git a/pkgs/by-name/d2/d2/package.nix b/pkgs/by-name/d2/d2/package.nix
+index 3e2f5de945bc..785ebf893d27 100644
+--- a/pkgs/by-name/d2/d2/package.nix
++++ b/pkgs/by-name/d2/d2/package.nix
+@@ -12,13 +12,13 @@
+ 
+ buildGo127Module (finalAttrs: {
+   pname = "d2";
+-  version = "0.12.0";
++  version = "0.12.1";
+ 
+   src = fetchFromGitHub {
+     owner = "d2lang";
+     repo = "d2";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Ct+8Qnwj9jgkpDDGYW+h/6G12vCaZdHWBfyCcSLebIo=";
++    hash = "sha256-U8d+wzybt0vFP8N8EEYM6pS4WbNQmlmWFsbuG7QfuRo=";
+   };
+ 
+   postPatch = ''
+@@ -30,7 +30,7 @@ buildGo127Module (finalAttrs: {
+   # `go list -mod=readonly -deps`, which bypasses the vendor directory and needs
+   # a populated module cache.
+   proxyVendor = true;
+-  vendorHash = "sha256-H+VQhlGwjC/ZhL/dHxsegGTs1XEamLozEyO05ingmvg=";
++  vendorHash = "sha256-66BW57Snk8o73seU/UVITuWQBgNW+YLDe9zhwWfP08Y=";
+ 
+   # Allow localhost binding in tests on Darwin sandbox (TestMCPImageAccess uses httptest).
+   __darwinAllowLocalNetworking = true;
