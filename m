@@ -1,33 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/86] vscode-extensions.leanprover.lean4: 0.0.246 -> 0.0.247
-Date: Sat, 08 Aug 2026 19:58:19 +0000
-Message-ID: <550583.patch.f9fd767d566e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/86] librecad: 2.2.1.6 -> 2.2.1.7
+Date: Sat, 08 Aug 2026 19:58:20 +0000
+Message-ID: <550583.patch.cd29c7929093@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/f9fd767d566eca3489ead0b14f44f9e9335b4727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/cd29c7929093d90ce1b60b55b0cf015856a015e2
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vscode/extensions/leanprover.lean4/default.nix    | 4 ++--
+ pkgs/by-name/li/librecad/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/leanprover.lean4/default.nix b/pkgs/applications/editors/vscode/extensions/leanprover.lean4/default.nix
-index 07635430773d..04c9f13e753a 100644
---- a/pkgs/applications/editors/vscode/extensions/leanprover.lean4/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/leanprover.lean4/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "lean4";
-     publisher = "leanprover";
--    version = "0.0.246";
--    hash = "sha256-ts2ir2k7AiDkqIY7SbS7n57xPXZ5qBSweolBNNpQ8Bc=";
-+    version = "0.0.247";
-+    hash = "sha256-TRXIpoIJd612kalLqjqAutou+4ROJ3sh1gi80iD8JfQ=";
+diff --git a/pkgs/by-name/li/librecad/package.nix b/pkgs/by-name/li/librecad/package.nix
+index 1cce5d66dadc..7a01ad5ae405 100644
+--- a/pkgs/by-name/li/librecad/package.nix
++++ b/pkgs/by-name/li/librecad/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "librecad";
+-  version = "2.2.1.6";
++  version = "2.2.1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "LibreCAD";
+     repo = "LibreCAD";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-84VHKXzGPTd5fZbtCjCXrnBbNOmFz9eSIUvnkDZKXFM=";
++    hash = "sha256-uvz3LwXYOGRDEacrAc6rJgo1i+t1pgufnaKWZKNLrmI=";
    };
  
-   meta = {
+   buildInputs = [
