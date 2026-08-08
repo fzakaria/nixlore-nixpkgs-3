@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/86] mopidy-argos: 1.19.5 -> 1.19.7
-Date: Sat, 08 Aug 2026 19:58:25 +0000
-Message-ID: <550583.patch.17071a528c01@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/86] copperhound: 1.0.2 -> 1.0.3
+Date: Sat, 08 Aug 2026 19:58:26 +0000
+Message-ID: <550583.patch.902be97507d0@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/17071a528c01e8698c5654ba8213fed365ac50a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/902be97507d0f24713a921c963009c9c3e482341
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog:
+https://github.com/BenTheCyberOne/Copperhound/blob/refs/tags/v1.0.3/CHANGELOG.md
 ---
- pkgs/by-name/mo/mopidy-argos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/copperhound/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/mo/mopidy-argos/package.nix b/pkgs/by-name/mo/mopidy-argos/package.nix
-index c054c7af7fc7..d2c67abca02f 100644
---- a/pkgs/by-name/mo/mopidy-argos/package.nix
-+++ b/pkgs/by-name/mo/mopidy-argos/package.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/by-name/co/copperhound/package.nix b/pkgs/by-name/co/copperhound/package.nix
+index 35ecd2c089f6..64e86b72a8f3 100644
+--- a/pkgs/by-name/co/copperhound/package.nix
++++ b/pkgs/by-name/co/copperhound/package.nix
+@@ -11,12 +11,12 @@
  }:
- python3Packages.buildPythonApplication rec {
-   pname = "mopidy-argos";
--  version = "1.19.5";
-+  version = "1.19.7";
-   pyproject = false; # Built with meson
  
+ let
+-  version = "1.0.2";
++  version = "1.0.3";
    src = fetchFromGitHub {
-     owner = "orontee";
-     repo = "argos";
+     owner = "BenTheCyberOne";
+     repo = "Copperhound";
      tag = "v${version}";
--    hash = "sha256-ijBAC1iobb64NPbvg/b1NIp/rXZpTemE0ewLVs4DFvM=";
-+    hash = "sha256-2pPvwuNpzrclJroQT3y2TqFa0GvzvvNXkWeuHvyOV+g=";
+-    hash = "sha256-tzEvmwG/lboKK79x64yY6HUHfmCEEFzqQvmB4FuI/7Y=";
++    hash = "sha256-lc6Oh8T4eCnOmbsDorWJevhyxp8VrSJ0JL//nI012hE=";
    };
-   postPatch = ''
-     patchShebangs build-aux/meson/postinstall.py
+ 
+   web = buildNpmPackage {
+@@ -25,7 +25,7 @@ let
+ 
+     sourceRoot = "${src.name}/web";
+ 
+-    npmDepsHash = "sha256-wNVW1I8nG3rJuHaWHTRVhxrhEW/wy7Vh6tOHEPSAqHY=";
++    npmDepsHash = "sha256-6wjWNkfQyztZZ2Qh6dM4eAi1AZQbAwttRPZhglCl0mw=";
+ 
+     installPhase = ''
+       runHook preInstall
+@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   __structuredAttrs = true;
+ 
+-  cargoHash = "sha256-LBjLlfpShiDeWljaTn1m7be6yRTaCafC/u6+Z477Y6w=";
++  cargoHash = "sha256-BAPE1LGGuVwy7TOnvS7wwX+yVh/5UTdajeT91OdLmp8=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
