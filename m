@@ -1,25 +1,34 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] qt6: fix cross for most modules
-Date: Sun, 09 Aug 2026 12:41:08 +0000
-Message-ID: <550761.rc3743819660@nixpkgs.nixlore.dev>
-In-Reply-To: <550761.patch.a0f7395aa0d8@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev> <550761.patch.a0f7395aa0d8@nixpkgs.nixlore.dev>
+Date: Sun, 09 Aug 2026 12:43:24 +0000
+Message-ID: <550761.rc3743825848@nixpkgs.nixlore.dev>
+In-Reply-To: <550761.patch.14056b452253@nixpkgs.nixlore.dev>
+References: <550761@nixpkgs.nixlore.dev> <550761.patch.14056b452253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743819660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743825848
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260809124108.uM6_taT2oTLQDZoN2226bXwmD4mRy9Jf3SQiLc4lqmI@z>
+Message-ID: <20260809124324.nEYy_pTK93YFZKGcjxiQIGWD-3cES8ezEIOQm3efcQ0@z>
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtsensors.nix b/pkgs/development/libraries/qt-6/modules/qtsensors.nix
-> @@ -12,4 +13,14 @@ qtModule {
->      qtdeclarative
->      qtsvg
->    ];
-> +
-> +  buildInputs = [
-> +    # sensorfw # not available in nixpkgs
+> diff --git a/pkgs/development/libraries/qt-6/modules/qttools/default.nix b/pkgs/development/libraries/qt-6/modules/qttools/default.nix
+> @@ -37,13 +37,26 @@ qtModule {
+> [...]
+> +  # If we want to build withClang in cross, we need tools that are only built when clang is enabled for the native build
+>    cmakeFlags =
+> +    let
+> +      qttoolsBuildBuild =
+> +        if withClang then
+> +          pkgsBuildBuild.qt6.qttools.override { withClang = true; }
+> +        else
+> +          pkgsBuildBuild.qt6.qttools;
 
-Maybe it wouldn't be too hard to package it? Also, I'd treat that in a separate commit.
+Equivalent, nix idiomatic, and ecplicit way of doing the same thing.
+
+```suggestion
+       qttoolsBuildBuild = pkgsBuildBuild.qt6.qttools.override {
+         inherit withClang;
+       };
+```
