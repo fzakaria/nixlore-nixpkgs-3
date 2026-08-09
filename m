@@ -1,31 +1,37 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] qt6.qtdoc: use --replace-fail
-Date: Sun, 09 Aug 2026 12:12:10 +0000
-Message-ID: <550761.patch.25d4458a4c60@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] qt6.qtcharts: add optional dependency
+Date: Sun, 09 Aug 2026 12:12:11 +0000
+Message-ID: <550761.patch.bcc975751ffc@nixpkgs.nixlore.dev>
 In-Reply-To: <550761@nixpkgs.nixlore.dev>
 References: <550761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761/commits/25d4458a4c604b05c1aa315e3c2bf3b563ab4775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761/commits/bcc975751ffc9e4626d0530d20366e362573e357
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/modules/qtdoc.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/qt-6/modules/qtcharts.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtdoc.nix b/pkgs/development/libraries/qt-6/modules/qtdoc.nix
-index 5e35b4b5d5fb..d10253713588 100644
---- a/pkgs/development/libraries/qt-6/modules/qtdoc.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtdoc.nix
-@@ -11,7 +11,7 @@ qtModule {
-   postPatch = ''
-     for file in $(grep -rl '$QT_INSTALL_DOCS'); do
-       substituteInPlace $file \
--          --replace '$QT_INSTALL_DOCS' "${qtbase}/share/doc"
-+          --replace-fail '$QT_INSTALL_DOCS' "${qtbase}/share/doc"
-     done
-   '';
-   nativeBuildInputs = [ (qttools.override { withClang = true; }) ];
+diff --git a/pkgs/development/libraries/qt-6/modules/qtcharts.nix b/pkgs/development/libraries/qt-6/modules/qtcharts.nix
+index 8701933d9bd9..ad57ec484282 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtcharts.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtcharts.nix
+@@ -2,6 +2,7 @@
+   qtModule,
+   qtbase,
+   qtdeclarative,
++  qtmultimedia,
+ }:
+ 
+ qtModule {
+@@ -9,5 +10,6 @@ qtModule {
+   propagatedBuildInputs = [
+     qtbase
+     qtdeclarative
++    qtmultimedia
+   ];
+ }
