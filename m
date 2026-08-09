@@ -1,38 +1,38 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] qt6.qtmultimedia: drop unused ENABLE_DYNAMIC_RESOLVE_VAAPI_SYMBOLS flag
-Date: Sun, 09 Aug 2026 12:12:12 +0000
-Message-ID: <550761.patch.e96d6bd7d781@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] qt6.qtquick3d: add optional dependency
+Date: Sun, 09 Aug 2026 12:12:13 +0000
+Message-ID: <550761.patch.faec4a066d91@nixpkgs.nixlore.dev>
 In-Reply-To: <550761@nixpkgs.nixlore.dev>
 References: <550761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761/commits/e96d6bd7d78174f9bf59a34937ea9fabbfd15dd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761/commits/faec4a066d91c083c65a75dcebf270325ffa1bb8
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CMake lists this one under "Manually-specified variables were not used by
-the project".
-`ENABLE_DYNAMIC_RESOLVE_VAAPI_SYMBOLS` does not occur anywhere in the
-qtmultimedia 6.12.1 sources.
-The FFmpeg plugin picks up the VAAPI soversion through
-`qt_internal_multimedia_find_vaapi_soversion()` instead.
-
-Assisted-by: Claude Code (Opus 5)
 ---
- pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/libraries/qt-6/modules/qtquick3d.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix
-index d436e5ad8a96..d8fe9773dc60 100644
---- a/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix
-@@ -64,7 +64,6 @@ qtModule {
-   ];
+diff --git a/pkgs/development/libraries/qt-6/modules/qtquick3d.nix b/pkgs/development/libraries/qt-6/modules/qtquick3d.nix
+index 40b95dfb9588..4c799cfd563d 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtquick3d.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtquick3d.nix
+@@ -2,6 +2,7 @@
+   qtModule,
+   qtbase,
+   qtdeclarative,
++  qtquicktimeline,
+   openssl,
+ }:
  
-   cmakeFlags = [
--    "-DENABLE_DYNAMIC_RESOLVE_VAAPI_SYMBOLS=0"
-     # don't dlopen pipewire
-     "-DFEATURE_pipewire_symbolloader=0"
-     "-DQt6ShaderToolsTools_DIR=${pkgsBuildBuild.qt6.qtshadertools}/lib/cmake/Qt6ShaderToolsTools"
+@@ -10,6 +11,7 @@ qtModule {
+   propagatedBuildInputs = [
+     qtbase
+     qtdeclarative
++    qtquicktimeline
+   ];
+   buildInputs = [ openssl ];
+ }
