@@ -1,24 +1,28 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] qt6: fix cross for most modules
-Date: Sun, 09 Aug 2026 12:32:41 +0000
-Message-ID: <550761.rc3743795332@nixpkgs.nixlore.dev>
+Date: Sun, 09 Aug 2026 12:33:16 +0000
+Message-ID: <550761.rc3743797221@nixpkgs.nixlore.dev>
 In-Reply-To: <550761.patch.5cf310a05d12@nixpkgs.nixlore.dev>
 References: <550761@nixpkgs.nixlore.dev> <550761.patch.5cf310a05d12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743795332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743797221
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260809123241.S8fDxmrrrDbmCrP-ZzxbBr84MJZWXrZvGYeqLFPKoRk@z>
+Message-ID: <20260809123316.Bik2eUeAQgFVS3aNnCMQb3E9VY61n9nelwIMlX4L-S4@z>
 
 > diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix
 > @@ -64,12 +64,15 @@ qtModule {
->    ];
+> [...]
 >  
->    cmakeFlags = [
-> -    "-DENABLE_DYNAMIC_RESOLVE_VAAPI_SYMBOLS=0"
-> +    "-DENABLE_DYNAMIC_RESOLVE_VAAPI_SYMBOLS=0" # Manually-specified variables were not used by the project; drop?
+> -  env = {
+> -    NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-include AudioToolbox/AudioToolbox.h";
+> -    NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-framework AudioToolbox";
+> +  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+> +    NIX_CFLAGS_COMPILE = "-include AudioToolbox/AudioToolbox.h";
+> +    NIX_LDFLAGS = "-framework AudioToolbox";
+>    };
 
-Yes, drop! In a separate commit.
+Please put this no-op change in a separate commit.
