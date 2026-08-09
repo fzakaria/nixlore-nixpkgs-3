@@ -1,30 +1,36 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] qt6.qtshadertools: add comment for consistency
-Date: Sun, 09 Aug 2026 12:12:18 +0000
-Message-ID: <550761.patch.02f826c4ccbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] qt6.qttools: set FEATURE_clang through lib.cmakeBool
+Date: Sun, 09 Aug 2026 12:12:19 +0000
+Message-ID: <550761.patch.1a609981e87a@nixpkgs.nixlore.dev>
 In-Reply-To: <550761@nixpkgs.nixlore.dev>
 References: <550761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761/commits/02f826c4ccbb2d992fc96aec3c6f5cb3d5f74e74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761/commits/1a609981e87aa8c32fa0aec063123dfa87b39abf
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Pass the feature flag unconditionally instead of only when withClang is set,
+so that the build states explicitly whether clang support is wanted rather
+than leaving cmake to auto-detect it.
 ---
- pkgs/development/libraries/qt-6/modules/qtshadertools.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/qt-6/modules/qttools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtshadertools.nix b/pkgs/development/libraries/qt-6/modules/qtshadertools.nix
-index 0d8c8111f328..c7180c931fbe 100644
---- a/pkgs/development/libraries/qt-6/modules/qtshadertools.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtshadertools.nix
-@@ -9,6 +9,7 @@
- qtModule {
-   pname = "qtshadertools";
-   propagatedBuildInputs = [ qtbase ];
-+  # Conditional is required to prevent infinite recursion during a cross build
-   cmakeFlags = lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-     "-DQt6ShaderToolsTools_DIR=${pkgsBuildBuild.qt6.qtshadertools}/lib/cmake/Qt6ShaderToolsTools"
-   ];
+diff --git a/pkgs/development/libraries/qt-6/modules/qttools/default.nix b/pkgs/development/libraries/qt-6/modules/qttools/default.nix
+index c81cb2ac55fa..79134fcef3b3 100644
+--- a/pkgs/development/libraries/qt-6/modules/qttools/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qttools/default.nix
+@@ -42,8 +42,8 @@ qtModule {
+       "-DQt6LinguistTools_DIR=${pkgsBuildBuild.qt6.qttools}/lib/cmake/Qt6LinguistTools"
+       "-DQt6ToolsTools_DIR=${pkgsBuildBuild.qt6.qttools}/lib/cmake/Qt6ToolsTools"
+     ]
+-    ++ lib.optionals withClang [
+-      "-DFEATURE_clang=ON"
++    ++ [
++      (lib.cmakeBool "FEATURE_clang" withClang)
+     ];
+ 
+   postInstall = ''
