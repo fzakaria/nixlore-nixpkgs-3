@@ -1,41 +1,38 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] qt6.qttranslations: add optional python3 to build closure
-Date: Sun, 09 Aug 2026 12:12:20 +0000
-Message-ID: <550761.patch.87dc7a849cfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] qt6.qtvirtualkeyboard: add optional dependency
+Date: Sun, 09 Aug 2026 12:12:21 +0000
+Message-ID: <550761.patch.b420be13928f@nixpkgs.nixlore.dev>
 In-Reply-To: <550761@nixpkgs.nixlore.dev>
 References: <550761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761/commits/87dc7a849cfca5054da1bda116bf22e53f535880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761/commits/b420be13928fc1d66389a387b30ce0da07cab9a6
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/qt-6/modules/qttranslations.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/qt-6/modules/qtvirtualkeyboard.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qttranslations.nix b/pkgs/development/libraries/qt-6/modules/qttranslations.nix
-index b607362023cd..db6028f25dd4 100644
---- a/pkgs/development/libraries/qt-6/modules/qttranslations.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qttranslations.nix
-@@ -1,11 +1,17 @@
- {
+diff --git a/pkgs/development/libraries/qt-6/modules/qtvirtualkeyboard.nix b/pkgs/development/libraries/qt-6/modules/qtvirtualkeyboard.nix
+index ca2b08531c86..2a963d4f0f9c 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtvirtualkeyboard.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtvirtualkeyboard.nix
+@@ -2,6 +2,7 @@
    qtModule,
-+  python3,
-   qttools,
+   qtbase,
+   qtdeclarative,
++  qtmultimedia,
+   qtsvg,
+   hunspell,
  }:
- 
- qtModule {
-   pname = "qttranslations";
--  nativeBuildInputs = [ qttools ];
-+  nativeBuildInputs = [
-+    qttools
-+    # for translations/add_tika_to_ts.py, which generates the translations of
-+    # the mimetype database; cmake only warns when it is missing
-+    python3
-+  ];
-   separateDebugInfo = false;
-   outputs = [ "out" ];
-   allowedReferences = [ "out" ];
+@@ -11,6 +12,7 @@ qtModule {
+   propagatedBuildInputs = [
+     qtbase
+     qtdeclarative
++    qtmultimedia
+     qtsvg
+     hunspell
+   ];
