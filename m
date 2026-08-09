@@ -1,27 +1,24 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] qt6: fix cross for most modules
-Date: Sun, 09 Aug 2026 12:32:18 +0000
-Message-ID: <550761.rc3743794409@nixpkgs.nixlore.dev>
-In-Reply-To: <550761.patch.110d6d3a8906@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev> <550761.patch.110d6d3a8906@nixpkgs.nixlore.dev>
+Date: Sun, 09 Aug 2026 12:32:41 +0000
+Message-ID: <550761.rc3743795332@nixpkgs.nixlore.dev>
+In-Reply-To: <550761.patch.4c726c98a2a4@nixpkgs.nixlore.dev>
+References: <550761@nixpkgs.nixlore.dev> <550761.patch.4c726c98a2a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743794409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743795332
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260809123218.cBu96ZuHQq3L6PpH1W2K4rRYAQIOyoKOzmEQ3ZbmNkY@z>
+Message-ID: <20260809123241.oIAhrehsv-8vftFaHzijjuYspF1kj5vEllWbegGGSkU@z>
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtmqtt.nix b/pkgs/development/libraries/qt-6/modules/qtmqtt.nix
-> @@ -15,5 +18,13 @@ qtModule rec {
->      hash = "sha256-GWaF4iCPtATL1mJkPHVY0rom8R2FMNWGahE3KWBlfV8=";
->    };
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix
+> @@ -64,12 +64,15 @@ qtModule {
+>    ];
 >  
-> -  propagatedBuildInputs = [ qtbase ];
-> +  propagatedBuildInputs = [
-> +    qtbase
-> +    qtdeclarative
-> +    qtwebsockets
+>    cmakeFlags = [
+> -    "-DENABLE_DYNAMIC_RESOLVE_VAAPI_SYMBOLS=0"
+> +    "-DENABLE_DYNAMIC_RESOLVE_VAAPI_SYMBOLS=0" # Manually-specified variables were not used by the project; drop?
 
-How come these are needed all of a sudden?
+Yes, drop! In a separate commit.
