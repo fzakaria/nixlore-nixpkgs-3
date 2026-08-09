@@ -1,50 +1,67 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.emuscv: init at 0-unstable-2026-10-14
-Date: Tue, 29 Dec 2026 15:46:41 +0000
-Message-ID: <537214.c8191035025@nixpkgs.nixlore.dev>
-In-Reply-To: <537214@nixpkgs.nixlore.dev>
-References: <537214@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] qt6: fix cross for most modules
+Date: Sun, 09 Aug 2026 12:12:09 +0000
+Message-ID: <550761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537214#issuecomment-8191035025
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260809121209.W4pa7TJfoTLe6jR9NxC0v6AOKYYrldf0zhg37Y9AwpU@z>
 
-## :x: `nixpkgs-review` result
+Some few modules already compiled in cross, by use of `-DQt6...DIR` in `cmakeFlags` to point to various tools needed at build time. This PR extends this to most other modules. It also adds some missing optional dependencies to modules that were reported in the logs.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Exceptions:
+* `qtquickeffectmaker`: upstream code explicitly checks for cross builds and forbids it.
+* `qtdoc`, `qtwebengine`: haven't been able to fix it, and especially the latter is a hell of a rebuild.
+* `qtwebview`: depends on `qtwebengine`
 
-Command: `nixpkgs-review pr 537214`
-Commit: [`a1b0fc12c34a085d54e1991034c2d553ff21dad8`](https://github.com/NixOS/nixpkgs/commit/a1b0fc12c34a085d54e1991034c2d553ff21dad8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a1b0fc12c34a085d54e1991034c2d553ff21dad8..pull/537214/head))
-Merge: [`b5c5ce41bc4da71063c22c061adc10ce4383c4a6`](https://github.com/NixOS/nixpkgs/commit/b5c5ce41bc4da71063c22c061adc10ce4383c4a6)
+Since we do enable the cross build of many other modules I think this is a reasonable place to end the scope of this PR.
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/52495825207/attempts/1
+Tested individually via:
+```
+for m in $(ls -1 pkgs/development/libraries/qt-6/modules/ | sed 's/\.nix$//'); do 
+    echo $m
+    nix-build -A "qt6Packages.${m}" >/dev/null 2>&1;
+    echo $?
+done
+```
+and the `pkgsCross.aarch64-multiplatform` variant of the same loop, with this branch on top of master.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux (cross)
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- libretro.emuscv
-- retroarch-free
-- retroarch-full
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- libretro.emuscv
-- retroarch-free
-- retroarch-full
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- libretro.emuscv
+GitHub: https://github.com/NixOS/nixpkgs/pull/550761
+base-commit: febd82c6db5512a20ffc036fd3e8b9278b06ae9a
