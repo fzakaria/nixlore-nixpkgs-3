@@ -1,24 +1,25 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] qt6: fix cross for most modules
-Date: Sun, 09 Aug 2026 13:31:54 +0000
-Message-ID: <550761.rc3743954019@nixpkgs.nixlore.dev>
-In-Reply-To: <550761.rc3743779949@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev> <550761.rc3743779949@nixpkgs.nixlore.dev>
+Date: Sun, 09 Aug 2026 13:33:09 +0000
+Message-ID: <550761.rc3743959105@nixpkgs.nixlore.dev>
+In-Reply-To: <550761.rc3743788788@nixpkgs.nixlore.dev>
+References: <550761@nixpkgs.nixlore.dev> <550761.rc3743788788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743954019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743959105
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260809133154.5WAPCk8fbXz0b8uWBtE4JXe7ItTpC6kO_yTWIbMhvK4@z>
+Message-ID: <20260809133309.FD7zIw1bEBprbBXfluVHK8MLrGqX12z3dsKUNnt7s18@z>
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix b/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
-> @@ -59,12 +59,13 @@ qtModule {
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtgrpc.nix b/pkgs/development/libraries/qt-6/modules/qtgrpc.nix
+> @@ -17,4 +20,20 @@ qtModule {
+>      protobuf
+>      grpc
 >    ];
->  
->    cmakeFlags = [
-> -    "-DQt6ShaderToolsTools_DIR=${pkgsBuildBuild.qt6.qtshadertools}/lib/cmake/Qt6ShaderTools"
-> +    "-DQt6ShaderToolsTools_DIR=${pkgsBuildBuild.qt6.qtshadertools}/lib/cmake/Qt6ShaderToolsTools"
+> +
+> +  nativeBuildInputs = [
+> +    protobuf # for protoc executable
 
-Disagree, this flag would've had no net effect on native builds since it just adds a non-existent path to search, and fixing the typo is part of fixing the cross-compilation.
+The log complained about missing protoc so adding it to `nativeBuildInptus` seems necessary, but I have not checked if we could (re)move it from `buildInputs`.
