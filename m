@@ -1,28 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] qt6: fix cross for most modules
-Date: Sun, 09 Aug 2026 12:31:07 +0000
-Message-ID: <550761.rc3743791324@nixpkgs.nixlore.dev>
-In-Reply-To: <550761.patch.5cf310a05d12@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev> <550761.patch.5cf310a05d12@nixpkgs.nixlore.dev>
+Date: Sun, 09 Aug 2026 12:32:18 +0000
+Message-ID: <550761.rc3743794409@nixpkgs.nixlore.dev>
+In-Reply-To: <550761.patch.3003b803825b@nixpkgs.nixlore.dev>
+References: <550761@nixpkgs.nixlore.dev> <550761.patch.3003b803825b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743791324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743794409
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260809123107.hCSPoBZKSGaGpy6JCFNTshS1r9IaJohAsupDbQ443uY@z>
+Message-ID: <20260809123218.RFDRg_-IKJr15aEszF-ZLTgy1lSc3gudcejAmL3ftuw@z>
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtlottie.nix b/pkgs/development/libraries/qt-6/modules/qtlottie.nix
-> @@ -10,4 +13,14 @@ qtModule {
-> [...]
-> +  cmakeFlags =
-> +    lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-> +      "-DQt6LottieTools_DIR=${pkgsBuildBuild.qt6.qtlottie}/lib/cmake/Qt6LottieTools"
-> +    ]
-> +    ++ [
-> +      "-DQt6QuickTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QuickTools"
-> +      "-DQt6QmlTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QmlTools"
-> +    ];
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtmqtt.nix b/pkgs/development/libraries/qt-6/modules/qtmqtt.nix
+> @@ -15,5 +18,13 @@ qtModule rec {
+>      hash = "sha256-GWaF4iCPtATL1mJkPHVY0rom8R2FMNWGahE3KWBlfV8=";
+>    };
+>  
+> -  propagatedBuildInputs = [ qtbase ];
+> +  propagatedBuildInputs = [
+> +    qtbase
+> +    qtdeclarative
+> +    qtwebsockets
 
-Same here.
+How come these are needed all of a sudden?
