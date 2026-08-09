@@ -1,26 +1,28 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] qt6: fix cross for most modules
-Date: Sun, 09 Aug 2026 13:37:43 +0000
-Message-ID: <550761.c5231804576@nixpkgs.nixlore.dev>
-In-Reply-To: <550761@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev>
+Date: Sun, 09 Aug 2026 13:38:00 +0000
+Message-ID: <550761.rc3743972833@nixpkgs.nixlore.dev>
+In-Reply-To: <550761.rc3743808487@nixpkgs.nixlore.dev>
+References: <550761@nixpkgs.nixlore.dev> <550761.rc3743808487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#issuecomment-5231804576
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743972833
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260809133743.ZLdg3hwmHRxpTteWfuyo6IHZhEy71RPb5qIoPMKMBmU@z>
+Message-ID: <20260809133800.0gwhx-AFPJiASmPduZWwROS48O8s-tPwonnnw6mC6q4@z>
 
-> How would you suggest I implement this? I don't like the repetition either, but especially with the references of modules to their own native package I don't know how to do it. Should it be a `setupHook` of some sort?
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtquick3dphysics.nix b/pkgs/development/libraries/qt-6/modules/qtquick3dphysics.nix
+> @@ -12,5 +11,12 @@ qtModule {
+>      qtbase
+>      qtquick3d
+>    ];
+> +
+> +  cmakeFlags = [
+> +    "-DQt6ShaderToolsTools_DIR=${pkgsBuildBuild.qt6.qtshadertools}/lib/cmake/Qt6ShaderToolsTools"
+> +    "-DQt6QuickTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QuickTools"
 
-A `passthru.propagatedCmakeFlags` could work if we prefer to stay in evaluation land. Example:
+I'm sure so far as that the build warns about these missing tools - it may be the case that the qt6 CMake is a bit too eager in demanding tools for various packages, but I just went the direction of supplying anything it complains about.
 
-```nix
-passthru.propagatedCmakeFlags = [
-  "-DQt6QuickTools_DIR=${lib.getLib finalAttrs.finalPackage}/lib/cmake/Qt6QuickTools"
-];
-```
-
-In comparison, a `setupHook` will be a bit more verbose and maybe a bit more Nixpkgs idiomatic, but would require adding (per the above example) `qtdeclarative` to `nativeBuildInputs` in order for the above `cmakeFlag` to be propagated.
+There are no consumers in nixpkgs, so I don't see a quick way to test whether we have an issue at runtime or not. I could defensively add them to `propagatedBuildInputs` as well under the assumption that since all other modules want them at runtime, if they want the tools, this one willl want them too.
