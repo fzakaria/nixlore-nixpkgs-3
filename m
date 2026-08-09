@@ -1,15 +1,15 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/19] qt6.qtquick3dphysics: remove unused arguments
-Date: Sun, 09 Aug 2026 12:12:14 +0000
-Message-ID: <550761.patch.ebe8d07bd804@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/19] qt6.qtquickeffectmaker: move towards fixing cross-compilation
+Date: Sun, 09 Aug 2026 12:12:15 +0000
+Message-ID: <550761.patch.d5e9493c01d7@nixpkgs.nixlore.dev>
 In-Reply-To: <550761@nixpkgs.nixlore.dev>
 References: <550761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761/commits/ebe8d07bd8040dcad2ea52e67e41c1f3bc19346e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761/commits/d5e9493c01d7ad780f3ed996119babe87db3bb32
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ebe8d07bd8040dcad2ea52e67e41c1f3bc19346e is not available, so this message has no patch.]
+[nixlore: commit d5e9493c01d7ad780f3ed996119babe87db3bb32 is not available, so this message has no patch.]
