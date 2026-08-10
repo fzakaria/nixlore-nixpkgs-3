@@ -1,31 +1,25 @@
-From: "Ingo Reitz" <9l@9lo.re>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/doc/rl: announce /dev/kvm mode change
-Date: Sat, 08 Aug 2026 19:58:11 +0000
-Message-ID: <550583.patch.c2f8e8cf1674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: set udev /dev/kvm default mode to 0660
+Date: Mon, 10 Aug 2026 17:06:58 +0000
+Message-ID: <550583.rc3751676991@nixpkgs.nixlore.dev>
 In-Reply-To: <550583@nixpkgs.nixlore.dev>
 References: <550583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583/commits/c2f8e8cf16749b4ee9e777d4d74b0ec633c1b958
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583#discussion_r3751676991
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260810170658.fzMeYB-9gSEAiyMlaINz6rooYk-67UfCNA-H3S36ZiA@z>
 
----
- nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+> @@ -106,6 +106,8 @@
+>  
+>  - Support for the legacy U‐Boot image format has been removed from the initrd generators, as it is deprecated upstream and no longer used by any platform in Nixpkgs.
+>  
+> +- `systemd` default udev rules now sets the mode of `/dev/kvm` to `0660`, requiring the `kvm` group to use KVM
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index b11ac4d99215..b772e05dd8b4 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -36,6 +36,8 @@
- 
- - The `boot.loader.refind` module and the `refind` package have been removed because upstream rEFInd was unmaintained.
- 
-+- `systemd` default udev rules now sets the mode of `/dev/kvm` to `0660`, requiring membership in the `kvm` group to use KVM
-+
- - The `hardware.xpad-noone` module and `linuxPackages.xpad-noone` package have been removed because upstream discontinued `xpad-noone` after `xone` stopped blacklisting the in-tree `xpad` driver. [`hardware.xone`](#opt-hardware.xone.enable) now uses the in-tree `xpad` driver instead.
- 
- - `bridge-utils` has been removed. Replace calls to the deprecated `brctl` command with `ip` and `bridge` from `iproute2`.
+```suggestion
+- `systemd` default udev rules now sets the mode of `/dev/kvm` to `0660`, requiring membership in the `kvm` group to use KVM
+```
