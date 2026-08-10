@@ -1,15 +1,15 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 77: qt-4.8.7: 9 advisories
-Date: Fri, 06 Feb 2026 23:54:05 +0000
-Message-ID: <73679.c3863068565@nixpkgs.nixlore.dev>
-In-Reply-To: <73679@nixpkgs.nixlore.dev>
-References: <73679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus: 'configText' -> 'configFile' and final config in /etc
+Date: Mon, 10 Aug 2026 13:06:29 +0000
+Message-ID: <73751.c5240691868@nixpkgs.nixlore.dev>
+In-Reply-To: <73751@nixpkgs.nixlore.dev>
+References: <73751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73679#issuecomment-3863068565
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73751#issuecomment-5240691868
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Qt4 is EOL. However, segger-jlink still bundles it.
+Superceded
