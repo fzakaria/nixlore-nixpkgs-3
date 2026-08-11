@@ -1,74 +1,31 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/quake3-server: simplify demo baseq3 layout and keep retail docs
-Date: Tue, 11 Aug 2026 11:33:19 +0000
-Message-ID: <551446.patch.5f646820cfb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/doc: add 26.11 release note for quake3-server demo default
+Date: Tue, 11 Aug 2026 11:33:20 +0000
+Message-ID: <551446.patch.4925d4c9cfa8@nixpkgs.nixlore.dev>
 In-Reply-To: <551446@nixpkgs.nixlore.dev>
 References: <551446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551446/commits/5f646820cfb985015e3b73206038d7cb3611c984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551446/commits/4925d4c9cfa84a143fad41d049997133132b9b66
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strip the baseq3/ prefix from the default demo content so packages keep the documented top-level .pk3 layout and the original glob-based home setup can be restored. Preserve the retail Quake 3 installation instructions in the option description.
 ---
- .../modules/services/games/quake3-server.nix  | 28 ++++++++++++++++---
- 1 file changed, 24 insertions(+), 4 deletions(-)
+ nixos/doc/manual/release-notes/rl-2611.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/games/quake3-server.nix b/nixos/modules/services/games/quake3-server.nix
-index 44e6fad8cfe9..87bfe049891a 100644
---- a/nixos/modules/services/games/quake3-server.nix
-+++ b/nixos/modules/services/games/quake3-server.nix
-@@ -30,9 +30,11 @@ let
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index d85eb4a4746a..d4db3c192897 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -571,6 +571,8 @@
  
-   home = pkgs.runCommand "quake3-home" { } ''
-     mkdir -p $out/.q3a/baseq3
--    for file in $(find -L ${cfg.baseq3} -maxdepth 2 -name '*.pk3'); do
--      ln -s "$file" "$out/.q3a/baseq3/$(basename "$file")"
-+
-+    for file in ${cfg.baseq3}/*; do
-+      ln -s $file $out/.q3a/baseq3/$(basename $file)
-     done
-+
-     ln -s ${configFile} $out/.q3a/baseq3/nix.cfg
-   '';
- in
-@@ -122,8 +124,12 @@ in
-             pkgs.quake3demodata
-             pkgs.quake3pointrelease
-           ];
-+          # The demo packages store their files under `baseq3/`, while
-+          # packages passed to this option are expected to have the .pk3
-+          # files in the top-level directory.
-+          stripPrefix = "/baseq3";
-         };
--        defaultText = "Freely redistributable Quake 3 demo data (`pak0`) plus the 1.32 point release files (`pak1`-`pak8`), merged together.";
-+        defaultText = literalMD "Freely redistributable Quake 3 demo data (`pak0`) plus the 1.32 point release files (`pak1`-`pak8`), merged together.";
-         example = "/var/lib/q3ds";
-         description = ''
-           Path to the baseq3 files (pak*.pk3). If this is on the nix store (type = package) all .pk3 files should be saved
-@@ -132,7 +138,21 @@ in
+ - `services.quake3-server.port` has been removed in favor of the structured [](#opt-services.quake3-server.settings.net_port) option. Use `services.quake3-server.settings.net_port` to set any custom UDP port directly.
  
-           Defaults to the freely redistributable demo data (pak0) merged
-           with the 1.32 point release files (pak1-pak8), so the game runs
--          out of the box without owning a retail copy.
-+          out of the box without owning a retail copy. This data has an
-+          unfree license, so unfree packages must be allowed (for example
-+          with `nixpkgs.config.allowUnfree = true`).
++- [`services.quake3-server.baseq3`](#opt-services.quake3-server.baseq3) now defaults to the freely redistributable Quake 3 demo data (`pak0`) merged with the 1.32 point release files (`pak1`-`pak8`), so the dedicated server runs out of the box without a retail copy of Quake 3. This data has an unfree license, so unfree packages must be allowed (for example with `nixpkgs.config.allowUnfree = true`). Configurations that relied on the previous default of a retail installation in the Nix store must set the option explicitly; see the option description for instructions on adding retail files to the Nix store.
 +
-+          To use a retail copy of Quake 3 instead, purchase a legitimate copy and change into the installation directory.
-+          You can either add all relevant files to the Nix store like this:
-+
-+          ```sh
-+          mkdir /tmp/baseq3
-+          cp baseq3/pak*.pk3 /tmp/baseq3
-+          nix-store --add-fixed sha256 --recursive /tmp/baseq3
-+          ```
-+
-+          and set this option to the resulting store path, or set this option to a path and copy the baseq3 directory
-+          into the .q3a subdirectory of that path.
-         '';
-       };
-     };
+ - `services.keycloak` now connects to the database created by [](#opt-services.keycloak.database.createLocally), which is enabled by default, over the Unix socket with socket authentication. [](#opt-services.keycloak.database.passwordFile) is no longer needed for it, and existing MySQL and MariaDB users are switched to socket authentication automatically. `createLocally` was previously silently ignored when `host` was changed, as were `name` and `username`; it now requires [](#opt-services.keycloak.database.host) to be a socket path and [](#opt-services.keycloak.database.name) and [](#opt-services.keycloak.database.username) to be `keycloak`. External or self-provisioned databases require `services.keycloak.database.createLocally = false`.
+ 
+ - Package `overseerr` has been removed as the `overseerr` and `jellyseerr` projects were merged under `seerr`.
