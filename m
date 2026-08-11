@@ -1,31 +1,70 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/doc: add 26.11 release note for quake3-server demo default
-Date: Tue, 11 Aug 2026 11:33:20 +0000
-Message-ID: <551446.patch.4925d4c9cfa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] ioquake3: fix crash on read-only home paths
+Date: Tue, 11 Aug 2026 11:33:21 +0000
+Message-ID: <551446.patch.1f5245bc8b3e@nixpkgs.nixlore.dev>
 In-Reply-To: <551446@nixpkgs.nixlore.dev>
 References: <551446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551446/commits/4925d4c9cfa84a143fad41d049997133132b9b66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551446/commits/1f5245bc8b3ef885e6705834ffc7f84ff12a45b1
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Avoid prompting for XDG migration when the legacy home directory is not writable, and guard fclose against a failed fopen. This fixes a segfault when running the dedicated server with its home in the read-only Nix store.
 ---
- nixos/doc/manual/release-notes/rl-2611.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ .../io/ioquake3/fix-readonly-home-crash.patch | 30 +++++++++++++++++++
+ pkgs/by-name/io/ioquake3/package.nix          |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/io/ioquake3/fix-readonly-home-crash.patch
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index d85eb4a4746a..d4db3c192897 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -571,6 +571,8 @@
+diff --git a/pkgs/by-name/io/ioquake3/fix-readonly-home-crash.patch b/pkgs/by-name/io/ioquake3/fix-readonly-home-crash.patch
+new file mode 100644
+index 000000000000..1eccc9f3ce8d
+--- /dev/null
++++ b/pkgs/by-name/io/ioquake3/fix-readonly-home-crash.patch
+@@ -0,0 +1,30 @@
++diff --git a/code/sys/sys_unix.c b/code/sys/sys_unix.c
++--- a/code/sys/sys_unix.c
+++++ b/code/sys/sys_unix.c
++@@ -410,6 +410,13 @@
++ 	Com_sprintf( migrationRefusedPath, sizeof( migrationRefusedPath ),
++ 		"%s/.xdgMigrationRefused", legacyHomePath );
++ 
+++	// If the legacy home path is not writable, don't prompt for migration
+++	// since the refusal marker cannot be written either.
+++	if( access( legacyHomePath, W_OK ) != 0 )
+++	{
+++		return qtrue;
+++	}
+++
++ 	// If the user hasn't already refused, ask if they want to migrate
++ 	if( access( migrationRefusedPath, F_OK ) != 0 )
++ 	{
++@@ -431,7 +438,11 @@
++ 			return !Sys_MigrateToXDG( );
++ 
++ 		// Guard against asking again in future
++-		fclose( fopen( migrationRefusedPath, "w" ) );
+++		FILE *refused = fopen( migrationRefusedPath, "w" );
+++		if( refused != NULL )
+++		{
+++			fclose( refused );
+++		}
++ 	}
++ 
++ 	return qtrue;
+diff --git a/pkgs/by-name/io/ioquake3/package.nix b/pkgs/by-name/io/ioquake3/package.nix
+index 2c7c5100ddac..9511299470bd 100644
+--- a/pkgs/by-name/io/ioquake3/package.nix
++++ b/pkgs/by-name/io/ioquake3/package.nix
+@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-q30yY4aKriB1rmJ3wnUXzbzf/Ba4aiW0/rtYW4/CCGY=";
+   };
  
- - `services.quake3-server.port` has been removed in favor of the structured [](#opt-services.quake3-server.settings.net_port) option. Use `services.quake3-server.settings.net_port` to set any custom UDP port directly.
- 
-+- [`services.quake3-server.baseq3`](#opt-services.quake3-server.baseq3) now defaults to the freely redistributable Quake 3 demo data (`pak0`) merged with the 1.32 point release files (`pak1`-`pak8`), so the dedicated server runs out of the box without a retail copy of Quake 3. This data has an unfree license, so unfree packages must be allowed (for example with `nixpkgs.config.allowUnfree = true`). Configurations that relied on the previous default of a retail installation in the Nix store must set the option explicitly; see the option description for instructions on adding retail files to the Nix store.
++  patches = [ ./fix-readonly-home-crash.patch ];
 +
- - `services.keycloak` now connects to the database created by [](#opt-services.keycloak.database.createLocally), which is enabled by default, over the Unix socket with socket authentication. [](#opt-services.keycloak.database.passwordFile) is no longer needed for it, and existing MySQL and MariaDB users are switched to socket authentication automatically. `createLocally` was previously silently ignored when `host` was changed, as were `name` and `username`; it now requires [](#opt-services.keycloak.database.host) to be a socket path and [](#opt-services.keycloak.database.name) and [](#opt-services.keycloak.database.username) to be `keycloak`. External or self-provisioned databases require `services.keycloak.database.createLocally = false`.
- 
- - Package `overseerr` has been removed as the `overseerr` and `jellyseerr` projects were merged under `seerr`.
+   nativeBuildInputs = [
+     bc
+     cmake
