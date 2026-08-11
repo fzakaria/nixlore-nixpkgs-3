@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: 'configText' -> 'configFile' and final config in /etc
-Date: Mon, 10 Aug 2026 13:06:29 +0000
-Message-ID: <73751.closed.1786367189@nixpkgs.nixlore.dev>
-In-Reply-To: <73751@nixpkgs.nixlore.dev>
-References: <73751@nixpkgs.nixlore.dev>
+Subject: Re: Autoupgrade fails on laptops with wi-fi
+Date: Tue, 11 Aug 2026 18:55:30 +0000
+Message-ID: <73945.c5257504422@nixpkgs.nixlore.dev>
+In-Reply-To: <73945@nixpkgs.nixlore.dev>
+References: <73945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73751
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73945#issuecomment-5257504422
+X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Would appreciate feedback and testing on my https://github.com/NixOS/nixpkgs/pull/551578 PoC attempting to resolve this issue.
