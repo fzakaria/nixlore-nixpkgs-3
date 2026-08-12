@@ -1,28 +1,30 @@
-From: "BrockoliniMorgan" <BrockoliniMorgan@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.slycot: init at 0.7.0
-Date: Tue, 11 Aug 2026 02:12:17 +0000
-Message-ID: <421765.rc3754792836@nixpkgs.nixlore.dev>
+Date: Wed, 12 Aug 2026 02:20:22 +0000
+Message-ID: <421765.rc3763139442@nixpkgs.nixlore.dev>
 In-Reply-To: <421765.patch.164815bda4e0@nixpkgs.nixlore.dev>
 References: <421765@nixpkgs.nixlore.dev> <421765.patch.164815bda4e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421765#discussion_r3754792836
-X-GitHub-Login: BrockoliniMorgan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421765#discussion_r3763139442
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260811021217.I1NTM17ncwzyASM1hjeLuOArIofCip_37XN5qhV_dS8@z>
+Message-ID: <20260812022022.ynrcWlPmTM1tTcrQddPa-deuWUTG_93f-wHzuKhdwHw@z>
 
 > diff --git a/pkgs/development/python-modules/slycot/default.nix b/pkgs/development/python-modules/slycot/default.nix
-> @@ -0,0 +1,81 @@
+> @@ -0,0 +1,74 @@
 > [...]
-> +    setuptools-scm
-> +  ];
+> +  scipy,
+> +  setuptools-scm,
+> +}:
 > +
-> +  dependencies = [
-> +    blas
-> +    lapack
-> +    numpy
-> +    scipy
+> +buildPythonPackage rec {
+> +  pname = "slycot";
+> +  version = "0.7.0";
+> +  disabled = pythonOlder "3.10";
 
-Scipy is listed as a test input in pyproject.toml, so it should be under checkInputs
+```suggestion
+```
+No older version exists in Nixpkgs.
