@@ -1,16 +1,16 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tasks-org: init at 15.15
-Date: Wed, 12 Aug 2026 18:31:28 +0000
-Message-ID: <518221.c5271080414@nixpkgs.nixlore.dev>
+Date: Wed, 12 Aug 2026 19:37:32 +0000
+Message-ID: <518221.c5271927936@nixpkgs.nixlore.dev>
 In-Reply-To: <518221@nixpkgs.nixlore.dev>
 References: <518221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518221#issuecomment-5271080414
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518221#issuecomment-5271927936
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260812183128.mlsj9GvJrfoUdgayNP18RFMk2qhAot8C05ba8lr6fSc@z>
+Message-ID: <20260812193732.MEHUbo4aYsXZZOkrDbDGQVYWCnsWieqnsL9ADDnHvM0@z>
 
-Please do not overwrite the PR template, and ensure you are following the [Automation/AI Policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+Done — restored the PR template, squashed to a single commit, and added an `Assisted-by: opencode (deepseek-v4-flash-free)` trailer plus disclosure per the [Automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
