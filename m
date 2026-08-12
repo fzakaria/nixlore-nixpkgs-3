@@ -1,67 +1,72 @@
 From: "lzcunt" <lzcunt@rawr.fun>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] y4: init at 0.2.1
-Date: Wed, 12 Aug 2026 14:38:32 +0000
-Message-ID: <551905.patch.6d268064887f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xbstrap: init at 0.40
+Date: Wed, 12 Aug 2026 14:38:33 +0000
+Message-ID: <551905.patch.755efe83b584@nixpkgs.nixlore.dev>
 In-Reply-To: <551905@nixpkgs.nixlore.dev>
 References: <551905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551905/commits/6d268064887f92679fbae572bdc9e5e201dc8e24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551905/commits/755efe83b584c9be0d0fc8c8104730e870680007
 X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/y4/y4/package.nix | 42 ++++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/y4/y4/package.nix
+ pkgs/by-name/xb/xbstrap/package.nix | 47 +++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/xb/xbstrap/package.nix
 
-diff --git a/pkgs/by-name/y4/y4/package.nix b/pkgs/by-name/y4/y4/package.nix
+diff --git a/pkgs/by-name/xb/xbstrap/package.nix b/pkgs/by-name/xb/xbstrap/package.nix
 new file mode 100644
-index 000000000000..a5dfc98677fe
+index 000000000000..a0a1893aadf0
 --- /dev/null
-+++ b/pkgs/by-name/y4/y4/package.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/xb/xbstrap/package.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  python3Packages,
-+  fetchFromGitHub,
++  fetchPypi,
++  y4,
 +}:
 +
 +python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "y4";
-+  version = "0.2.1";
++  pname = "xbstrap";
++  version = "0.40";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "managarm";
-+    repo = "y4";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Pb7pTTPpRkuH24cnscdmHUpegdkZPyXjHBVUmrd6HlY=";
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-e6o70XWvchycb47eM35TkAKPKYpKJ3OAvLFnvCg07rE=";
 +  };
 +
-+  build-system = [ python3Packages.hatchling ];
++  postPatch = ''
++    substituteInPlace xbstrap/base.py \
++      --replace-fail 'y4_args = ["y4"]' 'y4_args = ["${lib.getBin y4}"]'
++  '';
++
++  build-system = [ python3Packages.setuptools ];
 +
 +  dependencies = with python3Packages; [
-+    jq
++    colorama
++    jsonschema
 +    pyyaml
-+  ];
-+
-+  nativeCheckInputs = [
-+    python3Packages.pytestCheckHook
++    zstandard
 +  ];
 +
 +  __structuredAttrs = true;
 +
++  # has no tests
++  doCheck = false;
++
 +  meta = {
-+    changelog = "https://github.com/managarm/y4/releases/tag/${finalAttrs.src.tag}";
-+    description = "Purely functional DSL to process YAML";
-+    homepage = "https://github.com/managarm/y4";
++    changelog = "https://github.com/managarm/xbstrap/releases/tag/v${finalAttrs.version}";
++    description = "Build system for OS distributions";
++    homepage = "https://github.com/managarm/xbstrap";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [
 +      lzcunt
 +    ];
-+    mainProgram = "y4";
++    mainProgram = "xbstrap";
 +  };
 +})
