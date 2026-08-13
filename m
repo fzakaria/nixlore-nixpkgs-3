@@ -1,20 +1,18 @@
-From: "blurrq" <blurrq@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] qmplay2: 26.06.27 -> 26.12.21
-Date: Mon, 03 Aug 2026 02:04:29 +0000
-Message-ID: <548515.c5161569667@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2026 12:34:36 +0000
+Message-ID: <548515.c5280469545@nixpkgs.nixlore.dev>
 In-Reply-To: <548515@nixpkgs.nixlore.dev>
 References: <548515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515#issuecomment-5161569667
-X-GitHub-Login: blurrq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515#issuecomment-5280469545
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260803020429.ofKNnEttTdpK2aYFJz0vnRxNlLXqVT7HZIi8jKIKZr8@z>
+Message-ID: <20260813123436.dLxRjbu9-GtPZTFi0ZbviwQKvr-5bRB_HieEgpAUAV8@z>
 
-Vulkan headers not changed at qmplay
-https://github.com/user-attachments/assets/8640aaf5-a2c5-40a9-9628-7e170a94263b
-https://github.com/user-attachments/assets/c6e665e8-99a5-4370-85ba-21c75a609743
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-But if 1.4.358 works with qmplay, maybe this is not a problem
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7387
