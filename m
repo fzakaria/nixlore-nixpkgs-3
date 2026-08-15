@@ -1,76 +1,54 @@
-From: "Ingo Reitz" <9l@9lo.re>
+From: "randoneering" <randoneering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/clampazzo: init
-Date: Mon, 21 Dec 2026 02:28:45 +0000
-Message-ID: <605319.patch.05e9bd23d33b@nixpkgs.nixlore.dev>
-In-Reply-To: <605319@nixpkgs.nixlore.dev>
-References: <605319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neon-cli: init at 9.13.0
+Date: Sat, 15 Aug 2026 22:27:53 +0000
+Message-ID: <553137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605319/commits/05e9bd23d33b653ba26d0b15cb6a9794b1086a5f
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553137
+X-GitHub-Login: randoneering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260815222753.zsu6ToFrcX415ESVvg7pXBaYH9fcNYF_7_Y0eX4hmAs@z>
+
+The following nixpkg is for the official Neon CLI  (formally neonctl), which allows users to manage their projects and resources hosted by Neon from their terminal. This package is personal to me as I use Neon for pgFirstAid and has been a tool I wish was available in nixpkgs. I will continue to test this out further, but it has been working well for me for the last few weeks.
+
+_Just a point of clarification-this will be a community supported package and is not managed by Neon/Databricks._
+
+This is my first npm related build, so if I did not follow the proper procedures, please let me know!
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- .../manual/release-notes/rl-2705.section.md   |  2 +
- nixos/modules/services/desktops/clampazzo.nix | 37 +++++++++++++++++++
- 2 files changed, 39 insertions(+)
- create mode 100644 nixos/modules/services/desktops/clampazzo.nix
-
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 1bb7f22e75ae..1fb75e98fed2 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -14,6 +14,8 @@
- 
- - [Cloud Foundry CLI](https://github.com/cloudfoundry/cli), the command line client for Cloud Foundry, with declarative plugin management. Available as [programs.cloudfoundry-cli](#opt-programs.cloudfoundry-cli.enable).
- 
-+- [Clampazzo](https://gitlab.nura.eco/nura/clampazzo), a user daemon that tries to increase the responsiveness of the compositor, shell, and whichever app currently has focus by adjusting their `cpu.uclamp.min`.
-+
- - [LiberaForms](https://liberaforms.org), a libre software tool for creating online forms. Available as [services.liberaforms](#opt-services.liberaforms.enable).
- 
- - [Musivault](https://github.com/Jeanball/Musivault), a web application to catalog and explore your vinyl and CD collection. Available as [services.musivault](#opt-services.musivault.enable).
-diff --git a/nixos/modules/services/desktops/clampazzo.nix b/nixos/modules/services/desktops/clampazzo.nix
-new file mode 100644
-index 000000000000..efea50d363f8
---- /dev/null
-+++ b/nixos/modules/services/desktops/clampazzo.nix
-@@ -0,0 +1,37 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  cfg = config.services.clampazzo;
-+in
-+{
-+  options = {
-+    services.clampazzo = {
-+      enable = lib.mkEnableOption "clampazzo, a user daemon that boosts desktop performance by raising the minimum utilization clamp of supported compositors, shells and its currently focused application.";
-+
-+      package = lib.mkPackageOption pkgs "clampazzo" { };
-+
-+      uclampMin = lib.mkOption {
-+        description = "The value of `CLAMPAZZO_UCLAMP_MIN`. Optinal value depends on the CPU.";
-+        type = lib.types.ints.between 0 1024;
-+        default = 800;
-+      };
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+
-+    systemd.packages = [ cfg.package ];
-+
-+    systemd.user.services.clampazzo = {
-+      wantedBy = [ "graphical-session.target" ];
-+      environment.CLAMPAZZO_UCLAMP_MIN = cfg.uclampMin;
-+    };
-+  };
-+
-+  meta.maintainers = pkgs.clampazzo.meta.maintainers;
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/553137
+base-commit: 39d1f2a6f7dc1225b1b36238a997357b15e7dba5
