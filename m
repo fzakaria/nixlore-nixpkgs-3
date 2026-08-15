@@ -1,32 +1,20 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oneclient{,-unwrapped}: init at 2.16.0
-Date: Sat, 15 Aug 2026 14:21:07 +0000
-Message-ID: <545530.c5302643195@nixpkgs.nixlore.dev>
-In-Reply-To: <545530@nixpkgs.nixlore.dev>
-References: <545530@nixpkgs.nixlore.dev>
+Date: Sat, 15 Aug 2026 14:21:25 +0000
+Message-ID: <545530.rc3789533417@nixpkgs.nixlore.dev>
+In-Reply-To: <545530.patch.6ad4e77abf98@nixpkgs.nixlore.dev>
+References: <545530@nixpkgs.nixlore.dev> <545530.patch.6ad4e77abf98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545530#issuecomment-5302643195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545530#discussion_r3789533417
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260815142107.ppJr9DWltdkTtSIhAk7J5UmW2xmEVeAxiO3srxIr09o@z>
+Message-ID: <20260815142125.49kJUZqxo2d_Jp3R4uMZWnW0apdVowXLPFhFvPdwZ9o@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/on/oneclient-unwrapped/skia-externals.json b/pkgs/by-name/on/oneclient-unwrapped/skia-externals.json
+> @@ -0,0 +1,67 @@
+> +{
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 545530`
-Commit: `841d62364ab2e0612c14369d7a9c42fd8697aca2`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- tests.config-nix-unit
-
-  :white_check_mark: 1 package built:
-
-- oneclient
+can this file also point to the neovide one?
