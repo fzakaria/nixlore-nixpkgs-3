@@ -1,87 +1,82 @@
 From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] lib.options: use oneOf for attrTag in optionToDoc
-Date: Sun, 16 Aug 2026 16:10:58 +0000
-Message-ID: <553364.patch.e60762f89112@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] lib.options: unwrap nullOr freeformType in optionToDoc
+Date: Sun, 16 Aug 2026 16:10:59 +0000
+Message-ID: <553364.patch.b135db11c181@nixpkgs.nixlore.dev>
 In-Reply-To: <553364@nixpkgs.nixlore.dev>
 References: <553364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364/commits/e60762f891124bb46c01e5565334a9b80af5702c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364/commits/b135db11c181e14f7c663ace15b6cfb584857bf5
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/options.nix    | 20 ++++++++++++++++++++
- lib/tests/misc.nix | 10 ++++++++--
- 2 files changed, 28 insertions(+), 2 deletions(-)
+ lib/options.nix    | 15 ++++++++++++---
+ lib/tests/misc.nix |  9 ++++++++-
+ 2 files changed, 20 insertions(+), 4 deletions(-)
 
 diff --git a/lib/options.nix b/lib/options.nix
-index 91263552841c..82e9076fc307 100644
+index 82e9076fc307..3467f64ca409 100644
 --- a/lib/options.nix
 +++ b/lib/options.nix
-@@ -32,6 +32,7 @@ let
-     attrValues
-     catAttrs
-     foldlAttrs
-+    mapAttrsToList
-     optionalAttrs
-     showAttrPath
-     ;
-@@ -837,6 +838,25 @@ rec {
-               type = "object";
-               additionalProperties = true;
+@@ -859,11 +859,20 @@ rec {
              }
-+          else if name == "attrtag" then
-+            let
-+              props = (subDocs.schema or subDocs).properties or { };
-+              choices = mapAttrsToList (tagName: tagSchema: {
-+                type = "object";
-+                properties = {
-+                  ${tagName} = tagSchema;
-+                };
-+                required = [ tagName ];
-+                additionalProperties = false;
-+              }) props;
-+            in
-+            {
-+              schema = {
-+                oneOf = choices;
-+              };
-+              defs = subDocs.defs or { };
-+              referenced = subDocs.referenced or [ ];
-+            }
            else if name == "submodule" then
              let
-               ffRes =
+-              ffRes =
+-                if nested ? freeformType && nested.freeformType.nestedTypes ? elemType then
+-                  typeToSchema' seen' nested.freeformType.nestedTypes.elemType { }
++              rawFf = nested.freeformType or null;
++              ffType =
++                if rawFf != null && (toLower (rawFf.name or "")) == "nullor" && rawFf.nestedTypes ? elemType then
++                  rawFf.nestedTypes.elemType
++                else
++                  rawFf;
++              ffElemType =
++                if
++                  ffType != null && hasInfix "attrsof" (toLower (ffType.name or "")) && ffType.nestedTypes ? elemType
++                then
++                  ffType.nestedTypes.elemType
+                 else
+                   null;
++              ffRes = if ffElemType != null then typeToSchema' seen' ffElemType { } else null;
+               freeform =
+                 if !nested ? freeformType then
+                   false
 diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index fd3cce8adbf2..1f43b5065405 100644
+index 1f43b5065405..a85afe4eada6 100644
 --- a/lib/tests/misc.nix
 +++ b/lib/tests/misc.nix
-@@ -3654,9 +3654,12 @@ runTests {
-         vhostSubOptionType =
-           optionDoc.properties.services.properties.nginx.properties.virtualHosts.additionalProperties.properties.enableSSL.type;
+@@ -3621,6 +3621,11 @@ runTests {
+           options.funcTest = lib.mkOption {
+             type = lib.types.functionTo lib.types.int;
+           };
++          options.freeformNullOrSub = lib.mkOption {
++            type = lib.types.submodule {
++              freeformType = lib.types.nullOr (lib.types.attrsOf lib.types.int);
++            };
++          };
+         };
+         options = (evalModules { modules = [ module ]; }).options;
+         optionDoc = optionToDoc options;
+@@ -3669,6 +3674,7 @@ runTests {
+         freeformInnerType = optionDoc.properties.freeformSub.properties.inner.type;
+         freeformRequired = optionDoc.properties.freeformSub.required;
+         freeformOpenAdditionalProps = optionDoc.properties.freeformOpenSub.additionalProperties;
++        freeformNullOrType = optionDoc.properties.freeformNullOrSub.additionalProperties.type;
  
--        # attrTag nesting
-+        # attrTag nesting via oneOf
-         attrTagDescription = optionDoc.properties.tagTest.description;
--        attrTagSubOptionType = optionDoc.properties.tagTest.properties.tagA.type;
-+        attrTagHasOneOf = optionDoc.properties.tagTest ? oneOf;
-+        attrTagSubOptionType = (builtins.head optionDoc.properties.tagTest.oneOf).properties.tagA.type;
-+        attrTagRequired = (builtins.head optionDoc.properties.tagTest.oneOf).required;
-+        attrTagAdditionalProps = (builtins.head optionDoc.properties.tagTest.oneOf).additionalProperties;
+         # Parity check: verify foldOptionSet preserves optionAttrSetToDocList traversal
+         docListCount = length docList;
+@@ -3705,8 +3711,9 @@ runTests {
+       freeformInnerType = "string";
+       freeformRequired = [ "inner" ];
+       freeformOpenAdditionalProps = true;
++      freeformNullOrType = "integer";
  
-         # Function type handling
-         funcTestHasNoType = !(optionDoc.properties.funcTest ? type);
-@@ -3691,7 +3694,10 @@ runTests {
-       vhostSubOptionType = "boolean";
- 
-       attrTagDescription = "AttrTag test option";
-+      attrTagHasOneOf = true;
-       attrTagSubOptionType = "boolean";
-+      attrTagRequired = [ "tagA" ];
-+      attrTagAdditionalProps = false;
- 
-       funcTestHasNoType = true;
+-      docListCount = 25;
++      docListCount = 30;
+     };
+   };
  
