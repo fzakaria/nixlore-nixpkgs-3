@@ -1,154 +1,113 @@
 From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] lib.options: replace loose infix type matching in optionToDoc
-Date: Sun, 16 Aug 2026 16:11:04 +0000
-Message-ID: <553364.patch.51245475ba9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] lib.options: emit implicit emptyValue defaults in optionToDoc
+Date: Sun, 16 Aug 2026 16:11:05 +0000
+Message-ID: <553364.patch.b220ba6abc34@nixpkgs.nixlore.dev>
 In-Reply-To: <553364@nixpkgs.nixlore.dev>
 References: <553364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364/commits/51245475ba9a84188d086f5b3d192124b907deed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364/commits/b220ba6abc34426cb2515844adeedea6e0e8e0b7
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/options.nix    | 54 ++++++++++++++++++++++++++++++----------------
- lib/tests/misc.nix | 12 ++++++++++-
- 2 files changed, 47 insertions(+), 19 deletions(-)
+ lib/options.nix    | 18 ++++++++++++------
+ lib/tests/misc.nix | 24 ++++++++++++++++++++++++
+ 2 files changed, 36 insertions(+), 6 deletions(-)
 
 diff --git a/lib/options.nix b/lib/options.nix
-index bd60e35b1cc4..f99c6bc4a3fc 100644
+index f99c6bc4a3fc..c43c3152afa0 100644
 --- a/lib/options.nix
 +++ b/lib/options.nix
-@@ -40,7 +40,6 @@ let
-     concatMapStrings
-     concatStringsSep
-     escapeURL
--    hasInfix
-     hasPrefix
-     isStringLike
-     replaceStrings
-@@ -761,8 +760,40 @@ rec {
-           defs = foldl' (acc: r: acc // r.defs) { } results;
-         };
+@@ -574,16 +574,16 @@ rec {
+   */
+   getFiles = catAttrs "file";
  
-+        isAttrsOf =
-+          n:
-+          elem n [
-+            "attrsof"
-+            "lazyattrsof"
-+          ];
++  hasEmptyValueDefault =
++    opt:
++    ((opt.type or { }).emptyValue or { }) ? value && (opt.type or { }).getSubModules or null == null;
 +
-         base =
--          if hasInfix "int" name then
-+          if
-+            elem name [
-+              "str"
-+              "nonemptystr"
-+              "singlelinestr"
-+              "separatedstring"
-+              "lines"
-+              "path"
-+              "package"
-+            ]
-+            || hasPrefix "strmatching " name
-+            || hasPrefix "passwdentry " name
-+          then
-+            mkLeaf {
-+              type = "string";
-+            }
-+          else if
-+            elem name [
-+              "int"
-+              "intbetween"
-+              "unsignedint"
-+              "positiveint"
-+            ]
-+            || hasPrefix "unsignedint" name
-+            || hasPrefix "signedint" name
-+          then
-             mkLeaf {
-               type = "integer";
-             }
-@@ -770,21 +801,10 @@ rec {
-             mkLeaf {
-               type = "boolean";
-             }
--          else if hasInfix "float" name || hasInfix "number" name then
-+          else if name == "float" || hasPrefix "number" name then
-             mkLeaf {
-               type = "number";
-             }
--          else if
--            hasInfix "str" name
--            || elem name [
--              "lines"
--              "path"
--              "package"
--            ]
--          then
--            mkLeaf {
--              type = "string";
--            }
-           else if name == "enum" then
-             let
-               vals = type.functor.payload.values or [ ];
-@@ -842,7 +862,7 @@ rec {
-                 items = elemRes.schema;
-               };
-             }
--          else if hasInfix "attrsof" name then
-+          else if isAttrsOf name then
-             elemRes
-             // {
-               schema = {
-@@ -883,9 +903,7 @@ rec {
-                 else
-                   rawFf;
-               ffElemType =
--                if
--                  ffType != null && hasInfix "attrsof" (toLower (ffType.name or "")) && ffType.nestedTypes ? elemType
--                then
-+                if ffType != null && isAttrsOf (toLower (ffType.name or "")) && ffType.nestedTypes ? elemType then
-                   ffType.nestedTypes.elemType
-                 else
-                   null;
+   /**
+     Check whether an option has an explicit or implicit default value.
+     Accounts for `defaultText`, explicit `default`, and type `emptyValue`
+     (excluding submodules which may fail without user definitions).
+   */
+-  hasOptionDefault =
+-    opt:
+-    opt ? defaultText
+-    || opt ? default
+-    || ((opt.type or { }).emptyValue or { }) ? value && (opt.type or { }).getSubModules or null == null;
++  hasOptionDefault = opt: opt ? defaultText || opt ? default || hasEmptyValueDefault opt;
+ 
+   /**
+     Transform a raw module option set into a base documentation attribute set.
+@@ -1057,10 +1057,16 @@ rec {
+           doc: subDocs: opt:
+           let
+             tRes = typeToSchema' [ ] opt.type subDocs;
++            hasJsonDefault =
++              if opt ? default then
++                isJsonValue opt.default
++              else
++                !(opt ? defaultText) && hasEmptyValueDefault opt && isJsonValue opt.type.emptyValue.value;
++            jsonDefault = if opt ? default then opt.default else opt.type.emptyValue.value;
+             schema =
+               removeAttrs doc (nonStandardKeys ++ optional (doc.description == null) "description")
+               // tRes.schema
+-              // optionalAttrs (opt ? default && isJsonValue opt.default) { default = opt.default; }
++              // optionalAttrs hasJsonDefault { default = jsonDefault; }
+               // optionalAttrs (opt ? example && isJsonValue opt.example) { examples = [ opt.example ]; }
+               // optionalAttrs (doc ? default) { ${ext "defaultText"} = doc.default; }
+               // optionalAttrs (doc ? example) { ${ext "example"} = doc.example; }
 diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 8c72e559c481..1ff6b092c0aa 100644
+index 1ff6b092c0aa..f4bc93f4499e 100644
 --- a/lib/tests/misc.nix
 +++ b/lib/tests/misc.nix
-@@ -3633,6 +3633,12 @@ runTests {
-           options.emptySub = lib.mkOption {
-             type = lib.types.submodule { };
+@@ -4056,6 +4056,19 @@ runTests {
+             emptyValueOpt = lib.mkOption {
+               type = lib.types.listOf lib.types.str;
+             };
++            nullOrOpt = lib.mkOption {
++              type = lib.types.nullOr lib.types.str;
++            };
++            customEmptyValueOpt = lib.mkOption {
++              type = lib.mkOptionType {
++                name = "customEmpty";
++                emptyValue.value = 2;
++              };
++            };
++            defaultTextOverridesEmpty = lib.mkOption {
++              type = lib.types.nullOr lib.types.str;
++              defaultText = lib.literalExpression "pkgs.foo";
++            };
            };
-+          options.regexStr = lib.mkOption {
-+            type = lib.types.strMatching ".*(int|float|number|bool|attrsOf).*";
-+          };
-+          options.passwdPath = lib.mkOption {
-+            type = lib.types.passwdEntry lib.types.path;
-+          };
          };
-         options = (evalModules { modules = [ module ]; }).options;
-         optionDoc = optionToDoc options;
-@@ -3690,6 +3696,8 @@ runTests {
-         freeformNullOrType = optionDoc.properties.freeformNullOrSub.additionalProperties.type;
-         emptySubType = optionDoc.properties.emptySub.type;
-         emptySubAdditionalProps = optionDoc.properties.emptySub.additionalProperties;
-+        regexStrType = optionDoc.properties.regexStr.type;
-+        passwdPathType = optionDoc.properties.passwdPath.type;
- 
-         # Parity check: verify foldOptionSet preserves optionAttrSetToDocList traversal
-         docListCount = length docList;
-@@ -3740,8 +3748,10 @@ runTests {
-       freeformNullOrType = "integer";
-       emptySubType = "object";
-       emptySubAdditionalProps = false;
-+      regexStrType = "string";
-+      passwdPathType = "string";
- 
--      docListCount = 36;
-+      docListCount = 38;
+         eval = lib.evalModules { modules = [ module ]; };
+@@ -4065,14 +4078,25 @@ runTests {
+       {
+         inputRequired = inputDoc.required;
+         outputRequired = outputDoc.required;
++        emptyValueDefault = inputDoc.properties.emptyValueOpt.default;
++        nullOrDefault = inputDoc.properties.nullOrOpt.default;
++        customEmptyDefault = inputDoc.properties.customEmptyValueOpt.default;
++        defaultTextHasNoDefault = !(inputDoc.properties.defaultTextOverridesEmpty ? default);
+       };
+     expected = {
+       inputRequired = [ "noDefault" ];
+       outputRequired = [
++        "customEmptyValueOpt"
++        "defaultTextOverridesEmpty"
+         "emptyValueOpt"
+         "hasDefault"
+         "noDefault"
++        "nullOrOpt"
+       ];
++      emptyValueDefault = [ ];
++      nullOrDefault = null;
++      customEmptyDefault = 2;
++      defaultTextHasNoDefault = true;
      };
    };
  
