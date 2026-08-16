@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.pcsx-rearmed: 0-unstable-2026-12-07 -> 0-unstable-2026-12-14
-Date: Sat, 19 Dec 2026 17:03:59 +0000
-Message-ID: <604729.patch.a8f9722dafab@nixpkgs.nixlore.dev>
-In-Reply-To: <604729@nixpkgs.nixlore.dev>
-References: <604729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] redisinsight: 3.6.0 -> 3.12.0
+Date: Sun, 16 Aug 2026 21:10:02 +0000
+Message-ID: <553443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604729/commits/a8f9722dafabbce5974b296b0bb733deb8e44279
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553443
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260816211002.-jKKnrM8QtwapF_PmhGU_VQYpgvmXtfyfpl1jy0jpko@z>
+
+changelog: https://github.com/redis/RedisInsight/releases/tag/3.12.0
+diff: https://github.com/redis/RedisInsight/compare/3.6.0...3.12.0
+
+Closes: #574989
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- pkgs/by-name/li/libretroPackages/cores/pcsx-rearmed.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/li/libretroPackages/cores/pcsx-rearmed.nix b/pkgs/by-name/li/libretroPackages/cores/pcsx-rearmed.nix
-index 6755e8f63039..f92ec85a8370 100644
---- a/pkgs/by-name/li/libretroPackages/cores/pcsx-rearmed.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/pcsx-rearmed.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "pcsx-rearmed";
--  version = "0-unstable-2026-12-07";
-+  version = "0-unstable-2026-12-14";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "pcsx_rearmed";
--    rev = "739260736b4d6ab22921ffd2391762476199c434";
--    hash = "sha256-DpFhtBsfxxvp8DG5cWqiEeETJbiYOqXJ9ehP/FFj0Cg=";
-+    rev = "e18c57469424764a191275868fa292da5899cb42";
-+    hash = "sha256-GMoPgYl4lYszkqe3weNRgC+qwmz7PM3m0V6oVmpvDwI=";
-   };
- 
-   dontConfigure = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/553443
+base-commit: 15fce897d14444063fe38e2ccaef519d2f1e624e
