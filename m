@@ -1,47 +1,39 @@
 From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] lib.options: document optionToDoc annotations and visibility
-Date: Sun, 16 Aug 2026 16:10:59 +0000
-Message-ID: <553364.patch.ae62d81c218e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] lib.options: document default/examples and $defs keying in optionToDoc
+Date: Sun, 16 Aug 2026 16:11:00 +0000
+Message-ID: <553364.patch.5f30d6b80366@nixpkgs.nixlore.dev>
 In-Reply-To: <553364@nixpkgs.nixlore.dev>
 References: <553364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364/commits/ae62d81c218e2c5aa4515e3af6bfdca86abac90f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364/commits/5f30d6b803663b3f325efeb7385ef28025f8ee29
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260816161059.J6GgmRpK70md2gdiSXE_S6zfShlP2WOKOFiH63kCd8s@z>
+Message-ID: <20260816161100.xZeGYp-v7LCiTcIY8MnHenx2nl2Egy3rpjWuzDlqbxk@z>
 
 ---
- lib/options.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ lib/options.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/lib/options.nix b/lib/options.nix
-index f0d36904217c..5aa06f5bbd91 100644
+index 5aa06f5bbd91..91c7cadf2529 100644
 --- a/lib/options.nix
 +++ b/lib/options.nix
-@@ -929,9 +929,20 @@ rec {
+@@ -920,6 +920,15 @@ rec {
+     Generate a JSON Schema (Draft 2020-12) attribute set from evaluated module options
+     using static option declarations (`getSubOptions`).
  
-     `xExtensions` (optional, default `true`)
- 
--    : When `true`, Nix-specific annotations are prefixed with `x-` (`x-nixType`, `x-defaultText`,
--      `x-declarations`, etc.) following OpenAPI extension conventions.
--      When `false`, bare attribute names are used.
-+    : When `true`, Nix-specific annotations are prefixed with `x-` following OpenAPI
-+      extension conventions. When `false`, bare attribute names are used.
++    `default` and `examples` only include JSON-serializable values so consumers can rely
++    on them matching the declared `type` (taking the stricter reading of Draft 2020-12's
++    `SHOULD`/`RECOMMENDED`). Non-JSON values, `literalExpression`, and `literalMD` remain
++    in `x-defaultText`/`x-example`.
 +
-+      Emitted annotations (matching `optionAttrSetToDocList`):
-+      - `nixType`: original Nix type description (docs, search, IDEs).
-+      - `declarations`: source files declaring the option (docs, jump-to-definition).
-+      - `internal`: whether the option is internal (filtering in docs/forms).
-+      - `visible`: option visibility (`false` for `false`/`"transparent"`, `true` otherwise;
-+        note that all options are still emitted in `properties`/`required`, and only
-+        sub-option traversal is skipped when `visible` is `false` or `"shallow"`).
-+      - `readOnly`: Nix set-once constraint (not JSON Schema's non-editable `readOnly`).
-+      - `defaultText` / `example`: rendered Nix value or `literalExpression`/`literalMD`
-+        attrset (docs, highlighting, Markdown rendering).
-+      - `relatedPackages`: package metadata when set (docs, search).
++    Recursive types are placed in `$defs` keyed by `type.description` so shared types like
++    `lib.types.json` share one entry; distinct recursive types with the same description
++    can collide.
++
+     # Inputs
  
-     `options`
- 
+     `mode` (optional, default `"input"`)
