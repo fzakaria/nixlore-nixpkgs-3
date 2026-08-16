@@ -1,77 +1,64 @@
 From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] lib.options: set type object on all submodules in optionToDoc
-Date: Sun, 16 Aug 2026 16:11:02 +0000
-Message-ID: <553364.patch.6011c6d53c8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] lib.options: emit examples keyword in optionToDoc
+Date: Sun, 16 Aug 2026 16:11:03 +0000
+Message-ID: <553364.patch.0805b73f4d2a@nixpkgs.nixlore.dev>
 In-Reply-To: <553364@nixpkgs.nixlore.dev>
 References: <553364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364/commits/6011c6d53c8d679ccb1a069bef0b3832ea324655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364/commits/0805b73f4d2a9985cd9bfcf559f0a332c84e220e
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/options.nix    |  6 +++++-
- lib/tests/misc.nix | 11 ++++++++++-
- 2 files changed, 15 insertions(+), 2 deletions(-)
+ lib/options.nix    | 1 +
+ lib/tests/misc.nix | 8 ++++++++
+ 2 files changed, 9 insertions(+)
 
 diff --git a/lib/options.nix b/lib/options.nix
-index 3edc4512d8f7..8e261656aeee 100644
+index 8e261656aeee..bd60e35b1cc4 100644
 --- a/lib/options.nix
 +++ b/lib/options.nix
-@@ -899,7 +899,11 @@ rec {
-                   true;
-             in
-             {
--              schema = (subDocs.schema or subDocs) // {
-+              schema = {
-+                type = "object";
-+              }
-+              // (subDocs.schema or subDocs)
-+              // {
-                 additionalProperties = freeform;
-               };
-               defs = (subDocs.defs or { }) // (if ffRes != null then ffRes.defs else { });
+@@ -1043,6 +1043,7 @@ rec {
+               removeAttrs doc (nonStandardKeys ++ optional (doc.description == null) "description")
+               // tRes.schema
+               // optionalAttrs (opt ? default && isJsonValue opt.default) { default = opt.default; }
++              // optionalAttrs (opt ? example && isJsonValue opt.example) { examples = [ opt.example ]; }
+               // optionalAttrs (doc ? default) { ${ext "defaultText"} = doc.default; }
+               // optionalAttrs (doc ? example) { ${ext "example"} = doc.example; }
+               // optionalAttrs (doc ? relatedPackages) { ${ext "relatedPackages"} = doc.relatedPackages; }
 diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 97c272026141..de917f8e1eb1 100644
+index de917f8e1eb1..8c72e559c481 100644
 --- a/lib/tests/misc.nix
 +++ b/lib/tests/misc.nix
-@@ -3629,6 +3629,9 @@ runTests {
-           options.nullStr = lib.mkOption {
-             type = lib.types.nullOr lib.types.str;
+@@ -3580,6 +3580,7 @@ runTests {
+           options.boot.enable = lib.mkOption {
+             type = lib.types.bool;
+             default = false;
++            example = true;
+             description = "Enable boot";
            };
-+          options.emptySub = lib.mkOption {
-+            type = lib.types.submodule { };
-+          };
-         };
-         options = (evalModules { modules = [ module ]; }).options;
-         optionDoc = optionToDoc options;
-@@ -3679,8 +3682,11 @@ runTests {
-         freeformAdditionalType = optionDoc.properties.freeformSub.additionalProperties.type;
-         freeformInnerType = optionDoc.properties.freeformSub.properties.inner.type;
-         freeformRequired = optionDoc.properties.freeformSub.required;
-+        freeformOpenSubType = optionDoc.properties.freeformOpenSub.type;
-         freeformOpenAdditionalProps = optionDoc.properties.freeformOpenSub.additionalProperties;
-         freeformNullOrType = optionDoc.properties.freeformNullOrSub.additionalProperties.type;
-+        emptySubType = optionDoc.properties.emptySub.type;
-+        emptySubAdditionalProps = optionDoc.properties.emptySub.additionalProperties;
+           options.services.nginx.virtualHosts = lib.mkOption {
+@@ -3656,6 +3657,8 @@ runTests {
+         bootEnableHasNoName = !(optionDoc.properties.boot.properties.enable ? name);
+         bootEnableReadOnly = optionDoc.properties.boot.properties.enable.readOnly;
+         bootEnableDeclarations = optionDoc.properties.boot.properties.enable."x-declarations";
++        bootEnableExamples = optionDoc.properties.boot.properties.enable.examples;
++        bootEnableExample = optionDoc.properties.boot.properties.enable."x-example";
  
-         # Parity check: verify foldOptionSet preserves optionAttrSetToDocList traversal
-         docListCount = length docList;
-@@ -3721,10 +3727,13 @@ runTests {
-       freeformAdditionalType = "string";
-       freeformInnerType = "string";
-       freeformRequired = [ "inner" ];
-+      freeformOpenSubType = "object";
-       freeformOpenAdditionalProps = true;
-       freeformNullOrType = "integer";
-+      emptySubType = "object";
-+      emptySubAdditionalProps = false;
+         # Submodule nesting via additionalProperties (for attrsOf submodule)
+         vhostDescription =
+@@ -3705,6 +3708,11 @@ runTests {
+       bootEnableHasNoName = true;
+       bootEnableReadOnly = false;
+       bootEnableDeclarations = [ ];
++      bootEnableExamples = [ true ];
++      bootEnableExample = {
++        _type = "literalExpression";
++        text = "true";
++      };
  
--      docListCount = 31;
-+      docListCount = 36;
-     };
-   };
- 
+       vhostDescription = "Virtual hosts";
+       vhostType = "object";
