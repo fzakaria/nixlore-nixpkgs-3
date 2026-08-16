@@ -1,70 +1,28 @@
-From: "lzcunt" <lzcunt@rawr.fun>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xbstrap: init at 0.40
-Date: Wed, 12 Aug 2026 14:38:33 +0000
-Message-ID: <551905.patch.6ae67a87dabd@nixpkgs.nixlore.dev>
-In-Reply-To: <551905@nixpkgs.nixlore.dev>
-References: <551905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xbstrap: init at 0.36
+Date: Sun, 16 Aug 2026 17:20:00 +0000
+Message-ID: <551905.rc3792325396@nixpkgs.nixlore.dev>
+In-Reply-To: <551905.patch.6ae67a87dabd@nixpkgs.nixlore.dev>
+References: <551905@nixpkgs.nixlore.dev> <551905.patch.6ae67a87dabd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551905/commits/6ae67a87dabdf2479c34409daf1695fbed0ceadf
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551905#discussion_r3792325396
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260816172000.cfrUmjjdflyp4vNWzV3QyzkX-WgYBNfbVS6TJGcoc3A@z>
 
----
- pkgs/by-name/xb/xbstrap/package.nix | 45 +++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/xb/xbstrap/package.nix
+> diff --git a/pkgs/by-name/xb/xbstrap/package.nix b/pkgs/by-name/xb/xbstrap/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit (finalAttrs) pname version;
+> +    hash = "sha256-k+V+5VEP86Nd99MK9G5zo++B7IFZ2vho3mGCUhKr3GQ=";
+> +  };
+> +
+> +  patches = [
+> +    ./0001-Use-nixpkgs-y4.patch
+> +  ];
 
-diff --git a/pkgs/by-name/xb/xbstrap/package.nix b/pkgs/by-name/xb/xbstrap/package.nix
-new file mode 100644
-index 000000000000..d722ea00032d
---- /dev/null
-+++ b/pkgs/by-name/xb/xbstrap/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchPypi,
-+  y4,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "xbstrap";
-+  version = "0.40";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-e6o70XWvchycb47eM35TkAKPKYpKJ3OAvLFnvCg07rE=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace xbstrap/base.py \
-+      --replace-fail 'y4_args = ["y4"]' 'y4_args = ["${lib.getBin y4}"]'
-+  '';
-+
-+  build-system = [ python3Packages.setuptools ];
-+
-+  dependencies = with python3Packages; [
-+    colorama
-+    jsonschema
-+    pyyaml
-+    zstandard
-+  ];
-+
-+  # has no tests
-+  doCheck = false;
-+
-+  meta = {
-+    changelog = "https://github.com/managarm/xbstrap/releases/tag/v${finalAttrs.version}";
-+    description = "Build system for OS distributions";
-+    homepage = "https://github.com/managarm/xbstrap";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      lzcunt
-+    ];
-+    mainProgram = "xbstrap";
-+  };
-+})
+We can easily do this with substituteInPlace
