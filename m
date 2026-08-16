@@ -1,23 +1,30 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
-Date: Sun, 16 Aug 2026 21:21:42 +0000
-Message-ID: <553364.rc3792847381@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.patch.b8604bf5f45c@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.patch.b8604bf5f45c@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2026 21:25:42 +0000
+Message-ID: <553364.rc3792856643@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.patch.b307f61e0dbe@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.patch.b307f61e0dbe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r3792847381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r3792856643
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260816212142.In6aoNDWAtZYOmgZV0v93-AMQNcZ3dNWAFjwx3NdtB8@z>
+Message-ID: <20260816212542.9V1InHEH-Z9XpTFijEKGaUqmbeV8_Hg6cOxt1CodbpQ@z>
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -564,66 +564,100 @@ rec {
->    */
->    getFiles = catAttrs "file";
->  
-> +  # Internal helper to transform a raw option set into a documentation attribute set.
+> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+> @@ -3363,6 +3364,23 @@ runTests {
+> [...]
+> +        };
+> +        options = (evalModules { modules = [ module ]; }).options;
+> +        docTree = optionAttrSetToDocTree options;
+> +      in
+> +      docTree.boot.enable.name;
+> +    expected = "boot.enable";
+> +  };
+> +
 
-I think this one is ok to be public. Just needs docs. We're currently still inconsistent about where module system docs go, but considering the function above, let's just make it a `/** */` doc, which what we want eventually anyway.
+Not a lot of direct coverage. That would be a problem if we'd want the new function to take over.
+Attrset and submodule are missing.
+So is attrTag, but that's not supported yet?
