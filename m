@@ -1,20 +1,28 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
-Date: Sun, 16 Aug 2026 16:48:14 +0000
-Message-ID: <553364.c5308533288@nixpkgs.nixlore.dev>
-In-Reply-To: <553364@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2026 21:16:58 +0000
+Message-ID: <553364.rc3792838655@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.patch.b8604bf5f45c@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.patch.b8604bf5f45c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#issuecomment-5308533288
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r3792838655
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260816164814.1oSwA6ZCFLtzXh5oOowpCgJyBD2wWpZf_clHMqA4zYw@z>
+Message-ID: <20260816211658.Gu360yr0rKuefsXm03k6OFB4x_o2S-pUBWmeQd6md_c@z>
 
-loc is better because it's already parsed, that's how `attrByPath` works for example
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -564,66 +564,100 @@ rec {
+> [...]
+> +            subDocs = if ss != { } then recurse ss else empty;
+> +            subVisible = if isBool visible then visible else visible == "transparent";
+> +          in
+> +          onOption doc (if subVisible then subDocs else empty)
+> +        else if isAttrs tree then
+> +          onAttrSet recurse tree
+> +        else
+> +          empty;
 
-However, I think it's too late to change `optionAttrSetToDocList` anyway because it's already in the API since too long
-
-But there is no point to denormalize and duplicate info
+Afaik, we don't need the empty case. An option tree is either an attrset of option trees or an option; anything else is invalid, so we can `throw` right here, or even just turn this last `if` into an `assert`, if the `throw` would not be reachable (idk).
