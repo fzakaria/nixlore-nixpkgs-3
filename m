@@ -1,16 +1,20 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
-Date: Sun, 16 Aug 2026 16:19:45 +0000
-Message-ID: <553364.c5308411618@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2026 16:45:07 +0000
+Message-ID: <553364.c5308519666@nixpkgs.nixlore.dev>
 In-Reply-To: <553364@nixpkgs.nixlore.dev>
 References: <553364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#issuecomment-5308411618
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#issuecomment-5308519666
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260816161945.ZjH-upCvbF2YvZeGSW4zMFBrdgon9u8PaI8ucUSvx7o@z>
+Message-ID: <20260816164507.UX7HfAT6f1x29zhe5rgYZpANBTJsVTYDsaODIiCzlUI@z>
 
-I started just to bring a lazy-able / deduped data structure to optionAttrSetToDocTree, but now I'm also wondering if we could get rid of "loc" and "name" even.
+> Also, I'm wondering if we could get rid of "loc" and "name" even.
+> 
+> But that PR is just to bring a lazy-able / deduped data structure to optionAttrSetToDocTree
+
+What are your thoughts @roberth? My thoughts this is a good idea in tree.
