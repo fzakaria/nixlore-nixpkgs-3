@@ -1,214 +1,224 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] lib.options: add `optionToDoc`
-Date: Sun, 16 Aug 2026 16:10:54 +0000
-Message-ID: <553364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] lib.options: extract optionToDocItem and foldOptionSet
+Date: Sun, 16 Aug 2026 16:10:55 +0000
+Message-ID: <553364.patch.663e7192099e@nixpkgs.nixlore.dev>
+In-Reply-To: <553364@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364/commits/663e7192099e79911e1164b6afb6c02d3d2d6f0b
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260816161054.hCQvRwonDwOQ523D9TpOc4_Q66NrT_4_g2PC1L7iHaI@z>
-
-Adds `lib.optionToDoc` and `lib.optionToDoc'` to export evaluated Nix module options as a JSON Schema (Draft 2020-12) tree, as a hierarchical counterpart to `lib.optionAttrSetToDocList`.
-
-Also extracts `optionToDocItem` and `foldOptionSet` so `optionAttrSetToDocList'` shares the same traversal and option extraction logic without changing its output.
-
-Builds on ideas from [Clan's `lib/jsonschema`](https://git.clan.lol/clan/clan-core/src/branch/main/lib/jsonschema) (@hsjobeki, @hgl) and [Fediversity's `module-schema`](https://git.fediversity.eu/fediversity/module-schema) (@KiaraGrouwstra).
-
-What it does:
-- emits Draft 2020-12 JSON Schema (`type`, `properties`, `items`, `additionalProperties`, `anyOf`, `oneOf`, `enum`, `required`, `default`, `examples`, `description`, `$ref`, `$defs`)
-- handles recursive types (like `lib.types.json`) via RFC 6901 percent-encoded `#/$defs/...` pointers
-- supports `mode = "input"` (default: options without defaults in `required`, `coercedTo` accepts both types) and `mode = "output"` (all evaluated options in `required`, `coercedTo` resolves to `finalType`)
-- prefixes Nix-specific metadata (`x-nixType`, `x-defaultText`, `x-example`, `x-declarations`, `x-internal`, `x-visible`, `x-readOnly`, `x-relatedPackages`) with `x-` by default (`xExtensions = true`, following OpenAPI extension conventions); pass `xExtensions = false` for bare names
-
-Known limitations / scope:
-- traverses static option declarations via `type.getSubOptions` (like `optionAttrSetToDocList`), not `valueMeta`, so dynamic options declared inside submodule `config` definitions or runtime `mkIf` requiredness are not reflected
-- emits all options including `internal = true` and `visible = false`/`"transparent"` (only sub-option traversal is skipped when `visible` is `false` or `"shallow"`); filtering is left to downstream consumers via `x-internal`/`x-visible`
-- does not merge/reconcile `*Of` branches beyond flattening nested `anyOf` and simplifying simple primitive `nullOr` to `type = [ t "null" ]`
-- does not hardcode numeric `minimum`/`maximum` bounds since `lib/types.nix` does not expose `.min`/`.max` on types like `ints.between`
-- non-JSON Nix types like `package`/`path` map to `string` as a best-effort fallback (`functionTo` is left unconstrained `{}`)
-
-Example:
-```nix
-lib.optionToDoc (lib.evalModules {
-  modules = [
-    ({ lib, ... }: {
-      options.services.server = {
-        host = lib.mkOption {
-          type = lib.types.str;
-          description = "Server hostname.";
-        };
-        port = lib.mkOption {
-          type = lib.types.port;
-          default = 80;
-          description = "Listen port.";
-        };
-        tags = lib.mkOption {
-          type = lib.types.nullOr (lib.types.listOf lib.types.str);
-          default = null;
-          description = "Optional server tags.";
-        };
-        settings = lib.mkOption {
-          type = lib.types.submodule {
-            freeformType = lib.types.attrsOf lib.types.str;
-            options.level = lib.mkOption {
-              type = lib.types.enum [ "debug" "info" ];
-              default = "info";
-            };
-          };
-          default = { };
-        };
-        extraConfig = lib.mkOption {
-          type = lib.types.json;
-          default = null;
-          description = "Recursive JSON config.";
-        };
-      };
-    })
-  ];
-}).options
-```
-Output
-```json
-{
-  "$defs": {
-    "JSON value": {
-      "anyOf": [
-        { "type": "null" },
-        { "type": "boolean" },
-        { "type": "integer" },
-        { "type": "number" },
-        { "type": "string" },
-        {
-          "additionalProperties": { "$ref": "#/$defs/JSON%20value" },
-          "type": "object"
-        },
-        {
-          "items": { "$ref": "#/$defs/JSON%20value" },
-          "type": "array"
-        }
-      ]
-    }
-  },
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "properties": {
-    "services": {
-      "properties": {
-        "server": {
-          "properties": {
-            "extraConfig": {
-              "$ref": "#/$defs/JSON%20value",
-              "default": null,
-              "description": "Recursive JSON config.",
-              "x-declarations": [],
-              "x-defaultText": { "_type": "literalExpression", "text": "null" },
-              "x-internal": false,
-              "x-nixType": "JSON value",
-              "x-readOnly": false,
-              "x-visible": true
-            },
-            "host": {
-              "description": "Server hostname.",
-              "type": "string",
-              "x-declarations": [],
-              "x-internal": false,
-              "x-nixType": "string",
-              "x-readOnly": false,
-              "x-visible": true
-            },
-            "port": {
-              "default": 80,
-              "description": "Listen port.",
-              "type": "integer",
-              "x-declarations": [],
-              "x-defaultText": { "_type": "literalExpression", "text": "80" },
-              "x-internal": false,
-              "x-nixType": "16 bit unsigned integer; between 0 and 65535 (both inclusive)",
-              "x-readOnly": false,
-              "x-visible": true
-            },
-            "settings": {
-              "additionalProperties": { "type": "string" },
-              "default": {},
-              "properties": {
-                "level": {
-                  "default": "info",
-                  "enum": [ "debug", "info" ],
-                  "type": "string",
-                  "x-declarations": [],
-                  "x-defaultText": { "_type": "literalExpression", "text": "\"info\"" },
-                  "x-internal": false,
-                  "x-nixType": "one of \"debug\", \"info\"",
-                  "x-readOnly": false,
-                  "x-visible": true
-                }
-              },
-              "type": "object",
-              "x-declarations": [],
-              "x-defaultText": { "_type": "literalExpression", "text": "{ }" },
-              "x-internal": false,
-              "x-nixType": "open submodule of attribute set of string",
-              "x-readOnly": false,
-              "x-visible": true
-            },
-            "tags": {
-              "anyOf": [
-                { "type": "null" },
-                { "items": { "type": "string" }, "type": "array" }
-              ],
-              "default": null,
-              "description": "Optional server tags.",
-              "x-declarations": [],
-              "x-defaultText": { "_type": "literalExpression", "text": "null" },
-              "x-internal": false,
-              "x-nixType": "null or (list of string)",
-              "x-readOnly": false,
-              "x-visible": true
-            }
-          },
-          "required": [ "host" ],
-          "type": "object"
-        }
-      },
-      "type": "object"
-    }
-  },
-  "type": "object"
-}
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality (`lib/tests/misc.nix`, `lib/tests/modules.sh`).
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Message-ID: <20260816161055._8ICIQsz1GYhSaAwaVI5XPe-amHJ6y85OivAGva-Whs@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553364
-base-commit: 7407b9cfd1f2cade76d01672691dd1d0b775c905
+ lib/options.nix | 161 ++++++++++++++++++++++++++++++++----------------
+ 1 file changed, 107 insertions(+), 54 deletions(-)
+
+diff --git a/lib/options.nix b/lib/options.nix
+index 158cbac09613..968995a38a17 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -6,7 +6,6 @@
+ let
+   inherit (lib)
+     all
+-    collect
+     concatLists
+     concatMap
+     concatMapStringsSep
+@@ -24,11 +23,11 @@ let
+     length
+     mapAttrs
+     optional
+-    optionals
+     take
+     ;
+   inherit (lib.attrsets)
+     attrByPath
++    attrValues
+     catAttrs
+     optionalAttrs
+     showAttrPath
+@@ -47,6 +46,12 @@ let
+   prioritySuggestion = ''
+     Use `lib.mkForce value` or `lib.mkDefault value` to change the priority on any of these definitions.
+   '';
++
++  hasEmptyValueDefault =
++    opt:
++    ((opt.type or { }).emptyValue or { }) ? value && (opt.type or { }).getSubModules or null == null;
++
++  hasOptionDefault = opt: opt ? defaultText || opt ? default || hasEmptyValueDefault opt;
+ in
+ rec {
+ 
+@@ -564,66 +569,114 @@ rec {
+   */
+   getFiles = catAttrs "file";
+ 
++  /**
++    Transform a raw module option into a base documentation attribute set.
++
++    # Inputs
++
++    `opt`
++
++    : An evaluated module option attribute set (e.g. from `evalModules`).
++
++    # Type
++
++    ```
++    optionToDocItem :: Option -> AttrSet
++    ```
++  */
++  optionToDocItem =
++    opt:
++    let
++      name = showOption opt.loc;
++      visible = opt.visible or true;
++    in
++    {
++      description = opt.description or null;
++      declarations = filter (x: x != unknownModule) opt.declarations;
++      internal = opt.internal or false;
++      visible = if isBool visible then visible else visible == "shallow";
++      readOnly = opt.readOnly or false;
++      type = opt.type.description or "unspecified";
++    }
++    // optionalAttrs (opt ? example) {
++      example = builtins.addErrorContext "while evaluating the example of option `${name}`" (
++        renderOptionValue opt.example
++      );
++    }
++    // optionalAttrs (hasOptionDefault opt) {
++      default =
++        builtins.addErrorContext
++          "while evaluating the ${
++            if opt ? defaultText then "defaultText" else "default value"
++          } of option `${name}`"
++          (renderOptionValue (opt.defaultText or opt.default or opt.type.emptyValue.value));
++    }
++    // optionalAttrs (opt ? relatedPackages && opt.relatedPackages != null) {
++      inherit (opt) relatedPackages;
++    };
++
++  /**
++    Generic traversal algebra over a module option attribute set hierarchy.
++
++    # Inputs
++
++    `handlers`
++
++    : An attribute set containing optional callback handlers (`onOption`, `onAttrSet`, `empty`).
++
++    # Type
++
++    ```
++    foldOptionSet :: AttrSet -> (OptionSet | Option) -> Any
++    ```
++  */
++  foldOptionSet =
++    {
++      onOption ?
++        doc: subDocs: opt:
++        empty,
++      onAttrSet ? recurse: set: empty,
++      empty ? { },
++      ...
++    }:
++    let
++      recurse =
++        tree:
++        if isOption tree then
++          let
++            v = tree.visible or true;
++            subVisible = if isBool v then v else v == "transparent";
++            ss = tree.type.getSubOptions tree.loc;
++            subDocs = if subVisible && ss != { } then recurse ss else empty;
++          in
++          onOption (optionToDocItem tree) subDocs tree
++        else
++          onAttrSet recurse tree;
++    in
++    recurse;
++
+   # Generate documentation template from the list of option declaration like
+   # the set generated with filterOptionSets.
+   optionAttrSetToDocList = optionAttrSetToDocList' [ ];
+ 
+   optionAttrSetToDocList' =
+     _: options:
+-    concatMap (
+-      opt:
+-      let
+-        name = showOption opt.loc;
+-        visible = opt.visible or true;
+-        docOption = {
+-          loc = opt.loc;
+-          inherit name;
+-          description = opt.description or null;
+-          declarations = filter (x: x != unknownModule) opt.declarations;
+-          internal = opt.internal or false;
+-          visible = if isBool visible then visible else visible == "shallow";
+-          readOnly = opt.readOnly or false;
+-          type = opt.type.description or "unspecified";
+-        }
+-        // optionalAttrs (opt ? example) {
+-          example = builtins.addErrorContext "while evaluating the example of option `${name}`" (
+-            renderOptionValue opt.example
+-          );
+-        }
+-        //
+-          optionalAttrs
+-            (
+-              opt ? defaultText
+-              || opt ? default
+-              # Render emptyValue-based defaults, but only for types without
+-              # submodules (e.g. types.submodule). Submodules may evaluate to
+-              # error without user defs, and their sub-options are documented
+-              # individually, so best to skip those here.
+-              || ((opt.type or { }).emptyValue or { }) ? value && (opt.type or { }).getSubModules or null == null
+-            )
++    foldOptionSet {
++      onOption =
++        doc: subDocs: opt:
++        [
++          (
+             {
+-              default =
+-                builtins.addErrorContext
+-                  "while evaluating the ${
+-                    if opt ? defaultText then "defaultText" else "default value"
+-                  } of option `${name}`"
+-                  (renderOptionValue (opt.defaultText or opt.default or opt.type.emptyValue.value));
++              inherit (opt) loc;
++              name = showOption opt.loc;
+             }
+-        // optionalAttrs (opt ? relatedPackages && opt.relatedPackages != null) {
+-          inherit (opt) relatedPackages;
+-        };
+-
+-        subOptions =
+-          let
+-            ss = opt.type.getSubOptions opt.loc;
+-          in
+-          if ss != { } then optionAttrSetToDocList' opt.loc ss else [ ];
+-        subOptionsVisible = if isBool visible then visible else visible == "transparent";
+-      in
+-      # To find infinite recursion in NixOS option docs:
+-      # builtins.trace opt.loc
+-      [ docOption ] ++ optionals subOptionsVisible subOptions
+-    ) (collect isOption options);
++            // doc
++          )
++        ]
++        ++ subDocs;
++      onAttrSet = recurse: set: concatMap recurse (attrValues set);
++      empty = [ ];
++    } options;
+ 
+   /**
+     This function recursively removes all derivation attributes from
