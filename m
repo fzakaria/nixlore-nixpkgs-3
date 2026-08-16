@@ -1,72 +1,87 @@
 From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] lib.options: treat functionTo as unconstrained in optionToDoc
-Date: Sun, 16 Aug 2026 16:10:57 +0000
-Message-ID: <553364.patch.f6d200c04001@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] lib.options: use oneOf for attrTag in optionToDoc
+Date: Sun, 16 Aug 2026 16:10:58 +0000
+Message-ID: <553364.patch.e60762f89112@nixpkgs.nixlore.dev>
 In-Reply-To: <553364@nixpkgs.nixlore.dev>
 References: <553364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364/commits/f6d200c0400150acf67ff7291314c5ff7dd663cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364/commits/e60762f891124bb46c01e5565334a9b80af5702c
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/options.nix    |  2 ++
- lib/tests/misc.nix | 10 +++++++++-
- 2 files changed, 11 insertions(+), 1 deletion(-)
+ lib/options.nix    | 20 ++++++++++++++++++++
+ lib/tests/misc.nix | 10 ++++++++--
+ 2 files changed, 28 insertions(+), 2 deletions(-)
 
 diff --git a/lib/options.nix b/lib/options.nix
-index eb2fe2a411c1..91263552841c 100644
+index 91263552841c..82e9076fc307 100644
 --- a/lib/options.nix
 +++ b/lib/options.nix
-@@ -859,6 +859,8 @@ rec {
-               defs = (subDocs.defs or { }) // (if ffRes != null then ffRes.defs else { });
-               referenced = (subDocs.referenced or [ ]) ++ (if ffRes != null then ffRes.referenced else [ ]);
+@@ -32,6 +32,7 @@ let
+     attrValues
+     catAttrs
+     foldlAttrs
++    mapAttrsToList
+     optionalAttrs
+     showAttrPath
+     ;
+@@ -837,6 +838,25 @@ rec {
+               type = "object";
+               additionalProperties = true;
              }
-+          else if name == "functionto" then
-+            mkLeaf { }
-           else if nested ? elemType then
-             elemRes
-           else
++          else if name == "attrtag" then
++            let
++              props = (subDocs.schema or subDocs).properties or { };
++              choices = mapAttrsToList (tagName: tagSchema: {
++                type = "object";
++                properties = {
++                  ${tagName} = tagSchema;
++                };
++                required = [ tagName ];
++                additionalProperties = false;
++              }) props;
++            in
++            {
++              schema = {
++                oneOf = choices;
++              };
++              defs = subDocs.defs or { };
++              referenced = subDocs.referenced or [ ];
++            }
+           else if name == "submodule" then
+             let
+               ffRes =
 diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 27dcfdf642ce..fd3cce8adbf2 100644
+index fd3cce8adbf2..1f43b5065405 100644
 --- a/lib/tests/misc.nix
 +++ b/lib/tests/misc.nix
-@@ -3618,6 +3618,9 @@ runTests {
-               freeformType = lib.types.attrs;
-             };
-           };
-+          options.funcTest = lib.mkOption {
-+            type = lib.types.functionTo lib.types.int;
-+          };
-         };
-         options = (evalModules { modules = [ module ]; }).options;
-         optionDoc = optionToDoc options;
-@@ -3655,6 +3658,9 @@ runTests {
+@@ -3654,9 +3654,12 @@ runTests {
+         vhostSubOptionType =
+           optionDoc.properties.services.properties.nginx.properties.virtualHosts.additionalProperties.properties.enableSSL.type;
+ 
+-        # attrTag nesting
++        # attrTag nesting via oneOf
          attrTagDescription = optionDoc.properties.tagTest.description;
-         attrTagSubOptionType = optionDoc.properties.tagTest.properties.tagA.type;
+-        attrTagSubOptionType = optionDoc.properties.tagTest.properties.tagA.type;
++        attrTagHasOneOf = optionDoc.properties.tagTest ? oneOf;
++        attrTagSubOptionType = (builtins.head optionDoc.properties.tagTest.oneOf).properties.tagA.type;
++        attrTagRequired = (builtins.head optionDoc.properties.tagTest.oneOf).required;
++        attrTagAdditionalProps = (builtins.head optionDoc.properties.tagTest.oneOf).additionalProperties;
  
-+        # Function type handling
-+        funcTestHasNoType = !(optionDoc.properties.funcTest ? type);
-+
-         # Freeform submodule additionalProperties & required
-         freeformAdditionalType = optionDoc.properties.freeformSub.additionalProperties.type;
-         freeformInnerType = optionDoc.properties.freeformSub.properties.inner.type;
-@@ -3687,12 +3693,14 @@ runTests {
+         # Function type handling
+         funcTestHasNoType = !(optionDoc.properties.funcTest ? type);
+@@ -3691,7 +3694,10 @@ runTests {
+       vhostSubOptionType = "boolean";
+ 
        attrTagDescription = "AttrTag test option";
++      attrTagHasOneOf = true;
        attrTagSubOptionType = "boolean";
++      attrTagRequired = [ "tagA" ];
++      attrTagAdditionalProps = false;
  
-+      funcTestHasNoType = true;
-+
-       freeformAdditionalType = "string";
-       freeformInnerType = "string";
-       freeformRequired = [ "inner" ];
-       freeformOpenAdditionalProps = true;
- 
--      docListCount = 24;
-+      docListCount = 25;
-     };
-   };
+       funcTestHasNoType = true;
  
