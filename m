@@ -1,28 +1,28 @@
 From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
-Date: Mon, 17 Aug 2026 02:07:21 +0000
-Message-ID: <553364.rc3793425173@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc3792856643@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc3792856643@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2026 02:26:23 +0000
+Message-ID: <553364.rc3793474433@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc3792838655@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc3792838655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r3793425173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r3793474433
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260817020721.qtkUQdBtAUyGCxxvImlJgKJLMC3Hmbgs7QM4t6t_y80@z>
+Message-ID: <20260817022623.uZ88WQXbEjAzMDGqh2FF4iw6b1B0WSsEA3sk4UfWTW0@z>
 
-> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-> @@ -3363,6 +3364,23 @@ runTests {
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -564,66 +564,100 @@ rec {
 > [...]
-> +        };
-> +        options = (evalModules { modules = [ module ]; }).options;
-> +        docTree = optionAttrSetToDocTree options;
-> +      in
-> +      docTree.boot.enable.name;
-> +    expected = "boot.enable";
-> +  };
-> +
+> +            subDocs = if ss != { } then recurse ss else empty;
+> +            subVisible = if isBool visible then visible else visible == "transparent";
+> +          in
+> +          onOption doc (if subVisible then subDocs else empty)
+> +        else if isAttrs tree then
+> +          onAttrSet recurse tree
+> +        else
+> +          empty;
 
-addressed
+done in a07e7ae7932aab6214e0c7685ab365dd1248bdd3
