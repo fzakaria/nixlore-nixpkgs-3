@@ -1,28 +1,33 @@
 From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] lib.options: add `optionToDoc`
-Date: Mon, 17 Aug 2026 02:26:23 +0000
-Message-ID: <553364.rc3793474433@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc3792838655@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc3792838655@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2026 02:48:40 +0000
+Message-ID: <553364.c5311193955@nixpkgs.nixlore.dev>
+In-Reply-To: <553364@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r3793474433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#issuecomment-5311193955
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260817022623.lTXyqY0IGOSGh1dn8JgDXR09DNpcYMA5V7uXxfodv9w@z>
+Message-ID: <20260817024840.7VYuUBjHgUqJOJOM0Ylg-u5sCFRyXwLNigv5yjjYX_k@z>
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -564,66 +564,100 @@ rec {
-> [...]
-> +            subDocs = if ss != { } then recurse ss else empty;
-> +            subVisible = if isBool visible then visible else visible == "transparent";
-> +          in
-> +          onOption doc (if subVisible then subDocs else empty)
-> +        else if isAttrs tree then
-> +          onAttrSet recurse tree
-> +        else
-> +          empty;
+I'm also not convinced about fallbacks
 
-done in a07e7ae7932aab6214e0c7685ab365dd1248bdd3
+Currently:
+- default: Omitted completely if the option has no default
+- example: Omitted completely if the option has no example
+- relatedPackages: Omitted completely if the option has no relatedPackages
+- internal: Fallbacks to false if the option has no internal
+- visible: Fallbacks to true if the option has no visible
+- readOnly: Fallbacks to false if the option has no readOnly
+- description: Fallbacks to null if the option has no description
+- type: Fallbacks to "unspecified if the option has no type
+
+I think they should be omitted when they are not present in the option, because that's what the option truly is
+
+Let's imagine a `mkOption` wrapper (potentially used in other module systems)
+
+Or maybe there should be an argument for the mkOption fallbacks to ensure they'd be shared?
+And even then, maybe they should just be omitted
