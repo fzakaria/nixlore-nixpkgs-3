@@ -1,94 +1,55 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "jim-ww" <jim-ww@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vikunja: 2.8.0 -> 2.9.1
-Date: Fri, 18 Dec 2026 18:16:51 +0000
-Message-ID: <604335.patch.fdfcf4c53f0b@nixpkgs.nixlore.dev>
-In-Reply-To: <604335@nixpkgs.nixlore.dev>
-References: <604335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kage: init at 0.20.0
+Date: Tue, 18 Aug 2026 21:45:16 +0000
+Message-ID: <554077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604335/commits/fdfcf4c53f0be70599d0c9a5a9fd4cd482db7776
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554077
+X-GitHub-Login: jim-ww
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260818214516.gaYL0-YfoGv8ATqaNHvzbRX-ICp74tCdzzpYERSNFUA@z>
 
-Diff: https://github.com/go-vikunja/vikunja/compare/v2.8.0...v2.9.1
+Adds `kage`, a terminal XMPP client with E2E encryption (OMEMO) and voice/video
+calls (WebRTC). Homepage: https://github.com/jim-ww/kage
 
-Changelog: https://github.com/go-vikunja/vikunja/blob/v2.9.1/CHANGELOG.md
+Assisted-by: Claude Code (Claude Opus 5.5) — package.nix, hash computation and
+this PR description were drafted with AI assistance; reviewed by me before
+submission.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/vi/vikunja/desktop.nix  | 2 +-
- pkgs/by-name/vi/vikunja/frontend.nix | 2 +-
- pkgs/by-name/vi/vikunja/package.nix  | 6 +++---
- pkgs/by-name/vi/vikunja/veans.nix    | 2 +-
- 4 files changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/vi/vikunja/desktop.nix b/pkgs/by-name/vi/vikunja/desktop.nix
-index 6c2e1aae0f0e..5bf4bfebb89f 100644
---- a/pkgs/by-name/vi/vikunja/desktop.nix
-+++ b/pkgs/by-name/vi/vikunja/desktop.nix
-@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_12;
-     fetcherVersion = 5;
--    hash = "sha256-ULETUJKnz4y13hic+YD0SX6/gUT2WOseZkQGIKYwLJY=";
-+    hash = "sha256-8TmJj0X9Lmz10fAj0WrRTvHxK5xM1gOq5sOMgKXzGtM=";
-   };
- 
-   env = {
-diff --git a/pkgs/by-name/vi/vikunja/frontend.nix b/pkgs/by-name/vi/vikunja/frontend.nix
-index 95fc11ada67c..00c683f48853 100644
---- a/pkgs/by-name/vi/vikunja/frontend.nix
-+++ b/pkgs/by-name/vi/vikunja/frontend.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_12;
-     fetcherVersion = 5;
--    hash = "sha256-8Z1kV1sbrAYFVHSb6d4iB6gzPsxk7IDROeYMN9Mjueo=";
-+    hash = "sha256-SeO7YIBlEzqInT+tBoz7l+gEwrXYiMrptkQg34Ql3Aw=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/vi/vikunja/package.nix b/pkgs/by-name/vi/vikunja/package.nix
-index 4c502a27bffb..8b117b532ed6 100644
---- a/pkgs/by-name/vi/vikunja/package.nix
-+++ b/pkgs/by-name/vi/vikunja/package.nix
-@@ -27,7 +27,7 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "vikunja";
--  version = "2.8.0";
-+  version = "2.9.1";
- 
-   __structuredAttrs = true;
- 
-@@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
-     owner = "go-vikunja";
-     repo = "vikunja";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-tDroq5hpRd9f3TLvchPtOzEqa5SbpVR39j5A+vT6KRA=";
-+    hash = "sha256-UHPzIWt6jVRmFvmKylc9VlPBaMZKz/t2LqirC1CJwOw=";
-   };
- 
-   nativeBuildInputs =
-@@ -56,7 +56,7 @@ buildGoModule (finalAttrs: {
-       writableTmpDirAsHomeHook
-     ];
- 
--  vendorHash = "sha256-MSYOufpQKQ96LqjSLOAOHq6Xlrx8gfYTZ9PhEEFyu0U=";
-+  vendorHash = "sha256-a9iG6Ge1vhq3lvc9JdA0Bg/uHo4wnVtStctALlV83mg=";
- 
-   frontend = callPackage ./frontend.nix {
-     inherit (finalAttrs) src version;
-diff --git a/pkgs/by-name/vi/vikunja/veans.nix b/pkgs/by-name/vi/vikunja/veans.nix
-index 74fd2700886c..04173ce21042 100644
---- a/pkgs/by-name/vi/vikunja/veans.nix
-+++ b/pkgs/by-name/vi/vikunja/veans.nix
-@@ -17,7 +17,7 @@ buildGoModule (finalAttrs: {
- 
-   modRoot = "veans";
- 
--  vendorHash = "sha256-cCRPfJDZXIlufMg3SkqtI7Hb5Dphu2Eofxuls3eSS+Q=";
-+  vendorHash = "sha256-1MUqQXOku1yxski6M3snw4qu7piVHUfm8j6XaJXqmvY=";
- 
-   env.CGO_ENABLED = 0;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/554077
+base-commit: e77b3a6985d6d08bb5c13ee4f811e17678c156c5
