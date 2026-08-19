@@ -1,33 +1,30 @@
 From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
-Date: Mon, 17 Aug 2026 02:48:40 +0000
-Message-ID: <553364.c5311193955@nixpkgs.nixlore.dev>
-In-Reply-To: <553364@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev>
+Date: Wed, 19 Aug 2026 13:10:26 +0000
+Message-ID: <553364.rc3813247823@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc3792842014@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc3792842014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#issuecomment-5311193955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r3813247823
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260817024840.N3--9ZwfNvcUMQf--OgHsi5mWcgt8J4n6DhAik0pkFU@z>
+Message-ID: <20260819131026.f2j2PQN998ukCjqp_VVooNxErjep8L6j54HAeaR5unI@z>
 
-I'm also not convinced about fallbacks
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -564,66 +564,100 @@ rec {
+> [...]
+> +              (renderOptionValue (opt.defaultText or opt.default or opt.type.emptyValue.value));
+> +        }
+> +    // optionalAttrs (opt ? relatedPackages && opt.relatedPackages != null) {
+> +      inherit (opt) relatedPackages;
+> +    };
+> +
+> +  # Generic traversal algebra over a module option attribute set hierarchy.
+> +  foldOptionSet =
 
-Currently:
-- default: Omitted completely if the option has no default
-- example: Omitted completely if the option has no example
-- relatedPackages: Omitted completely if the option has no relatedPackages
-- internal: Fallbacks to false if the option has no internal
-- visible: Fallbacks to true if the option has no visible
-- readOnly: Fallbacks to false if the option has no readOnly
-- description: Fallbacks to null if the option has no description
-- type: Fallbacks to "unspecified if the option has no type
+@roberth in the above commit, I made it extensible but still public
 
-I think they should be omitted when they are not present in the option, because that's what the option truly is
-
-Let's imagine a `mkOption` wrapper (potentially used in other module systems)
-
-Or maybe there should be an argument for the mkOption fallbacks to ensure they'd be shared?
-And even then, maybe they should just be omitted
+This would be exactly what's needed for https://github.com/Malix-Labs/Nix_Schemas-Evaluator , for example
