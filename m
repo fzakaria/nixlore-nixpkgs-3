@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiomelcloudhome: 0.3.3 -> 0.3.4
-Date: Fri, 18 Dec 2026 14:07:48 +0000
-Message-ID: <604224.patch.bdf8fab70b94@nixpkgs.nixlore.dev>
-In-Reply-To: <604224@nixpkgs.nixlore.dev>
-References: <604224@nixpkgs.nixlore.dev>
+Subject: Tracking: drop ffmpeg_4
+Date: Wed, 19 Aug 2026 16:28:40 +0000
+Message-ID: <554358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604224/commits/bdf8fab70b948c4a0a640fed2dbec3cfbaa12619
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554358
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260819162840.eFDGFCWs54NhiFwFjcnuBt1bk_ZP8E4egsuixD6bkmU@z>
+
+Let's remove the dedicated ffmpeg_4 dependency and migrate users to the currently maintained FFmpeg package. This reduces the number of parallel FFmpeg versions we need to track and maintain, while avoiding a legacy-specific dependency where newer FFmpeg compatibility is available.
+
+### Action items
+
+- [x] `szurubooru` maintainers: [  ] - https://github.com/NixOS/nixpkgs/pull/554949
+- [X] `ndi` maintainers: [ @LostAttractor ] - https://github.com/NixOS/nixpkgs/pull/558084
+- [X] `magicq` maintainers: [ @Panakotta00 ] - https://github.com/NixOS/nixpkgs/pull/572437
+- [x] `karlyriceditor` maintainers: [ @DPDmancul ] - #554462
+- [ ] `friction-graphics` maintainers: [ @socksy ]
+- [x] `linphonePackages.mediastreamer2` maintainers: [ @jluttine @Naxdy ] - https://github.com/NixOS/nixpkgs/pull/592787
+
+**friction**
+We can update this one to ffmpeg_6 as soon as v1.1.0 is released:
+https://github.com/friction2d/friction/issues/704#issuecomment-4631236895
 
 ---
- pkgs/development/python-modules/aiomelcloudhome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiomelcloudhome/default.nix b/pkgs/development/python-modules/aiomelcloudhome/default.nix
-index d86227546608..85bafcc481e7 100644
---- a/pkgs/development/python-modules/aiomelcloudhome/default.nix
-+++ b/pkgs/development/python-modules/aiomelcloudhome/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aiomelcloudhome";
--  version = "0.3.3";
-+  version = "0.3.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "erwindouna";
-     repo = "aiomelcloudhome";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KlyCoCIl5/8dVcqlKR1cuQwvvMT5moAxw9LqlLa/2Xw=";
-+    hash = "sha256-iGtd8riCzaiPcVwpcA/Su4QNojZOVUim3YdeqAloxQs=";
-   };
- 
-   build-system = [ hatchling ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/554358
