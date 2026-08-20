@@ -1,39 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "landure" <landure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] voxtype: add OSD frontends, fix PATH wrapping, enable upstream features
-Date: Sat, 01 Aug 2026 00:13:28 +0000
-Message-ID: <542882.c5148517195@nixpkgs.nixlore.dev>
+Date: Thu, 20 Aug 2026 06:40:31 +0000
+Message-ID: <542882.rc3819203060@nixpkgs.nixlore.dev>
 In-Reply-To: <542882@nixpkgs.nixlore.dev>
 References: <542882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542882#issuecomment-5148517195
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542882#discussion_r3819203060
+X-GitHub-Login: landure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260801001328.PoLwXmLfDmS1hC_uJsOH5jUoOqRyAM7u5ng7bi9eeL8@z>
+Message-ID: <20260820064031.f5ahANYN53nanOEzhxrmAhFWuW_2lazq8riOu9wlxqc@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/vo/voxtype/package.nix b/pkgs/by-name/vo/voxtype/package.nix
+> @@ -162,6 +175,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>          --prefix LD_LIBRARY_PATH : "${lib.getLib onnxruntime}/lib"
+>        ''}
+>    ''
+> +  + lib.optionalString osdNativeSupport ''
+> +    wrapProgram $out/bin/voxtype-osd-native \
+> +      --prefix LD_LIBRARY_PATH : "${
+> +        lib.makeLibraryPath [
+> +          vulkan-loader
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`vulkan-loader` should only be used if `vulkanSupport` is `true`
 
-Command: `nixpkgs-review pr 542882`
-Commit: `0bc1e0ad2f9d76f61c54287db97c057efb4e069b`
+```nix
+ lib.makeLibraryPath ([ wayland ]  ++ lib.optional vulkanSupport vulkan-loader);
+```
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- voxtype
-- voxtype-onnx
-- voxtype-vulkan
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- voxtype
-- voxtype-onnx
-- voxtype-vulkan
+Thank you for your work.
