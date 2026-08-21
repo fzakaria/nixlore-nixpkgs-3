@@ -1,40 +1,52 @@
-From: "gothpony" <373143378+ihatemicroslop@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wl-clicker: 0.5.2 -> 0.5.3
-Date: Sun, 27 Dec 2026 22:00:14 +0000
-Message-ID: <608236.patch.200795fd86ba@nixpkgs.nixlore.dev>
-In-Reply-To: <608236@nixpkgs.nixlore.dev>
-References: <608236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tmuxPlugins.mkTmuxPlugin: support finalAttrs
+Date: Fri, 21 Aug 2026 04:49:33 +0000
+Message-ID: <554924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608236/commits/200795fd86bae3770b17c7f2b31022e1dd2c11c7
-X-GitHub-Login: ihatemicroslop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554924
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260821044933.Lf7pBmCMEjBl7TTqpzX1VJVa2v91tJqxDrLyalOy9u0@z>
+
+## Things done
+
+I've been wanting to do this for a while to learn how `extendMkDerivation` works... tonight is the night!
+
+Also I think dropping the `throw` after 5 years is fine...
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- pkgs/by-name/wl/wl-clicker/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/wl/wl-clicker/package.nix b/pkgs/by-name/wl/wl-clicker/package.nix
-index b6d02dc3bf7e..c95505d8b88e 100644
---- a/pkgs/by-name/wl/wl-clicker/package.nix
-+++ b/pkgs/by-name/wl/wl-clicker/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wl-clicker";
--  version = "0.5.2";
-+  version = "0.5.3";
- 
-   nativeBuildInputs = [ wayland-scanner ];
-   buildInputs = [
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "phoneticalb";
-     repo = "wl-clicker";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Hiy85WSOWo1WviMeAt2UcYdwReI8Gio3hYY5qxt+720=";
-+    hash = "sha256-OLwstkFyrucaxwRcLjKP4rFrioVyER3W2E4cwC3BZY4=";
-   };
- 
-   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/554924
+base-commit: 5a32d72801e7bd99437f72ec5ee6f2a9cafb7550
