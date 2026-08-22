@@ -1,495 +1,550 @@
 From: "9bingyin" <realbingyin@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] bun: 1.4.0 -> 1.4.2, simplify Nix-specific patches
-Date: Sat, 22 Aug 2026 12:53:47 +0000
-Message-ID: <555390.patch.03dafa936595@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] bun: build WebKit separately
+Date: Sat, 22 Aug 2026 12:53:48 +0000
+Message-ID: <555390.patch.5f88ab63b45f@nixpkgs.nixlore.dev>
 In-Reply-To: <555390@nixpkgs.nixlore.dev>
 References: <555390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555390/commits/03dafa936595d760ba5d5cc263c0a6eb1b18bf9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555390/commits/5f88ab63b45f3ba52b7273e4fb33ca85025152d2
 X-GitHub-Login: 9bingyin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260822125347.zMScImwJCLC83b6k6xx0_kMXX9XFOj33piz5GgETBwI@z>
+Message-ID: <20260822125348.f7M9tyW6zcL_3K7-V6sFX-sZUNeitmIV80MSipBNw70@z>
 
-Update pinned sources to 1.4.2. Move compiler and linker flags out of
-the patches into NIX_CFLAGS_COMPILE and NIX_LDFLAGS, which removes the
-need for fix-darwin-standalone-segment-order.patch. Restore the
-upstream jsc target with readline and libedit on Darwin. Regenerate
-both patches with git against the pinned source. update.py now runs on
-the current platform, and the package follows the default llvmPackages.
+Build Bun's pinned WebKit fork in a private derivation and pass it to Bun
+through BUN_WEBKIT_DIR. Reject WebKit store references in the Bun output.
 
-Assisted-by: pi (Muse Spark 1.3)
+Assisted-by: pi (GPT-5.6 Sol)
 ---
- .../build-webkit-from-source.patch            | 32 +---------
- .../fix-darwin-standalone-segment-order.patch | 14 -----
- pkgs/by-name/bu/bun-unwrapped/package.nix     | 62 +++++++++++++------
- pkgs/by-name/bu/bun-unwrapped/sources.json    | 36 +++++------
- .../support-nix-build-environment.patch       | 46 +++-----------
- pkgs/by-name/bu/bun-unwrapped/update.py       | 29 +++++----
- 6 files changed, 90 insertions(+), 129 deletions(-)
- delete mode 100644 pkgs/by-name/bu/bun-unwrapped/fix-darwin-standalone-segment-order.patch
+ .../build-webkit-from-source.patch            |  29 ----
+ pkgs/by-name/bu/bun-unwrapped/package.nix     |  61 ++------
+ pkgs/by-name/bu/bun-unwrapped/sources.json    |   1 +
+ .../support-nix-build-environment.patch       |   8 +-
+ pkgs/by-name/bu/bun-unwrapped/update.py       |  19 ++-
+ .../bu/bun-unwrapped/use-nix-webkit.patch     |  38 +++++
+ pkgs/by-name/bu/bun-unwrapped/webkit.nix      |  12 --
+ .../bu/bun-unwrapped/webkit/package.nix       | 148 ++++++++++++++++++
+ 8 files changed, 226 insertions(+), 90 deletions(-)
+ delete mode 100644 pkgs/by-name/bu/bun-unwrapped/build-webkit-from-source.patch
+ create mode 100644 pkgs/by-name/bu/bun-unwrapped/use-nix-webkit.patch
+ delete mode 100644 pkgs/by-name/bu/bun-unwrapped/webkit.nix
+ create mode 100644 pkgs/by-name/bu/bun-unwrapped/webkit/package.nix
 
 diff --git a/pkgs/by-name/bu/bun-unwrapped/build-webkit-from-source.patch b/pkgs/by-name/bu/bun-unwrapped/build-webkit-from-source.patch
-index 1e38e8dde787..70a7e0c0c509 100644
---- a/pkgs/by-name/bu/bun-unwrapped/build-webkit-from-source.patch
-+++ b/pkgs/by-name/bu/bun-unwrapped/build-webkit-from-source.patch
-@@ -1,25 +1,8 @@
- diff --git a/scripts/build/deps/webkit.ts b/scripts/build/deps/webkit.ts
--index 9182233..dd8aaa4 100644
-+index 7e8ddecc..0aec2a7b 100644
- --- a/scripts/build/deps/webkit.ts
- +++ b/scripts/build/deps/webkit.ts
--@@ -226,7 +226,7 @@ export const webkit: Dependency = {
--       return { kind: "none" };
--     }
--
---    // Local: nested cmake, target=jsc.
--+    // Local: nested cmake, build only the static libraries Bun links.
--     //
--     // CMAKE_C_FLAGS/CMAKE_CXX_FLAGS: overrides the global dep flags source.ts
--     // would otherwise pass — WebKit's cmake sets its own -O/-g/sanitizer
--@@ -242,6 +242,7 @@ export const webkit: Dependency = {
--     // (macOS: Homebrew headers + system libs; Linux: libicu-dev) — cmake
--     // auto-detects.
--     const optFlags: string[] = computeCpuTargetFlags(cfg);
--+    optFlags.push(`-ffile-prefix-map=${webkitSrcDir(cfg)}/Source=vendor/WebKit/Source`);
--     // -fno-pic: match bun's own C++ (flags.ts) so JSC/WTF const-pointer
--     // tables land in .rodata instead of .data.rel.ro. We link -no-pie, so
--     // PIC codegen here is pure overhead (GOT indirections + ~550 KB of
--@@ -286,6 +287,16 @@ export const webkit: Dependency = {
-+@@ -286,6 +286,16 @@ export const webkit: Dependency = {
-        cxxOptFlagStr += ` -nostdlibinc -isystem ${join(inc, "c++", "v1")} -isystem ${inc}`;
-      }
-      const args: Record<string, string> = {
-@@ -36,7 +19,7 @@ index 9182233..dd8aaa4 100644
-        CMAKE_C_FLAGS: optFlagStr,
-        CMAKE_CXX_FLAGS: cxxOptFlagStr,
-        ...(cfg.abi === "android"
--@@ -328,6 +339,7 @@ export const webkit: Dependency = {
-+@@ -328,6 +338,7 @@ export const webkit: Dependency = {
-        ENABLE_STATIC_JSC: "ON",
-        USE_THIN_ARCHIVES: "OFF",
-        ENABLE_FTL_JIT: "ON",
-@@ -44,12 +27,3 @@ index 9182233..dd8aaa4 100644
-        CMAKE_EXPORT_COMPILE_COMMANDS: "ON",
-        USE_BUN_JSC_ADDITIONS: "ON",
-        USE_BUN_EVENT_LOOP: "ON",
--@@ -342,7 +354,7 @@ export const webkit: Dependency = {
--
--     const spec: NestedCmakeBuild = {
--       kind: "nested-cmake",
---      targets: ["jsc"],
--+      targets: ["JavaScriptCore", "WTF", "bmalloc"],
--       args,
--       // Release local WebKit keeps debug info so JSC crashes symbolicate.
--       // LTO stays plain Release (debug info + LTO bloats significantly).
-diff --git a/pkgs/by-name/bu/bun-unwrapped/fix-darwin-standalone-segment-order.patch b/pkgs/by-name/bu/bun-unwrapped/fix-darwin-standalone-segment-order.patch
 deleted file mode 100644
-index e32bdf5e7e60..000000000000
---- a/pkgs/by-name/bu/bun-unwrapped/fix-darwin-standalone-segment-order.patch
+index 70a7e0c0c509..000000000000
+--- a/pkgs/by-name/bu/bun-unwrapped/build-webkit-from-source.patch
 +++ /dev/null
-@@ -1,14 +0,0 @@
--diff --git a/scripts/build/flags.ts b/scripts/build/flags.ts
----- a/scripts/build/flags.ts
--+++ b/scripts/build/flags.ts
--@@ -1067,8 +1067,8 @@ export const linkerFlags: BuildFlag[] = [
--     // holds a single 8-byte JSC::SourceProfiler hook and is only meaningful
--     // as a dyld-shared-cache page-grouping hint, which executables don't use.
--     flag: "-Wl,-rename_segment,__DATA_DIRTY,__DATA",
---    when: c => c.darwin && c.crossTarget !== undefined,
---    desc: "macOS cross-link: keep __BUN as the last content segment so `bun build --compile` can grow it",
--+    when: c => c.darwin,
--+    desc: "macOS: keep __BUN as the last content segment so `bun build --compile` can grow it",
--   },
--   {
--     // Identical-code folding, on top of -dead_strip: dead_strip removes
+@@ -1,29 +0,0 @@
+-diff --git a/scripts/build/deps/webkit.ts b/scripts/build/deps/webkit.ts
+-index 7e8ddecc..0aec2a7b 100644
+---- a/scripts/build/deps/webkit.ts
+-+++ b/scripts/build/deps/webkit.ts
+-@@ -286,6 +286,16 @@ export const webkit: Dependency = {
+-       cxxOptFlagStr += ` -nostdlibinc -isystem ${join(inc, "c++", "v1")} -isystem ${inc}`;
+-     }
+-     const args: Record<string, string> = {
+-+      ...(cfg.darwin
+-+        ? {
+-+            CMAKE_OSX_SYSROOT: "",
+-+            // JSCOnly has no Swift targets, but WebKit probes swiftc before
+-+            // feature selection. The path only needs to exist.
+-+            CMAKE_Swift_COMPILER: cfg.cc,
+-+            GPERF_EXECUTABLE: process.env.BUN_NIX_GPERF!,
+-+            Mig_EXECUTABLE: process.env.BUN_NIX_MIG!,
+-+          }
+-+        : {}),
+-       CMAKE_C_FLAGS: optFlagStr,
+-       CMAKE_CXX_FLAGS: cxxOptFlagStr,
+-       ...(cfg.abi === "android"
+-@@ -328,6 +338,7 @@ export const webkit: Dependency = {
+-       ENABLE_STATIC_JSC: "ON",
+-       USE_THIN_ARCHIVES: "OFF",
+-       ENABLE_FTL_JIT: "ON",
+-+      ENABLE_TOOLS: "OFF",
+-       CMAKE_EXPORT_COMPILE_COMMANDS: "ON",
+-       USE_BUN_JSC_ADDITIONS: "ON",
+-       USE_BUN_EVENT_LOOP: "ON",
 diff --git a/pkgs/by-name/bu/bun-unwrapped/package.nix b/pkgs/by-name/bu/bun-unwrapped/package.nix
-index cc58b20f31f3..f62acb225812 100644
+index f62acb225812..9bbcb215d431 100644
 --- a/pkgs/by-name/bu/bun-unwrapped/package.nix
 +++ b/pkgs/by-name/bu/bun-unwrapped/package.nix
-@@ -3,6 +3,7 @@
+@@ -2,10 +2,10 @@
+   lib,
    stdenv,
    stdenvNoCC,
++  callPackage,
    runCommand,
-+  symlinkJoin,
+   symlinkJoin,
    fetchFromGitHub,
-   fetchgit,
+-  fetchgit,
    fetchurl,
-@@ -29,10 +30,12 @@
+   autoPatchelfHook,
+   installShellFiles,
+@@ -13,33 +13,23 @@
+   cacert,
+   cmake,
+   ninja,
+-  pkg-config,
+-  bison,
+-  gawk,
+-  gperf,
+-  python3,
+   go,
+-  libtool,
+-  automake,
+-  autoconf,
+-  ruby,
+   perl,
+   git,
+   nasm,
+-  which,
    rustc,
    cargo,
    rustPlatform,
--  llvmPackages_21,
-+  llvmPackages,
+   llvmPackages,
    openssl,
    icu,
-+  libedit,
-   libxml2,
-+  readline,
+-  libedit,
+-  libxml2,
+-  readline,
    sqlite,
    cctools,
    darwin,
-@@ -57,6 +60,17 @@ let
-     inherit (sources) webkit;
-   };
+   rcodesign,
++  bun-webkit ? callPackage ./webkit/package.nix {
++    inherit llvmPackages;
++  },
+ }:
  
-+  # Bun's toolchain override searches one bin directory. Keep Nix's Clang
-+  # wrapper while supplying the remaining LLVM tools from their separate outputs.
-+  llvmToolchain = symlinkJoin {
-+    name = "bun-llvm-toolchain";
-+    paths = [
-+      llvmPackages.clang
-+      llvmPackages.llvm
-+      llvmPackages.lld
-+    ];
-+  };
-+
-   bootstrapAsset =
-     bootstrapAssets.${platformKey} or (throw "Unsupported Bun bootstrap platform: ${platformKey}");
- 
-@@ -198,19 +212,13 @@ stdenv.mkDerivation {
-   __structuredAttrs = true;
- 
-   patches = [
--    # Keep dependency installation offline and expose Nix-specific ABI,
--    # toolchain, and runtime search path settings to Bun's build script.
-+    # Keep dependency installation offline and adapt ABI and toolchain settings.
+ let
+@@ -55,11 +45,6 @@ let
+   isDarwin = stdenv.hostPlatform.isDarwin;
+   isMusl = stdenv.hostPlatform.isMusl;
+   platformKey = stdenv.hostPlatform.system + lib.optionalString isMusl "-musl";
+-  webkitSource = import ./webkit.nix {
+-    inherit fetchgit;
+-    inherit (sources) webkit;
+-  };
+-
+   # Bun's toolchain override searches one bin directory. Keep Nix's Clang
+   # wrapper while supplying the remaining LLVM tools from their separate outputs.
+   llvmToolchain = symlinkJoin {
+@@ -215,30 +200,21 @@ stdenv.mkDerivation {
+     # Keep dependency installation offline and adapt ABI and toolchain settings.
      ./support-nix-build-environment.patch
  
-     # Build only the WebKit libraries linked into Bun from the pinned source.
-     ./build-webkit-from-source.patch
--
--    # Keep the standalone graph segment last when linking natively on Darwin.
--    # https://github.com/oven-sh/bun/issues/40107
--    ./fix-darwin-standalone-segment-order.patch
+-    # Build only the WebKit libraries linked into Bun from the pinned source.
+-    ./build-webkit-from-source.patch
++    # Link the WebKit libraries built by the separate derivation.
++    ./use-nix-webkit.patch
    ];
  
--  # Recheck this pin when Bun changes its required LLVM version.
++  disallowedReferences = [ bun-webkit ];
++
    nativeBuildInputs = [
      bootstrap
      installShellFiles
-@@ -231,9 +239,9 @@ stdenv.mkDerivation {
-     unzip
+     cmake
+     ninja
+-    pkg-config
+-    bison
+-    gawk
+-    gperf
+-    python3
+     go
+-    libtool
+-    automake
+-    autoconf
+-    ruby
+     perl
+     git
+-    unzip
      nasm
-     which
--    llvmPackages_21.clang
--    llvmPackages_21.llvm
--    llvmPackages_21.lld
-+    llvmPackages.clang
-+    llvmPackages.llvm
-+    llvmPackages.lld
-     rustc
-     cargo
+-    which
+     llvmPackages.clang
+     llvmPackages.llvm
+     llvmPackages.lld
+@@ -254,16 +230,12 @@ stdenv.mkDerivation {
+   # nixpkgs removes SQLite headers from apple-sdk. Bun uses the header while
+   # compiling, then loads macOS libsqlite3.dylib at runtime.
+   buildInputs = [
+-    libxml2
++    bun-webkit
    ]
-@@ -252,6 +260,10 @@ stdenv.mkDerivation {
+   ++ lib.optionals isLinux [ icu ]
    ++ lib.optionals isDarwin [
      darwin.ICU
      (lib.getDev sqlite)
-+    # The upstream jsc target assumes Darwin provides Readline headers and
-+    # links libedit. The Nix Apple SDK removes both, so provide them here.
-+    (lib.getDev readline)
-+    (lib.getLib libedit)
+-    # The upstream jsc target assumes Darwin provides Readline headers and
+-    # links libedit. The Nix Apple SDK removes both, so provide them here.
+-    (lib.getDev readline)
+-    (lib.getLib libedit)
    ];
  
    # Executables produced by `bun build --compile` link against ICU. Propagate
-@@ -262,7 +274,7 @@ stdenv.mkDerivation {
-   dontConfigure = true;
- 
-   # patchelf breaks executables produced by `bun build --compile`. The Nix
--  # compiler wrapper sets the interpreter, and Bun's build sets the RPATH.
-+  # compiler wrapper sets the interpreter and RPATH.
-   dontPatchELF = isLinux;
- 
-   # Bun controls _FORTIFY_SOURCE in its own build flags.
-@@ -270,11 +282,24 @@ stdenv.mkDerivation {
+@@ -282,11 +254,11 @@ stdenv.mkDerivation {
  
    env = {
      GIT_SHA = revision;
--    BUN_NIX_RPATH = lib.optionalString isLinux (
--      lib.makeLibraryPath [
--        stdenv.cc.cc
--        icu
-+    # -gz=zlib: Nix LLVM 21 has no zstd debug compression support.
-+    # -ffile-prefix-map: keep WebKit source paths out of the executable.
-+    NIX_CFLAGS_COMPILE = lib.concatStringsSep " " [
-+      "-gz=zlib"
-+      "-ffile-prefix-map=${webkitSource}/Source=vendor/WebKit/Source"
-+    ];
-+    NIX_LDFLAGS = lib.concatStringsSep " " (
-+      lib.optionals isLinux [
-+        "--disable-new-dtags"
-+        "-rpath"
-+        (lib.makeLibraryPath [
-+          stdenv.cc.cc
-+          icu
-+        ])
-       ]
-+      # Keep __BUN last so standalone executables can grow their module graph.
-+      # https://github.com/oven-sh/bun/issues/40107
-+      ++ lib.optionals isDarwin [ "-rename_segment __DATA_DIRTY __DATA" ]
+-    # -gz=zlib: Nix LLVM 21 has no zstd debug compression support.
+-    # -ffile-prefix-map: keep WebKit source paths out of the executable.
+     NIX_CFLAGS_COMPILE = lib.concatStringsSep " " [
++      # Nix LLVM 21 has no zstd debug compression support.
+       "-gz=zlib"
+-      "-ffile-prefix-map=${webkitSource}/Source=vendor/WebKit/Source"
++      # Keep the build-only WebKit output out of the Bun runtime closure.
++      "-ffile-prefix-map=${bun-webkit}=build/release/deps/webkit"
+     ];
+     NIX_LDFLAGS = lib.concatStringsSep " " (
+       lib.optionals isLinux [
+@@ -301,10 +273,8 @@ stdenv.mkDerivation {
+       # https://github.com/oven-sh/bun/issues/40107
+       ++ lib.optionals isDarwin [ "-rename_segment __DATA_DIRTY __DATA" ]
      );
-     BUN_WEBKIT_PATH = webkitSource;
+-    BUN_WEBKIT_PATH = webkitSource;
++    BUN_WEBKIT_DIR = bun-webkit;
      BUN_NIX_ABI = lib.optionalString isLinux (if isMusl then "musl" else "gnu");
-@@ -284,10 +309,7 @@ stdenv.mkDerivation {
+-    BUN_NIX_GPERF = lib.optionalString isDarwin (lib.getExe gperf);
+-    BUN_NIX_MIG = lib.optionalString isDarwin (lib.getExe' darwin.bootstrap_cmds "mig");
+ 
      # Upstream uses nightly-only Rust compiler options.
      RUSTC_BOOTSTRAP = 1;
-     BUN_BUILD_PREFETCH_DIR = buildPrefetch;
--    CC = lib.getExe llvmPackages_21.clang;
--    CXX = lib.getExe' llvmPackages_21.clang "clang++";
--    AR = lib.getExe' llvmPackages_21.llvm "llvm-ar";
--    RANLIB = lib.getExe' llvmPackages_21.llvm "llvm-ranlib";
-+    BUN_TOOLCHAIN_LLVM = llvmToolchain;
-   };
+@@ -417,7 +387,10 @@ stdenv.mkDerivation {
+     runHook postInstallCheck
+   '';
  
-   preBuild = ''
+-  passthru.updateScript = ./update.py;
++  passthru = {
++    updateScript = ./update.py;
++    webkit = bun-webkit;
++  };
+ 
+   meta = {
+     homepage = "https://bun.sh";
 diff --git a/pkgs/by-name/bu/bun-unwrapped/sources.json b/pkgs/by-name/bu/bun-unwrapped/sources.json
-index 2374b2ca6ed0..997d5439ec7f 100644
+index 997d5439ec7f..d92b8c3eae85 100644
 --- a/pkgs/by-name/bu/bun-unwrapped/sources.json
 +++ b/pkgs/by-name/bu/bun-unwrapped/sources.json
-@@ -1,34 +1,34 @@
- {
--  "version": "1.4.0",
--  "revision": "34cbb9a40b4bd1bd767d134a7065e66c2432a676",
--  "sourceHash": "sha256-2QSQwXhJDb7HQy/WuYgyWOzyS+Ic1V4VgmIE+xlcaL0=",
--  "cargoHash": "sha256-76wxJIJpq2sqDaE9+IH/oBwvt+iXCgG/g8BxEXhx0Hk=",
-+  "version": "1.4.2",
-+  "revision": "744846f844374847c902b5e7fd59b4342a51ef99",
-+  "sourceHash": "sha256-N+4Dcac5aUmL+SMvCrMl3NRBvx0F/uFc7Ip3tRvoy6w=",
-+  "cargoHash": "sha256-Q4oN80cRJrZwh90sR+Ajo6F2z70uf6BWt+hZSDcWEqY=",
-   "bootstrapAssets": {
-     "aarch64-darwin": {
-       "name": "bun-darwin-aarch64",
--      "hash": "sha256-xmnpf2Fk4cluBwF0jbmN+ndJKQjL2DlMdVcTSnNd44E="
-+      "hash": "sha256-kJh6OhbX21VtiGrD1VHnttPt8KHPQ6yu1iLoZ2vh0S8="
-     },
-     "aarch64-linux": {
-       "name": "bun-linux-aarch64",
--      "hash": "sha256-SxozLuhhmD65O8/m93D/+U4+MbLDiL2uo8jtNeWO7Q4="
-+      "hash": "sha256-VDKLvC2cjgyfiSxUTWbFeoO4QTnjSQnl7oF1jxrI/ac="
-     },
-     "aarch64-linux-musl": {
-       "name": "bun-linux-aarch64-musl",
--      "hash": "sha256-V2MAzjP/Fv/NRVvxeMLwlfnfhFxsw9AoS6HJbKDoBHM="
-+      "hash": "sha256-cXYLbI6jBiO4GkkHy4FdSOLqJm8uc+dRU0pEoGB5UN8="
-     },
-     "x86_64-linux": {
-       "name": "bun-linux-x64-baseline",
--      "hash": "sha256-GE+0WV8NQBohfPfHjBvEMLqDMU2reouUgFurv3+nCX8="
-+      "hash": "sha256-xngEDxT+BEDrg503y9DOTAUaMtpygGrJfeamqra/co8="
-     },
-     "x86_64-linux-musl": {
-       "name": "bun-linux-x64-musl-baseline",
--      "hash": "sha256-YYxLwflLAjN+4hAAPAt8Bm8RVIqM3FEJ3xDbBD3EfKI="
-+      "hash": "sha256-duHbhOmPIveN4Kh+MJv7vyl3MoR/lyDbNnUGRshcjBg="
-     }
-   },
-   "nodeModulesHashes": {
--    "aarch64-darwin": "sha256-v9ytVeJXM/WD2haOZARyacH/SoHRMYGngkbaLbTv0Ec=",
--    "aarch64-linux": "sha256-6GuDQhc6OUMj2+ARxDkOYvpnLl9XgEVwhsphLwl+oKw=",
--    "x86_64-linux": "sha256-BhtxdGlzP6J/3R0NlGe107dPrEHz9EcEzzGOe1rqOy8="
-+    "aarch64-darwin": "sha256-MgFDUaLABE8tHha+eygb06WGBOJPujqVwWTK/U1XECc=",
-+    "aarch64-linux": "sha256-lrs/up/xPZY0LR0/eCVWbJe0Q87GPTGx28OXS4+6Hbo=",
-+    "x86_64-linux": "sha256-zRkE+ju7f1wbUO+nc4Sh3hatSAVPok6S8UueI74EdIc="
-   },
-   "downloads": [
-     {
-@@ -113,8 +113,8 @@
-     },
-     {
-       "name": "mimalloc",
--      "url": "https://github.com/oven-sh/mimalloc/archive/6a14aee24315e503fa295a1fa90fe8b24ad91774.tar.gz",
--      "hash": "sha256-D5q+An/kqplDwt81IwQ8aunrTIJB/rwAkbb1NyItJtg="
-+      "url": "https://github.com/oven-sh/mimalloc/archive/6a64e1ba7f5b2130d4efccb67ec87fd0003f0f6a.tar.gz",
-+      "hash": "sha256-82NDQWrYI9/MphvRitS7fw2IFKt34P1e8Wn0qc3euLg="
-     },
-     {
-       "name": "tinycc",
-@@ -123,8 +123,8 @@
-     },
-     {
-       "name": "boringssl",
--      "url": "https://github.com/oven-sh/boringssl/archive/2288897e2e716330490893d226b4f079f9da9e0c.tar.gz",
--      "hash": "sha256-bHqvDZn/NUdchnikNUP5TVX2jUlWxLc84BQX/DWM7+c="
-+      "url": "https://github.com/oven-sh/boringssl/archive/41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f.tar.gz",
-+      "hash": "sha256-pQKNVHXx6vCteFwYZmszACepIxIdYBEp9KYee/yJod0="
-     },
-     {
-       "name": "lsquic",
-@@ -138,8 +138,8 @@
-     }
+@@ -139,6 +139,7 @@
    ],
    "webkit": {
--    "rev": "0f966e81b78c84bb23213e391bc679c4ef83e56b",
--    "hash": "sha256-SoW16cPTTHicOdnSpO+hWXeGNg7/3FmecILrJIcBPkU=",
-+    "rev": "2e2aa2290fac856d6f451ceacb58f7f5b44dd057",
-+    "hash": "sha256-6H33n41YBi0w2sPJbO6zYjxW3VtIyRMR/3zjyGlFDOA=",
+     "rev": "2e2aa2290fac856d6f451ceacb58f7f5b44dd057",
++    "version": "0-unstable-2026-09-04",
+     "hash": "sha256-6H33n41YBi0w2sPJbO6zYjxW3VtIyRMR/3zjyGlFDOA=",
      "sparseCheckout": [
        "Configurations",
-       "Source/cmake",
 diff --git a/pkgs/by-name/bu/bun-unwrapped/support-nix-build-environment.patch b/pkgs/by-name/bu/bun-unwrapped/support-nix-build-environment.patch
-index 1d97d2a54266..8c2147aa86cb 100644
+index 8c2147aa86cb..3b56e1ed464e 100644
 --- a/pkgs/by-name/bu/bun-unwrapped/support-nix-build-environment.patch
 +++ b/pkgs/by-name/bu/bun-unwrapped/support-nix-build-environment.patch
-@@ -1,8 +1,8 @@
+@@ -1,5 +1,5 @@
  diff --git a/scripts/build/codegen.ts b/scripts/build/codegen.ts
--index 7aa6c22..8a72591 100644
-+index 36566f1e..4051819d 100644
+-index 36566f1e..4051819d 100644
++index 36566f1..4051819 100644
  --- a/scripts/build/codegen.ts
  +++ b/scripts/build/codegen.ts
--@@ -150,7 +150,7 @@ export function registerCodegenRules(n: Ninja, cfg: Config): void {
-+@@ -160,7 +160,7 @@ export function registerCodegenRules(n: Ninja, cfg: Config): void {
-    n.rule("bun_install", {
-      command: hostWin
-        ? `cmd /c "cd /d $dir && ${bun} install --frozen-lockfile && ${touch} $stamp"`
-@@ -12,10 +12,10 @@ index 7aa6c22..8a72591 100644
+ @@ -160,7 +160,7 @@ export function registerCodegenRules(n: Ninja, cfg: Config): void {
+@@ -12,7 +12,7 @@ index 36566f1e..4051819d 100644
       restat: true,
       // bun install can be memory-hungry and grabs a lockfile; serialize.
  diff --git a/scripts/build/config.ts b/scripts/build/config.ts
--index 5a20204..01dd8ed 100644
-+index 671839b7..01ba2c76 100644
+-index 671839b7..01ba2c76 100644
++index 671839b..01ba2c7 100644
  --- a/scripts/build/config.ts
  +++ b/scripts/build/config.ts
--@@ -529,6 +529,8 @@ export function detectHost(): Host {
-+@@ -523,6 +523,8 @@ export function detectHost(): Host {
-   * so it must be requested explicitly via --abi=android.
-   */
-  export function detectLinuxAbi(): Abi {
-@@ -25,26 +25,10 @@ index 5a20204..01dd8ed 100644
+ @@ -523,6 +523,8 @@ export function detectHost(): Host {
+@@ -25,7 +25,7 @@ index 671839b7..01ba2c76 100644
   }
  
  diff --git a/scripts/build/flags.ts b/scripts/build/flags.ts
--index 184aa86..da96824 100644
-+index 0b377562..e5b93471 100644
+-index 0b377562..e5b93471 100644
++index 0b37756..e5b9347 100644
  --- a/scripts/build/flags.ts
  +++ b/scripts/build/flags.ts
--@@ -300,12 +300,12 @@ export const globalFlags: Flag[] = [
--   {
--     // Nix LLVM doesn't support zstd — but we target standard distros.
--     // Nix users can override via profile if needed.
---    flag: ["-g3", "-gz=zstd"],
--+    flag: ["-g3", "-gz=zlib"],
--     when: c => c.unix && c.debug,
---    desc: "Full debug info, zstd-compressed",
--+    desc: "Full debug info, zlib-compressed",
--   },
--   {
---    flag: ["-g", "-gz=zstd"],
--+    flag: ["-g", "-gz=zlib"],
--     when: c => c.unix && c.release && !c.lto,
--     desc: "Full debug info (types and variables) where no LTO link has to carry it: local release, asan, the non-LTO CI lanes",
--   },
--@@ -1085,14 +1085,6 @@ export const linkerFlags: Flag[] = [
-+@@ -1086,14 +1086,6 @@ export const linkerFlags: Flag[] = [
-      when: c => c.darwin && c.crossTarget !== undefined && c.release,
-      desc: "macOS cross-link: fold identical address-insignificant functions",
-    },
-@@ -59,23 +43,11 @@ index 184aa86..da96824 100644
-    {
+ @@ -1086,14 +1086,6 @@ export const linkerFlags: Flag[] = [
+@@ -44,7 +44,7 @@ index 0b377562..e5b93471 100644
       // Cross-link from a non-darwin host: same pattern as Android/FreeBSD —
       // target triple + explicit linker. -isysroot is added by the deployment-
--@@ -1767,6 +1759,11 @@ export function computeFlags(cfg: Config): ComputedFlags {
--     stripflags.push(...resolveFlagValue(f.flag, cfg));
--   }
--
--+  const nixRpath = process.env.BUN_NIX_RPATH;
--+  if (nixRpath) {
--+    ldflags.push("-Wl,--disable-new-dtags", "-Wl,-rpath," + nixRpath);
--+  }
--+
--   return { cflags, cxxflags, defines: defs, ldflags, stripflags };
-- }
--
  diff --git a/scripts/build/rust.ts b/scripts/build/rust.ts
--index 5b7872b..2308113 100644
-+index 5e4fa5c5..ee324357 100644
+-index 5e4fa5c5..ee324357 100644
++index 5e4fa5c..ee32435 100644
  --- a/scripts/build/rust.ts
  +++ b/scripts/build/rust.ts
--@@ -414,14 +414,9 @@ export function cargoBuildInvocation(cfg: Config): CargoInvocation {
-+@@ -333,14 +333,9 @@ export function cargoBuildInvocation(cfg: Config): CargoInvocation {
-      profile.name,
-      "--locked",
-    ];
-@@ -91,7 +63,7 @@ index 5b7872b..2308113 100644
-      // asan:    prebuilt std is uninstrumented; rebuilding applies
-      //          `-Zsanitizer=address` so OOB/UAF inside Vec/String/HashMap are
-      //          visible instead of stopping at the std boundary.
--@@ -438,7 +433,7 @@ export function cargoBuildInvocation(cfg: Config): CargoInvocation {
-+@@ -357,7 +352,7 @@ export function cargoBuildInvocation(cfg: Config): CargoInvocation {
- 
-    // ─── rustflags ───
-    // CARGO_ENCODED_RUSTFLAGS: U+001F-separated so multi-arg flags survive.
+ @@ -333,14 +333,9 @@ export function cargoBuildInvocation(cfg: Config): CargoInvocation {
 diff --git a/pkgs/by-name/bu/bun-unwrapped/update.py b/pkgs/by-name/bu/bun-unwrapped/update.py
-index e39cbba1feaf..a2853367f2c9 100755
+index a2853367f2c9..8398adff1ac2 100755
 --- a/pkgs/by-name/bu/bun-unwrapped/update.py
 +++ b/pkgs/by-name/bu/bun-unwrapped/update.py
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i python3 -p nix-prefetch-git python3
-+#!nix-shell -i python3 -p nix-prefetch-git python3 coreutils
- """Update Bun's pinned sources and fixed-output hashes."""
+@@ -14,6 +14,7 @@ import tempfile
+ from collections.abc import Mapping
+ from concurrent.futures import ThreadPoolExecutor
+ from dataclasses import dataclass
++from datetime import date
+ from pathlib import Path
+ from typing import TypedDict, cast
  
- from __future__ import annotations
-@@ -203,7 +203,7 @@ def validate_llvm_version(source: Path) -> None:
+@@ -55,6 +56,7 @@ class DownloadPin(TypedDict):
+ 
+ class WebKitPin(TypedDict):
+     rev: str
++    version: str
+     hash: str
+     sparseCheckout: list[str]
+ 
+@@ -268,6 +270,20 @@ def pin_downloads(
+     ]
+ 
+ 
++def unstable_version(commit_date: object) -> str:
++    if not isinstance(commit_date, str):
++        raise TypeError("nix-prefetch-git returned no WebKit commit date")
++
++    match = re.fullmatch(r"(\d{4}-\d{2}-\d{2})T.*", commit_date)
++    if match is None:
++        raise ValueError(f"Invalid WebKit commit date: {commit_date}")
++    try:
++        commit_day = date.fromisoformat(match.group(1))
++    except ValueError as error:
++        raise ValueError(f"Invalid WebKit commit date: {commit_date}") from error
++    return f"0-unstable-{commit_day.isoformat()}"
++
++
+ def pin_webkit(source: Path, current: WebKitPin, *, force: bool) -> WebKitPin:
+     webkit_path = source / "scripts/build/deps/webkit.ts"
+     revision = capture(
+@@ -275,7 +291,7 @@ def pin_webkit(source: Path, current: WebKitPin, *, force: bool) -> WebKitPin:
+         webkit_path.read_text(),
+         webkit_path,
      )
-     if not version.startswith("21.1."):
-         raise RuntimeError(
--            f"Bun requires LLVM {version}; update llvmPackages_21 before updating"
-+            f"Bun requires LLVM {version}; update the llvmPackages assertion before updating"
-         )
+-    if revision == current["rev"] and not force:
++    if revision == current["rev"] and not force and "version" in current:
+         return current
  
+     payload = json_output(
+@@ -300,6 +316,7 @@ def pin_webkit(source: Path, current: WebKitPin, *, force: bool) -> WebKitPin:
  
-@@ -308,9 +308,7 @@ def pin_webkit(source: Path, current: WebKitPin, *, force: bool) -> WebKitPin:
- def cargo_hash(version: str, source: Path) -> str:
-     expression = f"""
- let
--  pkgs = import (builtins.toPath {json.dumps(str(NIXPKGS_ROOT))}) {{
--    system = "x86_64-linux";
--  }};
-+  pkgs = import (builtins.toPath {json.dumps(str(NIXPKGS_ROOT))}) {{}};
- in
- pkgs.rustPlatform.fetchCargoVendor {{
-   pname = "bun-cargo-deps";
-@@ -339,9 +337,7 @@ def bootstrap_path(version: str, asset: BootstrapPin) -> Path:
-     url = f"https://github.com/oven-sh/bun/releases/download/bun-v{version}/{asset['name']}.zip"
-     expression = f"""
- let
--  pkgs = import (builtins.toPath {json.dumps(str(NIXPKGS_ROOT))}) {{
--    system = "x86_64-linux";
--  }};
-+  pkgs = import (builtins.toPath {json.dumps(str(NIXPKGS_ROOT))}) {{}};
- in
- pkgs.stdenvNoCC.mkDerivation {{
-   pname = "bun-update-bootstrap";
-@@ -351,8 +347,16 @@ pkgs.stdenvNoCC.mkDerivation {{
-     hash = {json.dumps(asset["hash"])};
-   }};
-   sourceRoot = {json.dumps(asset["name"])};
--  nativeBuildInputs = [ pkgs.unzip pkgs.autoPatchelfHook ];
--  buildInputs = [ pkgs.openssl pkgs.stdenv.cc.cc.lib ];
-+  nativeBuildInputs = [ pkgs.unzip ]
-+    ++ pkgs.lib.optionals pkgs.stdenv.isLinux [ pkgs.autoPatchelfHook ];
-+  buildInputs = pkgs.lib.optionals pkgs.stdenv.isLinux [
-+    pkgs.openssl pkgs.stdenv.cc.cc.lib
+     return {
+         "rev": revision,
++        "version": unstable_version(payload.get("date")),
+         "hash": hash_value,
+         "sparseCheckout": current["sparseCheckout"],
+     }
+diff --git a/pkgs/by-name/bu/bun-unwrapped/use-nix-webkit.patch b/pkgs/by-name/bu/bun-unwrapped/use-nix-webkit.patch
+new file mode 100644
+index 000000000000..a8d63f8233fc
+--- /dev/null
++++ b/pkgs/by-name/bu/bun-unwrapped/use-nix-webkit.patch
+@@ -0,0 +1,38 @@
++diff --git a/scripts/build/deps/webkit.ts b/scripts/build/deps/webkit.ts
++index 7e8ddec..f641590 100644
++--- a/scripts/build/deps/webkit.ts
+++++ b/scripts/build/deps/webkit.ts
++@@ -190,6 +190,14 @@ export const webkit: Dependency = {
++   versionMacro: "WEBKIT",
++
++   source: cfg => {
+++    if (process.env.BUN_WEBKIT_DIR) {
+++      return {
+++        kind: "prebuilt",
+++        url: `file://${process.env.BUN_WEBKIT_DIR}`,
+++        identity: "nix",
+++        destDir: process.env.BUN_WEBKIT_DIR,
+++      };
+++    }
++     if (cfg.webkit === "prebuilt") {
++       const src: Source = {
++         kind: "prebuilt",
++@@ -222,6 +230,9 @@ export const webkit: Dependency = {
++   },
++
++   build: cfg => {
+++    if (process.env.BUN_WEBKIT_DIR) {
+++      return { kind: "none" };
+++    }
++     if (cfg.webkit === "prebuilt") {
++       return { kind: "none" };
++     }
++@@ -414,7 +425,7 @@ export const webkit: Dependency = {
++     // Local: paths relative to BUILD dir (headers generated during build).
++     // includes uses ABSOLUTE paths via depBuildDir() — source.ts's
++     // resolve-against-srcDir would point at vendor/WebKit/ (wrong).
++-    const buildDir = depBuildDir(cfg, "WebKit");
+++    const buildDir = process.env.BUN_WEBKIT_DIR ?? depBuildDir(cfg, "WebKit");
++
++     // Lib paths: emitNestedCmake resolves these relative to the build dir's
++     // libSubdir — we set none, so it's buildDir root. But WebKit's libs are
+diff --git a/pkgs/by-name/bu/bun-unwrapped/webkit.nix b/pkgs/by-name/bu/bun-unwrapped/webkit.nix
+deleted file mode 100644
+index 5d6ccb2243e9..000000000000
+--- a/pkgs/by-name/bu/bun-unwrapped/webkit.nix
++++ /dev/null
+@@ -1,12 +0,0 @@
+-{
+-  fetchgit,
+-  webkit,
+-}:
+-
+-# GitHub cannot generate archives for this repository. sources.json keeps the
+-# sparse checkout paths used by both the package and its update script.
+-fetchgit {
+-  name = "bun-webkit-source";
+-  url = "https://github.com/oven-sh/WebKit.git";
+-  inherit (webkit) rev hash sparseCheckout;
+-}
+diff --git a/pkgs/by-name/bu/bun-unwrapped/webkit/package.nix b/pkgs/by-name/bu/bun-unwrapped/webkit/package.nix
+new file mode 100644
+index 000000000000..ef453fb3c8e3
+--- /dev/null
++++ b/pkgs/by-name/bu/bun-unwrapped/webkit/package.nix
+@@ -0,0 +1,148 @@
++{
++  lib,
++  llvmPackages,
++  fetchgit,
++  cmake,
++  ninja,
++  pkg-config,
++  bison,
++  gawk,
++  gperf,
++  python3,
++  ruby,
++  perl,
++  icu,
++  libxml2,
++  zlib,
++  darwin,
++  cctools,
++  sqlite,
++  readline,
++  libedit,
++  bun-unwrapped,
++}:
++
++let
++  sources = lib.importJSON ../sources.json;
++  inherit (llvmPackages.stdenv.hostPlatform)
++    isAarch64
++    isDarwin
++    isLinux
++    isx86_64
++    ;
++in
++llvmPackages.stdenv.mkDerivation (finalAttrs: {
++  pname = "bun-webkit";
++  inherit (sources.webkit) version;
++
++  src = fetchgit {
++    name = "bun-webkit-source";
++    url = "https://github.com/oven-sh/WebKit.git";
++    inherit (sources.webkit) rev hash sparseCheckout;
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkg-config
++    bison
++    gawk
++    gperf
++    python3
++    ruby
++    perl
++  ]
++  ++ lib.optionals isDarwin [
++    cctools
++    darwin.bootstrap_cmds
 +  ];
-+  postFixup = pkgs.lib.optionalString pkgs.stdenv.isDarwin ''
-+    ${{pkgs.lib.getExe' pkgs.cctools "install_name_tool"}} "$out/bin/bun" \
-+      -change /usr/lib/libicucore.A.dylib '${{pkgs.lib.getLib pkgs.darwin.ICU}}/lib/libicucore.A.dylib'
-+    ${{pkgs.lib.getExe pkgs.rcodesign}} sign --code-signature-flags linker-signed "$out/bin/bun"
++
++  buildInputs = [
++    libxml2
++    zlib
++  ]
++  ++ lib.optional isLinux icu
++  ++ lib.optionals isDarwin [
++    darwin.ICU
++    sqlite
++    readline
++    libedit
++  ];
++
++  cmakeBuildType = "RelWithDebInfo";
++  cmakeFlags = [
++    (lib.cmakeFeature "PORT" "JSCOnly")
++    (lib.cmakeBool "ENABLE_STATIC_JSC" true)
++    (lib.cmakeBool "USE_THIN_ARCHIVES" false)
++    (lib.cmakeBool "ENABLE_FTL_JIT" true)
++    (lib.cmakeBool "ENABLE_TOOLS" false)
++    (lib.cmakeBool "ENABLE_API_TESTS" false)
++    (lib.cmakeBool "USE_BUN_JSC_ADDITIONS" true)
++    (lib.cmakeBool "USE_BUN_EVENT_LOOP" true)
++    (lib.cmakeBool "USE_MIMALLOC" true)
++    (lib.cmakeBool "USE_EXTERNAL_MIMALLOC" true)
++    (lib.cmakeBool "ENABLE_BUN_SKIP_FAILING_ASSERTIONS" true)
++    (lib.cmakeBool "ALLOW_LINE_AND_COLUMN_NUMBER_IN_BUILTINS" true)
++    (lib.cmakeBool "ENABLE_REMOTE_INSPECTOR" true)
++    (lib.cmakeBool "ENABLE_MEDIA_SOURCE" false)
++    (lib.cmakeBool "ENABLE_MEDIA_STREAM" false)
++    (lib.cmakeBool "ENABLE_WEB_RTC" false)
++    (lib.cmakeBool "CMAKE_POSITION_INDEPENDENT_CODE" false)
++  ]
++  ++ lib.optionals isDarwin [
++    (lib.cmakeFeature "CMAKE_OSX_SYSROOT" "")
++    (lib.cmakeFeature "CMAKE_Swift_COMPILER" "${llvmPackages.stdenv.cc}/bin/clang")
++    (lib.cmakeFeature "GPERF_EXECUTABLE" (lib.getExe gperf))
++    (lib.cmakeFeature "Mig_EXECUTABLE" (lib.getExe' darwin.bootstrap_cmds "mig"))
++  ];
++
++  env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " (
++    [
++      "-gz=zlib"
++      "-ffile-prefix-map=${finalAttrs.src}/Source=vendor/WebKit/Source"
++      "-fno-pic"
++      "-fno-pie"
++      "-no-pie"
++    ]
++    ++ lib.optional isx86_64 "-march=nehalem"
++    ++ lib.optional (isAarch64 && isDarwin) "-mcpu=apple-m1"
++    ++ lib.optionals (isAarch64 && isLinux) [
++      "-march=armv8-a+crc"
++      "-mtune=ampere1"
++    ]
++  );
++
++  ninjaFlags = [ "jsc" ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/lib"
++    cp lib/lib*.a "$out/lib/"
++    install -Dm644 cmakeconfig.h "$out/cmakeconfig.h"
++
++    for directory in \
++      JavaScriptCore/Headers \
++      JavaScriptCore/PrivateHeaders \
++      WTF/Headers \
++      bmalloc/Headers; do
++      mkdir -p "$out/$directory"
++      cp -rL "$directory"/. "$out/$directory/"
++    done
++
++    # Make Bun's prebuilt dependency rule accept this already-built tree.
++    printf 'nix\n' > "$out/.identity"
++
++    runHook postInstall
 +  '';
-   installPhase = ''
-     install -Dm755 bun "$out/bin/bun"
-   '';
-@@ -495,7 +499,10 @@ def main() -> None:
- 
-     webkit = pin_webkit(source, current["webkit"], force=arguments.force)
-     cargo = cargo_hash(version, source)
--    bootstrap = bootstrap_path(version, bootstrap_assets["x86_64-linux"])
-+    system = output(
-+        ["nix", "eval", "--impure", "--raw", "--expr", "builtins.currentSystem"]
-+    )
-+    bootstrap = bootstrap_path(version, bootstrap_assets[system])
- 
-     updated: Sources = {
-         "version": version,
++
++  meta = {
++    description = "Build of WebKit with extra patches used by Bun";
++    homepage = "https://github.com/oven-sh/WebKit";
++    license = lib.licenses.lgpl21Only;
++    inherit (bun-unwrapped.meta) maintainers platforms;
++  };
++})
