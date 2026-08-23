@@ -1,32 +1,75 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] buildEnv: enable strictDeps
-Date: Sun, 23 Aug 2026 12:55:28 +0000
-Message-ID: <555734.patch.4f952e052f72@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] buildEnv: extend tests, rename confusing test
+Date: Sun, 23 Aug 2026 12:55:29 +0000
+Message-ID: <555734.patch.4fa4c072dde4@nixpkgs.nixlore.dev>
 In-Reply-To: <555734@nixpkgs.nixlore.dev>
 References: <555734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555734/commits/4f952e052f72f5572650bc0838de1cd5c7aa62fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555734/commits/4fa4c072dde47e403f7fadf99cb383f315ff6c8d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260823125528.Pjw9ZJdj88ZYyTMrCwJj--6-5o_7aC7YCFPNgp344Js@z>
+Message-ID: <20260823125529.XDFiMPmVJLgOMbAgT4NRIl7124Wskfl2h9SSDPjWUJE@z>
 
 ---
- pkgs/build-support/buildenv/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/test/buildenv.nix | 27 +++++++++++++++++++++++++--
+ 1 file changed, 25 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
-index 797126aa7644..4281e713613e 100644
---- a/pkgs/build-support/buildenv/default.nix
-+++ b/pkgs/build-support/buildenv/default.nix
-@@ -97,6 +97,8 @@ lib.makeOverridable (
-         # Explicitly opt in: builder.pl reads all configuration from file $ENV["NIX_ATTRS_JSON_FILE"].
-         __structuredAttrs = true;
+diff --git a/pkgs/test/buildenv.nix b/pkgs/test/buildenv.nix
+index f47abe246446..bbb5e870d919 100644
+--- a/pkgs/test/buildenv.nix
++++ b/pkgs/test/buildenv.nix
+@@ -317,7 +317,7 @@ let
+   # which requires __structuredAttrs = true.
+   # buildEnv explicitly forces __structuredAttrs = true.
+   tests-structuredAttrs = {
+-    testStructuredAttrsExplicitlyFalse = {
++    testStructuredAttrsExplicitlyTrue = {
+       expr =
+         (buildEnv {
+           name = "test-env";
+@@ -337,6 +337,27 @@ let
+     };
+   };
  
-+        strictDeps = true;
++  tests-strictDeps = {
++    testStrictDepsExplicitlyTrue = {
++      expr =
++        (buildEnv {
++          name = "test-env";
++          paths = [ ];
++        }).strictDeps;
++      expected = true;
++    };
 +
-         inherit
-           extraOutputsToInstall
-           manifest
++    testStrictDepsCantBeOverriddenViaDerivationArgs = {
++      expr =
++        (buildEnv {
++          name = "test-env";
++          paths = [ ];
++          derivationArgs.strictDeps = false;
++        }).strictDeps;
++      expected = true;
++    };
++  };
++
+   tests =
+     tests-name
+     // tests-passthru-paths
+@@ -344,11 +365,13 @@ let
+     // tests-overrideAttrs
+     // tests-passthru-merging
+     // tests-derivationArgs
+-    // tests-structuredAttrs;
++    // tests-structuredAttrs
++    // tests-strictDeps;
+ in
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
++  strictDeps = true;
+   name = "test-buildenv";
+   passthru = {
+     inherit tests buildTests;
