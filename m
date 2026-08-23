@@ -1,32 +1,72 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] buildEnv: use perl.interpreter
-Date: Sun, 23 Aug 2026 12:55:30 +0000
-Message-ID: <555734.patch.f68b6983b5b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] treewide: remove redundant derivationArgs.strictDeps from buildEnv calls
+Date: Sun, 23 Aug 2026 12:55:31 +0000
+Message-ID: <555734.patch.4f1f82ed4023@nixpkgs.nixlore.dev>
 In-Reply-To: <555734@nixpkgs.nixlore.dev>
 References: <555734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555734/commits/f68b6983b5b1168012f3aee0ebe9890cfef48b09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555734/commits/4f1f82ed40234bea3b6f4663085f78cbada4ebea
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260823125530.-i9dFNk0Z2QaGKs4oLUwcrXY1QJgERByBr9oVYTkq9c@z>
+Message-ID: <20260823125531.R9JmJl6lFnfNbhye1mhcQHRlsCTy8B1egwBxu5GXUtw@z>
 
 ---
- pkgs/build-support/buildenv/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/fl/flatpak-builder-tools/package.nix    | 1 -
+ pkgs/development/interpreters/python/wrapper.nix     | 2 --
+ pkgs/servers/sql/postgresql/wrapper.nix              | 1 -
+ pkgs/tools/typesetting/tex/texlive/build-tex-env.nix | 2 --
+ 4 files changed, 6 deletions(-)
 
-diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
-index 4281e713613e..e34fcd7b87f6 100644
---- a/pkgs/build-support/buildenv/default.nix
-+++ b/pkgs/build-support/buildenv/default.nix
-@@ -144,7 +144,7 @@ lib.makeOverridable (
-         allowSubstitutes = derivationArgs.allowSubstitutes or false;
+diff --git a/pkgs/by-name/fl/flatpak-builder-tools/package.nix b/pkgs/by-name/fl/flatpak-builder-tools/package.nix
+index 0420ee7d3fb9..34a13467645c 100644
+--- a/pkgs/by-name/fl/flatpak-builder-tools/package.nix
++++ b/pkgs/by-name/fl/flatpak-builder-tools/package.nix
+@@ -37,7 +37,6 @@ buildEnv {
  
-         buildCommand = ''
--          ${buildPackages.perl}/bin/perl -w ${builder}
-+          ${buildPackages.perl.interpreter} -w ${builder}
-           eval "$postBuild"
-         '';
+   derivationArgs = {
+     inherit src;
+-    strictDeps = true;
+   };
  
+   passthru.updateScript = unstableGitUpdater { };
+diff --git a/pkgs/development/interpreters/python/wrapper.nix b/pkgs/development/interpreters/python/wrapper.nix
+index 7aa8bae3cacb..f2562c3ec456 100644
+--- a/pkgs/development/interpreters/python/wrapper.nix
++++ b/pkgs/development/interpreters/python/wrapper.nix
+@@ -76,8 +76,6 @@ let
+       ''
+       + postBuild;
+ 
+-      derivationArgs.strictDeps = true;
+-
+       inherit (python) meta;
+ 
+       passthru = python.passthru // {
+diff --git a/pkgs/servers/sql/postgresql/wrapper.nix b/pkgs/servers/sql/postgresql/wrapper.nix
+index dbdfb136a2b5..64f9bdf19e36 100644
+--- a/pkgs/servers/sql/postgresql/wrapper.nix
++++ b/pkgs/servers/sql/postgresql/wrapper.nix
+@@ -38,7 +38,6 @@ buildEnv (finalAttrs: {
+   ];
+ 
+   derivationArgs = {
+-    strictDeps = true;
+     nativeBuildInputs = [ makeBinaryWrapper ];
+   };
+ 
+diff --git a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
+index d3a27bd9dbf8..114210b2e7a4 100644
+--- a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
++++ b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
+@@ -474,8 +474,6 @@ lib.fix (
+           builtins.attrValues nonEnvOutputs
+         );
+ 
+-        strictDeps = true;
+-
+         nativeBuildInputs = [
+           makeWrapper
+           libfaketime
