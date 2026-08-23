@@ -1,59 +1,52 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sccache: fix static build
-Date: Thu, 17 Dec 2026 13:31:22 +0000
-Message-ID: <603649.c7807555853@nixpkgs.nixlore.dev>
-In-Reply-To: <603649@nixpkgs.nixlore.dev>
-References: <603649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] buildEnv: enable strictDeps
+Date: Sun, 23 Aug 2026 12:55:27 +0000
+Message-ID: <555734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603649#issuecomment-7807555853
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555734
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260823125527.aWrOA6DQVAwl3gQKhYOatte2ePsos4Zp77DjQdPfBCs@z>
 
-## :white_check_mark: `nixpkgs-review` result
+This has not caused any issues in full system rebuilds for my machines, so it seems generally safe.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Tested extensively at https://github.com/NixOS/nixpkgs/pull/555734#pullrequestreview-6161379738
 
-Command: `nixpkgs-review pr 603649`
-Commit: [`b2052fed5ba247b88bec2198390685eb4e75f5e4`](https://github.com/NixOS/nixpkgs/commit/b2052fed5ba247b88bec2198390685eb4e75f5e4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b2052fed5ba247b88bec2198390685eb4e75f5e4..pull/603649/head))
-Merge: [`9dc1d1313ba186699baf7d7cd6a509e0df331c81`](https://github.com/NixOS/nixpkgs/commit/9dc1d1313ba186699baf7d7cd6a509e0df331c81)
+## Things done
 
-Logs: https://github.com/hmenke/nixpkgs-review-gha/actions/runs/50061759362/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://hmenke.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    hmenke.cachix.org-1:Vxo5V5+3AoKc+zu/3MQaUqhPYtUfMwlu27jRYE3JZ/8=
-  ' \
-  /nix/store/29kx319w3skmfjcaw425fj1m742yaqck-sccache-0.21.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://hmenke.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    hmenke.cachix.org-1:Vxo5V5+3AoKc+zu/3MQaUqhPYtUfMwlu27jRYE3JZ/8=
-  ' \
-  /nix/store/57n9sz0nhyaj8rhrq3rgkkfh5x56k35l-sccache-0.21.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sccache
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sccache
+GitHub: https://github.com/NixOS/nixpkgs/pull/555734
+base-commit: 79c438cf0f47dc8cfe4349b53c3b5f14bc83e1c7
