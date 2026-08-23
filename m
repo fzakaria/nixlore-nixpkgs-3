@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] buildEnv: enable strictDeps
-Date: Sun, 23 Aug 2026 12:56:33 +0000
-Message-ID: <555734.closed.1787489793@nixpkgs.nixlore.dev>
+Date: Sun, 23 Aug 2026 12:56:34 +0000
+Message-ID: <555734.reopened.1787489794@nixpkgs.nixlore.dev>
 In-Reply-To: <555734@nixpkgs.nixlore.dev>
 References: <555734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -11,6 +11,6 @@ X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260823125633.kbK5FyNj8Cc8F6frPwT_6a8wa7J6gAZMTisQ2DmFkKE@z>
+Message-ID: <20260823125634.jj9q-VNUc0Ipt0nkW5SR-GuZb6R0dx5KRSW42splAtI@z>
 
-Closed without merging.
+Reopened.
