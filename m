@@ -1,41 +1,33 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] ibus-with-plugins: add glib to preserve gsettings schemas
-Date: Sun, 23 Aug 2026 12:55:32 +0000
-Message-ID: <555734.patch.d328de41b57d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] flatpak-builder-tools: remove unused derivationArgs
+Date: Sun, 23 Aug 2026 12:55:33 +0000
+Message-ID: <555734.patch.5b543a70bd5e@nixpkgs.nixlore.dev>
 In-Reply-To: <555734@nixpkgs.nixlore.dev>
 References: <555734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555734/commits/d328de41b57dcb163d43253927dfe0631f710285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555734/commits/5b543a70bd5efda8b8b0132afa68eab95ee72153
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260823125532.tDfgktA7Vg5bcie9owmOSTDZl2qutPSPJFOGIz19S30@z>
 
-With strictDeps the propagated glib from ibus no longer implicitly
-is a native input as well.
 ---
- pkgs/by-name/ib/ibus-with-plugins/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/fl/flatpak-builder-tools/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/by-name/ib/ibus-with-plugins/package.nix b/pkgs/by-name/ib/ibus-with-plugins/package.nix
-index 0166fa777d70..71113e703cf4 100644
---- a/pkgs/by-name/ib/ibus-with-plugins/package.nix
-+++ b/pkgs/by-name/ib/ibus-with-plugins/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildEnv,
-   makeWrapper,
-+  glib,
-   dconf,
-   hicolor-icon-theme,
-   ibus,
-@@ -29,6 +30,7 @@ buildEnv {
+diff --git a/pkgs/by-name/fl/flatpak-builder-tools/package.nix b/pkgs/by-name/fl/flatpak-builder-tools/package.nix
+index 34a13467645c..79af87677b3f 100644
+--- a/pkgs/by-name/fl/flatpak-builder-tools/package.nix
++++ b/pkgs/by-name/fl/flatpak-builder-tools/package.nix
+@@ -35,10 +35,6 @@ buildEnv {
  
-   nativeBuildInputs = [
-     makeWrapper
-+    glib
-   ];
+   pathsToLink = [ "/bin" ];
  
-   buildInputs = [ ibus ] ++ plugins;
+-  derivationArgs = {
+-    inherit src;
+-  };
+-
+   passthru.updateScript = unstableGitUpdater { };
+ 
+   meta = {
