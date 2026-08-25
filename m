@@ -1,28 +1,33 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xbstrap: init at 0.36
-Date: Sun, 16 Aug 2026 17:20:44 +0000
-Message-ID: <551905.rc3792327920@nixpkgs.nixlore.dev>
-In-Reply-To: <551905.patch.32a7f2530d96@nixpkgs.nixlore.dev>
-References: <551905@nixpkgs.nixlore.dev> <551905.patch.32a7f2530d96@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2026 23:21:41 +0000
+Message-ID: <551905.rc3858332917@nixpkgs.nixlore.dev>
+In-Reply-To: <551905.patch.6ae67a87dabd@nixpkgs.nixlore.dev>
+References: <551905@nixpkgs.nixlore.dev> <551905.patch.6ae67a87dabd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551905#discussion_r3792327920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551905#discussion_r3858332917
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260816172044.pBpJuDO7qtpM1l-De-xarQ2_1Ua3Yo4MCq5ASvXObVs@z>
+Message-ID: <20260825232141.PRkpKmPqiPs0SnLMaXWBXH9vsuQb7ILcRNRxokIgt9Y@z>
 
-> diff --git a/pkgs/by-name/y4/y4/package.nix b/pkgs/by-name/y4/y4/package.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/by-name/xb/xbstrap/package.nix b/pkgs/by-name/xb/xbstrap/package.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +}:
+> +  dependencies = with python3Packages; [
+> +    colorama
+> +    jsonschema
+> +    pyyaml
+> +    zstandard
+> +  ];
 > +
-> +python3Packages.buildPythonApplication (finalAttrs: {
-> +  pname = "y4";
-> +  version = "0.2.1";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
+> +  __structuredAttrs = true;
 
-for the tests we probably need to fetch from github
+```suggestion
+  __structuredAttrs = true;
+
+  # has no tests
+  doCheck = false;
+```
