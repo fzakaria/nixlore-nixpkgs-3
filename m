@@ -1,17 +1,15 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature Request - Wireless Regulatory Domain
-Date: Sat, 06 Jun 2026 18:41:36 +0000
-Message-ID: <25378.c4640000835@nixpkgs.nixlore.dev>
-In-Reply-To: <25378@nixpkgs.nixlore.dev>
-References: <25378@nixpkgs.nixlore.dev>
+Subject: Re: Add an errata section?
+Date: Wed, 26 Aug 2026 12:08:32 +0000
+Message-ID: <25300.c5425037176@nixpkgs.nixlore.dev>
+In-Reply-To: <25300@nixpkgs.nixlore.dev>
+References: <25300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25378#issuecomment-4640000835
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25300#issuecomment-5425037176
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot access 6G bands without `iw reg set`. I think this is a pretty important feature missing.
-
-fyi archlinux uses a udev rules that runs a script that runs `iw reg set`: https://gitlab.archlinux.org/archlinux/packaging/packages/wireless-regdb/-/blob/main/85-regulatory.rules?ref_type=heads
+This is already covered by release-notes, stateVersion, aliases and warnings for removal and deprecation
