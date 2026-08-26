@@ -1,71 +1,18 @@
-From: "repparw" <ubritos@gmail.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] t3code: bake T3 Connect public identifiers into the web client
-Date: Mon, 24 Aug 2026 02:05:23 +0000
-Message-ID: <555921.patch.2ed1bb01a922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: bake T3 Connect public identifiers into the web client
+Date: Wed, 26 Aug 2026 10:38:55 +0000
+Message-ID: <555921.r5029448466@nixpkgs.nixlore.dev>
 In-Reply-To: <555921@nixpkgs.nixlore.dev>
 References: <555921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555921/commits/2ed1bb01a922ab96369e0ffec1014248646affae
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555921#pullrequestreview-5029448466
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260826103855.rFvZqWpdGXhPOn6fw4Q8w9zyZN9zTMLhYgwBYP4PSE8@z>
 
-Retain the public production identifiers on the current 0.1.17 nixpkgs package.
+Changes requested.
 
-The 0.1.17 packaging already registers the t3code:// scheme handler and sets the desktop launcher path. This adds the build-time public identifiers and puts desktop-file-utils and xdg-utils on the wrapped programs' PATH on Linux.
-
-Assisted-by: ChatGPT (GPT-6)
----
- pkgs/by-name/t3/t3code/package.nix   | 11 +++++++++++
- pkgs/by-name/t3/t3code/unwrapped.nix |  5 +++++
- 2 files changed, 16 insertions(+)
-
-diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
-index 7c4a4143df4b..6f409152ceb1 100644
---- a/pkgs/by-name/t3/t3code/package.nix
-+++ b/pkgs/by-name/t3/t3code/package.nix
-@@ -4,8 +4,10 @@
-   callPackage,
-   chromium,
-   cloudflared,
-+  desktop-file-utils,
-   symlinkJoin,
-   makeBinaryWrapper,
-+  xdg-utils,
-   enableAzureDevOps ? false,
-   azure-cli,
-   azure-cli-extensions,
-@@ -96,6 +98,15 @@ let
-       "--set-default"
-       "T3CODE_BROWSER_APPARMOR_PATH"
-       browserAppArmorPath
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      "--prefix"
-+      "PATH"
-+      ":"
-+      (lib.makeBinPath [
-+        desktop-file-utils
-+        xdg-utils
-+      ])
-     ];
- 
- in
-diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
-index 9d364c58d63c..dacb53685812 100644
---- a/pkgs/by-name/t3/t3code/unwrapped.nix
-+++ b/pkgs/by-name/t3/t3code/unwrapped.nix
-@@ -66,6 +66,11 @@ stdenv.mkDerivation (
- 
-     patches = lib.optional stdenv.hostPlatform.isLinux ./use-system-browser.patch;
- 
-+    postPatch = ''
-+      # The public identifiers are baked into the web client at build time.
-+      cp .env.example .env
-+    '';
-+
-     nativeBuildInputs = [
-       installShellFiles
-       jq
+I think its better to just `cp .env.example .env` as  suggested by upstream
