@@ -1,54 +1,194 @@
 From: "Stzx" <Stzx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maple-font: 7.9 -> 8.0
-Date: Thu, 27 Aug 2026 15:20:59 +0000
-Message-ID: <557085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maple-font: 7.9 -> 8.0
+Date: Thu, 27 Aug 2026 15:23:26 +0000
+Message-ID: <557085.c5441327241@nixpkgs.nixlore.dev>
+In-Reply-To: <557085@nixpkgs.nixlore.dev>
+References: <557085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557085#issuecomment-5441327241
 X-GitHub-Login: Stzx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260827152059.4X5ombPrnm1LpOprCSeE6BnTwRjoeJcWDog55DHSOGY@z>
+Message-ID: <20260827152326.4xcIUajKfoun7RqNuZ7bqK4kQg95aaA89F9y4ZCNZgo@z>
 
-I noticed that someone has already created another version #609706 .
-
-There are just too many font combinations in version 8.0 (do we really need to include so many variants?), and I'm not sure if the community will like this version...
-
-https://github.com/subframe7536/maple-font/releases/tag/v8.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/557085
-base-commit: e8c3cf73145af3424629150558e9db1056423306
+Files
+```
+/nix/store/bp11j17xf3b6lg9x813l9q75gza37mwp-MapleMono-NF-8.0-beta.2
+/nix/store/1i4bgjcax4v4yh7cyrx0cnb79ikl5gkn-MapleMono-NF-CN-8.0-beta.2
+/nix/store/yvm4h69k5ywnaw45q146av7sh85hg388-MapleMono-NF-CN-VF-8.0-beta.2
+/nix/store/hfb9lipaaml5hspy19h0yy23xy0a4bp7-MapleMono-NF-CN-unhinted-8.0-beta.2
+/nix/store/nzi7mn8pr4zdmg3frx90adx2a48vi2cf-MapleMono-NF-JP-8.0-beta.2
+/nix/store/jv5pxxk8vg80l6vq5mqk7bwci87yybl3-MapleMono-NF-JP-VF-8.0-beta.2
+/nix/store/h91b7y7lnq8lv8iabls5yf20lx9jbc81-MapleMono-NF-JP-unhinted-8.0-beta.2
+/nix/store/07a2hwdi6rgp11y0idxinh90n3wbjx41-MapleMono-NF-KR-8.0-beta.2
+/nix/store/bs4749krhm6p98ahzawn6km7jbsdjb99-MapleMono-NF-KR-VF-8.0-beta.2
+/nix/store/1hj866dpifk52iisnm5j73i2w82i56mb-MapleMono-NF-KR-unhinted-8.0-beta.2
+/nix/store/h6api0y8s7857i7hgn4a3zgyxrkj9b4i-MapleMono-NF-TC-8.0-beta.2
+/nix/store/5bzhkk4k32flzxrdl6iwgwv5m8wmplks-MapleMono-NF-TC-VF-8.0-beta.2
+/nix/store/rybqhrlw7cqi1bngk0axxaiwk2az74v5-MapleMono-NF-TC-unhinted-8.0-beta.2
+/nix/store/rvqmds2vbwa6646am138a7bgh9g66h8n-MapleMono-NF-VF-8.0-beta.2
+/nix/store/1ibr7a2v6fwx7ydyzhjxx962qg9lj521-MapleMono-NF-unhinted-8.0-beta.2
+/nix/store/0lk9r81j54x485vd787543xx91mch8jw-MapleMono-NFMono-unhinted-8.0-beta.2
+/nix/store/h4q87x7ydcrdqrgjca6srharc1swrd7y-MapleMono-NFPropo-unhinted-8.0-beta.2
+/nix/store/8yzz3jka72fcq9dw3xrh82k15jd06np1-MapleMonoNL-NF-8.0-beta.2
+/nix/store/xnnd7wh24khfabzdr5r1d9jal67yy010-MapleMonoNL-NF-CN-8.0-beta.2
+/nix/store/71bc56cjvind3kkdxazpaqddyp1dym7z-MapleMonoNL-NF-CN-VF-8.0-beta.2
+/nix/store/7pc50pnnk1gcar4y1dv8lzg4r0dx6dfd-MapleMonoNL-NF-CN-unhinted-8.0-beta.2
+/nix/store/00kf61wgq68dkvisffx59g80r4wxxdmz-MapleMonoNL-NF-JP-8.0-beta.2
+/nix/store/3qzsrjqycn3v7a10an8qhwvb4b252ls0-MapleMonoNL-NF-JP-VF-8.0-beta.2
+/nix/store/f32fsfwfrw6js43q0yaw13kqam0ng6pr-MapleMonoNL-NF-JP-unhinted-8.0-beta.2
+/nix/store/10vdi69c7hslf0i6mj22ylbcgn5139qh-MapleMonoNL-NF-KR-8.0-beta.2
+/nix/store/0ksr909parnimf6h0m48i39zgryw0f0b-MapleMonoNL-NF-KR-VF-8.0-beta.2
+/nix/store/yv98hv7wyrlk5m9qnihvyf423rfsfgba-MapleMonoNL-NF-KR-unhinted-8.0-beta.2
+/nix/store/zvdp7zf7ac65rwhpjnx3miw2va2prjjw-MapleMonoNL-NF-TC-8.0-beta.2
+/nix/store/9ph9lixgspgi8icq34q2v3n2rzjll7yn-MapleMonoNL-NF-TC-VF-8.0-beta.2
+/nix/store/l4hnhqlsa6rxwkjnragwa8vflkv5srjv-MapleMonoNL-NF-TC-unhinted-8.0-beta.2
+/nix/store/md84014y8p41ndq4avnm1avfsrc3y9k2-MapleMonoNL-NF-VF-8.0-beta.2
+/nix/store/48n3hik78di37bvmaw9j8d9acm3id8cn-MapleMonoNL-NF-unhinted-8.0-beta.2
+/nix/store/hv4gzif0v1wld7n05igabck8258wlwr5-MapleMonoNL-NFMono-unhinted-8.0-beta.2
+/nix/store/z8yfg1bxc0ibw7bgy5vqahfsw2xdx0wi-MapleMonoNL-NFPropo-unhinted-8.0-beta.2
+/nix/store/wp8i60vznwbk0f8p4zjp5m3c1wrbhn81-MapleMonoNL-OTF-8.0-beta.2
+/nix/store/hq2hjcj6ffqm53jrhlfgrf7471v7xwrp-MapleMonoNL-TTF-8.0-beta.2
+/nix/store/c2rk4p4l4jz3py5lyrfdchvp8gq5gipf-MapleMonoNL-TTF-AutoHint-8.0-beta.2
+/nix/store/k8afqwxnsf8dr53jcqsn27364vhvl5gw-MapleMonoNL-VF-8.0-beta.2
+/nix/store/f87lg2iy3zn53ffn22x1k136lnm6qbk1-MapleMonoNL-Woff2-8.0-beta.2
+/nix/store/n52pswb7p2lzr8scnj640a549jwd52j1-MapleMonoNLSL-NF-8.0-beta.2
+/nix/store/y0rw0spb5jlmqr30mqaq0w6vvdb3c926-MapleMonoNLSL-NF-CN-8.0-beta.2
+/nix/store/sh2zp9yrpvccz3pqbws8pspcqf6mvf89-MapleMonoNLSL-NF-CN-VF-8.0-beta.2
+/nix/store/fz56zgrlgh35mm9ps84h1na2wj01k1x0-MapleMonoNLSL-NF-CN-unhinted-8.0-beta.2
+/nix/store/csxbincajq9hwfsy5g110jaqyv56rv3k-MapleMonoNLSL-NF-JP-8.0-beta.2
+/nix/store/rcwl62w7svqzizrylbjvixdc3mjycbbd-MapleMonoNLSL-NF-JP-VF-8.0-beta.2
+/nix/store/xksvsjba7z4fczx38navgggs1lbm70jg-MapleMonoNLSL-NF-JP-unhinted-8.0-beta.2
+/nix/store/daw7qhy5nb1z7rsxg7jbsnqchj1rjs6p-MapleMonoNLSL-NF-KR-8.0-beta.2
+/nix/store/vbfnbhjwi4hqc2fapzn06501xmdcbc32-MapleMonoNLSL-NF-KR-VF-8.0-beta.2
+/nix/store/fh918vf98mv537sazfqn23znhjsywdf2-MapleMonoNLSL-NF-KR-unhinted-8.0-beta.2
+/nix/store/jyflwavrlnq9ifnb3xd5klvyv9rnzmsx-MapleMonoNLSL-NF-TC-8.0-beta.2
+/nix/store/38syncaif3fw56ii0plrncrlsp4hsvab-MapleMonoNLSL-NF-TC-VF-8.0-beta.2
+/nix/store/szgf4s6gywhnff0r3qgs3iz728kk0bq2-MapleMonoNLSL-NF-TC-unhinted-8.0-beta.2
+/nix/store/av0nki51hd9y105ijpf283j693mgcky9-MapleMonoNLSL-NF-VF-8.0-beta.2
+/nix/store/p8idmf60prnbyqnhb0fh2a5hk79l8791-MapleMonoNLSL-NF-unhinted-8.0-beta.2
+/nix/store/yf8y3a6vdsixql7mkacbsp5xr4n2418s-MapleMonoNLSL-NFMono-unhinted-8.0-beta.2
+/nix/store/ihas2nimkhhpznm5iz6axnkl2syvcsfj-MapleMonoNLSL-NFPropo-unhinted-8.0-beta.2
+/nix/store/5p01sb6mv27lfj3mzhxb8kkmf1a97j5q-MapleMonoNLSL-OTF-8.0-beta.2
+/nix/store/s22z6nlmvjdd7pc2sp6v1krr8dw31r6f-MapleMonoNLSL-TTF-8.0-beta.2
+/nix/store/yhpf7a3a8is7pf7n3mzcmwbwwm2vz1av-MapleMonoNLSL-TTF-AutoHint-8.0-beta.2
+/nix/store/q6d1zcf777grkgznfp5g43a971pwfk12-MapleMonoNLSL-VF-8.0-beta.2
+/nix/store/0ac9g86nqr565bnphpcn0ps7h4xsz0a2-MapleMonoNLSL-Woff2-8.0-beta.2
+/nix/store/8vrw6sn7axa279f67j99v20cqz9kczqd-MapleMonoNormal-NF-8.0-beta.2
+/nix/store/07d5sybb16bpla0mvn4yd3s4xn951xbl-MapleMonoNormal-NF-CN-8.0-beta.2
+/nix/store/7v1i5arqg3l126am3s3z1lg4i7591smz-MapleMonoNormal-NF-CN-VF-8.0-beta.2
+/nix/store/iaxwqbajzkmxqz359460cw13a44q33qm-MapleMonoNormal-NF-CN-unhinted-8.0-beta.2
+/nix/store/wavm9sxybh4sbc2b1g0kjcd1i92wi4yw-MapleMonoNormal-NF-JP-8.0-beta.2
+/nix/store/xn6zr0alz07z6r3im0bhfsdpc0nanjqs-MapleMonoNormal-NF-JP-VF-8.0-beta.2
+/nix/store/mfsxs8clica2k7nj42jafnksgd2ndr83-MapleMonoNormal-NF-JP-unhinted-8.0-beta.2
+/nix/store/snkzv1jmg4bzh4cm0ynnabsgn0r3p7x3-MapleMonoNormal-NF-KR-8.0-beta.2
+/nix/store/zkjyb1ar6lm5fhkl40j3c72fvwsq6p58-MapleMonoNormal-NF-KR-VF-8.0-beta.2
+/nix/store/h83skgn4mwr61fa3y1bv2d7v2n4ri4az-MapleMonoNormal-NF-KR-unhinted-8.0-beta.2
+/nix/store/hg46amffcvdxbc6vj4446i2xkgr2c08l-MapleMonoNormal-NF-TC-8.0-beta.2
+/nix/store/y9kb8b0vpgw1yzzax0flr6j43s6vdvr0-MapleMonoNormal-NF-TC-VF-8.0-beta.2
+/nix/store/8jnk0gp7s5qgajy9khm1v5y3bw8jldxd-MapleMonoNormal-NF-TC-unhinted-8.0-beta.2
+/nix/store/c1lmb6kndhwbrfx71spg8aq11nzk8b1y-MapleMonoNormal-NF-VF-8.0-beta.2
+/nix/store/0slbmc2lfi01nln9iwx503mm0k2baqxr-MapleMonoNormal-NF-unhinted-8.0-beta.2
+/nix/store/lz4zijl5ddfh73z1lpcnrczw19njdj86-MapleMonoNormal-NFMono-unhinted-8.0-beta.2
+/nix/store/sgks1rrlrywrdz05m0vdclcafkn41v8a-MapleMonoNormal-NFPropo-unhinted-8.0-beta.2
+/nix/store/d1hxsbs9v064m1v356f1r6l8q2v2xzc3-MapleMonoNormal-OTF-8.0-beta.2
+/nix/store/v6ifg9zs1smvp1yhxf94nhvvv91bjvci-MapleMonoNormal-TTF-8.0-beta.2
+/nix/store/yy8bg52khyp71591ph60pfd8msn02j3s-MapleMonoNormal-TTF-AutoHint-8.0-beta.2
+/nix/store/f2prxwi43km7ss8w37jh7jybng9643za-MapleMonoNormal-VF-8.0-beta.2
+/nix/store/1w84fbk1cmbjj1jnyf954cs7gwmmybfg-MapleMonoNormal-Woff2-8.0-beta.2
+/nix/store/x1qighgvzp97fqaj710p2459hldbdqw0-MapleMonoNormalNL-NF-8.0-beta.2
+/nix/store/phglnp6flncmp645nx4gqgrndky2n4pr-MapleMonoNormalNL-NF-CN-8.0-beta.2
+/nix/store/ncp5vv4iw33sn46ymcrqcmjm9ay4r6ds-MapleMonoNormalNL-NF-CN-VF-8.0-beta.2
+/nix/store/vxzd9lrzc9wi9jr2lw1qqm76jz654c6q-MapleMonoNormalNL-NF-CN-unhinted-8.0-beta.2
+/nix/store/7i9mx8b346jcqihaqj0avkss3wh5xf6n-MapleMonoNormalNL-NF-JP-8.0-beta.2
+/nix/store/1hybxx5ylh6cck3w4nw5rm1b8v66wgid-MapleMonoNormalNL-NF-JP-VF-8.0-beta.2
+/nix/store/7apbibf8b0iq4nq5amh3ri5fjdxkffsn-MapleMonoNormalNL-NF-JP-unhinted-8.0-beta.2
+/nix/store/gr05hma5ln37rrlk1fpnlzf1qc46apjl-MapleMonoNormalNL-NF-KR-8.0-beta.2
+/nix/store/g7yz7rv6pyrz189vh1nf25zfwnrnsg2q-MapleMonoNormalNL-NF-KR-VF-8.0-beta.2
+/nix/store/31lsnbz2a3zvf81p3x5gba9d54b0lhv6-MapleMonoNormalNL-NF-KR-unhinted-8.0-beta.2
+/nix/store/mg3vb4yvix5dbc417i5z808aqcy983pw-MapleMonoNormalNL-NF-TC-8.0-beta.2
+/nix/store/1am4l8kmya904ji49mamk803bnggabrn-MapleMonoNormalNL-NF-TC-VF-8.0-beta.2
+/nix/store/6lmiksrp07dgh3j60njzfj9y0mkr787l-MapleMonoNormalNL-NF-TC-unhinted-8.0-beta.2
+/nix/store/a00lvz04prb4qnywfz2z8v4kvkz3d2hi-MapleMonoNormalNL-NF-VF-8.0-beta.2
+/nix/store/26yg1x7gplbqsm7qarjr1ylkmawswzpv-MapleMonoNormalNL-NF-unhinted-8.0-beta.2
+/nix/store/b6yhzyyab0va2z9w7wf95l6d9fy0630g-MapleMonoNormalNL-NFMono-unhinted-8.0-beta.2
+/nix/store/vd71r5aa4xswb6vxm94i06y4vyhayjd0-MapleMonoNormalNL-NFPropo-unhinted-8.0-beta.2
+/nix/store/8mr7pz6q5fbmbpn7rjkdjswjqz5havvm-MapleMonoNormalNL-OTF-8.0-beta.2
+/nix/store/vf038wx4ca1v9x0nxyrb40wy2343plh6-MapleMonoNormalNL-TTF-8.0-beta.2
+/nix/store/rjjxb7w73azcjl7p7sizvmfdxplwv052-MapleMonoNormalNL-TTF-AutoHint-8.0-beta.2
+/nix/store/p6d9czgnk2xacsvbq0amlssszy2mq9qp-MapleMonoNormalNL-VF-8.0-beta.2
+/nix/store/7hsb4958pcx1cg58a50z8kdhyw13cvwn-MapleMonoNormalNL-Woff2-8.0-beta.2
+/nix/store/b8gwn3c86kjx8cln0ac7sygwd6xq93mz-MapleMonoNormalNLSL-NF-8.0-beta.2
+/nix/store/9ck4nvcqi48yqg4sajq3d6v65gxnfbq8-MapleMonoNormalNLSL-NF-CN-8.0-beta.2
+/nix/store/fwhgaxf5xqwyrnsd40pd6n8vyzn017s3-MapleMonoNormalNLSL-NF-CN-VF-8.0-beta.2
+/nix/store/n5qclgg5nn9jwqf5jawcyal9snr4ghwk-MapleMonoNormalNLSL-NF-CN-unhinted-8.0-beta.2
+/nix/store/8zfg0zs1z7n7clh9swisrw7pyrm040al-MapleMonoNormalNLSL-NF-JP-8.0-beta.2
+/nix/store/hdi6pp9v1aza48l2gf1zb4ipqwdkqq01-MapleMonoNormalNLSL-NF-JP-VF-8.0-beta.2
+/nix/store/d147m2zl7n1zjykyvdp3w8wjb2yv0ang-MapleMonoNormalNLSL-NF-JP-unhinted-8.0-beta.2
+/nix/store/cj5wykw1nm1l1vs4q8k754dvvbzhvh5q-MapleMonoNormalNLSL-NF-KR-8.0-beta.2
+/nix/store/cs3xj9iriahgih4z42hg551kz2nz7328-MapleMonoNormalNLSL-NF-KR-VF-8.0-beta.2
+/nix/store/xzgzdmskmv8nyiviidbgfkvxji796dgm-MapleMonoNormalNLSL-NF-KR-unhinted-8.0-beta.2
+/nix/store/zfd1s847npppapxkwhigxgprf5xbq8xs-MapleMonoNormalNLSL-NF-TC-8.0-beta.2
+/nix/store/hiri91f52ncjh53c5h8j4ymk0dllfibg-MapleMonoNormalNLSL-NF-TC-VF-8.0-beta.2
+/nix/store/vp5lipwdk9dr8cy4cc9wq0z41lnm6zvj-MapleMonoNormalNLSL-NF-TC-unhinted-8.0-beta.2
+/nix/store/rrfz9v7n4v86gd8pibmpqig11vk7wqkv-MapleMonoNormalNLSL-NF-VF-8.0-beta.2
+/nix/store/fpsigqy3qj68zmbj7m0qv2rb46vaqclp-MapleMonoNormalNLSL-NF-unhinted-8.0-beta.2
+/nix/store/7ghcw029yqwz2fg5wrvydzmr8fnq68vq-MapleMonoNormalNLSL-NFMono-unhinted-8.0-beta.2
+/nix/store/3vk9azizrrwqam9qmbi7ya7hsl0am2id-MapleMonoNormalNLSL-NFPropo-unhinted-8.0-beta.2
+/nix/store/aqx43xdc7rv3db6xlcnj3bg776jcafpi-MapleMonoNormalNLSL-OTF-8.0-beta.2
+/nix/store/7dx0wrry1bcyfdp363nb53qigjmp2yz8-MapleMonoNormalNLSL-TTF-8.0-beta.2
+/nix/store/y041k8fdnzncmslrriaarwrg6w2hg1gv-MapleMonoNormalNLSL-TTF-AutoHint-8.0-beta.2
+/nix/store/r0iw6s8xwnlgiypkq4p85waksj4yhyii-MapleMonoNormalNLSL-VF-8.0-beta.2
+/nix/store/5vaysf257h748a2djlsw67jlxdsclakd-MapleMonoNormalNLSL-Woff2-8.0-beta.2
+/nix/store/y4ydc5nspb55hh7fayrm7flydrz1arf1-MapleMonoNormalSL-NF-8.0-beta.2
+/nix/store/33gbpdjibyp28sm722fyyxham0p681x8-MapleMonoNormalSL-NF-CN-8.0-beta.2
+/nix/store/x6vnk7dmjkia6dv4ga51j32vf9ar7y1v-MapleMonoNormalSL-NF-CN-VF-8.0-beta.2
+/nix/store/71n8c86flipczp3lyzi96slzs3kxyyb3-MapleMonoNormalSL-NF-CN-unhinted-8.0-beta.2
+/nix/store/i52nq2aci8vsd3ridb0gwjzqxxg52zcr-MapleMonoNormalSL-NF-JP-8.0-beta.2
+/nix/store/ap3cddqz6gdhphgh2n8adfxwpbdl6ha3-MapleMonoNormalSL-NF-JP-VF-8.0-beta.2
+/nix/store/23ylcqg6b3fk7c0b203f40ry30xlcj8w-MapleMonoNormalSL-NF-JP-unhinted-8.0-beta.2
+/nix/store/7ir2l9750xi8pfj54x4djh3k0jn6n50y-MapleMonoNormalSL-NF-KR-8.0-beta.2
+/nix/store/xj0pzhssr1z06is60285n933w7swmqh9-MapleMonoNormalSL-NF-KR-VF-8.0-beta.2
+/nix/store/c0b67j1y402v82kywy2kah5syln9c1pr-MapleMonoNormalSL-NF-KR-unhinted-8.0-beta.2
+/nix/store/4yh3x9cmwj4y7bc63p1fy34d3qyplfin-MapleMonoNormalSL-NF-TC-8.0-beta.2
+/nix/store/6p65hs48lgcvipa9fq5cqxm55ajgg6k7-MapleMonoNormalSL-NF-TC-VF-8.0-beta.2
+/nix/store/ylq6fhishcqjkk2a8zp25rrzy7x05j6x-MapleMonoNormalSL-NF-TC-unhinted-8.0-beta.2
+/nix/store/k70li7n1c2xpnvs9ryyz3vzw9z4aqc9j-MapleMonoNormalSL-NF-VF-8.0-beta.2
+/nix/store/7b0vfqk5hc9vccyp7q3v94vd7nyf6qiy-MapleMonoNormalSL-NF-unhinted-8.0-beta.2
+/nix/store/4v3njzs8ab6rirhm1wbzhbx74g9f19gp-MapleMonoNormalSL-NFMono-unhinted-8.0-beta.2
+/nix/store/1vrrimb0irdfnr234glxgacap10bghvi-MapleMonoNormalSL-NFPropo-unhinted-8.0-beta.2
+/nix/store/lk4p09yg6qc55ggxv7qfpsr7hcljb0mx-MapleMonoNormalSL-OTF-8.0-beta.2
+/nix/store/ldrg611l99b1krjcc12sph2fgx9vyy8g-MapleMonoNormalSL-TTF-8.0-beta.2
+/nix/store/c2ra9wg5fbgnifcdac87rmp427pf28p1-MapleMonoNormalSL-TTF-AutoHint-8.0-beta.2
+/nix/store/3zq6chbgm3kd52mkmk75w1q1063s71yd-MapleMonoNormalSL-VF-8.0-beta.2
+/nix/store/6ij130m08fd64q8dkfqyw3bjakrrjl9p-MapleMonoNormalSL-Woff2-8.0-beta.2
+/nix/store/585sy7llzhya34hapy2cvfagw2wc835s-MapleMono-OTF-8.0-beta.2
+/nix/store/w8ls876s99gnixk68flfs67ll92bvbf2-MapleMonoSL-NF-8.0-beta.2
+/nix/store/zk7nrndbwvki05ab8g4npf5i12k3xpqr-MapleMonoSL-NF-CN-8.0-beta.2
+/nix/store/7cla02vshgg8c5qmbz1k19br0k89vqvl-MapleMonoSL-NF-CN-VF-8.0-beta.2
+/nix/store/fl1gnwhbdic605l3ph62kxqrjy97fvq0-MapleMonoSL-NF-CN-unhinted-8.0-beta.2
+/nix/store/4vpnscchzqhn4annrqd8cfm82rwvdvmw-MapleMonoSL-NF-JP-8.0-beta.2
+/nix/store/srn9z6451qsbjvcaqkvwglgafq69b2pj-MapleMonoSL-NF-JP-VF-8.0-beta.2
+/nix/store/iymbgl25z36xggx9rpmdk5bc7x9spd8k-MapleMonoSL-NF-JP-unhinted-8.0-beta.2
+/nix/store/7fphinbjx4xlcphawb1fw5d59gx4ik78-MapleMonoSL-NF-KR-8.0-beta.2
+/nix/store/hw3klakrzcbkwnj37fb0cxy6xy8ca8fi-MapleMonoSL-NF-KR-VF-8.0-beta.2
+/nix/store/vd9032qqdga890i5cpmgci4bcrd3banj-MapleMonoSL-NF-KR-unhinted-8.0-beta.2
+/nix/store/y667hfi5nmypdr84zqrfkkwy26q4sh4w-MapleMonoSL-NF-TC-8.0-beta.2
+/nix/store/p3rzjhcgig61xhfxb56nhc9x30q013f8-MapleMonoSL-NF-TC-VF-8.0-beta.2
+/nix/store/pw5pwh1g357v7cw7hv9jqslhl18bk07z-MapleMonoSL-NF-TC-unhinted-8.0-beta.2
+/nix/store/bz564camiryjmvns7nbif0zhpm1bfhkz-MapleMonoSL-NF-VF-8.0-beta.2
+/nix/store/4ma9hh0yxlr2aq75246ncg78blxyynpi-MapleMonoSL-NF-unhinted-8.0-beta.2
+/nix/store/p05dfp1c5r5jzqrfn6x70j2l8mncz22g-MapleMonoSL-NFMono-unhinted-8.0-beta.2
+/nix/store/sa11yfb8mz7pwqcsc8i3kyrsb87dkvjv-MapleMonoSL-NFPropo-unhinted-8.0-beta.2
+/nix/store/47m7ncz3n21chpv6bzp6ic9568m3j0ci-MapleMonoSL-OTF-8.0-beta.2
+/nix/store/bhmmbda6vhk58z52i0205n42vvqnqsb8-MapleMonoSL-TTF-8.0-beta.2
+/nix/store/5pyyz2k0jn4bwymfpykgyvy6iaiiz330-MapleMonoSL-TTF-AutoHint-8.0-beta.2
+/nix/store/5f6rk19hyvj5pk8c0kpz2hgj8mbskgmw-MapleMonoSL-VF-8.0-beta.2
+/nix/store/g949q9nvi4nydm81zkncp9yhfrac3fwc-MapleMonoSL-Woff2-8.0-beta.2
+/nix/store/x9glhywx4jjj4vmh6n1hwbcbkzxl6dc4-MapleMono-TTF-8.0-beta.2
+/nix/store/jbz3sb44xp167mddgz3mkzf8my5mxzwi-MapleMono-TTF-AutoHint-8.0-beta.2
+/nix/store/18y7xli5nh72ya8y3p56x60qy5ix745i-MapleMono-VF-8.0-beta.2
+/nix/store/2chbh6fpy6cmakyl0pgir5b3wprl7l7r-MapleMono-Woff2-8.0-beta.2
+```
