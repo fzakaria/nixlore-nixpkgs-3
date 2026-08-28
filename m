@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] home-assistant-custom-components.gtfs-realtime: 0.4.14 -> 0.4.15
-Date: Fri, 28 Aug 2026 20:55:21 +0000
-Message-ID: <557507.patch.caa848d00126@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] widelands-unwrapped: drop unused lua input
+Date: Fri, 28 Aug 2026 20:55:22 +0000
+Message-ID: <557507.patch.ade95c5d7e24@nixpkgs.nixlore.dev>
 In-Reply-To: <557507@nixpkgs.nixlore.dev>
 References: <557507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/caa848d001268eaeca95ade6a7ade845d48e7a95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/ade95c5d7e247da89d1425ba03b3350d5432391e
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260828205521.e6Ce7iXh8P1VV7SPQLgsbZ4Y8yU-7NoRgWj6ry61iVI@z>
 
+Widelands builds its bundled Eris, a Lua 5.3 fork, from
+src/third_party/eris and never looks for a system Lua, so the
+lua5_2_compat input is never used.
+
+Part of https://github.com/NixOS/nixpkgs/issues/570322.
+
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- .../custom-components/gtfs-realtime/package.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/wi/widelands-unwrapped/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix b/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix
-index b640011eaf22..7ba852f92f49 100644
---- a/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix
-@@ -13,13 +13,13 @@
- buildHomeAssistantComponent rec {
-   owner = "bcpearce";
-   domain = "gtfs_realtime";
--  version = "0.4.14";
-+  version = "0.4.15";
+diff --git a/pkgs/by-name/wi/widelands-unwrapped/package.nix b/pkgs/by-name/wi/widelands-unwrapped/package.nix
+index 8dc0e09f3ddf..bdecf3873e87 100644
+--- a/pkgs/by-name/wi/widelands-unwrapped/package.nix
++++ b/pkgs/by-name/wi/widelands-unwrapped/package.nix
+@@ -17,7 +17,6 @@
+   icu,
+   installShellFiles,
+   libpng,
+-  lua5_2_compat,
+   python3,
+   zlib,
+   minizip,
+@@ -27,9 +26,6 @@
+   libxext,
+   libx11,
+ }:
+-let
+-  lua = lua5_2_compat;
+-in
  
-   src = fetchFromGitHub {
-     owner = "bcpearce";
-     repo = "homeassistant-gtfs-realtime";
-     tag = version;
--    hash = "sha256-tVgMTLnkOeeXKskxf8dvCuaBDKZS+L3UNK5L/GvjkEc=";
-+    hash = "sha256-uz0UB1BX2eVkNu/dSdKInwtNvKWzE4VDzuxayjU+7co=";
-   };
- 
-   dependencies = [ gtfs-station-stop ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "widelands-unwrapped";
+@@ -74,7 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
+     glew
+     icu
+     libpng
+-    lua
+     zlib
+     minizip
+     asio
