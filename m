@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/92] home-assistant-custom-components.gtfs-realtime: 0.4.14 -> 0.4.15
-Date: Fri, 28 Aug 2026 20:55:10 +0000
-Message-ID: <557507.patch.caa848d00126@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/92] broot: 1.63.0 -> 1.64.0
+Date: Fri, 28 Aug 2026 20:55:11 +0000
+Message-ID: <557507.patch.cf47f778ea8a@nixpkgs.nixlore.dev>
 In-Reply-To: <557507@nixpkgs.nixlore.dev>
 References: <557507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/caa848d001268eaeca95ade6a7ade845d48e7a95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/cf47f778ea8a09020bea908c7ff16393f0dbe06f
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../custom-components/gtfs-realtime/package.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/br/broot/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix b/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix
-index b640011eaf22..7ba852f92f49 100644
---- a/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix
-@@ -13,13 +13,13 @@
- buildHomeAssistantComponent rec {
-   owner = "bcpearce";
-   domain = "gtfs_realtime";
--  version = "0.4.14";
-+  version = "0.4.15";
+diff --git a/pkgs/by-name/br/broot/package.nix b/pkgs/by-name/br/broot/package.nix
+index 6ec6a212f203..b7db82353ffe 100644
+--- a/pkgs/by-name/br/broot/package.nix
++++ b/pkgs/by-name/br/broot/package.nix
+@@ -14,16 +14,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "broot";
+-  version = "1.63.0";
++  version = "1.64.0";
  
    src = fetchFromGitHub {
-     owner = "bcpearce";
-     repo = "homeassistant-gtfs-realtime";
-     tag = version;
--    hash = "sha256-tVgMTLnkOeeXKskxf8dvCuaBDKZS+L3UNK5L/GvjkEc=";
-+    hash = "sha256-uz0UB1BX2eVkNu/dSdKInwtNvKWzE4VDzuxayjU+7co=";
+     owner = "Canop";
+     repo = "broot";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2fwZV2dxcsSon8jBEKSTXbYlsio4Zz1/JahfYwK2CDE=";
++    hash = "sha256-sFSI9WfLUDIBQoqif68sGWZocpBiOnZy4D8qNmtkWGg=";
    };
  
-   dependencies = [ gtfs-station-stop ];
+-  cargoHash = "sha256-s9RsLVDBgnzlkUSKhCjXoqWBNuwzunh/hpHVtE1koG0=";
++  cargoHash = "sha256-Xfp70dxLtj+5d2pUh2UE6648Pqp3KxToZyVGwYXn3ms=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
