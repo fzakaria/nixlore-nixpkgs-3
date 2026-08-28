@@ -1,31 +1,18 @@
-From: "Eman Resu" <elevenaka11@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 92/92] make-derivation: avoid removeAttrs if raw outputChecks are empty
-Date: Fri, 28 Aug 2026 20:55:58 +0000
-Message-ID: <557507.patch.8ce7201e8efb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/92] make-derivation: cleanup structuredAttrs logic
+Date: Fri, 28 Aug 2026 21:00:18 +0000
+Message-ID: <557507.r5055042049@nixpkgs.nixlore.dev>
 In-Reply-To: <557507@nixpkgs.nixlore.dev>
 References: <557507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/8ce7201e8efb1974863a55169725f86928c26f07
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507#pullrequestreview-5055042049
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260828210018.-pB-GhaQx2J2CpiSDp6NZEw-mqapyZRtJcarsxNG1wA@z>
 
----
- pkgs/stdenv/generic/make-derivation.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index a107492eb444..e1d2225199b1 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -863,7 +863,7 @@ let
-                     # the debug output which could carry references, but
-                     # that's "normal". Notably it symlinks to the source.
-                     # So disable reference checking for the debug output
--                    if separateDebugInfo' && name == "debug" then
-+                    if raw != { } && separateDebugInfo' && name == "debug" then
-                       removeAttrs raw referenceCheckingAttrsToRemove
-                     else
-                       raw;
+The PR's base branch is set to `master`, but this PR causes 79242 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
