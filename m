@@ -1,34 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/92] knowsmore: patch version
-Date: Fri, 28 Aug 2026 20:55:00 +0000
-Message-ID: <557507.patch.bae3d9aa9cde@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/92] modelscan: add pyprojectVersionPatchHook
+Date: Fri, 28 Aug 2026 20:55:01 +0000
+Message-ID: <557507.patch.9e444c487e96@nixpkgs.nixlore.dev>
 In-Reply-To: <557507@nixpkgs.nixlore.dev>
 References: <557507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/bae3d9aa9cdee8a4bb5d1c7d886a464cbbe6a4bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/9e444c487e96663bf4194e6576c51987fc219eb4
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/kn/knowsmore/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/mo/modelscan/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/kn/knowsmore/package.nix b/pkgs/by-name/kn/knowsmore/package.nix
-index 6b08c16dc3bb..d0c5647a6e38 100644
---- a/pkgs/by-name/kn/knowsmore/package.nix
-+++ b/pkgs/by-name/kn/knowsmore/package.nix
-@@ -16,6 +16,11 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     hash = "sha256-duNYODXWYAXAx6zjhtmiHNdImipJsGoalpfVpnuAzq4=";
-   };
+diff --git a/pkgs/by-name/mo/modelscan/package.nix b/pkgs/by-name/mo/modelscan/package.nix
+index d6d26b950e93..2affa1748d55 100644
+--- a/pkgs/by-name/mo/modelscan/package.nix
++++ b/pkgs/by-name/mo/modelscan/package.nix
+@@ -26,6 +26,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     poetry-dynamic-versioning
+   ];
  
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail 'version=meta["__version__"],' 'version="${finalAttrs.version}",'
-+  '';
++  nativeBuildInputs = with python3.pkgs; [ pyprojectVersionPatchHook ];
 +
-   pythonRelaxDeps = [
-     "neo4j"
-     "urllib3"
+   dependencies = with python3.pkgs; [
+     click
+     numpy
