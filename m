@@ -1,44 +1,34 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/92] python3Packages.related: migrate to finalAttrs
-Date: Fri, 28 Aug 2026 20:54:54 +0000
-Message-ID: <557507.patch.6af5c724a68b@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/92] python3Packages.aiobiketrax: relax python-dateutil
+Date: Fri, 28 Aug 2026 20:54:55 +0000
+Message-ID: <557507.patch.6a62ec235c73@nixpkgs.nixlore.dev>
 In-Reply-To: <557507@nixpkgs.nixlore.dev>
 References: <557507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/6af5c724a68b3f024fe4de2b93fa71d2ce13b842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/6a62ec235c73a8c2d8bdeade43503a170eb0468d
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/related/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aiobiketrax/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/related/default.nix b/pkgs/development/python-modules/related/default.nix
-index 46944acdb73e..966915b532bb 100644
---- a/pkgs/development/python-modules/related/default.nix
-+++ b/pkgs/development/python-modules/related/default.nix
-@@ -10,13 +10,13 @@
-   six,
- }:
+diff --git a/pkgs/development/python-modules/aiobiketrax/default.nix b/pkgs/development/python-modules/aiobiketrax/default.nix
+index f521f8b1c7ef..0f1abf033e2f 100644
+--- a/pkgs/development/python-modules/aiobiketrax/default.nix
++++ b/pkgs/development/python-modules/aiobiketrax/default.nix
+@@ -28,7 +28,10 @@ buildPythonPackage rec {
+       --replace-fail "auth0.v3" "auth0"
+   '';
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "related";
-   version = "0.7.3";
-   pyproject = true;
+-  pythonRelaxDeps = [ "auth0-python" ];
++  pythonRelaxDeps = [
++    "auth0-python"
++    "python-dateutil"
++  ];
  
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-IqmbqAW6PubN9GBXrMs5Je4u1XkgLl9camSGNrlrFJA=";
-   };
+   build-system = [ poetry-core ];
  
-@@ -71,4 +71,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
