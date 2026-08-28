@@ -1,16 +1,16 @@
 From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] past-time: 0.4.0 -> 0.5.0 (#610158)
-Date: Fri, 28 Aug 2026 20:55:57 +0000
-Message-ID: <557507.patch.0703b4d82502@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python3Packages.aioelectricitymaps: 1.2.1 -> 1.2.2 (#610191)
+Date: Fri, 28 Aug 2026 20:55:58 +0000
+Message-ID: <557507.patch.a6227e71271a@nixpkgs.nixlore.dev>
 In-Reply-To: <557507@nixpkgs.nixlore.dev>
 References: <557507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/0703b4d825029650c8dfbc375ff12d3b1a3b6b36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/a6227e71271a96849c6b4305119f5a136c4ea751
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260828205557.BVksW67YyXcxg0HanI4SK690qhM4yW2KXftkuHiTpt0@z>
+Message-ID: <20260828205558.6yEpoF3sh-5SZ46xfaFvwiDZ6iMYgzcvijf_D5BxLdo@z>
 
-[nixlore: commit 0703b4d825029650c8dfbc375ff12d3b1a3b6b36 is a merge and has no patch of its own.]
+[nixlore: commit a6227e71271a96849c6b4305119f5a136c4ea751 is a merge and has no patch of its own.]
