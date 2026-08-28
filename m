@@ -1,56 +1,75 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 88/92] make-derivation: use empty debug checks for structuredAttrs
-Date: Fri, 28 Aug 2026 20:55:54 +0000
-Message-ID: <557507.patch.410765012ce1@nixpkgs.nixlore.dev>
+Subject: [PATCH 89/92] make-derivation: don't create null attributes instead of filtering them
+Date: Fri, 28 Aug 2026 20:55:55 +0000
+Message-ID: <557507.patch.3dfdaeeee9f6@nixpkgs.nixlore.dev>
 In-Reply-To: <557507@nixpkgs.nixlore.dev>
 References: <557507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/410765012ce173cfd927880c6dd2187ea5e4b27f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/3dfdaeeee9f6d7c1e6f003b7e295fd67652f08a5
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/make-derivation.nix | 20 ++------------------
- 1 file changed, 2 insertions(+), 18 deletions(-)
+ pkgs/stdenv/generic/make-derivation.nix | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 73f980fd018a..fca36652e467 100644
+index fca36652e467..fb4929ee823d 100644
 --- a/pkgs/stdenv/generic/make-derivation.nix
 +++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -131,14 +131,6 @@ let
-     ./default-builder.sh
-   ];
- 
--  cachedOutputChecks = {
--    out = { };
--  };
--  debugCachedOutputChecks = {
--    out = { };
--    debug = { };
--  };
--
-   # Turn a derivation into its outPath without a string context attached.
-   # See the comment at the usage site.
-   unsafeDerivationToUntrackedOutpath =
-@@ -838,16 +830,8 @@ let
+@@ -19,7 +19,6 @@ let
+     elem
+     extendDerivation
+     filter
+-    filterAttrs
+     foldl'
+     getDev
+     head
+@@ -211,14 +210,18 @@ let
+     # having to wait while nix builds a derivation that might not be used.
+     # See also https://github.com/NixOS/nix/issues/4629
+     {
+-      ${if (attrs ? disallowedReferences) then "disallowedReferences" else null} =
++      ${if attrs ? disallowedReferences then "disallowedReferences" else null} =
+         map unsafeDerivationToUntrackedOutpath attrs.disallowedReferences;
+-      ${if (attrs ? disallowedRequisites) then "disallowedRequisites" else null} =
++      ${if attrs ? disallowedRequisites then "disallowedRequisites" else null} =
+         map unsafeDerivationToUntrackedOutpath attrs.disallowedRequisites;
+-      ${if (attrs ? allowedReferences) then "allowedReferences" else null} =
+-        mapNullable unsafeDerivationToUntrackedOutpath attrs.allowedReferences;
+-      ${if (attrs ? allowedRequisites) then "allowedRequisites" else null} =
+-        mapNullable unsafeDerivationToUntrackedOutpath attrs.allowedRequisites;
++      ${
++        if attrs ? allowedReferences && attrs.allowedReferences != null then "allowedReferences" else null
++      } =
++        unsafeDerivationToUntrackedOutpath attrs.allowedReferences;
++      ${
++        if attrs ? allowedRequisites && attrs.allowedRequisites != null then "allowedRequisites" else null
++      } =
++        unsafeDerivationToUntrackedOutpath attrs.allowedRequisites;
+     };
+ in
+ config:
+@@ -828,9 +831,8 @@ let
+           ${if __structuredAttrs then "outputChecks" else null} =
+             let
                attrsOutputChecks = makeOutputChecks attrs;
-               attrsOutputChecksFiltered = filterAttrs (_: v: v != null) attrsOutputChecks;
+-              attrsOutputChecksFiltered = filterAttrs (_: v: v != null) attrsOutputChecks;
              in
--            # to avoid the listToAttrs in most common situations, we replicate
--            # what it would produce for most derivations. this can be improved
--            # in the future at the cost of a mass rebuild - empty attrsets for
--            # each output is a noop
--            if
--              !attrs ? outputs
--              && !attrs ? outputChecks
--              && (attrsOutputChecks == { } || attrsOutputChecksFiltered == { })
--            then
--              if separateDebugInfo' then debugCachedOutputChecks else cachedOutputChecks
-+            if !attrs ? outputChecks && (attrsOutputChecks == { } || attrsOutputChecksFiltered == { }) then
-+              { }
+-            if !attrs ? outputChecks && (attrsOutputChecks == { } || attrsOutputChecksFiltered == { }) then
++            if !attrs ? outputChecks && attrsOutputChecks == { } then
+               { }
              else
                listToAttrs (
-                 map (name: {
+@@ -839,7 +841,7 @@ let
+                   value =
+                     let
+                       raw = zipAttrsWith (_: concatLists) [
+-                        attrsOutputChecksFiltered
++                        attrsOutputChecks
+                         (makeOutputChecks (attrs.outputChecks.${name} or { }))
+                       ];
+                     in
