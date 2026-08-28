@@ -1,15 +1,15 @@
 From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 80/92] koodousfinder: fix build (#610156)
-Date: Fri, 28 Aug 2026 20:55:46 +0000
-Message-ID: <557507.patch.3320f6f9e939@nixpkgs.nixlore.dev>
+Subject: [PATCH 81/92] knowsmore: patch version (#610151)
+Date: Fri, 28 Aug 2026 20:55:47 +0000
+Message-ID: <557507.patch.9f7010269eef@nixpkgs.nixlore.dev>
 In-Reply-To: <557507@nixpkgs.nixlore.dev>
 References: <557507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/3320f6f9e939c7e3f7518e211c6ee55c556a2a5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/9f7010269eefd1e43fd08daf66e9dea5ebbd33b0
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3320f6f9e939c7e3f7518e211c6ee55c556a2a5f is a merge and has no patch of its own.]
+[nixlore: commit 9f7010269eefd1e43fd08daf66e9dea5ebbd33b0 is a merge and has no patch of its own.]
