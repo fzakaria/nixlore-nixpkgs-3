@@ -1,73 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/92] offensive-azure: modernize
-Date: Fri, 28 Aug 2026 20:55:03 +0000
-Message-ID: <557507.patch.0da575052612@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/92] past-time: 0.4.0 -> 0.5.0
+Date: Fri, 28 Aug 2026 20:55:04 +0000
+Message-ID: <557507.patch.65c314b81fb4@nixpkgs.nixlore.dev>
 In-Reply-To: <557507@nixpkgs.nixlore.dev>
 References: <557507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/0da57505261285efe1007a78f0370232d3d33d64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/65c314b81fb41c41b5ab1e301a784708fcdfd984
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/of/offensive-azure/package.nix | 29 ++++++++-------------
- 1 file changed, 11 insertions(+), 18 deletions(-)
+Diff: https://github.com/fabaff/past-time/compare/0.4.0...0.5.0
 
-diff --git a/pkgs/by-name/of/offensive-azure/package.nix b/pkgs/by-name/of/offensive-azure/package.nix
-index cdc24cd6ffe2..2b08cf6d3610 100644
---- a/pkgs/by-name/of/offensive-azure/package.nix
-+++ b/pkgs/by-name/of/offensive-azure/package.nix
-@@ -13,15 +13,20 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+Changelog: https://github.com/fabaff/past-time/releases/tag/0.5.0
+---
+ pkgs/by-name/pa/past-time/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pa/past-time/package.nix b/pkgs/by-name/pa/past-time/package.nix
+index 1441882d7f7e..730c9ff1c6e4 100644
+--- a/pkgs/by-name/pa/past-time/package.nix
++++ b/pkgs/by-name/pa/past-time/package.nix
+@@ -6,14 +6,14 @@
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "past-time";
+-  version = "0.4.0";
++  version = "0.5.0";
+   pyproject = true;
+ 
    src = fetchFromGitHub {
-     owner = "blacklanternsecurity";
-     repo = "offensive-azure";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-5JHix+/uGGhXM89VLimI81g4evci5ZUtNV1c1xopjuI=";
+     owner = "fabaff";
+     repo = "past-time";
+     tag = finalAttrs.version;
+-    hash = "sha256-1t43GAcA3Dd5F2xO0JMmq8f5cbmmcO2I7TIGaVa1ebw=";
++    hash = "sha256-35hWP+y4+qQet5zls5tTKkXOn09jSwTP2yBTnR5/fyA=";
    };
  
--  nativeBuildInputs = with python3.pkgs; [
--    poetry-core
-+  pythonRelaxDeps = [
-+    "python-whois"
-+    "pycryptodome"
-   ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  pythonRemoveDeps = [ "uuid" ];
-+
-+  build-system = with python3.pkgs; [ poetry-core ];
-+
-+  dependencies = with python3.pkgs; [
-     certifi
-     charset-normalizer
-     colorama
-@@ -30,23 +35,11 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     pycryptodome
-     python-whois
-     requests
--    requests
-   ];
- 
--  nativeCheckInputs = with python3.pkgs; [
--    pytestCheckHook
--  ];
--
--  postPatch = ''
--    # Use default Python module
--    substituteInPlace pyproject.toml \
--      --replace 'uuid = "^1.30"' "" \
--      --replace 'python-whois = "^0.7.3"' 'python-whois = "*"'
--  '';
-+  nativeCheckInputs = with python3.pkgs; [ pytestCheckHook ];
- 
--  pythonImportsCheck = [
--    "offensive_azure"
--  ];
-+  pythonImportsCheck = [ "offensive_azure" ];
- 
-   meta = {
-     description = "Collection of offensive tools targeting Microsoft Azure";
+   build-system = with python3.pkgs; [ poetry-core ];
