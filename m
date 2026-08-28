@@ -1,148 +1,47 @@
-From: "Philippe Laflamme" <philippe.laflamme@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/92] libretro.armsx2: init at 3.0.4
-Date: Fri, 28 Aug 2026 20:55:08 +0000
-Message-ID: <557507.patch.de1bc00e02a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/92] python3Packages.aioelectricitymaps: 1.2.1 -> 1.2.2
+Date: Fri, 28 Aug 2026 20:55:09 +0000
+Message-ID: <557507.patch.5683c06eefc6@nixpkgs.nixlore.dev>
 In-Reply-To: <557507@nixpkgs.nixlore.dev>
 References: <557507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/de1bc00e02a15a56a32da5414da96b7eff8beeac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/5683c06eefc64f05538fb2eab64faf0f61a7347f
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: pi (gemini-helium)
+Changelog: https://github.com/jpbede/aioelectricitymaps/releases/tag/v1.2.2
 ---
- .../li/libretroPackages/cores/armsx2.nix      | 108 ++++++++++++++++++
- pkgs/by-name/li/libretroPackages/packages.nix |   2 +
- 2 files changed, 110 insertions(+)
- create mode 100644 pkgs/by-name/li/libretroPackages/cores/armsx2.nix
+ .../python-modules/aioelectricitymaps/default.nix        | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/armsx2.nix b/pkgs/by-name/li/libretroPackages/cores/armsx2.nix
-new file mode 100644
-index 000000000000..f538ab6bfe79
---- /dev/null
-+++ b/pkgs/by-name/li/libretroPackages/cores/armsx2.nix
-@@ -0,0 +1,108 @@
-+{
-+  lib,
-+  cmake,
-+  fetchFromGitHub,
-+  mkLibretroCore,
-+  pkg-config,
-+  ninja,
-+  nix-update-script,
-+  llvmPackages,
-+  curl,
-+  dbus,
-+  fontconfig,
-+  freetype,
-+  libjpeg,
-+  libpcap,
-+  libpng,
-+  libwebp,
-+  lz4,
-+  plutosvg,
-+  plutovg,
-+  sdl3,
-+  shaderc,
-+  udev,
-+  vulkan-headers,
-+  zlib,
-+  zstd,
-+}:
-+# ARMSX2's ARM64 code requires Clang for __attribute__((preserve_most))
-+(mkLibretroCore.override { stdenv = llvmPackages.stdenv; }) (finalAttrs: {
-+  core = "armsx2";
-+  version = "3.0.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "ARMSX2";
-+    repo = "ARMSX2";
-+    tag = finalAttrs.version;
-+    hash = "sha256-4674UJfkF9GqcJMKwwysZv/tMDUpYNAnXTbxeEgO12A=";
-+  };
-+
-+  extraNativeBuildInputs = [
-+    cmake
-+    ninja
-+    pkg-config
-+  ];
-+
-+  # all of these are required even when building for libretro
-+  # see cmake/SearchForStuff.cmake
-+  extraBuildInputs = [
-+    curl
-+    dbus
-+    fontconfig
-+    freetype
-+    libjpeg
-+    libpcap
-+    libpng
-+    libwebp
-+    lz4
-+    plutosvg
-+    plutovg
-+    sdl3
-+    shaderc
-+    udev
-+    vulkan-headers
-+    zlib
-+    zstd
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "ENABLE_LIBRETRO" true)
-+    (lib.cmakeBool "ENABLE_QT_UI" false)
-+    (lib.cmakeBool "ENABLE_SDL_FRONTEND" false)
-+    (lib.cmakeBool "ENABLE_GSRUNNER" false)
-+    (lib.cmakeBool "ENABLE_TESTS" false)
-+    (lib.cmakeBool "ENABLE_RECOMPILER_TEST_HOOKS" false)
-+    (lib.cmakeBool "ENABLE_SETCAP" false)
-+    (lib.cmakeBool "USE_BACKTRACE" false)
-+    (lib.cmakeBool "X11_API" false)
-+    (lib.cmakeBool "WAYLAND_API" false)
-+    (lib.cmakeBool "DISABLE_ADVANCE_SIMD" true)
-+    (lib.cmakeBool "CMAKE_DISABLE_PRECOMPILE_HEADERS" true)
-+    (lib.cmakeBool "PACKAGE_MODE" true)
-+    (lib.cmakeFeature "ARMSX2_VERSION" finalAttrs.version)
-+    # Tries to download patches.zip during the build
-+    (lib.cmakeBool "ARMSX2_EMBED_PATCHES" false)
-+  ];
-+
-+  postBuild = "cd bin";
-+
-+  # shaderc is loaded with dlopen
-+  postFixup = ''
-+    patchelf --add-rpath ${lib.getLib shaderc}/lib $out/lib/retroarch/cores/armsx2_libretro.so
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--use-github-releases"
-+      "--version-regex"
-+      "^([0-9.]+)$"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "ARMSX2 PlayStation 2 emulator libretro core";
-+    homepage = "https://github.com/ARMSX2/ARMSX2";
-+    license = lib.licenses.gpl3Plus;
-+    platforms = [ "aarch64-linux" ];
-+  };
-+})
-diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
-index 02857b55b951..9df5f6550780 100644
---- a/pkgs/by-name/li/libretroPackages/packages.nix
-+++ b/pkgs/by-name/li/libretroPackages/packages.nix
-@@ -10,6 +10,8 @@ lib.makeScope newScope (self: {
+diff --git a/pkgs/development/python-modules/aioelectricitymaps/default.nix b/pkgs/development/python-modules/aioelectricitymaps/default.nix
+index 80b7a30b6100..fc71321eb917 100644
+--- a/pkgs/development/python-modules/aioelectricitymaps/default.nix
++++ b/pkgs/development/python-modules/aioelectricitymaps/default.nix
+@@ -16,20 +16,17 @@
  
-   applewin = self.callPackage ./cores/applewin.nix { };
+ buildPythonPackage rec {
+   pname = "aioelectricitymaps";
+-  version = "1.2.1";
++  version = "1.2.2";
+   pyproject = true;
  
-+  armsx2 = self.callPackage ./cores/armsx2.nix { };
-+
-   atari800 = self.callPackage ./cores/atari800.nix { };
+   src = fetchFromGitHub {
+     owner = "jpbede";
+     repo = "aioelectricitymaps";
+     tag = "v${version}";
+-    hash = "sha256-9N99xmCFh9/4PGPeKhbk5zmkHKoRVJSKfSJHcFPcGn8=";
++    hash = "sha256-eydmLW0wxU8y5QRSztbbfmkazSyRYVDSbm4VEa19mdE=";
+   };
  
-   azahar = self.callPackage ./cores/azahar.nix { };
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "uv_build>=0.13.12,<0.14" "uv_build"
+-  '';
++  pythonRelaxBuildSystem = true;
+ 
+   build-system = [ uv-build ];
+ 
