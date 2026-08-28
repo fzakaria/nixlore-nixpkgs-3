@@ -1,41 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/92] sonora: 0.55.0 -> 0.55.2
-Date: Fri, 28 Aug 2026 20:54:45 +0000
-Message-ID: <557507.patch.8f0725695a31@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/92] python3Packages.iamdata: 0.1.202612311 -> 0.1.202701011
+Date: Fri, 28 Aug 2026 20:54:46 +0000
+Message-ID: <557507.patch.461a77785c27@nixpkgs.nixlore.dev>
 In-Reply-To: <557507@nixpkgs.nixlore.dev>
 References: <557507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/8f0725695a31a0e29f16152a338d43619fa13180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/461a77785c279164779bbcd2d37f14f963d7225c
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sonora/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/act-security-labs/iam-data-python/compare/v0.1.202612311...v0.1.202701011
 
-diff --git a/pkgs/by-name/so/sonora/package.nix b/pkgs/by-name/so/sonora/package.nix
-index 097e0377a773..24be56e1596c 100644
---- a/pkgs/by-name/so/sonora/package.nix
-+++ b/pkgs/by-name/so/sonora/package.nix
-@@ -74,15 +74,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   __darwinAllowLocalNetworking = true;
+Changelog: https://github.com/act-security-labs/iam-data-python/releases/tag/v0.1.202701011
+---
+ pkgs/development/python-modules/iamdata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
+index 827c27f74410..191f851f3dae 100644
+--- a/pkgs/development/python-modules/iamdata/default.nix
++++ b/pkgs/development/python-modules/iamdata/default.nix
+@@ -8,14 +8,14 @@
  
-   pname = "sonora";
--  version = "0.55.0";
-+  version = "0.55.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "iamdata";
+-  version = "0.1.202612311";
++  version = "0.1.202701011";
+   pyproject = true;
+ 
    src = fetchFromGitHub {
-     owner = "sonorahq";
-     repo = "sonora";
+     owner = "act-security-labs";
+     repo = "iam-data-python";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-L1UvO9KG1MIkznoli/XjqzmhGR1q7jWBUgT809snOHA=";
-+    hash = "sha256-Vq/ucKQ811aIyoa8uhPp8RaTVUhaP6OxsO09jtiX1Sw=";
+-    hash = "sha256-4azRwSSbeljWMVhvr3+753AQXtVvPhr+0nC38D417QM=";
++    hash = "sha256-pujc1j3ke4xVx1OmEJRvORxCdvUQnxBhf454T42H1M0=";
    };
  
--  cargoHash = "sha256-42CTkYVuYaNbOxbJxpizVdXv5rkDwPgi3z3SEay3glI=";
-+  cargoHash = "sha256-sDetFowzT3McNvz7dbumm2PSeDdMOwawZ7rMSPgDsDY=";
- 
-   env = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-     SONORA_SOLOIST_LAUNCHER = soloistLauncher;
+   __darwinAllowLocalNetworking = true;
