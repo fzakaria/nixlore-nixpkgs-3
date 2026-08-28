@@ -1,15 +1,15 @@
 From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/92] sonora: 0.55.0 -> 0.55.2 (#610096)
-Date: Fri, 28 Aug 2026 20:55:31 +0000
-Message-ID: <557507.patch.fcaad4e922f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/92] crc: 2.64.0 -> 2.66.0 (#588925)
+Date: Fri, 28 Aug 2026 20:55:32 +0000
+Message-ID: <557507.patch.7182c63051d5@nixpkgs.nixlore.dev>
 In-Reply-To: <557507@nixpkgs.nixlore.dev>
 References: <557507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/fcaad4e922f595294be782b8828490fb4f55d107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/7182c63051d5ac89f43c77423c1df07a82e93f27
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit fcaad4e922f595294be782b8828490fb4f55d107 is a merge and has no patch of its own.]
+[nixlore: commit 7182c63051d5ac89f43c77423c1df07a82e93f27 is a merge and has no patch of its own.]
