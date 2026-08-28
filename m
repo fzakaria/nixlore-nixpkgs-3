@@ -1,48 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] openspec: 2.4.1 -> 2.5.0
-Date: Fri, 28 Aug 2026 20:54:32 +0000
-Message-ID: <557507.patch.49c0da730cd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] vimPlugins.atlas-nvim: 0.9.8 -> 0.10.0
+Date: Fri, 28 Aug 2026 20:54:33 +0000
+Message-ID: <557507.patch.9b9d206e20ea@nixpkgs.nixlore.dev>
 In-Reply-To: <557507@nixpkgs.nixlore.dev>
 References: <557507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/49c0da730cd874b2720126a4bd4b06f90c130913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/9b9d206e20ea00cce429171e8950f1f1e20f6cfa
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260828205433.VpjtFNVuXp8Z9bM3OItk2lTI36HDAyHUwqVfeTFi-lg@z>
 
 ---
- pkgs/by-name/op/openspec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
+ pkgs/applications/editors/vim/plugins/overrides.nix | 1 +
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/op/openspec/package.nix b/pkgs/by-name/op/openspec/package.nix
-index 8310c99ab73b..21e32da77629 100644
---- a/pkgs/by-name/op/openspec/package.nix
-+++ b/pkgs/by-name/op/openspec/package.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index c7ce75c5a4b2..d5de394c6254 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -1303,12 +1303,12 @@ final: prev: {
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "openspec";
--  version = "2.4.1";
-+  version = "2.5.0";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -21,14 +21,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "Fission-AI";
-     repo = "OpenSpec";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-49CxxtsfSjxFrMl/9nCf4aXH/5I7PgTX8/2odLGDKmE=";
-+    hash = "sha256-/QkQTu1xD8EeskOtyg+V/Hb4M00QPDIIKtcDwcQYLds=";
+   atlas-nvim = buildVimPlugin {
+     pname = "atlas.nvim";
+-    version = "0.9.8";
++    version = "0.10.0";
+     src = fetchFromGitHub {
+       owner = "emrearmagan";
+       repo = "atlas.nvim";
+-      tag = "0.9.8";
+-      hash = "sha256-Zgwyf/6raN/JJw+7gmMKB+zn5kNvNrfV/nA4ZclP1Jw=";
++      tag = "0.10.0";
++      hash = "sha256-LNxeUiZCEr+E2pPGxjsEqtQK4Izi8pGTfpJLMcizDeE=";
+     };
+     meta.homepage = "https://github.com/emrearmagan/atlas.nvim/";
+     meta.license = getLicenseFromSpdxId "MIT";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 9e87b1c7cce7..c103e6a1a9c2 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -262,6 +262,7 @@ assertNoAdditions {
    };
  
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-wJvekAALhgVkZlWOGVIQER3lgAEeOUE4wTilCpoDS5E=";
-+    hash = "sha256-qI10VOLcSTuDVjYiDmamzqIBESxiwiS1apGgdgswwHs=";
-   };
- 
-   nativeBuildInputs = [
+   atlas-nvim = super.atlas-nvim.overrideAttrs {
++    buildInputs = [ neovim-unwrapped ];
+     nvimSkipModules = [
+       # Requires Diffview plugin initialization to populate DiffviewGlobal.
+       "atlas.pulls.diff.diffview.keymaps"
