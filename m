@@ -1,33 +1,52 @@
 From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nixos/activation: use nixos-init during activation to deduplicate logic
-Date: Thu, 25 Jun 2026 09:29:30 +0000
-Message-ID: <527922.rc3473308339@nixpkgs.nixlore.dev>
-In-Reply-To: <527922.rc3471581309@nixpkgs.nixlore.dev>
-References: <527922@nixpkgs.nixlore.dev> <527922.rc3471581309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/activation: warn about deprecated activation scripts
+Date: Fri, 28 Aug 2026 09:28:37 +0000
+Message-ID: <557322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922#discussion_r3473308339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557322
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260625092930.zY2GhD-pesrRCVCIZ1HrwzuwgvygYbJE85B-ikmTs0A@z>
+Message-ID: <20260828092837.F_X9-mj6gq-Iy28syW9V9xxWmNj6T6bf2FwqIn4EYXM@z>
 
-> diff --git a/pkgs/by-name/ni/nixos-init/src/activate.rs b/pkgs/by-name/ni/nixos-init/src/activate.rs
-> @@ -1,11 +1,68 @@
-> [...]
-> +                m.fstype.as_str(),
-> +                flags,
-> +                data.as_c_str(),
-> +            )
-> +            .with_context(|| format!("Failed to mount {}", m.mountpoint))?;
-> +        }
-> +    }
-> +    Ok(())
+Activation scripts are deprecated, see #475305.
 
-I agree that it would be nice to get rid of this, but I'm not sure that I'd like to combine that with this PR.
+This adds a module that warns about any non-empty script in `system.activationScripts` that is not on the exemption list of scripts still defined by NixOS itself. The exemption list lives in a dedicated module with a `ci/OWNERS` entry, so that I get added for review if anyone still tries to add a new activation script. The list should only ever shrink.
 
-I think we should probably hardcode the mount calls for the things that systemd mounts for us into the scripted stage 1 script, and then drop those entries from filesystems.nix. So that we only mount them explicitly with the scripted initrd, and this code will then be removed when we remove scripted initrd.
-I'm not exactly sure what to do about `/run/keys`, I'm not entirely sure what this is used for, but I didn't look into it in detail.
+## Things done
 
-Then we can deprecate the options completely.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557322
+base-commit: b68a34d8bbca77a4509ecd35a12fa2e8c5c49dac
