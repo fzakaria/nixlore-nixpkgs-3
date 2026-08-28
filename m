@@ -1,50 +1,53 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "Patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] nixos/snapper: clean up hourly by default
-Date: Fri, 28 Aug 2026 20:55:10 +0000
-Message-ID: <557507.patch.062d8eb581db@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] php/buildPecl: fix loading of extension dependencies
+Date: Fri, 28 Aug 2026 20:55:11 +0000
+Message-ID: <557507.patch.904a06f5a9f2@nixpkgs.nixlore.dev>
 In-Reply-To: <557507@nixpkgs.nixlore.dev>
 References: <557507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/062d8eb581db17f2ebeb4101a61cec6a73b658a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/904a06f5a9f274bb6d676121b772df064876a8f8
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260828205510.unzBIf33UtaDoad_IeevCS3TNk2I_CBexWFm_dftF9M@z>
+Message-ID: <20260828205511.t00Td5hhtEUzpHX4tChqH7cltwC3Ro5HY84Fbgok-po@z>
 
-This aligns with the upstream default
-https://github.com/openSUSE/snapper/blob/v0.13.2/data/cleanup.timer#L7
-
-Assisted-by: Claude Code (claude-opus-5-5)
 ---
- nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
- nixos/modules/services/misc/snapper.nix           | 2 +-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ pkgs/build-support/php/build-pecl.nix | 2 ++
+ pkgs/test/php/default.nix             | 9 +++++++++
+ 2 files changed, 11 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 2e9df80a8153..0e8fccfa5a0a 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -154,6 +154,8 @@
+diff --git a/pkgs/build-support/php/build-pecl.nix b/pkgs/build-support/php/build-pecl.nix
+index eaaf2b109fcf..d36ee0565a11 100644
+--- a/pkgs/build-support/php/build-pecl.nix
++++ b/pkgs/build-support/php/build-pecl.nix
+@@ -75,6 +75,8 @@ lib.extendMkDerivation {
+       '';
  
- - `limine-install-ng`, a Rust rewrite of the Limine bootloader installer, is available for testing. It removes Python from the installer closure and can be enabled with {option}`boot.loader.limine.enableNg`. Unlike the Python installer, it fails the installation when `limine bios-install`, `limine enroll-config` or `sbctl` fail instead of ignoring the error. The Python installer is deprecated and is planned to be replaced by `limine-install-ng` in a future release, so please report any issues.
- 
-+- [](#opt-services.snapper.cleanupInterval) now defaults to `1h` of awake time instead of `1d`, matching upstream.
+       passthru = passthru // {
++        inherit internalDeps peclDeps;
 +
- - `services.openssh` now generates an ECDSA NIST P-384 host key at {file}`/etc/ssh/ssh_host_ecdsa_nistp384_key` by default.
+         # These flags were introduced for `nix-update` so that it can update
+         # PHP extensions correctly.
+         # See the corresponding PR: https://github.com/Mic92/nix-update/pull/123
+diff --git a/pkgs/test/php/default.nix b/pkgs/test/php/default.nix
+index c203bc026fce..8f79a9a45ac2 100644
+--- a/pkgs/test/php/default.nix
++++ b/pkgs/test/php/default.nix
+@@ -45,6 +45,15 @@ in
+     $phpWithImagick/bin/php -r 'exit(extension_loaded("imagick") ? 0 : 1);' && ok || nok
+   '';
  
- - `services.hister` was renamed to `services.nogon`, existing data at `/var/lib/hister` should continue working till nixos 27.11.
-diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
-index ed4d2ca317bc..8af9ae86c7fb 100644
---- a/nixos/modules/services/misc/snapper.nix
-+++ b/nixos/modules/services/misc/snapper.nix
-@@ -191,7 +191,7 @@ in
- 
-     cleanupInterval = lib.mkOption {
-       type = lib.types.str;
--      default = "1d";
-+      default = "1h";
-       description = ''
-         Cleanup interval.
- 
++  # Regression test for https://github.com/NixOS/nixpkgs/pull/610186:
++  # PECL extensions used to lose their `internalDeps` and `peclDeps`, so
++  # `withExtensions` didn't load the extensions they depend on.
++  withExtensions-loads-extension-dependencies = runTest "php-test-withExtensions-loads-extension-dependencies" ''
++    phpWithRedis="${php.withExtensions ({ all, ... }: [ all.redis ])}"
++    checking "that redis extension is present when enabled without its session dependency"
++    $phpWithRedis/bin/php -r 'exit(extension_loaded("redis") ? 0 : 1);' && ok || nok
++  '';
++
+   overrideAttrs-preserves-enabled-extensions =
+     let
+       customPhp = (php.withExtensions ({ all, ... }: [ all.imagick ])).overrideAttrs (attrs: {
