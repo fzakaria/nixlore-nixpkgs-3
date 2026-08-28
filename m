@@ -1,63 +1,41 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 90/92] make-derivation: actually map over the allow references and requisites
-Date: Fri, 28 Aug 2026 20:55:56 +0000
-Message-ID: <557507.patch.9327e83669ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 91/92] make-derivation: avoid zipAttrsWith if the other attrset is empty
+Date: Fri, 28 Aug 2026 20:55:57 +0000
+Message-ID: <557507.patch.e80dce590970@nixpkgs.nixlore.dev>
 In-Reply-To: <557507@nixpkgs.nixlore.dev>
 References: <557507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/9327e83669bae4456be6dee088d6e46c18685ff2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557507/commits/e80dce590970936c329b750bd4d3abc2af0bb959
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This had been broken due to mapNullable not working as someone thought
-it did - it just applies the function, it doesn't run `map`.
 ---
- pkgs/stdenv/generic/make-derivation.nix | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ pkgs/stdenv/generic/make-derivation.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index fb4929ee823d..3ffc9ea91898 100644
+index 3ffc9ea91898..a107492eb444 100644
 --- a/pkgs/stdenv/generic/make-derivation.nix
 +++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -217,11 +217,11 @@ let
-       ${
-         if attrs ? allowedReferences && attrs.allowedReferences != null then "allowedReferences" else null
-       } =
--        unsafeDerivationToUntrackedOutpath attrs.allowedReferences;
-+        map unsafeDerivationToUntrackedOutpath attrs.allowedReferences;
-       ${
-         if attrs ? allowedRequisites && attrs.allowedRequisites != null then "allowedRequisites" else null
-       } =
--        unsafeDerivationToUntrackedOutpath attrs.allowedRequisites;
-+        map unsafeDerivationToUntrackedOutpath attrs.allowedRequisites;
-     };
- in
- config:
-@@ -824,10 +824,20 @@ let
-             map unsafeDerivationToUntrackedOutpath attrs.disallowedReferences;
-           ${if !__structuredAttrs && attrs ? disallowedRequisites then "disallowedRequisites" else null} =
-             map unsafeDerivationToUntrackedOutpath attrs.disallowedRequisites;
--          ${if !__structuredAttrs && attrs ? allowedReferences then "allowedReferences" else null} =
--            mapNullable unsafeDerivationToUntrackedOutpath attrs.allowedReferences;
--          ${if !__structuredAttrs && attrs ? allowedRequisites then "allowedRequisites" else null} =
--            mapNullable unsafeDerivationToUntrackedOutpath attrs.allowedRequisites;
-+          ${
-+            if !__structuredAttrs && attrs ? allowedReferences && attrs.allowedReferences != null then
-+              "allowedReferences"
-+            else
-+              null
-+          } =
-+            map unsafeDerivationToUntrackedOutpath attrs.allowedReferences;
-+          ${
-+            if !__structuredAttrs && attrs ? allowedRequisites && attrs.allowedRequisites != null then
-+              "allowedRequisites"
-+            else
-+              null
-+          } =
-+            map unsafeDerivationToUntrackedOutpath attrs.allowedRequisites;
-           ${if __structuredAttrs then "outputChecks" else null} =
-             let
-               attrsOutputChecks = makeOutputChecks attrs;
+@@ -850,10 +850,14 @@ let
+                   inherit name;
+                   value =
+                     let
+-                      raw = zipAttrsWith (_: concatLists) [
+-                        attrsOutputChecks
+-                        (makeOutputChecks (attrs.outputChecks.${name} or { }))
+-                      ];
++                      raw =
++                        if attrs ? outputChecks.${name} then
++                          zipAttrsWith (_: concatLists) [
++                            attrsOutputChecks
++                            (makeOutputChecks attrs.outputChecks.${name})
++                          ]
++                        else
++                          attrsOutputChecks;
+                     in
+                     # separateDebugInfo = true will put all sorts of files in
+                     # the debug output which could carry references, but
