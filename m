@@ -1,60 +1,40 @@
-From: "Aryo" <oleg.szew@outlook.com>
+From: "Ironship" <Ironship@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] wordhunter: 1.1.6 -> 1.2.0
-Date: Sat, 18 Jul 2026 15:01:52 +0000
-Message-ID: <543250.patch.f6d628f1975d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wordhunter: init at 1.1.6
+Date: Sat, 29 Aug 2026 18:04:47 +0000
+Message-ID: <543250.c5464006598@nixpkgs.nixlore.dev>
 In-Reply-To: <543250@nixpkgs.nixlore.dev>
 References: <543250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543250/commits/f6d628f1975d1c2e71d214ff38517f1e4cf332d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543250#issuecomment-5464006598
 X-GitHub-Login: Ironship
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260829180447.51gHtUxQqG50Q5j1B6VxM5aIDR0rvuQoT9whJ5P4bv0@z>
 
----
- pkgs/by-name/wo/wordhunter/package.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+Rebased onto the current release and taken out of draft.
 
-diff --git a/pkgs/by-name/wo/wordhunter/package.nix b/pkgs/by-name/wo/wordhunter/package.nix
-index b1a5228e693b..58104eb54883 100644
---- a/pkgs/by-name/wo/wordhunter/package.nix
-+++ b/pkgs/by-name/wo/wordhunter/package.nix
-@@ -6,11 +6,16 @@
- 
- let
-   pname = "wordhunter";
--  version = "1.1.6";
-+  version = "1.2.0";
- 
-   src = fetchurl {
-     url = "https://github.com/Ironship/WordHunter/releases/download/WordHunter${version}/WordHunter-${version}-x86_64.AppImage";
--    hash = "sha256-0Izr6UA/PiovVAAQhNwJ4jXuUHecFwMqPGL++6bqK+M=";
-+    hash = "sha256-7+UD9Ve1jURCqVDKbLfigmm0ouRbNuqMa2OuXATldG8=";
-+  };
-+
-+  metainfo = fetchurl {
-+    url = "https://raw.githubusercontent.com/Ironship/WordHunter/WordHunter${version}/packaging/linux/com.wordhunter.app.metainfo.xml";
-+    hash = "sha256-L277FShA74pAfx4A/0lBpUmXVpuzn+UpGZj183OMqTQ=";
-   };
- 
-   appimageContents = appimageTools.extract { inherit pname version src; };
-@@ -22,15 +27,15 @@ in
- 
-   extraInstallCommands = ''
-     install -m 444 -D \
--      "${appimageContents}/usr/share/applications/Word Hunter.desktop" \
-+      "${appimageContents}/usr/share/applications/com.wordhunter.app.desktop" \
-       "$out/share/applications/com.wordhunter.app.desktop"
-     substituteInPlace "$out/share/applications/com.wordhunter.app.desktop" \
--      --replace-fail 'Exec=word-hunter-rustified' 'Exec=wordhunter'
-+      --replace-fail 'Exec=wordhunter-native' 'Exec=wordhunter'
- 
-     cp -r "${appimageContents}/usr/share/icons" "$out/share/"
- 
-     install -m 444 -D \
--      "${appimageContents}/usr/share/metainfo/com.wordhunter.app.metainfo.xml" \
-+      "${metainfo}" \
-       "$out/share/metainfo/com.wordhunter.app.metainfo.xml"
-     substituteInPlace "$out/share/metainfo/com.wordhunter.app.metainfo.xml" \
-       --replace-fail \
+**What changed since this PR was opened at 1.0.6**
+
+- `1.0.6` -> `1.1.0`, with the AppImage hash for the published release asset.
+- Dropped the Syncthing handling entirely. Word Hunter stopped bundling a
+  Syncthing binary after 1.0.6, so `postExtract`'s `rm "$out/usr/bin/syncthing"`
+  now fails outright, and the `syncthing` input, `extraPkgs`, `profile` and the
+  related `passthru` entries no longer describe anything the package does.
+- Dropped the AppStream `launchable` rewrite. The bundled metainfo has pointed
+  at `com.wordhunter.app.desktop` since 1.0.7, so that `--replace-fail` matched
+  nothing and failed the build. The `<binary>` rewrite below it is still needed
+  and is kept.
+
+**Verification**
+
+Built locally against nixpkgs `2ed212fb5baa53d54fe7b4d50364ef9ab28c71c7`:
+```
+/nix/store/zy58hv2wnrp50frrfwl4pgyxspvfyvlm-wordhunter-1.1.0
+bin/wordhunter
+Exec=wordhunter
+<binary>wordhunter</binary>
+<launchable type="desktop-id">com.wordhunter.app.desktop</launchable>
+6 hicolor icons installed, no Syncthing references in the output
+```
