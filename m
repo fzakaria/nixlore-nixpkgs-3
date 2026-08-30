@@ -1,42 +1,41 @@
 From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/20] jmeter: use gradle_8
-Date: Sun, 30 Aug 2026 20:45:37 +0000
-Message-ID: <558158.patch.4f7ab8e3071d@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/20] pakku: use gradle_8
+Date: Sun, 30 Aug 2026 20:45:38 +0000
+Message-ID: <558158.patch.2af9a684ec9e@nixpkgs.nixlore.dev>
 In-Reply-To: <558158@nixpkgs.nixlore.dev>
 References: <558158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558158/commits/4f7ab8e3071d9c194be236c66ceca16c01042e3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558158/commits/2af9a684ec9e6a368572a9f243c3e68c880ae2cc
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jm/jmeter/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/pa/pakku/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/jm/jmeter/package.nix b/pkgs/by-name/jm/jmeter/package.nix
-index e9f8fe19e9a4..410d6ff8d4a2 100644
---- a/pkgs/by-name/jm/jmeter/package.nix
-+++ b/pkgs/by-name/jm/jmeter/package.nix
-@@ -3,14 +3,17 @@
+diff --git a/pkgs/by-name/pa/pakku/package.nix b/pkgs/by-name/pa/pakku/package.nix
+index fd14e03d28da..7f56c4987928 100644
+--- a/pkgs/by-name/pa/pakku/package.nix
++++ b/pkgs/by-name/pa/pakku/package.nix
+@@ -2,14 +2,16 @@
+   jre,
+   lib,
    stdenv,
-   fetchFromGitHub,
-   fetchpatch,
 -  gradle,
 +  gradle_8,
-   jdk17,
-   jre,
    makeWrapper,
-   coreutils,
-   gitMinimal,
+   fetchFromGitHub,
+   versionCheckHook,
+   installShellFiles,
+   stripJavaArchivesHook,
  }:
 -
 +let
-+  # "Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0."
 +  gradle = gradle_8;
 +in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "jmeter";
-   version = "5.6.3";
+   pname = "pakku";
+   version = "1.5.0";
