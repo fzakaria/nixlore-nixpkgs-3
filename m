@@ -1,28 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "iavael" <iavael@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Nym vpn app init
-Date: Wed, 22 Jul 2026 21:41:31 +0000
-Message-ID: <520938.rc3634016191@nixpkgs.nixlore.dev>
-In-Reply-To: <520938.patch.e7db09bb19ad@nixpkgs.nixlore.dev>
-References: <520938@nixpkgs.nixlore.dev> <520938.patch.e7db09bb19ad@nixpkgs.nixlore.dev>
+Date: Sun, 30 Aug 2026 20:39:10 +0000
+Message-ID: <520938.c5471126107@nixpkgs.nixlore.dev>
+In-Reply-To: <520938@nixpkgs.nixlore.dev>
+References: <520938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520938#discussion_r3634016191
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520938#issuecomment-5471126107
+X-GitHub-Login: iavael
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260722214131.kgt1J8DZwSvghxjqqICceeT0JhGjt8Jm50IEsWs1Dn0@z>
+Message-ID: <20260830203910.jSeLXhYWHztCv4QB6iSGcZQ-bJIjSsQ39kaQKRkn3T8@z>
 
-> diff --git a/pkgs/by-name/ny/nym-vpn-app/package.nix b/pkgs/by-name/ny/nym-vpn-app/package.nix
-> @@ -0,0 +1,152 @@
-> [...]
-> +    name = "${pname}-${version}-npm-deps";
-> +    inherit src;
-> +    sourceRoot = "${src.name}/nym-vpn-app";
-> +    hash = "sha256-6itLxZprZTL0LyB51CIjOLLRQYKEmjQY1SKxY4Nf/DQ=";
-> +  };
-> +  npmRoot = "nym-vpn-app";
-> +
-> +  # Cargo.lock contains two git dependencies that need explicit hashes.
-
-I think the new fetcher can take care of this, did you try with just `cargoHash`?
+@rachyandco there is no nym-vpnd in nixpkgs (nym package doesn't provide it, it's blockchain-related package, not vpn-related), so this app alone is kinda useless unless nym-vpnd installed manually
