@@ -1,50 +1,74 @@
-From: "mdnix" <mdnix@users.noreply.github.com>
+From: "Marco De Luca" <marcodl404@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] topf: init at 0.7.0
-Date: Wed, 02 Sep 2026 20:50:39 +0000
-Message-ID: <559285@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] topf: init at 0.7.0
+Date: Wed, 02 Sep 2026 20:50:41 +0000
+Message-ID: <559285.patch.af18bce44d95@nixpkgs.nixlore.dev>
+In-Reply-To: <559285@nixpkgs.nixlore.dev>
+References: <559285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559285/commits/af18bce44d9562fc85950344b53401de6e36d908
 X-GitHub-Login: mdnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260902205039.M9ddzzLIBz3Mkhhv7fEabjeATmXhgztZdzAGM2kdVsE@z>
-
-Adding myself (mdnix) to the maintainer list, and adding the [topf](https://github.com/postfinance/topf) pkg with myself as maintainer.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559285
-base-commit: 8c0550642f7b4abbfc09b4217e9a96e167c2f36b
+ pkgs/by-name/to/topf/package.nix | 49 ++++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/to/topf/package.nix
+
+diff --git a/pkgs/by-name/to/topf/package.nix b/pkgs/by-name/to/topf/package.nix
+new file mode 100644
+index 000000000000..6022e3f0cfe5
+--- /dev/null
++++ b/pkgs/by-name/to/topf/package.nix
+@@ -0,0 +1,49 @@
++{
++  buildGo127Module,
++  fetchFromGitHub,
++  lib,
++  versionCheckHook,
++}:
++
++buildGo127Module (finalAttrs: {
++  pname = "topf";
++  version = "0.7.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "postfinance";
++    repo = "topf";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-m5g0W6ESPaw8ehFeO4Bm3RRB+cVlpa3IExI93U5JpqQ=";
++  };
++
++  vendorHash = "sha256-JK1QvB1gZuQ4wfgEnt94i9DiKgr5j47CDzCdS2/95vY=";
++
++  subPackages = [ "cmd/topf" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${finalAttrs.version}"
++  ];
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  meta = {
++    description = "CLI for managing Talos based Kubernetes clusters";
++    longDescription = ''
++      TOPF (Talos Orchestrator by PostFinance) manages Talos based
++      Kubernetes clusters. It provides functionality for bootstrapping
++      new clusters, resetting existing ones, and applying configuration
++      changes.
++    '';
++    homepage = "https://github.com/postfinance/topf";
++    changelog = "https://github.com/postfinance/topf/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    mainProgram = "topf";
++    maintainers = with lib.maintainers; [ mdnix ];
++  };
++})
