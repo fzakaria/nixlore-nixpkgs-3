@@ -1,74 +1,35 @@
-From: "Marco De Luca" <marcodl404@gmail.com>
+From: "mdnix" <mdnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] topf: init at 0.7.0
-Date: Wed, 02 Sep 2026 20:50:41 +0000
-Message-ID: <559285.patch.af18bce44d95@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] topf: init at 0.7.0
+Date: Thu, 03 Sep 2026 06:39:37 +0000
+Message-ID: <559285.c5521642350@nixpkgs.nixlore.dev>
 In-Reply-To: <559285@nixpkgs.nixlore.dev>
 References: <559285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559285/commits/af18bce44d9562fc85950344b53401de6e36d908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559285#issuecomment-5521642350
 X-GitHub-Login: mdnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260903063937.aiRKMJFbHVDpvxqMrAD579f0PUd-oLojVhdEI0Fk2zI@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559285`
+Commit: `be423db898d8a12132e6cf1e40be4185ca6468ec`
 
 ---
- pkgs/by-name/to/topf/package.nix | 49 ++++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/to/topf/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/to/topf/package.nix b/pkgs/by-name/to/topf/package.nix
-new file mode 100644
-index 000000000000..6022e3f0cfe5
---- /dev/null
-+++ b/pkgs/by-name/to/topf/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  buildGo127Module,
-+  fetchFromGitHub,
-+  lib,
-+  versionCheckHook,
-+}:
-+
-+buildGo127Module (finalAttrs: {
-+  pname = "topf";
-+  version = "0.7.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "postfinance";
-+    repo = "topf";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-m5g0W6ESPaw8ehFeO4Bm3RRB+cVlpa3IExI93U5JpqQ=";
-+  };
-+
-+  vendorHash = "sha256-JK1QvB1gZuQ4wfgEnt94i9DiKgr5j47CDzCdS2/95vY=";
-+
-+  subPackages = [ "cmd/topf" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${finalAttrs.version}"
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  meta = {
-+    description = "CLI for managing Talos based Kubernetes clusters";
-+    longDescription = ''
-+      TOPF (Talos Orchestrator by PostFinance) manages Talos based
-+      Kubernetes clusters. It provides functionality for bootstrapping
-+      new clusters, resetting existing ones, and applying configuration
-+      changes.
-+    '';
-+    homepage = "https://github.com/postfinance/topf";
-+    changelog = "https://github.com/postfinance/topf/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    mainProgram = "topf";
-+    maintainers = with lib.maintainers; [ mdnix ];
-+  };
-+})
+  :white_check_mark: 1 package built:
+
+- topf
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- topf
