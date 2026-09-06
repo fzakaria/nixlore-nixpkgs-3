@@ -1,18 +1,16 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ceph: add riscv64-linux support
-Date: Sun, 06 Sep 2026 19:02:08 +0000
-Message-ID: <560645.r5126304335@nixpkgs.nixlore.dev>
+Date: Sun, 06 Sep 2026 19:04:25 +0000
+Message-ID: <560645.closed.1788721465@nixpkgs.nixlore.dev>
 In-Reply-To: <560645@nixpkgs.nixlore.dev>
 References: <560645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560645#pullrequestreview-5126304335
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560645
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260906190208.MG6oxEvjKXJeGqK-U4qB1_RZ4sP0Gk-VMQevLIY4IIQ@z>
+Message-ID: <20260906190425.CEWfLzMI3wl_8Q4XgNrt_P9TUArKsMEIsLjhHo00Bn0@z>
 
-The PR's base branch is set to `master`, but this PR causes 15297 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Closed without merging.
