@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ceph: add riscv64-linux support
-Date: Sun, 06 Sep 2026 19:04:25 +0000
-Message-ID: <560645.closed.1788721465@nixpkgs.nixlore.dev>
+Date: Sun, 06 Sep 2026 19:04:27 +0000
+Message-ID: <560645.reopened.1788721467@nixpkgs.nixlore.dev>
 In-Reply-To: <560645@nixpkgs.nixlore.dev>
 References: <560645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -11,6 +11,6 @@ X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260906190425.CEWfLzMI3wl_8Q4XgNrt_P9TUArKsMEIsLjhHo00Bn0@z>
+Message-ID: <20260906190427.QixKnVbI57G3Rjbez5XN4dLWsUoNh-pzk_1899dB2jE@z>
 
-Closed without merging.
+Reopened.
