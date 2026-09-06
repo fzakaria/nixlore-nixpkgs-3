@@ -1,77 +1,52 @@
-From: "Daniel Drack" <daniel.drack@fullstacks.io>
+From: "joe-saronic" <joe-saronic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ysort: init at 1.2.7
-Date: Tue, 15 Dec 2026 07:31:48 +0000
-Message-ID: <602665.patch.3fbcf2dd5d45@nixpkgs.nixlore.dev>
-In-Reply-To: <602665@nixpkgs.nixlore.dev>
-References: <602665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.{mcap,mcap-protobuf-support}: init
+Date: Sun, 06 Sep 2026 00:15:56 +0000
+Message-ID: <560364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602665/commits/3fbcf2dd5d450469174894a64c748531641e2301
-X-GitHub-Login: DrackThor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364
+X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260906001556.Qmp1h6-----zZXXMNUGHgF_OA2Awt0rXTj9OP9RdWEk@z>
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Added `mcap` and `mcap_protobuf` python packages, which I use often. Ignoring the ROS1 and ROS2 encoders. Some of the tests for `mcap` use data in git-lfs, they are disabled in the package check and enabled in the `passthru.tests.full` package. `mcap_protobuf` has no such restrictions, so all the tests run.
+
+Complements the existing `mcap-cli` package from FoxGlove.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ys/ysort/package.nix | 51 +++++++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/ys/ysort/package.nix
-
-diff --git a/pkgs/by-name/ys/ysort/package.nix b/pkgs/by-name/ys/ysort/package.nix
-new file mode 100644
-index 000000000000..edb0ebbbe2d3
---- /dev/null
-+++ b/pkgs/by-name/ys/ysort/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  stdenv,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  __structuredAttrs = true;
-+
-+  pname = "ysort";
-+  version = "1.2.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "DrackThor";
-+    repo = "ysort";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-5SxyIux25GVrfVwpeDi7IZRNt3NbDPkrrhrSFsbI/Xc=";
-+  };
-+
-+  vendorHash = "sha256-6B9O6ho4COpJy4HlkzQ0lk+ieezRO3xg9LyLHzoxYzc=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/drackthor/ysort/internal/version.BuildVersion=v${finalAttrs.version}"
-+  ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd ysort \
-+      --bash <($out/bin/ysort completion bash) \
-+      --fish <($out/bin/ysort completion fish) \
-+      --zsh <($out/bin/ysort completion zsh)
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Sort YAML files alphabetically by key while preserving structure and comments";
-+    homepage = "https://github.com/DrackThor/ysort";
-+    changelog = "https://github.com/DrackThor/ysort/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drackthor ];
-+    mainProgram = "ysort";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/560364
+base-commit: 239d445641e61408372b6cbd4c0db064abd4793b
