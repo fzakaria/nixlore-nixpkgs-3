@@ -1,27 +1,23 @@
 From: "VykosMolt" <VykosMolt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/supplicant: start LAN instances for wired interfaces
-Date: Sun, 06 Sep 2026 19:53:03 +0000
-Message-ID: <560660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/containers: apply localMacAddress to extra veths
+Date: Sun, 06 Sep 2026 19:54:20 +0000
+Message-ID: <560661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560661
 X-GitHub-Login: VykosMolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260906195303.Hmmzs4YoWQ5h_mZnpi-K_-Xslc2mKUePD475SWXnKHk@z>
+Message-ID: <20260906195420.2fr3fPSg_2dPEsZYUhy8bXSsqDtVkDrvwuevDBOFUOU@z>
 
-The `LAN` udev rule matched `DEVTYPE=="lan"`, which udev never sets, so no `supplicant-lan@` instance ever started for a wired interface. It now matches physical Ethernet devices.
+The container init script only sets the MAC address of the main interface, so `localMacAddress` on `extraVeths` was accepted but ignored and the veth kept a random address. The script now sets the address for extra veths too, before bringing the link up.
 
-The `WLAN` and `LAN` templates were also wanted by `multi-user.target`. That started a `supplicant-lan@multi-user` instance, which waited five minutes for a device that doesn't exist. udev starts the real ones, so that part is gone.
+Fixes #531758.
 
-Two more things that came up while testing: interfaces that are already up now get their instance after a rebuild, not only after a reboot. And an interface with its own config takes over cleanly from the catch-all, before that both wanted the same control socket.
+The existing extra-veth VM test now sets `localMacAddress` on one veth and checks it inside the container. It fails on the current module and passes with the fix, on x86_64-linux with sandboxing.
 
-Fixes #559964.
-
-`nixosTests.supplicant` is new and passes on x86_64-linux with sandboxing, also with predictable interface names. Still open: it doesn't start on wucke13's hardware and I can't reproduce that in a VM.
-
-Assisted by Claude Code (Claude Fable 5.1) and Codex (GPT-6) for the fix, the tests and the wording.
+Assisted by Claude Code (Claude Fable 5.1) for the issue, fix and tests, and Codex for wording.
 
 ## Things done
 
@@ -56,5 +52,5 @@ Assisted by Claude Code (Claude Fable 5.1) and Codex (GPT-6) for the fix, the te
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560660
-base-commit: 0bb96917c7a6f4df4a572dab6e584c67394a7f65
+GitHub: https://github.com/NixOS/nixpkgs/pull/560661
+base-commit: c1ca1da56d3161427cbfce38da55c584b8a02c3c
