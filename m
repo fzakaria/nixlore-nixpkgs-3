@@ -1,40 +1,30 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.inline-snapshot: fix riscv64-linux build
-Date: Sun, 06 Sep 2026 18:56:49 +0000
-Message-ID: <560645.patch.dc81998c3327@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/tests/ceph: enable single-node-bluestore on riscv64-linux
+Date: Sun, 06 Sep 2026 18:56:50 +0000
+Message-ID: <560645.patch.c5e13294e9ef@nixpkgs.nixlore.dev>
 In-Reply-To: <560645@nixpkgs.nixlore.dev>
 References: <560645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560645/commits/dc81998c33272401c9127e9a7be40b9cf82899ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560645/commits/c5e13294e9efa04c7fe3edd4c930908915ed1255
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/inline-snapshot/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ nixos/tests/all-tests.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/inline-snapshot/default.nix b/pkgs/development/python-modules/inline-snapshot/default.nix
-index 4997f6756729..f58eb2ae0634 100644
---- a/pkgs/development/python-modules/inline-snapshot/default.nix
-+++ b/pkgs/development/python-modules/inline-snapshot/default.nix
-@@ -16,6 +16,7 @@
-   pytest-xdist,
-   pytestCheckHook,
-   rich,
-+  stdenv,
-   typing-extensions,
- }:
- 
-@@ -66,6 +67,9 @@ buildPythonPackage rec {
-     # Tests don't play nice with pytest-xdist
-     "tests/test_typing.py"
-     # Sensitive to formatter versions
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isRiscV64 [
-+    # docs formatting checks diverge from committed examples on slow hardware
-     "tests/test_docs.py"
-   ];
- 
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 1f75fd890eb5..e20d50a8a59d 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -407,6 +407,7 @@ in
+   );
+   ceph-single-node-bluestore = runTestOn [
+     "aarch64-linux"
++    "riscv64-linux"
+     "x86_64-linux"
+   ] ./ceph-single-node-bluestore.nix;
+   certmgr = import ./certmgr.nix { inherit pkgs runTest; };
