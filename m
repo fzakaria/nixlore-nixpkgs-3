@@ -1,23 +1,23 @@
 From: "VykosMolt" <VykosMolt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/containers: apply localMacAddress to extra veths
-Date: Sun, 06 Sep 2026 19:54:20 +0000
-Message-ID: <560661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hardinfo2: give the root helper the tools it needs
+Date: Sun, 06 Sep 2026 20:15:33 +0000
+Message-ID: <560671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560671
 X-GitHub-Login: VykosMolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260906195420.2fr3fPSg_2dPEsZYUhy8bXSsqDtVkDrvwuevDBOFUOU@z>
+Message-ID: <20260906201533.WZR0btoTw3zCWNO0Std18DqhLAmDfWqyyqtLbopqTDI@z>
 
-The container init script only sets the MAC address of the main interface, so `localMacAddress` on `extraVeths` was accepted but ignored and the veth kept a random address. The script now sets the address for extra veths too, before bringing the link up.
+`hwinfo2_fetch_sysdata` fails when the package's systemd unit starts it because it does not receive the NixOS service `PATH`. That leaves `awk`, `chmod`, `grep`, `cat`, `chown`, `modprobe` and `dmidecode` unavailable, producing the errors in the issue log. The helper now has a wrapper with the tools it uses, as `hardinfo2` itself already does.
 
-Fixes #531758.
+Fixes #541297.
 
-The existing extra-veth VM test now sets `localMacAddress` on one veth and checks it inside the container. It fails on the current module and passes with the fix, on x86_64-linux with sandboxing.
+Built on x86_64-linux with sandboxing. Running the helper with an empty environment as root reproduces the "command not found" errors from the issue before the fix; after it, the script completes and writes `/run/hardinfo2/systype` and the data files. The new `nixosTests.hardinfo2` starts the service in a VM and checks the same, it fails without the wrapper.
 
-Assisted by Claude Code (Claude Fable 5.1) for the issue, fix and tests, and Codex for wording.
+Assisted by Claude Code (Claude Fable 5.1 for the fix, Claude Opus 5.6 for the VM test) and Codex for wording.
 
 ## Things done
 
@@ -30,7 +30,7 @@ Assisted by Claude Code (Claude Fable 5.1) for the issue, fix and tests, and Cod
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -52,5 +52,5 @@ Assisted by Claude Code (Claude Fable 5.1) for the issue, fix and tests, and Cod
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560661
+GitHub: https://github.com/NixOS/nixpkgs/pull/560671
 base-commit: c1ca1da56d3161427cbfce38da55c584b8a02c3c
