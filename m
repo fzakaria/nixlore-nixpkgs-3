@@ -1,104 +1,81 @@
 From: "Joseph Fox-Rabinovitz" <joseph.fox-rabinovitz@saronic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.mcap: init at 1.7.0
-Date: Sun, 06 Sep 2026 00:15:57 +0000
-Message-ID: <560364.patch.845aa2bf05e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.mcap-protobuf-support: init at 0.6.0
+Date: Sun, 06 Sep 2026 00:15:58 +0000
+Message-ID: <560364.patch.4ec508c54f3f@nixpkgs.nixlore.dev>
 In-Reply-To: <560364@nixpkgs.nixlore.dev>
 References: <560364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364/commits/845aa2bf05e88a3d8aacfb1bcfc6f6aec94c75da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364/commits/4ec508c54f3fd23e1872919f7605992e2e863f6d
 X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mcap/default.nix           | 66 +++++++++++++++++++
+ .../mcap-protobuf-support/default.nix         | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/python-modules/mcap/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mcap-protobuf-support/default.nix
 
-diff --git a/pkgs/development/python-modules/mcap/default.nix b/pkgs/development/python-modules/mcap/default.nix
+diff --git a/pkgs/development/python-modules/mcap-protobuf-support/default.nix b/pkgs/development/python-modules/mcap-protobuf-support/default.nix
 new file mode 100644
-index 000000000000..2572936c6e1c
+index 000000000000..d57f4ee30a24
 --- /dev/null
-+++ b/pkgs/development/python-modules/mcap/default.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/development/python-modules/mcap-protobuf-support/default.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
-+  fetchurl,
-+  lz4,
++  fetchFromGitHub,
++  mcap,
++  protobuf,
 +  pytestCheckHook,
 +  setuptools,
-+  zstandard,
 +}:
 +
-+buildPythonPackage (
-+  finalAttrs:
-+  let
-+    fixturesRef = "refs/tags/releases/python/mcap/v${finalAttrs.version}";
-+    # test fixtures are absent from sdist, but present in the monorepo under git-lfs
-+    demo-mcap = fetchurl {
-+      url = "https://media.githubusercontent.com/media/foxglove/mcap/${fixturesRef}/testdata/mcap/demo.mcap";
-+      hash = "sha256-uQoK9EK/xqrzHXrgo2HwTSpO7MpxaPmRc5G3RpevXIw=";
-+    };
-+    one-message-mcap = fetchurl {
-+      url = "https://media.githubusercontent.com/media/foxglove/mcap/${fixturesRef}/tests/conformance/data/OneMessage/OneMessage.mcap";
-+      hash = "sha256-c7iBIzDJonJV270OSg66UH/d0X49YFyjUVYMHcyoW8s=";
-+    };
-+  in
-+  {
-+    pname = "mcap";
-+    version = "1.7.0";
-+    pyproject = true;
++buildPythonPackage (finalAttrs: {
++  pname = "mcap-protobuf-support";
++  version = "0.6.0";
++  pyproject = true;
 +
-+    src = fetchPypi {
-+      pname = "mcap";
-+      inherit (finalAttrs) version;
-+      hash = "sha256-Mwu4ivRfD4LgrzWAb+ap8H3DK60aiR8IrW+iC9cQmpU=";
-+    };
++  src = fetchFromGitHub {
++    owner = "foxglove";
++    repo = "mcap";
++    tag = "releases/python/mcap-protobuf-support/v${finalAttrs.version}";
++    hash = "sha256-D1WnOa0eMZB+oX+Zj/kICPcPLHMoxWj6kxODYgCaE+A=";
++  };
 +
-+    build-system = [ setuptools ];
++  sourceRoot = "${finalAttrs.src.name}/python/mcap-protobuf-support";
 +
-+    dependencies = [
-+      lz4
-+      zstandard
-+    ];
++  build-system = [ setuptools ];
 +
-+    nativeCheckInputs = [ pytestCheckHook ];
++  dependencies = [
++    mcap
++    protobuf
++  ];
 +
-+    # The test fixtures from git-lfs are ~1KiB in size total, so the tests that need them
-+    # do not need to be disabled. The files go where the tests expect them in the monorepo.
-+    preCheck = ''
-+      mkdir -p python/mcap
-+      mv tests python/mcap/tests
-+      mkdir -p testdata/mcap tests/conformance/data/OneMessage
-+      cp ${demo-mcap} testdata/mcap/demo.mcap
-+      cp ${one-message-mcap} tests/conformance/data/OneMessage/OneMessage.mcap
-+    '';
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+    pythonImportsCheck = [ "mcap" ];
++  pythonImportsCheck = [ "mcap_protobuf" ];
 +
-+    meta = {
-+      description = "Python library for reading and writing MCAP log files";
-+      homepage = "https://github.com/foxglove/mcap";
-+      changelog = "https://github.com/foxglove/mcap/releases/tag/releases%2Fpython%2Fmcap%2Fv${finalAttrs.version}";
-+      license = lib.licenses.mit;
-+      maintainers = with lib.maintainers; [ jfr ];
-+    };
-+  }
-+)
++  meta = {
++    description = "Protobuf support for the Python MCAP library";
++    homepage = "https://github.com/foxglove/mcap";
++    changelog = "https://github.com/foxglove/mcap/releases/tag/releases%2Fpython%2Fmcap-protobuf-support%2Fv${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ jfr ];
++  };
++})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 02eb2203c948..5db634849693 100644
+index 5db634849693..3ac1c9250f5e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10875,6 +10875,8 @@ self: super: with self; {
+@@ -10877,6 +10877,8 @@ self: super: with self; {
  
-   mbstrdecoder = callPackage ../development/python-modules/mbstrdecoder { };
+   mcap = callPackage ../development/python-modules/mcap { };
  
-+  mcap = callPackage ../development/python-modules/mcap { };
++  mcap-protobuf-support = callPackage ../development/python-modules/mcap-protobuf-support { };
 +
    mccabe = callPackage ../development/python-modules/mccabe { };
  
