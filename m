@@ -1,95 +1,52 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "joe-saronic" <joe-saronic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] rosbag-resurrector: init at 0.9.0
-Date: Thu, 14 May 2026 20:29:29 +0000
-Message-ID: <520196.patch.0500961d78d5@nixpkgs.nixlore.dev>
-In-Reply-To: <520196@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.{mcap,mcap-protobuf-support}: init
+Date: Sun, 06 Sep 2026 00:15:56 +0000
+Message-ID: <560364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196/commits/0500961d78d500d6f8ebb44fce4dc89ff2063753
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364
+X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260906001556.hjUTpEYlJcq7dyYkj4o3H9xCFn4qPHxAsHjlGw4mYLY@z>
+
+Added `mcap` and `mcap_protobuf` python packages, which I use often. Ignoring the ROS1 and ROS2 encoders. Some of the tests for `mcap` use data in git-lfs, they are disabled in the package check and enabled in the `passthru.tests.full` package. `mcap_protobuf` has no such restrictions, so all the tests run.
+
+Complements the existing `mcap-cli` package from FoxGlove.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- .../by-name/ro/rosbag-resurrector/package.nix |  1 +
- .../rosbag-resurrector/default.nix            | 40 ++++++++++++++++---
- 2 files changed, 35 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/ro/rosbag-resurrector/package.nix
-
-diff --git a/pkgs/by-name/ro/rosbag-resurrector/package.nix b/pkgs/by-name/ro/rosbag-resurrector/package.nix
-new file mode 100644
-index 000000000000..cf746d4bcfd5
---- /dev/null
-+++ b/pkgs/by-name/ro/rosbag-resurrector/package.nix
-@@ -0,0 +1 @@
-+{ python3Packages }: with python3Packages; toPythonApplication rosbag-resurrector
-diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
-index f6ce8ccfb0a0..8f8189604f4f 100644
---- a/pkgs/development/python-modules/rosbag-resurrector/default.nix
-+++ b/pkgs/development/python-modules/rosbag-resurrector/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  buildNpmPackage,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -43,6 +44,11 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-r1GwP9ObqtOTkQ41h4+GbiNgTfepvKhGywRv8/wPgk4=";
-   };
- 
-+  postPatch = ''
-+    rm -rf resurrector/dashboard/static
-+    cp -r ${finalAttrs.passthru.dashboard} resurrector/dashboard/static
-+  '';
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
-@@ -72,16 +78,38 @@ buildPythonPackage (finalAttrs: {
- 
-   disabledTests = [
-     # Flaky in the Nix sandbox: bridge subprocess may not bind/listen within the 10s startup timeout
--    "bridge_api"
-+    "bridge_keeps_serving_past_a_pipe_buffer_of_access_log"
-+    "start_works_when_log_dir_cannot_be_created"
-+    "bridge_streams_what_it_can_with_the_loaded_definitions"
-   ];
- 
--  enabledTestPaths = [ "tests/" ];
--
-   pythonImportsCheck = [ "resurrector" ];
- 
--  passthru.tests.version = testers.testVersion {
--    package = finalAttrs.finalPackage;
--    command = "resurrector --version";
-+  passthru = {
-+    dashboard = buildNpmPackage {
-+      pname = "rosbag-resurrector-dashboard";
-+      inherit (finalAttrs) version src;
-+
-+      sourceRoot = "${finalAttrs.src.name}/resurrector/dashboard/app";
-+
-+      npmDepsHash = "sha256-n1oPgRiC5UKeFVZQVh6l1x5CqUXf5PqmI1yUpA+yziY=";
-+
-+      preBuild = ''
-+        chmod -R u+w ..
-+        mkdir -p ../static
-+      '';
-+
-+      installPhase = ''
-+        runHook preInstall
-+        cp -r ../static $out
-+        runHook postInstall
-+      '';
-+    };
-+
-+    tests.version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+      command = "resurrector --version";
-+    };
-   };
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/560364
+base-commit: 0e38b80e89954d74990f056730ca713b6d95cdd6
