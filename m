@@ -1,23 +1,23 @@
 From: "VykosMolt" <VykosMolt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/firefly-iii: serialize boolean settings for Laravel
-Date: Sat, 05 Sep 2026 11:44:31 +0000
-Message-ID: <560191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] autorandr: allow profiles without a mode
+Date: Sun, 06 Sep 2026 19:41:45 +0000
+Message-ID: <560656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560656
 X-GitHub-Login: VykosMolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260905114431.D136bEBvgYs9T7uZzkc1RmmeI7Aj8fR8p-RLMzKt4Dg@z>
+Message-ID: <20260906194145.5u9f81l7LhG79z-F2khGPv95XHNoP_O_hjQSnDOfGgA@z>
 
-`VERIFY_TLS_SECURITY = true;` reaches the Firefly III importer as the string `1`, and Guzzle takes that for the path of a certificate. Both the importer and the main Firefly III module now write booleans as `true` and `false`, which Laravel turns back into real booleans. Strings and `_FILE` settings work as before.
+autorandr needs `mode` on every enabled output to compute the framebuffer size and crashes with `KeyError: 'mode'` otherwise. The NixOS module leaves `mode` optional, so profiles like the one in the issue fail to apply. When a mode is missing, autorandr now skips the framebuffer hint and lets xrandr choose (upstream issue phillipberndt/autorandr#305).
 
-Fixes #559385.
+Fixes #557674.
 
-`nixosTests.firefly-iii` and `nixosTests.firefly-iii-data-importer` pass on x86_64-linux with sandboxing. Both now read the cached PHP config and check that `true` and `false` arrive as booleans.
+Built on x86_64-linux with sandboxing. I generated the profiles from the issue with the NixOS module and applied them in dry-run mode through autorandr's own code. The original package raises the `KeyError`; the patched one prints the expected xrandr command.
 
-Assisted by GPT-6 Astra and Codex (GPT-6) for the issue, the fix, the tests and the wording.
+Assisted by Claude Code (Claude Fable 5.1) for the issue, fix and tests, and Codex for wording.
 
 ## Things done
 
@@ -26,7 +26,7 @@ Assisted by GPT-6 Astra and Codex (GPT-6) for the issue, the fix, the tests and 
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -52,5 +52,5 @@ Assisted by GPT-6 Astra and Codex (GPT-6) for the issue, the fix, the tests and 
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560191
-base-commit: 433e7ea2fa693cd620c574d23c1b59f8c8c7ce13
+GitHub: https://github.com/NixOS/nixpkgs/pull/560656
+base-commit: f61960521f2c87ce46c1f8769f208ca54dffbdd6
