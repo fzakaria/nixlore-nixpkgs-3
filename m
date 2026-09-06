@@ -1,68 +1,93 @@
-From: "VykosMolt" <illjaesterhazy@gmail.com>
+From: "VykosMolt" <270193506+VykosMolt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hardinfo2: give the root helper the tools it needs
-Date: Sun, 06 Sep 2026 20:15:34 +0000
-Message-ID: <560671.patch.395d12597625@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.hardinfo2: init
+Date: Sun, 06 Sep 2026 20:15:35 +0000
+Message-ID: <560671.patch.b5cc49ca55f9@nixpkgs.nixlore.dev>
 In-Reply-To: <560671@nixpkgs.nixlore.dev>
 References: <560671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560671/commits/395d125976256ceddcbb35ca87d7499b6f847dbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560671/commits/b5cc49ca55f902687cf73a3f1309e0f487bce1f9
 X-GitHub-Login: VykosMolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260906201534.fDFDqcSLf6Fx5VcW-_knQCtrwaIOv2pPSOK6IgVX69c@z>
 
-hwinfo2_fetch_sysdata runs from a systemd unit without the NixOS
-PATH, so awk, coreutils, grep, modprobe and dmidecode were missing
-and the service failed.
+Starts the root helper service and checks that it finds its tools.
 
-Fixes #541297
-
-Assisted-by: Claude Code (Claude Fable 5.1)
-Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_017BRSfkVqsVtFHCs43Yo2KF
+Assisted-by: Claude Code (Claude Opus 5.6)
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
- pkgs/by-name/ha/hardinfo2/package.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ nixos/tests/all-tests.nix             |  1 +
+ nixos/tests/hardinfo2.nix             | 24 ++++++++++++++++++++++++
+ pkgs/by-name/ha/hardinfo2/package.nix |  8 ++++++--
+ 3 files changed, 31 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/tests/hardinfo2.nix
 
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index a3a85aa344dc..d0c0ba0491d5 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -773,6 +773,7 @@ in
+     package = pkgs.hadoop_3_3;
+   };
+   haproxy = runTest ./haproxy.nix;
++  hardinfo2 = runTest ./hardinfo2.nix;
+   harmonia = runTest ./harmonia.nix;
+   haste-server = runTest ./haste-server.nix;
+   hbase2 = runTest {
+diff --git a/nixos/tests/hardinfo2.nix b/nixos/tests/hardinfo2.nix
+new file mode 100644
+index 000000000000..c41ec8721ec0
+--- /dev/null
++++ b/nixos/tests/hardinfo2.nix
+@@ -0,0 +1,24 @@
++{ lib, ... }:
++{
++  name = "hardinfo2";
++  meta.maintainers = with lib.maintainers; [
++    sigmanificient
++    jk
++  ];
++
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      systemd.packages = [ pkgs.hardinfo2 ];
++    };
++
++  testScript = ''
++    machine.succeed("systemctl start hardinfo2.service")
++    machine.wait_until_succeeds("systemctl show -p SubState hardinfo2.service | grep exited")
++
++    machine.succeed("grep System /run/hardinfo2/systype")
++    # QEMU makes up its DIMMs, but it does fill in the DMI table for them.
++    machine.succeed("grep 'Memory Device' /run/hardinfo2/dmi_memory")
++    machine.fail("journalctl -u hardinfo2.service | grep 'not found'")
++  '';
++}
 diff --git a/pkgs/by-name/ha/hardinfo2/package.nix b/pkgs/by-name/ha/hardinfo2/package.nix
-index a91f768a4cfa..65b967c23eb0 100644
+index 65b967c23eb0..b6ec47a69743 100644
 --- a/pkgs/by-name/ha/hardinfo2/package.nix
 +++ b/pkgs/by-name/ha/hardinfo2/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
+@@ -49,6 +49,7 @@
+   xrandr,
  
-   cmake,
-+  coreutils,
-   glslang,
-   pkg-config,
-   libsForQt5,
-@@ -36,6 +37,9 @@
-   # runtime
-   dmidecode,
-   gawk,
-+  gnugrep,
-+  kmod,
-+  shadow,
-   iperf,
-   mesa-demos,
-   sysbench,
-@@ -141,6 +145,17 @@ stdenv.mkDerivation (finalAttrs: {
-     wrapProgram $out/bin/hardinfo2 \
-       --prefix PATH : ${lib.makeBinPath finalAttrs.runtimeDeps} \
-       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.runtimeLibs}
-+    wrapProgram $out/bin/hwinfo2_fetch_sysdata \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          coreutils
-+          dmidecode
-+          gawk
-+          gnugrep
-+          kmod
-+          shadow
-+        ]
-+      }
+   nix-update-script,
++  nixosTests,
  
-       substituteInPlace $out/lib/systemd/system/hardinfo2.service \
+   printingSupport ? true,
+ }:
+@@ -161,8 +162,11 @@ stdenv.mkDerivation (finalAttrs: {
          --replace-fail "ExecStart=/usr/bin/hwinfo2_fetch_sysdata" "ExecStart=$out/bin/hwinfo2_fetch_sysdata"
+   '';
+ 
+-  # account for tags having a release- prefix
+-  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=release-(.*)" ]; };
++  passthru = {
++    # account for tags having a release- prefix
++    updateScript = nix-update-script { extraArgs = [ "--version-regex=release-(.*)" ]; };
++    tests = { inherit (nixosTests) hardinfo2; };
++  };
+ 
+   meta = {
+     description = "System information and benchmarks for Linux systems";
