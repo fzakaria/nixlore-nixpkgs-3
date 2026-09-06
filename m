@@ -1,50 +1,62 @@
-From: "joe-saronic" <joe-saronic@users.noreply.github.com>
+From: "Joseph Fox-Rabinovitz" <joseph.fox-rabinovitz@saronic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mcap-cli: run all tests including those requiring git-lfs
-Date: Sun, 06 Sep 2026 22:25:20 +0000
-Message-ID: <560711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mcap-cli: run all tests including those requiring git-lfs
+Date: Sun, 06 Sep 2026 22:25:21 +0000
+Message-ID: <560711.patch.100f51a5a4b0@nixpkgs.nixlore.dev>
+In-Reply-To: <560711@nixpkgs.nixlore.dev>
+References: <560711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560711/commits/100f51a5a4b008450bd7658f60b5af54ea357809
 X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260906222520.-Ixq1LZDpGeyXL6Bys_L7wnpNcnN5XPe7KuXOhEJuos@z>
-
-Noticed while packaging #560364 that the tests using git-lfs artifacts were not enabled. Since the files are small (<6MiB), this PR enables all of them.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560711
-base-commit: eb563106a6308e107a5880bbaea2d52af6327e20
+ pkgs/by-name/mc/mcap-cli/package.nix | 26 ++++++++------------------
+ 1 file changed, 8 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/mc/mcap-cli/package.nix b/pkgs/by-name/mc/mcap-cli/package.nix
+index 9512ed3b65ca..6183ef933705 100644
+--- a/pkgs/by-name/mc/mcap-cli/package.nix
++++ b/pkgs/by-name/mc/mcap-cli/package.nix
+@@ -19,7 +19,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "foxglove";
+     repo = "mcap";
+     tag = "releases/mcap-cli/v${finalAttrs.version}";
+-    hash = "sha256-JHQwbrLkzlBO78cHcUJ/LcnF0lOAcn9JWPIWrkHKnQk=";
++    # The tests read .bag, .db3 and .mcap fixtures that are Git LFS objects, which
++    # a tarball carries only as pointer files.
++    fetchLFS = true;
++    # build.rs embeds the commit hash that `git archive` substitutes for `$Format:%H$`.
++    postCheckout = ''
++      sed --in-place 's/\$Format:%H\$/'"$(git -C "$out" rev-parse HEAD)"'/' "$out/rust/cli/build.rs"
++    '';
++    hash = "sha256-1UM+sY24vTYTRhwivpsBj4WqoH/s+mobEWcIiU5yc1Q=";
+   };
+ 
+   cargoHash = "sha256-Iun3xsMWrFb/xa1NXceOej0l9ErM+LxxoJRQfRkxsCA=";
+@@ -28,23 +35,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # build and test only the CLI member.
+   buildAndTestSubdir = "rust/cli";
+ 
+-  # The tests these skip read fixtures under testdata/ and tests/conformance/data/, which
+-  # are Git LFS objects: a source tarball carries the pointer files, not the payload.
+-  # https://github.com/foxglove/mcap/issues/895
+-  checkFlags = [
+-    "--skip=commands::cat::tests::cat_falls_back_for_summary_channel_with_in_chunk_schema"
+-    "--skip=commands::cat::tests::cat_indexed_applies_topic_filter_to_chunk_local_channels"
+-    "--skip=commands::cat::tests::cat_indexed_reads_chunk_index_without_message_indexes_and_in_chunk_channels"
+-    "--skip=commands::cat::tests::cat_indexed_reads_message_index_with_in_chunk_channels"
+-    "--skip=commands::cat::tests::chunk_local_channels_keep_remote_topic_plan_conservative"
+-    "--skip=commands::convert::ros1_bag::tests::convert_real_bz2_ros1_bag_fixture"
+-    "--skip=commands::convert::ros1_bag::tests::convert_real_uncompressed_ros1_bag_fixture"
+-    "--skip=commands::convert::ros2_db3::tests::converts_iron_talker_db3_with_embedded_schemas"
+-    "--skip=commands::convert::ros2_db3::tests::rejects_humble_talker_db3_without_embedded_schemas"
+-    "--skip=commands::convert::ros2_db3::tests::rejects_humble_talker_db3_without_truncating_existing_output"
+-    "--skip=commands::convert::tests::convert_command_handles_noetic_generated_ros1_bags"
+-  ];
+-
+   nativeBuildInputs = [
+     installShellFiles
+     pkg-config
