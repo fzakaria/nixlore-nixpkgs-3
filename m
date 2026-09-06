@@ -1,93 +1,81 @@
 From: "Joseph Fox-Rabinovitz" <joseph.fox-rabinovitz@saronic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.mcap: init at 1.7.0
-Date: Sun, 06 Sep 2026 00:15:57 +0000
-Message-ID: <560364.patch.bd1f182e4e2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.mcap-protobuf-support: init at 0.6.0
+Date: Sun, 06 Sep 2026 00:15:58 +0000
+Message-ID: <560364.patch.f6c8d82b8540@nixpkgs.nixlore.dev>
 In-Reply-To: <560364@nixpkgs.nixlore.dev>
 References: <560364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364/commits/bd1f182e4e2e91212401ebe4054cfc58dcaf64ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364/commits/f6c8d82b854015691c12bacf060e5f82cf018c6a
 X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: GueLaKais <koroyeldiores@gmail.com>
 ---
- .../python-modules/mcap/default.nix           | 54 +++++++++++++++++++
+ .../mcap-protobuf-support/default.nix         | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/mcap/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mcap-protobuf-support/default.nix
 
-diff --git a/pkgs/development/python-modules/mcap/default.nix b/pkgs/development/python-modules/mcap/default.nix
+diff --git a/pkgs/development/python-modules/mcap-protobuf-support/default.nix b/pkgs/development/python-modules/mcap-protobuf-support/default.nix
 new file mode 100644
-index 000000000000..23b798206e8f
+index 000000000000..d57f4ee30a24
 --- /dev/null
-+++ b/pkgs/development/python-modules/mcap/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/mcap-protobuf-support/default.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  lz4,
++  mcap,
++  protobuf,
 +  pytestCheckHook,
 +  setuptools,
-+  zstandard,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "mcap";
-+  version = "1.7.0";
++  pname = "mcap-protobuf-support";
++  version = "0.6.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "foxglove";
 +    repo = "mcap";
-+    tag = "releases/python/mcap/v${finalAttrs.version}";
-+    # the test fixtures live outside python/mcap in the monorepo, under git-lfs
-+    fetchLFS = true;
-+    sparseCheckout = [
-+      "python/mcap"
-+      "testdata/mcap"
-+      "tests/conformance/data/OneMessage"
-+    ];
-+    hash = "sha256-PAPVrrdbO/tNxzdLXVbAkPQJW7B2HhMy+9bj3RvNONk=";
++    tag = "releases/python/mcap-protobuf-support/v${finalAttrs.version}";
++    hash = "sha256-D1WnOa0eMZB+oX+Zj/kICPcPLHMoxWj6kxODYgCaE+A=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/python/mcap";
++  sourceRoot = "${finalAttrs.src.name}/python/mcap-protobuf-support";
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    lz4
-+    zstandard
++    mcap
++    protobuf
 +  ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "mcap" ];
++  pythonImportsCheck = [ "mcap_protobuf" ];
 +
 +  meta = {
-+    description = "Python library for reading and writing MCAP log files";
-+    homepage = "https://mcap.dev/";
-+    downloadPage = "https://github.com/foxglove/mcap/tree/main/python/mcap";
-+    changelog = "https://github.com/foxglove/mcap/releases/tag/${finalAttrs.src.tag}";
++    description = "Protobuf support for the Python MCAP library";
++    homepage = "https://github.com/foxglove/mcap";
++    changelog = "https://github.com/foxglove/mcap/releases/tag/releases%2Fpython%2Fmcap-protobuf-support%2Fv${finalAttrs.version}";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      guelakais
-+      jfr
-+    ];
++    maintainers = with lib.maintainers; [ jfr ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f4aac9b95c65..68e4264de3b6 100644
+index 68e4264de3b6..d36806df26dc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10877,6 +10877,8 @@ self: super: with self; {
+@@ -10879,6 +10879,8 @@ self: super: with self; {
  
-   mbstrdecoder = callPackage ../development/python-modules/mbstrdecoder { };
+   mcap = callPackage ../development/python-modules/mcap { };
  
-+  mcap = callPackage ../development/python-modules/mcap { };
++  mcap-protobuf-support = callPackage ../development/python-modules/mcap-protobuf-support { };
 +
    mccabe = callPackage ../development/python-modules/mccabe { };
  
