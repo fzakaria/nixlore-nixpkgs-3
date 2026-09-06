@@ -1,28 +1,28 @@
 From: "VykosMolt" <VykosMolt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autorandr: allow profiles without a mode
-Date: Sun, 06 Sep 2026 19:41:45 +0000
-Message-ID: <560656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tuned: accept extra keys in ppdSettings.main
+Date: Sun, 06 Sep 2026 19:52:16 +0000
+Message-ID: <560659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560659
 X-GitHub-Login: VykosMolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260906194145.5u9f81l7LhG79z-F2khGPv95XHNoP_O_hjQSnDOfGgA@z>
+Message-ID: <20260906195216.Hvfud_Z-dfdrl82gj1V0r0mjeHIjx7ROasIHzPlLt4w@z>
 
-autorandr needs `mode` on every enabled output to compute the framebuffer size and crashes with `KeyError: 'mode'` otherwise. The NixOS module leaves `mode` optional, so profiles like the one in the issue fail to apply. When a mode is missing, autorandr now skips the framebuffer hint and lets xrandr choose (upstream issue phillipberndt/autorandr#305).
+`services.tuned.ppdSettings.main` is a plain submodule without a freeform type, so upstream keys such as `sysfs_acpi_monitor` are rejected even though the other sections accept arbitrary INI keys. It now uses the same INI atom freeform type as those sections.
 
-Fixes #557674.
+Fixes #521416.
 
-Built on x86_64-linux with sandboxing. I generated the profiles from the issue with the NixOS module and applied them in dry-run mode through autorandr's own code. The original package raises the `KeyError`; the patched one prints the expected xrandr command.
+Checked by evaluating the configuration from the issue: it fails with "option does not exist" before and generates `ppd.conf` with `sysfs_acpi_monitor=true` after. The existing keys render unchanged.
 
 Assisted by Claude Code (Claude Fable 5.1) for the issue, fix and tests, and Codex for wording.
 
 ## Things done
 
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -52,5 +52,5 @@ Assisted by Claude Code (Claude Fable 5.1) for the issue, fix and tests, and Cod
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560656
-base-commit: f61960521f2c87ce46c1f8769f208ca54dffbdd6
+GitHub: https://github.com/NixOS/nixpkgs/pull/560659
+base-commit: c1ca1da56d3161427cbfce38da55c584b8a02c3c
