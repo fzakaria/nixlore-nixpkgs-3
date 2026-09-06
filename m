@@ -1,15 +1,58 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "VykosMolt" <VykosMolt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jasper: enable structuredAttrs, use tag, add pkgConfigModules and test
-Date: Sat, 26 Dec 2026 16:14:17 +0000
-Message-ID: <607387.merged.1798301657@nixpkgs.nixlore.dev>
-In-Reply-To: <607387@nixpkgs.nixlore.dev>
-References: <607387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/supplicant: start LAN instances for wired interfaces
+Date: Sun, 06 Sep 2026 19:53:03 +0000
+Message-ID: <560660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607387
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560660
+X-GitHub-Login: VykosMolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260906195303.2OGM1JMzl6_IUFnmhWB7uyHErksw_WFBdQX90-V3fTQ@z>
 
-Merged into staging as df2410b7ba61efd05df0cba4b63b62fbc080e319.
+The `LAN` udev rule matched `DEVTYPE=="lan"`, which udev never sets, so no `supplicant-lan@` instance ever started for a wired interface. It now matches physical Ethernet devices.
+
+The `WLAN` and `LAN` templates were also wanted by `multi-user.target`. That started a `supplicant-lan@multi-user` instance, which waited five minutes for a device that doesn't exist. udev starts the real ones, so that part is gone.
+
+Fixes #559964.
+
+`nixosTests.supplicant` is new and passes on x86_64-linux with sandboxing. Still open: it doesn't start on wucke13's hardware and I can't reproduce that in a VM.
+
+Assisted by Claude Code (Claude Fable 5.1, Claude Opus 5.6) and Codex (GPT-6) for the fix, the tests and the wording.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560660
+base-commit: e0a6d35f1548ec0e2b41aa50a9ddf8dbae32aeee
