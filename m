@@ -1,56 +1,68 @@
-From: "VykosMolt" <VykosMolt@users.noreply.github.com>
+From: "VykosMolt" <illjaesterhazy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hardinfo2: give the root helper the tools it needs
-Date: Sun, 06 Sep 2026 20:15:33 +0000
-Message-ID: <560671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hardinfo2: give the root helper the tools it needs
+Date: Sun, 06 Sep 2026 20:15:34 +0000
+Message-ID: <560671.patch.395d12597625@nixpkgs.nixlore.dev>
+In-Reply-To: <560671@nixpkgs.nixlore.dev>
+References: <560671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560671/commits/395d125976256ceddcbb35ca87d7499b6f847dbf
 X-GitHub-Login: VykosMolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260906201533.WZR0btoTw3zCWNO0Std18DqhLAmDfWqyyqtLbopqTDI@z>
+Message-ID: <20260906201534.fDFDqcSLf6Fx5VcW-_knQCtrwaIOv2pPSOK6IgVX69c@z>
 
-`hwinfo2_fetch_sysdata` fails when the package's systemd unit starts it because it does not receive the NixOS service `PATH`. That leaves `awk`, `chmod`, `grep`, `cat`, `chown`, `modprobe` and `dmidecode` unavailable, producing the errors in the issue log. The helper now has a wrapper with the tools it uses, as `hardinfo2` itself already does.
+hwinfo2_fetch_sysdata runs from a systemd unit without the NixOS
+PATH, so awk, coreutils, grep, modprobe and dmidecode were missing
+and the service failed.
 
-Fixes #541297.
+Fixes #541297
 
-Built on x86_64-linux with sandboxing. Running the helper with an empty environment as root reproduces the "command not found" errors from the issue before the fix; after it, the script completes and writes `/run/hardinfo2/systype` and the data files. The new `nixosTests.hardinfo2` starts the service in a VM and checks the same, it fails without the wrapper.
-
-Assisted by Claude Code (Claude Fable 5.1 for the fix, Claude Opus 5.6 for the VM test) and Codex for wording.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Fable 5.1)
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017BRSfkVqsVtFHCs43Yo2KF
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560671
-base-commit: c1ca1da56d3161427cbfce38da55c584b8a02c3c
+ pkgs/by-name/ha/hardinfo2/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/by-name/ha/hardinfo2/package.nix b/pkgs/by-name/ha/hardinfo2/package.nix
+index a91f768a4cfa..65b967c23eb0 100644
+--- a/pkgs/by-name/ha/hardinfo2/package.nix
++++ b/pkgs/by-name/ha/hardinfo2/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+ 
+   cmake,
++  coreutils,
+   glslang,
+   pkg-config,
+   libsForQt5,
+@@ -36,6 +37,9 @@
+   # runtime
+   dmidecode,
+   gawk,
++  gnugrep,
++  kmod,
++  shadow,
+   iperf,
+   mesa-demos,
+   sysbench,
+@@ -141,6 +145,17 @@ stdenv.mkDerivation (finalAttrs: {
+     wrapProgram $out/bin/hardinfo2 \
+       --prefix PATH : ${lib.makeBinPath finalAttrs.runtimeDeps} \
+       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.runtimeLibs}
++    wrapProgram $out/bin/hwinfo2_fetch_sysdata \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          coreutils
++          dmidecode
++          gawk
++          gnugrep
++          kmod
++          shadow
++        ]
++      }
+ 
+       substituteInPlace $out/lib/systemd/system/hardinfo2.service \
+         --replace-fail "ExecStart=/usr/bin/hwinfo2_fetch_sysdata" "ExecStart=$out/bin/hwinfo2_fetch_sysdata"
