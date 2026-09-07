@@ -1,31 +1,33 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fail2ban-dashboard: init at 0.6.5, add service module
-Date: Thu, 09 Oct 2025 13:45:47 +0000
-Message-ID: <429780.rc2416856965@nixpkgs.nixlore.dev>
+Date: Mon, 07 Sep 2026 11:01:19 +0000
+Message-ID: <429780.rc3949061358@nixpkgs.nixlore.dev>
 In-Reply-To: <429780.patch.9a28f661b36b@nixpkgs.nixlore.dev>
 References: <429780@nixpkgs.nixlore.dev> <429780.patch.9a28f661b36b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r2416856965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r3949061358
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20251009134547.GKTAOYbN4gCsia-7AENfzVkwIGHCZau1vZjrHcwmNas@z>
+Message-ID: <20260907110119.SqD9oCA7X7-_2mv-R005Y3GZCX8IcPYAsf5WiKAYj_I@z>
 
 > diff --git a/nixos/modules/services/security/fail2ban-dashboard.nix b/nixos/modules/services/security/fail2ban-dashboard.nix
-> @@ -0,0 +1,100 @@
+> @@ -0,0 +1,98 @@
 > [...]
-> +        description = "The path of the folder where fail2ban-dashboard caches data in";
-> +        default = "/var/lib/fail2ban-dashboard/cache";
-> +      };
-> +    };
-> +  };
+> +              cache-dir = "/var/cache/fail2ban-dashboard";
+> +              socket = config.services.fail2ban.daemonSettings.Definition.socket;
+> +            };
+> +          in
+> +          "${lib.getExe cfg.package} ${args}";
 > +
-> +  ###### implementation
-> +
+> +        DynamicUser = true;
+> +        User = "fail2ban-dashboard";
 
-See `##### interface`
+It should be possible to add this to the list of supplementary groups now to get rw access to fail2ban's management socket
 
 ```suggestion
+        User = "fail2ban-dashboard";
+        SupplementaryGroups = [ "fail2ban" ];
 ```
