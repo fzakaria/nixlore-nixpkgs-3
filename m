@@ -1,16 +1,33 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fail2ban-dashboard: init at 0.6.5, add service module
-Date: Thu, 18 Dec 2025 08:50:48 +0000
-Message-ID: <429780.c3669153113@nixpkgs.nixlore.dev>
-In-Reply-To: <429780@nixpkgs.nixlore.dev>
-References: <429780@nixpkgs.nixlore.dev>
+Date: Mon, 07 Sep 2026 11:01:19 +0000
+Message-ID: <429780.rc3949061358@nixpkgs.nixlore.dev>
+In-Reply-To: <429780.patch.2737917b27bf@nixpkgs.nixlore.dev>
+References: <429780@nixpkgs.nixlore.dev> <429780.patch.2737917b27bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#issuecomment-3669153113
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r3949061358
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20251218085048.LG8O88jZkBlg9bHWv32KeShmvqQDZoJKAiHOwPXI_BE@z>
+Message-ID: <20260907110119.dVXpefECj8qcCS0710kjY3ILNxNXRS6qCGmXXnCJFus@z>
 
-Can we get this going?
+> diff --git a/nixos/modules/services/security/fail2ban-dashboard.nix b/nixos/modules/services/security/fail2ban-dashboard.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +              cache-dir = "/var/cache/fail2ban-dashboard";
+> +              socket = config.services.fail2ban.daemonSettings.Definition.socket;
+> +            };
+> +          in
+> +          "${lib.getExe cfg.package} ${args}";
+> +
+> +        DynamicUser = true;
+> +        User = "fail2ban-dashboard";
+
+It should be possible to add this to the list of supplementary groups now to get rw access to fail2ban's management socket
+
+```suggestion
+        User = "fail2ban-dashboard";
+        SupplementaryGroups = [ "fail2ban" ];
+```
