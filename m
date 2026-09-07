@@ -1,35 +1,35 @@
 From: "Arsenii Zorin" <me@wrb.bz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pulumi-bin: add passthru.updateScript
-Date: Mon, 07 Sep 2026 15:06:21 +0000
-Message-ID: <560914.patch.c209d3b81bf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] doc/release-notes: mention pulumi-bin dropping equinix-metal
+Date: Mon, 07 Sep 2026 15:06:22 +0000
+Message-ID: <560914.patch.319edbb1352b@nixpkgs.nixlore.dev>
 In-Reply-To: <560914@nixpkgs.nixlore.dev>
 References: <560914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560914/commits/c209d3b81bf5cc5a8fd3726446ddb191ca2e8f22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560914/commits/319edbb1352b95b932dd7f82b4a6e0fa85963cdd
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So that r-ryantm can keep the package up to date.
-
-Assisted-by: Claude Code (Claude Fable 5.1, Claude Opus 5.5)
+Assisted-by: Claude Code (Claude Opus 5.5)
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
- pkgs/by-name/pu/pulumi-bin/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ doc/release-notes/rl-2705.section.md | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/pu/pulumi-bin/package.nix b/pkgs/by-name/pu/pulumi-bin/package.nix
-index fa5950c5aa65..462755d901a4 100644
---- a/pkgs/by-name/pu/pulumi-bin/package.nix
-+++ b/pkgs/by-name/pu/pulumi-bin/package.nix
-@@ -42,6 +42,8 @@ stdenv.mkDerivation {
-   ];
-   buildInputs = [ stdenv.cc.cc.libgcc or null ];
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index bc2195741435..ade92a223736 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -46,6 +46,10 @@
  
-+  passthru.updateScript = ./update.sh;
+ - `rea` has been updated from 7.1.0 to 7.2.0. The `--filter-output` option now requires decimal slice bounds, and several tools return different result schemas. See the [upstream release notes](https://github.com/morluto/rea/releases/tag/rea-agents-7.2.0) for migration details.
+ 
++- `pulumi-bin` no longer bundles the `equinix-metal` plugin, which has been archived upstream since 2021 in favour of [pulumi-equinix](https://github.com/equinix/pulumi-equinix).
++  It can still be installed manually with `pulumi plugin install resource equinix-metal 3.2.1`.
++  Bundled plugins now follow the versions listed in the [Pulumi registry](https://www.pulumi.com/registry/).
 +
-   meta = {
-     homepage = "https://pulumi.io/";
-     description = "Pulumi is a cloud development platform that makes creating cloud programs easy and productive";
+ - `secretive` has been updated from 3.0.4 to 4.0.0, which requires macOS 15 or later. See the [upstream release notes](https://github.com/maxgoedjen/secretive/releases/tag/v4.0.0).
+ 
+ - `terraform-providers.trozz_pocketid` has been replaced by `terraform-providers.pocket-id_pocketid`, since the provider has migrated to the `pocket-id/pocketid` registry address.
