@@ -1,39 +1,52 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] oneuptime-kubernetes-cost-agent: init at 18.7.6
-Date: Tue, 08 Sep 2026 14:27:38 +0000
-Message-ID: <561283.patch.5ead227635be@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] oneuptime-app: init at 18.7.6
+Date: Tue, 08 Sep 2026 14:27:39 +0000
+Message-ID: <561283.patch.276c699360fd@nixpkgs.nixlore.dev>
 In-Reply-To: <561283@nixpkgs.nixlore.dev>
 References: <561283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561283/commits/5ead227635bec5d59ded98debf00d24c76168bb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561283/commits/276c699360fdded4e504cdadb34ac38f5dc8b6e1
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../package.nix                               | 65 +++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/on/oneuptime-kubernetes-cost-agent/package.nix
+ pkgs/by-name/on/oneuptime-app/package.nix | 148 ++++++++++++++++++++++
+ 1 file changed, 148 insertions(+)
+ create mode 100644 pkgs/by-name/on/oneuptime-app/package.nix
 
-diff --git a/pkgs/by-name/on/oneuptime-kubernetes-cost-agent/package.nix b/pkgs/by-name/on/oneuptime-kubernetes-cost-agent/package.nix
+diff --git a/pkgs/by-name/on/oneuptime-app/package.nix b/pkgs/by-name/on/oneuptime-app/package.nix
 new file mode 100644
-index 000000000000..d9b431b1bfac
+index 000000000000..63450959b306
 --- /dev/null
-+++ b/pkgs/by-name/on/oneuptime-kubernetes-cost-agent/package.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/by-name/on/oneuptime-app/package.nix
+@@ -0,0 +1,148 @@
 +{
 +  lib,
 +  buildNpmPackage,
 +  fetchFromGitHub,
++  fetchNpmDeps,
 +  makeWrapper,
-+  nix-update-script,
 +  nodejs_26,
++  npm-lockfile-fix,
 +}:
 +
++let
++  # Common and the six frontends are separate npm projects that depend on each other by path, so each needs its own deps
++  workspaces = {
++    "packages/Common" = "sha256-eOSvmtZxmPc39LJfLnBNrQ5rrYHEowV2UR9XBlYRDBA=";
++    "packages/App/FeatureSet/Accounts" = "sha256-ls+Y6V2kpSUCQvn8A7WVt4sFKx4puPnFVkBPWFFoFrA=";
++    "packages/App/FeatureSet/AdminDashboard" = "sha256-qmn2HG0+VvC7A9s+otEXVJCg92on5/KQOPjVqU3PCp8=";
++    "packages/App/FeatureSet/BrowserRecorder" = "sha256-uCBKC5UoERvFHA0TkSgvEuxT3ISZ1qe52GYXNjEfuEI=";
++    "packages/App/FeatureSet/Dashboard" = "sha256-fLp38NVIWVBeKi60ng8DpQuu8tVe4G9MGfhJEllD6ns=";
++    "packages/App/FeatureSet/PublicDashboard" = "sha256-gTduh2gb946u4+wZAIFaskYibE2oXUcbwRzWnBz5GSE=";
++    "packages/App/FeatureSet/StatusPage" = "sha256-6FHeE5k4t+5aREwWu28ulmOhQ/JwxrUROB8hM0tMt4c=";
++  };
++in
 +buildNpmPackage (finalAttrs: {
-+  pname = "oneuptime-kubernetes-cost-agent";
++  pname = "oneuptime-app";
 +  version = "18.7.6";
 +
 +  __structuredAttrs = true;
@@ -45,46 +58,116 @@ index 000000000000..d9b431b1bfac
 +    hash = "sha256-gqjUg10qR8oEMPdtTlbCnl1nY56aNYto5l0kALdFWL8=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/agents/KubernetesCostAgent";
-+
-+  # Keep the tests out of build/dist
-+  postPatch = ''
-+    rm -r Tests
-+  '';
++  sourceRoot = "${finalAttrs.src.name}/packages/App";
 +
 +  nodejs = nodejs_26;
 +
-+  npmDepsHash = "sha256-k9zOPvl6+s9WAakvzaAVsfL1mM5B0NRZmGGCXRe/eak=";
-+
-+  npmBuildScript = "compile";
++  npmDepsHash = "sha256-TyDSebrKiLOOrsooSqwvEABrgWBYuy8NCkfIO90u6Jc=";
 +
 +  nativeBuildInputs = [ makeWrapper ];
 +
-+  installPhase =
-+    let
-+      libDir = "$out/lib/oneuptime-kubernetes-cost-agent";
-+    in
-+    ''
-+      runHook preInstall
++  # unpackPhase only makes sourceRoot writable, and Common sits outside it.
++  # ee/ is the Enterprise Edition (ee/LICENSE, not Apache-2.0); the frontend
++  # build bundles it whenever it is on disk, so build like upstream's
++  # community image: without it.
++  postPatch = ''
++    chmod -R u+w ../..
++    rm -rf ../../ee
++  '';
 +
-+      install -d ${libDir}
-+      cp -a build/dist ${libDir}/
++  preBuild = lib.concatLines (
++    lib.mapAttrsToList (
++      dir: hash:
++      let
++        deps = fetchNpmDeps {
++          name = "oneuptime-${lib.toLower (baseNameOf dir)}-npm-deps-${finalAttrs.version}";
++          src = "${finalAttrs.src}/${dir}";
++          # Upstream ships some of these lockfiles without `resolved`/`integrity` on a chunk of their entries, which cannot be fetched
++          nativeBuildInputs = [ npm-lockfile-fix ];
++          preBuild = "npm-lockfile-fix package-lock.json";
++          inherit hash;
++        };
++      in
++      ''
++        (
++          cd ../../${dir}
++          # npmConfigHook requires both lockfiles to be identical, so take the
++          # repaired one back out of the fetched deps.
++          cp ${deps}/package-lock.json package-lock.json
++          export npmDeps=${deps}
++          npmConfigHook
++        )
++      ''
++    ) workspaces
++  );
 +
-+      makeWrapper ${lib.getExe nodejs_26} $out/bin/oneuptime-kubernetes-cost-agent \
-+        --add-flags ${libDir}/dist/Index.js
++  npmBuildScript = "build-frontends:prod";
 +
-+      runHook postInstall
-+    '';
++  # The Dashboard service worker bakes both into its cache key at build time,
++  # falling back to md5(Date.now()), which would make $out unreproducible.
++  env = {
++    GIT_SHA = finalAttrs.version;
++    APP_VERSION = finalAttrs.version;
++    ONEUPTIME_EDITION = "community";
++  };
 +
-+  passthru.updateScript = nix-update-script { };
++  postBuild = ''
++    # The same generator stamps a wall-clock timestamp nothing reads.
++    sed -i 's/^ \* Generated at: .*/ * Generated at: (reproducible build)/' \
++      FeatureSet/Dashboard/public/sw.js
++
++    npm run build-docs-css
++    node ../Common/Scripts/build-mermaid-browser.js
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -d $out/lib/oneuptime
++    cp -a ../Common $out/lib/oneuptime/Common
++    cp -a . $out/lib/oneuptime/App
++
++    # The App and Common resolve files against the Docker image's /usr/src layout.
++    find $out/lib/oneuptime -type f \( -name '*.ts' -o -name '*.ejs' \) \
++      -not -path '*/node_modules/*' -not -path '*/Tests/*' \
++      -exec sed -i \
++        -e "s#/usr/src/app#$out/lib/oneuptime/App#g" \
++        -e "s#/usr/src#$out/lib/oneuptime#g" {} +
++
++    # Served at /install/<name>; not executable so patchShebangs leaves them alone.
++    (
++      cd ../..
++      cp -r --no-preserve=mode --parents \
++        agents/{CephAgent,DatabaseAgent,DockerAgent,DockerSwarmAgent,HostAIAgent,OpenStackAgent,PodmanAgent,ProxmoxAgent,StorageArrayAgent,VMwareAgent,XcpNgAgent} \
++        HelmChart/AirGap/install.sh \
++        HelmChart/Public/diagnose.sh \
++        HelmChart/Public/kubernetes-agent/troubleshoot.sh \
++        packages/{CLI,Probe,Runner}/Install \
++        $out/lib/oneuptime
++    )
++
++    makeWrapper ${lib.getExe nodejs_26} $out/bin/oneuptime-app \
++      --chdir $out/lib/oneuptime/App \
++      --add-flags "--no-node-snapshot --require ts-node/register $out/lib/oneuptime/App/Index.ts" \
++      --set TS_NODE_TRANSPILE_ONLY 1 \
++      --set APP_VERSION ${finalAttrs.version}
++
++    makeWrapper ${lib.getExe nodejs_26} $out/bin/oneuptime-app-migrate \
++      --chdir $out/lib/oneuptime/App \
++      --add-flags "--no-node-snapshot --require ts-node/register $out/lib/oneuptime/App/Migrate.ts" \
++      --set TS_NODE_TRANSPILE_ONLY 1 \
++      --set APP_VERSION ${finalAttrs.version}
++
++    runHook postInstall
++  '';
 +
 +  meta = {
-+    description = "Agent that reports Kubernetes workload cost allocations to OneUptime";
++    description = "OneUptime server, dashboard, and status pages";
 +    homepage = "https://github.com/OneUptime/oneuptime";
 +    changelog = "https://github.com/OneUptime/oneuptime/releases/tag/${finalAttrs.version}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ kashw2 ];
-+    mainProgram = "oneuptime-kubernetes-cost-agent";
++    mainProgram = "oneuptime-app";
 +    platforms = lib.platforms.linux;
 +  };
 +})
