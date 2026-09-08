@@ -1,39 +1,37 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] oneuptime-cli: init at 18.7.6
-Date: Tue, 08 Sep 2026 14:27:34 +0000
-Message-ID: <561283.patch.98d8b250d819@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] oneuptime-infrastructure-agent: init at 18.7.6
+Date: Tue, 08 Sep 2026 14:27:35 +0000
+Message-ID: <561283.patch.690ef0bd50fb@nixpkgs.nixlore.dev>
 In-Reply-To: <561283@nixpkgs.nixlore.dev>
 References: <561283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561283/commits/98d8b250d81925dee27ca515e063c97565c493f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561283/commits/690ef0bd50fb516739c43c030f91bb6ea96b22e5
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/on/oneuptime-cli/package.nix | 66 +++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
- create mode 100644 pkgs/by-name/on/oneuptime-cli/package.nix
+ .../package.nix                               | 42 +++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/on/oneuptime-infrastructure-agent/package.nix
 
-diff --git a/pkgs/by-name/on/oneuptime-cli/package.nix b/pkgs/by-name/on/oneuptime-cli/package.nix
+diff --git a/pkgs/by-name/on/oneuptime-infrastructure-agent/package.nix b/pkgs/by-name/on/oneuptime-infrastructure-agent/package.nix
 new file mode 100644
-index 000000000000..5d74ea32b995
+index 000000000000..ab7bc59f8fc7
 --- /dev/null
-+++ b/pkgs/by-name/on/oneuptime-cli/package.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/by-name/on/oneuptime-infrastructure-agent/package.nix
+@@ -0,0 +1,42 @@
 +{
 +  lib,
-+  buildNpmPackage,
++  buildGoModule,
 +  fetchFromGitHub,
-+  fetchNpmDeps,
-+  nodejs_26,
-+  versionCheckHook,
++  nix-update-script,
 +}:
 +
-+buildNpmPackage (finalAttrs: {
-+  pname = "oneuptime-cli";
++buildGoModule (finalAttrs: {
++  pname = "oneuptime-infrastructure-agent";
 +  version = "18.7.6";
 +
 +  __structuredAttrs = true;
@@ -45,47 +43,25 @@ index 000000000000..5d74ea32b995
 +    hash = "sha256-gqjUg10qR8oEMPdtTlbCnl1nY56aNYto5l0kALdFWL8=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/packages/CLI";
++  sourceRoot = "${finalAttrs.src.name}/agents/InfrastructureAgent";
 +
-+  nodejs = nodejs_26;
++  vendorHash = "sha256-FyJssgfjDB1MO6endcmess7DlttuRNuSSPe9N/GC/cU=";
 +
-+  npmDepsHash = "sha256-0fI/aZl+MqvrI07h1fdWWVfGob/S1hpyeCqv0FZ48rU=";
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${finalAttrs.version}"
++  ];
 +
-+  # unpackPhase only makes sourceRoot writable, and Common sits outside it.
-+  postPatch = ''
-+    chmod -R u+w ..
-+  '';
-+
-+  # CLI depends on Common as `file:../Common`, so npm symlinks it rather than installing it.
-+  # The esbuild bundle resolves Common's imports from Common's own node_modules.
-+  preBuild = ''
-+    (
-+      cd ../Common
-+      export npmDeps=${
-+        fetchNpmDeps {
-+          name = "oneuptime-common-npm-deps-${finalAttrs.version}";
-+          src = "${finalAttrs.src}/packages/Common";
-+          hash = "sha256-/2s0V0M3FrIkxNQJMieJOYcbwjT3BGde8AZNKmQJXlk=";
-+        }
-+      }
-+      npmConfigHook
-+    )
-+  '';
-+
-+  # `npm pack` would run prepack, which builds the bundle a second time.
-+  npmPackFlags = [ "--ignore-scripts" ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "version";
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Command-line interface for managing OneUptime resources";
++    description = "Agent that reports host metrics to a OneUptime server";
 +    homepage = "https://github.com/OneUptime/oneuptime";
 +    changelog = "https://github.com/OneUptime/oneuptime/releases/tag/${finalAttrs.version}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ kashw2 ];
-+    mainProgram = "oneuptime";
-+    platforms = lib.platforms.linux;
++    mainProgram = "oneuptime-infrastructure-agent";
++    platforms = lib.platforms.unix ++ lib.platforms.windows;
 +  };
 +})
