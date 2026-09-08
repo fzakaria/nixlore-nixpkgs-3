@@ -1,37 +1,28 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fail2ban-dashboard: init at 0.6.5, add service module
-Date: Tue, 08 Sep 2026 14:57:04 +0000
-Message-ID: <429780.rc3959251932@nixpkgs.nixlore.dev>
-In-Reply-To: <429780.patch.88d70c44e1b1@nixpkgs.nixlore.dev>
-References: <429780@nixpkgs.nixlore.dev> <429780.patch.88d70c44e1b1@nixpkgs.nixlore.dev>
+Date: Tue, 08 Sep 2026 14:58:55 +0000
+Message-ID: <429780.rc3959270284@nixpkgs.nixlore.dev>
+In-Reply-To: <429780.patch.86a610e57de0@nixpkgs.nixlore.dev>
+References: <429780@nixpkgs.nixlore.dev> <429780.patch.86a610e57de0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r3959251932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r3959270284
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260908145704.m5_dp2he2cs0ecVoeNBsTSQ9Qgh6Ayw9qEhJ20klfu8@z>
+Message-ID: <20260908145855._nwo0bObYEXGj1HpJFCHtnq6ZbdGSn0uf_kqZlAg-uQ@z>
 
-> diff --git a/nixos/modules/services/security/fail2ban-dashboard.nix b/nixos/modules/services/security/fail2ban-dashboard.nix
-> @@ -0,0 +1,100 @@
+> diff --git a/pkgs/by-name/fa/fail2ban-dashboard/package.nix b/pkgs/by-name/fa/fail2ban-dashboard/package.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +    ];
+> +  buildGo125Module,
+> +  fetchFromGitHub,
+> +  nixosTests,
+> +}:
 > +
-> +    systemd.services.fail2ban-dashboard = {
-> +      description = "Web dashboard for fail2ban";
-> +      requires = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      after = [ "fail2ban.socket" ];
-> +      requires = [ "fail2ban.socket" ];
+> +buildGo125Module rec {
+> +  pname = "fail2ban-dashboard";
+> +  version = "0.6.5";
 
-I see my earlier suggestion lead to a duplicate key here.
-
-```suggestion
-      wantedBy = [ "multi-user.target" ];
-      after = [ "fail2ban.socket" ];
-      requires = [
-        "network.target"
-        "fail2ban.socket" 
-      ];
-```
+This may be bumped all the way to v0.11.2 and use a newer version of the `buildGo*Module` function
