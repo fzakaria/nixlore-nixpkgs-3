@@ -1,52 +1,42 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] oneuptime-app: init at 18.7.6
-Date: Tue, 08 Sep 2026 14:27:39 +0000
-Message-ID: <561283.patch.276c699360fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] oneuptime-runner: init at 18.7.6
+Date: Tue, 08 Sep 2026 14:27:40 +0000
+Message-ID: <561283.patch.af168672a23a@nixpkgs.nixlore.dev>
 In-Reply-To: <561283@nixpkgs.nixlore.dev>
 References: <561283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561283/commits/276c699360fdded4e504cdadb34ac38f5dc8b6e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561283/commits/af168672a23a22c8504975925bd35b1f049c0534
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/on/oneuptime-app/package.nix | 148 ++++++++++++++++++++++
- 1 file changed, 148 insertions(+)
- create mode 100644 pkgs/by-name/on/oneuptime-app/package.nix
+ pkgs/by-name/on/oneuptime-runner/package.nix | 115 +++++++++++++++++++
+ 1 file changed, 115 insertions(+)
+ create mode 100644 pkgs/by-name/on/oneuptime-runner/package.nix
 
-diff --git a/pkgs/by-name/on/oneuptime-app/package.nix b/pkgs/by-name/on/oneuptime-app/package.nix
+diff --git a/pkgs/by-name/on/oneuptime-runner/package.nix b/pkgs/by-name/on/oneuptime-runner/package.nix
 new file mode 100644
-index 000000000000..63450959b306
+index 000000000000..e4becd45244e
 --- /dev/null
-+++ b/pkgs/by-name/on/oneuptime-app/package.nix
-@@ -0,0 +1,148 @@
++++ b/pkgs/by-name/on/oneuptime-runner/package.nix
+@@ -0,0 +1,115 @@
 +{
 +  lib,
++  bash,
 +  buildNpmPackage,
 +  fetchFromGitHub,
 +  fetchNpmDeps,
++  git,
++  kubectl,
 +  makeWrapper,
 +  nodejs_26,
-+  npm-lockfile-fix,
 +}:
 +
-+let
-+  # Common and the six frontends are separate npm projects that depend on each other by path, so each needs its own deps
-+  workspaces = {
-+    "packages/Common" = "sha256-eOSvmtZxmPc39LJfLnBNrQ5rrYHEowV2UR9XBlYRDBA=";
-+    "packages/App/FeatureSet/Accounts" = "sha256-ls+Y6V2kpSUCQvn8A7WVt4sFKx4puPnFVkBPWFFoFrA=";
-+    "packages/App/FeatureSet/AdminDashboard" = "sha256-qmn2HG0+VvC7A9s+otEXVJCg92on5/KQOPjVqU3PCp8=";
-+    "packages/App/FeatureSet/BrowserRecorder" = "sha256-uCBKC5UoERvFHA0TkSgvEuxT3ISZ1qe52GYXNjEfuEI=";
-+    "packages/App/FeatureSet/Dashboard" = "sha256-fLp38NVIWVBeKi60ng8DpQuu8tVe4G9MGfhJEllD6ns=";
-+    "packages/App/FeatureSet/PublicDashboard" = "sha256-gTduh2gb946u4+wZAIFaskYibE2oXUcbwRzWnBz5GSE=";
-+    "packages/App/FeatureSet/StatusPage" = "sha256-6FHeE5k4t+5aREwWu28ulmOhQ/JwxrUROB8hM0tMt4c=";
-+  };
-+in
 +buildNpmPackage (finalAttrs: {
-+  pname = "oneuptime-app";
++  pname = "oneuptime-runner";
 +  version = "18.7.6";
 +
 +  __structuredAttrs = true;
@@ -58,116 +48,93 @@ index 000000000000..63450959b306
 +    hash = "sha256-gqjUg10qR8oEMPdtTlbCnl1nY56aNYto5l0kALdFWL8=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/packages/App";
++  sourceRoot = "${finalAttrs.src.name}/packages/Runner";
 +
 +  nodejs = nodejs_26;
 +
-+  npmDepsHash = "sha256-TyDSebrKiLOOrsooSqwvEABrgWBYuy8NCkfIO90u6Jc=";
++  npmDepsHash = "sha256-K/aOwqISZlroQaSwzFNXGuUYUUyfQqmZ/3Cb8gFfdJo=";
 +
 +  nativeBuildInputs = [ makeWrapper ];
 +
 +  # unpackPhase only makes sourceRoot writable, and Common sits outside it.
-+  # ee/ is the Enterprise Edition (ee/LICENSE, not Apache-2.0); the frontend
-+  # build bundles it whenever it is on disk, so build like upstream's
-+  # community image: without it.
 +  postPatch = ''
-+    chmod -R u+w ../..
-+    rm -rf ../../ee
++    chmod -R u+w ..
++
++    substituteInPlace Utils/JavaScriptSandbox/SandboxNetwork.ts Utils/JavaScriptSandbox/SandboxProcess.ts \
++      --replace-fail /usr/lib/oneuptime-runner $out/lib/oneuptime-runner
++    # The setuid launcher comes from security.wrappers.
++    substituteInPlace Utils/JavaScriptSandbox/SandboxIdentity.ts \
++      --replace-fail /usr/lib/oneuptime-runner/javascript-sandbox /run/wrappers/bin/oneuptime-runner-javascript-sandbox
++    # Move sandbox uids out of systemd's DynamicUser range (61184-65519).
++    substituteInPlace Utils/JavaScriptSandbox/{SandboxIdentity.ts,Native/javascript-sandbox.c} \
++      --replace-fail 61000 70000 \
++      --replace-fail 64999 73999
 +  '';
 +
-+  preBuild = lib.concatLines (
-+    lib.mapAttrsToList (
-+      dir: hash:
-+      let
-+        deps = fetchNpmDeps {
-+          name = "oneuptime-${lib.toLower (baseNameOf dir)}-npm-deps-${finalAttrs.version}";
-+          src = "${finalAttrs.src}/${dir}";
-+          # Upstream ships some of these lockfiles without `resolved`/`integrity` on a chunk of their entries, which cannot be fetched
-+          nativeBuildInputs = [ npm-lockfile-fix ];
-+          preBuild = "npm-lockfile-fix package-lock.json";
-+          inherit hash;
-+        };
-+      in
-+      ''
-+        (
-+          cd ../../${dir}
-+          # npmConfigHook requires both lockfiles to be identical, so take the
-+          # repaired one back out of the fetched deps.
-+          cp ${deps}/package-lock.json package-lock.json
-+          export npmDeps=${deps}
-+          npmConfigHook
-+        )
-+      ''
-+    ) workspaces
-+  );
++  # Runner depends on Common as `file:../Common`, so npm symlinks it rather than installing it.
++  preBuild = ''
++    (
++      cd ../Common
++      export npmDeps=${
++        fetchNpmDeps {
++          name = "oneuptime-common-npm-deps-${finalAttrs.version}";
++          src = "${finalAttrs.src}/packages/Common";
++          hash = "sha256-/2s0V0M3FrIkxNQJMieJOYcbwjT3BGde8AZNKmQJXlk=";
++        }
++      }
++      npmConfigHook
++    )
++  '';
 +
-+  npmBuildScript = "build-frontends:prod";
++  buildPhase = ''
++    runHook preBuild
 +
-+  # The Dashboard service worker bakes both into its cache key at build time,
-+  # falling back to md5(Date.now()), which would make $out unreproducible.
-+  env = {
-+    GIT_SHA = finalAttrs.version;
-+    APP_VERSION = finalAttrs.version;
-+    ONEUPTIME_EDITION = "community";
-+  };
++    mkdir build
++    for helper in javascript-sandbox javascript-sandbox-no-network; do
++      $CC -O2 -o build/$helper Utils/JavaScriptSandbox/Native/$helper.c
++    done
++    ../Common/node_modules/.bin/esbuild Utils/JavaScriptSandbox/SandboxWorker.ts \
++      --bundle --platform=node --external:isolated-vm --outfile=build/javascript-sandbox-worker.js
 +
-+  postBuild = ''
-+    # The same generator stamps a wall-clock timestamp nothing reads.
-+    sed -i 's/^ \* Generated at: .*/ * Generated at: (reproducible build)/' \
-+      FeatureSet/Dashboard/public/sw.js
-+
-+    npm run build-docs-css
-+    node ../Common/Scripts/build-mermaid-browser.js
++    runHook postBuild
 +  '';
 +
 +  installPhase = ''
 +    runHook preInstall
 +
 +    install -d $out/lib/oneuptime
++    mv build $out/lib/oneuptime-runner
 +    cp -a ../Common $out/lib/oneuptime/Common
-+    cp -a . $out/lib/oneuptime/App
++    cp -a . $out/lib/oneuptime/Runner
 +
-+    # The App and Common resolve files against the Docker image's /usr/src layout.
-+    find $out/lib/oneuptime -type f \( -name '*.ts' -o -name '*.ejs' \) \
-+      -not -path '*/node_modules/*' -not -path '*/Tests/*' \
-+      -exec sed -i \
-+        -e "s#/usr/src/app#$out/lib/oneuptime/App#g" \
-+        -e "s#/usr/src#$out/lib/oneuptime#g" {} +
-+
-+    # Served at /install/<name>; not executable so patchShebangs leaves them alone.
-+    (
-+      cd ../..
-+      cp -r --no-preserve=mode --parents \
-+        agents/{CephAgent,DatabaseAgent,DockerAgent,DockerSwarmAgent,HostAIAgent,OpenStackAgent,PodmanAgent,ProxmoxAgent,StorageArrayAgent,VMwareAgent,XcpNgAgent} \
-+        HelmChart/AirGap/install.sh \
-+        HelmChart/Public/diagnose.sh \
-+        HelmChart/Public/kubernetes-agent/troubleshoot.sh \
-+        packages/{CLI,Probe,Runner}/Install \
-+        $out/lib/oneuptime
-+    )
-+
-+    makeWrapper ${lib.getExe nodejs_26} $out/bin/oneuptime-app \
-+      --chdir $out/lib/oneuptime/App \
-+      --add-flags "--no-node-snapshot --require ts-node/register $out/lib/oneuptime/App/Index.ts" \
++    makeWrapper ${lib.getExe nodejs_26} $out/bin/oneuptime-runner \
++      --chdir $out/lib/oneuptime/Runner \
++      --add-flags "--no-node-snapshot --require ts-node/register $out/lib/oneuptime/Runner/Index.ts" \
 +      --set TS_NODE_TRANSPILE_ONLY 1 \
-+      --set APP_VERSION ${finalAttrs.version}
-+
-+    makeWrapper ${lib.getExe nodejs_26} $out/bin/oneuptime-app-migrate \
-+      --chdir $out/lib/oneuptime/App \
-+      --add-flags "--no-node-snapshot --require ts-node/register $out/lib/oneuptime/App/Migrate.ts" \
-+      --set TS_NODE_TRANSPILE_ONLY 1 \
-+      --set APP_VERSION ${finalAttrs.version}
++      --set APP_VERSION ${finalAttrs.version} \
++      --prefix PATH : ${
++        # Runbook steps run under bash, it also supports code fixes which run under git and AI cluster access which runs under kubectl
++        lib.makeBinPath [
++          bash
++          git
++          kubectl
++        ]
++      }
 +
 +    runHook postInstall
 +  '';
 +
 +  meta = {
-+    description = "OneUptime server, dashboard, and status pages";
++    description = "Self-hosted agent that runs OneUptime runbook steps and AI code fixes inside your own infrastructure";
 +    homepage = "https://github.com/OneUptime/oneuptime";
 +    changelog = "https://github.com/OneUptime/oneuptime/releases/tag/${finalAttrs.version}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ kashw2 ];
-+    mainProgram = "oneuptime-app";
-+    platforms = lib.platforms.linux;
++    mainProgram = "oneuptime-runner";
++    # Only arches the seccomp filter and isolated-vm prebuilds support.
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
 +  };
 +})
