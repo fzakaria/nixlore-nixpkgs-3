@@ -1,31 +1,37 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fail2ban-dashboard: init at 0.6.5, add service module
-Date: Mon, 07 Sep 2026 11:01:56 +0000
-Message-ID: <429780.rc3949065626@nixpkgs.nixlore.dev>
+Date: Tue, 08 Sep 2026 14:57:04 +0000
+Message-ID: <429780.rc3959251932@nixpkgs.nixlore.dev>
 In-Reply-To: <429780.patch.278912a48d29@nixpkgs.nixlore.dev>
 References: <429780@nixpkgs.nixlore.dev> <429780.patch.278912a48d29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r3949065626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r3959251932
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260907110156.QjDa9vO5GQfKHGHYJi6VINJuYOl1bYNgZLJt9RGuuT0@z>
+Message-ID: <20260908145704.fy8pB4RAwQs0rMZE8eVRAnyWikq7SI8_TSH-uCoOckw@z>
 
 > diff --git a/nixos/modules/services/security/fail2ban-dashboard.nix b/nixos/modules/services/security/fail2ban-dashboard.nix
-> @@ -0,0 +1,98 @@
+> @@ -0,0 +1,100 @@
 > [...]
-> +      }
 > +    ];
 > +
 > +    systemd.services.fail2ban-dashboard = {
 > +      description = "Web dashboard for fail2ban";
 > +      requires = [ "network.target" ];
 > +      wantedBy = [ "multi-user.target" ];
-> +      after = [ "fail2ban.service" ];
+> +      after = [ "fail2ban.socket" ];
+> +      requires = [ "fail2ban.socket" ];
+
+I see my earlier suggestion lead to a duplicate key here.
 
 ```suggestion
+      wantedBy = [ "multi-user.target" ];
       after = [ "fail2ban.socket" ];
-      requires = [ "fail2ban.socket" ];
+      requires = [
+        "network.target"
+        "fail2ban.socket" 
+      ];
 ```
