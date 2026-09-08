@@ -1,37 +1,54 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] oneuptime-infrastructure-agent: init at 18.7.6
-Date: Tue, 08 Sep 2026 14:27:35 +0000
-Message-ID: <561283.patch.3f0b1def4e34@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] oneuptime-probe: init at 18.7.6
+Date: Tue, 08 Sep 2026 14:27:36 +0000
+Message-ID: <561283.patch.190e3b957129@nixpkgs.nixlore.dev>
 In-Reply-To: <561283@nixpkgs.nixlore.dev>
 References: <561283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561283/commits/3f0b1def4e34a7a738cd418a0b1c154e5394a408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561283/commits/190e3b957129d9dd9d61d531344094d5a0414bbd
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../package.nix                               | 42 +++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/on/oneuptime-infrastructure-agent/package.nix
+ pkgs/by-name/on/oneuptime-probe/package.nix | 120 ++++++++++++++++++++
+ 1 file changed, 120 insertions(+)
+ create mode 100644 pkgs/by-name/on/oneuptime-probe/package.nix
 
-diff --git a/pkgs/by-name/on/oneuptime-infrastructure-agent/package.nix b/pkgs/by-name/on/oneuptime-infrastructure-agent/package.nix
+diff --git a/pkgs/by-name/on/oneuptime-probe/package.nix b/pkgs/by-name/on/oneuptime-probe/package.nix
 new file mode 100644
-index 000000000000..ab7bc59f8fc7
+index 000000000000..a719a1ce28de
 --- /dev/null
-+++ b/pkgs/by-name/on/oneuptime-infrastructure-agent/package.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/on/oneuptime-probe/package.nix
+@@ -0,0 +1,120 @@
 +{
 +  lib,
-+  buildGoModule,
++  buildNpmPackage,
++  dnsutils,
 +  fetchFromGitHub,
-+  nix-update-script,
++  fetchNpmDeps,
++  fping,
++  iputils,
++  makeWrapper,
++  nodejs_26,
++  playwright-driver,
++  playwright-test,
++  runCommand,
++  traceroute,
 +}:
 +
-+buildGoModule (finalAttrs: {
-+  pname = "oneuptime-infrastructure-agent";
++let
++  # The probe skips symlinked browser dirs and never tries arm64's chrome-linux-arm64.
++  browsers = runCommand "oneuptime-probe-browsers" { } ''
++    mkdir -p $out/chromium $out/firefox
++    ln -s ${playwright-driver.components.chromium}/chrome-linux* $out/chromium/chrome-linux
++    ln -s ${playwright-driver.components.firefox}/firefox $out/firefox/firefox
++  '';
++in
++buildNpmPackage (finalAttrs: {
++  pname = "oneuptime-probe";
 +  version = "18.7.6";
 +
 +  __structuredAttrs = true;
@@ -43,25 +60,86 @@ index 000000000000..ab7bc59f8fc7
 +    hash = "sha256-gqjUg10qR8oEMPdtTlbCnl1nY56aNYto5l0kALdFWL8=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/agents/InfrastructureAgent";
++  sourceRoot = "${finalAttrs.src.name}/packages/Probe";
 +
-+  vendorHash = "sha256-FyJssgfjDB1MO6endcmess7DlttuRNuSSPe9N/GC/cU=";
++  nodejs = nodejs_26;
 +
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${finalAttrs.version}"
-+  ];
++  npmDepsHash = "sha256-NZrFZ/K5FCIICa0ciWcMauyAMKPwLGJ0FlWaJl620KU=";
 +
-+  passthru.updateScript = nix-update-script { };
++  # Skip native extras: msnodesqlv8 (needs unixODBC) and ssh2's cpu-features.
++  npmFlags = [ "--omit=optional" ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  # unpackPhase only makes sourceRoot writable, and Common sits outside it.
++  postPatch = ''
++    chmod -R u+w ..
++
++    # The ICMP check only looks for ping at FHS paths.
++    substituteInPlace Utils/ProbeCapabilityCheck.ts \
++      --replace-fail '"/bin/ping",' '"${lib.getExe' iputils "ping"}",'
++  '';
++
++  # Probe depends on Common as `file:../Common`, so npm symlinks it rather than
++  # installing it. Common still needs the optional dependencies Probe omits.
++  preBuild = ''
++    (
++      cd ../Common
++      export npmDeps=${
++        fetchNpmDeps {
++          name = "oneuptime-common-npm-deps-${finalAttrs.version}";
++          src = "${finalAttrs.src}/packages/Common";
++          hash = "sha256-/2s0V0M3FrIkxNQJMieJOYcbwjT3BGde8AZNKmQJXlk=";
++        }
++      }
++      npmFlags=()
++      npmConfigHook
++    )
++  '';
++
++  dontNpmBuild = true;
++
++  # Use the Playwright release nixpkgs's browsers are built for.
++  postBuild = ''
++    for pkg in playwright playwright-core; do
++      rm -rf node_modules/$pkg
++      cp -r --no-preserve=mode ${playwright-test}/lib/node_modules/$pkg node_modules/$pkg
++    done
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -d $out/lib/oneuptime
++    cp -a ../Common $out/lib/oneuptime/Common
++    cp -a . $out/lib/oneuptime/Probe
++
++    makeWrapper ${lib.getExe nodejs_26} $out/bin/oneuptime-probe \
++      --chdir $out/lib/oneuptime/Probe \
++      --add-flags "--no-node-snapshot --require ts-node/register $out/lib/oneuptime/Probe/Index.ts" \
++      --set TS_NODE_TRANSPILE_ONLY 1 \
++      --set APP_VERSION ${finalAttrs.version} \
++      --set PLAYWRIGHT_BROWSERS_PATH ${browsers} \
++      --prefix PATH : ${
++        # Monitors shell out to these for networking checks
++        lib.makeBinPath [
++          dnsutils
++          fping
++          iputils
++          traceroute
++        ]
++      }
++
++    runHook postInstall
++  '';
 +
 +  meta = {
-+    description = "Agent that reports host metrics to a OneUptime server";
++    description = "OneUptime monitoring probe";
 +    homepage = "https://github.com/OneUptime/oneuptime";
 +    changelog = "https://github.com/OneUptime/oneuptime/releases/tag/${finalAttrs.version}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ kashw2 ];
-+    mainProgram = "oneuptime-infrastructure-agent";
-+    platforms = lib.platforms.unix ++ lib.platforms.windows;
++    mainProgram = "oneuptime-probe";
++    platforms = lib.platforms.linux;
 +  };
 +})
