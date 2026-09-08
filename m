@@ -1,50 +1,279 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] theia-ide: init at 1.78.100
-Date: Tue, 08 Sep 2026 08:33:04 +0000
-Message-ID: <561191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] theia-ide: init at 1.78.100
+Date: Tue, 08 Sep 2026 08:33:05 +0000
+Message-ID: <561191.patch.ecce1d4ff009@nixpkgs.nixlore.dev>
+In-Reply-To: <561191@nixpkgs.nixlore.dev>
+References: <561191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561191/commits/ecce1d4ff0090cd63ed0e6ca32448bc62b6fe6d5
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260908083304.8Nzi-E0O8Imso3A5MtJ4KPdW0B5_S5fKDgn1BMckhWo@z>
-
-Heavily based on https://github.com/NixOS/nixpkgs/pull/442375, I just did the final tweaks that are in the TODO there.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561191
-base-commit: ce730379d849173940b28b68ae1fce0e3e63cf45
+ pkgs/by-name/th/theia-ide/package.nix         | 195 ++++++++++++++++++
+ .../theia-ide/vscode-builtin-extensions.nix   |  51 +++++
+ 2 files changed, 246 insertions(+)
+ create mode 100644 pkgs/by-name/th/theia-ide/package.nix
+ create mode 100644 pkgs/by-name/th/theia-ide/vscode-builtin-extensions.nix
+
+diff --git a/pkgs/by-name/th/theia-ide/package.nix b/pkgs/by-name/th/theia-ide/package.nix
+new file mode 100644
+index 000000000000..4eab539c217d
+--- /dev/null
++++ b/pkgs/by-name/th/theia-ide/package.nix
+@@ -0,0 +1,195 @@
++{
++  lib,
++  stdenv,
++  callPackage,
++  fetchFromGitHub,
++
++  copyDesktopItems,
++  fetchYarnDeps,
++  makeDesktopItem,
++  writableTmpDirAsHomeHook,
++  yarnBuildHook,
++  yarnConfigHook,
++  yarnInstallHook,
++
++  libsecret,
++  libx11,
++  libxkbfile,
++  cctools,
++  clang_20,
++
++  electron_45,
++  jdk,
++  nodejs,
++  vscode-extensions,
++
++  cacert,
++  node-gyp,
++  pkg-config,
++  python3,
++  ripgrep,
++
++  nix-update-script,
++}:
++let
++  electron = electron_45;
++  vscodeBuiltinExtensions = callPackage ./vscode-builtin-extensions.nix { };
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "theia-ide";
++  version = "1.78.100";
++
++  src = fetchFromGitHub {
++    owner = "eclipse-theia";
++    repo = "theia-ide";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-kVAQndi/K19iMQN4vmWtCEcStHtjUG1tA4L6fUZyOjA=";
++  };
++
++  yarnOfflineCache = fetchYarnDeps {
++    yarnLock = finalAttrs.src + "/yarn.lock";
++    hash = "sha256-xgSxVGraHR4imMf1042j2b1R2wfKldwxoh9MWVEyXzQ=";
++  };
++
++  buildInputs = [
++    libx11
++    libxkbfile
++    libsecret
++  ];
++
++  nativeBuildInputs = [
++    yarnConfigHook
++    yarnBuildHook
++    yarnInstallHook
++    copyDesktopItems
++
++    (python3.withPackages (p: with p; [ distutils ]))
++    node-gyp
++    nodejs
++    pkg-config
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    cctools
++    clang_20 # clang_21 breaks gyp builds
++  ];
++
++  # Darwin-specific build and install code adapted from the drawio package
++  preBuild = ''
++    yarn postinstall
++
++    # tries to download a binary which we don't even need
++    rm -rf node_modules/electron-chromedriver
++    # windows-only, fails to build
++    rm -rf node_modules/@vscode/windows-ca-certs
++    # tries to download otherwise
++    install -D ${ripgrep}/bin/rg -t node_modules/@vscode/ripgrep/bin
++    # tries to download electron dist. Doesn't respect
++    # ELECTRON_SKIP_BINARY_DOWNLOAD
++    substituteInPlace node_modules/@theia/ffmpeg/lib/replace-ffmpeg.js \
++      --replace-fail "let shouldDownload = true;" "let shouldDownload = false;" \
++      --replace-fail "let shouldReplace = true;" "let shouldReplace = false;"
++
++    # for some reason theia doesn't like the libffmpeg.so from nixpkgs'
++    # electron, let's fix that
++    sed -Ei -e "s|(KNOWN_PROPRIETARY_CODECS) = .*;$|\1 = new Set([]);|" node_modules/@theia/ffmpeg/lib/check-ffmpeg.js
++
++    # worked like with koodo-reader
++    export npm_config_nodedir=${nodejs}
++    npm rebuild cpu-features
++
++    export npm_config_nodedir=${electron.headers}
++    npm rebuild
++
++    cp -vr ${vscodeBuiltinExtensions}/plugins .
++    chmod -R +w plugins
++    ln -s ${vscode-extensions.vscjava.vscode-java-pack}/share/vscode/extensions/vscjava.vscode-java-pack plugins/
++    ln -s ${vscode-extensions.vscjava.vscode-java-dependency}/share/vscode/extensions/vscjava.vscode-java-dependency plugins/
++
++    cp -vr ${electron.dist} node_modules/electron/dist
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # trick theia install check into thinking electron is also there on darwin
++    chmod -R +w node_modules/electron/dist
++    touch node_modules/electron/dist/version
++
++    cp -vr ${electron.dist}/Electron.app applications/electron
++    chmod -R +w applications/electron/Electron.app
++  '';
++
++  postBuild = ''
++    yarn run electron electron-builder --dir \
++      -c.mac.identity=null \
++      -c.electronDist=${if stdenv.hostPlatform.isDarwin then "." else electron.dist} \
++      -c.electronVersion=${electron.version}
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "theia-ide";
++      genericName = "Integrated Development Environment";
++      desktopName = "Eclipse Theia IDE";
++      comment = "Modern and open IDE for cloud and desktop";
++      exec = "theia-ide";
++      icon = "theia-ide";
++      categories = [ "Development" ];
++      mimeTypes = [ "inode/directory" ];
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++  ''
++  + lib.optionalString stdenv.hostPlatform.isLinux ''
++    mkdir -p $out/share/theia-ide
++    cp -vr applications/electron/dist/linux*-unpacked/resources $out/share/theia-ide
++
++    install -Dm444 \
++      applications/electron/resources/icons/LinuxLauncherIcons/512x512.png \
++      $out/share/icons/hicolor/512x512/apps/theia-ide.png
++
++    makeWrapper ${lib.getExe electron} $out/bin/theia-ide \
++      --add-flag $out/share/theia-ide/resources/app.asar \
++      --add-flag --no-sandbox \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland --enable-wayland-ime=true}}" \
++      --set-default JAVA_HOME "${jdk.home}" \
++      --set-default THEIA_PLUGINS local-dir:$out/share/theia-ide/resources/app/plugins \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ stdenv.cc.cc.lib ]} \
++      --inherit-argv0
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir -p $out/{Applications,bin}
++    cp -vr applications/electron/dist/mac*/TheiaIDE.app $out/Applications
++    makeWrapper $out/Applications/TheiaIDE.app/Contents/MacOS/TheiaIDE $out/bin/TheiaIDE \
++      --set-default THEIA_PLUGINS local-dir:$out/share/theia-ide/resources/app/plugins
++  ''
++  + ''
++    runHook postInstall
++  '';
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  env = {
++    ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
++    PUPPETEER_SKIP_DOWNLOAD = 1;
++  };
++
++  passthru = {
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        "v(\\d+)\\.(\\d+)\\.(\\d+)"
++      ];
++    };
++  };
++
++  meta = {
++    description = "Modern and open IDE for cloud and desktop";
++    homepage = "https://github.com/eclipse-theia/theia-ide";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ chvp ];
++    mainProgram = if stdenv.hostPlatform.isDarwin then "TheiaIDE" else "theia-ide";
++    inherit (electron.meta) platforms;
++  };
++})
+diff --git a/pkgs/by-name/th/theia-ide/vscode-builtin-extensions.nix b/pkgs/by-name/th/theia-ide/vscode-builtin-extensions.nix
+new file mode 100644
+index 000000000000..13b056aa3f48
+--- /dev/null
++++ b/pkgs/by-name/th/theia-ide/vscode-builtin-extensions.nix
+@@ -0,0 +1,51 @@
++{
++  stdenv,
++  fetchzip,
++  unzip,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "vscode-builtin-extensions";
++  version = "1.108.2";
++  src = fetchzip {
++    url = "https://github.com/eclipse-theia/vscode-builtin-extensions/releases/download/${finalAttrs.version}/vscode-builtin-extensions-${finalAttrs.version}.tar.gz";
++    hash = "sha256-2Yso4jLvDTGdHXSQFgLRIX3+afymyuWUUnpZPqkTdXY=";
++    stripRoot = false;
++  };
++
++  nativeBuildInputs = [
++    unzip
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    mkdir target
++    export target="$(pwd)/target"
++    pushd $src
++      for file in *.vsix
++      do
++        mkdir "$target/''${file%.vsix}"
++        unzip "$file" -d "$target/''${file%.vsix}"
++      done
++    popd
++
++    # These extensions are specifically excluded upstream
++    rm -r $target/ms-vscode.js-debug-companion
++    rm -r $target/vscode.extension-editing
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/plugins
++    for extension in $target/*
++    do
++      mv "$extension/extension" "$out/plugins/$(basename "$extension")"
++    done
++
++    runHook postInstall
++  '';
++})
