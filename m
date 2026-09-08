@@ -1,52 +1,90 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] oneuptime-{app,cli,infrastructure-agent,kubernetes-cost-agent,kubernetes-log-tailer,probe,runner}: init at 18.7.6
-Date: Tue, 08 Sep 2026 14:27:33 +0000
-Message-ID: <561283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] oneuptime-cli: init at 18.7.6
+Date: Tue, 08 Sep 2026 14:27:34 +0000
+Message-ID: <561283.patch.de2bf95a0183@nixpkgs.nixlore.dev>
+In-Reply-To: <561283@nixpkgs.nixlore.dev>
+References: <561283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561283/commits/de2bf95a01832bdde77b98346287f76313ddc123
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260908142733.TRIlMi8hQePfjZHkjln7GNIWUN5Y6gC6c8R34vPYzKI@z>
-
-https://github.com/oneuptime/oneuptime
-
-OneUptime is a complete open-source monitoring and observability platform. This PR packages the bulk of their monorepo
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561283
-base-commit: 10fb298acbb34c5fffb777a680ab556ce64052ee
+ pkgs/by-name/on/oneuptime-cli/package.nix | 65 +++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/on/oneuptime-cli/package.nix
+
+diff --git a/pkgs/by-name/on/oneuptime-cli/package.nix b/pkgs/by-name/on/oneuptime-cli/package.nix
+new file mode 100644
+index 000000000000..6b0ecbfa2d22
+--- /dev/null
++++ b/pkgs/by-name/on/oneuptime-cli/package.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  fetchNpmDeps,
++  nodejs_26,
++  versionCheckHook,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "oneuptime-cli";
++  version = "18.7.6";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "OneUptime";
++    repo = "oneuptime";
++    tag = finalAttrs.version;
++    hash = "sha256-gqjUg10qR8oEMPdtTlbCnl1nY56aNYto5l0kALdFWL8=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/packages/CLI";
++
++  nodejs = nodejs_26;
++
++  npmDepsHash = "sha256-0fI/aZl+MqvrI07h1fdWWVfGob/S1hpyeCqv0FZ48rU=";
++
++  # unpackPhase only makes sourceRoot writable, and Common sits outside it.
++  postPatch = ''
++    chmod -R u+w ..
++  '';
++
++  # CLI depends on Common as `file:../Common`, so npm symlinks it rather than installing it.
++  preBuild = ''
++    (
++      cd ../Common
++      export npmDeps=${
++        fetchNpmDeps {
++          name = "oneuptime-common-npm-deps-${finalAttrs.version}";
++          src = "${finalAttrs.src}/packages/Common";
++          hash = "sha256-/2s0V0M3FrIkxNQJMieJOYcbwjT3BGde8AZNKmQJXlk=";
++        }
++      }
++      npmConfigHook
++    )
++  '';
++
++  # Skip prepack, which rebuilds the bundle.
++  npmPackFlags = [ "--ignore-scripts" ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++  versionCheckProgramArg = "version";
++
++  meta = {
++    description = "Command-line interface for managing OneUptime resources";
++    homepage = "https://github.com/OneUptime/oneuptime";
++    changelog = "https://github.com/OneUptime/oneuptime/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ kashw2 ];
++    mainProgram = "oneuptime";
++    platforms = lib.platforms.linux;
++  };
++})
