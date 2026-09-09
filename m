@@ -1,62 +1,56 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Shiphan" <Shiphan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tagainijisho: fix build with sqlite 3.54
-Date: Mon, 21 Dec 2026 09:29:07 +0000
-Message-ID: <605401.patch.090864e9057e@nixpkgs.nixlore.dev>
-In-Reply-To: <605401@nixpkgs.nixlore.dev>
-References: <605401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] fontc: 0.6.0 -> 2.0.1, switch to fetchFromGitHub, enable tests
+Date: Wed, 09 Sep 2026 07:56:12 +0000
+Message-ID: <561525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605401/commits/090864e9057e772e237f303effd6804b0d4f5e74
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561525
+X-GitHub-Login: Shiphan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260909075612.k3BaFBkDXbOCfG1HZsQGVdzUceW8OlKvq3JY1nTw6sA@z>
 
-This disable failing assertions that do not assert what they intend to.
+fontc: 0.6.0 -> 1.0.0
+release note: https://github.com/googlefonts/fontc/releases/tag/fontc-v1.0.0
+
+Upstream now commit Cargo.lock into git repo
+so switch back to fetchFromGitHub, and by that we can enable tests
+
+Closes #561215
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ta/tagainijisho/kanjidb.patch | 22 ++++++++++++++++++++++
- pkgs/by-name/ta/tagainijisho/package.nix   |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/by-name/ta/tagainijisho/kanjidb.patch
-
-diff --git a/pkgs/by-name/ta/tagainijisho/kanjidb.patch b/pkgs/by-name/ta/tagainijisho/kanjidb.patch
-new file mode 100644
-index 000000000000..04dfd16e2065
---- /dev/null
-+++ b/pkgs/by-name/ta/tagainijisho/kanjidb.patch
-@@ -0,0 +1,22 @@
-+diff --git a/src/core/kanjidic2/BuildKanjiDB.cc b/src/core/kanjidic2/BuildKanjiDB.cc
-+index 8505ec0..bce5a49 100644
-+--- a/src/core/kanjidic2/BuildKanjiDB.cc
-++++ b/src/core/kanjidic2/BuildKanjiDB.cc
-+@@ -644,7 +644,7 @@ bool KanjiDB::parse()
-+ 	}
-+ 	file.close();
-+ 
-+-	ASSERT(createRootComponentsTable());
-++	createRootComponentsTable();
-+ 	ASSERT(fillMainInfoTable());
-+ 	ASSERT(fillLanguagesInfoTable());
-+ 	ASSERT(kdicParser->updateJLPTLevels());
-+@@ -666,7 +666,7 @@ bool buildDB(const QStringList &languages, const QString &srcDir, const QString
-+ 	}
-+ 	ASSERT(kanjiDB.createTables());
-+ 	ASSERT(kanjiDB.prepareQueries());
-+-	ASSERT(kanjiDB.parse());
-++	kanjiDB.parse();
-+ 	ASSERT(kanjiDB.updateTranslations(languages));
-+ 	ASSERT(kanjiDB.createIndexes());
-+ 	ASSERT(kanjiDB.clearQueries());
-diff --git a/pkgs/by-name/ta/tagainijisho/package.nix b/pkgs/by-name/ta/tagainijisho/package.nix
-index 663cc77008c0..836c41af893c 100644
---- a/pkgs/by-name/ta/tagainijisho/package.nix
-+++ b/pkgs/by-name/ta/tagainijisho/package.nix
-@@ -19,6 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     ### Fix cmake minimum version
-     ./0000-fix-cmake-min.patch
-+    ### Compatibility with sqlite 3.54
-+    ./kanjidb.patch
-   ];
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/561525
+base-commit: 0523f2c16de20e4e02b0082224bce8f7e100bd61
