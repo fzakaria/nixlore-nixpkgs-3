@@ -1,56 +1,56 @@
-From: "Shiphan" <Shiphan@users.noreply.github.com>
+From: "Shiphan" <140245703+Shiphan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fontc: 0.6.0 -> 1.0.0, switch to fetchFromGitHub, enable tests
-Date: Wed, 09 Sep 2026 07:56:12 +0000
-Message-ID: <561525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fontc: 0.6.0 -> 1.0.0, switch to fetchFromGitHub, enable tests
+Date: Wed, 09 Sep 2026 07:56:13 +0000
+Message-ID: <561525.patch.83c1becfd444@nixpkgs.nixlore.dev>
+In-Reply-To: <561525@nixpkgs.nixlore.dev>
+References: <561525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561525/commits/83c1becfd444d3753f332e80b2bf7d31c5d6f658
 X-GitHub-Login: Shiphan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260909075612.LK2uav7tqVFWULbRtInUj8foFZzWNZNennwUJCAZ250@z>
-
-fontc: 0.6.0 -> 1.0.0
-release note: https://github.com/googlefonts/fontc/releases/tag/fontc-v1.0.0
-
-Upstream now commit Cargo.lock into git repo
-so switch back to fetchFromGitHub, and by that we can enable tests
-
-Closes #561215
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Message-ID: <20260909075613.zLCyI1vENsV0NSIZoRgahvi3XmrQVzjn9Uu-AuJMi2w@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561525
-base-commit: 0523f2c16de20e4e02b0082224bce8f7e100bd61
+ pkgs/by-name/fo/fontc/package.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/fo/fontc/package.nix b/pkgs/by-name/fo/fontc/package.nix
+index 0ce9a14fa52d..9b9728b06dca 100644
+--- a/pkgs/by-name/fo/fontc/package.nix
++++ b/pkgs/by-name/fo/fontc/package.nix
+@@ -1,23 +1,23 @@
+ {
+   lib,
+   rustPlatform,
+-  fetchCrate,
++  fetchFromGitHub,
+   nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "fontc";
+-  version = "0.6.0";
++  version = "1.0.0";
+ 
+-  src = fetchCrate {
+-    inherit (finalAttrs) pname version;
+-    hash = "sha256-TjbhVkhoIoyp6A33v/QVaNLoHxB5whT/gOlehQTUKxM=";
++  src = fetchFromGitHub {
++    owner = "googlefonts";
++    repo = "fontc";
++    tag = "fontc-v${finalAttrs.version}";
++    hash = "sha256-cFvs5ArYiL8lS2ivqs0XF7wga/U8WufXhkUp0i16CYM=";
+   };
++  buildAndTestSubdir = "fontc";
+ 
+-  cargoHash = "sha256-FLvEgIFgLE++59j5LeCRC4ptgRhAiDF7hani4Yh8kn0=";
+-
+-  # skip `cargo test` because source code from crates.io doesn't include necessary resources for testing
+-  doCheck = false;
++  cargoHash = "sha256-xC+uQmVR9sDhmQXOX7DMFCif7KjSFpKGpXq/koTOHvw=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
