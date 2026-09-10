@@ -1,19 +1,16 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
-Date: Wed, 09 Sep 2026 12:56:42 +0000
-Message-ID: <553364.c5602195382@nixpkgs.nixlore.dev>
+Date: Thu, 10 Sep 2026 08:06:14 +0000
+Message-ID: <553364.c5615260228@nixpkgs.nixlore.dev>
 In-Reply-To: <553364@nixpkgs.nixlore.dev>
 References: <553364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#issuecomment-5602195382
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#issuecomment-5615260228
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260909125642.nKEWTWYybdkoqOi2QMthhwnMg99LuBQKrZ21c7zoLBU@z>
+Message-ID: <20260910080614.LLqYJghhlTi-NzhVkU2CJ6d4ZCOPsVGaPjD5dJXsMyc@z>
 
-Right now it just changes the data structure, without gaining more information from the previous function
-
-Do you want that to be added in that PR as well or in another one?
-Depending on if it might need a breaking change or not
+I fear this work is downstream of the recursion problem solved. In my mind solving that requires some kind of defs like json-schema $defs with references to break the recursion.
