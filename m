@@ -1,30 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ceph: add riscv64-linux support
-Date: Thu, 10 Sep 2026 07:05:52 +0000
-Message-ID: <560645.rc3976417875@nixpkgs.nixlore.dev>
-In-Reply-To: <560645.rc3976219111@nixpkgs.nixlore.dev>
-References: <560645@nixpkgs.nixlore.dev> <560645.rc3976219111@nixpkgs.nixlore.dev>
+Date: Fri, 11 Sep 2026 15:44:56 +0000
+Message-ID: <560645.c5636966284@nixpkgs.nixlore.dev>
+In-Reply-To: <560645@nixpkgs.nixlore.dev>
+References: <560645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560645#discussion_r3976417875
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560645#issuecomment-5636966284
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260910070552.O0C_2G_bQx4oimfmdvmOyVXK08T0gzV4kHjdsjjUb68@z>
+Message-ID: <20260911154456.cDMkLxxwx8nczRRwvaG_OGHFUDoWcY3yh6FeF1iqF08@z>
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -64,7 +64,9 @@
->    icu,
->  
->    # JIT
-> -  jitSupport ? stdenv.hostPlatform.canExecute stdenv.buildPlatform,
-> +  jitSupport ? (
-> +    stdenv.hostPlatform.canExecute stdenv.buildPlatform && !stdenv.hostPlatform.isRiscV64
-> +  ),
-
-Hi,
-
-Sorry for forgetting.
-
-Best Regards
+Hi, thanks for the contribution!
+I'll have a look at this after we get 20.2.4 merged, since that might introduce merge conflicts.
+Sadly I can't give you an ETA of when that'll happen though.
+Just as a heads-up.
