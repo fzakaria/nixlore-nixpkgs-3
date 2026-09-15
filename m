@@ -1,42 +1,52 @@
 From: "William Brockhus" <pickeringw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] octoprint.plugins.mqtt: 0.8.16 -> 0.8.17
-Date: Tue, 15 Sep 2026 07:05:15 +0000
-Message-ID: <563470.patch.c0be6aaa035a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] octoprint.plugins.obico: 2.5.0 -> 2.7.0
+Date: Tue, 15 Sep 2026 07:05:16 +0000
+Message-ID: <563470.patch.7a9f492a17c1@nixpkgs.nixlore.dev>
 In-Reply-To: <563470@nixpkgs.nixlore.dev>
 References: <563470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563470/commits/c0be6aaa035a9bbedd244fc7e33cd7949c68170a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563470/commits/7a9f492a17c17ed598253f34cad792e0aac9bd46
 X-GitHub-Login: YodaDaCoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/OctoPrint/OctoPrint-MQTT/compare/0.8.16...0.8.17
+Also switches to format = "pyproject": upstream dropped setup.py for
+a pyproject.toml-only build (setuptools backend) in this range.
+
+Diff: https://github.com/TheSpaghettiDetective/OctoPrint-Obico/compare/2.5.0...2.7.0
 
 Assisted-by: Claude Code (claude-sonnet-5)
 ---
- pkgs/by-name/oc/octoprint/plugins.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/oc/octoprint/plugins.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/oc/octoprint/plugins.nix b/pkgs/by-name/oc/octoprint/plugins.nix
-index 18f525895b02..bb305eb38fa7 100644
+index bb305eb38fa7..fcee86efd280 100644
 --- a/pkgs/by-name/oc/octoprint/plugins.nix
 +++ b/pkgs/by-name/oc/octoprint/plugins.nix
-@@ -274,14 +274,14 @@ in
+@@ -338,16 +338,20 @@ in
  
-   mqtt = buildPlugin rec {
-     pname = "mqtt";
--    version = "0.8.16";
-+    version = "0.8.17";
-     format = "setuptools";
+   obico = buildPlugin rec {
+     pname = "obico";
+-    version = "2.5.0";
+-    format = "setuptools";
++    version = "2.7.0";
++    # Upstream switched from setup.py to a pyproject.toml-only build
++    # (setuptools backend) somewhere between 2.5.0 and this release.
++    format = "pyproject";
  
      src = fetchFromGitHub {
-       owner = "OctoPrint";
-       repo = "OctoPrint-MQTT";
+       owner = "TheSpaghettiDetective";
+       repo = "OctoPrint-Obico";
        rev = version;
--      sha256 = "sha256-K8DydzmsDzWn5GXpxPGvAHDFpgk/mbyVBflCgOoB94U=";
-+      sha256 = "sha256-+6pOdBew38NbYOV1/syJdw+4tP1I+sJRuiDXqelef34=";
+-      sha256 = "sha256-cAUXe/lRTqYuWnrRiNDuDjcayL5yV9/PtTd9oeSC8KA=";
++      sha256 = "sha256-dkBnrnyw153+z3cj0/h5E/onZropi1K1vtI5lgp88rQ=";
      };
  
-     propagatedBuildInputs = with super; [ paho-mqtt ];
++    build-system = with super; [ setuptools ];
++
+     propagatedBuildInputs = with super; [
+       backoff
+       sentry-sdk
