@@ -1,12 +1,12 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] mcp-nixos: drop mcp_1 override
-Date: Tue, 15 Sep 2026 07:15:02 +0000
-Message-ID: <563493.patch.aef4ee7db2de@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] oterm: drop mcp_1 override
+Date: Tue, 15 Sep 2026 07:15:03 +0000
+Message-ID: <563493.patch.090ab6202d21@nixpkgs.nixlore.dev>
 In-Reply-To: <563493@nixpkgs.nixlore.dev>
 References: <563493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493/commits/aef4ee7db2dee8e36eb4f40b6116fa48ba97f6d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493/commits/090ab6202d215cae964d2d3ad435f6dd25609519
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,17 @@ Content-Transfer-Encoding: 8bit
 Assisted-by: Claude Code (claude-opus-5-5)
 Assisted-by: OpenCode (mistral-5-flash)
 ---
- pkgs/by-name/mc/mcp-nixos/package.nix | 14 +++-----------
+ pkgs/by-name/ot/oterm/package.nix | 14 +++-----------
  1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/mc/mcp-nixos/package.nix b/pkgs/by-name/mc/mcp-nixos/package.nix
-index 5156ac9f2b7d..549120f4b58f 100644
---- a/pkgs/by-name/mc/mcp-nixos/package.nix
-+++ b/pkgs/by-name/mc/mcp-nixos/package.nix
-@@ -3,14 +3,6 @@
-   fetchFromGitHub,
-   python3Packages,
+diff --git a/pkgs/by-name/ot/oterm/package.nix b/pkgs/by-name/ot/oterm/package.nix
+index 6f94c19f9876..41c1303e107f 100644
+--- a/pkgs/by-name/ot/oterm/package.nix
++++ b/pkgs/by-name/ot/oterm/package.nix
+@@ -8,15 +8,7 @@
+   nix-update-script,
  }:
+ 
 -let
 -  pythonPackages = python3Packages.overrideScope (
 -    final: prev: {
@@ -34,25 +34,21 @@ index 5156ac9f2b7d..549120f4b58f 100644
 -    }
 -  );
 -in
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mcp-nixos";
-   version = "3.0.2";
-@@ -23,15 +15,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     hash = "sha256-dugBcQqUWItvuO3VYFANm/istcVwGilwzZ33cfaSW3g=";
-   };
+-pythonPackages.buildPythonApplication (finalAttrs: {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "oterm";
+   version = "0.26.1";
+   pyproject = true;
+@@ -30,10 +22,10 @@ pythonPackages.buildPythonApplication (finalAttrs: {
  
--  build-system = [ pythonPackages.hatchling ];
-+  build-system = [ python3Packages.hatchling ];
+   pythonRelaxDeps = true;
  
--  dependencies = with pythonPackages; [
-+  dependencies = with python3Packages; [
-     beautifulsoup4
-     fastmcp
-     requests
-   ];
+-  build-system = with pythonPackages; [ hatchling ];
++  build-system = with python3Packages; [ hatchling ];
  
--  nativeCheckInputs = with pythonPackages; [
-+  nativeCheckInputs = with python3Packages; [
-     pytestCheckHook
-     pytest-asyncio
-     pytest-cov-stub
+   dependencies =
+-    with pythonPackages;
++    with python3Packages;
+     [
+       aiosql
+       aiosqlite
