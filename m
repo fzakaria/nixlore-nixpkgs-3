@@ -1,12 +1,12 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] pdf-mcp: use fastmcp_3
-Date: Tue, 15 Sep 2026 07:15:06 +0000
-Message-ID: <563493.patch.a03fef68fc0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] hindsight-api-slim: use fastmcp_3
+Date: Tue, 15 Sep 2026 07:15:07 +0000
+Message-ID: <563493.patch.3b154040e880@nixpkgs.nixlore.dev>
 In-Reply-To: <563493@nixpkgs.nixlore.dev>
 References: <563493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493/commits/a03fef68fc0d9511e9c7bbd7c886b48faf59c2a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493/commits/3b154040e880a19b3e9bf589215e63ce2bf6e015
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (mistral-5-flash)
 ---
- pkgs/by-name/pd/pdf-mcp/package.nix | 4 +++-
+ pkgs/by-name/hi/hindsight-api-slim/package.nix | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pd/pdf-mcp/package.nix b/pkgs/by-name/pd/pdf-mcp/package.nix
-index ee41d97563d5..b7c660736128 100644
---- a/pkgs/by-name/pd/pdf-mcp/package.nix
-+++ b/pkgs/by-name/pd/pdf-mcp/package.nix
-@@ -9,7 +9,9 @@
+diff --git a/pkgs/by-name/hi/hindsight-api-slim/package.nix b/pkgs/by-name/hi/hindsight-api-slim/package.nix
+index 678ce421d4a2..2cd4361cfe28 100644
+--- a/pkgs/by-name/hi/hindsight-api-slim/package.nix
++++ b/pkgs/by-name/hi/hindsight-api-slim/package.nix
+@@ -8,7 +8,9 @@
  let
    pythonPackages = python3Packages.overrideScope (
      final: prev: {
 -      # Necessary until fastmcp works with mcp 2.x
-+      # Upstream requires MCP 1.x.
++      # This version requires the FastMCP 3 / MCP 1 stack.
 +      fastmcp = final.fastmcp_3;
 +      fastmcp-slim = final.fastmcp-slim_3;
        mcp = final.mcp_1;
