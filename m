@@ -1,12 +1,12 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] python3Packages.pydantic-ai-slim: add fastmcp-tasks to the mcp-tasks extra
-Date: Tue, 15 Sep 2026 07:15:01 +0000
-Message-ID: <563493.patch.74c54eb511e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] mcp-nixos: drop mcp_1 override
+Date: Tue, 15 Sep 2026 07:15:02 +0000
+Message-ID: <563493.patch.aef4ee7db2de@nixpkgs.nixlore.dev>
 In-Reply-To: <563493@nixpkgs.nixlore.dev>
 References: <563493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493/commits/74c54eb511e8a297bd13b83ae5507159042ab7af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493/commits/aef4ee7db2dee8e36eb4f40b6116fa48ba97f6d4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,28 +15,44 @@ Content-Transfer-Encoding: 8bit
 Assisted-by: Claude Code (claude-opus-5-5)
 Assisted-by: OpenCode (mistral-5-flash)
 ---
- pkgs/development/python-modules/pydantic-ai-slim/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/mc/mcp-nixos/package.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic-ai-slim/default.nix b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-index f4762de1489b..1f51a102bd23 100644
---- a/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-+++ b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-@@ -29,6 +29,7 @@
-   ddgs,
-   exa-py,
-   fastmcp-slim,
-+  fastmcp-tasks,
-   google-genai,
-   groq,
-   huggingface-hub,
-@@ -130,8 +131,8 @@ buildPythonPackage (finalAttrs: {
-     ++ logfire.optional-dependencies.httpx;
-     mcp = [ fastmcp-slim ] ++ fastmcp-slim.optional-dependencies.client;
-     mcp-tasks = [
--      # fastmcp-tasks is not packaged yet (requires FastMCP 4)
-       fastmcp-slim
-+      fastmcp-tasks
-     ]
-     ++ fastmcp-slim.optional-dependencies.client;
-     mistral = [ mistralai ];
+diff --git a/pkgs/by-name/mc/mcp-nixos/package.nix b/pkgs/by-name/mc/mcp-nixos/package.nix
+index 5156ac9f2b7d..549120f4b58f 100644
+--- a/pkgs/by-name/mc/mcp-nixos/package.nix
++++ b/pkgs/by-name/mc/mcp-nixos/package.nix
+@@ -3,14 +3,6 @@
+   fetchFromGitHub,
+   python3Packages,
+ }:
+-let
+-  pythonPackages = python3Packages.overrideScope (
+-    final: prev: {
+-      # mcp v2 breaks fastmcp-slim
+-      mcp = final.mcp_1;
+-    }
+-  );
+-in
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "mcp-nixos";
+   version = "3.0.2";
+@@ -23,15 +15,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     hash = "sha256-dugBcQqUWItvuO3VYFANm/istcVwGilwzZ33cfaSW3g=";
+   };
+ 
+-  build-system = [ pythonPackages.hatchling ];
++  build-system = [ python3Packages.hatchling ];
+ 
+-  dependencies = with pythonPackages; [
++  dependencies = with python3Packages; [
+     beautifulsoup4
+     fastmcp
+     requests
+   ];
+ 
+-  nativeCheckInputs = with pythonPackages; [
++  nativeCheckInputs = with python3Packages; [
+     pytestCheckHook
+     pytest-asyncio
+     pytest-cov-stub
