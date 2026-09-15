@@ -1,12 +1,12 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] powerview: drop mcp_1 override
-Date: Tue, 15 Sep 2026 07:15:04 +0000
-Message-ID: <563493.patch.5bfd74d51b47@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] mcp-clickhouse: drop mcp_1 override
+Date: Tue, 15 Sep 2026 07:15:05 +0000
+Message-ID: <563493.patch.3cca68d5473e@nixpkgs.nixlore.dev>
 In-Reply-To: <563493@nixpkgs.nixlore.dev>
 References: <563493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493/commits/5bfd74d51b47d8995152106b56ef6ed7c85dda98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493/commits/3cca68d5473e92cd0ea8fa1a27db8fd97b57765a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,15 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (mistral-5-flash)
 ---
- pkgs/by-name/po/powerview/package.nix | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+ pkgs/by-name/mc/mcp-clickhouse/package.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/po/powerview/package.nix b/pkgs/by-name/po/powerview/package.nix
-index 4410ea06372d..5e79db6ad271 100644
---- a/pkgs/by-name/po/powerview/package.nix
-+++ b/pkgs/by-name/po/powerview/package.nix
-@@ -4,15 +4,7 @@
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/mc/mcp-clickhouse/package.nix b/pkgs/by-name/mc/mcp-clickhouse/package.nix
+index ca11e253e578..80fd041a961e 100644
+--- a/pkgs/by-name/mc/mcp-clickhouse/package.nix
++++ b/pkgs/by-name/mc/mcp-clickhouse/package.nix
+@@ -6,15 +6,7 @@
+   nixosTests,
  }:
  
 -let
@@ -35,27 +35,20 @@ index 4410ea06372d..5e79db6ad271 100644
 -in
 -pythonPackages.buildPythonApplication (finalAttrs: {
 +python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "powerview";
-   version = "2026.2.1";
+   pname = "mcp-clickhouse";
+   version = "0.6.0";
    pyproject = true;
-@@ -32,9 +24,9 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+@@ -26,11 +18,11 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+     hash = "sha256-IwtH6YWzMpLVKUt+62nwvOt91OklGlmi08VFIgi03X0=";
+   };
  
-   pythonRelaxDeps = [ "chardet" ];
- 
--  build-system = with pythonPackages; [ setuptools ];
-+  build-system = with python3Packages; [ setuptools ];
+-  build-system = with pythonPackages; [
++  build-system = with python3Packages; [
+     hatchling
+   ];
  
 -  dependencies = with pythonPackages; [
 +  dependencies = with python3Packages; [
-     chardet
-     dnspython
-     dsinternals
-@@ -51,7 +43,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-     validators
-   ];
- 
--  optional-dependencies = with pythonPackages; {
-+  optional-dependencies = with python3Packages; {
-     mcp = [
-       mcp
-     ];
+     cachetools
+     clickhouse-connect
+     fastmcp
