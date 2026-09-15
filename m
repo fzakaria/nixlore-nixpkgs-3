@@ -1,83 +1,62 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] python3Packages.openapi-pydantic: 0.5.1 -> 0.6.0
-Date: Tue, 15 Sep 2026 07:14:55 +0000
-Message-ID: <563493.patch.49766af17b5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] python3Packages.py-key-value-aio: 0.4.5 -> 0.4.6
+Date: Tue, 15 Sep 2026 07:14:56 +0000
+Message-ID: <563493.patch.e0b5da6d8546@nixpkgs.nixlore.dev>
 In-Reply-To: <563493@nixpkgs.nixlore.dev>
 References: <563493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493/commits/49766af17b5df033dc8822bc4ea18a37a36ef008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493/commits/e0b5da6d85462570c8177691f051cf904986d607
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mike-oakley/openapi-pydantic/compare/v0.5.1...v0.6.0
-Changelog: https://github.com/mike-oakley/openapi-pydantic/releases/tag/v0.6.0
-Assisted-by: Claude Code (claude-opus-5-5)
+Diff: https://github.com/strawgate/py-key-value/compare/0.4.5...0.4.6
+Changelog: https://github.com/strawgate/py-key-value/releases/tag/0.4.6
 Assisted-by: OpenCode (mistral-5-flash)
 ---
- .../openapi-pydantic/default.nix              | 28 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 7 deletions(-)
+ .../python-modules/py-key-value-aio/default.nix          | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openapi-pydantic/default.nix b/pkgs/development/python-modules/openapi-pydantic/default.nix
-index da4053638982..37a8f54f4136 100644
---- a/pkgs/development/python-modules/openapi-pydantic/default.nix
-+++ b/pkgs/development/python-modules/openapi-pydantic/default.nix
-@@ -2,24 +2,32 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  poetry-core,
-+
-+  # build-system
-+  hatchling,
-+
-+  # dependencies
-   pydantic,
-+
-+  # tests
-+  openapi-spec-validator,
-+  pytestCheckHook,
+diff --git a/pkgs/development/python-modules/py-key-value-aio/default.nix b/pkgs/development/python-modules/py-key-value-aio/default.nix
+index 01ff2d2fd7ef..11904108e4d7 100644
+--- a/pkgs/development/python-modules/py-key-value-aio/default.nix
++++ b/pkgs/development/python-modules/py-key-value-aio/default.nix
+@@ -54,19 +54,21 @@
+   dirty-equals,
+   inline-snapshot,
+   pytest-asyncio,
++  pytest-dotenv,
++  pytest-timeout,
+   pytestCheckHook,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "openapi-pydantic";
--  version = "0.5.1";
-+  version = "0.6.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "py-key-value-aio";
+-  version = "0.4.5";
++  version = "0.4.6";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "mike-oakley";
-     repo = "openapi-pydantic";
--    rev = "v${version}";
--    hash = "sha256-SMAjzHGuu+QVWe/y8jQ4UWJI9f+pLR2BxgjvE6vOT0Q=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-8vjZ2Sy5LY3h5PacLyUIga/xorGM27WmWxAHI6i7wUs=";
+     owner = "strawgate";
+     repo = "py-key-value";
+     tag = finalAttrs.version;
+-    hash = "sha256-N+bqgKkSVGEKW/BEWgcFiHEuFjGbgIn/j33Vd0YoJ7s=";
++    hash = "sha256-R++5cuFjr5HYZhzzYwE4PZNI2ZUmzZ8JHzSfJNqLQk4=";
    };
  
-   build-system = [
--    poetry-core
-+    hatchling
-   ];
+   # Tests fail when using pytest-xdist ('Worker crashes')
+@@ -154,9 +156,12 @@ buildPythonPackage (finalAttrs: {
+   pythonImportsCheck = [ "key_value.aio" ];
  
-   dependencies = [
-@@ -30,10 +38,16 @@ buildPythonPackage rec {
-     "openapi_pydantic"
-   ];
- 
-+  nativeCheckInputs = [
-+    openapi-spec-validator
-+    pytestCheckHook
-+  ];
-+
-   meta = {
-     description = "Pydantic OpenAPI schema implementation";
-     homepage = "https://github.com/mike-oakley/openapi-pydantic";
-+    changelog = "https://github.com/mike-oakley/openapi-pydantic/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ taha-yassine ];
-   };
--}
-+})
+   nativeCheckInputs = [
++    cryptography
+     dirty-equals
+     inline-snapshot
+     pytest-asyncio
++    pytest-dotenv
++    pytest-timeout
+     pytestCheckHook
+   ]
+   ++ finalAttrs.passthru.optional-dependencies.filetree
