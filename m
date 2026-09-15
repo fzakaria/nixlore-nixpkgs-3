@@ -1,18 +1,18 @@
 From: "William Brockhus" <pickeringw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] octoprint.plugins.printtimegenius: 2.4.0 -> 2.5.1
-Date: Tue, 15 Sep 2026 07:05:18 +0000
-Message-ID: <563470.patch.81569e744b7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] octoprint.plugins.prusaslicerthumbnails: 1.0.8 -> 1.2.3
+Date: Tue, 15 Sep 2026 07:05:19 +0000
+Message-ID: <563470.patch.0e437b11b528@nixpkgs.nixlore.dev>
 In-Reply-To: <563470@nixpkgs.nixlore.dev>
 References: <563470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563470/commits/81569e744b7aa907470a4756a91e8285adb63583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563470/commits/0e437b11b52869a054171bb2b06fe6bd32d78c8b
 X-GitHub-Login: YodaDaCoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/eyal0/OctoPrint-PrintTimeGenius/compare/2.4.0...2.5.1
+Diff: https://github.com/jneilliii/OctoPrint-PrusaSlicerThumbnails/compare/1.0.8...1.2.3
 
 Assisted-by: Claude Code (claude-sonnet-5)
 ---
@@ -20,23 +20,23 @@ Assisted-by: Claude Code (claude-sonnet-5)
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/oc/octoprint/plugins.nix b/pkgs/by-name/oc/octoprint/plugins.nix
-index 781f43f2d92a..bf5439a01de5 100644
+index bf5439a01de5..2e11ee4b2b63 100644
 --- a/pkgs/by-name/oc/octoprint/plugins.nix
 +++ b/pkgs/by-name/oc/octoprint/plugins.nix
-@@ -391,14 +391,14 @@ in
+@@ -422,14 +422,14 @@ in
  
-   printtimegenius = buildPlugin rec {
-     pname = "printtimegenius";
--    version = "2.4.0";
-+    version = "2.5.1";
+   prusaslicerthumbnails = buildPlugin rec {
+     pname = "prusaslicerthumbnails";
+-    version = "1.0.8";
++    version = "1.2.3";
      format = "setuptools";
  
      src = fetchFromGitHub {
-       owner = "eyal0";
-       repo = "OctoPrint-PrintTimeGenius";
+       owner = "jneilliii";
+       repo = "OctoPrint-PrusaSlicerThumbnails";
        rev = version;
--      sha256 = "sha256-+EmM61s8HHcTIf0xoHkxEP7eqaNYB6ls61YwSXiVzyA=";
-+      sha256 = "sha256-DkFcfud291RmIBzr9dG61dE1BaXhZCp01FaV9NCeo1M=";
+-      sha256 = "sha256-5TUx64i3VIUXtpIf4mo3hP//kXE+LuuLaZEJYgv4hVs=";
++      sha256 = "sha256-lcBdUPWffQqQi+JwAywXUilw9m/kGlx3nW5tDTmG3pk=";
      };
  
-     propagatedBuildInputs = with super; [
+     propagatedBuildInputs = with super; [ psutil ];
