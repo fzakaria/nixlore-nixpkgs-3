@@ -1,120 +1,69 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] python3Packages.fastmcp: 3.4.18 -> 4.1.8
-Date: Fri, 01 Jan 2027 21:31:33 +0000
-Message-ID: <563493.c8291412122@nixpkgs.nixlore.dev>
-In-Reply-To: <563493@nixpkgs.nixlore.dev>
-References: <563493@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/15] python3Packages.fastmcp: 3.4.18 -> 4.1.8
+Date: Tue, 15 Sep 2026 07:14:54 +0000
+Message-ID: <563493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493#issuecomment-8291412122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260915071454.alE4pmKzY2H79Rr5JvXji4MoFo-_eIauRv085zMtbiY@z>
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 563493`
-Commit: `96d8e836961bfbe497f56f580b25e88b26f4388d`
+- **python3Packages.openapi-pydantic: 0.5.1 -> 0.6.0** ([Diff](https://github.com/mike-oakley/openapi-pydantic/compare/v0.5.1...v0.6.0), [Changelog](https://github.com/mike-oakley/openapi-pydantic/releases/tag/v0.6.0))
+- **python3Packages.py-key-value-aio: 0.4.5 -> 0.4.6** ([Diff](https://github.com/strawgate/py-key-value/compare/0.4.5...0.4.6), [Changelog](https://github.com/strawgate/py-key-value/releases/tag/0.4.6))
+- **hindsight-api-slim: relax sqlalchemy dependency**
+- **python3Packages.fastmcp_3: init at 3.4.18** ([Changelog](https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.18))
+- **python3Packages.fastmcp: 3.4.18 -> 4.1.8** ([Diff](https://github.com/PrefectHQ/fastmcp/compare/v3.4.18...v4.1.8), [Changelog](https://github.com/PrefectHQ/fastmcp/releases/tag/v4.1.8))
+- **music-assistant: drop fastmcp_4 overrides**
+- **python3Packages.pydantic-ai-slim: add fastmcp-tasks to the mcp-tasks extra**
+- **mcp-nixos: drop mcp_1 override**
+- **oterm: drop mcp_1 override**
+- **powerview: drop mcp_1 override**
+- **mcp-clickhouse: drop mcp_1 override**
+- **pdf-mcp: use fastmcp_3**
+- **hindsight-api-slim: use fastmcp_3**
+- **robotframework-robocop: restore robocop-mcp**
+- **python3Packages.fastmcp: use inherit for optional dependencies**
 
----
-### `x86_64-linux`
-
-  ⏩ 1 package marked as broken and skipped:
-
-- python315Packages.openapi-pydantic
-
-  ⏩ 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  ✅ 20 packages built:
-
-- hindsight-api-slim
-- python314Packages.py-key-value-aio
-- python314Packages.pydocket
-- ha-mcp (python314Packages.ha-mcp)
-- posting
-- mcp-clickhouse
-- mcp-nixos
-- python314Packages.fastmcp-slim (python314Packages.fastmcp-slim_4)
-- python314Packages.openapi-pydantic
-- home-assistant-custom-components.ha_mcp_tools
-- powerview
-- nixpkgs-manual
-- oterm
-- python314Packages.fastmcp-tasks
-- python314Packages.fastmcp (python314Packages.fastmcp_4)
-- python314Packages.fastmcp-slim_3
-- python314Packages.fastmcp_3
-- pdf-mcp
-- prefect (python314Packages.prefect)
-- robotframework-robocop
+Assisted-by: OpenCode (mistral-5-flash)
 
 ---
-### `aarch64-linux`
 
-  ⏩ 1 package marked as broken and skipped:
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-- python315Packages.openapi-pydantic
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  ⏩ 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  ✅ 20 packages built:
-
-- ha-mcp (python314Packages.ha-mcp)
-- robotframework-robocop
-- mcp-nixos
-- python314Packages.openapi-pydantic
-- python314Packages.py-key-value-aio
-- posting
-- python314Packages.fastmcp-slim (python314Packages.fastmcp-slim_4)
-- python314Packages.fastmcp-slim_3
-- python314Packages.fastmcp-tasks
-- python314Packages.fastmcp (python314Packages.fastmcp_4)
-- python314Packages.pydocket
-- mcp-clickhouse
-- powerview
-- oterm
-- prefect (python314Packages.prefect)
-- hindsight-api-slim
-- python314Packages.fastmcp_3
-- nixpkgs-manual
-- pdf-mcp
-- home-assistant-custom-components.ha_mcp_tools
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  ⏩ 1 package marked as broken and skipped:
-
-- python315Packages.openapi-pydantic
-
-  ❌ 1 package failed to build:
-
-- hindsight-api-slim
-
-  ✅ 18 packages built:
-
-- python314Packages.openapi-pydantic
-- python314Packages.py-key-value-aio
-- posting
-- python314Packages.fastmcp-slim (python314Packages.fastmcp-slim_4)
-- mcp-clickhouse
-- ha-mcp (python314Packages.ha-mcp)
-- python314Packages.fastmcp-slim_3
-- python314Packages.pydocket
-- pdf-mcp
-- python314Packages.fastmcp (python314Packages.fastmcp_4)
-- powerview
-- oterm
-- python314Packages.fastmcp-tasks
-- prefect (python314Packages.prefect)
-- python314Packages.fastmcp_3
-- mcp-nixos
-- nixpkgs-manual
-- robotframework-robocop
+GitHub: https://github.com/NixOS/nixpkgs/pull/563493
+base-commit: 4cd6f4528f6f218daf5adb7844509f5069ab83d1
