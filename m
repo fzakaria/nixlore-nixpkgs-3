@@ -1,32 +1,16 @@
-From: "Nicolas Pouillard" <nicolas.pouillard@gmail.com>
+From: "vojczejk" <vojczejk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.trezor-agent: add vojczejk to maintainers
-Date: Mon, 06 Jul 2026 07:37:06 +0000
-Message-ID: <538899.patch.520212758494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.trezor-agent: modernize and fix packaging
+Date: Tue, 15 Sep 2026 14:19:52 +0000
+Message-ID: <538899.c5681805274@nixpkgs.nixlore.dev>
 In-Reply-To: <538899@nixpkgs.nixlore.dev>
 References: <538899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538899/commits/520212758494b86049229ca36000289cfe0aec6c
-X-GitHub-Login: np
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538899#issuecomment-5681805274
+X-GitHub-Login: vojczejk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260915141952.LilbLBULJ48e8jtD_-or8TNU1KjGFBfj-Ry6WamvvPw@z>
 
-Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01NeFHfhm6NVcGqr4U6Yw6iv
----
- pkgs/development/python-modules/trezor-agent/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/python-modules/trezor-agent/default.nix b/pkgs/development/python-modules/trezor-agent/default.nix
-index 4b92465828aa..f3449587e5f8 100644
---- a/pkgs/development/python-modules/trezor-agent/default.nix
-+++ b/pkgs/development/python-modules/trezor-agent/default.nix
-@@ -44,6 +44,7 @@ buildPythonPackage (finalAttrs: {
-       hkjn
-       np
-       mmahut
-+      vojczejk
-     ];
-   };
- })
+Hi, is there any progress on this? Happy to support maintaining the pkg if needed.
