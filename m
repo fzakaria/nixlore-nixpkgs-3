@@ -1,38 +1,16 @@
-From: "Nicolas Pouillard" <nicolas.pouillard@gmail.com>
+From: "vojczejk" <vojczejk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.trezor-agent: remove unused pinentry override
-Date: Mon, 06 Jul 2026 07:37:02 +0000
-Message-ID: <538899.patch.fb94993d0b5e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.trezor-agent: modernize and fix packaging
+Date: Tue, 15 Sep 2026 14:19:52 +0000
+Message-ID: <538899.c5681805274@nixpkgs.nixlore.dev>
 In-Reply-To: <538899@nixpkgs.nixlore.dev>
 References: <538899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538899/commits/fb94993d0b5e0a651c6cebe3f781f06ae7a01cba
-X-GitHub-Login: np
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538899#issuecomment-5681805274
+X-GitHub-Login: vojczejk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260915141952.bOeVEFESymDtGVFxxasysMTWsLocssTE8vcbbDZlgEY@z>
 
-The pinentry argument was removed from trezor-agent's default.nix
-since pinentry handling belongs to libagent, not trezor-agent.
-Clean up the corresponding callsite override.
-
-Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
----
- pkgs/top-level/python-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f4aac9b95c65..8072ad30ed7f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -21677,9 +21677,7 @@ self: super: with self; {
- 
-   trezor = callPackage ../development/python-modules/trezor { };
- 
--  trezor-agent = callPackage ../development/python-modules/trezor-agent {
--    pinentry = pkgs.pinentry-curses;
--  };
-+  trezor-agent = callPackage ../development/python-modules/trezor-agent { };
- 
-   trie = callPackage ../development/python-modules/trie { };
- 
+Hi, is there any progress on this? Happy to support maintaining the pkg if needed.
