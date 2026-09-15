@@ -1,52 +1,42 @@
 From: "William Brockhus" <pickeringw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] octoprint.plugins.obico: 2.5.0 -> 2.7.0
-Date: Tue, 15 Sep 2026 07:05:16 +0000
-Message-ID: <563470.patch.45683563cf83@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] octoprint.plugins.octopod: 0.3.18 -> 0.3.20
+Date: Tue, 15 Sep 2026 07:05:17 +0000
+Message-ID: <563470.patch.e89467f00842@nixpkgs.nixlore.dev>
 In-Reply-To: <563470@nixpkgs.nixlore.dev>
 References: <563470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563470/commits/45683563cf835b40083b77ecf9f056ed8026defc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563470/commits/e89467f00842dba6a1ad5787505f94b5d372ae67
 X-GitHub-Login: YodaDaCoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also switches to format = "pyproject": upstream dropped setup.py for
-a pyproject.toml-only build (setuptools backend) in this range.
-
-Diff: https://github.com/TheSpaghettiDetective/OctoPrint-Obico/compare/2.5.0...2.7.0
+Diff: https://github.com/gdombiak/OctoPrint-OctoPod/compare/0.3.18...0.3.20
 
 Assisted-by: Claude Code (claude-sonnet-5)
 ---
- pkgs/by-name/oc/octoprint/plugins.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/oc/octoprint/plugins.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/oc/octoprint/plugins.nix b/pkgs/by-name/oc/octoprint/plugins.nix
-index e7fed8cea77b..8681fa55914e 100644
+index 8681fa55914e..781f43f2d92a 100644
 --- a/pkgs/by-name/oc/octoprint/plugins.nix
 +++ b/pkgs/by-name/oc/octoprint/plugins.nix
-@@ -338,16 +338,20 @@ in
+@@ -369,14 +369,14 @@ in
  
-   obico = buildPlugin rec {
-     pname = "obico";
--    version = "2.5.0";
--    format = "setuptools";
-+    version = "2.7.0";
-+    # Upstream switched from setup.py to a pyproject.toml-only build
-+    # (setuptools backend) somewhere between 2.5.0 and this release.
-+    format = "pyproject";
+   octopod = buildPlugin rec {
+     pname = "octopod";
+-    version = "0.3.18";
++    version = "0.3.20";
+     format = "setuptools";
  
      src = fetchFromGitHub {
-       owner = "TheSpaghettiDetective";
-       repo = "OctoPrint-Obico";
+       owner = "gdombiak";
+       repo = "OctoPrint-OctoPod";
        rev = version;
--      sha256 = "sha256-cAUXe/lRTqYuWnrRiNDuDjcayL5yV9/PtTd9oeSC8KA=";
-+      sha256 = "sha256-dkBnrnyw153+z3cj0/h5E/onZropi1K1vtI5lgp88rQ=";
+-      sha256 = "sha256-HLR5402hFlUX0MLg3HXE7bIHKNnOI0buGAViqDt8mLc=";
++      sha256 = "sha256-Nf795I/VuonbyGuNeCYABTQjcIRlZIDxrwyKqWyytu8=";
      };
  
-+    build-system = with super; [ setuptools ];
-+
-     propagatedBuildInputs = with super; [
-       backoff
-       sentry-sdk
+     propagatedBuildInputs = with super; [ pillow ];
