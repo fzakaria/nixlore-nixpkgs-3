@@ -1,84 +1,80 @@
-From: "vendul0g" <vendul0g@users.noreply.github.com>
+From: =?utf-8?q?=C3=81lvaro_Navarro?= <a.navarro@um.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] autofirma: init at 1.9
-Date: Wed, 16 Sep 2026 15:27:39 +0000
-Message-ID: <563948@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] autofirma: init at 1.9
+Date: Wed, 16 Sep 2026 15:27:41 +0000
+Message-ID: <563948.patch.a1a93b44a105@nixpkgs.nixlore.dev>
+In-Reply-To: <563948@nixpkgs.nixlore.dev>
+References: <563948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563948/commits/a1a93b44a1054192aff11c9257f8a5ffdee86f47
 X-GitHub-Login: vendul0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260916152739.Z1XQqLkAc3T5UTAwEmUbtyGAjjbYK4HUmBgYpOzEiYo@z>
 
-## Description of changes
+AutoFirma is the electronic signature client of the Spanish Government
+(Cliente @firma suite). Repackage the official Debian release in an FHS
+environment. The upstream JARs bundle native code (i386 certutil and JNA
+libraries), which is declared in sourceProvenance.
 
-Adds `autofirma`, the desktop electronic signature client of the Spanish
-Government (Cliente @firma suite). It is required to sign documents and complete
-procedures with Spanish public administrations, most of which only accept
-signatures performed with AutoFirma.
+Provide an autofirma-setup wrapper that installs the AutoFirma root
+certificate into supported NSS databases, using certutil from nss_latest and
+the legacy nss certutil for store compatibility.
 
-The package repackages the official Debian release binaries from
-https://firmaelectronica.gob.es/Home/Descargas.html. The archive contains
-binary JARs only (no native code), reflected in
-`sourceProvenance = binaryBytecode`.
-
-Packaging notes:
-
-- The JARs look for NSS libraries under `/usr/lib/firefox*`; a small
-  `runCommand` exposes nixpkgs' `nss`/`nspr` under that path inside a
-  `buildFHSEnv` environment, so the JARs need no patching.
-- AutoFirma must write `autofirma.pfx` next to its JARs, which is impossible
-  in the read-only Nix store, so the wrapper copies the JARs to
-  `~/.local/share/autofirma` on first run (re-copied when the package version
-  changes).
-- An extra `autofirma-setup` wrapper runs `AutoFirmaConfigurador` and installs
-  the AutoFirma root certificate into every detected NSS database. This is
-  required on NixOS, where Firefox keeps its profiles under
-  `~/.config/mozilla/firefox/` instead of the `~/.mozilla/firefox/` path the
-  configurator assumes; without it, Firefox rejects AutoFirma's secure
-  WebSocket.
-- Each upstream release is published under a versioned directory
-  (`.../descargas-software/autofirma19/...`), which keeps the source URL stable
-  and trackable. Older releases (≤ 1.8.3) live in unversioned URLs.
-
-AI disclosure: this PR was prepared with the assistance of the opencode agent
-(GLM-5.3). All changes were reviewed by the submitter, who ran and verified the
-application, and validated with local builds, `passthru.tests`, treefmt and
-`nixpkgs-vet`. The commit messages carry the required `Assisted-by:` trailers.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: opencode (glm-5.3)
+Assisted-by: opencode (gaia/modelo-grande-deepseek-v4.1-flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563948
-base-commit: faa9f75f61999660bb508151f86dfa8868851d0c
+ pkgs/by-name/au/autofirma/package.nix         | 1864 +++++++++++++++++
+ .../tests/fixtures/NssProviderProbe.java      |  165 ++
+ .../tests/fixtures/ProfileProbe.java          |   68 +
+ .../tests/fixtures/certutil-observe.sh        |   77 +
+ .../autofirma/tests/fixtures/certutil-shim.sh |  173 ++
+ .../au/autofirma/tests/fixtures/java-shim.sh  |  108 +
+ .../au/autofirma/tests/fixtures/profiles.py   |  357 ++++
+ .../au/autofirma/tests/fixtures/pty-run.py    |  166 ++
+ .../au/autofirma/tests/fixtures/trust.py      | 1431 +++++++++++++
+ .../tests/fixtures/wrapper_contracts.py       | 1800 ++++++++++++++++
+ pkgs/by-name/au/autofirma/tests/installed.nix |  162 ++
+ .../au/autofirma/tests/nss-provider.nix       |  139 ++
+ pkgs/by-name/au/autofirma/tests/profiles.nix  |   29 +
+ .../by-name/au/autofirma/tests/shellcheck.nix |   33 +
+ pkgs/by-name/au/autofirma/tests/trust.nix     |   53 +
+ .../au/autofirma/tests/wrapper-contracts.nix  |   69 +
+ 16 files changed, 6694 insertions(+)
+ create mode 100644 pkgs/by-name/au/autofirma/package.nix
+ create mode 100644 pkgs/by-name/au/autofirma/tests/fixtures/NssProviderProbe.java
+ create mode 100644 pkgs/by-name/au/autofirma/tests/fixtures/ProfileProbe.java
+ create mode 100644 pkgs/by-name/au/autofirma/tests/fixtures/certutil-observe.sh
+ create mode 100644 pkgs/by-name/au/autofirma/tests/fixtures/certutil-shim.sh
+ create mode 100644 pkgs/by-name/au/autofirma/tests/fixtures/java-shim.sh
+ create mode 100644 pkgs/by-name/au/autofirma/tests/fixtures/profiles.py
+ create mode 100644 pkgs/by-name/au/autofirma/tests/fixtures/pty-run.py
+ create mode 100644 pkgs/by-name/au/autofirma/tests/fixtures/trust.py
+ create mode 100644 pkgs/by-name/au/autofirma/tests/fixtures/wrapper_contracts.py
+ create mode 100644 pkgs/by-name/au/autofirma/tests/installed.nix
+ create mode 100644 pkgs/by-name/au/autofirma/tests/nss-provider.nix
+ create mode 100644 pkgs/by-name/au/autofirma/tests/profiles.nix
+ create mode 100644 pkgs/by-name/au/autofirma/tests/shellcheck.nix
+ create mode 100644 pkgs/by-name/au/autofirma/tests/trust.nix
+ create mode 100644 pkgs/by-name/au/autofirma/tests/wrapper-contracts.nix
+
+[nixlore: this patch is 274815 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/by-name/au/autofirma/package.nix b/pkgs/by-name/au/autofirma/package.nix
+diff --git a/pkgs/by-name/au/autofirma/tests/fixtures/NssProviderProbe.java b/pkgs/by-name/au/autofirma/tests/fixtures/NssProviderProbe.java
+diff --git a/pkgs/by-name/au/autofirma/tests/fixtures/ProfileProbe.java b/pkgs/by-name/au/autofirma/tests/fixtures/ProfileProbe.java
+diff --git a/pkgs/by-name/au/autofirma/tests/fixtures/certutil-observe.sh b/pkgs/by-name/au/autofirma/tests/fixtures/certutil-observe.sh
+diff --git a/pkgs/by-name/au/autofirma/tests/fixtures/certutil-shim.sh b/pkgs/by-name/au/autofirma/tests/fixtures/certutil-shim.sh
+diff --git a/pkgs/by-name/au/autofirma/tests/fixtures/java-shim.sh b/pkgs/by-name/au/autofirma/tests/fixtures/java-shim.sh
+diff --git a/pkgs/by-name/au/autofirma/tests/fixtures/profiles.py b/pkgs/by-name/au/autofirma/tests/fixtures/profiles.py
+diff --git a/pkgs/by-name/au/autofirma/tests/fixtures/pty-run.py b/pkgs/by-name/au/autofirma/tests/fixtures/pty-run.py
+diff --git a/pkgs/by-name/au/autofirma/tests/fixtures/trust.py b/pkgs/by-name/au/autofirma/tests/fixtures/trust.py
+diff --git a/pkgs/by-name/au/autofirma/tests/fixtures/wrapper_contracts.py b/pkgs/by-name/au/autofirma/tests/fixtures/wrapper_contracts.py
+diff --git a/pkgs/by-name/au/autofirma/tests/installed.nix b/pkgs/by-name/au/autofirma/tests/installed.nix
+diff --git a/pkgs/by-name/au/autofirma/tests/nss-provider.nix b/pkgs/by-name/au/autofirma/tests/nss-provider.nix
+diff --git a/pkgs/by-name/au/autofirma/tests/profiles.nix b/pkgs/by-name/au/autofirma/tests/profiles.nix
+diff --git a/pkgs/by-name/au/autofirma/tests/shellcheck.nix b/pkgs/by-name/au/autofirma/tests/shellcheck.nix
+diff --git a/pkgs/by-name/au/autofirma/tests/trust.nix b/pkgs/by-name/au/autofirma/tests/trust.nix
+diff --git a/pkgs/by-name/au/autofirma/tests/wrapper-contracts.nix b/pkgs/by-name/au/autofirma/tests/wrapper-contracts.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/a1a93b44a1054192aff11c9257f8a5ffdee86f47.patch
