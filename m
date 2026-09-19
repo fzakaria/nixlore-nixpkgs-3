@@ -1,16 +1,59 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "ornicar" <ornicar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] elk: 7.x -> 8.19.25 (elasticsearch, logstash, beats); drop journalbeat
-Date: Mon, 24 Aug 2026 09:29:48 +0000
-Message-ID: <525946.c5393284505@nixpkgs.nixlore.dev>
+Date: Sat, 19 Sep 2026 10:17:13 +0000
+Message-ID: <525946.c5740989234@nixpkgs.nixlore.dev>
 In-Reply-To: <525946@nixpkgs.nixlore.dev>
 References: <525946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946#issuecomment-5393284505
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946#issuecomment-5740989234
+X-GitHub-Login: ornicar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260824092948.afi70G4N0Z0Nwn1GBAmVJhjNdr2mnEJqk61n8FceUOI@z>
+Message-ID: <20260919101713.oaqVrBqj6xV7AaByCesLRvO9LpCl4afGc2P2WA9COxQ@z>
 
-Will this PR be backported to nixos-26.05? If so I personally think it would be best to not backport the removal of outdated packages for the stable release. For that you might need to split each of your update commit into 2, one that only adds the new packages, and the other that removes the older one. Then we'll be able to backport only the new packages more easily.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525946`
+Commit: `0638356fbf16ab929ea933bd11b37cf4cfa071de`
+
+---
+### `x86_64-linux`
+
+  ⏩ 12 packages present in ofBorg's evaluation, but not found in the checkout:
+
+- auditbeat7
+- elasticsearch7
+- elasticsearchPlugins.ingest-attachment
+- elasticsearchPlugins.repository-gcs
+- elasticsearchPlugins.repository-s3
+- elasticsearchPlugins.search-guard
+- heartbeat7
+- logstash7
+- logstash7-oss
+- metricbeat7
+- packetbeat7
+- filebeat7
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 12 packages built:
+
+- auditbeat (auditbeat8)
+- elasticsearch (elasticsearch8)
+- elasticsearchPlugins.analysis-icu
+- elasticsearchPlugins.analysis-kuromoji
+- elasticsearchPlugins.analysis-phonetic
+- elasticsearchPlugins.analysis-smartcn
+- elasticsearchPlugins.discovery-ec2
+- filebeat (filebeat8)
+- heartbeat (heartbeat8)
+- logstash (logstash8)
+- metricbeat (metricbeat8)
+- packetbeat (packetbeat8)
