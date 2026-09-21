@@ -1,58 +1,248 @@
-From: "asosnovsky" <asosnovsky@users.noreply.github.com>
+From: "Ari Sosnovsky" <ariel@sosnovsky.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ds4: init at 0-unstable-2026-09-16
-Date: Mon, 21 Sep 2026 00:10:36 +0000
-Message-ID: <565378@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ds4: init at 0-unstable-2026-09-16
+Date: Mon, 21 Sep 2026 00:10:38 +0000
+Message-ID: <565378.patch.59a537e948b7@nixpkgs.nixlore.dev>
+In-Reply-To: <565378@nixpkgs.nixlore.dev>
+References: <565378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565378/commits/59a537e948b76de47010e7f3cf75d68280d8d467
 X-GitHub-Login: asosnovsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260921001036.pCcHPM0JqDz94pQxXG_oAlsXOaBw7MdZiW-beFur6xg@z>
 
-## Motivation
+DwarfStar (antirez/ds4): a from-source local inference engine for
+DeepSeek V4 Flash/PRO and GLM. Upstream has no tagged releases, so the
+version is the pinned commit date.
 
-[DwarfStar](https://github.com/antirez/ds4) (`antirez/ds4`) is an actively developed, MIT-licensed, from-source local inference engine for DeepSeek V4 Flash/PRO and GLM. It has no tagged releases and today is only packaged outside nixpkgs via a [NUR package](https://github.com/nix-community/nur-combined) (CPU-only).
+The package is backend-parameterized (backend = "cpu" | "rocm" | "cuda"):
+CPU builds are reproducible by default (upstream NATIVE_CPU_FLAG is
+overridden unless cpuTarget is set); ds4-rocm/ds4-cuda follow the ollama
+variant pattern in all-packages.nix. CUDA arch defaults to
+cudaPackages.flags.realArches, ROCm to gfx1151 (rocWMMA rejects older
+targets). checkPhase runs the CPU-runnable upstream tests. r-ryantm
+auto-updates via passthru.updateScript = unstableGitUpdater.
 
-**I have been playing around with the project on my own framework desktop for a few months (since june), and been tweaking it on my own nix-setup since then https://github.com/asosnovsky/nixos-setup/commits/030241bd069525a648a540b1c6517ac02c689be6/pkgs/ds4 , figured since it's been working not bad I used some AI (it packaged itself up actually) to refactor the service and submittable to the official nixpkgs. Since I do use this all the time I can for sure maintain (since I already had).**
-
-This PR adds the `ds4` package (CPU) with `ds4-rocm` / `ds4-cuda` variants, plus a `services.ds4` NixOS module that runs `ds4-server` as a systemd service.
-
-## Package notes
-
-- By-name package at `pkgs/by-name/ds/ds4/package.nix`, pinned to `main` @ `8db1d1d1` (`0-unstable-2026-09-16`; upstream has no releases). Auto-updates via `passthru.updateScript = unstableGitUpdater { branch = "main"; hardcodeZeroVersion = true; }`.
-- Backend parameter (`backend = "cpu" | "rocm" | "cuda"`); variants follow the `ollama` pattern in `all-packages.nix`.
-- Reproducible CPU builds: upstream's `-march=native` (`NATIVE_CPU_FLAG`) is overridden to baseline ISA; set `cpuTarget = "x86-64-v3"` (or `"native"`) to opt into a specific `-march`.
-- `cudaArch` defaults to `head (cudaPackages.flags.realArches)` (same source `ollama`/`koboldcpp` use); `rocmArch` defaults to `gfx1151` (upstream's `strix-halo` target — `rocWMMA` rejects older targets such as `gfx900`); both overridable per GPU.
-- CPU-runnable upstream tests run in `checkPhase`; the CPU build also gets an `installCheckPhase` smoke test (`ds4 --help`).
-- `ds4-download-model` ships as a wrapped script (curl + optional `hf` from `huggingface-hub`/`hf-xet`, CA bundle via `cacert`).
-
-## Service module
-
-`nixos/modules/services/misc/ds4.nix`, modeled on `services.ollama`:
-- `DynamicUser` by default (or explicit `user`/`group`), `StateDirectory = "ds4"`, `WorkingDirectory = /var/lib/ds4`;
-- hardened unit — `ProtectSystem = "strict"`, `PrivateDevices = false` (acceleration devices must stay visible), `DeviceAllow` for NVIDIA/AMD/WSL devices, `SupplementaryGroups = [ "render" ]`, `MemoryDenyWriteExecute` (same set as ollama);
-- options map 1:1 to `ds4-server` flags: `model`, `ctx`, `threads`, `batchSize`, `kvDiskDir`/`kvDiskSpaceMb`/`noKvOffload`, `gpuDeviceIds`, `cors`, `host`/`port`, `environment`, `openFirewall`, `autoStart`, `extraArgs`, `extraServiceConfig`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux (CPU backend)
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [Package tests] at `passthru.tests` — via `checkPhase`: `q4k-dot-test` 4/4, `mxfp4-dot-test` 4/4, `test_layer_pack`, `test_gpu_args`, `ds4-eval --self-test-extractors`
-  - [ ] [NixOS tests] in [nixos/tests] — a light VM unit test is planned as a follow-up
-- [ ] Ran `nixpkgs-review` on this PR — not applicable, new package with no dependents
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/` — `ds4 --help` on the CPU build; `ds4-eval` exercised by the checkPhase
-- Nixpkgs Release Notes
-  - [ ] Package update: not applicable (new package, not notable)
-- NixOS Release Notes
-  - [ ] Module addition: not applicable (new opt-in module, not notable)
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs
-- [x] Follows the [automation/AI policy] — see disclosure below
-
+Assisted-by: Delta (self-hosted deepseek)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565378
-base-commit: cc822e40219a5d0ad234c36f1aca80a122cf0967
+ pkgs/by-name/ds/ds4/package.nix | 195 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |   3 +
+ 2 files changed, 198 insertions(+)
+ create mode 100644 pkgs/by-name/ds/ds4/package.nix
+
+diff --git a/pkgs/by-name/ds/ds4/package.nix b/pkgs/by-name/ds/ds4/package.nix
+new file mode 100644
+index 000000000000..2c6642822bea
+--- /dev/null
++++ b/pkgs/by-name/ds/ds4/package.nix
+@@ -0,0 +1,195 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  makeWrapper,
++  curl,
++  python3,
++  rocmPackages,
++  cudaPackages,
++  unstableGitUpdater,
++  backend ? "cpu",
++
++  # CPU microarchitecture for `-march=` (e.g. "x86-64-v3", "native").
++  # Defaults to empty (baseline ISA, reproducible) unless overridden; upstream default of `-march=native` is host-specific.
++  cpuTarget ? null,
++
++  # CUDA GPU arch, e.g. "sm_89". Defaults to the host platform's cudaPackages support
++  cudaArch ? null,
++
++  # ROCm GPU target, e.g. "gfx1151". Defaults to gfx1151 (Strix Halo).
++  rocmArch ? null,
++}:
++
++assert lib.elem backend [
++  "cpu"
++  "rocm"
++  "cuda"
++];
++
++let
++  pythonEnv = python3.withPackages (
++    ps: with ps; [
++      huggingface-hub
++      hf-xet
++    ]
++  );
++
++  # ROCm libraries the gfx kernels and link flags (-lhipblas -lhipblaslt) need.
++  rocmInputs = [
++    rocmPackages.clr # provides hipcc + HIP runtime
++    rocmPackages.hipblas
++    rocmPackages.hipblas-common # hipblas.h includes hipblas-common/hipblas-common.h
++    rocmPackages.hipblaslt
++    rocmPackages.rocblas
++    rocmPackages.rocwmma # gfx1151 backend uses rocWMMA headers
++    rocmPackages.hipcub
++    rocmPackages.rocprim
++    rocmPackages.rocthrust
++    rocmPackages.rocm-runtime
++  ];
++
++  rocmLibDirs = map (p: "${lib.getLib p}/lib") rocmInputs;
++  rocmLinkFlags = lib.concatStringsSep " " (map (d: "-L${d} -Wl,-rpath,${d}") rocmLibDirs);
++
++  resolvedCudaArch =
++    if cudaArch != null then cudaArch else builtins.head (cudaPackages.flags.realArches or [ "sm_89" ]);
++
++  # ROCm arch default: the project's own upstream target (strix-halo ==
++  # gfx1151). Deliberately NOT `head (clr.gpuTargets)` — bare
++  # `rocmPackages.clr.localGpuTargets` is null unless an arch-scoped
++  # rocmPackages is used, so the fallback would silently pick the first
++  # (oldest) supported target (gfx900), which rocwmma rejects ("static
++  # assertion failed: Unsupported architecture"). Set `rocmArch` to build
++  # for another GPU.
++  resolvedRocmArch = if rocmArch != null then rocmArch else "gfx1151";
++
++  # -march for host code; empty (baseline) unless cpuTarget is set (upstream embeds NATIVE_CPU_FLAG everywhere).
++  marchFlag = lib.optionalString (cpuTarget != null) "-march=${cpuTarget}";
++
++  buildTarget =
++    {
++      cpu = "cpu";
++      rocm = "strix-halo";
++      cuda = "cuda";
++    }
++    .${backend};
++
++  backendMakeFlags =
++    {
++      cpu = [ ];
++      rocm = [
++        "ROCM_ARCH=${resolvedRocmArch}"
++        # Keep the upstream Makefile flags and add the ROCm store paths. hipcc
++        # drives an unwrapped clang, so it needs explicit include paths and rpaths.
++        "ROCM_CFLAGS=-O3 -ffast-math -g -fno-finite-math-only -pthread -D__HIP_PLATFORM_AMD__ -Wno-unused-command-line-argument --offload-arch=$(ROCM_ARCH) ${
++          lib.concatMapStringsSep " " (p: "-I${lib.getDev p}/include") rocmInputs
++        }"
++        "ROCM_LDLIBS=-lm -pthread ${rocmLinkFlags} -lhipblas -lhipblaslt -lrocblas"
++      ];
++      cuda = [
++        "NVCC=${lib.getExe' cudaPackages.cuda_nvcc "nvcc"}"
++        "CUDA_HOME=${cudaPackages.cuda_nvcc}"
++        "CUDA_ARCH=${resolvedCudaArch}"
++      ];
++    }
++    .${backend};
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ds4" + lib.optionalString (backend != "cpu") "-${backend}";
++  version = "0-unstable-2026-11-03";
++
++  src = fetchFromGitHub {
++    owner = "antirez";
++    repo = "ds4";
++    rev = "b3f50180ec2c7324892be1f50bc83555ccb8d5e7";
++    hash = "sha256-XccxnYqo33w1mNZNAMFx/rdPhO57lxQ/oKPGSyxzh0E=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  enableParallelBuilding = true;
++
++  nativeBuildInputs = [
++    makeWrapper
++  ]
++  ++ lib.optionals (backend == "rocm") [ rocmPackages.clr ]
++  ++ lib.optionals (backend == "cuda") [ cudaPackages.cuda_nvcc ];
++
++  buildInputs =
++    lib.optionals (backend == "rocm") rocmInputs
++    ++ lib.optionals (backend == "cuda") [
++      cudaPackages.cuda_cudart
++      cudaPackages.libcublas
++    ];
++
++  postPatch = lib.optionalString (backend == "cuda") ''
++    # The linker wrapper finds cudart and cublas through buildInputs.
++    # nvcc needs -Xcompiler for NATIVE_CPU_FLAG only when a CPU target is set.
++    substituteInPlace Makefile \
++      --replace-fail ' -L$(CUDA_HOME)/targets/sbsa-linux/lib -L$(CUDA_HOME)/lib64' "" \
++      --replace-fail '-Xcompiler $(NATIVE_CPU_FLAG) ' '$(if $(strip $(NATIVE_CPU_FLAG)),-Xcompiler $(NATIVE_CPU_FLAG) )'
++  '';
++
++  makeFlags = [ "NATIVE_CPU_FLAG=${marchFlag}" ] ++ backendMakeFlags;
++  buildFlags = [ buildTarget ];
++
++  doCheck = backend == "cpu";
++  # Upstream's full test target links GPU tests with nvcc on Linux.
++  checkTarget = "tests/test_layer_pack tests/test_gpu_args q4k-dot-test mxfp4-dot-test";
++  postCheck = ''
++    ./tests/test_layer_pack
++    ./tests/test_gpu_args
++    ./ds4-eval --self-test-extractors
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 -t "$out/bin" ds4 ds4-server ds4-bench ds4-eval ds4-agent
++    install -Dm644 -t "$out/libexec/ds4" gguf-tools/merge_deepseek41_shards.py
++
++    # Upstream downloads beside the installed script in the read-only store.
++    # Use $DS4_HOME, falling back to the working directory.
++    install -Dm755 download_model.sh "$out/bin/ds4-download-model"
++    substituteInPlace "$out/bin/ds4-download-model" \
++      --replace-fail 'ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)' 'ROOT=''${DS4_HOME:-$PWD}' \
++      --replace-fail '$ROOT/gguf-tools/merge_deepseek41_shards.py' "$out/libexec/ds4/merge_deepseek41_shards.py" \
++      --replace-warn './download_model.sh' 'ds4-download-model'
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    wrapProgram "$out/bin/ds4-download-model" \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          curl
++          pythonEnv
++        ]
++      }
++  '';
++
++  # Only the CPU variant can run without a GPU
++  doInstallCheck = backend == "cpu";
++  installCheckPhase = ''
++    runHook preInstallCheck
++    "$out/bin/ds4" --help >/dev/null
++    runHook postInstallCheck
++  '';
++
++  # Upstream does not make releases.
++  passthru.updateScript = unstableGitUpdater {
++    branch = "main";
++    hardcodeZeroVersion = true;
++  };
++
++  meta = {
++    description = "DwarfStar (Local Inference Engine for GLM, DeepSeek and others)";
++    homepage = "https://github.com/antirez/ds4";
++    license = lib.licenses.mit;
++    sourceProvenance = [ lib.sourceTypes.fromSource ];
++    platforms = lib.platforms.linux;
++    mainProgram = "ds4";
++    maintainers = with lib.maintainers; [ asosnovsky ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bf1341463d5c..6152ff70f1f5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -363,6 +363,9 @@ with pkgs;
+   ollama-cuda = callPackage ../by-name/ol/ollama/package.nix { acceleration = "cuda"; };
+   ollama-vulkan = callPackage ../by-name/ol/ollama/package.nix { acceleration = "vulkan"; };
+ 
++  ds4-rocm = callPackage ../by-name/ds/ds4/package.nix { backend = "rocm"; };
++  ds4-cuda = callPackage ../by-name/ds/ds4/package.nix { backend = "cuda"; };
++
+   diffPlugins = (callPackage ../build-support/plugins.nix { }).diffPlugins;
+ 
+   devShellTools = callPackage ../build-support/dev-shell-tools { };
