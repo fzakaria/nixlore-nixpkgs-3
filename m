@@ -1,105 +1,102 @@
 From: "Eric Wolf" <robo-eric@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixos/tests/fail2ban: improve tests
-Date: Tue, 22 Sep 2026 08:07:16 +0000
-Message-ID: <565770.patch.45034a3bb57c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/tests/fail2ban: add subtest verifying the generated configuration
+Date: Tue, 22 Sep 2026 08:07:17 +0000
+Message-ID: <565770.patch.8c04c3d78ddc@nixpkgs.nixlore.dev>
 In-Reply-To: <565770@nixpkgs.nixlore.dev>
 References: <565770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565770/commits/45034a3bb57ce31e6406d351ba6c905d9318812b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565770/commits/8c04c3d78ddc75aa0b184b13e0aaa5cc890e2111
 X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- use `subtest` to mark individual properties being checked
-- use `polling_condition` to ensure that `fail2ban.service` keeps running
-- replace `machine.succeed` with `machine.require_unit_state` to produce better messages
 ---
- nixos/tests/fail2ban.nix | 67 +++++++++++++++++++++-------------------
- 1 file changed, 35 insertions(+), 32 deletions(-)
+ nixos/tests/fail2ban.nix | 59 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
 
 diff --git a/nixos/tests/fail2ban.nix b/nixos/tests/fail2ban.nix
-index 2e2accb04e88..0d4934b3cecd 100644
+index 0d4934b3cecd..6ba85c2be3fc 100644
 --- a/nixos/tests/fail2ban.nix
 +++ b/nixos/tests/fail2ban.nix
-@@ -31,44 +31,47 @@
-     client_addr = "2001:db8:1::1"
-     machine_addr = "2001:db8:1::2"
+@@ -6,6 +6,42 @@
+     services.fail2ban = {
+       enable = true;
+       bantime-increment.enable = true;
++      jails.inline-filter-override = {
++        filter.Definition.failregex = "inline filter test: <HOST>";
++        settings = {
++          destemail = "example@localhost";
++          mta = "sendmail";
++          action_mwl = ''
++            %(action_)s
++              %(mta)s-whois-matches[sender="%(sender)s", dest="%(destemail)s", chain="%(chain)s"]
++          '';
++          action = "%(action_mwl)s";
++        };
++      };
++      jails.test-jail = {
++        filter = "example";
++        settings.action = "test-action";
++      };
++      actions.test-action.Definition = {
++        actionban = "echo 'Test action ban'";
++        actionunban = "echo 'Test action unban'";
++      };
++      # test examples
++      actions.sendmail-common.Definition = {
++        actionstart = "";
++        actionstop = "";
++      };
++      filters.example = {
++        INCLUDES.before = "common.conf";
++        Definition = {
++          failregex = ''
++            ^%(__prefix_line)s<HOST>: Login failed:
++              ^%(__prefix_line)s<HOST>: Two-factor challenge failed:
++              ^%(__prefix_line)s<HOST>: Trusted domain error.
++          '';
++          journalmatch = "_SYSTEMD_UNIT=example.service";
++        };
++      };
+     };
+     services.openssh.enable = true;
+     networking.nftables.enable = true;
+@@ -35,6 +71,20 @@
+     def fail2ban_running():
+       machine.require_unit_state("fail2ban.service", "active")
  
--    # Verify that querying the version works
--    clientVersion = machine.succeed("fail2ban-client -V").rstrip()
--    t.assertEqual(clientVersion, "${pkgs.fail2ban.version}")
--    serverVersion = machine.succeed("fail2ban-server -V").rstrip()
--    t.assertEqual(serverVersion, "${pkgs.fail2ban.version}")
-+    @polling_condition
-+    def fail2ban_running():
-+      machine.require_unit_state("fail2ban.service", "active")
++    def assertFailRegex(jail, *regex):
++      output = machine.succeed(f"fail2ban-client get {jail} failregex")
++      regex = "^The following regular expression are defined:\n"
++      for i in range(0, len(regex) - 1):
++        regex += f"|- \\[{i}\\]: {regex[i]}\n"
++      regex += f"`- \\[{len(regex) - 1}\\]: {regex[-1]}\n$"
++      t.assertRegex(output, regex)
++
++    def assertAction(jail, action, attr, expected):
++      output = machine.succeed(
++        f"fail2ban-client get {jail} action {action} {attr}"
++      ).rstrip()
++      t.assertEqual(output, expected)
++
+     with fail2ban_running:
+       with subtest("Verify reported versions"):
+         clientVersion = machine.succeed("fail2ban-client -V").rstrip()
+@@ -47,6 +97,15 @@
+         # Verify that the socket is reachable via the fail2ban group
+         machine.succeed("sudo -u nobody -g fail2ban fail2ban-client ping")
  
--    # Verify that the socket is reachable via the fail2ban group
--    machine.succeed("sudo -u nobody -g fail2ban fail2ban-client ping")
-+    with fail2ban_running:
-+      with subtest("Verify reported versions"):
-+        clientVersion = machine.succeed("fail2ban-client -V").rstrip()
-+        t.assertEqual(clientVersion, "${pkgs.fail2ban.version}")
-+        serverVersion = machine.succeed("fail2ban-server -V").rstrip()
-+        t.assertEqual(serverVersion, "${pkgs.fail2ban.version}")
- 
--    # Verify that fail2ban-client can communicate with the server
--    machine.succeed("fail2ban-client ping")
-+      with subtest("Verify that fail2ban-client can communicate with the server"):
-+        machine.succeed("fail2ban-client ping")
-+        # Verify that the socket is reachable via the fail2ban group
-+        machine.succeed("sudo -u nobody -g fail2ban fail2ban-client ping")
- 
--    # Verify there is not ban and the port is reachable from the client.
--    machine.succeed(f"test 0 -eq $(fail2ban-client get sshd banned {client_addr})")
--    client.succeed(f"nc -w3 -z {machine_addr} 22")
-+      with subtest("Verify there is not ban and the port is reachable from the client"):
-+        machine.succeed(f"test 0 -eq $(fail2ban-client get sshd banned {client_addr})")
-+        client.succeed(f"nc -w3 -z {machine_addr} 22")
- 
--    # Cause authentication failure log entries (detach second command since ban may cause timeout).
--    client.fail(f"sshpass -p 'wrongpassword' ssh -o StrictHostKeyChecking=no {machine_addr}")
--    client.execute(f"sshpass -p 'wrongpassword' ssh -o StrictHostKeyChecking=no {machine_addr} >&2 &")
-+      with subtest("Verify that banning works"):
-+        # Cause authentication failure log entries (detach second command since ban may cause timeout).
-+        client.fail(f"sshpass -p 'wrongpassword' ssh -o StrictHostKeyChecking=no {machine_addr}")
-+        client.execute(f"sshpass -p 'wrongpassword' ssh -o StrictHostKeyChecking=no {machine_addr} >&2 &")
-+        machine.wait_until_succeeds(f"test 1 -eq $(fail2ban-client get sshd banned {client_addr})")
-+        client.fail(f"nc -w3 -z {machine_addr} 22")
- 
--    # Verify there is a ban and the port is unreachable from the client.
--    machine.wait_until_succeeds(f"test 1 -eq $(fail2ban-client get sshd banned {client_addr})")
--    client.fail(f"nc -w3 -z {machine_addr} 22")
-+      with subtest("Verify that unbanning works"):
-+        machine.succeed(f"fail2ban-client unban {client_addr}")
-+        client.succeed(f"nc -w3 -z {machine_addr} 22")
- 
--    # Verify that unbanning works
--    machine.succeed(f"fail2ban-client unban {client_addr}")
--    client.succeed(f"nc -w3 -z {machine_addr} 22")
-+      with subtest("Verify that fail2ban-regex works"):
-+        regex = r"^matching log entry: <HOST>$"
-+        line = "matching log entry: 1.2.3.4"
-+        matches = machine.succeed(f"fail2ban-regex -o matches '{line}' '{regex}'")
-+        t.assertIn(line, matches)
- 
--    # Verify that fail2ban-regex works
--    regex = r"^matching log entry: <HOST>$"
--    line = "matching log entry: 1.2.3.4"
--    matches = machine.succeed(f"fail2ban-regex -o matches '{line}' '{regex}'")
--    t.assertIn(line, matches)
--
--    # Verify that socket activation works
--    machine.succeed("systemctl stop fail2ban.service")
--    machine.fail("systemctl --quiet is-active fail2ban.service")
--    machine.succeed("fail2ban-client ping")
--    machine.succeed("systemctl --quiet is-active fail2ban.service")
-+    with subtest("Verify that socket activation works"):
-+      machine.succeed("systemctl stop fail2ban.service")
-+      machine.require_unit_state("fail2ban.service", "inactive")
-+      machine.succeed("fail2ban-client ping")
-+      machine.require_unit_state("fail2ban.service", "active")
-   '';
- }
++      with subtest("Verify the generated configuration"):
++        machine.succeed("fail2ban-client --test")
++        assertAction("test-jail", "test-action", "actionban", "echo 'Test action ban'")
++        assertAction("test-jail", "test-action", "actionunban", "echo 'Test action unban'")
++        assertAction("inline-filter-override", "sendmail-whois-matches", "actionstart", "")
++        assertAction("inline-filter-override", "sendmail-whois-matches", "actionstop", "")
++        assertFailRegex("test-jail", "[^\n]+", "[^\n]+", "[^\n]+")
++        assertFailRegex("inline-filter-override", "inline filter test: [^\n]+")
++
+       with subtest("Verify there is not ban and the port is reachable from the client"):
+         machine.succeed(f"test 0 -eq $(fail2ban-client get sshd banned {client_addr})")
+         client.succeed(f"nc -w3 -z {machine_addr} 22")
