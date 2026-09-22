@@ -1,28 +1,63 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
-Date: Sun, 20 Dec 2026 20:47:18 +0000
-Message-ID: <520196.rc4994939428@nixpkgs.nixlore.dev>
-In-Reply-To: <520196.patch.24c75b533add@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev> <520196.patch.24c75b533add@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] nixos/fail2ban: Add `actions` and `filters` options
+Date: Tue, 22 Sep 2026 08:07:13 +0000
+Message-ID: <565770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4994939428
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565770
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220204718.EX5d7rSlinHkwzYWQrNzQy470WJ4aQQgMRHpZJgbEBs@z>
+Message-ID: <20260922080713.NICGIRSUOHT0XWJFWxPZfRbzA0Mt4fmDGkJe3yLR_z8@z>
 
-> diff --git a/pkgs/development/python-modules/mcap-ros2-support/default.nix b/pkgs/development/python-modules/mcap-ros2-support/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "foxglove";
-> +    repo = "mcap";
-> +    tag = "releases/python/mcap-ros2-support/v${finalAttrs.version}";
-> +    hash = "sha256-DzXce7PP/4qL/wY7Mn6JOsb28TAOcoLulSLnO8c+djw=";
-> +    fetchLFS = true;
-> +  };
+This pull request adds options for specifying custom actions and filters or overriding existing ones, replacing manually doing so via `environment.etc` as suggested in #241321.
+I will update the [Wiki](https://nixos.wiki/wiki/Fail2ban) after this pull request has been merged.
 
-In #560364, we used `sparseCheckout` on this same monorepo. Should we do the same here? It does seem like it has rather a lot of not-Python things in it!
+The generated files have a `.local` file extension to allow overriding the ones provided by fail2ban, where missing `.conf` files are ignored by fail2ban (verified by extending the tests).
+They are also added to `restartTriggers` to ensure fail2ban is restarted on change.
+
+There is a slight change in behavior since existing filters specified via `services.fail2ban.jails.<name>.filter` now have different names, to prevent clashes with existing ones.
+Since the names of those filters where never specified I think that this does not break backwards compatibility.
+
+While extending the tests I noticed (and fixed) a bug that resulted in `filter` values consisting of a string referencing an existing filter to be replaced by the name given to the corresponding inline filter, which was probably caused by mistaking the `filter` attribute with the `builtins.filter` function.
+This was noticed in f22a652424ab579c3e90fb7c948dcb4c44a69d72 but the resulting pull request was aborted.
+Considering this feature being half-broken for almost a year, replaced by the new options and ignored in the [example](https://search.nixos.org/options?channel=26.05&query=services.fail2ban.jails&type=options#show=option%253Aservices.fail2ban.jails) and [Wiki](https://nixos.wiki/wiki/Fail2ban) I am thinking about deprecating and removing it later.
+
+Resolves #241321, resolves #288436
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565770
+base-commit: a241395d20b869902adb95ff064a8eee46c83cea
