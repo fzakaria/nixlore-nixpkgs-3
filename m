@@ -1,34 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "sinavir" <sinavir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lappverk: init at 0.1.0
-Date: Thu, 09 Jul 2026 17:10:25 +0000
-Message-ID: <474975.rc3553462828@nixpkgs.nixlore.dev>
-In-Reply-To: <474975.patch.a163facfddef@nixpkgs.nixlore.dev>
-References: <474975@nixpkgs.nixlore.dev> <474975.patch.a163facfddef@nixpkgs.nixlore.dev>
+Date: Tue, 22 Sep 2026 11:14:54 +0000
+Message-ID: <474975.c5775454808@nixpkgs.nixlore.dev>
+In-Reply-To: <474975@nixpkgs.nixlore.dev>
+References: <474975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474975#discussion_r3553462828
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474975#issuecomment-5775454808
+X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260709171025.2yUy1Ag81YvbI25a0iDqAIdVsQn9tLCXKB5sv9p4sng@z>
+Message-ID: <20260922111454.bvE7W567H6vzeX4GguF4S6YWaN1QFVCgaJQ1giCfIrU@z>
 
-> diff --git a/pkgs/by-name/la/lappverk/package.nix b/pkgs/by-name/la/lappverk/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  zlib,
-> +  stdenv,
-> +}:
-> +
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "lappverk";
-> +  version = "0.1.0";
-> +
-
-```suggestion
-
-  __structuredAttrs = true;
-  strictDeps = true;
-
-```
-Required for new packages. LGTM otherwise
+I've rebased and applied suggestions
