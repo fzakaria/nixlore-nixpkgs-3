@@ -1,99 +1,94 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python3Packages.gramps-gedcom7: init at 0.6.1
-Date: Thu, 24 Sep 2026 10:48:22 +0000
-Message-ID: <566475.patch.0070dd61d8d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] python3Packages.flask-smorest: init at 0.47.0
+Date: Thu, 24 Sep 2026 10:48:23 +0000
+Message-ID: <566475.patch.f973cd17ece2@nixpkgs.nixlore.dev>
 In-Reply-To: <566475@nixpkgs.nixlore.dev>
 References: <566475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475/commits/0070dd61d8d2ba9d62cd0bd3814c468dd0023c19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475/commits/f973cd17ece2f8c732cfb7938f89473e716475bf
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/DavidMStraub/gramps-gedcom7
+https://flask-smorest.readthedocs.io
 ---
- .../python-modules/gramps-gedcom7/default.nix | 59 +++++++++++++++++++
+ .../python-modules/flask-smorest/default.nix  | 54 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/gramps-gedcom7/default.nix
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-smorest/default.nix
 
-diff --git a/pkgs/development/python-modules/gramps-gedcom7/default.nix b/pkgs/development/python-modules/gramps-gedcom7/default.nix
+diff --git a/pkgs/development/python-modules/flask-smorest/default.nix b/pkgs/development/python-modules/flask-smorest/default.nix
 new file mode 100644
-index 000000000000..a827977aad65
+index 000000000000..5bec510b46f0
 --- /dev/null
-+++ b/pkgs/development/python-modules/gramps-gedcom7/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/development/python-modules/flask-smorest/default.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
-+  fetchFromGitHub,
 +  buildPythonPackage,
-+  click,
-+  gedcom7,
-+  gobject-introspection,
-+  gramps,
-+  gtk3,
++  fetchFromGitHub,
 +  pytestCheckHook,
-+  setuptools-scm,
-+  setuptools,
++  flit-core,
++  apispec,
++  flask,
++  marshmallow,
++  pyyaml,
++  webargs,
++  werkzeug,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "gramps-gedcom7";
-+  version = "0.6.1";
++  pname = "flask-smorest";
++  version = "0.47.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "DavidMStraub";
-+    repo = "gramps-gedcom7";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-e4gz7v/pBR3Rxa4pQfmuC4rmt3GG0avnckuS0nrKDcM=";
++    owner = "marshmallow-code";
++    repo = "flask-smorest";
++    tag = finalAttrs.version;
++    hash = "sha256-fznW4wVLjmGHXHciXES7SBU/ImuY8//8vpQIY9gUyv0=";
 +  };
 +
 +  build-system = [
-+    setuptools
-+    setuptools-scm
++    flit-core
 +  ];
 +
 +  dependencies = [
-+    click
-+    gedcom7
-+    gramps
++    apispec
++    flask
++    marshmallow
++    webargs
++    werkzeug
 +  ];
 +
 +  nativeCheckInputs = [
-+    gobject-introspection
 +    pytestCheckHook
-+  ];
++    pyyaml
++  ]
++  ++ flask.optional-dependencies.async;
 +
-+  checkInputs = [ gtk3 ];
-+
-+  disabledTests = [
-+    # Wrong MIME type detected for .1 file extension
-+    "test_media_with_an_unknown_type_is_given_one_and_reported"
-+  ];
-+
-+  pythonImportsCheck = [ "gramps_gedcom7" ];
++  pythonImportsCheck = [ "flask_smorest" ];
 +
 +  meta = {
-+    description = "GEDCOM 7 support for Gramps";
-+    homepage = "https://github.com/DavidMStraub/gramps-gedcom7";
-+    changelog = "https://github.com/DavidMStraub/gramps-gedcom7/releases/tag/${finalAttrs.src.tag}";
++    description = "DB agnostic framework to build auto-documented REST APIs with Flask and marshmallow";
++    homepage = "https://flask-smorest.readthedocs.io";
++    changelog = "https://github.com/marshmallow-code/flask-smorest/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ anthonyroussel ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c9860311a12f..0ca4e243abf0 100644
+index 0ca4e243abf0..0e0093174303 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7436,6 +7436,8 @@ self: super: with self; {
+@@ -6469,6 +6469,8 @@ self: super: with self; {
  
-   gramps = callPackage ../development/python-modules/gramps { };
+   flask-simpleldap = callPackage ../development/python-modules/flask-simpleldap { };
  
-+  gramps-gedcom7 = callPackage ../development/python-modules/gramps-gedcom7 { };
++  flask-smorest = callPackage ../development/python-modules/flask-smorest { };
 +
-   grandalf = callPackage ../development/python-modules/grandalf { };
+   flask-sock = callPackage ../development/python-modules/flask-sock { };
  
-   grandstream-home-api = callPackage ../development/python-modules/grandstream-home-api { };
+   flask-socketio = callPackage ../development/python-modules/flask-socketio { };
