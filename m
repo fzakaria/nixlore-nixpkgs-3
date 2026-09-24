@@ -1,23 +1,54 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "linuxissuper" <linuxissuper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.90.1 -> 2.90.2
-Date: Wed, 23 Dec 2026 10:16:08 +0000
-Message-ID: <600553.r6477257498@nixpkgs.nixlore.dev>
-In-Reply-To: <600553@nixpkgs.nixlore.dev>
-References: <600553@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clawd-on-desk: init at 1.6.0
+Date: Thu, 24 Sep 2026 20:14:50 +0000
+Message-ID: <566618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600553#pullrequestreview-6477257498
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566618
+X-GitHub-Login: linuxissuper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260924201450.9hCNJOoNKRwui1uS6_06Dll6IW6G5N0OfxlMotVyr2I@z>
 
-Approved.
+Electron desktop pet that watches Claude Code, Codex, Cursor and other AI coding agents, reacting to their activity in real time.
 
-- Checked the NEWS file, just bug fixes, none looks problematic
-- Got glib to build locally (x86_64-linux) with most packages in my system closure
-- confirmed the patch we had is now included in the new release
+https://github.com/rullerzhou-afk/clawd-on-desk
 
-2.90.3 is now released, we may want to consider just updating to that straight away. The NEWS look unproblematic for us. They mention two CVE fixed, CVE-2026-86469, CVE-2026-140063, which we don't have on our tracker.
+Assisted-by: Claude Code (claude-sonnet-5)
 
-Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566618
+base-commit: 813c3faf9168eb711e7e5ce05f12caead39de365
