@@ -1,87 +1,87 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] python3Packages.gramps-object-query-language: init at 0.5.26
-Date: Thu, 24 Sep 2026 10:48:24 +0000
-Message-ID: <566475.patch.d1c3952d1327@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] python3Packages.yclade: init at 0.7.1
+Date: Thu, 24 Sep 2026 10:48:25 +0000
+Message-ID: <566475.patch.5e4d078853b5@nixpkgs.nixlore.dev>
 In-Reply-To: <566475@nixpkgs.nixlore.dev>
 References: <566475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475/commits/d1c3952d1327f05677887dab0202f3c399b45592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475/commits/5e4d078853b53622227f0cd78141e3ff1e318477
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dsblank/gramps-object-query-language
+https://github.com/DavidMStraub/yclade
 ---
- .../gramps-object-query-language/default.nix  | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
+ .../python-modules/yclade/default.nix         | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/gramps-object-query-language/default.nix
+ create mode 100644 pkgs/development/python-modules/yclade/default.nix
 
-diff --git a/pkgs/development/python-modules/gramps-object-query-language/default.nix b/pkgs/development/python-modules/gramps-object-query-language/default.nix
+diff --git a/pkgs/development/python-modules/yclade/default.nix b/pkgs/development/python-modules/yclade/default.nix
 new file mode 100644
-index 000000000000..1c2b7b2ffa42
+index 000000000000..8c652c735d58
 --- /dev/null
-+++ b/pkgs/development/python-modules/gramps-object-query-language/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/yclade/default.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  gramps,
++  networkx,
++  platformdirs,
 +  pytestCheckHook,
++  setuptools-scm,
 +  setuptools,
-+  writableTmpDirAsHomeHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "gramps-object-query-language";
-+  version = "0.5.26";
++  pname = "yclade";
++  version = "0.7.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "dsblank";
-+    repo = "gramps-object-query-language";
-+    tag = finalAttrs.version;
-+    hash = "sha256-6kWS9beiPW3mg2RogZEbAyQLz//Yy8cFPRYykmr5qKU=";
++    owner = "DavidMStraub";
++    repo = "yclade";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-aV//ZemTA3ZeEtV7H3slhQ0XDtaPyi49fgGujkIO5II=";
 +  };
 +
 +  build-system = [
 +    setuptools
++    setuptools-scm
 +  ];
 +
 +  dependencies = [
-+    gramps
++    networkx
++    platformdirs
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    writableTmpDirAsHomeHook
 +  ];
 +
-+  pythonImportsCheck = [ "gramps_object_query_language" ];
++  pythonImportsCheck = [ "yclade" ];
 +
 +  meta = {
-+    description = "Gramps query language and compiler to SQL for gramps-web-api";
-+    homepage = "https://github.com/dsblank/gramps-object-query-language";
-+    changelog = "https://github.com/dsblank/gramps-object-query-language/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.agpl3Plus;
++    description = "Python library to determine Y DNA haplogroups from SNP data";
++    homepage = "https://github.com/DavidMStraub/yclade";
++    changelog = "https://github.com/DavidMStraub/yclade/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ anthonyroussel ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0e0093174303..c2261118a6bf 100644
+index c2261118a6bf..e2d1e3ec9186 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7440,6 +7440,10 @@ self: super: with self; {
+@@ -23503,6 +23503,8 @@ self: super: with self; {
  
-   gramps-gedcom7 = callPackage ../development/python-modules/gramps-gedcom7 { };
+   yaxmldiff = callPackage ../development/python-modules/yaxmldiff { };
  
-+  gramps-object-query-language =
-+    callPackage ../development/python-modules/gramps-object-query-language
-+      { };
++  yclade = callPackage ../development/python-modules/yclade { };
 +
-   grandalf = callPackage ../development/python-modules/grandalf { };
+   ydata-profiling = callPackage ../development/python-modules/ydata-profiling { };
  
-   grandstream-home-api = callPackage ../development/python-modules/grandstream-home-api { };
+   ydiff = callPackage ../development/python-modules/ydiff { };
