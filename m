@@ -1,69 +1,228 @@
-From: "jakob1379" <jakob1379@users.noreply.github.com>
+From: "Jakob Stender Guldberg" <jakob1379@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/t3code: init
-Date: Thu, 24 Sep 2026 10:32:36 +0000
-Message-ID: <566470@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/t3code: init
+Date: Thu, 24 Sep 2026 10:32:38 +0000
+Message-ID: <566470.patch.75d2c513797d@nixpkgs.nixlore.dev>
+In-Reply-To: <566470@nixpkgs.nixlore.dev>
+References: <566470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470/commits/75d2c513797d8bfa206d1bf1917c2ad8eee906c5
 X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260924103236.-5vkaeG8lsVMY0ZI5M9AZ30fj8eMX4PTHVanJa_0fLE@z>
 
-Depends on #555814 (`t3code-cli`).
-
-Adds a NixOS module for [T3 Code](https://t3.codes):
-```nix
-services.t3code.enable = true;
-```
-Upstream ships `t3 service install`, which turns on linger, installs a pinned `t3` from npm into `~/.t3/runtime`, and runs it under a launcher that updates itself. This module installs the same kind of systemd user unit, but runs `t3 serve` straight from the store, with upstream's kill and OOM settings. Remote self-update requests are disabled, because the server isn't running under upstream's launcher.
-
-- `user` defaults to `t3code`, which is created when left at the default. Set it to your own account to let agents work on your repositories and provider credentials. State lives in that user's `~/.t3`.
-- The unit is a user unit (`ConditionUser = cfg.user`) with linger enabled, so it starts at boot and runs inside the user's systemd manager. That keeps upstream's per-agent `systemd-run --user --scope` scopes and their memory limits. Logs: `journalctl _SYSTEMD_USER_UNIT=t3code.service`.
-- `cfg.package` is installed for the user. Pair a client with `t3 auth pairing create` as that user. Like upstream, `t3 serve` also prints a one-time admin pairing token (expires after 5 minutes) on start, so it ends up in the user journal.
-- `host` defaults to `127.0.0.1` (same as upstream) and `port` to `3773`. `openFirewall` is available for remote access; anyone reaching a non-loopback address can drive agents as `user`.
-- Telemetry (PostHog) is off by default through `T3CODE_TELEMETRY_ENABLED = mkDefault "false"`.
-- Provider CLIs come from the existing package overrides, e.g. `package = pkgs.t3code-cli.override { enableClaude = true; }`.
-
-The VM test waits for `user@1000.service` before any login, checks that the server has `XDG_RUNTIME_DIR` and that a scope can be started in `app-t3code-agents.slice`, waits for the "server is ready" log line (upstream accepts TCP connections before its HTTP handler is attached: pingdotgg/t3code#12215), and runs `t3 auth pairing create` through PATH.
-
-cc @iamanaws @qweered as `t3code` maintainers: this adds `passthru.tests.nixos` to the package. Happy to add you as module co-maintainers if you want to be.
-
-AI disclosure: the module and test were drafted with Claude Code (Claude Opus 5.5) and reviewed by me. The commits carry `Assisted-by:` trailers. The upstream behavior relied on here (unit template, default bind address, telemetry switch, startup pairing token, agent scopes, self-update gating, startup race) was checked against the shipped bundle and reproduced in the VM test.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Yiyu Zhou <yiyu@yiyuzhou.io>
+Co-authored-by: Aliaksandr Samatyia <41731334+qweered@users.noreply.github.com>
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566470
-base-commit: bfa16c535bd93bec20d41c97927ef1eac8790a43
+ .../manual/release-notes/rl-2705.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/services/web-apps/t3code.nix    | 96 +++++++++++++++++++
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/t3code.nix                        | 19 ++++
+ pkgs/by-name/t3/t3code/package.nix            | 16 ++--
+ 6 files changed, 129 insertions(+), 6 deletions(-)
+ create mode 100644 nixos/modules/services/web-apps/t3code.nix
+ create mode 100644 nixos/tests/t3code.nix
+
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 827c6945e3ca..36e6daa23852 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -18,6 +18,8 @@
+ 
+ - [Musivault](https://github.com/Jeanball/Musivault), a web application to catalog and explore your vinyl and CD collection. Available as [services.musivault](#opt-services.musivault.enable).
+ 
++- [T3 Code](https://t3.codes), a web GUI for coding agents. Available as [services.t3code](#opt-services.t3code.enable).
++
+ - [RPCS3](https://rpcs3.net), a PlayStation 3 emulator and debugger. Available as [programs.rpcs3](#opt-programs.rpcs3.enable). It also raises the hard `memlock` limit so RPCS3 can lock the 2 GiB it requests on startup.
+ 
+ ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 414a7bc12511..d504f0ae6b00 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1900,6 +1900,7 @@
+   ./services/web-apps/stump.nix
+   ./services/web-apps/suwayomi-server.nix
+   ./services/web-apps/szurubooru.nix
++  ./services/web-apps/t3code.nix
+   ./services/web-apps/tabbyapi.nix
+   ./services/web-apps/tranquil-pds.nix
+   ./services/web-apps/trilium.nix
+diff --git a/nixos/modules/services/web-apps/t3code.nix b/nixos/modules/services/web-apps/t3code.nix
+new file mode 100644
+index 000000000000..4a714f74be3c
+--- /dev/null
++++ b/nixos/modules/services/web-apps/t3code.nix
+@@ -0,0 +1,96 @@
++{
++  config,
++  lib,
++  pkgs,
++  utils,
++  ...
++}:
++
++let
++  cfg = config.services.t3code;
++in
++{
++  options.services.t3code = {
++    enable = lib.mkEnableOption "T3 Code, a web GUI for coding agents";
++
++    package = lib.mkPackageOption pkgs "t3code" {
++      example = "pkgs.t3code.override { enableClaude = true; }";
++    };
++
++    user = lib.mkOption {
++      type = lib.types.str;
++      default = "t3code";
++      example = "alice";
++      description = ''
++        User to run T3 Code as. The agents it launches act with this user's
++        permissions, repositories and provider credentials. T3 Code stores its
++        state in {file}`~/.t3` of this user. The `t3code` user is created when
++        this is left at the default.
++
++        {option}`services.t3code.package` is installed for this user. Pair a
++        client by running {command}`t3 auth pairing create` as this user.
++      '';
++    };
++
++    host = lib.mkOption {
++      type = lib.types.str;
++      default = "127.0.0.1";
++      example = "0.0.0.0";
++      description = ''
++        Host or interface to bind to. Anyone who reaches a non-loopback address
++        can drive agents with the permissions of {option}`services.t3code.user`,
++        so restrict it to trusted networks.
++      '';
++    };
++
++    port = lib.mkOption {
++      type = lib.types.port;
++      default = 3773;
++      description = "Port for the HTTP/WebSocket server.";
++    };
++
++    openFirewall = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = "Whether to open {option}`services.t3code.port` in the firewall.";
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    # A user unit, as upstream installs it, so agents get their own scopes in the user's systemd manager.
++    systemd.user.services.t3code = {
++      description = "T3 Code server";
++      wantedBy = [ "default.target" ];
++      startLimitIntervalSec = 300;
++      startLimitBurst = 5;
++      unitConfig.ConditionUser = cfg.user;
++
++      serviceConfig = {
++        WorkingDirectory = "~";
++        ExecStart = "${lib.getExe' cfg.package "t3"} serve --host ${utils.escapeSystemdExecArg cfg.host} --port ${toString cfg.port}";
++        KillMode = "mixed";
++        OOMPolicy = "continue";
++        # Keep the server responsive when agent scopes compete for CPU or disk.
++        CPUWeight = 1000;
++        IOWeight = 1000;
++        Restart = "always";
++        RestartSec = 5;
++      };
++    };
++
++    users.users.${cfg.user} = lib.mkMerge [
++      {
++        linger = true;
++        packages = [ cfg.package ] ++ cfg.package.runtimePackages or [ ];
++      }
++      (lib.mkIf (cfg.user == "t3code") {
++        isNormalUser = true;
++        description = "T3 Code user";
++      })
++    ];
++
++    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
++  };
++
++  meta.maintainers = pkgs.t3code.meta.maintainers ++ [ lib.maintainers.jakob1379 ];
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 529b59d807d0..fef61069fe5c 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1905,6 +1905,7 @@ in
+   systemd-varlink = runTest ./systemd-varlink.nix;
+   systemtap = handleTest ./systemtap.nix { };
+   szurubooru = handleTest ./szurubooru.nix { };
++  t3code = runTest ./t3code.nix;
+   taler = handleTest ./taler { };
+   tandoor-recipes = runTest ./tandoor-recipes.nix;
+   tandoor-recipes-media = runTest ./tandoor-recipes-media.nix;
+diff --git a/nixos/tests/t3code.nix b/nixos/tests/t3code.nix
+new file mode 100644
+index 000000000000..b88ceae0bad6
+--- /dev/null
++++ b/nixos/tests/t3code.nix
+@@ -0,0 +1,19 @@
++{ lib, pkgs, ... }:
++{
++  name = "t3code";
++
++  nodes.machine.services.t3code.enable = true;
++
++  testScript = ''
++    machine.wait_for_unit("user@1000.service")
++    machine.wait_for_unit("t3code.service", "t3code")
++    machine.wait_until_succeeds("journalctl _SYSTEMD_USER_UNIT=t3code.service | grep 'T3 Code server is ready'")
++    machine.succeed("curl --fail -s --max-time 10 http://127.0.0.1:3773/ | grep -i '<html'")
++    machine.succeed("su - t3code -c 't3 auth pairing create --json' | grep credential")
++    machine.succeed("su - t3code -c 'mkdir project && t3 project add project && t3 thread start --provider codex --model gpt-6-astra project hello'")
++    machine.wait_until_succeeds("journalctl _SYSTEMD_USER_UNIT=t3code.service | grep 'Agent scopes are on'")
++    machine.wait_until_succeeds("grep -l 't3code-codex-.*\\.scope' /proc/$(pgrep -u t3code -f 'codex app-server' | head -1)/cgroup")
++  '';
++
++  meta.maintainers = pkgs.t3code.meta.maintainers ++ [ lib.maintainers.jakob1379 ];
++}
+diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
+index 7c4a4143df4b..fe0b515c46be 100644
+--- a/pkgs/by-name/t3/t3code/package.nix
++++ b/pkgs/by-name/t3/t3code/package.nix
+@@ -6,6 +6,7 @@
+   cloudflared,
+   symlinkJoin,
+   makeBinaryWrapper,
++  nixosTests,
+   enableAzureDevOps ? false,
+   azure-cli,
+   azure-cli-extensions,
+@@ -118,14 +119,17 @@ symlinkJoin (finalAttrs: {
+   passthru = {
+     unwrapped = t3code-unwrapped;
+     resourceMonitor = t3code-resource-monitor;
+-  }
+-  // lib.optionalAttrs withBrowser {
+-    inherit browser;
+-    tests.browser = callPackage ./browser-test.nix {
+-      inherit browser;
+-      t3code = finalAttrs.finalPackage;
++    tests = {
++      nixos = nixosTests.t3code;
++    }
++    // lib.optionalAttrs withBrowser {
++      browser = callPackage ./browser-test.nix {
++        inherit browser;
++        t3code = finalAttrs.finalPackage;
++      };
+     };
+   }
++  // lib.optionalAttrs withBrowser { inherit browser; }
+   // t3code-unwrapped.passthru;
+ 
+   meta = {
