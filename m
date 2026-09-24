@@ -1,94 +1,87 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python3Packages.flask-smorest: init at 0.47.0
-Date: Thu, 24 Sep 2026 10:48:23 +0000
-Message-ID: <566475.patch.f973cd17ece2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python3Packages.gramps-object-query-language: init at 0.5.26
+Date: Thu, 24 Sep 2026 10:48:24 +0000
+Message-ID: <566475.patch.d1c3952d1327@nixpkgs.nixlore.dev>
 In-Reply-To: <566475@nixpkgs.nixlore.dev>
 References: <566475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475/commits/f973cd17ece2f8c732cfb7938f89473e716475bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475/commits/d1c3952d1327f05677887dab0202f3c399b45592
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://flask-smorest.readthedocs.io
+https://github.com/dsblank/gramps-object-query-language
 ---
- .../python-modules/flask-smorest/default.nix  | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-smorest/default.nix
+ .../gramps-object-query-language/default.nix  | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gramps-object-query-language/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-smorest/default.nix b/pkgs/development/python-modules/flask-smorest/default.nix
+diff --git a/pkgs/development/python-modules/gramps-object-query-language/default.nix b/pkgs/development/python-modules/gramps-object-query-language/default.nix
 new file mode 100644
-index 000000000000..5bec510b46f0
+index 000000000000..1c2b7b2ffa42
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-smorest/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/gramps-object-query-language/default.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  gramps,
 +  pytestCheckHook,
-+  flit-core,
-+  apispec,
-+  flask,
-+  marshmallow,
-+  pyyaml,
-+  webargs,
-+  werkzeug,
++  setuptools,
++  writableTmpDirAsHomeHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "flask-smorest";
-+  version = "0.47.0";
++  pname = "gramps-object-query-language";
++  version = "0.5.26";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "marshmallow-code";
-+    repo = "flask-smorest";
++    owner = "dsblank";
++    repo = "gramps-object-query-language";
 +    tag = finalAttrs.version;
-+    hash = "sha256-fznW4wVLjmGHXHciXES7SBU/ImuY8//8vpQIY9gUyv0=";
++    hash = "sha256-6kWS9beiPW3mg2RogZEbAyQLz//Yy8cFPRYykmr5qKU=";
 +  };
 +
 +  build-system = [
-+    flit-core
++    setuptools
 +  ];
 +
 +  dependencies = [
-+    apispec
-+    flask
-+    marshmallow
-+    webargs
-+    werkzeug
++    gramps
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pyyaml
-+  ]
-+  ++ flask.optional-dependencies.async;
++    writableTmpDirAsHomeHook
++  ];
 +
-+  pythonImportsCheck = [ "flask_smorest" ];
++  pythonImportsCheck = [ "gramps_object_query_language" ];
 +
 +  meta = {
-+    description = "DB agnostic framework to build auto-documented REST APIs with Flask and marshmallow";
-+    homepage = "https://flask-smorest.readthedocs.io";
-+    changelog = "https://github.com/marshmallow-code/flask-smorest/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-+    license = lib.licenses.mit;
++    description = "Gramps query language and compiler to SQL for gramps-web-api";
++    homepage = "https://github.com/dsblank/gramps-object-query-language";
++    changelog = "https://github.com/dsblank/gramps-object-query-language/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.agpl3Plus;
 +    maintainers = with lib.maintainers; [ anthonyroussel ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0ca4e243abf0..0e0093174303 100644
+index 0e0093174303..c2261118a6bf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6469,6 +6469,8 @@ self: super: with self; {
+@@ -7440,6 +7440,10 @@ self: super: with self; {
  
-   flask-simpleldap = callPackage ../development/python-modules/flask-simpleldap { };
+   gramps-gedcom7 = callPackage ../development/python-modules/gramps-gedcom7 { };
  
-+  flask-smorest = callPackage ../development/python-modules/flask-smorest { };
++  gramps-object-query-language =
++    callPackage ../development/python-modules/gramps-object-query-language
++      { };
 +
-   flask-sock = callPackage ../development/python-modules/flask-sock { };
+   grandalf = callPackage ../development/python-modules/grandalf { };
  
-   flask-socketio = callPackage ../development/python-modules/flask-socketio { };
+   grandstream-home-api = callPackage ../development/python-modules/grandstream-home-api { };
