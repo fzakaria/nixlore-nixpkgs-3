@@ -1,54 +1,167 @@
-From: "linuxissuper" <linuxissuper@users.noreply.github.com>
+From: "linuxissuper" <m+nix@linuxistcool.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clawd-on-desk: init at 1.6.0
-Date: Thu, 24 Sep 2026 20:14:50 +0000
-Message-ID: <566618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clawd-on-desk: init at 1.8.1
+Date: Thu, 24 Sep 2026 20:14:51 +0000
+Message-ID: <566618.patch.44d03e24931e@nixpkgs.nixlore.dev>
+In-Reply-To: <566618@nixpkgs.nixlore.dev>
+References: <566618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566618/commits/44d03e24931ef9d32f526fbf90646c3296d2c6ae
 X-GitHub-Login: linuxissuper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260924201450.9hCNJOoNKRwui1uS6_06Dll6IW6G5N0OfxlMotVyr2I@z>
 
-Electron desktop pet that watches Claude Code, Codex, Cursor and other AI coding agents, reacting to their activity in real time.
+Electron desktop pet that watches Claude Code, Codex, Cursor and other
+AI coding agents, reacting to their activity in real time.
 
 https://github.com/rullerzhou-afk/clawd-on-desk
 
 Assisted-by: Claude Code (claude-sonnet-5)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566618
-base-commit: 813c3faf9168eb711e7e5ce05f12caead39de365
+ pkgs/by-name/cl/clawd-on-desk/package.nix | 136 ++++++++++++++++++++++
+ 1 file changed, 136 insertions(+)
+ create mode 100644 pkgs/by-name/cl/clawd-on-desk/package.nix
+
+diff --git a/pkgs/by-name/cl/clawd-on-desk/package.nix b/pkgs/by-name/cl/clawd-on-desk/package.nix
+new file mode 100644
+index 000000000000..2a9254500a0d
+--- /dev/null
++++ b/pkgs/by-name/cl/clawd-on-desk/package.nix
+@@ -0,0 +1,136 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchNpmDeps,
++  npmHooks,
++  nodejs,
++  electron,
++  makeWrapper,
++  copyDesktopItems,
++  makeDesktopItem,
++  autoPatchelfHook,
++  jq,
++  nix-update-script,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "clawd-on-desk";
++  version = "1.8.1";
++
++  src = fetchFromGitHub {
++    owner = "rullerzhou-afk";
++    repo = "clawd-on-desk";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-3xlK4bfjt6av+B1vYbfC2mFtC4rknvtA2Bwe7gHChCc=";
++  };
++
++  npmDeps = fetchNpmDeps {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-Hcl/WkaGFFrLS86pF1TJCYGjiPqwiraG5n8efrG+KjI=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    nodejs
++    npmHooks.npmConfigHook
++    makeWrapper
++    copyDesktopItems
++    # koffi is shipped as prebuilt native modules and needs to be patched
++    autoPatchelfHook
++    jq
++  ];
++
++  buildInputs = [
++    (lib.getLib stdenv.cc.cc)
++  ];
++
++  env = {
++    ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
++  };
++
++  buildPhase = ''
++    runHook preBuild
++
++    # electron builds must be writable
++    cp -r ${electron.dist} electron-dist
++    chmod -R u+w electron-dist
++
++    # Add the koffi native module to the existing asarUnpack list (instead of
++    # overriding it on the electron-builder CLI), since replacing it would
++    # drop the hooks/extensions/agents/themes files that need to live
++    # outside app.asar to be installed into other tools' config directories.
++    jq '.build.asarUnpack += ["**/*.node"]' package.json > package.json.tmp
++    mv package.json.tmp package.json
++
++    ./node_modules/.bin/electron-builder \
++      --dir \
++      -c.electronDist=electron-dist \
++      -c.electronVersion="${electron.version}"
++
++    # electron-builder's afterPack hook (scripts/after-pack-koffi.js) prunes
++    # the koffi native module down to only the packaged platform's triplet,
++    # so only patch it once that has run.
++    autoPatchelf ./dist/*-unpacked/resources/app.asar.unpacked/node_modules/koffi
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/share/lib/clawd-on-desk"
++    cp -r ./dist/*-unpacked/{locales,resources{,.pak}} "$out/share/lib/clawd-on-desk"
++
++    for size in 16 32 48 64 128 256 512; do
++      install -Dm644 "assets/icons/''${size}x''${size}.png" \
++        "$out/share/icons/hicolor/''${size}x''${size}/apps/clawd-on-desk.png"
++    done
++
++    substituteInPlace $out/share/lib/clawd-on-desk/resources/app.asar.unpacked/hooks/auto-start.js \
++      --replace-fail 'const exe = path.posix.join(installDir, "clawd-on-desk")' "const exe = \"$out/bin/clawd-on-desk\"" \
++
++    makeWrapper "${lib.getExe electron}" "$out/bin/clawd-on-desk" \
++      --add-flags "$out/share/lib/clawd-on-desk/resources/app.asar" \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=UseOzonePlatform,WaylandWindowDecorations,WebRTCPipeWireCapturer --enable-wayland-ime=true}}" \
++      --set-default ELECTRON_IS_DEV 0 \
++      --inherit-argv0
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "clawd-on-desk";
++      desktopName = "Clawd on Desk";
++      genericName = "Desktop Pet";
++      comment = finalAttrs.meta.description;
++      exec = "clawd-on-desk %U";
++      icon = "clawd-on-desk";
++      mimeTypes = [ "x-scheme-handler/clawd" ];
++      categories = [ "Utility" ];
++      startupWMClass = "Clawd on Desk";
++      terminal = false;
++    })
++  ];
++
++  passthru = {
++    inherit (finalAttrs) npmDeps;
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Pixel desktop pet that watches Claude Code, Codex, Cursor and other AI coding agents";
++    homepage = "https://clawdondesk.com/";
++    downloadPage = "https://github.com/rullerzhou-afk/clawd-on-desk";
++    changelog = "https://github.com/rullerzhou-afk/clawd-on-desk/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ linuxissuper ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++    mainProgram = "clawd-on-desk";
++  };
++})
