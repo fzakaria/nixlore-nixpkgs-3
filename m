@@ -1,87 +1,64 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] python3Packages.yclade: init at 0.7.1
-Date: Thu, 24 Sep 2026 10:48:25 +0000
-Message-ID: <566475.patch.5e4d078853b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] gramps-web: init at 26.12.0
+Date: Thu, 24 Sep 2026 10:48:26 +0000
+Message-ID: <566475.patch.27576b8bca34@nixpkgs.nixlore.dev>
 In-Reply-To: <566475@nixpkgs.nixlore.dev>
 References: <566475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475/commits/5e4d078853b53622227f0cd78141e3ff1e318477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475/commits/27576b8bca34dbed1d4e6fbb6cc8926ded77ed5f
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/DavidMStraub/yclade
+https://github.com/gramps-project/gramps-web
 ---
- .../python-modules/yclade/default.nix         | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/yclade/default.nix
+ pkgs/by-name/gr/gramps-web/package.nix | 38 ++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/gr/gramps-web/package.nix
 
-diff --git a/pkgs/development/python-modules/yclade/default.nix b/pkgs/development/python-modules/yclade/default.nix
+diff --git a/pkgs/by-name/gr/gramps-web/package.nix b/pkgs/by-name/gr/gramps-web/package.nix
 new file mode 100644
-index 000000000000..8c652c735d58
+index 000000000000..edc790e72561
 --- /dev/null
-+++ b/pkgs/development/python-modules/yclade/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/gr/gramps-web/package.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  buildNpmPackage,
 +  fetchFromGitHub,
-+  networkx,
-+  platformdirs,
-+  pytestCheckHook,
-+  setuptools-scm,
-+  setuptools,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "yclade";
-+  version = "0.7.1";
-+  pyproject = true;
++buildNpmPackage (finalAttrs: {
++  pname = "gramps-web";
++  version = "26.12.0";
++
++  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "DavidMStraub";
-+    repo = "yclade";
++    owner = "gramps-project";
++    repo = "gramps-web";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-aV//ZemTA3ZeEtV7H3slhQ0XDtaPyi49fgGujkIO5II=";
++    hash = "sha256-5H49k9d6aLvfH/MpPdBOhb0YC9V4UfZ9Z+Bbht1I5EU=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
++  npmDepsHash = "sha256-nl32N0rK9XqycysX+xL+V0JUbIlWptRZZmrwSj65l6Q=";
 +
-+  dependencies = [
-+    networkx
-+    platformdirs
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "yclade" ];
++  installPhase = ''
++    runHook preInstall
++    cp -r dist $out
++    runHook postInstall
++  '';
 +
 +  meta = {
-+    description = "Python library to determine Y DNA haplogroups from SNP data";
-+    homepage = "https://github.com/DavidMStraub/yclade";
-+    changelog = "https://github.com/DavidMStraub/yclade/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ anthonyroussel ];
++    description = "Open source online genealogy system, the frontend of Gramps Web";
++    homepage = "https://www.grampsweb.org/";
++    changelog = "https://github.com/gramps-project/gramps-web/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [
++      anthonyroussel
++      jk
++    ];
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c2261118a6bf..e2d1e3ec9186 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -23503,6 +23503,8 @@ self: super: with self; {
- 
-   yaxmldiff = callPackage ../development/python-modules/yaxmldiff { };
- 
-+  yclade = callPackage ../development/python-modules/yclade { };
-+
-   ydata-profiling = callPackage ../development/python-modules/ydata-profiling { };
- 
-   ydiff = callPackage ../development/python-modules/ydiff { };
