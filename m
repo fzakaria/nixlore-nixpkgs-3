@@ -1,46 +1,63 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sipp: 3.7.7 -> 3.8.0
-Date: Sat, 19 Dec 2026 23:11:56 +0000
-Message-ID: <598961.c7876446640@nixpkgs.nixlore.dev>
-In-Reply-To: <598961@nixpkgs.nixlore.dev>
-References: <598961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocis_5-bin, nixos/ocis: remove
+Date: Thu, 24 Sep 2026 11:01:23 +0000
+Message-ID: <566479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598961#issuecomment-7876446640
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566479
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260924110123.LVaX4DA3XsSGTp1snu3eupDAiUKxfLO-W2JPjYoTSho@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Follow-up to #548482: remove `ocis_5-bin` and the NixOS module.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+`ocis_5-bin` is far out of date (latest is 8), and oCIS requires a strict upgrade sequence, requiring every intermediate package.
+My  attempt in #409138 to bring those packages stalled out despite review requests.
 
-Command: `nixpkgs-review pr 598961`
-Commit: [`981f3bc84f909e14b5cff8f3fd3a828b2a457479`](https://github.com/NixOS/nixpkgs/commit/981f3bc84f909e14b5cff8f3fd3a828b2a457479) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/981f3bc84f909e14b5cff8f3fd3a828b2a457479..pull/598961/head))
-Merge: [`26703dbae7dcea33441fe60f94d965a60e6d8714`](https://github.com/NixOS/nixpkgs/commit/26703dbae7dcea33441fe60f94d965a60e6d8714)
+I was the only active maintainer, and I’m migrating away from oCIS in general.
 
-Triggered by @kamadorueda (47480384)
-Logs: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/50551640514/attempts/1
+Since 5 no longer supported by upstream anyways, it only makes sense to remove the pkg and module from nixpkgs.
+
+cc @bhankas @dotlambda
+
+AI assistance: Pi with OpenAI gpt-6-astra.
+
+closes https://github.com/NixOS/nixpkgs/issues/603709
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- sipp
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- sipp
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- sipp
+GitHub: https://github.com/NixOS/nixpkgs/pull/566479
+base-commit: d1500c6f1c515db171197cc41d204d4b8a957cc1
