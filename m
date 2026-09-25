@@ -1,36 +1,28 @@
 From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rudof: init at 0.3.56
-Date: Wed, 23 Sep 2026 20:14:45 +0000
-Message-ID: <566247.rc4086861482@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2026 19:33:13 +0000
+Message-ID: <566247.rc4107972167@nixpkgs.nixlore.dev>
 In-Reply-To: <566247.patch.ab516cb4e007@nixpkgs.nixlore.dev>
 References: <566247@nixpkgs.nixlore.dev> <566247.patch.ab516cb4e007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566247#discussion_r4086861482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566247#discussion_r4107972167
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260923201445.8VGn2Ks-H6LecF2KqT8EeX79EMCt16ZssaxkQ4hGJKM@z>
+Message-ID: <20260925193313.QeaemLfZJP6pH46ZUPLxQmUxoyVmmhyw4kuMxHJJNKE@z>
 
 > diff --git a/pkgs/by-name/ru/rudof/package.nix b/pkgs/by-name/ru/rudof/package.nix
-> @@ -0,0 +1,80 @@
+> @@ -0,0 +1,82 @@
 > [...]
-> +  meta = {
-> +    description = "RDF and Knowledge Graphs processing tool";
-> +    homepage = "https://rudof-project.github.io/";
-> +    changelog = "https://github.com/rudof-project/rudof/releases/tag/${finalAttrs.version}";
-> +    license = with lib.licenses; [
-> +      asl20
-> +      mit
-> +    ];
+> +
+> +  postInstall = ''
+> +    installShellCompletion --cmd rudof \
+> +      --bash <($out/bin/rudof completion bash) \
+> +      --fish <($out/bin/rudof completion fish) \
+> +      --nushell <($out/bin/rudof completion nushell) \
+> +      --zsh <($out/bin/rudof completion zsh)
+> +  '';
 
-```suggestion
-    license =
-      with lib.licenses;
-      OR [
-        asl20
-        mit
-      ];
-```
-Since either license works, at the end user's discretion, we can use `lib.licenses.OR` here.
+This won't work for cross-compiled builds.  You might want to consider a pattern like [this one](https://github.com/NixOS/nixpkgs/blob/c508844df6c28fa6dabc1b6af70f3ccbd65c5201/pkgs/by-name/no/notation/package.nix#L45-L58), which uses a version of the package that will run on the local machine to generate the completions.
