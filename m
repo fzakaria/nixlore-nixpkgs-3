@@ -1,28 +1,49 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rudof: init at 0.3.56
-Date: Fri, 25 Sep 2026 19:33:13 +0000
-Message-ID: <566247.rc4107972167@nixpkgs.nixlore.dev>
-In-Reply-To: <566247.patch.ab516cb4e007@nixpkgs.nixlore.dev>
-References: <566247@nixpkgs.nixlore.dev> <566247.patch.ab516cb4e007@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2026 20:11:27 +0000
+Message-ID: <566247.c5838877954@nixpkgs.nixlore.dev>
+In-Reply-To: <566247@nixpkgs.nixlore.dev>
+References: <566247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566247#discussion_r4107972167
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566247#issuecomment-5838877954
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260925193313.QeaemLfZJP6pH46ZUPLxQmUxoyVmmhyw4kuMxHJJNKE@z>
+Message-ID: <20260925201127.BkmdYEBdiZb-lECNoIeI8YBgIZXwVojv5JMj9VrDy8E@z>
 
-> diff --git a/pkgs/by-name/ru/rudof/package.nix b/pkgs/by-name/ru/rudof/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    installShellCompletion --cmd rudof \
-> +      --bash <($out/bin/rudof completion bash) \
-> +      --fish <($out/bin/rudof completion fish) \
-> +      --nushell <($out/bin/rudof completion nushell) \
-> +      --zsh <($out/bin/rudof completion zsh)
-> +  '';
+## :x: `nixpkgs-review` result
 
-This won't work for cross-compiled builds.  You might want to consider a pattern like [this one](https://github.com/NixOS/nixpkgs/blob/c508844df6c28fa6dabc1b6af70f3ccbd65c5201/pkgs/by-name/no/notation/package.nix#L45-L58), which uses a version of the package that will run on the local machine to generate the completions.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 566247`
+Commit: [`5a24ed720a31f4a095f1b47f790689c02fc1f5cf`](https://github.com/NixOS/nixpkgs/commit/5a24ed720a31f4a095f1b47f790689c02fc1f5cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5a24ed720a31f4a095f1b47f790689c02fc1f5cf..pull/566247/head))
+Merge: [`cfe7bf4240ea8cc22748b86e9bc7bd70bf8c52e3`](https://github.com/NixOS/nixpkgs/commit/cfe7bf4240ea8cc22748b86e9bc7bd70bf8c52e3)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36180868910/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rudof
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rudof
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- rudof
