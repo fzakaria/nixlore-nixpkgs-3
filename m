@@ -1,28 +1,30 @@
 From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Add Gramps Web packages
-Date: Fri, 25 Sep 2026 15:48:43 +0000
-Message-ID: <566475.rc4106211567@nixpkgs.nixlore.dev>
-In-Reply-To: <566475.rc4103399689@nixpkgs.nixlore.dev>
-References: <566475@nixpkgs.nixlore.dev> <566475.rc4103399689@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2026 15:53:48 +0000
+Message-ID: <566475.rc4106254332@nixpkgs.nixlore.dev>
+In-Reply-To: <566475.rc4103420878@nixpkgs.nixlore.dev>
+References: <566475@nixpkgs.nixlore.dev> <566475.rc4103420878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475#discussion_r4106211567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475#discussion_r4106254332
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260925154843.nL9Sfc3I9TN18U6_aeDhyd-nP9qYaQ3Q_tRuqose0ew@z>
+Message-ID: <20260925155348.xalHepUMSXVsTfzj1nOzbWwln7VOAqO_XNGHat9LYE0@z>
 
-> diff --git a/pkgs/by-name/gr/gramps-webapi/package.nix b/pkgs/by-name/gr/gramps-webapi/package.nix
-> @@ -0,0 +1,123 @@
+> diff --git a/pkgs/development/python-modules/gedcom7/default.nix b/pkgs/development/python-modules/gedcom7/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +  pythonImportsCheck = [ "gramps_webapi" ];
+> +  ];
+> +
+> +  pythonImportsCheck = [ "gedcom7" ];
 > +
 > +  meta = {
-> +    description = "RESTful web API for Gramps, the backend of Gramps Web";
-> +    homepage = "https://www.grampsweb.org/";
-> +    changelog = "https://github.com/gramps-project/gramps-web-api/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.agpl3Only;
-> +    maintainers = with lib.maintainers; [ anthonyroussel ];
+> +    description = "GEDCOM 7 parser and serializer for Python";
+> +    homepage = "https://github.com/DavidMStraub/python-gedcom7";
+> +    changelog = "https://github.com/DavidMStraub/python-gedcom7/releases/tag/v${finalAttrs.version}";
 
-Added you to maintainer list for the mentioned packages as requested.
+Applied your suggestion.
+
+For context: I'd originally used `finalAttrs.version` deliberately: there's an open nixpkgs issue (#367739) about `finalAttrs.src.tag` breaking if `src` is ever overridden to use `rev`.
