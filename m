@@ -1,15 +1,18 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge branch 'staging-nixos' into grub
-Date: Sat, 26 Sep 2026 14:53:39 +0000
-Message-ID: <567181.patch.08cf905c3768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grub2: 2.14 -> 2.16
+Date: Sat, 26 Sep 2026 14:58:59 +0000
+Message-ID: <567181.r5326296099@nixpkgs.nixlore.dev>
 In-Reply-To: <567181@nixpkgs.nixlore.dev>
 References: <567181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567181/commits/08cf905c37685413ac2103edf1ab5b4fd9b38c67
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567181#pullrequestreview-5326296099
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260926145859.Yedr9181k-wOXDrD2xItL3vvNhdZ6wGPNrASMQo7-qs@z>
 
-[nixlore: commit 08cf905c37685413ac2103edf1ab5b4fd9b38c67 is a merge and has no patch of its own.]
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
