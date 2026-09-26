@@ -1,87 +1,65 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "LCS-Dev-Ergos" <LCS-Dev-Ergos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.amazon-ion: 0.15.0 -> 0.16.1
-Date: Sun, 27 Dec 2026 23:42:36 +0000
-Message-ID: <608273.patch.b9329a26ceb7@nixpkgs.nixlore.dev>
-In-Reply-To: <608273@nixpkgs.nixlore.dev>
-References: <608273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_23.lldb: fix build on darwin
+Date: Sat, 26 Sep 2026 00:15:37 +0000
+Message-ID: <567008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608273/commits/b9329a26ceb7db9bb998ead816b56be6c0b8751a
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567008
+X-GitHub-Login: LCS-Dev-Ergos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260926001537.smv377ZPuYiJIpPEibsWvx2YaTuVkKCgERMNq2i56Kc@z>
 
-Diff: https://github.com/amazon-ion/ion-python/compare/v0.15.0...v0.16.1
+`llvmPackages_23.lldb` currently fails on aarch64-darwin, right at the end of the build (https://hydra.nixos.org/build/346619724):
 
-Changelog: https://github.com/amazon-ion/ion-python/releases/tag/v0.16.1
+```
+FAILED: [code=1] bin/lldb
+... xcrun codesign -s - -f .../lldb/build/bin/lldb
+error: tool 'codesign' not found
+```
+
+LLDB 23 changed `lldb/tools/driver/CMakeLists.txt` so that on Apple platforms the driver is always ad-hoc signed, even when no codesigning identity is configured (`LLVM_CODESIGNING_IDENTITY` falls back to `-`). `llvm_codesign` then runs `xcrun codesign`, which isn't available in the sandbox. LLDB 22 and older don't do this, which is why only 23 (and `llvmPackages_git`) are affected.
+
+The fix adds `darwin.sigtool` to `nativeBuildInputs` and sets `CMAKE_CODESIGN=codesign`, so `llvm_codesign` calls sigtool's `codesign` directly instead of going through `xcrun`. Both changes are limited to Darwin and LLVM >= 23, so nothing else gets rebuilt: I checked that the derivations for `llvmPackages_22.lldb` on aarch64-darwin and `llvmPackages_23.lldb` on x86_64-linux are unchanged.
+
+I found this because I moved my own toolchain to LLVM 23 and LLDB was the only piece without a cached binary. With the change it builds in about six minutes on an M1 Pro, the Lua check in `installCheckPhase` passes, and I debugged a small C++ program built with Clang 23 with it (breakpoints, `frame variable` on `std::vector`/`std::map`/`std::string`, expression evaluation, continue to exit).
+
+I used Claude Code (Claude Opus 5.5) to help track down the cause and prepare this change; I reviewed the diff, the build and the debugging session myself before opening it.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/amazon-ion/default.nix     | 10 ++-----
- .../fix-annotations-double-decref.patch       | 28 -------------------
- 2 files changed, 2 insertions(+), 36 deletions(-)
- delete mode 100644 pkgs/development/python-modules/amazon-ion/fix-annotations-double-decref.patch
-
-diff --git a/pkgs/development/python-modules/amazon-ion/default.nix b/pkgs/development/python-modules/amazon-ion/default.nix
-index 5e94cac249f2..3debb637bb1b 100644
---- a/pkgs/development/python-modules/amazon-ion/default.nix
-+++ b/pkgs/development/python-modules/amazon-ion/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "amazon-ion";
--  version = "0.15.0";
-+  version = "0.16.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -38,15 +38,9 @@ buildPythonPackage (finalAttrs: {
-       + ''
-         find "$out" -name .git -exec rm -rf '{}' '+'
-       '';
--    hash = "sha256-oAGFD3yKpym+qTehKDlXZAniCoxwIjPvl4QJby7vA6w=";
-+    hash = "sha256-X/k9RYaeoOzt6h6fYSd36pBHLRYveAvi2LdxEDwIxxU=";
-   };
- 
--  patches = [
--    # Fix a double Py_DECREF in ionc_write_annotations when annotations aren't a list/tuple,
--    # which corrupts the heap (crashes the test suite on darwin with Python 3.14)
--    ./fix-annotations-double-decref.patch
--  ];
--
-   postPatch =
-     # Ion-C infers version based on Git. But there are issues with making .git folders deterministic.
-     # See https://github.com/NixOS/nixpkgs/issues/8567
-diff --git a/pkgs/development/python-modules/amazon-ion/fix-annotations-double-decref.patch b/pkgs/development/python-modules/amazon-ion/fix-annotations-double-decref.patch
-deleted file mode 100644
-index 488f3236a1c0..000000000000
---- a/pkgs/development/python-modules/amazon-ion/fix-annotations-double-decref.patch
-+++ /dev/null
-@@ -1,28 +0,0 @@
--diff --git a/src/ioncmodule.c b/src/ioncmodule.c
--index b53258d..747d6f9 100644
----- a/src/ioncmodule.c
--+++ b/src/ioncmodule.c
--@@ -315,8 +315,13 @@ static iERR ionc_write_annotations(hWRITER writer, PyObject* obj) {
--         SUCCEED();
--     }
-- 
---    annotations = PySequence_Fast(annotations, "expected sequence");
---    Py_ssize_t len = PySequence_Size(annotations);
--+    PyObject* annotations_seq = PySequence_Fast(annotations, "expected sequence");
--+    Py_DECREF(annotations);
--+    annotations = annotations_seq;
--+    if (annotations == NULL) {
--+        _FAILWITH_PENDING_PYERR();
--+    }
--+    Py_ssize_t len = PySequence_Fast_GET_SIZE(annotations);
--     Py_ssize_t i;
-- 
--     for (i = 0; i < len; i++) {
--@@ -333,7 +338,6 @@ static iERR ionc_write_annotations(hWRITER writer, PyObject* obj) {
--         Py_DECREF(pyAnnotation);
--         if (err) break;
--     }
---    Py_XDECREF(annotations);
-- fail:
--     Py_XDECREF(annotations);
--     cRETURN;
+GitHub: https://github.com/NixOS/nixpkgs/pull/567008
+base-commit: 249a1e21bb8651b95d6ce86b56961b1294ec6dc1
