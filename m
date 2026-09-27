@@ -1,28 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ds4: init at 0-unstable-2026-09-16
-Date: Sun, 27 Sep 2026 14:08:21 +0000
-Message-ID: <565378.rc4115637745@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2026 14:08:43 +0000
+Message-ID: <565378.rc4115638778@nixpkgs.nixlore.dev>
 In-Reply-To: <565378.patch.09fd31d397f5@nixpkgs.nixlore.dev>
 References: <565378@nixpkgs.nixlore.dev> <565378.patch.09fd31d397f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565378#discussion_r4115637745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565378#discussion_r4115638778
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260927140821.CHAd_aRQJwiWWaQs9V8ym2hwkn5oXLwK0CzGrof1rhs@z>
+Message-ID: <20260927140843.Sm3O-0dMTky_0g3tc3pHF1hsvlGwN3Hgqlw_OF3Xw3Y@z>
 
 > diff --git a/nixos/modules/services/misc/ds4.nix b/nixos/modules/services/misc/ds4.nix
 > @@ -0,0 +1,320 @@
 > [...]
-> +      type = lib.types.nullOr lib.types.int;
-> +    };
 > +
-> +    batchSize = lib.mkOption {
-> +      description = "Token batch size for prompt processing.";
-> +      default = null;
-> +      example = 512;
-> +      type = lib.types.nullOr lib.types.int;
+> +    kvDiskDir = lib.mkOption {
+> +      description = ''
+> +        Directory for KV cache disk offloading (persists across restarts).
+> +
+> +        With the default dynamic user, this must be a subdirectory of
+> +        `/var/lib/ds4` (created automatically); a `user`/`group` must be set to
+> +        use an arbitrary path.
 
-Also ints.positive
+This can be simplified by just removing DynamicUser
