@@ -1,93 +1,101 @@
 From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.pyobjc-framework-SystemConfiguration: init at 13.1
-Date: Sun, 27 Sep 2026 18:36:01 +0000
-Message-ID: <567590.patch.6a7c5fa95f24@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.pypac: init at 0.19.0
+Date: Sun, 27 Sep 2026 18:36:02 +0000
+Message-ID: <567590.patch.74db12dcd064@nixpkgs.nixlore.dev>
 In-Reply-To: <567590@nixpkgs.nixlore.dev>
 References: <567590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590/commits/6a7c5fa95f249440cece9f4de287001eb09473d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590/commits/74db12dcd064f0968d3771b4018b647f80e487c6
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-SystemConfiguration/default.nix
+ .../python-modules/pypac/default.nix          | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pypac/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-SystemConfiguration/default.nix b/pkgs/development/python-modules/pyobjc-framework-SystemConfiguration/default.nix
+diff --git a/pkgs/development/python-modules/pypac/default.nix b/pkgs/development/python-modules/pypac/default.nix
 new file mode 100644
-index 000000000000..b41ca96c9fa2
+index 000000000000..1ae782b564c2
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-SystemConfiguration/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/pypac/default.nix
+@@ -0,0 +1,62 @@
 +{
 +  buildPythonPackage,
-+  darwin,
++  dukpy,
++  fetchFromGitHub,
 +  lib,
-+  pyobjc-core,
-+  pyobjc-framework-Cocoa,
++  pyobjc-framework-SystemConfiguration,
++  publicsuffixlist,
++  pytestCheckHook,
++  requests,
 +  setuptools,
-+  unittestCheckHook,
++  stdenv,
++  wheel,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "pyobjc-framework-SystemConfiguration";
++  pname = "pypac";
++  version = "0.19.0";
 +  pyproject = true;
 +
-+  inherit (pyobjc-core) version src;
++  src = fetchFromGitHub {
++    owner = "carsonyl";
++    repo = "pypac";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-GOqLeZgyvXXXbz9raLhhmgFfmd4zDPvA/R8kG2lBp9Y=";
++  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/pyobjc-framework-SystemConfiguration";
-+
-+  build-system = [ setuptools ];
-+
-+  buildInputs = [ darwin.libffi ];
-+
-+  nativeBuildInputs = [ darwin.DarwinTools ];
-+
-+  nativeCheckInputs = [ unittestCheckHook ];
-+
-+  patches = [ ../pyobjc-core/use-PATH-for-macOS-tools.patch ];
-+
-+  preCheck = ''
-+    rm PyObjCTest/test_scdynamicstorecopydhcpinfo.py
-+  '';
++  build-system = [
++    setuptools
++    wheel
++  ];
 +
 +  dependencies = [
-+    pyobjc-core
-+    pyobjc-framework-Cocoa
++    dukpy
++    publicsuffixlist
++    requests
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ pyobjc-framework-SystemConfiguration ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  disabledTests = [
++    # Require DNS lookups.
++    "test_isResolvable"
++    "test_isInNet"
++    "test_dnsResolve"
++    "test_dnsResolveEx"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Requires a resolvable local hostname.
++    "test_myIpAddress"
 +  ];
 +
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    "-I${lib.getDev darwin.libffi}/include"
-+    "-Wno-error=unused-command-line-argument"
-+  ];
-+
-+  pythonImportsCheck = [ "SystemConfiguration" ];
++  pythonImportsCheck = [ "pypac" ];
 +
 +  meta = {
-+    description = "PyObjC wrappers for the SystemConfiguration framework on macOS";
-+    homepage = "https://github.com/ronaldoussoren/pyobjc";
-+    license = lib.licenses.mit;
++    description = "Proxy auto-config and auto-discovery for Python";
++    homepage = "https://github.com/carsonyl/pypac";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ attila ];
-+    platforms = lib.platforms.darwin;
++    sourceProvenance = [ lib.sourceTypes.fromSource ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f6071f2d8ba7..5f5a55da360a 100644
+index 5f5a55da360a..ea0f1a376131 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16259,6 +16259,10 @@ self: super: with self; {
+@@ -16351,6 +16351,8 @@ self: super: with self; {
  
-   pyobjc-framework-Security = callPackage ../development/python-modules/pyobjc-framework-Security { };
+   pyoxipng = callPackage ../development/python-modules/pyoxipng { };
  
-+  pyobjc-framework-SystemConfiguration =
-+    callPackage ../development/python-modules/pyobjc-framework-SystemConfiguration
-+      { };
++  pypac = callPackage ../development/python-modules/pypac { };
 +
-   pyobjc-framework-WebKit = callPackage ../development/python-modules/pyobjc-framework-WebKit { };
+   pypager = callPackage ../development/python-modules/pypager { };
  
-   pyobjc-framework-libdispatch =
+   pypalazzetti = callPackage ../development/python-modules/pypalazzetti { };
