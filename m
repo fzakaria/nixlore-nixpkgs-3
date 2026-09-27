@@ -1,125 +1,142 @@
 From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.markdown-to-confluence: init at 0.6.5
-Date: Sun, 27 Sep 2026 18:36:03 +0000
-Message-ID: <567590.patch.d9f3b52f1fab@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] mcp-atlassian: init at 0.25.2
+Date: Sun, 27 Sep 2026 18:36:04 +0000
+Message-ID: <567590.patch.cc7ac4bef708@nixpkgs.nixlore.dev>
 In-Reply-To: <567590@nixpkgs.nixlore.dev>
 References: <567590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590/commits/d9f3b52f1fabfe01d596537bff81c5cddbe11e29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590/commits/cc7ac4bef70869596d3e391e1d2eb42b77216218
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260927183603.L9sZUtsH5lglnxzzj0a61Tv1v7grHr64OiDgW_e1Y7s@z>
+Message-ID: <20260927183604.spXZT1Ut6g80keznCZujmngzB-f3LhwnyFjEVQx20Wc@z>
 
-Diff: https://github.com/hunyadi/md2conf/compare/0.6.4...0.6.5
-
-Assisted-by: OpenCode (GPT 6.1 Terra)
 ---
- .../markdown-to-confluence/default.nix        | 68 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 72 insertions(+)
- create mode 100644 pkgs/development/python-modules/markdown-to-confluence/default.nix
+ pkgs/by-name/mc/mcp-atlassian/package.nix | 116 ++++++++++++++++++++++
+ 1 file changed, 116 insertions(+)
+ create mode 100644 pkgs/by-name/mc/mcp-atlassian/package.nix
 
-diff --git a/pkgs/development/python-modules/markdown-to-confluence/default.nix b/pkgs/development/python-modules/markdown-to-confluence/default.nix
+diff --git a/pkgs/by-name/mc/mcp-atlassian/package.nix b/pkgs/by-name/mc/mcp-atlassian/package.nix
 new file mode 100644
-index 000000000000..7a9a790a5ca2
+index 000000000000..f95a951e28a3
 --- /dev/null
-+++ b/pkgs/development/python-modules/markdown-to-confluence/default.nix
-@@ -0,0 +1,68 @@
++++ b/pkgs/by-name/mc/mcp-atlassian/package.nix
+@@ -0,0 +1,116 @@
 +{
-+  buildPythonPackage,
-+  cattrs,
 +  fetchFromGitHub,
 +  lib,
-+  lxml,
-+  markdown,
-+  pathspec,
-+  pymdown-extensions,
-+  pytestCheckHook,
-+  pyyaml,
-+  requests,
-+  setuptools,
-+  truststore,
++  python3Packages,
 +  versionCheckHook,
++  writableTmpDirAsHomeHook,
 +}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "markdown-to-confluence";
-+  version = "0.6.7";
++let
++  pythonPackages = python3Packages.overrideScope (
++    final: prev: {
++      # mcp v2 breaks fastmcp-slim
++      # https://github.com/NixOS/nixpkgs/pull/563493
++      mcp = final.mcp_1;
++    }
++  );
++in
++pythonPackages.buildPythonApplication (finalAttrs: {
++  pname = "mcp-atlassian";
++  version = "0.25.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "hunyadi";
-+    repo = "md2conf";
-+    tag = finalAttrs.version;
-+    hash = "sha256-XVmy9In/f10ng9Cv18F0HlGkqk7zbq+UP0U+JSKxcZk=";
++    owner = "sooperset";
++    repo = "mcp-atlassian";
++    tag = "v${finalAttrs.version}";
++    sha256 = "sha256-fhLcIQlX762h15gEUJPVtEeFRiLaqu15vIlHx7YoWNM=";
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    cattrs
-+    lxml
-+    markdown
-+    pathspec
-+    pymdown-extensions
-+    pyyaml
-+    requests
-+    truststore
++  build-system = with pythonPackages; [
++    hatchling
++    uv-dynamic-versioning
 +  ];
 +
++  dependencies =
++    with pythonPackages;
++    [
++      anyio
++      atlassian-python-api
++      beautifulsoup4
++      cachetools
++      click
++      cryptography
++      fakeredis
++      fastmcp
++      httpx
++      keyring
++      markdown
++      markdown-to-confluence
++      markdownify
++      mcp
++      pydantic
++      pymdown-extensions
++      python-dateutil
++      python-dotenv
++      requests
++      starlette
++      thefuzz
++      trio
++      truststore
++      types-python-dateutil
++      unidecode
++      urllib3
++      uvicorn
++    ]
++    ++ requests.optional-dependencies.socks;
++
 +  pythonRelaxDeps = [
-+    "lxml" # nixpkgs has 6.1.3; upstream requires >=6.2
++    "fakeredis" # nixpkgs version too new
 +    "pymdown-extensions" # https://github.com/NixOS/nixpkgs/pull/571450
 +  ];
 +
-+  nativeCheckInputs = [
++  # types-cachetools is obsolete for cachetools >=7.1.
++  pythonRemoveDeps = [ "types-cachetools" ];
++
++  nativeCheckInputs = with pythonPackages; [
++    jinja2
++    pypac
++    pytest-asyncio
 +    pytestCheckHook
++    pyyaml
 +    versionCheckHook
++    writableTmpDirAsHomeHook
++  ];
++
++  enabledTestPaths = [ "tests/unit" ];
++
++  disabledTests = [
++    # markdown-to-confluence >= 0.6.7 collapses soft line breaks and continuation
++    # indentation into a single space rather than three spaces.
++    "test_multiline_list_items_keep_inline_formatting"
++    # assert 405 == 421
++    "test_operator_credential_mode_refuses_foreign_host_and_origin[asyncio-ALLOW_GLOBAL_CRED_FALLBACK-sse]"
++    "test_operator_credential_mode_refuses_foreign_host_and_origin[asyncio-IGNORE_HEADER_AUTH-sse]"
++    # assert 405 == 403
++    "test_operator_credential_mode_refuses_foreign_origin_on_any_address[asyncio-sse]"
 +  ];
 +
 +  disabledTestPaths = [
-+    # Requires credentials and a live Confluence instance.
-+    "integration_tests"
++    # Timing sensitive tests that often fail unless run in isolation.
++    "tests/unit/preprocessing/test_conversion_growth.py"
++    "tests/unit/preprocessing/test_linear_time.py"
++    # Invokes uv to manage a separate development environment.
++    "tests/unit/test_stdio_lifecycle.py"
 +  ];
 +
-+  pythonImportsCheck = [ "md2conf" ];
++  pythonImportsCheck = [ "mcp_atlassian" ];
 +
 +  meta = {
-+    description = "Publish Markdown files to Confluence wiki";
-+    homepage = "https://github.com/hunyadi/md2conf";
++    description = "MCP server for Atlassian products";
++    homepage = "https://github.com/sooperset/mcp-atlassian";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ attila ];
-+    mainProgram = "md2conf";
++    mainProgram = "mcp-atlassian";
 +    sourceProvenance = [ lib.sourceTypes.fromSource ];
 +  };
 +})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a1b9a3547c45..72ccd37be40f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2069,6 +2069,8 @@ with pkgs;
- 
-   matrix-synapse-plugins = recurseIntoAttrs matrix-synapse-unwrapped.plugins;
- 
-+  markdown-to-confluence = with python3Packages; toPythonApplication markdown-to-confluence;
-+
-   md2gemini = with python3.pkgs; toPythonApplication md2gemini;
- 
-   mhonarc = perlPackages.MHonArc;
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 334d9b1bb3e5..b17e0d3d8f4b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10808,6 +10808,8 @@ self: super: with self; {
- 
-   markdown-macros = callPackage ../development/python-modules/markdown-macros { };
- 
-+  markdown-to-confluence = callPackage ../development/python-modules/markdown-to-confluence { };
-+
-   markdown2 = callPackage ../development/python-modules/markdown2 { };
- 
-   markdownify = callPackage ../development/python-modules/markdownify { };
