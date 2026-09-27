@@ -1,17 +1,17 @@
 From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.24.8
-Date: Sun, 27 Sep 2026 19:10:26 +0000
-Message-ID: <567590.c5858888786@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2026 19:11:19 +0000
+Message-ID: <567590.c5858896887@nixpkgs.nixlore.dev>
 In-Reply-To: <567590@nixpkgs.nixlore.dev>
 References: <567590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#issuecomment-5858888786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#issuecomment-5858896887
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260927191026.PFA0Js9sQ4NJLkW8HAxM1Jg1HwnzUKUFIAD49BjSB_o@z>
+Message-ID: <20260927191119.T90yrozHaTloyCE8-GQSxCFIkuBZzj2VXc_J21MQAIc@z>
 
 ## `nixpkgs-review` result
 
@@ -21,21 +21,45 @@ Command: `nixpkgs-review pr 567590`
 Commit: `ccf6fe1c8f503b7333576e43f762a16a18e2fdb2`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  ⏩ 3 packages present in ofBorg's evaluation, but not found in the checkout:
+  ❌ 5 packages failed to build:
 
-- markdown-to-confluence
-- python313Packages.markdown-to-confluence
-- python314Packages.markdown-to-confluence
+- mcp-atlassian
+- python313Packages.pypac
+- python314Packages.mcp-atlassian
+- python314Packages.pypac
+- python313Packages.mcp-atlassian
 
-  ✅ 8 packages built:
+  ✅ 6 packages built:
 
 - dukpy
-- python314Packages.dukpy
-- python314Packages.pypac
+- markdown-to-confluence
 - python313Packages.dukpy
-- python313Packages.pypac
-- python313Packages.mcp-atlassian
-- python314Packages.mcp-atlassian
-- mcp-atlassian
+- python313Packages.markdown-to-confluence
+- python314Packages.dukpy
+- python314Packages.markdown-to-confluence
+
+---
+
+python313Packages.pypac
+<pre>adding &#x27;pypac/os_settings.py&#x27;
+adding &#x27;pypac/parser.py&#x27;
+adding &#x27;pypac/parser_functions.py&#x27;
+adding &#x27;pypac/parser_functions_ex.py&#x27;
+adding &#x27;pypac/resolver.py&#x27;
+adding &#x27;pypac/wpad.py&#x27;
+adding &#x27;pypac-0.19.0.dist-info/licenses/LICENSE&#x27;
+adding &#x27;pypac-0.19.0.dist-info/METADATA&#x27;
+adding &#x27;pypac-0.19.0.dist-info/WHEEL&#x27;
+adding &#x27;pypac-0.19.0.dist-info/top_level.txt&#x27;
+adding &#x27;pypac-0.19.0.dist-info/RECORD&#x27;
+removing build/bdist.macosx-14.0-arm64/wheel
+Successfully built pypac-0.19.0-py2.py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for pypac-0.19.0-py2.py3-none-any.whl
+  - pyobjc-framework-systemconfiguration not installed</pre>
