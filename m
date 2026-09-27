@@ -1,30 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ds4: init at 0-unstable-2026-09-16
-Date: Sun, 27 Sep 2026 14:00:39 +0000
-Message-ID: <565378.rc4115614838@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2026 14:00:48 +0000
+Message-ID: <565378.rc4115615381@nixpkgs.nixlore.dev>
 In-Reply-To: <565378.patch.eb3790c727d2@nixpkgs.nixlore.dev>
 References: <565378@nixpkgs.nixlore.dev> <565378.patch.eb3790c727d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565378#discussion_r4115614838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565378#discussion_r4115615381
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260927140039.K67c5OmwTamS-Gm8NtxVuQCCLkrKbDkGWovUOURAceA@z>
+Message-ID: <20260927140048.5DNB__MlKESrP0RPXkiax1crHuzuUF8jTMaQjjG2eT4@z>
 
 > diff --git a/pkgs/by-name/ds/ds4/package.nix b/pkgs/by-name/ds/ds4/package.nix
 > @@ -0,0 +1,215 @@
 > [...]
+> +      cudaPackages.cuda_cudart
+> +      cudaPackages.libcublas
+> +    ];
 > +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm755 -t "$out/bin" ds4 ds4-server ds4-bench ds4-eval ds4-agent
+> +  makeFlags = [ "NATIVE_CPU_FLAG=${marchFlag}" ] ++ backendMakeFlags ++ backendMakeFlagsArray;
+> +  buildFlags = [ buildTarget ];
 > +
-> +    # Wrap upstream's GGUF downloader as `ds4-download-model`, patching its
-> +    # project-root detection to use $DS4_HOME (default: cwd) instead of the
-> +    # read-only store path that `dirname $0` resolves to.
+> +  # CPU-runnable tests only; the GPU variants are validated on real hardware.
 
 ```suggestion
-    # Do not default to CWD which is in the nix store
 ```
+dupped with below
