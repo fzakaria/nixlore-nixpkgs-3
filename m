@@ -1,34 +1,449 @@
 From: "Antonio Spadaro" <9268789+ilovelinux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.datamodel-code-generator: add ilovelinux as maintainer
-Date: Mon, 28 Sep 2026 12:22:21 +0000
-Message-ID: <567856.patch.f9c49a6aa60e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.datamodel-code-generator: 0.71.0 -> 0.116.0
+Date: Mon, 28 Sep 2026 12:22:22 +0000
+Message-ID: <567856.patch.d1f0786f9419@nixpkgs.nixlore.dev>
 In-Reply-To: <567856@nixpkgs.nixlore.dev>
 References: <567856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567856/commits/f9c49a6aa60efa1750fe5529b9e9a1a62b1781a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567856/commits/d1f0786f9419364a30b65159b162c486f39cc17d
 X-GitHub-Login: ilovelinux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Added new dependencies for tests
+- Added new optional dependencies
+- Disabled FastAPI tests because of incompatible version available in
+  nixpkgs repos
+- Disabled tests that are not about the module (CI, doc generation, etc...)
+- Tests: Created a patch for `PYTHONPATH` usage.
 ---
- .../python-modules/datamodel-code-generator/default.nix      | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../01-fix-tests.patch                        | 152 ++++++++++++++++
+ .../datamodel-code-generator/default.nix      | 168 +++++++++++++++---
+ 2 files changed, 297 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/datamodel-code-generator/01-fix-tests.patch
 
+diff --git a/pkgs/development/python-modules/datamodel-code-generator/01-fix-tests.patch b/pkgs/development/python-modules/datamodel-code-generator/01-fix-tests.patch
+new file mode 100644
+index 000000000000..ddde55b90504
+--- /dev/null
++++ b/pkgs/development/python-modules/datamodel-code-generator/01-fix-tests.patch
+@@ -0,0 +1,152 @@
++diff --git a/tests/api_generation/scenarios/client_protocol_contracts.py b/tests/api_generation/scenarios/client_protocol_contracts.py
++index d28ba8a..52ee381 100644
++--- a/tests/api_generation/scenarios/client_protocol_contracts.py
+++++ b/tests/api_generation/scenarios/client_protocol_contracts.py
++@@ -152,7 +152,7 @@ def _imports(package: ModuleType, lines: list[str]) -> None:
++     root = Path(location).parent.parent
++     for probe in (_IMPORT_PROBE, _CLIENT_PROBE):
++         completed = subprocess.run(
++-            [sys.executable, "-I", "-c", probe, str(root), package.__name__],
+++            [sys.executable, "-sP", "-c", probe, str(root), package.__name__],
++             check=True,
++             capture_output=True,
++             text=True,
++diff --git a/tests/api_generation/scenarios/client_retry_options.py b/tests/api_generation/scenarios/client_retry_options.py
++index 1ea99fd..7772b86 100644
++--- a/tests/api_generation/scenarios/client_retry_options.py
+++++ b/tests/api_generation/scenarios/client_retry_options.py
++@@ -178,7 +178,7 @@ for name in ("RetryOptions", "RequestOptions", "ServerSelection"):
++ print("  optional-free public options=" + str(not any(name in sys.modules for name in blocked)))
++ """
++     result = subprocess.run(
++-        [sys.executable, "-I", "-c", script, str(Path(package.__file__).parent.parent), package.__name__],
+++        [sys.executable, "-sP", "-c", script, str(Path(package.__file__).parent.parent), package.__name__],
++         check=True,
++         capture_output=True,
++         text=True,
++diff --git a/tests/api_generation/scenarios/client_sockets.py b/tests/api_generation/scenarios/client_sockets.py
++index 4f03300..d81e2c8 100644
++--- a/tests/api_generation/scenarios/client_sockets.py
+++++ b/tests/api_generation/scenarios/client_sockets.py
++@@ -677,7 +677,7 @@ def _imports(package: ModuleType, lines: list[str]) -> None:
++     """Import a WebSocket package, its plans, and a client's helpers in a fresh process that never loads websockets."""
++     location = Path(str(package.__file__)).parent.parent
++     completed = subprocess.run(
++-        [sys.executable, "-I", "-c", _IMPORT_PROBE, str(location), package.__name__],
+++        [sys.executable, "-sP", "-c", _IMPORT_PROBE, str(location), package.__name__],
++         check=True,
++         capture_output=True,
++         text=True,
++diff --git a/tests/api_generation/scenarios/client_webhook_adapters.py b/tests/api_generation/scenarios/client_webhook_adapters.py
++index fda2a16..0f9beba 100644
++--- a/tests/api_generation/scenarios/client_webhook_adapters.py
+++++ b/tests/api_generation/scenarios/client_webhook_adapters.py
++@@ -368,7 +368,7 @@ def imports(package: ModuleType, lines: list[str], modules: tuple[str, ...]) ->
++     models_file = f"{package.__name__}_models.py"
++     models = next(parent for parent in (source, *source.parents) if (parent / models_file).is_file())
++     completed = subprocess.run(
++-        [sys.executable, "-I", "-c", _IMPORT_PROBE, str(models), str(source), package.__name__, *modules],
+++        [sys.executable, "-sP", "-c", _IMPORT_PROBE, str(models), str(source), package.__name__, *modules],
++         check=True,
++         capture_output=True,
++         text=True,
++diff --git a/tests/api_generation/scenarios/client_webhook_contracts.py b/tests/api_generation/scenarios/client_webhook_contracts.py
++index e278c6a..e66070d 100644
++--- a/tests/api_generation/scenarios/client_webhook_contracts.py
+++++ b/tests/api_generation/scenarios/client_webhook_contracts.py
++@@ -48,7 +48,7 @@ def _imports(package: ModuleType, lines: list[str]) -> None:
++         raise RuntimeError(msg)
++     root = Path(location).parent.parent
++     completed = subprocess.run(
++-        [sys.executable, "-I", "-c", _IMPORT_PROBE, str(root), package.__name__],
+++        [sys.executable, "-sP", "-c", _IMPORT_PROBE, str(root), package.__name__],
++         check=True,
++         capture_output=True,
++         text=True,
++diff --git a/tests/api_generation/scenarios/client_webhooks.py b/tests/api_generation/scenarios/client_webhooks.py
++index 4f99350..9f39e5d 100644
++--- a/tests/api_generation/scenarios/client_webhooks.py
+++++ b/tests/api_generation/scenarios/client_webhooks.py
++@@ -357,7 +357,7 @@ def imports(package: ModuleType, lines: list[str], helper: str, modules: tuple[s
++     models_file = f"{package.__name__}_models.py"
++     models = next(parent for parent in (source, *source.parents) if (parent / models_file).is_file())
++     completed = subprocess.run(
++-        [sys.executable, "-I", "-c", _IMPORT_PROBE, str(models), str(source), package.__name__, helper, *modules],
+++        [sys.executable, "-sP", "-c", _IMPORT_PROBE, str(models), str(source), package.__name__, helper, *modules],
++         check=True,
++         capture_output=True,
++         text=True,
++diff --git a/tests/main/jsonschema/test_main_jsonschema.py b/tests/main/jsonschema/test_main_jsonschema.py
++index 7cc1895..ad142f6 100644
++--- a/tests/main/jsonschema/test_main_jsonschema.py
+++++ b/tests/main/jsonschema/test_main_jsonschema.py
++@@ -28942,7 +28942,7 @@ def test_main_nesting_within_recursion_limit(
++         check=True,
++         capture_output=True,
++         cwd=tmp_path,
++-        env={**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[3] / "src")},
+++        env={**os.environ, "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{str(Path(__file__).resolve().parents[3] / 'src')}"},
++         text=True,
++         timeout=120,
++     )
++@@ -28978,7 +28978,7 @@ def test_main_name_allof_union_members_after_branches_of_a_root_in_a_fresh_proce
++         check=True,
++         capture_output=True,
++         cwd=tmp_path,
++-        env={**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[3] / "src")},
+++        env={**os.environ, "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{str(Path(__file__).resolve().parents[3] / 'src')}"},
++         text=True,
++         timeout=120,
++     )
++diff --git a/tests/main/test_error_messages.py b/tests/main/test_error_messages.py
++index c7c8686..55bd166 100644
++--- a/tests/main/test_error_messages.py
+++++ b/tests/main/test_error_messages.py
++@@ -2117,7 +2117,7 @@ def test_dangling_local_ref_warning_is_filtered_as_the_package(tmp_path: Path) -
++         capture_output=True,
++         check=False,
++         cwd=tmp_path,
++-        env={**os.environ, "PYTHONPATH": str(package.parent), "PYTHONWARNINGS": "error:::datamodel_code_generator"},
+++        env={**os.environ, "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{str(package.parent)}", "PYTHONWARNINGS": "error:::datamodel_code_generator"},
++         text=True,
++         timeout=120,
++     )
++diff --git a/tests/main/test_main_watch.py b/tests/main/test_main_watch.py
++index 5825f6f..5fa591e 100644
++--- a/tests/main/test_main_watch.py
+++++ b/tests/main/test_main_watch.py
++@@ -2914,7 +2914,7 @@ def test_regular_generation_does_not_load_watch_dependency_collector(tmp_path: P
++         WATCH_DATA_PATH.parent / "python/custom_formatters/reloadable_watch.py",
++         formatter_directory / "normal_formatter.py",
++     )
++-    environment = {**os.environ, "PYTHONPATH": f"{formatter_directory}{os.pathsep}{PROJECT_ROOT}"}
+++    environment = {**os.environ, "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{formatter_directory}{os.pathsep}{PROJECT_ROOT}"}
++     formatter_script = """\
++ import sys
++ from datamodel_code_generator.format import CodeFormatter, Formatter, PythonVersionMin
++diff --git a/tests/main/test_migration_warnings.py b/tests/main/test_migration_warnings.py
++index 5fb5cac..e6d88d7 100644
++--- a/tests/main/test_migration_warnings.py
+++++ b/tests/main/test_migration_warnings.py
++@@ -272,7 +272,7 @@ def test_cli_notices_name_the_package(tmp_path: Path) -> None:
++     notice = next(item for item in recorded if "--use-annotated is recommended" in str(item.message))
++     env = {
++         **{key: value for key, value in os.environ.items() if key != "PYTHONWARNINGS"},
++-        "PYTHONPATH": str(package.parent),
+++        "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{str(package.parent)}",
++     }
++     entry_points = {
++         "console script": ["-c", "import sys; from datamodel_code_generator.__main__ import main; sys.exit(main())"],
++diff --git a/tests/test_resolver.py b/tests/test_resolver.py
++index b8e92b5..2f25785 100644
++--- a/tests/test_resolver.py
+++++ b/tests/test_resolver.py
++@@ -312,7 +312,7 @@ def test_model_resolver_pickles_are_compatible_across_the_resolver_state_rename(
++             [sys.executable, str(MODEL_RESOLVER_PICKLE_HELPER), direction, str(pickle_path)],
++             check=True,
++             capture_output=True,
++-            env={**os.environ, "PYTHONPATH": str(Path(__file__).parent.parent)},
+++            env={**os.environ, "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{str(Path(__file__).parent.parent)}"},
++             text=True,
++         )
++         outputs.append(result.stdout)
 diff --git a/pkgs/development/python-modules/datamodel-code-generator/default.nix b/pkgs/development/python-modules/datamodel-code-generator/default.nix
-index 893997fea924..7a5f0797e492 100644
+index 7a5f0797e492..8f3c59475235 100644
 --- a/pkgs/development/python-modules/datamodel-code-generator/default.nix
 +++ b/pkgs/development/python-modules/datamodel-code-generator/default.nix
-@@ -133,7 +133,10 @@ buildPythonPackage (finalAttrs: {
+@@ -9,22 +9,28 @@
+ 
+   # dependencies
+   argcomplete,
+-  black,
+   genson,
+   inflect,
+-  isort,
+   jinja2,
+   packaging,
+   pydantic,
+   pyyaml,
++  typing-extensions,
+ 
+   # optional-dependencies
++  # black:
++  black,
+   # debug:
+   pysnooper,
+   # graphql:
+   graphql-core,
+   # http:
++  certifi,
+   httpx,
++  # httpx2:
++  httpx2,
++  # isort
++  isort,
+   # protobuf:
+   grpcio-tools,
+   # ruff:
+@@ -36,6 +42,7 @@
+   watchfiles,
+ 
+   # tests
++  cryptography,
+   email-validator,
+   hypothesis,
+   hypothesis-jsonschema,
+@@ -45,20 +52,42 @@
+   pytest-mock,
+   pytest-timeout,
+   pytest-xdist,
+-  pytestCheckHook,
++  python-ulid,
+   time-machine,
++  lxml,
++  trustme,
++  coverage,
++  covdefaults,
++  openssl,
++  # tests: upstream's `client` and `fastapi` dependency groups
++  fastapi,
++  mcp,
++  python-multipart,
++  uvicorn,
++  websockets,
++  pytestCheckHook,
+ }:
+ 
++let
++  # For the conformance tests, which validate the suite's instances with the models generated
++  # from its schemas. The commit is the one that tests/main/payload_validation/json_schema_suite.py pins.
++  json-schema-test-suite = fetchFromGitHub {
++    owner = "json-schema-org";
++    repo = "JSON-Schema-Test-Suite";
++    rev = "fe8c2f0de2041943975932b6bf4bd882625b6cfb";
++    hash = "sha256-5lrCvK3JPrnEq56z+LpxTGXkskkWy4v3jM6C52RvjpM=";
++  };
++in
+ buildPythonPackage (finalAttrs: {
+   pname = "datamodel-code-generator";
+-  version = "0.71.0";
++  version = "0.116.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "datamodel-code-generator";
+     repo = "datamodel-code-generator";
+     tag = finalAttrs.version;
+-    hash = "sha256-0vh/iynZzmMzvdUXNScb+JWANdSrzPLT1qt+jyKleg4=";
++    hash = "sha256-Iia9/MbKBvfDuCoBShh/J/r0LqqMvRhDs7yYhI/ag78=";
+   };
+ 
+   build-system = [
+@@ -66,6 +95,9 @@ buildPythonPackage (finalAttrs: {
+     hatchling
+   ];
+ 
++  # Upstream caps isort below 9, but the tests that format with it pass with isort 9
++  pythonRelaxDeps = [ "isort" ];
++
+   dependencies = [
+     argcomplete
+     black
+@@ -76,24 +108,34 @@ buildPythonPackage (finalAttrs: {
+     packaging
+     pydantic
+     pyyaml
++    typing-extensions
+   ];
+ 
+   optional-dependencies = lib.fix (self: {
++    argcomplete = [ argcomplete ];
++    black = [ black ];
+     debug = [ pysnooper ];
++    genson = [ genson ];
+     graphql = [ graphql-core ];
+-    http = [ httpx ];
++    http = [
++      certifi
++      httpx
++    ];
++    httpx2 = [ httpx2 ];
++    isort = [ isort ];
++    jinja2 = [ jinja2 ];
+     protobuf = [ grpcio-tools ];
+     ruff = [ ruff ];
+     validation = [
++      certifi
+       openapi-spec-validator
+       prance
+     ];
+-    watch = [
+-      watchfiles
+-    ];
++    watch = [ watchfiles ];
+   });
+ 
+   nativeCheckInputs = [
++    cryptography
+     email-validator
+     hypothesis
+     hypothesis-jsonschema
+@@ -103,32 +145,112 @@ buildPythonPackage (finalAttrs: {
+     pytest-mock
+     pytest-timeout
+     pytest-xdist
+-    pytestCheckHook
++    python-ulid
+     time-machine
++    lxml
++    trustme
++    # The following is needed to run some tests that
++    # leverage coverage to check code execution.
++    coverage
++    covdefaults
++    # Needed by tests/test_http_https.py to hash a CA directory
++    openssl
++    # Upstream's `client` and `fastapi` dependency groups, needed by tests/api_generation/
++    fastapi
++    mcp
++    python-multipart
++    uvicorn
++    websockets
++    pytestCheckHook
+   ]
++  ++ httpx2.optional-dependencies.http2
++  ++ httpx2.optional-dependencies.ws
++  ++ jsonschema.optional-dependencies.format-nongpl
+   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+-  disabledTests = [
+-    # remote testing, name resolution failure.
+-    "test_openapi_parser_parse_remote_ref"
+-
+-    # ruff formatting changed, causing errors such as
+-    #   Failed: Output mismatch
+-    #   AssertionError: Content mismatch for ...
+-    "test_no_use_type_checking_imports"
+-    "test_ruff_batch_formatting_directory"
+-    "test_ruff_check_and_format_combined"
+-    "test_ruff_check_only"
+-    "test_type_checking_imports_default_to_runtime_imports_for_modular_pydantic_ruff"
++  # NOTE: Some timing-sensitive tests may time out when the builder is under heavy load,
++  # e.g. test_watch_cli_regenerates_when_a_symlinked_input_is_repointed and
++  # test_watch_cli_regenerates_when_a_symlinked_input_directory_is_repointed,
++  # which wait for the watcher to regenerate. They pass on a less busy host.
++  disabledTestPaths = [
++    # Upstream's release benchmark tooling; one test also requires node.js.
++    "tests/test_build_release_benchmark_docs_script.py"
++    # Fail with fastapi 0.162 (upstream tests with 0.141):
++    # fastapi answers some invalid requests differently, e.g. a missing body fails as the type of the model
++    "tests/api_generation/test_fastapi_server.py::test_fastapi_server[forms]"
++    "tests/api_generation/test_fastapi_server.py::test_fastapi_server[nullable]"
++    "tests/api_generation/test_fastapi_server.py::test_fastapi_server[nullable-3-0]"
++    "tests/api_generation/test_fastapi_server.py::test_fastapi_server[nullable-alias]"
++    "tests/api_generation/test_fastapi_server.py::test_fastapi_server[nullable-force-optional]"
++    # the test's own application passes `root_path` to FastAPI, which fastapi deprecates
++    "tests/api_generation/test_fastapi_server.py::test_fastapi_openapi[own-applications]"
++
++    # The rest test upstream's development tooling, not the package:
++    # scripts/ (docs builders, release, changelog and CI helpers), which is not installed
++    "tests/test_*_script.py"
++    # documentation, and the docs of the bundled agent skill
++    "tests/test_docs_*.py"
++    "tests/cli_doc"
++    "tests/skills"
++    # release workflow and change records
++    "tests/test_change_records.py"
++    "tests/test_release_draft_workflow.py"
++    "tests/test_repository_transfer.py"
++    "tests/main/test_shape_compositions.py::test_a_seeded_difference_is_found_unless_a_record_covers_it"
++    "tests/main/test_shape_compositions.py::test_a_run_refuses_what_the_gate_would_fail"
++    "tests/main/test_shape_compositions.py::test_a_run_refuses_a_selector_that_names_an_unreleased_option"
++    "tests/main/test_shape_compositions.py::test_an_identity_run_that_compared_nothing_fails"
++    # CI, pre-commit and source-tree checks
++    "tests/test_ci_workflow.py"
++    "tests/test_checks_are_run.py"
++    "tests/test_pre_commit_hooks.py"
++    "tests/test_source_model.py"
++    "tests/test_source_rules.py"
++    "tests/test_architecture_boundaries.py"
++    "tests/test_decision_homes.py"
++    "tests/test_legacy_rows.py"
++    "tests/test_package_metadata.py"
++    "tests/parser/test_generation_store_usage.py"
++    # self-tests of the test suite's own helpers
++    "tests/test_assert_helper_usage.py"
++    "tests/test_conftest_helpers.py"
++    "tests/test_capabilities.py"
++    "tests/checks/test_checks.py"
++    "tests/test_generated_import_closure.py"
++    # memory measurement tooling
++    "tests/main/test_memory.py"
++  ];
++
++  disabledTestMarks = [
++    # Performance & benchmark tests
++    "benchmark"
++    "perf"
++  ];
++
++  patches = [
++    # Subprocesses of the tests replace PYTHONPATH or ignore it (`python -I`),
++    # but it is where nixpkgs puts the dependencies.
++    ./01-fix-tests.patch
+   ];
+ 
+   # Some of the tests use localhost networking.
+   __darwinAllowLocalNetworking = true;
+ 
++  # The tests are run with the builtin formatter, which is not the default, as it is done in the upstream.
++  # https://github.com/datamodel-code-generator/datamodel-code-generator/blob/34f144ff3569ef7525c1718a5d818841ed2cc43a/tox.ini#L135
++  preCheck = ''
++    export DATAMODEL_CODE_GENERATOR_TEST_DEFAULT_FORMATTER=builtin
++    export DATAMODEL_CODE_GENERATOR_EXPECTED_HTTP_BACKEND=httpx
++    # nixpkgs' OpenSSL reads NIX_SSL_CERT_FILE before SSL_CERT_FILE, which the HTTPS tests set to their own CA.
++    unset NIX_SSL_CERT_FILE
++    # Enables the JSON-Schema-Test-Suite conformance tests, on every draft as in upstream's scheduled CI
++    export JSON_SCHEMA_TEST_SUITE_PATH=${json-schema-test-suite}
++    export DCG_JSON_SCHEMA_SUITE_DRAFTS=all
++  '';
++
+   pythonImportsCheck = [ "datamodel_code_generator" ];
+ 
+   meta = {
+-    broken = true; # outdated, unmaintained, hard to upgrade
+     description = "Pydantic model and dataclasses.dataclass generator for easy conversion of JSON, OpenAPI, JSON Schema, and YAML data sources";
      homepage = "https://github.com/datamodel-code-generator/datamodel-code-generator";
      changelog = "https://github.com/datamodel-code-generator/datamodel-code-generator/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ tochiaha ];
-+    maintainers = with lib.maintainers; [
-+      ilovelinux
-+      tochiaha
-+    ];
-     mainProgram = "datamodel-codegen";
-   };
- })
