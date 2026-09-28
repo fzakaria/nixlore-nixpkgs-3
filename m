@@ -1,16 +1,15 @@
-From: "sadan4" <sadan4@users.noreply.github.com>
+From: "aaravrav" <aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Refresh the font cache after a `nixos-rebuild switch`
-Date: Tue, 15 Sep 2026 21:19:48 +0000
-Message-ID: <57780.c5688244357@nixpkgs.nixlore.dev>
-In-Reply-To: <57780@nixpkgs.nixlore.dev>
-References: <57780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Convert natural deduction to MathML
+Date: Mon, 28 Sep 2026 09:54:46 +0000
+Message-ID: <57595.c5867609025@nixpkgs.nixlore.dev>
+In-Reply-To: <57595@nixpkgs.nixlore.dev>
+References: <57595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57780#issuecomment-5688244357
-X-GitHub-Login: sadan4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57595#issuecomment-5867609025
+X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just ran into this, shocked it hasn't been fixed yet
-`fc-cache -rv` worked for me
+No longer applicable
