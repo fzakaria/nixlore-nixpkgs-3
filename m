@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "aaravrav" <aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot copy a file with mode 0444 in runInLinuxVM
-Date: Thu, 06 Nov 2025 11:43:27 +0000
-Message-ID: <46094.closed.1762429407@nixpkgs.nixlore.dev>
-In-Reply-To: <46094@nixpkgs.nixlore.dev>
-References: <46094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] nixos: add environment.gnome3.enableExtensions
+Date: Mon, 28 Sep 2026 09:50:58 +0000
+Message-ID: <46433.c5867547964@nixpkgs.nixlore.dev>
+In-Reply-To: <46433@nixpkgs.nixlore.dev>
+References: <46433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46094
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46433#issuecomment-5867547964
+X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Should we close this for inactivity?
