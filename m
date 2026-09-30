@@ -1,45 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pikepdf: fix tests with qpdf 12.4.3
-Date: Thu, 17 Dec 2026 23:24:25 +0000
-Message-ID: <603992.patch.6b812facf37a@nixpkgs.nixlore.dev>
-In-Reply-To: <603992@nixpkgs.nixlore.dev>
-References: <603992@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/22] music-assistant: 2.10.16 -> 2.11.0rc10
+Date: Wed, 30 Sep 2026 16:36:27 +0000
+Message-ID: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603992/commits/6b812facf37aa851962cc572b751fc013c7c761c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260930163627.J080rTq07WdkczVOA6XOgvuw_Ryy2vAW5zvvTAryHw4@z>
 
-(cherry picked from commit 11f5abee5ee11211757f12d8b911c2ae8361af12)
+Closes #576280
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/pikepdf/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index 4fc9ac5dbab9..6b5514cdae6d 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -5,6 +5,7 @@
-   clang-tools,
-   cmake,
-   fetchFromGitHub,
-+  fetchpatch,
-   fonttools,
-   hypothesis,
-   jbig2dec,
-@@ -43,6 +44,13 @@ buildPythonPackage (finalAttrs: {
-   };
- 
-   patches = [
-+    # https://github.com/pikepdf/pikepdf/issues/773
-+    (fetchpatch {
-+      name = "qpdf-12.4.3-compat.patch";
-+      url = "https://github.com/pikepdf/pikepdf/commit/e4424cf7975fc407f4c5baaae6e55d62d11cc3d2.patch";
-+      excludes = [ "docs/releasenotes/version10.md" ];
-+      hash = "sha256-r4v2FF/BDgigpV947hYXky0LIn7HaHKghObux/mdpLA=";
-+    })
-     (replaceVars ./paths.patch {
-       jbig2dec = lib.getExe' jbig2dec "jbig2dec";
-       mutool =
+GitHub: https://github.com/NixOS/nixpkgs/pull/568727
+base-commit: 969c25a305919a7e24231287d73a12207a750950
