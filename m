@@ -1,68 +1,42 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/22] python3Packages.aiosendspin: 11.0.0 -> 14.0.0
-Date: Wed, 30 Sep 2026 16:36:30 +0000
-Message-ID: <568727.patch.2abed824c3e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/22] python3Packages.aioslimproto: 3.6.12 -> 3.6.14
+Date: Wed, 30 Sep 2026 16:36:31 +0000
+Message-ID: <568727.patch.b5f70e5383cf@nixpkgs.nixlore.dev>
 In-Reply-To: <568727@nixpkgs.nixlore.dev>
 References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/2abed824c3e37201c8fbc4bc8c6894e1d4efa0de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/b5f70e5383cfe270f8e9c393424b0030995f23b1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260930163630.DN2XhaU-H9doYzLf8nlHS4Zxwaz0Us33XHLrt9Vm9nM@z>
+Message-ID: <20260930163631.LhhjZVJLxjT31KLtdt3PDlEg_YD3_Alj-Gmv-DZmmiU@z>
 
-Changelog: https://github.com/Sendspin/aiosendspin/releases/tag/14.0.0
-Diff: https://github.com/Sendspin/aiosendspin/compare/11.0.0...14.0.0
+Changelog: https://github.com/music-assistant/aioslimproto/releases/tag/3.6.14
+Diff: https://github.com/music-assistant/aioslimproto/compare/3.6.12...3.6.14
 ---
- pkgs/development/python-modules/aiosendspin/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/aioslimproto/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiosendspin/default.nix b/pkgs/development/python-modules/aiosendspin/default.nix
-index 7c829cb8bd18..6df6df618eb3 100644
---- a/pkgs/development/python-modules/aiosendspin/default.nix
-+++ b/pkgs/development/python-modules/aiosendspin/default.nix
-@@ -15,7 +15,6 @@
-   mashumaro,
-   noiseprotocol,
-   numpy,
--  orjson,
-   pillow,
-   soxr,
-   zeroconf,
-@@ -34,14 +33,14 @@
+diff --git a/pkgs/development/python-modules/aioslimproto/default.nix b/pkgs/development/python-modules/aioslimproto/default.nix
+index 706944a2c09d..db1bc4b897bf 100644
+--- a/pkgs/development/python-modules/aioslimproto/default.nix
++++ b/pkgs/development/python-modules/aioslimproto/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "aiosendspin";
--  version = "11.0.0";
-+  version = "14.0.0";
+   pname = "aioslimproto";
+-  version = "3.6.12";
++  version = "3.6.14";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Sendspin";
-     repo = "aiosendspin";
+     owner = "music-assistant";
+     repo = "aioslimproto";
      tag = finalAttrs.version;
--    hash = "sha256-MOwlHKmB8i4wXHkv+AlWeT61ClfW3uKAadv3W0qMV18=";
-+    hash = "sha256-2Y7gIzLn71drgKVz6GppbDW82BCOhH5eoZmkf/wsVzY=";
+-    hash = "sha256-y7On/Qyunmey3S4v2FsuBD6rmTMapd7D+aTBgtkRXjM=";
++    hash = "sha256-w9Lc4JS/xUGE6QTGcAZ7bjeJZ4mD3nDgxzXCHMi/shA=";
    };
  
-   postPatch = ''
-@@ -64,7 +63,6 @@ buildPythonPackage (finalAttrs: {
-     cryptography
-     mashumaro
-     noiseprotocol
--    orjson
-     zeroconf
-   ];
- 
-@@ -104,6 +102,9 @@ buildPythonPackage (finalAttrs: {
-     # When forcefully disabling libsoxr, the test passes, but Music Assistant, the primary consumer of this library,
-     # builds a custom ffmpeg with libsoxr and then links their PyAV against it, so it cannot be that bad, right?
-     "test_format_change_during_inflight_commit_aborts_old_format_delivery"
-+
-+    # timing sensitive
-+    "tests/integration/test_noise_pairing_flow.py::test_stream_started_during_pairing_waits_for_playback"
-   ];
- 
-   passthru = {
+   nativeBuildInputs = [
