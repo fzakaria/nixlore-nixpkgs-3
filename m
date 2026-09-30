@@ -1,77 +1,52 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.websocket-client: run tests
-Date: Fri, 18 Dec 2026 03:11:39 +0000
-Message-ID: <604039.patch.34e9bf9ad516@nixpkgs.nixlore.dev>
-In-Reply-To: <604039@nixpkgs.nixlore.dev>
-References: <604039@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/21] music-assistant: 2.10.16 -> 2.11.0
+Date: Wed, 30 Sep 2026 16:36:27 +0000
+Message-ID: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604039/commits/34e9bf9ad5160d7b3ccf24b2704aeb487d2c12ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260930163627.dDetAFNNUR4JBw4a4ArQe2RoOagKEm7WaGbMGhUj4Rk@z>
+
+Closes #576280
+
+This PR targets staging-next because of the python-slugify and websocket-client updates which is each a mass rebuild.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- .../websocket-client/default.nix              | 25 ++++++++++++-------
- 1 file changed, 16 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/python-modules/websocket-client/default.nix b/pkgs/development/python-modules/websocket-client/default.nix
-index b531ae124a57..e06345dadb3a 100644
---- a/pkgs/development/python-modules/websocket-client/default.nix
-+++ b/pkgs/development/python-modules/websocket-client/default.nix
-@@ -1,21 +1,22 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   pytestCheckHook,
-   python-socks,
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "websocket-client";
-   version = "1.9.2";
-   pyproject = true;
- 
--  src = fetchPypi {
--    pname = "websocket_client";
--    inherit version;
--    hash = "sha256-D8tXVFhIvoaZLhKCGP2W3Yemdp/9salo3/eWMrhWBNA=";
-+  src = fetchFromGitHub {
-+    owner = "websocket-client";
-+    repo = "websocket-client";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-yqB+8PdMDixKYegLiaU/fYbYmpOcnvH/CFEYZTG9gUQ=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -27,16 +28,22 @@ buildPythonPackage rec {
-     ];
-   };
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlags = [
-+    "websocket/tests"
-+  ];
- 
-   pythonImportsCheck = [ "websocket" ];
- 
-   meta = {
-     description = "Websocket client for Python";
-     homepage = "https://github.com/websocket-client/websocket-client";
--    changelog = "https://github.com/websocket-client/websocket-client/blob/v${version}/ChangeLog";
-+    changelog = "https://github.com/websocket-client/websocket-client/blob/${finalAttrs.src.tag}/ChangeLog";
-     license = lib.licenses.lgpl21Plus;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "wsdump";
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/568727
+base-commit: 91138a7167dafb554f24ab73695ca205e92dab2b
