@@ -1,52 +1,86 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/22] python3Packages.async-upnp-client: 0.49.0 -> 0.49.1
-Date: Wed, 30 Sep 2026 16:36:33 +0000
-Message-ID: <568727.patch.814dea2a4650@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/22] python3Packages.audible: 0.10.0 -> 0.13.1
+Date: Wed, 30 Sep 2026 16:36:34 +0000
+Message-ID: <568727.patch.3ec77b73c892@nixpkgs.nixlore.dev>
 In-Reply-To: <568727@nixpkgs.nixlore.dev>
 References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/814dea2a4650baff4be00cbf3af7f1f5676ca206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/3ec77b73c892c3aaa04634e4458caad1745061cd
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260930163633.7uIcKiNexVhBbMwd9ZLorjbs5hdV-iKNlNKxsEM-xF4@z>
+Message-ID: <20260930163634.XOOyPYE_UCtq-c9-vzYQvFWRlgiZgCANC0bPA30mEqY@z>
 
-Diff: https://github.com/StevenLooman/async_upnp_client/compare/0.49.0...0.49.1
-
-Changelog: https://github.com/StevenLooman/async_upnp_client/blob/0.49.1/CHANGES.rst
+Diff: https://github.com/mkb79/Audible/compare/v0.10.0...v0.13.1
 ---
- .../python-modules/async-upnp-client/default.nix            | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/audible/default.nix        | 24 +++++++++++++------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/async-upnp-client/default.nix b/pkgs/development/python-modules/async-upnp-client/default.nix
-index 47415d79dd1f..6603bcbbb9e1 100644
---- a/pkgs/development/python-modules/async-upnp-client/default.nix
-+++ b/pkgs/development/python-modules/async-upnp-client/default.nix
-@@ -21,14 +21,14 @@
+diff --git a/pkgs/development/python-modules/audible/default.nix b/pkgs/development/python-modules/audible/default.nix
+index d7fcc4646f15..671595b9e35e 100644
+--- a/pkgs/development/python-modules/audible/default.nix
++++ b/pkgs/development/python-modules/audible/default.nix
+@@ -4,7 +4,7 @@
+   buildPythonPackage,
+ 
+   # build-system
+-  poetry-core,
++  hatchling,
+ 
+   # dependencies
+   beautifulsoup4,
+@@ -12,36 +12,46 @@
+   pbkdf2,
+   pillow,
+   pyaes,
++  pyasn1,
+   rsa,
+ 
+   # test dependencies
++  git-cliff,
++  gitMinimal,
+   pytestCheckHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "async-upnp-client";
--  version = "0.49.0";
-+  version = "0.49.1";
+   pname = "audible";
+-  version = "0.10.0";
++  version = "0.13.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "StevenLooman";
-     repo = "async_upnp_client";
-     tag = version;
--    hash = "sha256-JwGLw5xsUjcHL0tgJ2HezgkE0jIIjxwMo1L4Qp0MUgk=";
-+    hash = "sha256-nPuzZM5dCYFft4KHMYTPzQHn95YaJOef1jHOMdT+Qdo=";
+     owner = "mkb79";
+     repo = "Audible";
+     tag = "v${version}";
+-    hash = "sha256-ILGhjuPIxpRxu/dVDmz531FUgMWosk4P+onPJltuPIs=";
++    hash = "sha256-fXy9DNDguZgVklm8oG0iP9gaFfFGsjTdUpFMBt2arUc=";
    };
  
-   build-system = [ setuptools ];
-@@ -56,6 +56,8 @@ buildPythonPackage rec {
-   disabledTestPaths = [
-     # Tries to bind to multicast socket and fails to find proper interface
-     "tests/test_ssdp_listener.py"
-+    # no point in testing upstreams release workflow
-+    "tests/test_release.py"
+-  nativeBuildInputs = [ poetry-core ];
++  pythonRelaxDeps = [ "rsa" ];
+ 
+-  propagatedBuildInputs = [
+-    pillow
++  build-system = [ hatchling ];
++
++  dependencies = [
+     beautifulsoup4
+     httpx
+     pbkdf2
++    pillow
+     pyaes
++    pyasn1
+     rsa
    ];
  
-   pythonImportsCheck = [ "async_upnp_client" ];
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    git-cliff
++    gitMinimal
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "audible" ];
+ 
