@@ -1,79 +1,44 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/20] python3Packages.websocket-client: 1.9.0 -> 1.9.2
-Date: Wed, 30 Sep 2026 16:36:43 +0000
-Message-ID: <568727.patch.f968346958ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/20] music-assistant: use version numbers from cached package set instead of re-evaluating every package
+Date: Wed, 30 Sep 2026 16:36:44 +0000
+Message-ID: <568727.patch.388e752be9f9@nixpkgs.nixlore.dev>
 In-Reply-To: <568727@nixpkgs.nixlore.dev>
 References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/f968346958eaf4fa469586db2123cf353b87b8b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/388e752be9f9b9aa9ca43f74f900cd14d30585ee
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/websocket-client/websocket-client/blob/v1.9.2/ChangeLog
 ---
- .../websocket-client/default.nix              | 27 ++++++++++++-------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+ pkgs/by-name/mu/music-assistant/update-providers.py | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/websocket-client/default.nix b/pkgs/development/python-modules/websocket-client/default.nix
-index 0406163982b5..e06345dadb3a 100644
---- a/pkgs/development/python-modules/websocket-client/default.nix
-+++ b/pkgs/development/python-modules/websocket-client/default.nix
-@@ -1,21 +1,22 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   pytestCheckHook,
-   python-socks,
-   setuptools,
- }:
+diff --git a/pkgs/by-name/mu/music-assistant/update-providers.py b/pkgs/by-name/mu/music-assistant/update-providers.py
+index 1befe967b5ba..cf7325cde02b 100755
+--- a/pkgs/by-name/mu/music-assistant/update-providers.py
++++ b/pkgs/by-name/mu/music-assistant/update-providers.py
+@@ -196,9 +196,9 @@ def resolve_package_attribute(package: str) -> str:
+     return matches.pop()
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "websocket-client";
--  version = "1.9.0";
-+  version = "1.9.2";
-   pyproject = true;
  
--  src = fetchPypi {
--    pname = "websocket_client";
--    inherit version;
--    hash = "sha256-noE2JLbrYZmZqX3HlYRpIXwxdjErOhakvRvH4IpG7Jg=";
-+  src = fetchFromGitHub {
-+    owner = "websocket-client";
-+    repo = "websocket-client";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-yqB+8PdMDixKYegLiaU/fYbYmpOcnvH/CFEYZTG9gUQ=";
-   };
+-async def get_package_version(package: str) -> str:
+-    version = cast(str, await Nix.eval(f"{PACKAGE_SET}.{package}.version"))
+-    return version
++def get_package_version(package: str) -> str:
++    package_info = packageset_attributes()[f"{PACKAGE_SET}.{package}"]
++    return cast(str, package_info["version"])
  
-   build-system = [ setuptools ];
-@@ -27,16 +28,22 @@ buildPythonPackage rec {
-     ];
-   };
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlags = [
-+    "websocket/tests"
-+  ];
+ @dataclass
+@@ -238,7 +238,7 @@ async def resolve_providers(manifests) -> tuple[set, set]:
+                 provider.missing.append(requirement.name)
+                 continue
  
-   pythonImportsCheck = [ "websocket" ];
- 
-   meta = {
-     description = "Websocket client for Python";
-     homepage = "https://github.com/websocket-client/websocket-client";
--    changelog = "https://github.com/websocket-client/websocket-client/blob/v${version}/ChangeLog";
-+    changelog = "https://github.com/websocket-client/websocket-client/blob/${finalAttrs.src.tag}/ChangeLog";
-     license = lib.licenses.lgpl21Plus;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "wsdump";
-   };
--}
-+})
+-            version = await get_package_version(attr)
++            version = get_package_version(attr)
+             if version not in requirement.specifier:
+                 errors.append(f"{requirement} not satisfied by version {version}")
+         if manifest.domain in EXTRA_DEPS:
