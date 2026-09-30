@@ -1,128 +1,74 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/23] python3Packages.pywidevine: fix patch
-Date: Wed, 30 Sep 2026 16:36:41 +0000
-Message-ID: <568727.patch.b1b67ccff576@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/23] python3Packages.usearch: 2.26.0 -> 2.26.6
+Date: Wed, 30 Sep 2026 16:36:42 +0000
+Message-ID: <568727.patch.b830a686fbf3@nixpkgs.nixlore.dev>
 In-Reply-To: <568727@nixpkgs.nixlore.dev>
 References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/b1b67ccff5761fbd6ed29a25abd56d463701ce23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/b830a686fbf34db0034026ca4d2aae99b276e9a3
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260930163641.1wX-ynVMHYln__Nibt7KSHG6hX6p_b5YXCeb6Je3UsA@z>
+Message-ID: <20260930163642.OLn0hcngVWyWVWXxkMon9itNHGC1ac831D-E3Zrp-e0@z>
 
+Diff: https://github.com/unum-cloud/USearch/compare/v2.26.0...v2.26.6
+
+Changelog: https://github.com/unum-cloud/USearch/releases/tag/v2.26.6
 ---
- .../construct-2.10-compatibility.patch        | 101 ++++++++++++++++++
- 1 file changed, 101 insertions(+)
+ pkgs/by-name/us/usearch/package.nix                 | 4 ++--
+ pkgs/development/python-modules/usearch/default.nix | 4 ----
+ 2 files changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pywidevine/construct-2.10-compatibility.patch b/pkgs/development/python-modules/pywidevine/construct-2.10-compatibility.patch
-index dc83e11ae27c..b498fe396ab2 100644
---- a/pkgs/development/python-modules/pywidevine/construct-2.10-compatibility.patch
-+++ b/pkgs/development/python-modules/pywidevine/construct-2.10-compatibility.patch
-@@ -18,3 +18,104 @@
-          "type_" / CEnum(
-              Int8ub,
-              **{t.name: t.value for t in DeviceTypes}
-+--- a/pywidevine/pssh.py
-++++ b/pywidevine/pssh.py
-+@@ -88,21 +88,25 @@
-+                     if data_serialized != data:  # not actually a WidevinePsshData
-+                         raise DecodeError()
-+                     box = Box.parse(Box.build(dict(
-+-                        type=b"pssh",
-+-                        version=0,
-+-                        flags=0,
-+-                        system_ID=PSSH.SystemId.Widevine,
-+-                        init_data=data_serialized
-++                        type="pssh",
-++                        data=dict(
-++                            version=0,
-++                            flags=0,
-++                            system_ID=PSSH.SystemId.Widevine,
-++                            init_data=data_serialized
-++                        )
-+                     )))
-+                 except DecodeError:  # not a widevine cenc header
-+                     if "</WRMHEADER>".encode("utf-16-le") in data:
-+                         # TODO: Actually parse `data` as a PlayReadyHeader object and store that instead
-+                         box = Box.parse(Box.build(dict(
-+-                            type=b"pssh",
-+-                            version=0,
-+-                            flags=0,
-+-                            system_ID=PSSH.SystemId.PlayReady,
-+-                            init_data=data
-++                            type="pssh",
-++                            data=dict(
-++                                version=0,
-++                                flags=0,
-++                                system_ID=PSSH.SystemId.PlayReady,
-++                                init_data=data
-++                            )
-+                         )))
-+                     elif strict:
-+                         raise DecodeError(f"Could not parse data as a {Container} nor a {WidevinePsshData}.")
-+@@ -111,13 +115,17 @@
-+                         # The license server likely has something custom to parse it.
-+                         # See doc-string about Lenient mode for more information.
-+                         box = Box.parse(Box.build(dict(
-+-                            type=b"pssh",
-+-                            version=0,
-+-                            flags=0,
-+-                            system_ID=PSSH.SystemId.Widevine,
-+-                            init_data=data
-++                            type="pssh",
-++                            data=dict(
-++                                version=0,
-++                                flags=0,
-++                                system_ID=PSSH.SystemId.Widevine,
-++                                init_data=data
-++                            )
-+                         )))
-+ 
-++        # pymp4 exposes parsed box payload fields under ``data``.
-++        box = box.data if hasattr(box, "data") else box
-+         self.version = box.version
-+         self.flags = box.flags
-+         self.system_id = box.system_ID
-+@@ -184,12 +192,14 @@
-+                 )
-+ 
-+         pssh = cls(Box.parse(Box.build(dict(
-+-            type=b"pssh",
-+-            version=version,
-+-            flags=flags,
-+-            system_ID=system_id,
-+-            init_data=[init_data, b""][init_data is None]
-+-            # key_IDs should not be set yet
-++            type="pssh",
-++            data=dict(
-++                version=version,
-++                flags=flags,
-++                system_ID=system_id,
-++                init_data=[init_data, b""][init_data is None]
-++                # key_IDs should not be set yet
-++            )
-+         ))))
-+ 
-+         if key_ids:
-+@@ -284,12 +294,14 @@
-+     def dump(self) -> bytes:
-+         """Export the PSSH object as a full PSSH box in bytes form."""
-+         return Box.build(dict(
-+-            type=b"pssh",
-+-            version=self.version,
-+-            flags=self.flags,
-+-            system_ID=self.system_id,
-+-            key_IDs=self.key_ids if self.version == 1 and self.key_ids else None,
-+-            init_data=self.init_data
-++            type="pssh",
-++            data=dict(
-++                version=self.version,
-++                flags=self.flags,
-++                system_ID=self.system_id,
-++                key_IDs=self.key_ids if self.version == 1 and self.key_ids else None,
-++                init_data=self.init_data
-++            )
-+         ))
+diff --git a/pkgs/by-name/us/usearch/package.nix b/pkgs/by-name/us/usearch/package.nix
+index 6f90298d84a7..e7e5e5c2c47d 100644
+--- a/pkgs/by-name/us/usearch/package.nix
++++ b/pkgs/by-name/us/usearch/package.nix
+@@ -16,7 +16,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "usearch";
+-  version = "2.26.0";
++  version = "2.26.6";
+ 
+   outputs = [
+     "out"
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+     tag = "v${finalAttrs.version}";
+     # we need to use the pinned stringzilla because the now removed (or partially by levenshtein replaced) hamming_distance is being used.
+     fetchSubmodules = true;
+-    hash = "sha256-FsU/e8Aq+ARWV94c8MNJPL/edkde1Lj0cA3dOVrrm/0=";
++    hash = "sha256-NRYMJF8iexxAKDfcDgbDOF3G8dOMvedp4C8HydbYJRE=";
+   };
+ 
+   postPatch = ''
+diff --git a/pkgs/development/python-modules/usearch/default.nix b/pkgs/development/python-modules/usearch/default.nix
+index 46691817f450..efca2d35e8f1 100644
+--- a/pkgs/development/python-modules/usearch/default.nix
++++ b/pkgs/development/python-modules/usearch/default.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   buildPythonPackage,
+-  cmake,
+   numba,
+   numpy,
+   numkong,
+@@ -37,7 +36,6 @@ buildPythonPackage {
+   ];
+ 
+   build-system = [
+-    cmake
+     pybind11
+     setuptools
+   ];
+@@ -48,8 +46,6 @@ buildPythonPackage {
+     tqdm
+   ];
+ 
+-  dontUseCmakeConfigure = true;
+-
+   pythonImportsCheck = [ "usearch" ];
+ 
+   nativeCheckInputs = [
