@@ -1,51 +1,42 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/27] python3Packages.async-upnp-client: 0.49.0 -> 0.49.1
-Date: Wed, 30 Sep 2026 16:36:52 +0000
-Message-ID: <568727.patch.7c6002b5b0c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/27] python3Packages.yoto-api: 4.6.0 -> 4.6.1
+Date: Wed, 30 Sep 2026 16:36:53 +0000
+Message-ID: <568727.patch.58e54221f68b@nixpkgs.nixlore.dev>
 In-Reply-To: <568727@nixpkgs.nixlore.dev>
 References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/7c6002b5b0c84878678e0340540f6d9c8014033b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/58e54221f68bb3fc6e203faac6fa636900265dfb
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/StevenLooman/async_upnp_client/compare/0.49.0...0.49.1
+Diff: https://github.com/cdnninja/yoto_api/compare/v4.6.0...v4.6.1
 
-Changelog: https://github.com/StevenLooman/async_upnp_client/blob/0.49.1/CHANGES.rst
+Changelog: https://github.com/cdnninja/yoto_api/releases/tag/v4.6.1
 ---
- .../python-modules/async-upnp-client/default.nix            | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/yoto-api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/async-upnp-client/default.nix b/pkgs/development/python-modules/async-upnp-client/default.nix
-index 47415d79dd1f..6603bcbbb9e1 100644
---- a/pkgs/development/python-modules/async-upnp-client/default.nix
-+++ b/pkgs/development/python-modules/async-upnp-client/default.nix
-@@ -21,14 +21,14 @@
+diff --git a/pkgs/development/python-modules/yoto-api/default.nix b/pkgs/development/python-modules/yoto-api/default.nix
+index 7c77e8b137f3..17de7c75c554 100644
+--- a/pkgs/development/python-modules/yoto-api/default.nix
++++ b/pkgs/development/python-modules/yoto-api/default.nix
+@@ -9,14 +9,14 @@
  
- buildPythonPackage rec {
-   pname = "async-upnp-client";
--  version = "0.49.0";
-+  version = "0.49.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "yoto-api";
+-  version = "4.6.0";
++  version = "4.6.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "StevenLooman";
-     repo = "async_upnp_client";
-     tag = version;
--    hash = "sha256-JwGLw5xsUjcHL0tgJ2HezgkE0jIIjxwMo1L4Qp0MUgk=";
-+    hash = "sha256-nPuzZM5dCYFft4KHMYTPzQHn95YaJOef1jHOMdT+Qdo=";
+     owner = "cdnninja";
+     repo = "yoto_api";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cOMGr8+2tM8aiiP9peOhJphpJAR9NOfcC0+sTlAXzmM=";
++    hash = "sha256-i7ooY1pCVxsI9Yi3b1Pirjxr6Su1Wb8Oecxl3EM2/DQ=";
    };
  
    build-system = [ setuptools ];
-@@ -56,6 +56,8 @@ buildPythonPackage rec {
-   disabledTestPaths = [
-     # Tries to bind to multicast socket and fails to find proper interface
-     "tests/test_ssdp_listener.py"
-+    # no point in testing upstreams release workflow
-+    "tests/test_release.py"
-   ];
- 
-   pythonImportsCheck = [ "async_upnp_client" ];
