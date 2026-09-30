@@ -1,47 +1,52 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskellPackages.ghc-debug-brick: apply patches for brick 3.1
-Date: Sat, 19 Dec 2026 18:12:37 +0000
-Message-ID: <604748.patch.90cfe93e6cf0@nixpkgs.nixlore.dev>
-In-Reply-To: <604748@nixpkgs.nixlore.dev>
-References: <604748@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/22] music-assistant: 2.10.16 -> 2.11.0
+Date: Wed, 30 Sep 2026 16:36:27 +0000
+Message-ID: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604748/commits/90cfe93e6cf0faef35e5f3b20f4576ee69d2b03b
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260930163627.KJn2kM9NsN67OQHnOdSWXTd66Ti5WTs65hHuseg8MW4@z>
+
+Closes #576280
+
+This PR targets staging-next because of the python-slugify and websocket-client updates which is each a mass rebuild.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- .../haskell-modules/configuration-common.nix   | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8472613dc614..8c782a89271e 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1805,6 +1805,24 @@ with haskellLib;
-       relative = "ghc-debug-brick";
-       sha256 = "sha256-vBbzOhzKeqYss6+1NeGss4b3AWEbhpe+G3/Cno9pWtM";
-     })
-+    (fetchpatch {
-+      name = "add-source-repository-stanzas.patch";
-+      url = "https://gitlab.haskell.org/ghc/ghc-debug/-/commit/1bc4d507704ff033eba803ce23ec931d180e78b4.patch";
-+      relative = "ghc-debug-brick";
-+      sha256 = "sha256-TdA2bZFPHWTL0m10LZ85QhDbshJCUh2E8DVoWCEynt8=";
-+    })
-+    (fetchpatch {
-+      name = "format-cabal.patch";
-+      url = "https://gitlab.haskell.org/ghc/ghc-debug/-/commit/f69a20d955f75b0acdcec9632f7a6b73f89a7ee1.patch";
-+      relative = "ghc-debug-brick";
-+      sha256 = "sha256-/z8hc8+LJuPDgIOOC1ft4HHSKNzx9+p4Fmbd2kJm2g0=";
-+    })
-+    (fetchpatch {
-+      name = "support-brick-3.1.patch";
-+      url = "https://gitlab.haskell.org/ghc/ghc-debug/-/commit/94aa7fe1cd6b81666324f5af059dda5dff4e4562.patch";
-+      relative = "ghc-debug-brick";
-+      sha256 = "sha256-nfxRMCETA2AKvcxYrm1y1vAuwExhhLR0w6VLNxXPIgc=";
-+    })
-   ] super.ghc-debug-brick;
- 
-   # 2024-03-02: vty <5.39 - https://github.com/reflex-frp/reflex-ghci/pull/33
+GitHub: https://github.com/NixOS/nixpkgs/pull/568727
+base-commit: 8039c7d3e7b459747b46f10e09ccaa2792f45583
