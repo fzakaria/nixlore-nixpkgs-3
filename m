@@ -1,52 +1,236 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/22] music-assistant: 2.10.16 -> 2.11.1
-Date: Wed, 30 Sep 2026 16:36:27 +0000
-Message-ID: <568727@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/22] python3Packages.pydantic-monty_1: init at 1.7.0
+Date: Wed, 30 Sep 2026 16:36:41 +0000
+Message-ID: <568727.patch.3ff9bc36a61c@nixpkgs.nixlore.dev>
+In-Reply-To: <568727@nixpkgs.nixlore.dev>
+References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/3ff9bc36a61c1cd102059fb8456cc39d48b3f3e1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260930163627.Y8tvVTcyon_708WUdH4kDkne_SskxALBlem02LcsVM0@z>
-
-Closes #576280
-
-This PR targets staging-next because of the python-slugify and websocket-client updates which is each a mass rebuild.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568727
-base-commit: 8039c7d3e7b459747b46f10e09ccaa2792f45583
+ .../pydantic-monty-client/default.nix         | 79 +++++++++++++++++++
+ .../pydantic-monty-runtime/default.nix        | 53 +++++++++++++
+ .../pydantic-monty_1/default.nix              | 43 ++++++++++
+ pkgs/top-level/python-packages.nix            |  8 ++
+ 4 files changed, 183 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pydantic-monty-client/default.nix
+ create mode 100644 pkgs/development/python-modules/pydantic-monty-runtime/default.nix
+ create mode 100644 pkgs/development/python-modules/pydantic-monty_1/default.nix
+
+diff --git a/pkgs/development/python-modules/pydantic-monty-client/default.nix b/pkgs/development/python-modules/pydantic-monty-client/default.nix
+new file mode 100644
+index 000000000000..934bb9be2f73
+--- /dev/null
++++ b/pkgs/development/python-modules/pydantic-monty-client/default.nix
+@@ -0,0 +1,79 @@
++{
++  lib,
++  anyio,
++  aws-lc,
++  buildPythonPackage,
++  dirty-equals,
++  inline-snapshot,
++  opentelemetry-sdk,
++  pkg-config,
++  pydantic-monty-runtime,
++  pytest-examples,
++  pytest-pretty,
++  pytestCheckHook,
++  rustPlatform,
++  typing-extensions,
++  websockets,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "pydantic-monty-client";
++  inherit (pydantic-monty-runtime)
++    version
++    src
++    cargoDeps
++    cargoRoot
++    ;
++  pyproject = true;
++
++  sourceRoot = "${finalAttrs.src.name}/crates/monty-python";
++
++  env = {
++    inherit (pydantic-monty-runtime.env) CARGO_TARGET_DIR;
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
++
++  buildInputs = [
++    aws-lc
++  ];
++
++  dependencies = [ typing-extensions ];
++
++  pytestFlags = [
++    "-Wignore::pytest.PytestRemovedIn10Warning"
++  ];
++
++  disabledTestPaths = [
++    # runs ruff from their crate inputs, but fails with lint checks
++    "tests/test_readme_examples.py"
++    # timing sensitive
++    "tests/test_threading.py::test_parallel_exec_ext_functions"
++  ];
++
++  nativeCheckInputs = [
++    anyio
++    dirty-equals
++    inline-snapshot
++    pydantic-monty-runtime
++    opentelemetry-sdk
++    pytest-examples
++    pytest-pretty
++    pytestCheckHook
++    websockets
++  ];
++
++  pythonImportsCheck = [ "pydantic_monty" ];
++
++  meta = {
++    description = "Python client for the Monty sandbox";
++    homepage = "https://github.com/pydantic/monty/tree/main/crates/monty-python";
++    changelog = "https://github.com/pydantic/monty/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    inherit (pydantic-monty-runtime.meta) maintainers;
++  };
++})
+diff --git a/pkgs/development/python-modules/pydantic-monty-runtime/default.nix b/pkgs/development/python-modules/pydantic-monty-runtime/default.nix
+new file mode 100644
+index 000000000000..430ad592633f
+--- /dev/null
++++ b/pkgs/development/python-modules/pydantic-monty-runtime/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  buildPythonPackage,
++  pkg-config,
++  pydantic-monty_1,
++  rustPlatform,
++  zstd,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "pydantic-monty-runtime";
++  inherit (pydantic-monty_1) version src;
++  pyproject = true;
++
++  cargoRoot = "../..";
++  sourceRoot = "${finalAttrs.src.name}/crates/monty-runtime";
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs)
++      pname
++      src
++      version
++      cargoRoot
++      sourceRoot
++      ;
++    hash = "sha256-QpIaDsQtRFyZcDHv49U2OIC/WBRwFIUa1aKoUCXWv78=";
++  };
++
++  # The workspace root is outside of `sourceRoot`, hence not writable
++  env.CARGO_TARGET_DIR = "./target";
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
++
++  buildInputs = [
++    zstd
++  ];
++
++  nativeCheckInputs = [
++    rustPlatform.cargoCheckHook
++  ];
++
++  meta = {
++    description = "Monty CLI binary — spawned as worker subprocesses by pydantic-monty";
++    homepage = "https://github.com/pydantic/monty/blob/main/crates/monty-runtime";
++    changelog = "https://github.com/pydantic/monty/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    inherit (pydantic-monty_1.meta) maintainers;
++  };
++})
+diff --git a/pkgs/development/python-modules/pydantic-monty_1/default.nix b/pkgs/development/python-modules/pydantic-monty_1/default.nix
+new file mode 100644
+index 000000000000..07f1b9a88954
+--- /dev/null
++++ b/pkgs/development/python-modules/pydantic-monty_1/default.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  pydantic-monty-client,
++  pydantic-monty-runtime,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "pydantic-monty";
++  version = "1.7.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "pydantic";
++    repo = "monty";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-vF9QwFyJXpxWPvlonnJnd83Wfk4Z4y2f+nWGm6x+MEU=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/packages/pydantic-monty";
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    pydantic-monty-client
++    pydantic-monty-runtime
++  ];
++
++  # tests are in the subpackages
++  doCheck = false;
++
++  pythonImportsCheck = [ "pydantic_monty" ];
++
++  meta = {
++    description = "Monty, the Python sandbox: bindings plus the worker binary";
++    homepage = "https://github.com/pydantic/monty/tree/main/packages/pydantic-monty";
++    changelog = "https://github.com/pydantic/monty/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ squat ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 61f02045235b..0d491a6fcc48 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15152,6 +15152,14 @@ self: super: with self; {
+     inherit (pkgs) zstd;
+   };
+ 
++  pydantic-monty-client = callPackage ../development/python-modules/pydantic-monty-client { };
++
++  pydantic-monty-runtime = callPackage ../development/python-modules/pydantic-monty-runtime {
++    inherit (pkgs) zstd;
++  };
++
++  pydantic-monty_1 = callPackage ../development/python-modules/pydantic-monty_1 { };
++
+   pydantic-scim = callPackage ../development/python-modules/pydantic-scim { };
+ 
+   pydantic-settings = callPackage ../development/python-modules/pydantic-settings { };
