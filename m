@@ -1,42 +1,42 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/27] python3Packages.aioslimproto: 3.6.12 -> 3.6.13
-Date: Wed, 30 Sep 2026 16:36:31 +0000
-Message-ID: <568727.patch.0c77b94ad01f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/27] python3Packages.alexapy: 1.35.0 -> 1.40.0
+Date: Wed, 30 Sep 2026 16:36:32 +0000
+Message-ID: <568727.patch.ca6754cfd373@nixpkgs.nixlore.dev>
 In-Reply-To: <568727@nixpkgs.nixlore.dev>
 References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/0c77b94ad01fb9918e36ee38df57d399ce93a7f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/ca6754cfd3735688524c4768311825a2063396af
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/music-assistant/aioslimproto/compare/3.6.12...3.6.13
+Diff: https://gitlab.com/keatontaylor/alexapy/-/compare/v1.35.0...1.40.0
 
-Changelog: https://github.com/music-assistant/aioslimproto/releases/tag/3.6.13
+Changelog: https://gitlab.com/keatontaylor/alexapy/-/blob/v1.40.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/aioslimproto/default.nix | 4 ++--
+ pkgs/development/python-modules/alexapy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioslimproto/default.nix b/pkgs/development/python-modules/aioslimproto/default.nix
-index 706944a2c09d..ba8ddf200292 100644
---- a/pkgs/development/python-modules/aioslimproto/default.nix
-+++ b/pkgs/development/python-modules/aioslimproto/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/alexapy/default.nix b/pkgs/development/python-modules/alexapy/default.nix
+index 807572269ca8..f9747f751ca7 100644
+--- a/pkgs/development/python-modules/alexapy/default.nix
++++ b/pkgs/development/python-modules/alexapy/default.nix
+@@ -18,14 +18,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "aioslimproto";
--  version = "3.6.12";
-+  version = "3.6.13";
+   pname = "alexapy";
+-  version = "1.35.0";
++  version = "1.40.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "music-assistant";
-     repo = "aioslimproto";
-     tag = finalAttrs.version;
--    hash = "sha256-y7On/Qyunmey3S4v2FsuBD6rmTMapd7D+aTBgtkRXjM=";
-+    hash = "sha256-i1GRUPCGqcJWBoZnwQfDYM9lQkoXXaZeFJBnyvghPlc=";
+   src = fetchFromGitLab {
+     owner = "keatontaylor";
+     repo = "alexapy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LIjO/79Tk3JhbDD/ZTfy8wCiEc1P9HuukgMjIBt7PVw=";
++    hash = "sha256-724euigfnJw4rojPEGnztPanf+0FIKRI9mQtaJTVXf0=";
    };
  
-   nativeBuildInputs = [
+   pythonRelaxDeps = [ "aiofiles" ];
