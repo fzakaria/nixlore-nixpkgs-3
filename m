@@ -1,40 +1,73 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/20] python3Packages.rokuecp: fix test execution
-Date: Wed, 30 Sep 2026 16:36:41 +0000
-Message-ID: <568727.patch.e618e72e60ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/20] python3Packages.usearch: 2.26.0 -> 2.26.6
+Date: Wed, 30 Sep 2026 16:36:42 +0000
+Message-ID: <568727.patch.570ab3483dc4@nixpkgs.nixlore.dev>
 In-Reply-To: <568727@nixpkgs.nixlore.dev>
 References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/e618e72e60eacfae6e5a240376420f3808f75715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/570ab3483dc4202e7f69a981e86613bc51746af4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rokuecp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/unum-cloud/USearch/compare/v2.26.0...v2.26.6
 
-diff --git a/pkgs/development/python-modules/rokuecp/default.nix b/pkgs/development/python-modules/rokuecp/default.nix
-index 811e834918ab..f67e0c0a8ba0 100644
---- a/pkgs/development/python-modules/rokuecp/default.nix
-+++ b/pkgs/development/python-modules/rokuecp/default.nix
-@@ -11,7 +11,7 @@
-   pytest-asyncio,
-   pytest-cov-stub,
-   pytest-freezegun,
--  pytestCheckHook,
-+  pytest8_3CheckHook,
-   xmltodict,
-   yarl,
- }:
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
-     pytest-asyncio
-     pytest-cov-stub
-     pytest-freezegun
--    pytestCheckHook
-+    pytest8_3CheckHook
+Changelog: https://github.com/unum-cloud/USearch/releases/tag/v2.26.6
+---
+ pkgs/by-name/us/usearch/package.nix                 | 4 ++--
+ pkgs/development/python-modules/usearch/default.nix | 4 ----
+ 2 files changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/us/usearch/package.nix b/pkgs/by-name/us/usearch/package.nix
+index 6f90298d84a7..e7e5e5c2c47d 100644
+--- a/pkgs/by-name/us/usearch/package.nix
++++ b/pkgs/by-name/us/usearch/package.nix
+@@ -16,7 +16,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "usearch";
+-  version = "2.26.0";
++  version = "2.26.6";
+ 
+   outputs = [
+     "out"
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+     tag = "v${finalAttrs.version}";
+     # we need to use the pinned stringzilla because the now removed (or partially by levenshtein replaced) hamming_distance is being used.
+     fetchSubmodules = true;
+-    hash = "sha256-FsU/e8Aq+ARWV94c8MNJPL/edkde1Lj0cA3dOVrrm/0=";
++    hash = "sha256-NRYMJF8iexxAKDfcDgbDOF3G8dOMvedp4C8HydbYJRE=";
+   };
+ 
+   postPatch = ''
+diff --git a/pkgs/development/python-modules/usearch/default.nix b/pkgs/development/python-modules/usearch/default.nix
+index 46691817f450..efca2d35e8f1 100644
+--- a/pkgs/development/python-modules/usearch/default.nix
++++ b/pkgs/development/python-modules/usearch/default.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   buildPythonPackage,
+-  cmake,
+   numba,
+   numpy,
+   numkong,
+@@ -37,7 +36,6 @@ buildPythonPackage {
    ];
  
-   disabledTests = [
+   build-system = [
+-    cmake
+     pybind11
+     setuptools
+   ];
+@@ -48,8 +46,6 @@ buildPythonPackage {
+     tqdm
+   ];
+ 
+-  dontUseCmakeConfigure = true;
+-
+   pythonImportsCheck = [ "usearch" ];
+ 
+   nativeCheckInputs = [
