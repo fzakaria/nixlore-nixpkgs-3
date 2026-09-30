@@ -1,26 +1,42 @@
-From: "anund" <anund@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.2.3_=E2=86=92_10.1?=
-Date: Fri, 18 Dec 2026 02:36:00 +0000
-Message-ID: <563157.c7828229785@nixpkgs.nixlore.dev>
-In-Reply-To: <563157@nixpkgs.nixlore.dev>
-References: <563157@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/23] airplay-cli: 0.5.19 -> 0.5.29
+Date: Wed, 30 Sep 2026 16:36:28 +0000
+Message-ID: <568727.patch.be6e0615c9bb@nixpkgs.nixlore.dev>
+In-Reply-To: <568727@nixpkgs.nixlore.dev>
+References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563157#issuecomment-7828229785
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/be6e0615c9bb8896d1a5aec2b1e88e070cbebada
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218023600.FpbW1tc6w2Q2vUtoKE85USeEwmO8dzv35ZAr87ok-Qc@z>
+Message-ID: <20260930163628.9jImL2cQZRWrzzbdQPq2w97rOiguq3a_HVIT6uE3yHA@z>
 
-https://github.com/NixOS/nixpkgs/pull/598757 progresses. Follow up work:
-- run a 10.1 update and added llvm work to support llvm 24 base version on llvm 23
-- run a 10.2 update on the 10.1 update (maybe same PR, different commits)
-- https://github.com/NixOS/nixpkgs/pull/600067 -> requires a different change to work for /10, enable `rocshmem` for `rccl` 
-- ollama update to allow building against 10 (ollama does not currently support 10 officially)
-- torch update to allow working with 10
-- vllm and related packages update to 10 support
-  - https://github.com/NixOS/nixpkgs/pull/600068
-  - https://github.com/NixOS/nixpkgs/pull/592609 (seems to make assumptions about flydsl being present)
-- `spirv` support via `spirv-llvm-translator` rocm fork
-- test fixes for `hipblaslt`, `rocfft`, `hipfft` https://github.com/NixOS/nixpkgs/pull/598757#issuecomment-7684343809
+Diff: https://github.com/music-assistant/airplay-cli/compare/v0.5.19...v0.5.29
+---
+ pkgs/by-name/ai/airplay-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ai/airplay-cli/package.nix b/pkgs/by-name/ai/airplay-cli/package.nix
+index 00f24f578e26..42e5f0b265af 100644
+--- a/pkgs/by-name/ai/airplay-cli/package.nix
++++ b/pkgs/by-name/ai/airplay-cli/package.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "airplay-cli";
+   # nixpkgs-update: no auto update
+   # updated together with music-assistant
+-  version = "0.5.19";
++  version = "0.5.29";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # https://github.com/music-assistant/server/blob/stable/Dockerfile#L7
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-hksEH/VRHNColJYqpXHZ3BVHSGUU8fsYtM3zVQAi7PY=";
++    hash = "sha256-wbJordW5xkJK7LiBDTuYM/AmL+0+VISJuAlJEa+sRDw=";
+   };
+ 
+   postPatch = ''
