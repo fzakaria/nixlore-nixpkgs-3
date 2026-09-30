@@ -1,27 +1,35 @@
 From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] docs: Mention more shell functions in `stdenv`
-Date: Wed, 30 Sep 2026 10:27:00 +0000
-Message-ID: <543787.rc4143568821@nixpkgs.nixlore.dev>
-In-Reply-To: <543787.patch.d11559feca8d@nixpkgs.nixlore.dev>
-References: <543787@nixpkgs.nixlore.dev> <543787.patch.d11559feca8d@nixpkgs.nixlore.dev>
+Date: Wed, 30 Sep 2026 10:38:38 +0000
+Message-ID: <543787.rc4143655307@nixpkgs.nixlore.dev>
+In-Reply-To: <543787.patch.6045e1a31ac0@nixpkgs.nixlore.dev>
+References: <543787@nixpkgs.nixlore.dev> <543787.patch.6045e1a31ac0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543787#discussion_r4143568821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543787#discussion_r4143655307
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260930102700.kRk0MoKbXiqOb-ZabsHIe_s8IFya5HwbjUBe7AMldS8@z>
+Message-ID: <20260930103838.oRmNXoDR9RG_0ymCkYVDQJ8MGIBR_VBiiz_1SV2DS6U@z>
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -200,6 +200,11 @@ _logHook() {
->  # were added, stopping if any fails (returns a non-zero exit
->  # code). The hooks for <hookName> are the shell function or variable
->  # <hookName>, and the values of the shell array ‘<hookName>Hooks’.
-> +#
-> +# Documented in:
-> +# - source: `doc/stdenv/stdenv.chapter.md`
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -1224,10 +1224,19 @@ Example removing all references to the compiler in the output:
+> 
+>  ### `runHook` \<hook\> {#fun-runHook}
+> 
+> -Execute \<hook\> and the values in the array associated with it. The array's name is determined by removing `Hook` from the end of \<hook\> and appending `Hooks`.
+> +Execute \<hook\> and the values in the array associated with it. The array's name is determined by removing `Hook` from the end of \<hook\> and appending `Hooks`. Execution aborts on the first failing hook.
 
-This will be outdated soon-ish as we move the stuff around and rename files. 
-At least reduce the amount of references. Maybe keep only the file path reference.
-Since the URL depends on a lot of external factors. Same for the other comments below.
+How about showing the pattern in an example? 
+
+```suggestion
+`runHook preBuild` runs, in order:
+
+1. `preBuild` 
+2. each entry in `preBuildHooks`
+
+It stops at the first failure.
+
+Likewiese, `runHook envHook` runs `envHook`, then each entry in `envHooks`
+```
