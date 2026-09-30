@@ -1,42 +1,44 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/22] python3Packages.yoto-api: 4.6.0 -> 4.6.1
-Date: Wed, 30 Sep 2026 16:36:45 +0000
-Message-ID: <568727.patch.b9904aec4c95@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/22] music-assistant: use version numbers from cached package set instead of re-evaluating every package
+Date: Wed, 30 Sep 2026 16:36:46 +0000
+Message-ID: <568727.patch.7d219b5286c1@nixpkgs.nixlore.dev>
 In-Reply-To: <568727@nixpkgs.nixlore.dev>
 References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/b9904aec4c9573a11792c527846a613b10193210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/7d219b5286c140f4cae5521d5ac37e5b91394fb6
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cdnninja/yoto_api/compare/v4.6.0...v4.6.1
-
-Changelog: https://github.com/cdnninja/yoto_api/releases/tag/v4.6.1
 ---
- pkgs/development/python-modules/yoto-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mu/music-assistant/update-providers.py | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yoto-api/default.nix b/pkgs/development/python-modules/yoto-api/default.nix
-index 7c77e8b137f3..17de7c75c554 100644
---- a/pkgs/development/python-modules/yoto-api/default.nix
-+++ b/pkgs/development/python-modules/yoto-api/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/by-name/mu/music-assistant/update-providers.py b/pkgs/by-name/mu/music-assistant/update-providers.py
+index 1befe967b5ba..cf7325cde02b 100755
+--- a/pkgs/by-name/mu/music-assistant/update-providers.py
++++ b/pkgs/by-name/mu/music-assistant/update-providers.py
+@@ -196,9 +196,9 @@ def resolve_package_attribute(package: str) -> str:
+     return matches.pop()
  
- buildPythonPackage (finalAttrs: {
-   pname = "yoto-api";
--  version = "4.6.0";
-+  version = "4.6.1";
-   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "cdnninja";
-     repo = "yoto_api";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cOMGr8+2tM8aiiP9peOhJphpJAR9NOfcC0+sTlAXzmM=";
-+    hash = "sha256-i7ooY1pCVxsI9Yi3b1Pirjxr6Su1Wb8Oecxl3EM2/DQ=";
-   };
+-async def get_package_version(package: str) -> str:
+-    version = cast(str, await Nix.eval(f"{PACKAGE_SET}.{package}.version"))
+-    return version
++def get_package_version(package: str) -> str:
++    package_info = packageset_attributes()[f"{PACKAGE_SET}.{package}"]
++    return cast(str, package_info["version"])
  
-   build-system = [ setuptools ];
+ 
+ @dataclass
+@@ -238,7 +238,7 @@ async def resolve_providers(manifests) -> tuple[set, set]:
+                 provider.missing.append(requirement.name)
+                 continue
+ 
+-            version = await get_package_version(attr)
++            version = get_package_version(attr)
+             if version not in requirement.specifier:
+                 errors.append(f"{requirement} not satisfied by version {version}")
+         if manifest.domain in EXTRA_DEPS:
