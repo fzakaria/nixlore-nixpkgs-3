@@ -1,46 +1,42 @@
-From: "fraggerfox" <fraggerfox@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yopass: 16.2.0 -> 17.1.0
-Date: Sun, 20 Dec 2026 21:36:14 +0000
-Message-ID: <605229@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] music-assistant: 2.10.16 -> 2.11.1
+Date: Wed, 30 Sep 2026 16:36:27 +0000
+Message-ID: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605229
-X-GitHub-Login: fraggerfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220213614.N_rKeugVB-qyVgYtWY9t2X4lGmpuGuQvowl2RWmwdfo@z>
+Message-ID: <20260930163627.deoXTnDlkRndZ7kgg8u7NMQXfdxuEfAf2cXnmhKPoLI@z>
 
+Closes #576280
 
-Upstream has deprecated and removed the Golang based server, now both CLI and the Server are in Rust.
-- https://github.com/jhaals/yopass/releases/tag/17.1.0
-
-Other changes since 16.2.0
-- https://github.com/jhaals/yopass/releases/tag/16.3.0
-- https://github.com/jhaals/yopass/releases/tag/17.0.0
+This PR targets staging-next because of the python-slugify and websocket-client updates which is each a mass rebuild.
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
+- NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
@@ -50,9 +46,7 @@ Other changes since 16.2.0
 [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605229
-base-commit: 232acd26611256edb6500593680f7ed968b21c51
+GitHub: https://github.com/NixOS/nixpkgs/pull/568727
+base-commit: d533ad1772f643d9e52119d6b71ea73943d7c3c4
