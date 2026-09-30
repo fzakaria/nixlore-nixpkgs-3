@@ -1,40 +1,92 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/21] python3Packages.bandcamp-async-api: 0.3.0 -> 0.4.0
-Date: Wed, 30 Sep 2026 16:36:36 +0000
-Message-ID: <568727.patch.e51a99336c59@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/21] python3Packages.chardet_7: init at 7.7.0
+Date: Wed, 30 Sep 2026 16:36:37 +0000
+Message-ID: <568727.patch.fde43a3e23c3@nixpkgs.nixlore.dev>
 In-Reply-To: <568727@nixpkgs.nixlore.dev>
 References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/e51a99336c59114dfcdbd40bd7017a62e57637e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/fde43a3e23c3666c5183da5a290fad2f74bb423b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ALERTua/bandcamp_async_api/compare/0.3.0...0.4.0
 ---
- .../development/python-modules/bandcamp-async-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/chardet/7.nix | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/chardet/7.nix
 
-diff --git a/pkgs/development/python-modules/bandcamp-async-api/default.nix b/pkgs/development/python-modules/bandcamp-async-api/default.nix
-index 9ec9569231fd..60f9afb56804 100644
---- a/pkgs/development/python-modules/bandcamp-async-api/default.nix
-+++ b/pkgs/development/python-modules/bandcamp-async-api/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/chardet/7.nix b/pkgs/development/python-modules/chardet/7.nix
+new file mode 100644
+index 000000000000..b3dff7f49f5d
+--- /dev/null
++++ b/pkgs/development/python-modules/chardet/7.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatch-vcs,
++  hatchling,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "chardet";
++  version = "7.7.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "chardet";
++    repo = "chardet";
++    tag = finalAttrs.version;
++    hash = "sha256-AwyQ5+vNMINdkJBHHq8dBa4br3TA4hpYMK9E82zrC6U=";
++  };
++
++  build-system = [
++    hatch-vcs
++    hatchling
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    ln -s ${
++      fetchFromGitHub {
++        name = "chardet-test-data-${finalAttrs.version}";
++        owner = "chardet";
++        repo = "test-data";
++        tag = finalAttrs.version;
++        hash = "sha256-JZjRfUb+8a1crXbCxmcT2ZzWvNt+Ln6fM0c18kUrDsY=";
++      }
++    } tests/data
++  '';
++
++  pythonImportsCheck = [ "chardet" ];
++
++  meta = {
++    changelog = "https://github.com/chardet/chardet/releases/tag/${finalAttrs.src.tag}";
++    description = "Universal encoding detector";
++    mainProgram = "chardetect";
++    homepage = "https://github.com/chardet/chardet";
++    license = lib.licenses.bsd0;
++    maintainers = [ ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 93465540a814..88287c0a2537 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3160,6 +3160,8 @@ self: super: with self; {
  
- buildPythonPackage (finalAttrs: {
-   pname = "bandcamp-async-api";
--  version = "0.3.0";
-+  version = "0.4.0";
-   pyproject = true;
+   chardet_5 = callPackage ../development/python-modules/chardet/5.nix { };
  
-   src = fetchFromGitHub {
-     owner = "ALERTua";
-     repo = "bandcamp_async_api";
-     tag = finalAttrs.version;
--    hash = "sha256-MEMJcHR5/2RvkAIBjBuePOQ5vEu7hs+vTi8DO5nRY4o=";
-+    hash = "sha256-kh8txPn6sunfwJpYfxkYyxAjxt+fPyjIzMbVROpUdr0=";
-   };
++  chardet_7 = callPackage ../development/python-modules/chardet/7.nix { };
++
+   charset-normalizer = callPackage ../development/python-modules/charset-normalizer { };
  
-   build-system = [
+   chat-downloader = callPackage ../development/python-modules/chat-downloader { };
