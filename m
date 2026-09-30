@@ -1,81 +1,128 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/24] python3Packages.python-slugify: 8.0.4 -> 9.1.3
-Date: Wed, 30 Sep 2026 16:36:41 +0000
-Message-ID: <568727.patch.83315cd3fbe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/24] python3Packages.pywidevine: fix patch
+Date: Wed, 30 Sep 2026 16:36:42 +0000
+Message-ID: <568727.patch.ae9ec0a80633@nixpkgs.nixlore.dev>
 In-Reply-To: <568727@nixpkgs.nixlore.dev>
 References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/83315cd3fbe34436b5b357e436741bc340e01776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/ae9ec0a806332d8c4a19b5ed7b8d737f43727e4f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260930163641.Cjahdp7JZnlYfbP2ma8hble5yBuBUzi3yVlD4poTLS0@z>
+Message-ID: <20260930163642.eeKMDkFIRn7IG9UBRG3Yk06E7sNAhJfIV9WNuUP53hs@z>
 
-Diff: https://github.com/un33k/python-slugify/compare/v8.0.4...v9.1.3
-
-Changelog: https://github.com/un33k/python-slugify/blob/v9.1.3/CHANGELOG.md
 ---
- .../python-modules/python-slugify/default.nix | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ .../construct-2.10-compatibility.patch        | 101 ++++++++++++++++++
+ 1 file changed, 101 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-slugify/default.nix b/pkgs/development/python-modules/python-slugify/default.nix
-index ebc6ccf96c6b..17c1f6192e85 100644
---- a/pkgs/development/python-modules/python-slugify/default.nix
-+++ b/pkgs/development/python-modules/python-slugify/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  anyascii,
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytestCheckHook,
-@@ -8,38 +9,37 @@
-   unidecode,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "python-slugify";
--  version = "8.0.4";
-+  version = "9.1.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "un33k";
-     repo = "python-slugify";
--    tag = "v${version}";
--    hash = "sha256-zReUMIkItnDot3XyYCoPUNHrrAllbClWFYcxdTy3A30=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-bCOsExVFv+R4T6HQcJK3biyIHOXf5Ax8ZA9jQfno8v4=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [ text-unidecode ];
-+  dependencies = [ text-unidecode ];
- 
-   optional-dependencies = {
-+    anyascii = [ anyascii ];
-     unidecode = [ unidecode ];
-   };
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  enabledTestPaths = [ "test.py" ];
--
-   pythonImportsCheck = [ "slugify" ];
- 
-   meta = {
-     description = "Python Slugify application that handles Unicode";
-     mainProgram = "slugify";
-     homepage = "https://github.com/un33k/python-slugify";
--    changelog = "https://github.com/un33k/python-slugify/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/un33k/python-slugify/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+diff --git a/pkgs/development/python-modules/pywidevine/construct-2.10-compatibility.patch b/pkgs/development/python-modules/pywidevine/construct-2.10-compatibility.patch
+index dc83e11ae27c..b498fe396ab2 100644
+--- a/pkgs/development/python-modules/pywidevine/construct-2.10-compatibility.patch
++++ b/pkgs/development/python-modules/pywidevine/construct-2.10-compatibility.patch
+@@ -18,3 +18,104 @@
+          "type_" / CEnum(
+              Int8ub,
+              **{t.name: t.value for t in DeviceTypes}
++--- a/pywidevine/pssh.py
+++++ b/pywidevine/pssh.py
++@@ -88,21 +88,25 @@
++                     if data_serialized != data:  # not actually a WidevinePsshData
++                         raise DecodeError()
++                     box = Box.parse(Box.build(dict(
++-                        type=b"pssh",
++-                        version=0,
++-                        flags=0,
++-                        system_ID=PSSH.SystemId.Widevine,
++-                        init_data=data_serialized
+++                        type="pssh",
+++                        data=dict(
+++                            version=0,
+++                            flags=0,
+++                            system_ID=PSSH.SystemId.Widevine,
+++                            init_data=data_serialized
+++                        )
++                     )))
++                 except DecodeError:  # not a widevine cenc header
++                     if "</WRMHEADER>".encode("utf-16-le") in data:
++                         # TODO: Actually parse `data` as a PlayReadyHeader object and store that instead
++                         box = Box.parse(Box.build(dict(
++-                            type=b"pssh",
++-                            version=0,
++-                            flags=0,
++-                            system_ID=PSSH.SystemId.PlayReady,
++-                            init_data=data
+++                            type="pssh",
+++                            data=dict(
+++                                version=0,
+++                                flags=0,
+++                                system_ID=PSSH.SystemId.PlayReady,
+++                                init_data=data
+++                            )
++                         )))
++                     elif strict:
++                         raise DecodeError(f"Could not parse data as a {Container} nor a {WidevinePsshData}.")
++@@ -111,13 +115,17 @@
++                         # The license server likely has something custom to parse it.
++                         # See doc-string about Lenient mode for more information.
++                         box = Box.parse(Box.build(dict(
++-                            type=b"pssh",
++-                            version=0,
++-                            flags=0,
++-                            system_ID=PSSH.SystemId.Widevine,
++-                            init_data=data
+++                            type="pssh",
+++                            data=dict(
+++                                version=0,
+++                                flags=0,
+++                                system_ID=PSSH.SystemId.Widevine,
+++                                init_data=data
+++                            )
++                         )))
++ 
+++        # pymp4 exposes parsed box payload fields under ``data``.
+++        box = box.data if hasattr(box, "data") else box
++         self.version = box.version
++         self.flags = box.flags
++         self.system_id = box.system_ID
++@@ -184,12 +192,14 @@
++                 )
++ 
++         pssh = cls(Box.parse(Box.build(dict(
++-            type=b"pssh",
++-            version=version,
++-            flags=flags,
++-            system_ID=system_id,
++-            init_data=[init_data, b""][init_data is None]
++-            # key_IDs should not be set yet
+++            type="pssh",
+++            data=dict(
+++                version=version,
+++                flags=flags,
+++                system_ID=system_id,
+++                init_data=[init_data, b""][init_data is None]
+++                # key_IDs should not be set yet
+++            )
++         ))))
++ 
++         if key_ids:
++@@ -284,12 +294,14 @@
++     def dump(self) -> bytes:
++         """Export the PSSH object as a full PSSH box in bytes form."""
++         return Box.build(dict(
++-            type=b"pssh",
++-            version=self.version,
++-            flags=self.flags,
++-            system_ID=self.system_id,
++-            key_IDs=self.key_ids if self.version == 1 and self.key_ids else None,
++-            init_data=self.init_data
+++            type="pssh",
+++            data=dict(
+++                version=self.version,
+++                flags=self.flags,
+++                system_ID=self.system_id,
+++                key_IDs=self.key_ids if self.version == 1 and self.key_ids else None,
+++                init_data=self.init_data
+++            )
++         ))
