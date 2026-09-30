@@ -1,42 +1,51 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/22] python3Packages.alexapy: 1.35.0 -> 1.40.1
-Date: Wed, 30 Sep 2026 16:36:32 +0000
-Message-ID: <568727.patch.afe3abba8896@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/22] python3Packages.async-upnp-client: 0.49.0 -> 0.49.1
+Date: Wed, 30 Sep 2026 16:36:33 +0000
+Message-ID: <568727.patch.9cd7f45f1382@nixpkgs.nixlore.dev>
 In-Reply-To: <568727@nixpkgs.nixlore.dev>
 References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/afe3abba8896bf8e1dde406762e409fb20eb23ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/9cd7f45f13824037662abd686289b33753ef189d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/keatontaylor/alexapy/-/compare/v1.35.0...1.40.1
+Diff: https://github.com/StevenLooman/async_upnp_client/compare/0.49.0...0.49.1
 
-Changelog: https://gitlab.com/keatontaylor/alexapy/-/blob/v1.40.0/CHANGELOG.md
+Changelog: https://github.com/StevenLooman/async_upnp_client/blob/0.49.1/CHANGES.rst
 ---
- pkgs/development/python-modules/alexapy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/async-upnp-client/default.nix            | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/alexapy/default.nix b/pkgs/development/python-modules/alexapy/default.nix
-index 807572269ca8..a099dbc590b0 100644
---- a/pkgs/development/python-modules/alexapy/default.nix
-+++ b/pkgs/development/python-modules/alexapy/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/async-upnp-client/default.nix b/pkgs/development/python-modules/async-upnp-client/default.nix
+index 47415d79dd1f..6603bcbbb9e1 100644
+--- a/pkgs/development/python-modules/async-upnp-client/default.nix
++++ b/pkgs/development/python-modules/async-upnp-client/default.nix
+@@ -21,14 +21,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "alexapy";
--  version = "1.35.0";
-+  version = "1.40.1";
+ buildPythonPackage rec {
+   pname = "async-upnp-client";
+-  version = "0.49.0";
++  version = "0.49.1";
    pyproject = true;
  
-   src = fetchFromGitLab {
-     owner = "keatontaylor";
-     repo = "alexapy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LIjO/79Tk3JhbDD/ZTfy8wCiEc1P9HuukgMjIBt7PVw=";
-+    hash = "sha256-jnqE41eL3SHOpSb6q97yGVkr8k+aEsr9lr0EfcOMffE=";
+   src = fetchFromGitHub {
+     owner = "StevenLooman";
+     repo = "async_upnp_client";
+     tag = version;
+-    hash = "sha256-JwGLw5xsUjcHL0tgJ2HezgkE0jIIjxwMo1L4Qp0MUgk=";
++    hash = "sha256-nPuzZM5dCYFft4KHMYTPzQHn95YaJOef1jHOMdT+Qdo=";
    };
  
-   pythonRelaxDeps = [ "aiofiles" ];
+   build-system = [ setuptools ];
+@@ -56,6 +56,8 @@ buildPythonPackage rec {
+   disabledTestPaths = [
+     # Tries to bind to multicast socket and fails to find proper interface
+     "tests/test_ssdp_listener.py"
++    # no point in testing upstreams release workflow
++    "tests/test_release.py"
+   ];
+ 
+   pythonImportsCheck = [ "async_upnp_client" ];
