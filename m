@@ -1,85 +1,64 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/22] python3Packages.audible: 0.10.0 -> 0.13.1
-Date: Wed, 30 Sep 2026 16:36:34 +0000
-Message-ID: <568727.patch.d083678582f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/22] python3Packages.authcaptureproxy: fix tests under current aiohttp
+Date: Wed, 30 Sep 2026 16:36:35 +0000
+Message-ID: <568727.patch.c8605543a13f@nixpkgs.nixlore.dev>
 In-Reply-To: <568727@nixpkgs.nixlore.dev>
 References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/d083678582f7495891ada74f5a3f0bd1617ff6de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/c8605543a13fc740746a2fc94e8a85867ae26d6c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mkb79/Audible/compare/v0.10.0...v0.13.1
 ---
- .../python-modules/audible/default.nix        | 24 +++++++++++++------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+ .../authcaptureproxy/aiohttp-comp.diff          | 17 +++++++++++++++++
+ .../python-modules/authcaptureproxy/default.nix |  9 +++++++--
+ 2 files changed, 24 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/python-modules/authcaptureproxy/aiohttp-comp.diff
 
-diff --git a/pkgs/development/python-modules/audible/default.nix b/pkgs/development/python-modules/audible/default.nix
-index d7fcc4646f15..671595b9e35e 100644
---- a/pkgs/development/python-modules/audible/default.nix
-+++ b/pkgs/development/python-modules/audible/default.nix
-@@ -4,7 +4,7 @@
-   buildPythonPackage,
- 
-   # build-system
--  poetry-core,
-+  hatchling,
- 
-   # dependencies
-   beautifulsoup4,
-@@ -12,36 +12,46 @@
-   pbkdf2,
-   pillow,
-   pyaes,
-+  pyasn1,
-   rsa,
- 
-   # test dependencies
-+  git-cliff,
-+  gitMinimal,
-   pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "audible";
--  version = "0.10.0";
-+  version = "0.13.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mkb79";
-     repo = "Audible";
-     tag = "v${version}";
--    hash = "sha256-ILGhjuPIxpRxu/dVDmz531FUgMWosk4P+onPJltuPIs=";
-+    hash = "sha256-fXy9DNDguZgVklm8oG0iP9gaFfFGsjTdUpFMBt2arUc=";
+diff --git a/pkgs/development/python-modules/authcaptureproxy/aiohttp-comp.diff b/pkgs/development/python-modules/authcaptureproxy/aiohttp-comp.diff
+new file mode 100644
+index 000000000000..4ff96c2a5e2d
+--- /dev/null
++++ b/pkgs/development/python-modules/authcaptureproxy/aiohttp-comp.diff
+@@ -0,0 +1,17 @@
++diff --git a/tests/test_regression_headers_and_json_parsing.py b/tests/test_regression_headers_and_json_parsing.py
++index 52822c5..dde28df 100644
++--- a/tests/test_regression_headers_and_json_parsing.py
+++++ b/tests/test_regression_headers_and_json_parsing.py
++@@ -59,6 +59,12 @@ class MockProtocol(asyncio.BaseProtocol):
++         def __init__(self):
++             self._reading_paused = False
++ 
+++        def pause_reading(self):
+++            self._reading_paused = True
+++
+++        def resume_reading(self, resume_parser: bool = True):
+++            self._reading_paused = False
+++
++     protocol = MockProtocol()
++ 
++     # aiohttp 3.9: StreamReader(protocol, limit, loop)
+diff --git a/pkgs/development/python-modules/authcaptureproxy/default.nix b/pkgs/development/python-modules/authcaptureproxy/default.nix
+index 6371a482e55a..0e48d9335744 100644
+--- a/pkgs/development/python-modules/authcaptureproxy/default.nix
++++ b/pkgs/development/python-modules/authcaptureproxy/default.nix
+@@ -31,9 +31,14 @@ buildPythonPackage rec {
+     hash = "sha256-8R2CEj0Iqnr8tAEjV+N3J4rY2poWdayBjEhbTbpAwYg=";
    };
  
 -  nativeBuildInputs = [ poetry-core ];
-+  pythonRelaxDeps = [ "rsa" ];
++  patches = [
++    # fix tests for aiohttp 3.14
++    ./aiohttp-comp.diff
++  ];
++
++  build-system = [ poetry-core ];
  
 -  propagatedBuildInputs = [
--    pillow
-+  build-system = [ hatchling ];
-+
 +  dependencies = [
+     aiohttp
      beautifulsoup4
      httpx
-     pbkdf2
-+    pillow
-     pyaes
-+    pyasn1
-     rsa
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    git-cliff
-+    gitMinimal
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "audible" ];
- 
