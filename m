@@ -1,255 +1,128 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/23] python3Packages.pydantic-monty_1: init at 1.1.0
-Date: Wed, 30 Sep 2026 16:36:40 +0000
-Message-ID: <568727.patch.909023682867@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/23] python3Packages.pywidevine: fix patch
+Date: Wed, 30 Sep 2026 16:36:41 +0000
+Message-ID: <568727.patch.b1b67ccff576@nixpkgs.nixlore.dev>
 In-Reply-To: <568727@nixpkgs.nixlore.dev>
 References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/9090236828674c72c94e3108e81fc397a9a1a2de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/b1b67ccff5761fbd6ed29a25abd56d463701ce23
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260930163640.2NSasGrVPstdXyiEIECgyemeOdZ2FfDpk9iW9Rs7KLw@z>
+Message-ID: <20260930163641.1wX-ynVMHYln__Nibt7KSHG6hX6p_b5YXCeb6Je3UsA@z>
 
 ---
- .../pydantic-monty-client/default.nix         | 88 +++++++++++++++++++
- .../pydantic-monty-runtime/default.nix        | 62 +++++++++++++
- .../pydantic-monty_1/default.nix              | 43 +++++++++
- pkgs/top-level/python-packages.nix            |  8 ++
- 4 files changed, 201 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydantic-monty-client/default.nix
- create mode 100644 pkgs/development/python-modules/pydantic-monty-runtime/default.nix
- create mode 100644 pkgs/development/python-modules/pydantic-monty_1/default.nix
+ .../construct-2.10-compatibility.patch        | 101 ++++++++++++++++++
+ 1 file changed, 101 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pydantic-monty-client/default.nix b/pkgs/development/python-modules/pydantic-monty-client/default.nix
-new file mode 100644
-index 000000000000..edefb547c82f
---- /dev/null
-+++ b/pkgs/development/python-modules/pydantic-monty-client/default.nix
-@@ -0,0 +1,88 @@
-+{
-+  lib,
-+  anyio,
-+  aws-lc,
-+  buildPythonPackage,
-+  dirty-equals,
-+  inline-snapshot,
-+  opentelemetry-sdk,
-+  pkg-config,
-+  pydantic-monty-runtime,
-+  pytest-examples,
-+  pytest-pretty,
-+  pytestCheckHook,
-+  rustPlatform,
-+  typing-extensions,
-+  websockets,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "pydantic-monty-client";
-+  inherit (pydantic-monty-runtime)
-+    version
-+    src
-+    cargoDeps
-+    cargoRoot
-+    ;
-+  pyproject = true;
-+
-+  sourceRoot = "${finalAttrs.src.name}/crates/monty-python";
-+
-+  env = {
-+    inherit (pydantic-monty-runtime.env) CARGO_TARGET_DIR;
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+  ];
-+
-+  dependencies = [ typing-extensions ];
-+
-+  pytestFlags = [
-+    "-Wignore::pytest.PytestRemovedIn10Warning"
-+  ];
-+
-+  preCheck = ''
-+    cd ../..
-+  '';
-+
-+  # Avoid importing scripts/test_fixtures.py which replaces os.environ with a mock
-+  enabledTestPaths = [
-+    "crates/monty-python/tests"
-+  ];
-+
-+  disabledTestPaths = [
-+    # runs ruff from their crate inputs, but fails with lint checks
-+    "crates/monty-python/tests/test_readme_examples.py"
-+    # timing sensitive
-+    "crates/monty-python/tests/test_threading.py::test_parallel_exec_ext_functions"
-+  ];
-+
-+  nativeCheckInputs = [
-+    anyio
-+    dirty-equals
-+    inline-snapshot
-+    pydantic-monty-runtime
-+    opentelemetry-sdk
-+    pytest-examples
-+    pytest-pretty
-+    pytestCheckHook
-+    websockets
-+  ];
-+
-+  pythonImportsCheck = [ "pydantic_monty" ];
-+
-+  meta = {
-+    description = "Python client for the Monty sandbox";
-+    homepage = "https://github.com/pydantic/monty/tree/main/crates/monty-python";
-+    changelog = "https://github.com/pydantic/monty/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    inherit (pydantic-monty-runtime.meta) maintainers;
-+  };
-+})
-diff --git a/pkgs/development/python-modules/pydantic-monty-runtime/default.nix b/pkgs/development/python-modules/pydantic-monty-runtime/default.nix
-new file mode 100644
-index 000000000000..6c9bf36ee2be
---- /dev/null
-+++ b/pkgs/development/python-modules/pydantic-monty-runtime/default.nix
-@@ -0,0 +1,62 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  pkg-config,
-+  pydantic-monty_1,
-+  rustPlatform,
-+  zstd,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "pydantic-monty-runtime";
-+  inherit (pydantic-monty_1) version src;
-+  pyproject = true;
-+
-+  # `&mut Box<[T; N]>` is not `IntoIterator` with the packaged Rust,
-+  # although upstream declares `rust-version = "1.96"`
-+  postPatch = ''
-+    substituteInPlace ../monty/src/modules/json/string_cache.rs \
-+      --replace-fail \
-+        "for entry in &mut inner.entries {" \
-+        "for entry in inner.entries.iter_mut() {"
-+  '';
-+
-+  cargoRoot = "../..";
-+  sourceRoot = "${finalAttrs.src.name}/crates/monty-runtime";
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs)
-+      pname
-+      src
-+      version
-+      cargoRoot
-+      sourceRoot
-+      ;
-+    hash = "sha256-kcL0aZ3U8ENQULVP3QBsQhBm+wSodLk0r3hw7HutubU=";
-+  };
-+
-+  # The workspace root is outside of `sourceRoot`, hence not writable
-+  env.CARGO_TARGET_DIR = "./target";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+  ];
-+
-+  buildInputs = [
-+    zstd
-+  ];
-+
-+  nativeCheckInputs = [
-+    rustPlatform.cargoCheckHook
-+  ];
-+
-+  meta = {
-+    description = "Monty CLI binary — spawned as worker subprocesses by pydantic-monty";
-+    homepage = "https://github.com/pydantic/monty/blob/main/crates/monty-runtime";
-+    changelog = "https://github.com/pydantic/monty/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    inherit (pydantic-monty_1.meta) maintainers;
-+  };
-+})
-diff --git a/pkgs/development/python-modules/pydantic-monty_1/default.nix b/pkgs/development/python-modules/pydantic-monty_1/default.nix
-new file mode 100644
-index 000000000000..bab4988a7f10
---- /dev/null
-+++ b/pkgs/development/python-modules/pydantic-monty_1/default.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  pydantic-monty-client,
-+  pydantic-monty-runtime,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "pydantic-monty";
-+  version = "1.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "pydantic";
-+    repo = "monty";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-FqJIkEVmKeDWQyb/yrJ0+/2tZ1kCNe2Xc4r9UPgQptU=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/packages/pydantic-monty";
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    pydantic-monty-client
-+    pydantic-monty-runtime
-+  ];
-+
-+  # tests are in the subpackages
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "pydantic_monty" ];
-+
-+  meta = {
-+    description = "Monty, the Python sandbox: bindings plus the worker binary";
-+    homepage = "https://github.com/pydantic/monty/tree/main/packages/pydantic-monty";
-+    changelog = "https://github.com/pydantic/monty/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ squat ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 61f02045235b..0d491a6fcc48 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15152,6 +15152,14 @@ self: super: with self; {
-     inherit (pkgs) zstd;
-   };
- 
-+  pydantic-monty-client = callPackage ../development/python-modules/pydantic-monty-client { };
-+
-+  pydantic-monty-runtime = callPackage ../development/python-modules/pydantic-monty-runtime {
-+    inherit (pkgs) zstd;
-+  };
-+
-+  pydantic-monty_1 = callPackage ../development/python-modules/pydantic-monty_1 { };
-+
-   pydantic-scim = callPackage ../development/python-modules/pydantic-scim { };
- 
-   pydantic-settings = callPackage ../development/python-modules/pydantic-settings { };
+diff --git a/pkgs/development/python-modules/pywidevine/construct-2.10-compatibility.patch b/pkgs/development/python-modules/pywidevine/construct-2.10-compatibility.patch
+index dc83e11ae27c..b498fe396ab2 100644
+--- a/pkgs/development/python-modules/pywidevine/construct-2.10-compatibility.patch
++++ b/pkgs/development/python-modules/pywidevine/construct-2.10-compatibility.patch
+@@ -18,3 +18,104 @@
+          "type_" / CEnum(
+              Int8ub,
+              **{t.name: t.value for t in DeviceTypes}
++--- a/pywidevine/pssh.py
+++++ b/pywidevine/pssh.py
++@@ -88,21 +88,25 @@
++                     if data_serialized != data:  # not actually a WidevinePsshData
++                         raise DecodeError()
++                     box = Box.parse(Box.build(dict(
++-                        type=b"pssh",
++-                        version=0,
++-                        flags=0,
++-                        system_ID=PSSH.SystemId.Widevine,
++-                        init_data=data_serialized
+++                        type="pssh",
+++                        data=dict(
+++                            version=0,
+++                            flags=0,
+++                            system_ID=PSSH.SystemId.Widevine,
+++                            init_data=data_serialized
+++                        )
++                     )))
++                 except DecodeError:  # not a widevine cenc header
++                     if "</WRMHEADER>".encode("utf-16-le") in data:
++                         # TODO: Actually parse `data` as a PlayReadyHeader object and store that instead
++                         box = Box.parse(Box.build(dict(
++-                            type=b"pssh",
++-                            version=0,
++-                            flags=0,
++-                            system_ID=PSSH.SystemId.PlayReady,
++-                            init_data=data
+++                            type="pssh",
+++                            data=dict(
+++                                version=0,
+++                                flags=0,
+++                                system_ID=PSSH.SystemId.PlayReady,
+++                                init_data=data
+++                            )
++                         )))
++                     elif strict:
++                         raise DecodeError(f"Could not parse data as a {Container} nor a {WidevinePsshData}.")
++@@ -111,13 +115,17 @@
++                         # The license server likely has something custom to parse it.
++                         # See doc-string about Lenient mode for more information.
++                         box = Box.parse(Box.build(dict(
++-                            type=b"pssh",
++-                            version=0,
++-                            flags=0,
++-                            system_ID=PSSH.SystemId.Widevine,
++-                            init_data=data
+++                            type="pssh",
+++                            data=dict(
+++                                version=0,
+++                                flags=0,
+++                                system_ID=PSSH.SystemId.Widevine,
+++                                init_data=data
+++                            )
++                         )))
++ 
+++        # pymp4 exposes parsed box payload fields under ``data``.
+++        box = box.data if hasattr(box, "data") else box
++         self.version = box.version
++         self.flags = box.flags
++         self.system_id = box.system_ID
++@@ -184,12 +192,14 @@
++                 )
++ 
++         pssh = cls(Box.parse(Box.build(dict(
++-            type=b"pssh",
++-            version=version,
++-            flags=flags,
++-            system_ID=system_id,
++-            init_data=[init_data, b""][init_data is None]
++-            # key_IDs should not be set yet
+++            type="pssh",
+++            data=dict(
+++                version=version,
+++                flags=flags,
+++                system_ID=system_id,
+++                init_data=[init_data, b""][init_data is None]
+++                # key_IDs should not be set yet
+++            )
++         ))))
++ 
++         if key_ids:
++@@ -284,12 +294,14 @@
++     def dump(self) -> bytes:
++         """Export the PSSH object as a full PSSH box in bytes form."""
++         return Box.build(dict(
++-            type=b"pssh",
++-            version=self.version,
++-            flags=self.flags,
++-            system_ID=self.system_id,
++-            key_IDs=self.key_ids if self.version == 1 and self.key_ids else None,
++-            init_data=self.init_data
+++            type="pssh",
+++            data=dict(
+++                version=self.version,
+++                flags=self.flags,
+++                system_ID=self.system_id,
+++                key_IDs=self.key_ids if self.version == 1 and self.key_ids else None,
+++                init_data=self.init_data
+++            )
++         ))
