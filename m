@@ -1,42 +1,67 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/21] airplay-cli: 0.5.19 -> 0.5.29
-Date: Wed, 30 Sep 2026 16:36:28 +0000
-Message-ID: <568727.patch.be6e0615c9bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/21] python3Packages.aioaudiobookshelf: 0.1.25 -> 0.2.2
+Date: Wed, 30 Sep 2026 16:36:29 +0000
+Message-ID: <568727.patch.bab113872867@nixpkgs.nixlore.dev>
 In-Reply-To: <568727@nixpkgs.nixlore.dev>
 References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/be6e0615c9bb8896d1a5aec2b1e88e070cbebada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/bab1138728673395fa3fea11778c24fce2cfe0c1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260930163628.CXMsILg0AS9SFUzJPisd23wYSKGYtjSHRBUDnsaaLE4@z>
+Message-ID: <20260930163629.9n8DNJHbDnRpMYtOyiGi-vT7sD5UrrTVP1XSP4SCpjk@z>
 
-Diff: https://github.com/music-assistant/airplay-cli/compare/v0.5.19...v0.5.29
 ---
- pkgs/by-name/ai/airplay-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../aioaudiobookshelf/default.nix               | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ai/airplay-cli/package.nix b/pkgs/by-name/ai/airplay-cli/package.nix
-index 00f24f578e26..42e5f0b265af 100644
---- a/pkgs/by-name/ai/airplay-cli/package.nix
-+++ b/pkgs/by-name/ai/airplay-cli/package.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "airplay-cli";
-   # nixpkgs-update: no auto update
-   # updated together with music-assistant
--  version = "0.5.19";
-+  version = "0.5.29";
+diff --git a/pkgs/development/python-modules/aioaudiobookshelf/default.nix b/pkgs/development/python-modules/aioaudiobookshelf/default.nix
+index 91bc1c68ba98..9995dfe4b109 100644
+--- a/pkgs/development/python-modules/aioaudiobookshelf/default.nix
++++ b/pkgs/development/python-modules/aioaudiobookshelf/default.nix
+@@ -1,23 +1,26 @@
+ {
+   lib,
++  aiohttp,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  setuptools,
+-  aiohttp,
+   mashumaro,
++  pytest-aiohttp,
++  pytest-asyncio,
++  pytestCheckHook,
+   python-socketio,
++  setuptools,
+ }:
  
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # https://github.com/music-assistant/server/blob/stable/Dockerfile#L7
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-hksEH/VRHNColJYqpXHZ3BVHSGUU8fsYtM3zVQAi7PY=";
-+    hash = "sha256-wbJordW5xkJK7LiBDTuYM/AmL+0+VISJuAlJEa+sRDw=";
+ buildPythonPackage rec {
+   pname = "aioaudiobookshelf";
+-  version = "0.1.25";
++  version = "0.2.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "music-assistant";
+     repo = "aioaudiobookshelf";
+     tag = version;
+-    hash = "sha256-i5S9rrC4Ap4RG7PEfqCiS3wNw7drlI0cvbWwm8Lx1hA=";
++    hash = "sha256-cAb8CUiIuMbBdJZqLFoLbHjTJXzS2t5/BODibHJ4XQo=";
    };
  
-   postPatch = ''
+   build-system = [
+@@ -30,6 +33,12 @@ buildPythonPackage rec {
+     python-socketio
+   ];
+ 
++  nativeCheckInputs = [
++    pytest-aiohttp
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
+   pythonImportsCheck = [
+     "aioaudiobookshelf"
+   ];
