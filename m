@@ -1,52 +1,41 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/22] music-assistant: 2.10.16 -> 2.11.0
-Date: Wed, 30 Sep 2026 16:36:27 +0000
-Message-ID: <568727@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/22] python3Packages.bandcamp-async-api: 0.3.0 -> 0.4.0
+Date: Wed, 30 Sep 2026 16:36:37 +0000
+Message-ID: <568727.patch.dc5ddb428370@nixpkgs.nixlore.dev>
+In-Reply-To: <568727@nixpkgs.nixlore.dev>
+References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/dc5ddb4283702f6c46d06dfa0b1a94991e552330
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260930163627.qUlgWNygKXIPXKOgC6md-bjSZdI3dws5fmSrtbiNtJY@z>
+Message-ID: <20260930163637.9qGsnYzirojYtKlMoRxl5QWDpUiq4KxQe6XUGtPaJxs@z>
 
-Closes #576280
-
-This PR targets staging-next because of the python-slugify and websocket-client updates which is each a mass rebuild.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/ALERTua/bandcamp_async_api/compare/0.3.0...0.4.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568727
-base-commit: dd6af258c4466f729147bc7fb4d6600f49114e6a
+ .../development/python-modules/bandcamp-async-api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bandcamp-async-api/default.nix b/pkgs/development/python-modules/bandcamp-async-api/default.nix
+index 9ec9569231fd..60f9afb56804 100644
+--- a/pkgs/development/python-modules/bandcamp-async-api/default.nix
++++ b/pkgs/development/python-modules/bandcamp-async-api/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "bandcamp-async-api";
+-  version = "0.3.0";
++  version = "0.4.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ALERTua";
+     repo = "bandcamp_async_api";
+     tag = finalAttrs.version;
+-    hash = "sha256-MEMJcHR5/2RvkAIBjBuePOQ5vEu7hs+vTi8DO5nRY4o=";
++    hash = "sha256-kh8txPn6sunfwJpYfxkYyxAjxt+fPyjIzMbVROpUdr0=";
+   };
+ 
+   build-system = [
