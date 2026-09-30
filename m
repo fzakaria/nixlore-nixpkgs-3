@@ -1,15 +1,20 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] graalvmPackages.graalvm-ce-musl: limit platforms to linux x86_64
-Date: Tue, 15 Dec 2026 17:12:55 +0000
-Message-ID: <602719.c7743311960@nixpkgs.nixlore.dev>
-In-Reply-To: <602719@nixpkgs.nixlore.dev>
-References: <602719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] music-assistant: 2.10.15 -> 2.11.0rc5
+Date: Wed, 30 Sep 2026 16:42:39 +0000
+Message-ID: <568727.r5369241638@nixpkgs.nixlore.dev>
+In-Reply-To: <568727@nixpkgs.nixlore.dev>
+References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602719#issuecomment-7743311960
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727#pullrequestreview-5369241638
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260930164239.pJyek-cRMKWUkmbIEDpyf8Q-KIq1cBzTka3VCkjbrZA@z>
 
-@NixOS/java can we back port this or is this considered a breaking change?
+Changes requested.
+
+The PR's base branch is set to `master`, but this PR causes 4802 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
