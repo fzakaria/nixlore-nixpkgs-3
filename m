@@ -1,78 +1,43 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/23] python3Packages.websocket-client: run tests
-Date: Wed, 30 Sep 2026 16:36:43 +0000
-Message-ID: <568727.patch.b30b7b076e4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/23] python3Packages.yoto-api: 4.6.0 -> 4.6.1
+Date: Wed, 30 Sep 2026 16:36:44 +0000
+Message-ID: <568727.patch.94db5bb890f9@nixpkgs.nixlore.dev>
 In-Reply-To: <568727@nixpkgs.nixlore.dev>
 References: <568727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/b30b7b076e4ccfb0edf0a397e284a86714bacfc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727/commits/94db5bb890f99c498f67da2b243aea75a3147030
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260930163643.0-5LauvrDuktD-owd58aloGBeaKd15lRQ5DAcFgTSWc@z>
+Message-ID: <20260930163644.ggUp9iK03QMQlsrk2TD3VQv5eVulQuHe773al79IsAI@z>
 
+Diff: https://github.com/cdnninja/yoto_api/compare/v4.6.0...v4.6.1
+
+Changelog: https://github.com/cdnninja/yoto_api/releases/tag/v4.6.1
 ---
- .../websocket-client/default.nix              | 25 ++++++++++++-------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/yoto-api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/websocket-client/default.nix b/pkgs/development/python-modules/websocket-client/default.nix
-index b531ae124a57..e06345dadb3a 100644
---- a/pkgs/development/python-modules/websocket-client/default.nix
-+++ b/pkgs/development/python-modules/websocket-client/default.nix
-@@ -1,21 +1,22 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   pytestCheckHook,
-   python-socks,
-   setuptools,
- }:
+diff --git a/pkgs/development/python-modules/yoto-api/default.nix b/pkgs/development/python-modules/yoto-api/default.nix
+index 7c77e8b137f3..17de7c75c554 100644
+--- a/pkgs/development/python-modules/yoto-api/default.nix
++++ b/pkgs/development/python-modules/yoto-api/default.nix
+@@ -9,14 +9,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "websocket-client";
-   version = "1.9.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "yoto-api";
+-  version = "4.6.0";
++  version = "4.6.1";
    pyproject = true;
  
--  src = fetchPypi {
--    pname = "websocket_client";
--    inherit version;
--    hash = "sha256-D8tXVFhIvoaZLhKCGP2W3Yemdp/9salo3/eWMrhWBNA=";
-+  src = fetchFromGitHub {
-+    owner = "websocket-client";
-+    repo = "websocket-client";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-yqB+8PdMDixKYegLiaU/fYbYmpOcnvH/CFEYZTG9gUQ=";
+   src = fetchFromGitHub {
+     owner = "cdnninja";
+     repo = "yoto_api";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cOMGr8+2tM8aiiP9peOhJphpJAR9NOfcC0+sTlAXzmM=";
++    hash = "sha256-i7ooY1pCVxsI9Yi3b1Pirjxr6Su1Wb8Oecxl3EM2/DQ=";
    };
  
    build-system = [ setuptools ];
-@@ -27,16 +28,22 @@ buildPythonPackage rec {
-     ];
-   };
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlags = [
-+    "websocket/tests"
-+  ];
- 
-   pythonImportsCheck = [ "websocket" ];
- 
-   meta = {
-     description = "Websocket client for Python";
-     homepage = "https://github.com/websocket-client/websocket-client";
--    changelog = "https://github.com/websocket-client/websocket-client/blob/v${version}/ChangeLog";
-+    changelog = "https://github.com/websocket-client/websocket-client/blob/${finalAttrs.src.tag}/ChangeLog";
-     license = lib.licenses.lgpl21Plus;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "wsdump";
-   };
--}
-+})
