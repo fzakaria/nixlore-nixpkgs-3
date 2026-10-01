@@ -1,141 +1,122 @@
 From: "Izuna Seikatsu" <izuna.seikatsu@ccbluex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] liquidlauncher-unwrapped: init at 0.7.0
-Date: Thu, 01 Oct 2026 16:19:09 +0000
-Message-ID: <569083.patch.d37fe8ca8031@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] liquidlauncher: init at 0.7.0
+Date: Thu, 01 Oct 2026 16:19:10 +0000
+Message-ID: <569083.patch.1fd102b9224e@nixpkgs.nixlore.dev>
 In-Reply-To: <569083@nixpkgs.nixlore.dev>
 References: <569083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569083/commits/d37fe8ca8031a0a4e2fe8d011edfa68e00d666f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569083/commits/1fd102b9224ebd833fea79c5aafe136889bf7881
 X-GitHub-Login: 1zun4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261001161909.77LYVJ1KYEEAAc_MHfCJwbtb2MgmI8MUYpd6Lk2ZLuE@z>
+Message-ID: <20261001161910.JzUq1DJzJ2VAH_CsswPiKQa4dInhVMLV2_tPs12gL00@z>
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../li/liquidlauncher-unwrapped/package.nix   | 114 ++++++++++++++++++
- 1 file changed, 114 insertions(+)
- create mode 100644 pkgs/by-name/li/liquidlauncher-unwrapped/package.nix
+ pkgs/by-name/li/liquidlauncher/package.nix | 95 ++++++++++++++++++++++
+ 1 file changed, 95 insertions(+)
+ create mode 100644 pkgs/by-name/li/liquidlauncher/package.nix
 
-diff --git a/pkgs/by-name/li/liquidlauncher-unwrapped/package.nix b/pkgs/by-name/li/liquidlauncher-unwrapped/package.nix
+diff --git a/pkgs/by-name/li/liquidlauncher/package.nix b/pkgs/by-name/li/liquidlauncher/package.nix
 new file mode 100644
-index 000000000000..209667d16d42
+index 000000000000..3b2580fcf8c2
 --- /dev/null
-+++ b/pkgs/by-name/li/liquidlauncher-unwrapped/package.nix
-@@ -0,0 +1,114 @@
++++ b/pkgs/by-name/li/liquidlauncher/package.nix
+@@ -0,0 +1,95 @@
 +{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  cargo-tauri,
-+  bun,
-+  nodejs,
-+  pkg-config,
-+  wrapGAppsHook3,
-+  writableTmpDirAsHomeHook,
-+  glib-networking,
-+  openssl,
-+  webkitgtk_4_1,
-+  nix-update-script,
++  buildFHSEnv,
++  liquidlauncher-unwrapped,
 +}:
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "liquidlauncher-unwrapped";
-+  version = "0.7.0";
++# The launcher runs the JRE, LWJGL natives and LiquidBounce's CEF it downloads at runtime
++buildFHSEnv {
++  pname = "liquidlauncher";
++  inherit (liquidlauncher-unwrapped) version;
 +
-+  src = fetchFromGitHub {
-+    owner = "CCBlueX";
-+    repo = "LiquidLauncher";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-XNTXZuUYoDnfN0NrAjRyCPstA5/vZYWNc9jlfuaVl/Y=";
-+  };
++  targetPkgs =
++    pkgs:
++    [ liquidlauncher-unwrapped ]
++    ++ (with pkgs; [
++      zlib
 +
-+  node_modules = stdenv.mkDerivation {
-+    pname = "${finalAttrs.pname}-node_modules";
-+    inherit (finalAttrs) src version;
++      # glfw
++      libGL
++      libx11
++      libxcursor
++      libxext
++      libxi
++      libxrandr
++      libxxf86vm
++      libxkbcommon
++      wayland
++      libdecor
 +
-+    nativeBuildInputs = [
-+      bun
-+      writableTmpDirAsHomeHook
-+    ];
++      # openal
++      alsa-lib
++      libpulseaudio
++      pipewire
 +
-+    dontConfigure = true;
-+    dontFixup = true;
++      # oshi
++      udev
 +
-+    buildPhase = ''
-+      runHook preBuild
++      # narrator
++      flite
 +
-+      bun install \
-+        --cpu="*" \
-+        --frozen-lockfile \
-+        --ignore-scripts \
-+        --no-progress \
-+        --os="*"
++      # Minecraft tries Vulkan before OpenGL
++      vulkan-loader
 +
-+      runHook postBuild
-+    '';
++      # Sodium finds the graphics adapter with lspci
++      pciutils
 +
-+    installPhase = ''
-+      runHook preInstall
++      # AWT, which LiquidBounce renders its fonts with
++      fontconfig
++      libxrender
 +
-+      mkdir -p $out
-+      cp -r node_modules $out/node_modules
++      # CEF
++      at-spi2-atk
++      cairo
++      cups
++      dbus
++      expat
++      glib
++      gtk3
++      libdrm
++      libgbm
++      libxcb
++      libxcomposite
++      libxdamage
++      libxfixes
++      libxscrnsaver
++      libxshmfence
++      libxtst
++      nspr
++      nss
++      pango
++    ]);
 +
-+      runHook postInstall
-+    '';
++  runScript = "liquidlauncher";
 +
-+    outputHash = "sha256-jjB2Sc5i6JLO2rtyoefrz3rd/zukO+2xlCi3p6cDFVc=";
-+    outputHashAlgo = "sha256";
-+    outputHashMode = "recursive";
-+  };
-+
-+  cargoRoot = "src-tauri";
-+  buildAndTestSubdir = finalAttrs.cargoRoot;
-+  cargoHash = "sha256-cw7KMBtwF6/s9oTVG9LajbWjJrYHQ3j2akdUOm6pix0=";
-+
-+  postPatch = ''
-+    cp -r ${finalAttrs.node_modules}/node_modules .
-+    chmod -R +w node_modules
-+    patchShebangs --build node_modules
++  profile = ''
++    export LIQUIDLAUNCHER_SKIP_UPDATE=1
 +  '';
 +
-+  # Updater artifacts need upstream's signing key
-+  tauriBuildFlags = [
-+    "--config"
-+    ''{"bundle":{"createUpdaterArtifacts":false}}''
-+  ];
-+
-+  nativeBuildInputs = [
-+    bun
-+    cargo-tauri.hook
-+    nodejs
-+    pkg-config
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs = [
-+    glib-networking
-+    openssl
-+    webkitgtk_4_1
-+  ];
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--subpackage"
-+      "node_modules"
-+    ];
-+  };
++  extraInstallCommands = ''
++    mkdir -p $out/share
++    ln -s ${liquidlauncher-unwrapped}/share/applications $out/share
++    ln -s ${liquidlauncher-unwrapped}/share/icons $out/share
++  '';
 +
 +  meta = {
-+    description = "Custom Minecraft launcher for LiquidBounce";
-+    homepage = "https://liquidbounce.net";
-+    changelog = "https://github.com/CCBlueX/LiquidLauncher/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ _1zun4 ];
-+    mainProgram = "liquidlauncher";
-+    platforms = [ "x86_64-linux" ];
++    inherit (liquidlauncher-unwrapped.meta)
++      description
++      homepage
++      changelog
++      license
++      maintainers
++      mainProgram
++      platforms
++      ;
 +  };
-+})
++}
