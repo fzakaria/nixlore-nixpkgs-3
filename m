@@ -1,44 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KaiStarkk" <KaiStarkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fuc: 3.2.1 -> 3.3.0
-Date: Sun, 20 Dec 2026 07:30:51 +0000
-Message-ID: <604963.patch.558624676cf8@nixpkgs.nixlore.dev>
-In-Reply-To: <604963@nixpkgs.nixlore.dev>
-References: <604963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kambrc and tree-sitter-grammars.tree-sitter-kambr: init at 0.8.0
+Date: Fri, 02 Oct 2026 02:46:15 +0000
+Message-ID: <569269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604963/commits/558624676cf8c3c4c7c989fe764b556d2b382f48
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569269
+X-GitHub-Login: KaiStarkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261002024615.48u-N3-tabM_26TrYwmztUbuhzBkwCgFyN-3iM5s4Lk@z>
+
+Adds the compiler and [Tree-sitter grammar](https://github.com/overyonder/tree-sitter-kambr) for [Kambr](https://kambr.over-yonder.tech/), a language for writing SIMD kernels.
+
+I opened this PR when the language was called Rake. It was [renamed in 0.8.0](https://github.com/overyonder/kambr/blob/v0.8.0/CHANGELOG.md#080), so the two packages are now `kambrc` and `tree-sitter-grammars.tree-sitter-kambr`.
+
+Built both on `x86_64-linux`. The installed compiler passed the version check and generated object files for SSE2, AVX2, AVX-512, AArch64 NEON and WebAssembly SIMD.
+
+AI was used to assist with this PR body.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/fu/fuc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fu/fuc/package.nix b/pkgs/by-name/fu/fuc/package.nix
-index 392a50d0d048..3aa67a0f0500 100644
---- a/pkgs/by-name/fu/fuc/package.nix
-+++ b/pkgs/by-name/fu/fuc/package.nix
-@@ -8,7 +8,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fuc";
--  version = "3.2.1";
-+  version = "3.3.0";
- 
-   __structuredAttrs = true;
- 
-@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "SUPERCILEX";
-     repo = "fuc";
-     tag = finalAttrs.version;
--    hash = "sha256-jn553QosWi7avgSjT72lL8auVVd/n4+5MDCJAquflgs=";
-+    hash = "sha256-5s43QAPMHcfSobwI15M8hks8/8rcvlvBl4JnULd9GaU=";
-   };
- 
--  cargoHash = "sha256-kxaB3R9V8JG2EdLfGFrP12wt9TZco7QfpfNbLQZDq30=";
-+  cargoHash = "sha256-sbD6jtos1H9TFJkn+kC67ylDil96pULQpYXMEfSdbe4=";
- 
-   env.RUSTC_BOOTSTRAP = 1;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/569269
+base-commit: 00e2add43aaa5034640825c4779ab8d32b4f5819
