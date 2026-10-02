@@ -1,58 +1,162 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "MithicSpirit" <rpc01234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raddebugger: init at 0.9.30-alpha
-Date: Fri, 02 Oct 2026 03:28:16 +0000
-Message-ID: <569274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raddebugger: init at 0.9.30-alpha
+Date: Fri, 02 Oct 2026 03:28:17 +0000
+Message-ID: <569274.patch.e3d17ecf998b@nixpkgs.nixlore.dev>
+In-Reply-To: <569274@nixpkgs.nixlore.dev>
+References: <569274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569274/commits/e3d17ecf998b4ebe2cb9ac323d40c44bbdf7b09e
 X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261002032816.TXbjn7Gv2lAqMSgB2x6WwgklwTnNV_b5fAXdy9-GBMw@z>
-
-A native, user-mode, multi-process, graphical debugger.
-
-https://github.com/EpicGames/raddebugger
-
-`doCheck` is disabled for now, as testing appears to be hardcoded for windows
-(attempts to compile programs targeting windows).
-
-This derivation also includes the utilities `radlink` and `radbin`, although I
-have not been able to confirm their functionality.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569274
-base-commit: 28679c488ccdfdd4a664a8011454f5c310be71b0
+ pkgs/by-name/ra/raddebugger/package.nix | 137 ++++++++++++++++++++++++
+ 1 file changed, 137 insertions(+)
+ create mode 100644 pkgs/by-name/ra/raddebugger/package.nix
+
+diff --git a/pkgs/by-name/ra/raddebugger/package.nix b/pkgs/by-name/ra/raddebugger/package.nix
+new file mode 100644
+index 000000000000..331e311d2e2b
+--- /dev/null
++++ b/pkgs/by-name/ra/raddebugger/package.nix
+@@ -0,0 +1,137 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  bash,
++  freetype,
++  libx11,
++  libxext,
++  libxfixes,
++  libxrandr,
++  libGL,
++  makeWrapper,
++  libllvm,
++  zenity,
++  makeDesktopItem,
++  copyDesktopItems,
++  nix-update-script,
++  raddebugger,
++  gccStdenv,
++  clangStdenv,
++}:
++
++let
++  compiler = stdenv.cc.cc.pname;
++in
++assert compiler == "gcc" || compiler == "clang";
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "raddebugger";
++  version = "0.9.30-alpha";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "EpicGames";
++    repo = "raddebugger";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-uC3PjxgEe/XrVn73+q2SOQElQ+C6i62ybBXhyegfjlc=";
++  };
++
++  nativeBuildInputs = [
++    bash
++    makeWrapper
++    copyDesktopItems
++  ];
++
++  buildInputs = [
++    freetype
++    libx11
++    libxext
++    libxfixes
++    libxrandr
++    libGL
++  ];
++
++  postPatch = ''
++    patchShebangs build.sh
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    ./build.sh '${compiler}' release \
++      raddbg raddbg_non_graphical raddbg_server radlink radbin \
++      ${if finalAttrs.doCheck then "torture" else ""}
++
++    runHook postBuild
++  '';
++
++  doCheck = false; # fails on my machine
++
++  checkPhase = ''
++    runHook preCheck
++
++    ./build/torture '*'
++
++    runHook postCheck
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 -t "$out/bin" \
++      build/{raddbg,raddbg_non_graphical,raddbg_server,radlink,radbin}
++    install -Dm644 data/logo.png "$out/share/icons/hicolor/256x256/raddbg.png"
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    for prog in "$out/bin/"*; do
++      wrapProgram "$prog" \
++        --prefix PATH : "${
++          lib.makeBinPath [
++            zenity
++            libllvm
++          ]
++        }"
++    done
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "raddbg";
++      desktopName = "RAD Debugger";
++      genericName = "Debugger";
++      comment = "Graphical debugger";
++      icon = "raddbg";
++      exec = "raddbg %U";
++      terminal = false;
++      categories = [
++        "Development"
++        "Debugger"
++      ];
++      startupNotify = true;
++      startupWMClass = "RADDBG";
++    })
++  ];
++
++  passthru = {
++    tests = {
++      raddebugger-gcc = raddebugger.override { stdenv = gccStdenv; };
++      raddebugger-clang = raddebugger.override { stdenv = clangStdenv; };
++    };
++    updateScript = nix-update-script { extraArgs = [ "--version=unstable" ]; };
++  };
++
++  meta = {
++    homepage = "https://github.com/EpicGames/raddebugger";
++    description = "A native, user-mode, multi-process, graphical debugger.";
++    license = lib.licenses.mit;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with lib.maintainers; [ mithicspirit ];
++    mainProgram = "raddbg";
++  };
++})
