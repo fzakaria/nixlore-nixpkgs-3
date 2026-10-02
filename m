@@ -1,56 +1,117 @@
-From: "KaiStarkk" <KaiStarkk@users.noreply.github.com>
+From: "Kieran Hannigan" <overyonderstudios@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kambrc and tree-sitter-grammars.tree-sitter-kambr: init at 0.8.0
-Date: Fri, 02 Oct 2026 02:46:15 +0000
-Message-ID: <569269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kambrc: init at 0.8.0
+Date: Fri, 02 Oct 2026 02:46:16 +0000
+Message-ID: <569269.patch.67cf35371f9e@nixpkgs.nixlore.dev>
+In-Reply-To: <569269@nixpkgs.nixlore.dev>
+References: <569269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569269/commits/67cf35371f9efd390d01a8bfa48f799351b9a3a5
 X-GitHub-Login: KaiStarkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261002024615.g_iEh8KvHOTbKXxpIXemAf876Aw4CWgxDNrp1-NS_P8@z>
-
-[`kambrc`](https://kambr.over-yonder.tech/) · [`tree-sitter-grammars.tree-sitter-kambr`](https://github.com/overyonder/tree-sitter-kambr/releases/tag/v0.8.0) · [Rake → Kambr](https://github.com/overyonder/kambr/blob/v0.8.0/CHANGELOG.md#080)
-
-**[Disclosure](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#transparency)**
-
-AI was used to assist with this PR body. I am responsible for this contribution under [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#accountability).
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569269
-base-commit: 00e2add43aaa5034640825c4779ab8d32b4f5819
+ pkgs/by-name/ka/kambrc/package.nix | 92 ++++++++++++++++++++++++++++++
+ 1 file changed, 92 insertions(+)
+ create mode 100644 pkgs/by-name/ka/kambrc/package.nix
+
+diff --git a/pkgs/by-name/ka/kambrc/package.nix b/pkgs/by-name/ka/kambrc/package.nix
+new file mode 100644
+index 000000000000..e6a860b9b226
+--- /dev/null
++++ b/pkgs/by-name/ka/kambrc/package.nix
+@@ -0,0 +1,92 @@
++{
++  lib,
++  fetchFromGitHub,
++  ocamlPackages,
++  makeWrapper,
++  binutils,
++  gcc,
++  llvmPackages,
++  pkgsCross,
++  runCommand,
++  testers,
++}:
++
++let
++  aarch64 = pkgsCross.aarch64-multiplatform;
++  inherit (pkgsCross.wasi32) wasilibc;
++  tools = [
++    binutils
++    aarch64.buildPackages.binutils-unwrapped
++    llvmPackages.clang-unwrapped
++    llvmPackages.llvm
++  ];
++  toolPath = lib.makeBinPath (
++    tools
++    ++ [
++      gcc
++      aarch64.stdenv.cc
++    ]
++  );
++in
++ocamlPackages.buildDunePackage (finalAttrs: {
++  __structuredAttrs = true;
++  pname = "kambrc";
++  version = "0.8.0";
++  dunePackages = [ "kambr" ];
++  minimalOCamlVersion = "5.1";
++
++  src = fetchFromGitHub {
++    owner = "overyonder";
++    repo = "kambr";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-VSU61FrsyIYToXaJgEA/vMbIGv6Mc20DMeoneLdXZlA=";
++  };
++
++  nativeBuildInputs = [
++    makeWrapper
++    ocamlPackages.menhir
++  ];
++  buildInputs = [ ocamlPackages.ppx_deriving ];
++
++  separateDebugInfo = true;
++
++  preBuild = ''
++    export XDG_CACHE_HOME="$TMPDIR"
++  '';
++
++  doCheck = true;
++  nativeCheckInputs = tools;
++  postCheck = ''
++    dune build -p kambr -j "$NIX_BUILD_CORES" @runtest-native @runtest-wasm
++  '';
++
++  postFixup = ''
++    wrapProgram "$out/bin/kambrc" \
++      --prefix PATH : ${toolPath} \
++      --set-default KAMBR_WASM_CFLAGS "-isystem ${wasilibc.dev}${wasilibc.incdir}"
++  '';
++
++  passthru.tests = {
++    version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++    };
++
++    backends = runCommand "kambrc-backends" { nativeBuildInputs = [ finalAttrs.finalPackage ]; } ''
++      mkdir "$out"
++      for target in x86-sse2 x86-avx2 x86-avx512 aarch64-neon wasm-simd128; do
++        kambrc --verify-native --target "$target" -o "$out/$target.o" ${finalAttrs.src}/demo/safe-root/safe_root.kambr
++        kambrc --emit-obj --target "$target" -o "$out/$target-main.o" ${finalAttrs.src}/test/abi/process_arguments.kambr
++      done
++    '';
++  };
++
++  meta = {
++    description = "Compiler for the Kambr SIMD programming language";
++    homepage = "https://kambr.over-yonder.tech";
++    changelog = "https://github.com/overyonder/kambr/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.unfreeRedistributable; # MIT-SLOP
++    maintainers = with lib.maintainers; [ kaistarkk ];
++    mainProgram = "kambrc";
++    platforms = [ "x86_64-linux" ];
++  };
++})
