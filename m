@@ -1,131 +1,58 @@
-From: "Philippe Laflamme" <philippe.laflamme@gmail.com>
+From: "KaiStarkk" <KaiStarkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.cores: add armsx2 core
-Date: Sun, 20 Dec 2026 07:33:44 +0000
-Message-ID: <604965.patch.33d131ac85ad@nixpkgs.nixlore.dev>
-In-Reply-To: <604965@nixpkgs.nixlore.dev>
-References: <604965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kambrc and tree-sitter-grammars.tree-sitter-kambr: init at 0.8.0
+Date: Fri, 02 Oct 2026 02:46:15 +0000
+Message-ID: <569269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604965/commits/33d131ac85ad73c309c8c2f0819c460e928fc526
-X-GitHub-Login: plaflamme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569269
+X-GitHub-Login: KaiStarkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261002024615.qaXjOn4YrV-pjDHYaWabVxkY9v5_euOe_OxVw0YpxC8@z>
+
+Adds the compiler and [Tree-sitter grammar](https://github.com/overyonder/tree-sitter-kambr) for [Kambr](https://kambr.over-yonder.tech/), a language for writing SIMD kernels.
+
+I opened this PR when the language was called Rake. It was [renamed in 0.8.0](https://github.com/overyonder/kambr/blob/v0.8.0/CHANGELOG.md#080), so the two packages are now `kambrc` and `tree-sitter-grammars.tree-sitter-kambr`.
+
+Built both on `x86_64-linux`. The installed compiler passed the version check and generated object files for SSE2, AVX2, AVX-512, AArch64 NEON and WebAssembly SIMD.
+
+AI was used to assist with this PR body.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../li/libretroPackages/cores/armsx2.nix      | 92 +++++++++++++++++++
- pkgs/by-name/li/libretroPackages/packages.nix |  2 +
- 2 files changed, 94 insertions(+)
- create mode 100644 pkgs/by-name/li/libretroPackages/cores/armsx2.nix
-
-diff --git a/pkgs/by-name/li/libretroPackages/cores/armsx2.nix b/pkgs/by-name/li/libretroPackages/cores/armsx2.nix
-new file mode 100644
-index 000000000000..714bbbe5d008
---- /dev/null
-+++ b/pkgs/by-name/li/libretroPackages/cores/armsx2.nix
-@@ -0,0 +1,92 @@
-+{
-+  lib,
-+  cmake,
-+  fetchFromGitHub,
-+  mkLibretroCore,
-+  pkg-config,
-+  ninja,
-+  llvmPackages,
-+  curl,
-+  dbus,
-+  fontconfig,
-+  freetype,
-+  libjpeg,
-+  libpcap,
-+  libpng,
-+  libwebp,
-+  lz4,
-+  plutosvg,
-+  plutovg,
-+  sdl3,
-+  shaderc,
-+  udev,
-+  vulkan-headers,
-+  zlib,
-+  zstd,
-+}:
-+# ARMSX2's ARM64 code requires Clang for __attribute__((preserve_most))
-+(mkLibretroCore.override { stdenv = llvmPackages.stdenv; }) (finalAttrs: {
-+  core = "armsx2";
-+  version = "3.0.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "ARMSX2";
-+    repo = "ARMSX2";
-+    tag = finalAttrs.version;
-+    hash = "sha256-4674UJfkF9GqcJMKwwysZv/tMDUpYNAnXTbxeEgO12A=";
-+  };
-+
-+  extraNativeBuildInputs = [
-+    cmake
-+    ninja
-+    pkg-config
-+  ];
-+
-+  # all of these are required even when building for libretro
-+  # see cmake/SearchForStuff.cmake
-+  extraBuildInputs = [
-+    curl
-+    dbus
-+    fontconfig
-+    freetype
-+    libjpeg
-+    libpcap
-+    libpng
-+    libwebp
-+    lz4
-+    plutosvg
-+    plutovg
-+    sdl3
-+    shaderc
-+    udev
-+    vulkan-headers
-+    zlib
-+    zstd
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "ENABLE_LIBRETRO" true)
-+    (lib.cmakeBool "ENABLE_QT_UI" false)
-+    (lib.cmakeBool "ENABLE_SDL_FRONTEND" false)
-+    (lib.cmakeBool "ENABLE_GSRUNNER" false)
-+    (lib.cmakeBool "ENABLE_TESTS" false)
-+    (lib.cmakeBool "ENABLE_RECOMPILER_TEST_HOOKS" false)
-+    (lib.cmakeBool "ENABLE_SETCAP" false)
-+    (lib.cmakeBool "USE_BACKTRACE" false)
-+    (lib.cmakeBool "X11_API" false)
-+    (lib.cmakeBool "WAYLAND_API" false)
-+    (lib.cmakeBool "DISABLE_ADVANCE_SIMD" true)
-+    (lib.cmakeBool "CMAKE_DISABLE_PRECOMPILE_HEADERS" true)
-+    (lib.cmakeBool "PACKAGE_MODE" true)
-+    (lib.cmakeFeature "ARMSX2_VERSION" finalAttrs.version)
-+  ];
-+
-+  postBuild = "cd bin";
-+
-+  meta = {
-+    description = "ARMSX2 PlayStation 2 emulator libretro core";
-+    homepage = "https://github.com/ARMSX2/ARMSX2";
-+    license = lib.licenses.gpl3Only;
-+    platforms = [ "aarch64-linux" ];
-+  };
-+})
-diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
-index 65ef8f3e8a57..84af57ee5a6f 100644
---- a/pkgs/by-name/li/libretroPackages/packages.nix
-+++ b/pkgs/by-name/li/libretroPackages/packages.nix
-@@ -6,6 +6,8 @@
- lib.makeScope newScope (self: {
-   mkLibretroCore = self.callPackage ./mkLibretroCore.nix { };
- 
-+  armsx2 = self.callPackage ./cores/armsx2.nix { };
-+
-   atari800 = self.callPackage ./cores/atari800.nix { };
- 
-   beetle-gba = self.callPackage ./cores/beetle-gba.nix { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/569269
+base-commit: 00e2add43aaa5034640825c4779ab8d32b4f5819
