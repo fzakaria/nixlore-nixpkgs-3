@@ -1,55 +1,61 @@
-From: "curoky" <cccuroky@gmail.com>
+From: "curoky" <curoky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _7zz: fix static Linux build
-Date: Sat, 03 Oct 2026 02:00:51 +0000
-Message-ID: <569640.patch.a801fc34a730@nixpkgs.nixlore.dev>
-In-Reply-To: <569640@nixpkgs.nixlore.dev>
-References: <569640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graphite2: use build Python for fonttools
+Date: Sat, 03 Oct 2026 02:15:35 +0000
+Message-ID: <569642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569640/commits/a801fc34a730c0e5ec8927f645bd2bd9dc7b2afd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569642
 X-GitHub-Login: curoky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261003021535.bIIhS2BOT3ezgplz6FssZYDgF0TYI1k9LvASc8PhtT4@z>
 
-Static Linux stdenvs inject -static into linker flags. This conflicts
-with the Format7zF shared-library target under GCC 16 and makes the
-linker select crtbeginT.o.
+`graphite2` currently uses `python3.withPackages` in `nativeBuildInputs`.
+When cross-compiling, this selects Python for the target platform even though
+FontTools is executed on the build platform.
 
-Skip Format7zF on static Linux targets. The standalone 7zz executable
-remains available, while non-static targets continue to provide 7z.so.
+This causes static builds to use an unusable target Python environment and also
+pulls a large target Python closure into regular cross builds. Select
+`buildPackages.python3` explicitly so FontTools is built for and runs on the
+build platform.
+
+Related to #305858.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/` (`gr2fonttest`, plus 84/84 upstream tests passed on `pkgsCross.musl64.pkgsStatic.graphite2`; native derivation unchanged).
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/_7/_7zz/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/_7/_7zz/package.nix b/pkgs/by-name/_7/_7zz/package.nix
-index 47c8406a36b2..0a971e0fcb6f 100644
---- a/pkgs/by-name/_7/_7zz/package.nix
-+++ b/pkgs/by-name/_7/_7zz/package.nix
-@@ -26,6 +26,8 @@
- }:
- 
- let
-+  # Format7zF is a shared library and cannot be built by static Linux toolchains.
-+  buildFormat7zF = !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isStatic);
-   makefile = "../../cmpl_${
-     if stdenv.hostPlatform.isDarwin then
-       "mac"
-@@ -139,7 +141,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   preBuild = "cd CPP/7zip/Bundles/Alone2";
- 
--  postBuild = ''
-+  postBuild = lib.optionalString buildFormat7zF ''
-     make $makeFlags -j $NIX_BUILD_CORES -C ../Format7zF -f ${makefile}
-   '';
- 
-@@ -150,7 +152,7 @@ stdenv.mkDerivation (finalAttrs: {
-     install -Dm444 -t $out/share/doc/7zz ../../../../DOC/*.txt
- 
-     mkdir -p $lib/lib
--    install -Dm555 -t $lib/lib ../Format7zF/b/*/7z.*
-+    ${lib.optionalString buildFormat7zF "install -Dm555 -t $lib/lib ../Format7zF/b/*/7z.*"}
- 
-     runHook postInstall
-   '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/569642
+base-commit: aeef614cb43c12eb86ecef3b4fdedb14fc25d32e
