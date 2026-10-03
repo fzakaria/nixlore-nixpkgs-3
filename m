@@ -1,31 +1,32 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "atomicptr" <atomicptr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] raddebugger: init at v0.9.30-alpha
-Date: Fri, 02 Oct 2026 17:57:43 +0000
-Message-ID: <555219.c5958222882@nixpkgs.nixlore.dev>
+Date: Sat, 03 Oct 2026 09:20:47 +0000
+Message-ID: <555219.c5967689479@nixpkgs.nixlore.dev>
 In-Reply-To: <555219@nixpkgs.nixlore.dev>
 References: <555219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555219#issuecomment-5958222882
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555219#issuecomment-5967689479
+X-GitHub-Login: atomicptr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261002175743.-fFvKL6elR_uEoqiNW5iWPdiAfDnpK3KvME4SlTvSrE@z>
+Message-ID: <20261003092047.ef-6nMG7uinv2Ii7mCp0Qix9tT1U9EuYtlThvSr2_mQ@z>
 
-> I'd prefer staying on the tagged release
+> Being generic on compiler (build.sh needs to know whether to use clang or gcc).
 
-Yeah that's fair, and I have gone back to 0.9.29 on mine.
+Not quite sure what you mean by this, as it clearly uses "clang" in the invocation of build.sh, I haven't been able to get this compiled with gcc at all so far, hence the hard requirement on clang ( which is also the default compiler: https://github.com/EpicGames/raddebugger/blob/master/build.sh#L48 )
 
-Currently our PRs are almost feature-identical, except for:
-- If you're using `clangStdenv` you don't need to make `clang` a build input.
-- Being generic on compiler (`build.sh` needs to know whether to use `clang` or `gcc`).
-- This does not appear to need pkg-config.
-- This PR does not include the other associated utilities (`radlink` and `radbin`).
-- The `no_meta=0` argument to `build.sh` is confusing. From reading the code, it either does nothing or sets `no_meta`.
-- Setting LD_LIBRARY_PATH seems unnecessary.
-- The desktop item does not include a `startupWMClass`.
+If we get gcc to build we can add this then ig
 
-I can remove my PR once the above are addressed.
+> The no_meta=0 argument to build.sh is confusing. From reading the code, it either does nothing or sets no_meta.
 
-I'll also note the lack of a checkPhase, but the torture seems to be failing on my system, so it doesn't really matter yet.
+Yeah this is no longer necessary
+
+> This PR does not include the other associated utilities (radlink and radbin).
+
+radbin was available via `raddbg --bin` and I was contemplating on whatever radlink should be a standalone thing instead or not, but maybe you're right and this should be included
+
+The other points where also very valid, thank you!
+
+I've also added you as a maintainer
