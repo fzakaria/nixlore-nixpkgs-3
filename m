@@ -1,37 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/52] i3altlayout: 0.3 -> 1.1.5
-Date: Sun, 04 Oct 2026 18:43:58 +0000
-Message-ID: <570239.patch.a1245d26e946@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/52] pngtools: 1.3 -> 1.4
+Date: Sun, 04 Oct 2026 18:43:59 +0000
+Message-ID: <570239.patch.7dce3715415e@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/a1245d26e946c143abff660a730310e0e8bef870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/7dce3715415e1e208f534f6838b4e22b08c8beb8
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/i3/i3altlayout/package.nix | 4 ++--
+ pkgs/by-name/pn/pngtools/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/i3/i3altlayout/package.nix b/pkgs/by-name/i3/i3altlayout/package.nix
-index 752b3a6bd9f1..31abdbf9bf64 100644
---- a/pkgs/by-name/i3/i3altlayout/package.nix
-+++ b/pkgs/by-name/i3/i3altlayout/package.nix
-@@ -6,12 +6,12 @@
+diff --git a/pkgs/by-name/pn/pngtools/package.nix b/pkgs/by-name/pn/pngtools/package.nix
+index 82a809baa5a8..15f2e5c1de63 100644
+--- a/pkgs/by-name/pn/pngtools/package.nix
++++ b/pkgs/by-name/pn/pngtools/package.nix
+@@ -10,13 +10,13 @@
  
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "i3altlayout";
--  version = "0.3";
-+  version = "1.1.5";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pngtools";
+-  version = "1.3";
++  version = "1.4";
  
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-DhOYeSCxKthr2fEMGMBXjUYeCJjj6AV4d05So4eDF8A=";
-+    hash = "sha256-LB5EdVaTB2Z6L6z9REk6QTL22qlKDPoa+OEWksUs8gc=";
+   src = fetchFromGitHub {
+     owner = "mikalstill";
+     repo = "pngtools";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2V4er/33z3rII8HdnVgaggG0aZjWlFgsRuBWzhvL8cE=";
++    hash = "sha256-RhaDoVXq9k4yuDi0XmdgLTLLmnvrebe2Xgck3yeIaJc=";
    };
  
-   build-system = with python3Packages; [
+   # we have docbook dtd 4.5 packaged, but not 4.4. 4.5 seems to work good enough.
