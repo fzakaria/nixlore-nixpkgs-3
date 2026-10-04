@@ -1,32 +1,27 @@
-From: "codgician" <15964984+codgician@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waagent: fix build
-Date: Mon, 28 Dec 2026 15:41:14 +0000
-Message-ID: <608544.patch.ceb6403d2e3a@nixpkgs.nixlore.dev>
-In-Reply-To: <608544@nixpkgs.nixlore.dev>
-References: <608544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nixos/journald: add namespaces option
+Date: Sun, 04 Oct 2026 18:44:29 +0000
+Message-ID: <570239.r5407643968@nixpkgs.nixlore.dev>
+In-Reply-To: <570239@nixpkgs.nixlore.dev>
+References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608544/commits/ceb6403d2e3a156a7b69d136938d2ca12e6ac9c4
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239#pullrequestreview-5407643968
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261004184429.Ec8r4GATCsxCYNVyXtko_snNsco9xT-vmn5J2jPTjlA@z>
 
-Assisted-by: Oh My Pi (Claude Opus 5.6)
----
- pkgs/by-name/wa/waagent/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/wa/waagent/package.nix b/pkgs/by-name/wa/waagent/package.nix
-index 90e97552a005..6902f2c49e91 100644
---- a/pkgs/by-name/wa/waagent/package.nix
-+++ b/pkgs/by-name/wa/waagent/package.nix
-@@ -14,7 +14,7 @@ let
- 
- in
- python.pkgs.buildPythonApplication (finalAttrs: {
--  pname = "waagent";
-+  pname = "walinuxagent";
-   version = "2.16.0.2";
-   pyproject = true;
- 
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
