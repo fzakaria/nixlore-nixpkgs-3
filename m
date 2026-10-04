@@ -1,36 +1,56 @@
-From: "Levizor" <levizor@disroot.org>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/88] nixos/earlyoom: avoid setting systembus-notify.enable to false
-Date: Sun, 04 Oct 2026 18:44:05 +0000
-Message-ID: <570239.patch.4e753f26def3@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/88] cataclysm-dda{,-git}: enable tests
+Date: Sun, 04 Oct 2026 18:44:06 +0000
+Message-ID: <570239.patch.e8c29ff6983f@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/4e753f26def314a5ab29747a3b46f5e2e00130c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/e8c29ff6983fe2e5ec4317274279207dbcbc4810
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting `services.systembus-notify.enable` with
-`mkDefault cfg.enableNotifications` emitted `mkDefault false` when
-notifications were disabled, conflicting with other modules that enable
-it with `mkDefault true` (such as `smartd`). Use `mkIf` so the option
-falls back to its default (`false`) when notifications are disabled.
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
- nixos/modules/services/system/earlyoom.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ca/cataclysm-dda/common.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
-index f52c4b4fb4e2..c29f96d5cf0c 100644
---- a/nixos/modules/services/system/earlyoom.nix
-+++ b/nixos/modules/services/system/earlyoom.nix
-@@ -164,7 +164,7 @@ in
+diff --git a/pkgs/by-name/ca/cataclysm-dda/common.nix b/pkgs/by-name/ca/cataclysm-dda/common.nix
+index 0c9e0c874e2d..ce98e9fe2cd7 100644
+--- a/pkgs/by-name/ca/cataclysm-dda/common.nix
++++ b/pkgs/by-name/ca/cataclysm-dda/common.nix
+@@ -45,6 +45,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # Don't fail on warnings added by newer compilers
+     substituteInPlace Makefile --replace-fail '-Werror ' ""
++
++    # Use a fixed random seed and skip the slow tests
++    substituteInPlace tests/Makefile \
++      --replace-fail '--rng-seed time' '--rng-seed 1' \
++      --replace-fail '"crafting_skill_gain" "[slow]\ ~crafting_skill_gain" ' ""
+   ''
+   # The Makefile hardcodes a macOS deployment target older than libc++ supports
+   + optionalString stdenv.hostPlatform.isDarwin ''
+@@ -67,11 +72,18 @@ stdenv.mkDerivation (finalAttrs: {
+     "NATIVE=osx"
+     "CLANG=1"
+     "OSX_MIN=${stdenv.hostPlatform.darwinMinVersion}"
+-    # The tests are only built, not run or installed, and new_character_test.cpp's std::less
+-    # specialization fails to compile with libc++ 22
++    # new_character_test.cpp's std::less specialization fails to compile with libc++ 22
+     "TESTS=0"
    ];
  
-   config = mkIf cfg.enable {
--    services.systembus-notify.enable = mkDefault cfg.enableNotifications;
-+    services.systembus-notify.enable = mkIf cfg.enableNotifications (mkDefault true);
- 
-     systemd.packages = [ cfg.package ];
- 
++  doCheck = !stdenv.hostPlatform.isDarwin;
++
++  checkTarget = "check";
++
++  preCheck = ''
++    export LC_ALL=C.UTF-8
++  '';
++
+   postInstall =
+     optionalString tiles ''
+       install -Dm644 data/xdg/org.cataclysmdda.CataclysmDDA.svg \
