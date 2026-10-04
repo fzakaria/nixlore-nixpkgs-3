@@ -1,42 +1,53 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/52] cargo-expand: 1.0.130 -> 1.0.132
-Date: Sun, 04 Oct 2026 18:44:12 +0000
-Message-ID: <570239.patch.c816ae1a49a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/52] framework-settings: 1.0.0 -> 1.1.0
+Date: Sun, 04 Oct 2026 18:44:13 +0000
+Message-ID: <570239.patch.deefa98e04fb@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/c816ae1a49a8234fc5fd093e13c5e152890bfbc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/deefa98e04fbbe5bb07d875cb36226226740ebc7
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-expand/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fr/framework-settings/frameworkd.nix | 2 +-
+ pkgs/by-name/fr/framework-settings/package.nix    | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-expand/package.nix b/pkgs/by-name/ca/cargo-expand/package.nix
-index b4d0b5cb20c1..fe357ef24365 100644
---- a/pkgs/by-name/ca/cargo-expand/package.nix
-+++ b/pkgs/by-name/ca/cargo-expand/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/by-name/fr/framework-settings/frameworkd.nix b/pkgs/by-name/fr/framework-settings/frameworkd.nix
+index 4585ac6e5755..ce6d8d2ffb35 100644
+--- a/pkgs/by-name/fr/framework-settings/frameworkd.nix
++++ b/pkgs/by-name/fr/framework-settings/frameworkd.nix
+@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage {
+   __structuredAttrs = true;
+   strictDeps = true;
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-expand";
--  version = "1.0.130";
-+  version = "1.0.132";
+-  cargoHash = "sha256-9ij55dKL6GAcSB+Dh5GsorjF5GWYvdeF1FHMKmT3R+8=";
++  cargoHash = "sha256-E0VWW/43c/qT/bYUjputx03w5vdl7cM4XM3+/LdjSbI=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+diff --git a/pkgs/by-name/fr/framework-settings/package.nix b/pkgs/by-name/fr/framework-settings/package.nix
+index 5549ba891d41..63abc7e671e8 100644
+--- a/pkgs/by-name/fr/framework-settings/package.nix
++++ b/pkgs/by-name/fr/framework-settings/package.nix
+@@ -14,14 +14,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "framework-settings";
+-  version = "1.0.0";
++  version = "1.1.0";
+   dontWrapQtApps = !withGui;
  
    src = fetchFromGitHub {
-     owner = "dtolnay";
-     repo = "cargo-expand";
-     tag = finalAttrs.version;
--    hash = "sha256-ILe+EWXkA7+4bTclpPCqGYLEYw4BNgGnU4iRU/94SE0=";
-+    hash = "sha256-IOAOixwJMkbmKJib6x8mls/Vak+MVKvkmuESPmhY0ek=";
+     owner = "flamingspaz";
+     repo = "framework-settings";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HreJQwrk1g6KpA6NTeIEph6ijHNd3jqov1wV2Vb7uh8=";
++    hash = "sha256-PT16m6qaNsqelpAjKGDgI5BekYbYiqoXu2xeBfhm9y8=";
    };
  
--  cargoHash = "sha256-6iIG2Hl1+v8OfBdjjWibCE+HENe5b0ewNhJOQenOGdg=";
-+  cargoHash = "sha256-lJxf9rXEjRNSe6+eEBv/lmsbgBImMC6xmRK3ZqEsIeA=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+   __structuredAttrs = true;
