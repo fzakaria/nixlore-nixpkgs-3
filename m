@@ -1,72 +1,57 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "DESPsyched" <priyanshu.tripathi@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/88] onnxruntime: fix CUDA build
-Date: Sun, 04 Oct 2026 18:44:17 +0000
-Message-ID: <570239.patch.3333c181f624@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/88] python3Packages.pyremctl: cleanup
+Date: Sun, 04 Oct 2026 18:44:18 +0000
+Message-ID: <570239.patch.c035425f9bb3@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/3333c181f624e3e565a72a50c0c3ff0e0acb77aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/c035425f9bb345b809abe97ce62ffd97ac9985b8
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/on/onnxruntime/package.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ .../python-modules/pyremctl/default.nix       | 23 +++++++++++++------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-index e5bf08f22be1..fd3174a0aca1 100644
---- a/pkgs/by-name/on/onnxruntime/package.nix
-+++ b/pkgs/by-name/on/onnxruntime/package.nix
-@@ -16,6 +16,7 @@
-   nlohmann_json,
-   pkg-config,
-   python3Packages,
-+  removeReferencesTo,
-   re2,
-   zlib,
-   protobuf,
-@@ -173,6 +174,14 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-         "return PathString{};" \
-         "return PathString(\"$out/lib/\");"
-   ''
-+  # Fix FP4 compilation for sm_107 (Rubin):
-+  # https://github.com/microsoft/onnxruntime/pull/34919
-+  + lib.optionalString cudaSupport ''
-+    substituteInPlace cmake/external/cuda_configuration.cmake \
-+      --replace-fail \
-+        'set(ARCHITECTURES_WITH_ACCEL "90" "100" "103" "110" "120" "121")' \
-+        'set(ARCHITECTURES_WITH_ACCEL "90" "100" "103" "107" "110" "120" "121")'
-+  ''
-   + lib.optionalString effectiveStdenv.hostPlatform.isDarwin ''
-     substituteInPlace cmake/onnxruntime.cmake \
-       --replace-fail \
-@@ -208,6 +217,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   )
-   ++ lib.optionals cudaSupport [
-     cudaPackages.cuda_nvcc
-+    removeReferencesTo
-   ]
-   ++ lib.optionals isCudaJetson [
-     cudaPackages.autoAddCudaCompatRunpath
-@@ -248,6 +258,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-       cudnn # cudnn.h
-       cudnn-frontend
-       cuda_cudart
-+      nvtx # nvtx3/nvToolsExt.h
-     ]
-     ++ lib.optionals ncclSupport [ nccl ]
-     ++ lib.optionals tensorrtSupport [ tensorrt ]
-@@ -386,6 +397,10 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "onnxruntime_ENABLE_PYTHON" true)
-   ]
-   ++ lib.optionals cudaSupport [
-+    # Skip check_language's nested CMake probe, which does not inherit Nix's CUDA flags.
-+    # ONNX Runtime's enable_language call still checks the explicit toolchain.
-+    (lib.cmakeFeature "CMAKE_CUDA_COMPILER" (lib.getExe cuda_nvcc))
+diff --git a/pkgs/development/python-modules/pyremctl/default.nix b/pkgs/development/python-modules/pyremctl/default.nix
+index 05d72f42aeb6..e1332e87ae96 100644
+--- a/pkgs/development/python-modules/pyremctl/default.nix
++++ b/pkgs/development/python-modules/pyremctl/default.nix
+@@ -1,18 +1,27 @@
+ {
+   buildPythonPackage,
+   remctl,
++  setuptools,
+ }:
+ 
+ buildPythonPackage {
+   pname = "pyremctl";
+-  format = "setuptools";
++  pyproject = true;
++  inherit (remctl) version src;
+ 
+-  inherit (remctl)
+-    meta
+-    src
+-    version
+-    ;
+-  setSourceRoot = "sourceRoot=$(echo */python)";
++  sourceRoot = "${remctl.src.name}/python";
 +
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_CUTLASS" cutlass-src.outPath)
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_DEEP_GEMM" deep_gemm-src.outPath)
-     (lib.cmakeFeature "onnxruntime_CUDNN_HOME" cudaPackages.cudnn.outPath)
++  build-system = [ setuptools ];
+ 
+   buildInputs = [ remctl ];
++
++  pythonImportsCheck = [ "remctl" ];
++
++  doCheck = false; # requires Kerberos KDC running
++
++  meta = {
++    inherit (remctl.meta) license maintainers;
++    description = "Python bindings for remctl remote command execution";
++    homepage = "https://github.com/rra/remctl/blob/${remctl.src.rev}/python/README";
++  };
+ }
