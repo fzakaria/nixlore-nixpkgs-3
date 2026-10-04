@@ -1,53 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/52] framework-settings: 1.0.0 -> 1.1.0
-Date: Sun, 04 Oct 2026 18:44:13 +0000
-Message-ID: <570239.patch.deefa98e04fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/52] mcuboot-imgtool: fix pname to match dist metadata
+Date: Sun, 04 Oct 2026 18:44:14 +0000
+Message-ID: <570239.patch.eeb344ca80aa@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/deefa98e04fbbe5bb07d875cb36226226740ebc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/eeb344ca80aa9d579577a6bfd96fa36c6ab21acb
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (Opus 5.5, claude-opus-5-5)
 ---
- pkgs/by-name/fr/framework-settings/frameworkd.nix | 2 +-
- pkgs/by-name/fr/framework-settings/package.nix    | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/mc/mcuboot-imgtool/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fr/framework-settings/frameworkd.nix b/pkgs/by-name/fr/framework-settings/frameworkd.nix
-index 4585ac6e5755..ce6d8d2ffb35 100644
---- a/pkgs/by-name/fr/framework-settings/frameworkd.nix
-+++ b/pkgs/by-name/fr/framework-settings/frameworkd.nix
-@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage {
-   __structuredAttrs = true;
-   strictDeps = true;
+diff --git a/pkgs/by-name/mc/mcuboot-imgtool/package.nix b/pkgs/by-name/mc/mcuboot-imgtool/package.nix
+index e67b462fee22..601cee4ac683 100644
+--- a/pkgs/by-name/mc/mcuboot-imgtool/package.nix
++++ b/pkgs/by-name/mc/mcuboot-imgtool/package.nix
+@@ -6,13 +6,12 @@
+ }:
  
--  cargoHash = "sha256-9ij55dKL6GAcSB+Dh5GsorjF5GWYvdeF1FHMKmT3R+8=";
-+  cargoHash = "sha256-E0VWW/43c/qT/bYUjputx03w5vdl7cM4XM3+/LdjSbI=";
+ python3Packages.buildPythonApplication (finalAttrs: {
+-  pname = "mcuboot-imgtool";
++  pname = "imgtool";
+   version = "2.5.2";
+   pyproject = true;
  
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-diff --git a/pkgs/by-name/fr/framework-settings/package.nix b/pkgs/by-name/fr/framework-settings/package.nix
-index 5549ba891d41..63abc7e671e8 100644
---- a/pkgs/by-name/fr/framework-settings/package.nix
-+++ b/pkgs/by-name/fr/framework-settings/package.nix
-@@ -14,14 +14,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "framework-settings";
--  version = "1.0.0";
-+  version = "1.1.0";
-   dontWrapQtApps = !withGui;
- 
-   src = fetchFromGitHub {
-     owner = "flamingspaz";
-     repo = "framework-settings";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HreJQwrk1g6KpA6NTeIEph6ijHNd3jqov1wV2Vb7uh8=";
-+    hash = "sha256-PT16m6qaNsqelpAjKGDgI5BekYbYiqoXu2xeBfhm9y8=";
+   src = fetchPypi {
+-    inherit (finalAttrs) version;
+-    pname = "imgtool";
++    inherit (finalAttrs) pname version;
+     hash = "sha256-iHyGn5wkN2xjp8PGT1U8PQ+2n7pWhCdPwm2H5ANj7HQ=";
    };
  
-   __structuredAttrs = true;
