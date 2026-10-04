@@ -1,191 +1,82 @@
-From: "ccicnce113424" <ccicnce113424@gmail.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nvidia-x11: document driver updates and custom versions
-Date: Wed, 23 Sep 2026 14:47:35 +0000
-Message-ID: <566223.patch.e964ff7fe9f7@nixpkgs.nixlore.dev>
-In-Reply-To: <566223@nixpkgs.nixlore.dev>
-References: <566223@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] linuxPackages.nvidiaPackages: build each driver in a scope, expose the userspace tools without a kernel
+Date: Sun, 04 Oct 2026 15:02:09 +0000
+Message-ID: <570177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566223/commits/e964ff7fe9f7b3194007f19ffe870e2ebdccf74b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570177
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261004150209.05tpoYUEuq-8ex0FTM9onXAiEnwa7bf6fJCJ_PLskZo@z>
 
-Add pkgs/os-specific/linux/nvidia-x11/README.md, covering how a driver is added
-or updated, how hashes are obtained and verified, and how to call mkDriver with
-a custom version. The hardware.nvidia.package option points at it.
+## Review stack
 
-Assisted-by: omp:DeepSeek V4.1 Flash
+This is one of three PRs that go together. All three target `master`, so each
+PR includes the commits from the ones below it:
+
+1. [#566223](https://github.com/NixOS/nixpkgs/pull/566223): fetch the open kernel module sources from NVIDIA, and move `nvidia-modprobe` into `nvidiaPackages`
+2. [#519313](https://github.com/NixOS/nixpkgs/pull/519313): move the driver derivation into binaries.nix, and find `nvidia-settings` data via XDG
+3. [#570177](https://github.com/NixOS/nixpkgs/pull/570177): build each driver in a scope, and expose the userspace tools without a kernel
+
+This PR is 3 of 3.
+
+This step has the branch-layout breaking changes: `hardware.nvidia.package` is a branch, the driver outputs move to `.driver`, and the old output names warn. Step 1 already changed the custom-driver arguments.
+
+## Motivation
+
+#498612 left one thing open. SomeoneSerge called `passthru .open` "a mistake, a bad ux, and a source of confusion" and proposed a subscope with `package = kernelPackages.nvidiaPackages.535.open`, and Kiskae agreed and asked for the flat `nvidia_x11_*` names to be retired. In this PR, `nvidiaPackages` is the scope, each branch is an extensible set, its kernel modules are members of it, and the flat names sit behind `config.allowAliases`.
+
+The other reason is `pkgsLLVM`. `nvidiaPackages` is constructed inside the `packagesFor` scope in `pkgs/top-level/linux-kernels.nix`, where `stdenv` is the kernel's, and `pkgs/top-level/variants.nix` only marks `pkgsLLVM` without pointing anything back at the base set. A kernel built with LLVM would then drag the userspace driver into the LLVM package set, which does not provide all of its dependencies today. Building the userspace side outside the kernel's package set is what keeps that path open, and `pkgs.nvidiaPackages` is that set.
+
+Based on #519313.
+
+## Summary
+
+- **Branch layout:** `nvidiaPackages.<branch>` is an attribute set rather than a derivation. `.driver` holds the driver, the userspace tools are siblings, and `mod` and `open` are only present under `linuxPackages`. The branch also carries `.branch`, `.version`, `.installer`, and `.installer32` (where the 32-bit libraries come from a separate archive).
+- **Top-level set:** `pkgs.nvidiaPackages` holds the drivers without a kernel; `pkgs.linuxPackages.nvidiaPackages` builds the same driver derivations with the same branch layout.
+- **Aliases and Hydra:** `out`, `bin`, `firmware` and `lib32` warn and return `.driver.<name>`, and `modsrc` throws. `legacy_340`, `legacy_390` and `legacy_470` have no `firmware`, and no branch has `lib32` on a host that builds no i686, such as aarch64. These names exist only while `config.allowAliases` is on and are not Hydra jobs. The `nvidia_x11*` and `nvidia_dc` names under `linuxPackages` also sit in `config.allowAliases` and warn with the new location; the `*_open` entries use `lib.mapNullable` so a branch without open module sources gives `null`.
+- **NixOS module:** `hardware.nvidia.package` is a branch. The kernel module moved to `hardware.nvidia.kernelModules`, which follows `package` and `hardware.nvidia.open`.
+- **Installer:** The installer is unpacked once in its own derivation, and both the userspace build and the proprietary kernel module build read that tree.
+- **Release walk:** Kernel modules are exposed under `linuxPackages.nvidiaModules` so the release walk finds them.
+
+The packages and modules that read the driver, a kernel module or a tool from the old package are updated in the last commit, so the branch change can be reviewed apart from them. Release notes for this step are in `nixos/doc/manual/release-notes/rl-2705.section.md` and `doc/release-notes/rl-2705.section.md`.
+
+Disclosure: drafted with assistance from omp (DeepSeek V4.1 Flash and Space Bunny Alpha), recorded in the commits as `Assisted-by:` trailers.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking. This PR adds breaking package notes to both release-note files.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/hardware/video/nvidia.nix     |   3 +-
- pkgs/os-specific/linux/nvidia-x11/README.md | 146 ++++++++++++++++++++
- 2 files changed, 148 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/os-specific/linux/nvidia-x11/README.md
-
-diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index d57722d0ccfa..651296ff07eb 100644
---- a/nixos/modules/hardware/video/nvidia.nix
-+++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -432,7 +432,8 @@ in
-           your configured kernel.
- 
-           For custom versions, you can use `nvidiaPackages.mkDriver`; see
--          `pkgs/os-specific/linux/nvidia-x11/default.nix` for examples.
-+          `pkgs/os-specific/linux/nvidia-x11/README.md` for an example and how
-+          to obtain the hashes.
-         '';
-       };
- 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/README.md b/pkgs/os-specific/linux/nvidia-x11/README.md
-new file mode 100644
-index 000000000000..de78f53fd525
---- /dev/null
-+++ b/pkgs/os-specific/linux/nvidia-x11/README.md
-@@ -0,0 +1,146 @@
-+# NVIDIA driver packages
-+
-+The drivers are built from the files here.
-+`default.nix` defines the branches, and `generic.nix` builds each one.
-+`pkgs.linuxPackages.nvidiaPackages.<branch>` is the driver package for that kernel, with its kernel modules and userspace tools in its `passthru`.
-+`mkDriver` builds a driver version that is not in nixpkgs.
-+
-+```nix
-+{
-+  # from linuxPackages: the driver, its kernel modules and its tools
-+  driver = pkgs.linuxPackages.nvidiaPackages.production;
-+  module = pkgs.linuxPackages.nvidiaPackages.production.mod;
-+}
-+```
-+
-+`pkgs.linuxPackages.nvidiaPackages` is a `lib.makeExtensible` set, so a branch can be added or replaced with `extend`.
-+
-+The driver package has these outputs:
-+
-+- `out`: the userspace libraries
-+- `bin`: the binaries, such as `nvidia-smi`
-+- `lib32`: the 32-bit libraries, where the branch provides them
-+- `modsrc`: the kernel module sources
-+- `firmware`: the GSP firmware, when the branch has open sources or fabricmanager
-+
-+The package's `passthru` has the kernel modules and the tools:
-+
-+- `mod`: the proprietary kernel module
-+- `open`: the open kernel module, or `null` when the branch has no open sources
-+- `settings`: nvidia-settings, with `libXNVCtrl` in its `passthru`; `{ }` on the `dc_*` branches
-+- `persistenced`: nvidia-persistenced
-+- `fabricmanager`: nv-fabricmanager, on the data center branches only
-+- `modprobe`: nvidia-modprobe
-+- `settingsVersion`, `persistencedVersion`, `fabricmanagerVersion`, `modprobeVersion`: the version each tool was built from
-+
-+## Add or update a driver in nixpkgs
-+
-+Add an entry to `default.nix`, or change the hashes of an existing one:
-+
-+```nix
-+{
-+  production = generic {
-+    version = "595.104.02";
-+    sha256_64bit = "sha256-...";
-+    sha256_aarch64 = "sha256-...";
-+    openSha256 = "sha256-...";
-+    settingsSha256 = "sha256-...";
-+    persistencedSha256 = "sha256-...";
-+    modprobeSha256 = "sha256-...";
-+  };
-+}
-+```
-+
-+`version`, `sha256_64bit` and `modprobeSha256` are required.
-+Every branch has nvidia-modprobe because the NixOS module needs `cfg.package.modprobe` for its udev rules.
-+The rest are optional and select the sources a branch ships:
-+
-+- `sha256_32bit` adds the i686 driver archive.
-+  Drivers older than 391 need it.
-+- `sha256_aarch64` adds the aarch64 driver archive.
-+- `openSha256` enables the open kernel modules.
-+- `settingsSha256` and `persistencedSha256` are needed unless `useSettings = false` or `usePersistenced = false`.
-+  Both tools are on by default.
-+  `fabricmanagerSha256` is only used with `useFabricmanager = true`, which the data center entries set.
-+  `settingsVersion`, `persistencedVersion`, `fabricmanagerVersion` and `modprobeVersion` default to `version` and need setting only when a component follows another version, as `vulkan_beta` does.
-+- `url` overrides the binary driver URL instead of deriving it from `version`.
-+  `vulkan_beta` and the data center drivers use it.
-+
-+The `open`, `modprobe`, `settings` and `persistenced` sources go through `fetchFromGithubOrNvidia`: the GitHub archive is tried first, the NVIDIA-hosted tarball is the fallback, and one hash covers both.
-+The open kernel module source removes `.github` and `CHANGELOG.md` in `postFetch` before hashing, because the two archives do not ship the same files.
-+The binary driver and fabricmanager archive use a plain `fetchurl`.
-+
-+A version change changes the hashes.
-+Update them with the helper script in `maintainers/scripts/nvidia-source-hashes`, or by building and reading the mismatch error (see [Get and check hashes](#get-and-check-hashes)).
-+
-+Adding a legacy driver also means adding a `nvidia_x11_legacy*` alias in `pkgs/top-level/linux-kernels.nix`.
-+
-+## Get and check hashes
-+
-+`maintainers/scripts/nvidia-source-hashes/verify.sh` covers every URL of every source in `linuxPackages.nvidiaPackages`.
-+Run it from the nixpkgs checkout.
-+
-+The salt defeats caches and substituters, so the check runs against the network.
-+It does not defeat a previous run of this script on the same machine, so re-running it without changes reuses the cached result.
-+
-+```sh
-+# print the hash that each URL serves, for the sources of one driver
-+./maintainers/scripts/nvidia-source-hashes/verify.sh --prefetch --path beta
-+
-+# check the hashes already declared in nixpkgs
-+./maintainers/scripts/nvidia-source-hashes/verify.sh --path beta
-+
-+# list the checks without downloading anything
-+./maintainers/scripts/nvidia-source-hashes/verify.sh --list
-+```
-+
-+`--prefetch` downloads the selected URLs and prints the hash each yields, computed the way nixpkgs computes it: the unpacked tree for the `fetchzip` sources, after `postFetch` for the open kernel modules.
-+Paste the value into the matching hash field.
-+One hash covers all URLs of a source, so the values printed for those URLs must match.
-+
-+Without `--prefetch` the script checks the declared hashes and reports mismatches.
-+`--path` filters by component path, such as `production` or `open`.
-+`--systems` restricts the platforms, and `--list` shows what would run without downloading.
-+
-+Each URL is tested on its own.
-+A normal build stops at the first URL that works, so it never notices a hash that only matches one of them.
-+
-+A URL that does not exist yet is reported separately and does not fail the run, because GitHub and NVIDIA publish the same release at different times.
-+Pass `--strict` to treat it as a failure.
-+
-+## Use a custom driver version in your configuration
-+
-+Call `mkDriver` from the kernel's package set so the kernel modules match your kernel:
-+
-+```nix
-+{ config, ... }:
-+{
-+  hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
-+    version = "595.104.02";
-+    sha256_64bit = "";
-+    sha256_aarch64 = "";
-+    openSha256 = "";
-+    settingsSha256 = "";
-+    persistencedSha256 = "";
-+    modprobeSha256 = "";
-+  };
-+}
-+```
-+
-+Leave a hash you do not have as `""`, or set it to `lib.fakeHash` when `lib` is in scope.
-+Either way Nix fetches the source, fails the fixed-output check, and prints the hash it got:
-+
-+```
-+error: hash mismatch in fixed-output derivation '...':
-+         specified: sha256-AAAA...=
-+            got:    sha256-...
-+```
-+
-+Copy the `got` value into the matching argument and build again.
-+Repeat for each component your configuration builds.
-+`sha256_aarch64` is only used for aarch64 builds.
-+`sha256_32bit` is also used on x86_64 for drivers older than 391: their `lib32` is the i686 build of the `Linux-x86` archive, and `hardware.graphics.enable32Bit` puts that output into `extraPackages32`.
-+
-+The single `openSha256` must match both the GitHub archive and the NVIDIA-hosted tarball.
-+
-+`hardware.nvidia.open` selects the open kernel modules from the driver package.
+GitHub: https://github.com/NixOS/nixpkgs/pull/570177
+base-commit: e65348fc760aa5b070e0ad0081c16b6b6a27d39d
