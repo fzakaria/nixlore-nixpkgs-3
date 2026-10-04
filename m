@@ -1,44 +1,44 @@
-From: "XYenon" <i@xyenon.bid>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/52] zig_0_{15,16}: fix build on Darwin with Clang 23
-Date: Sun, 04 Oct 2026 18:44:25 +0000
-Message-ID: <570239.patch.db4a4ff2903b@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/52] libreqos: pin bindgenHook to llvmPackages_21
+Date: Sun, 04 Oct 2026 18:44:26 +0000
+Message-ID: <570239.patch.6ed8d497f809@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/db4a4ff2903b32726e2204407b78d680062c921a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/6ed8d497f809d48fd553376482f948f3df9c03a2
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/zig/generic.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+bindgen 0.71.1 in lqos_sys fails with libclang >= 22 (generates 1-byte
+opaque structs).
 
-diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
-index d300608b5d15..87f0f83048a5 100644
---- a/pkgs/development/compilers/zig/generic.nix
-+++ b/pkgs/development/compilers/zig/generic.nix
-@@ -60,7 +60,20 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "ZIG_TARGET_MCPU" "baseline")
-     # always link against static build of LLVM
-     (lib.cmakeBool "ZIG_STATIC_LLVM" true)
--  ];
-+  ]
-+  ++
-+    lib.optionals
-+      (
-+        stdenv.hostPlatform.isDarwin
-+        && builtins.elem (lib.versions.majorMinor finalAttrs.version) [
-+          "0.15"
-+          "0.16"
-+        ]
-+      )
-+      [
-+        # Generated zig2.c passes uintptr_t * to uint64_t * parameters on Darwin.
-+        (lib.cmakeFeature "CMAKE_C_FLAGS" "-Wno-error=incompatible-pointer-types")
-+      ];
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+---
+ pkgs/by-name/li/libreqos/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/libreqos/package.nix b/pkgs/by-name/li/libreqos/package.nix
+index 1d359dfa54d5..d02e6a61074d 100644
+--- a/pkgs/by-name/li/libreqos/package.nix
++++ b/pkgs/by-name/li/libreqos/package.nix
+@@ -8,6 +8,7 @@
+   nixosTests,
+   # bpf
+   llvmPackages,
++  llvmPackages_21,
+   bpftools,
+   libbpf,
+   elfutils,
+@@ -135,7 +136,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     makeBinaryWrapper
+     pkg-config
+     python3
+-    rustPlatform.bindgenHook
++    # bindgen 0.71.1 fails with libclang >= 22 (generates 1-byte opaque structs)
++    (rustPlatform.bindgenHook.override { clang = llvmPackages_21.clang; })
+   ];
  
-   outputs = [
-     "out"
+   buildInputs = [
