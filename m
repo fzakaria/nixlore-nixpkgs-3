@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/88] cataclysm-dda{,-git}: enable tests
-Date: Sun, 04 Oct 2026 18:44:06 +0000
-Message-ID: <570239.patch.e8c29ff6983f@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/88] libretro.{beetle-saturn,blastem,flycast,puae2021}: enable on darwin
+Date: Sun, 04 Oct 2026 18:44:07 +0000
+Message-ID: <570239.patch.a724d913f7ba@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/e8c29ff6983fe2e5ec4317274279207dbcbc4810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/a724d913f7ba21adbc9048068685be642d1a2d76
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,57 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-6)
 ---
- pkgs/by-name/ca/cataclysm-dda/common.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix | 1 +
+ pkgs/by-name/li/libretroPackages/cores/blastem.nix       | 2 +-
+ pkgs/by-name/li/libretroPackages/cores/flycast.nix       | 1 +
+ pkgs/by-name/li/libretroPackages/cores/puae2021.nix      | 1 +
+ 4 files changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ca/cataclysm-dda/common.nix b/pkgs/by-name/ca/cataclysm-dda/common.nix
-index 0c9e0c874e2d..ce98e9fe2cd7 100644
---- a/pkgs/by-name/ca/cataclysm-dda/common.nix
-+++ b/pkgs/by-name/ca/cataclysm-dda/common.nix
-@@ -45,6 +45,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # Don't fail on warnings added by newer compilers
-     substituteInPlace Makefile --replace-fail '-Werror ' ""
-+
-+    # Use a fixed random seed and skip the slow tests
-+    substituteInPlace tests/Makefile \
-+      --replace-fail '--rng-seed time' '--rng-seed 1' \
-+      --replace-fail '"crafting_skill_gain" "[slow]\ ~crafting_skill_gain" ' ""
-   ''
-   # The Makefile hardcodes a macOS deployment target older than libc++ supports
-   + optionalString stdenv.hostPlatform.isDarwin ''
-@@ -67,11 +72,18 @@ stdenv.mkDerivation (finalAttrs: {
-     "NATIVE=osx"
-     "CLANG=1"
-     "OSX_MIN=${stdenv.hostPlatform.darwinMinVersion}"
--    # The tests are only built, not run or installed, and new_character_test.cpp's std::less
--    # specialization fails to compile with libc++ 22
-+    # new_character_test.cpp's std::less specialization fails to compile with libc++ 22
-     "TESTS=0"
-   ];
- 
-+  doCheck = !stdenv.hostPlatform.isDarwin;
-+
-+  checkTarget = "check";
-+
-+  preCheck = ''
-+    export LC_ALL=C.UTF-8
-+  '';
-+
-   postInstall =
-     optionalString tiles ''
-       install -Dm644 data/xdg/org.cataclysmdda.CataclysmDDA.svg \
+diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
+index eddfe53324b4..54fd32b4d0f0 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
+@@ -21,6 +21,7 @@ mkLibretroCore {
+     homepage = "https://github.com/libretro/beetle-saturn-libretro";
+     license = lib.licenses.gpl2Only;
+     platforms = [
++      "aarch64-darwin"
+       "aarch64-linux"
+       "x86_64-linux"
+     ];
+diff --git a/pkgs/by-name/li/libretroPackages/cores/blastem.nix b/pkgs/by-name/li/libretroPackages/cores/blastem.nix
+index 9d2b950c4545..822d5c393e5f 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/blastem.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/blastem.nix
+@@ -22,6 +22,6 @@ mkLibretroCore {
+     description = "Port of BlastEm to libretro";
+     homepage = "https://github.com/libretro/blastem";
+     license = lib.licenses.gpl3Only;
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+ }
+diff --git a/pkgs/by-name/li/libretroPackages/cores/flycast.nix b/pkgs/by-name/li/libretroPackages/cores/flycast.nix
+index e0a71675e9c0..51e4d124939d 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/flycast.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/flycast.nix
+@@ -31,6 +31,7 @@ mkLibretroCore {
+     homepage = "https://github.com/flyinghead/flycast";
+     license = lib.licenses.gpl2Only;
+     platforms = [
++      "aarch64-darwin"
+       "aarch64-linux"
+       "x86_64-linux"
+     ];
+diff --git a/pkgs/by-name/li/libretroPackages/cores/puae2021.nix b/pkgs/by-name/li/libretroPackages/cores/puae2021.nix
+index 8015694a0a09..03a21a9299e8 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/puae2021.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/puae2021.nix
+@@ -28,6 +28,7 @@ mkLibretroCore {
+     homepage = "https://github.com/libretro/libretro-uae";
+     license = lib.licenses.gpl2Only;
+     platforms = [
++      "aarch64-darwin"
+       "aarch64-linux"
+       "x86_64-linux"
+     ];
