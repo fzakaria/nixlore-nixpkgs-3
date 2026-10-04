@@ -1,43 +1,94 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Daniels_=C5=A0atcs?= <dev@dshatz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/52] helixnotes: 1.3.9 -> 1.4.0
-Date: Sun, 04 Oct 2026 18:44:21 +0000
-Message-ID: <570239.patch.f751f4df55d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/52] kraft-invoicing: init at 2.1.0
+Date: Sun, 04 Oct 2026 18:44:22 +0000
+Message-ID: <570239.patch.d852ddb17dc2@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/f751f4df55d26c38cfbb80a7a706caa3bc3ec4db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/d852ddb17dc290dfc6d2558d7de6c6bb98883df4
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/he/helixnotes/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/kr/kraft-invoicing/package.nix | 69 +++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+ create mode 100644 pkgs/by-name/kr/kraft-invoicing/package.nix
 
-diff --git a/pkgs/by-name/he/helixnotes/package.nix b/pkgs/by-name/he/helixnotes/package.nix
-index d07a35c51e7a..ed361920f24c 100644
---- a/pkgs/by-name/he/helixnotes/package.nix
-+++ b/pkgs/by-name/he/helixnotes/package.nix
-@@ -18,17 +18,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "helixnotes";
--  version = "1.3.9";
-+  version = "1.4.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitLab {
-     owner = "ArkHost";
-     repo = "HelixNotes";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-phhxkCJ/ChzDiclSW/opo8pzP3nKx3Z2Y67brffF6Lk=";
-+    hash = "sha256-HTsYAIFbRCDnjZugZlBJIeELc01wBVNHv3yENdFENuw=";
-   };
- 
--  cargoHash = "sha256-lq7TXsKlhqwfh6q3sWk64aHY4bXmOSTDx0mop7tb7c4=";
-+  cargoHash = "sha256-vPBJ1caOhnMLKGYkAL50UlG6JA6aZnLSZE/W0TJjPr4=";
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
+diff --git a/pkgs/by-name/kr/kraft-invoicing/package.nix b/pkgs/by-name/kr/kraft-invoicing/package.nix
+new file mode 100644
+index 000000000000..dca9c83a3212
+--- /dev/null
++++ b/pkgs/by-name/kr/kraft-invoicing/package.nix
+@@ -0,0 +1,69 @@
++{
++  lib,
++  fetchFromGitHub,
++  libgit2,
++  kdePackages,
++  stdenv,
++  cmake,
++  python3,
++  nix-update-script,
++}:
++let
++  pythonEnv = python3.withPackages (
++    p: with p; [
++      weasyprint
++    ]
++  );
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "kraft-invoicing";
++  version = "2.1.0";
++  src = fetchFromGitHub {
++    owner = "dragotin";
++    repo = "kraft";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-mrgzlqJfr7QLFku1DaDpv5L6v9KCXWTBKQQJnDBQMEc=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    kdePackages.wrapQtAppsHook
++  ];
++
++  buildInputs =
++    with kdePackages;
++    [
++      extra-cmake-modules
++      kio
++      kidletime
++      kxmlgui
++      kcmutils
++      libplasma
++      plasma5support
++      kcontacts
++      ktexttemplate
++      akonadi
++      akonadi-contacts
++    ]
++    ++ [ libgit2 ];
++
++  qtWrapperArgs = [
++    "--prefix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [ pythonEnv ])
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    license = lib.licenses.gpl2Plus;
++    homepage = "https://volle-kraft-voraus.de";
++    description = "Kraft helps to handle your daily quotes and invoices in your small business.";
++    maintainers = [ lib.maintainers.dshatz ];
++    mainProgram = "kraft";
++  };
++})
