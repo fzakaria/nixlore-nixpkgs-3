@@ -1,46 +1,48 @@
-From: "PatrickShaw" <PatrickShaw@users.noreply.github.com>
+From: "Patrick Shaw" <mail@patrickshaw.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/etc: Deterministic NixOS rw-etc mount ordering
-Date: Sun, 04 Oct 2026 11:50:55 +0000
-Message-ID: <570131@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/lib/utils: always mount /.rw-etc in initrd
+Date: Sun, 04 Oct 2026 11:50:57 +0000
+Message-ID: <570131.patch.4276d5a5feb9@nixpkgs.nixlore.dev>
+In-Reply-To: <570131@nixpkgs.nixlore.dev>
+References: <570131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131/commits/4276d5a5feb94c71d74d0c7de83feefb326a77df
 X-GitHub-Login: PatrickShaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261004115055.jGkYVCyZzqIyo5ytvrQlsOXiUs6A9dKvwRafx7niwEo@z>
 
-**TL;DR:** The PR forces deterministic ordering between rw-etc and /rw-etc
-
-## Context
-
-My `/` is on tmpfs. Historically, I've kept the entire /etc folder on persistent storage via a bind mount to a persisted location (/etc -> /persist/etc). This doesn't work with `system.etc.overlay` since it requires it's own mount on /etc to work, locking you out completely from your machine, almost identically to #319524 
-
-## Fix
-
-The fix, I've found, is to persist `.rw-etc` instead which seems to be where mutable files go. However, I can see that ATM the `rw-etc` unit relies on `/` only for ordering. This won't work properly if you have `/.rw-etc` as a separate mount which is required for those follow an root level 'impermanence' setup like myself since there's technically nothing stopping rw-etc running before the /.rw-etc mount gets created first. Thus, I've added it to the `RequiresMountsFor`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
+The /etc overlay is set up during initrd. If you have a separate mount
+for /.rw-etc but it's not mounted during initrd, /etc's overlay won't
+use your /.rw-etc mount. Added /.rw-etc to pathsNeededForBoot
+so downstream consumers don't need to remember to set neededForBoot to
+avoid this problem.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570131
-base-commit: f688e3be6d9b3571e246d06039593c47b2977727
+ nixos/lib/utils.nix                            | 1 +
+ nixos/tests/activation/etc-overlay-mutable.nix | 1 -
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
+index 224d7ad90330..4c57ac5d306d 100644
+--- a/nixos/lib/utils.nix
++++ b/nixos/lib/utils.nix
+@@ -93,6 +93,7 @@ let
+       "/var/lib"
+       "/var/lib/nixos"
+       "/etc"
++      "/.rw-etc"
+       "/usr"
+     ];
+     fsNeededForBoot = fs: fs.neededForBoot || elem fs.mountPoint pathsNeededForBoot;
+diff --git a/nixos/tests/activation/etc-overlay-mutable.nix b/nixos/tests/activation/etc-overlay-mutable.nix
+index 57cf67d2fbb9..5df90af66b5c 100644
+--- a/nixos/tests/activation/etc-overlay-mutable.nix
++++ b/nixos/tests/activation/etc-overlay-mutable.nix
+@@ -69,7 +69,6 @@
+       device = "/dev/disk/by-id/virtio-rw-etc";
+       fsType = "ext4";
+       autoFormat = true;
+-      neededForBoot = true;
+     };
+   };
+ 
