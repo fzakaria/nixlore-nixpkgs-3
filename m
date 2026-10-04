@@ -1,35 +1,36 @@
-From: "zspher" <66728045+zspher@users.noreply.github.com>
+From: "Levizor" <levizor@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/52] vue-language-server: fix broken post install
-Date: Sun, 04 Oct 2026 18:44:07 +0000
-Message-ID: <570239.patch.72bab076413e@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/52] nixos/smartd: avoid setting systembus-notify.enable to false
+Date: Sun, 04 Oct 2026 18:44:08 +0000
+Message-ID: <570239.patch.c57d32bb3fd0@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/72bab076413edc904d7f859042a04a44ca4b7780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/c57d32bb3fd0dab26603bf9449c5219474fe30c8
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fix for http://redirect.github.com/pnpm/pnpm/issues/8307 no longer required
+Setting `services.systembus-notify.enable` with `lib.mkDefault ns.enable`
+emitted `mkDefault false` when notifications were disabled, conflicting
+with other modules that enable it with `mkDefault true` (such as
+`earlyoom`). Use `lib.mkIf` so the option falls back to its default
+(`false`) when notifications are disabled.
 ---
- pkgs/by-name/vu/vue-language-server/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ nixos/modules/services/monitoring/smartd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/vu/vue-language-server/package.nix b/pkgs/by-name/vu/vue-language-server/package.nix
-index 143cb35389ab..037e8451578a 100644
---- a/pkgs/by-name/vu/vue-language-server/package.nix
-+++ b/pkgs/by-name/vu/vue-language-server/package.nix
-@@ -50,11 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
+diff --git a/nixos/modules/services/monitoring/smartd.nix b/nixos/modules/services/monitoring/smartd.nix
+index 4eaf17be76d1..0ca86a8272f9 100644
+--- a/nixos/modules/services/monitoring/smartd.nix
++++ b/nixos/modules/services/monitoring/smartd.nix
+@@ -290,7 +290,7 @@ in
+       };
+     };
  
-   preInstall = ''
--    # the mv commands are workaround for https://github.com/pnpm/pnpm/issues/8307
--    mv packages packages.dontpruneme
-     CI=true pnpm prune --prod
--    find packages.dontpruneme/**/node_modules -xtype l -delete
--    mv packages.dontpruneme packages
+-    services.systembus-notify.enable = lib.mkDefault ns.enable;
++    services.systembus-notify.enable = lib.mkIf ns.enable (lib.mkDefault true);
  
-     find -type f \( -name "*.ts" ! -name "*.d.ts" -o -name "*.map" \) -exec rm -rf {} +
+   };
  
