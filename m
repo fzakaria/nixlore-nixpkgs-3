@@ -1,33 +1,39 @@
-From: =?utf-8?q?Cl=C3=A9ment?= <git@drawbu.dev>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/88] oterm: fix race when generating shell completions
-Date: Sun, 04 Oct 2026 18:44:20 +0000
-Message-ID: <570239.patch.b54b16230cac@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/88] mcuboot-imgtool: fix pname to match dist metadata
+Date: Sun, 04 Oct 2026 18:44:21 +0000
+Message-ID: <570239.patch.3bc2a0b14ed7@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/b54b16230cacee02f2446ccc63341482dc1fc95b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/3bc2a0b14ed74859d5167b8b63b45318ac50e3d3
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (Opus 5.5, claude-opus-5-5)
 ---
- pkgs/by-name/ot/oterm/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/mc/mcuboot-imgtool/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ot/oterm/package.nix b/pkgs/by-name/ot/oterm/package.nix
-index 6559ca5c4560..6f94c19f9876 100644
---- a/pkgs/by-name/ot/oterm/package.nix
-+++ b/pkgs/by-name/ot/oterm/package.nix
-@@ -82,6 +82,10 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-   '';
+diff --git a/pkgs/by-name/mc/mcuboot-imgtool/package.nix b/pkgs/by-name/mc/mcuboot-imgtool/package.nix
+index e67b462fee22..601cee4ac683 100644
+--- a/pkgs/by-name/mc/mcuboot-imgtool/package.nix
++++ b/pkgs/by-name/mc/mcuboot-imgtool/package.nix
+@@ -6,13 +6,12 @@
+ }:
  
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    # The completions are generated in parallel and race to create config.json,
-+    # so create it beforehand
-+    $out/bin/oterm --version
-+
-     installShellCompletion --cmd oterm \
-       --bash <(_OTERM_COMPLETE=source_bash $out/bin/oterm) \
-       --fish <(_OTERM_COMPLETE=source_fish $out/bin/oterm) \
+ python3Packages.buildPythonApplication (finalAttrs: {
+-  pname = "mcuboot-imgtool";
++  pname = "imgtool";
+   version = "2.5.2";
+   pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit (finalAttrs) version;
+-    pname = "imgtool";
++    inherit (finalAttrs) pname version;
+     hash = "sha256-iHyGn5wkN2xjp8PGT1U8PQ+2n7pWhCdPwm2H5ANj7HQ=";
+   };
+ 
