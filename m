@@ -1,63 +1,125 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "lennart" <lennart@cope.cool>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/journald: add namespaces option
-Date: Sun, 04 Oct 2026 18:43:48 +0000
-Message-ID: <570239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/journald: add namespaces option
+Date: Sun, 04 Oct 2026 18:43:49 +0000
+Message-ID: <570239.patch.682123583d0f@nixpkgs.nixlore.dev>
+In-Reply-To: <570239@nixpkgs.nixlore.dev>
+References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/682123583d0fe5e72404dc3f43e74031afb5dc72
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261004184348.Veq8YTtgyZr_Pk32OlZ58DrWcr3100O8mnTOEYyMM1k@z>
 
-Adds support for decoratively setting up namespace options. More details in the commit messages.
+Add services.journald.namespaces.<name>.settings.Journal, rendered to
+/etc/systemd/journald@<name>.conf. Services join a namespace via
+serviceConfig.LogNamespace.
 
-Tested and running fine on one of my machines. Can be used like this then:
+Namespaced journald instances only read their own journald@<name>.conf,
+not journald.conf, so restart each instance on changes to its own
+config instead of putting a journald.conf restart trigger on the
+systemd-journald@ template.
 
-```nix
-{
-  systemd.services.jellyfin.serviceConfig.LogNamespace = "multimedia";
-  services.journald.namespaces.multimedia.settings.Journal = {
-    MaxRetentionSec = "14day";
-  };
-}
-```
-
-(Heard about this feature of journald the first time from @RaitoBezarius [on Mastodon](https://nixos.paris/@raito/117355170124181853), by the way.)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570239
-base-commit: 81cba96df64bf0be83f7d838dd3ed2b68e33bac4
+ .../modules/system/boot/systemd/journald.nix  | 74 ++++++++++++++++---
+ 1 file changed, 63 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/modules/system/boot/systemd/journald.nix b/nixos/modules/system/boot/systemd/journald.nix
+index b7659b5e2871..29da6ffa6d0c 100644
+--- a/nixos/modules/system/boot/systemd/journald.nix
++++ b/nixos/modules/system/boot/systemd/journald.nix
+@@ -60,9 +60,44 @@ in
+         freeformType = lib.types.attrsOf utils.systemdUtils.unitOptions.unitOption;
+       };
+     };
++    services.journald.namespaces = lib.mkOption {
++      default = { };
++      example = {
++        postfix.settings.Journal = {
++          Storage = "persistent";
++          MaxRetentionSec = "14day";
++        };
++      };
++      description = ''
++        Options for systemd journal namespaces. See "Journal Namespaces"
++        section of {manpage}`systemd-journald.service(8)`.
++      '';
++      type = lib.types.attrsOf (
++        lib.types.submodule {
++          options.settings.Journal = lib.mkOption {
++            default = { };
++            example = {
++              Storage = "volatile";
++            };
++            description = ''
++              Options for this journal namespace. See {manpage}`journald.conf(5)`
++              man page for available options.
++            '';
++            type = lib.types.submodule {
++              freeformType = lib.types.attrsOf utils.systemdUtils.unitOptions.unitOption;
++            };
++          };
++        }
++      );
++    };
+   };
+ 
+   config = {
++    assertions = lib.mapAttrsToList (name: _: {
++      assertion = builtins.match "[A-Za-z0-9:_.-]+" name != null;
++      message = "services.journald.namespaces: `${name}` is not a valid journal namespace name. Must match this regex [A-Za-z0-9:_.-]+";
++    }) cfg.namespaces;
++
+     services.journald.settings.Journal = {
+       # "keep" isn't systemd's default since v258, so set it explicitly.
+       Audit = lib.mkOptionDefault "keep";
+@@ -89,19 +124,36 @@ in
+       "sockets.target"
+     ];
+ 
+-    environment.etc."systemd/journald.conf".text =
+-      utils.systemdUtils.lib.settingsToSections cfg.settings;
++    environment.etc = {
++      "systemd/journald.conf".text = utils.systemdUtils.lib.settingsToSections cfg.settings;
++    }
++    // lib.mapAttrs' (
++      name: ns:
++      lib.nameValuePair "systemd/journald@${name}.conf" {
++        text = utils.systemdUtils.lib.settingsToSections ns.settings;
++      }
++    ) cfg.namespaces;
+ 
+     users.groups.systemd-journal.gid = config.ids.gids.systemd-journal;
+ 
+-    systemd.services.systemd-journal-flush.restartIfChanged = false;
+-    systemd.services.systemd-journald.restartTriggers = [
+-      config.environment.etc."systemd/journald.conf".source
+-    ];
+-    systemd.services.systemd-journald.stopIfChanged = false;
+-    systemd.services."systemd-journald@".restartTriggers = [
+-      config.environment.etc."systemd/journald.conf".source
+-    ];
+-    systemd.services."systemd-journald@".stopIfChanged = false;
++    systemd.services = {
++      systemd-journal-flush.restartIfChanged = false;
++      systemd-journald.restartTriggers = [
++        config.environment.etc."systemd/journald.conf".source
++      ];
++      systemd-journald.stopIfChanged = false;
++      "systemd-journald@".stopIfChanged = false;
++    }
++    # Namespaced instances only read journald@<name>.conf (plus drop-ins),
++    # never journald.conf, so trigger restarts on their own file.
++    // lib.mapAttrs' (
++      name: _:
++      lib.nameValuePair "systemd-journald@${name}" {
++        overrideStrategy = "asDropin";
++        restartTriggers = [
++          config.environment.etc."systemd/journald@${name}.conf".source
++        ];
++      }
++    ) cfg.namespaces;
+   };
+ }
