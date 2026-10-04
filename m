@@ -1,38 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/52] pngtools: 1.3 -> 1.4
-Date: Sun, 04 Oct 2026 18:43:59 +0000
-Message-ID: <570239.patch.df173dfcf513@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/52] onnxruntime: fix CUDA build
+Date: Sun, 04 Oct 2026 18:44:00 +0000
+Message-ID: <570239.patch.4736758c2f8c@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/df173dfcf51303f3c95e96900cbdd6afef1b71b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/4736758c2f8c8434e34946f88d043f1a1b2f68d5
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pn/pngtools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/on/onnxruntime/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/by-name/pn/pngtools/package.nix b/pkgs/by-name/pn/pngtools/package.nix
-index 82a809baa5a8..15f2e5c1de63 100644
---- a/pkgs/by-name/pn/pngtools/package.nix
-+++ b/pkgs/by-name/pn/pngtools/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pngtools";
--  version = "1.3";
-+  version = "1.4";
- 
-   src = fetchFromGitHub {
-     owner = "mikalstill";
-     repo = "pngtools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2V4er/33z3rII8HdnVgaggG0aZjWlFgsRuBWzhvL8cE=";
-+    hash = "sha256-RhaDoVXq9k4yuDi0XmdgLTLLmnvrebe2Xgck3yeIaJc=";
-   };
- 
-   # we have docbook dtd 4.5 packaged, but not 4.4. 4.5 seems to work good enough.
+diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
+index e5bf08f22be1..fd3174a0aca1 100644
+--- a/pkgs/by-name/on/onnxruntime/package.nix
++++ b/pkgs/by-name/on/onnxruntime/package.nix
+@@ -16,6 +16,7 @@
+   nlohmann_json,
+   pkg-config,
+   python3Packages,
++  removeReferencesTo,
+   re2,
+   zlib,
+   protobuf,
+@@ -173,6 +174,14 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+         "return PathString{};" \
+         "return PathString(\"$out/lib/\");"
+   ''
++  # Fix FP4 compilation for sm_107 (Rubin):
++  # https://github.com/microsoft/onnxruntime/pull/34919
++  + lib.optionalString cudaSupport ''
++    substituteInPlace cmake/external/cuda_configuration.cmake \
++      --replace-fail \
++        'set(ARCHITECTURES_WITH_ACCEL "90" "100" "103" "110" "120" "121")' \
++        'set(ARCHITECTURES_WITH_ACCEL "90" "100" "103" "107" "110" "120" "121")'
++  ''
+   + lib.optionalString effectiveStdenv.hostPlatform.isDarwin ''
+     substituteInPlace cmake/onnxruntime.cmake \
+       --replace-fail \
+@@ -208,6 +217,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+   )
+   ++ lib.optionals cudaSupport [
+     cudaPackages.cuda_nvcc
++    removeReferencesTo
+   ]
+   ++ lib.optionals isCudaJetson [
+     cudaPackages.autoAddCudaCompatRunpath
+@@ -248,6 +258,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+       cudnn # cudnn.h
+       cudnn-frontend
+       cuda_cudart
++      nvtx # nvtx3/nvToolsExt.h
+     ]
+     ++ lib.optionals ncclSupport [ nccl ]
+     ++ lib.optionals tensorrtSupport [ tensorrt ]
+@@ -386,6 +397,10 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "onnxruntime_ENABLE_PYTHON" true)
+   ]
+   ++ lib.optionals cudaSupport [
++    # Skip check_language's nested CMake probe, which does not inherit Nix's CUDA flags.
++    # ONNX Runtime's enable_language call still checks the explicit toolchain.
++    (lib.cmakeFeature "CMAKE_CUDA_COMPILER" (lib.getExe cuda_nvcc))
++
+     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_CUTLASS" cutlass-src.outPath)
+     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_DEEP_GEMM" deep_gemm-src.outPath)
+     (lib.cmakeFeature "onnxruntime_CUDNN_HOME" cudaPackages.cudnn.outPath)
