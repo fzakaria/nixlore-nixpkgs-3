@@ -1,54 +1,66 @@
-From: "Thomas Zahner" <thomas.zahner@protonmail.ch>
+From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/88] lychee: 0.24.2 -> 0.25.0
-Date: Sun, 04 Oct 2026 18:44:25 +0000
-Message-ID: <570239.patch.3c2138f41cc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/88] freehand: init at 0.2.1
+Date: Sun, 04 Oct 2026 18:44:26 +0000
+Message-ID: <570239.patch.31a8f5e7c831@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/3c2138f41cc1fd0e7517da5daccc68e8beedddf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/31a8f5e7c831bb3f50bba2b5609cbdfc1499cac6
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ly/lychee/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/fr/freehand/package.nix | 41 ++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/fr/freehand/package.nix
 
-diff --git a/pkgs/by-name/ly/lychee/package.nix b/pkgs/by-name/ly/lychee/package.nix
-index 2726432bacb5..d911d8f09382 100644
---- a/pkgs/by-name/ly/lychee/package.nix
-+++ b/pkgs/by-name/ly/lychee/package.nix
-@@ -16,7 +16,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lychee";
--  version = "0.24.2";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "lycheeverse";
-@@ -31,10 +31,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-           '("cargo:rustc-env=GIT_DATE={}", "'$GIT_DATE'")'
-       rm -rf $out/.git
-     '';
--    hash = "sha256-fXuLeLwrE/CINQKqk87o0Dp+8nGOqCyUkS5gTr9YOXY=";
-+    hash = "sha256-o9buLqiGkHruEH6+pU4itG5bQKeRbOuG0v6KDce+V6k=";
-   };
- 
--  cargoHash = "sha256-21J6eH2xSLK2VWnsrMk9WaKjPJiNP2UQGJuYkZUqsnM=";
-+  cargoHash = "sha256-R65GuXb1GrcuOvhaUO7gr7QFs1qunmOfM35nGW6ipaA=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -72,6 +72,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=client::tests"
-     "--skip=collector::tests"
-     "--skip=commands::generate::tests::test_examples_work"
-+    "--skip=github_fragments::test_remote_special_casing_md"
-+    "--skip=github_fragments::test_github_fragments_live"
-+    "--skip=github_fragments::test_local_special_casing_md"
-     "--skip=src/lib.rs"
-     # Color error for those tests as we are not in a tty
-     "--skip=formatters::response::color::tests::test_format_response_with_error_status"
+diff --git a/pkgs/by-name/fr/freehand/package.nix b/pkgs/by-name/fr/freehand/package.nix
+new file mode 100644
+index 000000000000..4af9d9900031
+--- /dev/null
++++ b/pkgs/by-name/fr/freehand/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  fetchFromGitHub,
++  python3Packages,
++  versionCheckHook,
++}:
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "freehand";
++  version = "0.2.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "microsoft";
++    repo = "FreeHand";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-n+oRhY0WNkGKYyriPGnq0i6Kh4jJxECVYbnAVgxsaRc=";
++  };
++
++  build-system = with python3Packages; [ setuptools ];
++
++  dependencies = with python3Packages; [
++    anthropic_1
++    pillow
++    prompt-toolkit
++    rich
++  ];
++
++  optional-dependencies = with python3Packages; {
++    vertex = [ google-auth ] ++ google-auth.optional-dependencies.requests;
++  };
++
++  meta = {
++    description = "Agent harness that leaves the decisions to the model";
++    mainProgram = "freehand";
++    homepage = "https://microsoft.github.io/FreeHand/";
++    changelog = "https://github.com/microsoft/FreeHand/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ EpicEric ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++})
