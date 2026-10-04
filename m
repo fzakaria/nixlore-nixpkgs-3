@@ -1,43 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/88] layerx: 1.6.4 -> 1.7.0
-Date: Sun, 04 Oct 2026 18:44:13 +0000
-Message-ID: <570239.patch.00ed09e67f71@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/88] rio: 0.5.32 -> 0.6.0
+Date: Sun, 04 Oct 2026 18:44:14 +0000
+Message-ID: <570239.patch.1de5d5d7b965@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/00ed09e67f71743ab6fd58a8f3628bd492b40672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/1de5d5d7b96541aed0e7f710585843227cb11480
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/layerx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/raphamorim/rio/blob/v0.6.0/CHANGELOG.md
 
-diff --git a/pkgs/by-name/la/layerx/package.nix b/pkgs/by-name/la/layerx/package.nix
-index a95b68b79832..0f6034d74856 100644
---- a/pkgs/by-name/la/layerx/package.nix
-+++ b/pkgs/by-name/la/layerx/package.nix
-@@ -10,17 +10,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "layerx";
--  version = "1.6.4";
-+  version = "1.7.0";
-   __structuredAttrs = true;
+Set HOME for the check phase. The new screen::working_dir_error_tests
+expect "~" to resolve to a directory that exists.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+---
+ pkgs/by-name/ri/rio/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ri/rio/package.nix b/pkgs/by-name/ri/rio/package.nix
+index cfb7ef82829c..df4b3545db62 100644
+--- a/pkgs/by-name/ri/rio/package.nix
++++ b/pkgs/by-name/ri/rio/package.nix
+@@ -28,6 +28,7 @@
+   withWayland ? !stdenv.hostPlatform.isDarwin,
+   wayland,
+   testers,
++  writableTmpDirAsHomeHook,
+   rio,
+ }:
+ let
+@@ -52,16 +53,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rio";
+-  version = "0.5.32";
++  version = "0.6.0";
  
    src = fetchFromGitHub {
-     owner = "deveshctl";
-     repo = "layerx";
+     owner = "raphamorim";
+     repo = "rio";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-JHp6LAE/e63jHPxuSSi2qdrXyLuQEr+8BQq+O0Fi1To=";
-+    hash = "sha256-owhyETgubSQbEhmjCJJY05s4Jz4qaISN7qvNvJw6Re4=";
+-    hash = "sha256-E6GlbcvPyGV6M3J081TVb7yUBXkKK96maYDHiuBQl4M=";
++    hash = "sha256-y6mnqus/bPNASg1fm+xqIOyevvWEMIz70pq5kt3jw/w=";
    };
  
--  vendorHash = "sha256-j79xFXZ5TsjaTs8WJfmiWDf3tIX0mrxLOmkZjl7NewM=";
-+  vendorHash = "sha256-xyEz8IeD5yU5BqEceGbzLCIRWOHTRiniwUVOak5y2iA=";
+-  cargoHash = "sha256-fwiQJKHJJ4JHcWmXFgq5yFUoXmqjQGqxLZaM1eAw92A=";
++  cargoHash = "sha256-XDIWB8/B1+7cRJU1MCiNkDvsVSoFIkxo24umUwZapes=";
  
-   ldflags = [
-     "-s"
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook
+@@ -112,6 +113,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=context::title::test::test_update_title"
+   ];
+ 
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
++
+   postInstall = ''
+     install -D -m 644 misc/rio.desktop -t $out/share/applications
+     install -D -m 644 misc/com.rioterm.Rio.metainfo.xml -t $out/share/metainfo
