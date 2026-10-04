@@ -1,105 +1,72 @@
-From: "DESPsyched" <priyanshu.tripathi@deshaw.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/88] python3Packages.pyremctl: rename from remctl
-Date: Sun, 04 Oct 2026 18:44:16 +0000
-Message-ID: <570239.patch.6ca61a7cb190@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/88] onnxruntime: fix CUDA build
+Date: Sun, 04 Oct 2026 18:44:17 +0000
+Message-ID: <570239.patch.3333c181f624@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/6ca61a7cb1908e392fdcd68366c8019b72fe741a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/3333c181f624e3e565a72a50c0c3ff0e0acb77aa
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Match upstream's library name
 ---
- .../python-modules/pyremctl/default.nix        | 18 ++++++++++++++++++
- .../python-modules/remctl/default.nix          | 17 -----------------
- pkgs/top-level/python-aliases.nix              |  1 +
- pkgs/top-level/python-packages.nix             |  4 ++--
- 4 files changed, 21 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyremctl/default.nix
- delete mode 100644 pkgs/development/python-modules/remctl/default.nix
+ pkgs/by-name/on/onnxruntime/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyremctl/default.nix b/pkgs/development/python-modules/pyremctl/default.nix
-new file mode 100644
-index 000000000000..05d72f42aeb6
---- /dev/null
-+++ b/pkgs/development/python-modules/pyremctl/default.nix
-@@ -0,0 +1,18 @@
-+{
-+  buildPythonPackage,
-+  remctl,
-+}:
+diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
+index e5bf08f22be1..fd3174a0aca1 100644
+--- a/pkgs/by-name/on/onnxruntime/package.nix
++++ b/pkgs/by-name/on/onnxruntime/package.nix
+@@ -16,6 +16,7 @@
+   nlohmann_json,
+   pkg-config,
+   python3Packages,
++  removeReferencesTo,
+   re2,
+   zlib,
+   protobuf,
+@@ -173,6 +174,14 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+         "return PathString{};" \
+         "return PathString(\"$out/lib/\");"
+   ''
++  # Fix FP4 compilation for sm_107 (Rubin):
++  # https://github.com/microsoft/onnxruntime/pull/34919
++  + lib.optionalString cudaSupport ''
++    substituteInPlace cmake/external/cuda_configuration.cmake \
++      --replace-fail \
++        'set(ARCHITECTURES_WITH_ACCEL "90" "100" "103" "110" "120" "121")' \
++        'set(ARCHITECTURES_WITH_ACCEL "90" "100" "103" "107" "110" "120" "121")'
++  ''
+   + lib.optionalString effectiveStdenv.hostPlatform.isDarwin ''
+     substituteInPlace cmake/onnxruntime.cmake \
+       --replace-fail \
+@@ -208,6 +217,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+   )
+   ++ lib.optionals cudaSupport [
+     cudaPackages.cuda_nvcc
++    removeReferencesTo
+   ]
+   ++ lib.optionals isCudaJetson [
+     cudaPackages.autoAddCudaCompatRunpath
+@@ -248,6 +258,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+       cudnn # cudnn.h
+       cudnn-frontend
+       cuda_cudart
++      nvtx # nvtx3/nvToolsExt.h
+     ]
+     ++ lib.optionals ncclSupport [ nccl ]
+     ++ lib.optionals tensorrtSupport [ tensorrt ]
+@@ -386,6 +397,10 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "onnxruntime_ENABLE_PYTHON" true)
+   ]
+   ++ lib.optionals cudaSupport [
++    # Skip check_language's nested CMake probe, which does not inherit Nix's CUDA flags.
++    # ONNX Runtime's enable_language call still checks the explicit toolchain.
++    (lib.cmakeFeature "CMAKE_CUDA_COMPILER" (lib.getExe cuda_nvcc))
 +
-+buildPythonPackage {
-+  pname = "pyremctl";
-+  format = "setuptools";
-+
-+  inherit (remctl)
-+    meta
-+    src
-+    version
-+    ;
-+  setSourceRoot = "sourceRoot=$(echo */python)";
-+
-+  buildInputs = [ remctl ];
-+}
-diff --git a/pkgs/development/python-modules/remctl/default.nix b/pkgs/development/python-modules/remctl/default.nix
-deleted file mode 100644
-index 908334b1cfe1..000000000000
---- a/pkgs/development/python-modules/remctl/default.nix
-+++ /dev/null
-@@ -1,17 +0,0 @@
--{
--  buildPythonPackage,
--  remctl-c, # remctl from pkgs, not from pythonPackages
--}:
--
--buildPythonPackage {
--  format = "setuptools";
--  inherit (remctl-c)
--    meta
--    pname
--    src
--    version
--    ;
--  setSourceRoot = "sourceRoot=$(echo */python)";
--
--  buildInputs = [ remctl-c ];
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index c387956404d8..4591f2d7162b 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -747,6 +747,7 @@ mapAliases {
-   readme_renderer = throw "'readme_renderer' has been renamed to/replaced by 'readme-renderer'"; # Converted to throw 2025-10-29
-   readthedocs-sphinx-ext = throw "'readthedocs-sphinx-ext' has been removed because it was archived upstream."; # added 2025-12-03
-   recursivePthLoader = throw "'recursivePthLoader' has been renamed to/replaced by 'recursive-pth-loader'"; # Converted to throw 2025-10-29
-+  remctl = warnAlias "'remctl' has been renamed to 'pyremctl'" pyremctl; # added 2026-12-28
-   repeated_test = throw "'repeated_test' has been renamed to/replaced by 'repeated-test'"; # Converted to throw 2025-10-29
-   repoze_lru = throw "'repoze_lru' has been renamed to/replaced by 'repoze-lru'"; # Converted to throw 2025-10-29
-   repoze_sphinx_autointerface = throw "'repoze_sphinx_autointerface' has been renamed to/replaced by 'repoze-sphinx-autointerface'"; # Converted to throw 2025-10-29
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b12fa0adba8a..c38f18661a60 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16497,6 +16497,8 @@ self: super: with self; {
- 
-   pyrejseplan = callPackage ../development/python-modules/pyrejseplan { };
- 
-+  pyremctl = callPackage ../development/python-modules/pyremctl { inherit (pkgs) remctl; };
-+
-   pyrender = callPackage ../development/python-modules/pyrender {
-     inherit (pkgs) mesa;
-   };
-@@ -18509,8 +18511,6 @@ self: super: with self; {
- 
-   rembg = callPackage ../development/python-modules/rembg { };
- 
--  remctl = callPackage ../development/python-modules/remctl { remctl-c = pkgs.remctl; };
--
-   remi = callPackage ../development/python-modules/remi { };
- 
-   remote-pdb = callPackage ../development/python-modules/remote-pdb { };
+     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_CUTLASS" cutlass-src.outPath)
+     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_DEEP_GEMM" deep_gemm-src.outPath)
+     (lib.cmakeFeature "onnxruntime_CUDNN_HOME" cudaPackages.cudnn.outPath)
