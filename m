@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/52] rare: 1.12.0.237 -> 1.12.0.247
+Subject: Re: [PATCH 00/52] nixos/journald: add namespaces option
 Date: Sun, 04 Oct 2026 18:44:29 +0000
-Message-ID: <570239.patch.f4d5c523e580@nixpkgs.nixlore.dev>
+Message-ID: <570239.r5407643968@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/f4d5c523e58059acc9a607cdfbb9a3645c31fc00
-X-GitHub-Login: lennartmueh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239#pullrequestreview-5407643968
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261004184429.qjNRlxWvwpA71OE_XYovOizLuTygLUcbp8uyXysdt3A@z>
 
----
- pkgs/by-name/ra/rare/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for contributing to the documentation
 
-diff --git a/pkgs/by-name/ra/rare/package.nix b/pkgs/by-name/ra/rare/package.nix
-index a95b0d0e3ce5..8a8e33f21ec2 100644
---- a/pkgs/by-name/ra/rare/package.nix
-+++ b/pkgs/by-name/ra/rare/package.nix
-@@ -9,14 +9,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "rare";
--  version = "1.12.0.237";
-+  version = "1.12.0.247";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "RareDevs";
-     repo = "Rare";
-     tag = finalAttrs.version;
--    hash = "sha256-APca/YE3/tDZPxw+sV0CG2s8/zjCMgglBoHQm4YNxK8=";
-+    hash = "sha256-rBysktoCJ2CIxTsi9Yn+pOMIn3IbGXNH4XcOG9R44ws=";
-   };
- 
-   nativeBuildInputs = [
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
