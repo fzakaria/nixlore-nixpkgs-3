@@ -1,56 +1,42 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/52] cataclysm-dda{,-git}: enable tests
-Date: Sun, 04 Oct 2026 18:44:11 +0000
-Message-ID: <570239.patch.259903e5dd8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/52] cargo-expand: 1.0.130 -> 1.0.132
+Date: Sun, 04 Oct 2026 18:44:12 +0000
+Message-ID: <570239.patch.c816ae1a49a8@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/259903e5dd8e2624f3771c09e924c6001f21cbdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/c816ae1a49a8234fc5fd093e13c5e152890bfbc3
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
 ---
- pkgs/by-name/ca/cataclysm-dda/common.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ pkgs/by-name/ca/cargo-expand/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cataclysm-dda/common.nix b/pkgs/by-name/ca/cataclysm-dda/common.nix
-index 0c9e0c874e2d..ce98e9fe2cd7 100644
---- a/pkgs/by-name/ca/cataclysm-dda/common.nix
-+++ b/pkgs/by-name/ca/cataclysm-dda/common.nix
-@@ -45,6 +45,11 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/ca/cargo-expand/package.nix b/pkgs/by-name/ca/cargo-expand/package.nix
+index b4d0b5cb20c1..fe357ef24365 100644
+--- a/pkgs/by-name/ca/cargo-expand/package.nix
++++ b/pkgs/by-name/ca/cargo-expand/package.nix
+@@ -8,16 +8,16 @@
  
-     # Don't fail on warnings added by newer compilers
-     substituteInPlace Makefile --replace-fail '-Werror ' ""
-+
-+    # Use a fixed random seed and skip the slow tests
-+    substituteInPlace tests/Makefile \
-+      --replace-fail '--rng-seed time' '--rng-seed 1' \
-+      --replace-fail '"crafting_skill_gain" "[slow]\ ~crafting_skill_gain" ' ""
-   ''
-   # The Makefile hardcodes a macOS deployment target older than libc++ supports
-   + optionalString stdenv.hostPlatform.isDarwin ''
-@@ -67,11 +72,18 @@ stdenv.mkDerivation (finalAttrs: {
-     "NATIVE=osx"
-     "CLANG=1"
-     "OSX_MIN=${stdenv.hostPlatform.darwinMinVersion}"
--    # The tests are only built, not run or installed, and new_character_test.cpp's std::less
--    # specialization fails to compile with libc++ 22
-+    # new_character_test.cpp's std::less specialization fails to compile with libc++ 22
-     "TESTS=0"
-   ];
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cargo-expand";
+-  version = "1.0.130";
++  version = "1.0.132";
  
-+  doCheck = !stdenv.hostPlatform.isDarwin;
-+
-+  checkTarget = "check";
-+
-+  preCheck = ''
-+    export LC_ALL=C.UTF-8
-+  '';
-+
-   postInstall =
-     optionalString tiles ''
-       install -Dm644 data/xdg/org.cataclysmdda.CataclysmDDA.svg \
+   src = fetchFromGitHub {
+     owner = "dtolnay";
+     repo = "cargo-expand";
+     tag = finalAttrs.version;
+-    hash = "sha256-ILe+EWXkA7+4bTclpPCqGYLEYw4BNgGnU4iRU/94SE0=";
++    hash = "sha256-IOAOixwJMkbmKJib6x8mls/Vak+MVKvkmuESPmhY0ek=";
+   };
+ 
+-  cargoHash = "sha256-6iIG2Hl1+v8OfBdjjWibCE+HENe5b0ewNhJOQenOGdg=";
++  cargoHash = "sha256-lJxf9rXEjRNSe6+eEBv/lmsbgBImMC6xmRK3ZqEsIeA=";
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
