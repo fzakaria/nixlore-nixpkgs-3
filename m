@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/88] libretro.theodore: 0-unstable-2026-08-17 -> 0-unstable-2026-12-18
-Date: Sun, 04 Oct 2026 18:43:51 +0000
-Message-ID: <570239.patch.033e1291bdfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/88] python3Packages.ha-mcp: allow local networking on darwin
+Date: Sun, 04 Oct 2026 18:43:52 +0000
+Message-ID: <570239.patch.d128e50296c8@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/033e1291bdfbecda4991908bf5d9f5218675463b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/d128e50296c807f0b98d9eb63c5d7e3f484f060c
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: T3 Code (Claude Opus 5.5)
 ---
- pkgs/by-name/li/libretroPackages/cores/theodore.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/ha-mcp/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/theodore.nix b/pkgs/by-name/li/libretroPackages/cores/theodore.nix
-index 92a0a3ae00f7..cfc0cc32d4a1 100644
---- a/pkgs/by-name/li/libretroPackages/cores/theodore.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/theodore.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "theodore";
--  version = "0-unstable-2026-08-17";
-+  version = "0-unstable-2026-12-18";
+diff --git a/pkgs/development/python-modules/ha-mcp/default.nix b/pkgs/development/python-modules/ha-mcp/default.nix
+index 75c1ff1c5d32..83e35abcda14 100644
+--- a/pkgs/development/python-modules/ha-mcp/default.nix
++++ b/pkgs/development/python-modules/ha-mcp/default.nix
+@@ -123,6 +123,8 @@ buildPythonPackage (finalAttrs: {
+   ++ py-key-value-aio.optional-dependencies.memory
+   ++ httpx.optional-dependencies.socks;
  
-   src = fetchFromGitHub {
-     owner = "Zlika";
-     repo = "theodore";
--    rev = "4d469ce0f71ee046ceb78cdbf8e9f18364aaa918";
--    hash = "sha256-5QSbU35DrjwyJnVG5Fsy8VXTJiXuHU3iOmyD8/yzQX8=";
-+    rev = "5d3cf97e91efd7c3ce0e297d187d65a4a7bac106";
-+    hash = "sha256-EA9MmHORk2HfuwxjjavF50i2CnJDuKFubeFkmhuA+6o=";
-     fetchSubmodules = true;
-   };
- 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     bash
+     gitMinimal
