@@ -1,66 +1,48 @@
-From: "Eric Rodrigues Pires" <eric@eric.dev.br>
+From: "Thomas Zahner" <thomas.zahner@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/88] freehand: init at 0.2.1
-Date: Sun, 04 Oct 2026 18:44:26 +0000
-Message-ID: <570239.patch.31a8f5e7c831@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/88] maintainers: add thomas-zahner
+Date: Sun, 04 Oct 2026 18:44:27 +0000
+Message-ID: <570239.patch.2f0448a0b6fa@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/31a8f5e7c831bb3f50bba2b5609cbdfc1499cac6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/2f0448a0b6fa07430d59a2a482d01a99180ce18c
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/freehand/package.nix | 41 ++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/fr/freehand/package.nix
+ maintainers/maintainer-list.nix    | 6 ++++++
+ pkgs/by-name/ly/lychee/package.nix | 1 +
+ 2 files changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/fr/freehand/package.nix b/pkgs/by-name/fr/freehand/package.nix
-new file mode 100644
-index 000000000000..4af9d9900031
---- /dev/null
-+++ b/pkgs/by-name/fr/freehand/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3Packages,
-+  versionCheckHook,
-+}:
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "freehand";
-+  version = "0.2.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "microsoft";
-+    repo = "FreeHand";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-n+oRhY0WNkGKYyriPGnq0i6Kh4jJxECVYbnAVgxsaRc=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9245ff4ed7f1..363751a4a22a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -30428,6 +30428,12 @@
+     githubId = 42005990;
+     name = "Ali Mohammadzadeh";
+   };
++  thomas-zahner = {
++    email = "thomas.zahner@protonmail.ch";
++    github = "thomas-zahner";
++    githubId = 26435820;
++    name = "Thomas Zahner";
 +  };
-+
-+  build-system = with python3Packages; [ setuptools ];
-+
-+  dependencies = with python3Packages; [
-+    anthropic_1
-+    pillow
-+    prompt-toolkit
-+    rich
-+  ];
-+
-+  optional-dependencies = with python3Packages; {
-+    vertex = [ google-auth ] ++ google-auth.optional-dependencies.requests;
-+  };
-+
-+  meta = {
-+    description = "Agent harness that leaves the decisions to the model";
-+    mainProgram = "freehand";
-+    homepage = "https://microsoft.github.io/FreeHand/";
-+    changelog = "https://github.com/microsoft/FreeHand/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ EpicEric ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+   thomasdesr = {
+     email = "git@hive.pw";
+     github = "thomasdesr";
+diff --git a/pkgs/by-name/ly/lychee/package.nix b/pkgs/by-name/ly/lychee/package.nix
+index d911d8f09382..1a1022018e2d 100644
+--- a/pkgs/by-name/ly/lychee/package.nix
++++ b/pkgs/by-name/ly/lychee/package.nix
+@@ -102,6 +102,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       totoroot
+       tuxinaut
++      thomas-zahner
+     ];
+     mainProgram = "lychee";
+   };
