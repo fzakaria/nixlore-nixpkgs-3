@@ -1,92 +1,63 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] libiconvReal: make default on Darwin
-Date: Mon, 28 Dec 2026 15:13:34 +0000
-Message-ID: <608530.patch.4f824a14e51b@nixpkgs.nixlore.dev>
-In-Reply-To: <608530@nixpkgs.nixlore.dev>
-References: <608530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] nixos/journald: add namespaces option
+Date: Sun, 04 Oct 2026 18:43:48 +0000
+Message-ID: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608530/commits/4f824a14e51b7941e541693c1b8b611453861db7
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261004184348.-_R_ol2C49Zwln5q6GYrV9mgmXjZGP5RARPiacQ8SjE@z>
 
-The Darwin libiconv tries to be compatible with GNU libiconv, but it’s
-not. Recent versions of Autoconf and gnulib include checks for issues in
-Darwin’s libiconv implementation, which has effectively turned
-`autoreconfHook` into `autoBreakDarwinHook` due to failing to link
-libiconv. Instead of continuing to work around it, make GNU libiconv the
-default. With the UTF-8-MAC patch, it should be a drop-in replacement.
+Adds support for decoratively setting up namespace options. More details in the commit messages.
+
+Tested and running fine on one of my machines. Can be used like this then:
+
+```nix
+{
+  systemd.services.jellyfin.serviceConfig.LogNamespace = "multimedia";
+  services.journald.namespaces.multimedia.settings.Journal = {
+    MaxRetentionSec = "14day";
+  };
+}
+```
+
+(Heard about this feature of journald the first time from @RaitoBezarius [on Mastodon](https://nixos.paris/@raito/117355170124181853), by the way.)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/stdenv/darwin/default.nix  | 8 +++-----
- pkgs/top-level/all-packages.nix | 2 --
- 2 files changed, 3 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 5b27be4f2494..6edd2b0403eb 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -196,6 +196,7 @@ let
-       ed
-       expat
-       flex
-+      gperf
-       groff
-       jq
-       kyua
-@@ -275,6 +276,7 @@ let
-     inherit (prevStage)
-       bashNonInteractive
-       gettext
-+      libiconvReal
-       libpng
-       libxml2
-       libxo
-@@ -288,7 +290,6 @@ let
-     inherit (prevStage.darwin)
-       adv_cmds
-       copyfile
--      libiconv
-       libresolv
-       libsbuf
-       libutil
-@@ -554,9 +555,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-         # Use this stage’s CF to build CMake. It’s required but can’t be included in the stdenv.
-         cmake = self.cmakeMinimal;
- 
--        # Use libiconvReal with gettext to break an infinite recursion.
--        gettext = super.gettext.override { libiconv = super.libiconvReal; };
--
-         # Disable grep’s tests for now due to impure locale updates in
-         # macOS 15.4 breaking them in the bootstrap.
-         gnugrep = super.gnugrep.overrideAttrs { doCheck = false; };
-@@ -1044,6 +1042,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-               ld64.out
-               libedit.out
-               libffi.out
-+              libiconv.out
-               libxml2.out
-               ncurses.dev
-               ncurses.man
-@@ -1069,7 +1068,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-             binutils
-             binutils.bintools
-             libcxx
--            libiconv.out
-             libresolv.out
-             libsbuf.out
-             libSystem
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 692fad42e43f..8426a7f8be8a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5525,8 +5525,6 @@ with pkgs;
-       ]
-     then
-       libcIconv pkgs.libc
--    else if stdenv.hostPlatform.isDarwin then
--      darwin.libiconv
-     else
-       libiconvReal;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/570239
+base-commit: 81cba96df64bf0be83f7d838dd3ed2b68e33bac4
