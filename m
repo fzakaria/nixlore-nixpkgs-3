@@ -1,87 +1,79 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/52] python3Packages.amazon-ion: 0.15.0 -> 0.16.1
-Date: Sun, 04 Oct 2026 18:43:56 +0000
-Message-ID: <570239.patch.b3ca7024cbb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/52] libretro.skyemu: init at 0-unstable-2026-12-20
+Date: Sun, 04 Oct 2026 18:43:57 +0000
+Message-ID: <570239.patch.3acc79bf52d2@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/b3ca7024cbb92a235324cfca5c5d98ad177d1c9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/3acc79bf52d2aac60f9da16c1ca646ce93b77567
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/amazon-ion/ion-python/compare/v0.15.0...v0.16.1
-
-Changelog: https://github.com/amazon-ion/ion-python/releases/tag/v0.16.1
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
- .../python-modules/amazon-ion/default.nix     | 10 ++-----
- .../fix-annotations-double-decref.patch       | 28 -------------------
- 2 files changed, 2 insertions(+), 36 deletions(-)
- delete mode 100644 pkgs/development/python-modules/amazon-ion/fix-annotations-double-decref.patch
+ .../li/libretroPackages/cores/skyemu.nix      | 39 +++++++++++++++++++
+ pkgs/by-name/li/libretroPackages/packages.nix |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/skyemu.nix
 
-diff --git a/pkgs/development/python-modules/amazon-ion/default.nix b/pkgs/development/python-modules/amazon-ion/default.nix
-index 5e94cac249f2..3debb637bb1b 100644
---- a/pkgs/development/python-modules/amazon-ion/default.nix
-+++ b/pkgs/development/python-modules/amazon-ion/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/by-name/li/libretroPackages/cores/skyemu.nix b/pkgs/by-name/li/libretroPackages/cores/skyemu.nix
+new file mode 100644
+index 000000000000..ff736fbddc02
+--- /dev/null
++++ b/pkgs/by-name/li/libretroPackages/cores/skyemu.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenv,
++  cmake,
++  fetchFromGitHub,
++  mkLibretroCore,
++}:
++mkLibretroCore (finalAttrs: {
++  core = "skyemu";
++  version = "0-unstable-2026-12-20";
++
++  src = fetchFromGitHub {
++    owner = "skylersaleh";
++    repo = "SkyEmu";
++    rev = "c40cef7797143a37ae57dc771cd32899e02191f9";
++    hash = "sha256-F4jlPW76Nc7LNAUlA0NF5nT72ockaM52CcYUQUmALYM=";
++  };
++
++  extraNativeBuildInputs = [ cmake ];
++  makefile = "Makefile";
++  makeFlags = [ "skyemu_libretro" ];
++  cmakeFlags = [
++    (lib.cmakeBool "RETRO_CORE_ONLY" true)
++    # Otherwise read with git, the core reports "(Modified Local Build)"
++    (lib.cmakeFeature "GIT_COMMIT_HASH" (lib.substring 0 7 finalAttrs.src.rev))
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    (lib.cmakeFeature "CMAKE_OSX_ARCHITECTURES" stdenv.hostPlatform.darwinArch)
++  ];
++
++  meta = {
++    description = "Game Boy, Game Boy Color, Game Boy Advance and DS emulator core for libretro";
++    homepage = "https://github.com/skylersaleh/SkyEmu";
++    license = with lib.licenses; [
++      mit
++      bsd2 # DraStic BIOS
++    ];
++  };
++})
+diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
+index 376b7427ed50..d030862e2ed5 100644
+--- a/pkgs/by-name/li/libretroPackages/packages.nix
++++ b/pkgs/by-name/li/libretroPackages/packages.nix
+@@ -197,6 +197,8 @@ lib.makeScope newScope (self: {
  
- buildPythonPackage (finalAttrs: {
-   pname = "amazon-ion";
--  version = "0.15.0";
-+  version = "0.16.1";
-   pyproject = true;
+   scummvm = self.callPackage ./cores/scummvm.nix { };
  
-   src = fetchFromGitHub {
-@@ -38,15 +38,9 @@ buildPythonPackage (finalAttrs: {
-       + ''
-         find "$out" -name .git -exec rm -rf '{}' '+'
-       '';
--    hash = "sha256-oAGFD3yKpym+qTehKDlXZAniCoxwIjPvl4QJby7vA6w=";
-+    hash = "sha256-X/k9RYaeoOzt6h6fYSd36pBHLRYveAvi2LdxEDwIxxU=";
-   };
++  skyemu = self.callPackage ./cores/skyemu.nix { };
++
+   smsplus-gx = self.callPackage ./cores/smsplus-gx.nix { };
  
--  patches = [
--    # Fix a double Py_DECREF in ionc_write_annotations when annotations aren't a list/tuple,
--    # which corrupts the heap (crashes the test suite on darwin with Python 3.14)
--    ./fix-annotations-double-decref.patch
--  ];
--
-   postPatch =
-     # Ion-C infers version based on Git. But there are issues with making .git folders deterministic.
-     # See https://github.com/NixOS/nixpkgs/issues/8567
-diff --git a/pkgs/development/python-modules/amazon-ion/fix-annotations-double-decref.patch b/pkgs/development/python-modules/amazon-ion/fix-annotations-double-decref.patch
-deleted file mode 100644
-index 488f3236a1c0..000000000000
---- a/pkgs/development/python-modules/amazon-ion/fix-annotations-double-decref.patch
-+++ /dev/null
-@@ -1,28 +0,0 @@
--diff --git a/src/ioncmodule.c b/src/ioncmodule.c
--index b53258d..747d6f9 100644
----- a/src/ioncmodule.c
--+++ b/src/ioncmodule.c
--@@ -315,8 +315,13 @@ static iERR ionc_write_annotations(hWRITER writer, PyObject* obj) {
--         SUCCEED();
--     }
-- 
---    annotations = PySequence_Fast(annotations, "expected sequence");
---    Py_ssize_t len = PySequence_Size(annotations);
--+    PyObject* annotations_seq = PySequence_Fast(annotations, "expected sequence");
--+    Py_DECREF(annotations);
--+    annotations = annotations_seq;
--+    if (annotations == NULL) {
--+        _FAILWITH_PENDING_PYERR();
--+    }
--+    Py_ssize_t len = PySequence_Fast_GET_SIZE(annotations);
--     Py_ssize_t i;
-- 
--     for (i = 0; i < len; i++) {
--@@ -333,7 +338,6 @@ static iERR ionc_write_annotations(hWRITER writer, PyObject* obj) {
--         Py_DECREF(pyAnnotation);
--         if (err) break;
--     }
---    Py_XDECREF(annotations);
-- fail:
--     Py_XDECREF(annotations);
--     cRETURN;
+   snes9x = self.callPackage ./cores/snes9x.nix { };
