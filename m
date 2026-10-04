@@ -1,48 +1,28 @@
-From: "Patrick Shaw" <mail@patrickshaw.me>
+From: "player131007" <player131007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/lib/utils: /.rw-etc now always mounted in initrd
-Date: Sun, 04 Oct 2026 11:50:57 +0000
-Message-ID: <570131.patch.edbcfe438551@nixpkgs.nixlore.dev>
-In-Reply-To: <570131@nixpkgs.nixlore.dev>
-References: <570131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/etc: Deterministic NixOS rw-etc mount ordering
+Date: Sun, 04 Oct 2026 15:58:09 +0000
+Message-ID: <570131.rc4178345183@nixpkgs.nixlore.dev>
+In-Reply-To: <570131.patch.cd29dfc6307e@nixpkgs.nixlore.dev>
+References: <570131@nixpkgs.nixlore.dev> <570131.patch.cd29dfc6307e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131/commits/edbcfe438551900099a73288ba2411df410ade2c
-X-GitHub-Login: PatrickShaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#discussion_r4178345183
+X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261004155809.VLv-BJR5eYq5_dpFYGpDipdOsEEbYYMlhih77GaAI6k@z>
 
-The /etc overlay is set up during initrd. If you have a separate mount
-for /.rw-etc but it's not mounted during initrd, /etc's overlay won't
-use your /.rw-etc mount. Added /.rw-etc to pathsNeededForBoot
-so downstream consumers don't need to remember to set neededForBoot to
-avoid this problem.
----
- nixos/lib/utils.nix                            | 1 +
- nixos/tests/activation/etc-overlay-mutable.nix | 1 -
- 2 files changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/system/etc/etc-activation.nix b/nixos/modules/system/etc/etc-activation.nix
+> @@ -140,7 +140,12 @@
+> [...]
+>                  RequiresMountsFor = [
+> -                  "/sysroot"
+> +                  "/sysroot" 
+> +                  # /.rw-etc may be configured as a separate mount.
+> +                  # Without the following line, you end up with a race condition between
+> +                  # Binding to / (/sysroot)'s .rw-etc mount or the separate /.rw-etc (/sysroot/.rw-etc)
+> +                  # mount.
+> +                  "/sysroot/.rw-etc"
 
-diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
-index 224d7ad90330..4c57ac5d306d 100644
---- a/nixos/lib/utils.nix
-+++ b/nixos/lib/utils.nix
-@@ -93,6 +93,7 @@ let
-       "/var/lib"
-       "/var/lib/nixos"
-       "/etc"
-+      "/.rw-etc"
-       "/usr"
-     ];
-     fsNeededForBoot = fs: fs.neededForBoot || elem fs.mountPoint pathsNeededForBoot;
-diff --git a/nixos/tests/activation/etc-overlay-mutable.nix b/nixos/tests/activation/etc-overlay-mutable.nix
-index 57cf67d2fbb9..5df90af66b5c 100644
---- a/nixos/tests/activation/etc-overlay-mutable.nix
-+++ b/nixos/tests/activation/etc-overlay-mutable.nix
-@@ -69,7 +69,6 @@
-       device = "/dev/disk/by-id/virtio-rw-etc";
-       fsType = "ext4";
-       autoFormat = true;
--      neededForBoot = true;
-     };
-   };
- 
+If you have `/sysroot/.rw-etc`, is `/sysroot` really needed anymore? `RequiresMountsFor` will add dependencies to **all** mount units needed
