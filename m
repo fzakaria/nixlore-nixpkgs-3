@@ -1,43 +1,39 @@
-From: "Otavio Salvador" <otavio@ossystems.tech>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/52] rio: run the context tests again
-Date: Sun, 04 Oct 2026 18:44:02 +0000
-Message-ID: <570239.patch.5c2a072a751f@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/52] libretro.theodore: 0-unstable-2026-08-17 -> 0-unstable-2026-12-18
+Date: Sun, 04 Oct 2026 18:44:03 +0000
+Message-ID: <570239.patch.357e079cb25c@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/5c2a072a751f42da0de49b0e83b4a013491126ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/357e079cb25cbc9cf3751d3258f2e2b3e57fcc4d
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream fixed the SIGHUP to PID 1 from dropped dead contexts in
-https://github.com/raphamorim/rio/pull/1842, which supersedes #1812.
-All 314 rioterm tests pass in the sandbox.
-
-Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/ri/rio/package.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+ pkgs/by-name/li/libretroPackages/cores/theodore.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ri/rio/package.nix b/pkgs/by-name/ri/rio/package.nix
-index df4b3545db62..0814483d0d17 100644
---- a/pkgs/by-name/ri/rio/package.nix
-+++ b/pkgs/by-name/ri/rio/package.nix
-@@ -104,15 +104,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "rioterm"
-   ];
+diff --git a/pkgs/by-name/li/libretroPackages/cores/theodore.nix b/pkgs/by-name/li/libretroPackages/cores/theodore.nix
+index 92a0a3ae00f7..cfc0cc32d4a1 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/theodore.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/theodore.nix
+@@ -5,13 +5,13 @@
+ }:
+ mkLibretroCore {
+   core = "theodore";
+-  version = "0-unstable-2026-08-17";
++  version = "0-unstable-2026-12-18";
  
--  checkFlags = [
--    # These build "dead" contexts, which carry the placeholder shell PID 1.
--    # Dropping one sends SIGHUP to that PID, and the builder is PID 1 inside the
--    # sandbox, so the tests kill the build. Workaround until
--    # https://github.com/raphamorim/rio/pull/1812 is merged.
--    "--skip=context::test::"
--    "--skip=context::title::test::test_update_title"
--  ];
--
-   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+   src = fetchFromGitHub {
+     owner = "Zlika";
+     repo = "theodore";
+-    rev = "4d469ce0f71ee046ceb78cdbf8e9f18364aaa918";
+-    hash = "sha256-5QSbU35DrjwyJnVG5Fsy8VXTJiXuHU3iOmyD8/yzQX8=";
++    rev = "5d3cf97e91efd7c3ce0e297d187d65a4a7bac106";
++    hash = "sha256-EA9MmHORk2HfuwxjjavF50i2CnJDuKFubeFkmhuA+6o=";
+     fetchSubmodules = true;
+   };
  
-   postInstall = ''
