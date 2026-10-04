@@ -1,42 +1,79 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/88] phpPackages.phan: 6.0.11 -> 6.1.1
-Date: Sun, 04 Oct 2026 18:44:11 +0000
-Message-ID: <570239.patch.75b0afdecbba@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/88] libretro.skyemu: init at 0-unstable-2026-12-20
+Date: Sun, 04 Oct 2026 18:44:12 +0000
+Message-ID: <570239.patch.df6334f3e21e@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/75b0afdecbba8a5e88ed2691cf7cb688ce3780c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/df6334f3e21e90e77c75a48c7765a446db7e92d1
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
- pkgs/development/php-packages/phan/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../li/libretroPackages/cores/skyemu.nix      | 39 +++++++++++++++++++
+ pkgs/by-name/li/libretroPackages/packages.nix |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/skyemu.nix
 
-diff --git a/pkgs/development/php-packages/phan/default.nix b/pkgs/development/php-packages/phan/default.nix
-index 0dd7dbf917c9..8f37d8bbdf32 100644
---- a/pkgs/development/php-packages/phan/default.nix
-+++ b/pkgs/development/php-packages/phan/default.nix
-@@ -8,16 +8,16 @@
- (php.withExtensions ({ enabled, all }: enabled ++ (with all; [ ast ]))).buildComposerProject2
-   (finalAttrs: {
-     pname = "phan";
--    version = "6.0.11";
-+    version = "6.1.1";
+diff --git a/pkgs/by-name/li/libretroPackages/cores/skyemu.nix b/pkgs/by-name/li/libretroPackages/cores/skyemu.nix
+new file mode 100644
+index 000000000000..ff736fbddc02
+--- /dev/null
++++ b/pkgs/by-name/li/libretroPackages/cores/skyemu.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenv,
++  cmake,
++  fetchFromGitHub,
++  mkLibretroCore,
++}:
++mkLibretroCore (finalAttrs: {
++  core = "skyemu";
++  version = "0-unstable-2026-12-20";
++
++  src = fetchFromGitHub {
++    owner = "skylersaleh";
++    repo = "SkyEmu";
++    rev = "c40cef7797143a37ae57dc771cd32899e02191f9";
++    hash = "sha256-F4jlPW76Nc7LNAUlA0NF5nT72ockaM52CcYUQUmALYM=";
++  };
++
++  extraNativeBuildInputs = [ cmake ];
++  makefile = "Makefile";
++  makeFlags = [ "skyemu_libretro" ];
++  cmakeFlags = [
++    (lib.cmakeBool "RETRO_CORE_ONLY" true)
++    # Otherwise read with git, the core reports "(Modified Local Build)"
++    (lib.cmakeFeature "GIT_COMMIT_HASH" (lib.substring 0 7 finalAttrs.src.rev))
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    (lib.cmakeFeature "CMAKE_OSX_ARCHITECTURES" stdenv.hostPlatform.darwinArch)
++  ];
++
++  meta = {
++    description = "Game Boy, Game Boy Color, Game Boy Advance and DS emulator core for libretro";
++    homepage = "https://github.com/skylersaleh/SkyEmu";
++    license = with lib.licenses; [
++      mit
++      bsd2 # DraStic BIOS
++    ];
++  };
++})
+diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
+index 376b7427ed50..d030862e2ed5 100644
+--- a/pkgs/by-name/li/libretroPackages/packages.nix
++++ b/pkgs/by-name/li/libretroPackages/packages.nix
+@@ -197,6 +197,8 @@ lib.makeScope newScope (self: {
  
-     src = fetchFromGitHub {
-       owner = "phan";
-       repo = "phan";
-       tag = finalAttrs.version;
--      hash = "sha256-d5tzO3N+47J2xwm2JRpEDOTrlYWyFHQc1jmS5ZiOr4A=";
-+      hash = "sha256-pFvzQ+tKdTh4uhqdR1uwoTjQrFsAZ/RA0VvOAqj8WwY=";
-     };
+   scummvm = self.callPackage ./cores/scummvm.nix { };
  
--    vendorHash = "sha256-+vOxTy889vLCflT1UyzMo0I7/1/OTUdphhSJTq2DfCk=";
-+    vendorHash = "sha256-Ud9jUX7piEA3HBCPc52zr6x/EZrf0CTT1fwUKWHg8uI=";
++  skyemu = self.callPackage ./cores/skyemu.nix { };
++
+   smsplus-gx = self.callPackage ./cores/smsplus-gx.nix { };
  
-     composerStrictValidation = false;
-     doInstallCheck = true;
+   snes9x = self.callPackage ./cores/snes9x.nix { };
