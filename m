@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/52] libretro.theodore: 0-unstable-2026-08-17 -> 0-unstable-2026-12-18
-Date: Sun, 04 Oct 2026 18:44:03 +0000
-Message-ID: <570239.patch.a34664ccc96a@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/52] python3Packages.flask-session: fix build with flit_core 4.2.0, finalAttrs
+Date: Sun, 04 Oct 2026 18:44:04 +0000
+Message-ID: <570239.patch.f40ac6ffcb02@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/a34664ccc96a0a7b48ac7af56d9a0f581f02cdc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/f40ac6ffcb02af262172b1aabb6a2a6519b1bc1b
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libretroPackages/cores/theodore.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/python-modules/flask-session/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/theodore.nix b/pkgs/by-name/li/libretroPackages/cores/theodore.nix
-index 92a0a3ae00f7..cfc0cc32d4a1 100644
---- a/pkgs/by-name/li/libretroPackages/cores/theodore.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/theodore.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/python-modules/flask-session/default.nix b/pkgs/development/python-modules/flask-session/default.nix
+index c2e7fcd81481..daab5ee90e2d 100644
+--- a/pkgs/development/python-modules/flask-session/default.nix
++++ b/pkgs/development/python-modules/flask-session/default.nix
+@@ -23,7 +23,7 @@
+   python-memcached,
  }:
- mkLibretroCore {
-   core = "theodore";
--  version = "0-unstable-2026-08-17";
-+  version = "0-unstable-2026-12-18";
  
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "flask-session";
+   version = "0.8.0";
+   pyproject = true;
+@@ -31,11 +31,12 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "Zlika";
-     repo = "theodore";
--    rev = "4d469ce0f71ee046ceb78cdbf8e9f18364aaa918";
--    hash = "sha256-5QSbU35DrjwyJnVG5Fsy8VXTJiXuHU3iOmyD8/yzQX8=";
-+    rev = "5d3cf97e91efd7c3ce0e297d187d65a4a7bac106";
-+    hash = "sha256-EA9MmHORk2HfuwxjjavF50i2CnJDuKFubeFkmhuA+6o=";
-     fetchSubmodules = true;
+     owner = "pallets-eco";
+     repo = "flask-session";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-QLtsM0MFgZbuLJPLc5/mUwyYc3bYxildNKNxOF8Z/3Y=";
    };
  
+   build-system = [ flit-core ];
++  pythonRelaxBuildSystem = [ "flit-core" ];
+ 
+   dependencies = [
+     cachelib
+@@ -71,8 +72,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Flask extension that adds support for server-side sessions";
+     homepage = "https://github.com/pallets-eco/flask-session";
+-    changelog = "https://github.com/pallets-eco/flask-session/releases/tag/${version}";
++    changelog = "https://github.com/pallets-eco/flask-session/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ zhaofengli ];
+   };
+-}
++})
