@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/52] phpPackages.phan: 6.0.11 -> 6.1.1
-Date: Sun, 04 Oct 2026 18:44:10 +0000
-Message-ID: <570239.patch.6e1b9751d0df@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/52] cataclysm-dda{,-git}: enable tests
+Date: Sun, 04 Oct 2026 18:44:11 +0000
+Message-ID: <570239.patch.7aded15137b0@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/6e1b9751d0dfa90063f6b4f25188ec733d0a388b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/7aded15137b0f3df748117f84fe75d09ede68ce7
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
- pkgs/development/php-packages/phan/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ca/cataclysm-dda/common.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/phan/default.nix b/pkgs/development/php-packages/phan/default.nix
-index 0dd7dbf917c9..8f37d8bbdf32 100644
---- a/pkgs/development/php-packages/phan/default.nix
-+++ b/pkgs/development/php-packages/phan/default.nix
-@@ -8,16 +8,16 @@
- (php.withExtensions ({ enabled, all }: enabled ++ (with all; [ ast ]))).buildComposerProject2
-   (finalAttrs: {
-     pname = "phan";
--    version = "6.0.11";
-+    version = "6.1.1";
+diff --git a/pkgs/by-name/ca/cataclysm-dda/common.nix b/pkgs/by-name/ca/cataclysm-dda/common.nix
+index 0c9e0c874e2d..ce98e9fe2cd7 100644
+--- a/pkgs/by-name/ca/cataclysm-dda/common.nix
++++ b/pkgs/by-name/ca/cataclysm-dda/common.nix
+@@ -45,6 +45,11 @@ stdenv.mkDerivation (finalAttrs: {
  
-     src = fetchFromGitHub {
-       owner = "phan";
-       repo = "phan";
-       tag = finalAttrs.version;
--      hash = "sha256-d5tzO3N+47J2xwm2JRpEDOTrlYWyFHQc1jmS5ZiOr4A=";
-+      hash = "sha256-pFvzQ+tKdTh4uhqdR1uwoTjQrFsAZ/RA0VvOAqj8WwY=";
-     };
+     # Don't fail on warnings added by newer compilers
+     substituteInPlace Makefile --replace-fail '-Werror ' ""
++
++    # Use a fixed random seed and skip the slow tests
++    substituteInPlace tests/Makefile \
++      --replace-fail '--rng-seed time' '--rng-seed 1' \
++      --replace-fail '"crafting_skill_gain" "[slow]\ ~crafting_skill_gain" ' ""
+   ''
+   # The Makefile hardcodes a macOS deployment target older than libc++ supports
+   + optionalString stdenv.hostPlatform.isDarwin ''
+@@ -67,11 +72,18 @@ stdenv.mkDerivation (finalAttrs: {
+     "NATIVE=osx"
+     "CLANG=1"
+     "OSX_MIN=${stdenv.hostPlatform.darwinMinVersion}"
+-    # The tests are only built, not run or installed, and new_character_test.cpp's std::less
+-    # specialization fails to compile with libc++ 22
++    # new_character_test.cpp's std::less specialization fails to compile with libc++ 22
+     "TESTS=0"
+   ];
  
--    vendorHash = "sha256-+vOxTy889vLCflT1UyzMo0I7/1/OTUdphhSJTq2DfCk=";
-+    vendorHash = "sha256-Ud9jUX7piEA3HBCPc52zr6x/EZrf0CTT1fwUKWHg8uI=";
- 
-     composerStrictValidation = false;
-     doInstallCheck = true;
++  doCheck = !stdenv.hostPlatform.isDarwin;
++
++  checkTarget = "check";
++
++  preCheck = ''
++    export LC_ALL=C.UTF-8
++  '';
++
+   postInstall =
+     optionalString tiles ''
+       install -Dm644 data/xdg/org.cataclysmdda.CataclysmDDA.svg \
