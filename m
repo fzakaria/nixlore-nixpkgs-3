@@ -1,28 +1,28 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gz-tools: set setup-hook for plugins; sdformat: init at 16.1.0
-Date: Sun, 04 Oct 2026 04:04:34 +0000
-Message-ID: <432526.rc4176072990@nixpkgs.nixlore.dev>
-In-Reply-To: <432526.r5404248648@nixpkgs.nixlore.dev>
-References: <432526@nixpkgs.nixlore.dev> <432526.r5404248648@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2026 18:02:33 +0000
+Message-ID: <432526.rc4178717133@nixpkgs.nixlore.dev>
+In-Reply-To: <432526.r5407440622@nixpkgs.nixlore.dev>
+References: <432526@nixpkgs.nixlore.dev> <432526.r5407440622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432526#discussion_r4176072990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432526#discussion_r4178717133
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261004040434.iOUDG5P5H4qDJyAzZAE-RDg3BHdQiO8aSYX_chD6mz4@z>
+Message-ID: <20261004180233.SwJJ6UnBg1v_yVuPnhohKj0nCFDD0RVoIh9z3ZxSypg@z>
 
 > diff --git a/pkgs/by-name/sd/sdformat/package.nix b/pkgs/by-name/sd/sdformat/package.nix
-> @@ -0,0 +1,68 @@
+> @@ -0,0 +1,75 @@
 > [...]
-> +    (lib.cmakeBool "USE_INTERNAL_URDF" true)
-> +    (lib.cmakeBool "BUILD_TESTING" true)
-> +  ];
-> +
-> +  separateDebugInfo = true;
 > +
 > +  strictDeps = true;
 > +
+> +  passthru = {
+> +    updateScript = nix-update-script {
+> +      attrPath = "sdformat";
+> +    };
+> +    tests.version = testers.testVersion;
 
-Add update script.
+I would prefer `versionCheckHook` over this.
