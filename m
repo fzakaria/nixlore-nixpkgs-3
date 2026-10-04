@@ -1,35 +1,56 @@
-From: "zspher" <66728045+zspher@users.noreply.github.com>
+From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/88] vue-language-server: fix broken post install
-Date: Sun, 04 Oct 2026 18:43:58 +0000
-Message-ID: <570239.patch.ceb426c0810a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/88] python3Packages.flask-session: fix build with flit_core 4.2.0, finalAttrs
+Date: Sun, 04 Oct 2026 18:43:59 +0000
+Message-ID: <570239.patch.b21df5301373@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/ceb426c0810a0cbca5095e3c6a9b7864cc40be41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/b21df53013731016dcd811d342a1266e255edb67
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fix for http://redirect.github.com/pnpm/pnpm/issues/8307 no longer required
 ---
- pkgs/by-name/vu/vue-language-server/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ .../development/python-modules/flask-session/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/vu/vue-language-server/package.nix b/pkgs/by-name/vu/vue-language-server/package.nix
-index 143cb35389ab..037e8451578a 100644
---- a/pkgs/by-name/vu/vue-language-server/package.nix
-+++ b/pkgs/by-name/vu/vue-language-server/package.nix
-@@ -50,11 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
+diff --git a/pkgs/development/python-modules/flask-session/default.nix b/pkgs/development/python-modules/flask-session/default.nix
+index c2e7fcd81481..daab5ee90e2d 100644
+--- a/pkgs/development/python-modules/flask-session/default.nix
++++ b/pkgs/development/python-modules/flask-session/default.nix
+@@ -23,7 +23,7 @@
+   python-memcached,
+ }:
  
-   preInstall = ''
--    # the mv commands are workaround for https://github.com/pnpm/pnpm/issues/8307
--    mv packages packages.dontpruneme
-     CI=true pnpm prune --prod
--    find packages.dontpruneme/**/node_modules -xtype l -delete
--    mv packages.dontpruneme packages
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "flask-session";
+   version = "0.8.0";
+   pyproject = true;
+@@ -31,11 +31,12 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "pallets-eco";
+     repo = "flask-session";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-QLtsM0MFgZbuLJPLc5/mUwyYc3bYxildNKNxOF8Z/3Y=";
+   };
  
-     find -type f \( -name "*.ts" ! -name "*.d.ts" -o -name "*.map" \) -exec rm -rf {} +
+   build-system = [ flit-core ];
++  pythonRelaxBuildSystem = [ "flit-core" ];
  
+   dependencies = [
+     cachelib
+@@ -71,8 +72,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Flask extension that adds support for server-side sessions";
+     homepage = "https://github.com/pallets-eco/flask-session";
+-    changelog = "https://github.com/pallets-eco/flask-session/releases/tag/${version}";
++    changelog = "https://github.com/pallets-eco/flask-session/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ zhaofengli ];
+   };
+-}
++})
