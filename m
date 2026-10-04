@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vladislav Grechannik" <vgrechannik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/52] retroarch-assets: 1.22.0-unstable-2026-12-13 -> 1.22.0-unstable-2026-12-16
-Date: Sun, 04 Oct 2026 18:44:30 +0000
-Message-ID: <570239.patch.16e452d04644@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/52] rare: add changelog entry
+Date: Sun, 04 Oct 2026 18:44:31 +0000
+Message-ID: <570239.patch.89b925cd48f6@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/16e452d04644be89e4e017a367d15c34b0237568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/89b925cd48f6ea4701254204f9bf3c2e7399e787
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/retroarch-assets/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ra/rare/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/re/retroarch-assets/package.nix b/pkgs/by-name/re/retroarch-assets/package.nix
-index e745b1477390..9768ba1c2c12 100644
---- a/pkgs/by-name/re/retroarch-assets/package.nix
-+++ b/pkgs/by-name/re/retroarch-assets/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "retroarch-assets";
--  version = "1.22.0-unstable-2026-12-13";
-+  version = "1.22.0-unstable-2026-12-16";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "retroarch-assets";
--    rev = "db933ee9290ddb6d4c599d9aa7240643292413a7";
--    hash = "sha256-3NOuBcNhO4nQUG1rRo+2yelLfLEo48O4cRRqgpbnnU0=";
-+    rev = "dd61d066d981ee34a7dc9ca56d98b78dcaa30855";
-+    hash = "sha256-92lqziyDDu1SIenM2gvMqN4VGiF+DEZ8cGpdzhiZLLk=";
-   };
- 
-   makeFlags = [
+diff --git a/pkgs/by-name/ra/rare/package.nix b/pkgs/by-name/ra/rare/package.nix
+index 8a8e33f21ec2..8a9abd820a3f 100644
+--- a/pkgs/by-name/ra/rare/package.nix
++++ b/pkgs/by-name/ra/rare/package.nix
+@@ -64,6 +64,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   meta = {
+     description = "GUI for Legendary, an Epic Games Launcher open source alternative";
+     homepage = "https://github.com/RareDevs/Rare";
++    changelog = "https://github.com/RareDevs/Rare/releases/${finalAttrs.version}";
+     maintainers = with lib.maintainers; [ VlaDexa ];
+     license = lib.licenses.gpl3Only;
+     platforms = lib.platforms.linux;
