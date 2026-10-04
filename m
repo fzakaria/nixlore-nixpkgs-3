@@ -1,72 +1,65 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/52] onnxruntime: fix CUDA build
-Date: Sun, 04 Oct 2026 18:44:00 +0000
-Message-ID: <570239.patch.4736758c2f8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/52] rio: 0.5.32 -> 0.6.0
+Date: Sun, 04 Oct 2026 18:44:01 +0000
+Message-ID: <570239.patch.8327778deaa1@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/4736758c2f8c8434e34946f88d043f1a1b2f68d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/8327778deaa187a525b51545ae94ac6606440072
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/on/onnxruntime/package.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+Changelog: https://github.com/raphamorim/rio/blob/v0.6.0/CHANGELOG.md
 
-diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-index e5bf08f22be1..fd3174a0aca1 100644
---- a/pkgs/by-name/on/onnxruntime/package.nix
-+++ b/pkgs/by-name/on/onnxruntime/package.nix
-@@ -16,6 +16,7 @@
-   nlohmann_json,
-   pkg-config,
-   python3Packages,
-+  removeReferencesTo,
-   re2,
-   zlib,
-   protobuf,
-@@ -173,6 +174,14 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-         "return PathString{};" \
-         "return PathString(\"$out/lib/\");"
-   ''
-+  # Fix FP4 compilation for sm_107 (Rubin):
-+  # https://github.com/microsoft/onnxruntime/pull/34919
-+  + lib.optionalString cudaSupport ''
-+    substituteInPlace cmake/external/cuda_configuration.cmake \
-+      --replace-fail \
-+        'set(ARCHITECTURES_WITH_ACCEL "90" "100" "103" "110" "120" "121")' \
-+        'set(ARCHITECTURES_WITH_ACCEL "90" "100" "103" "107" "110" "120" "121")'
-+  ''
-   + lib.optionalString effectiveStdenv.hostPlatform.isDarwin ''
-     substituteInPlace cmake/onnxruntime.cmake \
-       --replace-fail \
-@@ -208,6 +217,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   )
-   ++ lib.optionals cudaSupport [
-     cudaPackages.cuda_nvcc
-+    removeReferencesTo
-   ]
-   ++ lib.optionals isCudaJetson [
-     cudaPackages.autoAddCudaCompatRunpath
-@@ -248,6 +258,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-       cudnn # cudnn.h
-       cudnn-frontend
-       cuda_cudart
-+      nvtx # nvtx3/nvToolsExt.h
-     ]
-     ++ lib.optionals ncclSupport [ nccl ]
-     ++ lib.optionals tensorrtSupport [ tensorrt ]
-@@ -386,6 +397,10 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "onnxruntime_ENABLE_PYTHON" true)
-   ]
-   ++ lib.optionals cudaSupport [
-+    # Skip check_language's nested CMake probe, which does not inherit Nix's CUDA flags.
-+    # ONNX Runtime's enable_language call still checks the explicit toolchain.
-+    (lib.cmakeFeature "CMAKE_CUDA_COMPILER" (lib.getExe cuda_nvcc))
+Set HOME for the check phase. The new screen::working_dir_error_tests
+expect "~" to resolve to a directory that exists.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+---
+ pkgs/by-name/ri/rio/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ri/rio/package.nix b/pkgs/by-name/ri/rio/package.nix
+index cfb7ef82829c..df4b3545db62 100644
+--- a/pkgs/by-name/ri/rio/package.nix
++++ b/pkgs/by-name/ri/rio/package.nix
+@@ -28,6 +28,7 @@
+   withWayland ? !stdenv.hostPlatform.isDarwin,
+   wayland,
+   testers,
++  writableTmpDirAsHomeHook,
+   rio,
+ }:
+ let
+@@ -52,16 +53,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rio";
+-  version = "0.5.32";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "raphamorim";
+     repo = "rio";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-E6GlbcvPyGV6M3J081TVb7yUBXkKK96maYDHiuBQl4M=";
++    hash = "sha256-y6mnqus/bPNASg1fm+xqIOyevvWEMIz70pq5kt3jw/w=";
+   };
+ 
+-  cargoHash = "sha256-fwiQJKHJJ4JHcWmXFgq5yFUoXmqjQGqxLZaM1eAw92A=";
++  cargoHash = "sha256-XDIWB8/B1+7cRJU1MCiNkDvsVSoFIkxo24umUwZapes=";
+ 
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook
+@@ -112,6 +113,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=context::title::test::test_update_title"
+   ];
+ 
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 +
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_CUTLASS" cutlass-src.outPath)
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_DEEP_GEMM" deep_gemm-src.outPath)
-     (lib.cmakeFeature "onnxruntime_CUDNN_HOME" cudaPackages.cudnn.outPath)
+   postInstall = ''
+     install -D -m 644 misc/rio.desktop -t $out/share/applications
+     install -D -m 644 misc/com.rioterm.Rio.metainfo.xml -t $out/share/metainfo
