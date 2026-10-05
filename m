@@ -1,48 +1,26 @@
-From: "Patrick Shaw" <mail@patrickshaw.me>
+From: "player131007" <player131007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/lib/utils: always mount /.rw-etc in initrd
-Date: Sun, 04 Oct 2026 11:50:57 +0000
-Message-ID: <570131.patch.4276d5a5feb9@nixpkgs.nixlore.dev>
-In-Reply-To: <570131@nixpkgs.nixlore.dev>
-References: <570131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/etc: Deterministic NixOS rw-etc mount ordering
+Date: Mon, 05 Oct 2026 09:04:49 +0000
+Message-ID: <570131.rc4182328722@nixpkgs.nixlore.dev>
+In-Reply-To: <570131.patch.4276d5a5feb9@nixpkgs.nixlore.dev>
+References: <570131@nixpkgs.nixlore.dev> <570131.patch.4276d5a5feb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131/commits/4276d5a5feb94c71d74d0c7de83feefb326a77df
-X-GitHub-Login: PatrickShaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#discussion_r4182328722
+X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261005090449.B2HwyBT47I5zu1IFZ77ohqDAwSPCMubXHIGQtTOSaPs@z>
 
-The /etc overlay is set up during initrd. If you have a separate mount
-for /.rw-etc but it's not mounted during initrd, /etc's overlay won't
-use your /.rw-etc mount. Added /.rw-etc to pathsNeededForBoot
-so downstream consumers don't need to remember to set neededForBoot to
-avoid this problem.
----
- nixos/lib/utils.nix                            | 1 +
- nixos/tests/activation/etc-overlay-mutable.nix | 1 -
- 2 files changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/tests/activation/etc-overlay-mutable.nix b/nixos/tests/activation/etc-overlay-mutable.nix
+> @@ -167,5 +182,20 @@
+>          machine.wait_for_unit("multi-user.target")
+>          machine.fail("getfattr -h -n trusted.overlay.opaque /.rw-etc/upper/pam.d")
+>          machine.succeed("test -e /etc/pam.d/login")
+> +
+> +      with subtest("upperdir is used from a separately mounted /.rw-etc"):
 
-diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
-index 224d7ad90330..4c57ac5d306d 100644
---- a/nixos/lib/utils.nix
-+++ b/nixos/lib/utils.nix
-@@ -93,6 +93,7 @@ let
-       "/var/lib"
-       "/var/lib/nixos"
-       "/etc"
-+      "/.rw-etc"
-       "/usr"
-     ];
-     fsNeededForBoot = fs: fs.neededForBoot || elem fs.mountPoint pathsNeededForBoot;
-diff --git a/nixos/tests/activation/etc-overlay-mutable.nix b/nixos/tests/activation/etc-overlay-mutable.nix
-index 57cf67d2fbb9..5df90af66b5c 100644
---- a/nixos/tests/activation/etc-overlay-mutable.nix
-+++ b/nixos/tests/activation/etc-overlay-mutable.nix
-@@ -69,7 +69,6 @@
-       device = "/dev/disk/by-id/virtio-rw-etc";
-       fsType = "ext4";
-       autoFormat = true;
--      neededForBoot = true;
-     };
-   };
- 
+```suggestion
+      with subtest("upperdir uses the separately mounted /.rw-etc"):
+```
