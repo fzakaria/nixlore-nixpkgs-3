@@ -1,29 +1,26 @@
 From: "player131007" <player131007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/etc: Deterministic NixOS rw-etc mount ordering
-Date: Mon, 05 Oct 2026 08:31:44 +0000
-Message-ID: <570131.rc4182075745@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 09:04:49 +0000
+Message-ID: <570131.rc4182328722@nixpkgs.nixlore.dev>
 In-Reply-To: <570131.patch.cd29dfc6307e@nixpkgs.nixlore.dev>
 References: <570131@nixpkgs.nixlore.dev> <570131.patch.cd29dfc6307e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#discussion_r4182075745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#discussion_r4182328722
 X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261005083144.oJeRQ62avHhyx9xuz0xROUYJ_F9pLsyLqF_YGF88fxg@z>
+Message-ID: <20261005090449.wC71ulGrwrW-D_4S-PvmY-Uj9dB3rmIdMEw2BThn864@z>
 
-> diff --git a/nixos/modules/system/etc/etc-activation.nix b/nixos/modules/system/etc/etc-activation.nix
-> @@ -140,7 +140,11 @@
->                unitConfig = {
->                  DefaultDependencies = false;
->                  RequiresMountsFor = [
-> -                  "/sysroot"
-> +                  # /.rw-etc may be configured as a separate mount.
-> +                  # Without the following line, you end up with a race condition between
-> +                  # Binding to / (/sysroot)'s .rw-etc mount or the separate /.rw-etc (/sysroot/.rw-etc)
-> +                  # mount.
+> diff --git a/nixos/tests/activation/etc-overlay-mutable.nix b/nixos/tests/activation/etc-overlay-mutable.nix
+> @@ -167,5 +182,20 @@
+>          machine.wait_for_unit("multi-user.target")
+>          machine.fail("getfattr -h -n trusted.overlay.opaque /.rw-etc/upper/pam.d")
+>          machine.succeed("test -e /etc/pam.d/login")
+> +
+> +      with subtest("upperdir is used from a separately mounted /.rw-etc"):
 
 ```suggestion
-                  # binding to the mountpoint or to the directory in /sysroot.
+      with subtest("upperdir uses the separately mounted /.rw-etc"):
 ```
