@@ -1,17 +1,17 @@
 From: "player131007" <player131007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/etc: Deterministic NixOS rw-etc mount ordering
-Date: Mon, 05 Oct 2026 09:04:49 +0000
-Message-ID: <570131.rc4182328722@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 09:05:35 +0000
+Message-ID: <570131.rc4182334598@nixpkgs.nixlore.dev>
 In-Reply-To: <570131.patch.edbcfe438551@nixpkgs.nixlore.dev>
 References: <570131@nixpkgs.nixlore.dev> <570131.patch.edbcfe438551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#discussion_r4182328722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#discussion_r4182334598
 X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261005090449.WVKjjvNcUz8hJNHFKGheENIoNi7bgu1V-FUs1n5Lo2I@z>
+Message-ID: <20261005090535.AHx1qWwwRSVjNES62jOgGzy-M5TZQZ1usCx6sepG4_Y@z>
 
 > diff --git a/nixos/tests/activation/etc-overlay-mutable.nix b/nixos/tests/activation/etc-overlay-mutable.nix
 > @@ -167,5 +182,20 @@
@@ -20,7 +20,11 @@ Message-ID: <20261005090449.WVKjjvNcUz8hJNHFKGheENIoNi7bgu1V-FUs1n5Lo2I@z>
 >          machine.succeed("test -e /etc/pam.d/login")
 > +
 > +      with subtest("upperdir is used from a separately mounted /.rw-etc"):
+> +        separateRwEtc.wait_for_unit("multi-user.target")
+> +        separateRwEtc.succeed("findmnt --mountpoint /.rw-etc --source /dev/vdb")
+> +        separateRwEtc.succeed("findmnt --kernel --type overlay /etc")
 
 ```suggestion
-      with subtest("upperdir uses the separately mounted /.rw-etc"):
+        separateRwEtc.wait_for_unit("etc.mount")
+        separateRwEtc.succeed("findmnt --mountpoint /.rw-etc --source /dev/vdb")
 ```
