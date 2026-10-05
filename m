@@ -1,28 +1,32 @@
-From: "divyacote" <divyacote@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tastytrade: init at 0.83.0
-Date: Mon, 05 Oct 2026 20:18:38 +0000
-Message-ID: <570601.c6002209954@nixpkgs.nixlore.dev>
-In-Reply-To: <570601@nixpkgs.nixlore.dev>
-References: <570601@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 20:42:00 +0000
+Message-ID: <570601.rc4188564174@nixpkgs.nixlore.dev>
+In-Reply-To: <570601.patch.45f6ff5e8d5f@nixpkgs.nixlore.dev>
+References: <570601@nixpkgs.nixlore.dev> <570601.patch.45f6ff5e8d5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570601#issuecomment-6002209954
-X-GitHub-Login: divyacote
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570601#discussion_r4188564174
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261005201838.zR59KlJ9v-j7m8qarjr7pjTD_oCtGeDk9JgHxSkNESs@z>
+Message-ID: <20261005204200.yadEo8wyo9mcnE9m5uCJDN43S08CIfKqD4s0ZmyboVY@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ta/tastytrade/package.nix b/pkgs/by-name/ta/tastytrade/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    ${lib.getExe' common-updater-scripts "update-source-version"} tastytrade "$version" "sha512-$hash"
+> +  '';
+> +
+> +  meta = {
+> +    description = "Desktop trading platform for stocks, options and futures";
+> +    homepage = "https://tastytrade.com";
+> +    license = lib.licenses.unfree;
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+add changelog. Examples:
 
-Command: `nixpkgs-review pr 570601`
-Commit: `847ec50e5c20241ba2a79ef6d9176e96fe086f17`
+`changelog = "https://github.com/xxx/yyy/releases/tag/${finalAttrs.src.tag}";`
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- tastytrade
+`changelog = "https://github.com/xxx/yyy/blob/${finalAttrs.src.rev}/CHANGELOG.md";`
