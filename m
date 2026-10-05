@@ -1,36 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "divyacote" <divyacote@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.tencentcloudstack_tencentcloud: 1.83.48 -> 1.83.49
-Date: Wed, 16 Dec 2026 04:37:44 +0000
-Message-ID: <603053.patch.a038456e18dd@nixpkgs.nixlore.dev>
-In-Reply-To: <603053@nixpkgs.nixlore.dev>
-References: <603053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tastytrade: init at 0.83.0
+Date: Mon, 05 Oct 2026 19:39:01 +0000
+Message-ID: <570601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603053/commits/a038456e18dd2fe2eba7645fe5267b5a44f757a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570601
+X-GitHub-Login: divyacote
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261005193901.RqaVms7gxtknnaxABpHs7EQAjLjdWMTwS8A03ga1sVA@z>
+
+Adds [tastytrade](https://tastytrade.com), the desktop trading platform (stocks, options, futures), packaged from the vendor's official AppImage.
+
+Notes for reviewers:
+- Unfree, binary-only Electron 43 app, wrapped with `appimageTools.wrapType2`.
+- `libnotify` is added to the runtime env: Electron loads it at runtime for desktop notifications.
+- The desktop entry drops the `--no-sandbox` flag electron-builder adds to every AppImage; the app runs fine with Chromium's sandbox on.
+- The built-in auto-updater stays inactive (`APPIMAGE` is unset), so the app never tries to replace itself.
+- `passthru.updateScript` reads the vendor's `latest-linux.yml` feed, which carries both version and sha512, so an update needs no download. Tested by rolling back to a fake older version.
+
+Tested on NixOS 26.05 (Wayland, GPU acceleration working) and on Fedora with Nix (login and trading workflows; software rendering there, as expected without nixGL).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+## AI disclosure
+
+The package, both commits and this description were drafted with Claude Code (Claude Opus 5.5). I reviewed the changes, built the package and tested it myself; both commits carry an `Assisted-by:` trailer.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 4f2651c54aa8..6ed941e9a325 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1327,11 +1327,11 @@
-     "vendorHash": "sha256-vAq4WDTP4JKjz/5PO0CBeWrkEUaYPGcUuPpE4ZUI+0c="
-   },
-   "tencentcloudstack_tencentcloud": {
--    "hash": "sha256-Td/hJhugE+zsrTXVTtU0rexoB8/tY2mNc86agoFDLqg=",
-+    "hash": "sha256-Oyg8EF/WFx+th+aeQQbYu6VDXXH44WS+Jx2XO69JQa0=",
-     "homepage": "https://registry.terraform.io/providers/tencentcloudstack/tencentcloud",
-     "owner": "tencentcloudstack",
-     "repo": "terraform-provider-tencentcloud",
--    "rev": "v1.83.48",
-+    "rev": "v1.83.49",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+GitHub: https://github.com/NixOS/nixpkgs/pull/570601
+base-commit: 61e4f06e49c563e859ec5eecbf1472d7a331b4a7
