@@ -1,21 +1,21 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ceph: add riscv64-linux support
-Date: Mon, 05 Oct 2026 17:20:11 +0000
-Message-ID: <560645.c5999499345@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 21:57:21 +0000
+Message-ID: <560645.c6003870146@nixpkgs.nixlore.dev>
 In-Reply-To: <560645@nixpkgs.nixlore.dev>
 References: <560645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560645#issuecomment-5999499345
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560645#issuecomment-6003870146
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261005172011.9TeZ5mSV7QfqTMJnEQ3WbkCFZIndFVr2pGGL_j29y_w@z>
+Message-ID: <20261005215721.5Gs5iad7beW-Fa5k5alWiFD7gt_7dYv5lGl_9y6gjEo@z>
 
-It took a while, but 20.2.4 including a variety of fixes (*inline-snapshot*, the gcc update, etc.) have all been merged and hit *nixos-unstable*.
-If you could rebase this branch onto *master*, I'll start reviewing it, although it should be noted, neither do I have a RISC-V machine, nor am I familiar with the platform.
-For instance I'm not aware whether or not 2abd990c5e4a2695d6966de536bf6fc28ada18fa is an appropriate way to handle the situation.
-However I'll try my best to review the changes that I am familiar with of course.
+Hi, @benaryorg
 
-And once again thank you for your contribution!
+Rebase to master done.
+Should I also point to the master branch instead of staging?
+
+Best Regards
