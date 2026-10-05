@@ -1,30 +1,31 @@
 From: "player131007" <player131007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/etc: Deterministic NixOS rw-etc mount ordering
-Date: Mon, 05 Oct 2026 09:05:35 +0000
-Message-ID: <570131.rc4182334598@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 09:07:37 +0000
+Message-ID: <570131.rc4182350874@nixpkgs.nixlore.dev>
 In-Reply-To: <570131.patch.4276d5a5feb9@nixpkgs.nixlore.dev>
 References: <570131@nixpkgs.nixlore.dev> <570131.patch.4276d5a5feb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#discussion_r4182334598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#discussion_r4182350874
 X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261005090535.tNMaObfHuns-AP6VvW6tgBM6Q0M0GxzAdeEr5xMcayw@z>
+Message-ID: <20261005090737.UUAzv_bfDrKEWsRSRtALPBCm-3UefH4WnL3-Zf5afqY@z>
 
 > diff --git a/nixos/tests/activation/etc-overlay-mutable.nix b/nixos/tests/activation/etc-overlay-mutable.nix
 > @@ -167,5 +182,20 @@
->          machine.wait_for_unit("multi-user.target")
->          machine.fail("getfattr -h -n trusted.overlay.opaque /.rw-etc/upper/pam.d")
->          machine.succeed("test -e /etc/pam.d/login")
+> [...]
+> +        # If overlay mounted before /.rw-etc, then the upperdir will be hidden
+> +        # underneath the mount and this file won't appear
+> +        separateRwEtc.succeed("test -e /.rw-etc/upper/persisted")
 > +
-> +      with subtest("upperdir is used from a separately mounted /.rw-etc"):
+> +        separateRwEtc.shutdown()
+> +        separateRwEtc.start()
 > +        separateRwEtc.wait_for_unit("multi-user.target")
-> +        separateRwEtc.succeed("findmnt --mountpoint /.rw-etc --source /dev/vdb")
-> +        separateRwEtc.succeed("findmnt --kernel --type overlay /etc")
+> +        assert separateRwEtc.succeed("cat /etc/persisted") == "some-contents"
 
 ```suggestion
         separateRwEtc.wait_for_unit("etc.mount")
-        separateRwEtc.succeed("findmnt --mountpoint /.rw-etc --source /dev/vdb")
+        t.assertEqual(separateRwEtc.succeed("cat /etc/persisted"), "some-contents", "/etc/persisted has different contents after rebooting")
 ```
