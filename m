@@ -1,26 +1,16 @@
 From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] elk: 7.x -> 8.19.25 (elasticsearch, logstash, beats); drop journalbeat
-Date: Mon, 05 Oct 2026 17:30:23 +0000
-Message-ID: <525946.rc4186863458@nixpkgs.nixlore.dev>
-In-Reply-To: <525946.patch.2976a29215a2@nixpkgs.nixlore.dev>
-References: <525946@nixpkgs.nixlore.dev> <525946.patch.2976a29215a2@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 17:48:04 +0000
+Message-ID: <525946.c5999946837@nixpkgs.nixlore.dev>
+In-Reply-To: <525946@nixpkgs.nixlore.dev>
+References: <525946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946#discussion_r4186863458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946#issuecomment-5999946837
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261005173023.H3OJNFSEcV8iYhcwcK2uYdqgWVJCUBda4RlKQRq3CRk@z>
+Message-ID: <20261005174804.y_0h_5sU5fATGuXmS8Pphf4Fh4F3hUWJTl5Ir7Olz9I@z>
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-> @@ -313,6 +313,12 @@
->  - The `programs.dms-shell.enableVPN`, `enableDynamicTheming`, `enableAudioWavelength`, and `enableCalendarEvents` options have been removed. `matugen` and `cava` are now included in the default DMS environment and can be excluded with `programs.dms-shell.excludePackages`. Networking and calendar backends are configured separately.
->  - `programs.dms-shell` no longer enables `services.power-profiles-daemon` by default. Configure a power profile provider separately.
->  
-> +- The Elastic stack (`elasticsearch`, `logstash`, and the beats: `auditbeat`, `filebeat`, `heartbeat`, `metricbeat`, `packetbeat`) has been updated from 7.17.x to 8.19.x. Elasticsearch does not support upgrading directly from 7.x to 9.x, so 8.x is shipped as a stepping stone for users who need to migrate their indices. The `ingest-attachment`, `repository-s3`, and `repository-gcs` plugins were merged into Elasticsearch core in 8.0 and no longer ship separately, so the corresponding `elasticsearchPlugins.*` attributes now throw.
-> +
-> +- `services.logstash` now runs logstash as the `logstash` system user, not as root, because logstash 8 refuses to run as root by default. The ownership of an existing `services.logstash.dataDir` changes to `logstash` at activation. If your pipelines read files that only root can read, give the service access with `systemd.services.logstash.serviceConfig.SupplementaryGroups`, or set `systemd.services.logstash.serviceConfig.User`.
-
-If the user is expected to be able to change the user logstash runs as, it should be a configurable option in the module. (The default user also should only be created if it's used)
-Having to use `lib.mkForce` for that is not a great API.
+If I'm being honest, I'm not happy with the state of this PR, the overly verbose changelog, comments and commit messages, which just repeat what is being done are not nice to review.
