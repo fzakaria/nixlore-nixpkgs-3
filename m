@@ -1,28 +1,28 @@
 From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] elk: 7.x -> 8.19.25 (elasticsearch, logstash, beats); drop journalbeat
-Date: Mon, 05 Oct 2026 12:49:53 +0000
-Message-ID: <525946.rc4184148149@nixpkgs.nixlore.dev>
-In-Reply-To: <525946.patch.2cd84f466e13@nixpkgs.nixlore.dev>
-References: <525946@nixpkgs.nixlore.dev> <525946.patch.2cd84f466e13@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 12:50:48 +0000
+Message-ID: <525946.rc4184156314@nixpkgs.nixlore.dev>
+In-Reply-To: <525946.patch.38e209649a2e@nixpkgs.nixlore.dev>
+References: <525946@nixpkgs.nixlore.dev> <525946.patch.38e209649a2e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946#discussion_r4184148149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946#discussion_r4184156314
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261005124953.1R6FHK-VJBnF7eJiAHW1XSV9hhqVjVIoLX4B4wok5nc@z>
+Message-ID: <20261005125048.cjuYNrVABaJzTIT3VlqXB1xLaKpAigV8G0zpD9AYWXo@z>
 
-> diff --git a/pkgs/by-name/el/elasticsearch8/package.nix b/pkgs/by-name/el/elasticsearch8/package.nix
-> @@ -0,0 +1,134 @@
+> diff --git a/pkgs/by-name/lo/logstash8/package.nix b/pkgs/by-name/lo/logstash8/package.nix
+> @@ -0,0 +1,101 @@
 > [...]
-> +            # The bundled JDK lives at $out/jdk. The launcher would normally
-> +            # resolve `$ES_HOME/jdk/bin/java`, but the NixOS service overrides
-> +            # `ES_HOME` to the data dir, so pin `ES_JAVA_HOME` to the store
-> +            # path instead. Users can still override by exporting it.
-> +            substituteInPlace $out/bin/elasticsearch-env \
-> +              --replace '# now set the path to java' \
-> +              'if [ -z "$ES_JAVA_HOME" ]; then ES_JAVA_HOME="'"$out"'/jdk"; fi
-> +        # now set the path to java'
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out
+> +    cp -r {Gemfile*,modules,vendor,lib,bin,config,data,logstash-core,logstash-core-plugin-api,x-pack} $out
+> +
+> +    sed -i "1s|#!/bin/bash|#!${bash}/bin/bash|" $out/bin/logstash $out/bin/logstash-plugin
 
-I really dislike using `substituteInPlace` for these replacements, can we come up with another more readable way instead?
+can't we use patchShebangs for this?
