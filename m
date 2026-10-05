@@ -1,33 +1,52 @@
-From: "ameertaweel" <ameertaweel@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ejson: 1.6.1 -> 1.7.0
-Date: Mon, 14 Dec 2026 21:13:31 +0000
-Message-ID: <601920.r6339693372@nixpkgs.nixlore.dev>
-In-Reply-To: <601920@nixpkgs.nixlore.dev>
-References: <601920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] server-box: 1.0.1491 -> 1.0.1719
+Date: Mon, 05 Oct 2026 06:37:28 +0000
+Message-ID: <570402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601920#pullrequestreview-6339693372
-X-GitHub-Login: ameertaweel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570402
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261005063728.0BDdjf3wgiFrlAlvnD-YfLYuYV8VZyF3ZzEUE2N__B8@z>
 
-Approved.
+Requires #570350.
 
-LGTM
+Assisted-by: dsh / deepseek-v4-flash
 
-Checked the following:
+## Things done
 
-- Commit message follows the rules.
-- The upstream changes are checked (changelog or compare link).
-- License still matches the upstream license.
-- The package builds on `x86_64-linux`. 
-  ```bash
-  nix-build -A ejson https://github.com/r-ryantm/nixpkgs/archive/68f43981aa36501f88bbc7fe1e9d46003ed1f627.tar.gz
-  ````
-- The binary runs.
-  ```bash
-  ./result/bin/ejson --help
-  ```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Reviewed-by: ameertaweel <ameertaweel@users.noreply.github.com>
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570402
+base-commit: 277605468f84988534c44f6954239e2e0a4434fa
