@@ -1,44 +1,74 @@
 From: "zibao" <zibaone@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] kodiPackages.sendtokodi: 0.10.3 -> 0.11.3
-Date: Tue, 06 Oct 2026 18:47:15 +0000
-Message-ID: <570970.patch.acffd9931148@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] kodiPackages.sendtokodi: address Deno review feedback
+Date: Tue, 06 Oct 2026 18:47:16 +0000
+Message-ID: <570970.patch.91af733956c6@nixpkgs.nixlore.dev>
 In-Reply-To: <570970@nixpkgs.nixlore.dev>
 References: <570970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570970/commits/acffd993114825cbc6bf37821d384ba540b3a4a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570970/commits/91af733956c6e43688f197c55cb1afde19b82303
 X-GitHub-Login: zibaone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261006184715.YwgoloaieX8crf-_Pswvs7OXqK7bhp89H1koRIP2USA@z>
 
-Four upstream releases since 0.10.3: persistent playback history, downloads from history, DASH codec filtering, SponsorBlock service and the codec-selection setting. No new runtime dependencies; addon.xml requirements are unchanged. The system yt-dlp/Deno wiring and setting overrides still apply (ytdlp_source/deno_autodownload unchanged).
-
-Upstream tests: 469 passed, 1 skipped. x86_64-linux build passes.
+- core/deno_manager.py: fall back to the packaged Deno when `deno` is not
+  on PATH, so the add-on-managed yt-dlp sources ("stable"/"nightly") can
+  still run JS challenges. Kodi's wrapper does not extend PATH, and the
+  upstream yt-dlp tarballs do not carry nixpkgs' baked-in runtime path.
+- resources/settings.xml: disable the "Select Deno version" and "Update
+  Deno now" action buttons as well; they download upstream Deno builds
+  that do not run on NixOS.
 
 Assisted-by: Hermes Agent (DeepSeek V4.1 Flash)
 ---
- pkgs/applications/video/kodi/addons/sendtokodi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../video/kodi/addons/sendtokodi/default.nix  | 20 +++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/video/kodi/addons/sendtokodi/default.nix b/pkgs/applications/video/kodi/addons/sendtokodi/default.nix
-index 3dc02038a227..22068bc2f2d2 100644
+index 22068bc2f2d2..8d2d92bbd077 100644
 --- a/pkgs/applications/video/kodi/addons/sendtokodi/default.nix
 +++ b/pkgs/applications/video/kodi/addons/sendtokodi/default.nix
-@@ -49,13 +49,13 @@ in
- buildKodiAddon rec {
-   pname = "sendtokodi";
-   namespace = "plugin.video.sendtokodi";
--  version = "0.10.3";
-+  version = "0.11.3";
+@@ -7,6 +7,10 @@
+   requests,
+   nix-update-script,
+   yq-go,
++  # Deno used by the default nixpkgs yt-dlp (which bakes its path into
++  # yt_dlp/utils/_jsruntime.py). The add-on manages its own yt-dlp for the
++  # "stable"/"nightly" sources, so it does not see that baked-in path.
++  deno,
+   # yt-dlp used for the "system" yt-dlp source, built for Kodi's Python.
+   # Deliberately not named `yt-dlp` to prevent `callPackage` from filling in
+   # the top-level default-Python variant.
+@@ -66,6 +70,14 @@ buildKodiAddon rec {
+   ];
  
-   src = fetchFromGitHub {
-     owner = "firsttris";
-     repo = "plugin.video.sendtokodi";
-     tag = "v${version}";
--    hash = "sha256-LCXeAgQ53FeNn5Z7iJJgDk4EsIedCgOFkrGREPIhi1o=";
-+    hash = "sha256-CzA1TUNJygf+/hh7MLwLbneRWG/BEB8jwfP+HOy/Wwc=";
-   };
+   postPatch = ''
++    # Kodi's wrapper does not put deno on PATH. Make the add-on fall back to
++    # the packaged Deno so that its own yt-dlp ("stable"/"nightly" sources)
++    # finds a JavaScript runtime as well; nixpkgs' yt-dlp already has this
++    # path baked in, but a downloaded yt-dlp does not.
++    substituteInPlace core/deno_manager.py \
++      --replace-fail 'return shutil.which("deno")' \
++        'return shutil.which("deno") or "${lib.getExe deno}"'
++
+     ${lib.optionalString usesSystemYtdlp ''
+       # Since 0.10.0 the add-on can use a system-provided yt-dlp ("system"
+       # source) through `importlib.import_module("yt_dlp")`. Expose the
+@@ -86,10 +98,14 @@ buildKodiAddon rec {
+     ${lib.concatMapAttrsStringSep "\n" patchSetting effectiveSettings}
  
-   nativeBuildInputs = [ yq-go ];
+     # nixpkgs provides yt-dlp and Deno; lock the add-on's own download
+-    # settings so they cannot be changed from Kodi's UI.
++    # settings and Deno version buttons so they cannot be triggered from
++    # Kodi's UI. (The upstream Deno binaries do not run on NixOS.)
+     yq -p=xml -o=xml -i '
+       (.settings.section.category[].group.setting[] |
+-        select(.+@id == "ytdlp_source" or .+@id == "deno_autodownload") |
++        select(.+@id == "ytdlp_source"
++          or .+@id == "deno_autodownload"
++          or .+@id == "deno_select_version_action"
++          or .+@id == "deno_update_now_action") |
+         .enable) = "false"
+     ' resources/settings.xml
+   '';
