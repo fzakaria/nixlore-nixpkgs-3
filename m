@@ -1,28 +1,28 @@
 From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.25.2
-Date: Tue, 06 Oct 2026 12:47:39 +0000
-Message-ID: <567590.rc4195432663@nixpkgs.nixlore.dev>
-In-Reply-To: <567590.patch.173a72d5ae09@nixpkgs.nixlore.dev>
-References: <567590@nixpkgs.nixlore.dev> <567590.patch.173a72d5ae09@nixpkgs.nixlore.dev>
+Date: Tue, 06 Oct 2026 12:53:42 +0000
+Message-ID: <567590.rc4195493130@nixpkgs.nixlore.dev>
+In-Reply-To: <567590.patch.8e6fcb3334ed@nixpkgs.nixlore.dev>
+References: <567590@nixpkgs.nixlore.dev> <567590.patch.8e6fcb3334ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#discussion_r4195432663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#discussion_r4195493130
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261006124739.v2sC3Xnyj3juQSPyEU8CEnkZ2kVWJ_vrWbAbxK-KYjo@z>
+Message-ID: <20261006125342.OqqV_kwTh0qf52MOY1kri3XUczjJAYlhWj9o6pbTWv4@z>
 
-> diff --git a/pkgs/development/python-modules/pyobjc-framework-SystemConfiguration/default.nix b/pkgs/development/python-modules/pyobjc-framework-SystemConfiguration/default.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/by-name/mc/mcp-atlassian/package.nix b/pkgs/by-name/mc/mcp-atlassian/package.nix
+> @@ -0,0 +1,116 @@
 > [...]
-> +      --replace-fail "-productversion" "-productVersion" \
-> +      --replace-fail "/usr/bin/" ""
+> +    versionCheckHook
+> +  ];
 > +
-> +    substituteInPlace PyObjCTest/test_scdynamicstorecopydhcpinfo.py \
-> +      --replace-fail '${osImport}' '${osImport}
-> +    import unittest' \
-> +      --replace-fail '${dhcpInfoTest}' '@unittest.skip("requires a host DHCP lease")
-> +    ${dhcpInfoTest}'
+> +  enabledTestPaths = [ "tests/unit" ];
+> +
+> +  preCheck = ''
+> +    export HOME="$TMPDIR"
+> +  '';
 
-In the latest version `test_scdynamicstorecopydhcpinfo.py` does not exist.
+use `writableTmpDirAsHomeHook` instead.
