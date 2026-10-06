@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python3Packages.django-modern-rest: init at 0.17.0
-Date: Tue, 06 Oct 2026 19:27:06 +0000
-Message-ID: <503348.closed.1791314826@nixpkgs.nixlore.dev>
+Date: Tue, 06 Oct 2026 19:27:09 +0000
+Message-ID: <503348.reopened.1791314829@nixpkgs.nixlore.dev>
 In-Reply-To: <503348@nixpkgs.nixlore.dev>
 References: <503348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -11,6 +11,6 @@ X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261006192706.J0-K2fG2Zm6W-8BA06IYmDjeekA-0JjZmQxxzzIOLSs@z>
+Message-ID: <20261006192709.48-NKLRHdNQR4Wc_AgkBPJYlehC-DMVngv5y6xihYLc@z>
 
-Closed without merging.
+Reopened.
