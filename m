@@ -1,28 +1,28 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lnxlink: init at 2026.10.0
-Date: Tue, 06 Oct 2026 07:37:00 +0000
-Message-ID: <570735.rc4192716682@nixpkgs.nixlore.dev>
+Date: Tue, 06 Oct 2026 07:37:02 +0000
+Message-ID: <570735.rc4192717086@nixpkgs.nixlore.dev>
 In-Reply-To: <570735.r5425218489@nixpkgs.nixlore.dev>
 References: <570735@nixpkgs.nixlore.dev> <570735.r5425218489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570735#discussion_r4192716682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570735#discussion_r4192717086
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261006073700.N9hy067A8vr4uUn59vMbHu_OSxG3i3gdPpzw-xy4CfM@z>
+Message-ID: <20261006073702.34iVYZUyks-de9Gg27_kAknqAXcX0bsgNZn7MwCPovs@z>
 
 > diff --git a/pkgs/development/python-modules/xlib-hotkeys/default.nix b/pkgs/development/python-modules/xlib-hotkeys/default.nix
 > @@ -0,0 +1,51 @@
 > [...]
-> +    hash = "sha256-KRGoZ45OgU5UOMZImTDIrgTXFPzaAN0N/IvHeonW2UU=";
-> +  };
 > +
-> +  # Upstream pins its build backend with `~=` to versions from 2023. Nothing in the build actually
-> +  # needs them, and nixpkgs checks build dependencies, so relax them to what is available.
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace-fail 'requires = ["setuptools~=68.0.0", "wheel~=0.40.0"]' 'requires = ["setuptools"]'
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "xlib-hotkeys";
+> +  version = "2024.3.0";
+> +  pyproject = true;
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchPypi {
 
 same
