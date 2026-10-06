@@ -1,30 +1,22 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/88] nixos/journald: add namespaces option
-Date: Tue, 06 Oct 2026 17:29:56 +0000
-Message-ID: <570239.rc4198459341@nixpkgs.nixlore.dev>
-In-Reply-To: <570239.rc4197248912@nixpkgs.nixlore.dev>
-References: <570239@nixpkgs.nixlore.dev> <570239.rc4197248912@nixpkgs.nixlore.dev>
+Date: Tue, 06 Oct 2026 19:32:12 +0000
+Message-ID: <570239.r5433635676@nixpkgs.nixlore.dev>
+In-Reply-To: <570239@nixpkgs.nixlore.dev>
+References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239#discussion_r4198459341
-X-GitHub-Login: lennartmueh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239#pullrequestreview-5433635676
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261006172956.9sU_HupcMa5nyOBol5E1VF5HpGZHSAT_ervlGPEHk84@z>
+Message-ID: <20261006193212.JSdKnFO-jO9oVvFddafax8Srt6ukss-Lp7BkzVwY1ZI@z>
 
-> diff --git a/nixos/modules/system/boot/systemd/journald.nix b/nixos/modules/system/boot/systemd/journald.nix
-> @@ -60,9 +60,46 @@ in
-> [...]
-> +              man page for available options.
-> +            '';
-> +            type = lib.types.submodule {
-> +              freeformType = lib.types.attrsOf utils.systemdUtils.unitOptions.unitOption;
-> +            };
-> +          };
-> +          # "keep" isn't systemd's default since v258, so set it explicitly for all namespaces.
-> +          config.settings.Journal.Audit = lib.mkOptionDefault "keep";
+Approved.
 
-Oh good catch!
+Looks good to me.
 
-I removed these two lines and removed the line checking for `Audit = keep` in the namespaces.
+Would like to give @NixOS/systemd a bit of time to share their thoughts, hence not merging for now.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
