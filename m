@@ -1,40 +1,23 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.24.8
-Date: Sun, 27 Sep 2026 20:20:50 +0000
-Message-ID: <567590.c5859496900@nixpkgs.nixlore.dev>
-In-Reply-To: <567590@nixpkgs.nixlore.dev>
-References: <567590@nixpkgs.nixlore.dev>
+Date: Tue, 06 Oct 2026 12:21:20 +0000
+Message-ID: <567590.rc4195150875@nixpkgs.nixlore.dev>
+In-Reply-To: <567590.patch.b8a39d278df9@nixpkgs.nixlore.dev>
+References: <567590@nixpkgs.nixlore.dev> <567590.patch.b8a39d278df9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#issuecomment-5859496900
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#discussion_r4195150875
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260927202050.v8GSE4k7Jki1Hv6yXqFK98v4rkSZBnG4Jb3qECt20sk@z>
+Message-ID: <20261006122120.wYeISZ_k1WB_QAOCwfvWutCbxTw9tmR11yvTGNm-keI@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2446,6 +2450,8 @@ with pkgs;
+>  
+>    marimo = with python3Packages; toPythonApplication marimo;
+>  
+> +  mcp-atlassian = with python3Packages; toPythonApplication mcp-atlassian;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 567590`
-Commit: `bbed8a2ad57a3b243dee22cde4938722da00e660`
-
----
-### `aarch64-darwin`
-
-  ✅ 13 packages built:
-
-- dukpy
-- markdown-to-confluence
-- python313Packages.dukpy
-- python313Packages.markdown-to-confluence
-- mcp-atlassian
-- python313Packages.pyobjc-framework-SystemConfiguration
-- python313Packages.pypac
-- python314Packages.dukpy
-- python314Packages.markdown-to-confluence
-- python313Packages.mcp-atlassian
-- python314Packages.pyobjc-framework-SystemConfiguration
-- python314Packages.pypac
-- python314Packages.mcp-atlassian
+From upstream document https://mcp-atlassian.soomiles.com/docs, it seems the only expected usecase for this package is as an application. If so, this should resides under `pkgs/by-name/mc` in the first place.
