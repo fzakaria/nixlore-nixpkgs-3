@@ -1,88 +1,158 @@
-From: "zibaone" <zibaone@users.noreply.github.com>
+From: "zibao" <zibaone@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] kodiPackages.sendtokodi: 0.9.924 -> 0.10.3
-Date: Tue, 06 Oct 2026 18:47:11 +0000
-Message-ID: <570970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] kodiPackages.sendtokodi: 0.9.924 -> 0.10.0
+Date: Tue, 06 Oct 2026 18:47:12 +0000
+Message-ID: <570970.patch.005ab77ca279@nixpkgs.nixlore.dev>
+In-Reply-To: <570970@nixpkgs.nixlore.dev>
+References: <570970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570970/commits/005ab77ca279eb914670de14013f5adec61f3d3f
 X-GitHub-Login: zibaone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261006184711.IMs9VenX_9Q8jf2dpcMLhwMknFryB3NouHgytxhWrQs@z>
+Message-ID: <20261006184712.jvhzO8nDag2PepElVJQZwrW0CviWr-gPFCpJmIBdcAo@z>
 
-Note: this PR replaces #570301, which could not be re-opened — the amend adding the `Assisted-by:` trailer (required by the AI policy) rewrote the head, and GitHub permanently refuses to re-open a closed PR whose branch was force-pushed. The full context is in #570301.
+sendtokodi v0.10.0 re-architected the add-on around yt-dlp and added a
+"system" yt-dlp source: the add-on can import a distribution-provided
+yt_dlp. Wire the packaged yt-dlp into it:
+- expose it (and its solver scripts, yt-dlp-ejs) as lib/yt_dlp /
+  lib/yt_dlp_ejs with passthru.pythonPath = "lib";
+- default ytdlp_source to "system" and deno_autodownload to false: with
+  the packaged yt-dlp nothing is downloaded at runtime;
+- drop use-yt-dlp-only.patch; add a nix-update updateScript.
 
-sendtokodi v0.10.3 re-architected the add-on around yt-dlp and added a **`system` yt-dlp source**: instead of vendoring yt-dlp, the add-on can now import a distribution-provided `yt_dlp`. This PR wires the packaged yt-dlp into that source.
-
-The packaged 0.9.924 predates this rework: its patches no longer apply and it can no longer resolve many sites.
-
-### Changes
-
-- Bump to v0.10.3. This includes the 0.10.0 rework plus three upstream patch releases: Deno fixes, faster startup, a YouTube 403 retry fix, and optional SponsorBlock support (disabled by default). No new runtime dependencies.
-- Drop the obsolete `use-yt-dlp-only.patch`.
-- Wire the `system` source: expose the packaged yt-dlp and its challenge-solver scripts (`yt-dlp-ejs`) as `lib/yt_dlp` / `lib/yt_dlp_ejs` with `passthru.pythonPath = "lib"` (the `script.module.*` mechanism). The wiring is only installed when `ytdlp_source = "system"`.
-- Default `ytdlp_source = "system"` and `deno_autodownload = false`, so the defaults work with no runtime downloads (the packaged yt-dlp carries the solver scripts and a baked-in Deno path, see #466381). Both settings are locked in the UI with `<enable>false</enable>`, since nixpkgs provides yt-dlp and Deno; they remain overridable at build time through the `settings` argument.
-- Set the defaults with `yq`, passing ids and values through `strenv` and reading every default back, so a renamed or restructured setting fails the build.
-- Add `passthru.updateScript` via nix-update (`addonUpdateScript` does not apply: the add-on is not distributed through mirrors.kodi.tv).
-
-### Review changes
-
-- `default.nix` now uses Nix indented strings and `lib.escapeShellArg`, and no longer interpolates setting ids/values into the yq expression itself.
-- The `yt_dlp` / `yt_dlp_ejs` symlinks and `passthru.pythonPath` are gated on `settings.ytdlp_source == "system"`.
-  - The `yt_dlp_ejs` link is intentionally not gated on `deno_autodownload`: `yt_dlp.extractor.youtube.jsc._builtin.ejs` imports `yt_dlp_ejs` whenever the system yt-dlp is used, and falls back to downloading the solver scripts (`ScriptSource.WEB`) when the package is absent. The add-on itself never manages ejs.
-- `ytdlp_source` and `deno_autodownload` are now read-only in Kodi's UI.
-
-### Testing (x86_64-linux)
-
-- `kodiPackages.sendtokodi` builds with the new revision; the build asserts that both defaults landed and that the `lib/` links are present.
-- Upstream test suite for v0.10.3: 380 passed, 1 skipped.
-- Headless end-to-end on v0.10.3 (`kodi.withPackages`, no Deno on `PATH`): resolves with the packaged yt-dlp — `Using system yt-dlp 2026.08.19` — and plays DASH 1080p (H.264 + AAC), with no runtime downloads; playback advanced from 0:06 to 0:18 before stop.
-- The earlier interactive windowed check (settings dialog, PipeWire audio, full play-through) was on the 0.10.0 revision. The 0.10.1–0.10.3 delta is upstream patch releases; the headless run above is the current revision.
-- CI (GitHub Actions) passes on the new head.
-
-### References
-
-- Upstream `system` source: sendtokodi [PR #185](https://github.com/firsttris/plugin.video.sendtokodi/pull/185) / [PR #186](https://github.com/firsttris/plugin.video.sendtokodi/pull/186) (by @zibaone).
-- Deno was resolved centrally in yt-dlp: #466006 → #466381 (baked-in Deno path; #466014 rejected).
-- Upstream changes since 0.9.924: [compare v0.9.924...v0.10.3](https://github.com/firsttris/plugin.video.sendtokodi/compare/v0.9.924...v0.10.3).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`. (Kodi add-on: no such binary files; runtime was exercised by the end-to-end test above.)
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-## Automation/AI disclosure
-
-Per the [automation/AI policy]: this change — package file, commit messages and this description — was developed with the assistance of an LLM-based tool (**Hermes Agent**, primary model `deepseek-v4.1-flash`). It was reviewed, tested and is submitted by me (@zibaone), who is responsible for it and can answer questions about it. Testing was scripted (headless Kodi, driven over JSON-RPC) and reproducible; scripts available on request. The commits carry an `Assisted-by:` trailer.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Hermes Agent (DeepSeek V4.1 Flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570970
-base-commit: 93a9ed0a866099a230ed5146a5bb7d16fd5c9b14
+ .../video/kodi/addons/sendtokodi/default.nix  | 71 +++++++++++++++----
+ .../addons/sendtokodi/use-yt-dlp-only.patch   | 18 -----
+ 2 files changed, 58 insertions(+), 31 deletions(-)
+ delete mode 100644 pkgs/applications/video/kodi/addons/sendtokodi/use-yt-dlp-only.patch
+
+diff --git a/pkgs/applications/video/kodi/addons/sendtokodi/default.nix b/pkgs/applications/video/kodi/addons/sendtokodi/default.nix
+index 1354e355ae49..cd5fc5ee8cbf 100644
+--- a/pkgs/applications/video/kodi/addons/sendtokodi/default.nix
++++ b/pkgs/applications/video/kodi/addons/sendtokodi/default.nix
+@@ -5,25 +5,53 @@
+   kodi,
+   inputstreamhelper,
+   requests,
++  nix-update-script,
++  yq-go,
++  # yt-dlp used for the "system" yt-dlp source, built for Kodi's Python.
++  # Deliberately not named `yt-dlp` to prevent `callPackage` from filling in
++  # the top-level default-Python variant.
++  ytdlp ? kodi.pythonPackages.yt-dlp,
++  # Default add-on settings patched into resources/settings.xml. Kodi uses
++  # these defaults as long as userdata holds no explicit value. With the
++  # packaged yt-dlp (and its baked-in Deno path), nothing needs to be
++  # downloaded at runtime.
++  settings ? {
++    ytdlp_source = "system";
++    deno_autodownload = false;
++  },
+ }:
+ 
++let
++  settingValueToString =
++    value: if builtins.isBool value then lib.boolToString value else toString value;
++
++  # yq expression assigning each requested default (XML-aware: attributes are
++  # addressed as `+@attr`, settings live in `.settings.section.category[].group.setting[]`).
++  yqAssignment = lib.concatMapAttrsStringSep "\n    | " (
++    id: value:
++    "(.settings.section.category[].group.setting[] | select(.\"+@id\" == \"${id}\") | .default) = \"${settingValueToString value}\""
++  ) settings;
++
++  # Read the values back and fail the build if one did not land (upstream may
++  # restructure settings.xml).
++  yqGuard = lib.concatMapAttrsStringSep "\n" (
++    id: value:
++    "[ \"$(yq -p=xml -o=json -r '.settings.section.category[].group.setting[] | select(.\"+@id\" == \"${id}\") | .default' resources/settings.xml)\" = \"${settingValueToString value}\" ] || { echo 'resources/settings.xml: default for ${id} was not applied' >&2; exit 1; }"
++  ) settings;
++in
+ buildKodiAddon rec {
+   pname = "sendtokodi";
+   namespace = "plugin.video.sendtokodi";
+-  version = "0.9.924";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "firsttris";
+     repo = "plugin.video.sendtokodi";
+     tag = "v${version}";
+-    hash = "sha256-ycp5/NbRX2rcRRpbpX6LlplyxdfoIwCw39EyQDcyzOU=";
++    hash = "sha256-+xEso7Na+ffo/tdZc33/3UKGk+ZuN5yaPH2Se8CSr8w=";
+   };
+ 
+-  patches = [
+-    # Use yt-dlp, only. This removes the ability to use youtube_dl, which is
+-    # unmaintained and considered vulnerable (see CVE-2024-38519).
+-    ./use-yt-dlp-only.patch
+-  ];
++  nativeBuildInputs = [ yq-go ];
+ 
+   propagatedBuildInputs = [
+     inputstreamhelper
+@@ -31,14 +59,31 @@ buildKodiAddon rec {
+   ];
+ 
+   postPatch = ''
+-    # Remove youtube-dl, which is unmaintained and vulnerable.
+-    rm -r lib/youtube_dl lib/youtube_dl_version
+-    # Replace yt-dlp with our own packaged version thereof.
+-    rm -r lib/yt_dlp
+-    echo "${lib.strings.getVersion kodi.pythonPackages.yt-dlp}" >lib/yt_dlp_version
+-    ln -s ${kodi.pythonPackages.yt-dlp}/${kodi.pythonPackages.python.sitePackages}/yt_dlp lib/
++    # Since 0.10.0 the add-on can use a system-provided yt-dlp ("system"
++    # source) through `importlib.import_module("yt_dlp")`. Expose the
++    # packaged one via the add-on's `lib` directory, which is added to
++    # Kodi's PYTHONPATH (see `passthru.pythonPath`), like script.module.*
++    # add-ons do.
++    mkdir -p lib
++    ln -s ${ytdlp}/${kodi.pythonPackages.python.sitePackages}/yt_dlp lib/
++
++    # yt-dlp's JS-challenge solver scripts (used by its "deno" provider) are
++    # shipped in the yt-dlp-ejs python package; expose them as well so that
++    # no solver script is downloaded at runtime.
++    ln -s ${kodi.pythonPackages.yt-dlp-ejs}/${kodi.pythonPackages.python.sitePackages}/yt_dlp_ejs lib/
++
++    # Patch the default values of the given add-on settings.
++    yq -p=xml -o=xml -i '
++    ${yqAssignment}
++    ' resources/settings.xml
++    ${yqGuard}
+   '';
+ 
++  passthru = {
++    pythonPath = "lib";
++    updateScript = nix-update-script { };
++  };
++
+   meta = {
+     homepage = "https://github.com/firsttris/plugin.video.sendtokodi";
+     description = "Plays various stream sites on Kodi using yt-dlp";
+diff --git a/pkgs/applications/video/kodi/addons/sendtokodi/use-yt-dlp-only.patch b/pkgs/applications/video/kodi/addons/sendtokodi/use-yt-dlp-only.patch
+deleted file mode 100644
+index fb889b2b2319..000000000000
+--- a/pkgs/applications/video/kodi/addons/sendtokodi/use-yt-dlp-only.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+-diff --git a/service.py b/service.py
+-index 5d588682..99123b4b 100644
+---- a/service.py
+-+++ b/service.py
+-@@ -323,12 +323,7 @@ if not sys.argv[2]:
+-     xbmcaddon.Addon().openSettings()
+-     exit()
+- 
+--# Use the chosen resolver while forcing to use youtube_dl on legacy python 2 systems (dlp is python 3.6+)
+--if xbmcplugin.getSetting(int(sys.argv[1]),"resolver") == "0" or sys.version_info[0] == 2:
+--    from youtube_dl import YoutubeDL
+--else:
+--   # import lib.yt_dlp as yt_dlp
+--    from yt_dlp import YoutubeDL
+-+from yt_dlp import YoutubeDL
+- 
+- # patch broken strptime (see above)
+- patch_strptime()
