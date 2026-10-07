@@ -1,28 +1,28 @@
 From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.25.2
-Date: Wed, 07 Oct 2026 21:22:10 +0000
-Message-ID: <567590.rc4212122237@nixpkgs.nixlore.dev>
-In-Reply-To: <567590.rc4195390102@nixpkgs.nixlore.dev>
-References: <567590@nixpkgs.nixlore.dev> <567590.rc4195390102@nixpkgs.nixlore.dev>
+Date: Wed, 07 Oct 2026 21:23:39 +0000
+Message-ID: <567590.rc4212134632@nixpkgs.nixlore.dev>
+In-Reply-To: <567590.rc4195432663@nixpkgs.nixlore.dev>
+References: <567590@nixpkgs.nixlore.dev> <567590.rc4195432663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#discussion_r4212122237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#discussion_r4212134632
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261007212210.kxDYK6sxMOhafWBulGav7sJefAgc_d9B00E5EhlxGac@z>
+Message-ID: <20261007212339.oZXsrY3io_1LL-nlECuQoBnb9Puh0qs_GjlVXwDX9-k@z>
 
 > diff --git a/pkgs/development/python-modules/pyobjc-framework-SystemConfiguration/default.nix b/pkgs/development/python-modules/pyobjc-framework-SystemConfiguration/default.nix
 > @@ -0,0 +1,66 @@
 > [...]
-> +  nativeCheckInputs = [ unittestCheckHook ];
-> +
-> +  # See https://github.com/ronaldoussoren/pyobjc/pull/641. Unfortunately, we
-> +  # cannot just pull that diff with fetchpatch due to https://discourse.nixos.org/t/how-to-apply-patches-with-sourceroot/59727.
-> +  postPatch = ''
-> +    substituteInPlace pyobjc_setup.py \
-> +      --replace-fail "-buildversion" "-buildVersion" \
 > +      --replace-fail "-productversion" "-productVersion" \
+> +      --replace-fail "/usr/bin/" ""
+> +
+> +    substituteInPlace PyObjCTest/test_scdynamicstorecopydhcpinfo.py \
+> +      --replace-fail '${osImport}' '${osImport}
+> +    import unittest' \
+> +      --replace-fail '${dhcpInfoTest}' '@unittest.skip("requires a host DHCP lease")
+> +    ${dhcpInfoTest}'
 
-https://github.com/NixOS/nixpkgs/pull/571501
+Odd, the substitution didn't fail with the latest version for me, but I'll inspect it more closely. I could probably also convert this to a regular patch, that should still work I think.
