@@ -1,17 +1,17 @@
 From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.25.2
-Date: Wed, 07 Oct 2026 21:23:39 +0000
-Message-ID: <567590.rc4212134632@nixpkgs.nixlore.dev>
+Date: Thu, 08 Oct 2026 07:04:07 +0000
+Message-ID: <567590.rc4215949028@nixpkgs.nixlore.dev>
 In-Reply-To: <567590.rc4195432663@nixpkgs.nixlore.dev>
 References: <567590@nixpkgs.nixlore.dev> <567590.rc4195432663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#discussion_r4212134632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#discussion_r4215949028
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261007212339.oZXsrY3io_1LL-nlECuQoBnb9Puh0qs_GjlVXwDX9-k@z>
+Message-ID: <20261008070407.JXVSw3m02S1RivIF8MxEcI_zAMwcwLntQ66rvVbzVkE@z>
 
 > diff --git a/pkgs/development/python-modules/pyobjc-framework-SystemConfiguration/default.nix b/pkgs/development/python-modules/pyobjc-framework-SystemConfiguration/default.nix
 > @@ -0,0 +1,66 @@
@@ -25,4 +25,6 @@ Message-ID: <20261007212339.oZXsrY3io_1LL-nlECuQoBnb9Puh0qs_GjlVXwDX9-k@z>
 > +      --replace-fail '${dhcpInfoTest}' '@unittest.skip("requires a host DHCP lease")
 > +    ${dhcpInfoTest}'
 
-Odd, the substitution didn't fail with the latest version for me, but I'll inspect it more closely. I could probably also convert this to a regular patch, that should still work I think.
+It is still here [in the tagged update](https://github.com/ronaldoussoren/pyobjc/blob/v12.2.2/pyobjc-framework-SystemConfiguration/PyObjCTest/test_scdynamicstorecopydhcpinfo.py). Also still on `main`.
+
+But since we need to skip the entire test file (the file contains only one fixture), so a simpler fix might be just to delete the file instead of the crafted substitution.
