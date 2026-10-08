@@ -1,57 +1,148 @@
-From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
+From: "Hritwik" <git@thorin.theoakenshield.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tlog: init at 15; nixos/tlog: init module
-Date: Thu, 08 Oct 2026 15:59:48 +0000
-Message-ID: <571777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tlog: init at 15
+Date: Thu, 08 Oct 2026 15:59:49 +0000
+Message-ID: <571777.patch.27163785646e@nixpkgs.nixlore.dev>
+In-Reply-To: <571777@nixpkgs.nixlore.dev>
+References: <571777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571777/commits/27163785646e8f3677b24012c59db4769b969abd
 X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261008155948.Lw8E9dYKUe2oOKVte6kDdf5o8ws3GG-vBoSrmuZ_vpo@z>
 
-Adds [tlog](https://github.com/Scribery/tlog) 15, a terminal I/O recorder that logs user sessions to the systemd journal (or a file/syslog) and replays them with `tlog-play`, plus a `programs.tlog` NixOS module so it can be used as an audited login shell.
+Terminal I/O recording and playback; logs sessions to the systemd journal.
+https://github.com/Scribery/tlog
 
-- `tlog: init at 15` -- no patches. Journal support links `systemdLibs`. Built without utempter (upstream default); with it every recorded login failed because NixOS has no setgid `utempter` helper unless tmux/mosh enable one.
-- `nixos/tlog: init module` -- `programs.tlog.{enable,package,users,settings}` (RFC 42 settings per program). Installs `tlog-rec-session` as a setuid/setgid `tlog` wrapper (so it can create the session locks in `/run/tlog`, which users cannot write to directly), and validates the generated `/etc/tlog/*.conf` with the real binaries at build time, since tlog rejects unknown keys at login. Users are recorded by listing them in `programs.tlog.users`, which sets their login shell to the wrapper; assertions reject names not declared in `users.users` and a shell overridden elsewhere, which would leave the user silently unrecorded. As in upstream's RPM, the wrapper is not added to `/etc/shells`, so recorded users cannot `chsh` away from it; the module docs list the remaining limitations.
-
-The binaries refuse to start without `/etc/tlog/*.conf`; this is noted in `meta.longDescription` and handled by the module.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests]. (`nixosTests.tlog`: su, console login, ssh with and without pty, login shell set by `programs.tlog.users`, lock ownership, wrapper not in `/etc/shells`, journal replay via the generated `tlog-play.conf`)
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage]. ([nixpkgs-review-gha run](https://github.com/HritwikSinghal/nixpkgs-review-gha/actions/runs/46663049275): tlog built on x86_64-linux and aarch64-linux; nothing to build on darwin)
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`. (installCheck records and replays; also running on a NixOS server)
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-AI disclosure: the package, module, test and this description were written with Claude Code (Claude Opus 5.5); both commits carry an `Assisted-by:` trailer.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571777
-base-commit: 07068a56f12bc1ea7e0dc5005d4c17b5ce6b83cd
+ pkgs/by-name/tl/tlog/package.nix | 119 +++++++++++++++++++++++++++++++
+ 1 file changed, 119 insertions(+)
+ create mode 100644 pkgs/by-name/tl/tlog/package.nix
+
+diff --git a/pkgs/by-name/tl/tlog/package.nix b/pkgs/by-name/tl/tlog/package.nix
+new file mode 100644
+index 000000000000..20ed8aada5d4
+--- /dev/null
++++ b/pkgs/by-name/tl/tlog/package.nix
+@@ -0,0 +1,119 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  m4,
++  pkg-config,
++  curl,
++  json_c,
++  systemdLibs,
++  nix-update-script,
++  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "tlog";
++  version = "15";
++
++  src = fetchFromGitHub {
++    owner = "Scribery";
++    repo = "tlog";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-/0tUpaAJd8qiNe6STOycZJZijfZPWLWf4RjasftVKm4=";
++  };
++
++  outputs = [
++    "out"
++    "dev"
++    "man"
++    "doc"
++  ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++    # configure.ac requires it; the Makefiles generate C sources, configs
++    # and man pages with it.
++    m4
++    pkg-config
++  ];
++
++  buildInputs = [
++    curl
++    json_c
++  ]
++  ++ lib.optional withSystemd systemdLibs;
++
++  configureFlags = [
++    # The binaries compile in these paths: system-wide config under /etc/tlog
++    # and the session lock dir under /var/run/tlog. They must point at the
++    # running system, not the store.
++    "--sysconfdir=/etc"
++    "--localstatedir=/var"
++    (lib.enableFeature withSystemd "journal")
++  ];
++
++  # Install the system-wide config templates into the store instead of /etc;
++  # a NixOS module (or the admin) links them into /etc/tlog.
++  installFlags = [ "pkgconflocaldir=${placeholder "out"}/etc/tlog" ];
++
++  __structuredAttrs = true;
++  strictDeps = true;
++  enableParallelBuilding = true;
++  doCheck = true;
++
++  # The binaries refuse to start without /etc/tlog/*.conf, which the sandbox
++  # lacks, so versionCheckHook cannot be used. Instead, exploit upstream's
++  # build-tree detection: a binary living in a `.libs` dir reads its config
++  # from `../`. Copy (not symlink: the lookup uses realpath) the binaries
++  # there and do a real record + replay round trip.
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    mkdir -p smoke/.libs
++    cp $out/bin/tlog-rec $out/bin/tlog-play smoke/.libs/
++    cp $out/etc/tlog/tlog-{rec,play}.conf $out/share/tlog/tlog-{rec,play}.default.conf smoke/
++
++    smoke/.libs/tlog-rec --version | grep -F "tlog ${finalAttrs.version}"
++    smoke/.libs/tlog-rec --writer=file --file-path=smoke/rec.json \
++      -- echo hello-tlog </dev/null
++    grep -F hello-tlog smoke/rec.json
++    # tlog-play hangs without output when stdin is at EOF (the sandbox gives
++    # /dev/null), so hand it a pipe that stays open; timeout guards regressions.
++    timeout 60 smoke/.libs/tlog-play --reader=file --file-path=smoke/rec.json \
++      < <(sleep 60) | grep -aF hello-tlog
++
++    # The round trip above reads its config via the build-tree fallback, so
++    # separately assert the paths the installed library will really use.
++    for path in /etc/tlog/tlog-{rec,rec-session,play}.conf \
++                $out/share/tlog/tlog-{rec,rec-session,play}.default.conf \
++                /var/run/tlog/session.%u.lock; do
++      grep -aqF "$path" $out/lib/libtlog.so.0 || { echo "libtlog lacks $path"; exit 1; }
++    done
++
++    runHook postInstallCheck
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Terminal I/O recorder and player for auditing user sessions";
++    longDescription = ''
++      tlog records terminal sessions to the systemd journal, syslog or a file,
++      and replays them with tlog-play. tlog-rec-session is meant to be the
++      login shell of users whose sessions are audited.
++
++      All tlog binaries refuse to start unless their system-wide
++      configuration exists in /etc/tlog (tlog-rec.conf, tlog-rec-session.conf
++      and tlog-play.conf); create them (an empty JSON object `{}` is a valid
++      configuration).
++    '';
++    homepage = "https://github.com/Scribery/tlog";
++    changelog = "https://github.com/Scribery/tlog/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ oakenshield ];
++    mainProgram = "tlog-rec";
++    platforms = lib.platforms.linux;
++  };
++})
