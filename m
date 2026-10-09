@@ -1,16 +1,27 @@
-From: "Diax170" <Diax170@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] scroll: init at 1.12.22
-Date: Thu, 23 Jul 2026 08:48:29 +0000
-Message-ID: <544657.c5056307783@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2026 20:07:27 +0000
+Message-ID: <544657.r5474860351@nixpkgs.nixlore.dev>
 In-Reply-To: <544657@nixpkgs.nixlore.dev>
 References: <544657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657#issuecomment-5056307783
-X-GitHub-Login: Diax170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657#pullrequestreview-5474860351
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260723084829.bhekaL1U-Qz_-mwD8SyQSD2gJQpVWyPA3g2QH3FPLHc@z>
+Message-ID: <20261009200727.dnJ6Fqcyv-XSNNsGXCMbKeWKiTM0z-QHkM1sl_BGLiI@z>
 
-okay I think it fixed itself
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
