@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-openpyxl: 3.1.5.20261204 -> 3.1.5.20261227
-Date: Sun, 27 Dec 2026 17:55:23 +0000
-Message-ID: <608148.patch.f95c01223718@nixpkgs.nixlore.dev>
-In-Reply-To: <608148@nixpkgs.nixlore.dev>
-References: <608148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyproject-fmt: init at 2.30.6
+Date: Fri, 09 Oct 2026 17:57:51 +0000
+Message-ID: <572204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608148/commits/f95c01223718bdddfb0a58fd2481de292959b2df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572204
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261009175751.BwbgXYEsolzTc8H8iJfPNdn36BFrM25KKYciTCdDRyA@z>
+
+Adds [pyproject-fmt](https://github.com/tox-dev/toml-fmt/tree/main/pyproject-fmt) which is a formatter for `pyproject.toml` files as you'd guess. Its primarily used from the cli rather than imported as a python package which is why I'm proposing to put it at `pkgs/by-name`. This is also the first new package I've opened with some help from claude and the new AI policy. The vendor `toml-fmt-common` is the only tricky patch, otherwise its pretty straightforward.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- pkgs/development/python-modules/types-openpyxl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/types-openpyxl/default.nix b/pkgs/development/python-modules/types-openpyxl/default.nix
-index 32d649a1ec54..804a3e84fa41 100644
---- a/pkgs/development/python-modules/types-openpyxl/default.nix
-+++ b/pkgs/development/python-modules/types-openpyxl/default.nix
-@@ -6,14 +6,14 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "types-openpyxl";
--  version = "3.1.5.20261204";
-+  version = "3.1.5.20261227";
- 
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types_openpyxl";
-     inherit (finalAttrs) version;
--    hash = "sha256-u/7ulaG/QbOmJk9qOtihdG9QlEUunPC+ftsSCpAtEE0=";
-+    hash = "sha256-gZvcjqcR8efLHUq/T8JFEkz17+hu1CbfkPHh/ZeHS9A=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/572204
+base-commit: abf9b7b703aa517e3e4af7e3292446396a0797d3
