@@ -1,16 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openssl: add FIPS feature for 3.x openssl
-Date: Wed, 07 Oct 2026 20:47:35 +0000
-Message-ID: <571493.reopened.1791406055@nixpkgs.nixlore.dev>
-In-Reply-To: <571493@nixpkgs.nixlore.dev>
-References: <571493@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2026 07:03:49 +0000
+Message-ID: <571493.rc4227558499@nixpkgs.nixlore.dev>
+In-Reply-To: <571493.patch.a6b36af2a3bf@nixpkgs.nixlore.dev>
+References: <571493@nixpkgs.nixlore.dev> <571493.patch.a6b36af2a3bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4227558499
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261007204735.SSCUrpSJuBCSVtMKapVNSbDm455lR7Yg6WSxLOZblJc@z>
+Message-ID: <20261009070349.SY4wm8-8uvAmzIKcHUhmpBVnycTt6w0F6Z3CDIaP26E@z>
 
-Reopened.
+> diff --git a/pkgs/development/libraries/openssl/3.1/use-etc-ssl-certs.patch b/pkgs/development/libraries/openssl/3.1/use-etc-ssl-certs.patch
+
+Is this patch the cause of mass rebuilds?
+
+Is it feasible to split the mass-rebuild part into another PR?
