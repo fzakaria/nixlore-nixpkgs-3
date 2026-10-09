@@ -1,26 +1,30 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openssl: add FIPS feature for 3.x openssl
-Date: Fri, 09 Oct 2026 23:06:43 +0000
-Message-ID: <571493.rc4235279835@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2026 23:11:10 +0000
+Message-ID: <571493.rc4235300034@nixpkgs.nixlore.dev>
 In-Reply-To: <571493.patch.a61bd99885ed@nixpkgs.nixlore.dev>
 References: <571493@nixpkgs.nixlore.dev> <571493.patch.a61bd99885ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4235279835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4235300034
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261009230643.P4Tniha1fVcFiBzOLe-6nt8ZErXMpbQ83LF4tqwBF8Q@z>
+Message-ID: <20261009231110.0gP8RmpkNS5TAS2VJiVPj0h7Whls9GeGw3XacGPeT9o@z>
 
 > diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -402,6 +447,40 @@ let
->        // extraMeta;
->      });
+> @@ -375,6 +415,11 @@ let
+> [...]
+> +        ''
+> +        + lib.optionalString enableFIPS ''
+> +          OPENSSL_CONF=/dev/null $bin/bin/openssl fipsinstall \
+> +            -out $etc/etc/ssl/fipsmodule.cnf \
+> +            -module $out/lib/ossl-modules/fips.so
+>          '';
 >  
-> +  # FIPS 140-3 validated provider built from OpenSSL 3.1.2.
-> +  # OpenSSL policy: a provider built from a validated 3.x release can be used with any other 3.x release.
-> +  # We build this once and copy fips.so into whichever package has enableFIPS = true (3.x only).
-> +  fipsProvider =
+>        passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 
-I kinda hope we could expose this as something like `openssl-fips-provider_3`, but it can be done in future PRs without mass rebuilds, and require some additional consensus. Let's keep it as-is.
+Could we add the openssl packages with FIPS to `passthru.tests`? I would like to be sure that they at least build successfully.
+
+(I'm unfamiliar with the tooling around FIPS. You could also incorporate it with the checks here or in future changes.)
