@@ -1,27 +1,20 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssl: add FIPS feature for openssl
-Date: Fri, 09 Oct 2026 11:47:42 +0000
-Message-ID: <571493.rc4229754629@nixpkgs.nixlore.dev>
-In-Reply-To: <571493.patch.0be67cc8aac0@nixpkgs.nixlore.dev>
-References: <571493@nixpkgs.nixlore.dev> <571493.patch.0be67cc8aac0@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2026 13:16:05 +0000
+Message-ID: <571493.rc4230488817@nixpkgs.nixlore.dev>
+In-Reply-To: <571493.rc4227558499@nixpkgs.nixlore.dev>
+References: <571493@nixpkgs.nixlore.dev> <571493.rc4227558499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4229754629
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4230488817
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261009114742.P9FOoMG7u7eeYToqEGTzIA3eQ6xzv7_kbFEgEUi-sUI@z>
+Message-ID: <20261009131605.Ioq_i55gQB4aA_jMPZyYsljrZdKJ8OB3BYh2HJsy9BM@z>
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -49,6 +53,9 @@ let
->        withDocs ? false,
->        extraMeta ? { },
->      }:
-> +    assert lib.assertMsg (
-> +      !(enableValidatedFIPS && enableRecommendedFIPS)
-> +    ) "enableValidatedFIPS and enableRecommendedFIPS are mutually exclusive";
+> diff --git a/pkgs/development/libraries/openssl/3.1/use-etc-ssl-certs.patch b/pkgs/development/libraries/openssl/3.1/use-etc-ssl-certs.patch
 
-Let's use `meta.problems` to hold assertions that cannot be attached to a single attribute.
+the reason for the mass rebuild are two new attributes: installCheckPhase & installTargets. Is this worth making it conditional or is this acceptable to get into the next staging-next cycle?
 
-We could prefix the problems `oenssl-internal-` so everyone will know that they are subject to changes.
+`${if fips then "installCheckPhase " else null} = "........";`
