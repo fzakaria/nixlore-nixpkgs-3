@@ -1,21 +1,25 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openssl: add FIPS feature for 3.x openssl
-Date: Fri, 09 Oct 2026 13:51:58 +0000
-Message-ID: <571493.rc4230847412@nixpkgs.nixlore.dev>
-In-Reply-To: <571493.rc4227558499@nixpkgs.nixlore.dev>
-References: <571493@nixpkgs.nixlore.dev> <571493.rc4227558499@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2026 14:43:44 +0000
+Message-ID: <571493.rc4231345073@nixpkgs.nixlore.dev>
+In-Reply-To: <571493.rc4229754629@nixpkgs.nixlore.dev>
+References: <571493@nixpkgs.nixlore.dev> <571493.rc4229754629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4230847412
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4231345073
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261009135158.NsWyjeKi67un2NzMHGgHXiUCTej2V9fNjpZyL1bE6aY@z>
+Message-ID: <20261009144344.9F7vtddv6K4Op6rFcFKStM5YgeJ3vGqH2uyGpPaDPsk@z>
 
-> diff --git a/pkgs/development/libraries/openssl/3.1/use-etc-ssl-certs.patch b/pkgs/development/libraries/openssl/3.1/use-etc-ssl-certs.patch
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -49,6 +53,9 @@ let
+>        withDocs ? false,
+>        extraMeta ? { },
+>      }:
+> +    assert lib.assertMsg (
+> +      !(enableValidatedFIPS && enableRecommendedFIPS)
+> +    ) "enableValidatedFIPS and enableRecommendedFIPS are mutually exclusive";
 
-That's understandable.
-Maintainability outweighs rebuild numbers. Let's rebuild as needed.
-
-(I had thought that `stdenv.mkDerivaiton` would't pass down `installCheckPhase` to derivation as it does for `installCheckInputs`.)
+not necessary anymore
