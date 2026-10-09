@@ -1,16 +1,27 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssl: add FIPS feature for openssl
-Date: Fri, 09 Oct 2026 14:48:57 +0000
-Message-ID: <571493.c6083289878@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2026 14:51:46 +0000
+Message-ID: <571493.r5471672042@nixpkgs.nixlore.dev>
 In-Reply-To: <571493@nixpkgs.nixlore.dev>
 References: <571493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#issuecomment-6083289878
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#pullrequestreview-5471672042
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261009144857.lAOKk9dSe3anY3BYNqlb8PMzSeoAvKeUh56WTfwBNnc@z>
+Message-ID: <20261009145146.FBbs3YaKNVOwXC2J-uiCu5ZSIwWgr5qut8btfn-OMUM@z>
 
-@ShamrockLee can this land in 26.11? its opt-in. I think it's worth a release note
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
