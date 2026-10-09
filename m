@@ -1,30 +1,39 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssl: add FIPS feature for openssl
-Date: Fri, 09 Oct 2026 07:57:31 +0000
-Message-ID: <571493.rc4227940400@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2026 08:19:33 +0000
+Message-ID: <571493.rc4228104120@nixpkgs.nixlore.dev>
 In-Reply-To: <571493.patch.0be67cc8aac0@nixpkgs.nixlore.dev>
 References: <571493@nixpkgs.nixlore.dev> <571493.patch.0be67cc8aac0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4227940400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4228104120
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261009075731.M6sO3CLH2J8E4M_V2glhYQy5neReoKg_wtkaV9H8nl4@z>
+Message-ID: <20261009081933.r09GreOSw8CtAVq8hjtMkRt4FoGoqMBL1kkuqnccsQI@z>
 
 > diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -339,22 +382,19 @@ let
-> [...]
-> +                lib.generators.toINI { } {
-> +                  "${provider.name}_sect" = {
-> +                    activate = 1;
-> +                  };
-> +                }
-> +              }' >> $etc/etc/ssl/openssl.cnf
-> +            ''}
-> +          '') providers
+> @@ -11,6 +11,10 @@
+>    cryptodev,
+>    withZlib ? false,
+>    zlib,
+> +  # use the FIPS 140-3 validated provider from OpenSSL 3.1.2 (3.x only)
+> +  enableValidatedFIPS ? false,
+> +  # build and activate fips.so from this package's own source (not FIPS 140-3 certified)
+> +  enableRecommendedFIPS ? false,
 
-Is this hunk only formatting changes?
+Could we make the name more self-explanatory?
 
-If so, please split it into a separate commit.
+There's another possibility to have
+
+```nix
+{
+  enableFIPS ? false,
+  buildFIPSFromSrc ? false,
+}: { }
+```
+
+This way we don't even need an assertion.
+
+(I would imagine that most people want validated FIPS.)
