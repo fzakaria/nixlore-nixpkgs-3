@@ -1,15 +1,27 @@
-From: "cakeforcat" <cakeforcat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] solidcraft: 0.59.0 -> 0.68.0
-Date: Thu, 24 Dec 2026 19:55:48 +0000
-Message-ID: <604980.c8044677205@nixpkgs.nixlore.dev>
-In-Reply-To: <604980@nixpkgs.nixlore.dev>
-References: <604980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl: add FIPS feature for 3.x openssl
+Date: Fri, 09 Oct 2026 14:51:46 +0000
+Message-ID: <571493.r5471672042@nixpkgs.nixlore.dev>
+In-Reply-To: <571493@nixpkgs.nixlore.dev>
+References: <571493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604980#issuecomment-8044677205
-X-GitHub-Login: cakeforcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#pullrequestreview-5471672042
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261009145146.JSTfah0p5NDPlFshvCpp_VhoOni_mEZV8gwbmTGK9Nc@z>
 
-@NixOS/nixpkgs-merge-bot merge
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
