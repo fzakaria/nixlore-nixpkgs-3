@@ -1,54 +1,117 @@
-From: "wulpine" <wulpine@users.noreply.github.com>
+From: "Kitsun" <wulpine@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] googlesans{-static}: init at 14.000, googlesans-flex: init at 5.000
-Date: Sat, 10 Oct 2026 01:08:03 +0000
-Message-ID: <572304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] googlesans{-static}: init at 14.000
+Date: Sat, 10 Oct 2026 01:08:04 +0000
+Message-ID: <572304.patch.eda79c25f634@nixpkgs.nixlore.dev>
+In-Reply-To: <572304@nixpkgs.nixlore.dev>
+References: <572304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572304/commits/eda79c25f634d90dd993874ce321647b0e8fab3b
 X-GitHub-Login: wulpine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261010010803.8w-79iX2n787Y_tjoSMB5zSAYI18v7Ja6s2_UZLCsbI@z>
-
-Added the rest of the Google Sans Family fonts.
-`googlesans` doesn't have a `-` to match the `googlesans-code` package already in nixpkgs.
-The Google Sans releases also provide static fonts, their build was put behind a package flag.
-
-This is an alternative to #471699 as that PR doesn't use the official repos and its author seems to be inactive for a long time (no activity on their profile and they're not reacting to recent messages).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572304
-base-commit: b394e4a1c9ad2bed9f6ecc58658263c4552d28ae
+ pkgs/by-name/go/googlesans-static/package.nix |  7 ++
+ pkgs/by-name/go/googlesans/package.nix        | 77 +++++++++++++++++++
+ 2 files changed, 84 insertions(+)
+ create mode 100644 pkgs/by-name/go/googlesans-static/package.nix
+ create mode 100644 pkgs/by-name/go/googlesans/package.nix
+
+diff --git a/pkgs/by-name/go/googlesans-static/package.nix b/pkgs/by-name/go/googlesans-static/package.nix
+new file mode 100644
+index 000000000000..7978a66eff70
+--- /dev/null
++++ b/pkgs/by-name/go/googlesans-static/package.nix
+@@ -0,0 +1,7 @@
++{
++  googlesans,
++}:
++
++googlesans.override {
++  static = true;
++}
+diff --git a/pkgs/by-name/go/googlesans/package.nix b/pkgs/by-name/go/googlesans/package.nix
+new file mode 100644
+index 000000000000..8a7ce9ff4279
+--- /dev/null
++++ b/pkgs/by-name/go/googlesans/package.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  installFonts,
++  nix-update-script,
++  python3Packages,
++  static ? false,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "googlesans" + lib.optionalString static "-static";
++  version = "14.000";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "googlefonts";
++    repo = "googlesans";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-R/ebkcQu8tH/VZvodCEwLW5A2y83TSQb3yGa81fXKlM=";
++  };
++
++  nativeBuildInputs = [
++    installFonts
++    python3Packages.fontmake
++    python3Packages.fonttools
++    python3Packages.python
++    python3Packages.ufo2ft
++    python3Packages.ufolib2
++    python3Packages.uharfbuzz
++  ]
++  ++ python3Packages.fontmake.optional-dependencies.pathops;
++
++  postPatch = ''
++    # Remove test fonts so that they don't get copied over by installFonts
++    rm docs/old/GoogleSans-Text/Cyrillic/Text/Testing\ TTFs/*
++
++    # Do not append a commit hash to the version
++    substituteInPlace source/Makefile \
++      --replace-fail 'font-v write --sha1 $@' ""
++  '';
++
++  buildFlags = [
++    (if static then "gs-static" else "gs-vf")
++  ];
++
++  preInstall = ''
++    # Remove intermediate fonts so that they don't get copied over by installFonts
++    rm build/GoogleSans/.intermediate/*
++  '';
++
++  # Do nothing, installFonts handles the installation
++  installPhase = ''
++    runHook preInstall
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      # Skip betas and other pre-releases
++      "--use-github-releases"
++    ];
++  };
++
++  meta = {
++    description =
++      "Current generation of Google's brand typeface, with wide language support"
++      + lib.optionalString static " (static fonts)";
++    homepage = "https://fonts.google.com/specimen/Google+Sans";
++    changelog = "https://github.com/googlefonts/googlesans/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.ofl;
++    maintainers = with lib.maintainers; [ wulpine ];
++    platforms = lib.platforms.all;
++  };
++})
