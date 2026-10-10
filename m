@@ -1,71 +1,119 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] git: compress closure
-Date: Sat, 10 Oct 2026 20:49:52 +0000
-Message-ID: <572595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] gitBootstrap: init from gitMinimal
+Date: Sat, 10 Oct 2026 20:49:53 +0000
+Message-ID: <572595.patch.4abc6b443dc5@nixpkgs.nixlore.dev>
+In-Reply-To: <572595@nixpkgs.nixlore.dev>
+References: <572595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572595/commits/4abc6b443dc573a4f5af7a1574fbcc6fba771ec1
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261010204952.JRU3YEr0aGtlTaqiCIcTkcNUegiovHoPqUygvIKL7Zw@z>
 
-Since nixpkgs has a mix of packages referring to git, and others to
-gitMinimal, it's common to end up with both in your system closure,
-growing the closure by another 110 MiB each time.
+Makes a copy of gitMinimal just for the bootstrap. Unlike gitMininmal,
+gitBoostrap should never become a runtime dependency. See in later
+commits how making that distinction helps.
 
-This series of patches re-organizes the package construction to make
-gitMinimal one of the outputs of git. With that change, both can be installed
-side-by-side and not cause any duplicates in the system closure.
+gitBootstrap has the same store path as gitMinimal today, so this commit
+causes no rebuild.
 
-To remove the references to the docs, I had to add a small patch to git for it
-to lookup the doc in $XDG_DATA_DIRS.
-
-| | paths | closure | git's own outputs |
-|---|---:|---:|---:|
-| **Before** | | | |
-| `git` (`out`, which refers to `doc`) | 88 | 388.7 MiB | 56.5 MiB |
-| `gitMinimal` | 34 | 161.6 MiB | 54.0 MiB |
-| `git` + `gitMinimal` | 89 | **442.7 MiB** | 110.5 MiB |
-| **After** | | | |
-| `git.bin` = `gitMinimal` = `"${git}"` | 31 | **151.4 MiB** | 55.1 MiB |
-| `git.out` | 88 | 373.1 MiB | 1.4 MiB |
-| `git` as installed (`out` + `doc`) | 89 | 388.7 MiB | 17.0 MiB |
-| `git` + `gitMinimal` | 89 | **388.7 MiB** | 72.1 MiB |
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572595
-base-commit: a21bf212e63837d5012d890508f6ce1639c86ffc
+ .../build-support/rust/fetch-cargo-vendor.nix |  4 +--
+ pkgs/by-name/gi/gitBootstrap/package.nix      | 26 +++++++++++++++++++
+ .../python-modules/hatch-vcs/default.nix      |  4 +--
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 4 files changed, 31 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/by-name/gi/gitBootstrap/package.nix
+
+diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
+index 24cdd60d575e..2085fa2a78dc 100644
+--- a/pkgs/build-support/rust/fetch-cargo-vendor.nix
++++ b/pkgs/build-support/rust/fetch-cargo-vendor.nix
+@@ -5,7 +5,7 @@
+   writers,
+   python3Packages,
+   cargo,
+-  gitMinimal,
++  gitBootstrap,
+   nix-prefetch-git,
+   cacert,
+ }:
+@@ -23,7 +23,7 @@ let
+   } (builtins.readFile ./replace-workspace-values.py);
+ 
+   nix-prefetch-git' = nix-prefetch-git.override {
+-    git = gitMinimal;
++    git = gitBootstrap;
+     # break loop of nix-prefetch-git -> git-lfs -> asciidoctor -> ruby (yjit) -> fetchCargoVendor -> nix-prefetch-git
+     # Cargo does not currently handle git-lfs: https://github.com/rust-lang/cargo/issues/9692
+     git-lfs = null;
+diff --git a/pkgs/by-name/gi/gitBootstrap/package.nix b/pkgs/by-name/gi/gitBootstrap/package.nix
+new file mode 100644
+index 000000000000..55afa8ecde3d
+--- /dev/null
++++ b/pkgs/by-name/gi/gitBootstrap/package.nix
+@@ -0,0 +1,26 @@
++{
++  git,
++  stdenv,
++  buildPackages,
++  curl,
++  curlMinimal,
++  ...
++}@args:
++git.override (
++  {
++    withManual = false;
++    osxkeychainSupport = false;
++    pythonSupport = false;
++    perlSupport = false;
++    rustSupport = false; # Needed for bootstrap
++    withpcre2 = false;
++    cargo = buildPackages.cargo.override { auditable = false; }; # Break `cargo-auditable` -> `fetch-cargo-vendor` -> `nix-prefetch-git` -> `gitMinimal` cycle`
++    curl = if stdenv.hostPlatform.isFreeBSD then curlMinimal else curl; # Needed for FreeBSD bootstrap
++  }
++  // removeAttrs args [
++    "git"
++    "cargo"
++    "curl"
++    "curlMinimal"
++  ]
++)
+diff --git a/pkgs/development/python-modules/hatch-vcs/default.nix b/pkgs/development/python-modules/hatch-vcs/default.nix
+index 8e96371db704..ed728610675a 100644
+--- a/pkgs/development/python-modules/hatch-vcs/default.nix
++++ b/pkgs/development/python-modules/hatch-vcs/default.nix
+@@ -3,7 +3,7 @@
+   buildPythonPackage,
+   fetchPypi,
+   pytestCheckHook,
+-  gitMinimal,
++  gitBootstrap,
+   hatchling,
+   setuptools-scm,
+ 
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+   inherit doCheck;
+ 
+   nativeCheckInputs = [
+-    gitMinimal
++    gitBootstrap
+     pytestCheckHook
+   ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2623358048c0..296befa5d073 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -450,7 +450,7 @@ with pkgs;
+ 
+   fetchgit =
+     (callPackage ../build-support/fetchgit {
+-      git = buildPackages.gitMinimal;
++      git = buildPackages.gitBootstrap;
+       cacert = buildPackages.cacert;
+       git-lfs = buildPackages.git-lfs;
+     })
