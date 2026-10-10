@@ -1,49 +1,58 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] depthcharge-tools: change source to upstream, update to 0.8.0
-Date: Fri, 18 Dec 2026 07:40:27 +0000
-Message-ID: <603267.r6406512447@nixpkgs.nixlore.dev>
-In-Reply-To: <603267@nixpkgs.nixlore.dev>
-References: <603267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kata-runtime: 3.32.0 -> 4.4.0, switch to runtime-rs
+Date: Sat, 10 Oct 2026 14:02:59 +0000
+Message-ID: <572500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603267#pullrequestreview-6406512447
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572500
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261010140259.g4vGv8gw1syYYO6smC_BHg49rVFyBETLFe44Sc3DzFk@z>
 
-Approved.
+Supersedes #571093 and addresses the review feedback there: this is a major version bump, and since [4.0.0](https://github.com/kata-containers/kata-containers/releases/tag/4.0.0) upstream defaults to runtime-rs, with the Go runtime deprecated.
 
-## :white_check_mark: `nixpkgs-review` result for [#603267](https://github.com/NixOS/nixpkgs/pull/603267)
+- Updates kata-runtime 3.32.0 -> 4.4.0 ([changelog](https://github.com/kata-containers/kata-containers/releases/tag/4.2.0)).
+- Builds `src/runtime-rs` (Rust) instead of the Go runtime, via `rustPlatform.buildRustPackage` driving the upstream Makefile. Default hypervisor is qemu; the built-in Dragonball hypervisor is also built.
+- OpenVMM support (Azure-specific) is disabled.
+- Source/image hashes are taken from #571093.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+> [!NOTE]
+> This PR was created with Claude Sonnet 5.5 and reviewed by me.
 
-Command: `nixpkgs-review pr 603267`
-Commit: [`fafc8331eecaeeefb61a109a36b1be1b5f3cac8c`](https://github.com/NixOS/nixpkgs/commit/fafc8331eecaeeefb61a109a36b1be1b5f3cac8c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fafc8331eecaeeefb61a109a36b1be1b5f3cac8c..pull/603267/head))
-Merge: [`e9b98dd8a776ad247cc22b8c92f8ab31604ed315`](https://github.com/NixOS/nixpkgs/commit/e9b98dd8a776ad247cc22b8c92f8ab31604ed315)
+## Things done
 
-Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/50249213966/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- depthcharge-tools
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- depthcharge-tools
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
-
-Reviewed-by: SkohTV <SkohTV@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/572500
+base-commit: 8beae67cd6cfa4cae678a405d35cfea4c3ad31a6
