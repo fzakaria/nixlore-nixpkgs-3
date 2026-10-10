@@ -1,51 +1,38 @@
-From: "maxbronnikov10" <maxbronnikov10@users.noreply.github.com>
+From: "Maxim Bronnikov" <bronnikovmr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] postgresqlPackages.pg_local_cache: init at 3.1.1
-Date: Sat, 10 Oct 2026 00:06:39 +0000
-Message-ID: <572290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add maxbronnikov10
+Date: Sat, 10 Oct 2026 00:06:40 +0000
+Message-ID: <572290.patch.998f93441982@nixpkgs.nixlore.dev>
+In-Reply-To: <572290@nixpkgs.nixlore.dev>
+References: <572290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572290/commits/998f93441982b3043ddfd8c3377369f3e038df51
 X-GitHub-Login: maxbronnikov10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261010000639.8yR_T7AL6Qnjxbr46QiGRKtvtNHX2D9-Q-kkumTY08I@z>
+Message-ID: <20261010000640.snX7V35u-7dL4PbF0J7KWKv-q8bXt5WyOl5LUMaVQ9U@z>
 
-Adds [pg_local_cache](https://github.com/profundium/pg_local_cache) at `3.1.1` — a PostgreSQL extension I maintain that caches table rows by primary
-key in shared memory and serves them over RESP2. Also adds myself (`maxbronnikov10`) to `maintainers/maintainer-list.nix`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenAI Codex (gpt-6-luna)
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572290
-base-commit: 65bb5b08c770f9fd6a70b9e66e526b8766eb7a43
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f296a993138a..cca8313cc962 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18433,6 +18433,12 @@
+     githubId = 7556827;
+     name = "Flo";
+   };
++  maxbronnikov10 = {
++    email = "bronnikovmr@gmail.com";
++    github = "maxbronnikov10";
++    githubId = 33382129;
++    name = "Maxim Bronnikov";
++  };
+   maxbrunet = {
+     email = "max@brnt.mx";
+     github = "maxbrunet";
