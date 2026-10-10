@@ -2,27 +2,23 @@ From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kata-runtime: 3.32.0 -> 4.2.0, switch to rust runtime
 Date: Sat, 10 Oct 2026 16:44:45 +0000
-Message-ID: <572500.rc4238389533@nixpkgs.nixlore.dev>
+Message-ID: <572500.rc4238389539@nixpkgs.nixlore.dev>
 In-Reply-To: <572500.patch.95ad44edf0d1@nixpkgs.nixlore.dev>
 References: <572500@nixpkgs.nixlore.dev> <572500.patch.95ad44edf0d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572500#discussion_r4238389533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572500#discussion_r4238389539
 X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261010164445.VsDPyWr9uUiWpKJ54pw0_jdF10O1rkZKfOpKtnUHmpY@z>
+Message-ID: <20261010164445.3mC5Le7BkDZ9O8y6qqruebul6lbZKe9qj-0rudHrqjs@z>
 
 > diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
-> @@ -28,42 +31,67 @@ let
-> [...]
->  
->    makeFlags = [
->      "PREFIX=${placeholder "out"}"
-> -    "DEFAULT_HYPERVISOR=qemu"
-> -    "HYPERVISORS=qemu"
-> +    "BINDIR=${placeholder "out"}/bin"
-> +    "HYPERVISOR=qemu"
-> +    "LIBC=gnu"
+> @@ -72,7 +100,7 @@ buildGoModule rec {
+>        -e "s!$out/share/kata-containers!${kata-images}/share/kata-containers!" \
+>        -e "s!^virtio_fs_daemon.*!virtio_fs_daemon=\"${virtiofsd}/bin/virtiofsd\"!" \
+>        -e "s!^valid_virtio_fs_daemon_paths.*!valid_virtio_fs_daemon_paths=[\"${qemu_kvm}/libexec/virtiofsd\"]!" \
+> -      "$out/share/defaults/kata-containers/"*.toml
+> +      "$out/share/defaults/kata-containers/runtime-rs/"configuration-*.toml
 
-The Makefile defaults to the musl target (`x86_64-unknown-linux-musl`), whose standard library isn't available in nixpkgs' `rustc`, so build for the gnu target instead.
+Configs are installed to `share/defaults/kata-containers/runtime-rs/`. `configuration-*.toml` deliberately skips the `configuration.toml` symlink to the default (qemu) config so `sed -i` doesn't turn it into a regular file. This rewrites the default image/virtiofsd paths to their Nix store locations.
