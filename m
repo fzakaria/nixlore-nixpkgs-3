@@ -1,43 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moor: 2.19.9 -> 2.20.0
-Date: Wed, 23 Dec 2026 23:08:36 +0000
-Message-ID: <606689.patch.3b21147ac012@nixpkgs.nixlore.dev>
-In-Reply-To: <606689@nixpkgs.nixlore.dev>
-References: <606689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sable-desktop: init at 26.12.3
+Date: Mon, 12 Oct 2026 07:29:55 +0000
+Message-ID: <573087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606689/commits/3b21147ac0126fc981c0cf8186551a5774bbbb72
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087
+X-GitHub-Login: LashaKamadadze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223230836.86TOiR5n-GNQP33SrGKFLqbeJsfMHGekbrfbowy6lcM@z>
+Message-ID: <20261012072955._kbcDsU0dNv-LaxHvgp4gx8LT0AXroL-wm0QU6JO01o@z>
+
+Rewrite of this PR: sable-desktop is now built with Electron, like upstream's own desktop builds, on top of the sable-next package that was merged in #577286. It takes the version, source and dependency hashes from `sable-next-unwrapped`, so both packages update together.
+
+- uses `electron_45` from nixpkgs, with the app's auto-updater turned off
+- the "launch at login" entry runs `sable` instead of a store path, so it keeps working after an update and garbage collection
+- `makeBinaryWrapper`, plus the upstream desktop entry, icons and metainfo
+
+Tested on x86_64-linux: login, messages, chats and voice all work, and an existing session was picked up without problems. currently using it.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/mo/moor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/mo/moor/package.nix b/pkgs/by-name/mo/moor/package.nix
-index c350cd8a20e3..b56e3ffbfac9 100644
---- a/pkgs/by-name/mo/moor/package.nix
-+++ b/pkgs/by-name/mo/moor/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "moor";
--  version = "2.19.9";
-+  version = "2.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "walles";
-     repo = "moor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xZ6DcKtA5J+Pckc19aTkb4HFmjw/Lw2c9xADcmHFlJ4=";
-+    hash = "sha256-AWklAUQQB0oN162610V68nv6NykNJgSzW/lCZLAszDo=";
-   };
- 
--  vendorHash = "sha256-T+tkyhe3H84alPCcbtJ4h3CyyeDCaZCCOvPHkGgV8ds=";
-+  vendorHash = "sha256-4FTVhFvzoUGLeyznu9xQW7C+XAs98faWRX+xDcMvWhk=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/573087
+base-commit: bb8eeedfa46bed92a58e5a909d8051ceca71bfb9
