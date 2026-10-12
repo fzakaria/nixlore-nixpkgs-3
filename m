@@ -1,28 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.slycot: init at 0.7.0
-Date: Wed, 12 Aug 2026 02:23:31 +0000
-Message-ID: <421765.rc3763150546@nixpkgs.nixlore.dev>
+Date: Mon, 12 Oct 2026 18:14:19 +0000
+Message-ID: <421765.rc4251048475@nixpkgs.nixlore.dev>
 In-Reply-To: <421765.patch.164815bda4e0@nixpkgs.nixlore.dev>
 References: <421765@nixpkgs.nixlore.dev> <421765.patch.164815bda4e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421765#discussion_r3763150546
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421765#discussion_r4251048475
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260812022331.zTyGHynLKHLWK--cRRo1dvEZb3Deg3kFKUq-eeSJ0yY@z>
+Message-ID: <20261012181419.MIQBBuJnu0BC2MGOonExtCnmIhAhJvqmt9b5hsuqDlU@z>
 
 > diff --git a/pkgs/development/python-modules/slycot/default.nix b/pkgs/development/python-modules/slycot/default.nix
-> @@ -0,0 +1,74 @@
+> @@ -0,0 +1,84 @@
 > [...]
-> +    ninja
-> +    scikit-build-core
-> +    setuptools-scm
+> +    pytest-timeout
+> +    pytestCheckHook
+> +    scipy
 > +  ];
 > +
-> +  dependencies = [
-> +    blas
-> +    lapack
+> +  postInstall = ''
+> +    pythonRemoveTestsDir
+> +  '';
 
-Non-Python stuff belongs in buildInputs.
+```suggestion
+
+```
