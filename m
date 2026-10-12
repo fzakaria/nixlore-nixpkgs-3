@@ -1,110 +1,18 @@
-From: "maxbronnikov10" <bronnikovmr@gmail.com>
+From: "avlnoir" <avlnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] postgresqlPackages.pg_local_cache: init at 3.1.1
-Date: Sat, 10 Oct 2026 00:06:41 +0000
-Message-ID: <572290.patch.25223750025d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.pg_local_cache: init at 3.1.1
+Date: Mon, 12 Oct 2026 01:32:29 +0000
+Message-ID: <572290.r5485882857@nixpkgs.nixlore.dev>
 In-Reply-To: <572290@nixpkgs.nixlore.dev>
 References: <572290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572290/commits/25223750025d91c2073f526c69d47607e8bb4a81
-X-GitHub-Login: maxbronnikov10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572290#pullrequestreview-5485882857
+X-GitHub-Login: avlnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261012013229.WqqrLcz9hoxuP6rQ3bjr_R55u6lPOFUJnRNwXx8NbGU@z>
 
-Assisted-by: OpenAI Codex (gpt-6-luna)
-Assisted-by: Claude Code (Claude Opus 5.5)
-Assisted-by: Antigravity (Gemini 4)
----
- .../sql/postgresql/ext/pg_local_cache.nix     | 82 +++++++++++++++++++
- 1 file changed, 82 insertions(+)
- create mode 100644 pkgs/servers/sql/postgresql/ext/pg_local_cache.nix
+Approved.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_local_cache.nix b/pkgs/servers/sql/postgresql/ext/pg_local_cache.nix
-new file mode 100644
-index 000000000000..086fe2b8862c
---- /dev/null
-+++ b/pkgs/servers/sql/postgresql/ext/pg_local_cache.nix
-@@ -0,0 +1,82 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  openssl,
-+  postgresql,
-+  postgresqlBuildExtension,
-+  postgresqlTestExtension,
-+}:
-+
-+postgresqlBuildExtension (finalAttrs: {
-+  pname = "pg_local_cache";
-+  version = "3.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "profundium";
-+    repo = "pg_local_cache";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-3SqA//cBFwNd67krc57gFGZQ0k2W4qN9QmUAnCFW4Bc=";
-+  };
-+
-+  buildInputs = [ openssl ];
-+
-+  passthru.tests.extension = postgresqlTestExtension {
-+    inherit (finalAttrs) finalPackage;
-+    postgresqlExtraSettings = ''
-+      shared_preload_libraries = 'pg_local_cache'
-+      pg_local_cache.database = 'test_db'
-+      pg_local_cache.port = 0
-+      pg_local_cache.memory_budget_mb = 64
-+    '';
-+    sql = ''
-+      CREATE ROLE local_cache_worker LOGIN NOINHERIT NOSUPERUSER
-+        NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
-+      CREATE EXTENSION pg_local_cache;
-+      GRANT CONNECT ON DATABASE test_db TO local_cache_worker;
-+      GRANT USAGE ON SCHEMA local_cache TO local_cache_worker;
-+      GRANT SELECT ON TABLE local_cache.mapping TO local_cache_worker;
-+
-+      CREATE TABLE items (
-+        id bigint PRIMARY KEY,
-+        val text NOT NULL
-+      );
-+      INSERT INTO items VALUES (1, 'initial');
-+
-+      SELECT local_cache.attach_table('public.items'::regclass, false, 'items');
-+      UPDATE items SET val = 'updated' WHERE id = 1;
-+      SELECT local_cache.reconcile_table('public.items'::regclass);
-+      SELECT local_cache.invalidate('items');
-+    '';
-+    asserts = [
-+      {
-+        query = "SELECT (local_cache.health() ->> 'ready')::boolean";
-+        expected = "true";
-+        description = "extension reports ready state";
-+      }
-+      {
-+        query = "SELECT count(*) FROM local_cache.mapping WHERE namespace = 'items'";
-+        expected = "1";
-+        description = "attached table is registered in local_cache.mapping";
-+      }
-+      {
-+        query = "SELECT (local_cache.stats() ->> 'invalidations')::bigint >= 1";
-+        expected = "true";
-+        description = "invalidation counter increments";
-+      }
-+      {
-+        query = "SELECT val FROM items WHERE id = 1";
-+        expected = "'updated'";
-+        description = "attached table updates succeed";
-+      }
-+    ];
-+  };
-+
-+  meta = {
-+    description = "Transaction-aware PostgreSQL primary-key row cache served over RESP";
-+    homepage = "https://github.com/profundium/pg_local_cache";
-+    changelog = "https://github.com/profundium/pg_local_cache/releases/tag/v${finalAttrs.version}";
-+    maintainers = with lib.maintainers; [ maxbronnikov10 ];
-+    platforms = postgresql.meta.platforms;
-+    license = lib.licenses.mit;
-+  };
-+})
+Reviewed-by: avlnoir <avlnoir@users.noreply.github.com>
