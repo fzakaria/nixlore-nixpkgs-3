@@ -1,28 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] google-cloud-cpp: 2.44.0 -> 3.15.0
-Date: Thu, 28 May 2026 14:35:35 +0000
-Message-ID: <492506.c4565149046@nixpkgs.nixlore.dev>
-In-Reply-To: <492506@nixpkgs.nixlore.dev>
-References: <492506@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 07:00:25 +0000
+Message-ID: <492506.rc4255646273@nixpkgs.nixlore.dev>
+In-Reply-To: <492506.rc3012593531@nixpkgs.nixlore.dev>
+References: <492506@nixpkgs.nixlore.dev> <492506.rc3012593531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492506#issuecomment-4565149046
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492506#discussion_r4255646273
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260528143535.la6M3FqiCEoi4bWlZtzSbxl1m-djW1Dx_EJASDOwU3Q@z>
+Message-ID: <20261013070025.I9n2QTrD7FkShChwzD46ZZ8lp5bLcQPuygWwwK1lvg0@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/opentelemetry-cpp/package.nix b/pkgs/by-name/op/opentelemetry-cpp/package.nix
+> @@ -74,10 +73,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      (lib.cmakeBool "WITH_ELASTICSEARCH" enableElasticSearch)
+>      (lib.cmakeBool "WITH_ZIPKIN" enableZipkin)
+>      (lib.cmakeFeature "OTELCPP_PROTO_PATH" "${opentelemetry-proto}")
+> -  ]
+> -  ++ lib.optionals (cxxStandard != null) [
+> -    (lib.cmakeFeature "CMAKE_CXX_STANDARD" cxxStandard)
+> -    (lib.cmakeFeature "WITH_STL" "CXX${cxxStandard}")
+> +    (lib.cmakeFeature "CMAKE_CXX_STANDARD" "20")
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 492506 --package google-cloud-cpp`
-Commit: `cf19fbc311053fce4cff96c63fbbf38afc148d1c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- google-cloud-cpp
+I changed my mind on this one. But instead of removing the `cxxStandard` option entirely, I propose to change the default to `"20"`. No downstream project in nixpkgs is incompatible with C++20. Projects outside nixpkgs that still need the old behaviour can set `cxxStandard = null` or an older standard. See #573511.
