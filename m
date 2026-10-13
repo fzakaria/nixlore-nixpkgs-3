@@ -1,40 +1,28 @@
-From: "ccicnce113424" <ccicnce113424@gmail.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] nvidia-persistenced: use the platform's container loader
-Date: Sun, 04 Oct 2026 15:02:21 +0000
-Message-ID: <570177.patch.5b6e124fe066@nixpkgs.nixlore.dev>
-In-Reply-To: <570177@nixpkgs.nixlore.dev>
-References: <570177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] linuxPackages.nvidiaPackages: build each driver in a scope, expose the userspace tools without a kernel
+Date: Tue, 13 Oct 2026 11:32:01 +0000
+Message-ID: <570177.rc4258070410@nixpkgs.nixlore.dev>
+In-Reply-To: <570177.patch.818ad2ebe185@nixpkgs.nixlore.dev>
+References: <570177@nixpkgs.nixlore.dev> <570177.patch.818ad2ebe185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570177/commits/5b6e124fe066f0da79705a0fff5f26286addf770
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570177#discussion_r4258070410
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261013113201.HF7h82wQWqMxCr7T9W2g9FSM4IZOg0VtzZdUsgGnhNM@z>
 
-The copy for containers was pinned to /lib64/ld-linux-x86-64.so.2, which
-aarch64 cannot start. Use /lib/ld-linux-aarch64.so.1 there instead.
----
- pkgs/os-specific/linux/nvidia-x11/persistenced.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+> @@ -362,23 +362,31 @@ in
+> [...]
+> +        nvidiaPackages = callPackage ../os-specific/linux/nvidia-x11 {
+> +          inherit kernel kernelModuleMakeFlags;
+> +        };
+> +
+> +        # These name the driver of the corresponding branch. They cannot
+> +        # deprecate themselves: this set is merged into `pkgs`, the release
+> +        # walk reads the output path of every attribute, and the eval job
+> +        # treats a warning as a failure.
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-index 118d1e398910..ba8c372b5c2c 100644
---- a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-@@ -58,7 +58,14 @@ stdenv.mkDerivation (finalAttrs: {
-     # Save a copy of persistenced for mounting in containers
-     mkdir $out/origBin
-     cp $out/{bin,origBin}/nvidia-persistenced
--    patchelf --set-interpreter /lib64/ld-linux-x86-64.so.2 $out/origBin/nvidia-persistenced
-+    patchelf --set-interpreter ${
-+      if stdenv.hostPlatform.isx86_64 then
-+        "/lib64/ld-linux-x86-64.so.2"
-+      else if stdenv.hostPlatform.isAarch64 then
-+        "/lib/ld-linux-aarch64.so.1"
-+      else
-+        throw "nvidia-persistenced: no container loader for ${stdenv.hostPlatform.system}"
-+    } $out/origBin/nvidia-persistenced
- 
-     addDriverRunpath $out/bin/nvidia-persistenced
-   '';
+It's been like 5 years since `nvidiaPackages` was introduced; don't we have a better solution for this, like explicitly telling the eval job to recurse into `nvidiaPackages`? These aliases are at least confusing and a pain to override. Cc @Kiskae
