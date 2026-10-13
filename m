@@ -1,24 +1,28 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] linuxPackages.nvidiaPackages: build each driver in a scope, expose the userspace tools without a kernel
-Date: Tue, 13 Oct 2026 15:37:09 +0000
-Message-ID: <570177.rc4260726586@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 15:57:45 +0000
+Message-ID: <570177.rc4260954840@nixpkgs.nixlore.dev>
 In-Reply-To: <570177.patch.7ec7621e3f9d@nixpkgs.nixlore.dev>
 References: <570177@nixpkgs.nixlore.dev> <570177.patch.7ec7621e3f9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570177#discussion_r4260726586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570177#discussion_r4260954840
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261013153709.88VWnUSVYBhOnPd7r8bgLPZrmo_i0_O5PbWH-i5M5ew@z>
+Message-ID: <20261013155745.ZpY_CClZVUHa_ij7Zg7AXV90iqoZfjMjtC_pu8_vvTE@z>
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-> @@ -248,7 +248,7 @@ rec {
->        "kernel-6.15.patch"
->        "kernel-6.17.patch"
->      ];
-> -    broken = kernel.kernelAtLeast "6.18";
-> +    brokenAbove = "6.18";
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+> @@ -568,12 +601,12 @@ in
+> [...]
+> -              assertion = cfg.gsp.enable -> (cfg.package ? firmware);
+> +              assertion = cfg.gsp.enable -> (nvidia_x11 ? firmware);
+>                message = "This version of NVIDIA driver does not provide a GSP firmware.";
+>              }
+>  
+>              {
+> -              assertion = useOpenModules -> (cfg.package ? open);
+> +              assertion = useOpenModules -> (nvidiaPackages.${cfg.package.branch or "stable"}.open != null);
 
-This might be confusing since it includes the listed version. Perhaps `brokenFrom` or `brokenStartingAt` is better
+This is going to break with `mkDriver` and an old driver version, since `branch` then defaults to the version so it checks `stable` which always has an open module.
