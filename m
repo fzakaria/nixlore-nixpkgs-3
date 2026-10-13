@@ -1,18 +1,28 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] linuxPackages.nvidiaPackages: build each driver in a scope, expose the userspace tools without a kernel
-Date: Tue, 13 Oct 2026 14:49:55 +0000
-Message-ID: <570177.rc4260179289@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 14:55:25 +0000
+Message-ID: <570177.rc4260243772@nixpkgs.nixlore.dev>
 In-Reply-To: <570177.patch.818ad2ebe185@nixpkgs.nixlore.dev>
 References: <570177@nixpkgs.nixlore.dev> <570177.patch.818ad2ebe185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570177#discussion_r4260179289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570177#discussion_r4260243772
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261013144955.cT7561hSz0N6sKsY9owZv2LozSz4W0zXA6iYyohe9no@z>
+Message-ID: <20261013145525.TFuiop3NCnzAW9oopknkMXPK41SYtL_W4ess_hxWCO8@z>
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+> @@ -19,319 +45,260 @@
+> [...]
+> -assert lib.versionOlder version "391" -> sha256_32bit != null;
+>  assert useSettings -> settingsSha256 != null;
+>  assert usePersistenced -> persistencedSha256 != null;
+>  assert useFabricmanager -> fabricmanagerSha256 != null;
+>  assert useFabricmanager -> !useSettings;
+> +assert kernel != null -> kernelModuleMakeFlags != [ ];
+> +# `makeScope` hands out a `callPackage` bound to the scope, and taking it
+> +# forces every member, so a scope cannot carry the throwing names below.
 
-👍
+Then add the aliases outside of the `makeScope`?
