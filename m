@@ -1,18 +1,28 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] linuxPackages.nvidiaPackages: build each driver in a scope, expose the userspace tools without a kernel
-Date: Tue, 13 Oct 2026 15:43:10 +0000
-Message-ID: <570177.r5506204260@nixpkgs.nixlore.dev>
-In-Reply-To: <570177@nixpkgs.nixlore.dev>
-References: <570177@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 15:57:45 +0000
+Message-ID: <570177.rc4260954840@nixpkgs.nixlore.dev>
+In-Reply-To: <570177.patch.818ad2ebe185@nixpkgs.nixlore.dev>
+References: <570177@nixpkgs.nixlore.dev> <570177.patch.818ad2ebe185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570177#pullrequestreview-5506204260
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570177#discussion_r4260954840
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261013154310.g_xN7x4y5jgGI1UlSLJkSSI8UkWzuK2_DfaxSSMLBr4@z>
+Message-ID: <20261013155745.msjvgl0HVlOG3UHyPuf0MWpbMaTDtbCRP5pf4-0eTe4@z>
 
-The PR's base branch is set to `master`, but this PR causes 1405 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+> @@ -568,12 +601,12 @@ in
+> [...]
+> -              assertion = cfg.gsp.enable -> (cfg.package ? firmware);
+> +              assertion = cfg.gsp.enable -> (nvidia_x11 ? firmware);
+>                message = "This version of NVIDIA driver does not provide a GSP firmware.";
+>              }
+>  
+>              {
+> -              assertion = useOpenModules -> (cfg.package ? open);
+> +              assertion = useOpenModules -> (nvidiaPackages.${cfg.package.branch or "stable"}.open != null);
+
+This is going to break with `mkDriver` and an old driver version, since `branch` then defaults to the version so it checks `stable` which always has an open module.
