@@ -1,146 +1,171 @@
-From: "qtnihyaku" <362062771+ippyaku@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] helium-bin: init at 0.23.4.1
-Date: Sun, 20 Dec 2026 13:54:38 +0000
-Message-ID: <605069.patch.3e90a6413846@nixpkgs.nixlore.dev>
-In-Reply-To: <605069@nixpkgs.nixlore.dev>
-References: <605069@nixpkgs.nixlore.dev>
+Subject: Tracking: libgcrypt removal
+Date: Wed, 14 Oct 2026 10:20:08 +0000
+Message-ID: <573961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605069/commits/3e90a64138466751906559d8d6476c1f9e1ed94a
-X-GitHub-Login: ippyaku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573961
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261014102008.KO_2nLhu8SucHm4-Vcr-0vzGmrYeaibI5iQ7hbJQRnQ@z>
+
+Libgcrypt is a general purpose cryptographic library originally based on code from GnuPG
+
+Recently there were various vulnerabilties uncovered:
+https://media.ccc.de/v/2026-728-the-gpg-fail-aftermath-on-responsible-disclosure-gpg-and-the-state-of-security-in-2026
+https://media.ccc.de/v/39c3-to-sign-or-not-to-sign-practical-vulnerabilities-i
+https://gpg.fail/
+
+The tldr is that gnupg upstream doesn't have their act together and it is a giant disaster.
+
+Thereby we would like to reduce the usage in nixpkgs as much as possible.
+
+A LOT of projects (including systemd, microhttpd, libvirt, xmlsec, networkmanager, tpm2-tss) have already migrated away from libgcrypt, often the dependency is unused nowadays.
+
+In many cases, the dependency may be unnecessary, offering an opportunity to simplify dependency trees and reduce closure sizes.
+
+## Direct dependents
+
+- [ ] gnupg
+- [ ] webkitgtk_4_1
+- [ ] kdePackages.kwallet
+- [ ] shishi https://github.com/NixOS/nixpkgs/pull/603839
+- [ ] gcr_4 https://github.com/NixOS/nixpkgs/pull/563880
+- [ ] webkitgtk_6_0
+- [ ] libaacs
+- [ ] libbdplus
+- [ ] libvlc
+- [ ] haskellPackages.wxc
+- [ ] haskellPackages.wxcore
+- [ ] gcr_3
+- [ ] ntfs3g
+- [ ] freeipmi
+- [ ] tshark
+- [ ] libotr
+- [ ] gnunet
+- [ ] chromedriver https://github.com/NixOS/nixpkgs/pull/573710
+- [ ] gnome-keyring
+- [ ] gvm-libs
+- [ ] lightdm
+- [ ] recutils
+- [ ] gwenhywfar
+- [ ] guile-gcrypt
+- [ ] libmirage
+- [ ] taler-exchange
+- [ ] vpnc
+- [ ] libgnome-keyring
+- [ ] taler-merchant
+- [ ] vlc
+- [ ] lightdm_qt
+- [ ] weechat-unwrapped
+- [ ] zsync2 https://github.com/NixOS/nixpkgs/pull/604337
+- [ ] ccrtp
+- [ ] freediameter
+- [ ] guix
+- [ ] irssi
+- [ ] libcmatrix
+- [ ] libcotp https://github.com/NixOS/nixpkgs/pull/604229
+- [ ] libdatovka https://github.com/NixOS/nixpkgs/pull/604238
+- [ ] libgnunetchat
+- [ ] libspectrum
+- [ ] openscap https://github.com/NixOS/nixpkgs/pull/604263
+- [ ] spotify https://github.com/NixOS/nixpkgs/pull/553987
+- [ ] tomb
+- [ ] wireshark
+- [ ] aide
+- [ ] aircrack-ng https://github.com/NixOS/nixpkgs/pull/604712
+- [ ] alock
+- [X] ansel https://github.com/NixOS/nixpkgs/pull/573983
+- [ ] animeko https://github.com/NixOS/nixpkgs/pull/604308
+- [ ] appflowy
+- [ ] appimage https://github.com/NixOS/nixpkgs/pull/577994
+- [ ] appimageupdate https://github.com/NixOS/nixpkgs/pull/604337
+- [ ] appimageupdate-qt https://github.com/NixOS/nixpkgs/pull/604337
+- [ ] banana-accounting https://github.com/NixOS/nixpkgs/pull/604393
+- [ ] bitlbee-steam
+- [ ] collectd
+- [ ] dar
+- [ ] dino
+- [ ] duperemove https://github.com/NixOS/nixpkgs/pull/604578
+- [ ] feishu
+- [ ] fsarchiver
+- [ ] ggz_base_libs
+- [ ] gnunet-gtk
+- [ ] gnunet-messenger-cli
+- [ ] gnupg-pkcs11-scd
+- [ ] gnupgMinimal
+- [ ] gnupg_25_experimental
+- [X] gnustep-base https://github.com/NixOS/nixpkgs/pull/603843
+- [ ] grive2
+- [X] gvfs https://github.com/NixOS/nixpkgs/pull/578332
+- [ ] haskellPackages.gi-gtksheet
+- [ ] haskellPackages.gnome-keyring
+- [ ] jpilot https://github.com/NixOS/nixpkgs/pull/604602
+- [X] kodi https://github.com/NixOS/nixpkgs/pull/603874
+- [ ] kdePackages.kwallet-pam
+- [ ] kdePackages.libktorrent https://github.com/NixOS/nixpkgs/pull/604198
+- [ ] killerbee
+- [ ] ldmud
+- [ ] ldmud-full
+- [ ] libbase58
+- [ ] libisds https://github.com/NixOS/nixpkgs/pull/604606
+- [x] libsecret https://github.com/NixOS/nixpkgs/pull/563817
+- [ ] libxslt https://github.com/NixOS/nixpkgs/pull/604264
+- [ ] lifeograph
+- [ ] linuxKernel.packages.linux_6_1.shufflecake
+- [ ] linuxKernel.packages.linux_6_12.shufflecake
+- [ ] linuxKernel.packages.linux_6_6.shufflecake
+- [ ] linuxPackages.shufflecake
+- [ ] linuxPackages_latest.shufflecake
+- [ ] linuxPackages_xanmod.shufflecake
+- [ ] linuxPackages_xanmod_latest.shufflecake
+- [ ] linuxPackages_zen.shufflecake
+- [ ] monero-gui
+- [ ] monkeysphere
+- [ ] mozillavpn https://github.com/NixOS/nixpkgs/pull/604618
+- [ ] mpd https://github.com/NixOS/nixpkgs/pull/604620
+- [ ] mpd-small https://github.com/NixOS/nixpkgs/pull/604620
+- [ ] mpdscribble
+- [ ] netatalk
+- [ ] ntfsprogs-plus
+- [ ] nzbget https://github.com/NixOS/nixpkgs/pull/604624
+- [ ] open5gs
+- [ ] openvas-scanner
+- [ ] otpclient
+- [ ] owntone
+- [ ] pam-pgsql
+- [ ] parallel-launcher
+- [ ] pdfgrep
+- [ ] percona-xtrabackup
+- [ ] percona-xtrabackup_9_7
+- [ ] pianobar
+- [ ] pokerth
+- [ ] pokerth-server
+- [ ] profanity
+- [ ] psi-plus https://github.com/NixOS/nixpkgs/pull/604647
+- [ ] qq https://github.com/NixOS/nixpkgs/pull/604655
+- [ ] remmina
+- [ ] reqable https://github.com/NixOS/nixpkgs/pull/604658
+- [ ] rsyslog https://github.com/NixOS/nixpkgs/pull/604665
+- [ ] seccure
+- [ ] shairport-sync-airplay2
+- [ ] sirikali
+- [ ] sngrep https://github.com/NixOS/nixpkgs/pull/604682
+- [ ] srecord https://github.com/NixOS/nixpkgs/pull/604268
+- [ ] svxlink
+- [X] systemd https://github.com/NixOS/nixpkgs/pull/559244
+- [ ] taler-challenger
+- [ ] taler-mdb
+- [ ] taler-sync
+- [ ] taler-twister
+- [ ] vdrPlugins.fritzbox
+- [ ] vmime https://github.com/NixOS/nixpkgs/pull/604692
+- [ ] webex https://github.com/NixOS/nixpkgs/pull/604704
+- [ ] wemeet https://github.com/NixOS/nixpkgs/pull/604707
+- [ ] wlvncc https://github.com/NixOS/nixpkgs/pull/604709
+- [ ] xfce4-mailwatch-plugin https://github.com/NixOS/nixpkgs/pull/604710
 
 ---
- pkgs/by-name/he/helium-bin/package.nix | 121 +++++++++++++++++++++++++
- 1 file changed, 121 insertions(+)
- create mode 100644 pkgs/by-name/he/helium-bin/package.nix
-
-diff --git a/pkgs/by-name/he/helium-bin/package.nix b/pkgs/by-name/he/helium-bin/package.nix
-new file mode 100644
-index 000000000000..d45eb9f4c140
---- /dev/null
-+++ b/pkgs/by-name/he/helium-bin/package.nix
-@@ -0,0 +1,121 @@
-+{
-+  nix-update-script,
-+  qt6,
-+  libglvnd,
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  autoPatchelfHook,
-+  wrapGAppsHook3,
-+  glib,
-+  nss,
-+  nspr,
-+  at-spi2-atk,
-+  at-spi2-core,
-+  dbus,
-+  cups,
-+  expat,
-+  libxkbcommon,
-+  alsa-lib,
-+  mesa,
-+  cairo,
-+  pango,
-+  systemd,
-+  libxcb,
-+  libx11,
-+  libxext,
-+  libxcomposite,
-+  libxdamage,
-+  libxfixes,
-+  libxrandr,
-+}:
-+
-+let
-+  pname = "helium-bin";
-+  version = "0.23.4.1";
-+
-+  sources = {
-+    x86_64-linux = fetchurl {
-+      url = "https://github.com/imputnet/helium-linux/releases/download/${version}/helium-${version}-x86_64_linux.tar.xz";
-+      hash = "sha256-Bez6BMWjKXBGFWr8y3LDli0hCPpG2VZjmeA6dj0/0/o=";
-+    };
-+    aarch64-linux = fetchurl {
-+      url = "https://github.com/imputnet/helium-linux/releases/download/${version}/helium-${version}-arm64_linux.tar.xz";
-+      hash = "sha256-OnyFcFCY4c+exTlobpVKfqtKsaY5QC0fG9nlJBC7QQ8=";
-+    };
-+  };
-+
-+in
-+stdenv.mkDerivation {
-+  inherit pname version;
-+  dontWrapQtApps = true;
-+
-+  src =
-+    sources.${stdenv.hostPlatform.system}
-+      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    qt6.qtbase
-+    nss
-+    nspr
-+    at-spi2-atk
-+    at-spi2-core
-+    dbus
-+    cups
-+    expat
-+    libxkbcommon
-+    alsa-lib
-+    mesa
-+    cairo
-+    pango
-+    systemd
-+    libxcb
-+    libx11
-+    libxext
-+    libxcomposite
-+    libxdamage
-+    libxfixes
-+    libxrandr
-+  ];
-+
-+  installPhase = ''
-+      mkdir -p $out/bin $out/lib/helium-bin $out/share/applications $out/share/icons/hicolor/256x256/apps
-+
-+      cp -r ./* $out/lib/helium-bin/
-+      rm $out/lib/helium-bin/libqt5_shim.so
-+      ln -s $out/lib/helium-bin/helium-wrapper $out/bin/helium
-+      substituteInPlace $out/lib/helium-bin/helium-wrapper \
-+    --replace-fail 'export CHROME_VERSION_EXTRA="custom"' 'export CHROME_VERSION_EXTRA="NixOS"'
-+
-+
-+      cp helium.desktop $out/share/applications/
-+      cp product_logo_256.png $out/share/icons/hicolor/256x256/apps/helium.png
-+  '';
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libglvnd ]}"
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-+    )
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Privacy-first browser without distractions";
-+    homepage = "https://helium.computer/";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ ippyaku ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-+    mainProgram = "helium";
-+
-+  };
-+}
+GitHub: https://github.com/NixOS/nixpkgs/issues/573961
