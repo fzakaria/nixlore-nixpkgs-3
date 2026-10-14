@@ -1,32 +1,24 @@
 From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] linuxPackages.nvidiaPackages: build each driver in a scope, expose the userspace tools without a kernel
-Date: Wed, 14 Oct 2026 02:10:34 +0000
-Message-ID: <570177.rc4266052030@nixpkgs.nixlore.dev>
-In-Reply-To: <570177.rc4260168720@nixpkgs.nixlore.dev>
-References: <570177@nixpkgs.nixlore.dev> <570177.rc4260168720@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2026 04:26:37 +0000
+Message-ID: <570177.c6160878487@nixpkgs.nixlore.dev>
+In-Reply-To: <570177@nixpkgs.nixlore.dev>
+References: <570177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570177#discussion_r4266052030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570177#issuecomment-6160878487
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261014021034.hO_eJCaMCAyyqBrJMGmOGeUn-5lECBTO1M5FDajBaAc@z>
+Message-ID: <20261014042637.5LeLXIY0IePgPZJbPKdz4mtqMVOFnOtNSY_D4eOyq3U@z>
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-> @@ -1,290 +1,288 @@
-> [...]
-> -    callPackage imported {
-> -      lib32 =
-> -        (pkgsi686Linux.callPackage imported {
-> -          libsOnly = true;
-> -        }).out;
-> +assert kernel != null -> kernelModuleMakeFlags != [ ];
-> +
-> +lib.makeScope newScope (
+Changes on top of `3bbc5f81`, from a review of the whole stack:
 
-@Kiskae two things drove this.
-
-The first is your review on #498612. SomeoneSerge called `passthru .open` "a mistake, a bad ux, and a source of confusion" and proposed a subscope with `package = kernelPackages.nvidiaPackages.535.open`; you agreed and asked for the flat `nvidia_x11_*` names to be retired. A branch name is the scope now, its modules are members of it, and the flat names sit behind `config.allowAliases`.
-
-The second is `pkgsLLVM`. `nvidiaPackages` is constructed inside the `packagesFor` scope in `pkgs/top-level/linux-kernels.nix`, where `stdenv` is the kernel's, and `pkgs/top-level/variants.nix` only marks `pkgsLLVM` without pointing anything back at the base set. A kernel built with LLVM would then drag the userspace driver into the LLVM package set, which does not provide all of its dependencies today, so building the userspace side outside the kernel's package set is what keeps that path open.
+- `installer` is a member of the branch now: the archive unpacked once, which both the userspace build and the kernel module build read.
+- `installer32` is the same for the separate i686 archive that drivers older than 391 take their 32-bit libraries from. It exists only where that archive does and the host can build i686, and on aarch64 and on branches without `sha256_32bit` it failed to evaluate before.
+- `hardware.nvidia.ibtSupport` reads the driver's value again, so a closed driver that supports IBT no longer gets `ibt=off` on kernels 6.2 and newer.
+- `nvidiaPackages.<branch>.lib32` returns the driver's value whenever the driver has one.
+- The module links `share/nvidia` into the system profile, where `nvidia-settings` looks for its key documentation. That path exists on NixOS only.
+- The README and the verifier's examples use the names the scope has now.
+- The unrelated `beszel-agent` PATH change is dropped.
