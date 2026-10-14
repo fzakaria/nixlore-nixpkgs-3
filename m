@@ -1,79 +1,54 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph-prebuilt: 1.1.3 -> 1.2.0
-Date: Sat, 26 Dec 2026 20:52:01 +0000
-Message-ID: <606831.c8102998695@nixpkgs.nixlore.dev>
-In-Reply-To: <606831@nixpkgs.nixlore.dev>
-References: <606831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dbus: read dbus files only from the system profile
+Date: Wed, 14 Oct 2026 08:51:39 +0000
+Message-ID: <573943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606831#issuecomment-8102998695
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573943
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261014085139.5VsMoEShwZb_WpAEwgxXrkM5JjjKgWXAj0FpSA9Z-ic@z>
 
-## `nixpkgs-review` result
+Dbus currently reads the same files through several paths, the system profile, every registered package and XDG_DATA_DIRS, causing annoying "ignoring duplicate name" log spam when using dbus-broker.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+To fix this we link the dbus files of registered packages into the system profile, without their binaries, and only read that. The session bus finds services through XDG_DATA_DIRS only, which also covers user profiles.
 
-Command: `nixpkgs-review pr 606831 --checkout commit`
-Commit: `48c6859c3f4cd976949d037026deee4bac1d4547`
+## Things done
 
----
-### `aarch64-darwin`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
 
-  ❌ 25 packages failed to build:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- langgraph-cli (python314Packages.langgraph-cli)
-- python314Packages.langchain
-- python314Packages.databricks-sdk
-- python314Packages.langchain-anthropic
-- python314Packages.langchain-aws
-- python314Packages.langchain-classic
-- python314Packages.langchain-community
-- python314Packages.langchain-mongodb
-- python314Packages.langchain-openai
-- python314Packages.langchain-sail
-- python314Packages.langchain-xai
-- python314Packages.langgraph
-- python314Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-runtime-inmem
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langchain-deepseek
-- python314Packages.mlflow-skinny
-- python314Packages.mlflow-tracing
-- python314Packages.mlflow
-- mlflow-server
-- python314Packages.nemo-relay
-- python314Packages.sagemaker-mlflow
-- python314Packages.daft
-- python314Packages.mmengine
-- python314Packages.mmcv
-
-  ✅ 1 package built:
-
-- python314Packages.langgraph-prebuilt
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-python314Packages.langgraph
-<pre>no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built langgraph-1.2.24-py3-none-any.whl
-Finished creating a wheel...
-/nix/var/nix/builds/nix-98814-158487184/source/libs/langgraph/dist /nix/var/nix/builds/nix-98814-158487184/source/libs/langgraph
-Unpacking to: unpacked/langgraph-1.2.24...OK
-Repacking wheel as ./langgraph-1.2.24-py3-none-any.whl...OK
-/nix/var/nix/builds/nix-98814-158487184/source/libs/langgraph
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for langgraph-1.2.24-py3-none-any.whl
-  - langgraph-prebuilt&lt;1.2.0,&gt;=1.1.3 not satisfied by version 1.2.0</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/573943
+base-commit: 644c9fba79ebb1e0decbe24cc9852ed94032f3e7
