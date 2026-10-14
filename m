@@ -1,18 +1,18 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] python3Packages.fastmcp: 3.4.18 -> 4.1.8
-Date: Wed, 14 Oct 2026 15:59:52 +0000
-Message-ID: <563493.rc4273170752@nixpkgs.nixlore.dev>
-In-Reply-To: <563493.rc4272958659@nixpkgs.nixlore.dev>
-References: <563493@nixpkgs.nixlore.dev> <563493.rc4272958659@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2026 16:11:06 +0000
+Message-ID: <563493.rc4273294229@nixpkgs.nixlore.dev>
+In-Reply-To: <563493@nixpkgs.nixlore.dev>
+References: <563493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493#discussion_r4273170752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493#discussion_r4273294229
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261014155952.wlGmH6Nw7KAH2f8vuH2IUMgaW7mh82yvsHZZXArIFkI@z>
+Message-ID: <20261014161106.LeISFFuhXzOqlLsYUXEoXNqGOOQ6Ez2ITe0Age7vScc@z>
 
-> diff --git a/pkgs/development/python-modules/pydantic-monty/default.nix b/pkgs/development/python-modules/pydantic-monty/default.nix
+> diff --git a/pkgs/development/python-modules/ha-mcp/default.nix b/pkgs/development/python-modules/ha-mcp/default.nix
 
-Before you duplicate all my work https://github.com/NixOS/nixpkgs/pull/568727/commits/3fee20ae279510bd78e6bc4572e168ac9e4817a3
+btw the commit message is after the rebase no longer correct
