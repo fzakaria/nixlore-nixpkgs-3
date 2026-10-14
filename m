@@ -1,16 +1,18 @@
-From: "itpropro" <itpropro@users.noreply.github.com>
+From: "9bingyin" <9bingyin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] bun: build from source
-Date: Wed, 14 Oct 2026 16:55:34 +0000
-Message-ID: <555390.c6173661193@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2026 17:03:03 +0000
+Message-ID: <555390.c6173812092@nixpkgs.nixlore.dev>
 In-Reply-To: <555390@nixpkgs.nixlore.dev>
 References: <555390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555390#issuecomment-6173661193
-X-GitHub-Login: itpropro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555390#issuecomment-6173812092
+X-GitHub-Login: 9bingyin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261014165534.0We-0zfGCG6LHOGPrzws93VI7QkLkOh_jQTuzD39rcM@z>
+Message-ID: <20261014170303.hE5KAfuOvOKX_6xMJUtd3TlEZtAKwwHEx9l2Acmsg64@z>
 
-Any progress on this? Bun 1.4.3 is already out and this could really improve the delivery of bun in nixpkgs.
+> Any progress on this? Bun 1.4.3 is already out and this could really improve the delivery of bun in nixpkgs.
+
+I see. I'll follow up once https://github.com/NixOS/nixpkgs/pull/569018 lands on master
