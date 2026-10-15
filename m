@@ -1,18 +1,20 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sable-desktop: init at 26.12.3
-Date: Thu, 15 Oct 2026 00:17:49 +0000
-Message-ID: <573087.c6181397275@nixpkgs.nixlore.dev>
+Date: Thu, 15 Oct 2026 10:31:36 +0000
+Message-ID: <573087.c6190008913@nixpkgs.nixlore.dev>
 In-Reply-To: <573087@nixpkgs.nixlore.dev>
 References: <573087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-6181397275
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-6190008913
+X-GitHub-Login: LashaKamadadze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261015001749.w4FoAbqvWs3V6ivNYNQFFoMGs_PgxoWIZm7cFQvLdpM@z>
+Message-ID: <20261015103136.zCmRwwubCf_R7LQiQLYD1l56fpJo8zjZGh3QM0a7fAk@z>
 
-> @nyabinary Switched to sable-next 2.0.2 and tested it (login, encrypted messages, voice messages, calls). Ready for review again.
+Thanks! Both done:
+- the executable and the CEF files are now in `$out/libexec/sable`, with only a `makeBinaryWrapper` launcher in `$out/bin`
+- you're right about the update script, so it's now `update.sh`: it runs nix-update and then pins CEF to the version in the new Cargo.lock. While testing it I also found that nix-update could never find a stable version, since sable-next only has tags and its nightly tags fill the feed, so the script now takes the newest `v*` tag directly.
 
-A few things: you should move the actual executable and CEF libraries/resources into `$out/libexec/sable`, leaving only the sable launcher in `$out/bin`, using makeBinaryWrapper (not `makeWrapper`) with the existing GApps wrapper arguments with the rationale that would keep CEF’s resources beside the executable without exposing its helper binaries on `PATH`. Also I'm pretty sure (correct me if I'm wrong) that ``nix-update-script`` won't update the pinned CEF version or its hashes, so updates that change the required CEF version are going to fail to build.
+Re-tested: login, encrypted messages, voice messages, calls, tray.
