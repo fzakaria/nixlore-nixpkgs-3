@@ -1,20 +1,20 @@
-From: "Rhys-T" <Rhys-T@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] neverball: update to 1.7.0-alpha.3 and add Darwin support
-Date: Mon, 05 Oct 2026 18:11:26 +0000
-Message-ID: <521749.r5418752390@nixpkgs.nixlore.dev>
+Date: Fri, 16 Oct 2026 17:10:16 +0000
+Message-ID: <521749.c6220725127@nixpkgs.nixlore.dev>
 In-Reply-To: <521749@nixpkgs.nixlore.dev>
 References: <521749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521749#pullrequestreview-5418752390
-X-GitHub-Login: Rhys-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521749#issuecomment-6220725127
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261005181126.ZxsuAOkL8B8XCYPtsTi8fsxNNYPYWa9piwBEd37iXlw@z>
+Message-ID: <20261016171016.x119P9QX55Rd8SGMT-0WtPf2Q0KZco5Mk-5qwA18T2o@z>
 
-Approved.
+https://github.com/Neverball/neverball/issues/456
 
-Sorry I never got back to this. Looks okay to me. I don't know whether Nixpkgs has any sort of policy re: updating from a stable to an alpha like this, though.
+Going to try and talk with them and maybe get a real stable release.
 
-Reviewed-by: Rhys-T <Rhys-T@users.noreply.github.com>
+llm-assisted because I used it to fix some conflicts with the package
