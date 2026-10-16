@@ -1,93 +1,97 @@
-From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] container: 1.5.0 -> 1.8.0
-Date: Mon, 28 Dec 2026 22:28:49 +0000
-Message-ID: <608693.patch.bd3116ae1d0d@nixpkgs.nixlore.dev>
-In-Reply-To: <608693@nixpkgs.nixlore.dev>
-References: <608693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] bulwark: 1.14.2 -> 1.26.2, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
+Date: Fri, 16 Oct 2026 17:47:11 +0000
+Message-ID: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608693/commits/bd3116ae1d0d73983af5e3b005e9cb7f598e1f65
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261016174711.09pemsdDMBmWcTI3BfCVfwMKJ9ZQM-z20rLFjO7CRyk@z>
 
-- Minimum macOS version supported is now macOS 26.
+Update bulwark to 1.26.2
 
-- Update list of plugins.
+[Changelog v1.15.0](https://github.com/bulwarkmail/webmail/releases/tag/1.15.0)
+[Changelog v1.16.0](https://github.com/bulwarkmail/webmail/releases/tag/1.16.0)
+[Changelog v1.17.0](https://github.com/bulwarkmail/webmail/releases/tag/1.17.0)
+[Changelog v1.17.1](https://github.com/bulwarkmail/webmail/releases/tag/1.17.1)
+[Changelog v1.17.2](https://github.com/bulwarkmail/webmail/releases/tag/1.17.2)
+[Changelog v1.18.0](https://github.com/bulwarkmail/webmail/releases/tag/1.18.0)
+[Changelog v1.19.0](https://github.com/bulwarkmail/webmail/releases/tag/1.19.0)
+[Changelog v1.19.1](https://github.com/bulwarkmail/webmail/releases/tag/1.19.1)
+[Changelog v1.20.0](https://github.com/bulwarkmail/webmail/releases/tag/1.20.0)
+[Changelog v1.21.0](https://github.com/bulwarkmail/webmail/releases/tag/1.21.0)
+[Changelog v1.21.1](https://github.com/bulwarkmail/webmail/releases/tag/1.21.1)
+[Changelog v1.21.2](https://github.com/bulwarkmail/webmail/releases/tag/1.21.2)
+[Changelog v1.21.3](https://github.com/bulwarkmail/webmail/releases/tag/1.21.3)
+[Changelog v1.22.0](https://github.com/bulwarkmail/webmail/releases/tag/1.22.0)
+[Changelog v1.22.1](https://github.com/bulwarkmail/webmail/releases/tag/1.22.1)
+[Changelog v1.22.2](https://github.com/bulwarkmail/webmail/releases/tag/1.22.2)
+[Changelog v1.23.0](https://github.com/bulwarkmail/webmail/releases/tag/1.23.0)
+[Changelog v1.24.0](https://github.com/bulwarkmail/webmail/releases/tag/1.24.0)
+[Changelog v1.25.0](https://github.com/bulwarkmail/webmail/releases/tag/1.25.0)
+[Changelog v1.25.1](https://github.com/bulwarkmail/webmail/releases/tag/1.25.1)
+[Changelog v1.25.2](https://github.com/bulwarkmail/webmail/releases/tag/1.25.2)
+[Changelog v1.26.0](https://github.com/bulwarkmail/webmail/releases/tag/1.26.0)
+[Changelog v1.26.1](https://github.com/bulwarkmail/webmail/releases/tag/1.26.1)
+[Changelog v1.26.2](https://github.com/bulwarkmail/webmail/releases/tag/1.26.2)
 
-  New "build" and "builder" plugins are annoyingly named
-  "container-build" and "container-builder" in build directory.
+Diff: [https://github.com/bulwarkmail/webmail/compare/1.14.2...1.26.2](https://github.com/bulwarkmail/webmail/compare/1.14.2...1.26.2)
 
-  "cluster" plugin has a `cluster-shim` binary in official release, but
-  it cannot be built as it requires to have the container service
-  running, because it is built in a container [0].
+## Plugins
 
-[0]: https://github.com/apple/container/blob/1.8.0/BUILDING.md#building-cluster-shim
+### Official plugins
+
+Now mostly fetched from GitHub tags and some have been updated to newer versions, unfortunately, there is no changelog.
+
+### pgp-true-end-to-end
+
+Updated to  v2.0.1
+
+[Changelog v2.0.1](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.0.1)
+[Changelog v2.0.2](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.0.2)
+[Changelog v2.0.3](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.0.3)
+[Changelog v2.1.0](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.1.0)
+Diff: [https://github.com/paulhenry46/pgp-plugin/compare/2.0.0...2.1.0](https://github.com/paulhenry46/pgp-plugin/compare/2.0.0...2.1.0)
+
+### New plugins
+
+I added all missing plugins from the official extension store
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/co/container/package.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/co/container/package.nix b/pkgs/by-name/co/container/package.nix
-index b9abb47b07dd..44b8818feaa0 100644
---- a/pkgs/by-name/co/container/package.nix
-+++ b/pkgs/by-name/co/container/package.nix
-@@ -21,22 +21,26 @@
- 
- let
-   plugins = {
-+    build = "ContainerBuild";
-+    builder = "ContainerBuilder";
-+    cluster = "Cluster";
-+    cluster-hoststore = "ClusterHostStore";
-     container-runtime-linux = "RuntimeLinux";
-     container-network-vmnet = "NetworkVmnet";
-+    container-core-clusters = "CoreClusters";
-     container-core-images = "CoreImages";
-     machine-apiserver = "MachineAPIServer";
--    k8s = "K8s";
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "container";
--  version = "1.5.0";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "apple";
-     repo = "container";
-     tag = finalAttrs.version;
--    hash = "sha256-RJBtzWD/jTobi5VmwivInxpRFDAQ7MrHW2e3CNUxE1k=";
-+    hash = "sha256-058N0Wbp2nYaRo8Ba14+6O0ncgjoehrSuXaxsbbqJw0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -49,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     apple-sdk_26
--    (darwinMinVersionHook "15.0")
-+    (darwinMinVersionHook "26.0")
-     libarchive
-     zlib
-     bzip2
-@@ -59,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   swiftpmDeps = fetchSwiftPMDeps {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-pKk4/AGmtumu/+JZmTIIqXiGw3zRGD79duIgteIVS+4=";
-+    hash = "sha256-fJtEVHFpHHeQh3ZaFJ961RKVjzAv0g89j906T+aOnF0=";
-   };
- 
-   # Sources/Plugins/MachineAPIServer/Resources/{init,create-user.sh}
-@@ -82,8 +86,9 @@ stdenv.mkDerivation (finalAttrs: {
-     install -Dm755 "$binPath/container-apiserver" "$out/bin/container-apiserver"
-     ${lib.concatStringsSep "\n" (
-       lib.mapAttrsToList (name: directory: ''
-+        pluginBin=${if lib.elem name [ "build" "builder" ] then "container-${name}" else name}
-         pluginDir="$out/libexec/container/plugins/${name}"
--        install -Dm755 "$binPath/${name}" "$pluginDir/bin/${name}"
-+        install -Dm755 "$binPath/$pluginBin" "$pluginDir/bin/${name}"
-         install -Dm644 Sources/Plugins/${directory}/config.toml "$pluginDir/config.toml"
-         if [ -d Sources/Plugins/${directory}/Resources ]; then
-           cp -R Sources/Plugins/${directory}/Resources "$pluginDir/resources"
+GitHub: https://github.com/NixOS/nixpkgs/pull/574920
+base-commit: c54e7f4b32befdc1645e31acc327b26f65a75f75
