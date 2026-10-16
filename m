@@ -1,213 +1,66 @@
 From: "Pascal Dietrich" <cameo007@mintux.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] nixos/bulwark: rw admin config dir to be able to generate plugin signatures
-Date: Fri, 16 Oct 2026 17:47:24 +0000
-Message-ID: <574920.patch.c1a297be280f@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] [WIP] nixos/bulwark: use path type for file options
+Date: Fri, 16 Oct 2026 17:47:25 +0000
+Message-ID: <574920.patch.01a8b5e89620@nixpkgs.nixlore.dev>
 In-Reply-To: <574920@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920/commits/c1a297be280f26f757fb47816a01c00eff5a1d0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920/commits/01a8b5e8962042f29835a1f6f7c32239cb2ffa7e
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/bulwark.nix | 170 ++++++++++++--------
- 1 file changed, 106 insertions(+), 64 deletions(-)
+ nixos/modules/services/web-apps/bulwark.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
-index 34f45af29505..e54deb93dd5a 100644
+index e54deb93dd5a..d63bf9290ce2 100644
 --- a/nixos/modules/services/web-apps/bulwark.nix
 +++ b/nixos/modules/services/web-apps/bulwark.nix
-@@ -135,6 +135,13 @@ in
-       default = "/var/lib/bulwark/plugin-secrets";
-       description = "Directory for credentials users save for plugins, encrypted.";
-     };
-+    admin_config_dir = mkOption {
-+      type = str;
-+      default = "/var/lib/bulwark/admin";
-+      description = ''
-+        Admin config dir. Everything inside is replaced when the service starts.
-+      '';
-+    };
-     admin_state_dir = mkOption {
-       type = str;
-       default = "/var/lib/bulwark/admin-state";
-@@ -793,6 +800,104 @@ in
-       wants = [
-         "network-online.target"
-       ];
-+
-+      preStart =
-+        let
-+          config-json = format.generate "config.json" (
-+            recursiveUpdate (filteredSettings // { setupComplete = true; }) credentials_systemd.settings
-+          );
-+          policy-json = format.generate "policy.json" (
-+            recursiveUpdate cfg.policies {
-+              features.pluginsEnabled = length cfg.plugins != 0;
-+              features.pluginsUploadEnabled = false;
-+              features.requirePluginApproval = true;
-+              features.userThemesEnabled = false;
-+            }
-+          );
-+          plugins = toString (
-+            pkgs.linkFarm "bulwark-plugins" (
-+              [
-+                {
-+                  name = "registry.json";
-+                  path = format.generate "registry.json" {
-+                    plugins = map (
-+                      plugin:
-+                      (trivial.importJSON "${plugin.package.outPath}/manifest.json")
-+                      // {
-+                        enabled = true;
-+                        forceEnabled = plugin.forceEnabled;
-+                      }
-+                    ) cfg.plugins;
-+                  };
-+                }
-+              ]
-+              ++ (map (plugin: {
-+                name = "${plugin.package.pluginName}.js";
-+                path = "${plugin.package.outPath}/index.js";
-+              }) cfg.plugins)
-+            )
-+          );
-+          plugin-config = toString (
-+            pkgs.linkFarm "bulwark-plugin-config" (
-+              map (plugin: {
-+                name = "${plugin.package.pluginName}.json";
-+                path = format.generate "${plugin.package.pluginName}.json" plugin.config;
-+              }) (filter (plugin: plugin.config != { }) cfg.plugins)
-+            )
-+          );
-+          themes = toString (
-+            pkgs.linkFarm "bulwark-themes" (
-+              [
-+                {
-+                  name = "registry.json";
-+                  path = format.generate "registry.json" {
-+                    themes = map (
-+                      theme:
-+                      (trivial.importJSON "${theme.package.outPath}/manifest.json")
-+                      // {
-+                        enabled = true;
-+                        forceEnabled = theme.forceEnabled;
-+                      }
-+                    ) cfg.themes;
-+                  };
-+                }
-+              ]
-+              ++ lib.lists.flatten (
-+                map (
-+                  theme:
-+                  [
-+                    {
-+                      name = "${theme.package.themeName}.css";
-+                      path = "${theme.package.outPath}/theme.css";
-+                    }
-+                  ]
-+                  ++ (optional (pathIsRegularFile "${theme.package.outPath}/skin.css") {
-+                    name = "${theme.package.themeName}.skin.css";
-+                    path = "${theme.package.outPath}/skin.css";
-+                  })
-+                ) cfg.themes
-+              )
-+            )
-+          );
-+          admin-json = format.generate "admin.json" (recursiveUpdate cfg.admin credentials_systemd.admin);
-+        in
-+        ''
-+          rm -rf ${cfg.admin_config_dir}
-+          mkdir ${cfg.admin_config_dir}
-+          cd ${cfg.admin_config_dir}
-+
-+          ln -sf ${config-json} config.json
-+          ln -sf ${policy-json} policy.json
-+          ln -sf ${plugin-config} plugin-config
-+          ln -sf ${themes} themes
-+          cp --no-preserve=mode -r ${plugins} plugins
-+          ${if (cfg.admin != null) then "ln -sf ${admin-json} admin.json" else ""}
-+
-+          # Create plugin signing keys
-+          ${if (cfg.pluginSigningKeyFile == null) then "${pkgs.openssl}/bin/openssl genpkey -algorithm ed25519 -out plugin-signing.key" else ""}
-+          ${if (cfg.pluginSigningPQKeyFile == null) then "${pkgs.jo}/bin/jo alg=mldsa65-ed25519 secretKey=$(${pkgs.openssl}/bin/openssl rand -base64 64 | tr -d '\n') > plugin-signing-pq.key" else ""}
-+        '';
-+
-       serviceConfig = {
-         ExecStart = lib.getExe cfg.package;
-         DynamicUser = true;
-@@ -837,70 +942,7 @@ in
-       };
+@@ -34,11 +34,13 @@ let
+   inherit (lib.types)
+     attrsOf
+     bool
++    coercedTo
+     enum
+     int
+     listOf
+     nullOr
+     package
++    path
+     port
+     str
+     submodule
+@@ -278,7 +280,8 @@ in
+                   description = "OAuth client ID registered with your identity provider.";
+                 };
+                 clientSecretFile = mkOption {
+-                  type = nullOr str;
++                  type = nullOr (coercedTo path toString str);
++                  apply = toString;
+                   description = "Path to a file containing the OAuth client secret (server-side only, never exposed to the browser).";
+                 };
+                 issuerUrl = mkOption {
+@@ -326,7 +329,8 @@ in
+           };
  
-       environment = {
--        ADMIN_CONFIG_DIR = toString (
--          pkgs.linkFarm "bulwark-admin-config-dir" (
--            [
--              {
--                name = "config.json";
--                path = format.generate "config.json" (recursiveUpdate (filteredSettings // { setupComplete = true; }) credentials_systemd.settings);
--              }
--              {
--                name = "policy.json";
--                path = format.generate "policy.json" (
--                  recursiveUpdate cfg.policies {
--                    features.pluginsEnabled = length cfg.plugins != 0;
--                    features.pluginsUploadEnabled = false;
--                    features.requirePluginApproval = true;
--                    features.userThemesEnabled = false;
--                  }
--                );
--              }
--              {
--                name = "plugins";
--                path = toString (
--                  pkgs.linkFarm "bulwark-plugins" (
--                    [
--                      {
--                        name = "registry.json";
--                        path = format.generate "registry.json" {
--                          plugins = map (
--                            plugin:
--                            (trivial.importJSON "${plugin.package.outPath}/manifest.json")
--                            // {
--                              enabled = true;
--                              forceEnabled = plugin.forceEnabled;
--                            }
--                          ) cfg.plugins;
--                        };
--                      }
--                    ]
--                    ++ (map (plugin: {
--                      name = "${plugin.package.pluginName}.js";
--                      path = "${plugin.package.outPath}/index.js";
--                    }) cfg.plugins)
--                  )
--                );
--              }
--              {
--                name = "plugin-config";
--                path = toString (
--                  pkgs.linkFarm "bulwark-plugin-config" (
--                    map (plugin: {
--                      name = "${plugin.package.pluginName}.json";
--                      path = format.generate "${plugin.package.pluginName}.json" plugin.config;
--                    }) (filter (plugin: plugin.config != { }) cfg.plugins)
--                  )
--                );
--              }
--            ]
--            ++ lib.optionals (cfg.admin != null) [
--              {
--                name = "admin.json";
--                path = format.generate "admin.json" cfg.admin;
--              }
--            ]
--          )
--        );
-+        ADMIN_CONFIG_DIR = cfg.admin_config_dir;
-         ADMIN_CONFIG_READONLY = "true";
+           sessionSecretFile = mkOption {
+-            type = nullOr str;
++            type = nullOr (coercedTo path toString str);
++            apply = toString;
+             description = ''
+               Path to a file containing the secret key for encrypting "Remember me" sessions and settings sync data.
+               Required for both "Remember me" and settings sync features.
+@@ -450,7 +454,8 @@ in
  
-         HOSTNAME = cfg.hostname;
+         options = {
+           passwordHashFile = mkOption {
+-            type = str;
++            type = coercedTo path toString str;
++            apply = toString;
+             description = ''
+               File containing the admin password hash
+ 
