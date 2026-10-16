@@ -2,33 +2,49 @@ From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/t3code: init
 Date: Fri, 16 Oct 2026 08:47:42 +0000
-Message-ID: <566470.rc4292637452@nixpkgs.nixlore.dev>
-In-Reply-To: <566470.patch.c2f4f8000b35@nixpkgs.nixlore.dev>
-References: <566470@nixpkgs.nixlore.dev> <566470.patch.c2f4f8000b35@nixpkgs.nixlore.dev>
+Message-ID: <566470.rc4292637479@nixpkgs.nixlore.dev>
+In-Reply-To: <566470.patch.91daaee623fc@nixpkgs.nixlore.dev>
+References: <566470@nixpkgs.nixlore.dev> <566470.patch.91daaee623fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4292637452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4292637479
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261016084742.Bf_RlH5uBZpas5rSPtD8ArFfdVX1w743kWUMGVkGqcE@z>
+Message-ID: <20261016084742.TpI4il9C7CFacfQ1W5EpShdBehOwKKjE0jD0Rwtr_LQ@z>
 
-> diff --git a/nixos/modules/services/web-apps/t3code.nix b/nixos/modules/services/web-apps/t3code.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +        Do not also run `t3 service install`: it installs a second,
-> +        self-updating copy from npm outside the Nix store.
-> +      '';
-> +    };
-> +
-> +    package = lib.mkPackageOption pkgs "t3code" {
-> +      example = "t3code.override { enableClaude = true; }";
-> +    };
+> diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
+> @@ -3,6 +3,7 @@
+>    callPackage,
+>    symlinkJoin,
+>    makeBinaryWrapper,
+> +  nixosTests,
+>    enableAzureDevOps ? false,
 
-After rebasing onto #555814, which has the package maintainers' approval and will likely land first, `t3code` is a `warnAlias` for `t3code-desktop`.  The service then defaults to the Electron desktop app, with the alias warning, and with `allowAliases = false`, as in CI, evaluating it fails with `t3code cannot be found in pkgs`.  The rebase only conflicts in the release notes, and git moves the `passthru.tests` hunk into `t3code-cli/package.nix` on its own.
+T3 Code 0.0.45 shows Forgejo pull requests, such as Codeberg's, through `fj` 0.6 or later or `tea` 0.16 or later, but these flags have no counterpart for them like `enableGitHub` and `enableGitLab`.  Installing `forgejo-cli` as a system or user package works, since T3 Code merges the PATH of the user's login shell at startup, but an `enableForgejo` flag would bundle it the way the other providers' CLIs are bundled.  On top of #555814:
 
-```suggestion
-    package = lib.mkPackageOption pkgs "t3code-cli" {
-      example = "t3code-cli.override { enableClaude = true; }";
-    };
+```diff
+--- a/pkgs/by-name/t3/t3code-cli/package.nix
++++ b/pkgs/by-name/t3/t3code-cli/package.nix
+@@ -19,2 +19,4 @@
+   cursor-cli,
++  enableForgejo ? false,
++  forgejo-cli,
+   enableGitHub ? true,
+@@ -44,2 +46,3 @@ let
+     ++ lib.optionals enableCursorCli [ cursor-cli ]
++    ++ lib.optionals enableForgejo [ forgejo-cli ]
+     ++ lib.optionals enableGitHub [ gh ]
+--- a/pkgs/by-name/t3/t3code-desktop/package.nix
++++ b/pkgs/by-name/t3/t3code-desktop/package.nix
+@@ -15,2 +15,3 @@
+   enableCursorCli ? false,
++  enableForgejo ? false,
+   enableGitHub ? true,
+@@ -35,2 +36,3 @@ let
+       enableCursorCli
++      enableForgejo
+       enableGitHub
 ```
+
+With it, `services.t3code.package = pkgs.t3code-cli.override { enableForgejo = true; };` is enough.  It could go in this PR or in a follow-up, whichever you prefer.
