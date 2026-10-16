@@ -1,67 +1,43 @@
 From: "Pascal Dietrich" <cameo007@mintux.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] nixos/bulwark: add option for PLUGIN_SIGNING_KEY_FILE
-Date: Fri, 16 Oct 2026 17:47:19 +0000
-Message-ID: <574920.patch.86f2c91b785b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] nixos/bulwark: repair custom plugin example
+Date: Fri, 16 Oct 2026 17:47:20 +0000
+Message-ID: <574920.patch.3e366e245c36@nixpkgs.nixlore.dev>
 In-Reply-To: <574920@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920/commits/86f2c91b785ba0a7e2e55b04ad3e7cdc033c8512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920/commits/3e366e245c36021e5d399b5904e624e26780a3ad
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/bulwark.nix | 31 +++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+ nixos/modules/services/web-apps/bulwark.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
-index 49d66502904e..d70139997a1e 100644
+index d70139997a1e..2964df157087 100644
 --- a/nixos/modules/services/web-apps/bulwark.nix
 +++ b/nixos/modules/services/web-apps/bulwark.nix
-@@ -410,6 +410,31 @@ in
-       description = "Bulwark configuration. Check [upstream](https://github.com/bulwarkmail/webmail/blob/1.21.2/.env.example) for all available options, keys are written in camel case.";
-     };
- 
-+    pluginSigningKeyFile = mkOption {
-+      type = nullOr (coercedTo path toString str);
-+      apply = v: if v != null then toString else null;
-+      description = ''
-+        Path to a file containing an Ed25519 private key, which is used for signing plugins, so the browser can verify them.
-+
-+        Generate with
-+        ```
-+        openssl genpkey -algorithm ed25519 -out plugin-signing.key
-+        ```
-+      '';
-+    };
-+    pluginSigningPQKeyFile = mkOption {
-+      type = nullOr (coercedTo path toString str);
-+      apply = v: if v != null then toString else null;
-+      description = ''
-+        Path to a file containing an ML-DSA-65 private key, which is used for signing plugins, so the browser can verify them.
-+
-+        Generate with
-+        ```
-+        jo alg=mldsa65-ed25519 secretKey=$(openssl rand -base64 64 | tr -d '\n') > plugin-signing-pq.key
-+        ```
-+      '';
-+    };
-+
-     admin = mkOption {
-       type = nullOr (submodule {
-         freeformType = format.type;
-@@ -840,6 +865,12 @@ in
-       }
-       // optionalAttrs cfg.updateCheck.enabled {
-         BULWARK_UPDATE_CHECK_URL = cfg.updateCheck.url;
-+      }
-+      // optionalAttrs (cfg.pluginSigningKeyFile != null) {
-+        PLUGIN_SIGNING_KEY_FILE = cfg.pluginSigningKeyFile;
-+      }
-+      // optionalAttrs (cfg.pluginSigningPQKeyFile != null) {
-+        PLUGIN_SIGNING_PQ_KEY_FILE = cfg.pluginSigningPQKeyFile;
-       };
-     };
-   };
+@@ -675,11 +675,16 @@ in
+           }
+         ] ++ [
+           {
+-            package = mkBulwarkPlugin {
+-              name = "gravatar";
++            package = mkBulwarkPlugin (finalAttrs: {
++              pname = "gravatar";
+               version = "1.3.1";
+-              hash = "sha256-Rz+xgBw4mfQcdGvQnPLrrW5i4nDQYwMt5Y37gZ2WxyE=";
+-            };
++              src = fetchzip {
++                url = "https://extensions.bulwarkmail.org/api/v1/bundle/$${finalAttrs.pname}/$${finalAttrs.version}";
++                hash = "sha256-Rz+xgBw4mfQcdGvQnPLrrW5i4nDQYwMt5Y37gZ2WxyE=";
++                extension = "zip";
++                stripRoot = false;
++              };
++            });
+           }
+         ]
+       '';
