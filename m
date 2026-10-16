@@ -1,31 +1,19 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/bulwark: plugin signing escape test
-Date: Fri, 16 Oct 2026 17:47:18 +0000
-Message-ID: <574920.patch.ae958dfef065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.24.0, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
+Date: Fri, 16 Oct 2026 23:18:23 +0000
+Message-ID: <574920.c6226492668@nixpkgs.nixlore.dev>
 In-Reply-To: <574920@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920/commits/ae958dfef065aac6733f0cf20a71e0cb8ec3799d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-6226492668
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261016231823.OMTT9i8OA1b35-YIyC0CtqSwqhMzwgGYqzoW-lcRu94@z>
 
----
- nixos/modules/services/web-apps/bulwark.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+With new feature and restriction options being added to Bulwark from time to time and the existence of a relatively easy way to discover them in one file, I think we can remove the existing defaults from this module. While there is no documentation, a link to the right place in the source should be fine for users to understand them, the links just have to be updated with future versions.
+I also noticed that Bulwark itself doesn’t enable all features per default, a thing we currently ignore, by enabling all listed features.
 
-diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
-index f32b5f3dedf2..d489b8a65739 100644
---- a/nixos/modules/services/web-apps/bulwark.nix
-+++ b/nixos/modules/services/web-apps/bulwark.nix
-@@ -989,7 +989,7 @@ in
- 
-                     with open(sys.argv[1], "r") as key_file:
-                       key = json.load(key_file)["secretKey"]
--                      statement = sys.argv[2]
-+                      statement = sys.argv[2].replace('"', '\\"')
- 
-                       print(json.dumps({"alg": "mldsa65-ed25519", "statement": statement, "signature": sign_plugin_statement(key, statement)}))
-                   '';
+On my deployment the policy configuration now looks the same as the default docker setup
