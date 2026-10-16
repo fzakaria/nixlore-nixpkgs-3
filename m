@@ -1,33 +1,77 @@
-From: "Granddave" <Granddave@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aegis-rs: 0.5.1 -> 0.6.0
-Date: Fri, 25 Dec 2026 10:12:37 +0000
-Message-ID: <607170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] bulwark: 1.14.2 -> 1.25.1, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
+Date: Fri, 16 Oct 2026 17:47:11 +0000
+Message-ID: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607170
-X-GitHub-Login: Granddave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225101237.ZNKqFxcSTDaWj1KIEyoZmM3Ov5sr_idu0xe9wGGV37s@z>
+Message-ID: <20261016174711.v3e4APStH2GMSUDw40zDEuNNeliEUAD1SNnLeaMurps@z>
+
+Update bulwark to 1.25.0
+
+[Changelog v1.15.0](https://github.com/bulwarkmail/webmail/releases/tag/1.15.0)
+[Changelog v1.16.0](https://github.com/bulwarkmail/webmail/releases/tag/1.16.0)
+[Changelog v1.17.0](https://github.com/bulwarkmail/webmail/releases/tag/1.17.0)
+[Changelog v1.17.1](https://github.com/bulwarkmail/webmail/releases/tag/1.17.1)
+[Changelog v1.17.2](https://github.com/bulwarkmail/webmail/releases/tag/1.17.2)
+[Changelog v1.18.0](https://github.com/bulwarkmail/webmail/releases/tag/1.18.0)
+[Changelog v1.19.0](https://github.com/bulwarkmail/webmail/releases/tag/1.19.0)
+[Changelog v1.19.1](https://github.com/bulwarkmail/webmail/releases/tag/1.19.1)
+[Changelog v1.20.0](https://github.com/bulwarkmail/webmail/releases/tag/1.20.0)
+[Changelog v1.21.0](https://github.com/bulwarkmail/webmail/releases/tag/1.21.0)
+[Changelog v1.21.1](https://github.com/bulwarkmail/webmail/releases/tag/1.21.1)
+[Changelog v1.21.2](https://github.com/bulwarkmail/webmail/releases/tag/1.21.2)
+[Changelog v1.21.3](https://github.com/bulwarkmail/webmail/releases/tag/1.21.3)
+[Changelog v1.22.0](https://github.com/bulwarkmail/webmail/releases/tag/1.22.0)
+[Changelog v1.22.1](https://github.com/bulwarkmail/webmail/releases/tag/1.22.1)
+[Changelog v1.22.2](https://github.com/bulwarkmail/webmail/releases/tag/1.22.2)
+[Changelog v1.23.0](https://github.com/bulwarkmail/webmail/releases/tag/1.23.0)
+[Changelog v1.24.0](https://github.com/bulwarkmail/webmail/releases/tag/1.24.0)
+[Changelog v1.25.0](https://github.com/bulwarkmail/webmail/releases/tag/1.25.0)
+[Changelog v1.25.1](https://github.com/bulwarkmail/webmail/releases/tag/1.25.1)
+Diff: [https://github.com/bulwarkmail/webmail/compare/1.14.2...1.25.1](https://github.com/bulwarkmail/webmail/compare/1.14.2...1.25.1)
+
+## Plugins
+
+### Official plugins
+
+Now mostly fetched from GitHub tags and some have been updated to newer versions, unfortunately, there is no changelog.
+
+### pgp-true-end-to-end
+
+Updated to  v2.0.1
+
+[Changelog v2.0.1](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.0.1)
+[Changelog v2.0.2](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.0.2)
+[Changelog v2.0.3](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.0.3)
+[Changelog v2.1.0](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.1.0)
+Diff: [https://github.com/paulhenry46/pgp-plugin/compare/2.0.0...2.1.0](https://github.com/paulhenry46/pgp-plugin/compare/2.0.0...2.1.0)
+
+### New plugins
+
+I added all missing plugins from the official extension store
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
+- Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
+- NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
@@ -42,9 +86,7 @@ Message-ID: <20261225101237.ZNKqFxcSTDaWj1KIEyoZmM3Ov5sr_idu0xe9wGGV37s@z>
 [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607170
-base-commit: 9a1fb54ce7fc506cbc9e15ab64c122bc09354849
+GitHub: https://github.com/NixOS/nixpkgs/pull/574920
+base-commit: a128f02398084de9d2e7f0e860d0373cee47d6d9
