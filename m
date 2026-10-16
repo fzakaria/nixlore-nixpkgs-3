@@ -1,47 +1,19 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] bulwark: 1.22.2 -> 1.23.0
-Date: Fri, 16 Oct 2026 17:47:26 +0000
-Message-ID: <574920.patch.b0dcfe5862c9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] bulwark: 1.14.2 -> 1.22.1, nixos/bulwark: remove default policies and refer to upstream; update upstream config references, bulwark-plugins: add missing plugins from extension store, bulwark-plugins: update
+Date: Fri, 16 Oct 2026 23:18:23 +0000
+Message-ID: <574920.c6226492668@nixpkgs.nixlore.dev>
 In-Reply-To: <574920@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920/commits/b0dcfe5862c9f740986dc947504383ff00f96ee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-6226492668
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261016231823.SWaxqakcshpfzIV300VaWi5Me8Q9ZM7yn-g-vY-SDVA@z>
 
----
- pkgs/by-name/bu/bulwark/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+With new feature and restriction options being added to Bulwark from time to time and the existence of a relatively easy way to discover them in one file, I think we can remove the existing defaults from this module. While there is no documentation, a link to the right place in the source should be fine for users to understand them, the links just have to be updated with future versions.
+I also noticed that Bulwark itself doesn’t enable all features per default, a thing we currently ignore, by enabling all listed features.
 
-diff --git a/pkgs/by-name/bu/bulwark/package.nix b/pkgs/by-name/bu/bulwark/package.nix
-index aaa9a0193de2..d36855485a77 100644
---- a/pkgs/by-name/bu/bulwark/package.nix
-+++ b/pkgs/by-name/bu/bulwark/package.nix
-@@ -10,13 +10,13 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "bulwark";
--  version = "1.22.2";
-+  version = "1.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "bulwarkmail";
-     repo = "webmail";
-     tag = finalAttrs.version;
--    hash = "sha256-Ap2i0TpFew7vBBY4GeHuG1b5oCsHAol60JZMCPH+jno=";
-+    hash = "sha256-xYlduKAQCMTosWBXDFX0Q+HzvDvEEASTnmuOy6hhKJY=";
-     leaveDotGit = true;
-     postFetch = ''
-       cd "$out"
-@@ -24,7 +24,7 @@ buildNpmPackage (finalAttrs: {
-       find "$out" -name .git -print0 | xargs -0 rm -rf
-     '';
-   };
--  npmDepsHash = "sha256-OEHTXSzaydDlZ0A6BzIa7wg9QS6QsI59+3e3gsF91QM=";
-+  npmDepsHash = "sha256-GsA6N+JI9t4vK7x+RYEGtHB0raLNdXfSVNyJ6PrxO1I=";
- 
-   strictDeps = true;
- 
+On my deployment the policy configuration now looks the same as the default docker setup
