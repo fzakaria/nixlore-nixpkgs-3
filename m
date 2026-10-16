@@ -1,51 +1,54 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc/writers: clarify Lua 5.5 migration limits
-Date: Fri, 16 Oct 2026 00:25:10 +0000
-Message-ID: <574652.patch.8b3112058b7a@nixpkgs.nixlore.dev>
-In-Reply-To: <574652@nixpkgs.nixlore.dev>
-References: <574652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] writers.makeLuaWriter: honor libraries
+Date: Fri, 16 Oct 2026 00:25:16 +0000
+Message-ID: <574653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574652/commits/8b3112058b7a81ba129dd767b582d7d63d221330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574653
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261016002516.L83viU_XQX8_4l3an3x9V3QAwW2EFwMzloUnbdvoaaE@z>
 
-Name the removed compatibility globals and current luacheck limits so
-runtime support is not confused with build-time validation. Explain
-how to retain the legacy binary output layout.
+Honor `makeLuaWriter`'s `libraries` argument by running scripts through the selected interpreter's package environment. This fixes missing Lua and C modules while preserving wrapper arguments and the no-library path.
+
+Part of #570322. Depends on https://github.com/NixOS/nixpkgs/pull/574652. Its two commits are included until that PR lands; after it merges, only the last commit remains.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 Assisted-by: Codex (GPT-6.1-Sol)
-Assisted-by: Claude (Opus 5.5)
----
- doc/release-notes/rl-2705.section.md | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index bef2468cfe44..2bd55e9f7c02 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -106,7 +106,21 @@
- - `sherpa-onnx` has been updated to 2.0, which no longer embeds espeak-ng and piper-phonemize. Text-to-speech callers that relied on piper models have to phonemize outside the library and pass `phoneme_codepoints` or `tokens` instead of `text`.
- 
- - `writers.writeLua` and `writers.writeLuaBin` now use Lua 5.5 (`lua5_5`) instead of `lua5_2_compat`.
--  To retain the previous interpreter, use `pkgs.writers.makeLuaWriter pkgs.lua5_2_compat pkgs.lua5_2_compat.pkgs pkgs.buildPackages.lua5_2_compat.pkgs`.
-+  Replace compatibility globals such as `loadstring` and `unpack` with `load` and `table.unpack`.
-+  The build-time check, Luacheck 1.2.0, does not report these globals, but rejects valid Lua 5.5 `global` declarations and `table.create` calls.
-+  To keep the previous interpreter, define a writer with `lua5_2_compat`.
-+  Replace `writeLuaBin "<name>"` with `writeLua52 "/bin/<name>"`:
-+
-+  ```nix
-+  let
-+    writeLua52 =
-+      pkgs.writers.makeLuaWriter pkgs.lua5_2_compat pkgs.lua5_2_compat.pkgs
-+        pkgs.buildPackages.lua5_2_compat.pkgs;
-+  in
-+  writeLua52 "/bin/hello" { } ''
-+    print(unpack({ "hello" }))
-+  ''
-+  ```
- 
- - The default Android NDK version has been raised to 30, and the default SDK version to 37.
-   NDK 27 has been removed, as it is end‐of‐life.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/574653
+base-commit: 1e83e8e5beccf2eef383524261d1558225a3d083
