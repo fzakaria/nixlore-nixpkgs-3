@@ -1,57 +1,54 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: remove unused libgcrypt dependency
-Date: Tue, 13 Oct 2026 18:35:05 +0000
-Message-ID: <573710.patch.1c7a6f1d40d8@nixpkgs.nixlore.dev>
-In-Reply-To: <573710@nixpkgs.nixlore.dev>
-References: <573710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luarocks: use Lua 5.5 by default
+Date: Fri, 16 Oct 2026 00:25:06 +0000
+Message-ID: <574651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573710/commits/1c7a6f1d40d8ff6cfe1238850216c16f064e841b
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574651
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261013183505.SQhXxDUw7-l_Xi84Uav-EX5kbtfACkCYSP5pHKzVq-M@z>
+Message-ID: <20261016002506.IM_41b9dfb11JLWQsRmyEWkXWv-u_9tP-OXIwZJUt5I@z>
 
-The libgcrypt library is nolonger used in chromium. This upstream issue confirms that it is not used anymore: https://issues.chromium.org/issues/40090583.
-CUPS also doesn't use libgcrypt anymore: https://github.com/OpenPrinting/cups/commit/0728c89bcf3d3f32f588aaa645eac3cfbc7e02e2
+Use Lua 5.5 for the ordinary top-level LuaRocks command, so it builds and installs rocks for Lua 5.5 by default. Keep `lua52Packages.luarocks` available and leave the independent `luarocks-nix` generator on Lua 5.2.
+
+Part of #570322.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+Assisted-by: Codex (GPT-6.1-Sol)
+
 ---
- .../networking/browsers/chromium/common.nix           | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index f4312e715e2c..eb14bacaf473 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -102,7 +102,6 @@
-   ungoogled ? false,
-   ungoogled-chromium,
-   # Optional dependencies:
--  libgcrypt ? null, # cupsSupport
-   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
-   systemdLibs,
- }:
-@@ -564,10 +563,7 @@ let
-       libevdev
-     ]
-     ++ lib.optional systemdSupport systemdLibs
--    ++ lib.optionals cupsSupport [
--      libgcrypt
--      cups
--    ]
-+    ++ lib.optional cupsSupport cups
-     ++ [
-       libpulseaudio
-     ];
-@@ -626,10 +622,7 @@ let
-       libevdev
-     ]
-     ++ lib.optional systemdSupport systemdLibs
--    ++ lib.optionals cupsSupport [
--      libgcrypt
--      cups
--    ]
-+    ++ lib.optional cupsSupport cups
-     ++ [
-       libpulseaudio
-     ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/574651
+base-commit: 6c81e2f3ed8d6eaddb55146b1f88984b9169238a
