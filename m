@@ -1,18 +1,16 @@
-From: "avlnoir" <avlnoir@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] postgresqlPackages.pg_local_cache: init at 3.1.1
-Date: Mon, 12 Oct 2026 01:32:29 +0000
-Message-ID: <572290.r5485882857@nixpkgs.nixlore.dev>
+Date: Fri, 16 Oct 2026 14:49:53 +0000
+Message-ID: <572290.r5549464985@nixpkgs.nixlore.dev>
 In-Reply-To: <572290@nixpkgs.nixlore.dev>
 References: <572290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572290#pullrequestreview-5485882857
-X-GitHub-Login: avlnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572290#pullrequestreview-5549464985
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261012013229.WqqrLcz9hoxuP6rQ3bjr_R55u6lPOFUJnRNwXx8NbGU@z>
+Message-ID: <20261016144953.Swv2ArVCZgxmPtkayOHxjr8THrDVVBHwuAzVd2LdBfY@z>
 
-Approved.
-
-Reviewed-by: avlnoir <avlnoir@users.noreply.github.com>
+Please add a simple testcase as we do for most of the other exts.
