@@ -1,52 +1,44 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: remove unused libgcrypt dependency
-Date: Tue, 13 Oct 2026 18:35:04 +0000
-Message-ID: <573710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] writers.writeLua: use Lua 5.5
+Date: Fri, 16 Oct 2026 00:25:08 +0000
+Message-ID: <574652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573710
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574652
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261013183504.btBsjKcYq8acIdExs8MCppIeaYTLgzI4f0BDWv_bZj0@z>
+Message-ID: <20261016002508.yWfXz2tAgr27uokoFi_FoqQYPSrSgjnPSQ5vhTx2hBg@z>
 
-The libgcrypt library is nolonger used in chromium.
-The dependency was introduced in 2010 here: https://github.com/NixOS/nixpkgs/commit/ac26c3bee16b04be802205ea52f511fe08b4bc79
-And declared as needed for CUPS 2012 here: https://github.com/NixOS/nixpkgs/commit/d8e95364988768d21dfe443eb71668873a4be4c7
+Use Lua 5.5 and its matching package sets for `writers.writeLua` and `writers.writeLuaBin`. Keep `makeLuaWriter` available for callers that need the previous interpreter, and document that choice.
 
-There is also this issue confirming that it is nolonger used: https://issues.chromium.org/issues/40090583
+Library loading is fixed separately in #574653.
 
-CUPS also doesn't use/need libgcrypt since 2017: https://github.com/OpenPrinting/cups/commit/0728c89bcf3d3f32f588aaa645eac3cfbc7e02e2
-
-The chromium source code currently has two mentions of libgcrypt, one via `third_party/libxslt`, which we override with our own version in https://github.com/NixOS/nixpkgs/blob/9b3da2f0e7e0e96d3fe0f17bff26a8cbc9e8fa11/pkgs/applications/networking/browsers/chromium/common.nix#L174
-
-The other mention is in `third_party/ffmpg`, which seems okay, as we also don't have the libcrypt dependency in our ffmpeg package.
-
-Let me know what you guys think! @emilylange @networkException
+Part of #570322.
 
 ## Things done
 
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [X] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
+  - [x] Package update: when the change is major or breaking.
 - NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
@@ -57,6 +49,8 @@ Let me know what you guys think! @emilylange @networkException
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
+Assisted-by: Codex (GPT-6.1-Sol)
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/573710
-base-commit: 8a531a8aa7b87d9ccdfc4a18c46f43c6bc59f598
+GitHub: https://github.com/NixOS/nixpkgs/pull/574652
+base-commit: 6c81e2f3ed8d6eaddb55146b1f88984b9169238a
