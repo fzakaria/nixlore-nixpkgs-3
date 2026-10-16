@@ -1,75 +1,90 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/test-driver/options-doc-regression: make test less expensive
-Date: Sun, 20 Dec 2026 14:21:52 +0000
-Message-ID: <605077.patch.13da85a476e0@nixpkgs.nixlore.dev>
-In-Reply-To: <605077@nixpkgs.nixlore.dev>
-References: <605077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] bulwark: 1.14.2 -> 1.24.0, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
+Date: Fri, 16 Oct 2026 17:47:11 +0000
+Message-ID: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605077/commits/13da85a476e0563a254311bad8bf65c4e4078f68
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261016174711.GLYjvD0JNgEA9K7I0duWNMO2znPFq4d7ArjI6ugjntI@z>
 
-Building `nixosTests.nixos-test-driver.options-doc-regression` on this
-commit's parent would greet you with
+Update bulwark to 1.24.0
 
-    these 1741 paths will be fetched (11803.01 MiB download, 42553.70 MiB unpacked):
+[Changelog v1.15.0](https://github.com/bulwarkmail/webmail/releases/tag/1.15.0)
+[Changelog v1.16.0](https://github.com/bulwarkmail/webmail/releases/tag/1.16.0)
+[Changelog v1.17.0](https://github.com/bulwarkmail/webmail/releases/tag/1.17.0)
+[Changelog v1.17.1](https://github.com/bulwarkmail/webmail/releases/tag/1.17.1)
+[Changelog v1.17.2](https://github.com/bulwarkmail/webmail/releases/tag/1.17.2)
+[Changelog v1.18.0](https://github.com/bulwarkmail/webmail/releases/tag/1.18.0)
+[Changelog v1.19.0](https://github.com/bulwarkmail/webmail/releases/tag/1.19.0)
+[Changelog v1.19.1](https://github.com/bulwarkmail/webmail/releases/tag/1.19.1)
+[Changelog v1.20.0](https://github.com/bulwarkmail/webmail/releases/tag/1.20.0)
+[Changelog v1.21.0](https://github.com/bulwarkmail/webmail/releases/tag/1.21.0)
+[Changelog v1.21.1](https://github.com/bulwarkmail/webmail/releases/tag/1.21.1)
+[Changelog v1.21.2](https://github.com/bulwarkmail/webmail/releases/tag/1.21.2)
+[Changelog v1.21.3](https://github.com/bulwarkmail/webmail/releases/tag/1.21.3)
+[Changelog v1.22.0](https://github.com/bulwarkmail/webmail/releases/tag/1.22.0)
+[Changelog v1.22.1](https://github.com/bulwarkmail/webmail/releases/tag/1.22.1)
+[Changelog v1.22.2](https://github.com/bulwarkmail/webmail/releases/tag/1.22.2)
+[Changelog v1.23.0](https://github.com/bulwarkmail/webmail/releases/tag/1.23.0)
+[Changelog v1.24.0](https://github.com/bulwarkmail/webmail/releases/tag/1.24.0)
+Diff: [https://github.com/bulwarkmail/webmail/compare/1.14.2...1.24.0](https://github.com/bulwarkmail/webmail/compare/1.14.2...1.24.0)
 
-Having a 500GB SSD only, this is super annoying when testing test-driver
-changes.
+## Plugins
 
-This can be fixed easily by removing all store references from $toplevel. Thus,
-the output-path doesn't depend on the full build-closure of the NixOS
-system we evaluate.
+### Official plugins
 
-The purpose of this test is to only make sure that the
-derivation evaluates, so echoing $toplevel, stripped of all references,
-is equivalent.
+Now mostly fetched from GitHub tags and some have been updated to newer versions, unfortunately, there is no changelog.
 
-The commit introducing this[1] claimed this fixes an eval-error on
-`pythonTestDriverPackage` not having a defaultText. And in fact,
-commenting this part out with
+### pgp-true-end-to-end
 
-    diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
-    index 2cdbb72bc5fe..d3c9ab57db8e 100644
-    --- a/nixos/lib/testing/driver.nix
-    +++ b/nixos/lib/testing/driver.nix
-    @@ -126,7 +126,7 @@ in
-           description = "Package containing the python NixOS test driver implementation";
-           type = types.package;
-           default = hostPkgs.nixos-test-driver;
-    -      defaultText = literalExpression "hostPkgs.nixos-test-driver";
-    +      #defaultText = literalExpression "hostPkgs.nixos-test-driver";
-           readOnly = true;
-         };
+Updated to  v2.0.1
 
-Makes the test fail to evaluate with
+[Changelog v2.0.1](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.0.1)
+[Changelog v2.0.2](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.0.2)
+[Changelog v2.0.3](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.0.3)
+[Changelog v2.1.0](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.1.0)
+Diff: [https://github.com/paulhenry46/pgp-plugin/compare/2.0.0...2.1.0](https://github.com/paulhenry46/pgp-plugin/compare/2.0.0...2.1.0)
 
-    error: The option `hostPkgs' was accessed but has no value defined. Try setting the option.
+### New plugins
 
-[1] 8e5d6f456d2de3f48d4dedbb85e93e1231a43813
+I added all missing plugins from the official extension store
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../nixos-test-driver/options-doc-regression.nix      | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
-
-diff --git a/nixos/tests/nixos-test-driver/options-doc-regression.nix b/nixos/tests/nixos-test-driver/options-doc-regression.nix
-index 10d985fbf138..2f2ccbd0d413 100644
---- a/nixos/tests/nixos-test-driver/options-doc-regression.nix
-+++ b/nixos/tests/nixos-test-driver/options-doc-regression.nix
-@@ -48,10 +48,7 @@ let
-     ];
-   };
- in
--pkgs.runCommand "nixos-test-driver-options-doc-regression"
--  {
--    toplevel = nixos.config.system.build.toplevel.drvPath;
--  }
--  ''
--    echo "$toplevel" > $out
--  ''
-+pkgs.runCommand "nixos-test-driver-options-doc-regression" { } ''
-+  echo "${builtins.unsafeDiscardStringContext nixos.config.system.build.toplevel.drvPath}"
-+  touch $out
-+''
+GitHub: https://github.com/NixOS/nixpkgs/pull/574920
+base-commit: 918ee7d2f8023e19879007c87076447246d70d5c
