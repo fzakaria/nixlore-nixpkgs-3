@@ -1,200 +1,223 @@
 From: "Pascal Dietrich" <cameo007@mintux.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] nixos/bulwark: add themes support
-Date: Fri, 16 Oct 2026 17:47:23 +0000
-Message-ID: <574920.patch.027a596aef24@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] nixos/bulwark: rw admin config dir to be able to generate plugin signatures
+Date: Fri, 16 Oct 2026 17:47:24 +0000
+Message-ID: <574920.patch.2777705fc0ce@nixpkgs.nixlore.dev>
 In-Reply-To: <574920@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920/commits/027a596aef2421994a4a7f3fd608cc76294d4cf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920/commits/2777705fc0cecfacadbef6621fab6d4daf5e4eb8
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/bulwark.nix | 55 +++++++++++++-
- pkgs/by-name/bu/bulwark/themes.nix          | 79 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 3 files changed, 135 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/bu/bulwark/themes.nix
+ nixos/modules/services/web-apps/bulwark.nix | 180 +++++++++++++-------
+ 1 file changed, 116 insertions(+), 64 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
-index 6f6317fe442e..789353c5a3b9 100644
+index 789353c5a3b9..6f4ef35b39d0 100644
 --- a/nixos/modules/services/web-apps/bulwark.nix
 +++ b/nixos/modules/services/web-apps/bulwark.nix
-@@ -24,7 +24,9 @@ let
-     mkOption
-     mkPackageOption
-     nameValuePair
-+    optional
-     optionalAttrs
-+    pathIsRegularFile
-     recursiveUpdate
-     trivial
-     ;
-@@ -627,7 +629,12 @@ in
-           };
-           forceEnabledThemes = mkOption {
-             type = listOf str;
--            default = [ ];
-+            default = map (theme: theme.package.themeName) (filter (theme: theme.forceEnabled) cfg.themes);
-+            defaultText = literalExpression ''
-+              map (theme: theme.package.themeName) (
-+                filter (theme: theme.forceEnabled) config.services.bulwark.themes
-+              );
-+            '';
-             description = "Force-enabled Themes";
-           };
-         };
-@@ -688,6 +695,52 @@ in
-       '';
-       description = "Additional plugins to be used.";
+@@ -135,6 +135,13 @@ in
+       default = "/var/lib/bulwark/plugin-secrets";
+       description = "Directory for credentials users save for plugins, encrypted.";
      };
-+
-+    themes = mkOption {
-+      type = listOf (submodule {
-+        options = {
-+          package = mkOption {
-+            type = package;
-+            description = "Theme package";
-+          };
-+          forceEnabled = mkOption {
-+            type = bool;
-+            default = false;
-+            description = "Whether this theme is force-enabled (users cannot disable).";
-+          };
-+          config = mkOption {
-+            type = submodule {
-+              freeformType = format.type;
-+            };
-+            default = { };
-+            description = "Theme configuration";
-+          };
-+        };
-+      });
-+      default = [ ];
-+      example = literalExpression ''
-+        with pkgs.bulwark-themes; [
-+          {
-+            package = bolt;
-+            forceEnabled = true;
-+          }
-+        ] ++ [
-+          {
-+            package = mkBulwarkTheme (finalAttrs: {
-+              pname = "bolt";
-+              version = "1.0.0";
-+              src = fetchzip {
-+                url = "https://extensions.bulwarkmail.org/api/v1/bundle/bolt/$${finalAttrs.version}";
-+                hash = "sha256-KeaUzCQfL6Bnv4qzzts3KM41NdvcepBLSL0PD3U0PCo=";
-+                extension = "zip";
-+                stripRoot = false;
-+              };
-+            });
-+          }
-+        ]
++    admin_config_dir = mkOption {
++      type = str;
++      default = "/var/lib/bulwark/admin";
++      description = ''
++        Admin config dir. Everything inside is replaced when the service starts.
 +      '';
-+      description = "Additional themes to be used.";
 +    };
-   };
- 
-   config = mkIf cfg.enable {
-diff --git a/pkgs/by-name/bu/bulwark/themes.nix b/pkgs/by-name/bu/bulwark/themes.nix
-new file mode 100644
-index 000000000000..41ec66974d49
---- /dev/null
-+++ b/pkgs/by-name/bu/bulwark/themes.nix
-@@ -0,0 +1,79 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  fetchzip,
-+  nix-update,
-+  nix-update-script,
-+  writeShellScript,
-+  curl,
-+  jq,
-+  coreutils,
-+}:
-+let
-+  mkBulwarkTheme =
-+    f:
-+    let
-+      fromSource = !((lib.fix f).src ? extension && (lib.fix f).src.extension == "zip");
-+    in
-+    stdenvNoCC.mkDerivation (
-+      finalAttrs:
-+      let
-+        attrs = f finalAttrs;
-+      in
-+      attrs
-+      // rec {
-+        themeName = lib.removePrefix "bulwark-theme-" attrs.pname;
+     admin_state_dir = mkOption {
+       type = str;
+       default = "/var/lib/bulwark/admin-state";
+@@ -791,6 +798,114 @@ in
+       wants = [
+         "network-online.target"
+       ];
 +
-+        strictDeps = true;
++      preStart =
++        let
++          config-json = format.generate "config.json" (
++            recursiveUpdate (filteredSettings // { setupComplete = true; }) credentials_systemd.settings
++          );
++          policy-json = format.generate "policy.json" (
++            recursiveUpdate cfg.policies {
++              features.pluginsEnabled = length cfg.plugins != 0;
++              features.pluginsUploadEnabled = false;
++              features.requirePluginApproval = true;
++              features.userThemesEnabled = false;
++            }
++          );
++          plugins = toString (
++            pkgs.linkFarm "bulwark-plugins" (
++              [
++                {
++                  name = "registry.json";
++                  path = format.generate "registry.json" {
++                    plugins = map (
++                      plugin:
++                      (trivial.importJSON "${plugin.package.outPath}/manifest.json")
++                      // {
++                        enabled = true;
++                        forceEnabled = plugin.forceEnabled;
++                      }
++                    ) cfg.plugins;
++                  };
++                }
++              ]
++              ++ (map (plugin: {
++                name = "${plugin.package.pluginName}.js";
++                path = "${plugin.package.outPath}/index.js";
++              }) cfg.plugins)
++            )
++          );
++          plugin-config = toString (
++            pkgs.linkFarm "bulwark-plugin-config" (
++              map (plugin: {
++                name = "${plugin.package.pluginName}.json";
++                path = format.generate "${plugin.package.pluginName}.json" plugin.config;
++              }) (filter (plugin: plugin.config != { }) cfg.plugins)
++            )
++          );
++          themes = toString (
++            pkgs.linkFarm "bulwark-themes" (
++              [
++                {
++                  name = "registry.json";
++                  path = format.generate "registry.json" {
++                    themes = map (
++                      theme:
++                      (trivial.importJSON "${theme.package.outPath}/manifest.json")
++                      // {
++                        enabled = true;
++                        forceEnabled = theme.forceEnabled;
++                      }
++                    ) cfg.themes;
++                  };
++                }
++              ]
++              ++ lib.lists.flatten (
++                map (
++                  theme:
++                  [
++                    {
++                      name = "${theme.package.themeName}.css";
++                      path = "${theme.package.outPath}/theme.css";
++                    }
++                  ]
++                  ++ (optional (pathIsRegularFile "${theme.package.outPath}/skin.css") {
++                    name = "${theme.package.themeName}.skin.css";
++                    path = "${theme.package.outPath}/skin.css";
++                  })
++                ) cfg.themes
++              )
++            )
++          );
++          admin-json = format.generate "admin.json" (recursiveUpdate cfg.admin credentials_systemd.admin);
++        in
++        ''
++          rm -rf ${cfg.admin_config_dir}
++          mkdir ${cfg.admin_config_dir}
++          cd ${cfg.admin_config_dir}
 +
-+        installPhase = ''
-+          runHook preInstall
++          ln -sf ${config-json} config.json
++          ln -sf ${policy-json} policy.json
++          ln -sf ${plugin-config} plugin-config
++          ln -sf ${themes} themes
++          cp --no-preserve=mode -r ${plugins} plugins
++          ${if (cfg.admin != null) then "ln -sf ${admin-json} admin.json" else ""}
 +
-+          install -Dm644 -t $out manifest.json theme.css
-+          if [ -f "skin.css" ]; then
-+            install -Dm644 -t $out skin.css
-+          fi
-+
-+          runHook postInstall
++          # Create plugin signing keys
++          ${
++            if (cfg.pluginSigningKeyFile == null) then
++              "${pkgs.openssl}/bin/openssl genpkey -algorithm ed25519 -out plugin-signing.key"
++            else
++              ""
++          }
++          ${
++            if (cfg.pluginSigningPQKeyFile == null) then
++              "${pkgs.jo}/bin/jo alg=mldsa65-ed25519 secretKey=$(${pkgs.openssl}/bin/openssl rand -base64 64 | tr -d '\n') > plugin-signing-pq.key"
++            else
++              ""
++          }
 +        '';
 +
-+        # nix-update cannot discover versions on the extension store, so ask
-+        # its API for the latest one and let nix-update fix the hashes.
-+        passthru.updateScript =
-+          if fromSource then
-+            nix-update-script { }
-+          else
-+            writeShellScript "update-${attrs.pname}" ''
-+              set -euo pipefail
-+              version=$(${lib.getExe curl} -sSf https://extensions.bulwarkmail.org/api/v1/extension/${themeName} \
-+                | ${lib.getExe jq} -r '.data.versions[].version' \
-+                | ${coreutils}/bin/sort -V | ${coreutils}/bin/tail -n1)
-+              exec ${lib.getExe nix-update} bulwark-themes.${themeName} --version="$version"
-+            '';
-+      }
-+    );
-+in
-+{
-+
-+  inherit mkBulwarkTheme;
-+
-+  bolt = mkBulwarkTheme (finalAttrs: {
-+    pname = "bulwark-theme-bolt";
-+    version = "1.0.0";
-+    src = fetchFromGitHub {
-+      owner = "bulwarkmail";
-+      repo = "themes";
-+      tag = "bolt@${finalAttrs.version}";
-+      hash = "sha256-hOcRcRuDv/gKHDZSYw3w8qRMec2JGZkU/7OnTeMRfos=";
-+    };
-+    sourceRoot = "${finalAttrs.src.name}/bolt";
-+    meta = {
-+      description = "Makes Bulwark look like the Thunderbird desktop app";
-+      homepage = "https://extensions.bulwarkmail.org/extension/bolt";
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [ Cameo007 ];
-+    };
-+  });
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5e17c94ab66c..db522941f45f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7078,6 +7078,8 @@ with pkgs;
+       serviceConfig = {
+         ExecStart = lib.getExe cfg.package;
+         DynamicUser = true;
+@@ -835,70 +950,7 @@ in
+       };
  
-   bulwark-plugins = recurseIntoAttrs (callPackage ../by-name/bu/bulwark/plugins.nix { });
+       environment = {
+-        ADMIN_CONFIG_DIR = toString (
+-          pkgs.linkFarm "bulwark-admin-config-dir" (
+-            [
+-              {
+-                name = "config.json";
+-                path = format.generate "config.json" (recursiveUpdate (filteredSettings // { setupComplete = true; }) credentials_systemd.settings);
+-              }
+-              {
+-                name = "policy.json";
+-                path = format.generate "policy.json" (
+-                  recursiveUpdate cfg.policies {
+-                    features.pluginsEnabled = length cfg.plugins != 0;
+-                    features.pluginsUploadEnabled = false;
+-                    features.requirePluginApproval = true;
+-                    features.userThemesEnabled = false;
+-                  }
+-                );
+-              }
+-              {
+-                name = "plugins";
+-                path = toString (
+-                  pkgs.linkFarm "bulwark-plugins" (
+-                    [
+-                      {
+-                        name = "registry.json";
+-                        path = format.generate "registry.json" {
+-                          plugins = map (
+-                            plugin:
+-                            (trivial.importJSON "${plugin.package.outPath}/manifest.json")
+-                            // {
+-                              enabled = true;
+-                              forceEnabled = plugin.forceEnabled;
+-                            }
+-                          ) cfg.plugins;
+-                        };
+-                      }
+-                    ]
+-                    ++ (map (plugin: {
+-                      name = "${plugin.package.pluginName}.js";
+-                      path = "${plugin.package.outPath}/index.js";
+-                    }) cfg.plugins)
+-                  )
+-                );
+-              }
+-              {
+-                name = "plugin-config";
+-                path = toString (
+-                  pkgs.linkFarm "bulwark-plugin-config" (
+-                    map (plugin: {
+-                      name = "${plugin.package.pluginName}.json";
+-                      path = format.generate "${plugin.package.pluginName}.json" plugin.config;
+-                    }) (filter (plugin: plugin.config != { }) cfg.plugins)
+-                  )
+-                );
+-              }
+-            ]
+-            ++ lib.optionals (cfg.admin != null) [
+-              {
+-                name = "admin.json";
+-                path = format.generate "admin.json" cfg.admin;
+-              }
+-            ]
+-          )
+-        );
++        ADMIN_CONFIG_DIR = cfg.admin_config_dir;
+         ADMIN_CONFIG_READONLY = "true";
  
-+  bulwark-themes = recurseIntoAttrs (callPackage ../by-name/bu/bulwark/themes.nix { });
-+
-   cassandra_4 = callPackage ../servers/nosql/cassandra/4.nix {
-     # Effective Cassandra 4.0.2 there is full Java 11 support
-     #  -- https://cassandra.apache.org/doc/latest/cassandra/new/java11.html
+         HOSTNAME = cfg.hostname;
