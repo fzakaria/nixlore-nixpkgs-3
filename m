@@ -1,54 +1,51 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luarocks: use Lua 5.5 by default
-Date: Fri, 16 Oct 2026 00:25:06 +0000
-Message-ID: <574651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luarocks: use Lua 5.5 by default
+Date: Fri, 16 Oct 2026 00:25:07 +0000
+Message-ID: <574651.patch.134c9753ca87@nixpkgs.nixlore.dev>
+In-Reply-To: <574651@nixpkgs.nixlore.dev>
+References: <574651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574651/commits/134c9753ca8794f7eab5176a011ec0f6b8512ca7
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261016002506.IM_41b9dfb11JLWQsRmyEWkXWv-u_9tP-OXIwZJUt5I@z>
 
-Use Lua 5.5 for the ordinary top-level LuaRocks command, so it builds and installs rocks for Lua 5.5 by default. Keep `lua52Packages.luarocks` available and leave the independent `luarocks-nix` generator on Lua 5.2.
-
-Part of #570322.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Build and install rocks for Lua 5.5 with the ordinary top-level command.
+Keep older versioned commands available and leave the independent
+Lua 5.2 package generator unchanged.
 
 Assisted-by: Codex (GPT-6.1-Sol)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574651
-base-commit: 6c81e2f3ed8d6eaddb55146b1f88984b9169238a
+ doc/release-notes/rl-2705.section.md | 3 +++
+ pkgs/top-level/all-packages.nix      | 2 +-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index b4631cf489dc..5cb112a3fad8 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -53,6 +53,9 @@
+ 
+ - `vimPlugins.nvim-treesitter-legacy` has been dropped, as the rewrite (`vimPlugins.nvim-treesitter`) has replaced it.
+ 
++- The top-level `luarocks` package now builds and installs rocks for Lua 5.5 by default instead of Lua 5.2.
++  Use `lua52Packages.luarocks` to keep targeting Lua 5.2.
++
+ - `buildDartApplication` and `buildFlutterApplication` now enable `strictDeps` and `structuredAttrs` by default.
+   The `extraWrapProgramArgs` argument now expects a list rather than a string.
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a82362873bd6..ad0839952b95 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4009,7 +4009,7 @@ with pkgs;
+ 
+   luajit = if stdenv.hostPlatform.isRiscV64 then luajit_openresty else luajit_2_1;
+ 
+-  luarocks = lua52Packages.luarocks;
++  luarocks = lua55Packages.luarocks;
+   luarocks-nix = lua52Packages.luarocks-nix;
+ 
+   ### END OF LUA
