@@ -1,53 +1,99 @@
 From: "Pascal Dietrich" <cameo007@mintux.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] navidrome-unwrapped: 0.65.0 -> 0.66.0
-Date: Fri, 16 Oct 2026 17:47:12 +0000
-Message-ID: <574920.patch.461822a40b5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] bulwark: 1.14.2 -> 1.25.2
+Date: Fri, 16 Oct 2026 17:47:13 +0000
+Message-ID: <574920.patch.553d03cf2b5f@nixpkgs.nixlore.dev>
 In-Reply-To: <574920@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920/commits/461822a40b5f7bb1d3f1af8f74ebb2c6398cd4ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920/commits/553d03cf2b5f00633af6c752921922fd7af775b3
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/na/navidrome-unwrapped/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/bu/bulwark/01-localfont.patch | 23 +++-------------------
+ pkgs/by-name/bu/bulwark/package.nix        |  9 ++++++---
+ 2 files changed, 9 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/by-name/na/navidrome-unwrapped/package.nix b/pkgs/by-name/na/navidrome-unwrapped/package.nix
-index 644a0f68b146..6d2669da58c1 100644
---- a/pkgs/by-name/na/navidrome-unwrapped/package.nix
-+++ b/pkgs/by-name/na/navidrome-unwrapped/package.nix
-@@ -18,19 +18,19 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "navidrome";
--  version = "0.65.0";
-+  version = "0.66.0";
+diff --git a/pkgs/by-name/bu/bulwark/01-localfont.patch b/pkgs/by-name/bu/bulwark/01-localfont.patch
+index 25f91cc1c5e3..66d49f0a0e1d 100644
+--- a/pkgs/by-name/bu/bulwark/01-localfont.patch
++++ b/pkgs/by-name/bu/bulwark/01-localfont.patch
+@@ -1,33 +1,16 @@
+ diff --git a/app/(main)/layout.tsx b/app/(main)/layout.tsx
+-index 445e20cb..c05cc89e 100644
++index 698ffa739..cad99e95e 100644
+ --- a/app/(main)/layout.tsx
+ +++ b/app/(main)/layout.tsx
+ @@ -1,6 +1,6 @@
+  import type { Metadata, Viewport } from "next";
+  import { getLocaleDirection } from "@/i18n/direction";
+--import { Geist, Geist_Mono, Hanken_Grotesk } from "next/font/google";
++-import { Hanken_Grotesk } from "next/font/google";
+ +import localFont from "next/font/local";
+  import { headers } from "next/headers";
+  import { getLocale, getTranslations } from "next-intl/server";
+  import { ServiceWorkerRegistration } from "@/components/service-worker-registration";
+-@@ -30,22 +30,22 @@ async function resolveRequestLocale(): Promise<string> {
+-   return seg ?? (await getLocale());
+- }
+- 
+--const geistSans = Geist({
+-+const geistSans = localFont({
+-+  src: '../fonts/Geist.ttf',
+-   variable: "--font-geist-sans",
+--  subsets: ["latin"],
+- });
+- 
+--const geistMono = Geist_Mono({
+-+const geistMono = localFont({
+-+  src: '../fonts/Geist.ttf',
+-   variable: "--font-geist-mono",
+--  subsets: ["latin"],
+- });
+- 
++@@ -48,9 +48,9 @@ async function resolveRequestLocale(): Promise<string> {
+  // The "Flat fields" theme's family. Not preloaded and no metric-adjusted
+  // fallback: the file is only fetched once that theme renders text in it, and
+  // scripts Hanken does not cover fall through to the theme's system stack.
+diff --git a/pkgs/by-name/bu/bulwark/package.nix b/pkgs/by-name/bu/bulwark/package.nix
+index 535a50344026..5992f3c4e54e 100644
+--- a/pkgs/by-name/bu/bulwark/package.nix
++++ b/pkgs/by-name/bu/bulwark/package.nix
+@@ -10,13 +10,13 @@
+ }:
+ buildNpmPackage (finalAttrs: {
+   pname = "bulwark";
+-  version = "1.14.2";
++  version = "1.25.2";
  
    src = fetchFromGitHub {
-     owner = "navidrome";
-     repo = "navidrome";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-yJtIVKwZ9aqxjwWmSCtMQbbNggYgzHoS0xHY12PsR1M=";
-+    hash = "sha256-dw7nFZeT6OXWJbQhZ2hAJzwdwHH84dXhrqXQHRN5XKE=";
+     owner = "bulwarkmail";
+     repo = "webmail";
+     tag = finalAttrs.version;
+-    hash = "sha256-fVYFas6YWt3IEXPFodduTLDk4jtGUaZpgSGXP7yUZcQ=";
++    hash = "sha256-eR/kVNvHrQBFftAv4KgFNyXgvkRf+wEdWBXA6J6VWDU=";
+     leaveDotGit = true;
+     postFetch = ''
+       cd "$out"
+@@ -24,7 +24,7 @@ buildNpmPackage (finalAttrs: {
+       find "$out" -name .git -print0 | xargs -0 rm -rf
+     '';
    };
+-  npmDepsHash = "sha256-0a/41q/e7h6FdBSJKhVPBHxEFsUdPLaA4yIpptBeQIU=";
++  npmDepsHash = "sha256-YmKQlxiXXvKGiNdVK5MFQ4FPpqyz3gVsNljPHcRC0FI=";
  
    strictDeps = true;
-   __structuredAttrs = true;
  
--  vendorHash = "sha256-VtInoZcG4ehWW4/AcM7+4SDNxFCRPrQ8qrTfQOOFNEg=";
-+  vendorHash = "sha256-3o7Lr3RBvEMZg7YwHobma0UhuZZ272s1taFwvxkTNGc=";
+@@ -50,6 +50,9 @@ buildNpmPackage (finalAttrs: {
+   buildPhase = ''
+     runHook preBuild
  
-   npmRoot = "ui";
++    node scripts/build-pst-worker.mjs
++    node scripts/build-store-worker.mjs
++    node scripts/build-plugin-sandbox.mjs
+     NEXT_TELEMETRY_DISABLED=1 GIT_COMMIT=$(cat COMMIT) node_modules/.bin/next build --webpack
  
-@@ -59,6 +59,7 @@ buildGo127Module (finalAttrs: {
-   excludedPackages = [
-     "plugins"
-     "tools/ctxvariant"
-+    "tools/sqltext"
-   ];
- 
-   ldflags = [
+     runHook postBuild
