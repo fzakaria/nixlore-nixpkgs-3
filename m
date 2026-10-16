@@ -1,92 +1,100 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "Pascal Dietrich" <cameo007@mintux.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] bulwark: 1.14.2 -> 1.25.1, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Fri, 16 Oct 2026 17:47:11 +0000
-Message-ID: <574920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] bulwark: 1.14.2 -> 1.25.1
+Date: Fri, 16 Oct 2026 17:47:12 +0000
+Message-ID: <574920.patch.12ab35655308@nixpkgs.nixlore.dev>
+In-Reply-To: <574920@nixpkgs.nixlore.dev>
+References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920/commits/12ab356553086a716f97ed46fe77925e469059c8
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261016174711.qVRxQm3piJ8rrrAsBlqSfTghAtNDtQLq9OEx5NTZIc8@z>
-
-Update bulwark to 1.25.0
-
-[Changelog v1.15.0](https://github.com/bulwarkmail/webmail/releases/tag/1.15.0)
-[Changelog v1.16.0](https://github.com/bulwarkmail/webmail/releases/tag/1.16.0)
-[Changelog v1.17.0](https://github.com/bulwarkmail/webmail/releases/tag/1.17.0)
-[Changelog v1.17.1](https://github.com/bulwarkmail/webmail/releases/tag/1.17.1)
-[Changelog v1.17.2](https://github.com/bulwarkmail/webmail/releases/tag/1.17.2)
-[Changelog v1.18.0](https://github.com/bulwarkmail/webmail/releases/tag/1.18.0)
-[Changelog v1.19.0](https://github.com/bulwarkmail/webmail/releases/tag/1.19.0)
-[Changelog v1.19.1](https://github.com/bulwarkmail/webmail/releases/tag/1.19.1)
-[Changelog v1.20.0](https://github.com/bulwarkmail/webmail/releases/tag/1.20.0)
-[Changelog v1.21.0](https://github.com/bulwarkmail/webmail/releases/tag/1.21.0)
-[Changelog v1.21.1](https://github.com/bulwarkmail/webmail/releases/tag/1.21.1)
-[Changelog v1.21.2](https://github.com/bulwarkmail/webmail/releases/tag/1.21.2)
-[Changelog v1.21.3](https://github.com/bulwarkmail/webmail/releases/tag/1.21.3)
-[Changelog v1.22.0](https://github.com/bulwarkmail/webmail/releases/tag/1.22.0)
-[Changelog v1.22.1](https://github.com/bulwarkmail/webmail/releases/tag/1.22.1)
-[Changelog v1.22.2](https://github.com/bulwarkmail/webmail/releases/tag/1.22.2)
-[Changelog v1.23.0](https://github.com/bulwarkmail/webmail/releases/tag/1.23.0)
-[Changelog v1.24.0](https://github.com/bulwarkmail/webmail/releases/tag/1.24.0)
-[Changelog v1.25.0](https://github.com/bulwarkmail/webmail/releases/tag/1.25.0)
-[Changelog v1.25.1](https://github.com/bulwarkmail/webmail/releases/tag/1.25.1)
-Diff: [https://github.com/bulwarkmail/webmail/compare/1.14.2...1.25.1](https://github.com/bulwarkmail/webmail/compare/1.14.2...1.25.1)
-
-## Plugins
-
-### Official plugins
-
-Now mostly fetched from GitHub tags and some have been updated to newer versions, unfortunately, there is no changelog.
-
-### pgp-true-end-to-end
-
-Updated to  v2.0.1
-
-[Changelog v2.0.1](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.0.1)
-[Changelog v2.0.2](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.0.2)
-[Changelog v2.0.3](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.0.3)
-[Changelog v2.1.0](https://github.com/paulhenry46/pgp-plugin/releases/tag/2.1.0)
-Diff: [https://github.com/paulhenry46/pgp-plugin/compare/2.0.0...2.1.0](https://github.com/paulhenry46/pgp-plugin/compare/2.0.0...2.1.0)
-
-### New plugins
-
-I added all missing plugins from the official extension store
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Message-ID: <20261016174712.b15oFZxDokNWIf3DmEMyVAVEMvoMQeJhHOgd_VEfxXo@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/574920
-base-commit: 9c33cb95323b1d937f32866478d37edaffd588ad
+ pkgs/by-name/bu/bulwark/01-localfont.patch | 23 +++-------------------
+ pkgs/by-name/bu/bulwark/package.nix        |  9 ++++++---
+ 2 files changed, 9 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/by-name/bu/bulwark/01-localfont.patch b/pkgs/by-name/bu/bulwark/01-localfont.patch
+index 25f91cc1c5e3..66d49f0a0e1d 100644
+--- a/pkgs/by-name/bu/bulwark/01-localfont.patch
++++ b/pkgs/by-name/bu/bulwark/01-localfont.patch
+@@ -1,33 +1,16 @@
+ diff --git a/app/(main)/layout.tsx b/app/(main)/layout.tsx
+-index 445e20cb..c05cc89e 100644
++index 698ffa739..cad99e95e 100644
+ --- a/app/(main)/layout.tsx
+ +++ b/app/(main)/layout.tsx
+ @@ -1,6 +1,6 @@
+  import type { Metadata, Viewport } from "next";
+  import { getLocaleDirection } from "@/i18n/direction";
+--import { Geist, Geist_Mono, Hanken_Grotesk } from "next/font/google";
++-import { Hanken_Grotesk } from "next/font/google";
+ +import localFont from "next/font/local";
+  import { headers } from "next/headers";
+  import { getLocale, getTranslations } from "next-intl/server";
+  import { ServiceWorkerRegistration } from "@/components/service-worker-registration";
+-@@ -30,22 +30,22 @@ async function resolveRequestLocale(): Promise<string> {
+-   return seg ?? (await getLocale());
+- }
+- 
+--const geistSans = Geist({
+-+const geistSans = localFont({
+-+  src: '../fonts/Geist.ttf',
+-   variable: "--font-geist-sans",
+--  subsets: ["latin"],
+- });
+- 
+--const geistMono = Geist_Mono({
+-+const geistMono = localFont({
+-+  src: '../fonts/Geist.ttf',
+-   variable: "--font-geist-mono",
+--  subsets: ["latin"],
+- });
+- 
++@@ -48,9 +48,9 @@ async function resolveRequestLocale(): Promise<string> {
+  // The "Flat fields" theme's family. Not preloaded and no metric-adjusted
+  // fallback: the file is only fetched once that theme renders text in it, and
+  // scripts Hanken does not cover fall through to the theme's system stack.
+diff --git a/pkgs/by-name/bu/bulwark/package.nix b/pkgs/by-name/bu/bulwark/package.nix
+index 535a50344026..66637f1caf09 100644
+--- a/pkgs/by-name/bu/bulwark/package.nix
++++ b/pkgs/by-name/bu/bulwark/package.nix
+@@ -10,13 +10,13 @@
+ }:
+ buildNpmPackage (finalAttrs: {
+   pname = "bulwark";
+-  version = "1.14.2";
++  version = "1.25.1";
+ 
+   src = fetchFromGitHub {
+     owner = "bulwarkmail";
+     repo = "webmail";
+     tag = finalAttrs.version;
+-    hash = "sha256-fVYFas6YWt3IEXPFodduTLDk4jtGUaZpgSGXP7yUZcQ=";
++    hash = "sha256-GF58GIBR6sm04LwLNXoH+zNgIy/OzOge4hK2kSEp8Ns=";
+     leaveDotGit = true;
+     postFetch = ''
+       cd "$out"
+@@ -24,7 +24,7 @@ buildNpmPackage (finalAttrs: {
+       find "$out" -name .git -print0 | xargs -0 rm -rf
+     '';
+   };
+-  npmDepsHash = "sha256-0a/41q/e7h6FdBSJKhVPBHxEFsUdPLaA4yIpptBeQIU=";
++  npmDepsHash = "sha256-NBoSJe5rOPOVdrtaojM5WIC9DxRqp0mAhsNBvcU+qAo=";
+ 
+   strictDeps = true;
+ 
+@@ -50,6 +50,9 @@ buildNpmPackage (finalAttrs: {
+   buildPhase = ''
+     runHook preBuild
+ 
++    node scripts/build-pst-worker.mjs
++    node scripts/build-store-worker.mjs
++    node scripts/build-plugin-sandbox.mjs
+     NEXT_TELEMETRY_DISABLED=1 GIT_COMMIT=$(cat COMMIT) node_modules/.bin/next build --webpack
+ 
+     runHook postBuild
