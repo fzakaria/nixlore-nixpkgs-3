@@ -1,20 +1,16 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] neverball: update to 1.7.0-alpha.3 and add Darwin support
-Date: Fri, 16 Oct 2026 17:10:16 +0000
-Message-ID: <521749.c6220725127@nixpkgs.nixlore.dev>
+Date: Sat, 17 Oct 2026 01:06:34 +0000
+Message-ID: <521749.c6227745124@nixpkgs.nixlore.dev>
 In-Reply-To: <521749@nixpkgs.nixlore.dev>
 References: <521749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521749#issuecomment-6220725127
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521749#issuecomment-6227745124
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261016171016.x119P9QX55Rd8SGMT-0WtPf2Q0KZco5Mk-5qwA18T2o@z>
+Message-ID: <20261017010634._EmYG05ODSTRSfh4mhMiENhyhqLhOc3AHbldq66ycwQ@z>
 
-https://github.com/Neverball/neverball/issues/456
-
-Going to try and talk with them and maybe get a real stable release.
-
-llm-assisted because I used it to fix some conflicts with the package
+Hmm, missed this was already maintainer-reviewed. Feel free to ping me in a week (or I will receive notification when @Rhys-T has had time to look that the updated bump is still good). Code looks good to me.
