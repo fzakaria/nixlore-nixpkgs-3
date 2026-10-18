@@ -1,28 +1,26 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] linuxPackages.nvidiaPackages: build each driver in a scope, expose the userspace tools without a kernel
-Date: Tue, 13 Oct 2026 15:57:45 +0000
-Message-ID: <570177.rc4260954840@nixpkgs.nixlore.dev>
-In-Reply-To: <570177.patch.818ad2ebe185@nixpkgs.nixlore.dev>
-References: <570177@nixpkgs.nixlore.dev> <570177.patch.818ad2ebe185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] linuxPackages.nvidiaPackages: move the driver derivation into binaries.nix, find nvidia-settings data via XDG
+Date: Sun, 18 Oct 2026 13:19:56 +0000
+Message-ID: <519313.rc4307175773@nixpkgs.nixlore.dev>
+In-Reply-To: <519313.patch.48874f244cab@nixpkgs.nixlore.dev>
+References: <519313@nixpkgs.nixlore.dev> <519313.patch.48874f244cab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570177#discussion_r4260954840
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519313#discussion_r4307175773
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261013155745.pVbq4DnqzFmzD7O_6x9rFuhapnLWvtFbHvC0wN6xi4E@z>
+Message-ID: <20261018131956.W0J5UTIUu0Lh8Ja5bIx7h7mu6IXxf5XIC4OeBttaNqc@z>
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -568,12 +601,12 @@ in
-> [...]
-> -              assertion = cfg.gsp.enable -> (cfg.package ? firmware);
-> +              assertion = cfg.gsp.enable -> (nvidia_x11 ? firmware);
->                message = "This version of NVIDIA driver does not provide a GSP firmware.";
->              }
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/settings.nix b/pkgs/os-specific/linux/nvidia-x11/settings.nix
+> @@ -127,8 +128,8 @@ stdenv.mkDerivation {
+>            hash = "sha256-wKuO5CUTUuwYvsP46Pz+6fI0yxLNpZv8qlbL0TFkEFE=";
+>          });
 >  
->              {
-> -              assertion = useOpenModules -> (cfg.package ? open);
-> +              assertion = useOpenModules -> (nvidiaPackages.${cfg.package.branch or "stable"}.open != null);
+> -  postPatch = lib.optionalString nvidia_x11.useProfiles ''
+> -    sed -i 's,/usr/share/nvidia/,${nvidia_x11.bin}/share/nvidia/,g' src/gtk+-2.x/ctkappprofile.c
+> +  postPatch = lib.optionalString useProfiles ''
+> +    sed -i 's,/usr/share/nvidia/,/run/current-system/sw/share/nvidia/,g' src/gtk+-2.x/ctkappprofile.c
 
-This is going to break with `mkDriver` and an old driver version, since `branch` then defaults to the version so it checks `stable` which always has an open module.
+Is it possible to avoid hardcoding NixOS-specific paths in the package? I agree that resolving the documentation based on the running driver is a good idea. Could we try using XDG_DATA_DIRS for the lookup instead? Since NixOS already adds /run/current-system/sw/share there, this would keep the runtime lookup working without tying the package to NixOS or having a store dependency on the driver.
