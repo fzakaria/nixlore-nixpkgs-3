@@ -1,28 +1,28 @@
 From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] linuxPackages.nvidiaPackages: build each driver in a scope, expose the userspace tools without a kernel
-Date: Sun, 18 Oct 2026 04:16:49 +0000
-Message-ID: <570177.rc4305692419@nixpkgs.nixlore.dev>
-In-Reply-To: <570177.rc4260954840@nixpkgs.nixlore.dev>
-References: <570177@nixpkgs.nixlore.dev> <570177.rc4260954840@nixpkgs.nixlore.dev>
+Date: Sun, 18 Oct 2026 04:16:51 +0000
+Message-ID: <570177.rc4305692517@nixpkgs.nixlore.dev>
+In-Reply-To: <570177.rc4260168720@nixpkgs.nixlore.dev>
+References: <570177@nixpkgs.nixlore.dev> <570177.rc4260168720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570177#discussion_r4305692419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570177#discussion_r4305692517
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261018041649.uCN4gpvE13rlF8vAAZEUkWi_2Bu953ENhkE7vUJeF_U@z>
+Message-ID: <20261018041651.q7zXYj-JXqLTvL9fsT3hd32fVAY03sR-TRa-tIN4cTU@z>
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -568,12 +601,12 @@ in
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+> @@ -1,290 +1,288 @@
 > [...]
-> -              assertion = cfg.gsp.enable -> (cfg.package ? firmware);
-> +              assertion = cfg.gsp.enable -> (nvidia_x11 ? firmware);
->                message = "This version of NVIDIA driver does not provide a GSP firmware.";
->              }
->  
->              {
-> -              assertion = useOpenModules -> (cfg.package ? open);
-> +              assertion = useOpenModules -> (nvidiaPackages.${cfg.package.branch or "stable"}.open != null);
+> -    callPackage imported {
+> -      lib32 =
+> -        (pkgsi686Linux.callPackage imported {
+> -          libsOnly = true;
+> -        }).out;
+> +assert kernel != null -> kernelModuleMakeFlags != [ ];
+> +
+> +lib.makeScope newScope (
 
-Handled by `kernelBranch`, which looks the branch up in `config.boot.kernelPackages.nvidiaPackages` and throws naming `mkDriver` otherwise, plus the assertion that ties the two branches together.
+The `branches` list feeds `lib.genAttrs` for `nvidiaModules` and the branch enum in the module, and it carries `mkDriver`, so it is not only for the aliases.
