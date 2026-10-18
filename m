@@ -1,45 +1,86 @@
 From: "Augustin Trancart" <augustin.trancart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rasterio: 0.23.0 -> 0.25.2
-Date: Wed, 23 Dec 2026 00:12:56 +0000
-Message-ID: <606217.patch.95a4c7529d95@nixpkgs.nixlore.dev>
-In-Reply-To: <606217@nixpkgs.nixlore.dev>
-References: <606217@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.rio-tiler: 9.4.7 -> 9.6.1
+Date: Sun, 18 Oct 2026 20:20:38 +0000
+Message-ID: <575738.patch.c96983cad99f@nixpkgs.nixlore.dev>
+In-Reply-To: <575738@nixpkgs.nixlore.dev>
+References: <575738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606217/commits/95a4c7529d95ff1610005cabb5aa914266763f76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575738/commits/c96983cad99f4452ddf25627e180385d5a69391e
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rasterio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/rio-tiler/default.nix      | 21 ++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rasterio/default.nix b/pkgs/development/python-modules/rasterio/default.nix
-index bf2a9d662894..afcc409b7a54 100644
---- a/pkgs/development/python-modules/rasterio/default.nix
-+++ b/pkgs/development/python-modules/rasterio/default.nix
-@@ -38,19 +38,19 @@
+diff --git a/pkgs/development/python-modules/rio-tiler/default.nix b/pkgs/development/python-modules/rio-tiler/default.nix
+index 3b80ed78f1ed..a55562059d46 100644
+--- a/pkgs/development/python-modules/rio-tiler/default.nix
++++ b/pkgs/development/python-modules/rio-tiler/default.nix
+@@ -12,6 +12,7 @@
+   h5netcdf,
+   hatchling,
+   httpx2,
++  isochron,
+   morecantile,
+   numexpr,
+   numpy,
+@@ -22,19 +23,20 @@
+   rasterio,
+   rioxarray,
+   typing-extensions,
++  xarray,
+   zarr,
+ }:
  
- buildPythonPackage rec {
-   pname = "rasterio";
--  version = "1.5.1";
-+  version = "1.5.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "rio-tiler";
+-  version = "9.4.7";
++  version = "9.6.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "rasterio";
-     repo = "rasterio";
-     tag = version;
--    hash = "sha256-sg7c18+Gd6KObPQS7h9Jwj5iXUx5Cz1lcKSRERDMdL0=";
-+    hash = "sha256-FqHGsHnGgckYHmCg9ZTpvxEEC2hq8LmYeLAG0c3ZuvE=";
+     owner = "cogeotiff";
+     repo = "rio-tiler";
+     tag = finalAttrs.version;
+-    hash = "sha256-Me5RMVB5ZHokrT5tNROZmXhN16f30f+Y0vPvpj5H4zM=";
++    hash = "sha256-zn2bzICIiUYIDWL55Kp9w+T7X6D8an5H4GjXE/oL9Q4=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "cython>=3.1,<=3.2" cython
-+      --replace-fail "cython>=3.1,<=3.3" cython
-   '';
+   build-system = [ hatchling ];
+@@ -55,11 +57,20 @@ buildPythonPackage (finalAttrs: {
  
-   build-system = [
+   optional-dependencies = {
+     s3 = [ boto3 ];
+-    xarray = [ rioxarray ];
++    xarray = [
++      xarray
++      rioxarray
++    ];
+     zarr = [
++      isochron
+       obstore
+       zarr
+     ];
++    geoarray = [
++      isochron
++      rioxarray
++      xarray
++    ];
+     geotiff = [
+       async-geotiff
+       obstore
+@@ -87,6 +98,10 @@ buildPythonPackage (finalAttrs: {
+ 
+     # test is failing on aarch64
+     "test_geoxarray_reader"
++
++    # fixed in v10, not really possible to backport
++    "test_geozarr_reader"
++    "test_geozarr_reader_async"
+   ];
+ 
+   meta = {
