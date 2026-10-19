@@ -1,44 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whitebophir: 1.19.1 -> 2.18.64
-Date: Sat, 17 Oct 2026 18:32:47 +0000
-Message-ID: <575352.patch.c18196400231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitebophir: 1.19.1 -> 2.18.64
+Date: Mon, 19 Oct 2026 23:34:33 +0000
+Message-ID: <575352.c6279699772@nixpkgs.nixlore.dev>
 In-Reply-To: <575352@nixpkgs.nixlore.dev>
 References: <575352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575352/commits/c18196400231a2948dda3f71ae4459ae9620ed9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575352#issuecomment-6279699772
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261019233433._1i_Q6I_-4AjomfcLmvmEO1VM8P0-ZDlCZ3VtPR_ZmQ@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`549b733`](https://github.com/Defelo/nixpkgs-review-gha/commit/549b73320b214df7a1899e17a73e651bd3f003ef))
+
+Command: `nixpkgs-review pr 575352`
+Commit: [`2d6805cb677e7153b67cb076fffb2edc33ef739c`](https://github.com/NixOS/nixpkgs/commit/2d6805cb677e7153b67cb076fffb2edc33ef739c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d6805cb677e7153b67cb076fffb2edc33ef739c..pull/575352/head))
+Merge: [`a7ebaef79269b11bc9af4aaf544906f31de0696c`](https://github.com/NixOS/nixpkgs/commit/a7ebaef79269b11bc9af4aaf544906f31de0696c)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39341367618/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/dnqdadpijn9fly2an6madvii4z90qdi9-whitebophir-2.18.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/vh18d5a8y5zz4j26n09nzmx16v6irlnv-whitebophir-2.18.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/7q52g3vcd9cikpsvqivqamyvpd86d7kh-whitebophir-2.18.2
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- whitebophir
 
 ---
- pkgs/by-name/wh/whitebophir/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/wh/whitebophir/package.nix b/pkgs/by-name/wh/whitebophir/package.nix
-index a25476bba334..becfbc30bcff 100644
---- a/pkgs/by-name/wh/whitebophir/package.nix
-+++ b/pkgs/by-name/wh/whitebophir/package.nix
-@@ -8,18 +8,18 @@
- 
- buildNpmPackage rec {
-   pname = "whitebophir";
--  version = "1.19.1";
-+  version = "2.18.64";
- 
-   src = fetchFromGitHub {
-     owner = "lovasoa";
-     repo = "whitebophir";
-     rev = "v${version}";
--    hash = "sha256-4T7s9WrpyHVPcw0QY0C0sczDJYKzA4bAAfEv8q2pOy4=";
-+    hash = "sha256-sCKSzld/T2E/LVuZDOKERZFJQD5Scupj++WooTlinVc=";
-   };
- 
-   inherit nodejs;
- 
--  npmDepsHash = "sha256-mKDkkX7vWrnfEg1D65bqn/MtyUS0DKjTtkDW6ebso7g=";
-+  npmDepsHash = "sha256-iZ+wKusCb4Nv9yD8vHO7jf5NYPoCAQsdkbosl6VvZxk=";
- 
-   # geckodriver tries to access network
-   npmFlags = [ "--ignore-scripts" ];
+  :white_check_mark: 1 package built:
+
+- whitebophir
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- whitebophir
