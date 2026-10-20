@@ -1,17 +1,17 @@
-From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sable-desktop: init at 26.12.3
-Date: Tue, 20 Oct 2026 13:54:27 +0000
-Message-ID: <573087.rc4325775279@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2026 16:54:23 +0000
+Message-ID: <573087.rc4327741093@nixpkgs.nixlore.dev>
 In-Reply-To: <573087.rc4323653580@nixpkgs.nixlore.dev>
 References: <573087@nixpkgs.nixlore.dev> <573087.rc4323653580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#discussion_r4325775279
-X-GitHub-Login: LashaKamadadze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#discussion_r4327741093
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261020135427.8LKBE70ggvktG7BJnRaBQLYwIkkix_Trf5NztXzOPN8@z>
+Message-ID: <20261020165423.jEHVFxIcpDmIzjGHCze7yp0z6Ad5m0jn31QICM2mFoo@z>
 
 > diff --git a/pkgs/by-name/sa/sable-desktop/package.nix b/pkgs/by-name/sa/sable-desktop/package.nix
 > @@ -0,0 +1,250 @@
@@ -25,6 +25,4 @@ Message-ID: <20261020135427.8LKBE70ggvktG7BJnRaBQLYwIkkix_Trf5NztXzOPN8@z>
 > +    };
 > +  };
 
-Thanks, makes sense. I dropped the pin: it now uses `cef-binary` from nixpkgs and removes the version check in cef-dll-sys's `build.rs`, the same way graphite does. `update.sh` is now just nix-update.
-
-Tested against CEF 154.0.34 (`cef-binary` with #571896 applied): login, encrypted messages, voice messages and calls all work, with GPU acceleration.
+Well problem with this PR and that PR you mentioned is that CEF is at 151. It needs to be updated.
