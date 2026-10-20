@@ -1,43 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dutctl: 1.0.0-alpha.4-unstable-2026-09-29 -> 1.0.0-beta.2-unstable-2026-12-14
-Date: Sun, 11 Oct 2026 11:34:27 +0000
-Message-ID: <572778.patch.693362e00972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dutctl: 1.0.0-alpha.4-unstable-2026-09-29 -> 1.0.0-beta.2-unstable-2026-12-14
+Date: Tue, 20 Oct 2026 15:42:57 +0000
+Message-ID: <572778.c6294848816@nixpkgs.nixlore.dev>
 In-Reply-To: <572778@nixpkgs.nixlore.dev>
 References: <572778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572778/commits/693362e00972cb7c8b9e12308abb3b865b3375f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572778#issuecomment-6294848816
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261020154257.SVJ02wh9DJwDh65LqknbyyyGixYxg-NcUNBRRHEPbng@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`549b733`](https://github.com/Defelo/nixpkgs-review-gha/commit/549b73320b214df7a1899e17a73e651bd3f003ef))
+
+Command: `nixpkgs-review pr 572778`
+Commit: [`beb1f9758a80d066e3c563552f8a373c1de986b9`](https://github.com/NixOS/nixpkgs/commit/beb1f9758a80d066e3c563552f8a373c1de986b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/beb1f9758a80d066e3c563552f8a373c1de986b9..pull/572778/head))
+Merge: [`36c67e9e0ed5fe6e8d8a2a5b75e1b7cd69e82dfd`](https://github.com/NixOS/nixpkgs/commit/36c67e9e0ed5fe6e8d8a2a5b75e1b7cd69e82dfd)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39450041800/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/fcxhvk5qcij86xnm3nnn8pdm1ny9l6ly-dutctl-1.0.0-alpha.5-unstable-2026-10-06
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/9jxh6s5i4k07dz3wx5j3g3qwyi96pla9-dutctl-1.0.0-alpha.5-unstable-2026-10-06
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/nhbfdylgij0zsydvqj4h801fhfzxdpvk-dutctl-1.0.0-alpha.5-unstable-2026-10-06
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dutctl
 
 ---
- pkgs/by-name/du/dutctl/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/du/dutctl/package.nix b/pkgs/by-name/du/dutctl/package.nix
-index 26f0227d9678..afd984a41210 100644
---- a/pkgs/by-name/du/dutctl/package.nix
-+++ b/pkgs/by-name/du/dutctl/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dutctl";
--  version = "1.0.0-alpha.4-unstable-2026-09-29";
-+  version = "1.0.0-beta.2-unstable-2026-12-14";
- 
-   src = fetchFromGitHub {
-     owner = "BlindspotSoftware";
-     repo = "dutctl";
--    rev = "f2d2aec5ad1f54b4380ab2b1d8c3aa4d270fd5d5";
--    hash = "sha256-SbPOoaH0qOJMYEX73RxQuY0vwnMiw2Aez2BN3Eb0kr8=";
-+    rev = "2d144514eff1cff58d19c2197b28e89e533e596d";
-+    hash = "sha256-xpwcc1TwONz37+BX9iZth9p+Ite7ZzK1Iwr7m0u4vZ8=";
-   };
- 
--  vendorHash = "sha256-trdOZfYUbw11/OT168WYyYGkwXkosSnL8h8z3tN9um0=";
-+  vendorHash = "sha256-olOuxSFFAcGxsJRsRJM+WpclrAPDOmtz3f/Vo6ld5SM=";
- 
-   ldflags = [
-     "-s"
+  :white_check_mark: 1 package built:
+
+- dutctl
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dutctl
