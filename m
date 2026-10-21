@@ -1,64 +1,180 @@
-From: "mtul0729" <mtul0729@users.noreply.github.com>
+From: "myul" <hdx0729@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dashbeam: init at 0.7.4
-Date: Wed, 21 Oct 2026 09:43:17 +0000
-Message-ID: <576756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dashbeam: init at 0.7.2
+Date: Wed, 21 Oct 2026 09:43:18 +0000
+Message-ID: <576756.patch.a5d4c15d6fa6@nixpkgs.nixlore.dev>
+In-Reply-To: <576756@nixpkgs.nixlore.dev>
+References: <576756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576756/commits/a5d4c15d6fa612228a823be7969ef804f0ecf923
 X-GitHub-Login: mtul0729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261021094317.5TCH1pgJIoOqzxWAa-lRg5e1xnt43RDY3bta3ii9kZs@z>
+Message-ID: <20261021094318.0xdVZeOFGzzRDnlDp6UJJQjdhIeAhJz5F9WTBLYirz0@z>
 
-Adds `dashbeam` and `dashbeam.cli`, both built from the same `v0.7.4` source. `dashbeam` is the
-Tauri 2 desktop application and installs `dashbeam-gui`; `dashbeam.cli` packages the `dashbeam-cli`
-command and MCP server from the `engine/` Cargo workspace and installs `dashbeam`. The top-level
-`dashbeam-cli` attribute aliases `dashbeam.cli`, so the CLI is visible to attribute-based build and
-cache traversal without creating a second derivation.
+P2P file transfer with NAT hole punching on top of iroh, built from source as a Tauri 2
+application.
 
-P2P file transfer with NAT hole punching on top of iroh. Homepage:
-https://github.com/tonyantony300/dashbeam
+- cargoHash rather than cargoLock: reading Cargo.lock out of src would make the derivation
+  depend on a derivation.
+- buildAndTestSubdir = finalAttrs.cargoRoot: cargo-tauri.hook only points CARGO_TARGET_DIR at
+  ./target when this is set, and installs the bundle from there.
+- The updater endpoint list is emptied rather than removed: the plugin panics at startup when
+  the key is missing, and an empty list leaves it with nothing to download. Updates go through
+  nix-update.
+- beforeBuildCommand drops build:wasm: the wasm bridge only serves the browser build, and vite
+  aliases it to a stub otherwise.
+- libappindicator-sys dlopen()s libayatana-appindicator3.so.1, so no RPATH is generated for it;
+  the wrapper puts it on LD_LIBRARY_PATH.
+- The bundle names the product DashBeam; postInstall renames it to dashbeam.
 
-Disclosure: prepared with Codex CLI 0.177.4 (model auto/deepseek-v4.1-flash); reviewed by the
-responsible person before submission. The commits carry the corresponding `Assisted-by:` trailers.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-Nothing is ticked that was not done: `dashbeam-gui` was started under Xvfb and `dashbeam --version`
-and `--help` were exercised, `nixpkgs-review` built this on both Linux platforms, and no
-`passthru.tests` or NixOS test exists for it yet.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: CodeBuddy Code 2.171.0 (model auto/hy4-preview)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576756
-base-commit: 8a36b62ab411643d39a472196d1e2edd642fae5b
+ pkgs/by-name/da/dashbeam/package.nix | 137 +++++++++++++++++++++++++++
+ 1 file changed, 137 insertions(+)
+ create mode 100644 pkgs/by-name/da/dashbeam/package.nix
+
+diff --git a/pkgs/by-name/da/dashbeam/package.nix b/pkgs/by-name/da/dashbeam/package.nix
+new file mode 100644
+index 000000000000..b1f49d22a903
+--- /dev/null
++++ b/pkgs/by-name/da/dashbeam/package.nix
+@@ -0,0 +1,137 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  cargo-tauri,
++  pkg-config,
++  wrapGAppsHook3,
++  nodejs_22,
++  pnpm_10,
++  fetchPnpmDeps,
++  pnpmConfigHook,
++  jq,
++  gtk3,
++  webkitgtk_4_1,
++  libsoup_3,
++  glib-networking,
++  openssl,
++  libayatana-appindicator,
++  librsvg,
++  dbus,
++  gdk-pixbuf,
++  at-spi2-atk,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "dashbeam";
++  version = "0.7.2";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "tonyantony300";
++    repo = "dashbeam";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-5dcG2Hw+dI/UGY0wbxJW3AGq29Wpx+FHh+s90667Lco=";
++  };
++
++  # The Cargo workspace lives in src-tauri/; engine/ is a path dependency of it.
++  # cargo-tauri.hook only points CARGO_TARGET_DIR at ./target when this is set,
++  # and its install step reads $targetDir/bundle/deb/*/data/usr -- without it the
++  # artifacts land in src-tauri/target and that glob matches nothing.
++  cargoRoot = "src-tauri";
++  buildAndTestSubdir = finalAttrs.cargoRoot;
++  cargoHash = "sha256-7g4LlSm+/FOgE0awN9HQ8AtPCk+UnVghWqDIGpuBLGA=";
++
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname version src;
++    pnpm = pnpm_10;
++    fetcherVersion = 4;
++    hash = "sha256-oDk6jPkDz84Bsxpp0tkuYzAf0XGLMZEecCu1nxdV3D0=";
++  };
++
++  nativeBuildInputs = [
++    cargo-tauri.hook
++    pkg-config
++    wrapGAppsHook3
++    nodejs_22
++    pnpm_10
++    pnpmConfigHook
++    jq
++  ];
++
++  buildInputs = [
++    gtk3
++    webkitgtk_4_1
++    libsoup_3
++    glib-networking # TLS inside the webview
++    openssl # reqwest, via default-tls
++    libayatana-appindicator # tray-icon feature
++    librsvg
++    dbus # tray and notifications
++    gdk-pixbuf
++    at-spi2-atk
++  ];
++
++  postPatch = ''
++    # Upstream's beforeBuildCommand also runs `pnpm run build:wasm`, which compiles
++    # the wasm-bridge crate for wasm32 and requires wasm-bindgen. That bridge only
++    # serves the browser build: vite.config.ts aliases `wasm-bridge-engine` to
++    # frontend/src/wasm/wasm-bridge-stub.ts unless the mode is `web`. Skip it.
++    #
++    # The updater must not reach upstream. Emptying the endpoint list keeps the
++    # plugin's config deserialisable (removing the key entirely makes the plugin
++    # panic at startup) while leaving it with nowhere to download from — its
++    # self-update would write into the store, which cannot work. Updates go
++    # through nix-update.
++    jq '
++      .build.beforeBuildCommand = "pnpm run build"
++      | .plugins.updater.endpoints = []
++      | .bundle.createUpdaterArtifacts = false
++    ' src-tauri/tauri.conf.json > tauri.conf.json.tmp
++    mv tauri.conf.json.tmp src-tauri/tauri.conf.json
++  '';
++
++  # libappindicator-sys dlopen()s libayatana-appindicator3.so.1 when the tray is
++  # set up, so the library never shows up in DT_NEEDED and no RPATH is generated
++  # for it. Without it the binary panics right after the window is created; the
++  # wrapper puts the directory on LD_LIBRARY_PATH, which dlopen() always honours.
++  preFixup = ''
++    gappsWrapperArgs+=(--suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libayatana-appindicator ]}")
++  '';
++
++  # cargo-tauri.hook installs $targetDir/bundle/deb/*/data/usr into $out itself.
++  # Only the product name is left to fix: the bundle calls it "DashBeam".
++  postInstall = ''
++    if [ -e $out/bin/DashBeam ]; then
++      mv $out/bin/DashBeam $out/bin/dashbeam
++    fi
++    if [ -e $out/share/applications/DashBeam.desktop ]; then
++      substituteInPlace $out/share/applications/DashBeam.desktop \
++        --replace-fail "Exec=DashBeam" "Exec=dashbeam" \
++        --replace-fail "Icon=DashBeam" "Icon=dashbeam"
++      mv $out/share/applications/DashBeam.desktop $out/share/applications/dashbeam.desktop
++    fi
++    for dir in $out/share/icons/hicolor/*/apps; do
++      if [ -e "$dir/DashBeam.png" ]; then
++        mv "$dir/DashBeam.png" "$dir/dashbeam.png"
++      fi
++    done
++  '';
++
++  # The test suite starts real child processes and dials real iroh relays.
++  doCheck = false;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "P2P file transfer with NAT hole punching, built on iroh";
++    homepage = "https://github.com/tonyantony300/dashbeam";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ myul ];
++    mainProgram = "dashbeam";
++    platforms = lib.platforms.linux;
++    sourceProvenance = with lib.sourceTypes; [ fromSource ];
++  };
++})
