@@ -1,88 +1,60 @@
 From: "mtul0729" <mtul0729@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dashbeam: init at 0.7.4
-Date: Wed, 21 Oct 2026 09:43:17 +0000
-Message-ID: <576756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dashbeam: init at 0.7.4
+Date: Wed, 21 Oct 2026 11:13:46 +0000
+Message-ID: <576756.c6314539943@nixpkgs.nixlore.dev>
+In-Reply-To: <576756@nixpkgs.nixlore.dev>
+References: <576756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576756#issuecomment-6314539943
 X-GitHub-Login: mtul0729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261021094317.aqYQLz0V-2vpC7iyQZl-EvznNikHZnnzfE8gqc91Qvw@z>
+Message-ID: <20261021111346.xbnH33Ds72ivGsVw4YVs4ICKTZVHH6XdV5AwMuPFRI0@z>
 
-Adds `dashbeam` and `dashbeam.cli`, both built from the same `v0.7.4` source. `dashbeam` is the
-Tauri 2 desktop application and installs `dashbeam-gui`; `dashbeam.cli` packages the `dashbeam-cli`
-command and MCP server from the `engine/` Cargo workspace and installs `dashbeam`. The top-level
-`dashbeam-cli` attribute aliases `dashbeam.cli`, so the CLI is visible to attribute-based build and
-cache traversal without creating a second derivation.
+## :white_check_mark: `nixpkgs-review` result
 
-P2P file transfer with NAT hole punching on top of iroh. Homepage:
-https://github.com/tonyantony300/dashbeam
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
 
-The agent CLI is part of the upstream 0.7.4 release, so this no longer carries the earlier
-`agent-cli.patch`.
+Command: `nixpkgs-review pr 576756`
+Commit: [`9f7385c5262fff0cb17d55ab87feec58058a0da3`](https://github.com/NixOS/nixpkgs/commit/9f7385c5262fff0cb17d55ab87feec58058a0da3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9f7385c5262fff0cb17d55ab87feec58058a0da3..pull/576756/head))
+Merge: [`e4eced0012afe6cf9319df14362402ed6cadff17`](https://github.com/NixOS/nixpkgs/commit/e4eced0012afe6cf9319df14362402ed6cadff17)
 
-Notes on the packaging:
+Logs: https://github.com/mtul0729/nixpkgs-review-gha/actions/runs/39587502603/attempts/1
 
-- `cargoHash` instead of `cargoLock.lockFile` from `src`: the latter would make the derivation
-  depend on a derivation.
-- The CLI builds the `dashbeam-cli` package from the `engine/` Cargo workspace and has its own
-  `cargoHash`.
-- `buildAndTestSubdir = finalAttrs.cargoRoot`: `cargo-tauri.hook` only points CARGO_TARGET_DIR
-  at ./target when this is set, and installs the bundle from there.
-- The updater endpoint list is emptied rather than removed: the plugin panics at startup when the
-  key is missing, and an empty list leaves it with nothing to download. Updates go through
-  `nix-update` (`passthru.updateScript`).
-- `beforeBuildCommand` drops `build:wasm`: the wasm bridge only serves the browser build, and
-  vite aliases it to a stub otherwise.
-- `libappindicator-sys` dlopen()s libayatana-appindicator3.so.1, so no RPATH is generated for it;
-  the wrapper puts it on LD_LIBRARY_PATH.
-- The bundle names the product DashBeam; `postInstall` renames the application executable to
-  `dashbeam-gui` and makes the desktop entry and icons use `dashbeam`.
+Download packages from cache:
 
-Linux only (`meta.platforms = lib.platforms.linux`): the build needs webkitgtk and the tray
-needs libayatana-appindicator.
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://mtul.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    mtul.cachix.org-1:WEuapLtfyNPLkcCbwQh3jLxVwEwQNcDXhru9lbuhDlo=
+  ' \
+  /nix/store/8r95khhw7rcf1jp0p5wkq7sl01rmzlqk-dashbeam-0.7.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://mtul.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    mtul.cachix.org-1:WEuapLtfyNPLkcCbwQh3jLxVwEwQNcDXhru9lbuhDlo=
+  ' \
+  /nix/store/zbdsqv561yrgajl1w08rv5f3xgffsav2-dashbeam-0.7.2
+```
+---
+### `x86_64-linux`
 
-Disclosure: prepared with Codex CLI 0.177.4 (model auto/deepseek-v4.1-flash); reviewed by the
-responsible person before submission. The commits carry the corresponding `Assisted-by:` trailers.
+  :white_check_mark: 1 package built:
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-Nothing is ticked that was not done: `dashbeam-gui` was started under Xvfb and `dashbeam --version`
-and `--help` were exercised, `nixpkgs-review` built this on both Linux platforms, and no
-`passthru.tests` or NixOS test exists for it yet.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+- dashbeam
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576756
-base-commit: 8a36b62ab411643d39a472196d1e2edd642fae5b
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dashbeam
