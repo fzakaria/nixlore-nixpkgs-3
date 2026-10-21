@@ -1,56 +1,114 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "Guillaume Fournier" <me@guif.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mitos: init at 0.4.0
-Date: Wed, 21 Oct 2026 09:06:06 +0000
-Message-ID: <576743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mitos-unwrapped: init at 0.4.0
+Date: Wed, 21 Oct 2026 09:06:07 +0000
+Message-ID: <576743.patch.5bb7f72f8e4c@nixpkgs.nixlore.dev>
+In-Reply-To: <576743@nixpkgs.nixlore.dev>
+References: <576743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743/commits/5bb7f72f8e4cf44dcbf4cd3e8e4a67e1cba73152
 X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261021090606.4xXNgMx2nt8uFOlhw8SzYLiV-f1HOxcbyoow2YZ3MHI@z>
-
-This will add [mitos](https://github.com/mitos-editor/mitos), a fork from [helix](https://github.com/helix-editor/helix). Its relatively young but looks promising.
-
-Currently Mitos ships 309 grammars. We only have 295 in nixpkgs. For this reason we build the missing ones in mitos directly. In Future we should create dedicated packages.
-The `sudoers` grammar is excluded for now: its repository uses SHA-256 commit hashes, which nurl and Nix's git fetcher can't fetch yet. The remaining 13 are built in mitos.
-Also I have split it in two packages `mitos-unwrapped` which ships only the mitos binary and `mitos` which bundles the binary with grammars. `mitos-unwrapped` skips grammar related tests.
-
-I will maintain this package since I use helix on daily basis and will switch if mitos succeed.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576743
-base-commit: d03620059790458378de27cb3a0330e0edc74fcd
+ pkgs/by-name/mi/mitos-unwrapped/package.nix | 89 +++++++++++++++++++++
+ 1 file changed, 89 insertions(+)
+ create mode 100644 pkgs/by-name/mi/mitos-unwrapped/package.nix
+
+diff --git a/pkgs/by-name/mi/mitos-unwrapped/package.nix b/pkgs/by-name/mi/mitos-unwrapped/package.nix
+new file mode 100644
+index 000000000000..007c594df7d5
+--- /dev/null
++++ b/pkgs/by-name/mi/mitos-unwrapped/package.nix
+@@ -0,0 +1,89 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  runCommand,
++  installShellFiles,
++  copyDesktopItems,
++  pkg-config,
++  aws-lc,
++  git,
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "mitos-unwrapped";
++  version = "0.4.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "mitos-editor";
++    repo = "mitos";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-CELZL9dEBaVV1/UKiHG6ZQTIXRnooIIOC6X4vMu5y5I=";
++  };
++
++  cargoHash = "sha256-GCUg2ZAnSnO9gY/zv8AjlrF+U7+FaYZul5LJnA8HHj4=";
++
++  nativeBuildInputs = [
++    installShellFiles
++    copyDesktopItems
++    pkg-config
++  ];
++  buildInputs = [ aws-lc ];
++  nativeCheckInputs = [ git ];
++  useNextest = true;
++
++  # these need grammars, which are only added by the mitos wrapper
++  checkFlags =
++    lib.concatMap
++      (t: [
++        "--skip"
++        t
++      ])
++      [
++        "application::render::tests::opening_a_file_publishes_ready_syntax_before_input_frame"
++        "application::render::tests::ready_syntax_is_published_before_first_frame"
++        "application::render::tests::syntax_finishing_during_grace_is_in_the_first_frame"
++        "application::render::tests::syntax_grace_includes_newly_visible_unfocused_splits"
++        "ui::editor::render::syntax_cache::rendering_tests::publication_and_geometry_changes_match_fresh_rendering"
++        "ui::markdown::tests::code_spans_preserve_unicode_overlays_tabs_and_line_endings"
++        "ui::picker::preview::syntax_preview_tests::cached_previews_refresh_language_resources_and_ignore_old_results"
++        "ui::picker::preview::syntax_preview_tests::changing_selection_cancels_the_previous_preview_and_allows_returning"
++        "ui::picker::preview::syntax_preview_tests::preview_highlights_after_50_ms_without_restarting_or_switching_queues"
++        "ui::picker::preview::syntax_preview_tests::queued_results_cannot_publish_to_hidden_or_replaced_previews"
++        "ui::picker::preview::syntax_preview_tests::replacement_preserves_highlighted_preview"
++      ];
++
++  env = {
++    # don't fetch grammars in build.rs
++    MITOS_DISABLE_AUTO_GRAMMAR_BUILD = "1";
++    # adds a `#:schema` line pointing at this release's JSON schemas
++    MITOS_SCHEMA_RELEASE_TAG = finalAttrs.src.tag;
++    # copy only runtime/ to keep the source out of the closure
++    MITOS_DEFAULT_RUNTIME = runCommand "mitos-default-runtime" { } ''
++      cp -r --no-preserve=mode ${finalAttrs.src}/runtime $out
++      rm -rf $out/grammars
++    '';
++  };
++
++  desktopItems = [ "${finalAttrs.src}/contrib/Mitos.desktop" ];
++
++  postInstall = ''
++    installShellCompletion contrib/completion/ms.{bash,fish,zsh}
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  meta = {
++    description = "Fast and minimal modal text editor, forked from Helix";
++    homepage = "https://github.com/mitos-editor/mitos";
++    changelog = "https://github.com/mitos-editor/mitos/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.mpl20;
++    mainProgram = "ms";
++    maintainers = with lib.maintainers; [ giomf ];
++  };
++})
