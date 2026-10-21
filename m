@@ -1,79 +1,56 @@
-From: "dontlookherepls" <dontlookherepls@users.noreply.github.com>
+From: "giomf" <giomf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: iosevka 34.9.2
-Date: Mon, 28 Dec 2026 07:07:24 +0000
-Message-ID: <607212.c8142401034@nixpkgs.nixlore.dev>
-In-Reply-To: <607212@nixpkgs.nixlore.dev>
-References: <607212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mitos: init at 0.4.0
+Date: Wed, 21 Oct 2026 09:06:06 +0000
+Message-ID: <576743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607212#issuecomment-8142401034
-X-GitHub-Login: dontlookherepls
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743
+X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261021090606.MzlTDpFkPWcNNFHYW7WHmGDr4hGjCbdHmN5hzOVb2cI@z>
 
-Still getting build errors:
+This will add [mitos](https://github.com/mitos-editor/mitos), a fork from [helix](https://github.com/helix-editor/helix). Its relatively young but looks promising.
 
-```nix
+Currently Mitos ships 309 grammars. We only have 295 in nixpkgs. For this reason we build the missing ones in mitos directly. In Future we should create dedicated packages.
+The `sudoers` grammar is excluded for now: its repository uses SHA-256 commit hashes, which nurl and Nix's git fetcher can't fetch yet. The remaining 13 are built in mitos.
+Also I have split it in two packages `mitos-unwrapped` which ships only the mitos binary and `mitos` which bundles the binary with grammars. `mitos-unwrapped` skips grammar related tests.
 
-error: Cannot build '/nix/store/l80pjih5f2pxin7b556vdm0kzqz4kw23-Iosevka-34.9.2.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/rnz2ssq0pbqvswhlcnlc7qp330yhmhyv-Iosevka-34.9.2
-       Last 25 log lines:
-       > node_modules/verda/node_modules/which/bin/which.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/q723lv45zg1xy7881wpqwi21savb1cmm-nodejs-27.0.0-alpha.0.5.0/bin/node"
-       > node_modules/otb-ttc-bundle/bin/otb-ttc-bundle: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/q723lv45zg1xy7881wpqwi21savb1cmm-nodejs-27.0.0-alpha.0.5.0/bin/node"
-       > node_modules/@biomejs/biome/bin/biome: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/q723lv45zg1xy7881wpqwi21savb1cmm-nodejs-27.0.0-alpha.0.5.0/bin/node"
-       > node_modules/escodegen/bin/escodegen.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/q723lv45zg1xy7881wpqwi21savb1cmm-nodejs-27.0.0-alpha.0.5.0/bin/node"
-       > node_modules/escodegen/bin/esgenerate.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/q723lv45zg1xy7881wpqwi21savb1cmm-nodejs-27.0.0-alpha.0.5.0/bin/node"
-       > npm warn Unknown env config "nodedir". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
-       > npm warn Unknown env config "platform". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
-       > npm warn Unknown env config "arch". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
-       > rebuilt dependencies successfully
-       > patching script interpreter paths in node_modules
-       > Finished npmConfigHook
-       > patchPhase completed in 37 seconds
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > Running phase: buildPhase
-       > npm warn "ttf::Iosevka" is being parsed as a normal command line argument.
-       > npm warn Unknown env config "nodedir". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
-       > npm warn Unknown env config "platform". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
-       > npm warn Unknown env config "arch". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
-       > npm error code EUNKNOWNCONFIG
-       > npm error Unknown cli flag:
-       > npm error   - --targets
-       > npm error Run `npm help config` for supported options.
-       > npm error Log files were not written due to an error writing to the directory: /nix/store/rpf77gzv84ywzs4dq7c8wqcpnqacqp2r-Iosevka-34.9.2-npm-deps/_logs
-       > npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal
-       For full logs, run:
-         nix log /nix/store/l80pjih5f2pxin7b556vdm0kzqz4kw23-Iosevka-34.9.2.drv
-error: Cannot build '/nix/store/alkjkf703k63h614vr2f4lm1jjadcyd4-fc-00-nixos-cache.conf.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/049xx2rzaiqnx3vhhx6z7rljxaqi7jql-fc-00-nixos-cache.conf
-error: Cannot build '/nix/store/f2ylzrrj58jpn7b1i66snj6a0z9x9zza-home-manager-path.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/ngja5mksza7xr9hr0i9df3vyc4l7qdmv-home-manager-path
-error: Cannot build '/nix/store/51bg5bpjy7ylhnp6g9mzsiax09v971sw-fontconfig-conf.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/691x7s1hm02h1yqnzkhqnab1radllwq4-fontconfig-conf
-error: Cannot build '/nix/store/nzw86apr59lcyh16kb760h47jvff0lsn-home-manager-generation.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/4w0pym4qrpr98ldp3yj8c4bbvlk5jd1w-home-manager-generation
-error: Cannot build '/nix/store/xl5wjbl4zzmyqcb16kg6hfyiw9ny90j6-user-environment.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/5zv8hgmqzb41dzds10qdwn7l10vgd4w4-user-environment
-error: Cannot build '/nix/store/32q0phj540qa5xwkbfxcgpf9fkm41znk-etc.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/0fr8w22vi67vzdvwlqdr3xi5m65n2cm3-etc
-error: Cannot build '/nix/store/nfwi3l19ybamdp8z70fr6r3gmfbpdnfk-nixos-system-intel-laptop-27.05.20261226.08188e7.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/wgiishmmlmlzkqyvda8d0w1y939ybc17-nixos-system-intel-laptop-27.05.20261226.08188e7
-```nix
+I will maintain this package since I use helix on daily basis and will switch if mitos succeed.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/576743
+base-commit: c017653c68b79fc3680d521304146201c54a5617
