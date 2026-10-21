@@ -1,56 +1,48 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeglut: enable strictDeps, structuredAttrs, add cmakeConfigModules and test
-Date: Fri, 25 Dec 2026 20:55:43 +0000
-Message-ID: <607390.patch.ad364007c620@nixpkgs.nixlore.dev>
-In-Reply-To: <607390@nixpkgs.nixlore.dev>
-References: <607390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ruby_4_1: init at 4.1.0
+Date: Wed, 21 Oct 2026 12:10:38 +0000
+Message-ID: <576805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607390/commits/ad364007c6207630e9ed031c6c9d61351619e2df
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576805
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261021121038.MRyzC5w7DYrYAE72Y6Ewa5BnL-gptdV7-AsnADmIxTQ@z>
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- pkgs/by-name/fr/freeglut/package.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/fr/freeglut/package.nix b/pkgs/by-name/fr/freeglut/package.nix
-index 047ff3810142..f9473289410b 100644
---- a/pkgs/by-name/fr/freeglut/package.nix
-+++ b/pkgs/by-name/fr/freeglut/package.nix
-@@ -37,13 +37,24 @@ stdenv.mkDerivation (finalAttrs: {
-     libGLU
-   ];
- 
-+  strictDeps = true;
-+
-   cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-     "-DOPENGL_INCLUDE_DIR=${lib.getInclude libGLX}/include"
-     "-DOPENGL_gl_LIBRARY:FILEPATH=${lib.getLib libGLX}/lib/libGL.dylib"
-     "-DFREEGLUT_BUILD_DEMOS:BOOL=OFF"
-   ];
- 
--  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+  passthru.tests = {
-+    pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+    cmake-config = testers.hasCmakeConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+  };
-+
-+  __structuredAttrs = true;
- 
-   meta = {
-     description = "Create and manage windows containing OpenGL contexts";
-@@ -58,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://freeglut.sourceforge.net/";
-     license = lib.licenses.mit;
-     pkgConfigModules = [ "glut" ];
-+    cmakeConfigModules = [ "FreeGLUT" ];
-     platforms = lib.platforms.all;
-     maintainers = [ lib.maintainers.bjornfor ];
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/576805
+base-commit: 94d91670c04759633f91129e0e3fa7ac9bd64d5d
