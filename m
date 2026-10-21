@@ -1,20 +1,18 @@
-From: "sesav" <sesav@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.django-modern-rest: init at 0.18.0
-Date: Thu, 15 Oct 2026 19:02:00 +0000
-Message-ID: <503348.c6200022185@nixpkgs.nixlore.dev>
-In-Reply-To: <503348@nixpkgs.nixlore.dev>
-References: <503348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riven: init at 1.4.0
+Date: Wed, 21 Oct 2026 20:07:24 +0000
+Message-ID: <574363.c6325424160@nixpkgs.nixlore.dev>
+In-Reply-To: <574363@nixpkgs.nixlore.dev>
+References: <574363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503348#issuecomment-6200022185
-X-GitHub-Login: sesav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574363#issuecomment-6325424160
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261015190200.ix2d8u8p9phSMcXWWC2YmJiXsGx3tuwBkOhx5tb967U@z>
+Message-ID: <20261021200724.5Gm0h6-_z9a613LkjwJ4kTjlfuAQJaV5qKc9lUc0L2A@z>
 
-Rebased onto staging. CI is passing and the branch-base issues have been resolved. 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Updated to django-modern-rest 0.16.0, including punq 0.8.0 and msgspec 0.22.0. 
-
-Ready for review. 🥲️️️️️️
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7821
