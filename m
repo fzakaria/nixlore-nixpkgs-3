@@ -1,42 +1,83 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typos-lsp: 0.1.56 -> 0.1.59
-Date: Mon, 12 Oct 2026 11:38:38 +0000
-Message-ID: <573160.patch.0242da08c35f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos-lsp: 0.1.56 -> 0.1.59
+Date: Thu, 22 Oct 2026 05:24:52 +0000
+Message-ID: <573160.c6333436816@nixpkgs.nixlore.dev>
 In-Reply-To: <573160@nixpkgs.nixlore.dev>
 References: <573160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573160/commits/0242da08c35f00eb2e34f8161d93e1734b03ac1c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573160#issuecomment-6333436816
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261022052452.Z0eZU5RuuOkf3DPTRXov34rrx2YK3kRti3960gr3Eog@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`549b733`](https://github.com/Defelo/nixpkgs-review-gha/commit/549b73320b214df7a1899e17a73e651bd3f003ef))
+
+Command: `nixpkgs-review pr 573160`
+Commit: [`606a98237e4b490591b940126318244242b2c318`](https://github.com/NixOS/nixpkgs/commit/606a98237e4b490591b940126318244242b2c318) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/606a98237e4b490591b940126318244242b2c318..pull/573160/head))
+Merge: [`483b606c11da98a93535dc9b62089a5279724415`](https://github.com/NixOS/nixpkgs/commit/483b606c11da98a93535dc9b62089a5279724415)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39436795361/attempts/2
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/j9090zbaxfjfvqv034mbpshglcxz2nnd-vscode-extension-tekumara-typos-vscode-0.1.56 \
+  /nix/store/14yfzzlj0k9xkdwv0g4ymsysnkb71vxq-typos-lsp-0.1.57
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/ai3p4m3ywm9sq48c1an3yqp9xsj2m1xf-vscode-extension-tekumara-typos-vscode-0.1.56 \
+  /nix/store/0zg24gpypzmvwm8g01kpa51rblw55x2j-typos-lsp-0.1.57
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/6w090r8rhrn48sr0fksiaarhbhj8sry4-typos-lsp-0.1.57 \
+  /nix/store/sj4dbkvi96cplgyk6vd8j00n3bhcjc97-vscode-extension-tekumara-typos-vscode-0.1.56
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- typos-lsp
+- vscode-extensions.tekumara.typos-vscode
 
 ---
- pkgs/by-name/ty/typos-lsp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/ty/typos-lsp/package.nix b/pkgs/by-name/ty/typos-lsp/package.nix
-index 57c98e27fb6e..6927eab98d28 100644
---- a/pkgs/by-name/ty/typos-lsp/package.nix
-+++ b/pkgs/by-name/ty/typos-lsp/package.nix
-@@ -7,16 +7,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "typos-lsp";
-   # Please update the corresponding VSCode extension too.
-   # See pkgs/applications/editors/vscode/extensions/tekumara.typos-vscode/default.nix
--  version = "0.1.56";
-+  version = "0.1.59";
- 
-   src = fetchFromGitHub {
-     owner = "tekumara";
-     repo = "typos-lsp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FZoqYacc6ZkVtcN5lStEXEJxEicXXo1tnpYCBPAFzQQ=";
-+    hash = "sha256-y/oXhgfX/D5qkxXg93PnR1d2D1CtuhOflyq3EZ59RCw=";
-   };
- 
--  cargoHash = "sha256-zXafwVK9RgUbH8iJ8kR3+AWoH7WM1TrCe1jaXhiCWHA=";
-+  cargoHash = "sha256-nObOOQjD9ZcrIZA4B+yLeDIN6S6j+xrNUDZYu34dc0c=";
- 
-   # fix for compilation on aarch64
-   # see https://github.com/NixOS/nixpkgs/issues/145726
+  :white_check_mark: 2 packages built:
+
+- typos-lsp
+- vscode-extensions.tekumara.typos-vscode
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- typos-lsp
+- vscode-extensions.tekumara.typos-vscode
