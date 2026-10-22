@@ -1,28 +1,28 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mitos: init at 0.4.0
-Date: Wed, 21 Oct 2026 09:30:06 +0000
-Message-ID: <576743.c6312686662@nixpkgs.nixlore.dev>
-In-Reply-To: <576743@nixpkgs.nixlore.dev>
-References: <576743@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2026 15:03:53 +0000
+Message-ID: <576743.rc4349975456@nixpkgs.nixlore.dev>
+In-Reply-To: <576743.patch.900a006b644a@nixpkgs.nixlore.dev>
+References: <576743@nixpkgs.nixlore.dev> <576743.patch.900a006b644a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-6312686662
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#discussion_r4349975456
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261021093006.LaPU3kuQkAkAezRHb4MNQGAlW8EqXuvfqZc4Eih0rXQ@z>
+Message-ID: <20261022150353.fIvAbCMOg2ps7OOxK0i7vthVTKTcTnwGJ5B0Hnio8Dk@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/mi/mitos/package.nix b/pkgs/by-name/mi/mitos/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +      # disable fetching and building of tree-sitter grammars in the term build.rs
+> +      MITOS_DISABLE_AUTO_GRAMMAR_BUILD = "1";
+> +      MITOS_DEFAULT_RUNTIME = defaultRuntimeDir;
+> +    };
+> +
+> +    postInstall = ''
+> +      installShellCompletion contrib/completion/ms.{bash,fish,zsh}
+> +      install -Dm644 contrib/Mitos.desktop -t $out/share/applications
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576743`
-Commit: `cba3ef5e7c1460a34b98035dd6d03363d415fb6d`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- mitos
+I think you can use `copyDesktopItems` here.
