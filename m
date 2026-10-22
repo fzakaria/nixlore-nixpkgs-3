@@ -1,90 +1,45 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: calibre before 9.22.0 Code Execution via Content Server Recipe Filter Bypass
-Date: Sat, 02 Jan 2027 12:14:21 +0000
-Message-ID: <610523@nixpkgs.nixlore.dev>
+Subject: Tracking: patchelf failures caused by 0.19.2
+Date: Thu, 22 Oct 2026 13:46:19 +0000
+Message-ID: <577387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/610523
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577387
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261022134619.8IrJE0wwZm-wJ9E_eOHONo1KLDHNai6MtZF1O4CVBN8@z>
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2027-0002)
+`patchelf` was updated in dcd39b08ff0d6319b0cdc69dbab3df2d32213cc0.  This introduced some cases where `patchelf` would crash, or output an executable that would crash.
 
-## [CVE-2026-163888](https://tracker.security.nixos.org/suggestions/by-id/104513) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-163888))
+e.g.
+```
+autoFixElfFiles: using addDriverRunpath to fix /nix/store/rl7n8mx6794l9pbcj16qhpsh6vpzvz78-cuda13.4-libcufile-1.19.1.55/tools/gdsio
+patchelf: patchelf.cc:547: void ElfFile<Elf_Ehdr, Elf_Phdr, Elf_Shdr, Elf_Nhdr, Elf_Addr, Elf_Off, Elf_Dyn, Elf_Sym, Elf_Versym, Elf_Verdef, Elf_Verdaux, Elf_Verneed, Elf_Vernaux, Elf_Rel, Elf_Rela, ElfClass>::shiftFile(unsigned int, size_t, size_t) [with Elf_Ehdr = Elf64_Ehdr; Elf_Phdr = Elf64_Phdr; Elf_Shdr = Elf64_Shdr; Elf_Nhdr = Elf64_Nhdr; Elf_Addr = long unsigned int; Elf_Off = long unsigned int; Elf_Dyn = Elf64_Dyn; Elf_Sym = Elf64_Sym; Elf_Versym = short unsigned int; Elf_Verdef = Elf64_Verdef; Elf_Verdaux = Elf64_Verdaux; Elf_Verneed = Elf64_Verneed; Elf_Vernaux = Elf64_Vernaux; Elf_Rel = Elf64_Rel; Elf_Rela = Elf64_Rela; unsigned int ElfClass = 64; size_t = long unsigned int]: Assertion `splitIndex == -1' failed.
+/nix/store/c9fggk6arh8c1x8fbama99crqng8wcmx-add-driver-runpath-hook/nix-support/setup-hook: line 23:   379 Aborted                    (core dumped) patchelf --set-rpath "/run/opengl-driver/lib:$origRpath" ${forceRpath:+--force-rpath} "$file"
+```
+```
+Segmentation fault (core dumped)
+Run exit: 139
+```
+https://github.com/NixOS/patchelf/pull/672 includes a fix related to this.
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+Based on this comment, it's unclear if it will solve all of the problems:
 
-**calibre before 9.22.0 Code Execution via Content Server Recipe Filter Bypass**
-calibre before 9.22.0 contains an incomplete recipe filter in is_recipe_fmt() that allows authenticated Content server users to execute code by bypassing recipe format checks. Attackers with default write access can upload a ZIP containing a .recipe file or a reoriginal_cipe format, then trigger conversion so RecipeInput executes embedded Python as the calibre-server account.
+https://github.com/NixOS/patchelf/pull/672#issuecomment-6288458214
 
-### References
+> With this PR, the Grpc.Tools patch sequence still produces invalid output or aborts:
 
-- [VulnCheck Advisory: calibre before 9.22.0 Code Execution via Content Server Recipe Filter Bypass](https://www.vulncheck.com/advisories/CVE-2026-163888) (`third-party-advisory`)
-- [calibre v9.22.0 Release Notes](https://github.com/kovidgoyal/calibre/releases/tag/v9.22.0) (`release-notes`)
-- [GitHub Security Advisory (GHSA-rvmm-qq4j-hf3r)](https://github.com/kovidgoyal/calibre/security/advisories/GHSA-rvmm-qq4j-hf3r) (`vendor-advisory`)
-- https://github.com/kovidgoyal/calibre/blob/v9.21.0/src/calibre/srv/utils.py#L478-L482 (`technical-description`)
-- https://github.com/kovidgoyal/calibre/commit/ea9b549a5a5733185ae7ea6ff97159a99c53eb77 (`patch`)
-- https://github.com/kovidgoyal/calibre/blob/v9.21.0/src/calibre/ebooks/conversion/archives.py#L13-L29 (`technical-description`)
-- https://github.com/kovidgoyal/calibre/blob/v9.21.0/src/calibre/ebooks/conversion/plumber.py#L965-L973 (`technical-description`)
+Workaround commits that should potentially be reverted:
 
-## Affected packages
-
-- `calibre` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+calibre+in%3Atitle))
-  - 9.17.0@master
-  - 9.17.0@release-26.11
-- `pkgsRocm.calibre` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.calibre+in%3Atitle))
-  - 9.17.0@master
-  - 9.17.0@release-26.11
-- `calibre-no-speech` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+calibre-no-speech+in%3Atitle))
-  - 9.17.0@master
-  - 9.17.0@release-26.11
-- `pkgsRocm.calibre-no-speech` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.calibre-no-speech+in%3Atitle))
-  - 9.17.0@master
-  - 9.17.0@release-26.11
-
-## Affected package maintainers
-
-@sempiternal-aurora, @pSub
-
-# Next steps
-
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+- [ ] 6cd13711c3e572c983ea6f908d61810acd00f3d9
+- [ ] e59d8331a8728c061160dc7a087dce3dfd564cfb
+- [ ] 70ec0449ae1b034051030931d0163a4790738266
+- [ ] 11dd0499746d81b7d11fa012e8bb4334b1915fde
+- [ ] 967152e4070ab72a7b510bccac2fd598602314eb
+- [ ] a5a6ed318377d5626871844cfccc18fb13f5bc70
+-  ~~ac606dd05c1a71236dc1c47e7d465c79e271503a~~ (never a similar change in nixos/nixpkgs apparently?)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/610523
+GitHub: https://github.com/NixOS/nixpkgs/issues/577387
