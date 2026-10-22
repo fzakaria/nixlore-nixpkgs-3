@@ -1,50 +1,100 @@
-From: "rschulman" <rschulman@users.noreply.github.com>
+From: "Ross Schulman" <ross@rbs.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yoke: init at 0.24.0
-Date: Thu, 22 Oct 2026 00:08:48 +0000
-Message-ID: <577127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yoke: init at v0.24.0
+Date: Thu, 22 Oct 2026 00:08:49 +0000
+Message-ID: <577127.patch.927e0109d469@nixpkgs.nixlore.dev>
+In-Reply-To: <577127@nixpkgs.nixlore.dev>
+References: <577127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577127/commits/927e0109d4696f74218a7acf91d60e170aae8989
 X-GitHub-Login: rschulman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261022000848.6vJr41u-UvtnqJqbHXzp6J10cDSbdnkWFIqxkTY9kEE@z>
-
-Adds the `yoke` kubernetes package manager (https://yokecd.github.io/) at version 0.24.0. Yoke is a tool similar to `helm` but which relies on programs compiled to wasm to output the required kubernetes configuration strings.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/577127
-base-commit: 63167b9a8646c0db33bd6906fe57e5f791022ec5
+ pkgs/by-name/yo/yoke/package.nix   | 47 ++++++++++++++++++++++++++++++
+ pkgs/by-name/yo/yoke/version.patch | 20 +++++++++++++
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/yo/yoke/package.nix
+ create mode 100644 pkgs/by-name/yo/yoke/version.patch
+
+diff --git a/pkgs/by-name/yo/yoke/package.nix b/pkgs/by-name/yo/yoke/package.nix
+new file mode 100644
+index 000000000000..591dec63df8e
+--- /dev/null
++++ b/pkgs/by-name/yo/yoke/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGo127Module,
++  replaceVars,
++}:
++
++buildGo127Module (finalAttrs: {
++  pname = "yoke";
++  version = "0.24.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "yokecd";
++    repo = "yoke";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-13ZmzeFNIlkDhrYZh6zj//Vko+zBUIu0fFraoKHbr+Q=";
++  };
++
++  subPackages = [
++    "cmd/yoke"
++    "cmd/atc-installer"
++    "cmd/atc"
++    "cmd/helm2go"
++    "cmd/yokecd"
++    "cmd/yokecd-installer"
++  ];
++  vendorHash = "sha256-E2i5MYk8s0yGbMTvSxQKGTjsfDaUXZik6KL8BDRdU6Q=";
++
++  # Yoke's test suite involves spinning up a mini kubernetes cluster using `kind`
++  # so we disable it.
++  doCheck = false;
++  patches = [
++    # patch out debug.ReadBuildInfo since version information is not available with buildGoModule
++    (replaceVars ./version.patch {
++      version = "v${finalAttrs.version}";
++    })
++  ];
++
++  meta = {
++    homepage = "https://yokecd.github.io/";
++    license = lib.licenses.mit;
++    description = "Infrastructure-as-code package deployer for Kubernetes";
++    maintainers = with lib.maintainers; [ rschulman ];
++  };
++})
+diff --git a/pkgs/by-name/yo/yoke/version.patch b/pkgs/by-name/yo/yoke/version.patch
+new file mode 100644
+index 000000000000..161bd2d21c00
+--- /dev/null
++++ b/pkgs/by-name/yo/yoke/version.patch
+@@ -0,0 +1,20 @@
++diff --git a/internal/debug.go b/internal/debug.go
++index 05aa240..019654f 100644
++--- a/internal/debug.go
+++++ b/internal/debug.go
++@@ -33,14 +33,5 @@ func DebugTimer(ctx context.Context, msg string) func() {
++ var Info, _ = debug.ReadBuildInfo()
++ 
++ func GetYokeVersion() string {
++-	const path = "github.com/yokecd/yoke"
++-	if Info.Main.Path == path {
++-		return Info.Main.Version
++-	}
++-	for _, dep := range Info.Deps {
++-		if dep.Path == path {
++-			return dep.Version
++-		}
++-	}
++-	return "(unknown?)"
+++	return "@version@"
++ }
