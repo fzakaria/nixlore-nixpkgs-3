@@ -1,37 +1,31 @@
 From: "Ross Schulman" <ross@rbs.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add rschulman
-Date: Thu, 22 Oct 2026 00:08:50 +0000
-Message-ID: <577127.patch.44d30bf6fbc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Fix version string in replaceVars
+Date: Thu, 22 Oct 2026 00:08:51 +0000
+Message-ID: <577127.patch.63ae7acceb8d@nixpkgs.nixlore.dev>
 In-Reply-To: <577127@nixpkgs.nixlore.dev>
 References: <577127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577127/commits/44d30bf6fbc629665dade7b3511709dbe0174ae0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577127/commits/63ae7acceb8d0a156039c5b2e95f0f9d632ef7bc
 X-GitHub-Login: rschulman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261022000850.UKSb-FOGoar3VQRr_2KOojQlrORpOLVOpU5kIyYJfH0@z>
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/yo/yoke/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8b53c3f251ec..a519bc47bed0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -25677,6 +25677,13 @@
-     githubId = 3285720;
-     name = "Robert Schaffar-Taurok";
-   };
-+  rschulman = {
-+    name = "Ross Schulman";
-+    email = "ross@rbs.io";
-+    github = "rschulman";
-+    githubId = 1304536;
-+    matrix = "@rschulman:westwork.org";
-+  };
-   rseichter = {
-     email = "nixos.org@seichter.de";
-     github = "rseichter";
+diff --git a/pkgs/by-name/yo/yoke/package.nix b/pkgs/by-name/yo/yoke/package.nix
+index 238b0cdd3023..0b2df6867785 100644
+--- a/pkgs/by-name/yo/yoke/package.nix
++++ b/pkgs/by-name/yo/yoke/package.nix
+@@ -34,7 +34,7 @@ buildGo127Module (finalAttrs: {
+   patches = [
+     # patch out debug.ReadBuildInfo since version information is not available with buildGoModule
+     (replaceVars ./version.patch {
+-      version = finalAttrs.version;
++      version = "v${finalAttrs.version}";
+     })
+   ];
+ 
