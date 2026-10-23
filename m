@@ -1,15 +1,54 @@
-From: "VykosMolt" <VykosMolt@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hardinfo2: give the root helper the tools it needs
-Date: Sat, 26 Dec 2026 11:42:27 +0000
-Message-ID: <560671.c8092101603@nixpkgs.nixlore.dev>
-In-Reply-To: <560671@nixpkgs.nixlore.dev>
-References: <560671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.gunicorn: 26.2.2 -> 27.0.1
+Date: Fri, 23 Oct 2026 22:23:52 +0000
+Message-ID: <578075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560671#issuecomment-8092101603
-X-GitHub-Login: VykosMolt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578075
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261023222352.L1lv7xhxo8ZqepnIZEgUcYXmlOk2EYq4vHSjuU_vRJ0@z>
 
-Added `nixosTests.hardinfo2`. It starts the service in a VM and checks that the data files are there, and it fails without the wrapper.
+Diff: https://github.com/benoitc/gunicorn/compare/26.0.0...27.0.1
+
+Changelog: https://github.com/benoitc/gunicorn/releases/tag/27.0.1
+
+Updating past 26.2.2 seems to fix the build against Python 3.15 on Linux. Might need #576695 for the Darwin build.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578075
+base-commit: d3375df64bb71dc05f3aae228080e87b00c8fe39
