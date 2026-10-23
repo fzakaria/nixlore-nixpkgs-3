@@ -1,16 +1,30 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] aria2-next: init at 3.1.5
-Date: Tue, 13 Oct 2026 15:04:25 +0000
-Message-ID: <548401.c6148593111@nixpkgs.nixlore.dev>
-In-Reply-To: <548401@nixpkgs.nixlore.dev>
-References: <548401@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2026 06:19:28 +0000
+Message-ID: <548401.rc4356718673@nixpkgs.nixlore.dev>
+In-Reply-To: <548401.patch.b46eb7271229@nixpkgs.nixlore.dev>
+References: <548401@nixpkgs.nixlore.dev> <548401.patch.b46eb7271229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548401#issuecomment-6148593111
-X-GitHub-Login: timhae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548401#discussion_r4356718673
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261013150425.o-syXLOX1dUn6GFo9rsPDwcy9dOif19FDpAaRsPPK2Q@z>
+Message-ID: <20261023061928.VT21Og_ICY7_ni445phVHEoTMfEFG949bmkWd4mGGzM@z>
 
-Upstream already released `v3.0.1`, do you want to update your pr?
+> diff --git a/pkgs/by-name/ar/aria2-next/package.nix b/pkgs/by-name/ar/aria2-next/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +  version = "3.0.8";
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "AnInsomniacy";
+> +    repo = "aria2-next";
+> +    rev = "v${finalAttrs.version}";
+
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
