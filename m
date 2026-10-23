@@ -1,57 +1,166 @@
-From: "rpqt" <rpqt@users.noreply.github.com>
+From: "Romain Paquet" <rpqt@rpqt.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jayjay: init at 0.3.20
-Date: Fri, 23 Oct 2026 20:09:06 +0000
-Message-ID: <578021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jayjay: init at 0.3.25
+Date: Fri, 23 Oct 2026 20:09:07 +0000
+Message-ID: <578021.patch.2362e6310210@nixpkgs.nixlore.dev>
+In-Reply-To: <578021@nixpkgs.nixlore.dev>
+References: <578021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578021/commits/2362e6310210461142ec0f5b0a00045a0fe5ae6a
 X-GitHub-Login: rpqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261023200906.QHg0GiCBm6L-BfFpszy97OgaGRHJg4wJo7ixKNkJeWY@z>
-
-Adds [jayjay](https://jayjay.hewig.dev/), a GUI for the Jujutsu VCS.
-
-This only enables the Linux client based on GPUI. The macOS app (Swift UI) is not yet enabled as I have no way to test it.
-
-A raw `jayjay` call fails on Linux because it tries to launch the macOS app, but this will be fixed in the next release. It should still be the main program because it also provides `jj tool` integration. The GUI has to be launched with `jayjay-gpui` (or the desktop entry).
-
-Assisted-by: nix-init
-Assisted-by: Claude Code (Claude Opus 5.5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578021
-base-commit: 3ab129283e638c8cfca26ac13d4fc00b24724a1b
+ pkgs/by-name/ja/jayjay/package.nix | 141 +++++++++++++++++++++++++++++
+ 1 file changed, 141 insertions(+)
+ create mode 100644 pkgs/by-name/ja/jayjay/package.nix
+
+diff --git a/pkgs/by-name/ja/jayjay/package.nix b/pkgs/by-name/ja/jayjay/package.nix
+new file mode 100644
+index 000000000000..ac2a260c06d3
+--- /dev/null
++++ b/pkgs/by-name/ja/jayjay/package.nix
+@@ -0,0 +1,141 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  makeBinaryWrapper,
++  fontconfig,
++  freetype,
++  libxkbcommon,
++  vulkan-loader,
++  libGL,
++  stdenv,
++  wayland,
++  libx11,
++  libxcb,
++  git,
++  jujutsu,
++  writableTmpDirAsHomeHook,
++  makeFontsConf,
++  dejavu_fonts,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "jayjay";
++  version = "0.3.25";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "hewigovens";
++    repo = "jayjay";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-5mhxkPQcBs9IZI519blQEoTVtBz19l1FJv1bCjiL5Ww=";
++  };
++
++  cargoHash = "sha256-2hdaClP8QdAGy73fJ73SmjJtgUwPdrPhtYD2N5FqzmE=";
++
++  # Skip jayjay-uniffi, which only provides bindings for the macOS SwiftUI app
++  cargoBuildFlags = [
++    "-p"
++    "jayjay-cli"
++    "-p"
++    "jayjay-gpui"
++  ];
++
++  postPatch = ''
++    substituteInPlace crates/jayjay-core/src/repo/command_process/tests.rs \
++      --replace-fail '"/usr/bin/true"' '"true"'
++
++    substituteInPlace crates/jayjay-core/src/repo/platform/unix.rs \
++      --replace-fail '"/usr/bin",' '"${git}/bin",' \
++      --replace-fail '"/bin",' '"${jujutsu}/bin",'
++
++    # GPUI UI tests locate elements through debug selectors, which GPUI only
++    # records with debug_assertions, so they cannot pass in release-mode checks
++    # https://github.com/zed-industries/zed/issues/65611
++    rm -r shell/gpui/tests/gpui
++  '';
++
++  nativeBuildInputs = [
++    pkg-config
++    makeBinaryWrapper
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = [
++    fontconfig
++    freetype
++    libxkbcommon
++    vulkan-loader
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    wayland
++    libx11
++    libxcb
++  ];
++
++  nativeCheckInputs = [
++    git
++    jujutsu
++    writableTmpDirAsHomeHook
++  ];
++
++  checkFlags = [
++    # GPUI only records debug selectors with debug_assertions, see postPatch
++    "--skip=diff::markdown_diff::blocks::tests::code_block_lines_fit_the_code_size_when_interface_text_is_smaller"
++    "--skip=ui::app_menu::tests::menu_item_click_dispatches_its_action"
++  ];
++
++  preCheck = ''
++    # Default code font detection is tested against the system monospace and sans-serif faces
++    export FONTCONFIG_FILE=${
++      makeFontsConf {
++        fontDirectories = [ dejavu_fonts ];
++        # The sandbox has no /etc/fonts/conf.d, which defines the generic family aliases
++        includes = [ "${fontconfig.out}/etc/fonts/conf.d" ];
++      }
++    }
++  '';
++
++  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
++    install -Dm644 shell/gpui/linux/dev.hewig.JayJay.desktop -t $out/share/applications
++    install -Dm644 shell/gpui/linux/dev.hewig.JayJay.metainfo.xml -t $out/share/metainfo
++    install -Dm644 docs/icon.svg $out/share/icons/hicolor/scalable/apps/dev.hewig.JayJay.svg
++  '';
++
++  postFixup = ''
++    ${lib.optionalString stdenv.hostPlatform.isLinux ''
++      patchelf $out/bin/jayjay-gpui --add-rpath ${
++        lib.makeLibraryPath [
++          libGL
++          vulkan-loader
++          wayland
++        ]
++      }
++    ''}
++    for bin in $out/bin/*; do
++      wrapProgram $bin --suffix PATH : ${
++        lib.makeBinPath [
++          git
++          jujutsu
++        ]
++      }
++    done
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "GUI and CLI for the Jujutsu version control system";
++    homepage = "https://github.com/hewigovens/jayjay";
++    changelog = "https://github.com/hewigovens/jayjay/releases/tag/${finalAttrs.src.tag}";
++    license = with lib.licenses; [
++      asl20 # crates/
++      bsl11 # shell/ (GUI)
++    ];
++    maintainers = with lib.maintainers; [ rpqt ];
++    platforms = lib.platforms.linux;
++    mainProgram = "jayjay";
++  };
++})
