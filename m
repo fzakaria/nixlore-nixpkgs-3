@@ -1,31 +1,28 @@
-From: "Eric Wolf" <robo-eric@gmx.de>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/tests/fail2ban: add Deric-W to maintainers
-Date: Tue, 22 Sep 2026 08:07:19 +0000
-Message-ID: <565770.patch.450a5d872c32@nixpkgs.nixlore.dev>
-In-Reply-To: <565770@nixpkgs.nixlore.dev>
-References: <565770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/fail2ban: Add `actions` and `filters` options
+Date: Sat, 24 Oct 2026 13:26:55 +0000
+Message-ID: <565770.rc4367262227@nixpkgs.nixlore.dev>
+In-Reply-To: <565770.patch.f86ad0397936@nixpkgs.nixlore.dev>
+References: <565770@nixpkgs.nixlore.dev> <565770.patch.f86ad0397936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565770/commits/450a5d872c32c1b486f0aa9e0f34c589b218833d
-X-GitHub-Login: Deric-W
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565770#discussion_r4367262227
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261024132655.MF3ukhT-jd_g32nEATRI03VwcGp6KrtpkYlcsyNHl9Q@z>
 
----
- nixos/tests/fail2ban.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
+> @@ -327,11 +338,75 @@ in
+> [...]
+>            can observe failed login attempts.
+>            This module sets it to `"VERBOSE"` if
+> -          not set otherwise, so enabling fail2ban can make SSH logs
+> +          not set otherwise, so enabling Fail2ban can make SSH logs
+>            more verbose.
+> +
+> +          IMPORTANT: When specifying multiline values make sure all lines
+> +          (except the first one) are indented to prevent them from being
 
-diff --git a/nixos/tests/fail2ban.nix b/nixos/tests/fail2ban.nix
-index 6ba85c2be3fc..148a0eab8345 100644
---- a/nixos/tests/fail2ban.nix
-+++ b/nixos/tests/fail2ban.nix
-@@ -2,6 +2,8 @@
- {
-   name = "fail2ban";
- 
-+  meta.maintainers = pkgs.fail2ban.meta.maintainers;
-+
-   nodes.machine = { ... }: {
-     services.fail2ban = {
-       enable = true;
+Does it matter how much it's indented, or whether the indentation is consistent? It might be worth specifying.
