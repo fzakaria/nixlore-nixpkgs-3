@@ -1,31 +1,18 @@
-From: "Augustin Trancart" <augustin.trancart@gmail.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fixup! python3Packages.isochron: init at 0.1.0
-Date: Sun, 18 Oct 2026 20:20:39 +0000
-Message-ID: <575738.patch.aadc9de96314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.rio-tiler: 9.4.7 -> 9.6.1
+Date: Sat, 24 Oct 2026 13:01:37 +0000
+Message-ID: <575738.c6384529913@nixpkgs.nixlore.dev>
 In-Reply-To: <575738@nixpkgs.nixlore.dev>
 References: <575738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575738/commits/aadc9de96314b83096e790c0a708cd09f837c17d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575738#issuecomment-6384529913
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261024130137.blRcb1sVd-BrW7uE3G4ZdImn9wSQyHKUzKcLxP86auQ@z>
 
----
- pkgs/development/python-modules/isochron/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Depends on #578310.
 
-diff --git a/pkgs/development/python-modules/isochron/default.nix b/pkgs/development/python-modules/isochron/default.nix
-index 6c59f4f68caf..92c8fea43f59 100644
---- a/pkgs/development/python-modules/isochron/default.nix
-+++ b/pkgs/development/python-modules/isochron/default.nix
-@@ -33,7 +33,7 @@ buildPythonPackage (finalAttrs: {
-     homepage = "https://github.com/agentine/isochron";
-     changelog = "https://github.com/agentine/isochron/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ ];
-+    teams = [ lib.teams.geospatial ];
-     mainProgram = "isochron";
-   };
- })
+There are some odd test failures... I need to investigate :-/
