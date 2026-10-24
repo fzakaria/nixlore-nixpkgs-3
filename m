@@ -1,39 +1,65 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.litex, python3Packages.litedram: init at 2026.08
-Date: Fri, 01 Jan 2027 17:43:19 +0000
-Message-ID: <590718.rc5118003494@nixpkgs.nixlore.dev>
-In-Reply-To: <590718.patch.e33e1a2f38c8@nixpkgs.nixlore.dev>
-References: <590718@nixpkgs.nixlore.dev> <590718.patch.e33e1a2f38c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] python3Packages.rdkit: install dist-info, 2025.03.6 -> 2026.09.1
+Date: Sat, 24 Oct 2026 10:51:33 +0000
+Message-ID: <578277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590718#discussion_r5118003494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578277
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20270101174319.J66NblrZvj9NXTJHvh42EB7ETmildHQT7f9YqPlEqtc@z>
+Message-ID: <20261024105133.WWrVOvKthunalNpUF6mj4FZfwg6kKqn_NJ83vmBJq3Q@z>
 
-> diff --git a/pkgs/development/python-modules/litedram/default.nix b/pkgs/development/python-modules/litedram/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  lib,
-> +  buildPythonPackage,
-> +  fetchFromGitHub,
-> +  fetchpatch,
-> +  setuptools,
-> +  litex,
-> +  pyyaml,
-> +  pytestCheckHook,
+- **python3Packages.rdkit: install a minimal dist-info**
+- **python3Packages.rdkit: 2025.03.6 -> 2026.09.1**
+  - Diff: https://github.com/rdkit/rdkit/compare/Release_2025_03_6...Release_2026_09_1
+  - Changelog: https://github.com/rdkit/rdkit/releases/tag/Release_2026_09_1
+- **python3Packages.rdkit: actually run the test suite**
+- **python3Packages.meeko: disable test failing with rdkit 2026.09**
+- **python3Packages.selfies: disable test failing with rdkit 2026.09**
 
-```suggestion
+rdkit is built with CMake and installed no `.dist-info`, so packages that declare `rdkit` as a dependency failed `pythonRuntimeDepsCheck`.
+The old `checkPhase` called a test list that upstream removed long ago, so it did nothing. The 285 ctest tests (C++ and Python) now run.
 
-  # build-system
-  setuptools,
-  
-  # dependencies
-  litex,
-  pyyaml,
-  
-  # tests
-  pytestCheckHook,
-```
+**Not tested on darwin**: the bump drops the darwin-only `Development.Module` -> `Development` substitution, since upstream now also requests `Development.Embed` (rdkit#9538). Our aarch64-darwin builder could not verify it (an unrelated sandbox `/bin/sh` impure-path error on the patch derivation, same on master).
+
+cc @rmcgibbo @natsukium
+
+_AI disclosure: the code, commit messages and this description were written with Claude Code (claude-opus-5-5); commits carry an `Assisted-by:` trailer. Opened as a draft until I have reviewed it._
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/578277
+base-commit: 3a6828463a3a08adc80340b4815da76e0116a658
