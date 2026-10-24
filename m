@@ -1,35 +1,129 @@
 From: "Yoan Wainmann" <106609173+YoanWai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add YoanWai
-Date: Sat, 24 Oct 2026 16:50:26 +0000
-Message-ID: <578383.patch.b9db7557a31f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] agent-manager: init at 0.43.1
+Date: Sat, 24 Oct 2026 16:50:27 +0000
+Message-ID: <578383.patch.9a67ced3aa36@nixpkgs.nixlore.dev>
 In-Reply-To: <578383@nixpkgs.nixlore.dev>
 References: <578383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578383/commits/b9db7557a31f432c1e212613793123702b2118fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578383/commits/9a67ced3aa368e95bac6a61574f51de23505829b
 X-GitHub-Login: YoanWai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Terminal UI that runs coding agent CLIs side by side, each in its own
+tmux session.
+
+https://github.com/YoanWai/agent-manager/releases/tag/v0.43.1
+
 Assisted-by: Grok Bot
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ag/agent-manager/package.nix | 98 +++++++++++++++++++++++
+ 1 file changed, 98 insertions(+)
+ create mode 100644 pkgs/by-name/ag/agent-manager/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1ab980c01ed2..dc052121eed1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -33478,6 +33478,11 @@
-     github = "ymstnt";
-     githubId = 21342713;
-   };
-+  YoanWai = {
-+    name = "Yoan Wainmann";
-+    github = "YoanWai";
-+    githubId = 106609173;
+diff --git a/pkgs/by-name/ag/agent-manager/package.nix b/pkgs/by-name/ag/agent-manager/package.nix
+new file mode 100644
+index 000000000000..f9d891473eeb
+--- /dev/null
++++ b/pkgs/by-name/ag/agent-manager/package.nix
+@@ -0,0 +1,98 @@
++{
++  lib,
++  buildGo127Module,
++  fetchFromGitHub,
++  makeBinaryWrapper,
++  git,
++  procps,
++  tmux,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++buildGo127Module (finalAttrs: {
++  pname = "agent-manager";
++  __structuredAttrs = true;
++  version = "0.43.1";
++
++  src = fetchFromGitHub {
++    owner = "YoanWai";
++    repo = "agent-manager";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-H1vciNZfNeF3WNln7GW6bNB7NMz3soHp9zo4d1GLxos=";
 +  };
-   yoavlavi = {
-     email = "yoav@yoavlavi.com";
-     github = "yoav-lavi";
++
++  vendorHash = "sha256-iIYkIqpO2gjcC8z8jCc57akV0As2CjZQ75FguTmtKqA=";
++
++  # only the root package is a program for users; the rest are repo tooling and examples
++  excludedPackages = [
++    "examples"
++    "tools"
++  ];
++
++  env.CGO_ENABLED = 0;
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${finalAttrs.version}"
++  ];
++
++  nativeBuildInputs = [ makeBinaryWrapper ];
++
++  nativeCheckInputs = [
++    git
++    procps
++    tmux
++  ];
++
++  checkFlags =
++    let
++      skippedTests = [
++        # these tests expect the working directory to be inside a git
++        # repository, but the fetched source has no .git directory
++        "TestBoundMailboxToolsIgnoreAlternateProfile"
++        "TestQuickWorktreeToggle"
++
++        # the test runs a script with PATH=/usr/bin:/bin, where touch does
++        # not exist in the build sandbox
++        "TestAttachScriptTakesBackTheHostsRequest"
++
++        # these tests start a pane running /bin/dash, which does not exist in
++        # the build sandbox
++        "TestRunInPaneDeliversALongCommandToAShellWithoutLineEditing"
++        "TestRunInPaneLeavesTheAgentInFrontAndNoScript"
++      ];
++    in
++    [ "-skip=^${lib.concatStringsSep "$|^" skippedTests}$" ];
++
++  preCheck = ''
++    # tests that start tmux and spawn sessions need an existing home directory
++    export HOME=$(mktemp -d)
++  '';
++
++  postInstall = ''
++    wrapProgram $out/bin/agent-manager \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          git
++          tmux
++        ]
++      }
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Terminal UI that runs coding agent CLIs side by side, each in its own tmux session";
++    homepage = "https://agent-manager.dev";
++    changelog = "https://github.com/YoanWai/agent-manager/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    mainProgram = "agent-manager";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    maintainers = with lib.maintainers; [ YoanWai ];
++  };
++})
