@@ -1,21 +1,20 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trimmomatic: 0.40 -> 0.42
-Date: Mon, 14 Dec 2026 08:12:40 +0000
-Message-ID: <602234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fetchGoModules: init, add consumer
+Date: Sun, 25 Oct 2026 06:12:34 +0000
+Message-ID: <578640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602234
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578640
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214081240.DnlorGsicbGoRrCQa1vK98PujK7Jfy0TxzrZIqh4-c4@z>
+Message-ID: <20261025061234.MXNeqlzrT8K9UXkwHKmZ15zIDneSs_8qMRyJxoMsY94@z>
 
-The last maven update we did in #592019 left trimmomatic with an outdated
-mvnHash. This was because build for version 0.40 failed due to a dependency no
-longer being available in one of the remote repositories. This PR updates
-trimmomatic to the latest version 0.42, which also requires building it with
-JDK 25.
+- **fetchGoModules: init**
+- **kitty: use fetchGoModules**
+
+Useful for https://github.com/NixOS/nixpkgs/pull/555294 and better composability is just nicer overall
 
 ## Things done
 
@@ -26,14 +25,14 @@ JDK 25.
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
+- Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
+- NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
@@ -48,9 +47,7 @@ JDK 25.
 [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602234
+GitHub: https://github.com/NixOS/nixpkgs/pull/578640
 base-commit: f1507a4cee1209339b00652cf7fd52c626eb4550
