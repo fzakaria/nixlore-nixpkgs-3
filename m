@@ -1,6 +1,6 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/7]_cc-wrapper:_use_64=E2=80=90bit_file_and_time_types_?= =?utf-8?q?on_32=E2=80=90bit_platforms?=
+Subject: =?utf-8?q?[PATCH_000/100]_cc-wrapper:_use_64=E2=80=90bit_file_and_time_ty?= =?utf-8?q?pes_on_32=E2=80=90bit_platforms?=
 Date: Sun, 25 Oct 2026 06:37:58 +0000
 Message-ID: <578642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -9,7 +9,7 @@ X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261025063758.1lzvwof7iVFflXt02KekWtU6Ix341WjkOvVNWlSQuF8@z>
+Message-ID: <20261025063758.g7UOnyfH3X-GAXWuiwPy-BBZvC6-2raTXreiYHEWMa0@z>
 
 Rebased version of #420063, minus the GCC fix which we should not need anymore.
 
@@ -53,4 +53,4 @@ Merge checklist:
 
 ---
 GitHub: https://github.com/NixOS/nixpkgs/pull/578642
-base-commit: 53b2ac5d564ce2195d3db12e8a771f0e65a00fae
+base-commit: 9ed74b9b62525ea73c61659585468a44d83400a0
