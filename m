@@ -1,21 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] python3Packages.fastmcp: 3.4.18 -> 4.1.8
-Date: Wed, 14 Oct 2026 16:57:22 +0000
-Message-ID: <563493.rc4273773725@nixpkgs.nixlore.dev>
+Date: Sun, 25 Oct 2026 12:02:34 +0000
+Message-ID: <563493.c6397382334@nixpkgs.nixlore.dev>
 In-Reply-To: <563493@nixpkgs.nixlore.dev>
 References: <563493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493#discussion_r4273773725
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493#issuecomment-6397382334
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261014165722.g_0wYkeNw0kMUWofgZUCvP1OJIub7FrO0s84XeIdF40@z>
+Message-ID: <20261025120234.0dNDe0J5lAH6SdVe3T-6erMy_hdSw51l5K22GEuFB9U@z>
 
-> diff --git a/pkgs/development/python-modules/pylitterbot/default.nix b/pkgs/development/python-modules/pylitterbot/default.nix
-> @@ -41,10 +41,12 @@ buildPythonPackage (finalAttrs: {
->      aiointercept
-
-```suggestion
-```
+By now fastmcp 4.1.3 has been released. @GaetanLepage do you want to bump it so we can avoid follow-up churn?
