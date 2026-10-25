@@ -1,34 +1,25 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.scim2-tester: substituteInPlace -> pythonRelaxBuildSystem for uv_build
-Date: Sun, 25 Oct 2026 06:39:38 +0000
-Message-ID: <578642.patch.2ba49855326d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_cc-wrapper:_use_64=E2=80=90bit_file_and_tim?= =?utf-8?q?e_types_on_32=E2=80=90bit_platforms?=
+Date: Sun, 25 Oct 2026 07:07:01 +0000
+Message-ID: <578642.rc4369980650@nixpkgs.nixlore.dev>
 In-Reply-To: <578642@nixpkgs.nixlore.dev>
 References: <578642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642/commits/2ba49855326dddd115290cc253dbb38234978b56
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642#discussion_r4369980650
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261025070701.LvKAdJhQJYTA0sm5P-ndKsHGDPHZtYO7lkDM7RN0uQE@z>
 
----
- pkgs/development/python-modules/scim2-tester/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -783,6 +783,12 @@ stdenvNoCC.mkDerivation {
+>        + optionalString includeFortifyHeaders' ''
+>          include "${fortifyIncludeFlag}" "${fortify-headers}/include" >> $out/nix-support/libc-cflags
+>        ''
+> +      # Hey, don’t merge this until Emily has written a really great
+> +      # comment here. It would be so embarrassing. Seriously, do you
+> +      # want this to end up in the Git log for all of eternity?
 
-diff --git a/pkgs/development/python-modules/scim2-tester/default.nix b/pkgs/development/python-modules/scim2-tester/default.nix
-index 0f2d1b1c6329..47b51b11ad49 100644
---- a/pkgs/development/python-modules/scim2-tester/default.nix
-+++ b/pkgs/development/python-modules/scim2-tester/default.nix
-@@ -23,10 +23,7 @@ buildPythonPackage rec {
-     hash = "sha256-xg3TJTQa/ozrkeYC503SoJ5Ag0Snqzu6/bpQnAKYCx8=";
-   };
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail 'uv_build>=0.12.13,<0.14.0' 'uv_build'
--  '';
-+  pythonRelaxBuildSystem = [ "uv_build" ];
- 
-   build-system = [ uv-build ];
- 
+you are still trying to embarrass emily here btw :P
