@@ -1,34 +1,37 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python3Packages.prowlpy: substituteInPlace -> pythonRelaxBuildSystem for uv_build
-Date: Sun, 25 Oct 2026 06:39:11 +0000
-Message-ID: <578642.patch.3d65308aa244@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.py-key-value-aio: substituteInPlace -> pythonRelaxBuildSystem for uv_build
+Date: Sun, 25 Oct 2026 06:39:12 +0000
+Message-ID: <578642.patch.69d5b30cb337@nixpkgs.nixlore.dev>
 In-Reply-To: <578642@nixpkgs.nixlore.dev>
 References: <578642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642/commits/3d65308aa2444f43c8d52cb4f5c25339152d684e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642/commits/69d5b30cb337881f59d19d2d014b51c0bb43453b
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/prowlpy/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ .../development/python-modules/py-key-value-aio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/prowlpy/default.nix b/pkgs/development/python-modules/prowlpy/default.nix
-index b6416db4fe8d..f3f5c073a22c 100644
---- a/pkgs/development/python-modules/prowlpy/default.nix
-+++ b/pkgs/development/python-modules/prowlpy/default.nix
-@@ -26,10 +26,7 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-ZJpit2lQxP/bA+XvsK4Chj2H8Fi6NK899iHbvt2r3vk=";
-   };
+diff --git a/pkgs/development/python-modules/py-key-value-aio/default.nix b/pkgs/development/python-modules/py-key-value-aio/default.nix
+index 01ff2d2fd7ef..6df67323ccfe 100644
+--- a/pkgs/development/python-modules/py-key-value-aio/default.nix
++++ b/pkgs/development/python-modules/py-key-value-aio/default.nix
+@@ -76,11 +76,11 @@ buildPythonPackage (finalAttrs: {
+       --replace-fail \
+         '"-n=auto",' "" \
+       --replace-fail \
+-        '"--dist=loadfile",' "" \
+-      --replace-fail \
+-        "uv_build>=0.11.4,<0.12" uv_build
++        '"--dist=loadfile",' ""
+   '';
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail 'uv_build>=0.13.0,<0.14.0' uv_build
--  '';
 +  pythonRelaxBuildSystem = [ "uv_build" ];
- 
-   build-system = [ uv-build ];
- 
++
+   build-system = [
+     uv-build
+   ];
