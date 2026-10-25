@@ -1,34 +1,34 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.qasync: substituteInPlace -> pythonRelaxBuildSystem for uv_build
-Date: Sun, 25 Oct 2026 06:39:26 +0000
-Message-ID: <578642.patch.5a95d6085bfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python3Packages.qtile-bonsai: substituteInPlace -> pythonRelaxBuildSystem for uv_build
+Date: Sun, 25 Oct 2026 06:39:27 +0000
+Message-ID: <578642.patch.fbe75534f1c8@nixpkgs.nixlore.dev>
 In-Reply-To: <578642@nixpkgs.nixlore.dev>
 References: <578642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642/commits/5a95d6085bfa1d45e3704cb93c7122dc130f92e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642/commits/fbe75534f1c8a2219fdd7b1c18cb8f641da53c62
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qasync/default.nix | 5 +----
+ pkgs/development/python-modules/qtile-bonsai/default.nix | 5 +----
  1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qasync/default.nix b/pkgs/development/python-modules/qasync/default.nix
-index f1253c5cbf6e..491fb2991322 100644
---- a/pkgs/development/python-modules/qasync/default.nix
-+++ b/pkgs/development/python-modules/qasync/default.nix
-@@ -25,10 +25,7 @@ buildPythonPackage rec {
-     ./fix-python314-loop-incompatibility.patch
+diff --git a/pkgs/development/python-modules/qtile-bonsai/default.nix b/pkgs/development/python-modules/qtile-bonsai/default.nix
+index 8c2310f0530e..23aa9a2a74c1 100644
+--- a/pkgs/development/python-modules/qtile-bonsai/default.nix
++++ b/pkgs/development/python-modules/qtile-bonsai/default.nix
+@@ -42,10 +42,7 @@ buildPythonPackage (finalAttrs: {
+     pytestCheckHook
    ];
  
 -  postPatch = ''
 -    substituteInPlace pyproject.toml \
--      --replace-fail "uv_build>=0.8.3,<0.9.0" uv_build
+-      --replace 'uv_build>=0.8.13,<0.9.0' 'uv_build'
 -  '';
 +  pythonRelaxBuildSystem = [ "uv_build" ];
  
-   build-system = [ uv-build ];
- 
+   preCheck = ''
+     export HOME=$(mktemp -d)
