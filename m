@@ -1,55 +1,42 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_cc-wrapper:_use_64=E2=80=90bit_file_and_time_types_?= =?utf-8?q?on_32=E2=80=90bit_platforms?=
-Date: Sun, 25 Oct 2026 06:37:58 +0000
-Message-ID: <578642@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_cc-wrapper:_use_64=E2=80=90bit_file_and_time_types_?= =?utf-8?q?on_32=E2=80=90bit_platforms?=
+Date: Sun, 25 Oct 2026 06:37:59 +0000
+Message-ID: <578642.patch.67dafc1a7121@nixpkgs.nixlore.dev>
+In-Reply-To: <578642@nixpkgs.nixlore.dev>
+References: <578642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642/commits/67dafc1a7121b767e5f4b6fe850fece30f2a890e
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261025063758.LbOXncCeIVdImUw7NsihA6Ypv_xlVrs4AextdA-40J8@z>
 
-Rebased version of #420063, minus the GCC fix which we should not need anymore.
-
-Merge checklist:
-- [ ] write a good commit message
-- [ ] 26.11 branchoff
-- [ ] build and run a steam
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This is going to be such a great commit message when it’s
+written. Seriously you’re hardly going to believe it. It’ll be
+like, wow, this is such a good idea that I’m hitting the merge
+button immediately. Retroactively, even. By the time you are reading
+the commit message you will have already merged it into Nixpkgs
+forever. It’ll be 2038 and everything will be great and it’ll
+all be thanks to you.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578642
-base-commit: 2cd661c47c40a4fe5e1e3972f941dad05ed36fc6
+ pkgs/build-support/cc-wrapper/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 96671a6ea383..10913c85abdd 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -783,6 +783,12 @@ stdenvNoCC.mkDerivation {
+       + optionalString includeFortifyHeaders' ''
+         include "${fortifyIncludeFlag}" "${fortify-headers}/include" >> $out/nix-support/libc-cflags
+       ''
++      # Hey, don’t merge this until Emily has written a really great
++      # comment here. It would be so embarrassing. Seriously, do you
++      # want this to end up in the Git log for all of eternity?
++      + optionalString (targetPlatform.libc == "glibc" && targetPlatform.is32bit) ''
++        echo '-D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64' >> $out/nix-support/libc-cflags
++      ''
+     )
+ 
+     ##
