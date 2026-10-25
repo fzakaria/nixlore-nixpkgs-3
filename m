@@ -1,118 +1,25 @@
-From: "K900" <me@0upti.me>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] treewide: clean up time32 hacks
-Date: Sun, 25 Oct 2026 06:38:01 +0000
-Message-ID: <578642.patch.76fad809a658@nixpkgs.nixlore.dev>
-In-Reply-To: <578642@nixpkgs.nixlore.dev>
-References: <578642@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_cc-wrapper:_use_64=E2=80=90bit_file_and_time_ty?= =?utf-8?q?pes_on_32=E2=80=90bit_platforms?=
+Date: Sun, 25 Oct 2026 07:07:01 +0000
+Message-ID: <578642.rc4369980650@nixpkgs.nixlore.dev>
+In-Reply-To: <578642.patch.67dafc1a7121@nixpkgs.nixlore.dev>
+References: <578642@nixpkgs.nixlore.dev> <578642.patch.67dafc1a7121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642/commits/76fad809a658baccc87aa6300f1e69c7199e3dad
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642#discussion_r4369980650
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261025070701.bd1Trnk7o7UMEp9OhVYhQahmR36_ElK2UjUaXOQkRqM@z>
 
----
- .../jq/disable-end-of-epoch-conversion-test.patch | 15 ---------------
- pkgs/by-name/jq/jq/package.nix                    |  9 ---------
- pkgs/by-name/li/libuv/package.nix                 |  4 +---
- .../python-modules/msgspec/default.nix            |  7 -------
- .../python-modules/time-machine/default.nix       |  6 ------
- 5 files changed, 1 insertion(+), 40 deletions(-)
- delete mode 100644 pkgs/by-name/jq/jq/disable-end-of-epoch-conversion-test.patch
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -783,6 +783,12 @@ stdenvNoCC.mkDerivation {
+>        + optionalString includeFortifyHeaders' ''
+>          include "${fortifyIncludeFlag}" "${fortify-headers}/include" >> $out/nix-support/libc-cflags
+>        ''
+> +      # Hey, don’t merge this until Emily has written a really great
+> +      # comment here. It would be so embarrassing. Seriously, do you
+> +      # want this to end up in the Git log for all of eternity?
 
-diff --git a/pkgs/by-name/jq/jq/disable-end-of-epoch-conversion-test.patch b/pkgs/by-name/jq/jq/disable-end-of-epoch-conversion-test.patch
-deleted file mode 100644
-index 70917b5cfd29..000000000000
---- a/pkgs/by-name/jq/jq/disable-end-of-epoch-conversion-test.patch
-+++ /dev/null
-@@ -1,15 +0,0 @@
--diff --git a/tests/optional.test b/tests/optional.test
--index 77354cc..6cc7c12 100644
----- a/tests/optional.test
--+++ b/tests/optional.test
--@@ -1,10 +1,5 @@
-- # See tests/jq.test and the jq manual for more information.
-- 
---# Regression test for #3276 (fails on mingw/WIN32)
---fromdate
---"2038-01-19T03:14:08Z"
---2147483648
---
-- # %e is not available on mingw/WIN32
-- strftime("%A, %B %e, %Y")
-- 1435677542.822351
-diff --git a/pkgs/by-name/jq/jq/package.nix b/pkgs/by-name/jq/jq/package.nix
-index afd26c2c2aed..dbd5d2fe62a6 100644
---- a/pkgs/by-name/jq/jq/package.nix
-+++ b/pkgs/by-name/jq/jq/package.nix
-@@ -30,15 +30,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "out"
-   ];
- 
--  patches = lib.optionals stdenv.hostPlatform.is32bit [
--    # needed because epoch conversion test here is right at the end of 32 bit integer space
--    # See also: https://github.com/jqlang/jq/blob/859a8073ee8a21f2133154eea7c2bd5e0d60837f/tests/optional.test#L15-L18
--    # "-D_TIME_BITS=64 -D_FILE_OFFSET_BITS=64" would be preferable, but breaks with dynamic linking,
--    # unless done globally in stdenv for all of 32 bit.
--    # FIXME(time32)
--    ./disable-end-of-epoch-conversion-test.patch
--  ];
--
-   # https://github.com/jqlang/jq/issues/2871
-   postPatch = lib.optionalString stdenv.hostPlatform.isFreeBSD ''
-     substituteInPlace Makefile.am --replace-fail "tests/mantest" "" --replace-fail "tests/optionaltest" ""
-diff --git a/pkgs/by-name/li/libuv/package.nix b/pkgs/by-name/li/libuv/package.nix
-index d8bc57b626cb..d35e64ead13e 100644
---- a/pkgs/by-name/li/libuv/package.nix
-+++ b/pkgs/by-name/li/libuv/package.nix
-@@ -133,13 +133,11 @@ stdenv.mkDerivation (finalAttrs: {
-         # Aborts (SIGABRT, exit 134)
-         "poll_nested_epoll"
-       ]
--      ++ lib.optionals (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.is32bit) [
-+      ++ lib.optionals stdenv.hostPlatform.isMusl [
-         # The expected struct sizes for Linux are recorded against glibc.
-         # uv_getnameinfo_t embeds char host[NI_MAXHOST], which is 1025 on
-         # glibc but 255 on musl, and musl's pthread types differ in size
-         # from glibc's on some architectures (e.g. aarch64).
--        # On 32-bit we also still use 32-bit time/offset.
--        # FIXME(time32)
-         "sizeof"
-       ]
-       ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
-diff --git a/pkgs/development/python-modules/msgspec/default.nix b/pkgs/development/python-modules/msgspec/default.nix
-index 827203933aae..c4a783ad2a9c 100644
---- a/pkgs/development/python-modules/msgspec/default.nix
-+++ b/pkgs/development/python-modules/msgspec/default.nix
-@@ -77,13 +77,6 @@ buildPythonPackage (finalAttrs: {
-   # `tests/typing` runs type checkers
-   enabledTestPaths = [ "tests/unit" ];
- 
--  # FIXME(time32)
--  ${if stdenv.hostPlatform.is32bit then "disabledTests" else null} = [
--    "test_timestamp32_upper"
--    "test_timestamp64_upper"
--    "test_timestamp96_upper"
--  ];
--
-   pythonImportsCheck = [ "msgspec" ];
- 
-   meta = {
-diff --git a/pkgs/development/python-modules/time-machine/default.nix b/pkgs/development/python-modules/time-machine/default.nix
-index 7c9e58202419..9e166059f822 100644
---- a/pkgs/development/python-modules/time-machine/default.nix
-+++ b/pkgs/development/python-modules/time-machine/default.nix
-@@ -52,12 +52,6 @@ buildPythonPackage (finalAttrs: {
-     "test_move_to_naive_string_uses_real_local_timezone"
-     "test_move_to_unsupported_destination_keeps_timezone"
-     "test_naive_datetime_modes"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.is32bit [
--    # FIXME(time32)
--    "distant_destination"
--    "far_future"
--    "test_fuzz"
-   ];
- 
-   pythonImportsCheck = [ "time_machine" ];
+you are still trying to embarrass emily here btw :P
