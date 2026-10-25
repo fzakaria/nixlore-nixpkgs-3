@@ -1,45 +1,41 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] libuv: fix tests on i686
-Date: Sun, 25 Oct 2026 06:38:03 +0000
-Message-ID: <578642.patch.7c0237b626b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] pulseaudio: disable OSS wrapper on 32-bit, actually make that option work
+Date: Sun, 25 Oct 2026 06:38:04 +0000
+Message-ID: <578642.patch.6376f9715dab@nixpkgs.nixlore.dev>
 In-Reply-To: <578642@nixpkgs.nixlore.dev>
 References: <578642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642/commits/7c0237b626b4b8d043c1f1375629e5f219f99431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642/commits/6376f9715dab001896e68166aa639f1b40576c9b
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libuv/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/pu/pulseaudio/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libuv/package.nix b/pkgs/by-name/li/libuv/package.nix
-index d35e64ead13e..0fe6b3247d7b 100644
---- a/pkgs/by-name/li/libuv/package.nix
-+++ b/pkgs/by-name/li/libuv/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
-+  fetchpatch,
-   autoconf,
-   automake,
-   darwin,
-@@ -34,6 +35,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-AC1LS6PfieP8IjGhoIwm0WcLNIsUgULyP7V4HuvSqbg=";
-   };
+diff --git a/pkgs/by-name/pu/pulseaudio/package.nix b/pkgs/by-name/pu/pulseaudio/package.nix
+index 4832b6bbd8de..f67c68e78859 100644
+--- a/pkgs/by-name/pu/pulseaudio/package.nix
++++ b/pkgs/by-name/pu/pulseaudio/package.nix
+@@ -51,7 +51,8 @@
+   jackaudioSupport ? false,
  
-+  patches = [
-+    # fix tests on i686
-+    (fetchpatch {
-+      url = "https://github.com/ptlomholt/libuv/commit/ae6475b807818a35d88ff09ad0a949489415d222.diff";
-+      hash = "sha256-GepQjdILmTE42htyxCqbwutvgvTLSEGm7DNve4ENh9I=";
-+    })
-+  ];
-+
-   outputs = [
-     "out"
-     "dev"
+   # Whether to build the OSS wrapper ("padsp").
+-  ossWrapper ? true,
++  # Disabled on 32-bit due to https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/work_items/3770
++  ossWrapper ? !stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.is32bit,
+ 
+   airtunesSupport ? false,
+ 
+@@ -231,6 +232,8 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonEnable "consolekit" false)
+     (lib.mesonEnable "dbus" false)
+     (lib.mesonEnable "glib" false)
++  ]
++  ++ lib.optionals (!ossWrapper) [
+     (lib.mesonEnable "oss-output" false)
+   ];
+ 
