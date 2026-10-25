@@ -1,37 +1,34 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.py-key-value-aio: substituteInPlace -> pythonRelaxBuildSystem for uv_build
-Date: Sun, 25 Oct 2026 06:39:12 +0000
-Message-ID: <578642.patch.69d5b30cb337@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python3Packages.pyinfra-testgen: substituteInPlace -> pythonRelaxBuildSystem for uv_build
+Date: Sun, 25 Oct 2026 06:39:13 +0000
+Message-ID: <578642.patch.4eab3a6b0c66@nixpkgs.nixlore.dev>
 In-Reply-To: <578642@nixpkgs.nixlore.dev>
 References: <578642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642/commits/69d5b30cb337881f59d19d2d014b51c0bb43453b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642/commits/4eab3a6b0c662fb456b813e9a40213eaa8d3ac46
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/py-key-value-aio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyinfra-testgen/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-key-value-aio/default.nix b/pkgs/development/python-modules/py-key-value-aio/default.nix
-index 01ff2d2fd7ef..6df67323ccfe 100644
---- a/pkgs/development/python-modules/py-key-value-aio/default.nix
-+++ b/pkgs/development/python-modules/py-key-value-aio/default.nix
-@@ -76,11 +76,11 @@ buildPythonPackage (finalAttrs: {
-       --replace-fail \
-         '"-n=auto",' "" \
-       --replace-fail \
--        '"--dist=loadfile",' "" \
--      --replace-fail \
--        "uv_build>=0.11.4,<0.12" uv_build
-+        '"--dist=loadfile",' ""
-   '';
+diff --git a/pkgs/development/python-modules/pyinfra-testgen/default.nix b/pkgs/development/python-modules/pyinfra-testgen/default.nix
+index 9a426e492ca6..2783c8015509 100644
+--- a/pkgs/development/python-modules/pyinfra-testgen/default.nix
++++ b/pkgs/development/python-modules/pyinfra-testgen/default.nix
+@@ -18,10 +18,7 @@ buildPythonPackage rec {
+     hash = "sha256-c5pZ0SfRXC50vJZfnnf0HQgImf7hi2oQ5/XKMVNzlpc=";
+   };
  
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "uv_build>=0.8.14,<0.9.0" uv_build
+-  '';
 +  pythonRelaxBuildSystem = [ "uv_build" ];
-+
-   build-system = [
-     uv-build
-   ];
+ 
+   build-system = [ uv-build ];
+ 
