@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/activation: warn about deprecated activation scripts
-Date: Fri, 28 Aug 2026 13:13:42 +0000
-Message-ID: <557322.rc3880860881@nixpkgs.nixlore.dev>
-In-Reply-To: <557322.patch.034c17d40480@nixpkgs.nixlore.dev>
-References: <557322@nixpkgs.nixlore.dev> <557322.patch.034c17d40480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos/activation: use nixos-init during activation to deduplicate logic
+Date: Sun, 25 Oct 2026 14:19:05 +0000
+Message-ID: <527922.r5643636900@nixpkgs.nixlore.dev>
+In-Reply-To: <527922@nixpkgs.nixlore.dev>
+References: <527922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557322#discussion_r3880860881
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922#pullrequestreview-5643636900
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260828131342.V0I_jElkmygauvRPuHpkq3wwU_MTfSDpNpQqUK22jhQ@z>
+Message-ID: <20261025141905.yP9DX9VdLT-nNXfaQHaQhpqXaL2dE-mv_jVeF3OwIdA@z>
 
-> diff --git a/nixos/modules/system/activation/restrict-activation-scripts.nix b/nixos/modules/system/activation/restrict-activation-scripts.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +{
-> +  meta.maintainers = with lib.maintainers; [ rvdp ];
-> +
-> +  config = {
-> +    warnings = lib.optional (offenders != [ ]) ''
-> +      Activation scripts are deprecated and will be removed soon.
-> +      See https://github.com/NixOS/nixpkgs/issues/475305 for alternatives.
+Thanks for contributing to the documentation.
 
-We should definitely mention https://wiki.nixos.org/wiki/Replacing_activationScripts here
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
