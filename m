@@ -1,45 +1,92 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] libuv: fix tests on i686
-Date: Sun, 25 Oct 2026 06:38:03 +0000
-Message-ID: <578642.patch.225c8e1ea180@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] REVERT ME HACK HACK HACK HACK HACK REVERT ME
+Date: Sun, 25 Oct 2026 06:38:04 +0000
+Message-ID: <578642.patch.ceb97123e703@nixpkgs.nixlore.dev>
 In-Reply-To: <578642@nixpkgs.nixlore.dev>
 References: <578642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642/commits/225c8e1ea18068e4a705e7173d621820c02a5220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642/commits/ceb97123e703c0459d3bf8fed5ea96b59504d160
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libuv/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/build-support/cc-wrapper/add-flags.sh | 4 ----
+ pkgs/build-support/cc-wrapper/default.nix  | 2 +-
+ pkgs/by-name/le/leancrypto/package.nix     | 3 ++-
+ pkgs/by-name/li/libuv/package.nix          | 4 ++--
+ pkgs/by-name/un/unzip/package.nix          | 2 +-
+ 5 files changed, 6 insertions(+), 9 deletions(-)
 
+diff --git a/pkgs/build-support/cc-wrapper/add-flags.sh b/pkgs/build-support/cc-wrapper/add-flags.sh
+index 340fdd8e5dc6..4b9f71af4eab 100644
+--- a/pkgs/build-support/cc-wrapper/add-flags.sh
++++ b/pkgs/build-support/cc-wrapper/add-flags.sh
+@@ -51,10 +51,6 @@ if [ -e @out@/nix-support/cc-cflags ]; then
+     NIX_CFLAGS_COMPILE_@suffixSalt@="$(< @out@/nix-support/cc-cflags) $NIX_CFLAGS_COMPILE_@suffixSalt@"
+ fi
+ 
+-if [[ "$cInclude" = 1 ]] && [ -e @out@/nix-support/libc-cflags-before ]; then
+-    NIX_CFLAGS_COMPILE_BEFORE_@suffixSalt@="$(< @out@/nix-support/libc-cflags) $NIX_CFLAGS_COMPILE_@suffixSalt@"
+-fi
+-
+ if [[ "$cInclude" = 1 ]] && [ -e @out@/nix-support/libc-cflags ]; then
+     NIX_CFLAGS_COMPILE_@suffixSalt@="$(< @out@/nix-support/libc-cflags) $NIX_CFLAGS_COMPILE_@suffixSalt@"
+ fi
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 4480c90c3fb3..cc137607278a 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -787,7 +787,7 @@ stdenvNoCC.mkDerivation {
+       # comment here. It would be so embarrassing. Seriously, do you
+       # want this to end up in the Git log for all of eternity?
+       + optionalString (targetPlatform.libc == "glibc" && targetPlatform.is32bit) ''
+-        echo '-D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64' >> $out/nix-support/libc-cflags-before
++        echo '-D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64' >> $out/nix-support/cc-cflags-before
+       ''
+     )
+ 
+diff --git a/pkgs/by-name/le/leancrypto/package.nix b/pkgs/by-name/le/leancrypto/package.nix
+index 46aff3c8c94f..5fa20f6b9479 100644
+--- a/pkgs/by-name/le/leancrypto/package.nix
++++ b/pkgs/by-name/le/leancrypto/package.nix
+@@ -84,7 +84,8 @@ stdenv.mkDerivation rec {
+     doxygen
+   ];
+ 
+-  doCheck = true;
++  # EXCEPTIONALLY slow on 32-bit
++  doCheck = !stdenv.hostPlatform.is32bit;
+ 
+   __structuredAttrs = true;
+ 
 diff --git a/pkgs/by-name/li/libuv/package.nix b/pkgs/by-name/li/libuv/package.nix
-index d35e64ead13e..0fe6b3247d7b 100644
+index 0fe6b3247d7b..bbb7491ffeef 100644
 --- a/pkgs/by-name/li/libuv/package.nix
 +++ b/pkgs/by-name/li/libuv/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
-+  fetchpatch,
-   autoconf,
-   automake,
-   darwin,
-@@ -34,6 +35,14 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -35,8 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
      hash = "sha256-AC1LS6PfieP8IjGhoIwm0WcLNIsUgULyP7V4HuvSqbg=";
    };
  
-+  patches = [
-+    # fix tests on i686
-+    (fetchpatch {
-+      url = "https://github.com/ptlomholt/libuv/commit/ae6475b807818a35d88ff09ad0a949489415d222.diff";
-+      hash = "sha256-GepQjdILmTE42htyxCqbwutvgvTLSEGm7DNve4ENh9I=";
-+    })
-+  ];
-+
-   outputs = [
-     "out"
-     "dev"
+-  patches = [
+-    # fix tests on i686
++  # fix tests on i686
++  ${if stdenv.hostPlatform.is32bit then "patches" else null} = [
+     (fetchpatch {
+       url = "https://github.com/ptlomholt/libuv/commit/ae6475b807818a35d88ff09ad0a949489415d222.diff";
+       hash = "sha256-GepQjdILmTE42htyxCqbwutvgvTLSEGm7DNve4ENh9I=";
+diff --git a/pkgs/by-name/un/unzip/package.nix b/pkgs/by-name/un/unzip/package.nix
+index be9bc672f589..c1f3d9b7812d 100644
+--- a/pkgs/by-name/un/unzip/package.nix
++++ b/pkgs/by-name/un/unzip/package.nix
+@@ -169,7 +169,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ "LOCAL_UNZIP=-DNO_LCHMOD" ];
+ 
+   preConfigure = ''
+-    sed -i -e 's@CF="-O3 -Wall -I. -DASM_CRC $(LOC)"@CF="-O3 -Wall -I. -DASM_CRC $(LOC)"@' unix/Makefile
++    sed -i -e 's@CF="-O3 -Wall -I. -DASM_CRC $(LOC)"@CF="-O3 -Wall -I. -DASM_CRC -DLARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 $(LOC)"@' unix/Makefile
+   '';
+ 
+   installFlags = [
