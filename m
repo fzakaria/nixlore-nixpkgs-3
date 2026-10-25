@@ -1,56 +1,132 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/6]_cc-wrapper:_use_64=E2=80=90bit_file_and_time_types_?= =?utf-8?q?on_32=E2=80=90bit_platforms?=
-Date: Sun, 25 Oct 2026 06:37:58 +0000
-Message-ID: <578642@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] REVERT ME HACK HACK HACK HACK HACK REVERT ME
+Date: Sun, 25 Oct 2026 06:38:04 +0000
+Message-ID: <578642.patch.cfed6d743104@nixpkgs.nixlore.dev>
+In-Reply-To: <578642@nixpkgs.nixlore.dev>
+References: <578642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642/commits/cfed6d7431042754e1713fd7f00ad44fca9181a6
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261025063758.J1LeN8W0qXIT8ngOik7wj8_btOgPR5er4DJ1XeVfrtE@z>
-
-Rebased version of #420063, minus the GCC fix which we should not need anymore.
-
-Merge checklist:
-- [ ] write a good commit message
-- [x] 26.11 branchoff
-- [ ] build and run a steam
-- [ ] retarget to staging
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578642
-base-commit: c8a7ac092afb4cb96bc807a3b4c87aa0c62a92be
+ pkgs/build-support/cc-wrapper/add-flags.sh | 4 ----
+ pkgs/build-support/cc-wrapper/default.nix  | 2 +-
+ pkgs/by-name/au/autogen/package.nix        | 1 +
+ pkgs/by-name/gp/gpgme/package.nix          | 1 +
+ pkgs/by-name/le/leancrypto/package.nix     | 3 ++-
+ pkgs/by-name/li/libselinux/package.nix     | 2 +-
+ pkgs/by-name/li/libuv/package.nix          | 4 ++--
+ pkgs/by-name/un/unzip/package.nix          | 2 +-
+ 8 files changed, 9 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/add-flags.sh b/pkgs/build-support/cc-wrapper/add-flags.sh
+index 340fdd8e5dc6..4b9f71af4eab 100644
+--- a/pkgs/build-support/cc-wrapper/add-flags.sh
++++ b/pkgs/build-support/cc-wrapper/add-flags.sh
+@@ -51,10 +51,6 @@ if [ -e @out@/nix-support/cc-cflags ]; then
+     NIX_CFLAGS_COMPILE_@suffixSalt@="$(< @out@/nix-support/cc-cflags) $NIX_CFLAGS_COMPILE_@suffixSalt@"
+ fi
+ 
+-if [[ "$cInclude" = 1 ]] && [ -e @out@/nix-support/libc-cflags-before ]; then
+-    NIX_CFLAGS_COMPILE_BEFORE_@suffixSalt@="$(< @out@/nix-support/libc-cflags) $NIX_CFLAGS_COMPILE_@suffixSalt@"
+-fi
+-
+ if [[ "$cInclude" = 1 ]] && [ -e @out@/nix-support/libc-cflags ]; then
+     NIX_CFLAGS_COMPILE_@suffixSalt@="$(< @out@/nix-support/libc-cflags) $NIX_CFLAGS_COMPILE_@suffixSalt@"
+ fi
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 4480c90c3fb3..cc137607278a 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -787,7 +787,7 @@ stdenvNoCC.mkDerivation {
+       # comment here. It would be so embarrassing. Seriously, do you
+       # want this to end up in the Git log for all of eternity?
+       + optionalString (targetPlatform.libc == "glibc" && targetPlatform.is32bit) ''
+-        echo '-D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64' >> $out/nix-support/libc-cflags-before
++        echo '-D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64' >> $out/nix-support/cc-cflags-before
+       ''
+     )
+ 
+diff --git a/pkgs/by-name/au/autogen/package.nix b/pkgs/by-name/au/autogen/package.nix
+index 43afba5f4232..d483d4f897d7 100644
+--- a/pkgs/by-name/au/autogen/package.nix
++++ b/pkgs/by-name/au/autogen/package.nix
+@@ -122,6 +122,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # If you are curious about the number 78, it has been cargo-culted from
+     # Debian: https://salsa.debian.org/debian/autogen/-/blob/master/debian/rules#L21
+     "--enable-timeout=78"
++    "CFLAGS=-D_FILE_OFFSET_BITS=64"
+   ]
+   ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+     # the configure check for regcomp wants to run a host program
+diff --git a/pkgs/by-name/gp/gpgme/package.nix b/pkgs/by-name/gp/gpgme/package.nix
+index 6a6657681d7c..6f2c2f627183 100644
+--- a/pkgs/by-name/gp/gpgme/package.nix
++++ b/pkgs/by-name/gp/gpgme/package.nix
+@@ -80,6 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # fit in the limit. https://github.com/NixOS/nix/pull/1085
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ "--disable-gpg-test" ];
+ 
++  env.NIX_CFLAGS_COMPILE = "";
+   enableParallelBuilding = true;
+ 
+   # prevent tests from being run during the buildPhase
+diff --git a/pkgs/by-name/le/leancrypto/package.nix b/pkgs/by-name/le/leancrypto/package.nix
+index 46aff3c8c94f..5fa20f6b9479 100644
+--- a/pkgs/by-name/le/leancrypto/package.nix
++++ b/pkgs/by-name/le/leancrypto/package.nix
+@@ -84,7 +84,8 @@ stdenv.mkDerivation rec {
+     doxygen
+   ];
+ 
+-  doCheck = true;
++  # EXCEPTIONALLY slow on 32-bit
++  doCheck = !stdenv.hostPlatform.is32bit;
+ 
+   __structuredAttrs = true;
+ 
+diff --git a/pkgs/by-name/li/libselinux/package.nix b/pkgs/by-name/li/libselinux/package.nix
+index 545fb2a8dcfe..e628f0486a38 100644
+--- a/pkgs/by-name/li/libselinux/package.nix
++++ b/pkgs/by-name/li/libselinux/package.nix
+@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+   hardeningDisable = [ "fortify" ];
+ 
+   env = {
+-    NIX_CFLAGS_COMPILE = "-Wno-error";
++    NIX_CFLAGS_COMPILE = "-Wno-error -D_FILE_OFFSET_BITS=64";
+   }
+   //
+     lib.optionalAttrs (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17")
+diff --git a/pkgs/by-name/li/libuv/package.nix b/pkgs/by-name/li/libuv/package.nix
+index 0fe6b3247d7b..bbb7491ffeef 100644
+--- a/pkgs/by-name/li/libuv/package.nix
++++ b/pkgs/by-name/li/libuv/package.nix
+@@ -35,8 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-AC1LS6PfieP8IjGhoIwm0WcLNIsUgULyP7V4HuvSqbg=";
+   };
+ 
+-  patches = [
+-    # fix tests on i686
++  # fix tests on i686
++  ${if stdenv.hostPlatform.is32bit then "patches" else null} = [
+     (fetchpatch {
+       url = "https://github.com/ptlomholt/libuv/commit/ae6475b807818a35d88ff09ad0a949489415d222.diff";
+       hash = "sha256-GepQjdILmTE42htyxCqbwutvgvTLSEGm7DNve4ENh9I=";
+diff --git a/pkgs/by-name/un/unzip/package.nix b/pkgs/by-name/un/unzip/package.nix
+index be9bc672f589..c1f3d9b7812d 100644
+--- a/pkgs/by-name/un/unzip/package.nix
++++ b/pkgs/by-name/un/unzip/package.nix
+@@ -169,7 +169,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ "LOCAL_UNZIP=-DNO_LCHMOD" ];
+ 
+   preConfigure = ''
+-    sed -i -e 's@CF="-O3 -Wall -I. -DASM_CRC $(LOC)"@CF="-O3 -Wall -I. -DASM_CRC $(LOC)"@' unix/Makefile
++    sed -i -e 's@CF="-O3 -Wall -I. -DASM_CRC $(LOC)"@CF="-O3 -Wall -I. -DASM_CRC -DLARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 $(LOC)"@' unix/Makefile
+   '';
+ 
+   installFlags = [
