@@ -1,17 +1,17 @@
-From: "jakob1379" <jakob1379@users.noreply.github.com>
+From: "0x4bs3nt" <0x4bs3nt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/t3code: init
-Date: Mon, 26 Oct 2026 07:42:35 +0000
-Message-ID: <566470.rc4374935074@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2026 08:11:17 +0000
+Message-ID: <566470.rc4375115026@nixpkgs.nixlore.dev>
 In-Reply-To: <566470.rc4368400602@nixpkgs.nixlore.dev>
 References: <566470@nixpkgs.nixlore.dev> <566470.rc4368400602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4374935074
-X-GitHub-Login: jakob1379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4375115026
+X-GitHub-Login: 0x4bs3nt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261026074235.6rNJ61R3N2S7hlFikLHn_w4_2-cSE1yBDqnP0nREtVs@z>
+Message-ID: <20261026081117.4JtKOrWE6rMPq2ACKgYnJ237WPFfW0llL9YqQfbtTwA@z>
 
 > diff --git a/nixos/modules/services/web-apps/t3code.nix b/nixos/modules/services/web-apps/t3code.nix
 > @@ -0,0 +1,80 @@
@@ -25,4 +25,6 @@ Message-ID: <20261026074235.6rNJ61R3N2S7hlFikLHn_w4_2-cSE1yBDqnP0nREtVs@z>
 > +          "~[█▀▄]"
 > +        ];
 
-The more I think about this guardrail, the more I feel like removing it. The token is only functional for 5 minutes. Do you think its fair to remove this guardrail as t3code themselves have nothing like this, so imposing further restrictions seems unnecessary?
+i’m (kinda) open to removing the filter to match upstream, but the five minute expiry only limits redemption. exchanging the token creates a separate session with a longer lifetime. keeping it out of the journal therefore still provides some protection where log readers aren’t authorized to act as the service user.
+
+either way, i think making `cfg.package.` available and documenting t3 auth pairing create as the configured user remains worthwhile, since users will also need to pair after the startup token expires. the test should exercise that documented command through PATH
