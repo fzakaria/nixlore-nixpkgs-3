@@ -1,70 +1,76 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mitos: init at 0.4.0
-Date: Sun, 25 Oct 2026 16:23:23 +0000
-Message-ID: <576743.rc4371504213@nixpkgs.nixlore.dev>
-In-Reply-To: <576743.rc4370695133@nixpkgs.nixlore.dev>
-References: <576743@nixpkgs.nixlore.dev> <576743.rc4370695133@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2026 08:09:55 +0000
+Message-ID: <576743.c6411250523@nixpkgs.nixlore.dev>
+In-Reply-To: <576743@nixpkgs.nixlore.dev>
+References: <576743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#discussion_r4371504213
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-6411250523
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261025162323.szvl2HAZjpjIu9N4t8Gsd-En5xwgOMT69jJksnpzZI4@z>
+Message-ID: <20261026080955.k2iBePbo6bSadBiKBz2F8cR5MBA375mX4dT4ywe-FxA@z>
 
-> diff --git a/pkgs/by-name/mi/mitos/package.nix b/pkgs/by-name/mi/mitos/package.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +        ${lib.concatMapAttrsStringSep "\n" (
-> +          _: grammar:
-> +          let
-> +            file = "$out/grammars/${lib.replaceStrings [ "_" ] [ "-" ] grammar.language}$ext";
-> +          in
-> +          ''
-> +            install -D ${grammar}/parser ${file}
-> +            ${lib.getExe removeReferencesTo} -t ${grammar} ${file}
+## :x: `nixpkgs-review` result
 
-```nix
-  # mitos loads grammars/<exact languages.toml name>, but nixpkgs' names mix
-  # `-` and `_`; match on the `-` form and link each one under its real name,
-  # failing on any grammar mitos uses that we didn't build
-  linkGrammars = writers.writePython3Bin "mitos-link-grammars" { } ''
-    import os
-    import sys
-    import tomllib
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
 
-    # args: output dir, library extension, languages.toml, then one
-    # <language>==<store path> per built grammar
-    out, ext, languages_toml, *grammars = sys.argv[1:]
+Command: `nixpkgs-review pr 576743`
+Commit: [`28f68050aeb19a07aa5489aefeaa1799b4ee2f61`](https://github.com/NixOS/nixpkgs/commit/28f68050aeb19a07aa5489aefeaa1799b4ee2f61) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/28f68050aeb19a07aa5489aefeaa1799b4ee2f61..pull/576743/head))
+Merge: [`14304af5e55d0aca9e2bf757e34251f31f226012`](https://github.com/NixOS/nixpkgs/commit/14304af5e55d0aca9e2bf757e34251f31f226012)
 
-    # grammars mitos wants, minus the ones it opts out of
-    with open(languages_toml, "rb") as f:
-        config = tomllib.load(f)
-    excluded = config.get("use-grammars", {}).get("except", [])
+Logs: https://github.com/aciceri/nixpkgs-review-gha/actions/runs/40288199809/attempts/1
 
-    # index built grammars by their `-` name, the only form both sides share
-    built = {}
-    for entry in grammars:
-        language, path = entry.split("==", 1)
-        key = language.replace("_", "-")
-        # fail on duplicates: two grammars with the same `-` name
-        # (e.g. foo_bar and foo-bar) would silently overwrite each other
-        if key in built:
-            sys.exit(f"two grammars normalize to {key}")
-        built[key] = path
+Download packages from cache:
 
-    # link every wanted grammar under its exact languages.toml name
-    grammars_dir = os.path.join(out, "grammars")
-    os.makedirs(grammars_dir)
-    for grammar in config["grammar"]:
-        name = grammar["name"]
-        if name in excluded:
-            continue
-        path = built.get(name.replace("_", "-"))
-        if path is None:
-            sys.exit(f"grammar {name} from languages.toml was not built")
-        os.symlink(path + "/parser", os.path.join(grammars_dir, name + ext))
-  '';
-
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-aciceri.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-aciceri.cachix.org-1:CqoyFuw7rx1E7hyeRE/lZCtBw4DnZxCylwz0LtTqa4o=
+  ' \
+  /nix/store/2j23hzwbc109yn583fh74p84ymq2c8vb-mitos-0.1.2 \
+  /nix/store/gc52d0hk3l9jf3lbjpyh29h8aihkmp3l-mitos-unwrapped-0.1.2
 ```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-aciceri.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-aciceri.cachix.org-1:CqoyFuw7rx1E7hyeRE/lZCtBw4DnZxCylwz0LtTqa4o=
+  ' \
+  /nix/store/hayi1fnmmqx2px71bmb1891x3fx29cda-mitos-unwrapped-0.1.2 \
+  /nix/store/hwiziczcdz37lwgwvlh78786491wjzi9-mitos-0.1.2
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mitos-unwrapped
+- mitos
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mitos-unwrapped
+- mitos
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- mitos
+- mitos-unwrapped
