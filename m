@@ -1,18 +1,20 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "avlnoir" <avlnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.canvasapi: init at 3.6.0
-Date: Mon, 26 Oct 2026 07:14:43 +0000
-Message-ID: <579104.r5648571621@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2026 08:26:17 +0000
+Message-ID: <579104.r5649181126@nixpkgs.nixlore.dev>
 In-Reply-To: <579104@nixpkgs.nixlore.dev>
 References: <579104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579104#pullrequestreview-5648571621
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579104#pullrequestreview-5649181126
+X-GitHub-Login: avlnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261026071443.WXiitY1bzUjNrSmDAtFpsOhOrUvw9d8il8LT_0zAZJk@z>
+Message-ID: <20261026082617._fCpHqlY9gbyTFMKguWwa3sKkGubrGJr_RjFz3IyS4w@z>
 
 Approved.
 
-Reviewed-by: Holiu618 <Holiu618@users.noreply.github.com>
+LGTM. thanks:)
+
+Reviewed-by: avlnoir <avlnoir@users.noreply.github.com>
