@@ -1,17 +1,17 @@
-From: "0x4bs3nt" <0x4bs3nt@users.noreply.github.com>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/t3code: init
-Date: Mon, 26 Oct 2026 08:41:18 +0000
-Message-ID: <566470.rc4375346137@nixpkgs.nixlore.dev>
+Date: Tue, 27 Oct 2026 07:22:19 +0000
+Message-ID: <566470.rc4386050051@nixpkgs.nixlore.dev>
 In-Reply-To: <566470.rc4368400602@nixpkgs.nixlore.dev>
 References: <566470@nixpkgs.nixlore.dev> <566470.rc4368400602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4375346137
-X-GitHub-Login: 0x4bs3nt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4386050051
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261026084118.a3dAT-x0cBZOkKvMODElr8mXtbNVqvYiU9thXxKMRj0@z>
+Message-ID: <20261027072219.t7MzzuO4l8LqudLCD-NN1J-FYvsGT2Q5RZAd2Wi-xKw@z>
 
 > diff --git a/nixos/modules/services/web-apps/t3code.nix b/nixos/modules/services/web-apps/t3code.nix
 > @@ -0,0 +1,80 @@
@@ -25,4 +25,4 @@ Message-ID: <20261026084118.a3dAT-x0cBZOkKvMODElr8mXtbNVqvYiU9thXxKMRj0@z>
 > +          "~[█▀▄]"
 > +        ];
 
-That’s fine regarding the filter. Could we still make `cfg.package` available in PATH and document pairing as the configured user, with the test exercising that command? That remains useful once the startup token expires.
+It now runs as a user regular unit like upstream's `t3 service install` (`ConditionUser = cfg.user`, `WantedBy=default.target`), with linger enabled for `cfg.user`, sch that `XDG_RUNTIME_DIR` and the user manager come from systemd. The VM test waits for `user@1000.service` before any login, then starts a codex thread with `t3 thread start`. It checks that the server logs "Agent scopes are on" and that the `codex app-server` process runs in its own `t3code-codex-*.scope`. Terminals use the same `AgentScope.wrap` path but can only be opened over the WebSocket API, so the test uses a provider launch instead. Hope that suffice.
