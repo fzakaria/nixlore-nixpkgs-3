@@ -1,20 +1,27 @@
-From: "sesav" <sesav@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python3Packages.django-modern-rest: init at 0.17.0
-Date: Thu, 15 Oct 2026 19:02:00 +0000
-Message-ID: <503348.c6200022185@nixpkgs.nixlore.dev>
+Date: Tue, 27 Oct 2026 15:01:13 +0000
+Message-ID: <503348.r5669299115@nixpkgs.nixlore.dev>
 In-Reply-To: <503348@nixpkgs.nixlore.dev>
 References: <503348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503348#issuecomment-6200022185
-X-GitHub-Login: sesav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503348#pullrequestreview-5669299115
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261015190200.RSkv2Z_ZF-k1nbu05XSDB-NAK5uk4d8UBdLwtvItsG4@z>
+Message-ID: <20261027150113.-i47VfOaTLlLNWAO573I4rcw8JAC74GrXGdmAo_HuRI@z>
 
-Rebased onto staging. CI is passing and the branch-base issues have been resolved. 
+Thanks for contributing to the documentation.
 
-Updated to django-modern-rest 0.16.0, including punq 0.8.0 and msgspec 0.22.0. 
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Ready for review. 🥲️️️️️️
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
