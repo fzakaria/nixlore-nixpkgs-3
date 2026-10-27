@@ -1,42 +1,52 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openttd-nml: fix broken build
-Date: Fri, 25 Dec 2026 15:11:00 +0000
-Message-ID: <607127.c8069552405@nixpkgs.nixlore.dev>
-In-Reply-To: <607127@nixpkgs.nixlore.dev>
-References: <607127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] modular-services: add user creation/spec support
+Date: Tue, 27 Oct 2026 19:28:28 +0000
+Message-ID: <579760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607127#issuecomment-8069552405
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261027192828.UctefpgVq6WrAXizNSEcLjDUlGpRnqgHG3lUnRwjZwc@z>
 
-## :white_check_mark: `nixpkgs-review` result
+This pull request adds user creation/specification support to modular services! This allows you to introduce services built with specific users, userid, group and group id and adds further support for future API's such as `runtimeDirectory`, `cacheDirectory` `stateDirectory`, `logDirectory` in future.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+Closes: https://github.com/NixOS/nixpkgs/issues/545287
 
-Command: `nixpkgs-review pr 607127`
-Commit: [`5cd79628255d08650ec237b6af1405f2c83d6588`](https://github.com/NixOS/nixpkgs/commit/5cd79628255d08650ec237b6af1405f2c83d6588) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5cd79628255d08650ec237b6af1405f2c83d6588..pull/607127/head))
-Merge: [`187d93021c2cc131ce4236e340d8cf9a5e213023`](https://github.com/NixOS/nixpkgs/commit/187d93021c2cc131ce4236e340d8cf9a5e213023)
+## Things done
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/51802512999/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 4 packages built:
-
-- openttd-nml
-- openttd-opengfx
-- openttd
-- openttd-jgrpp
-
----
-### `aarch64-linux`
-:white_check_mark: 4 packages built:
-
-- openttd-nml
-- openttd-opengfx
-- openttd
-- openttd-jgrpp
+GitHub: https://github.com/NixOS/nixpkgs/pull/579760
+base-commit: 86c16751ee4f36491cbcf09647ababad16bd4977
