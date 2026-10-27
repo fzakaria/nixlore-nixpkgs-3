@@ -1,18 +1,28 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openssl: add FIPS feature for 3.x openssl
-Date: Sat, 10 Oct 2026 19:27:52 +0000
-Message-ID: <571493.c6101323056@nixpkgs.nixlore.dev>
-In-Reply-To: <571493@nixpkgs.nixlore.dev>
-References: <571493@nixpkgs.nixlore.dev>
+Date: Tue, 27 Oct 2026 11:19:27 +0000
+Message-ID: <571493.rc4388057453@nixpkgs.nixlore.dev>
+In-Reply-To: <571493.rc4235300034@nixpkgs.nixlore.dev>
+References: <571493@nixpkgs.nixlore.dev> <571493.rc4235300034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#issuecomment-6101323056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4388057453
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261010192752.inAlN69kPENkWLDoiSPEK9n3EDUFd753txVAC_aC8iw@z>
+Message-ID: <20261027111927.jsi86u_ZaBQUL2Mbnw_VsGI_O4bENoQavJThUF3MTsc@z>
 
-> @ShamrockLee can this land in 26.11? its opt-in. I think it's worth a release note
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -375,6 +415,11 @@ let
+> [...]
+> +        ''
+> +        + lib.optionalString enableFIPS ''
+> +          OPENSSL_CONF=/dev/null $bin/bin/openssl fipsinstall \
+> +            -out $etc/etc/ssl/fipsmodule.cnf \
+> +            -module $out/lib/ossl-modules/fips.so
+>          '';
+>  
+>        passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 
-Given the diff and the output identity, this is a non-breaking change, and we don't have to rush for the 2026-10-12 restriction date.
+It's been two weeks since the ping. Let's expose the `openssl_3_5_fips` and `openssl_3_6_fips` packages.
