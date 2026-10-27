@@ -1,54 +1,80 @@
-From: "Nomadcxx" <Nomadcxx@users.noreply.github.com>
+From: "Nomadcxx" <noovie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sysc-greet: init at 1.4.0
-Date: Tue, 27 Oct 2026 10:16:26 +0000
-Message-ID: <579610@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sysc-greet: init at 1.4.0
+Date: Tue, 27 Oct 2026 10:16:28 +0000
+Message-ID: <579610.patch.b9cd8b02b4ee@nixpkgs.nixlore.dev>
+In-Reply-To: <579610@nixpkgs.nixlore.dev>
+References: <579610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579610/commits/b9cd8b02b4eebf6d3fd5129bdab079e6cabd42df
 X-GitHub-Login: Nomadcxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261027101626.Ak3q8yTBQ9OUWsvZquYKn8AhT8LRzZiDaYK0tCHkWqw@z>
 
-Add [sysc-greet](https://github.com/Nomadcxx/sysc-greet), a graphical console greeter for greetd. It uses Go and Bubble Tea and runs inside kitty on a Wayland compositor.
-
-Assets and example compositor/kitty configs install under `share/sysc-greet`. The configs use the packaged binary's store path. A NixOS module for `services.greetd` will follow in a separate PR.
-
-Assisted-by: Claude Code (Claude Opus 5.6). I reviewed the work.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`: `sysc-greet --version` reports `sysc-greet 1.4.0`.
-  - [x] Ran `nixpkgs-review` on this PR: 1 package built (`sysc-greet`). See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579610
-base-commit: bce88a072d7239b8934ca9fe845bcc85adcc1c19
+ pkgs/by-name/sy/sysc-greet/package.nix | 54 ++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/sy/sysc-greet/package.nix
+
+diff --git a/pkgs/by-name/sy/sysc-greet/package.nix b/pkgs/by-name/sy/sysc-greet/package.nix
+new file mode 100644
+index 000000000000..f78802836d58
+--- /dev/null
++++ b/pkgs/by-name/sy/sysc-greet/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "sysc-greet";
++  version = "1.4.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Nomadcxx";
++    repo = "sysc-greet";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-tFabcpG2D5baJDf+MxLlPMIrVndeoVj9LznXvsT6o+o=";
++  };
++
++  vendorHash = "sha256-6JhzDC7uu9RC4K9WJTzOR2DMo+nsUStrVQWl9KdecQw=";
++
++  subPackages = [ "cmd/sysc-greet" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.Version=${finalAttrs.version}"
++    "-X main.dataDir=${placeholder "out"}/share/sysc-greet"
++  ];
++
++  postInstall = ''
++    datadir=$out/share/sysc-greet
++    mkdir -p $datadir/borders $datadir/config
++    cp -r ascii_configs fonts themes wallpapers THIRD_PARTY_NOTICES.md $datadir/
++    cp cmd/sysc-greet/assets/borders/*.ans $datadir/borders/
++
++    # Compositor and kitty configs for the NixOS module to install under /etc/greetd
++    cp config/* $datadir/config/
++    substituteInPlace $datadir/config/* \
++      --replace-quiet /usr/local/bin/sysc-greet $out/bin/sysc-greet
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Graphical console greeter for greetd with ASCII art, themes and animated backgrounds";
++    homepage = "https://github.com/Nomadcxx/sysc-greet";
++    changelog = "https://github.com/Nomadcxx/sysc-greet/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ nomadcxx ];
++    mainProgram = "sysc-greet";
++    platforms = lib.platforms.linux;
++  };
++})
