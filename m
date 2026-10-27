@@ -1,28 +1,18 @@
-From: "0x4bs3nt" <0x4bs3nt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/t3code: init
-Date: Sat, 24 Oct 2026 20:23:40 +0000
-Message-ID: <566470.rc4368403190@nixpkgs.nixlore.dev>
-In-Reply-To: <566470.patch.75d2c513797d@nixpkgs.nixlore.dev>
-References: <566470@nixpkgs.nixlore.dev> <566470.patch.75d2c513797d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] strata: init at 1.5.0
+Date: Tue, 27 Oct 2026 16:28:46 +0000
+Message-ID: <570118.c6447507385@nixpkgs.nixlore.dev>
+In-Reply-To: <570118@nixpkgs.nixlore.dev>
+References: <570118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4368403190
-X-GitHub-Login: 0x4bs3nt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-6447507385
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261024202340.YZ8jMXQM7jeQnOHnBwGRzezJsUYkZaVeIPYQBYPNXOA@z>
+Message-ID: <20261027162846.ihXTgFE80yau73faF-Tz90oHf8tNw35Dc0tQi1TzePY@z>
 
-> diff --git a/nixos/modules/services/web-apps/t3code.nix b/nixos/modules/services/web-apps/t3code.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  config = lib.mkIf cfg.enable {
-> +    systemd.services.t3code = {
-> +      description = "T3 Code server";
-> +      wantedBy = [ "multi-user.target" ];
-> +      environment.T3CODE_TELEMETRY_ENABLED = lib.mkDefault "false";
-> +
-> +      serviceConfig = {
-> +        User = cfg.user;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Upstream’s `process/agentScope.ts` skips systemd agent scopes when XDG_RUNTIME_DIR is unset, and also requires a reachable user manager. A system service with `User =` alone doesn’t provide those. This appears to disable upstream’s separate agent scopes and their memory limits. Could we preserve that behavior, or document the limitation? Testing a terminal launch before any interactive login would help verify this.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7861
