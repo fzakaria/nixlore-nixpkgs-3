@@ -1,30 +1,30 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fetchGoModules: init, add consumer
-Date: Wed, 28 Oct 2026 16:51:07 +0000
-Message-ID: <578640.rc4403505510@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2026 16:52:59 +0000
+Message-ID: <578640.rc4403525182@nixpkgs.nixlore.dev>
 In-Reply-To: <578640.patch.7b8bab4b5d77@nixpkgs.nixlore.dev>
 References: <578640@nixpkgs.nixlore.dev> <578640.patch.7b8bab4b5d77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578640#discussion_r4403505510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578640#discussion_r4403525182
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261028165107.XeZnjGP1qhgxYp6hJMZjcqKY3dl2tJr-mo_YDVgWjBw@z>
+Message-ID: <20261028165259.EybvzUiGrgh-xzEyD52tdge31D9OHWG9UYmBnbwvo2U@z>
 
 > diff --git a/pkgs/build-support/go/fetchGoModules.nix b/pkgs/build-support/go/fetchGoModules.nix
 > @@ -0,0 +1,156 @@
 > [...]
-> +    deleteVendor ? false,
+> +  cacert,
+> +  gitMinimal,
+> +  lib,
+> +  stdenv,
+> +}:
 > +
-> +    # Whether to fetch (go mod download) and proxy the vendor directory.
-> +    proxyVendor ? false,
-> +
-> +    nativeBuildInputs ? [ ],
-> +
-> +    ...
+> +lib.fetchers.withNormalizedHash { } (
+> +  {
 
-Many fetchers choose not to use ellipsis to prevent typos for critical/fetcher-specific attributes, while providing `derivationArgs` for additional arguments passing to `stdenv.mkDerivation`.
+Have you considered implementing this with `lib.extendMkDerivation`?
 
-This is a matter of design choice, and is up to you and the @NixOS/golang maintainers.
+It's also up to you.
