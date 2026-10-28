@@ -1,30 +1,29 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
-Date: Wed, 28 Oct 2026 23:25:54 +0000
-Message-ID: <579760.rc4407145832@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2026 23:33:15 +0000
+Message-ID: <579760.rc4407190167@nixpkgs.nixlore.dev>
 In-Reply-To: <579760.patch.4f9a8f8a1ed3@nixpkgs.nixlore.dev>
 References: <579760@nixpkgs.nixlore.dev> <579760.patch.4f9a8f8a1ed3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4407145832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4407190167
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261028232554.Y1EJ7eT_U52yKzrhkXzSYwuZfRcbPx_8NS6WgAZyaKc@z>
+Message-ID: <20261028233315.8VsIHj8ZUBD02x26gB5MHdMw41yX5ri4vBpQax2kLqY@z>
 
-> diff --git a/nixos/modules/system/service/systemd/identity.nix b/nixos/modules/system/service/systemd/identity.nix
-> @@ -0,0 +1,231 @@
+> diff --git a/pkgs/build-support/testers/modular-service-compliance.nix b/pkgs/build-support/testers/modular-service-compliance.nix
+> @@ -207,6 +421,22 @@ let
 > [...]
-> +        # exactly that one definition, so other modules cannot override it.
-> +        # Like nixops4's resource paths (`absoluteMemberPath`), the path is a
-> +        # list of attribute names, to avoid dash ambiguity.
-> +        absoluteServicePath = mkOption {
-> +          type = types.listOf types.str;
-> +          internal = true;
-> +          readOnly = true;
-> +        };
+> +    dir="${sharedDir}/$id"
+> +    mkdir -p "$dir"
+> +    ${coreutils}/bin/id -un > "$dir/own-user"
+> +    ${coreutils}/bin/id -gn > "$dir/own-group"
+> +    echo "$$" > "$dir/pid"
+> +    exec "${coreutils}/bin/sleep" infinity
+> +  '';
+> +
 
-This one is not systemd-specific at all, nor is it (user) identity specific.
-I expect it to be generally useful for all features that make references to other services, so I think we should just have this in the portable core, e.g. in `lib/services/service.nix`, or better yet, basically all of it in a new file in that dir.
-That way it should also become a bit easier to see the mechanism, with how it propagates through the submodules.
+For portability I think we should turn this into a parameter that e.g. systemd's call of the suite provides. That way e.g. nix-darwin could implement the same interface without coreutils.
+So that means documenting in the tester doc what this program should do.
