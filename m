@@ -1,18 +1,20 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "bjsowa" <bjsowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] linuxcnc: module init
-Date: Sun, 27 Sep 2026 21:25:37 +0000
-Message-ID: <513364.c5859964812@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2026 10:04:27 +0000
+Message-ID: <513364.r5680873937@nixpkgs.nixlore.dev>
 In-Reply-To: <513364@nixpkgs.nixlore.dev>
 References: <513364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#issuecomment-5859964812
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#pullrequestreview-5680873937
+X-GitHub-Login: bjsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260927212537.3g7ZwAksXwhijUVfWUvSfxWSIy48yg_3B-NmxN3ZlxQ@z>
+Message-ID: <20261028100427.r5I4uw4u3a3ptCBCP3H6LjgGwV-5uxr9LLkKqT_kxBc@z>
 
-@fgaz Sure thing, factored it out into #567657 :smile:
+Approved.
 
-Thank you for doing something to bring this forward.
+Not a code review but just wanted to say I've been using this on a real CNC machine for a while now and did not find any issues.
+
+Reviewed-by: bjsowa <bjsowa@users.noreply.github.com>
