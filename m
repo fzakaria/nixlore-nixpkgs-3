@@ -1,17 +1,60 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.licenses,google-play,mcp-gateway: update licenses to PolyForm NC
-Date: Thu, 24 Dec 2026 19:19:33 +0000
-Message-ID: <606981.r6500238809@nixpkgs.nixlore.dev>
-In-Reply-To: <606981@nixpkgs.nixlore.dev>
-References: <606981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildGoModule: enable structuredAttrs by default
+Date: Thu, 29 Oct 2026 11:37:05 +0000
+Message-ID: <580477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606981#pullrequestreview-6500238809
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580477
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261029113705.iRaz8kdetNp1ksZ0Q7paC8v05_99vHKE9HA-pii9Eos@z>
 
-Approved.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+```
+summary:
+  total: 2988
+  eval_unfree: 53
+  eval_insecure: 7
+  eval_identical: 116
+  build_both_broken: 38
+  rewrite_identical: 2774
+```
+Part of https://github.com/NixOS/nixpkgs/issues/205690
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/580477
+base-commit: 45b6a3b1fd18c98debc3c48d823853a3cf8ceb96
