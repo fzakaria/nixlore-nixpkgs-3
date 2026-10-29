@@ -1,44 +1,144 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "kleinbem" <martin.kleinberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] berd: init at 0.6.5
-Date: Thu, 29 Oct 2026 18:04:11 +0000
-Message-ID: <580616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] block-catch: init at 0.5.1
+Date: Thu, 29 Oct 2026 18:04:12 +0000
+Message-ID: <580616.patch.ec3e3de77d7b@nixpkgs.nixlore.dev>
+In-Reply-To: <580616@nixpkgs.nixlore.dev>
+References: <580616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580616/commits/ec3e3de77d7b7270548a7ac9dd3f309060e4aaf3
 X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261029180411.JRXc1MjDDcYa7rwCQSjALgnpURW4hDNHoV4HsBXMbX8@z>
 
-Adds Berd 0.6.5 from block/berd. Depends on #580909 (block-catch, same change here).
-
-Berd bundles goose, and each Berd release note says which goose commit it was built with. 0.6.5 was built with aaif-goose/goose@361003ea3. That's not a goose release, it sits between 1.56.0 and 1.57.0. The goose-acp test below passes with goose-cli 1.60.2 from master, and with 1.55.0 too.
-
-There are two tests now, `passthru.tests.sidecars` and a new `passthru.tests.goose-acp`. goose-acp starts goosed the same way Berd does and sends an ACP `initialize` over the websocket. It checks for protocol version 1 and agent name goose, and that a wrong token gets refused. It runs offline with no provider config, and it fails if goosed is swapped for a non-goose binary.
-
-On Darwin the swift-rs and Catch pins (`swiftRsVersion`, `block-catch.version`) are checked against the Berd source. When a bump moves them, the build fails with a clear message and not some cryptic error. The swift-rs patch is waiting on upstream: Brendonovich/swift-rs#87.
-
-nixpkgs-review: https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/48929439229
-berd builds and both tests pass on x86_64-linux, aarch64-linux and aarch64-darwin (block-catch builds on darwin too).
-
-Written with assistance from Claude Code (claude-opus-5-5) and Antigravity (Gemini 4 Hydrogen); reviewed, understood, and tested, with `Assisted-by:` trailers on commits.
-
-## Things done
-
-- [x] Follows the [automation/AI policy].
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Package tests at `passthru.tests`
-- [x] Ran `nixpkgs-review` on this PR
-- [x] Tested basic functionality of all binary files
-- [ ] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs
-
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-
+Assisted-by: Claude Code (claude-opus-5-5)
+Assisted-by: Antigravity (Gemini 4 Hydrogen)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580616
-base-commit: dc05b140f7f64eb02bbc772f89312040c8c9f96f
+ pkgs/by-name/bl/block-catch/package.nix | 117 ++++++++++++++++++++++++
+ 1 file changed, 117 insertions(+)
+ create mode 100644 pkgs/by-name/bl/block-catch/package.nix
+
+diff --git a/pkgs/by-name/bl/block-catch/package.nix b/pkgs/by-name/bl/block-catch/package.nix
+new file mode 100644
+index 000000000000..c24e9e1e3561
+--- /dev/null
++++ b/pkgs/by-name/bl/block-catch/package.nix
+@@ -0,0 +1,117 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  swift,
++  swiftpm,
++  open-apple-macros,
++  darwinMinVersionHook,
++  makeBinaryWrapper,
++  writableTmpDirAsHomeHook,
++  goose-cli,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "block-catch";
++  version = "0.5.1";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "block";
++    repo = "catch";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Ic0d0i1mgTWFEGaDqNwml36f0hfDcMVP+KNEx2yTxaA=";
++  };
++
++  nativeBuildInputs = [
++    swift
++    swiftpm
++    makeBinaryWrapper
++    writableTmpDirAsHomeHook
++  ];
++
++  buildInputs = [
++    open-apple-macros
++    # LSMinimumSystemVersion in upstream's release bundle (script/package_release.sh)
++    (darwinMinVersionHook "26.0")
++  ];
++
++  doCheck = true;
++  # Foundation reads ICU data to parse URL hosts; without it URLComponents.host is nil in the
++  # sandbox (the embedded-server tests). The panel tests create an NSPanel, which loads AppKit's
++  # built-in appearance.
++  sandboxProfile = ''
++    (allow file-read* (subpath "/usr/share/icu"))
++    (allow file-read* (subpath "/System/Library/CoreServices/SystemAppearance.bundle"))
++  '';
++
++  # Upstream's CI runs `swift test` in the debug configuration; the tests use Swift Testing. Debug
++  # builds would sign the executable with the get-task-allow entitlement through codesign.
++  preCheck = ''
++    # The build-script tests compare the script's $HOME with NSHomeDirectory(), which follows
++    # CFFIXED_USER_HOME.
++    export CFFIXED_USER_HOME=$HOME
++    appendToVar swiftpmFlags --disable-get-task-allow-entitlement
++  '';
++
++  # The bundle as in upstream's release (script/package_release.sh). Standalone Catch starts
++  # `goose serve` itself and only looks in Homebrew's paths or GOOSE_BINARY; embedded hosts such
++  # as Berd pass their own server in GOOSE_SERVE_URL.
++  installPhase = ''
++    runHook preInstall
++
++    app=$out/Applications/Catch.app/Contents
++    install -Dm755 "$(swiftpmBinPath)/Catch" $app/MacOS/Catch
++    cat > $app/Info.plist <<EOF
++    <?xml version="1.0" encoding="UTF-8"?>
++    <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
++    <plist version="1.0">
++    <dict>
++      <key>CFBundleExecutable</key>
++      <string>Catch</string>
++      <key>CFBundleIdentifier</key>
++      <string>xyz.block.catch</string>
++      <key>CFBundleName</key>
++      <string>Catch</string>
++      <key>CFBundleDisplayName</key>
++      <string>Catch</string>
++      <key>CFBundleShortVersionString</key>
++      <string>${finalAttrs.version}</string>
++      <key>CFBundleVersion</key>
++      <string>${finalAttrs.version}</string>
++      <key>CFBundlePackageType</key>
++      <string>APPL</string>
++      <key>LSMinimumSystemVersion</key>
++      <string>26.0</string>
++      <key>LSUIElement</key>
++      <true/>
++      <key>NSHighResolutionCapable</key>
++      <true/>
++      <key>NSPrincipalClass</key>
++      <string>NSApplication</string>
++    </dict>
++    </plist>
++    EOF
++
++    wrapProgram $app/MacOS/Catch --set-default GOOSE_BINARY ${lib.getExe goose-cli}
++    mkdir -p $out/bin
++    ln -s $app/MacOS/Catch $out/bin/catch
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "macOS shortcut for finding and starting Goose agent sessions";
++    homepage = "https://github.com/block/catch";
++    changelog = "https://github.com/block/catch/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    mainProgram = "catch";
++    maintainers = [ lib.maintainers.kleinbem ];
++    platforms = lib.platforms.darwin;
++  };
++})
