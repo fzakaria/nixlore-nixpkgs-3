@@ -1,36 +1,52 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ecapture: fix build, enable structuredAttrs, use finalAttrs
-Date: Thu, 24 Dec 2026 12:17:21 +0000
-Message-ID: <606856.c8032607885@nixpkgs.nixlore.dev>
-In-Reply-To: <606856@nixpkgs.nixlore.dev>
-References: <606856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildGoModule: enable structuredAttrs by default
+Date: Thu, 29 Oct 2026 11:37:05 +0000
+Message-ID: <580477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606856#issuecomment-8032607885
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580477
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261029113705.8gTNG00qH20w1M6Tx94oCuxRRAJRqqRbkH5xPvjMvUQ@z>
 
-## `nixpkgs-review` result
+I'm not quite done building everything yet, but I have a major chunk. So far, about 9% of packages produce output that's not identical and only a handful new failures (most due to https://github.com/NixOS/nixpkgs/pull/579378). I have started opening PRs with the goal to get these (close) to 0%, more PRs will follow.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Part of https://github.com/NixOS/nixpkgs/issues/205690
 
-Command: `nixpkgs-review pr 606856`
-Commit: `ddefd0665c1735b6b4ac7451d17c2ae644eeb239`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 10 packages built:
-
-- ecapture
-- linuxPackages.ecapture (linuxKernel.packages.linux_6_18.ecapture)
-- linuxKernel.packages.linux_6_12.ecapture
-- linuxKernel.packages.linux_6_6.ecapture
-- linuxPackages_latest.ecapture (linuxKernel.packages.linux_7_4.ecapture)
-- linuxKernel.packages.linux_6_1.ecapture
-- linuxPackages_zen.ecapture (linuxKernel.packages.linux_zen.ecapture)
-- linuxKernel.packages.linux_7_3.ecapture
-- linuxPackages_xanmod.ecapture (linuxKernel.packages.linux_xanmod.ecapture)
-- linuxPackages_xanmod_latest.ecapture (linuxKernel.packages.linux_xanmod_latest.ecapture, linuxKernel.packages.linux_xanmod_stable.ecapture, linuxPackages_xanmod_stable.ecapture)
+GitHub: https://github.com/NixOS/nixpkgs/pull/580477
+base-commit: 45b6a3b1fd18c98debc3c48d823853a3cf8ceb96
