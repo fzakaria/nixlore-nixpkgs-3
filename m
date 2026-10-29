@@ -1,60 +1,54 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "rntpts" <git@rntpts.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildGoModule: enable structuredAttrs by default
-Date: Thu, 29 Oct 2026 11:37:05 +0000
-Message-ID: <580477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildGoModule: enable structuredAttrs by default
+Date: Thu, 29 Oct 2026 11:37:06 +0000
+Message-ID: <580477.patch.ca643f5737eb@nixpkgs.nixlore.dev>
+In-Reply-To: <580477@nixpkgs.nixlore.dev>
+References: <580477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580477/commits/ca643f5737eb1030e79b1c921837b36615ee7b71
 X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261029113705.pjcBujphUKpO0WPZKXTj8xSyEUOx1MYi3CvXiTndYys@z>
-
-
-```
-summary:
-  total: 2988
-  eval_unfree: 53
-  eval_insecure: 7
-  eval_identical: 116
-  build_both_broken: 38
-  rewrite_identical: 2774
-```
-Part of https://github.com/NixOS/nixpkgs/issues/205690
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580477
-base-commit: b1d7c93afa07a725b2fc20f07998e3dc9ec4b556
+ doc/release-notes/rl-2705.section.md | 3 +++
+ pkgs/build-support/go/module.nix     | 3 +++
+ 2 files changed, 6 insertions(+)
+
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index 8e02800ced64..1af6453d4f84 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -85,6 +85,9 @@
+ 
+ - `mautrix-gmessages` has been updated to 26.12, which now builds with goolm by default, and the `withGoolm` argument was removed.
+ 
++- `buildGoModule` and versioned variants now enable `__structuredAttrs` by default. Out of tree packages broken by this change can explicitly disable `__structuredAttrs`.
++  Appending to `ldflags` at build time, as is common to add version information from `src`, should use bash's array syntax.
++
+ - `suitesparse` no longer builds GraphBLAS, LAGraph and Mongoose. Use `suitesparse-graphblas`, `suitesparse-lagraph` and `mongoose` instead.
+ 
+ - `sherpa-onnx` has been updated to 2.0, which no longer embeds espeak-ng and piper-phonemize. Text-to-speech callers that relied on piper models have to phonemize outside the library and pass `phoneme_codepoints` or `tokens` instead of `text`.
+diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+index bafdb90cccf2..acfa790cc11c 100644
+--- a/pkgs/build-support/go/module.nix
++++ b/pkgs/build-support/go/module.nix
+@@ -73,6 +73,8 @@ lib.extendMkDerivation {
+       # that won't run within the sandbox.
+       buildTestBinaries ? false,
+ 
++      __structuredAttrs ? true,
++
+       ...
+     }@args:
+     {
+@@ -331,6 +333,7 @@ lib.extendMkDerivation {
+         '';
+ 
+       strictDeps = true;
++      inherit __structuredAttrs;
+ 
+       inherit allowGoReference;
+       disallowedReferences = lib.optional (!finalAttrs.allowGoReference) go;
