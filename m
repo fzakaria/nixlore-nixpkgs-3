@@ -1,163 +1,355 @@
 From: "Jan Fooken" <dev@janvhs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] nixos/gnome-initial-setup: allow configuration of gnome-initial-setup
-Date: Fri, 30 Oct 2026 19:09:19 +0000
-Message-ID: <581083.patch.50ab8a13e2ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] nixos/tests/gnome-initial-setup: add test for gnome-initial-setup
+Date: Fri, 30 Oct 2026 19:09:20 +0000
+Message-ID: <581083.patch.3016875d123d@nixpkgs.nixlore.dev>
 In-Reply-To: <581083@nixpkgs.nixlore.dev>
 References: <581083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581083/commits/50ab8a13e2ef7e09ba5c1cf1add70487e9d20a29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581083/commits/3016875d123d299fe4cb1a8c1e30ff3abbb7ca9a
 X-GitHub-Login: janvhs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By generating a vendor.conf form the user's NixOS configuration, the user
-can influence which pages are shown.  The software page is only relevant
-for Fedora and therefore always skipped.  The timezone page is skipped,
-when the user's configuration doesn't specify a timezone and therefore
-allows systemd-timedated to manage the timezone. Lastly, the language page
-is skipped, when imperativeLocale is false, because otherwise GNOME Initial
-Setup would modify system level settings, which does not work.
-
-During the keyboard page, in new user mode, GNOME Initial Setup attempts to
-modify /etc/vconsole.conf  but this is prevented by the read-only file
-system and only the per-user setting is applied.  The existing users mode
-is currently disabled upstream.
-
-Account management does not work, when mutableUsers is disabled and results
-in an unrecoverable error.  Therefore, an evaluation assert it emitted,
-when mutableUsers is set to false.  In previous NixOS releases, GNOME
-Initial Setup is prevented from starting, so this assert does not apply
-there.
-
-The new dynamic configuration values are gated behind a system.stateVersion
-version check, so older systems still get the values of the previously
-existing vendor.conf.
+Ensure GNOME Initial Setup functions correctly by configuring the system
+locale, keyboard, time zone imperatively and by creating a user.
 ---
- .../desktops/gnome/gnome-initial-setup.nix    | 86 ++++++++++++++++++-
- 1 file changed, 85 insertions(+), 1 deletion(-)
+ nixos/tests/all-tests.nix           |   1 +
+ nixos/tests/gnome-initial-setup.nix | 315 ++++++++++++++++++++++++++++
+ 2 files changed, 316 insertions(+)
+ create mode 100644 nixos/tests/gnome-initial-setup.nix
 
-diff --git a/nixos/modules/services/desktops/gnome/gnome-initial-setup.nix b/nixos/modules/services/desktops/gnome/gnome-initial-setup.nix
-index c105b2d2d491..fdc12ceb9253 100644
---- a/nixos/modules/services/desktops/gnome/gnome-initial-setup.nix
-+++ b/nixos/modules/services/desktops/gnome/gnome-initial-setup.nix
-@@ -8,6 +8,7 @@
- }:
- 
- let
-+  cfg = config.services.gnome.gnome-initial-setup;
- 
-   # GNOME initial setup's run is conditioned on whether
-   # the gnome-initial-setup-done file exists in XDG_CONFIG_HOME
-@@ -43,6 +44,10 @@ let
-     '';
-   };
- 
-+  settingsFormat = pkgs.formats.ini {
-+    listToValue = l: lib.concatStringsSep ";" (map (s: lib.generators.mkValueStringDefault { } s) l);
-+  };
-+  configFile = settingsFormat.generate "vendor.conf" cfg.settings;
- in
- 
- {
-@@ -59,19 +64,98 @@ in
- 
-       enable = lib.mkEnableOption "GNOME Initial Setup, a Simple, easy, and safe way to prepare a new system";
- 
-+      settings = lib.mkOption {
-+        type = settingsFormat.type;
-+        default = { };
-+        example = {
-+          pages.skip = [
-+            "language"
-+            "keyboard"
-+            "network"
-+            "privacy"
-+            "timezone"
-+            "parental_controls"
-+            "parent_password"
-+          ];
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 181691fd8101..6ad6d65dc7fe 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -776,6 +776,7 @@ in
+   gnome = runTest ./gnome.nix;
+   gnome-extensions = runTest ./gnome-extensions.nix;
+   gnome-flashback = runTest ./gnome-flashback.nix;
++  gnome-initial-setup = runTest ./gnome-initial-setup.nix;
+   gns3-server = runTest ./gns3-server.nix;
+   gnupg = runTest ./gnupg.nix;
+   gnupg_25_experimental = runTest {
+diff --git a/nixos/tests/gnome-initial-setup.nix b/nixos/tests/gnome-initial-setup.nix
+new file mode 100644
+index 000000000000..12ecdf810eb4
+--- /dev/null
++++ b/nixos/tests/gnome-initial-setup.nix
+@@ -0,0 +1,315 @@
++{ pkgs, lib, ... }:
++{
++  name = "gnome-initial-setup";
++  meta.maintainers = lib.teams.gnome.members;
++
++  nodes.machine =
++    { config, ... }:
++
++    {
++      i18n = {
++        # So the locale can be changed to "en_US.UTF-8" during the test.
++        defaultLocale = "C.UTF-8";
++        # So the locale can be changed imperatively
++        imperativeLocale = true;
++      };
++
++      services.displayManager.gdm = {
++        enable = true;
++        debug = true;
++      };
++
++      services.desktopManager.gnome = {
++        enable = true;
++        debug = true;
++      };
++
++      services.gnome.gnome-initial-setup = {
++        enable = true;
++        settings.pages.skip = [
++          "network"
++          "privacy"
++          "parental_controls"
++          "parent_password"
++        ];
++      };
++
++      # So the keyboard can be changed to "us" during the test.
++      services.xserver.xkb.layout = "gb";
++
++      systemd.user.services = {
++        gnome-initial-setup.environment.G_MESSAGES_DEBUG = "all";
++        gnome-initial-setup-first-login.environment.G_MESSAGES_DEBUG = "all";
++        gnome-initial-setup-copy-worker.environment.G_MESSAGES_DEBUG = "all";
++
++        "org.gnome.Shell@" = {
++          serviceConfig = {
++            ExecStart = [
++              # Clear the list before overriding it.
++              ""
++              # Eval API is now internal so Shell needs to run in unsafe mode.
++              # TODO: improve test driver so that it supports openqa-like manipulation
++              # that would allow us to drop this mess.
++              "${pkgs.gnome-shell}/bin/gnome-shell --mode=%i --unsafe-mode"
++            ];
++          };
 +        };
-+        description = ''
-+          Vendor configuration to customise the initial setup dialogue.
-+          See [here](https://gitlab.gnome.org/GNOME/gnome-initial-setup#vendor-configuration) for supported options.
-+        '';
 +      };
 +
-     };
- 
-   };
- 
-   ###### implementation
- 
--  config = lib.mkIf config.services.gnome.gnome-initial-setup.enable {
-+  config = lib.mkIf cfg.enable {
++      # So the time zone can be changed imperatively
++      time.timeZone = null;
 +
-+    warnings =
-+      lib.optional (builtins.elem "summary" cfg.settings.pages.skip) ''
-+        Adding the "summary" page to `services.gnome.gnome-initial-setup.settings.pages.skip`
-+        prevents the user from exiting the setup wizard and logging in. This
-+        requires a forceful shutdown of the machine.
-+      ''
-+      ++
-+        lib.optional
-+          (
-+            (lib.versionAtLeast config.system.stateVersion "27.05")
-+            && (
-+              builtins.elem "account" cfg.settings.pages.skip || builtins.elem "password" cfg.settings.pages.skip
-+            )
-+          )
-+          ''
-+            Adding the "account" or "password" page to
-+            `services.gnome.gnome-initial-setup.settings.pages.skip` prevents GNOME
-+            Initial Setup from properly creating a user account. Therefore, GNOME
-+            Initial Setup does not exit cleanly, requiring a forceful shutdown of
-+            the machine.
-+          '';
-+
-+    assertions = [
-+      {
-+        # On systems before 27.05, GNOME Initial Setup is unable to start due to the existence of
-+        # /run/gdm/gdm.ran-initial-setup. This module only provides configuration to preserve the
-+        # previous behaviour of vendor.conf in case the user explicitly removes this file.
-+        assertion = config.users.mutableUsers || (lib.versionOlder config.system.stateVersion "27.05");
-+        message = ''
-+          To function correctly, `services.gnome.gnome-initial-setup.enable`
-+          requires `users.mutableUsers = true`. GNOME Initial Setup does not
-+          exit cleanly when no user account is created, requiring a forceful
-+          shutdown of the machine. Consider setting
-+          `services.gnome.gnome-initial-setup.enable = false`.
-+        '';
-+      }
-+    ];
-+
-+    services.gnome.gnome-initial-setup.settings = {
-+      pages = {
-+        skip =
-+          if lib.versionOlder config.system.stateVersion "27.05" then
-+            [
-+              "account"
-+              "software"
-+              "password"
-+              "timezone"
-+            ]
-+          else
-+            [
-+              "software"
-+            ]
-+            ++ lib.optional (!config.i18n.imperativeLocale) "language"
-+            ++ lib.optional (config.time.timeZone != null) "timezone";
-+      };
++      # So users can be changed imperatively
++      users.mutableUsers = true;
 +    };
- 
-     environment.systemPackages = [
-       pkgs.gnome-initial-setup
-     ]
-     ++ lib.optional (lib.versionOlder config.system.stateVersion "20.03") createGisStampFilesAutostart;
- 
-+    environment.etc."gnome-initial-setup/vendor.conf".source = configFile;
 +
-     services.displayManager.gdm.extraPackages = [
-       pkgs.gnome-initial-setup
-     ];
++  testScript =
++    { nodes, ... }:
++    let
++      userName = "alice";
++      userDescription = "Alice Foobar";
++      password = "foobar";
++    in
++    ''
++      from datetime import timedelta
++      import json
++
++      gis_user = "gnome-initial-setup"
++
++      def wait_until_application_started(id, user):
++          def check_success(_):
++              status, uid = machine.execute(f"id -u {user}")
++              if status != 0:
++                  return False
++              uid = uid.strip()
++
++              bus = f"DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{uid}/bus"
++              eval = "busctl --user --json=short call org.gnome.Shell /org/gnome/Shell org.gnome.Shell Eval s global.display.focus_window.wm_class"
++              run = f"su -s /bin/sh {user} -c '{bus} {eval}'"
++              status, out = machine.execute(run)
++              if status != 0:
++                  return False
++
++              try:
++                  wm_class = json.loads(out)
++                  return bool(wm_class["data"][0] and id in wm_class["data"][1])
++              except Exception:
++                  return False
++
++          with machine.nested(f"waiting until '{id}' has started"):
++              retry(check_success)
++
++
++      def wait_until_user(user):
++          def check_success(_):
++              status, out = machine.execute(f"getent passwd {user}")
++              if status != 0:
++                  return False
++
++              out = out.strip()
++              passwd_user = out.split(":")[0]
++              return passwd_user == user
++
++          with machine.nested(f"waiting until the '{user}' exists"):
++              retry(check_success)
++
++
++      def wait_until_password(user):
++          def check_success(_):
++              status, out = machine.execute(f"getent shadow {user}")
++              if status != 0:
++                  return False
++
++              out = out.strip()
++              password_hash = out.split(":")[1]
++              return password_hash.startswith("$")
++
++          with machine.nested(f"waiting until the password of '{user}' is set"):
++              retry(check_success)
++
++
++      def wait_until_lang_matches(lang):
++          def check_success(_):
++              status, out = machine.execute(
++                  "busctl get-property --json=short org.freedesktop.locale1 /org/freedesktop/locale1 org.freedesktop.locale1 Locale"
++              )
++              if status != 0:
++                  return False
++              try:
++                  locale = json.loads(out)
++                  return f"LANG={lang}" in locale["data"]
++              except Exception:
++                  return False
++
++          with machine.nested(f"waiting for the language to match '{lang}'"):
++              retry(check_success)
++
++
++      def wait_until_layout_matches(layout):
++          def check_success(_):
++              status, out = machine.execute(
++                  "busctl get-property --json=short org.freedesktop.locale1 /org/freedesktop/locale1 org.freedesktop.locale1 X11Layout"
++              )
++              if status != 0:
++                  return False
++              try:
++                  x11_layout = json.loads(out)
++                  return layout in x11_layout["data"]
++              except Exception:
++                  return False
++
++          with machine.nested(f"waiting for the keyboard layout to match '{layout}'"):
++              retry(check_success)
++
++
++      def wait_until_time_zone_matches(time_zone):
++          def check_success(_):
++              status, out = machine.execute(
++                  "busctl get-property --json=short org.freedesktop.timedate1 /org/freedesktop/timedate1 org.freedesktop.timedate1 Timezone"
++              )
++              if status != 0:
++                  return False
++              try:
++                  tz = json.loads(out)
++                  return tz["data"] == time_zone
++              except Exception:
++                  return False
++
++          with machine.nested(f"waiting for the time zone to match '{time_zone}'"):
++              retry(check_success)
++
++
++      with subtest("Wait for GNOME Initial Setup to start"):
++          # wait for gdm to start
++          machine.wait_for_unit("display-manager.service")
++          # the gnome-initial-setup user does not have a static uid
++          gis_uid = machine.succeed(f"id -u {gis_user}").strip()
++          # wait for the wayland server
++          machine.wait_for_file(f"/run/user/{gis_uid}/wayland-0")
++          # wait for the gnome-initial-setup user to be logged in
++          machine.wait_for_unit("default.target", gis_user)
++          # check that logging in has given the user ownership of devices
++          assert gis_user in machine.succeed("getfacl -p /dev/snd/timer")
++          # wait for gdm to start gnome-initial-setup.session
++          machine.wait_for_unit("gnome-session-manager@gnome-initial-setup.service", gis_user)
++          machine.wait_for_unit("gnome-session.target", gis_user)
++          # wait for gnome-session to start the gnome-initial-setup.service
++          machine.wait_for_unit("gnome-initial-setup.service", gis_user)
++          # wait for the application to start
++          wait_until_application_started("org.gnome.InitialSetup", gis_user)
++          machine.sleep(timedelta(seconds=2))
++          machine.screenshot("welcome-page")
++
++
++      with subtest("Configure the language"):
++          machine.sleep(timedelta(seconds=2))
++          machine.send_chars("English")
++          machine.sleep(timedelta(seconds=1))
++          machine.send_key("tab")
++          machine.sleep(timedelta(seconds=1))
++          machine.send_key("spc")
++          machine.sleep(timedelta(seconds=1))
++          # otherwise the screenshot does not show the selected language reliably
++          machine.sleep(timedelta(seconds=2))
++          machine.screenshot("language-page")
++          machine.send_key("alt-n")
++          wait_until_lang_matches("en_US.UTF-8")
++
++
++      with subtest("Configure the keyboard"):
++          machine.sleep(timedelta(seconds=2))
++          machine.send_chars("English (US)")
++          machine.sleep(timedelta(seconds=1))
++          # skip "English (Mali, US, intl.)"
++          machine.send_key("tab")
++          machine.sleep(timedelta(seconds=1))
++          # skip the keyboard preview
++          machine.send_key("tab")
++          machine.sleep(timedelta(seconds=1))
++          # select "English (US)"
++          # without the timeout the test is flaky and sometimes triggers
++          # the keyboard preview popup, selected previously
++          machine.sleep(timedelta(seconds=1))
++          machine.send_key("tab")
++          machine.sleep(timedelta(seconds=1))
++          machine.send_key("ret")
++          machine.sleep(timedelta(seconds=1))
++          # wait for the selection to appear on the screenshot
++          machine.sleep(timedelta(seconds=2))
++          machine.screenshot("keyboard-page")
++          machine.send_key("alt-n")
++          wait_until_layout_matches("us")
++
++
++      with subtest("Configure the time zone"):
++          machine.sleep(timedelta(seconds=2))
++          machine.send_chars("Amsterdam, Netherlands")
++          machine.sleep(timedelta(seconds=3))
++          # the list needs time to filter
++          machine.send_key("down")
++          machine.sleep(timedelta(seconds=1))
++          # sometimes this is flaky when the VM is slow
++          machine.send_key("ret")
++          machine.sleep(timedelta(seconds=1))
++          # wait for the selection to appear on the screenshot
++          machine.sleep(timedelta(seconds=2))
++          machine.screenshot("time-zone-page")
++          machine.send_key("alt-n")
++          wait_until_time_zone_matches("Europe/Amsterdam")
++
++
++      with subtest("Configure a user account"):
++          machine.sleep(timedelta(seconds=2))
++          machine.send_chars("${userDescription}")
++          machine.sleep(timedelta(seconds=1))
++          machine.send_key("tab")
++          # otherwise the username is flaky when the VM is slow
++          machine.sleep(timedelta(seconds=3))
++          machine.send_chars("${userName}")
++          # otherwise the username is wrong and appends the password somehow
++          machine.sleep(timedelta(seconds=3))
++          machine.screenshot("account-page")
++          machine.send_key("alt-n")
++
++          machine.sleep(timedelta(seconds=2))
++          machine.send_chars("${password}")
++          machine.sleep(timedelta(seconds=1))
++          # skip the password preview
++          machine.send_key("tab")
++          machine.sleep(timedelta(seconds=1))
++          machine.send_key("tab")
++          # otherwise the test is flaky and eats characters
++          machine.sleep(timedelta(seconds=3))
++          machine.send_chars("${password}")
++          # the "Next" button needs time to be enabled
++          machine.sleep(timedelta(seconds=3))
++          machine.screenshot("password-page")
++          machine.send_key("alt-n")
++
++          # wait for AccountsService to create the user
++          wait_until_user("${userName}")
++          wait_until_password("${userName}")
++          groups = machine.succeed("id -Gn ${userName}").split()
++          assert "wheel" in groups, f"expected 'wheel' in groups, got: {groups}"
++          assert "users" in groups, f"expected 'users' in groups, got: {groups}"
++
++
++      with subtest("Finish the setup and log into the desktop"):
++          machine.sleep(timedelta(seconds=2))
++          machine.screenshot("summary-page")
++          machine.send_key("alt-s")
++
++          uid = machine.succeed("id -u ${userName}").strip()
++          machine.wait_for_file(f"/run/user/{uid}/wayland-0")
++          machine.wait_for_unit("default.target", "${userName}")
++          # check that logging in has given the user ownership of devices
++          assert "${userName}" in machine.succeed("getfacl -p /dev/snd/timer")
++          # these file are created by gnome-initial-setup-copy-worker by copying
++          # from /run/gdm/gnome-initial-setup/
++          machine.wait_for_file("/home/${userName}/.config/gnome-initial-setup-done")
++          machine.wait_for_file("/home/${userName}/.config/dconf/user")
++          # wait for the desktop to appear on the screenshot
++          machine.sleep(timedelta(seconds=2))
++          machine.screenshot("desktop")
++    '';
++}
