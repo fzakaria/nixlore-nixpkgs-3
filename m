@@ -1,28 +1,28 @@
 From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
-Date: Fri, 30 Oct 2026 15:08:04 +0000
-Message-ID: <579760.rc4425119765@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2026 15:14:44 +0000
+Message-ID: <579760.rc4425190487@nixpkgs.nixlore.dev>
 In-Reply-To: <579760.patch.4c8b422e00dd@nixpkgs.nixlore.dev>
 References: <579760@nixpkgs.nixlore.dev> <579760.patch.4c8b422e00dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4425119765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4425190487
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261030150804.kgUk-qN0X8swXjDSmgWhDine82bUphyMQyZDyDaCTZI@z>
+Message-ID: <20261030151444.GxQhbD1e6qMv2Qu-m1F2cekRlB04icVgmOwrsNMzuBU@z>
 
-> diff --git a/pkgs/build-support/testers/modular-service-compliance.nix b/pkgs/build-support/testers/modular-service-compliance.nix
-> @@ -207,6 +421,22 @@ let
+> diff --git a/nixos/modules/system/service/systemd/test.nix b/nixos/modules/system/service/systemd/test.nix
+> @@ -102,7 +182,456 @@ let
 > [...]
->  
-> +  /**
-> +    A service script that records the user and group it actually runs as, next
-> +    to its pid, then sleeps forever. Used by the identity integration test;
-> +    `${sharedDir}` must be writable by the service's user. The pid file is
-> +    written last, marking the identity as recorded.
-> +  */
-> +  identitySvc = writeShellScript "${namePrefix}-identity-svc" ''
+> +  # Validate the identity interface in diverse scenarios: the portable
+> +  # interface plus ./identity.nix, without NixOS, to check the resolution
+> +  # rules directly.
+> +  scenarioChecks =
+> +    map
+> +      (c: {
+> +        name = c.name;
+> +        holds = (builtins.tryEval c.v).success && c.v;
 
-you may need to also take into account the case of `services.userborn.enable = true;`
+room for improvement on legibility as to what a `c.v` might be (in addition to roberth's comment on `tryEval`)
