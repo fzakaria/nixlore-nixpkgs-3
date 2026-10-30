@@ -1,20 +1,16 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netsleuth: init at 1.2.0
-Date: Sat, 03 Oct 2026 22:07:19 +0000
-Message-ID: <413976.r5402976224@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2026 22:33:30 +0000
+Message-ID: <413976.c6534911011@nixpkgs.nixlore.dev>
 In-Reply-To: <413976@nixpkgs.nixlore.dev>
 References: <413976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413976#pullrequestreview-5402976224
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413976#issuecomment-6534911011
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261003220719.605tad143NJtTB5gdNcMjE7sO_bW1tkwTZrrz2h4Fms@z>
+Message-ID: <20261030223330.oGFpK5zAa_tru91jrOhLk3ZK3WuAeN9WJ_M1muq1BXY@z>
 
-Approved.
-
-Tested it locally, builds and runs fine
-
-Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
+@NickCao I saw that there is another review now :)
