@@ -1,28 +1,28 @@
 From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
-Date: Fri, 30 Oct 2026 15:14:44 +0000
-Message-ID: <579760.rc4425190487@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2026 15:25:38 +0000
+Message-ID: <579760.rc4425302943@nixpkgs.nixlore.dev>
 In-Reply-To: <579760.patch.4f9a8f8a1ed3@nixpkgs.nixlore.dev>
 References: <579760@nixpkgs.nixlore.dev> <579760.patch.4f9a8f8a1ed3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4425190487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4425302943
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261030151444.20v84DQBwhIJ7NNVycac9MJSqUrygcZXUDLVtLgpjBQ@z>
+Message-ID: <20261030152538.r8mvjGq8_MbJv2n4uiRYElKGgqccMLsXKW2i6Mefe-k@z>
 
-> diff --git a/nixos/modules/system/service/systemd/test.nix b/nixos/modules/system/service/systemd/test.nix
-> @@ -102,7 +182,456 @@ let
+> diff --git a/lib/services/identity.nix b/lib/services/identity.nix
+> @@ -0,0 +1,147 @@
 > [...]
-> +  # Validate the identity interface in diverse scenarios: the portable
-> +  # interface plus ./identity.nix, without NixOS, to check the resolution
-> +  # rules directly.
-> +  scenarioChecks =
-> +    map
-> +      (c: {
-> +        name = c.name;
-> +        holds = (builtins.tryEval c.v).success && c.v;
+> +    Any modular service configuration is a valid value: the built-in
+> +    `absoluteServicePath` option serves as the tag that identifies it as one.
+> +    This is the same idiom as nixops4's resource reference type, which checks
+> +    for its `absoluteMemberPath` option.
+> +  */
+> +  modularService = lib.mkOptionType {
+> +    name = "modular-service";
+> +    description = "modular service reference";
 
-room for improvement on legibility as to what a `c.v` might be (in addition to roberth's comment on `tryEval`)
+what is so special about modular services in nixpkgs such that it introduces the need for such references?
