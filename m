@@ -1,43 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solana-platform-tools_157: 1.57 -> 1.59
-Date: Fri, 23 Oct 2026 08:46:14 +0000
-Message-ID: <577719.patch.8efeb3a16574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solana-platform-tools_157: 1.57 -> 1.59
+Date: Fri, 30 Oct 2026 13:47:28 +0000
+Message-ID: <577719.c6524360917@nixpkgs.nixlore.dev>
 In-Reply-To: <577719@nixpkgs.nixlore.dev>
 References: <577719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577719/commits/8efeb3a165743dbb79c50287596ac42c0fca5af8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577719#issuecomment-6524360917
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261030134728.o6rliWXiBlXx29HYtv5uJu8VS8ZvumUMZY962Plh7Rk@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
+
+Command: `nixpkgs-review pr 577719`
+Commit: [`fbe82ad13189d0685005bac66057472079b2ce5a`](https://github.com/NixOS/nixpkgs/commit/fbe82ad13189d0685005bac66057472079b2ce5a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fbe82ad13189d0685005bac66057472079b2ce5a..pull/577719/head))
+Merge: [`cfb150e0f8dcd6d640c07f42f1299704250fd5a7`](https://github.com/NixOS/nixpkgs/commit/cfb150e0f8dcd6d640c07f42f1299704250fd5a7)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41065316541/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/28a4pfxn4kikm3l0jl0sjm66gbm0abpy-solana-platform-tools-1.58
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/z8m2jp3dn9g1c77cyvcrip7kkdhcp0pb-solana-platform-tools-1.58
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/xsyrmaa52v6693mh6nmamjgf7xzan1j6-solana-platform-tools-1.58
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- solana-platform-tools (solana-platform-tools_157)
 
 ---
- .../by-name/so/solana-platform-tools/package-versions.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/so/solana-platform-tools/package-versions.nix b/pkgs/by-name/so/solana-platform-tools/package-versions.nix
-index d8d540750aef..5140baf3f770 100644
---- a/pkgs/by-name/so/solana-platform-tools/package-versions.nix
-+++ b/pkgs/by-name/so/solana-platform-tools/package-versions.nix
-@@ -19,8 +19,8 @@ let
-       osx-x86_64 = "sha256-0ctxZYkgB9Ea1y/e0Wx2km5d+p/yhv49mZRAwa80p1g=";
-       osx-aarch64 = "sha256-HIs69ehhThxFk5OpXFsZv7zI7ROCKhy1OfrmhHH5v7s=";
-     };
--    "1.57" = {
--      linux-x86_64 = "sha256-sPevEErfcm//KmoJ6i6y8tKWXJIpX01ziMCNFA4MKwA=";
-+    "1.59" = {
-+      linux-x86_64 = "sha256-Y47EGmMgamEohb+oYix18XXwKjnRjzfnZbd7GfO9fgo=";
-       linux-aarch64 = "sha256-8vMckyXLLQAkTfI7ShoJBOUYGc7EnTkjWj7T7iMgN10=";
-       osx-x86_64 = "sha256-5vYjGxSeZK1swSYF0PmTQFzlWGKqREBsAjVjFZ+MPK8=";
-       osx-aarch64 = "sha256-SMMsLsOsNym1yvH91sQUVJYSXt8EOyZisFhr+8kys0o=";
-@@ -96,7 +96,7 @@ let
- in
- {
-   solana-platform-tools_154 = mkPlatformTools "1.54";
--  solana-platform-tools_157 = mkPlatformTools "1.57";
-+  solana-platform-tools_157 = mkPlatformTools "1.59";
- 
--  solana-platform-tools_latest = mkPlatformTools "1.57";
-+  solana-platform-tools_latest = mkPlatformTools "1.59";
- }
+  :white_check_mark: 1 package built:
+
+- solana-platform-tools (solana-platform-tools_157)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- solana-platform-tools (solana-platform-tools_157)
