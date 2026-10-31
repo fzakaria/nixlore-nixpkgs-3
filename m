@@ -1,32 +1,32 @@
 From: "ilyamiro" <ilyamiro.work@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/28] ski: 0.4.4 -> 0.4.5
-Date: Sat, 31 Oct 2026 20:46:48 +0000
-Message-ID: <581531.patch.91e8775c8e2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/28] ski: 0.4.5 -> 0.4.6
+Date: Sat, 31 Oct 2026 20:46:49 +0000
+Message-ID: <581531.patch.24a82a591993@nixpkgs.nixlore.dev>
 In-Reply-To: <581531@nixpkgs.nixlore.dev>
 References: <581531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581531/commits/91e8775c8e2b7754727580f9363b94752bd53ecf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581531/commits/24a82a591993a570e347e91a8a9074c263f8a5f7
 X-GitHub-Login: ilyamiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261031204648.1dIOND0KJAe09GVCpFXbrJzqUej2PQ0LYtdfFk7gWu4@z>
+Message-ID: <20261031204649.gasoHMOTvwwdSpjH2MFo-p0G48fvTcV8DqgzTaiD4Qo@z>
 
 ---
  pkgs/by-name/sk/ski/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/sk/ski/package.nix b/pkgs/by-name/sk/ski/package.nix
-index 2289f2a181e5..818f9856efa4 100644
+index 818f9856efa4..299ec1a88907 100644
 --- a/pkgs/by-name/sk/ski/package.nix
 +++ b/pkgs/by-name/sk/ski/package.nix
 @@ -46,7 +46,7 @@ let
  in
  rustPlatform.buildRustPackage (finalAttrs: {
    pname = "ski";
--  version = "0.4.4";
-+  version = "0.4.5";
+-  version = "0.4.5";
++  version = "0.4.6";
  
    __structuredAttrs = true;
    strictDeps = true;
@@ -34,12 +34,12 @@ index 2289f2a181e5..818f9856efa4 100644
      owner = "ilyamiro";
      repo = "Ski";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-nUdvZi8yA9F2KRgoSo0cwvjA0RltqT6ja3C/0+JCII4=";
-+    hash = "sha256-5adNUCGvcSNMF4nEHQVP4/at75cED1zv1pbmFIQ0hPU=";
+-    hash = "sha256-5adNUCGvcSNMF4nEHQVP4/at75cED1zv1pbmFIQ0hPU=";
++    hash = "sha256-oqXSVNOwvmmwKlfecVCFTli12e6QJpxAFxsR+TKMBq4=";
    };
  
--  cargoHash = "sha256-nnpE0+0Wld3NzwyXQyFpjlF/IytRx1r3zHyH32VKHFc=";
-+  cargoHash = "sha256-95I3u4pnI7E8XjJffoaKgC/nex+oe8fy0fcYEuiFqgI=";
+-  cargoHash = "sha256-95I3u4pnI7E8XjJffoaKgC/nex+oe8fy0fcYEuiFqgI=";
++  cargoHash = "sha256-l3qBZJNz4WPyONm8N4XaPkQlFZ2m6jMjKPiqGkP767s=";
  
    nativeBuildInputs = [
      pkg-config
