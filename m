@@ -9,7 +9,7 @@ X-GitHub-Login: twstagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261031043403.VNQRjx2qyIT3QMiNiOfhJWEtyczyObFg2MKW4q6meMk@z>
+Message-ID: <20261031043403.ku0wWRVr9nKx5FxQuC5zw9Qp3WBIyxrcMPMQPKnX5Sg@z>
 
 Adds `bindery`, an ebook and audiobook manager for Usenet and torrents. It's a Go server with a React web interface embedded in the binary.
 
@@ -93,4 +93,4 @@ Commit: `51ad152b8c05e4fac6c3785bea9ba7ca370b419d`
 
 ---
 GitHub: https://github.com/NixOS/nixpkgs/pull/581268
-base-commit: 342d50d2b34c0443f01dc9c12048743ba1873f86
+base-commit: dd7db61cf0dacd0ced3fe4d80187abafd2e823a2
