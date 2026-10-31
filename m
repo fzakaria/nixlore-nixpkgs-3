@@ -1,16 +1,16 @@
-From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sable-desktop: init at 26.12.3
-Date: Fri, 30 Oct 2026 09:17:27 +0000
-Message-ID: <573087.c6519290421@nixpkgs.nixlore.dev>
+Date: Sat, 31 Oct 2026 15:38:47 +0000
+Message-ID: <573087.c6545512089@nixpkgs.nixlore.dev>
 In-Reply-To: <573087@nixpkgs.nixlore.dev>
 References: <573087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-6519290421
-X-GitHub-Login: LashaKamadadze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-6545512089
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261030091727.tEHSc7F-z58e_RFV-iK7a_3F4oDITiLZzOfECLLQKQo@z>
+Message-ID: <20261031153847.6Ib43C6NDv7g-XZcRfuWX4vArmFFPrd2-CDnXesLqL4@z>
 
-Updated to 2.2.2 on top of #577286 and #571896, so it builds again. One sable-core test is skipped: it fails on 2.2.2, since the first event is no longer the pagination status it expects.
+I love how they keep revamping the way the application is built every other patch release (it feels like). 2.2.2 -> 2.2.3 removes the Tauri build for desktop, and fully migrates to Electron (for desktop only, the Tauri source is still there for other platforms). I made a draft for this package [here](https://git.bartoostveen.nl/bart/nix-packages/src/commit/de49906ed8bffa99c3d53f56ff6ef7ecfd924614/pkgs/sable-next-desktop/package.nix). Note it depends on Electron 45, which does not have a source build or binary package in nixpkgs yet. It still needs work as `desktop-file-utils` does not get included in the final wrapped package yet, which is a problem, since the deep linking functionality depends on that, and the build does not run tests yet.
