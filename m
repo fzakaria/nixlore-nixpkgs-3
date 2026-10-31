@@ -1,96 +1,1250 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.litestar: 2.21.1 -> 2.23.0
-Date: Sat, 20 Jun 2026 01:26:12 +0000
-Message-ID: <522435.c4755883380@nixpkgs.nixlore.dev>
+Date: Sat, 31 Oct 2026 06:51:05 +0000
+Message-ID: <522435.c6540282710@nixpkgs.nixlore.dev>
 In-Reply-To: <522435@nixpkgs.nixlore.dev>
 References: <522435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522435#issuecomment-4755883380
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522435#issuecomment-6540282710
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260620012612.veRYxy6bxVCwSSvFVZYCMnWjsCq3C1NMldRQPWyYVnA@z>
+Message-ID: <20261031065105.EsllJ99Md0E7vyYolysSHJMr38K5lYUtqzyPxZZU48M@z>
 
-## `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
 
-Command: `nixpkgs-review pr 522435`
-Commit: `b2eb622ed835b395149d0ef0de7a85e0cc0c5d35`
+Command: `nixpkgs-review pr 522435 --eval local`
+Commit: [`b2eb622ed835b395149d0ef0de7a85e0cc0c5d35`](https://github.com/NixOS/nixpkgs/commit/b2eb622ed835b395149d0ef0de7a85e0cc0c5d35) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b2eb622ed835b395149d0ef0de7a85e0cc0c5d35..pull/522435/head))
+Merge: [`bc87959287687d19ac17d758f5c579d04b2d5835`](https://github.com/NixOS/nixpkgs/commit/bc87959287687d19ac17d758f5c579d04b2d5835)
 
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41161918338/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/ifpcqrf22gdds50vdphc41vplzwdbm6n-Sharedown-5.3.6-unstable-2025-12-16 \
+  /nix/store/h99kwn907cxhcwyr6kxkb7chwwhxgk69-moodle-dl-2.3.13 \
+  /nix/store/9i8k7np3g4ljsximgy3g0wp8nwynwbnr-yt-dlp-2026.10.21 \
+  /nix/store/f3iylsqdcszq3mzhadiabvhk6qqgg6cw-yt-dlp-2026.10.21-doc \
+  /nix/store/nj6fdad6hgwvyyfrmj5zcvhxplqlqcm7-yt-dlp-2026.10.21-doc \
+  /nix/store/a7bmb8vyrfbhrw6jrxvrdxjm2d8y148n-yt-dlp-2026.10.21-man \
+  /nix/store/sf9hvr2zx8bf5bf7d9n9jz1j5qjsjdyp-tuba-0.10.3 \
+  /nix/store/s3yccv564ygys12bwmcj94mzm9r0hxpn-ytcc-2.8.0-dist \
+  /nix/store/qb3504r376xjs576afgm9jb11whh4xn0-python3.14-mov-cli-4.4.19-dist \
+  /nix/store/dpzdxr7mzp4kamkfipvhz5g356d7sa8y-python3.14-weaviate-client-4.23.1 \
+  /nix/store/kvqkalwm4h5h98ijqrylkp840r7h02c1-varia-2025.10.14-1 \
+  /nix/store/hm6nc9lyms0w0629x065vyp44rypn4l5-kikoplay-2.0.0 \
+  /nix/store/a440gcpiyk9bba2f1v89x8k8cb2sj37m-wtwitch-2.6.3 \
+  /nix/store/7av1x2vhvm7c00q7cwyvsf1c4x4xj9sp-yewtube-2.13.1 \
+  /nix/store/xkp9kpddvqnhbbl6x4sa6v1filrs1zjq-python3.14-litestar-2.23.0 \
+  /nix/store/sk0fgsqhb8fniz7dc1x07rl4dvnqvgd0-gophertube-2.8.2 \
+  /nix/store/7byll7zzyri8wmhcdzl0cy2cl1j5mclx-delfin-0.4.8 \
+  /nix/store/4l4vgkly3djlqh08ngx5qp0gz3m3z3p3-losange-0.10.2 \
+  /nix/store/15gwflbazx1qq1zzh40zbzfq5s1pi0nw-tartube-2.5.231 \
+  /nix/store/kcap8qk8gh2m0p99fk3xxkbhjv9f4bqc-python3.13-weaviate-client-4.23.1 \
+  /nix/store/9r4sbb9g82dpxw7wds45brkd8vibhxwa-previewqt-6.0 \
+  /nix/store/8h5y6vixv1ii85b4brhn61xg21mzcnbf-beanprice-2.1.0-dist \
+  /nix/store/ai5an5kqm0vawkwr8l2p4sfajcdzry0j-komikku-51.1.0 \
+  /nix/store/ja4k04ficrg0yp16ib47ag3xsfcixlmb-scdl-3.0.8 \
+  /nix/store/i70fqdjdj0wnc9yv34x715qivl29fam6-yt-dlp-2026.10.21-dist \
+  /nix/store/qa1hl0rykwghzkyz10dp3flwq13ync8i-garmindb-3.8.0-dist \
+  /nix/store/v98zzzxkmzwj4bz1wxz312q1dpw0w7ff-yt-dlp-2026.10.21-man \
+  /nix/store/vlaqsvhljzxwdvdjn1hd7f28l47gwzbx-kalarm-26.08.2-debug \
+  /nix/store/40fnnwnrq3f9db7jzspklcsl11r53vp9-tomato-c-0-unstable-2025-11-11 \
+  /nix/store/syppcjddmgla06sljy9yadw4dg400lms-python3.13-bgutil-ytdlp-pot-provider-2.0.2 \
+  /nix/store/qfj39z55ak0rkrsg452s7cbhjsva8p03-mkchromecast-unstable-2025-12-21-dist \
+  /nix/store/fv2hd2nqixan0mpzjjnxnzlgl94g0p5g-python3.13-qiskit-finance-0.4.1 \
+  /nix/store/pm9yw7z05542gvgdfaq9dwd7mgy3hsqs-hister-0.21.0 \
+  /nix/store/05xb3a5hkc8jy0l4jv9x4s50v05wrwm8-yt-dlp-2026.10.21-dist \
+  /nix/store/h6y4rd1ls6ahrnypc9nfj7shx6dcc5m9-hydrus-692 \
+  /nix/store/jb2mlvzsc9yawvqsridjccbffzk41syk-spotdl-4.6.0 \
+  /nix/store/3x4y7yvaas2hdcc7pk8ckwd3bs2abb9h-python3.13-tubeup-2025.5.11 \
+  /nix/store/x2rv4falhgdq1h4y0nn1ycpia107kgwg-python3.14-curl-cffi-0.16.3 \
+  /nix/store/h2dippxh0dahf51c27pqywaifdfs1irc-homeassistant-test-media_extractor-2026.10.4 \
+  /nix/store/1ga7mzpc0ymy111ldaq6dm2bvxh2xwcy-python3.13-spotapi-1.2.8 \
+  /nix/store/hcf3ljlqc83hwlmf1cfjlnz4q8x9j6rw-radiance-0.7.1 \
+  /nix/store/rjpmdfgqzc4hd2snn615i3cilxwdyb8v-mkchromecast-unstable-2025-12-21 \
+  /nix/store/bfyycwfb8ilnmmxxkvjkqszbhiqqndrj-mealie-3.29.0 \
+  /nix/store/0bng8fi4zcknrfp3bq4zskpn842gdrkr-python3.14-bgutil-ytdlp-pot-provider-2.0.2-dist \
+  /nix/store/6glxbka8mwnb2pwhdajvnzihxz0py85q-flexget-3.22.6-dist \
+  /nix/store/sbkpx0qcy8v3mzvx1hbjzvmh3j5cqbqp-python3.13-httpx-curl-cffi-0.1.5-dist \
+  /nix/store/xwzrrz0qrapb718ddikrgxvyvklk54zj-python3.13-yark-1.2.12 \
+  /nix/store/kl5iyj7v1hammy44yxsi4lbm5d62qdqa-owocr-1.26.8-dist \
+  /nix/store/dbb6rahcb1068xz90nzslpg6vknkis5m-linux-wallpaperengine-0.0.1-unstable-2026-06-09 \
+  /nix/store/486ki7g37zg7x44ysxwi648agbinvfj0-python3.13-garminconnect-0.3.20 \
+  /nix/store/5syxl6l9g49q6h8gaj07i4zkijn6nvbb-python3.14-qiskit-finance-0.4.1-dist \
+  /nix/store/p8a920gzzhx3s1wc7ywmh0dz09r62fr8-kopuz-0.14.0 \
+  /nix/store/vdamzi3annqki1jppx097n0h0dkw3zxk-catt-0.13.3-dist \
+  /nix/store/gxb0d2fj014ilfrqm7wmrb32hcxvfs0p-python3.14-curl-cffi-0.16.3-dist \
+  /nix/store/29c86m93x94nnwb2cv4w21nnjpcll6ba-bandcampsync-0.8.0 \
+  /nix/store/zhz69wdcz1advx4nhlcmks6lqq629rav-dmlive-5.7.0-unstable-2026-01-02 \
+  /nix/store/pagypr5jx5zj21hy7rwz8ddz37qkhm4m-curseradio-0.2-dist \
+  /nix/store/c5g2h2wh3ljrpmvydhsi88s1ss27j1l2-python3.14-litestar-2.23.0-dist \
+  /nix/store/1abrzl6r74k94m2y658m3l1qbmgr40px-jellyfin-mpv-shim-3.1.0-dist \
+  /nix/store/irkhkf7f6vfnqprz3ri5kyny08q3drj7-mpv-playlistmanager-0-unstable-2026-03-16 \
+  /nix/store/hzyla78bqzxzbrriiw5zricl2vr4x3yy-python3.13-yark-1.2.12-dist \
+  /nix/store/2r67ncxm5mazyw0rhifr8q7jchc03m0i-python3.14-tubeup-2025.5.11-dist \
+  /nix/store/x0bafy0vvf88cgfcqvv2hqp154r18wi6-python3.14-pywaze-1.2.5 \
+  /nix/store/f5gp0sg0jc5f773p7cpp6k5av1bhv8wp-bilibili-tui-1.0.14 \
+  /nix/store/v4cj2q3qyap9p99kblkq2q2wk5s7qq73-yt-dlp-2026.10.21 \
+  /nix/store/wnpjhpggfaq0qkgq9nwvcgfhvrbpj4mi-python3.14-soundcloud-v2-1.7.0-dist \
+  /nix/store/jm8wmvdfz3s04isrrpg6ik14bsbxgmhy-python3.14-beets-ytimport-1.13.0-dist \
+  /nix/store/3kwmckz67qizf77hqln06apic72l6il4-kalarm-26.08.2-dev \
+  /nix/store/qw1dy8d2cmhrbc0ccd497y85nlf03dpb-python3.13-spotipyfree-1.9.14-dist \
+  /nix/store/lkhxxkmmmpa53iy3hl968cjafmsddskw-python3.13-httpx-curl-cffi-0.1.5 \
+  /nix/store/c2rhgz6vcnznjblfjj5m77ick4qilhl8-ani-cli-5.1 \
+  /nix/store/wjkivni6q3jabz552r3lq5lrpp709x55-yt-dlp-2026.10.21-doc \
+  /nix/store/h9ybxdyd5lc5v4b1sid4lpmqdzlnll63-jellyfin-mpv-shim-3.1.0 \
+  /nix/store/8c44qqh4klq24qvnmxk3qch89548ssaa-yewtube-2.13.1-dist \
+  /nix/store/v4yh6xxi49l59rhfi2j822j08nai7f64-maigret-0.6.6 \
+  /nix/store/c7asii38yj7zf99p8qra81vixv9a74kk-python3.14-flightradarapi-1.6.3 \
+  /nix/store/s96zjwkvngmr6xq9wjhzyl0swl9cljqg-python3.13-soundcloud-v2-1.7.0 \
+  /nix/store/6vwr5ryf7hmdhfxin9dly61mxbh3ln44-qimgv-1.0.3-unstable-2026-01-19 \
+  /nix/store/vqv9rg88hknb84z05rqg43a29wypd0fz-python3.13-weaviate-client-4.23.1-dist \
+  /nix/store/51k7yqi6vji6cma4x2qv3w5vaba7paj8-python3.13-flightradarapi-1.6.3-dist \
+  /nix/store/f417zk6pd8xbgbkfkf6mzq1xcmjz3skg-yt-dlp-2026.10.21 \
+  /nix/store/wf285a140169jp05qcq5m81z3a6k0l5z-python3.14-withings-sync-6.1.0-dist \
+  /nix/store/yfa4pr2i8clsd0d3m4ax2llz7v7js748-cine-1.8.8 \
+  /nix/store/q0llic6rih494zy88xhrkdspf4zbzgx4-python3.13-withings-sync-6.1.0-dist \
+  /nix/store/qj8xckd4n6nkv71pfxvpav4533j6razp-mpc-qt-26.07 \
+  /nix/store/l43fjwpzl0jax9hv8s3vxifc7v6rww3g-youtube-tui-0.9.4 \
+  /nix/store/84c6x39rxsz36dhnl4ssgplnch61iy4b-shira-1.8.5 \
+  /nix/store/8aryyz4rp9pjknis8acxmwrq236qx4i1-plasmatube-26.08.2 \
+  /nix/store/f4p2xaavsrk46ph5d7sp1yl76097bzsx-liquidsoap-2.4.6 \
+  /nix/store/fm42z72br5q1nfqr2mcdgr96xj7hndyv-jellytui-0.1.5 \
+  /nix/store/nrzrh4hjbfzf40y40a6sj5dq75wngzmw-python3.14-pywaze-1.2.5-dist \
+  /nix/store/kvzh97xdhsh870lk7hv072q49r7075x2-cplay-ng-5.5.0-dist \
+  /nix/store/b34vwa0g5p95i53jw6mq2i9hn2wqjbvw-python3.13-curl-cffi-0.16.3-dist \
+  /nix/store/8czd6xp07vdcghpn5s0vq77ny8pmb0a7-yt-dlp-2026.10.21-dist \
+  /nix/store/hfga027wica03ggirqk038v48lybs15s-python3.14-garminconnect-0.3.20 \
+  /nix/store/z3ksqwjk072yz8g8paa7pbapnm5alri8-python3.14-searxng-0-unstable-2026-10-25-dist \
+  /nix/store/ps4nlvsnprkmybs3rjygarpbyz2dkdp9-kalarm-26.08.2-devtools \
+  /nix/store/wih4rvvy2fhqbvdvjwbd00wgvfl6d7qh-clapper-enhancers-0.10.0 \
+  /nix/store/4ndmvimgqcsr1vgk5qg3bdqid5rlpia6-haruna-1.8.1 \
+  /nix/store/2jwyym16ds86rp308iy366pzr6mr8c68-perl5.42.3-pipe-viewer-0.5.8-devdoc \
+  /nix/store/x0pha0jciaza53v2ippxs51pp4r4ngd2-python3.14-datastar-py-1.0.3-dist \
+  /nix/store/qafcvb7fpbajh8qv8h289gnyg90nl1s1-shira-1.8.5-dist \
+  /nix/store/myl666r7mxvx5m7x7ly4hmmi8wp1hpwh-radioboat-0.7.0 \
+  /nix/store/3azvqlc85xsvk7cbpk081ngxzjxdjw5k-pinchflat-ngx-2026.10.20 \
+  /nix/store/sbg24090kp1n4haaldaggmh0f12zk19a-hypnotix-5.7 \
+  /nix/store/cd5nfq9pwvn108xjbgww2smhbah2ck2l-pytr-0.4.10 \
+  /nix/store/nsylbgh1wn226jl28847afpda67crhwq-python3.14-qiskit-finance-0.4.1 \
+  /nix/store/q92byzd93wq1inlsxzilp3c1hqpgf125-switchfin-0.9.4 \
+  /nix/store/vv3f55040dq3x4qmrz0qgqxblmgl4gfn-python3.13-beets-ytimport-1.13.0 \
+  /nix/store/0gl7vcgq93l2946jlz146ijajj6926c3-ytmdl-2023.11.26-dist \
+  /nix/store/w5f4ri3qqq1aah3ifzm5ardm0fq3rplf-mpv-with-scripts-0.41.0 \
+  /nix/store/jhwk9a4zajmyh73wdm2jidnykr4lq3y3-persepolis-5.2.0 \
+  /nix/store/piiwsyp58mm4ds22957j572m7fzl899j-invidtui-0.4.6 \
+  /nix/store/0rjqi8m050zmawi3i99k73qj3s50vvfa-python3.13-curl-cffi-0.16.3 \
+  /nix/store/4kgnkwm6vasnwr10fsiasyjz509439wg-svp-4.7.305 \
+  /nix/store/mkhff9jz9i7z4mlrfrknlqj6jd450ck7-python3.13-pywaze-1.2.5-dist \
+  /nix/store/zy4icv1i7c16hgp6b9k952nal4pf9707-homeassistant-test-waze_travel_time-2026.10.4 \
+  /nix/store/vv89mlyx0ss6d8xmv38gnx2h848p2ah3-somafm-cli-0.3.1 \
+  /nix/store/1bsjvkvrr3155gyfa4s9xi421shm0l34-stremio-linux-shell-1.2.2 \
+  /nix/store/vfx9sm1s08b9pvzz8zj0v3y503pswi7s-python3.14-httpx-curl-cffi-0.1.5-dist \
+  /nix/store/4qkgpymnqybbs8llsn79m9b48f5bm4v0-jftui-0.7.6 \
+  /nix/store/yip1ipbm9m69a4967jf6jwlll7r0gfkf-cplay-ng-5.5.0 \
+  /nix/store/qk7r9rw4ad90q7b7zpfv0nsa9v76xl91-auto-editor-31.7.2 \
+  /nix/store/zlws8hlgxj68qvxw2q9m1s4614mlsmwm-python3.13-withings-sync-6.1.0 \
+  /nix/store/dmnqiqrx6rk7jqc22fk2sf87w8gmijzy-python3.13-litestar-2.23.0-dist \
+  /nix/store/irwmx64c3x433bwz019n33w3qx0c8x16-pytr-0.4.10-dist \
+  /nix/store/00l001l0xiz8zg0gs2nrrz93fa1y4czj-pinchflat-2025.9.26 \
+  /nix/store/1f4rci2a1gfsvnx6g1vyz1lbidxi6izx-bambuddy-1.2.5.1 \
+  /nix/store/5pnsvsrfhm8qghbs8k11jdg31cfcs0cs-python3.13-spotapi-1.2.8-dist \
+  /nix/store/n2143qiyjs37sz0v3mjqznsqmzy4aiv4-python3.14-mpv-1.0.8-dist \
+  /nix/store/w8bksyk83lqb6n27k2852hc27ahs8din-curseradio-0.2 \
+  /nix/store/8cnl6wb3frxr6hyp56fgxpmvy6g5kjd9-plasmatube-26.08.2-debug \
+  /nix/store/c3df3n2j594w3wnm32sn20vwddajh4ba-vidcutter-6.0.5.3 \
+  /nix/store/50dzg4rlmh6fz2m7g6v99fh9j0fwvr4m-python3.13-ha-garmin-0.1.52 \
+  /nix/store/i3h00pb2fqbzr16x6pl9fhdihcj6kqq1-tinyMediaManager-5.3.4 \
+  /nix/store/zj5m36vdbyxvbgjfcr4pcm8njrqla7qh-audiotube-26.08.2-dev \
+  /nix/store/lp2qm1d6qgaslxzp7yn799v6zkx8asac-mopidy-youtube-3.7 \
+  /nix/store/h040xavl5rkckc2cn2q419k4g3bcrd7n-kalarm-26.08.2 \
+  /nix/store/2bm89wc9jbihkrdqvxqjr4k52hkzf3z3-python3.14-yark-1.2.12 \
+  /nix/store/llrpgsxsh0sr47bqwnhbyjjm2g79byli-user-scanner-1.5.2-dist \
+  /nix/store/xph2bb07fb1x2hkfghlqq929f3kx23da-monophony-4.4.6 \
+  /nix/store/ip4mk9rfr9y12isplcy9xw5mc1gc992g-python3.14-beets-ytimport-1.13.0 \
+  /nix/store/vzgj6rm88kwzwf2kjyj8n1vgi8ic83bv-python3.14-litestar-2.23.0 \
+  /nix/store/9616xn02ggkwxvkazns2rrnziq4y48s2-szurubooru-server-2.5-unstable-2026-07-25 \
+  /nix/store/0p4r248s7gbqwg0pnmzd9vyhw7lq1bqf-python3.14-flightradarapi-1.6.3-dist \
+  /nix/store/mcd0f49bqyv29m8y8ilkkk6l3y1vr3pw-python3.13-beets-ytimport-1.13.0-dist \
+  /nix/store/1fx6b5fjq8bhf2ihcnik85l8nb48frc8-parabolic-2025.11.1 \
+  /nix/store/glhwv7y896q1flg9la7dhqmgv3gafihy-python3.13-yfinance-1.5.1-dist \
+  /nix/store/n7yhfa34nv4pihlqda4b9ms19skmsigh-mpv-handler-0.4.2 \
+  /nix/store/fvfb9xzr34lnvqixs9k38h6cxi9gyych-python3.14-spotipyfree-1.9.14-dist \
+  /nix/store/9r3fngnp4mc9v8wjswgsbqpx3sbb2qa4-python3.13-pywaze-1.2.5 \
+  /nix/store/9sq2238lcycy7ws5vxypdb4n6s5rsm2l-python3.14-ha-garmin-0.1.52-dist \
+  /nix/store/26ic9aw09sn4gfw99wxkchmq839vx0jw-video-downloader-0.12.31 \
+  /nix/store/5iphsrxdwy624fwzkj078pi80fjrn6hz-yt-dlp-2026.10.21 \
+  /nix/store/27nh90kwx6qflhvdr7qcq992yl27xf70-ff2mpv-go-1.0.1 \
+  /nix/store/kgrhxcza5yssj1xdrindvf86biim60dq-maigret-0.6.6-dist \
+  /nix/store/mkh5k6yiygsvs5pqyhm5dciz1488r4b4-yt-dlp-2026.10.21-dist \
+  /nix/store/wzmccxggi0bwf78hhfmhj6iqrcrfylx8-mpvpaper-1.9 \
+  /nix/store/7h9zpj7d63aahpqds9xlp88na83p1m27-jellyfin-tui-1.6.0 \
+  /nix/store/bb11hw7mfnj257vmk9qc5z1wqnwwpr80-python3.14-garminconnect-0.3.20-dist \
+  /nix/store/pfx31vxf88msgsl1mailywk6ymznmh6c-python3.14-soundcloud-v2-1.7.0 \
+  /nix/store/35hi2h4jbz0cm2iwmlnmkrp2xvmzjqsj-ff2mpv-5.1.0 \
+  /nix/store/gv448c1kkghvyzfhbjmadcbgja62w7mi-audiotube-26.08.2 \
+  /nix/store/qzqls4sl7vv8qlwy7fi5rn0nawl7hbws-python3.14-spotapi-1.2.8-dist \
+  /nix/store/f8n187g8ifh2pk5dg1l5m5j4ajlm48ab-python3.13-bgutil-ytdlp-pot-provider-2.0.2-dist \
+  /nix/store/hv3s2wmpkq53f0f4k094hk4x93rxmpiq-monophony-4.4.6-dist \
+  /nix/store/d0ikn5crl94jy2v251y5ifw7cmhgpnbx-python3.13-litestar-2.23.0 \
+  /nix/store/2dfx8swa5yl2x6dfwdw1nrbj62i1dygx-audiotube-26.08.2-debug \
+  /nix/store/5ip0pwwk17y8cpq591cyx5dn7cnsx51v-aurral-2.10.0 \
+  /nix/store/zyk092pg6xykcvrmzd4hhfbligxklqzx-bluebubbles-2.1.1-pubcache \
+  /nix/store/ak82ghrj978pr7xqj1f08cixdfsgk26n-photoqt-5.4.1 \
+  /nix/store/dgbs9sw0ir4i4a6hidqjq1xm88v08w7m-garmindb-3.8.0 \
+  /nix/store/s8w0xk1b9scfq99x787ir2n7xxj6m5z1-python3.14-ha-garmin-0.1.52 \
+  /nix/store/2q5d887ibxpdvnphcwlqvqnkq22ld6y5-simple-live-app-1.8.6-pubcache \
+  /nix/store/c3i2d61z3lmvc9s534k02cqgrcjbx47r-clapper-0.10.0 \
+  /nix/store/c184xsrbqv2xaywiiy1jscq3kbxjsg3z-python3.14-cyberjunky-garmin_connect-3.0.20 \
+  /nix/store/ib3aazh5wfyqhy8gy5m1m9g6zh5f7anj-music-assistant-2.10.8 \
+  /nix/store/91b7hvrgv31gfms35v6jb3kxgs55ymn1-memento-2.0.2 \
+  /nix/store/hnhlzr8qb09mwwgll1rsnymqxqvsa4ny-gonic-0.23.0 \
+  /nix/store/l1bcybhmg6pa62g89hq4m7gz04jbffq6-python3.14-tubeup-2025.5.11 \
+  /nix/store/s2s0g897272645r6487s9r5jf7c6d4a8-owocr-1.26.8 \
+  /nix/store/p9748cr27lm9910vkih0sk8qm5v9z14l-python3.13-ha-garmin-0.1.52-dist \
+  /nix/store/fjam8ib56c4crp38dbx996815bpqp2jl-python3.14-AlexandrErohin-flightradar24-2.4.0 \
+  /nix/store/qz40dqjnw4bqfq7ns69i8ncvr2l4xb3j-yt-dlp-2026.10.21-man \
+  /nix/store/1gxbkfnzg6a23zhy6nnz8w5zxzx4k736-plasmatube-26.08.2-devtools \
+  /nix/store/dy4yysnacynypmq2bhwzvfxq6jzixwv0-yt-dlp-2026.10.21-man \
+  /nix/store/gzbgkm0ld5838sigrm344cnhrh36l5qf-perl5.42.3-pipe-viewer-0.5.8-devdoc \
+  /nix/store/kzkjkrfwfp8wrzmsf02d88ln3y17rcf1-python3.13-qiskit-finance-0.4.1-dist \
+  /nix/store/aj3xyi9qb2dmdfqzs7vf3xyxzv9j1irl-python3.13-spotipyfree-1.9.14 \
+  /nix/store/b4bc2gcbk07sr02d5z1rz25ih1qh56ba-radio-cli-2.3.2 \
+  /nix/store/dm5ydliwlp7cqrxksdbg941wvd8bvkkw-simple-live-app-1.8.6 \
+  /nix/store/zgmwc0jrlwbd4859b55x9phgkmq7zv3y-yt-dlp-2026.10.21 \
+  /nix/store/4lnrrvg47n6yg8v911m52qrxrqxgjgng-python3.14-bgutil-ytdlp-pot-provider-2.0.2 \
+  /nix/store/9digyb0lpng5i8iynbrcmahx94cj5gi8-moodle-dl-2.3.13-dist \
+  /nix/store/i45hwlb2k1vab7k56kxcfkfi2iifxh20-yt-dlp-2026.10.21-doc \
+  /nix/store/59wc1cvms1vvzpaavs98lvymyd4pa33k-audiotube-26.08.2-devtools \
+  /nix/store/mi3qwncl664lpd1jxh6nw0m6379nchh7-kodi-sendtokodi-0.9.924 \
+  /nix/store/inv5va51wfqwk1x5g6dkw8w4fmxj5h5a-python3.14-weaviate-client-4.23.1-dist \
+  /nix/store/w4pbcjjma1ypdg8b73xrb3njn94sd1r0-python3.14-searxng-0-unstable-2026-10-25 \
+  /nix/store/dqms0rqp25a5k0bi1316qpd2ywbvx0af-python3.14-mampfes-waste_collection_schedule-2.36.0 \
+  /nix/store/9fl6jcg5vf6k3wnnciqramr7xnn5spq8-celluloid-0.30 \
+  /nix/store/dmb04l186n9ibpnjmjna7jndnp3grxyr-yt-dlp-2026.10.21-dist \
+  /nix/store/2bzmd2a6j3sc2a8gbp102l74dyx3bhkr-yoinks-0.3.1 \
+  /nix/store/waavmpshl6bfm5nsj7z24mp84m9bvszp-scdl-3.0.8-dist \
+  /nix/store/jwcxp4pq56wh3bgj015mhpv426jq57ab-perl5.42.3-pipe-viewer-0.5.8 \
+  /nix/store/wnz3nz4wf0vmng6lr8hiijgm5z48kdza-vrcvideocacher-2026.5.2 \
+  /nix/store/1ciapk59ak9777fnf66hkwlchwkh9k47-python3.13-datastar-py-1.0.3-dist \
+  /nix/store/ncd7bd7nccj1jn0hcgx1j14p4pbggxb7-user-scanner-1.5.2 \
+  /nix/store/6mzgqrf32bjkvy3sss9yffpjsqrkb71w-python3.14-litestar-2.23.0-dist \
+  /nix/store/jbqfsmm0v9hq21gcb8wrx179m261vr9a-python3.13-mpv-1.0.8-dist \
+  /nix/store/05835rai5g0vg1xxhl4w66iay29jyvk1-python3.14-yfinance-1.5.1 \
+  /nix/store/n0115i1qpic5yg1c8kik5zyi77vn0zyv-bluebubbles-2.1.1-debug \
+  /nix/store/ry5cf59481arfg9gnlg3gl0zcvqadhm4-mopidy-youtube-3.7-dist \
+  /nix/store/xdgnx09nh7nwxn9xvndh715qxbhscin1-hydrus-692-doc \
+  /nix/store/32whgiym272689pzlc584jp0rz26jbxb-gallery-dl-1.32.16-dist \
+  /nix/store/fn1gcxmzcvvayz08jfmhchvzdh075qf3-python3.13-yfinance-1.5.1 \
+  /nix/store/4wfqzvzvnh7araj1zk90vkdvkdw0k716-catt-0.13.3 \
+  /nix/store/55jrkgrbb0mi9xkmvqvpbsqznk25is71-ytfzf-2.6.2 \
+  /nix/store/9xwi288ikdk5nyia91n1sr63h8bjcng8-lollypop-1.4.40 \
+  /nix/store/lmi4n3k74fi63c40mzw45fsfin4cvcbx-python3.13-datastar-py-1.0.3 \
+  /nix/store/j5alhixpcjbclard0ql1hrkpfpgnfprg-perl5.42.3-pipe-viewer-0.5.8 \
+  /nix/store/834vi784dgqrncxx7qfnan6fpq7gyhga-flexget-3.22.6 \
+  /nix/store/3dhfl3z5v3hyq5kv26r29mlf5xl6qv9m-pipeline-4.1.1 \
+  /nix/store/7y4ay7gpmjhdm8hi0hiqh6sxa7vnas1l-python3.13-flightradarapi-1.6.3 \
+  /nix/store/nkkf0zqvd77xs86hzv128dp7fqxyvf2v-ytui-music-2.0.0-rc1-unstable-2025-03-03 \
+  /nix/store/q46hhfqffpjnbkflkvkf6x2fp30zrs1m-simple-live-app-1.8.6-debug \
+  /nix/store/jkz0i3yxb73r2q4z1fqdmf24mnc6rlni-yt-dlp-2026.10.21 \
+  /nix/store/4wg7ghwkira5153961b7hmgqw5xlys9g-parrot-1.6.0-unstable-2024-07-12 \
+  /nix/store/gaawrjxmpbcrf08bccmi3f7hz34figsv-ytdl-sub-2026.08.26.post1-dist \
+  /nix/store/2nyhvbr2xrjy2h0dj3w3cg235404nbgr-python3.14-spotapi-1.2.8 \
+  /nix/store/wrwkrbc1n4587gg8275q6l2rxmy89l0y-python3.13-mpv-1.0.8 \
+  /nix/store/4ajggj34fl0igqj9164gncb24d93xxnc-bluebubbles-2.1.1 \
+  /nix/store/xqn7nqcggbn35wg68g35c67naswv1w1j-python3.14-httpx-curl-cffi-0.1.5 \
+  /nix/store/2gqhm3s3gg0n41djdjri0wdnmbijmdrr-python3.14-datastar-py-1.0.3 \
+  /nix/store/08h7ah971v2mnmzrc6pf1pfdnp519az7-python3.14-spotipyfree-1.9.14 \
+  /nix/store/bagpqdy9zh78kp5jw4hm9fmvi9vslwwp-tartube-2.5.231-dist \
+  /nix/store/81nvp5abjp6dm7gha1ji094hbk0r4as4-tplay-0.10.0 \
+  /nix/store/z2f51n5ckxcqnwy1lw88wnn06fvkpmhk-mealie-3.29.0-dist \
+  /nix/store/yh2ydfx757d91fbhp8dzb0j7l9h1q58f-plex-mpv-shim-1.11.0-unstable-2025-03-17 \
+  /nix/store/0dh1vvv79yqa4nxr9sqcddsz4nlcymx0-gallery-dl-1.32.16 \
+  /nix/store/q5vnjlrh8h1ibwfvr24c1ww4sllpnqm1-python3.14-withings-sync-6.1.0 \
+  /nix/store/jzj38sbys8m50yq5di3c47bafgdngnww-bandcampsync-0.8.0-dist \
+  /nix/store/dr5ixx6s9y8r5z6f2gv94nvayj7zlddv-plasmatube-26.08.2-dev \
+  /nix/store/byipj9k97j3ywpd2aa6i0z9zi8y6b3q0-KlipperScreen-0.4.5 \
+  /nix/store/51zqhvw7s8nkjx5qhp08m9dxwc1grn5h-yt-dlp-2026.10.21-doc \
+  /nix/store/1y2m61855j8x209z2a8w2kg471fw94fa-python3.14-yark-1.2.12-dist \
+  /nix/store/vfwxbf921j5wribm0lahb8nr1ly10qhc-python3.14-garmin-grafana-0.5.0 \
+  /nix/store/09bdfzyhgd19ha3b8g8gd8py5amjc8h1-ytdl-sub-2026.08.26.post1 \
+  /nix/store/9lw2gl37ingvx2nn4zi3p5qswl8dyz41-python3.13-soundcloud-v2-1.7.0-dist \
+  /nix/store/zahcvx03n5wv54k0ifmrvgcz3lykhd5f-python3.14-mov-cli-4.4.19 \
+  /nix/store/fgxsgqq07fzwpmygpsnq62hi5dhcs7lf-spotdl-4.6.0-dist \
+  /nix/store/l7yv795rf5crphmzfgnj8905whgyh2iv-yt-dlp-2026.10.21-doc \
+  /nix/store/kkhm07n13l53nvvjwwdq1ar32yac470n-ytDownloader-4.0.1 \
+  /nix/store/48s7g6z95pm5a1r9nmc41qdfhv9v7jly-cliamp-2.3.0 \
+  /nix/store/2s17nlpcyviipmdr3jp4s4fbfmj3j5b9-plex-mpv-shim-1.11.0-unstable-2025-03-17-dist \
+  /nix/store/ws85rxfqjvhcxkyvs4igm42m3n4a7j3n-yt-dlp-2026.10.21-man \
+  /nix/store/iyybcaxd645p65bl3f4prkcqqba6iasz-dra-cla-3.0.5 \
+  /nix/store/m86v3x1apiyhgl9n7h24ckyqsmqi4akh-gpodder-3.11.5 \
+  /nix/store/0rk00vn9kv1k0pw151ha57vvh8zzh1yx-beanprice-2.1.0 \
+  /nix/store/6v2n9c9jg2aqldslqhwrx26bgqpdg4qk-szurubooru-server-2.5-unstable-2026-07-25-dist \
+  /nix/store/pcpk5221bxnwf4ll8bfhw5ync8v9vn4z-yt-dlp-2026.10.21-dist \
+  /nix/store/2fyvm2rrpirvmb3dhw6mypf81y45b167-python3.13-tubeup-2025.5.11-dist \
+  /nix/store/450lm271msdwzrwhidfnc653h0xjzyfa-qtgreet-2.0.4 \
+  /nix/store/vw802fj9lf63bxc140a4j8i0nzg2c9ws-ytcc-2.8.0 \
+  /nix/store/z55lkjjwr00xdzksifyahicl7xhv6c3m-python3.14-mpv-1.0.8 \
+  /nix/store/76v1l0wh0m3i8axyjxqkag53nl34cizv-python3.14-yfinance-1.5.1-dist \
+  /nix/store/w44fm0171qi6r6wxpi1dzbahmz7zh865-ytmdl-2023.11.26 \
+  /nix/store/7kj93cza5zrq7rs9ly21vyjx4cgapwnr-vidcutter-6.0.5.3-dist \
+  /nix/store/cg6k62ffbcq20cdggj0x9n2s23pfw801-yt-dlp-2026.10.21-man \
+  /nix/store/0wqldfzri5mi589si4fyxddg6kpnfi0n-python3.14-garmin-grafana-0.5.0-dist \
+  /nix/store/q5nll2p51aym42n1sdcm8v0m6cc8lx81-music-assistant-2.10.8-dist \
+  /nix/store/58a638hxw6p6v03g4c625h16fibl1a4s-python3.13-garminconnect-0.3.20-dist
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/gqkirz919ilkfhjlr521xqfg8idk32qb-castero-0.9.5 \
+  /nix/store/7v89hyd3vjq4llcsm9znf60kg5c0vmjz-radio-cli-2.3.2 \
+  /nix/store/w6a79rkq79szl20x43045819nzspsx1i-ytdl-sub-2026.08.26.post1 \
+  /nix/store/lgwlp5dv079kwpjy1yp4fragym08wdsz-ytdl-sub-2026.08.26.post1-dist \
+  /nix/store/1zcxww9ri5ym7z2daynlxa0n686a56g8-python3.13-yark-1.2.12 \
+  /nix/store/2byf6k9pakyaikalhswbkzljpcl9k8md-komikku-51.1.0 \
+  /nix/store/a7pbvnhmiqw13kp5dr40wldnrlzjh9nf-yt-dlp-2026.10.21 \
+  /nix/store/86pmbrq3vqh9rd71ahgqgvbhwj8nii2h-kalarm-26.08.2-devtools \
+  /nix/store/wj5y04bffgrgwh5krdc6wn6swvh2k0d6-wtwitch-2.6.3 \
+  /nix/store/ap7gqqdv2jk9krx394vmvfs4nf5z1nkb-python3.14-garmin-grafana-0.5.0-dist \
+  /nix/store/z1p8hcdp3xrp3989arzkgmlamz4mzc1k-homeassistant-test-media_extractor-2026.10.4 \
+  /nix/store/rdw352avvzmb73mx0y3iz9c7xyg0npqx-bluebubbles-2.1.1-debug \
+  /nix/store/bb2kynfhwkyg4x0a35x8dmkyl43rj6g0-yt-dlp-2026.10.21-doc \
+  /nix/store/qpf5r6s3v8446ch833q3j0mgsafisjib-gallery-dl-1.32.16-dist \
+  /nix/store/cnfhnyhpgfpbkj28k7k4r0wh172m3gl4-yt-dlp-2026.10.21-man \
+  /nix/store/jb110iykd94z5ihgn1qy9szbx3dddyv8-szurubooru-server-2.5-unstable-2026-07-25-dist \
+  /nix/store/ixy0nkmpfr98givlnli0v49sgj83hq50-yt-dlp-2026.10.21-man \
+  /nix/store/0xh05aai07ch6zyz8zczkch3x3ms23w8-ff2mpv-go-1.0.1 \
+  /nix/store/84ywqbhf01qh6v7mak0svkdjr5z2d3hd-homeassistant-test-waze_travel_time-2026.10.4 \
+  /nix/store/5vnpb19hd90mb5fs5x4c66kykzi1pwwj-clapper-0.10.0 \
+  /nix/store/d67gv34lpz9k04hh6wwzjg19wjb62f4h-python3.13-curl-cffi-0.16.3 \
+  /nix/store/1mfc923wy4jg888lvmbixypgdvn1c153-python3.13-curl-cffi-0.16.3-dist \
+  /nix/store/lfx1w21p6flih883vnk2d3f9ak6dx61q-parrot-1.6.0-unstable-2024-07-12 \
+  /nix/store/g8yi56568hrkz11qg8gcghb1ckyl02fv-python3.14-qiskit-finance-0.4.1-dist \
+  /nix/store/63lq3jl7alvnwhvgnsnpfybxzva4j5qb-python3.13-litestar-2.23.0-dist \
+  /nix/store/9lz7n6j2x8v0lkj5hf1jbp7dqy65l44w-python3.14-withings-sync-6.1.0 \
+  /nix/store/l72g37v62y51xvr5909haivd38nxz5cv-python3.14-spotipyfree-1.9.14-dist \
+  /nix/store/cw7z1fbmqz7m2rm34hadrad8ygbdallc-radiance-0.7.1 \
+  /nix/store/p8kb0dvbxm1yp9nkzkkkb24z7h2kfq6c-python3.14-mov-cli-4.4.19 \
+  /nix/store/cg99scd1q8bb52z1826kzxp8bs417vjw-cplay-ng-5.5.0 \
+  /nix/store/p6bl7n8bcbp6n8m6q5x9vbl04p9r7lrn-vidcutter-6.0.5.3 \
+  /nix/store/n653w325ivzvy55cb2gi2yjfif2hwwsg-mkchromecast-unstable-2025-12-21 \
+  /nix/store/i8pvvhjpghw8ckfbcabvq5kmv1y4d2m0-kalarm-26.08.2 \
+  /nix/store/0p19a8ancp9bd4slwixzc9d527nsa26q-python3.14-httpx-curl-cffi-0.1.5 \
+  /nix/store/q0g2xy6b1ixjbw07fgdk77d4ksfjz5j5-python3.14-beets-ytimport-1.13.0-dist \
+  /nix/store/3d3986w2jm4jhimdhzlyc9hdi33dml9i-owocr-1.26.8-dist \
+  /nix/store/l9jwkzn5i2hx7xw0vsk3jaqr4bw5c8vn-audiotube-26.08.2-debug \
+  /nix/store/cmjl3g7y98s0qzgagf879faw3gmz5p4z-kopuz-0.14.0 \
+  /nix/store/kadnf4xc8f3n78qsszbz36wl57y5wcyy-yt-dlp-2026.10.21-man \
+  /nix/store/8kj35i1gfmj1dz5dlvhhnfbq4jrkgap1-monophony-4.4.6-dist \
+  /nix/store/7k5jkfg7ij3s5bpansbjxsjlqqkdx647-linux-wallpaperengine-0.0.1-unstable-2026-06-09 \
+  /nix/store/i5lbf0qpyjbf4icxzqr20ryxzb023qqi-python3.13-soundcloud-v2-1.7.0 \
+  /nix/store/r6qrm8vv6pgl5h3a8dqyxrh7ayc4mb2a-python3.14-litestar-2.23.0-dist \
+  /nix/store/84jxzggmrkn63ykd9i6l0d8g55gx13cg-ytcc-2.8.0 \
+  /nix/store/nlnsww2k97hia61gf8pyrk5mfmlz904n-lollypop-1.4.40 \
+  /nix/store/7z1dxk248k4k2m2pz9q0dv6mkzj9sj5r-python3.13-datastar-py-1.0.3-dist \
+  /nix/store/anpbxr440dfbw9mrnpz804pr6p24kfqn-python3.13-soundcloud-v2-1.7.0-dist \
+  /nix/store/xk4m0gr5lsbkn636xsv0l9y78h0lpa82-user-scanner-1.5.2 \
+  /nix/store/2i2cif3hcb3afwmcss2l9i8yymla5al8-aurral-2.10.0 \
+  /nix/store/6axm1240kqsmibbyv457aw18vsmqxdhq-audiotube-26.08.2-devtools \
+  /nix/store/nh7nid8p6fyf42jg1jd4csnkxy3ck7ys-audiotube-26.08.2-dev \
+  /nix/store/a0r6d1k0ggw4z0rxr7zvn4fpfszxqsis-music-assistant-2.10.8-dist \
+  /nix/store/qslmv8akavskfh23kxw3f97c8hxpxrvm-plasmatube-26.08.2-debug \
+  /nix/store/fmgm0y238vy1lynnf48jqw63f74p4dg8-python3.14-spotapi-1.2.8-dist \
+  /nix/store/0k00yjy13yljxn26if6g47k1m95s1ikq-qtgreet-2.0.4 \
+  /nix/store/cizj4ahb7zqsmrqrqmwb0nwifk625zm3-tartube-2.5.231-dist \
+  /nix/store/a2sbiqxfhz4s301k8i7s58hp5qymbk2g-yt-dlp-2026.10.21 \
+  /nix/store/56nvix3p3rbmw7n4v7g3yn9p7i6k7j8a-mopidy-youtube-3.7 \
+  /nix/store/rxxrmbnbnd925nnbc2gj8n7dhc5gy8zw-yt-dlp-2026.10.21-dist \
+  /nix/store/s6qcilwrazqqy37b14m7cxn2sxcm9z72-mpv-handler-0.4.2 \
+  /nix/store/d6wxa9g7i7y152kldlvf407lv49g9an4-yt-dlp-2026.10.21-doc \
+  /nix/store/q54ay4388cj8b05cs7vnjal6sbwx5yqb-python3.14-yark-1.2.12-dist \
+  /nix/store/j0pp0cpsp0y0754abmpjhas7p9ggmywc-python3.14-datastar-py-1.0.3 \
+  /nix/store/zycy8bbn7nghq1ha7s8x0ilnsqf69bml-moodle-dl-2.3.13 \
+  /nix/store/3f7l51w6nb27idfzmzkf8pj40yr8br21-ytmdl-2023.11.26 \
+  /nix/store/5zdns0ilg1c8chfhan23wcnzh0843f37-python3.13-weaviate-client-4.23.1-dist \
+  /nix/store/mz3xvlppkrdfp6hh1y0rsz2sz1gdkngk-python3.13-withings-sync-6.1.0 \
+  /nix/store/3xazlqhzlb4h1jzsj21rkgj301dgb4dp-python3.14-tubeup-2025.5.11-dist \
+  /nix/store/0h5x8v9adm9v4rvsib4hrswdps1gfv51-yt-dlp-2026.10.21-dist \
+  /nix/store/3kqc3w48qwgfv2ykdbif6fhfjpja39n8-python3.14-cyberjunky-garmin_connect-3.0.20 \
+  /nix/store/8rd5pcjqmjd2qwl4xwkb3d9g45bbmsqw-maigret-0.6.6 \
+  /nix/store/z93if585sxnrihav4r026z6n1k0jl3pa-python3.13-httpx-curl-cffi-0.1.5 \
+  /nix/store/5pq4idhqkf3il09awjfy3f1qmkasfscc-python3.14-flightradarapi-1.6.3 \
+  /nix/store/13mc1fp43rv4q021v3fvkly4m1crgy8r-clapper-enhancers-0.10.0 \
+  /nix/store/r78d96q5x170gqh7zd19sybwrr32nz65-python3.13-mpv-1.0.8-dist \
+  /nix/store/21vcm70qvz434bjqqz13br29rh1wgvny-video-downloader-0.12.31 \
+  /nix/store/rjadff8z1g8v7jifj92zfsyl8cqpkrx3-gallery-dl-1.32.16 \
+  /nix/store/ifh0f3v9bhzvgzp5bs9ir911j879qqmy-plasmatube-26.08.2-devtools \
+  /nix/store/464xhk097xhqn4k4kvkdbfiklcg638ld-spotdl-4.6.0 \
+  /nix/store/mxyaqnpwfhfnwx0xlai9q6cygqj526rl-mpc-qt-26.07 \
+  /nix/store/lgc0ls3z6nb9lfrn9p4m3682an19vfka-python3.13-litestar-2.23.0 \
+  /nix/store/hnk1acl6k7p8s0dpm129mv99his2386s-switchfin-0.9.4 \
+  /nix/store/jld3n6aslm915n4bd4sc7jhxhmsmhppx-python3.14-tubeup-2025.5.11 \
+  /nix/store/j3ln4rp6a8v96xn0n4pm3zm775wh37ks-yt-dlp-2026.10.21-man \
+  /nix/store/lwjvzlflpwxzmj5kwfp7227pgrg32fv4-python3.13-qiskit-finance-0.4.1 \
+  /nix/store/zjm4sw366ch7dlp3ry2y4rm0vqjypghd-hister-0.21.0 \
+  /nix/store/akz6lqah8dsz1rl986a5dv13l2qszy5j-python3.14-flightradarapi-1.6.3-dist \
+  /nix/store/fj6rvl65cywnqd725zxp4yz1q6dfajkg-yt-dlp-2026.10.21 \
+  /nix/store/lb592dx7pgc3r9r5lf3llx07da8ivisa-python3.13-spotipyfree-1.9.14 \
+  /nix/store/y4q6szvy55hbkf7yiad5k67yh1xh3pha-audiotube-26.08.2 \
+  /nix/store/lj2691mh5nlw641i7qmly2f44g4hw47m-yt-dlp-2026.10.21-doc \
+  /nix/store/4sxh859ndd4c9xdxjp5hsli86swvn3vy-yt-dlp-2026.10.21-man \
+  /nix/store/cmzfh18bxkw8igw865c7h70bw6yd99sd-yt-dlp-2026.10.21-doc \
+  /nix/store/ixb9gsgdmpbr545avipi99mqnvz9d4bk-python3.13-bgutil-ytdlp-pot-provider-2.0.2 \
+  /nix/store/bwnars0larc1ym6008sb7068xc23i8j2-yt-dlp-2026.10.21 \
+  /nix/store/30398syq05svj4wlzrqn021w0x8rj4f8-python3.13-yark-1.2.12-dist \
+  /nix/store/d6pb2i1i7xbfgz8p294i81p6ky9nkfgz-python3.14-ha-garmin-0.1.52 \
+  /nix/store/8256vzilrs05krj15dp7sm5gj10cijif-ytfzf-2.6.2 \
+  /nix/store/bvw4b8acsi4ffdk3380a5y550jaxr4vc-python3.14-litestar-2.23.0 \
+  /nix/store/qlw2afrqmlcsk51vkh51b3iajc36illn-python3.14-mpv-1.0.8 \
+  /nix/store/lww4rfp07bqm3zzi8dyx1byc62l9m9d9-liquidsoap-2.4.6 \
+  /nix/store/m53wnsqlvvb397mrjka7gl31pam6aivj-bilibili-tui-1.0.14 \
+  /nix/store/scmfc3fjy8rrsbbrkxyf0y05mavw0gkh-python3.14-pywaze-1.2.5 \
+  /nix/store/wkw3fd3sb1lxa2m4ris6xnr22kazqv5x-tartube-2.5.231 \
+  /nix/store/6k8828x3snmppgacjpxisbkq2h9nyfv5-python3.13-httpx-curl-cffi-0.1.5-dist \
+  /nix/store/p1jh3bxy14a7bacql66fanwlj6xq7d1c-garmindb-3.8.0-dist \
+  /nix/store/1a23r1d7jyfycdrz97k14c7rm51v0j3d-python3.13-qiskit-finance-0.4.1-dist \
+  /nix/store/68v78mbh1shhr1b0wj9ibzzag3xswlad-ff2mpv-5.1.0 \
+  /nix/store/j95fpzlbzwab4awyic0glilyi04v9kwg-python3.13-ha-garmin-0.1.52 \
+  /nix/store/q5fanpi40wx9a1mk1p761w98rvpgviq1-cplay-ng-5.5.0-dist \
+  /nix/store/jn2apbrdqqbvfazm5bfjvviqxhzyblfa-python3.14-qiskit-finance-0.4.1 \
+  /nix/store/xj08gl73nagy0bcxaw960k7vz82kc0kh-pytr-0.4.10 \
+  /nix/store/kg411f8m956x1nivkjabsh0ijsb5dx3r-bandcampsync-0.8.0 \
+  /nix/store/kasysgmv7ljxvkicyg1qj88c4nn5nbww-python3.14-litestar-2.23.0 \
+  /nix/store/lvgq4aw2m1fkz8jhl0jigvipd618fndm-ytmdl-2023.11.26-dist \
+  /nix/store/j8yfw3zkjrnh096sp9xvlq76gfiy0cmj-jellyfin-tui-1.6.0 \
+  /nix/store/57316jb505va951jmi18fhhbvw1dgqli-python3.14-soundcloud-v2-1.7.0-dist \
+  /nix/store/kgwa6n1d10p5vdlm58szw5fnhgag0csj-python3.14-AlexandrErohin-flightradar24-2.4.0 \
+  /nix/store/p8yri93bz0d6859im92bsc1rpspngkij-cine-1.8.8 \
+  /nix/store/8clpga0zpl8p8hh701xl4vkkr72x889c-tomato-c-0-unstable-2025-11-11 \
+  /nix/store/m9qjs2fjfavwr0f0x4141k8dblb16l9w-tinyMediaManager-5.3.4 \
+  /nix/store/j372snmwjyn4j4zhxfi61rdnxbvslvgy-scdl-3.0.8-dist \
+  /nix/store/q2qaj9wzg994h30h919y2728z5nvvz9c-parabolic-2025.11.1 \
+  /nix/store/4gx1954m86nvh75y0icmvr31fwa1g54y-python3.14-soundcloud-v2-1.7.0 \
+  /nix/store/2rdaqk8zj3wc0xf3wajzq0ab34ad5rww-yt-dlp-2026.10.21-dist \
+  /nix/store/879z9jj1270xjib9xq5v5r2rrsfwn01g-dra-cla-3.0.5 \
+  /nix/store/r53i137d02shqnij3bdmv5wc34ad4awv-flexget-3.22.6-dist \
+  /nix/store/msif5sxxbfzh5mzd0iqlqhqdz2b0bmxh-pinchflat-ngx-2026.10.20 \
+  /nix/store/hy51pp8ly2bkmc4ifaxlqmp7j0x1rdc9-beanprice-2.1.0 \
+  /nix/store/gci5cr0g9djkysfw8mghl2d5d8j063mg-python3.14-litestar-2.23.0-dist \
+  /nix/store/sp683666lc5lhv414k3n10h2982dfj7g-catt-0.13.3 \
+  /nix/store/x55i4fd168ymmmkwswaiyw9dbzzj0pig-plasmatube-26.08.2-dev \
+  /nix/store/k6dpij15cmps4q3md3kf5ykvrmh3dcv1-python3.14-mpv-1.0.8-dist \
+  /nix/store/d5q0ykzhwmglam5f1qz2gpx4cbfr07kh-moodle-dl-2.3.13-dist \
+  /nix/store/pk3x6paqzwzxvzrgiw1ncxci1fmym9mf-hypnotix-5.7 \
+  /nix/store/7anpbrakpkddckv7ak4i24jn7ggcd128-yt-dlp-2026.10.21-dist \
+  /nix/store/q0nx4a2ln89z2j8ji8sdz7yiczv884g9-python3.13-tubeup-2025.5.11-dist \
+  /nix/store/i6rqk2h1smdbj2zq3rd0jd7acbqx5y5w-kodi-sendtokodi-0.9.924 \
+  /nix/store/qi83xw5ycrkzaadxdvkp9xvks4f1c7y3-perl5.42.3-pipe-viewer-0.5.8-devdoc \
+  /nix/store/gwwkxnf2dgylg6iaprlwj21xbd2n0f7v-ytDownloader-4.0.1 \
+  /nix/store/g7f2zb3sxjyh9rkn9m1ha3c4grh9xwns-yt-dlp-2026.10.21-dist \
+  /nix/store/9kpxkr8ig3llf1ri3q1nk0cqca9whjp2-python3.13-withings-sync-6.1.0-dist \
+  /nix/store/5ds2fhc8lyc768hfacajk497272cpj11-celluloid-0.30 \
+  /nix/store/f0sapdmcwz2q33k0jyn0074c3qh957yh-simple-live-app-1.8.6-pubcache \
+  /nix/store/05rsw52zxx4r31ck200x2zmc2g49x8yk-ytcc-2.8.0-dist \
+  /nix/store/4bd97khiyvy84rf1p166xdxpqz48fl81-python3.13-beets-ytimport-1.13.0 \
+  /nix/store/v0r0dw6z1cif0h1b01rggrq1cq81cp20-python3.13-pywaze-1.2.5 \
+  /nix/store/0kj91m7pp1w028wgggqrr3vwdw15sxrs-curseradio-0.2 \
+  /nix/store/f2w38d9ja6k925h8hw7vw722jrbvpipk-simple-live-app-1.8.6 \
+  /nix/store/arbn0nswz0f0cv6p5sl9q8ynpvx9i9lq-maigret-0.6.6-dist \
+  /nix/store/wisa2rgw9pzl2dywnnxd8mk90fjzn95b-python3.14-beets-ytimport-1.13.0 \
+  /nix/store/jh4516w6bsf9qwscapcnpbndr5agy9qc-python3.14-pywaze-1.2.5-dist \
+  /nix/store/hw58nhk7n81yfgjpn5vr5bz24v30hgb0-jellytui-0.1.5 \
+  /nix/store/gp31gzvyimr0qaqvhi2zcb0yp6x036gr-shira-1.8.5 \
+  /nix/store/5h3wkrlp4ph5dpxi76s6wnr8731qfisq-previewqt-6.0 \
+  /nix/store/ly1fzgab1z8f654mw4h9lvriqbm3cbd0-scdl-3.0.8 \
+  /nix/store/08lk2jm9zjk7mv7a6v0ycsz5pwvgkjak-yewtube-2.13.1-dist \
+  /nix/store/njzlkdchcf95m9dzb69rlyw8xbzgdy49-KlipperScreen-0.4.5 \
+  /nix/store/bzsr8w6908svgwhx3v0s062pcrlizz3x-python3.14-httpx-curl-cffi-0.1.5-dist \
+  /nix/store/jl4wisbrzv1m97vl32x99wchiw18r00f-python3.13-garminconnect-0.3.20 \
+  /nix/store/x8h0bwgs6qikmp25i105zhdniz26c2p3-invidtui-0.4.6 \
+  /nix/store/m5nd97qh48bbaghy40x7yfnw1niaphhg-photoqt-5.4.1 \
+  /nix/store/g3g9sv0bjl93zlxm1k8grfnqvycrii4b-memento-2.0.2 \
+  /nix/store/rcr08kk9szfsj9h7xf4yjvyw7kkh08p5-dmlive-5.7.0-unstable-2026-01-02 \
+  /nix/store/0xrrivzy1nhyv8m031cwrjgkariynz70-kikoplay-2.0.0 \
+  /nix/store/ir4b5aj4hi53qnvix4gk2l2db8y7vd23-szurubooru-server-2.5-unstable-2026-07-25 \
+  /nix/store/j5kfv823mw2nsk9jjsj4xa33pq9xag9c-perl5.42.3-pipe-viewer-0.5.8 \
+  /nix/store/j02wizapsrb9y4xsx0078riqvckwadrg-owocr-1.26.8 \
+  /nix/store/is1znpcv6lqkvbr5r36ynfzjsx7ms4iq-yt-dlp-2026.10.21-doc \
+  /nix/store/z1q4j3s413gwzs18308d0x98a0vr9vbq-python3.13-mpv-1.0.8 \
+  /nix/store/i8scpnmqiwilmi3vncpdzarv5xpbglhc-bandcampsync-0.8.0-dist \
+  /nix/store/g4izkjd4g6wrd8f2kv146gahbdgpqaj6-python3.13-garminconnect-0.3.20-dist \
+  /nix/store/a2xjngbwkpz8cqanivk85izyf2pgk7fg-plex-mpv-shim-1.11.0-unstable-2025-03-17 \
+  /nix/store/vyx2xcvggllh06f96r8ybm2dzxalgxf5-python3.13-flightradarapi-1.6.3 \
+  /nix/store/9g1483i1f9wcr700bc2l5rlgsygv07fv-garmindb-3.8.0 \
+  /nix/store/qn1zyhcjpj6nk3wqnrc4jl7hk8ffswkr-jellyfin-mpv-shim-3.1.0 \
+  /nix/store/a026b2zpfw9hnmgcc2llidal2azqyqds-mopidy-youtube-3.7-dist \
+  /nix/store/n4lqm1gv39wsg0yig8j1fcmrzviyrwi2-plex-mpv-shim-1.11.0-unstable-2025-03-17-dist \
+  /nix/store/1wybf2cx5l2mj272cjzm9b3snmxmr5mq-auto-editor-31.7.2 \
+  /nix/store/f4004mbf93ybmi8kkkz4ypdlfwqd0z8h-yt-dlp-2026.10.21-dist \
+  /nix/store/jh2al1ryiib10lzahjrwsjvqsxrk7fr9-losange-0.10.2 \
+  /nix/store/klfj047xd02bamnjp8cw8z564dlvgscn-python3.14-spotapi-1.2.8 \
+  /nix/store/64h228c46id1h9ynigrfcbz71xvp925c-mpv-playlistmanager-0-unstable-2026-03-16 \
+  /nix/store/340jva1cqij0i7301ipz9qn2qd9sx32q-delfin-0.4.8 \
+  /nix/store/rmk6p15p1zwq5hdiwl1l0gj82rx7197y-python3.13-weaviate-client-4.23.1 \
+  /nix/store/i5vvfvg4n6b58wkmw89jd1zwvpc23iml-python3.13-bgutil-ytdlp-pot-provider-2.0.2-dist \
+  /nix/store/wnzj7qzcabxlkz41rm9mh2f8rvy9hnpp-tplay-0.10.0 \
+  /nix/store/ni50dgsrqn7lha78qvjymj41vypxdg2a-pinchflat-2025.9.26 \
+  /nix/store/np3pf6jxifrh56blp8yhv8b6rwkdwv0m-pytr-0.4.10-dist \
+  /nix/store/b7grvx8zy7l5gjad76963pk2dwxl9yfg-perl5.42.3-pipe-viewer-0.5.8 \
+  /nix/store/r60jlfpd4gb1ifg0xdhy4ambvddj907q-python3.14-ha-garmin-0.1.52-dist \
+  /nix/store/rarcb7q2waz04d3vsyf2zdhgxc8f00v2-python3.13-pywaze-1.2.5-dist \
+  /nix/store/cmzm0mpg97jb2yvrmamzvfksrklkl2vj-python3.13-ha-garmin-0.1.52-dist \
+  /nix/store/c70q7vfafmm1p1hw29g94hbgm8q9a6g0-monophony-4.4.6 \
+  /nix/store/3571x5vi9a4plgv4w2p51r0y4v42zbhx-pipeline-4.1.1 \
+  /nix/store/g5gs20gb41a1cvyci507hp59y250gfrh-Sharedown-5.3.6-unstable-2025-12-16 \
+  /nix/store/r933nvrncp67qqahpv2rnhxmnb5nb81m-python3.14-weaviate-client-4.23.1-dist \
+  /nix/store/bvgxhvazil5hxpry8h4w9f2g5zk97kby-catt-0.13.3-dist \
+  /nix/store/fycf74m00n9946dknbp3nl1whk06v8yh-yt-dlp-2026.10.21 \
+  /nix/store/d85divhaaakpi4lplgip3jinc434sij5-gonic-0.23.0 \
+  /nix/store/pxric6xh20a4klamyq9606y5643jzm5j-flexget-3.22.6 \
+  /nix/store/x6v6simxhgp1p3zs5c038mhc68c47g1x-perl5.42.3-pipe-viewer-0.5.8-devdoc \
+  /nix/store/wnfbn2d7gwd5np5v9fy6bx4x94mk2c7j-python3.14-curl-cffi-0.16.3-dist \
+  /nix/store/g4lqfhdgjsvnlczy22izfbj429pl0i6i-plasmatube-26.08.2 \
+  /nix/store/najj3bfjhfqx9vnn7qrzk9k92irwgrpk-hydrus-692 \
+  /nix/store/z8gizpiqza9vbhhypaj425hzzymkw9yk-yoinks-0.3.1 \
+  /nix/store/y3x3qmncxhr7r2pmqylgjcnzs8xb5rib-haruna-1.8.1 \
+  /nix/store/01a0502s05aqwydpn5pwb8nqywrxaqx4-tuba-0.10.3 \
+  /nix/store/hgr771930r7h1y9g44p81ba6ffc2k861-yt-dlp-2026.10.21-man \
+  /nix/store/n9m1gjp0v36mlrc40kcc7nl3ljpwwk49-user-scanner-1.5.2-dist \
+  /nix/store/9d38qrqnv7clcx55py2jjmwv51zxi3nh-python3.14-searxng-0-unstable-2026-10-25 \
+  /nix/store/4ysv9g78qpqhpmsmai1a4rz1dqlk48my-python3.14-bgutil-ytdlp-pot-provider-2.0.2-dist \
+  /nix/store/d5waa7w6wixc8plsqsdxlvhkfcxp5l6c-music-assistant-2.10.8 \
+  /nix/store/1b64znlki3d20dx223hslp5b7464zlgj-bluebubbles-2.1.1-pubcache \
+  /nix/store/pal0rmqgxcmxyvc0j28rm0sngjcyyy9v-python3.14-yark-1.2.12 \
+  /nix/store/1p0aw8d489q3hbxr7211i1hznvq4v3r9-bambuddy-1.2.5.1 \
+  /nix/store/in1ld0sb97prmfyc0a9mg30ayqgrnnn6-python3.14-spotipyfree-1.9.14 \
+  /nix/store/x753jw0p7jyjvz38xy968nvnbms6pam7-mealie-3.29.0-dist \
+  /nix/store/chbaadvy37dl1p14x03jb07nxhcgqidv-python3.13-datastar-py-1.0.3 \
+  /nix/store/rvjlc659gydrjwx0jgxy5q1dyjn2rvd0-bluebubbles-2.1.1 \
+  /nix/store/6sf12rlny6ivbdibnrjb81zyiwqrf9gn-varia-2025.10.14-1 \
+  /nix/store/ng6rkjvdbn8w5hgsdhk54pywy88q4gfg-jellyfin-mpv-shim-3.1.0-dist \
+  /nix/store/p4c3h5ncvpfnyfk2lv9f2xkbz3c3661y-somafm-cli-0.3.1 \
+  /nix/store/bmwr0iy9mj979p06h4mqm1wfm02r9hfw-python3.13-yfinance-1.5.1 \
+  /nix/store/lb1cjksswgcdzb6miz5r1rm3g8w9jm78-radioboat-0.7.0 \
+  /nix/store/syk9mzp5584qhig72zabp5vph5qnmcmy-spotdl-4.6.0-dist \
+  /nix/store/nd9yv9pds38vlm6l8z4s3mczmjzyzd8v-python3.14-searxng-0-unstable-2026-10-25-dist \
+  /nix/store/wgxpfq23lprglah8mif7b1kr3r55k87g-python3.14-garminconnect-0.3.20-dist \
+  /nix/store/k0y6lldpd93swd2lf1qw5crhyc75m7b8-mkchromecast-unstable-2025-12-21-dist \
+  /nix/store/vdbx9h4xc3ij287qgc2nyr217r3jngm0-python3.14-yfinance-1.5.1-dist \
+  /nix/store/0bbpqjhrpckdcrgafaf5b0j90q4mwa6k-beanprice-2.1.0-dist \
+  /nix/store/zxjlicxrqzw6k9npmjgq7clz3piq68f4-python3.14-datastar-py-1.0.3-dist \
+  /nix/store/ky5xkzkq45c3rj2yl9slxi5x6mkfr22g-python3.13-beets-ytimport-1.13.0-dist \
+  /nix/store/q2d6in58lz6v3zdihm28g41nld97z0an-python3.13-flightradarapi-1.6.3-dist \
+  /nix/store/kas75klg8wh65aizzw6ppnz50djql78s-vidcutter-6.0.5.3-dist \
+  /nix/store/xv447cx4npmkbp6cqf4wzpps4d3330dk-python3.14-withings-sync-6.1.0-dist \
+  /nix/store/7bq5x8mqphh5aw6ihv062p8xqmqbl3lj-python3.14-weaviate-client-4.23.1 \
+  /nix/store/gr9vsh9zpkignhwlwfvcs18klx44bzkl-persepolis-5.2.0 \
+  /nix/store/vpbgvcip6rdaikg0s218nasazy6lrwr9-python3.13-spotipyfree-1.9.14-dist \
+  /nix/store/3v52wglg81mfnm7226nz3mba4m07y03x-yewtube-2.13.1 \
+  /nix/store/kb64y8dr1kxbfdkkh33af44b3g7ib65w-python3.14-mov-cli-4.4.19-dist \
+  /nix/store/rpalf9zqgagvbd43krs1j73bn91yq002-ytui-music-2.0.0-rc1-unstable-2025-03-03 \
+  /nix/store/h8lk0aks8n6z0hr2b3jnl6ibwjgf2lxn-python3.14-garminconnect-0.3.20 \
+  /nix/store/4qvd69dvw117chlqz2bz4zv7jxnz74d8-mealie-3.29.0 \
+  /nix/store/ld976qnh9zdphan3vc9vk0v9g7g97jyl-python3.13-spotapi-1.2.8-dist \
+  /nix/store/fv03sn4rx1fnl3hdhp8p67x7n10dlsw8-shira-1.8.5-dist \
+  /nix/store/crvh21kis27w20qjk3zhmh3dqzyzjs2y-python3.13-spotapi-1.2.8 \
+  /nix/store/b3p5a091jjxzaa2xdplikhdq2wmjrpsh-gophertube-2.8.2 \
+  /nix/store/c8lcwmfdsibpxz4h6d7ji357wsadki9c-jftui-0.7.6 \
+  /nix/store/yqn33j5i36dnp1znald9xnrxychwm0ya-simple-live-app-1.8.6-debug \
+  /nix/store/0vfx5s2khcbm3hh6qlzk5f721ibr2q7x-mpvpaper-1.9 \
+  /nix/store/mzxh8iaw97igz234ybgz7688x1hq7xqm-yt-dlp-2026.10.21 \
+  /nix/store/vshfk7m7v9g57pvyv1pvpcsdn9hqmnid-qimgv-1.0.3-unstable-2026-01-19 \
+  /nix/store/zz3s3i0j8arb945gwsxn03gywksnv04z-hydrus-692-doc \
+  /nix/store/y0yvjd1gd224jp3npcb0y5h78g7v2ndr-python3.14-mampfes-waste_collection_schedule-2.36.0 \
+  /nix/store/8bjx8j6sx0hfb7k4jd4q7bcdp7mppsi2-python3.13-yfinance-1.5.1-dist \
+  /nix/store/d02dg7ahld82nl0996m274khmcrynm5f-python3.13-tubeup-2025.5.11 \
+  /nix/store/v9x1r7j0rjdn8jqijwzpfn7q11vcis05-cliamp-2.3.0 \
+  /nix/store/1mkvccn8b50gd5hapmv87f2p8a562yhv-python3.14-garmin-grafana-0.5.0 \
+  /nix/store/69linn1lp63ncfdgjlhb46iyfkpwzacg-kalarm-26.08.2-dev \
+  /nix/store/nj72qh1a899c9i9d0m6w62d4s556smzn-curseradio-0.2-dist \
+  /nix/store/0ciwa3aqwq2gl9mrxmlg318fggx4m93s-mpv-with-scripts-0.41.0 \
+  /nix/store/x421wqlw74ryp8a1p6h799fd0bc2gp6y-python3.14-bgutil-ytdlp-pot-provider-2.0.2 \
+  /nix/store/3spqdvi8g2b3rv5afmzwwyw5yi1rnm0w-youtube-tui-0.9.4 \
+  /nix/store/63bvn8nv29jbics8277azkylbpidhh67-ani-cli-5.1 \
+  /nix/store/v5ma16nskyql5bzw15cn6d0visaclf57-python3.14-yfinance-1.5.1 \
+  /nix/store/1q7vrszi71q5d2f3zxhq6cw0j9nhqbki-python3.14-curl-cffi-0.16.3 \
+  /nix/store/waiid6l3ira40sg9plz4ypszr2l0a382-yt-dlp-2026.10.21-doc \
+  /nix/store/rs3c4p978gld436nv0gb11vpba9ib9i3-kalarm-26.08.2-debug \
+  /nix/store/97h718hm6ahj2q86m4d2n0dwwv8fjwxd-castero-0.9.5-dist \
+  /nix/store/p1l19skwmg9zh6nzciw09bfv99m1p1vi-stremio-linux-shell-1.2.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/dnl8xsi6g01nal8l4s89g5jywqwsn4h4-yt-dlp-2026.10.21 \
+  /nix/store/26kjiwag64nzwsp4zc2b5g4wgm1w2ls8-perl5.42.3-pipe-viewer-0.5.8 \
+  /nix/store/hlhgyzq30cc9qgysg55biwhy3sxarj3a-python3.13-weaviate-client-4.23.1-dist \
+  /nix/store/982y2psg5phlcj9ww1ag1yxz4i5dnkqy-scdl-3.0.8 \
+  /nix/store/hilcrqq7fsy7w730bis1i0z40lwbpvj9-yewtube-2.13.1 \
+  /nix/store/z9351kgdnq5vgg4kmpqhlimy59cgzly2-yt-dlp-2026.10.21 \
+  /nix/store/j9gc2r2zi8wnyjkbqrra2zyhpd3z2a6k-python3.14-beets-ytimport-1.13.0-dist \
+  /nix/store/8ykhlhkhy6lnvvfbr1iy4wslfhvxrhv4-python3.14-pywaze-1.2.5 \
+  /nix/store/zx6ww982ak890z7y349fz6b2kam1ydgz-scdl-3.0.8-dist \
+  /nix/store/dqn0ad9rzs0fz9kglgq19r0czf80lasa-python3.14-mov-cli-4.4.19 \
+  /nix/store/p6lx2sx8xw1c370gx7qlav7w75nzkyq3-bandcampsync-0.8.0 \
+  /nix/store/lvwlhzjfsyn4p2x1hq38jjqq8a2r1a1k-python3.13-litestar-2.23.0 \
+  /nix/store/ciw36w92vm1z2bymls8l93i45bh7nlr0-python3.14-withings-sync-6.1.0-dist \
+  /nix/store/3sgb9kvf97qqnvsv583j6xnv9qy2wpjz-yt-dlp-2026.10.21-man \
+  /nix/store/n9ixim63rvylhz6720a49x2611qm94sx-python3.14-beets-ytimport-1.13.0 \
+  /nix/store/3j9jk4c9wq7m5lbcp4vj20ainxgzwh82-python3.14-litestar-2.23.0 \
+  /nix/store/7mz0rsv9qjyf82l9x1n82mxib0n34qyj-dmlive-5.7.0-unstable-2026-01-02 \
+  /nix/store/fkj5lym363c3djkdk4vw8mpyxivbjwip-python3.14-curl-cffi-0.16.3 \
+  /nix/store/shfc3iwzw5mz5bbx6bm5fpnpdj5idqg8-python3.14-flightradarapi-1.6.3-dist \
+  /nix/store/b22p9bijn57qi2akk9i99fbykmlgsa6w-python3.14-flightradarapi-1.6.3 \
+  /nix/store/qd0k12zcr5psj0iwz1afryigvcgkx1bb-gonic-0.23.0 \
+  /nix/store/m5r0ahmnkv5mph7nirlzy8fvd7nj143k-python3.14-httpx-curl-cffi-0.1.5 \
+  /nix/store/8qgwifv3imfnxhdfki4n045vmd99acx1-python3.14-curl-cffi-0.16.3-dist \
+  /nix/store/l84zjchzrw5g6yxihph3w4wlg6frqlv6-user-scanner-1.5.2-dist \
+  /nix/store/qhmnp6yawzpxh3a1wqhn6gm8v0q32cxz-gallery-dl-1.32.16-dist \
+  /nix/store/76y13v9vgzh4rnb6dm2napndcwq0j9vf-python3.14-searxng-0-unstable-2026-10-25-dist \
+  /nix/store/zaw2mfc0vc3ch4nv69dfjz8m3zskrkbx-perl5.42.3-pipe-viewer-0.5.8-devdoc \
+  /nix/store/liz5rkjhp9xd696dgk4gw1vq9f101qdh-python3.14-weaviate-client-4.23.1 \
+  /nix/store/hl4z6949lkkc6kvr8h6n1g86jk5v4xml-python3.14-withings-sync-6.1.0 \
+  /nix/store/b518njlrqq8hgxy5j86r5xhaqx4anr0v-python3.14-garminconnect-0.3.20-dist \
+  /nix/store/l931smm0gcn1ndr6g2nwn4hblsq0r4zm-python3.14-ha-garmin-0.1.52-dist \
+  /nix/store/yqkcfdl27ii634jc29q5lfmnan87ax3k-shira-1.8.5-dist \
+  /nix/store/m18ksixh445nw8316y5hsd0v2wwn6nrw-python3.13-litestar-2.23.0-dist \
+  /nix/store/c19f7xxznvd7nnd60hc76gh829ynw5nr-python3.14-litestar-2.23.0-dist \
+  /nix/store/knzy08lrzfj7kmqgcww25rl7f7lhcc5x-garmindb-3.8.0 \
+  /nix/store/5pidqvvcm472ay99sq59birvvz352jn3-yt-dlp-2026.10.21-man \
+  /nix/store/a8iqq9kzc46nacifh91wp1b64fa7qm43-yt-dlp-2026.10.21-man \
+  /nix/store/gjill2wdhwdfks703rwfzpdxi59alwq6-perl5.42.3-pipe-viewer-0.5.8 \
+  /nix/store/k8c59rnw4br2kw2v1cvrdaqh1ynz328g-python3.14-litestar-2.23.0-dist \
+  /nix/store/kgi1i3nl08wdsv77vzx1qd6rgy1v62jd-jellytui-0.1.5 \
+  /nix/store/w637wfz3m0nqvprgj3ivzc59acfi9r10-yt-dlp-2026.10.21 \
+  /nix/store/gp4yx728g3919cqp6fa1g2x1mpxjf5c8-yewtube-2.13.1-dist \
+  /nix/store/l7vipqgcn6fjpl0hjgg3s3p3n72k6ll0-python3.14-pywaze-1.2.5-dist \
+  /nix/store/i9vld0fp8bi7hy4cx7wz9assr1ki122v-yt-dlp-2026.10.21-doc \
+  /nix/store/nblbkdjsmai2596xxgms8crhmh3fg01j-python3.14-bgutil-ytdlp-pot-provider-2.0.2-dist \
+  /nix/store/als2v0yd2d0pdmq06xs0xzx8zjz0nq3r-ff2mpv-go-1.0.1 \
+  /nix/store/iiby3l4i0g32bvwh6g7qhfcah6j10p6y-dra-cla-3.0.5 \
+  /nix/store/ib9x6sadmx1kskz1x86svhdra734gs3c-python3.14-garminconnect-0.3.20 \
+  /nix/store/xq1aw4850wi62r6qn4afmfqal5vsj4ic-python3.14-httpx-curl-cffi-0.1.5-dist \
+  /nix/store/xbg89kmqgczdsjyv094129h6i5mg9n1r-python3.14-soundcloud-v2-1.7.0-dist \
+  /nix/store/9n6d09cgqf744hg9lkqg8g3cgw00w612-beanprice-2.1.0 \
+  /nix/store/xpd6679kd62444bcngf3r5zn3vn4dm96-jftui-0.7.6 \
+  /nix/store/a7dw21y7piavbb4rr5jhsklkas248rq7-gallery-dl-1.32.16 \
+  /nix/store/mh751i1dngnqrs3pp7zadhfhr9m73y2n-yt-dlp-2026.10.21-dist \
+  /nix/store/snxhbc2r5ljsp07ydd69by7z3j80yqgp-python3.14-mov-cli-4.4.19-dist \
+  /nix/store/x0j0mmrmk7b1vgwmzy89n5bs9a4aa12g-python3.14-tubeup-2025.5.11 \
+  /nix/store/ylbsj125sz4gw4nxwjkncd1gml81jy2j-yt-dlp-2026.10.21-dist \
+  /nix/store/r9inabpdmpkspga6ypb76gdizmx146zh-shira-1.8.5 \
+  /nix/store/njk7xrvjbjbfnjxcy21mybncjrylvqvr-python3.14-tubeup-2025.5.11-dist \
+  /nix/store/iij35ld0xscwh7qr4d27h0fsj77k6ch0-python3.14-ha-garmin-0.1.52 \
+  /nix/store/is6hrv7gc73gm0k55vyhm0ka6bac6k6s-ff2mpv-5.1.0 \
+  /nix/store/jnadr8ywyrpj70i0wwbl9w4ajb0l2xyj-python3.14-litestar-2.23.0 \
+  /nix/store/x7cgiz7br2ivk3y79m47br2b4sf3shnv-hister-0.21.0 \
+  /nix/store/jbnciq4rvx05qf230ccizngf7zdqd6mm-bandcampsync-0.8.0-dist \
+  /nix/store/gbq0m84vz58hlj8lcczwxigq1jwqjbb8-ani-cli-5.1 \
+  /nix/store/i2jy0h65b2ia3jz77i3znlr34zi66ql2-invidtui-0.4.6 \
+  /nix/store/l13kjx1n3wjh95hls8hfj22ys2rx4a20-python3.14-bgutil-ytdlp-pot-provider-2.0.2 \
+  /nix/store/40hj0ghbc0lbrn327z10c72nhn41g8xj-mpv-playlistmanager-0-unstable-2026-03-16 \
+  /nix/store/cfpnacymixv3iap2l4g3y3w5lb4i9cxm-bambuddy-1.2.5.1 \
+  /nix/store/idxj1y18p1672yqw9hvnz6p9y219127v-python3.14-weaviate-client-4.23.1-dist \
+  /nix/store/pl91vradlw94m8ybp6k3wpghsx9z2k6f-python3.14-yark-1.2.12-dist \
+  /nix/store/qzw7knqnzl7paf0gplrnc8xxg7z05pcy-yt-dlp-2026.10.21-doc \
+  /nix/store/iy1f2wki40aw3k0sjblkxw3h58g5acdh-python3.14-yark-1.2.12 \
+  /nix/store/s2ip83x8iik1f4560b252sbj6dkq3x0x-garmindb-3.8.0-dist \
+  /nix/store/f2sy0w1zr630n6bqbpw845yvkdkikm04-pinchflat-ngx-2026.10.20 \
+  /nix/store/yfq8mwi4mwfzs7xg5vw9ngkasirglk2v-yt-dlp-2026.10.21-doc \
+  /nix/store/j5idxg0p6c2a6ispk0njms6s5q1jcn3w-user-scanner-1.5.2 \
+  /nix/store/s715pfwicjrb9ksh1pjmyvbcv0hli559-cplay-ng-5.5.0 \
+  /nix/store/1la4rhrq62wbpq7mip30d007jpiq3h8n-jellyfin-tui-1.6.0 \
+  /nix/store/mmln1js8g10xd230lpv7n2p8295183vw-beanprice-2.1.0-dist \
+  /nix/store/v0g5wcjbjcyji0zhigk1ybcxsi3nxswy-szurubooru-server-2.5-unstable-2026-07-25-dist \
+  /nix/store/967b21kff1jwwdbhbpw9jm3fw8r2ijqg-mpv-with-scripts-0.41.0 \
+  /nix/store/zd8ngyi34ihhy5gppz1n5yszy3c3pi3i-gophertube-2.8.2 \
+  /nix/store/yx7v1xvq88jdh2mpgf6wzsrrby2hy48v-python3.14-soundcloud-v2-1.7.0 \
+  /nix/store/dpb80swy9iazw6nms8kaf241s9vi337j-perl5.42.3-pipe-viewer-0.5.8-devdoc \
+  /nix/store/9v42rv6y32qk2w8p8p5b2szs906yvsgi-szurubooru-server-2.5-unstable-2026-07-25 \
+  /nix/store/fxpy5vxd8mgz0a6lmzhbvdk4ajczib3g-parrot-1.6.0-unstable-2024-07-12 \
+  /nix/store/njn14h9hzc353zq93dypb7ya695ns59p-cplay-ng-5.5.0-dist \
+  /nix/store/8pyg7hxdg0cdbh9is0qlm2mv184ggy3g-yt-dlp-2026.10.21-dist \
+  /nix/store/lprkvld8xcncpxp2i518n7vzw46lzyd6-python3.13-weaviate-client-4.23.1 \
+  /nix/store/6052pj18ljk8d7j1af210baw4h1xf88p-python3.14-searxng-0-unstable-2026-10-25
+```
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+  :x: 42 packages failed to build:
 
-- netbox_4_4
-
-  :x: 35 packages failed to build:
-
-- litestar (python313Packages.litestar)
-- netbox (netbox_4_5)
-- netboxPlugins.netbox-attachments (python313Packages.netbox-attachments)
-- netboxPlugins.netbox-bgp (python313Packages.netbox-bgp)
-- netboxPlugins.netbox-config-backup
-- netboxPlugins.netbox-contract (python313Packages.netbox-contract)
+- castero
+- fava-investor
+- cai
+- cgt-calc
+- minitube
+- netbox (netbox_4_7)
+- netboxPlugins.netbox-attachments
+- netboxPlugins.netbox-cable-labels
+- netboxPlugins.netbox-bgp
+- netboxPlugins.netbox-contract
 - netboxPlugins.netbox-custom-objects
 - netboxPlugins.netbox-data-flows
-- netboxPlugins.netbox-documents (python313Packages.netbox-documents)
-- netboxPlugins.netbox-floorplan-plugin (python313Packages.netbox-floorplan-plugin)
-- netboxPlugins.netbox-interface-synchronization (python313Packages.netbox-interface-synchronization)
+- netboxPlugins.netbox-documents
+- netboxPlugins.netbox-config-backup
+- netboxPlugins.netbox-floorplan-plugin
+- netboxPlugins.netbox-fms
+- netboxPlugins.netbox-interface-synchronization
 - netboxPlugins.netbox-inventory
 - netboxPlugins.netbox-lifecycle
 - netboxPlugins.netbox-lists
-- netboxPlugins.netbox-napalm-plugin (python313Packages.netbox-napalm-plugin)
-- netboxPlugins.netbox-plugin-prometheus-sd (python313Packages.netbox-plugin-prometheus-sd)
-- netboxPlugins.netbox-qrcode (python313Packages.netbox-qrcode)
-- netboxPlugins.netbox-reorder-rack (python313Packages.netbox-reorder-rack)
-- netboxPlugins.netbox-routing (python313Packages.netbox-routing)
+- netboxPlugins.netbox-napalm-plugin
+- netboxPlugins.netbox-notices
+- netboxPlugins.netbox-peering-manager
+- netboxPlugins.netbox-plugin-prometheus-sd
+- netboxPlugins.netbox-qrcode
+- netboxPlugins.netbox-reorder-rack
+- netboxPlugins.netbox-rir-manager
+- netboxPlugins.netbox-routing
 - netboxPlugins.netbox-secrets
 - netboxPlugins.netbox-security
-- netboxPlugins.netbox-topology-views (python313Packages.netbox-topology-views)
+- netboxPlugins.netbox-sqids
+- netboxPlugins.netbox-topology-views
+- netboxPlugins.netbox-wdm
+- netboxPlugins.netbox-facts
 - python313Packages.cross-web
-- python313Packages.datastar-py
-- python313Packages.strawberry-django
+- python313Packages.fava-investor
 - python313Packages.strawberry-graphql
-- python314Packages.datastar-py
-- python314Packages.litestar
-- python314Packages.netbox-bgp
-- python314Packages.netbox-documents
-- python314Packages.netbox-interface-synchronization
-- python314Packages.netbox-plugin-prometheus-sd
-- python314Packages.netbox-qrcode
-- python314Packages.netbox-reorder-rack
-- python314Packages.netbox-routing
+- python314Packages.cross-web
+- python314Packages.fava-investor
+- python314Packages.strawberry-graphql
+- python314Packages.strawberry-graphql-django
+- python313Packages.strawberry-graphql-django
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 164 packages built:
 
+- auto-editor
+- ani-cli
+- bandcampsync
+- beanprice
+- bilibili-tui
+- bambuddy
+- aurral
+- bluebubbles
+- catt
+- celluloid
+- cine
+- clapper
+- clapper-enhancers
+- cliamp
+- cplay-ng
+- curseradio
+- delfin
+- dmlive
+- dra-cla
+- ff2mpv
+- ff2mpv-go
+- gallery-dl
+- garmin-grafana
+- garmindb
+- gonic
+- gophertube
+- gpodder
+- gtk-pipe-viewer
+- hister
+- flexget
+- haruna
+- home-assistant-custom-components.garmin_connect
+- hydrus
+- hypnotix
+- invidtui
+- jellyfin-mpv-shim
+- jellyfin-tui
+- home-assistant-custom-components.flightradar24
+- jftui
+- kdePackages.audiotube
+- jellytui
+- home-assistant-custom-components.waste_collection_schedule
+- kdePackages.plasmatube
+- klipperscreen
+- kodiPackages.sendtokodi
+- komikku
+- kikoplay
+- kdePackages.kalarm
+- kopuz
+- litestar
+- lollypop
+- losange
+- linux-wallpaperengine
+- maigret
+- memento
+- mealie
+- monophony
+- moodle-dl
+- mopidy-youtube (mopidyPackages.mopidy-youtube)
+- mkchromecast
+- mpc-qt
+- mpv
+- mov-cli
+- mpvScripts.mpv-playlistmanager
+- mpvpaper
+- mpv-handler
+- liquidsoap
+- parabolic
+- parrot
+- persepolis
+- photoqt
+- pinchflat
+- pinchflat-ngx
+- pipe-viewer
+- pipeline
+- plex-mpv-shim
+- previewqt
+- music-assistant
+- python313Packages.bgutil-ytdlp-pot-provider
+- python313Packages.curl-cffi
+- python313Packages.datastar-py
+- python313Packages.flightradarapi
+- python313Packages.garminconnect
+- python313Packages.ha-garmin
+- python313Packages.httpx-curl-cffi
+- python313Packages.litestar
+- python313Packages.mpv
+- python313Packages.pywaze
+- python313Packages.beets-ytimport
+- python313Packages.soundcloud-v2
+- python313Packages.spotapi
+- python313Packages.spotipyfree
+- owocr
+- python313Packages.qiskit-finance
+- python313Packages.tubeup
 - python313Packages.weaviate-client
+- python313Packages.yark
+- python313Packages.yfinance
+- python313Packages.yt-dlp
+- python313Packages.yt-dlp-light
+- python314Packages.beets-ytimport
+- python314Packages.bgutil-ytdlp-pot-provider
+- python314Packages.curl-cffi
+- python314Packages.datastar-py
+- python314Packages.flightradarapi
+- python314Packages.garminconnect
+- python314Packages.ha-garmin
+- python314Packages.httpx-curl-cffi
+- python314Packages.litestar
+- python314Packages.mpv
+- python314Packages.pywaze
+- python314Packages.qiskit-finance
+- python314Packages.soundcloud-v2
+- python314Packages.spotapi
+- python314Packages.spotipyfree
+- python313Packages.withings-sync
+- python314Packages.tubeup
+- python314Packages.withings-sync
+- python314Packages.yark
+- python314Packages.yfinance
+- python314Packages.yt-dlp
+- python314Packages.yt-dlp-light
+- pytr
+- qimgv
+- qtgreet
+- radiance-vj
+- radio-cli
+- radioboat
+- scdl
 - python314Packages.weaviate-client
+- shira
+- searxng
+- somafm-cli
 - spotdl
+- stremio-linux-shell
+- svp
+- switchfin
+- szurubooru.server
+- tartube-yt-dlp
+- tests.home-assistant-components.media_extractor
+- tests.home-assistant-components.waze_travel_time
+- sharedown
+- tomato-c
+- tplay
+- tuba
+- user-scanner
+- tinymediamanager
+- vidcutter
+- video-downloader
+- varia
+- wtwitch
+- yewtube
+- yoinks
+- youtube-tui
+- yt-dlp
+- yt-dlp-light
+- ytcc
+- ytdl-sub
+- ytdownloader
+- ytfzf
+- ytmdl
+- simple-live-app
+- vrcvideocacher
+- ytui-music
 
 ---
+### `aarch64-linux`
 
-python313Packages.cross-web
-<pre>                )
-            else:
-                raise ValueError(f&quot;Unknown style {style!r}&quot;)
+  :x: 42 packages failed to build:
 
-        if ctx is not None:
-            paths = &quot;,&quot;.join(sorted(ctx.paths))
-            out = f&quot;[paths={paths!r}, handler={ctx.handler!r}&quot;
-            if ctx.dependencies:
-                out += f&quot;, dependencies={&#x27; -&gt; &#x27;.join(ctx.dependencies[::-1])!r}&quot;
-            out += f&quot;] {msg}&quot;
-            msg = out
+- cai
+- fava-investor
+- gpodder
+- cgt-calc
+- minitube
+- netbox (netbox_4_7)
+- netboxPlugins.netbox-bgp
+- netboxPlugins.netbox-cable-labels
+- netboxPlugins.netbox-config-backup
+- netboxPlugins.netbox-contract
+- netboxPlugins.netbox-custom-objects
+- netboxPlugins.netbox-data-flows
+- netboxPlugins.netbox-attachments
+- netboxPlugins.netbox-facts
+- netboxPlugins.netbox-floorplan-plugin
+- netboxPlugins.netbox-fms
+- netboxPlugins.netbox-interface-synchronization
+- netboxPlugins.netbox-inventory
+- netboxPlugins.netbox-lifecycle
+- netboxPlugins.netbox-lists
+- netboxPlugins.netbox-napalm-plugin
+- netboxPlugins.netbox-documents
+- netboxPlugins.netbox-peering-manager
+- netboxPlugins.netbox-plugin-prometheus-sd
+- netboxPlugins.netbox-qrcode
+- netboxPlugins.netbox-reorder-rack
+- netboxPlugins.netbox-notices
+- netboxPlugins.netbox-routing
+- netboxPlugins.netbox-secrets
+- netboxPlugins.netbox-security
+- netboxPlugins.netbox-sqids
+- netboxPlugins.netbox-topology-views
+- netboxPlugins.netbox-wdm
+- netboxPlugins.netbox-rir-manager
+- python313Packages.fava-investor
+- python313Packages.cross-web
+- python313Packages.strawberry-graphql
+- python313Packages.strawberry-graphql-django
+- python314Packages.cross-web
+- python314Packages.fava-investor
+- python314Packages.strawberry-graphql
+- python314Packages.strawberry-graphql-django
 
-&gt;       warnings.warn(msg, category=LitestarDeprecationWarning, stacklevel=stacklevel)
-E       litestar.exceptions.base_exceptions.LitestarDeprecationWarning: [paths=&#x27;/request/{item_id:str}&#x27;, handler=&#x27;handler&#x27;] path parameter &#x27;item_id&#x27; declared using deprecated inferred style. Use &#x27;FromPath[&lt;type&gt;]&#x27; or &#x27;Annotated[&lt;type&gt;, PathParameter(...)]&#x27; instead
+  :white_check_mark: 162 packages built:
 
-/nix/store/hdww3fvirs260d1b4imvai8aax7mqi1a-python3.13-litestar-2.23.0/lib/python3.13/site-packages/litestar/_kwargs/kwargs_model.py:580: LitestarDeprecationWarning
-=========================== short test summary info ============================
-ERROR tests/testing/clients/test_http_clients.py::test_request_adapter_json[http_client_config6] - litestar.exceptions.base_exceptions.LitestarDeprecationWarning: [paths=&#x27;/request/{item_id:str}&#x27;, handler=&#x27;handler&#x27;] path parameter &#x27;item_id&#x27; declared using deprecated inferred style. Use &#x27;FromPath[&lt;type&gt;]&#x27; or &#x27;Annotated[&lt;type&gt;, PathParameter(...)]&#x27; instead
-ERROR tests/testing/clients/test_http_clients.py::test_request_adapter_form_data[http_client_config6] - litestar.exceptions.base_exceptions.LitestarDeprecationWarning: [paths=&#x27;/request/{item_id:str}&#x27;, handler=&#x27;handler&#x27;] path parameter &#x27;item_id&#x27; declared using deprecated inferred style. Use &#x27;FromPath[&lt;type&gt;]&#x27; or &#x27;Annotated[&lt;type&gt;, PathParameter(...)]&#x27; instead
-================== 114 passed, 1 skipped, 2 errors in 16.28s ===================</pre>
+- auto-editor
+- ani-cli
+- bandcampsync
+- beanprice
+- bilibili-tui
+- bambuddy
+- aurral
+- catt
+- celluloid
+- castero
+- cine
+- clapper
+- clapper-enhancers
+- cliamp
+- cplay-ng
+- curseradio
+- delfin
+- dmlive
+- dra-cla
+- ff2mpv
+- ff2mpv-go
+- bluebubbles
+- gallery-dl
+- garmin-grafana
+- garmindb
+- gonic
+- gophertube
+- gtk-pipe-viewer
+- hister
+- flexget
+- haruna
+- home-assistant-custom-components.garmin_connect
+- hydrus
+- hypnotix
+- invidtui
+- jellyfin-mpv-shim
+- jellyfin-tui
+- home-assistant-custom-components.flightradar24
+- jftui
+- kdePackages.audiotube
+- home-assistant-custom-components.waste_collection_schedule
+- kdePackages.plasmatube
+- jellytui
+- klipperscreen
+- kodiPackages.sendtokodi
+- kikoplay
+- komikku
+- kopuz
+- linux-wallpaperengine
+- litestar
+- kdePackages.kalarm
+- losange
+- lollypop
+- maigret
+- memento
+- mkchromecast
+- monophony
+- moodle-dl
+- mopidy-youtube (mopidyPackages.mopidy-youtube)
+- mov-cli
+- mpc-qt
+- mpv
+- mpv-handler
+- mpvScripts.mpv-playlistmanager
+- mpvpaper
+- mealie
+- liquidsoap
+- parabolic
+- parrot
+- persepolis
+- photoqt
+- pinchflat
+- pinchflat-ngx
+- pipe-viewer
+- pipeline
+- plex-mpv-shim
+- previewqt
+- music-assistant
+- owocr
+- python313Packages.bgutil-ytdlp-pot-provider
+- python313Packages.curl-cffi
+- python313Packages.datastar-py
+- python313Packages.flightradarapi
+- python313Packages.ha-garmin
+- python313Packages.httpx-curl-cffi
+- python313Packages.litestar
+- python313Packages.garminconnect
+- python313Packages.pywaze
+- python313Packages.mpv
+- python313Packages.soundcloud-v2
+- python313Packages.spotapi
+- python313Packages.spotipyfree
+- python313Packages.qiskit-finance
+- python313Packages.beets-ytimport
+- python313Packages.withings-sync
+- python313Packages.tubeup
+- python313Packages.yfinance
+- python313Packages.yt-dlp
+- python313Packages.yt-dlp-light
+- python314Packages.beets-ytimport
+- python314Packages.bgutil-ytdlp-pot-provider
+- python314Packages.curl-cffi
+- python314Packages.datastar-py
+- python314Packages.flightradarapi
+- python314Packages.garminconnect
+- python314Packages.ha-garmin
+- python314Packages.httpx-curl-cffi
+- python314Packages.litestar
+- python314Packages.mpv
+- python314Packages.pywaze
+- python313Packages.yark
+- python314Packages.soundcloud-v2
+- python314Packages.spotapi
+- python314Packages.spotipyfree
+- python313Packages.weaviate-client
+- python314Packages.tubeup
+- python314Packages.weaviate-client
+- python314Packages.withings-sync
+- python314Packages.qiskit-finance
+- python314Packages.yfinance
+- python314Packages.yt-dlp
+- python314Packages.yt-dlp-light
+- python314Packages.yark
+- qimgv
+- qtgreet
+- radiance-vj
+- radio-cli
+- scdl
+- pytr
+- radioboat
+- shira
+- searxng
+- somafm-cli
+- spotdl
+- stremio-linux-shell
+- switchfin
+- szurubooru.server
+- tartube-yt-dlp
+- tests.home-assistant-components.media_extractor
+- tests.home-assistant-components.waze_travel_time
+- tinymediamanager
+- tomato-c
+- tplay
+- sharedown
+- tuba
+- user-scanner
+- varia
+- video-downloader
+- wtwitch
+- vidcutter
+- yoinks
+- youtube-tui
+- yt-dlp
+- yt-dlp-light
+- ytcc
+- ytdl-sub
+- ytdownloader
+- ytfzf
+- ytmdl
+- ytui-music
+- yewtube
+- simple-live-app
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- maigret
+- mpc-qt
+- python313Packages.qiskit-finance
+- python314Packages.qiskit-finance
+
+  :x: 68 packages failed to build:
+
+- auto-editor
+- bilibili-tui
+- cai
+- catt
+- cgt-calc
+- cliamp
+- curseradio
+- fava-investor
+- flexget
+- gpodder
+- hydrus
+- kodiPackages.sendtokodi
+- mealie
+- mkchromecast
+- moodle-dl
+- mopidy-youtube (mopidyPackages.mopidy-youtube)
+- persepolis
+- pinchflat
+- python313Packages.beets-ytimport
+- python313Packages.bgutil-ytdlp-pot-provider
+- python313Packages.cross-web
+- python313Packages.curl-cffi
+- python313Packages.datastar-py
+- python313Packages.fava-investor
+- python313Packages.flightradarapi
+- python313Packages.garminconnect
+- python313Packages.ha-garmin
+- python313Packages.httpx-curl-cffi
+- python313Packages.mpv
+- python313Packages.pywaze
+- python313Packages.soundcloud-v2
+- python313Packages.spotapi
+- python313Packages.spotipyfree
+- python313Packages.strawberry-graphql
+- python313Packages.strawberry-graphql-django
+- python313Packages.tubeup
+- python313Packages.withings-sync
+- python313Packages.yark
+- python313Packages.yfinance
+- python313Packages.yt-dlp
+- python313Packages.yt-dlp-light
+- python314Packages.cross-web
+- python314Packages.datastar-py
+- python314Packages.fava-investor
+- python314Packages.mpv
+- python314Packages.spotapi
+- python314Packages.spotipyfree
+- python314Packages.strawberry-graphql
+- python314Packages.strawberry-graphql-django
+- python314Packages.yfinance
+- python314Packages.yt-dlp-light
+- pytr
+- radio-cli
+- radioboat
+- somafm-cli
+- spotdl
+- switchfin
+- tomato-c
+- video-downloader
+- wtwitch
+- yoinks
+- youtube-tui
+- ytcc
+- ytdl-sub
+- ytdownloader
+- ytfzf
+- ytmdl
+- ytui-music
+
+  :white_check_mark: 51 packages built:
+
+- ani-cli
+- bambuddy
+- bandcampsync
+- beanprice
+- cplay-ng
+- dmlive
+- dra-cla
+- ff2mpv
+- ff2mpv-go
+- gallery-dl
+- garmindb
+- gonic
+- gophertube
+- gtk-pipe-viewer
+- hister
+- invidtui
+- jellyfin-tui
+- jellytui
+- jftui
+- litestar
+- mov-cli
+- mpv
+- mpvScripts.mpv-playlistmanager
+- parrot
+- pinchflat-ngx
+- pipe-viewer
+- python313Packages.litestar
+- python313Packages.weaviate-client
+- python314Packages.beets-ytimport
+- python314Packages.bgutil-ytdlp-pot-provider
+- python314Packages.curl-cffi
+- python314Packages.flightradarapi
+- python314Packages.garminconnect
+- python314Packages.ha-garmin
+- python314Packages.httpx-curl-cffi
+- python314Packages.litestar
+- python314Packages.pywaze
+- python314Packages.soundcloud-v2
+- python314Packages.tubeup
+- python314Packages.weaviate-client
+- python314Packages.withings-sync
+- python314Packages.yark
+- python314Packages.yt-dlp
+- scdl
+- searxng
+- shira
+- szurubooru.server
+- user-scanner
+- yewtube
+- yt-dlp
+- yt-dlp-light
