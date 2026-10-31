@@ -1,16 +1,18 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sable-desktop: init at 26.12.3
-Date: Sat, 31 Oct 2026 15:38:47 +0000
-Message-ID: <573087.c6545512089@nixpkgs.nixlore.dev>
+Date: Sat, 31 Oct 2026 20:56:18 +0000
+Message-ID: <573087.c6549025450@nixpkgs.nixlore.dev>
 In-Reply-To: <573087@nixpkgs.nixlore.dev>
 References: <573087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-6545512089
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-6549025450
+X-GitHub-Login: LashaKamadadze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261031153847.6Ib43C6NDv7g-XZcRfuWX4vArmFFPrd2-CDnXesLqL4@z>
+Message-ID: <20261031205618.PhNFlEW_uiRhHwWC5IqVBFi6T_N915Z-6qWRfhpgk_M@z>
 
-I love how they keep revamping the way the application is built every other patch release (it feels like). 2.2.2 -> 2.2.3 removes the Tauri build for desktop, and fully migrates to Electron (for desktop only, the Tauri source is still there for other platforms). I made a draft for this package [here](https://git.bartoostveen.nl/bart/nix-packages/src/commit/de49906ed8bffa99c3d53f56ff6ef7ecfd924614/pkgs/sable-next-desktop/package.nix). Note it depends on Electron 45, which does not have a source build or binary package in nixpkgs yet. It still needs work as `desktop-file-utils` does not get included in the final wrapped package yet, which is a problem, since the deep linking functionality depends on that, and the build does not run tests yet.
+Yeah, I just noticed that too. 2.2.3 dropped the cef feature entirely, so this one's stuck at 2.2.2 unless we switch over. Upstream's been shipping Electron on desktop since 2.1.0 anyway, so I think going with Electron makes more sense than trying to keep the Tauri build alive. Bonus: we wouldn't need the cef-binary bump (#571896) anymore.
+
+I'll leave this at 2.2.2 for now so it keeps working for people using the branch, and redo it on Electron once electron_45 lands (#578912). Mind if I start from your draft? I'd add you as co-author.
