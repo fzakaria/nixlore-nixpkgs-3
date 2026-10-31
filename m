@@ -1,133 +1,59 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "ilyamiro" <ilyamiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] docfd: 12.3.2 -> 13.3.0
-Date: Wed, 23 Dec 2026 19:13:51 +0000
-Message-ID: <606583.patch.e35b7aa6b638@nixpkgs.nixlore.dev>
-In-Reply-To: <606583@nixpkgs.nixlore.dev>
-References: <606583@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/31] ski: init at 0.7.15
+Date: Sat, 31 Oct 2026 20:46:44 +0000
+Message-ID: <581531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606583/commits/e35b7aa6b63885fc3a62eec29edf77ed815ab4f7
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581531
+X-GitHub-Login: ilyamiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261031204644.hKyWSyYKhq3GoQlUqMR0_TqskSZSy9iY1x8_8IwSYUY@z>
 
-Assisted-by: Claude Code (claude-sonnet-5-6)
+Supersedes #581489, which GitHub closed after a broken force-push while updating it to 0.4.1.
+
+Ski is a small, fast, keyboard-friendly file manager written in Rust (egui), which can also serve as the system's xdg-desktop-portal file chooser and as the `org.freedesktop.FileManager1` handler.
+
+Homepage: https://github.com/ilyamiro/Ski
+
+This adds the package and me as its maintainer. Besides the binary, it installs the desktop entry, icon, portal file and D-Bus services. The graphics libraries that winit, glow and wgpu load with dlopen are added to the binary's RPATH, and the programs Ski runs (xdg-utils, p7zip, ffmpeg, …) are put on its PATH by the wrapper. All 207 upstream tests pass in the build.
+
+AI disclosure: the package expression was written with Claude Code (Claude Opus 5.5); I reviewed it, built it on x86_64-linux and tested the resulting binary.
+
+## Things done
+
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/do/docfd/nottui-unix.patch | 30 -------------------------
- pkgs/by-name/do/docfd/package.nix       | 24 +++++++-------------
- 2 files changed, 8 insertions(+), 46 deletions(-)
- delete mode 100644 pkgs/by-name/do/docfd/nottui-unix.patch
-
-diff --git a/pkgs/by-name/do/docfd/nottui-unix.patch b/pkgs/by-name/do/docfd/nottui-unix.patch
-deleted file mode 100644
-index 738c7871dafc..000000000000
---- a/pkgs/by-name/do/docfd/nottui-unix.patch
-+++ /dev/null
-@@ -1,30 +0,0 @@
--diff --git a/bin/UI_base.ml b/bin/UI_base.ml
--index efb1d14..ce6a2a4 100644
----- a/bin/UI_base.ml
--+++ b/bin/UI_base.ml
--@@ -787,7 +787,7 @@ let ui_loop ~quit ~term root =
--       if term_width <> prev_term_width || term_height <> prev_term_height then (
--         Lwd.set Vars.term_width_height (term_width, term_height)
--       );
---      Nottui.Ui_loop.step
--+      Nottui_unix.step
--         ~process_event:true
--         ~timeout:0.05
--         ~renderer
--diff --git a/bin/dune b/bin/dune
--index c4905a4..7c7b55d 100644
----- a/bin/dune
--+++ b/bin/dune
--@@ -44,9 +44,10 @@
--             containers.unix
--             cmdliner
--             fmt
---            notty
---            notty.unix
--+            notty-community
--+            notty-community.unix
--             nottui
--+            nottui-unix
--             lwd
--             oseq
--             eio
-diff --git a/pkgs/by-name/do/docfd/package.nix b/pkgs/by-name/do/docfd/package.nix
-index 13fb3aa028cc..65966f902504 100644
---- a/pkgs/by-name/do/docfd/package.nix
-+++ b/pkgs/by-name/do/docfd/package.nix
-@@ -3,7 +3,6 @@
-   ocamlPackages,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   python3,
-   dune,
-   makeWrapper,
-@@ -15,28 +14,17 @@
- 
- ocamlPackages.buildDunePackage rec {
-   pname = "docfd";
--  version = "12.3.2";
-+  version = "13.3.0";
- 
--  minimalOCamlVersion = "5.1";
-+  minimalOCamlVersion = "5.2";
- 
-   src = fetchFromGitHub {
-     owner = "darrenldl";
-     repo = "docfd";
--    rev = version;
--    hash = "sha256-d7c72jXadwBtUqarfdGnEDo9yFwCAeEX0GGVqCe70Ak=";
-+    tag = version;
-+    hash = "sha256-ZYfGMC5k2sdzR7u2BFR/az5yu345rzv1IBGjcze77oo=";
-   };
- 
--  patches = [
--    # Compatibility with nottui ≥ 0.4
--    ./nottui-unix.patch
--    # Compatibility with lwd ≥ 0.5
--    (fetchpatch {
--      url = "https://github.com/darrenldl/docfd/commit/439ff57e80778f684cf8526b3b33c745a02da2a7.patch";
--      includes = [ "*.ml" ];
--      hash = "sha256-bB+zta2VcrDd42FUD9ExBui787LmtN3PMyb/MJQO7u0=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     python3
-     dune
-@@ -44,12 +32,14 @@ ocamlPackages.buildDunePackage rec {
-   ];
- 
-   buildInputs = with ocamlPackages; [
-+    angstrom
-     cmdliner
-     containers-data
-     decompress
-     diet
-     digestif
-     eio_main
-+    fmt
-     lwd
-     nottui
-     nottui-unix
-@@ -63,6 +53,7 @@ ocamlPackages.buildDunePackage rec {
-     re
-     spelll
-     timedesc
-+    uucp
-     uuseg
-     yojson
-   ];
-@@ -87,6 +78,7 @@ ocamlPackages.buildDunePackage rec {
-       integration with common text editors and other file viewers.
-     '';
-     homepage = "https://github.com/darrenldl/docfd";
-+    changelog = "https://github.com/darrenldl/docfd/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.kamadorueda ];
-     platforms = lib.platforms.all;
+GitHub: https://github.com/NixOS/nixpkgs/pull/581531
+base-commit: fb84b54b7e8c69ed99cdcb68f38228eb171db098
