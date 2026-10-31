@@ -1,96 +1,163 @@
-From: "twstagg" <twstagg@users.noreply.github.com>
+From: "Tristin Stagg" <tristinstagg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bindery: init at 1.56.0
-Date: Sat, 31 Oct 2026 04:34:03 +0000
-Message-ID: <581268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bindery: init at 1.56.0
+Date: Sat, 31 Oct 2026 04:34:04 +0000
+Message-ID: <581268.patch.a4d6cfa7532f@nixpkgs.nixlore.dev>
+In-Reply-To: <581268@nixpkgs.nixlore.dev>
+References: <581268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581268/commits/a4d6cfa7532f0baf5be6d83a34237f4494dfedd8
 X-GitHub-Login: twstagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261031043403.0FRTEI5Ki7dkkOqKpOs1gVTopwBfwSANSYtfLj8bKY8@z>
+Message-ID: <20261031043404.5BtbMzX0Dnd4Up1jD9XSnABXOKvZVK5Lc3Yd2ZcCjH8@z>
 
-Adds `bindery`, an ebook and audiobook manager for Usenet and torrents. It's a Go server with a React web interface embedded in the binary.
+Add bindery, an ebook and audiobook manager for Usenet and torrents.
 
-The frontend in `web/` is built with `buildNpmPackage` and copied into `internal/webui/dist` before the Go build, following upstream's Makefile. The release tarball only ships `.gitkeep` in that directory, which is ignored. I build `cmd/bindery`; `cmd/telemetry-server` and `cmd/discord-stats` are separate tools. `CGO_ENABLED = 0` matches upstream's release configuration, and the SQLite driver is the pure-Go one, so there's no C toolchain in the build.
+Changelog: https://github.com/vavallee/bindery/blob/v1.56.0/CHANGELOG.md
 
-The check phase runs the module's Go tests. Six indexer tests are skipped because they validate a URL with a real DNS lookup, which the sandbox can't do. I clear `subPackages` for test discovery so the tests outside `cmd/bindery` still run, and pass the skip pattern through `checkFlags`.
-
-Homepage: <https://github.com/vavallee/bindery>
-Changelog: <https://github.com/vavallee/bindery/blob/v1.56.0/CHANGELOG.md>
-
-## Testing
-```
-$ nix-build -A bindery && ./result/bin/bindery
-...
-$ nix build .#bindery
-...
-```
-The binary starts and logs `"version":"1.56.0"`. `nix fmt` is clean and the binary is statically linked. 83 Go packages pass.
-
-`__structuredAttrs = true` as nixpkgs-vet requires for new packages, `meta.mainProgram = "bindery"`, and `passthru.updateScript` uses `nix-update-script` against the `v${version}` tag. The built binary contains the SPA and serves it on port 8787.
-
-## Notes for reviewers
-
-Telemetry is off by default. Upstream sends a startup ping and daily pings to `api.getbindery.dev` for release builds. The payload is a random install UUID, the version, OS and architecture, feature counts and error-message counts; no paths, URLs, names or credentials, though the server still sees the client's IP as part of the request. The wrapper sets `BINDERY_TELEMETRY_DISABLED=true` with `--set-default` so users can set it to `false` to opt in. No upstream code is patched for this.
-
-Upstream added `./tests/integration/...` and `./tests/security/...` to its own test gate in v1.52.0, so this expression runs them as well. The grab/import/history integration test doesn't need a skip: its fixture sets `EnabledForBooks` as of v1.52.0, which is what made it fail when it was first written.
-
-Darwin tests need local networking. Tests that start an `httptest.Server` failed in the Darwin sandbox because binding to loopback returned `EPERM`, so the package sets `__darwinAllowLocalNetworking = true`. No test is skipped just for Darwin, and the six indexer tests still fail there because local networking isn't DNS.
-
-`__structuredAttrs` changes how the environment attributes are exposed, so `env.CGO_ENABLED` is set explicitly. The build produces a static binary, and patchelf's "cannot find section '.dynamic'" message is expected for it. `tests/canary` reports `build constraints exclude all Go files` because it sits behind build tags; `buildGoDir` tolerates that and the check phase completes.
-
-## AI disclosure
-
-My LLM and I wrote the packaging based on upstream's release process, and a second pass verified it on Qwen3.8-Flash-Yamz. Afterwards, I proof-read it, and I ran the checks above.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 581268`
-Commit: `a4d6cfa7532f0baf5be6d83a34237f4494dfedd8`
-
+Assisted-by: pi:qwen-3.8-flash-next
 ---
-### `x86_64-linux`
+ pkgs/by-name/bi/bindery/package.nix | 132 ++++++++++++++++++++++++++++
+ 1 file changed, 132 insertions(+)
+ create mode 100644 pkgs/by-name/bi/bindery/package.nix
 
-  ✅ 1 package built:
-
-- bindery
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in `nixos/tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/581268
-base-commit: dd7db61cf0dacd0ced3fe4d80187abafd2e823a2
+diff --git a/pkgs/by-name/bi/bindery/package.nix b/pkgs/by-name/bi/bindery/package.nix
+new file mode 100644
+index 000000000000..dea477558f3f
+--- /dev/null
++++ b/pkgs/by-name/bi/bindery/package.nix
+@@ -0,0 +1,132 @@
++{
++  lib,
++  buildGoModule,
++  buildNpmPackage,
++  fetchFromGitHub,
++  makeWrapper,
++  nix-update-script,
++}:
++
++let
++  version = "1.56.0";
++
++  src = fetchFromGitHub {
++    owner = "vavallee";
++    repo = "bindery";
++    tag = "v${version}";
++    hash = "sha256-IMujzdx8b8P11YMcjBSArLrmvrkP8W65yS+Suyurh2s=";
++  };
++
++  # Tests skipped by `checkFlags` below.
++  #
++  # The indexer tests register an indexer URL, which upstream validates with a
++  # real DNS lookup (its SSRF guard); the sandbox has no resolver, so they
++  # cannot pass offline.
++  skippedTests = [
++    "TestIndexerCRUD"
++    "TestIndexerUpdate_RequestBodyHandling"
++    "TestIndexerCreate_DuplicateURL"
++    "TestIndexerUpdate_WriteOnlyAPIKey"
++    "TestIndexerDailyQueryLimit_API"
++    "TestIndexerDailyQueryUsage_SurvivesASave"
++  ];
++
++  skipTestsRegex = "^(" + lib.concatStringsSep "|" skippedTests + ")$";
++
++  # React SPA embedded into the binary through internal/webui/embed.go.
++  # Upstream keeps the frontend in web/ and copies web/dist into
++  # internal/webui/dist before `go build` (see the Makefile).
++  webui = buildNpmPackage {
++    pname = "bindery-webui";
++    inherit src version;
++
++    sourceRoot = "${src.name}/web";
++
++    npmDepsHash = "sha256-/kjyTlhj3DZi7KJBtsf8WoyTosC8TV9FjfRKzTdvI8w=";
++    npmBuildScript = "build";
++
++    installPhase = ''
++      runHook preInstall
++
++      cp -r dist "$out"
++
++      runHook postInstall
++    '';
++  };
++in
++buildGoModule {
++  pname = "bindery";
++  inherit version src;
++
++  __structuredAttrs = true;
++
++  # Many tests start an httptest.Server, and the Darwin sandbox refuses to bind
++  # even an IPv6 loopback listener (`listen tcp6 [::1]:0: bind: operation not
++  # permitted`). Local networking is not needed to build, only to check.
++  __darwinAllowLocalNetworking = true;
++
++  vendorHash = "sha256-wWpWnukPmH5SGb3xmjiLrz3Vg8EyEXWOsLnFfcg+k7k=";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  # Upstream also ships cmd/telemetry-server and cmd/discord-stats; only
++  # cmd/bindery is the application.
++  subPackages = [ "cmd/bindery" ];
++
++  # Upstream release builds set CGO_ENABLED=0 (.goreleaser.yaml) and the SQLite
++  # driver is the pure-Go modernc.org/sqlite, so no C toolchain is needed.
++  env.CGO_ENABLED = "0";
++
++  # The tarball carries only internal/webui/dist/.gitkeep (dist contents are
++  # gitignored upstream), so drop it before unpacking the built SPA.
++  preBuild = ''
++    rm -rf internal/webui/dist
++    mkdir -p internal/webui/dist
++    cp -r ${webui}/. internal/webui/dist/
++  '';
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${version}"
++  ];
++
++  # Upstream pings api.getbindery.dev at startup and daily (see PRIVACY.md), and
++  # enables it for any version that looks like a release tag -- which ours does,
++  # since main.version is injected above. Opt out by default while leaving the
++  # user able to re-enable it, as done for gh, glab, cloud-nuke and riff.
++  postInstall = ''
++    wrapProgram $out/bin/bindery \
++      --set-default BINDERY_TELEMETRY_DISABLED true
++  '';
++
++  # `subPackages` keeps the built binaries to cmd/bindery, but the builder
++  # derives the test scope from it as well, while the meaningful tests live in
++  # internal/*. Unsetting it for the check phase lets the test phase cover the
++  # whole module. Dropping -trimpath keeps testdata resolvable from the source
++  # tree.
++  preCheck = ''
++    export GOFLAGS=''${GOFLAGS//-trimpath/}
++
++    unset subPackages
++  '';
++
++  # Handed to `go test` by buildGoModule, which also passes -vet=off and -p.
++  # The tests listed in `skippedTests` above cannot pass offline.
++  checkFlags = [ "-skip=${skipTestsRegex}" ];
++
++  passthru = {
++    inherit webui;
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Automated ebook and audiobook manager for Usenet and torrents";
++    homepage = "https://github.com/vavallee/bindery";
++    changelog = "https://github.com/vavallee/bindery/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ twstagg ];
++    mainProgram = "bindery";
++    platforms = lib.platforms.unix;
++  };
++}
