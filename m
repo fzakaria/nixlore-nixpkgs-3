@@ -1,20 +1,75 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaarli: 0.16.7 -> 0.17.0
-Date: Tue, 20 Oct 2026 17:02:11 +0000
-Message-ID: <572445.r5588668263@nixpkgs.nixlore.dev>
-In-Reply-To: <572445@nixpkgs.nixlore.dev>
-References: <572445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gsd: replace with opengsd 1.24.2
+Date: Sun, 01 Nov 2026 22:06:31 +0000
+Message-ID: <581972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572445#pullrequestreview-5588668263
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581972
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261020170211.YIcDjx2QdvbetowtEzu_fpxWkfMaoOKGLnjxcEXo0Vo@z>
+Message-ID: <20261101220631.d8N29ySi0I1Md-SZ15_qv4W49fgyjk7W8Yg7Oez69Ds@z>
 
-Approved.
+The archived [gsd-2 repository](https://github.com/gsd-build/gsd-2) directs users to OpenGSD Pi. Replace `gsd` 3.0.0 with `opengsd` 1.24.2 and add `gsd = opengsd` so existing configurations use the replacement. OpenGSD restarted release numbering at 1.0.0.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+The new package uses the pnpm workspace build and compiles the Rust engine from source. Both the engine build and installed addon declare system `libgit2`, as required by the current Rust setup hook. The updated Pi terminal addon also declares system `libxcb` on Linux. It uses Nixpkgs' default `nodejs` for the build, native headers, and CLI wrappers, replacing Node.js 22. It preserves `gsd` and `gsd-cli`, installs the upstream MCP server, repairs workspace links, and removes unused platform binaries.
 
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+[OpenGSD Pi release notes](https://github.com/open-gsd/gsd-pi/releases/tag/v1.24.2)
+
+Changes from 1.23.0 to 1.24.2 that affect users:
+
+- 1.24.0 validates worktree names before cleanup; upstream lists this as a breaking change.
+- Command-valued configuration must use `allowedCommandPrefixes` or `GSD_ALLOWED_COMMAND_PREFIXES`. An empty settings list disables command values. Pipelines must be placed in scripts; package references use a restricted character set and cannot start with a hyphen.
+- Setup no longer offers Anthropic Vertex (Claude through Google Cloud). Stored sign-in data remains, but it does not count as a working setup.
+
+No backport is recommended because this replacement and the 1.24 series change user configuration and behavior.
+
+Tracking: #581880
+
+Tested on x86_64-linux only, with Node.js 26.15.1:
+
+- [nixpkgs-review passed](https://github.com/NixOS/nixpkgs/pull/581972#issuecomment-8180583827) on `cd968fbaaac8`, with one package built. The run used local evaluation, an explicit checkout of the head commit, and `--package opengsd`.
+- From the review result, `bin/gsd --version` prints `1.24.2`, and `bin/gsd --help` prints usage and exits 0.
+- `gsd.drvPath == opengsd.drvPath` evaluates to `true`. No passthru tests are defined.
+- The recipe's version and native-addon install checks pass.
+- Neither the build dependency graph nor the runtime closure contains Node.js 22.
+- `nixfmt --check` and `git diff --check` pass.
+
+AI assistance: Codex (gpt-6.1-sol) produced the packaging changes, PR text, and temporary runtime smoke checks.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/581972
+base-commit: 433df30abc8fac2398709c4174475d165a6e59ea
