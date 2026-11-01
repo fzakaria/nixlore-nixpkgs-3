@@ -1,40 +1,16 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bpftools: enable strictDeps, enable structuredAttrs
-Date: Sun, 01 Nov 2026 13:42:47 +0000
-Message-ID: <581764.patch.a173abcaea1f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftools: enable strictDeps, enable structuredAttrs, modernize
+Date: Sun, 01 Nov 2026 16:27:35 +0000
+Message-ID: <581764.c6560667130@nixpkgs.nixlore.dev>
 In-Reply-To: <581764@nixpkgs.nixlore.dev>
 References: <581764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581764/commits/a173abcaea1faf02fd762049630fa854e372682e
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581764#issuecomment-6560667130
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261101162735.guzuvhPlLHcyvoi4PZ-RTRbdVzZVGoLql2UXYYRXfoU@z>
 
----
- pkgs/by-name/bp/bpftools/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/bp/bpftools/package.nix b/pkgs/by-name/bp/bpftools/package.nix
-index 42bfc297719b..de1b594812b0 100644
---- a/pkgs/by-name/bp/bpftools/package.nix
-+++ b/pkgs/by-name/bp/bpftools/package.nix
-@@ -47,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
-     readline
-   ];
- 
-+  strictDeps = true;
-+
-   preConfigure = ''
-     patchShebangs scripts/bpf_doc.py
- 
-@@ -72,6 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
-     install -Dm755 -t $out/bin bpf_dbg
-   '';
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://github.com/libbpf/bpftool";
-     description = "Debugging/program analysis tools for the eBPF subsystem";
+See #576066 which includes similar changes
