@@ -1,45 +1,64 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lanner: init at 0.2.0
-Date: Mon, 14 Dec 2026 09:32:11 +0000
-Message-ID: <593856.c7693916896@nixpkgs.nixlore.dev>
-In-Reply-To: <593856@nixpkgs.nixlore.dev>
-References: <593856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] nixos/mautrix: unify bridge modules
+Date: Sun, 01 Nov 2026 14:10:05 +0000
+Message-ID: <581772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593856#issuecomment-7693916896
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261101141005.kx-2r6lzByR66g3ktt6FjEf75RFFhwc5ASMAEm19YaE@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Replace the individual bridge modules with services.mautrix.bridges, sharing instance management, secret substitution and Synapse registration while retaining network-specific configuration defaults.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Superseed: #510662
 
-Command: `nixpkgs-review pr 593856`
-Commit: [`f418a4bd7cd2e96aca77c19303fb6757a165d8b0`](https://github.com/NixOS/nixpkgs/commit/f418a4bd7cd2e96aca77c19303fb6757a165d8b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f418a4bd7cd2e96aca77c19303fb6757a165d8b0..pull/593856/head))
-Merge: [`e53f04104ea5a34664c3a86fa9a566fdd4873c59`](https://github.com/NixOS/nixpkgs/commit/e53f04104ea5a34664c3a86fa9a566fdd4873c59)
+All tests are on  :
+- nixosTests.mautrix-discord
+- nixosTests.mautrix-meta-sqlite
+- nixosTests.mautrix-meta-postgres
+- nixosTests.mautrix-signal
+- nixosTests.mautrix-telegram
+- nixosTests.mautrix-whatsapp
 
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/49254306883/attempts/1
+Fixes #338249
+
+> This has been in production since 01/11/26 on my personal server.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lanner
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lanner
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/581772
+base-commit: ba3bae5c24cd81ca3494eb0149d1ca17a73bd005
