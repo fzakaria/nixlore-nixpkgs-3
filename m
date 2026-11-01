@@ -1,12 +1,12 @@
 From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] nixos/unpackerr: add dataDir and logDir options
-Date: Sun, 01 Nov 2026 09:01:25 +0000
-Message-ID: <581672.patch.5d1e33bf1238@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/tests/unpackerr: clean up
+Date: Sun, 01 Nov 2026 09:01:26 +0000
+Message-ID: <581672.patch.bf65572b893a@nixpkgs.nixlore.dev>
 In-Reply-To: <581672@nixpkgs.nixlore.dev>
 References: <581672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672/commits/5d1e33bf12383464ce3fb6e309615113eeb87330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672/commits/bf65572b893a45f002a1818fbcbab5f77cdcbf96
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,139 +14,79 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (Claude Opus 5.5)
 ---
- .../manual/release-notes/rl-2705.section.md   |  2 +-
- nixos/modules/services/misc/unpackerr.nix     | 62 ++++++++++++++++++-
- 2 files changed, 62 insertions(+), 2 deletions(-)
+ nixos/tests/unpackerr.nix | 57 ++++++++++++++++++---------------------
+ 1 file changed, 26 insertions(+), 31 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index f7263878e45f..bee1b3f59c0e 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -129,7 +129,7 @@
- - The `services.ocis` module and the `ocis_5-bin` package have been removed because they are outdated and no longer maintained in Nixpkgs.
+diff --git a/nixos/tests/unpackerr.nix b/nixos/tests/unpackerr.nix
+index 6e25ce1fb9dc..8f631d4a30b9 100644
+--- a/nixos/tests/unpackerr.nix
++++ b/nixos/tests/unpackerr.nix
+@@ -1,42 +1,37 @@
+-{ lib, ... }:
+-
+-{
++{ hostPkgs, lib, ... }: {
+   name = "unpackerr";
+   meta.maintainers = with lib.maintainers; [
+     connor-grady
+     Wekuz
+   ];
  
- - `services.unpackerr` now passes [](#opt-services.unpackerr.settings) as `UN_*` environment variables, which take precedence over the config file saved by Unpackerr's new web UI.
--  Rename `passwords`, `exclude_paths`, and `wait_extensions` to `password`, `exclude_path`, and `wait_extension`, respectively.
-+  Rename `passwords`, `exclude_paths`, and `wait_extensions` to `password`, `exclude_path`, and `wait_extension`, respectively, and set [](#opt-services.unpackerr.logDir) instead of `log_file`.
-   Unpackerr 1.1 removed the top-level `delete_delay`; set it on each Servarr instance instead.
+-  nodes.machine =
+-    { pkgs, ... }:
+-    {
+-      environment.systemPackages = with pkgs; [ zip ];
+-
+-      systemd.tmpfiles.settings."10-unpackerr"."/srv/unpackerr".d = {
+-        mode = "0775";
+-        user = "unpackerr";
+-        group = "users";
+-      };
++  nodes.machine = {
++    systemd.tmpfiles.settings.unpackerr."/srv/unpackerr".d.user = "unpackerr";
  
- - `komodo` is now 2.4.0. Komodo 2.4.0 removes Periphery passkey authentication, and `services.komodo-periphery.passkeyFiles` is removed. Set [](#opt-services.komodo-periphery.auth.corePublicKeys) before upgrading: without it, Periphery trusts the first Core that connects. Back up the Core database and the private key files before upgrading, because Komodo 2.3 cannot read them after the first start of 2.4. See the [upstream release notes](https://github.com/moghtech/komodo/releases/tag/v2.4.0) for all breaking changes.
-diff --git a/nixos/modules/services/misc/unpackerr.nix b/nixos/modules/services/misc/unpackerr.nix
-index 9bfcc4f82b4f..99329b402ad0 100644
---- a/nixos/modules/services/misc/unpackerr.nix
-+++ b/nixos/modules/services/misc/unpackerr.nix
-@@ -13,11 +13,13 @@ let
-     imap0
-     isAttrs
-     isList
-+    literalMD
-     mergeAttrsList
-     mkEnableOption
-     mkIf
-     mkOption
-     mkPackageOption
-+    optional
-     optionalAttrs
-     toUpper
-     ;
-@@ -25,9 +27,11 @@ let
-   inherit (lib.types)
-     attrsOf
-     bool
-+    externalPath
-     float
-     int
-     listOf
-+    nullOr
-     oneOf
-     passwdEntry
-     str
-@@ -78,7 +82,25 @@ in
-       enable = mkEnableOption "Unpackerr";
- 
-       settings = mkOption {
--        type = submodule { freeformType = settingsType; };
-+        type = submodule {
-+          freeformType = settingsType;
-+          options = {
-+            log_file = mkOption {
-+              default = if isNull cfg.logDir then null else "%L/%N/unpackerr.log";
-+              defaultText = literalMD "`/var/log/unpackerr/unpackerr.log` if [](#opt-services.unpackerr.logDir) is set, otherwise `null`";
-+              description = "Path of Unpackerr's log file, derived from [](#opt-services.unpackerr.logDir).";
-+              readOnly = true;
-+              type = nullOr str;
-+            };
-+            webserver.log_file = mkOption {
-+              default = if isNull cfg.logDir then null else "%L/%N/http.log";
-+              defaultText = literalMD "`/var/log/unpackerr/http.log` if [](#opt-services.unpackerr.logDir) is set, otherwise `null`";
-+              description = "Path of Unpackerr's HTTP log file, derived from [](#opt-services.unpackerr.logDir).";
-+              readOnly = true;
-+              type = nullOr str;
-+            };
-+          };
-+        };
-         default = { };
-         example = {
-           radarr.main = {
-@@ -110,23 +132,61 @@ in
-         description = "Group under which Unpackerr runs.";
+-      services.unpackerr = {
+-        enable = true;
+-        group = "users";
+-        settings = {
+-          start_delay = "15s";
+-          folder = [
+-            {
+-              path = "/srv/unpackerr";
+-            }
+-          ];
+-        };
++    services.unpackerr = {
++      enable = true;
++      settings = {
++        start_delay = "15s";
++        folder.downloads.path = "/srv/unpackerr";
        };
- 
-+      dataDir = mkOption {
-+        default = "/var/lib/unpackerr";
-+        description = ''
-+          Directory for the config file saved by the web UI,
-+          and for the history if [](#opt-services.unpackerr.logDir) is `null`.
-+          If not `/var/lib/unpackerr`, it is bind-mounted there.
-+        '';
-+        type = externalPath;
-+      };
-+
-+      logDir = mkOption {
-+        default = null;
-+        description = ''
-+          Directory for the log files and the history,
-+          or `null` to log only to the journal.
-+          If not `/var/log/unpackerr`, it is bind-mounted there.
-+        '';
-+        example = "/var/log/unpackerr";
-+        type = nullOr externalPath;
-+      };
-+
-       package = mkPackageOption pkgs "unpackerr" { };
      };
-   };
- 
-   config = mkIf cfg.enable {
-     systemd = {
-+      mounts =
-+        optional (cfg.dataDir != "/var/lib/unpackerr") {
-+          options = "bind";
-+          what = cfg.dataDir;
-+          where = "/var/lib/unpackerr";
-+        }
-+        ++ optional (!isNull cfg.logDir && cfg.logDir != "/var/log/unpackerr") {
-+          options = "bind";
-+          what = cfg.logDir;
-+          where = "/var/log/unpackerr";
-+        };
++  };
 +
-       services.unpackerr = {
-         description = "Unpackerr Archive Extractor";
-         after = [ "network.target" ];
-         wantedBy = [ "multi-user.target" ];
-         environment = toEnv false "UN" cfg.settings;
-+        restartTriggers = [
-+          cfg.dataDir
-+          cfg.logDir
-+        ];
-         serviceConfig = {
-           Type = "exec";
-           User = cfg.user;
-           Group = cfg.group;
-           ExecReload = "${getExe' pkgs.coreutils "kill"} -HUP $MAINPID";
-           ExecStart = "${getExe cfg.package} --config=%S/%N/unpackerr.toml";
-+          LogsDirectory = mkIf (!isNull cfg.logDir) "%N";
-           StateDirectory = "%N";
-           Restart = "always";
-         };
++  testScript =
++    let
++      archive = hostPkgs.runCommand "unpackerr-test.zip" { nativeBuildInputs = [ hostPkgs.zip ]; } ''
++        echo unpackerr-test > file.txt
++        zip -b "$TMPDIR" "$out" file.txt
++      '';
++    in
++    ''
++      with subtest("Unpackerr watches the configured folder"):
++        machine.wait_for_unit("unpackerr.service")
++        machine.wait_until_succeeds("journalctl --unit unpackerr.service --invocation 0 --grep 'Watching \\(fsnotify\\): /srv/unpackerr$'")
+ 
+-  testScript = ''
+-    machine.wait_for_unit("unpackerr.service")
+-    machine.wait_until_succeeds("journalctl -u unpackerr.service --grep '\\[Folder\\] Watching \\(fsnotify\\)'", timeout=60)
+-    machine.succeed("echo unpackerr-test > /tmp/file.txt && cd /tmp && zip /srv/unpackerr/test.zip ./file.txt && rm ./file.txt")
+-    machine.wait_until_succeeds("[[ -d /srv/unpackerr/test ]]", timeout=120)
+-    machine.succeed("""[[ 'unpackerr-test' == "$(< /srv/unpackerr/test/file.txt)" ]]""")
+-  '';
++      with subtest("Unpackerr extracts an archive added to the folder"):
++        machine.succeed("cp ${archive} /srv/unpackerr/test.zip")
++        machine.wait_for_file("/srv/unpackerr/test/file.txt")
++        assert machine.succeed("cat /srv/unpackerr/test/file.txt") == "unpackerr-test\n"
++    '';
+ }
