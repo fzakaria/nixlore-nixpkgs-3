@@ -1,12 +1,12 @@
 From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixos/unpackerr: configure via environment variables
-Date: Sun, 01 Nov 2026 09:01:24 +0000
-Message-ID: <581672.patch.b83a8fcbd713@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixos/unpackerr: add dataDir and logDir options
+Date: Sun, 01 Nov 2026 09:01:25 +0000
+Message-ID: <581672.patch.bb877235fee3@nixpkgs.nixlore.dev>
 In-Reply-To: <581672@nixpkgs.nixlore.dev>
 References: <581672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672/commits/b83a8fcbd71343de9d942a2972eed6e036b0f67b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672/commits/bb877235fee36fe3c713a208fedc4fddbfdb1a69
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,164 +14,126 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (Claude Opus 5.5)
 ---
- .../manual/release-notes/rl-2705.section.md   |  4 +
- nixos/modules/services/misc/unpackerr.nix     | 88 ++++++++++++++++---
- 2 files changed, 79 insertions(+), 13 deletions(-)
+ nixos/modules/services/misc/unpackerr.nix | 62 ++++++++++++++++++++++-
+ 1 file changed, 61 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 07db879c92e4..63b9baffacc3 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -128,6 +128,10 @@
- 
- - The `services.ocis` module and the `ocis_5-bin` package have been removed because they are outdated and no longer maintained in Nixpkgs.
- 
-+- Unpackerr 1 has breaking changes; read the [upstream upgrade guide](https://unpackerr.zip/docs/install/upgrading).
-+  In addition, `services.unpackerr` now passes [](#opt-services.unpackerr.settings) as `UN_*` environment variables, which override the config file saved by the web UI.
-+  Rename `passwords`, `exclude_paths`, and `wait_extensions` to match their variables: `password`, `exclude_path`, and `wait_extension`, respectively.
-+
- - `komodo` is now 2.4.0. Komodo 2.4.0 removes Periphery passkey authentication, and `services.komodo-periphery.passkeyFiles` is removed. Set [](#opt-services.komodo-periphery.auth.corePublicKeys) before upgrading: without it, Periphery trusts the first Core that connects. Back up the Core database and the private key files before upgrading, because Komodo 2.3 cannot read them after the first start of 2.4. See the [upstream release notes](https://github.com/moghtech/komodo/releases/tag/v2.4.0) for all breaking changes.
- 
- - `matrix-conduit` now uses rocksdb as the default database backend when `system.stateVersion` is set to `"27.05"` or later. A manual migration is necessary if you used sqlite as the backend before.
 diff --git a/nixos/modules/services/misc/unpackerr.nix b/nixos/modules/services/misc/unpackerr.nix
-index 9087e486615e..3f6e04374a28 100644
+index 3f6e04374a28..d4b5f3974341 100644
 --- a/nixos/modules/services/misc/unpackerr.nix
 +++ b/nixos/modules/services/misc/unpackerr.nix
-@@ -2,23 +2,83 @@
-   config,
-   lib,
-   pkgs,
--  utils,
-   ...
- }:
- let
-   inherit (lib)
-+    all
-+    attrNames
-+    concatMapAttrs
-+    elem
-     getExe
-     getExe'
-+    imap0
-+    isAttrs
-+    isList
-+    match
-+    mergeAttrsList
+@@ -15,12 +15,14 @@ let
+     imap0
+     isAttrs
+     isList
++    literalMD
+     match
+     mergeAttrsList
      mkEnableOption
      mkIf
      mkOption
      mkPackageOption
-+    optionalAttrs
-+    toUpper
-+    ;
-+  inherit (lib.generators) mkValueStringDefault;
-+  inherit (lib.types)
-+    addCheck
-+    attrsOf
-+    bool
-+    float
-+    int
-+    listOf
-+    oneOf
-+    passwdEntry
-+    str
-+    submodule
++    optional
+     optionalAttrs
+     toUpper
      ;
--  inherit (lib.types) passwdEntry str;
- 
-   cfg = config.services.unpackerr;
--  configFormat = pkgs.formats.toml { };
--  configFile = configFormat.generate "unpackerr.conf" cfg.settings;
-+
-+  settingValue =
-+    oneOf [
-+      bool
-+      int
-+      float
-+      str
-+      settingsType
-+      (listOf settingValue)
-+    ]
-+    // {
-+      description = "Unpackerr setting value";
-+    };
-+
-+  settingsType = addCheck (attrsOf settingValue) (
-+    attrs: all (name: !isNull (match "[A-Za-z0-9_]+" name)) (attrNames attrs)
-+  );
-+
-+  mapSettings = [
-+    "cmdhook"
-+    "custom_ids"
-+    "folder"
-+    "headers"
-+    "lidarr"
-+    "radarr"
-+    "readarr"
-+    "roles"
-+    "sonarr"
-+    "webhook"
-+  ];
-+  toEnv =
-+    keepCase: name: value:
-+    if isAttrs value then
-+      concatMapAttrs (
-+        key: toEnv (!keepCase && elem key mapSettings) "${name}_${if keepCase then key else toUpper key}"
-+      ) value
-+    else if isList value then
-+      mergeAttrsList (imap0 (index: toEnv false "${name}_${toString index}") value)
-+    else
-+      optionalAttrs (!isNull value) { ${name} = mkValueStringDefault { } value; };
- in
- {
-   options = {
-@@ -26,7 +86,7 @@ in
+@@ -29,9 +31,11 @@ let
+     addCheck
+     attrsOf
+     bool
++    externalPath
+     float
+     int
+     listOf
++    nullOr
+     oneOf
+     passwdEntry
+     str
+@@ -86,7 +90,25 @@ in
        enable = mkEnableOption "Unpackerr";
  
        settings = mkOption {
--        type = configFormat.type;
-+        type = submodule { freeformType = settingsType; };
+-        type = submodule { freeformType = settingsType; };
++        type = submodule {
++          freeformType = settingsType;
++          options = {
++            log_file = mkOption {
++              default = if isNull cfg.logDir then null else "%L/%N/unpackerr.log";
++              defaultText = literalMD "`/var/log/unpackerr/unpackerr.log` if [](#opt-services.unpackerr.logDir) is set, otherwise `null`";
++              description = "Path of Unpackerr's log file, derived from [](#opt-services.unpackerr.logDir).";
++              readOnly = true;
++              type = nullOr str;
++            };
++            webserver.log_file = mkOption {
++              default = if isNull cfg.logDir then null else "%L/%N/http.log";
++              defaultText = literalMD "`/var/log/unpackerr/http.log` if [](#opt-services.unpackerr.logDir) is set, otherwise `null`";
++              description = "Path of Unpackerr's HTTP log file, derived from [](#opt-services.unpackerr.logDir).";
++              readOnly = true;
++              type = nullOr str;
++            };
++          };
++        };
          default = { };
          example = {
            radarr.main = {
-@@ -34,14 +94,17 @@ in
-             url = "http://127.0.0.1:7878";
-           };
-           sonarr.main = {
--            api_key = "0123456789abcdef0123456789abcdef";
-+            api_key = "filepath:%d/sonarr-api-key";
-             url = "http://127.0.0.1:8989";
-           };
-         };
-         description = ''
--          Unpackerr TOML configuration as a Nix attribute set.
--          Refer to [Unpackerr docs](https://unpackerr.zip/docs/install/configuration) for details.
--          For setting secrets refer to this [section](https://unpackerr.zip/docs/install/configuration/#secrets-and-passwords).
-+          Unpackerr [settings](https://unpackerr.zip/docs/install/configuration),
-+          passed as `UN_*` environment variables that override the config file saved by its web UI.
-+          Names are a variable's segments with field names in lowercase,
-+          e.g. `sonarr.main.paths = [ "/downloads" ]` sets `UN_SONARR_main_PATHS_0`.
-+          Values undergo systemd [specifier expansion](https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html#Specifiers),
-+          so write `%%` for a literal `%`.
-         '';
+@@ -120,23 +142,61 @@ in
+         description = "Group under which Unpackerr runs.";
        };
  
-@@ -67,15 +130,14 @@ in
++      dataDir = mkOption {
++        default = "/var/lib/unpackerr";
++        description = ''
++          Directory for the config file saved by the web UI,
++          and for the history if [](#opt-services.unpackerr.logDir) is `null`.
++          If not `/var/lib/unpackerr`, it is bind-mounted there.
++        '';
++        type = externalPath;
++      };
++
++      logDir = mkOption {
++        default = null;
++        description = ''
++          Directory for the log files and the history,
++          or `null` to log only to the journal.
++          If not `/var/log/unpackerr`, it is bind-mounted there.
++        '';
++        example = "/var/log/unpackerr";
++        type = nullOr externalPath;
++      };
++
+       package = mkPackageOption pkgs "unpackerr" { };
+     };
+   };
+ 
+   config = mkIf cfg.enable {
+     systemd = {
++      mounts =
++        optional (cfg.dataDir != "/var/lib/unpackerr") {
++          options = "bind";
++          what = cfg.dataDir;
++          where = "/var/lib/unpackerr";
++        }
++        ++ optional (!isNull cfg.logDir && cfg.logDir != "/var/log/unpackerr") {
++          options = "bind";
++          what = cfg.logDir;
++          where = "/var/log/unpackerr";
++        };
++
+       services.unpackerr = {
          description = "Unpackerr Archive Extractor";
          after = [ "network.target" ];
          wantedBy = [ "multi-user.target" ];
-+        environment = toEnv false "UN" cfg.settings;
+         environment = toEnv false "UN" cfg.settings;
++        restartTriggers = [
++          cfg.dataDir
++          cfg.logDir
++        ];
          serviceConfig = {
            Type = "exec";
            User = cfg.user;
            Group = cfg.group;
            ExecReload = "${getExe' pkgs.coreutils "kill"} -HUP $MAINPID";
--          ExecStart = utils.escapeSystemdExecArgs [
--            (getExe cfg.package)
--            "--config=${configFile}"
--          ];
-+          ExecStart = "${getExe cfg.package} --config=%S/%N/unpackerr.toml";
-+          StateDirectory = "%N";
+           ExecStart = "${getExe cfg.package} --config=%S/%N/unpackerr.toml";
++          LogsDirectory = mkIf (!isNull cfg.logDir) "%N";
+           StateDirectory = "%N";
            Restart = "always";
          };
-       };
