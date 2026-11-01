@@ -1,16 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] qt6: fix cross for most modules
-Date: Mon, 17 Aug 2026 14:25:13 +0000
-Message-ID: <550761.c5317042110@nixpkgs.nixlore.dev>
+Date: Sun, 01 Nov 2026 14:53:04 +0000
+Message-ID: <550761.c6559565873@nixpkgs.nixlore.dev>
 In-Reply-To: <550761@nixpkgs.nixlore.dev>
 References: <550761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#issuecomment-5317042110
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#issuecomment-6559565873
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260817142513._fzpSs-L5UVSwsEq8x4jyIWI89Ytfb9r9UcRo0Wn4Ak@z>
+Message-ID: <20261101145304.mMQuAID0bLADHtGireoT1ZXSCx-DGhCgEWClZHkCow4@z>
 
-Thanks anyway for all the work you are putting into Nixpkgs, it is appreciated!
+I split out the structuredAttrs and pkg-config commits
+https://github.com/NixOS/nixpkgs/pull/581735
+https://github.com/NixOS/nixpkgs/pull/581736
+strictDeps will be a separate PR too
