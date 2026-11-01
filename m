@@ -1,114 +1,90 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-yahoo: 5.9.1 -> 5.9.6
-Date: Sat, 31 Oct 2026 09:49:05 +0000
-Message-ID: <500076.c6541879796@nixpkgs.nixlore.dev>
-In-Reply-To: <500076@nixpkgs.nixlore.dev>
-References: <500076@nixpkgs.nixlore.dev>
+Subject: Tracking: Node.js 22 end-of-life
+Date: Sun, 01 Nov 2026 18:52:13 +0000
+Message-ID: <581880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500076#issuecomment-6541879796
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581880
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261031094905.nIkNBz8s9W4KKIVM9C0MGCgOTuRy9TQym9u9wYjhL9U@z>
+Message-ID: <20261101185213.6WuTQ4fStG2_uEAH_arBrE1PKoJFgyehid2t49mcWOE@z>
 
-## :x: `nixpkgs-review` result
+Node 22 will go end-of-life on April 30, 2027 (with the Nixpkgs release 26.11 still having 2 months left in its support). Let's migrate everything we can off of it, and (ideally) drop it before the release.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
+Please make sure to mention "Tracking: #581880" in all pull request descriptions that help this effort. **Please do not leave a comment here just to say that you made a PR, it will ping many people and there's no need.** Just reference this issue in the PR.
 
-Command: `nixpkgs-review pr 500076`
-Commit: [`bdec153e11c82f4da98f1219bc8b61f3e5544e00`](https://github.com/NixOS/nixpkgs/commit/bdec153e11c82f4da98f1219bc8b61f3e5544e00) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bdec153e11c82f4da98f1219bc8b61f3e5544e00..pull/500076/head))
-Merge: [`54fca0b87e55983bfa2e5949e6d822c705a26c44`](https://github.com/NixOS/nixpkgs/commit/54fca0b87e55983bfa2e5949e6d822c705a26c44)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41188898379/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/k7f9i1y807a9wg9a599dj608bh6hihyl-git-protonmail-5.9.5 \
-  /nix/store/af0zchgsza0m18bqmjq69b5j1r3h9777-git-msgraph-5.9.5 \
-  /nix/store/sf3zgs0crhigj1m0i1rc0rx2x6s2ac17-git-credential-gmail-5.9.5 \
-  /nix/store/33rw1cr97sy1kbr39a855daa43vwdfld-git-credential-email-5.9.5 \
-  /nix/store/17vzsrvmvvg7iz7q63wwgibc7alp1p73-git-credential-aol-5.9.5 \
-  /nix/store/vjzq3dwapvyqphib8divy1cp942ys7ls-git-credential-yahoo-5.9.5 \
-  /nix/store/a5grysdfygyhg3imw0sajwcg0gyxcwj2-git-credential-outlook-5.9.5
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/pw9ax525lp3bfiqdkf4rky2z4x1zmpx0-git-credential-email-5.9.5 \
-  /nix/store/vws6kcqi7w5psbqqpnbcj37712f4l41g-git-credential-gmail-5.9.5 \
-  /nix/store/v269s5hxpaf6k4n3a30a16q7mywl76ax-git-credential-yahoo-5.9.5 \
-  /nix/store/hiz48ixywfglqcsr7l1ljj7dlxvkl4ks-git-credential-aol-5.9.5 \
-  /nix/store/9hy15fc990a6cw7lfdwqdbia0w5rzl4p-git-protonmail-5.9.5 \
-  /nix/store/6p99k8kvv9xwissz5hx32divhgd7zq85-git-msgraph-5.9.5 \
-  /nix/store/3ymws7as9la99in4k06mv7sais1dcwz8-git-credential-outlook-5.9.5
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/pizsp6s3yf5pfj6hm7ag0njbbvqd30nn-git-credential-outlook-5.9.5 \
-  /nix/store/igfbxyir00hjgnnlaiz2j24xa6q4cnxc-git-msgraph-5.9.5 \
-  /nix/store/ba17ksidr02kgldb41sy8njymvada6mn-git-credential-yahoo-5.9.5 \
-  /nix/store/xdn1a5bndamcp0xifjipfygh97y78ywv-git-credential-aol-5.9.5 \
-  /nix/store/1iqv95sz96ran66629yfcvwrssmclx7w-git-credential-gmail-5.9.5
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- git-credential-aol
-- git-credential-outlook
-- git-credential-yahoo
-- git-msgraph
-- git-credential-gmail
-- git-protonmail
-- git-credential-email
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- git-credential-gmail
-- git-credential-outlook
-- git-credential-yahoo
-- git-msgraph
-- git-credential-aol
-- git-protonmail
-- git-credential-email
+- [ ] `affine` (@xiaoxiangmoe) #598003
+- [x] `antares` (@hatch01) https://github.com/NixOS/nixpkgs/pull/581924
+- [ ] `ares-cli` (@rucadi) #598006
+- [x] `ariang` (@Stunkymonkey) #589129
+- [x] `astro-language-server` #581825
+- [ ] `aw-webui` (in `pkgs/applications/office/activitywatch/default.nix`) (@huantianad)
+- [x] `bitwarden-cli` (@xiaoxiangmoe @dotlambda @caverav) #581914
+- [x] `bloodhound-ce` (@42LoCo42) #582772
+- [x] `bluesky-pds` (@t4ccer @isabelroses) https://github.com/NixOS/nixpkgs/pull/589455
+- [x] `browser-sync` (@wrvsrx)
+- [x] `bruno-cli` (@gepbird @kashw2 @mattpolzin @water-sucks @samirbgno) https://github.com/NixOS/nixpkgs/pull/582079
+- [x] `bruno` (@gepbird @kashw2 @mattpolzin @water-sucks @starsep @samirbgno) https://github.com/NixOS/nixpkgs/pull/582079
+- [x] `bs-manager` (@Mistyttm @Scrumplex @ImSapphire @TomaSajt) https://github.com/NixOS/nixpkgs/pull/581959
+- [x] `coc-yank` (**no maintainers**) #590723
+- [x] `corteza` (@Prince213 @eljamm @ethancedwards8 @phanirithvij) https://github.com/NixOS/nixpkgs/pull/582134
+- [x] `cross-seed` (@mk3z) https://github.com/NixOS/nixpkgs/pull/596562
+- [ ] `discourse` (@leona-ya @talyz)
+- [ ] `dl-librescore` (@yzhou216) #585290
+- [x] `fauna-shell` (**no maintainers**) https://github.com/NixOS/nixpkgs/pull/582319
+- [x] `firebase-tools` (@sarahec) #583259
+- [x] `fosrl-pangolin` (@jackrosenberg @water-sucks) #580004
+- [ ] `fx-cast-bridge` (@Bot-wxt1221)
+- [x] `gancio` (@jbgi) #585316
+- [x] `gancioPlugins.telegram-bridge` (@jbgi) #585316
+- [ ] `gemini-cli` (@xiaoxiangmoe @caverav)
+- [x] `gitlab-duo` (@afontaine) #584109
+- [x] `gitlab` (@gabyx @krav @leona-ya @talyz @yayayayaka) #582180
+- [ ] `glitchtip.frontend` (@Defelo @felbinger)
+- [ ] `gsd` (@otavio) #581972
+- [ ] `hister` (@4evy)
+- [x] `home-assistant-custom-lovelace-modules.plotly-chart-card` (@mweinelt) #583840
+- [ ] `inshellisense` (@malob)
+- [x] `jellystat` (@Mistyttm) https://github.com/NixOS/nixpkgs/pull/582102
+- [x] `karakeep` (@three) https://github.com/NixOS/nixpkgs/pull/582444
+- [x] `kdePackages.krohnkite` (@Ben9986 @dramforever) #582987
+- [ ] `lakefs` (@philocalyst)
+- [x] `legendsviewer-next` (in `pkgs/by-name/le/legendsviewer-next/frontend.nix`) (@donottellmetonottellyou) https://github.com/NixOS/nixpkgs/pull/581919
+- [x] `mainsail` (@lovesegfault @Wulfsta) #582017
+- [x] `mastodon` #581826
+- [ ] `matrix-appservice-irc` (@rhysmdnz)
+- [x] `meshcentral` (@samirbgno) #590715
+- [ ] `mjolnir` (@jojosch)
+- [x] `mullvad-vpn` (@airone01 @jackrosenberg @SigmaSquadron) #583619
+- [x] `nextcloud*Packages.apps.recognize` (@beardhatcode) #589576
+- [ ] `openbao.ui` (@brianmay @emilylange)
+- [ ] `openscreen` (@EtienneLescot)
+- [ ] `openvscode-server` (@dguenther @emilytrau)
+- [x] `paisa` (@skowalak) https://github.com/NixOS/nixpkgs/pull/581906
+- [x] `paseo-hub` (@adamcstephens) https://github.com/NixOS/nixpkgs/pull/582064
+- [x] `paseo` (@adamcstephens) https://github.com/NixOS/nixpkgs/pull/582064
+- [ ] `picgo` (@qrzbing)
+- [x] `readeck` (@JulienMalka @linsui) https://github.com/NixOS/nixpkgs/pull/582236
+- [x] `recordly` (@bittner) #583571
+- [ ] `rstudio` (@TomaSajt)
+- [x] `rtl` (@prusnak) https://github.com/NixOS/nixpkgs/pull/586087
+- [ ] `seerr` (@camillemndn @fallenbagel)
+- [x] `send` (@Moraxyc @MrSom3body) https://github.com/NixOS/nixpkgs/pull/582123
+- [x] `sharkey` (@hesiod) #588119
+- [x] `shopify-cli` #581827
+- [x] `sieve-editor-gui` (@Silver-Golden @fugidev) https://github.com/NixOS/nixpkgs/pull/582246
+- [x] `subfont` (@dav-wolff) https://github.com/NixOS/nixpkgs/pull/582152
+- [x] `super-productivity` (@pineapplehunter @tebriel) https://github.com/NixOS/nixpkgs/pull/582386
+- [ ] `swiftPackages.swift-docc-render` (@reckenrode @Samasaur1 @stephank)
+- [x] `tandoor-recipes.frontend` (@jvanbruegge @ryand56) https://github.com/NixOS/nixpkgs/pull/580469
+- [x] `thunderhub` (@prusnak) https://github.com/NixOS/nixpkgs/pull/586097
+- [x] `vtsls` (@kuglimon) https://github.com/NixOS/nixpkgs/pull/582328
+- [x] `webcord` (@eclairevoyant @huantianad @NotAShelf) https://github.com/NixOS/nixpkgs/pull/581966
+- [x] ~~`wg-access-server` (@xanderio)~~ dropped in #588317
+- [x] `zotero` (@Mynacol) https://github.com/NixOS/nixpkgs/pull/582165
+- [ ] `zx` (@jlbribeiro) #603258
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- git-credential-email
-- git-protonmail
-
-  :white_check_mark: 5 packages built:
-
-- git-credential-aol
-- git-credential-gmail
-- git-credential-outlook
-- git-credential-yahoo
-- git-msgraph
+GitHub: https://github.com/NixOS/nixpkgs/issues/581880
