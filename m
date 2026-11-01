@@ -1,75 +1,75 @@
-From: "Daniil Makarov" <67906675+Daniil-Makarov@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regreet: fix static backgrounds falling back to GStreamer
-Date: Thu, 27 Aug 2026 14:04:25 +0000
-Message-ID: <557063.patch.c5b982c9a665@nixpkgs.nixlore.dev>
-In-Reply-To: <557063@nixpkgs.nixlore.dev>
-References: <557063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gsd: replace with opengsd 1.24.2
+Date: Sun, 01 Nov 2026 22:06:31 +0000
+Message-ID: <581972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557063/commits/c5b982c9a665682e707dc339538712eebffcedd8
-X-GitHub-Login: Daniil-Makarov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581972
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261101220631.-TG-4tlHBd6gfrzxbikk4J5WGffzNOFKCgHEwKZbOXM@z>
 
-Since 0.5.0 static images are decoded through glycin, which needs its
-loaders and the MIME database in XDG_DATA_DIRS, and bwrap in PATH for
-the sandbox. With any of them missing the decode fails and ReGreet falls
-back to gtk::MediaFile, playing the still image as a looping video
-through GStreamer; in a greeter session that ends with the greeter being
-killed by a Wayland protocol error and restarted by greetd.
+The archived [gsd-2 repository](https://github.com/gsd-build/gsd-2) directs users to OpenGSD Pi. Replace `gsd` 3.0.0 with `opengsd` 1.24.2 and add `gsd = opengsd` so existing configurations use the replacement. OpenGSD restarted release numbering at 1.0.0.
 
-Assisted-by: Claude Code (claude-opus-5)
+The new package uses the pnpm workspace build and compiles the Rust engine from source. Both the engine build and installed addon declare system `libgit2`, as required by the current Rust setup hook. The updated Pi terminal addon also declares system `libxcb` on Linux. It uses Nixpkgs' default `nodejs` for the build, native headers, and CLI wrappers, replacing Node.js 22. It preserves `gsd` and `gsd-cli`, installs the upstream MCP server, repairs workspace links, and removes unused platform binaries.
+
+[OpenGSD Pi release notes](https://github.com/open-gsd/gsd-pi/releases/tag/v1.24.2)
+
+Changes from 1.23.0 to 1.24.2 that affect users:
+
+- 1.24.0 validates worktree names before cleanup; upstream lists this as a breaking change.
+- Command-valued configuration must use `allowedCommandPrefixes` or `GSD_ALLOWED_COMMAND_PREFIXES`. An empty settings list disables command values. Pipelines must be placed in scripts; package references use a restricted character set and cannot start with a hyphen.
+- Setup no longer offers Anthropic Vertex (Claude through Google Cloud). Stored sign-in data remains, but it does not count as a working setup.
+
+No backport is recommended because this replacement and the 1.24 series change user configuration and behavior.
+
+Tracking: #581880
+
+Tested on x86_64-linux only, with Node.js 26.15.1:
+
+- [nixpkgs-review passed](https://github.com/NixOS/nixpkgs/pull/581972#issuecomment-8180583827) on `cd968fbaaac8`, with one package built. The run used local evaluation, an explicit checkout of the head commit, and `--package opengsd`.
+- From the review result, `bin/gsd --version` prints `1.24.2`, and `bin/gsd --help` prints usage and exits 0.
+- `gsd.drvPath == opengsd.drvPath` evaluates to `true`. No passthru tests are defined.
+- The recipe's version and native-addon install checks pass.
+- Neither the build dependency graph nor the runtime closure contains Node.js 22.
+- `nixfmt --check` and `git diff --check` pass.
+
+AI assistance: Codex (gpt-6.1-sol) produced the packaging changes, PR text, and temporary runtime smoke checks.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/re/regreet/package.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-diff --git a/pkgs/by-name/re/regreet/package.nix b/pkgs/by-name/re/regreet/package.nix
-index 15ece70589e0..9dc231e7f811 100644
---- a/pkgs/by-name/re/regreet/package.nix
-+++ b/pkgs/by-name/re/regreet/package.nix
-@@ -5,13 +5,17 @@
-   pkg-config,
-   wrapGAppsHook4,
-   accountsservice,
-+  bubblewrap,
-   dbus,
-   glib,
-+  glycin-loaders,
-   gst_all_1,
-   gtk4,
-+  libglycin,
-   pango,
-   librsvg,
-   libseccomp,
-+  shared-mime-info,
-   nix-update-script,
- }:
- 
-@@ -37,6 +41,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     dbus
-     glib
-     gtk4
-+    # Static backgrounds are decoded by glycin since 0.5.0, not GStreamer
-+    libglycin.setupHook
-+    glycin-loaders
-     gst_all_1.gstreamer # Used for animated wallpapers or video playback
-     gst_all_1.gst-plugins-good
-     gst_all_1.gst-plugins-base
-@@ -45,6 +52,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     libseccomp
-   ];
- 
-+  # glycin also needs the MIME database to detect the image type, and bwrap in
-+  # PATH for its sandbox; a greeter session provides neither
-+  # See https://github.com/NixOS/nixpkgs/issues/557002
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"
-+      --prefix PATH : "${lib.makeBinPath [ bubblewrap ]}"
-+    )
-+  '';
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/581972
+base-commit: d70616bd76975e0a6f9d34c511bfc0903dc8e367
