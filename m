@@ -1,86 +1,18 @@
-From: "Gabriel Santos" <gabrielsantosdesouza@disroot.org>
+From: "gs-101" <gs-101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omnidiff: init at 0.3.0
-Date: Sun, 01 Nov 2026 20:35:56 +0000
-Message-ID: <581923.patch.3a2602cb380c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnidiff: init at 0.3.0
+Date: Sun, 01 Nov 2026 20:37:48 +0000
+Message-ID: <581923.c6563561287@nixpkgs.nixlore.dev>
 In-Reply-To: <581923@nixpkgs.nixlore.dev>
 References: <581923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581923/commits/3a2602cb380c85e1564154c5803c0b378196ef21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581923#issuecomment-6563561287
 X-GitHub-Login: gs-101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261101203748.pF7DzaMslLQq7VwI2tbsVzyg05Fy5RHaHdn4g3BBW-s@z>
 
----
- pkgs/by-name/om/omnidiff/package.nix | 61 ++++++++++++++++++++++++++++
- 1 file changed, 61 insertions(+)
- create mode 100644 pkgs/by-name/om/omnidiff/package.nix
+@ivankovic Want to be added as a maintainer too?
 
-diff --git a/pkgs/by-name/om/omnidiff/package.nix b/pkgs/by-name/om/omnidiff/package.nix
-new file mode 100644
-index 000000000000..9a1e46301033
---- /dev/null
-+++ b/pkgs/by-name/om/omnidiff/package.nix
-@@ -0,0 +1,61 @@
-+{
-+  fetchFromGitHub,
-+  git,
-+  installShellFiles,
-+  lib,
-+  nix-update-script,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "omnidiff";
-+  version = "0.3.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ivankovic";
-+    repo = "omnidiff";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-UKVsTsWot1EJWU0k2atnomcPDlUEbJl2xk03K+SfNeI=";
-+  };
-+
-+  cargoHash = "sha256-XUZPUVamZ/edJueCELqW2+j0Mh4fXUST/VIN2y/17mo=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  nativeCheckInputs = [ git ];
-+
-+  cargoBuildFlags = [
-+    "--bin"
-+    "omnidiff"
-+  ];
-+
-+  cargoTestFlags = [
-+    "--lib"
-+    "omnidiff"
-+  ];
-+
-+  useNextest = true;
-+
-+  postInstall = ''
-+    $out/bin/omnidiff util man > omnidiff.1
-+    installManPage omnidiff.1
-+    installShellCompletion --cmd omnidiff \
-+      --bash <($out/bin/omnidiff util completions bash) \
-+      --zsh <($out/bin/omnidiff util completions zsh) \
-+      --fish <($out/bin/omnidiff util completions fish)
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Content-aware diff tool";
-+    homepage = "https://ivankovic.github.io/omnidiff/";
-+    changelog = "https://github.com/ivankovic/omnidiff/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ gs-101 ];
-+    mainProgram = "omnidiff";
-+    platforms = lib.platforms.linux ++ lib.platforms.windows;
-+  };
-+})
+(Thanks for the nice work at the upstream flake)
