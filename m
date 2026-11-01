@@ -1,67 +1,297 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gsd: replace with opengsd 1.24.2
-Date: Sun, 01 Nov 2026 22:06:31 +0000
-Message-ID: <581972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gsd: replace with opengsd 1.24.2
+Date: Sun, 01 Nov 2026 22:06:32 +0000
+Message-ID: <581972.patch.cd968fbaaac8@nixpkgs.nixlore.dev>
+In-Reply-To: <581972@nixpkgs.nixlore.dev>
+References: <581972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581972/commits/cd968fbaaac82dd57c29ec364fb45589787e1350
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261101220631.58QtJfGzHMK9748zmAZ0RIkwfOEzr0x7vG2Sn13vPpY@z>
 
-The archived [gsd-2 repository](https://github.com/gsd-build/gsd-2) directs users to OpenGSD Pi. Replace `gsd` 3.0.0 with `opengsd` 1.23.0 and add `gsd = opengsd` so existing configurations use the replacement. OpenGSD restarted release numbering at 1.0.0.
+Follow the archived gsd-2 repository to OpenGSD Pi. Upstream restarted
+release numbering at 1.0.0.
 
-The new package uses the pnpm workspace build and compiles the Rust engine from source. Both the engine build and installed addon declare system `libgit2`, as required by the current Rust setup hook. It uses Nixpkgs' default `nodejs` for the build, native headers, and CLI wrappers, replacing Node.js 22. It preserves `gsd` and `gsd-cli`, installs the upstream MCP server, repairs workspace links, and removes unused platform binaries.
+Build the pnpm workspace and compile the Rust engine from source. Declare
+system libgit2 for the engine build and installed addon, as required by
+the current Rust setup hook. Use the default Node.js runtime and headers
+instead of Node.js 22. Repair workspace links and remove unused platform
+binaries from the installation. Keep gsd as an alias to opengsd so existing
+configurations use the replacement.
 
-[OpenGSD Pi release notes](https://github.com/open-gsd/gsd-pi/releases/tag/v1.23.0)
-
-Tracking: #581880
-
-Tested on x86_64-linux only, with Node.js 24.22.3:
-
-- [nixpkgs-review passed](https://github.com/NixOS/nixpkgs/pull/581972#issuecomment-7628005136) on `28d6daed7098`, with one package built. The run used local evaluation, an explicit checkout of the head commit, and `--package opengsd`.
-- From the review result, `bin/gsd --version` prints `1.23.0`, and `bin/gsd --help` prints usage and exits 0.
-- `gsd.drvPath == opengsd.drvPath` evaluates to `true`. No passthru tests are defined.
-- The recipe's version and native-addon install checks pass.
-- Neither the build dependency graph nor the runtime closure contains Node.js 22.
-- `nixfmt --check` and `git diff --check` pass.
-
-AI assistance: Codex (gpt-6.1-sol) produced the packaging changes, PR text, and temporary runtime smoke checks.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex (gpt-6.1-sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581972
-base-commit: d70616bd76975e0a6f9d34c511bfc0903dc8e367
+ pkgs/by-name/gs/gsd/package.nix     |  83 ---------------
+ pkgs/by-name/op/opengsd/package.nix | 157 ++++++++++++++++++++++++++++
+ pkgs/top-level/aliases.nix          |   1 +
+ 3 files changed, 158 insertions(+), 83 deletions(-)
+ delete mode 100644 pkgs/by-name/gs/gsd/package.nix
+ create mode 100644 pkgs/by-name/op/opengsd/package.nix
+
+diff --git a/pkgs/by-name/gs/gsd/package.nix b/pkgs/by-name/gs/gsd/package.nix
+deleted file mode 100644
+index 507db81baf98..000000000000
+--- a/pkgs/by-name/gs/gsd/package.nix
++++ /dev/null
+@@ -1,83 +0,0 @@
+-{
+-  lib,
+-  buildNpmPackage,
+-  fetchFromGitHub,
+-  fetchNpmDeps,
+-  nodejs_22,
+-  makeWrapper,
+-  fd,
+-  ripgrep,
+-  gh,
+-}:
+-
+-buildNpmPackage (finalAttrs: {
+-  pname = "gsd";
+-  version = "3.0.0";
+-
+-  __structuredAttrs = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "gsd-build";
+-    repo = "gsd-2";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-IXdsW7rUE6TIaIVqLSzVDwYZE+plvRwCXfepoMj/wQQ=";
+-  };
+-
+-  npmDepsHash = "sha256-qOrMx2yBywxjavt7g5253mcWmYhTO6bbS6eecn04Kew=";
+-
+-  webNpmDeps = fetchNpmDeps {
+-    name = "${finalAttrs.pname}-web-${finalAttrs.version}-npm-deps";
+-    inherit (finalAttrs) src;
+-    sourceRoot = "${finalAttrs.src.name}/web";
+-    hash = "sha256-K6WndhLeST6jDgCetvUDeiJVkdPDzg6gz7pJjBqSi34=";
+-  };
+-
+-  nodejs = nodejs_22;
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  env.PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
+-
+-  # buildNpmPackage's hooks read these as plain env vars; under
+-  # __structuredAttrs they are bash variables that need to be exported.
+-  prePatch = ''
+-    export npmDeps webNpmDeps
+-  '';
+-
+-  postPatch = ''
+-    # The npm "files" array omits "extensions/" so workspace symlinks under
+-    # node_modules/@gsd-extensions/* end up dangling after `npm pack`. Include
+-    # the extensions sources so they ship with the package.
+-    substituteInPlace package.json \
+-      --replace-fail '"packages",' '"packages",
+-        "extensions",'
+-  '';
+-
+-  preBuild = ''
+-    pushd web
+-    makeCacheWritable=1 npmDeps="$webNpmDeps" npmConfigHook
+-    popd
+-  '';
+-
+-  postFixup =
+-    let
+-      binPath = lib.makeBinPath [
+-        fd
+-        ripgrep
+-        gh
+-      ];
+-    in
+-    ''
+-      for bin in gsd gsd-cli; do
+-        wrapProgram $out/bin/$bin --prefix PATH : ${binPath}
+-      done
+-    '';
+-
+-  meta = {
+-    description = "Meta-prompting and spec-driven development system for autonomous coding agents";
+-    homepage = "https://github.com/gsd-build/gsd-2";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ otavio ];
+-    mainProgram = "gsd";
+-  };
+-})
+diff --git a/pkgs/by-name/op/opengsd/package.nix b/pkgs/by-name/op/opengsd/package.nix
+new file mode 100644
+index 000000000000..026923bff41c
+--- /dev/null
++++ b/pkgs/by-name/op/opengsd/package.nix
+@@ -0,0 +1,157 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchPnpmDeps,
++  pnpm_10,
++  pnpmConfigHook,
++  nodejs,
++  python3,
++  rustPlatform,
++  pkg-config,
++  libxcb,
++  libgit2,
++  alsa-lib,
++  makeWrapper,
++  autoPatchelfHook,
++  versionCheckHook,
++  fd,
++  ripgrep,
++  gh,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "opengsd";
++  version = "1.24.2";
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "open-gsd";
++    repo = "gsd-pi";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-bxTKHKK+rdARCFXoeHCfi2NkvHFEb+MqKVoZPuknrRc=";
++  };
++
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname version src;
++    pnpm = pnpm_10;
++    fetcherVersion = 5;
++    pnpmInstallFlags = [ "--package-import-method=hardlink" ];
++    hash = "sha256-CY0+zeiCMzaLeyZ40bt7XnNbJMyFQgNIr8yQ5nC58lo=";
++  };
++
++  nativeAddon = rustPlatform.buildRustPackage {
++    pname = "opengsd-engine";
++    inherit (finalAttrs) version src;
++    sourceRoot = "${finalAttrs.src.name}/native";
++    cargoHash = "sha256-CLiWCJ/uTIROAAkUdnnfKaK2C75wOzK+EQVB1VFU65E=";
++    nativeBuildInputs = [ pkg-config ];
++    buildInputs = [ libgit2 ] ++ lib.optionals stdenv.hostPlatform.isLinux [ libxcb ];
++    doCheck = false;
++    installPhase = ''
++      runHook preInstall
++      install -Dm755 target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/libgsd_engine${stdenv.hostPlatform.extensions.sharedLibrary} \
++        $out/lib/gsd_engine.node
++      runHook postInstall
++    '';
++  };
++
++  nativeBuildInputs = [
++    pnpm_10
++    pnpmConfigHook
++    nodejs
++    python3
++    makeWrapper
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
++
++  buildInputs = [
++    libgit2
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    libxcb
++    stdenv.cc.cc.lib
++    alsa-lib
++  ];
++
++  env = {
++    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
++    NEXT_TELEMETRY_DISABLED = "1";
++    npm_config_nodedir = nodejs;
++    npm_config_build_from_source = "true";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++
++    node scripts/link-workspace-packages.cjs
++    pnpm rebuild node-pty
++    pnpm run build
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    libdir=$out/lib/opengsd
++    mkdir -p $libdir $out/bin
++    cp -r dist packages extensions node_modules pkg src scripts integrations package.json $libdir/
++    mkdir -p $libdir/native/addon
++    cp ${finalAttrs.nativeAddon}/lib/gsd_engine.node \
++      $libdir/native/addon/gsd_engine.$(node -p 'process.platform + "-" + process.arch').node
++    find $libdir/node_modules/@earendil-works -type l -lname "$NIX_BUILD_TOP/*" -delete
++    node $libdir/scripts/link-workspace-packages.cjs
++
++    for bin in gsd gsd-cli; do
++      makeWrapper ${lib.getExe nodejs} $out/bin/$bin \
++        --add-flags "$libdir/dist/bootstrap.js" \
++        --prefix PATH : ${
++          lib.makeBinPath [
++            fd
++            ripgrep
++            gh
++          ]
++        }
++    done
++    makeWrapper ${lib.getExe nodejs} $out/bin/gsd-mcp-server \
++      --add-flags "$libdir/packages/mcp-server/bin/gsd-mcp-server.js"
++
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    # Use the source-built engine and discard binaries for other platforms.
++    find $out/lib/opengsd -type d \
++      \( -name '*linux*musl*' -o -path '*/@opengsd/engine-*' \) \
++      -prune -exec rm -rf {} +
++    koffiPlatform=$(node -p 'process.platform + "_" + process.arch')
++    while IFS= read -r koffiDir; do
++      find "$koffiDir" -mindepth 1 -maxdepth 1 ! -name "$koffiPlatform" \
++        -exec rm -rf {} +
++    done < <(find $out/lib/opengsd -type d -path '*/koffi/build/koffi')
++    find $out -xtype l -delete
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  postInstallCheck = ''
++    node - <<EOF
++    const assert = require('node:assert/strict');
++    const native = require('$out/lib/opengsd/packages/native/dist/index.js');
++    assert(native.isNativeAddonLoaded(), 'OpenGSD native addon failed to load');
++    assert.equal(native.visibleWidth('hello'), 5);
++    EOF
++  '';
++
++  meta = {
++    description = "Local-first coding agent for planning, implementing, and verifying project work";
++    homepage = "https://github.com/open-gsd/gsd-pi";
++    changelog = "https://github.com/open-gsd/gsd-pi/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ otavio ];
++    mainProgram = "gsd";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index ce1271344839..f4852cd00fad 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1252,6 +1252,7 @@ mapAliases {
+   gruvbox-material-gtk-theme = throw "'gruvbox-material-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   gscan2pdf = throw "'gscan2pdf' has been removed, as it was superseded upstream by its rewrite 'scantpaper'"; # Added 2026-11-20
+   gscrabble = throw "'gscrabble' has been removed, as it is unmaintained upstream, and broken in nixpkgs"; # Added 2026-01-03
++  gsd = opengsd; # Added 2026-11-01
+   gsettings-qt = lomiri.gsettings-qt; # Added 2025-12-06
+   gshogi = throw "'gshogi' has been removed as it is no longer developed upstream."; # Added 2026-09-04
+   gssdp = throw "'gssdp' (version 1.4) has been removed as it was unmaintained upstream and depended on libsoup 2.4. Consider using `gssdp_1_6` instead"; # Added 2026-06-07
