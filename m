@@ -1,16 +1,16 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] elk: 7.x -> 8.19.25 (elasticsearch, logstash, beats); drop journalbeat
-Date: Mon, 19 Oct 2026 16:41:47 +0000
-Message-ID: <525946.r5573953011@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2026 15:17:26 +0000
+Message-ID: <525946.c6580777166@nixpkgs.nixlore.dev>
 In-Reply-To: <525946@nixpkgs.nixlore.dev>
 References: <525946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946#pullrequestreview-5573953011
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946#issuecomment-6580777166
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261019164147.OX1eIL8vA6K2pVuA9w9xeT-KHrX8ZVe7OvfANnZhoQI@z>
+Message-ID: <20261102151726.4nqyrd6dhCcJv6yesQPMnotZDJ6w-7oY3PiKXQsITfs@z>
 
-Changes requested.
+How likely is this going to make it into 26.11?
