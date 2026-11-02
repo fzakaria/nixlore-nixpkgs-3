@@ -1,72 +1,116 @@
-From: "Connor Grady" <connor.grady@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/tests/unpackerr: cover file mode, settings, and state
-Date: Sun, 01 Nov 2026 09:01:26 +0000
-Message-ID: <581672.patch.50dd0fd5e0ad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
+Date: Mon, 02 Nov 2026 19:59:03 +0000
+Message-ID: <581672.c6587081714@nixpkgs.nixlore.dev>
 In-Reply-To: <581672@nixpkgs.nixlore.dev>
 References: <581672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672/commits/50dd0fd5e0adefe85ab6b25e8236a2fb2a56dcca
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672#issuecomment-6587081714
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261102195903.dxGMUOefTzH0ridR9Edlj_wTW2oGs42OJ8MmcoLN_HM@z>
 
-Assisted-by: OpenCode (Claude Opus 5.5)
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 581672 --tests`
+Commit: [`f60faee9955175ab9ce1b962ee8aeed3fc6e1461`](https://github.com/NixOS/nixpkgs/commit/f60faee9955175ab9ce1b962ee8aeed3fc6e1461) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f60faee9955175ab9ce1b962ee8aeed3fc6e1461..pull/581672/head))
+Merge: [`b36f96e93415b936b9b5b7db0cc9065f30bcd7c3`](https://github.com/NixOS/nixpkgs/commit/b36f96e93415b936b9b5b7db0cc9065f30bcd7c3)
+
+Triggered by @connor-grady (50903811)
+Logs: https://github.com/connor-grady/nixpkgs-review-gha/actions/runs/41510252137/attempts/1
+
 ---
- nixos/tests/unpackerr.nix | 28 +++++++++++++++++++++++++++-
- 1 file changed, 27 insertions(+), 1 deletion(-)
+### `x86_64-linux`
+:fast_forward: 2 packages marked as broken and skipped:
 
-diff --git a/nixos/tests/unpackerr.nix b/nixos/tests/unpackerr.nix
-index bce01c39ba30..5f17e1ce03b5 100644
---- a/nixos/tests/unpackerr.nix
-+++ b/nixos/tests/unpackerr.nix
-@@ -12,7 +12,10 @@
-       enable = true;
-       environment = {
-         UN_START_DELAY = "15s";
-+        UN_FILE_MODE = "0600";
-         UN_FOLDER_downloads_PATH = "/srv/unpackerr";
-+        UN_WEBSERVER_UI_PASSWORD = "noauth";
-+        UN_WEBSERVER_UPSTREAMS_0 = "127.0.0.1/32";
-       };
-     };
-   };
-@@ -25,13 +28,36 @@
-       '';
-     in
-     ''
--      with subtest("Unpackerr watches the configured folder"):
-+      import json
-+
-+      def wait_for_unpackerr():
-         machine.wait_for_unit("unpackerr.service")
-+        machine.wait_for_open_port(5656)
-         machine.wait_until_succeeds("journalctl --unit unpackerr.service --invocation 0 --grep 'Watching \\(fsnotify\\): /srv/unpackerr$'")
- 
-+      def api(path, curl_args=""):
-+        return json.loads(machine.succeed(f"curl --fail --silent {curl_args} http://127.0.0.1:5656/api/{path}"))
-+
-+      with subtest("Unpackerr watches the configured folder"):
-+        wait_for_unpackerr()
-+
-       with subtest("Unpackerr extracts an archive added to the folder"):
-         machine.succeed("cp ${archive} /srv/unpackerr/test.zip")
-         machine.wait_for_file("/srv/unpackerr/test/file.txt")
-         assert machine.succeed("cat /srv/unpackerr/test/file.txt") == "unpackerr-test\n"
-+
-+      with subtest("Extracted files use the configured file mode"):
-+        mode = machine.succeed("stat --format %a /srv/unpackerr/test/file.txt").strip()
-+        assert mode == "600", f"expected mode 600, got {mode}"
-+
-+      with subtest("Settings saved through the web UI survive a restart"):
-+        general = api("config/general") | {"interval": "5m", "startDelay": "45s"}
-+        api("config/general", f"--request PUT --json '{json.dumps(general)}'")
-+        machine.succeed("systemctl restart unpackerr.service")
-+        wait_for_unpackerr()
-+        assert api("config/general/live")["interval"] == "5m", "the web UI setting was lost"
-+
-+      with subtest("Settings from Nix override settings saved through the web UI"):
-+        assert api("config/general/live")["startDelay"] == "15s", "the web UI setting overrode Nix"
-     '';
- }
+- nixos-install-tools.tests.nixos-tests.switchFromByAttrToFlake
+- nixos-install-tools.tests.nixos-tests.switchToByAttr
+:fast_forward: 45 packages blacklisted:
+
+- nixos-install-tools
+- nixos-install-tools.tests.nixos-install-help
+- nixos-install-tools.tests.nixos-tests.bcachefsEncrypted
+- nixos-install-tools.tests.nixos-tests.bcache
+- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedLatestKernel
+- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedRcKernel
+- nixos-install-tools.tests.nixos-tests.bcachefsMulti
+- nixos-install-tools.tests.nixos-tests.bcachefsSimple
+- nixos-install-tools.tests.nixos-tests.btrfsSubvolDefault
+- nixos-install-tools.tests.nixos-tests.btrfsSimple
+- nixos-install-tools.tests.nixos-tests.btrfsSubvolEscape
+- nixos-install-tools.tests.nixos-tests.btrfsSubvols
+- nixos-install-tools.tests.nixos-tests.clevisBcachefs
+- nixos-install-tools.tests.nixos-tests.clevisBcachefsFallback
+- nixos-install-tools.tests.nixos-tests.clevisLuks
+- nixos-install-tools.tests.nixos-tests.clevisLuksAskpassFallback
+- nixos-install-tools.tests.nixos-tests.clevisLuksAskpass
+- nixos-install-tools.tests.nixos-tests.clevisZfs
+- nixos-install-tools.tests.nixos-tests.clevisLuksFallback
+- nixos-install-tools.tests.nixos-tests.clevisZfsFallback
+- nixos-install-tools.tests.nixos-tests.clevisZfsParentDataset
+- nixos-install-tools.tests.nixos-tests.clevisZfsParentDatasetFallback
+- nixos-install-tools.tests.nixos-tests.encryptedFSWithKeyfile
+- nixos-install-tools.tests.nixos-tests.gptAutoRoot
+- nixos-install-tools.tests.nixos-tests.fullDiskEncryption
+- nixos-install-tools.tests.nixos-tests.grubCryptodiskLegacyBios
+- nixos-install-tools.tests.nixos-tests.luksroot
+- nixos-install-tools.tests.nixos-tests.luksroot-format1
+- nixos-install-tools.tests.nixos-tests.luksroot-format2
+- nixos-install-tools.tests.nixos-tests.lvm
+- nixos-install-tools.tests.nixos-tests.separateBoot
+- nixos-install-tools.tests.nixos-tests.separateBootZfs
+- nixos-install-tools.tests.nixos-tests.separateBootFat
+- nixos-install-tools.tests.nixos-tests.simple
+- nixos-install-tools.tests.nixos-tests.simpleLabels
+- nixos-install-tools.tests.nixos-tests.simpleProvided
+- nixos-install-tools.tests.nixos-tests.simpleSpecialised
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrub
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrubSpecialisation
+- nixos-install-tools.tests.nixos-tests.stratisRoot
+- nixos-install-tools.tests.nixos-tests.simpleUefiSystemdBoot
+- nixos-install-tools.tests.nixos-tests.switchToFlake
+- nixos-install-tools.tests.nixos-tests.swraid
+- nixos-install-tools.tests.nixos-tests.zfsroot
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 test built:
+
+- unpackerr.tests.unpackerr
+:white_check_mark: 1 package built:
+
+- unpackerr
+
+---
+### `aarch64-linux`
+:fast_forward: 1 package marked as broken and skipped:
+
+- nixos-install-tools.tests.nixos-tests.stratisRoot
+:fast_forward: 8 packages blacklisted:
+
+- nixos-install-tools
+- nixos-install-tools.tests.nixos-install-help
+- nixos-install-tools.tests.nixos-tests.gptAutoRoot
+- nixos-install-tools.tests.nixos-tests.fullDiskEncryption
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrub
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrubSpecialisation
+- nixos-install-tools.tests.nixos-tests.simpleUefiSystemdBoot
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
+
+- unpackerr
+:grey_question: 1 package not supported on this runner:
+
+- unpackerr.tests.unpackerr
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- unpackerr
+:grey_question: 1 package not supported on this runner:
+
+- unpackerr.tests.unpackerr
