@@ -1,35 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyway: 13.3.0 -> 13.14.0
-Date: Fri, 30 Oct 2026 22:57:20 +0000
-Message-ID: <581173.patch.c139c1a6195f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyway: 13.3.0 -> 13.14.0
+Date: Tue, 03 Nov 2026 10:58:01 +0000
+Message-ID: <581173.c6601919296@nixpkgs.nixlore.dev>
 In-Reply-To: <581173@nixpkgs.nixlore.dev>
 References: <581173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581173/commits/c139c1a6195f3560ac3897281d6dd6224a97097a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581173#issuecomment-6601919296
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261103105801.l005yjS88KQQ0s2rd93ndPx7tVHyvBdVJWu99fgSRRs@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
+
+Command: `nixpkgs-review pr 581173`
+Commit: [`d823510f3b59fcb4c185b5cb83827646d1e5821a`](https://github.com/NixOS/nixpkgs/commit/d823510f3b59fcb4c185b5cb83827646d1e5821a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d823510f3b59fcb4c185b5cb83827646d1e5821a..pull/581173/head))
+Merge: [`9754db55d4da74d7e149c35d671faf1e74a58d20`](https://github.com/NixOS/nixpkgs/commit/9754db55d4da74d7e149c35d671faf1e74a58d20)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41622174909/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/j3wpvsak3jpzlwj8h98c8kh72qa5glgv-flyway-13.12.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/vfakx0xl2ydbc40m3jbi57fn5hz9sg8p-flyway-13.12.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/90r3fkz9hzxybxv2v8z7cas5rgk15r23-flyway-13.12.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flyway
 
 ---
- pkgs/by-name/fl/flyway/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/fl/flyway/package.nix b/pkgs/by-name/fl/flyway/package.nix
-index 512a97b04cfd..3eaaac2f0d32 100644
---- a/pkgs/by-name/fl/flyway/package.nix
-+++ b/pkgs/by-name/fl/flyway/package.nix
-@@ -9,10 +9,10 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flyway";
--  version = "13.3.0";
-+  version = "13.14.0";
-   src = fetchurl {
-     url = "https://github.com/flyway/flyway/releases/download/flyway-${finalAttrs.version}/flyway-commandline-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-poRj8bywGc4cRqKDeJxB7zPKXUKqHwKTblZQ5Eg+1HY=";
-+    sha256 = "sha256-z2iFivYlqH78AKETuAqmr1ptjefwXXGZ3jmZwsvUmRk=";
-   };
-   nativeBuildInputs = [ makeWrapper ];
-   dontBuild = true;
+  :white_check_mark: 1 package built:
+
+- flyway
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- flyway
