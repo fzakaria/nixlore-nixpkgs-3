@@ -1,71 +1,131 @@
-From: "devmobasa" <devmobasa@users.noreply.github.com>
+From: "devmobasa" <4170275+devmobasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wayscriber: 0.9.21 -> 0.9.33, add devmobasa and PerchunPak as maintainers
-Date: Tue, 03 Nov 2026 18:29:42 +0000
-Message-ID: <582779@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] wayscriber: 0.9.21 -> 0.9.33
+Date: Tue, 03 Nov 2026 18:29:44 +0000
+Message-ID: <582779.patch.1cf6b30decec@nixpkgs.nixlore.dev>
+In-Reply-To: <582779@nixpkgs.nixlore.dev>
+References: <582779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582779/commits/1cf6b30dececdf229e33415dd1bd1ac6ea8fc73d
 X-GitHub-Login: devmobasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261103182942.FdoDjocHQlECL304wyQLEDPJbDalyl6CjLrdtiZbwo8@z>
 
-Update Wayscriber from 0.9.21 to 0.9.33 and add `devmobasa` and `PerchunPak` to `meta.maintainers`.
-
-[Release notes](https://github.com/devmobasa/wayscriber/releases/tag/v0.9.33).
-
-Required build changes.
-
-- Since 0.9.22, the default `toolbar-gtk` feature requires GTK4 and gtk4-layer-shell. Add those dependencies, Cairo, Wayland, and `wrapGAppsHook4`.
-- Version 0.9.29 lowered `rust-version` to 1.99.0 to match nixpkgs, and fixed relaunches rejecting `.wayscriber-wrapped`.
-- Version 0.9.33 is the latest upstream release, including `wayland-protocols-plasma` (pure Rust crate, no extra Nix system library needed).
-- Install the desktop entry, systemd user unit, full icon set, and `config.example.toml`. The unit substitutes Nix store paths for its shell, binary, and `PATH` (`grim`, `slurp`, `wl-clipboard`). The changelog URL uses `v`-prefixed tags.
-- Set `doCheck = false` because the test suite needs Poppler, `dbus-daemon`, `setsid`, installed fonts, and serial execution. Upstream CI runs the full suite.
-- Add `devmobasa` (upstream maintainer) to `maintainers/maintainer-list.nix` and `meta.maintainers`, and add `PerchunPak` (already in `maintainers/maintainer-list.nix`) to `meta.maintainers` while keeping `leiserfg`.
-
-Validation on `x86_64-linux` against `origin/master` (`affa21700f9d`) in `docker.io/nixos/nix:latest` (`--option sandbox false --option filter-syscalls false`).
-
-- `nix-build lib/tests/maintainers.nix --no-out-link` passed (`checked-maintainers-success`).
-- `nixfmt --check pkgs/by-name/wa/wayscriber/package.nix` passed.
-- `nix-build -A wayscriber --no-out-link` succeeded (`/nix/store/f1zm79m9h45ya99scp5qir5jhnv98wn4-wayscriber-0.9.33`).
-- `wayscriber --version` printed `wayscriber 0.9.33`.
-- Verified `bin/wayscriber` and `.wayscriber-wrapped`, `share/applications/wayscriber.desktop`, `lib/systemd/user -> ../../share/systemd/user`, `share/doc/wayscriber/config.example.toml`, and substituted paths in `wayscriber.service`.
-
-`aarch64-linux` remains untested. `wayscriber` is Linux-only, so `aarch64-darwin` was not tested. Earlier NixOS VM checks under Sway were run against `0.9.29`; they were not re-run for `0.9.33`.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform.
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable.
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update - when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition - when adding a new NixOS module.
-  - [ ] Module update - when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Gemini Neon
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/582779
-base-commit: 954fca59396ad2e9df163f52b42c90fb574aaae6
+ pkgs/by-name/wa/wayscriber/package.nix | 77 ++++++++++++++++++++++----
+ 1 file changed, 66 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/wa/wayscriber/package.nix b/pkgs/by-name/wa/wayscriber/package.nix
+index bd388a51b885..566f9a15d24f 100644
+--- a/pkgs/by-name/wa/wayscriber/package.nix
++++ b/pkgs/by-name/wa/wayscriber/package.nix
+@@ -4,33 +4,88 @@
+   fetchFromGitHub,
+   nix-update-script,
+   pkg-config,
+-  pango,
++  runtimeShell,
++  wrapGAppsHook4,
++  cairo,
++  grim,
++  gtk4,
++  gtk4-layer-shell,
+   libxkbcommon,
++  pango,
++  slurp,
++  wayland,
++  wl-clipboard,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "wayscriber";
+-  version = "0.9.21";
++  version = "0.9.33";
+ 
+   src = fetchFromGitHub {
+     owner = "devmobasa";
+     repo = "wayscriber";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-g9LFceW05miR6PyHb6p3RvB1mnhAI/V/AeAYtmGplSA=";
++    hash = "sha256-3KzXoo3Kf5lwzfVBE0df+oxXW1l0hsHABaCjYJR+FKM=";
+   };
+-  nativeBuildInputs = [ pkg-config ];
++
++  env.WAYSCRIBER_NO_UPDATE_CHECK = "1";
++
++  nativeBuildInputs = [
++    pkg-config
++    wrapGAppsHook4
++  ];
++
++  # The GTK inputs are required by the default `toolbar-gtk` feature.
+   buildInputs = [
+-    pango
++    cairo
++    gtk4
++    gtk4-layer-shell
+     libxkbcommon
++    pango
++    wayland
+   ];
+-  cargoHash = "sha256-QNzUjY3k8OLsOLzMuEKFy1xcAHVsUOQMipL0c3T7tsY=";
++
++  cargoHash = "sha256-FcvxDSYSIrqEyriCnnqa0Jlb0tM6C4Rkg1PJ4iWN47U=";
++
++  # The test suite needs poppler, dbus-daemon, setsid, and installed fonts, and
++  # upstream runs it serially because parallel render tests race in the native
++  # font stack. Upstream CI runs the full suite.
++  doCheck = false;
+ 
+   postInstall = ''
+-    install -Dm644 packaging/wayscriber.desktop -t $out/share/applications
+-    for size in 16 22 24 64 128; do
+-      install -Dm644 packaging/icons/wayscriber-$size.png \
+-        $out/share/icons/hicolor/''${size}x''${size}/apps/wayscriber.png
++    install -Dm644 packaging/wayscriber.desktop \
++      $out/share/applications/wayscriber.desktop
++    install -Dm644 packaging/wayscriber.service \
++      $out/lib/systemd/user/wayscriber.service
++    substituteInPlace $out/lib/systemd/user/wayscriber.service \
++      --replace-fail "/bin/sh" "${runtimeShell}" \
++      --replace-fail "/usr/bin/wayscriber" "$out/bin/wayscriber" \
++      --replace-fail "/usr/local/bin:/usr/bin:/bin" \
++      "/run/current-system/sw/bin:/etc/profiles/per-user/%u/bin:%h/.nix-profile/bin"
++
++    for size in 16 19 22 24 38 64 128; do
++      for category in apps status; do
++        install -Dm644 packaging/icons/wayscriber-$size.png \
++          $out/share/icons/hicolor/''${size}x''${size}/$category/wayscriber.png
++      done
+     done
++
++    install -Dm644 packaging/icons/wayscriber.svg \
++      $out/share/icons/hicolor/scalable/apps/wayscriber.svg
++    install -Dm644 packaging/icons/wayscriber-symbolic.svg \
++      $out/share/icons/hicolor/symbolic/apps/wayscriber-symbolic.svg
++  '';
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --suffix PATH : "${
++        lib.makeBinPath [
++          grim
++          slurp
++          wl-clipboard
++        ]
++      }"
++    )
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
+@@ -38,7 +93,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   meta = {
+     description = "ZoomIt-like screen annotation tool for Wayland compositors, written in Rust";
+     homepage = "https://wayscriber.com";
+-    changelog = "https://github.com/devmobasa/wayscriber/releases/tag/${finalAttrs.version}";
++    changelog = "https://github.com/devmobasa/wayscriber/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       leiserfg
