@@ -1,28 +1,24 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] omnidiff: init at 0.3.0
-Date: Mon, 02 Nov 2026 20:18:35 +0000
-Message-ID: <581923.c6587491970@nixpkgs.nixlore.dev>
-In-Reply-To: <581923@nixpkgs.nixlore.dev>
-References: <581923@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 06:08:13 +0000
+Message-ID: <581923.rc4464227037@nixpkgs.nixlore.dev>
+In-Reply-To: <581923.patch.3a2602cb380c@nixpkgs.nixlore.dev>
+References: <581923@nixpkgs.nixlore.dev> <581923.patch.3a2602cb380c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581923#issuecomment-6587491970
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581923#discussion_r4464227037
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261102201835.9ENemmeWgki0vAwAoA7HIi5gHdqkmm5hchIOWpgUOoo@z>
+Message-ID: <20261104060813.1LvcQGaMcWhnce7OUd8fAdxVLFAiFsd5DHaaUytJesU@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/om/omnidiff/package.nix b/pkgs/by-name/om/omnidiff/package.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+    changelog = "https://github.com/ivankovic/omnidiff/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+```
 
-Command: `nixpkgs-review pr 581923`
-Commit: `1a2235a6a90c9601e91fa3c89586d52493b99fb1`
+Else it would eval to smth like https://github.com/ivankovic/omnidiff/blob/refs/tags/v0.36.2/CHANGELOG.md which isn't a valid GitHub link.
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- omnidiff
+`rev` defaults too `"refs/tags/${tag}"`
