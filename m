@@ -1,84 +1,28 @@
-From: "Nima Kalantar" <nima.kalantar@focusrite.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] home-assistant-custom-components.hassette: init at 0.10.0
-Date: Wed, 04 Nov 2026 00:25:44 +0000
-Message-ID: <582923.patch.e62c1f28a4e5@nixpkgs.nixlore.dev>
-In-Reply-To: <582923@nixpkgs.nixlore.dev>
-References: <582923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.{hassette,hassette-client,hassette-wire}: init at 0.70.0
+Date: Wed, 04 Nov 2026 14:46:51 +0000
+Message-ID: <582923.rc4469004661@nixpkgs.nixlore.dev>
+In-Reply-To: <582923.patch.b63895a6983c@nixpkgs.nixlore.dev>
+References: <582923@nixpkgs.nixlore.dev> <582923.patch.b63895a6983c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923/commits/e62c1f28a4e527a213582448666964535170a030
-X-GitHub-Login: nimakalantar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#discussion_r4469004661
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261104144651.yEyZ2uFWyqwplHczNNgzfEAEAGbupzAHVhlQPYTjKfg@z>
 
-Assisted-by: pi (deepseek-v4.1-flash)
----
- .../custom-components/hassette/package.nix    | 58 +++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/hassette/package.nix
+> diff --git a/pkgs/development/python-modules/hassette-client/default.nix b/pkgs/development/python-modules/hassette-client/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "hassette-client";
+> +  version = "0.62.0";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
 
-diff --git a/pkgs/servers/home-assistant/custom-components/hassette/package.nix b/pkgs/servers/home-assistant/custom-components/hassette/package.nix
-new file mode 100644
-index 000000000000..f44f9dbc9772
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/hassette/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  buildHomeAssistantComponent,
-+  fetchFromGitHub,
-+  home-assistant,
-+  hassette-client,
-+  pytest-cov-stub,
-+  pytest-freezer,
-+  pytest-homeassistant,
-+  pytestCheckHook,
-+}:
-+
-+buildHomeAssistantComponent (finalAttrs: {
-+  owner = "NodeJSmith";
-+  domain = "hassette";
-+  version = "0.10.0";
-+
-+  src = fetchFromGitHub {
-+    inherit (finalAttrs) owner;
-+    repo = "hass-hassette";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Rk2WpP2QIvA1bgJero0H8pafFzLuxq5Yd3Pgj/0PbAs=";
-+  };
-+
-+  dependencies = [ hassette-client ];
-+
-+  # The manifest pins the client release the integration was built against, but
-+  # the integration and client release independently, and the newer client
-+  # passes the full suite.
-+  ignoreVersionRequirement = [ "hassette-client" ];
-+
-+  # Upstream's addopts pass coverage flags and a coverage gate; pytest-cov-stub
-+  # accepts them without measuring coverage. The repo-tooling tests want a git
-+  # checkout.
-+  nativeCheckInputs = [
-+    home-assistant
-+    pytest-cov-stub
-+    pytest-freezer
-+    pytest-homeassistant
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [ "tests/tools" ];
-+
-+  disabledTests = [
-+    # Upstream asserts the manifest pin equals the installed client, but nixpkgs
-+    # ignores that pin and ships a newer hassette-client.
-+    "test_tested_client_is_the_one_users_install"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/NodeJSmith/hass-hassette/releases/tag/${finalAttrs.src.tag}";
-+    description = "Integration that exposes a hassette instance's apps and devices to Home Assistant";
-+    homepage = "https://github.com/NodeJSmith/hass-hassette";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ nimakalantar ];
-+  };
-+})
+This should re-use the src from hassete and sourceRoot
