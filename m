@@ -1,12 +1,12 @@
 From: "Nima Kalantar" <nima.kalantar@focusrite.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.hassette-client: init at 0.70.0
-Date: Wed, 04 Nov 2026 00:25:42 +0000
-Message-ID: <582923.patch.b63895a6983c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.hassette: init at 0.70.0
+Date: Wed, 04 Nov 2026 00:25:43 +0000
+Message-ID: <582923.patch.78304c5ac0a1@nixpkgs.nixlore.dev>
 In-Reply-To: <582923@nixpkgs.nixlore.dev>
 References: <582923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923/commits/b63895a6983c3016faa9ca79e5903636520a05d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923/commits/78304c5ac0a12b1c5ff6665a72f3450323972ee8
 X-GitHub-Login: nimakalantar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,69 +14,185 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: pi (deepseek-v4.1-flash)
 ---
- .../hassette-client/default.nix               | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/hassette-client/default.nix
+ .../python-modules/hassette/default.nix       | 158 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 160 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hassette/default.nix
 
-diff --git a/pkgs/development/python-modules/hassette-client/default.nix b/pkgs/development/python-modules/hassette-client/default.nix
+diff --git a/pkgs/development/python-modules/hassette/default.nix b/pkgs/development/python-modules/hassette/default.nix
 new file mode 100644
-index 000000000000..d71b84dccb45
+index 000000000000..f96774e82227
 --- /dev/null
-+++ b/pkgs/development/python-modules/hassette-client/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/hassette/default.nix
+@@ -0,0 +1,158 @@
 +{
 +  lib,
 +  aiohttp,
++  aiosqlite,
++  anyio,
 +  buildPythonPackage,
-+  hassette,
++  croniter,
++  cyclopts,
++  deepdiff,
++  fair-async-rlock,
++  fastapi,
++  fetchFromGitHub,
++  frozendict,
++  glom,
++  hassette-client,
 +  hassette-wire,
-+  pydantic,
++  httpx2,
++  humanize,
++  jsonref,
++  mergedeep,
++  orjson,
++  coverage,
++  flaky,
++  jinja2,
++  packaging,
++  platformdirs,
 +  pytest-asyncio,
++  pytest-timeout,
++  pytest-xdist,
 +  pytestCheckHook,
++  pydantic,
++  pydantic-settings,
++  python-dotenv,
++  python-slugify,
++  pyyaml,
++  starlette,
++  structlog,
++  tenacity,
++  tomli-w,
++  typing-extensions,
 +  uv-build,
++  uvicorn,
++  uuid-utils,
++  watchfiles,
++  whenever,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "hassette-client";
-+  inherit (hassette) version src;
++  pname = "hassette";
++  version = "0.70.0";
 +  pyproject = true;
 +
-+  sourceRoot = "${finalAttrs.src.name}/client";
++  src = fetchFromGitHub {
++    owner = "NodeJSmith";
++    repo = "hassette";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-lbl9A3XGX8GzvIJ4m3isboK1rW7DfV5K52sWt7I0XEI=";
++  };
 +
 +  build-system = [ uv-build ];
 +
++  # Upstream caps cyclopts at <5.6, but nixpkgs ships 5.7.x, which it works with.
++  pythonRelaxDeps = [ "cyclopts" ];
++
 +  dependencies = [
 +    aiohttp
++    aiosqlite
++    anyio
++    croniter
++    cyclopts
++    deepdiff
++    fair-async-rlock
++    fastapi
++    frozendict
++    glom
++    hassette-client
 +    hassette-wire
++    httpx2
++    humanize
++    jsonref
++    mergedeep
++    orjson
++    packaging
++    platformdirs
 +    pydantic
-+  ];
++    pydantic-settings
++    python-dotenv
++    python-slugify
++    starlette
++    structlog
++    tenacity
++    tomli-w
++    typing-extensions
++    uuid-utils
++    uvicorn
++    watchfiles
++    whenever
++  ]
++  ++ uvicorn.optional-dependencies.standard;
 +
 +  nativeCheckInputs = [
++    # tests/conftest.py loads tests.coverage_integrity even for non-coverage runs,
++    # and it imports coverage unconditionally.
++    coverage
++    flaky
++    jinja2
 +    pytest-asyncio
++    pytest-timeout
++    pytest-xdist
 +    pytestCheckHook
++    pyyaml
 +  ];
 +
-+  pythonImportsCheck = [ "hassette_client" ];
++  # The repo's codegen tool is imported by the generating/parity tests.
++  preCheck = ''
++    export PYTHONPATH="$PWD/codegen/src''${PYTHONPATH:+:$PYTHONPATH}"
++  '';
++
++  # The rest of the tree is repo tooling rather than the framework: those tests
++  # shell out to uv, gh and pyright, or need the npm-built SPA, Docker and
++  # mkdocs.
++  disabledTestPaths = [
++    "tests/e2e"
++    "tests/integration/test_coverage_integrity.py"
++    "tests/integration/test_drift_check.py"
++    "tests/integration/test_ha_dev_canary.py"
++    "tests/integration/test_packaging.py"
++    "tests/integration/test_seed_db.py"
++    "tests/integration/web_api/test_spa_base.py"
++    "tests/unit/test_addon_discovery_announce.py"
++    "tests/unit/test_pyright_probe.py"
++    "tests/unit/test_recording_sync_facade_generation.py"
++    "tests/unit/tools"
++  ];
++
++  disabledTests = [
++    # Requires pyright, which the other pyright probes also use.
++    "test_pyright_narrows_numeric_sensor_state_value_but_not_sensor_state"
++  ];
++
++  disabledTestMarks = [
++    "docker"
++    "e2e"
++    "system"
++    "system_destructive"
++  ];
++
++  pythonImportsCheck = [ "hassette" ];
 +
 +  meta = {
-+    description = "Client for the hassette web API";
-+    homepage = "https://github.com/NodeJSmith/hassette/tree/main/client";
 +    changelog = "https://github.com/NodeJSmith/hassette/blob/v${finalAttrs.version}/CHANGELOG.md";
++    description = "Async framework for building Home Assistant automations";
++    homepage = "https://github.com/NodeJSmith/hassette";
 +    license = lib.licenses.mit;
++    mainProgram = "hassette";
 +    maintainers = with lib.maintainers; [ nimakalantar ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 530a237380c6..4afdb58eec49 100644
+index 4afdb58eec49..d4a2ab78ecf6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -7601,6 +7601,8 @@ self: super: with self; {
  
    hass-splunk = callPackage ../development/python-modules/hass-splunk { };
  
-+  hassette-client = callPackage ../development/python-modules/hassette-client { };
++  hassette = callPackage ../development/python-modules/hassette { };
 +
-   hassette-wire = callPackage ../development/python-modules/hassette-wire { };
+   hassette-client = callPackage ../development/python-modules/hassette-client { };
  
-   hassil = callPackage ../development/python-modules/hassil { };
+   hassette-wire = callPackage ../development/python-modules/hassette-wire { };
