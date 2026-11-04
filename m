@@ -1,19 +1,18 @@
-From: "mdnix" <mdnix@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] topf: init at 0.7.0
-Date: Wed, 04 Nov 2026 21:48:06 +0000
-Message-ID: <559285.c6642962328@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2026 22:03:08 +0000
+Message-ID: <559285.r5776504051@nixpkgs.nixlore.dev>
 In-Reply-To: <559285@nixpkgs.nixlore.dev>
 References: <559285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559285#issuecomment-6642962328
-X-GitHub-Login: mdnix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559285#pullrequestreview-5776504051
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261104214806.rVi4oFSIFDwvDE1stpKIxEYgd-vX_xoZJ7DAoaoY_Po@z>
+Message-ID: <20261104220308.rKI96PkCv8XL9PqUyGvaJ0fy6Yw_3Kew8x1ZD1z3930@z>
 
-Thanks @AlienAscension for the info. I just bumped it to 0.6.2. Instead of `buildGoModule.override { go = go_1_27; }`, I used `buildGo127Module`.
+Approved.
 
-cc @gaelj @ddogfoodd kindly asking for another re-review :) 
-Would be great to get this merged.
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
