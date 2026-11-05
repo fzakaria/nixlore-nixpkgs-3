@@ -1,40 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] grype: 0.123.0 -> 0.124.0
-Date: Thu, 05 Nov 2026 21:31:32 +0000
-Message-ID: <583792.patch.ab09c2f43165@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] automatic-timezoned: 2.0.178 -> 2.0.181
+Date: Thu, 05 Nov 2026 21:31:33 +0000
+Message-ID: <583792.patch.28723e6fb196@nixpkgs.nixlore.dev>
 In-Reply-To: <583792@nixpkgs.nixlore.dev>
 References: <583792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583792/commits/ab09c2f431654cec5fb2cf5845de3c760d3ff5d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583792/commits/28723e6fb19653e2b713eac7ebc6dd8d0656c5b0
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/grype/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/au/automatic-timezoned/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gr/grype/package.nix b/pkgs/by-name/gr/grype/package.nix
-index c0126c983ee4..11060686af25 100644
---- a/pkgs/by-name/gr/grype/package.nix
-+++ b/pkgs/by-name/gr/grype/package.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/by-name/au/automatic-timezoned/package.nix b/pkgs/by-name/au/automatic-timezoned/package.nix
+index 669a1d225eb2..c3a30fde5b32 100644
+--- a/pkgs/by-name/au/automatic-timezoned/package.nix
++++ b/pkgs/by-name/au/automatic-timezoned/package.nix
+@@ -7,7 +7,7 @@
  
- buildGoModule (finalAttrs: {
-   pname = "grype";
--  version = "0.123.0";
-+  version = "0.124.0";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "automatic-timezoned";
+-  version = "2.0.178";
++  version = "2.0.181";
  
-   __darwinAllowLocalNetworking = true;
+   __structuredAttrs = true;
  
-@@ -20,7 +20,7 @@ buildGoModule (finalAttrs: {
-     owner = "anchore";
-     repo = "grype";
+@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "maxbrunet";
+     repo = "automatic-timezoned";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-iU3PPYJHckE+7cSdupZMQcJ8PjHwyot4olNhzvuqrBw=";
-+    hash = "sha256-gWLPzVTne1rJXv4I3cniJ70zAh5xk7f4VzCfhkpSBGM=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
+-    hash = "sha256-a7siN8yaIefDP1R+sGK0XVLizlWWPQ1IFBUHf3/iJOo=";
++    hash = "sha256-g4EVtgtzD9MV2EH/zgRgc1vqL5d5s5dbgXysOVeNNZI=";
+   };
+ 
+-  cargoHash = "sha256-mP7lUzHdgUYSN1ZoOItetV5OHA++cjF6wiYE2My9x+4=";
++  cargoHash = "sha256-qlpoEPYA5jIazjbQ/mhdokI/2ou3LqF9PQPeQ5CxFAk=";
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
