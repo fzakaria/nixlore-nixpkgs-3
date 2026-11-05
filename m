@@ -1,86 +1,92 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] libretro.panda3ds: init at 0-unstable-2026-12-11
-Date: Thu, 05 Nov 2026 21:30:32 +0000
-Message-ID: <583792.patch.860ec58da5ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python3Packages.lerobot: 0.7.0 -> 0.7.1
+Date: Thu, 05 Nov 2026 21:30:33 +0000
+Message-ID: <583792.patch.4690194af88f@nixpkgs.nixlore.dev>
 In-Reply-To: <583792@nixpkgs.nixlore.dev>
 References: <583792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583792/commits/860ec58da5ea7f2eb9f7fc234e6de4da0f4b4632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583792/commits/4690194af88ff84a0bf4906feb2a6534c3048942
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
----
- .../li/libretroPackages/cores/panda3ds.nix    | 46 +++++++++++++++++++
- pkgs/by-name/li/libretroPackages/packages.nix |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/li/libretroPackages/cores/panda3ds.nix
+Diff: https://github.com/huggingface/lerobot/compare/v0.7.0...v0.7.1
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/panda3ds.nix b/pkgs/by-name/li/libretroPackages/cores/panda3ds.nix
-new file mode 100644
-index 000000000000..146a1f4d4376
---- /dev/null
-+++ b/pkgs/by-name/li/libretroPackages/cores/panda3ds.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  stdenv,
-+  cmake,
-+  darwin,
-+  fetchFromGitHub,
-+  libx11,
-+  mkLibretroCore,
-+  SDL2,
-+}:
-+mkLibretroCore {
-+  core = "panda3ds";
-+  version = "0-unstable-2026-12-11";
-+
-+  src = fetchFromGitHub {
-+    owner = "wheremyfoodat";
-+    repo = "Panda3DS";
-+    rev = "0e9550ec072e9236edb883349f97b96d60a24822";
-+    fetchSubmodules = true;
-+    hash = "sha256-MP7sfIxXp0+os3z82gbS9y7u0AxAKmO0FWywAn8+VGY=";
-+  };
-+
-+  extraNativeBuildInputs = [
-+    cmake
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.bootstrap_cmds ];
-+  extraBuildInputs = [ SDL2 ] ++ lib.optionals stdenv.hostPlatform.isLinux [ libx11 ];
-+  makefile = "Makefile";
-+  makeFlags = [ "panda3ds_libretro" ];
-+  cmakeFlags = [
-+    # Same options as upstream's libretro builds, plus the system SDL2
-+    (lib.cmakeBool "BUILD_LIBRETRO_CORE" true)
-+    (lib.cmakeBool "ENABLE_DISCORD_RPC" false)
-+    (lib.cmakeBool "ENABLE_LUAJIT" false)
-+    (lib.cmakeBool "ENABLE_METAL" false)
-+    (lib.cmakeBool "ENABLE_USER_BUILD" true)
-+    (lib.cmakeBool "ENABLE_VULKAN" false)
-+    (lib.cmakeBool "USE_SYSTEM_SDL2" true)
-+  ];
-+
-+  meta = {
-+    description = "Port of Panda3DS to libretro";
-+    homepage = "https://github.com/wheremyfoodat/Panda3DS";
-+    license = lib.licenses.gpl3Only;
-+  };
-+}
-diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
-index 9850df8b27f2..e1f8b32185c2 100644
---- a/pkgs/by-name/li/libretroPackages/packages.nix
-+++ b/pkgs/by-name/li/libretroPackages/packages.nix
-@@ -160,6 +160,8 @@ lib.makeScope newScope (self: {
+Changelog: https://github.com/huggingface/lerobot/releases/tag/v0.7.1
+---
+ .../python-modules/lerobot/default.nix        | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/lerobot/default.nix b/pkgs/development/python-modules/lerobot/default.nix
+index f5925c247703..c2a08d59291e 100644
+--- a/pkgs/development/python-modules/lerobot/default.nix
++++ b/pkgs/development/python-modules/lerobot/default.nix
+@@ -36,14 +36,14 @@
  
-   opera = self.callPackage ./cores/opera.nix { };
+ buildPythonPackage (finalAttrs: {
+   pname = "lerobot";
+-  version = "0.7.0";
++  version = "0.7.1";
+   pyproject = true;
  
-+  panda3ds = self.callPackage ./cores/panda3ds.nix { };
-+
-   parallel-n64 = self.callPackage ./cores/parallel-n64.nix { };
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = "lerobot";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2NUijbKINcC1p+lSnLHMiKYl+0DZKxFHX5vFr25vlS4=";
++    hash = "sha256-C2PFbB+doULt56ZqXSMYoy+cQjEvpCwSGMtpLsXSU18=";
+   };
  
-   pd777 = self.callPackage ./cores/pd777.nix { };
+   patches = [
+@@ -58,10 +58,6 @@ buildPythonPackage (finalAttrs: {
+   ];
+   dontUseCmakeConfigure = true;
+ 
+-  pythonRelaxDeps = [
+-    "cmake"
+-    "numpy"
+-  ];
+   dependencies = [
+     cmake
+     draccus
+@@ -104,7 +100,12 @@ buildPythonPackage (finalAttrs: {
+     "test_make_env_from_hub_with_trust"
+     "test_policy_defaults"
+     "test_save_and_load_pretrained"
++    "test_save_pretrained_sharded_artifact"
+     "test_save_pretrained_single_file_artifact"
++    "test_sharded_load_gives_the_policy_hook_the_whole_checkpoint_once"
++    "test_sharded_load_keeps_the_hook_strictness_for_shape_mismatches"
++    "test_sharded_load_satisfies_a_hook_that_checks_completeness"
++    "test_sharded_load_without_a_hook_streams_the_shards"
+ 
+     # Hang indefinitely
+     "test_aggregate_datasets"
+@@ -124,6 +125,9 @@ buildPythonPackage (finalAttrs: {
+     "test_reencode_video"
+     "test_reencode_video_trim_window"
+     "test_returns_all_stream_fields"
++    # PyAV cannot open the generated .ffconcat manifest for the encoded_videos
++    # fixtures: [Errno 1094995529] Invalid data found when processing input
++    "test_special_characters_in_paths"
+     "test_stream_copy_declines_open_gop_keyframes"
+     "test_stream_derived_keys_take_precedence_over_config"
+     "test_three_clips_frame_count"
+@@ -144,13 +148,14 @@ buildPythonPackage (finalAttrs: {
+ 
+     # RuntimeError: --docker=true builds simulator images from a LeRobot source checkout
+     "test_docker_launch_builds_a_local_envhub_directory"
++    "test_docker_launch_builds_the_repository_image_first"
+     "test_docker_launch_selects_backend_from_overridden_config"
+     "test_docker_launch_serves_an_envhub_repository"
+ 
+     # RuntimeError: OpenCVCamera(/build/source/tests/artifacts/cameras/image_480x270.png) read failed
+     "test_async_read"
+     "test_color_mode_conversion"
+-    "test_fourcc_with_camer"
++    "test_fourcc_with_camera"
+     "test_read"
+     "test_rotation"
+   ]
