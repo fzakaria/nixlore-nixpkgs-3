@@ -1,20 +1,18 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/36] ski: init at 0.8.1
-Date: Sun, 01 Nov 2026 18:28:44 +0000
-Message-ID: <581531.r5729595348@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2026 19:51:38 +0000
+Message-ID: <581531.r5791130332@nixpkgs.nixlore.dev>
 In-Reply-To: <581531@nixpkgs.nixlore.dev>
 References: <581531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581531#pullrequestreview-5729595348
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581531#pullrequestreview-5791130332
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261101182844.wwQ0SKwBqoDR1uCNrHkx8I-yZTc1oAqAGifuV3uRL_4@z>
+Message-ID: <20261105195138.6IbLk6KTZ9Og2Y2qdqaBOa5bAHftZjzUeAvzcsuju4Y@z>
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
