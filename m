@@ -1,38 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispers" <vcs@whispers.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] osdlyrics: 0.6.1 -> 0.6.2
-Date: Thu, 05 Nov 2026 21:31:07 +0000
-Message-ID: <583792.patch.d00cc5d5cc43@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] erlang: systemd -> systemdLibs
+Date: Thu, 05 Nov 2026 21:31:08 +0000
+Message-ID: <583792.patch.350730d79302@nixpkgs.nixlore.dev>
 In-Reply-To: <583792@nixpkgs.nixlore.dev>
 References: <583792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583792/commits/d00cc5d5cc437cc7c86c5155600e815cf06e8570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583792/commits/350730d79302d2b22effd952d7e3a54a6489efc4
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osdlyrics/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+epmd, the only thing in erlang which has a systemd dependency, only uses
+libsystemd. since the top-level `systemd` is going away, we want to have
+this explicitly select `systemdLibs` accordingly.
 
-diff --git a/pkgs/by-name/os/osdlyrics/package.nix b/pkgs/by-name/os/osdlyrics/package.nix
-index 9e10ca0fabb9..3759e2b69775 100644
---- a/pkgs/by-name/os/osdlyrics/package.nix
-+++ b/pkgs/by-name/os/osdlyrics/package.nix
-@@ -22,13 +22,13 @@
+autoconf reference:
+- https://github.com/erlang/otp/blob/1e6efc923178b325414e23094f1a87053c28c5a1/erts/configure.ac#L325-L328
+- https://github.com/erlang/otp/blob/1e6efc923178b325414e23094f1a87053c28c5a1/erts/configure.ac#L1869-L1894
+
+also looked through the source for systemd-related things and saw
+nothing that would indicate usage of the binaries. diffoscope does show
+some differences, but only due to the changes of the store paths for
+systemd. nothing looks like this should cause breakage.
+---
+ pkgs/development/interpreters/erlang/generic-builder.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
+index d320647360d1..cb71041bc2f7 100644
+--- a/pkgs/development/interpreters/erlang/generic-builder.nix
++++ b/pkgs/development/interpreters/erlang/generic-builder.nix
+@@ -38,7 +38,7 @@
+   perl,
+   runtimeShell,
+   stdenv,
+-  systemd,
++  systemdLibs,
+   unixodbc,
+   wrapGAppsHook3,
+   wxwidgets_3_2,
+@@ -68,7 +68,7 @@ let
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "osdlyrics";
--  version = "0.6.1";
-+  version = "0.6.2";
+   enableSystemd =
+     if (systemdSupport == null) then
+-      lib.meta.availableOn stdenv.hostPlatform systemd
++      lib.meta.availableOn stdenv.hostPlatform systemdLibs
+     else
+       systemdSupport;
  
-   src = fetchFromGitHub {
-     owner = "osdlyrics";
-     repo = "osdlyrics";
-     tag = finalAttrs.version;
--    hash = "sha256-POQMCNjVIG4iuOKPteIp0pPmT6MMLyQifoXyn3dav68=";
-+    hash = "sha256-3t6CrjFe0Z5PU9+oaiUjpsJomlnL7kRWOaJgoBVD6wk=";
-   };
+@@ -111,7 +111,7 @@ stdenv.mkDerivation {
+   ++ optionals wxSupport wxPackages2
+   ++ optionals odbcSupport [ unixodbc ]
+   ++ optionals javacSupport [ openjdk11 ]
+-  ++ optionals enableSystemd [ systemd ];
++  ++ optionals enableSystemd [ systemdLibs ];
  
-   nativeBuildInputs = [
+   # disksup requires a shell
+   postPatch = ''
