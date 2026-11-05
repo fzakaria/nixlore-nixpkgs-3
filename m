@@ -1,32 +1,44 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.tf-keras: pin to 2.22.0 as 2.22.1 was not released
-Date: Thu, 05 Nov 2026 21:30:45 +0000
-Message-ID: <583792.patch.81e536f0109d@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.aioprocessing: use finalAttrs
+Date: Thu, 05 Nov 2026 21:30:46 +0000
+Message-ID: <583792.patch.12355a460121@nixpkgs.nixlore.dev>
 In-Reply-To: <583792@nixpkgs.nixlore.dev>
 References: <583792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583792/commits/81e536f0109df4e63c29d78bf37a1b7b85aaf2ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583792/commits/12355a46012187bdba4ad37079291923ac58f36a
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tf-keras/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/aioprocessing/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tf-keras/default.nix b/pkgs/development/python-modules/tf-keras/default.nix
-index bbcc54a9e22d..9c4618bd15d0 100644
---- a/pkgs/development/python-modules/tf-keras/default.nix
-+++ b/pkgs/development/python-modules/tf-keras/default.nix
-@@ -18,7 +18,8 @@
+diff --git a/pkgs/development/python-modules/aioprocessing/default.nix b/pkgs/development/python-modules/aioprocessing/default.nix
+index 98cb91b6e1ae..16c75d606abf 100644
+--- a/pkgs/development/python-modules/aioprocessing/default.nix
++++ b/pkgs/development/python-modules/aioprocessing/default.nix
+@@ -5,13 +5,13 @@
+   flit-core,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "tf-keras";
--  inherit (tensorflow) version;
-+  # inherit (tensorflow) version;
-+  version = "2.22.0"; # TODO: no tags yet for 2.22.1
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "aioprocessing";
+   version = "2.0.1";
    pyproject = true;
  
    src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-/gHHsaOMeBaGEdMEDnPZMDbDt8imSdY23J7Xo7ybG6I=";
+   };
+ 
+@@ -30,4 +30,4 @@ buildPythonPackage rec {
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [ uskudnik ];
+   };
+-}
++})
