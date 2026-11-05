@@ -1,39 +1,47 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] retroarch-bare: add libretro-database to the wrapper
-Date: Thu, 05 Nov 2026 21:30:35 +0000
-Message-ID: <583792.patch.5507c3d16170@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] mirrord: 3.298.0 -> 3.301.1
+Date: Thu, 05 Nov 2026 21:30:36 +0000
+Message-ID: <583792.patch.6fe9583aada0@nixpkgs.nixlore.dev>
 In-Reply-To: <583792@nixpkgs.nixlore.dev>
 References: <583792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583792/commits/5507c3d161700613f8d409f871f33dff5164479d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583792/commits/6fe9583aada0e806e6958b4bd85f7f73dd3fbaf6
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-6)
 ---
- pkgs/by-name/re/retroarch-bare/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/mi/mirrord/manifest.json | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/re/retroarch-bare/package.nix b/pkgs/by-name/re/retroarch-bare/package.nix
-index 87a2ea1dbb7a..21627e76c92a 100644
---- a/pkgs/by-name/re/retroarch-bare/package.nix
-+++ b/pkgs/by-name/re/retroarch-bare/package.nix
-@@ -41,6 +41,7 @@
-   # wrapper deps
-   libretro,
-   libretro-core-info,
-+  libretro-database,
-   retroarch-assets,
-   retroarch-bare,
-   retroarch-joypad-autoconfig,
-@@ -174,6 +175,7 @@ stdenv.mkDerivation (finalAttrs: {
-           ;
-         settings = {
-           assets_directory = "${retroarch-assets}/share/retroarch/assets";
-+          content_database_path = "${libretro-database}/share/libretro/database/rdb";
-           joypad_autoconfig_dir = "${retroarch-joypad-autoconfig}/share/libretro/autoconfig";
-           libretro_info_path = "${libretro-core-info}/share/retroarch/cores";
-         }
+diff --git a/pkgs/by-name/mi/mirrord/manifest.json b/pkgs/by-name/mi/mirrord/manifest.json
+index ad22bff98168..1ad844ed9bc4 100644
+--- a/pkgs/by-name/mi/mirrord/manifest.json
++++ b/pkgs/by-name/mi/mirrord/manifest.json
+@@ -1,17 +1,17 @@
+ {
+-  "version": "3.298.0",
++  "version": "3.301.1",
+   "assets": {
+     "x86_64-linux": {
+-      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.298.0/mirrord_linux_x86_64",
+-      "hash": "sha256-XqSSAGHjKiy6apceTLa4IqeFUT1IVe+1PLfA/nURe7c="
++      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.301.1/mirrord_linux_x86_64",
++      "hash": "sha256-eMz3bAaciIYrzGbHPVeMoj5Do8T3xHZGNkZdsymLqmM="
+     },
+     "aarch64-linux": {
+-      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.298.0/mirrord_linux_aarch64",
+-      "hash": "sha256-E/gY3D001R/FjfRL3IrLPUt581aBGvfExQflPsyUTD4="
++      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.301.1/mirrord_linux_aarch64",
++      "hash": "sha256-SBqDZAXKYidUZdIpU1niygAX3OxYExGPJlIq4I8RTJw="
+     },
+     "aarch64-darwin": {
+-      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.298.0/mirrord_mac_universal",
+-      "hash": "sha256-CO4Up9sCtwAVKJtWS6yCA0wFnAzwww2NY0lhkNZdhFI="
++      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.301.1/mirrord_mac_universal",
++      "hash": "sha256-lzbXuLUy4R19pLMqGt6/4pkKNHmZTskIe1oDhlNJTUo="
+     }
+   }
+ }
