@@ -1,194 +1,171 @@
 From: "kleinbem" <martin.kleinberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] nixos/mesh-llm: add plugins option
-Date: Thu, 05 Nov 2026 10:37:32 +0000
-Message-ID: <583566.patch.14d8e3e121fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] mesh-llmPlugins: test that every plugin starts with mesh-llm
+Date: Thu, 05 Nov 2026 10:37:33 +0000
+Message-ID: <583566.patch.3d902d0a3fd1@nixpkgs.nixlore.dev>
 In-Reply-To: <583566@nixpkgs.nixlore.dev>
 References: <583566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583566/commits/14d8e3e121fd596f626cf8b708bfdf6144eedaf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583566/commits/3d902d0a3fd1deb961a8cac7157e7b6e40d1f189
 X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Antigravity (gemini-2.5-pro)
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- nixos/modules/services/misc/mesh-llm.md  | 24 ++++++-----
- nixos/modules/services/misc/mesh-llm.nix | 51 ++++++++++++++++++++++--
- nixos/tests/mesh-llm.nix                 | 24 +++++++++++
- 3 files changed, 86 insertions(+), 13 deletions(-)
+ pkgs/by-name/me/mesh-llm/package.nix          |  3 +
+ .../me/mesh-llm/plugins/capsules/package.nix  |  2 +
+ .../plugins/openai-endpoint/package.nix       |  4 +
+ .../me/mesh-llm/plugins/starts-test.nix       | 79 +++++++++++++++++++
+ 4 files changed, 88 insertions(+)
+ create mode 100644 pkgs/by-name/me/mesh-llm/plugins/starts-test.nix
 
-diff --git a/nixos/modules/services/misc/mesh-llm.md b/nixos/modules/services/misc/mesh-llm.md
-index a8219ea72669..f8fd8a7e9313 100644
---- a/nixos/modules/services/misc/mesh-llm.md
-+++ b/nixos/modules/services/misc/mesh-llm.md
-@@ -129,22 +129,28 @@ Keep the file in a secret manager instead, such as sops-nix or agenix.
- `mesh-llm auth status` shows the owner ID.
- The service doesn't start if it can't load the keystore.
- For an encrypted keystore, set `MESH_LLM_OWNER_PASSPHRASE` in one of the [](#opt-services.mesh-llm.environmentFiles).
--When [](#opt-services.mesh-llm.settings) is set, the service rewrites the configuration at every start, and changes saved in the console last only until then.
-+When [](#opt-services.mesh-llm.settings) or [](#opt-services.mesh-llm.plugins) is set, the service rewrites the configuration at every start, and changes saved in the console last only until then.
+diff --git a/pkgs/by-name/me/mesh-llm/package.nix b/pkgs/by-name/me/mesh-llm/package.nix
+index 5615a267f128..89b34018c0fc 100644
+--- a/pkgs/by-name/me/mesh-llm/package.nix
++++ b/pkgs/by-name/me/mesh-llm/package.nix
+@@ -6,6 +6,7 @@
+   fetchFromGitHub,
+   fetchPnpmDeps,
+   cacert,
++  callPackage,
+   aws-lc,
+   makeBinaryWrapper,
+   nodejs,
+@@ -225,6 +226,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       # Upstream's package QA (Mesh-LLM/mesh-packaging): mesh-llm lists the
+       # bundle it is built with.
+       runtime-discovery = runtimeDiscovery finalAttrs.finalPackage runtime;
++      # Every plugin of mesh-llmPlugins starts with this mesh-llm.
++      plugins = callPackage ./plugins/starts-test.nix { mesh-llm = finalAttrs.finalPackage; };
+       # Upstream's package QA (Mesh-LLM/mesh-packaging): a client reaches
+       # readiness offline and stops cleanly on SIGINT.
+       client-ready =
+diff --git a/pkgs/by-name/me/mesh-llm/plugins/capsules/package.nix b/pkgs/by-name/me/mesh-llm/plugins/capsules/package.nix
+index f5710b249da2..74bdf718377b 100644
+--- a/pkgs/by-name/me/mesh-llm/plugins/capsules/package.nix
++++ b/pkgs/by-name/me/mesh-llm/plugins/capsules/package.nix
+@@ -7,6 +7,7 @@
+   pkg-config,
+   sqlite,
+   nix-update-script,
++  mesh-llm,
+ }:
  
- ## Add plugins {#module-services-mesh-llm-plugins}
+ let
+@@ -69,6 +70,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # The name the plugin reports to the host, which must match its [[plugin]] entry.
+     pluginName = "capsules";
+     updateScript = nix-update-script { };
++    tests.starts = mesh-llm.tests.plugins;
+   };
  
--Add plugins as `[[plugin]]` entries in [](#opt-services.mesh-llm.settings), with `command` pointing at the plugin's executable.
-+Add plugins from `pkgs.mesh-llmPlugins` to [](#opt-services.mesh-llm.plugins).
-+Further settings for a plugin go in a `plugin` entry of [](#opt-services.mesh-llm.settings) with the same `name`: host settings such as `startup` at the top, the plugin's own settings, such as `url`, under `settings`.
-+MeshLLM checks those against the settings the plugin declares, and refuses a plugin's own setting at the top of the entry and `settings` together with `args`.
-+Plugins that read environment variables get them from [](#opt-services.mesh-llm.environmentFiles).
- Connect an existing OpenAI-compatible server with the `openai-endpoint` plugin:
+   meta = {
+diff --git a/pkgs/by-name/me/mesh-llm/plugins/openai-endpoint/package.nix b/pkgs/by-name/me/mesh-llm/plugins/openai-endpoint/package.nix
+index dfc03a2c3e28..af9d24021711 100644
+--- a/pkgs/by-name/me/mesh-llm/plugins/openai-endpoint/package.nix
++++ b/pkgs/by-name/me/mesh-llm/plugins/openai-endpoint/package.nix
+@@ -7,6 +7,7 @@
+   pkg-config,
+   openssl,
+   nix-update-script,
++  mesh-llm,
+ }:
  
- ```nix
-+{ pkgs, ... }:
- {
--  services.mesh-llm.settings.plugin = [
--    {
--      name = "openai-endpoint";
--      command = "/path/to/openai-endpoint";
--      url = "http://127.0.0.1:8000/v1";
--    }
--  ];
-+  services.mesh-llm = {
-+    plugins = [ pkgs.mesh-llmPlugins.openai-endpoint ];
-+    settings.plugin = [
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -34,6 +35,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # The name the plugin reports to the host, which must match its [[plugin]] entry.
+     pluginName = "openai-endpoint";
+     updateScript = nix-update-script { };
++    # Without a server URL the plugin has nothing to attach and the test node has no server.
++    testSettings.settings.url = "http://127.0.0.1:8000/v1";
++    tests.starts = mesh-llm.tests.plugins;
+   };
+ 
+   meta = {
+diff --git a/pkgs/by-name/me/mesh-llm/plugins/starts-test.nix b/pkgs/by-name/me/mesh-llm/plugins/starts-test.nix
+new file mode 100644
+index 000000000000..03963aca91f4
+--- /dev/null
++++ b/pkgs/by-name/me/mesh-llm/plugins/starts-test.nix
+@@ -0,0 +1,79 @@
++# Starts mesh-llm offline with every plugin of mesh-llmPlugins, configured as
++# services.mesh-llm.plugins does, and waits until the host reports each running.
++{
++  lib,
++  runCommand,
++  formats,
++  curl,
++  jq,
++  mesh-llm,
++  mesh-llmPlugins,
++}:
++
++let
++  plugins = lib.filter lib.isDerivation (lib.attrValues mesh-llmPlugins);
++  names = map (p: p.pluginName) plugins;
++  # Darwin builds share the network. Ports from mesh-llm and the plugins keep
++  # any other version of this test off this one's ports.
++  inputs = builtins.unsafeDiscardStringContext (toString ([ mesh-llm ] ++ plugins));
++  offset = lib.mod (lib.fromHexString (
++    builtins.substring 0 4 (builtins.hashString "sha256" inputs)
++  )) 1000;
++  port = base: toString (base + offset);
++  config = (formats.toml { }).generate "mesh-llm-config.toml" {
++    version = 1;
++    plugin = map (
++      p:
 +      {
-+        name = "openai-endpoint";
-+        settings.url = "http://127.0.0.1:8000/v1";
++        name = p.pluginName;
++        command = lib.getExe p;
 +      }
-+    ];
++      # What a plugin needs to start at all, such as the URL of its server.
++      // p.testSettings or { }
++    ) plugins;
 +  };
- }
- ```
- 
-diff --git a/nixos/modules/services/misc/mesh-llm.nix b/nixos/modules/services/misc/mesh-llm.nix
-index ef7a73e598ce..b58070d7ef39 100644
---- a/nixos/modules/services/misc/mesh-llm.nix
-+++ b/nixos/modules/services/misc/mesh-llm.nix
-@@ -10,7 +10,33 @@ let
-   cfg = config.services.mesh-llm;
- 
-   settingsFormat = pkgs.formats.toml { };
--  configFile = settingsFormat.generate "mesh-llm-config.toml" cfg.settings;
-+  # Each package in `plugins` becomes a `[[plugin]]` entry. An entry with the
-+  # same name in `settings.plugin` is merged into it, so per-plugin settings
-+  # such as `settings.url` stay in `settings`.
-+  # The same package from two modules would give two entries, which MeshLLM refuses.
-+  plugins = lib.unique cfg.plugins;
-+  pluginName =
-+    p:
-+    p.pluginName
-+      or (throw "services.mesh-llm.plugins: ${lib.getName p} has no passthru.pluginName; add it as a [[plugin]] entry in services.mesh-llm.settings instead");
-+  manualPlugins = cfg.settings.plugin or [ ];
-+  manualPlugin = name: lib.findFirst (entry: (entry.name or null) == name) { } manualPlugins;
-+  packagedPlugins = map (
-+    p:
-+    {
-+      name = pluginName p;
-+      command = lib.getExe p;
++in
++runCommand "mesh-llm-plugins-start"
++  {
++    nativeBuildInputs = [
++      mesh-llm
++      curl
++      jq
++    ];
++    # The node binds its API, console and mesh ports on localhost.
++    __darwinAllowLocalNetworking = true;
++    # On Darwin, iroh's interface detection reads ICU data from the system, as for mesh-llm.
++    sandboxProfile = ''
++      (allow file-read* (subpath "/usr/share/icu"))
++    '';
++  }
++  ''
++    export HOME=$TMPDIR/home XDG_CACHE_HOME=$TMPDIR/cache XDG_CONFIG_HOME=$TMPDIR/config
++    export XDG_STATE_HOME=$TMPDIR/state MESH_LLM_NATIVE_RUNTIME_CACHE_DIR=$TMPDIR/runtimes
++    export MESH_LLM_NO_RUNTIME_DOWNLOAD=1
++    install -D -m 0600 ${config} $HOME/.mesh-llm/config.toml
++    mesh-llm serve --headless --log-format json \
++      --port ${port 21000} --console ${port 23000} --bind-port ${port 25000} > serve.jsonl 2>&1 &
++    pid=$!
++    trap '[ -e $out ] || cat serve.jsonl' EXIT
++    running() {
++      curl -fsS http://127.0.0.1:${port 23000}/api/plugins \
++        | jq -e --arg n "$1" 'map(select(.name == $n))[0].status == "running"' > /dev/null
 +    }
-+    // manualPlugin (pluginName p)
-+  ) plugins;
-+  packagedNames = map pluginName plugins;
-+  finalSettings =
-+    cfg.settings
-+    // lib.optionalAttrs (plugins != [ ]) {
-+      plugin =
-+        packagedPlugins ++ lib.filter (entry: !(lib.elem (entry.name or null) packagedNames)) manualPlugins;
-+    };
-+  configFile = settingsFormat.generate "mesh-llm-config.toml" finalSettings;
- in
- {
-   options.services.mesh-llm = {
-@@ -23,6 +49,22 @@ in
-       '';
-     };
- 
-+    plugins = lib.mkOption {
-+      type = lib.types.listOf lib.types.package;
-+      default = [ ];
-+      example = lib.literalExpression "[ pkgs.mesh-llmPlugins.openai-endpoint ]";
-+      description = ''
-+        Plugin packages to run, such as those in `pkgs.mesh-llmPlugins`.
-+        Each one becomes a `[[plugin]]` entry in the configuration, which the
-+        service then writes like [](#opt-services.mesh-llm.settings). Further
-+        settings for a plugin go in a `plugin` entry of
-+        [](#opt-services.mesh-llm.settings) with the same `name`: host settings
-+        such as `startup` at the top, the plugin's own settings, such as
-+        `url`, under `settings`. Plugins that read environment variables get
-+        them from [](#opt-services.mesh-llm.environmentFiles).
-+      '';
-+    };
-+
-     meshPort = lib.mkOption {
-       type = lib.types.nullOr (lib.types.ints.between 1 65535);
-       default = null;
-@@ -49,8 +91,9 @@ in
-       };
-       description = ''
-         MeshLLM configuration (`~/.mesh-llm/config.toml`), such as the models
--        to serve. When set, it replaces the file at every start, so changes
--        made in the console are lost. When empty, MeshLLM manages the file.
-+        to serve. When set, or when [](#opt-services.mesh-llm.plugins) is set,
-+        it replaces the file at every start, so changes made in the console
-+        are lost. Otherwise MeshLLM manages the file.
-         It ends up in the Nix store; put secrets in
-         [](#opt-services.mesh-llm.environmentFiles) instead.
-       '';
-@@ -145,7 +188,7 @@ in
-         MESH_LLM_JOIN_FILE = "%d/join-token";
-       };
- 
--      preStart = lib.optionalString (cfg.settings != { }) ''
-+      preStart = lib.optionalString (finalSettings != { }) ''
-         install -D -m 0600 ${configFile} "$HOME/.mesh-llm/config.toml"
-       '';
- 
-diff --git a/nixos/tests/mesh-llm.nix b/nixos/tests/mesh-llm.nix
-index af6d94c36f89..51a9653caf4b 100644
---- a/nixos/tests/mesh-llm.nix
-+++ b/nixos/tests/mesh-llm.nix
-@@ -41,11 +41,19 @@
-               };
-             }
-           ];
-+          # Merged by name into the entry for the packaged plugin below.
-+          plugin = [
-+            {
-+              name = "openai-endpoint";
-+              settings.url = "http://127.0.0.1:8000/v1";
-+            }
-+          ];
-         };
-         meshPort = 7842;
-         openFirewall = true;
-         ownerKeyFile = "/etc/mesh-llm/owner-keystore.json";
-         joinTokenFile = "/etc/mesh-llm/invite-token";
-+        plugins = [ pkgs.mesh-llmPlugins.openai-endpoint ];
-       };
-       virtualisation.memorySize = 2048;
-     };
-@@ -87,6 +95,22 @@
-     with subtest("settings are installed in the node's home"):
-         machine.succeed("grep -qx 'version = 1' /var/lib/mesh-llm/.mesh-llm/config.toml")
- 
-+    with subtest("the packaged plugin starts with its settings"):
-+        config = machine.succeed("cat /var/lib/mesh-llm/.mesh-llm/config.toml")
-+        assert config.count("[[plugin]]") == 1, config
-+        assert "[plugin.settings]" in config, config
-+        assert 'url = "http://127.0.0.1:8000/v1"' in config, config
-+        assert "/bin/openai-endpoint" in config, config
-+        plugin = "map(select(.name == \"openai-endpoint\"))[0]"
-+        try:
-+            machine.wait_until_succeeds(
-+                f"curl -fsS http://127.0.0.1:3131/api/plugins | jq -e '{plugin}.status == \"running\"'",
-+                timeout=dt.timedelta(minutes=2),
-+            )
-+        except Exception:
-+            print(machine.execute("curl -sS http://127.0.0.1:3131/api/plugins")[1])
-+            raise
-+
-     with subtest("QUIC listens on the fixed mesh port, and the firewall allows it"):
-         machine.wait_until_succeeds("ss -Hulnp | grep -q ':7842 '")
-         machine.succeed("iptables -S | grep -q 'udp.*--dport 7842'")
++    for name in ${lib.escapeShellArgs names}; do
++      for _ in $(seq 240); do
++        running "$name" && break
++        kill -0 $pid || { echo "mesh-llm exited before $name was running" >&2; exit 1; }
++        sleep 0.5
++      done
++      running "$name" || { echo "$name not running within 2 minutes" >&2; exit 1; }
++      echo "$name is running"
++    done
++    # A plugin that crashed while the later ones started counts too.
++    for name in ${lib.escapeShellArgs names}; do
++      running "$name" || { echo "$name stopped running" >&2; exit 1; }
++    done
++    kill -INT $pid
++    timeout 30 tail --pid=$pid -f /dev/null || { echo "mesh-llm did not stop after SIGINT" >&2; exit 1; }
++    touch $out
++  ''
