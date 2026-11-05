@@ -1,62 +1,61 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] casadi: 3.8.1 -> 3.8.2
-Date: Thu, 05 Nov 2026 19:58:44 +0000
-Message-ID: <583763.patch.3832d4b7643f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] casadi: add passthru.{tests.cmake-config,updateScript}
+Date: Thu, 05 Nov 2026 19:58:45 +0000
+Message-ID: <583763.patch.5c188c2f5fb9@nixpkgs.nixlore.dev>
 In-Reply-To: <583763@nixpkgs.nixlore.dev>
 References: <583763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583763/commits/3832d4b7643f882b3cda097cd0897c870870dfb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583763/commits/5c188c2f5fb9b4d03557f5e44a02fad318fc84bc
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261105195844.NDDzWzyC4RuHrq_t7oDt2R4EanIYrh22KMC7o8EFuXQ@z>
 
-Diff: https://github.com/casadi/casadi/compare/3.8.1...3.8.2
-
-Changelog: https://github.com/casadi/casadi/releases/tag/3.8.2
 ---
- pkgs/by-name/ca/casadi/package.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+ pkgs/by-name/ca/casadi/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/by-name/ca/casadi/package.nix b/pkgs/by-name/ca/casadi/package.nix
-index c4dc88d6d457..9f7c8f47a425 100644
+index 9f7c8f47a425..c4060397f044 100644
 --- a/pkgs/by-name/ca/casadi/package.nix
 +++ b/pkgs/by-name/ca/casadi/package.nix
-@@ -10,7 +10,6 @@
-   cplex,
-   fatrop,
-   fetchFromGitHub,
--  fetchpatch2,
-   gurobi,
-   highs,
-   hpipm,
-@@ -38,25 +37,15 @@
+@@ -19,6 +19,7 @@
+   llvmPackages,
+   mumps,
+   ninja,
++  nix-update-script,
+   osqp,
+   pkg-config,
+   pythonSupport ? false,
+@@ -31,6 +32,7 @@
+   superscs,
+   spral,
+   swig,
++  testers,
+   tinyxml-2,
+   withUnfree ? false,
+ }:
+@@ -186,6 +188,15 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
+   __structuredAttrs = true;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "casadi";
--  version = "3.8.1";
-+  version = "3.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "casadi";
-     repo = "casadi";
-     tag = finalAttrs.version;
--    hash = "sha256-GY7Dyt53QE3+/aPB5oDRfZzpRLqKTGrxrmvihq4YJ2o=";
-+    hash = "sha256-X14al1DHrD/yl7ItozSzM39RIsOq9lLuFcDh2tHL/us=";
++  passthru = {
++    tests = {
++      cmake-config = testers.hasCmakeConfigModules {
++        package = finalAttrs.finalPackage;
++      };
++    };
++    updateScript = nix-update-script { };
++  };
++
+   meta = {
+     description = "Symbolic framework for numeric optimization";
+     longDescription = ''
+@@ -201,5 +212,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.lgpl3Only;
+     maintainers = with lib.maintainers; [ nim65s ];
+     platforms = lib.platforms.all;
++    cmakeConfigModules = [ "casadi" ];
    };
- 
--  # fix python build
--  # ref. https://github.com/casadi/casadi/pull/4418 merged upstream
--  patches = lib.optionals pythonSupport [
--    (fetchpatch2 {
--      name = "add-missing-stub-guards.patch";
--      url = "https://github.com/casadi/casadi/commit/fc4b71177089c2fabbfc3a41dca8a6e40a0a81f4.patch?full_index=1";
--      hash = "sha256-/T9Fof36l/wEeKusI1teCcrax3Zg+fhpteBwnVjWr0o=";
--    })
--  ];
--
-   postPatch = ''
-     # fix case of hpipmConfig.cmake
-     substituteInPlace CMakeLists.txt --replace-fail \
+ })
