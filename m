@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] cargo-tally: 1.0.83 -> 1.0.87
-Date: Thu, 05 Nov 2026 21:31:11 +0000
-Message-ID: <583792.patch.dd4957f6349c@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] geonkick: 3.9.2 -> 3.9.3
+Date: Thu, 05 Nov 2026 21:31:12 +0000
+Message-ID: <583792.patch.47213f497b5f@nixpkgs.nixlore.dev>
 In-Reply-To: <583792@nixpkgs.nixlore.dev>
 References: <583792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583792/commits/dd4957f6349cda59e8e7e415e9f2df644cbe90b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583792/commits/47213f497b5f355f550c9a029fb5864c790f7150
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-tally/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ge/geonkick/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-tally/package.nix b/pkgs/by-name/ca/cargo-tally/package.nix
-index 6b154ecf2123..06eedc09082c 100644
---- a/pkgs/by-name/ca/cargo-tally/package.nix
-+++ b/pkgs/by-name/ca/cargo-tally/package.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/by-name/ge/geonkick/package.nix b/pkgs/by-name/ge/geonkick/package.nix
+index 4679d52aec08..d47e6b38ced8 100644
+--- a/pkgs/by-name/ge/geonkick/package.nix
++++ b/pkgs/by-name/ge/geonkick/package.nix
+@@ -15,13 +15,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-tally";
--  version = "1.0.83";
-+  version = "1.0.87";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "geonkick";
+-  version = "3.9.2";
++  version = "3.9.3";
  
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-JRj+14al0hFBT9Rs3QWHeLD13ZewN+hW5L7LMHHPCLA=";
-+    hash = "sha256-I/I1XTvWJbh9UwgTm32MtR12t3mgXR34DGLNSt8W3UA=";
+   src = fetchFromGitLab {
+     owner = "Geonkick-Synthesizer";
+     repo = "geonkick";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-eNxzistWfjtUXRaLzZBsO8gvXLjUplMwQuT4t/ofylc=";
++    hash = "sha256-mnAPBVMSnct1pRUB7FYOSythGxbFo0r1KXpkFpcwHhs=";
    };
  
--  cargoHash = "sha256-oJ5PKLaq6vE9epszj6fECMrld3JdrFQhBomW6mDE3GE=";
-+  cargoHash = "sha256-DdVy5XctNdY+JpggN4QHDrUi5EMgzwDIljueUV3j2sE=";
- 
-   meta = {
-     description = "Graph the number of crates that depend on your crate over time";
+   nativeBuildInputs = [
