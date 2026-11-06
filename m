@@ -1,54 +1,153 @@
-From: "Arzumify" <Arzumify@users.noreply.github.com>
+From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/sd-image: remove base profile being imported by default and factor out into different files
-Date: Mon, 28 Dec 2026 15:14:38 +0000
-Message-ID: <608531@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] surrealdb: 3.0.0 -> 3.3.5; surrealdb-surrealkv: 3.0.0 -> 4.0.2
+Date: Fri, 06 Nov 2026 22:18:41 +0000
+Message-ID: <584181.patch.667b4bf29ebd@nixpkgs.nixlore.dev>
+In-Reply-To: <584181@nixpkgs.nixlore.dev>
+References: <584181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608531
-X-GitHub-Login: Arzumify
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584181/commits/667b4bf29ebd5db226748d3257d7b8838ab93003
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261228151438.jyEyujSPRoMF8I9u3FDD7gXocgyYiKsJdki9HcSs2BY@z>
 
-This allows the user to use a minimal or custom profile, which fixes issues like sd-image not building with perlless. Changes are breaking to maintain convention with nixos/netboot, though I'm not sure if this is the correct approach.
+As part of the `4.0.0` release, upstream has removed alternative on-disk
+storage engines such as rocksdb [1]. surrealdb 4 will automatically
+convert underlying data store. However, the better option is to allow
+nixpkgs users to update to latest 3.x version (and resolve identified
+security issues). Then users can upgrade to `4.x` on their own time
+schedule.
 
-Closes https://github.com/NixOS/nixpkgs/issues/608522.
+* diffs:
+    https://github.com/surrealdb/surrealdb/compare/v3.0.0...v3.3.5
+    https://github.com/surrealdb/surrealdb/compare/v3.0.0...v4.0.2
+* changelogs:
+    https://surrealdb.com/releases/3.3
+    https://surrealdb.com/changelog/surrealdb/4.0.2
 
-## Things done
+* note: no easy way to add a simple warning at evaluation/build time, will
+        just use release notes
+  ```
+    `lib.warnIf` will get blocked by nixpkgs CI
+    meta.problems.deprecated also gets blocked by CI
+    meta.problems.broken will remove it from evaluation entirely
+    and does not accurately represent the problem
+  ```
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+[1] https://surrealdb.com/releases/4.0#4-0-0--one-storage-engine-from-server-to-browser
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Supersedes: #492466
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+The following `security` issues will be resolved after backport is
+completed:
 
+Resolves: NixOS/nixpkgs#543958
+Resolves: NixOS/nixpkgs#544119
+Resolves: NixOS/nixpkgs#544121
+Resolves: NixOS/nixpkgs#544120
+Resolves: NixOS/nixpkgs#573514
+Resolves: NixOS/nixpkgs#583080
+Resolves: NixOS/nixpkgs#594104
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608531
-base-commit: c6cc4e4900d483ce4d6ac2b0cfa51cc1ecf7c35f
+ .../su/surrealdb-surrealkv/package.nix        | 19 ++++++++++++++-----
+ pkgs/by-name/su/surrealdb/package.nix         | 15 ++++++++++-----
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 24 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/su/surrealdb-surrealkv/package.nix b/pkgs/by-name/su/surrealdb-surrealkv/package.nix
+index fcbd76ec604d..c036e9e31023 100644
+--- a/pkgs/by-name/su/surrealdb-surrealkv/package.nix
++++ b/pkgs/by-name/su/surrealdb-surrealkv/package.nix
+@@ -1,7 +1,16 @@
+ {
+-  _surrealdbPackage,
+-  callPackage,
++  fetchFromGitHub,
++
++  surrealdb,
+ }:
+-callPackage _surrealdbPackage {
+-  backend = "surrealkv";
+-}
++(surrealdb.override { backend = "surrealkv"; }).overrideAttrs (
++  finalAttrs: previousAttrs: {
++    version = "4.0.2";
++    src = fetchFromGitHub {
++      inherit (previousAttrs.src) owner repo;
++      tag = "v${finalAttrs.version}";
++      hash = "sha256-xHSDT7UCWcv4KdVpDyPGoxlwCY6XecfxgBsRoMnZE+k=";
++    };
++    cargoHash = "sha256-GuFirWm1n+GUWFv9UgFElnThL4KV1K17udspXGJxjvY=";
++  }
++)
+diff --git a/pkgs/by-name/su/surrealdb/package.nix b/pkgs/by-name/su/surrealdb/package.nix
+index f12ebd200af6..f6209730d578 100644
+--- a/pkgs/by-name/su/surrealdb/package.nix
++++ b/pkgs/by-name/su/surrealdb/package.nix
+@@ -2,16 +2,20 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++
++  aws-lc,
+   pkg-config,
+   openssl,
+-  rocksdb,
+   rust-jemalloc-sys,
+-  testers,
++  surrealdb-rocksdb,
+   zstd,
++  testers,
+   protobuf,
++
+   backend ? "rocksdb",
+ }:
+ let
++  rocksdb = surrealdb-rocksdb;
+   hasRocksDB = backend == "rocksdb";
+ in
+ assert lib.assertMsg (builtins.elem backend [
+@@ -20,7 +24,7 @@ assert lib.assertMsg (builtins.elem backend [
+ ]) "surrealdb: backend must be one of [ \"rocksdb\" \"surrealkv\" ]";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = if hasRocksDB then "surrealdb" else "surrealdb-surrealkv";
+-  version = "3.0.0";
++  version = "3.3.5";
+ 
+   __structuredAttrs = true;
+ 
+@@ -28,10 +32,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "surrealdb";
+     repo = "surrealdb";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KDVc5BTkJ5OwxANeXOBnerJihnKU6y72Dw8h1ARcj3U=";
++    hash = "sha256-Wsv/cs1CDcJgGNX0GaOQkMgQ8yD+u44kw/WfQUPlwQ4=";
+   };
+ 
+-  cargoHash = "sha256-yemnwhcC5CsQgO29Qiau39QAVbGnrNsOG1dNen987HM=";
++  cargoHash = "sha256-ESfY5tdilbC1Ix6fjjxLyuwl5fsgrBkAJqY36RLZ/tc=";
+ 
+   # Upstream hard-codes `aarch64-linux-gnu-gcc` in `.cargo/config.toml`.
+   # Remove it so Cargo uses nixpkgs' wrapped C toolchain instead.
+@@ -66,6 +70,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    aws-lc
+     openssl
+     rust-jemalloc-sys
+     zstd
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3da295ba8666..e6ef4f8c1ea9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6593,8 +6593,6 @@ with pkgs;
+     }
+   );
+ 
+-  _surrealdbPackage = ../by-name/su/surrealdb/package.nix;
+-
+   icingaweb2 = callPackage ../servers/icingaweb2 { };
+   icingaweb2Modules = recurseIntoAttrs {
+     theme-april = callPackage ../servers/icingaweb2/theme-april { };
