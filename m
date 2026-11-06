@@ -1,28 +1,28 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
-Date: Fri, 30 Oct 2026 15:37:08 +0000
-Message-ID: <579760.rc4425430272@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2026 10:46:11 +0000
+Message-ID: <579760.rc4491591501@nixpkgs.nixlore.dev>
 In-Reply-To: <579760.patch.b893283acb0e@nixpkgs.nixlore.dev>
 References: <579760@nixpkgs.nixlore.dev> <579760.patch.b893283acb0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4425430272
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4491591501
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261030153708.vrh3bcTcDVRgOt9P42nAoIPsHAZI9JAGs7ZVhY4l2KI@z>
+Message-ID: <20261106104611.1A8T3nvL6s5qjEGupD-h8uhqUK6eLcQfAUNd_xS8B7c@z>
 
-> diff --git a/nixos/modules/system/service/systemd/test.nix b/nixos/modules/system/service/systemd/test.nix
-> @@ -102,7 +182,456 @@ let
+> diff --git a/nixos/modules/system/service/systemd/identity.nix b/nixos/modules/system/service/systemd/identity.nix
+> @@ -0,0 +1,231 @@
 > [...]
-> +          v =
-> +            let
-> +              id =
-> +                (supportedEval (
-> +                  { config, ... }:
-> +                  {
-> +                    testServices.app.services.worker.identity.user = "worker-aaa";
-> +                    testServices.app.services.web.identity.sameUser = config.testServices.app.services.worker;
+> +          else if refIdentity != null then
+> +            refIdentity.gids
+> +          else
+> +            [ ];
+> +      };
+> +    in
+> +    {
+> +      _class = "service";
 
-didn't like https://github.com/DigitalBrewStudios/nixpkgs/pull/1/changes support relative references before as well? have those been omitted, since?
+I am not too sure to leave this as a `_class = "service";`, because there might be use-cases outside of just running it as a service. But I think this would be great to discuss in the next meeting. Which is today, because we missed the last one.
