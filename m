@@ -1,53 +1,152 @@
 From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] surrealdb-rocksdb: init at 11.0.0-4-unstable-2026-04-27
-Date: Fri, 06 Nov 2026 22:18:40 +0000
-Message-ID: <584181.patch.6c9158cf1911@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] surrealdb: 3.0.0 -> 3.3.5; surrealdb-surrealkv: 3.0.0 -> 4.0.2
+Date: Fri, 06 Nov 2026 22:18:41 +0000
+Message-ID: <584181.patch.4feabc003f69@nixpkgs.nixlore.dev>
 In-Reply-To: <584181@nixpkgs.nixlore.dev>
 References: <584181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584181/commits/6c9158cf191107cc8c476080a253c80e4fb60790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584181/commits/4feabc003f69319a1997dcc70c6dfb2c47dbf889
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`surrealdb` with the rocksdb backend no longer builds/compiles with the
-official releases of `rocksdb` since `surrealdb@3.1.0` [1].
+As part of the `4.0.0` release, upstream has removed alternative on-disk
+storage engines such as rocksdb [1]. surrealdb 4 will automatically
+convert underlying data store. However, the better option is to allow
+nixpkgs users to update to latest 3.x version (and resolve identified
+security issues). Then users can upgrade to `4.x` on their own time
+schedule.
 
-Discovered upstream added custom bindings to support "UDT-aware range delete
-bindings" [2], which is only found in their fork of `rocksdb`. Specifically,
-in the `cloud/11.0.0-4` branch [3,4].
+* diffs:
+    https://github.com/surrealdb/surrealdb/compare/v3.0.0...v3.3.5
+    https://github.com/surrealdb/surrealdb/compare/v3.0.0...v4.0.2
+* changelogs:
+    https://surrealdb.com/releases/3.3
+    https://surrealdb.com/changelog/surrealdb/4.0.2
 
-Related to:
-  [1] https://github.com/surrealdb/surrealdb/blob/v3.1.0/Cargo.lock#L7349
-  [2] https://github.com/surrealdb/rust-rocksdb/pull/8
-  [3] https://github.com/surrealdb/rocksdb/commit/c61f6b921d6f1db0bfa1d6f5490f942ebd8ee286
-  [4] https://github.com/surrealdb/rocksdb/pull/1
+* note: no easy way to add a simple warning at evaluation/build time, will
+        just use release notes
+  ```
+    `lib.warnIf` will get blocked by nixpkgs CI
+    meta.problems.deprecated also gets blocked by CI
+    meta.problems.broken will remove it from evaluation entirely
+    and does not accurately represent the problem
+  ```
+
+[1] https://surrealdb.com/releases/4.0#4-0-0--one-storage-engine-from-server-to-browser
+
+Supersedes: #492466
+
+The following `security` issues will be resolved after backport is
+completed:
+
+Resolves: NixOS/nixpkgs#543958
+Resolves: NixOS/nixpkgs#544119
+Resolves: NixOS/nixpkgs#544121
+Resolves: NixOS/nixpkgs#544120
+Resolves: NixOS/nixpkgs#573514
+Resolves: NixOS/nixpkgs#583080
 ---
- pkgs/by-name/su/surrealdb-rocksdb/package.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
- create mode 100644 pkgs/by-name/su/surrealdb-rocksdb/package.nix
+ .../su/surrealdb-surrealkv/package.nix        | 19 ++++++++++++++-----
+ pkgs/by-name/su/surrealdb/package.nix         | 15 ++++++++++-----
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 24 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/su/surrealdb-rocksdb/package.nix b/pkgs/by-name/su/surrealdb-rocksdb/package.nix
-new file mode 100644
-index 000000000000..3d94896ceef9
---- /dev/null
-+++ b/pkgs/by-name/su/surrealdb-rocksdb/package.nix
-@@ -0,0 +1,16 @@
-+{
-+  rocksdb,
+diff --git a/pkgs/by-name/su/surrealdb-surrealkv/package.nix b/pkgs/by-name/su/surrealdb-surrealkv/package.nix
+index fcbd76ec604d..c036e9e31023 100644
+--- a/pkgs/by-name/su/surrealdb-surrealkv/package.nix
++++ b/pkgs/by-name/su/surrealdb-surrealkv/package.nix
+@@ -1,7 +1,16 @@
+ {
+-  _surrealdbPackage,
+-  callPackage,
 +  fetchFromGitHub,
-+  ...
-+}@args:
 +
-+(rocksdb.override (builtins.removeAttrs args [ "rocksdb" ])).overrideAttrs rec {
-+  pname = "rocksdb";
-+  version = "11.0.0-4-unstable-2026-04-27";
-+  src = fetchFromGitHub {
-+    owner = "surrealdb";
-+    repo = pname;
-+    rev = "c61f6b921d6f1db0bfa1d6f5490f942ebd8ee286";
-+    hash = "sha256-SINfQtDNnqaDNnvBosqJsB3PcwUqMv4Zeay0zLJjbGg=";
-+  };
-+}
++  surrealdb,
+ }:
+-callPackage _surrealdbPackage {
+-  backend = "surrealkv";
+-}
++(surrealdb.override { backend = "surrealkv"; }).overrideAttrs (
++  finalAttrs: previousAttrs: {
++    version = "4.0.2";
++    src = fetchFromGitHub {
++      inherit (previousAttrs.src) owner repo;
++      tag = "v${finalAttrs.version}";
++      hash = "sha256-xHSDT7UCWcv4KdVpDyPGoxlwCY6XecfxgBsRoMnZE+k=";
++    };
++    cargoHash = "sha256-GuFirWm1n+GUWFv9UgFElnThL4KV1K17udspXGJxjvY=";
++  }
++)
+diff --git a/pkgs/by-name/su/surrealdb/package.nix b/pkgs/by-name/su/surrealdb/package.nix
+index f12ebd200af6..f6209730d578 100644
+--- a/pkgs/by-name/su/surrealdb/package.nix
++++ b/pkgs/by-name/su/surrealdb/package.nix
+@@ -2,16 +2,20 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++
++  aws-lc,
+   pkg-config,
+   openssl,
+-  rocksdb,
+   rust-jemalloc-sys,
+-  testers,
++  surrealdb-rocksdb,
+   zstd,
++  testers,
+   protobuf,
++
+   backend ? "rocksdb",
+ }:
+ let
++  rocksdb = surrealdb-rocksdb;
+   hasRocksDB = backend == "rocksdb";
+ in
+ assert lib.assertMsg (builtins.elem backend [
+@@ -20,7 +24,7 @@ assert lib.assertMsg (builtins.elem backend [
+ ]) "surrealdb: backend must be one of [ \"rocksdb\" \"surrealkv\" ]";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = if hasRocksDB then "surrealdb" else "surrealdb-surrealkv";
+-  version = "3.0.0";
++  version = "3.3.5";
+ 
+   __structuredAttrs = true;
+ 
+@@ -28,10 +32,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "surrealdb";
+     repo = "surrealdb";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KDVc5BTkJ5OwxANeXOBnerJihnKU6y72Dw8h1ARcj3U=";
++    hash = "sha256-Wsv/cs1CDcJgGNX0GaOQkMgQ8yD+u44kw/WfQUPlwQ4=";
+   };
+ 
+-  cargoHash = "sha256-yemnwhcC5CsQgO29Qiau39QAVbGnrNsOG1dNen987HM=";
++  cargoHash = "sha256-ESfY5tdilbC1Ix6fjjxLyuwl5fsgrBkAJqY36RLZ/tc=";
+ 
+   # Upstream hard-codes `aarch64-linux-gnu-gcc` in `.cargo/config.toml`.
+   # Remove it so Cargo uses nixpkgs' wrapped C toolchain instead.
+@@ -66,6 +70,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    aws-lc
+     openssl
+     rust-jemalloc-sys
+     zstd
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3da295ba8666..e6ef4f8c1ea9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6593,8 +6593,6 @@ with pkgs;
+     }
+   );
+ 
+-  _surrealdbPackage = ../by-name/su/surrealdb/package.nix;
+-
+   icingaweb2 = callPackage ../servers/icingaweb2 { };
+   icingaweb2Modules = recurseIntoAttrs {
+     theme-april = callPackage ../servers/icingaweb2/theme-april { };
