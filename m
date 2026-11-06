@@ -1,43 +1,53 @@
 From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] doc/release-note: add notable change re: `surrealdb` and `surrealdb-surrealkv`
-Date: Fri, 06 Nov 2026 22:18:39 +0000
-Message-ID: <584181.patch.01b0dc5afd09@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] surrealdb-rocksdb: init at 11.0.0-4-unstable-2026-04-27
+Date: Fri, 06 Nov 2026 22:18:40 +0000
+Message-ID: <584181.patch.6c9158cf1911@nixpkgs.nixlore.dev>
 In-Reply-To: <584181@nixpkgs.nixlore.dev>
 References: <584181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584181/commits/01b0dc5afd09fd73e68f218bffaccfaa64adc7d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584181/commits/6c9158cf191107cc8c476080a253c80e4fb60790
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* upstream has removed support for `rocksdb` starting with `4.x` release
-  line (see: https://surrealdb.com/releases/4.0)
-* explain reason for divergence in versions between surrealdb and surrealdb-surrealkv
----
- doc/release-notes/rl-2705.section.md | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+`surrealdb` with the rocksdb backend no longer builds/compiles with the
+official releases of `rocksdb` since `surrealdb@3.1.0` [1].
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index ed92d191b638..06ef92a62d49 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -22,6 +22,17 @@
-   Use `nvtop.override` to disable the GPU families you don't need, for example `nvtop.override { nvidia = false; }`.
-   The `cudaSupport` and `cudaPackages` arguments have been removed, as CUDA is no longer needed at build time.
- 
-+- `surrealdb`: Upstream has dropped support for `rocksdb` (and other KV stores) in favor of `surrealkv`
-+  as part of `4.0.0` release. `4.x` will automatically migrate alternative KV store at startup.
+Discovered upstream added custom bindings to support "UDT-aware range delete
+bindings" [2], which is only found in their fork of `rocksdb`. Specifically,
+in the `cloud/11.0.0-4` branch [3,4].
+
+Related to:
+  [1] https://github.com/surrealdb/surrealdb/blob/v3.1.0/Cargo.lock#L7349
+  [2] https://github.com/surrealdb/rust-rocksdb/pull/8
+  [3] https://github.com/surrealdb/rocksdb/commit/c61f6b921d6f1db0bfa1d6f5490f942ebd8ee286
+  [4] https://github.com/surrealdb/rocksdb/pull/1
+---
+ pkgs/by-name/su/surrealdb-rocksdb/package.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+ create mode 100644 pkgs/by-name/su/surrealdb-rocksdb/package.nix
+
+diff --git a/pkgs/by-name/su/surrealdb-rocksdb/package.nix b/pkgs/by-name/su/surrealdb-rocksdb/package.nix
+new file mode 100644
+index 000000000000..3d94896ceef9
+--- /dev/null
++++ b/pkgs/by-name/su/surrealdb-rocksdb/package.nix
+@@ -0,0 +1,16 @@
++{
++  rocksdb,
++  fetchFromGitHub,
++  ...
++}@args:
 +
-+  To allow for a transition period and give users time to backup any data before migrating, `surrealdb`
-+  and `surrealdb-surrealkv` versions will diverge. `surrealdb` will follow the `3.x` maintenance release line, while
-+  `surrealdb-surrealkv` will follow the latest release from upstream. Refer to upstream documentation:
-+  * [SurrealDB 4.0](https://surrealdb.com/releases/4.0#4-0-0--one-storage-engine-from-server-to-browser)
-+  * [3.x to 4.0](https://surrealdb.com/docs/build/migrating/from-old-surrealdb-versions/3x-to-4x)
-+  * [Opting in to the upgrade](https://surrealdb.com/docs/build/migrating/from-old-surrealdb-versions/3x-to-4x#opting-in-to-the-upgrade)
-+  * [Moving a RocksDB database to SurrealKV](https://surrealdb.com/docs/manage/self-hosted/deployment-models#moving-a-rocksdb-database-to-surrealkv)
-+
- - `thaw` has been updated to [3.0.1](https://github.com/thaw-app/Thaw/releases/tag/3.0.1) and now requires Apple silicon and macOS 27 or later.
-   On macOS 26, use `thaw_2` to stay on Thaw 2.1.0.
- 
++(rocksdb.override (builtins.removeAttrs args [ "rocksdb" ])).overrideAttrs rec {
++  pname = "rocksdb";
++  version = "11.0.0-4-unstable-2026-04-27";
++  src = fetchFromGitHub {
++    owner = "surrealdb";
++    repo = pname;
++    rev = "c61f6b921d6f1db0bfa1d6f5490f942ebd8ee286";
++    hash = "sha256-SINfQtDNnqaDNnvBosqJsB3PcwUqMv4Zeay0zLJjbGg=";
++  };
++}
