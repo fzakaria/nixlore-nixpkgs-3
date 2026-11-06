@@ -1,64 +1,138 @@
-From: "MaximilienNaveau" <MaximilienNaveau@users.noreply.github.com>
+From: "Maximilien Naveau" <maximilien.naveau@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Trampoline init
-Date: Fri, 06 Nov 2026 11:57:45 +0000
-Message-ID: <583984@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] trampoline: init at 5.1.0
+Date: Fri, 06 Nov 2026 11:57:47 +0000
+Message-ID: <583984.patch.dccac3c77ce3@nixpkgs.nixlore.dev>
+In-Reply-To: <583984@nixpkgs.nixlore.dev>
+References: <583984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583984/commits/dccac3c77ce304bcd70234e5efa36d41134d1651
 X-GitHub-Login: MaximilienNaveau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261106115745.LWEvvgy3q5bhPV24Y6tQuR0LDpButPq8RWhoBepJVOc@z>
 
-Trampoline is a French word game designed by Michel Cheenne (GPL-3.0-only): build 13 nine-letter
-words on a board, with tiles whose two faces carry different letters.
-Homepage: https://github.com/MaximilienNaveau/trampoline — playable in a browser at
-https://maximiliennaveau.github.io/trampoline/
-
-The package follows `pixelorama`: it exports the game with `godot_4_7` and its source-built
-`export-template`, and refuses to build with a Godot minor version other than the one the
-project declares. The music and sound effects are not in the repository: they are generated
-at build time from `tools/audio/` (Python + fluidsynth with `soundfont-generaluser-gs`, sox,
-ffmpeg). I am the game's author and add myself as maintainer.
-
-AI disclosure: the package expression, the maintainer entry and this description were drafted
-with Claude Code (Claude Opus 5.5), as noted by the `Assisted-by:` trailer on both commits.
-I reviewed and tested them myself (built, ran the game, ran `nixpkgs-review`) and maintain the
-upstream project.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/583984
-base-commit: b7b8db55ba69cb53af9ae3a2941a0201251e723c
+ pkgs/by-name/tr/trampoline/package.nix | 112 +++++++++++++++++++++++++
+ 1 file changed, 112 insertions(+)
+ create mode 100644 pkgs/by-name/tr/trampoline/package.nix
+
+diff --git a/pkgs/by-name/tr/trampoline/package.nix b/pkgs/by-name/tr/trampoline/package.nix
+new file mode 100644
+index 000000000000..d0ccd3bb5527
+--- /dev/null
++++ b/pkgs/by-name/tr/trampoline/package.nix
+@@ -0,0 +1,112 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  godot_4_7,
++  imagemagick,
++  makeDesktopItem,
++  copyDesktopItems,
++  nix-update-script,
++}:
++
++let
++  godot = godot_4_7;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "trampoline";
++  version = "5.1.0";
++
++  src = fetchFromGitHub {
++    owner = "MaximilienNaveau";
++    repo = "trampoline";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-sRqO42LQEevcI1IabDrx6XgTBhLd0eIU2af91oAwmGM=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    godot
++    imagemagick
++    copyDesktopItems
++  ];
++
++  # Godot does not follow semver: build with the version the game is made for.
++  preConfigure = ''
++    godot_ver="${lib.versions.majorMinor godot.version}"
++    godot_expected=$(sed -n -E 's@config/features=PackedStringArray\("([0-9]+\.[0-9]+)".*@\1@p' project.godot)
++    [ "$godot_ver" == "$godot_expected" ] || {
++      echo "Expected Godot version: $godot_expected; found: $godot_ver" >&2
++      exit 1
++    }
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    export HOME=$(mktemp -d)
++
++    mkdir -p $HOME/.local/share/godot/
++    ln -s "${godot.export-template}"/share/godot/export_templates "$HOME"/.local/share/godot/
++    godot4 --headless --import --path .
++    mkdir -p build
++    godot4 --headless --export-release Linux ./build/trampoline
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D -m 755 -t $out/libexec ./build/trampoline
++    install -D -m 644 -t $out/libexec ./build/trampoline.pck
++    # The icon at each size, so desktops pick one instead of shrinking the
++    # 512 px one on the fly (blurry in GNOME's dock).
++    for size in 16 24 32 48 64 128 256 512; do
++      mkdir -p $out/share/icons/hicolor/''${size}x''${size}/apps
++      magick ./assets/icon/desktop_icon.png -filter Lanczos -resize ''${size}x''${size} \
++        -unsharp 0x0.6+0.5+0 $out/share/icons/hicolor/''${size}x''${size}/apps/trampoline.png
++    done
++    install -d -m 755 $out/bin
++    ln -s $out/libexec/trampoline $out/bin/trampoline
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "trampoline";
++      exec = "trampoline";
++      icon = "trampoline";
++      desktopName = "Trampoline";
++      # The game window's WM_CLASS, so desktops match it to this entry.
++      startupWMClass = "trampoline";
++      comment = "Un jeu pour faire rebondir les mots";
++      categories = [
++        "Game"
++        "BoardGame"
++      ];
++    })
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "French word game: build 13 nine-letter words with two-faced letter tiles";
++    homepage = "https://github.com/MaximilienNaveau/trampoline";
++    changelog = "https://github.com/MaximilienNaveau/trampoline/releases/tag/v${finalAttrs.version}";
++    license = with lib.licenses; [
++      gpl3Only # the game
++      ofl # the fonts
++      mpl20 # the French dictionary
++      # the music, rendered from sampled instruments:
++      cc0 # bass, clarinet, flute, accordion
++      cc-by-30 # piano
++      cc-by-40 # concert hall impulse response
++    ];
++    platforms = [ "x86_64-linux" ];
++    maintainers = with lib.maintainers; [ maximiliennaveau ];
++    mainProgram = "trampoline";
++  };
++})
