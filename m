@@ -1,44 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] testkube: 2.14.0 -> 2.17.0
-Date: Wed, 04 Nov 2026 03:21:45 +0000
-Message-ID: <582970.patch.1af2749588a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testkube: 2.14.0 -> 2.17.0
+Date: Fri, 06 Nov 2026 03:33:04 +0000
+Message-ID: <582970.c6676140387@nixpkgs.nixlore.dev>
 In-Reply-To: <582970@nixpkgs.nixlore.dev>
 References: <582970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582970/commits/1af2749588a26f2a7ff36c1ac2a0a667a933f312
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582970#issuecomment-6676140387
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261106033304.IVhDasEd67AOKGq37ACmaf96V5GioI4aVahjON2jZhE@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132f9ab`](https://github.com/Defelo/nixpkgs-review-gha/commit/132f9aba1c0dc4c94e1156cac124340e47bcbb86))
+
+Command: `nixpkgs-review pr 582970`
+Commit: [`b9f1ba98834a021f40fba372b0f8f8a79c47aff4`](https://github.com/NixOS/nixpkgs/commit/b9f1ba98834a021f40fba372b0f8f8a79c47aff4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b9f1ba98834a021f40fba372b0f8f8a79c47aff4..pull/582970/head))
+Merge: [`4834020ca252d2daaead9f4cf07d214e92cbe9b0`](https://github.com/NixOS/nixpkgs/commit/4834020ca252d2daaead9f4cf07d214e92cbe9b0)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42156285334/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/gbq8d83xjw9i92j9jfmh260gkmlia7xh-testkube-2.15.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/8gwjznzpddfjw94scxqllcx2av117y47-testkube-2.15.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/6v3ip0ajfi1wrpj72q47wg996mwdmcb6-testkube-2.15.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- testkube
 
 ---
- pkgs/by-name/te/testkube/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/te/testkube/package.nix b/pkgs/by-name/te/testkube/package.nix
-index a2ba1fdf2a0e..d6869ed73927 100644
---- a/pkgs/by-name/te/testkube/package.nix
-+++ b/pkgs/by-name/te/testkube/package.nix
-@@ -7,7 +7,7 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "testkube";
--  version = "2.14.0";
-+  version = "2.17.0";
- 
-   __structuredAttrs = true;
- 
-@@ -15,10 +15,10 @@ buildGoModule (finalAttrs: {
-     owner = "kubeshop";
-     repo = "testkube";
-     tag = finalAttrs.version;
--    hash = "sha256-M4yqT9qhV4SRowEpbaOcd+iJWOwO+lrgs7Qh1Dk8+Qo=";
-+    hash = "sha256-2Ria2vhytpGZoKNeL6MX0AFh1DbD6C+4T/yobl4hYZM=";
-   };
- 
--  vendorHash = "sha256-ju7qZlXjuskgK0hn/hbSGKrXCn8n5Y9VzB5o0X0JwdM=";
-+  vendorHash = "sha256-/kYqo1kEMd4Q+Z5PTOOm4/IqWbCjWA00DRsHsMeYnbQ=";
- 
-   ldflags = [
-     "-X main.version=${finalAttrs.version}"
+  :white_check_mark: 1 package built:
+
+- testkube
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- testkube
