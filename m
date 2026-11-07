@@ -1,54 +1,71 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: Discord's move from Electron to Rust
-Date: Wed, 04 Nov 2026 23:33:06 +0000
-Message-ID: <583381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.51.0
+Date: Sat, 07 Nov 2026 16:30:00 +0000
+Message-ID: <584562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583381
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261104233306.yLnt5kiNyV7IIBEENhJ1IUxcf0se60LFCTU5Im5aH9k@z>
+Message-ID: <20261107163000.r-wJtWAzncOkMKwTmeiRKT8imbzmIxd5TEuPWNXNkc8@z>
 
-Discord's CTO and co-founder, Stanislav Vishnevskiy, confirmed that the desktop client is moving from Electron to Rust with GPUI ([account free mirror](https://teapawt.net/svishnevskiy/status/2118081920194203799), [Twitter](https://x.com/svishnevskiy/status/2118081920194203799), [screenshot](https://pbs.twimg.com/media/HWTt_8BaIAAeM1m.png?name=orig)).
+Changelog:
 
-As of December 10, 2026, Discord Phoenix is out in early access for Nitro subscribers on Linux, macOS, and Windows ([Help Center](https://support.discord.com/hc/en-us/articles/45653406599575-How-to-Try-Discord-Phoenix-with-Nitro-Early-Access), [Dec 14 patch notes](https://discord.com/blog/discord-patch-notes-december-14-2026)), with a public release for everyone planned later. I've opened #600743 to add `discord-phoenix{,-stable,-ptb,-canary,-development}` alongside the existing Electron client (`x86_64-linux`, `aarch64-darwin`, and `aarch64-linux` on `development`).
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.47.7
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.47.8
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.48.0
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.48.1
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.48.2
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.49.0
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.49.1
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.49.2
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.50.0
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.50.1
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.50.2
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.51.0
 
-Once Phoenix becomes Discord's default desktop client, we'll need to decide what to do with `pkgs.discord{,-ptb,-canary,-development}` (e.g. switch them over to Phoenix and keep the Electron client behind a separate attribute/alias until Discord drops it).
+It does add a new file which gets the llvm-libc header needed, I don't know if that should be its own package or not so please let me know.
 
-This is a big change for [Vencord](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ve/vencord/package.nix), [Equicord](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/eq/equicord/package.nix), [OpenASAR](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/op/openasar/package.nix), and [Moonlight](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/mo/moonlight/package.nix). Their Electron injection and ASAR replacements won't carry over to Phoenix. The same goes for BetterDiscord tooling ([installer](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/be/betterdiscord-installer/package.nix), [betterdiscordctl](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/be/betterdiscordctl/package.nix)) and CSS injection through [discocss](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/di/discocss/package.nix). New mods for Phoenix are already being worked on, notably [Sunbird](https://github.com/sunbird-tools/sunbird) and [Equicord 2](https://github.com/Equicord/Equicord-2).
+Fixes WebGL errors on multiple graphics card.
 
-[Vesktop](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ve/vesktop/package.nix), [Equibop](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/eq/equibop/package.nix), [Legcord](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/le/legcord/package.nix), [Goofcord](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/go/goofcord/package.nix), and [WebCord](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/we/webcord/package.nix) run their own Electron apps, and [Dorion](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/do/dorion/package.nix) uses Tauri. They _should_ remain largely unaffected as long as the web client and the APIs they rely on stay compatible.
+I removed the ICU patch because ICU is now on version 79 so I don't think there will be any more updates to 78.
 
-Tracking:
-- [ ] #600743 (`discord-phoenix{,-stable,-ptb,-canary,-development}`)
-- [ ] Decide migration plan for `pkgs.discord{,-ptb,-canary,-development}` once Phoenix is the default client
-- [ ] Package [Sunbird](https://github.com/sunbird-tools/sunbird)
-- [ ] Package [Equicord 2](https://github.com/Equicord/Equicord-2)
-- [ ] Handle deprecation/cleanup of Electron only mods when Discord drops the Electron client
+Resolves: https://github.com/NixOS/nixpkgs/issues/592645
 
-Related packages and maintainers
-- `discord-phoenix{,-stable,-ptb,-canary,-development}` (in #600743): @4evy
-- [`discord`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/di/discord/package.nix), [`discord-ptb`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/di/discord-ptb/package.nix), [`discord-canary`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/di/discord-canary/package.nix), [`discord-development`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/di/discord-development/package.nix): @Artturin @4evy @Infinidoge @jopejoe1 @Scrumplex @sophiebsw
-- [`openasar`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/op/openasar/package.nix): @Scrumplex @jopejoe1
-- [`vencord`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ve/vencord/package.nix), [`vencord-web-extension`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L6069): @4evy @Gliczy @NotAShelf @Scrumplex @ryand56
-- [`equicord`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/eq/equicord/package.nix): @NotAShelf
-- [`moonlight`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/mo/moonlight/package.nix): @isabelroses
-- [`discocss`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/di/discocss/package.nix): @mlvzk
-- [`betterdiscord-installer`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/be/betterdiscord-installer/package.nix): @chillcicada
-- [`betterdiscordctl`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/be/betterdiscordctl/package.nix): no listed maintainer
-- [`vesktop`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ve/vesktop/package.nix): @getchoo @Scrumplex @vgskye @pluiedev
-- [`equibop`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/eq/equibop/package.nix): @NotAShelf @Rexcrazy804 @PerchunPak
-- [`legcord`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/le/legcord/package.nix): @wrmilling @water-sucks @nyabinary
-- [`goofcord`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/go/goofcord/package.nix): @nyabinary @MiniHarinn @Babakinha
-- [`webcord`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/we/webcord/package.nix): @eclairevoyant @huantianad @NotAShelf
-- [`webcord-vencord`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/we/webcord-vencord/package.nix): @FlafyDev @NotAShelf
-- [`dorion`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/do/dorion/package.nix): @nyabinary @Aleksanaa @griffi-gh @getchoo
-- [`shelter`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/sh/shelter/package.nix): @bandithedoge
-- [`catppuccin-discord`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ca/catppuccin-discord/package.nix): @NotAShelf
+## Things done
 
-Sorry for all the pings!
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/583381
+GitHub: https://github.com/NixOS/nixpkgs/pull/584562
+base-commit: cb2de84df4018b9c6f131a181038e854c4799af2
