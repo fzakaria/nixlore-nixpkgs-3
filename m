@@ -1,35 +1,73 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/bash/git-ps1: drop the newline before the prompt
-Date: Mon, 21 Dec 2026 11:33:58 +0000
-Message-ID: <605457.patch.c9f9c3b701c3@nixpkgs.nixlore.dev>
-In-Reply-To: <605457@nixpkgs.nixlore.dev>
-References: <605457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.51.2
+Date: Sat, 07 Nov 2026 16:30:00 +0000
+Message-ID: <584562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605457/commits/c9f9c3b701c31cf0e54e9f13106074de1ecfadd9
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261107163000.6ssQaqnMkTRmIhlB2-KOk6FxXwkB4WMDMVkFjZbutkM@z>
 
-Assisted-by: T3 Code (Claude Opus 5.5)
+Changelog:
+
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.47.7
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.47.8
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.48.0
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.48.1
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.48.2
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.49.0
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.49.1
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.49.2
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.50.0
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.50.1
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.50.2
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.51.0
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.51.1
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.51.2
+
+It does add a new file which gets the llvm-libc header needed, I don't know if that should be its own package or not so please let me know.
+
+Fixes WebGL errors on multiple graphics card.
+
+I removed the ICU patch because ICU is now on version 79 so I don't think there will be any more updates to 78.
+
+Resolves: https://github.com/NixOS/nixpkgs/issues/592645
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/programs/bash/git-ps1.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/programs/bash/git-ps1.nix b/nixos/modules/programs/bash/git-ps1.nix
-index b5e5b1be7c08..cf9be0c17bb2 100644
---- a/nixos/modules/programs/bash/git-ps1.nix
-+++ b/nixos/modules/programs/bash/git-ps1.nix
-@@ -35,9 +35,9 @@ in
-         ((UID)) && PROMPT_COLOR="1;32m"
-         if [ -n "$INSIDE_EMACS" ]; then
-           # Emacs term mode doesn't support xterm title escape sequence (\e]0;)
--          PS1="\n\[\033[$PROMPT_COLOR\][\u@\h:\w\$(__git_ps1 \" (%s)\")]\\$\[\033[0m\] "
-+          PS1="\[\033[$PROMPT_COLOR\][\u@\h:\w\$(__git_ps1 \" (%s)\")]\\$\[\033[0m\] "
-         else
--          PS1="\n\[\033[$PROMPT_COLOR\][\[\e]0;\u@\h: \w\a\]\u@\h:\w\$(__git_ps1 \" (%s)\")]\\$\[\033[0m\] "
-+          PS1="\[\033[$PROMPT_COLOR\][\[\e]0;\u@\h: \w\a\]\u@\h:\w\$(__git_ps1 \" (%s)\")]\\$\[\033[0m\] "
-         fi
-         if test "$TERM" = "xterm"; then
-           PS1="\[\033]2;\h:\u:\w\007\]$PS1"
+GitHub: https://github.com/NixOS/nixpkgs/pull/584562
+base-commit: 5aa9a58db2a5129a312691b37af22d2e03da7a58
