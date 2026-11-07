@@ -1,49 +1,18 @@
-From: =?utf-8?q?Daniels_=C5=A0atcs?= <dev@dshatz.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-auth: 2.57.0 -> 2.63.7
-Date: Sat, 07 Nov 2026 18:07:49 +0000
-Message-ID: <584613.patch.5c2c9a14ebae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-auth: 2.57.0 -> 2.63.7
+Date: Sat, 07 Nov 2026 18:14:46 +0000
+Message-ID: <584613.r5814194944@nixpkgs.nixlore.dev>
 In-Reply-To: <584613@nixpkgs.nixlore.dev>
 References: <584613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584613/commits/5c2c9a14ebaeb09b9c28d94bbff08ddb3c6256a7
-X-GitHub-Login: dshatz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584613#pullrequestreview-5814194944
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261107181446.L4vL6cwnobRZvxbXRmSFE4mIneBEC_0_0dSIDkIzwEw@z>
 
----
- pkgs/development/python-modules/google-auth/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-auth/default.nix b/pkgs/development/python-modules/google-auth/default.nix
-index c3300ac871c6..e52b5478935f 100644
---- a/pkgs/development/python-modules/google-auth/default.nix
-+++ b/pkgs/development/python-modules/google-auth/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-auth";
--  version = "2.57.0";
-+  version = "2.63.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "google-cloud-python";
-     tag = "google-auth-v${version}";
--    hash = "sha256-0g0uTpt03BrFLJ7vGptrUy3pVx8EAOKYV+uB2bJTJNQ=";
-+    hash = "sha256-2FuxdeRh080A1/u8GOmiKHe529cV7ny6b/74jHKc0bE=";
-   };
- 
-   sourceRoot = "${src.name}/packages/google-auth";
-@@ -87,9 +87,6 @@ buildPythonPackage rec {
- 
-   disabledTestPaths = [
-     "system_tests/"
--
--    # cryptography 44 compat issue
--    "tests/transport/test__mtls_helper.py::TestDecryptPrivateKey::test_success"
-   ];
- 
-   pythonImportsCheck = [
+The PR's base branch is set to `master`, but this PR causes 1319 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
