@@ -1,71 +1,99 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.51.0
-Date: Sat, 07 Nov 2026 16:30:00 +0000
-Message-ID: <584562@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.ladybird: add WebGL rendering regression test and fix ordering of tests
+Date: Sat, 07 Nov 2026 16:30:02 +0000
+Message-ID: <584562.patch.ceb91d92b621@nixpkgs.nixlore.dev>
+In-Reply-To: <584562@nixpkgs.nixlore.dev>
+References: <584562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562/commits/ceb91d92b62131041cfedadfab0ab33d95050e24
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261107163000.NU4lVTq9gDAOXq0EsevlU8VRY8WQlVmeOWkPxt5_z70@z>
 
-Changelog:
-
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.47.7
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.47.8
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.48.0
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.48.1
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.48.2
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.49.0
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.49.1
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.49.2
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.50.0
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.50.1
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.50.2
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.51.0
-
-It does add a new file which gets the llvm-libc header needed, I don't know if that should be its own package or not so please let me know.
-
-Fixes WebGL errors on multiple graphics card.
-
-I removed the ICU patch because ICU is now on version 79 so I don't think there will be any more updates to 78.
-
-Resolves: https://github.com/NixOS/nixpkgs/issues/592645
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex (GPT-6.2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584562
-base-commit: 8533d8e258535f1e9f9c7acacba250ecd46dc179
+ nixos/tests/ladybird.nix | 44 +++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 39 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/tests/ladybird.nix b/nixos/tests/ladybird.nix
+index 1f8aa6ed6879..2ae46908da0c 100644
+--- a/nixos/tests/ladybird.nix
++++ b/nixos/tests/ladybird.nix
+@@ -9,30 +9,58 @@
+   };
+ 
+   nodes.machine =
+-    { config, pkgs, ... }:
++    { pkgs, ... }:
+     {
+       imports = [
+         ./common/x11.nix
+       ];
+ 
+       services.xserver.enable = true;
++      hardware.graphics.enable = true;
+       programs.ladybird.enable = true;
+       environment.systemPackages = [
+         pkgs.groff
+         pkgs.groff.perl
+       ];
++      environment.etc."ladybird-webgl-test.html".text = ''
++        <!DOCTYPE html>
++        <meta charset="utf-8">
++        <h1 id="status">Waiting for WebGL</h1>
++        <canvas id="canvas" width="8" height="8"></canvas>
++        <script>
++          const status = document.getElementById("status");
++          const gl = document.getElementById("canvas").getContext("webgl");
++          if (gl) {
++            gl.clearColor(1, 0, 0, 1);
++            gl.clear(gl.COLOR_BUFFER_BIT);
++            const pixel = new Uint8Array(4);
++            gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
++            status.textContent = pixel.join(",") === "255,0,0,255"
++              ? "WebGL rendering works" : "Unexpected WebGL pixel: " + pixel.join(",");
++          } else {
++            status.textContent = "WebGL context unavailable";
++          }
++        </script>
++      '';
+     };
+ 
+   enableOCR = true;
+ 
+   testScript = ''
++    from datetime import timedelta
++
+     machine.wait_for_x()
+-    machine.succeed("echo '<!DOCTYPE html><html><body><h1>Hello world</h1></body></html>' > page.html")
+-    machine.execute("Ladybird file://$(pwd)/page.html >&2 &")
++    # Ladybird skips the first-run welcome page when given a URL on the command line.
++    # Navigate to the local file only after checking the welcome page.
++    # https://github.com/LadybirdBrowser/ladybird/pull/18067
++    machine.execute("ladybird >&2 &")
+     machine.wait_for_window("Ladybird")
+-    # On first launch, the welcome tab is selected before the requested page.
+     machine.wait_for_text("Welcome to Ladybird")
+-    machine.send_key("ctrl-tab")
++    machine.screenshot("welcome")
++
++    machine.succeed("echo '<!DOCTYPE html><html><body><h1>Hello world</h1></body></html>' > /tmp/page.html")
++    machine.send_key("ctrl-l")
++    machine.send_chars("file:///tmp/page.html\n")
+     machine.wait_for_text("Hello world")
+     machine.screenshot("screen")
+ 
+@@ -42,5 +70,11 @@
+     machine.send_chars("file:///tmp/ladybird-test.pdf\n")
+     machine.wait_for_text("PDF rendering works")
+     machine.screenshot("pdf")
++
++    with subtest("Render and read back a WebGL pixel with the sandbox enabled"):
++        machine.send_key("ctrl-l")
++        machine.send_chars("file:///etc/ladybird-webgl-test.html\n")
++        machine.wait_for_text("WebGL rendering works", timeout=timedelta(seconds=60))
++        machine.screenshot("webgl")
+   '';
+ }
