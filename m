@@ -1,38 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sigil: 2.8.1 -> 2.8.7
-Date: Fri, 06 Nov 2026 00:39:07 +0000
-Message-ID: <583832.patch.f27429812b6f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigil: 2.8.1 -> 2.8.7
+Date: Sat, 07 Nov 2026 09:28:08 +0000
+Message-ID: <583832.c6705054619@nixpkgs.nixlore.dev>
 In-Reply-To: <583832@nixpkgs.nixlore.dev>
 References: <583832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583832/commits/f27429812b6f20dfdb0ef101948732c0a399a4b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583832#issuecomment-6705054619
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261107092808.x-twsMNvv3shQQRQqLTbpG2wja_Z8C07wHuB2ogkvOA@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`fc5210b`](https://github.com/Defelo/nixpkgs-review-gha/commit/fc5210b67d9381cd3b3dd1e3adb34d9e758fd7e2))
+
+Command: `nixpkgs-review pr 583832`
+Commit: [`165439b375ba87e7c11ab1b9a9ce22e54e38837c`](https://github.com/NixOS/nixpkgs/commit/165439b375ba87e7c11ab1b9a9ce22e54e38837c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/165439b375ba87e7c11ab1b9a9ce22e54e38837c..pull/583832/head))
+Merge: [`76535a7c12a3bde7b6c4f3f8f64cde75dfb783c3`](https://github.com/NixOS/nixpkgs/commit/76535a7c12a3bde7b6c4f3f8f64cde75dfb783c3)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42358735976/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/01l5k1b4l9qnhqszjiv5a4limx3as16y-sigil-2.8.5
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/aqmmwlbs6n5ad8cxpdhah2y3gbybj398-sigil-2.8.5
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/2yqp2a51b4g3mhk1qg3kr0h97cj3ii66-sigil-2.8.5
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sigil
 
 ---
- pkgs/by-name/si/sigil/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/si/sigil/package.nix b/pkgs/by-name/si/sigil/package.nix
-index c602e547a85f..30868720c97a 100644
---- a/pkgs/by-name/si/sigil/package.nix
-+++ b/pkgs/by-name/si/sigil/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sigil";
--  version = "2.8.1";
-+  version = "2.8.7";
- 
-   src = fetchFromGitHub {
-     repo = "Sigil";
-     owner = "Sigil-Ebook";
-     tag = finalAttrs.version;
--    hash = "sha256-x1/BwWBLb0up7VSTtwJu71+EdHOgEbrZO/W6Pi1lGLo=";
-+    hash = "sha256-NmGIozX9YOj6SZXI2k6cjZXc8Wa8ZtKF3raWCyrmEt8=";
-   };
- 
-   pythonPath = with python3Packages; [
+  :white_check_mark: 1 package built:
+
+- sigil
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- sigil
