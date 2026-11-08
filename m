@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.46.2/0.66b2
-Date: Sun, 08 Nov 2026 23:07:31 +0000
-Message-ID: <585167.closed.1794179251@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2026 23:07:33 +0000
+Message-ID: <585167.reopened.1794179253@nixpkgs.nixlore.dev>
 In-Reply-To: <585167@nixpkgs.nixlore.dev>
 References: <585167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -11,6 +11,6 @@ X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261108230731._6_hxm3FQGlGeWz1QBH-JRLOlC5KU92_bvOlrlCDTpw@z>
+Message-ID: <20261108230733.7GQpJVyYOI1mN7Zb85jUYQSXGOlCg_8zIzcS6qDpo3k@z>
 
-Closed without merging.
+Reopened.
