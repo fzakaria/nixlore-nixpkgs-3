@@ -1,44 +1,59 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.formbox: use finalAttrs
-Date: Tue, 29 Dec 2026 17:31:13 +0000
-Message-ID: <609033.patch.dc8e997ab266@nixpkgs.nixlore.dev>
-In-Reply-To: <609033@nixpkgs.nixlore.dev>
-References: <609033@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python3Packages.opentelemetry-instrumentation: 0.66b2 -> 0.67b2
+Date: Sun, 08 Nov 2026 23:00:00 +0000
+Message-ID: <585167.patch.07bcc5fbb371@nixpkgs.nixlore.dev>
+In-Reply-To: <585167@nixpkgs.nixlore.dev>
+References: <585167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609033/commits/dc8e997ab266c7c83136e0d7e4cdeb1afddbbde5
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167/commits/07bcc5fbb3712b4d25494cdc43849bcb1d6861ae
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/formbox/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/open-telemetry/opentelemetry-python-contrib/compare/v0.66b2...v0.67b2
 
-diff --git a/pkgs/development/python-modules/formbox/default.nix b/pkgs/development/python-modules/formbox/default.nix
-index 548a79d0bc72..27eb82353c2b 100644
---- a/pkgs/development/python-modules/formbox/default.nix
-+++ b/pkgs/development/python-modules/formbox/default.nix
-@@ -7,13 +7,13 @@
-   nh3,
+Changelog: https://github.com/open-telemetry/opentelemetry-python-contrib/releases/tag/vv0.67b2
+---
+ .../opentelemetry-instrumentation/default.nix             | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
+index 5f7bff7c4a63..ce179be85827 100644
+--- a/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
+@@ -6,13 +6,13 @@
+   opentelemetry-api,
+   opentelemetry-test-utils,
+   pytestCheckHook,
+-  setuptools,
++  packaging,
+   wrapt,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "formbox";
-   version = "1.0.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "opentelemetry-instrumentation";
+-  version = "0.66b2";
++  version = "0.67b2";
    pyproject = true;
  
-   src = fetchzip {
--    url = "https://trong.loang.net/~cnx/formbox/snapshot/formbox-${version}.tar.gz";
-+    url = "https://trong.loang.net/~cnx/formbox/snapshot/formbox-${finalAttrs.version}.tar.gz";
-     hash = "sha256-YS0hkmEly7SXQvMIPLmqY89ux6E951twAy7iA3K+asA=";
+   # To avoid breakage, every package in opentelemetry-python-contrib must inherit this version, src, and meta
+@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "open-telemetry";
+     repo = "opentelemetry-python-contrib";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HGFhu+OcdFIYtrsv7ChGovLimaG+a1WM6rUtB+kxOUo=";
++    hash = "sha256-GlYP4gsO4snm7yXPbxY1567Qvh5QIMXsLKy4OQfd1eo=";
    };
  
-@@ -35,4 +35,4 @@ buildPythonPackage rec {
-     license = lib.licenses.agpl3Plus;
-     maintainers = [ lib.maintainers.McSinyx ];
-   };
--}
-+})
+   sourceRoot = "${finalAttrs.src.name}/opentelemetry-instrumentation";
+@@ -29,7 +29,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   dependencies = [
+     opentelemetry-api
+-    setuptools
++    packaging
+     wrapt
+   ];
+ 
