@@ -1,59 +1,34 @@
 From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.opentelemetry-api: use finalAttrs
-Date: Sun, 08 Nov 2026 22:59:56 +0000
-Message-ID: <585167.patch.5b19e7163fb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] headroom: remove opentelemetry-api dependency relax
+Date: Sun, 08 Nov 2026 22:59:57 +0000
+Message-ID: <585167.patch.69817958209a@nixpkgs.nixlore.dev>
 In-Reply-To: <585167@nixpkgs.nixlore.dev>
 References: <585167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167/commits/5b19e7163fb9e963fb024afe0fd1ab4a38a83584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167/commits/69817958209abbd4f353b52505cfeeb69ead6c65
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Antigravity (Gemini)
+Not needed any more after the recent OpenTelemetry update.
 ---
- .../python-modules/opentelemetry-api/default.nix       | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/he/headroom/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opentelemetry-api/default.nix b/pkgs/development/python-modules/opentelemetry-api/default.nix
-index 2338b79cdfd4..98248b825ad4 100644
---- a/pkgs/development/python-modules/opentelemetry-api/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-api/default.nix
-@@ -12,7 +12,7 @@
- }:
+diff --git a/pkgs/by-name/he/headroom/package.nix b/pkgs/by-name/he/headroom/package.nix
+index 9e73032b7a28..0d94324456d6 100644
+--- a/pkgs/by-name/he/headroom/package.nix
++++ b/pkgs/by-name/he/headroom/package.nix
+@@ -141,10 +141,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     rustPlatform.maturinBuildHook
+   ];
  
- let
--  self = buildPythonPackage rec {
-+  self = buildPythonPackage (finalAttrs: {
-     pname = "opentelemetry-api";
-     version = "1.46.2";
-     pyproject = true;
-@@ -21,11 +21,11 @@ let
-     src = fetchFromGitHub {
-       owner = "open-telemetry";
-       repo = "opentelemetry-python";
--      tag = "v${version}";
-+      tag = "v${finalAttrs.version}";
-       hash = "sha256-YrzKKmbhMvEG9Axp9jcXq5PUAL+bBhVhYqG/hNZQi0c=";
-     };
+-  pythonRelaxDeps = [
+-    # Upstream only raised these floors for CVE fixes
+-    "opentelemetry-api"
+-  ];
+   inherit dependencies;
  
--    sourceRoot = "${src.name}/opentelemetry-api";
-+    sourceRoot = "${finalAttrs.src.name}/opentelemetry-api";
- 
-     build-system = [ hatchling ];
- 
-@@ -60,10 +60,10 @@ let
-     meta = {
-       homepage = "https://github.com/open-telemetry/opentelemetry-python/tree/main/opentelemetry-api";
-       description = "OpenTelemetry Python API";
--      changelog = "https://github.com/open-telemetry/opentelemetry-python/releases/tag/${src.tag}";
-+      changelog = "https://github.com/open-telemetry/opentelemetry-python/releases/tag/${finalAttrs.src.tag}";
-       license = lib.licenses.asl20;
-       maintainers = [ lib.maintainers.natsukium ];
-     };
--  };
-+  });
- in
- self
+   nativeBuildInputs = [ pkg-config ];
