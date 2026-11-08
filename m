@@ -1,535 +1,170 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pypy: 7.3.19 -> 8.1.1
-Date: Sun, 08 Nov 2026 15:35:30 +0000
-Message-ID: <584977.patch.5d3b32f7c943@nixpkgs.nixlore.dev>
-In-Reply-To: <584977@nixpkgs.nixlore.dev>
-References: <584977@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.opentelemetry-exporter-otlp-common: init at 0.66b2
+Date: Sun, 08 Nov 2026 22:59:54 +0000
+Message-ID: <585167.patch.633d8abd2df5@nixpkgs.nixlore.dev>
+In-Reply-To: <585167@nixpkgs.nixlore.dev>
+References: <585167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584977/commits/5d3b32f7c94336392b8587c8102ee25f95665d50
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167/commits/633d8abd2df57e4cd2f3b5ce64b0717c35bf212b
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://doc.pypy.org/release-v8.1.1.html
-https://doc.pypy.org/release-v8.0.1.html
-https://doc.pypy.org/release-v8.0.0.html
-https://doc.pypy.org/release-v7.3.23.html
-https://doc.pypy.org/release-v7.3.22.html
-https://doc.pypy.org/release-v7.3.21.html
-https://doc.pypy.org/release-v7.3.20.html
+Add it as a dependency to various OTLP packages.
 ---
- .../interpreters/python/default.nix           |  90 +++++----------
- .../python/pypy/darwin_version_min.patch      |  19 ----
- .../interpreters/python/pypy/default.nix      | 105 +++---------------
- .../pypy/dont_fetch_vendored_deps_3.patch     |  12 ++
- .../interpreters/python/pypy/prebuilt.nix     |   6 +-
- .../interpreters/python/pypy/prebuilt_2_7.nix |  17 +--
- .../python/pypy/tk_tcl_paths.patch            |   6 +-
- pkgs/top-level/aliases.nix                    |   2 +
- pkgs/top-level/all-packages.nix               |   8 +-
- 9 files changed, 72 insertions(+), 193 deletions(-)
- delete mode 100644 pkgs/development/interpreters/python/pypy/darwin_version_min.patch
- create mode 100644 pkgs/development/interpreters/python/pypy/dont_fetch_vendored_deps_3.patch
+ .../default.nix                               | 39 +++++++++++++++++++
+ .../default.nix                               |  8 +++-
+ .../default.nix                               | 15 ++++---
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 4 files changed, 59 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/development/python-modules/opentelemetry-exporter-otlp-common/default.nix
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 8ddce68bd172..8e989722482f 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -119,43 +119,28 @@
-     pypy27 = callPackage ./pypy {
-       self = __splicedPackages.pypy27;
-       sourceVersion = {
--        major = "7";
--        minor = "3";
--        patch = "19";
-+        major = "8";
-+        minor = "1";
-+        patch = "1";
-       };
- 
--      hash = "sha256-hwPNywH5+Clm3UO2pgGPFAOZ21HrtDwSXB+aIV57sAM=";
-+      hash = "sha256-a+eT20sql+G2qkQP5lX1J/eL0rl31TxNRihov+Y0Geg=";
-       pythonVersion = "2.7";
-       db = db.override { dbmSupport = !stdenv.hostPlatform.isDarwin; };
-       python = __splicedPackages.pythonInterpreters.pypy27_prebuilt;
-       inherit passthruFun;
-     };
- 
--    pypy310 = callPackage ./pypy {
--      self = __splicedPackages.pypy310;
-+    pypy312 = callPackage ./pypy {
-+      self = __splicedPackages.pypy312;
-       sourceVersion = {
--        major = "7";
--        minor = "3";
--        patch = "19";
-+        major = "8";
-+        minor = "1";
-+        patch = "1";
-       };
- 
--      hash = "sha256-p8IpMLkY9Ahwhl7Yp0FH9ENO+E09bKKzweupNV1JKcg=";
--      pythonVersion = "3.10";
--      db = db.override { dbmSupport = !stdenv.hostPlatform.isDarwin; };
--      python = __splicedPackages.pypy27;
--      inherit passthruFun;
--    };
--
--    pypy311 = callPackage ./pypy {
--      self = __splicedPackages.pypy311;
--      sourceVersion = {
--        major = "7";
--        minor = "3";
--        patch = "20";
--      };
--
--      hash = "sha256-d4bdp2AAPi6nQJwQN+UCAMV47EJ84CRaxM11hxCyBvs=";
--      pythonVersion = "3.11";
-+      hash = "sha256-4qtsGiAcxpz7ipzJfAEYNYGI96E9uYxkOEpQZxJWThg=";
-+      pythonVersion = "3.12";
-       db = db.override { dbmSupport = !stdenv.hostPlatform.isDarwin; };
-       python = __splicedPackages.pypy27;
-       inherit passthruFun;
-@@ -165,61 +150,44 @@
-       # Not included at top-level
-       self = __splicedPackages.pythonInterpreters.pypy27_prebuilt;
-       sourceVersion = {
--        major = "7";
--        minor = "3";
--        patch = "19";
-+        major = "8";
-+        minor = "1";
-+        patch = "1";
-       };
- 
-       hash =
-         {
--          aarch64-linux = "sha256-/onU/UrxP3bf5zFZdQA1GM8XZSDjzOwVRKiNF09QkQ4=";
--          x86_64-linux = "sha256-04RFUIwurxTrs4DZwd7TIcXr6uMcfmaAAXPYPLjd9CM=";
--          aarch64-darwin = "sha256-KHgOC5CK1ttLTglvQjcSS+eezJcxlG2EDZyHSetnp1k=";
-+          aarch64-linux = "sha256-pbkSjfuDqgCMAu/CqjTyGFKGZE8Etcd4CwHXt2OPS7c=";
-+          x86_64-linux = "sha256-f1tOiI2na99MDk0TpruXhlCy1HvXFciccudJKAi6WBI=";
-+          aarch64-darwin = "sha256-YnM5yMVIQpkEAKAjOw2Eg6obmdZXKtN/j3JNN4CKjqU=";
-         }
-         .${stdenv.system};
-       pythonVersion = "2.7";
-       inherit passthruFun;
-     };
- 
--    pypy310_prebuilt = callPackage ./pypy/prebuilt.nix {
--      # Not included at top-level
--      self = __splicedPackages.pythonInterpreters.pypy310_prebuilt;
--      sourceVersion = {
--        major = "7";
--        minor = "3";
--        patch = "19";
--      };
--      hash =
--        {
--          aarch64-linux = "sha256-ryeliRePERmOIkSrZcpRBjC6l8Ex18zEAh61vFjef1c=";
--          x86_64-linux = "sha256-xzrCzCOArJIn/Sl0gr8qPheoBhi6Rtt1RNU1UVMh7B4=";
--          aarch64-darwin = "sha256-PbigP8SWFkgBZGhE1/OxK6oK2zrZoLfLEkUhvC4WijY=";
--        }
--        .${stdenv.system};
--      pythonVersion = "3.10";
--      inherit passthruFun;
--    };
--
--    pypy311_prebuilt = callPackage ./pypy/prebuilt.nix {
-+    pypy312_prebuilt = callPackage ./pypy/prebuilt.nix {
-       # Not included at top-level
--      self = __splicedPackages.pythonInterpreters.pypy311_prebuilt;
-+      self = __splicedPackages.pythonInterpreters.pypy312_prebuilt;
-       sourceVersion = {
--        major = "7";
--        minor = "3";
--        patch = "19";
-+        major = "8";
-+        minor = "1";
-+        patch = "1";
-       };
-       hash =
-         {
--          aarch64-linux = "sha256-EyB9v4HOJOltp2CxuGNie3e7ILH7TJUZHgKgtyOD33Q=";
--          x86_64-linux = "sha256-kXfZ4LuRsF+SHGQssP9xoPNlO10ppC1A1qB4wVt1cg8=";
--          aarch64-darwin = "sha256-dwTg1TAuU5INMtz+mv7rEENtTJQjPogwz2A6qVWoYcE=";
-+          aarch64-linux = "sha256-8YQcEmzGxV6sUoMsWcVK/WKWD4Zy/HoluHLuF1b99dc=";
-+          x86_64-linux = "sha256-Gch32K/N8VvXoFy3V+16iteKL5dMu++ULD/HschYa5k=";
-+          aarch64-darwin = "sha256-THNrnR5yCE2izL0sK8k0yAjUCWj+9572Y49KpSRyrN0=";
-         }
-         .${stdenv.system};
--      pythonVersion = "3.11";
-+      pythonVersion = "3.12";
-       inherit passthruFun;
-     };
-   }
-   // lib.optionalAttrs config.allowAliases {
--    pypy39_prebuilt = throw "pypy 3.9 has been removed, use pypy 3.10 instead"; # Added 2025-01-03
-+    pypy39_prebuilt = throw "pypy 3.9 has been removed, use a later version instead"; # Added 2025-01-03
-+    pypy310_prebuilt = throw "pypy 3.10 has been removed, use a later version instead"; # Added 2026-12-29
-+    pypy311_prebuilt = throw "pypy 3.11 has been removed, use a later version instead"; # Added 2026-12-29
-   }
- )
-diff --git a/pkgs/development/interpreters/python/pypy/darwin_version_min.patch b/pkgs/development/interpreters/python/pypy/darwin_version_min.patch
-deleted file mode 100644
-index 18b5726ce13d..000000000000
---- a/pkgs/development/interpreters/python/pypy/darwin_version_min.patch
-+++ /dev/null
-@@ -1,19 +0,0 @@
--diff --git a/rpython/translator/platform/darwin.py b/rpython/translator/platform/darwin.py
--index 8c824a8459..f407fb6c07 100644
----- a/rpython/translator/platform/darwin.py
--+++ b/rpython/translator/platform/darwin.py
--@@ -26,12 +26,12 @@ class Darwin(posix.BasePosix):
--     standalone_only = ('-mdynamic-no-pic',)
--     shared_only = ()
-- 
---    link_flags = (DARWIN_VERSION_MIN,)
--+    link_flags = ()
--     cflags = ('-O3',
--               '-fomit-frame-pointer',
--               # The parser turns 'const char *const *includes' into 'const const char **includes'
--               '-Wno-duplicate-decl-specifier',
---              DARWIN_VERSION_MIN,)
--+              )
-- 
--     so_ext = 'dylib'
--     DEFAULT_CC = 'clang'
-diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
-index 01af9e249839..4aa2a29533b0 100644
---- a/pkgs/development/interpreters/python/pypy/default.nix
-+++ b/pkgs/development/interpreters/python/pypy/default.nix
-@@ -44,8 +44,6 @@ assert zlibSupport -> zlib != null;
- 
- let
-   isPy3k = (lib.versions.major pythonVersion) == "3";
--  isPy38OrNewer = lib.versionAtLeast pythonVersion "3.8";
--  isPy39OrNewer = lib.versionAtLeast pythonVersion "3.9";
-   passthru = passthruFun rec {
-     inherit
-       self
-@@ -55,10 +53,8 @@ let
-       ;
-     implementation = "pypy";
-     libPrefix = "pypy${pythonVersion}";
--    executable = "pypy${
--      if isPy39OrNewer then lib.versions.majorMinor pythonVersion else lib.optionalString isPy3k "3"
--    }";
--    sitePackages = "${lib.optionalString isPy38OrNewer "lib/${libPrefix}/"}site-packages";
-+    executable = "pypy${lib.optionalString isPy3k (lib.versions.majorMinor pythonVersion)}";
-+    sitePackages = "${lib.optionalString isPy3k "lib/${libPrefix}/"}site-packages";
-     hasDistutilsCxxPatch = false;
-     inherit pythonAttr;
- 
-@@ -82,8 +78,11 @@ with passthru;
- stdenv.mkDerivation rec {
-   inherit pname version;
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchurl {
--    url = "https://downloads.python.org/pypy/pypy${pythonVersion}-v${version}-src.tar.bz2";
-+    url = "https://downloads.python.org/pypy/pypy${pythonVersion}-v${version}-src.tar.gz";
-     inherit hash;
-   };
- 
-@@ -144,7 +143,7 @@ stdenv.mkDerivation rec {
-     };
- 
-   patches = [
--    ./dont_fetch_vendored_deps.patch
-+    (if isPy3k then ./dont_fetch_vendored_deps_3.patch else ./dont_fetch_vendored_deps.patch)
- 
-     (replaceVars ./tk_tcl_paths.patch {
-       inherit tk tcl;
-@@ -171,19 +170,17 @@ stdenv.mkDerivation rec {
-       inherit (sqlite) out dev;
-       libsqlite = "${sqlite.out}/lib/libsqlite3${stdenv.hostPlatform.extensions.sharedLibrary}";
-     })
--
--    # PyPy sets an explicit minimum SDK version for darwin that is much older
--    # than what we default to on nixpkgs.
--    # Simply removing the explicit flag makes it use our default instead.
--    ./darwin_version_min.patch
-   ];
- 
-   postPatch = ''
-+    substituteInPlace rpython/translator/platform/darwin.py \
-+      --replace-fail 'DARWIN_VERSION_MIN,' ""
-+
-     substituteInPlace lib_pypy/pypy_tools/build_cffi_imports.py \
--      --replace "multiprocessing.cpu_count()" "$NIX_BUILD_CORES"
-+      --replace-fail "multiprocessing.cpu_count()" "$NIX_BUILD_CORES"
- 
-     substituteInPlace "lib-python/${if isPy3k then "3/tkinter/tix.py" else "2.7/lib-tk/Tix.py"}" \
--      --replace "os.environ.get('TIX_LIBRARY')" "os.environ.get('TIX_LIBRARY') or '${tclPackages.tix}/lib'"
-+      --replace-fail "os.environ.get('TIX_LIBRARY')" "os.environ.get('TIX_LIBRARY') or '${tclPackages.tix}/lib'"
-   '';
- 
-   buildPhase = ''
-@@ -207,7 +204,7 @@ stdenv.mkDerivation rec {
-     cp -R {include,lib_pypy,lib-python} $out
-     install -Dm755 lib${executable}-c${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/
-     install -Dm755 ${executable}-c $out/bin/${executable}
--    ${lib.optionalString isPy39OrNewer "ln -s $out/bin/${executable} $out/bin/pypy3"}
-+    ${lib.optionalString isPy3k "ln -s $out/bin/${executable} $out/bin/pypy3"}
- 
-     # other packages expect to find stuff according to libPrefix
-     ln -s $out/include $out/include/${libPrefix}
-@@ -216,7 +213,7 @@ stdenv.mkDerivation rec {
- 
-     # Include a sitecustomize.py file
-     cp ${../sitecustomize.py} $out/${
--      if isPy38OrNewer then sitePackages else "lib/${libPrefix}/${sitePackages}"
-+      if isPy3k then sitePackages else "lib/${libPrefix}/${sitePackages}"
-     }/sitecustomize.py
- 
-     runHook postInstall
-@@ -248,7 +245,7 @@ stdenv.mkDerivation rec {
- 
-   setupHook = python-setup-hook sitePackages;
- 
--  # TODO: Investigate why so many tests are failing.
-+  doCheck = true;
-   checkPhase =
-     let
-       disabledTests = [
-@@ -279,80 +276,10 @@ stdenv.mkDerivation rec {
-         # warning-to-error test policy
-         "test___all__"
-         # fail for multiple reasons, TODO: investigate
--        "test__opcode"
--        "test_ast"
--        "test_audit"
--        "test_builtin"
--        "test_c_locale_coercion"
--        "test_call"
--        "test_class"
--        "test_cmd_line"
--        "test_cmd_line_script"
--        "test_code"
--        "test_code_module"
--        "test_codeop"
--        "test_compile"
--        "test_coroutines"
--        "test_cprofile"
-         "test_ctypes"
--        "test_embed"
--        "test_exceptions"
--        "test_extcall"
--        "test_frame"
--        "test_generators"
--        "test_grammar"
--        "test_idle"
--        "test_iter"
--        "test_itertools"
--        "test_list"
--        "test_marshal"
--        "test_memoryio"
--        "test_memoryview"
--        "test_metaclass"
--        "test_mmap"
--        "test_multibytecodec"
--        "test_opcache"
--        "test_pdb"
--        "test_peepholer"
--        "test_positional_only_arg"
--        "test_print"
--        "test_property"
--        "test_pyclbr"
--        "test_range"
--        "test_re"
--        "test_readline"
--        "test_regrtest"
--        "test_repl"
--        "test_rlcompleter"
--        "test_signal"
--        "test_sort"
--        "test_source_encoding"
-         "test_ssl"
--        "test_string_literals"
--        "test_structseq"
-         "test_subprocess"
--        "test_super"
--        "test_support"
--        "test_syntax"
--        "test_sys"
--        "test_sys_settrace"
--        "test_tcl"
--        "test_termios"
--        "test_threading"
--        "test_trace"
--        "test_tty"
--        "test_unpack_ex"
--        "test_utf8_mode"
--        "test_weakref"
--        "test_capi"
--        "test_concurrent_futures"
--        "test_dataclasses"
--        "test_doctest"
--        "test_future_stmt"
-         "test_importlib"
--        "test_inspect"
--        "test_pydoc"
--        "test_warnings"
-       ];
-     in
-     ''
-@@ -360,6 +287,8 @@ stdenv.mkDerivation rec {
-       export TERM="xterm";
-       export HOME="$TMPDIR";
- 
-+      # Some test setup code fails on first run => run one small test first
-+      ${pythonForPypy.interpreter} ./pypy/test_all.py --pypy=./${executable}-c -k 'test_abc' lib-python || true
-       ${pythonForPypy.interpreter} ./pypy/test_all.py --pypy=./${executable}-c -k 'not (${lib.concatStringsSep " or " disabledTests})' lib-python
-     '';
- 
-diff --git a/pkgs/development/interpreters/python/pypy/dont_fetch_vendored_deps_3.patch b/pkgs/development/interpreters/python/pypy/dont_fetch_vendored_deps_3.patch
+diff --git a/pkgs/development/python-modules/opentelemetry-exporter-otlp-common/default.nix b/pkgs/development/python-modules/opentelemetry-exporter-otlp-common/default.nix
 new file mode 100644
-index 000000000000..48665aa29b9a
+index 000000000000..1a570497484b
 --- /dev/null
-+++ b/pkgs/development/interpreters/python/pypy/dont_fetch_vendored_deps_3.patch
-@@ -0,0 +1,12 @@
-+diff -ur a/lib_pypy/pypy_tools/build_cffi_imports.py b/lib_pypy/pypy_tools/build_cffi_imports.py
-+--- a/lib_pypy/pypy_tools/build_cffi_imports.py	2021-04-12 01:11:48.000000000 -0400
-++++ b/lib_pypy/pypy_tools/build_cffi_imports.py	2021-07-16 06:37:03.000000000 -0400
-+@@ -310,6 +310,8 @@
-+ 
-+         print('*', ' '.join(args), file=sys.stderr)
-+         if embed_dependencies and key in cffi_dependencies:
-++            print("Nixpkgs: skipping fetching/building dependency", key)
-++        elif False:
-+             status, stdout, stderr = _build_dependency(key, env=env)
-+             if status != 0: # or key in ("ssl_"):
-+                 print("stdout:")
-diff --git a/pkgs/development/interpreters/python/pypy/prebuilt.nix b/pkgs/development/interpreters/python/pypy/prebuilt.nix
-index 685d9e194d67..3b41954ab408 100644
---- a/pkgs/development/interpreters/python/pypy/prebuilt.nix
-+++ b/pkgs/development/interpreters/python/pypy/prebuilt.nix
-@@ -58,9 +58,9 @@ let
-   majorVersion = lib.versions.major pythonVersion;
++++ b/pkgs/development/python-modules/opentelemetry-exporter-otlp-common/default.nix
+@@ -0,0 +1,39 @@
++{
++  buildPythonPackage,
++  hatchling,
++  opentelemetry-api,
++  opentelemetry-exporter-http-transport,
++  opentelemetry-instrumentation,
++  opentelemetry-sdk,
++  opentelemetry-test-utils,
++  pytestCheckHook,
++}:
++
++buildPythonPackage {
++  inherit (opentelemetry-api) src;
++  inherit (opentelemetry-instrumentation) version;
++  pname = "opentelemetry-exporter-otlp-common";
++  pyproject = true;
++
++  sourceRoot = "${opentelemetry-api.src.name}/exporter/opentelemetry-exporter-otlp-common";
++
++  build-system = [ hatchling ];
++
++  dependencies = [ opentelemetry-sdk ];
++
++  optional-dependencies = {
++    http = [ opentelemetry-exporter-http-transport ];
++  };
++
++  nativeCheckInputs = [
++    opentelemetry-test-utils
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "opentelemetry.exporter.otlp.common" ];
++
++  meta = opentelemetry-api.meta // {
++    homepage = "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-otlp-common";
++    description = "OpenTelemetry OTLP HTTP export utilities";
++  };
++}
+diff --git a/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-grpc/default.nix b/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-grpc/default.nix
+index b0dc9be85572..abdabe1bcf28 100644
+--- a/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-grpc/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-grpc/default.nix
+@@ -1,13 +1,15 @@
+ {
+   buildPythonPackage,
+-  deprecated,
+   googleapis-common-protos,
+   grpcio,
+   hatchling,
+   opentelemetry-api,
++  opentelemetry-exporter-otlp-common,
+   opentelemetry-exporter-otlp-proto-common,
+   opentelemetry-proto,
++  opentelemetry-sdk,
+   opentelemetry-test-utils,
++  typing-extensions,
+   pytestCheckHook,
+ }:
  
-   downloadUrls = {
--    aarch64-linux = "https://downloads.python.org/pypy/pypy${pythonVersion}-v${version}-aarch64.tar.bz2";
--    x86_64-linux = "https://downloads.python.org/pypy/pypy${pythonVersion}-v${version}-linux64.tar.bz2";
--    aarch64-darwin = "https://downloads.python.org/pypy/pypy${pythonVersion}-v${version}-macos_arm64.tar.bz2";
-+    aarch64-linux = "https://downloads.python.org/pypy/pypy${pythonVersion}-v${version}-aarch64.tar.gz";
-+    x86_64-linux = "https://downloads.python.org/pypy/pypy${pythonVersion}-v${version}-linux64.tar.gz";
-+    aarch64-darwin = "https://downloads.python.org/pypy/pypy${pythonVersion}-v${version}-macos_arm64.tar.gz";
-   };
+@@ -21,12 +23,14 @@ buildPythonPackage {
+   build-system = [ hatchling ];
  
- in
-diff --git a/pkgs/development/interpreters/python/pypy/prebuilt_2_7.nix b/pkgs/development/interpreters/python/pypy/prebuilt_2_7.nix
-index c19a30815fa7..7424643ecc53 100644
---- a/pkgs/development/interpreters/python/pypy/prebuilt_2_7.nix
-+++ b/pkgs/development/interpreters/python/pypy/prebuilt_2_7.nix
-@@ -58,9 +58,9 @@ let
-   majorVersion = lib.versions.major pythonVersion;
- 
-   downloadUrls = {
--    aarch64-linux = "https://downloads.python.org/pypy/pypy${pythonVersion}-v${version}-aarch64.tar.bz2";
--    x86_64-linux = "https://downloads.python.org/pypy/pypy${pythonVersion}-v${version}-linux64.tar.bz2";
--    aarch64-darwin = "https://downloads.python.org/pypy/pypy${pythonVersion}-v${version}-macos_arm64.tar.bz2";
-+    aarch64-linux = "https://downloads.python.org/pypy/pypy${pythonVersion}-v${version}-aarch64.tar.gz";
-+    x86_64-linux = "https://downloads.python.org/pypy/pypy${pythonVersion}-v${version}-linux64.tar.gz";
-+    aarch64-darwin = "https://downloads.python.org/pypy/pypy${pythonVersion}-v${version}-macos_arm64.tar.gz";
-   };
- 
- in
-@@ -81,23 +81,12 @@ stdenv.mkDerivation {
-     sqlite
-     zlib
-     stdenv.cc.cc.libgcc or null
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     tcl-8_6
-     tk-8_6
+   dependencies = [
+-    deprecated
+     googleapis-common-protos
+     grpcio
+     opentelemetry-api
++    opentelemetry-exporter-otlp-common
+     opentelemetry-exporter-otlp-proto-common
+     opentelemetry-proto
++    opentelemetry-sdk
++    typing-extensions
    ];
  
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
+   nativeCheckInputs = [
+diff --git a/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-http/default.nix b/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-http/default.nix
+index b8ded31092ce..de0430d1adf4 100644
+--- a/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-http/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-http/default.nix
+@@ -1,15 +1,17 @@
+ {
+   buildPythonPackage,
+-  deprecated,
+   googleapis-common-protos,
+   hatchling,
++  mocket,
+   opentelemetry-api,
++  opentelemetry-exporter-http-transport,
++  opentelemetry-exporter-otlp-common,
+   opentelemetry-exporter-otlp-proto-common,
+   opentelemetry-proto,
+   opentelemetry-sdk,
+   opentelemetry-test-utils,
+   requests,
+-  responses,
++  typing-extensions,
+   pytestCheckHook,
+ }:
  
--  # Only a bootstrap interpreter, so its `tkinter` is never imported. The
--  # tarball bundles the Tcl/Tk it wants but `installPhase` does not keep
--  # `lib/`, so rather than depend on a Tcl this old just to satisfy a module
--  # nobody loads, let the module stay unresolved.
--  autoPatchelfIgnoreMissingDeps = lib.optionals stdenv.hostPlatform.isLinux [
--    "libtcl8.5.so"
--    "libtk8.5.so"
+@@ -23,19 +25,22 @@ buildPythonPackage {
+   build-system = [ hatchling ];
+ 
+   dependencies = [
+-    deprecated
+     googleapis-common-protos
+     opentelemetry-api
++    opentelemetry-exporter-http-transport
++    opentelemetry-exporter-otlp-common
+     opentelemetry-exporter-otlp-proto-common
+     opentelemetry-proto
+     opentelemetry-sdk
+     requests
 -  ];
--
-   installPhase = ''
-     runHook preInstall
++    typing-extensions
++  ]
++  ++ opentelemetry-exporter-http-transport.optional-dependencies.requests;
  
-diff --git a/pkgs/development/interpreters/python/pypy/tk_tcl_paths.patch b/pkgs/development/interpreters/python/pypy/tk_tcl_paths.patch
-index cf1bcddeba6b..f4f2df34486c 100644
---- a/pkgs/development/interpreters/python/pypy/tk_tcl_paths.patch
-+++ b/pkgs/development/interpreters/python/pypy/tk_tcl_paths.patch
-@@ -2,7 +2,7 @@
- +++ b/lib_pypy/_tkinter/tklib_build.py
- @@ -17,23 +17,14 @@ elif sys.platform == 'win32':
-      incdirs = []
--     linklibs = ['tcl85', 'tk85']
-+     linklibs = ['tcl86t', 'tk86t']
-      libdirs = []
- -elif sys.platform == 'darwin':
- -    # homebrew
-@@ -11,8 +11,8 @@
- -    linklibs = ['tcl8.6', 'tk8.6']
- -    libdirs = []
- -    if homebrew:
---        incdirs.append(homebrew + '/include')
---        libdirs.append(homebrew + '/opt/tcl-tk/lib')
-+-        incdirs.append(homebrew + '/opt/tcl-tk@8/include/tcl-tk')
-+-        libdirs.append(homebrew + '/opt/tcl-tk@8/lib')
-  else:
-      # On some Linux distributions, the tcl and tk libraries are
-      # stored in /usr/include, so we must check this case also
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 5d8acf3b0ae2..b2896d769871 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2413,6 +2413,8 @@ mapAliases {
-   pyo3-pack = throw "'pyo3-pack' has been renamed to/replaced by 'maturin'"; # Converted to throw 2025-10-27
-   pyotherside = warnAlias "'pyotherside' has been renamed to 'libsForQt5.pyotherside'. A Qt6 build is available at 'qt6Packages.pyotherside'."; # Added 2026-03-27
-   pypolicyd-spf = throw "'pypolicyd-spf' has been renamed to/replaced by 'spf-engine'"; # Converted to throw 2025-10-27
-+  pypy310 = throw "'pypy310' has been removed, use a newer version instead"; # Added 2026-12-29
-+  pypy311 = throw "'pypy311' has been removed, use a newer version instead"; # Added 2026-12-29
-   python2 = throw "python2 has been removed; Python 2 is end-of-life. Use `python3` instead."; # Added 2026-05-03
-   python2Full = throw "python2Full has been removed; Python 2 is end-of-life. Use `python3` instead."; # Added 2026-05-03
-   python2Packages = throw "python2Packages has been removed; Python 2 is end-of-life. Use `python3Packages` instead."; # Added 2026-05-03
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eb1965470a80..b56ab746c3aa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4092,7 +4092,7 @@ with pkgs;
+   nativeCheckInputs = [
++    mocket
+     opentelemetry-test-utils
+     pytestCheckHook
+-    responses
+   ];
  
-   pypy = pypy2;
-   pypy2 = pypy27;
--  pypy3 = pypy311;
-+  pypy3 = pypy312;
+   pythonImportsCheck = [ "opentelemetry.exporter.otlp.proto.http" ];
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 183e47dadd8f..e6892a6956fa 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13116,6 +13116,10 @@ self: super: with self; {
+     callPackage ../development/python-modules/opentelemetry-exporter-otlp
+       { };
  
-   # Python interpreter that is build with all modules, including tkinter.
-   # These are for compatibility and should not be used inside Nixpkgs.
-@@ -4129,8 +4129,7 @@ with pkgs;
-     python316
-     python3Minimal
-     pypy27
--    pypy310
--    pypy311
-+    pypy312
-     ;
- 
-   # List of extensions with overrides to apply to all Python package sets.
-@@ -4147,8 +4146,7 @@ with pkgs;
-   pypy2Packages = pypy2.pkgs;
-   pypy27Packages = pypy27.pkgs;
-   pypy3Packages = pypy3.pkgs;
--  pypy310Packages = pypy310.pkgs;
--  pypy311Packages = pypy311.pkgs;
-+  pypy312Packages = pypy312.pkgs;
- 
-   pythonManylinuxPackages = callPackage ./../development/interpreters/python/manylinux { };
- 
++  opentelemetry-exporter-otlp-common =
++    callPackage ../development/python-modules/opentelemetry-exporter-otlp-common
++      { };
++
+   opentelemetry-exporter-otlp-proto-common =
+     callPackage ../development/python-modules/opentelemetry-exporter-otlp-proto-common
+       { };
