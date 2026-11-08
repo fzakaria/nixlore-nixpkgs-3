@@ -1,20 +1,24 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "ivankovic" <ivankovic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] omnidiff: init at 0.8.0
-Date: Fri, 06 Nov 2026 16:13:43 +0000
-Message-ID: <581923.r5803206444@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2026 16:31:55 +0000
+Message-ID: <581923.r5818668322@nixpkgs.nixlore.dev>
 In-Reply-To: <581923@nixpkgs.nixlore.dev>
 References: <581923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581923#pullrequestreview-5803206444
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581923#pullrequestreview-5818668322
+X-GitHub-Login: ivankovic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261106161343.zAdKsHiZQSqGxYmbmcfBlGueTgIiss22jxjmQGngG_A@z>
+Message-ID: <20261108163155.YWQrbsRxT1hHEG-eLkhDu5KlS8n7nbUM2fYM5KSHgvw@z>
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Thanks for doing this!
 
-Reviewed-by: kybe236 <kybe236@users.noreply.github.com>
+I’m fine if you want to add me as a maintainer but because I do not use Nix, it’s probably better that you don’t. I wouldn’t be able to properly review PRs.
+
+Happy to support Nix from my side though.
+
+Reviewed-by: ivankovic <ivankovic@users.noreply.github.com>
