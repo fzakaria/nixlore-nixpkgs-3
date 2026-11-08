@@ -1,38 +1,33 @@
 From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python3Packages.opentelemetry-instrumentation-urllib3: add missing test dependency
-Date: Sun, 08 Nov 2026 22:59:56 +0000
-Message-ID: <585167.patch.2272b27acf93@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python3Packages.opentelemetry-propagator-aws-xray: fix version
+Date: Sun, 08 Nov 2026 22:59:57 +0000
+Message-ID: <585167.patch.c17bb3f945a6@nixpkgs.nixlore.dev>
 In-Reply-To: <585167@nixpkgs.nixlore.dev>
 References: <585167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167/commits/2272b27acf93d10ba54f82ed279970f344ea4c93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167/commits/c17bb3f945a6577ad160625c10ed0130d8e12cbe
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../opentelemetry-instrumentation-urllib3/default.nix           | 2 ++
- 1 file changed, 2 insertions(+)
+ .../opentelemetry-propagator-aws-xray/default.nix              | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-urllib3/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-urllib3/default.nix
-index 9bccc9526e6f..7d7f8c19efea 100644
---- a/pkgs/development/python-modules/opentelemetry-instrumentation-urllib3/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-urllib3/default.nix
-@@ -17,6 +17,7 @@
-   # tests
-   httpretty,
-   mocket,
-+  pytest-benchmark,
-   opentelemetry-test-utils,
-   pytestCheckHook,
-   respx,
-@@ -51,6 +52,7 @@ buildPythonPackage {
-     httpretty
-     mocket
-     opentelemetry-test-utils
-+    pytest-benchmark
-     pytestCheckHook
-     respx
-     urllib3
+diff --git a/pkgs/development/python-modules/opentelemetry-propagator-aws-xray/default.nix b/pkgs/development/python-modules/opentelemetry-propagator-aws-xray/default.nix
+index 663b87c6c7c2..5ce62d87eb69 100644
+--- a/pkgs/development/python-modules/opentelemetry-propagator-aws-xray/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-propagator-aws-xray/default.nix
+@@ -11,8 +11,9 @@
+ }:
+ 
+ buildPythonPackage {
+-  inherit (opentelemetry-instrumentation) version src;
++  inherit (opentelemetry-instrumentation) src;
+   pname = "opentelemetry-propagator-aws-xray";
++  version = "1.1.0.dev";
+   pyproject = true;
+ 
+   sourceRoot = "${opentelemetry-instrumentation.src.name}/propagator/opentelemetry-propagator-aws-xray";
