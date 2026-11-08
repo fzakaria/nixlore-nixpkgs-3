@@ -1,44 +1,284 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cadvisor: 0.61.1 -> 0.62.0
-Date: Tue, 29 Dec 2026 17:55:47 +0000
-Message-ID: <609040.patch.38bb53bfd98b@nixpkgs.nixlore.dev>
-In-Reply-To: <609040@nixpkgs.nixlore.dev>
-References: <609040@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python3Packages.opentelemetry-instrumentation: 0.66b2 -> 0.67b2
+Date: Sun, 08 Nov 2026 23:00:00 +0000
+Message-ID: <585167.patch.79885b6e270d@nixpkgs.nixlore.dev>
+In-Reply-To: <585167@nixpkgs.nixlore.dev>
+References: <585167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609040/commits/38bb53bfd98b9c38e2fe6029a94aa2f5ca32a723
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167/commits/79885b6e270d16f199f2c8fbd4db0549e256aebe
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cadvisor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/open-telemetry/opentelemetry-python-contrib/compare/v0.66b2...v0.67b2
 
-diff --git a/pkgs/by-name/ca/cadvisor/package.nix b/pkgs/by-name/ca/cadvisor/package.nix
-index 5547f644de48..1c33a1599860 100644
---- a/pkgs/by-name/ca/cadvisor/package.nix
-+++ b/pkgs/by-name/ca/cadvisor/package.nix
-@@ -9,18 +9,18 @@
+Changelog: https://github.com/open-telemetry/opentelemetry-python-contrib/releases/tag/vv0.67b2
+---
+ .../default.nix                                       |  5 ++++-
+ .../opentelemetry-instrumentation-asgi/default.nix    |  9 +++++++--
+ .../opentelemetry-instrumentation-celery/default.nix  |  4 ----
+ .../opentelemetry-instrumentation-dbapi/default.nix   |  6 ++++++
+ .../opentelemetry-instrumentation-django/default.nix  |  5 ++++-
+ .../opentelemetry-instrumentation-fastapi/default.nix |  5 ++++-
+ .../opentelemetry-instrumentation-flask/default.nix   |  5 ++++-
+ .../opentelemetry-instrumentation-httpx/default.nix   |  8 ++++++--
+ .../opentelemetry-instrumentation/default.nix         | 11 ++++++-----
+ 9 files changed, 41 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-aiohttp-client/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-aiohttp-client/default.nix
+index 0e21bdd1ca71..b8d8ede0c618 100644
+--- a/pkgs/development/python-modules/opentelemetry-instrumentation-aiohttp-client/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-aiohttp-client/default.nix
+@@ -21,7 +21,6 @@ buildPythonPackage {
+   build-system = [ hatchling ];
  
- buildGoModule (finalAttrs: {
-   pname = "cadvisor";
--  version = "0.61.1";
-+  version = "0.62.0";
+   dependencies = [
+-    aiohttp
+     opentelemetry-api
+     opentelemetry-instrumentation
+     opentelemetry-semantic-conventions
+@@ -29,6 +28,10 @@ buildPythonPackage {
+     wrapt
+   ];
  
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "cadvisor";
++  optional-dependencies = {
++    instruments = [ aiohttp ];
++  };
++
+   # missing https://github.com/ezequielramos/http-server-mock
+   # which looks unmaintained
+   doCheck = false;
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-asgi/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-asgi/default.nix
+index 422778056522..91d5ac06b7dc 100644
+--- a/pkgs/development/python-modules/opentelemetry-instrumentation-asgi/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-asgi/default.nix
+@@ -8,6 +8,7 @@
+   opentelemetry-test-utils,
+   opentelemetry-util-http,
+   pytestCheckHook,
++  wrapt,
+ }:
+ 
+ buildPythonPackage {
+@@ -20,13 +21,17 @@ buildPythonPackage {
+   build-system = [ hatchling ];
+ 
+   dependencies = [
+-    asgiref
+-    opentelemetry-instrumentation
+     opentelemetry-api
++    opentelemetry-instrumentation
+     opentelemetry-semantic-conventions
+     opentelemetry-util-http
++    wrapt
+   ];
+ 
++  optional-dependencies = {
++    instruments = [ asgiref ];
++  };
++
+   nativeCheckInputs = [
+     opentelemetry-test-utils
+     pytestCheckHook
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-celery/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-celery/default.nix
+index fdfce885ae01..810b81c191df 100644
+--- a/pkgs/development/python-modules/opentelemetry-instrumentation-celery/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-celery/default.nix
+@@ -1,12 +1,10 @@
+ {
+-  lib,
+   buildPythonPackage,
+   hatchling,
+   opentelemetry-api,
+   opentelemetry-instrumentation,
+   opentelemetry-semantic-conventions,
+   opentelemetry-test-utils,
+-  billiard,
+   celery,
+   pytestCheckHook,
+ }:
+@@ -21,8 +19,6 @@ buildPythonPackage {
+   build-system = [ hatchling ];
+ 
+   dependencies = [
+-    billiard
+-    celery
+     opentelemetry-api
+     opentelemetry-instrumentation
+     opentelemetry-semantic-conventions
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-dbapi/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-dbapi/default.nix
+index 6f02e4cb9f07..3647805190a5 100644
+--- a/pkgs/development/python-modules/opentelemetry-instrumentation-dbapi/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-dbapi/default.nix
+@@ -6,6 +6,7 @@
+   opentelemetry-instrumentation,
+   opentelemetry-semantic-conventions,
+   opentelemetry-test-utils,
++  wrapt,
+ }:
+ 
+ buildPythonPackage {
+@@ -21,8 +22,13 @@ buildPythonPackage {
+     opentelemetry-api
+     opentelemetry-instrumentation
+     opentelemetry-semantic-conventions
++    wrapt
+   ];
+ 
++  optional-dependencies = {
++    instruments = [ ];
++  };
++
+   nativeCheckInputs = [
+     opentelemetry-test-utils
+     pytestCheckHook
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-django/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-django/default.nix
+index 6697f1ccc6ce..b15ef01e6201 100644
+--- a/pkgs/development/python-modules/opentelemetry-instrumentation-django/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-django/default.nix
+@@ -22,7 +22,6 @@ buildPythonPackage rec {
+   build-system = [ hatchling ];
+ 
+   dependencies = [
+-    django
+     opentelemetry-api
+     opentelemetry-instrumentation
+     opentelemetry-instrumentation-wsgi
+@@ -30,6 +29,10 @@ buildPythonPackage rec {
+     opentelemetry-util-http
+   ];
+ 
++  optional-dependencies = {
++    instruments = [ django ];
++  };
++
+   optional-dependencies = {
+     asgi = [ opentelemetry-instrumentation-asgi ];
+   };
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-fastapi/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-fastapi/default.nix
+index 89b41e5db458..88c9311e6415 100644
+--- a/pkgs/development/python-modules/opentelemetry-instrumentation-fastapi/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-fastapi/default.nix
+@@ -23,7 +23,6 @@ buildPythonPackage {
+   build-system = [ hatchling ];
+ 
+   dependencies = [
+-    fastapi
+     opentelemetry-api
+     opentelemetry-instrumentation
+     opentelemetry-instrumentation-asgi
+@@ -31,6 +30,10 @@ buildPythonPackage {
+     opentelemetry-util-http
+   ];
+ 
++  optional-dependencies = {
++    instruments = [ fastapi ];
++  };
++
+   nativeCheckInputs = [
+     httpx
+     opentelemetry-test-utils
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-flask/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-flask/default.nix
+index a625125c5959..2beba12d8cef 100644
+--- a/pkgs/development/python-modules/opentelemetry-instrumentation-flask/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-flask/default.nix
+@@ -22,7 +22,6 @@ buildPythonPackage {
+   build-system = [ hatchling ];
+ 
+   dependencies = [
+-    flask
+     opentelemetry-api
+     opentelemetry-instrumentation
+     opentelemetry-instrumentation-wsgi
+@@ -31,6 +30,10 @@ buildPythonPackage {
+     packaging
+   ];
+ 
++  optional-dependencies = {
++    instruments = [ flask ];
++  };
++
+   nativeCheckInputs = [
+     opentelemetry-test-utils
+     pytestCheckHook
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-httpx/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-httpx/default.nix
+index 4cf08c1aa584..dc416593035c 100644
+--- a/pkgs/development/python-modules/opentelemetry-instrumentation-httpx/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-httpx/default.nix
+@@ -1,5 +1,4 @@
+ {
+-  lib,
+   buildPythonPackage,
+   hatchling,
+   httpx,
+@@ -11,6 +10,7 @@
+   pytestCheckHook,
+   pythonOlder,
+   respx,
++  wrapt,
+ }:
+ 
+ buildPythonPackage {
+@@ -23,13 +23,17 @@ buildPythonPackage {
+   build-system = [ hatchling ];
+ 
+   dependencies = [
+-    httpx
+     opentelemetry-api
+     opentelemetry-instrumentation
+     opentelemetry-semantic-conventions
+     opentelemetry-util-http
++    wrapt
+   ];
+ 
++  optional-dependencies = {
++    instruments = [ httpx ];
++  };
++
+   nativeCheckInputs = [
+     opentelemetry-test-utils
+     pytestCheckHook
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
+index 5f7bff7c4a63..8f3b8c8d1dc1 100644
+--- a/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
+@@ -4,15 +4,15 @@
+   fetchFromGitHub,
+   hatchling,
+   opentelemetry-api,
++  opentelemetry-semantic-conventions,
+   opentelemetry-test-utils,
+   pytestCheckHook,
+-  setuptools,
++  packaging,
+   wrapt,
+ }:
+-
+ buildPythonPackage (finalAttrs: {
+   pname = "opentelemetry-instrumentation";
+-  version = "0.66b2";
++  version = "0.67b2";
+   pyproject = true;
+ 
+   # To avoid breakage, every package in opentelemetry-python-contrib must inherit this version, src, and meta
+@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "open-telemetry";
+     repo = "opentelemetry-python-contrib";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-4pl6sN/BepCEo59VQ8x0ODBm1oRoWZ4Q1ayORXsFHZ4=";
-+    hash = "sha256-Rvl0q8slyOFonixGO1vjIeAYgKi3rj1dMH8hI8lAVaQ=";
+-    hash = "sha256-HGFhu+OcdFIYtrsv7ChGovLimaG+a1WM6rUtB+kxOUo=";
++    hash = "sha256-GlYP4gsO4snm7yXPbxY1567Qvh5QIMXsLKy4OQfd1eo=";
    };
  
-   modRoot = "./cmd";
+   sourceRoot = "${finalAttrs.src.name}/opentelemetry-instrumentation";
+@@ -29,7 +29,8 @@ buildPythonPackage (finalAttrs: {
  
--  vendorHash = "sha256-ECLpq1vk2EqJo0DcKvCqLI7Bq3k8L8ji+wuC9It6jGw=";
-+  vendorHash = "sha256-ZliimdPYEHuaaw/BFGHeYeaK042mqvoleIr3UCvCbm0=";
+   dependencies = [
+     opentelemetry-api
+-    setuptools
++    opentelemetry-semantic-conventions
++    packaging
+     wrapt
+   ];
  
-   ldflags = [
-     "-s"
