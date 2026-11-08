@@ -1,16 +1,17 @@
-From: "AbdulrahmanNahhas" <AbdulrahmanNahhas@users.noreply.github.com>
+From: "lanovets" <lanovets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] strata: init at 1.5.0
-Date: Sat, 31 Oct 2026 09:10:30 +0000
-Message-ID: <570118.c6541531449@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2026 16:01:25 +0000
+Message-ID: <570118.c6723719693@nixpkgs.nixlore.dev>
 In-Reply-To: <570118@nixpkgs.nixlore.dev>
 References: <570118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-6541531449
-X-GitHub-Login: AbdulrahmanNahhas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-6723719693
+X-GitHub-Login: lanovets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261031091030.OdV_VhgEpiqW1o7V0rjY52Eykg0K_3nYymdh9buh-hY@z>
+Message-ID: <20261108160125.pi-0b3CIIcLKVUxGJErAubvUIx6--iwqPuAO5GJ8xd8@z>
 
-When this will be merged?
+https://github.com/lgse/strata/releases/tag/v1.2.0
+an update released
