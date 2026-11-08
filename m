@@ -1,289 +1,112 @@
 From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.opentelemetry-exporter-otlp-common: init at 0.66b2
-Date: Sun, 08 Nov 2026 22:59:54 +0000
-Message-ID: <585167.patch.9d2c069bbf46@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.opentelemetry-instrumentation-botocore: drop
+Date: Sun, 08 Nov 2026 22:59:55 +0000
+Message-ID: <585167.patch.ba09054d1bdd@nixpkgs.nixlore.dev>
 In-Reply-To: <585167@nixpkgs.nixlore.dev>
 References: <585167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167/commits/9d2c069bbf46ad59e22bbeca137ea77dcb3d064a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167/commits/ba09054d1bdd031d0351d7cdf75c55887cbb5316
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add it as a dependency to various OTLP packages.
-
-Assisted-by: Antigravity (Gemini)
 ---
- .../default.nix                               | 58 +++++++++-------
- .../default.nix                               | 39 +++++++++++
- .../default.nix                               |  8 ++-
- .../default.nix                               | 67 +++++++++++--------
- pkgs/top-level/python-packages.nix            |  4 ++
- 5 files changed, 122 insertions(+), 54 deletions(-)
- create mode 100644 pkgs/development/python-modules/opentelemetry-exporter-otlp-common/default.nix
+ .../default.nix                               | 58 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  4 --
+ 3 files changed, 1 insertion(+), 62 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-botocore/default.nix
 
-diff --git a/pkgs/development/python-modules/opentelemetry-exporter-http-transport/default.nix b/pkgs/development/python-modules/opentelemetry-exporter-http-transport/default.nix
-index 35d2f9cb22f0..e98f7a0ca01b 100644
---- a/pkgs/development/python-modules/opentelemetry-exporter-http-transport/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-exporter-http-transport/default.nix
-@@ -18,36 +18,44 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage (finalAttrs: {
--  pname = "opentelemetry-exporter-http-transport";
--  # This package is in the same repository as `opentelemetry-api`,
--  # but its version is synchronized with `opentelemetry-instrumentation` in another repository.
--  inherit (opentelemetry-instrumentation) version;
--  pyproject = true;
-+let
-+  self = buildPythonPackage (finalAttrs: {
-+    pname = "opentelemetry-exporter-http-transport";
-+    # This package is in the same repository as `opentelemetry-api`,
-+    # but its version is synchronized with `opentelemetry-instrumentation` in another repository.
-+    inherit (opentelemetry-instrumentation) version;
-+    pyproject = true;
- 
--  inherit (opentelemetry-api) src;
-+    inherit (opentelemetry-api) src;
- 
--  sourceRoot = "${opentelemetry-api.src.name}/exporter/opentelemetry-exporter-http-transport";
-+    sourceRoot = "${opentelemetry-api.src.name}/exporter/opentelemetry-exporter-http-transport";
- 
--  build-system = [ hatchling ];
-+    build-system = [ hatchling ];
- 
--  dependencies = [ opentelemetry-api ];
-+    dependencies = [ opentelemetry-api ];
- 
--  optional-dependencies = {
--    requests = [ requests ];
--    urllib3 = [ urllib3 ];
--  };
-+    optional-dependencies = {
-+      requests = [ requests ];
-+      urllib3 = [ urllib3 ];
-+    };
- 
--  pythonImportsCheck = [ "opentelemetry.exporter.http.transport" ];
-+    pythonImportsCheck = [ "opentelemetry.exporter.http.transport" ];
- 
--  nativeCheckInputs = [
--    mocket
--    pytestCheckHook
--  ]
--  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
-+    nativeCheckInputs = [
-+      mocket
-+      pytestCheckHook
-+    ]
-+    ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
--  meta = opentelemetry-api.meta // {
--    homepage = "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-http-transport";
--    description = "Pluggable HTTP transports for OpenTelemetry exporters";
--  };
--})
-+    doCheck = false;
-+
-+    # Enable tests via passthru to avoid cyclic dependency with mocket -> fastapi -> opentelemetry-exporter-otlp-proto-http.
-+    passthru.tests.${self.pname} = self.overridePythonAttrs { doCheck = true; };
-+
-+    meta = opentelemetry-api.meta // {
-+      homepage = "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-http-transport";
-+      description = "Pluggable HTTP transports for OpenTelemetry exporters";
-+    };
-+  });
-+in
-+self
-diff --git a/pkgs/development/python-modules/opentelemetry-exporter-otlp-common/default.nix b/pkgs/development/python-modules/opentelemetry-exporter-otlp-common/default.nix
-new file mode 100644
-index 000000000000..1a570497484b
---- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-exporter-otlp-common/default.nix
-@@ -0,0 +1,39 @@
-+{
-+  buildPythonPackage,
-+  hatchling,
-+  opentelemetry-api,
-+  opentelemetry-exporter-http-transport,
-+  opentelemetry-instrumentation,
-+  opentelemetry-sdk,
-+  opentelemetry-test-utils,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage {
-+  inherit (opentelemetry-api) src;
-+  inherit (opentelemetry-instrumentation) version;
-+  pname = "opentelemetry-exporter-otlp-common";
-+  pyproject = true;
-+
-+  sourceRoot = "${opentelemetry-api.src.name}/exporter/opentelemetry-exporter-otlp-common";
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [ opentelemetry-sdk ];
-+
-+  optional-dependencies = {
-+    http = [ opentelemetry-exporter-http-transport ];
-+  };
-+
-+  nativeCheckInputs = [
-+    opentelemetry-test-utils
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "opentelemetry.exporter.otlp.common" ];
-+
-+  meta = opentelemetry-api.meta // {
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-otlp-common";
-+    description = "OpenTelemetry OTLP HTTP export utilities";
-+  };
-+}
-diff --git a/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-grpc/default.nix b/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-grpc/default.nix
-index b0dc9be85572..abdabe1bcf28 100644
---- a/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-grpc/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-grpc/default.nix
-@@ -1,13 +1,15 @@
- {
-   buildPythonPackage,
--  deprecated,
-   googleapis-common-protos,
-   grpcio,
-   hatchling,
-   opentelemetry-api,
-+  opentelemetry-exporter-otlp-common,
-   opentelemetry-exporter-otlp-proto-common,
-   opentelemetry-proto,
-+  opentelemetry-sdk,
-   opentelemetry-test-utils,
-+  typing-extensions,
-   pytestCheckHook,
- }:
- 
-@@ -21,12 +23,14 @@ buildPythonPackage {
-   build-system = [ hatchling ];
- 
-   dependencies = [
--    deprecated
-     googleapis-common-protos
-     grpcio
-     opentelemetry-api
-+    opentelemetry-exporter-otlp-common
-     opentelemetry-exporter-otlp-proto-common
-     opentelemetry-proto
-+    opentelemetry-sdk
-+    typing-extensions
-   ];
- 
-   nativeCheckInputs = [
-diff --git a/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-http/default.nix b/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-http/default.nix
-index b8ded31092ce..622cdc088f96 100644
---- a/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-http/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-exporter-otlp-proto-http/default.nix
-@@ -1,47 +1,60 @@
- {
-   buildPythonPackage,
--  deprecated,
-   googleapis-common-protos,
-   hatchling,
-+  mocket,
-   opentelemetry-api,
-+  opentelemetry-exporter-http-transport,
-+  opentelemetry-exporter-otlp-common,
-   opentelemetry-exporter-otlp-proto-common,
-   opentelemetry-proto,
-   opentelemetry-sdk,
-   opentelemetry-test-utils,
-   requests,
--  responses,
-+  typing-extensions,
-   pytestCheckHook,
- }:
- 
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-botocore/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-botocore/default.nix
+deleted file mode 100644
+index c783c0eec77e..000000000000
+--- a/pkgs/development/python-modules/opentelemetry-instrumentation-botocore/default.nix
++++ /dev/null
+@@ -1,58 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  hatchling,
+-  opentelemetry-api,
+-  opentelemetry-instrumentation,
+-  opentelemetry-semantic-conventions,
+-  botocore,
+-  moto,
+-  opentelemetry-test-utils,
+-  opentelemetry-propagator-aws-xray,
+-  pytest-vcr,
+-  pytestCheckHook,
+-  aws-xray-sdk,
+-}:
+-
 -buildPythonPackage {
--  inherit (opentelemetry-api) version src;
--  pname = "opentelemetry-exporter-otlp-proto-http";
+-  inherit (opentelemetry-instrumentation) version src;
+-  pname = "opentelemetry-instrumentation-botocore";
 -  pyproject = true;
-+let
-+  self = buildPythonPackage {
-+    inherit (opentelemetry-api) version src;
-+    pname = "opentelemetry-exporter-otlp-proto-http";
-+    pyproject = true;
- 
--  sourceRoot = "${opentelemetry-api.src.name}/exporter/opentelemetry-exporter-otlp-proto-http";
-+    sourceRoot = "${opentelemetry-api.src.name}/exporter/opentelemetry-exporter-otlp-proto-http";
- 
+-
+-  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-botocore";
+-
 -  build-system = [ hatchling ];
-+    build-system = [ hatchling ];
- 
+-
 -  dependencies = [
--    deprecated
--    googleapis-common-protos
 -    opentelemetry-api
--    opentelemetry-exporter-otlp-proto-common
--    opentelemetry-proto
--    opentelemetry-sdk
--    requests
+-    opentelemetry-instrumentation
+-    opentelemetry-propagator-aws-xray
+-    opentelemetry-semantic-conventions
 -  ];
-+    dependencies = [
-+      googleapis-common-protos
-+      opentelemetry-api
-+      opentelemetry-exporter-http-transport
-+      opentelemetry-exporter-otlp-common
-+      opentelemetry-exporter-otlp-proto-common
-+      opentelemetry-proto
-+      opentelemetry-sdk
-+      requests
-+      typing-extensions
-+    ]
-+    ++ opentelemetry-exporter-http-transport.optional-dependencies.requests;
- 
+-
 -  nativeCheckInputs = [
 -    opentelemetry-test-utils
+-    pytest-vcr
 -    pytestCheckHook
--    responses
 -  ];
-+    nativeCheckInputs = [
-+      mocket
-+      opentelemetry-test-utils
-+      pytestCheckHook
-+    ];
- 
--  pythonImportsCheck = [ "opentelemetry.exporter.otlp.proto.http" ];
-+    pythonImportsCheck = [ "opentelemetry.exporter.otlp.proto.http" ];
- 
--  meta = opentelemetry-api.meta // {
--    homepage = "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-otlp-proto-http";
--    description = "OpenTelemetry Collector Protobuf over HTTP Exporter";
-+    doCheck = false;
-+
-+    # Enable tests via passthru to avoid cyclic dependency with mocket -> fastapi.
-+    passthru.tests.${self.pname} = self.overridePythonAttrs { doCheck = true; };
-+
-+    meta = opentelemetry-api.meta // {
-+      homepage = "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-otlp-proto-http";
-+      description = "OpenTelemetry Collector Protobuf over HTTP Exporter";
-+    };
-   };
+-
+-  checkInputs = [
+-    aws-xray-sdk
+-    moto
+-  ];
+-
+-  optional-dependencies = {
+-    instruments = [ botocore ];
+-  };
+-
+-  pythonImportsCheck = [ "opentelemetry.instrumentation.botocore" ];
+-
+-  disabledTests = [
+-    "test_scan"
+-  ];
+-
+-  meta = opentelemetry-instrumentation.meta // {
+-    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/opentelemetry-instrumentation-botocore";
+-    description = "Botocore instrumentation for OpenTelemetry";
+-  };
 -}
-+in
-+self
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 4591f2d7162b..95ca586fe2d7 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -524,6 +524,7 @@ mapAliases {
+   openccu-loom-types = throw "'openccu-loom-types' was removed because its content now ships inside 'openccu-loom-client'"; # added 2026-09-06
+   opencensus-ext-azure = throw "'opencensus-ext-azure' was removed because it was broken and archived upstream."; # added 2026-10-30
+   openslide = openslide-python; # added 2026-10-01;
++  opentelemetry-instrumentation-botocore = throw "'opentelemetry-instrumentation-botocore' was removed because it was no longer used"; # added 2026-11-13
+   opsdroid-get-image-size = throw "'opsdroid-get-image-size'' has been removed due to its only consumer 'opsdroid' no longer requiring it"; # Added 2026-12-12
+   opsdroid_get_image_size = throw "'opsdroid_get_image_size' has been renamed to/replaced by 'opsdroid-get-image-size'"; # Converted to throw 2025-10-29
+   orange3 = throw "'orange3' has been removed as it was unmaintained and depended on qt5 webengine"; # Added 2026-02-10
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 183e47dadd8f..e6892a6956fa 100644
+index e6892a6956fa..8ca4be16beeb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13116,6 +13116,10 @@ self: super: with self; {
-     callPackage ../development/python-modules/opentelemetry-exporter-otlp
+@@ -13148,10 +13148,6 @@ self: super: with self; {
+     callPackage ../development/python-modules/opentelemetry-instrumentation-asgi
        { };
  
-+  opentelemetry-exporter-otlp-common =
-+    callPackage ../development/python-modules/opentelemetry-exporter-otlp-common
-+      { };
-+
-   opentelemetry-exporter-otlp-proto-common =
-     callPackage ../development/python-modules/opentelemetry-exporter-otlp-proto-common
+-  opentelemetry-instrumentation-botocore =
+-    callPackage ../development/python-modules/opentelemetry-instrumentation-botocore
+-      { };
+-
+   opentelemetry-instrumentation-celery =
+     callPackage ../development/python-modules/opentelemetry-instrumentation-celery
        { };
