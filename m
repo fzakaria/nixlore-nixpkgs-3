@@ -1,30 +1,23 @@
 From: "wariuccio" <wariuccio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/isponsorblocktv: init module
-Date: Sun, 08 Nov 2026 11:52:47 +0000
-Message-ID: <543034.rc4506109550@nixpkgs.nixlore.dev>
-In-Reply-To: <543034.patch.6f4d14e8ded5@nixpkgs.nixlore.dev>
-References: <543034@nixpkgs.nixlore.dev> <543034.patch.6f4d14e8ded5@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2026 16:19:58 +0000
+Message-ID: <543034.rc4506895507@nixpkgs.nixlore.dev>
+In-Reply-To: <543034.patch.73f2eaa6585f@nixpkgs.nixlore.dev>
+References: <543034@nixpkgs.nixlore.dev> <543034.patch.73f2eaa6585f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543034#discussion_r4506109550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543034#discussion_r4506895507
 X-GitHub-Login: wariuccio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261108115247.Fk7536eb1gs1ojdCUX-FQraY8AwGVAX0cF5WcoCk5BE@z>
+Message-ID: <20261108161958.Glh1ePvwp_lqFrb7rohqWeQt_zSLmNAJDMew-Ujfl_8@z>
 
-> diff --git a/nixos/modules/services/networking/isponsorblocktv.nix b/nixos/modules/services/networking/isponsorblocktv.nix
-> @@ -0,0 +1,140 @@
-> [...]
-> +  lib,
-> +  ...
-> +}:
-> +let
-> +  cfg = config.services.networking.isponsorblocktv;
-> +  systemd-run = lib.getExe' pkgs.systemd "systemd-run";
-> +  isponsorblocktv-pkg = lib.getExe cfg.package;
-> +  isponsorblocktv-setup = ''
+> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+> @@ -571,6 +571,8 @@
+>  
+>  - `services.nar-serve.domain` now applies. The option was declared, but the service never got it, thus it did nothing. With it set, nar-serve serves each store path under its own sub-domain.
+>  
+> +- `isponsorblocktv` now has a module (`services.isponsorblocktv`), which adds a dedicated user and group, and systemd services for the main program, and its setup script `isponsorblocktv-setup`, which needs to be run manually. See [upstream usage doc](https://github.com/dmunozv04/iSponsorBlockTV#usage)
 
-Nice one for adding the setup script!
-
-It would be nice to add documentation explaining when/how to use it. I need to think where the best place for it would be but adding it somewhere would be useful, especially if we don't expect users of the module to read the source code to figure out how it works
+Wrong section. Here is is under "Other notable changes" but it should be under "New modules" https://github.com/gaelj/nixpkgs/blob/b918200aa37f4b9547bdb26c38a756c634146d52/nixos/doc/manual/release-notes/rl-2611.section.md#new-modules-sec-release-2611-new-modules
