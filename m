@@ -1,34 +1,43 @@
 From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] headroom: remove opentelemetry-api dependency relax
-Date: Sun, 08 Nov 2026 22:59:58 +0000
-Message-ID: <585167.patch.5af536bc06f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] python3Packages.opentelemetry-api: 1.45.2 -> 1.46.2
+Date: Sun, 08 Nov 2026 22:59:59 +0000
+Message-ID: <585167.patch.5e2f4549ea71@nixpkgs.nixlore.dev>
 In-Reply-To: <585167@nixpkgs.nixlore.dev>
 References: <585167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167/commits/5af536bc06f42b25e6f98e2791b8c723f57f64e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167/commits/5e2f4549ea711e966a8148dbc3ab7cabe0e7aa6b
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not needed any more after the recent OpenTelemetry update.
----
- pkgs/by-name/he/headroom/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+Diff: https://github.com/open-telemetry/opentelemetry-python/compare/v1.45.2...v1.46.2
 
-diff --git a/pkgs/by-name/he/headroom/package.nix b/pkgs/by-name/he/headroom/package.nix
-index db8c972c34ff..8642f102e092 100644
---- a/pkgs/by-name/he/headroom/package.nix
-+++ b/pkgs/by-name/he/headroom/package.nix
-@@ -141,10 +141,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     rustPlatform.maturinBuildHook
-   ];
+Changelog: https://github.com/open-telemetry/opentelemetry-python/releases/tag/v1.46.2
+---
+ pkgs/development/python-modules/opentelemetry-api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/opentelemetry-api/default.nix b/pkgs/development/python-modules/opentelemetry-api/default.nix
+index e8a9fc6364c6..91c8ba2a0adc 100644
+--- a/pkgs/development/python-modules/opentelemetry-api/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-api/default.nix
+@@ -14,7 +14,7 @@
+ let
+   self = buildPythonPackage rec {
+     pname = "opentelemetry-api";
+-    version = "1.45.2";
++    version = "1.46.2";
+     pyproject = true;
  
--  pythonRelaxDeps = [
--    # Upstream only raised these floors for CVE fixes
--    "opentelemetry-api"
--  ];
-   inherit dependencies;
+     # to avoid breakage, every package in opentelemetry-python must inherit this version, src, and meta
+@@ -22,7 +22,7 @@ let
+       owner = "open-telemetry";
+       repo = "opentelemetry-python";
+       tag = "v${version}";
+-      hash = "sha256-Ikcm5BvmMwL8GvaNwZlen55oTesFx9qOyJvEAnT2/r0=";
++      hash = "sha256-YrzKKmbhMvEG9Axp9jcXq5PUAL+bBhVhYqG/hNZQi0c=";
+     };
  
-   nativeBuildInputs = [ pkg-config ];
+     sourceRoot = "${src.name}/opentelemetry-api";
