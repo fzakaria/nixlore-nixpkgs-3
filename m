@@ -1,59 +1,18 @@
-From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python3Packages.opentelemetry-api: use finalAttrs
-Date: Sun, 08 Nov 2026 22:59:57 +0000
-Message-ID: <585167.patch.6991f86cd609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.46.2/0.66b2
+Date: Sun, 08 Nov 2026 23:06:09 +0000
+Message-ID: <585167.r5820098010@nixpkgs.nixlore.dev>
 In-Reply-To: <585167@nixpkgs.nixlore.dev>
 References: <585167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167/commits/6991f86cd6096ff9e827152802fc435a72fb2daa
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167#pullrequestreview-5820098010
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261108230609.dE5q-uT8UIZq6LJUo_DPFNhh_daiLB9LtLWytT_kYW0@z>
 
-Assisted-by: Antigravity (Gemini)
----
- .../python-modules/opentelemetry-api/default.nix       | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/opentelemetry-api/default.nix b/pkgs/development/python-modules/opentelemetry-api/default.nix
-index 2338b79cdfd4..98248b825ad4 100644
---- a/pkgs/development/python-modules/opentelemetry-api/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-api/default.nix
-@@ -12,7 +12,7 @@
- }:
- 
- let
--  self = buildPythonPackage rec {
-+  self = buildPythonPackage (finalAttrs: {
-     pname = "opentelemetry-api";
-     version = "1.46.2";
-     pyproject = true;
-@@ -21,11 +21,11 @@ let
-     src = fetchFromGitHub {
-       owner = "open-telemetry";
-       repo = "opentelemetry-python";
--      tag = "v${version}";
-+      tag = "v${finalAttrs.version}";
-       hash = "sha256-YrzKKmbhMvEG9Axp9jcXq5PUAL+bBhVhYqG/hNZQi0c=";
-     };
- 
--    sourceRoot = "${src.name}/opentelemetry-api";
-+    sourceRoot = "${finalAttrs.src.name}/opentelemetry-api";
- 
-     build-system = [ hatchling ];
- 
-@@ -60,10 +60,10 @@ let
-     meta = {
-       homepage = "https://github.com/open-telemetry/opentelemetry-python/tree/main/opentelemetry-api";
-       description = "OpenTelemetry Python API";
--      changelog = "https://github.com/open-telemetry/opentelemetry-python/releases/tag/${src.tag}";
-+      changelog = "https://github.com/open-telemetry/opentelemetry-python/releases/tag/${finalAttrs.src.tag}";
-       license = lib.licenses.asl20;
-       maintainers = [ lib.maintainers.natsukium ];
-     };
--  };
-+  });
- in
- self
+The PR's base branch is set to `master`, but this PR causes 4247 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
