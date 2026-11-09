@@ -1,49 +1,20 @@
-From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] python3Packages.logfire-api: 4.41.0 -> 6.3.0
-Date: Mon, 09 Nov 2026 07:02:55 +0000
-Message-ID: <585287.patch.24ca46dc727f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.logfire: 4.41.0 -> 5.6.0
+Date: Mon, 09 Nov 2026 07:03:53 +0000
+Message-ID: <585287.c6734289377@nixpkgs.nixlore.dev>
 In-Reply-To: <585287@nixpkgs.nixlore.dev>
 References: <585287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585287/commits/24ca46dc727f0849ba423f02f04c66260313558f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585287#issuecomment-6734289377
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261109070353.vPmr8wybpJAEDR_tzytQH8SSV26RtKEElJz9PSn3gsg@z>
 
-Assisted-by: Antigravity (Gemini)
----
- pkgs/development/python-modules/logfire-api/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is nowhere near ready yet, just opened the PR as placeholder.
 
-diff --git a/pkgs/development/python-modules/logfire-api/default.nix b/pkgs/development/python-modules/logfire-api/default.nix
-index c559c97bd8b1..67a09a2f7696 100644
---- a/pkgs/development/python-modules/logfire-api/default.nix
-+++ b/pkgs/development/python-modules/logfire-api/default.nix
-@@ -1,6 +1,6 @@
- {
-   buildPythonPackage,
--  logfire,
-+  logfire-sdk,
- 
-   # build system
-   hatchling,
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "logfire-api";
--  inherit (logfire) version src;
-+  inherit (logfire-sdk) version src;
-   pyproject = true;
- 
-   sourceRoot = "${finalAttrs.src.name}/logfire-api";
-@@ -17,7 +17,7 @@ buildPythonPackage (finalAttrs: {
- 
-   pythonImportsCheck = [ "logfire_api" ];
- 
--  meta = logfire.meta // {
-+  meta = logfire-sdk.meta // {
-     description = "Shim for the Logfire SDK which does nothing unless Logfire is installed";
-   };
- })
+Upstream v5 has split the package into `logfire` and `logfire-sdk`, with one source for both, and versions seem to match.
+
+Upstream is also already publishing v6 pre-releases so this v5 upgrade might just be a stepping stone.
