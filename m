@@ -1,32 +1,24 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "SJ-Fang23" <SJ-Fang23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] unpackerr: 0.16.1 -> 1.1.1, nixos/unpackerr: configure via environment variables
-Date: Sun, 01 Nov 2026 09:01:20 +0000
-Message-ID: <581672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] wechat-uos: 4.1.1.7 -> 4.1.13.23
+Date: Mon, 09 Nov 2026 14:18:08 +0000
+Message-ID: <585494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581672
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585494
+X-GitHub-Login: SJ-Fang23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261101090120.PF6GGxdsGjnoYqHEeAgDjw5B3AgKsQBIMf4hf6f7wsQ@z>
+Message-ID: <20261109141808.Yelo5g_rpNPznPumPLh_3K8NDjwptFYZXdF_1NT9mNk@z>
 
-[changelog](https://github.com/Unpackerr/unpackerr/compare/v0.16.1...v1.1.1), [upgrade guide](https://unpackerr.zip/docs/install/upgrading)
+## Description of changes
 
-- drops the immutable config
-  - unpackerr 1.0 adds a web ui that treats the config file as mutable
-- replaces `settings` with `environment` 
-  - unpackerr's `UN_*` environment variables take precedence over the config file
-  - the web ui gracefully shows entries as non-configurable when the corresponding env var is present
-- builds the frontend as `passthru.frontend` with `nodejs_26` and runs its tests
-- skips four RAR set tests that read xtractr's fixtures through `go list -m`, which reports no module directory in vendor mode
-- adds `dataDir` and `logDir`, bind-mounted like prowlarr's `dataDir`
-- expands the tests to cover the new module functionality
-- cleans up the module and test code
-- adds myself as maintainer
-- adds an `rl-2705` release note
+- Fix `update.sh` so it writes `sources.nix` next to itself. `maintainers/scripts/update.nix` (and @r-ryantm) invoke update scripts from the nixpkgs checkout root; the relative `cat >sources.nix` created an untracked file at the repository root, so nixpkgs-update aborted with `The diff was empty after rewrites.` and never opened an automatic update PR:
+  https://nixpkgs-update-logs.nixos.org/wechat-uos/2026-10-29.log
+- Update 4.1.1.7 -> 4.1.13.23. Upstream repository: https://pro-store-packages.uniontech.com/appstore/dists/eagle-pro/appstore/ (no public changelog available).
+- Add native Wayland support, following `pkgs/by-name/we/wechat/linux.nix`: choose `QT_QPA_PLATFORM=wayland` + `QT_IM_MODULE=text-input-unstable-v3` when `WAYLAND_DISPLAY` or `XDG_SESSION_TYPE=wayland`, otherwise keep `xcb` + fcitx/ibus. Set `XKB_CONFIG_ROOT`/`XLOCALEDIR`, add the PipeWire/JACK runtime libraries used by the bundled media stack, and pass `--ozone-platform=wayland` to `WeChatAppEx` when `NIXOS_OZONE_WL` is set.
 
-Assisted-by: OpenCode (Claude Opus 5.5)
+Resolves #584456.
 
 ## Things done
 
@@ -34,32 +26,43 @@ Assisted-by: OpenCode (Claude Opus 5.5)
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in `nixos/tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
+  - [ ] Module update: when the change is significant.
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+## Tests
+
+- `NIXPKGS_ALLOW_UNFREE=1 nix-build -A wechat-uos` succeeds on x86_64-linux.
+- From the nixpkgs root, `NIXPKGS_ALLOW_UNFREE=1 nix-shell maintainers/scripts/update.nix --argstr package wechat-uos` now updates `sources.nix` (4.1.1.7 -> 4.1.13.23) instead of producing an empty diff. This is the regression test for the bot issue above.
+- Launched `./result/bin/wechat-uos` on a Wayland session (niri): the login window opens and the process runs with `QT_QPA_PLATFORM=wayland` and `QT_IM_MODULE=text-input-unstable-v3`.
+- Launched with `QT_QPA_PLATFORM=xcb`: the login window opens through XWayland; `QT_IM_MODULE=fcitx` is selected from `XMODIFIERS`.
+- With `NIXOS_OZONE_WL=1`, `WeChatAppEx` receives `--ozone-platform=wayland`; the ANGLE/GLX errors observed without it disappear.
+- Did not sign in to a WeChat account; only the login window was verified.
+- The aarch64/loongarch64 hashes come from the upstream `Packages.gz`; those architectures were not built here.
+
+## AI assistance
+
+Used omp (deepseek/deepseek-flash) for root-cause analysis and drafting the patch. I reviewed and tested the result; the commits contain `Assisted-by:` trailers.
 
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
 [automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
 [maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581672
+GitHub: https://github.com/NixOS/nixpkgs/pull/585494
 base-commit: f09e43326ed89221e28405970a75f72ae994edb9
