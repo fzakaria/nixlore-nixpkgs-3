@@ -1,18 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "giomf" <giomf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mitos: init at 0.4.0
-Date: Sat, 31 Oct 2026 09:04:30 +0000
-Message-ID: <576743.c6541475393@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 07:40:38 +0000
+Message-ID: <576743.c6734837477@nixpkgs.nixlore.dev>
 In-Reply-To: <576743@nixpkgs.nixlore.dev>
 References: <576743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-6541475393
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-6734837477
+X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261031090430.-zyvwjaEv3fFAXvDtxrdnNPa6mlH2F87hYIx7XzC8ig@z>
+Message-ID: <20261109074038.86jsHRgzySOSdd4KcIAoIr0MShiYUJdeL8O6V4PzMHk@z>
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hey @SuperSandro2000,
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3465
+do you mind having a look to this if you have some spare time? Its ready to merge and laying around for a bit now. Upstream is already pushing some new versions which I would like to update short after this PR has been merged.
