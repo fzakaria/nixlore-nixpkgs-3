@@ -1,52 +1,182 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bifroest: init at 1.1.6, nixos/bifroest: init
-Date: Mon, 09 Nov 2026 16:52:01 +0000
-Message-ID: <585575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bifroest: init at 1.1.6
+Date: Mon, 09 Nov 2026 16:52:02 +0000
+Message-ID: <585575.patch.7441a3ecb8fd@nixpkgs.nixlore.dev>
+In-Reply-To: <585575@nixpkgs.nixlore.dev>
+References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/7441a3ecb8fd6ac10d26115b9a061e8a449a364d
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261109165201.ngz-hHlp4EiWX-_N2rt0wIQcjyibkx3Wr50SvJhZVns@z>
 
-Requires #599238
+https://bifroest.engity.org
 
-Just narrowly avoiding a three-way package name conflict with [#548274](https://www.github.com/NixOS/nixpkgs/pull/548274) and [#521236](https://www.github.com/NixOS/nixpkgs/pull/521236).
-
-Engity's Bifröst is a feature-rich SSH server that supports Oauth2 Device Authorization Grant as a login method. It is also a drop-in replacement for `openssh`, and supports sending remote users to a docker container instead of the host machine.
-
-In short, it does a lot. I'm only using it for the oauth2 device flow feature and a host shell, so this module is tiny. In the future, we can expand it to include a more restrictive systemd service for those using Docker.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin **I need help with this. If you have a Darwin machine, please spare a build and run `bifroest version`.**
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`. **We don't have passthru tests, but all we really need for this is a `versionCheckHook`.**
-  - [ ] [NixOS tests] in [nixos/tests]. **I want to do a simple test to see if a demo server runs correctly. (A demo server is a Bifröst that allows anyone in with no authentication)**
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module. **TODO**
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585575
-base-commit: 564cb27a97196dc6e7a8105c1181cfdd4a60e94e
+ pkgs/by-name/bi/bifroest/package.nix | 154 +++++++++++++++++++++++++++
+ 1 file changed, 154 insertions(+)
+ create mode 100644 pkgs/by-name/bi/bifroest/package.nix
+
+diff --git a/pkgs/by-name/bi/bifroest/package.nix b/pkgs/by-name/bi/bifroest/package.nix
+new file mode 100644
+index 000000000000..7561f61bfe06
+--- /dev/null
++++ b/pkgs/by-name/bi/bifroest/package.nix
+@@ -0,0 +1,154 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchzip,
++  bun,
++  jq,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
++  zstd,
++  nix-update-script,
++
++  extended ? stdenv.hostPlatform.isLinux && (!stdenv.hostPlatform.isStatic),
++  linux-pam,
++
++  vendor ? "NixOS",
++  strictVersionChecks ? false,
++}:
++buildGoModule (finalAttrs: {
++  pname = "bifroest";
++  version = "1.1.6";
++
++  __structuredAttrs = true;
++
++  # Upstream prepares special scripts meant for downstream source builds, and
++  # using the default git source requires compiling through a different entry
++  # point. (mise-en-place)
++  src = fetchzip {
++    url = "https://github.com/engity-com/bifroest/releases/download/v${finalAttrs.version}/bifroest-source-bundle.tzst";
++    hash = "sha256-o2u6A5aY0DgOQJXxjTEuEV3nLcAeb5PT0xVSzg/QN3s=";
++    nativeBuildInputs = [ zstd ];
++    stripRoot = false;
++    extension = "tgz";
++  };
++
++  vendorHash = null;
++
++  node_modules = stdenv.mkDerivation {
++    pname = "${finalAttrs.pname}-node_modules";
++    inherit (finalAttrs) version src;
++
++    nativeBuildInputs = [
++      bun
++      writableTmpDirAsHomeHook
++    ];
++
++    dontConfigure = true;
++
++    buildPhase = ''
++      runHook preBuild
++
++      cd web/
++
++      bun install \
++        --backend=copyfile \
++        --cpu="*" \
++        --frozen-lockfile \
++        --ignore-scripts \
++        --no-progress \
++        --os="*"
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out
++      find . -type d -name node_modules -exec cp -R --parents {} $out \;
++
++      runHook postInstall
++    '';
++
++    dontFixup = true;
++
++    outputHash = "sha256-zUYqfZa7GAk7tfuuoiYcBQEjUTtoBEt+iDAW0yJ9lsM=";
++    outputHashMode = "recursive";
++  };
++
++  nativeBuildInputs = [
++    bun
++    jq
++  ];
++
++  buildInputs = lib.optionals extended [
++    linux-pam
++  ];
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  versionCheckProgramArg = "version";
++
++  doInstallCheck = true;
++
++  # Handled by the build phase.
++  dontInstall = true;
++
++  # Upstream has a bespoke build system, which is incompatible
++  # with buildGoModule's checkPhase.
++  doCheck = false;
++
++  preConfigure = ''
++    export SOURCE_DATE_EPOCH=$(jq .sourceDateEpoch source-bundle.json)
++    ${lib.optionalString (!strictVersionChecks) "export BIFROEST_SKIP_TOOL_VERSION_CHECKS=1"}
++
++    cp -R ${finalAttrs.node_modules}/. web/
++    patchShebangs web/node_modules
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    ./build.sh ${
++      lib.cli.toCommandLineShellGNU { } {
++        os = stdenv.hostPlatform.go.GOOS;
++        arch = stdenv.hostPlatform.go.GOARCH;
++        arm = if (stdenv.hostPlatform.go.GOARM != "") then stdenv.hostPlatform.go.GOARM else false;
++        edition = if extended then "extended" else "generic";
++        output = "${placeholder "out"}/bin/bifroest";
++        skip-web-install = true;
++        inherit vendor;
++      }
++    }
++
++    runHook postBuild
++  '';
++
++  preFixup = ''
++    mkdir -p $out/share/bifroest
++    mv $out/bin/bifroest.third-party-notices.txt $out/share/bifroest/THIRD_PARTY_NOTICES.txt
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "SSH server and gateway for standard SSH clients and browers featuring OIDC Device Authorization, Docker/Kubernetes sessions, verifiable audit and recording";
++    homepage = "https://bifroest.engity.org";
++    license = with lib.licenses; [
++      # Bifroest.
++      asl20
++      # Bundled dependencies.
++      mit
++      isc
++      bsd3
++      bsd2
++      mpl20
++    ];
++    maintainers = with lib.maintainers; [ sigmasquadron ];
++    platforms = lib.platforms.all;
++    mainProgram = "bifroest";
++  };
++})
