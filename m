@@ -1,70 +1,174 @@
-From: "juanqp07" <juanqp07@users.noreply.github.com>
+From: "JuanQ" <87898162+juanqp07@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] nori, nori-cli: init at 1.3.5
-Date: Mon, 09 Nov 2026 19:16:50 +0000
-Message-ID: <585652@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] nori, nori-cli: init at 0.8.0
+Date: Mon, 09 Nov 2026 19:16:51 +0000
+Message-ID: <585652.patch.9c7c0ebb61e9@nixpkgs.nixlore.dev>
+In-Reply-To: <585652@nixpkgs.nixlore.dev>
+References: <585652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652/commits/9c7c0ebb61e913a5397dc4fbe656b9acaa417a4e
 X-GitHub-Login: juanqp07
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261109191650.RkWSGRRIs3RIVvZ9c8ETUyT1FiAezxRhwBW5xB8KRNU@z>
+Message-ID: <20261109191651.PAZi_UEJ95pee99B1FR2objBq_fxJRBQ3nwo_pjHHRg@z>
 
-Adds two packages for [[Nori](https://github.com/norifm/nori)](https://github.com/norifm/nori), a music player for Navidrome, Subsonic-compatible servers, YouTube Music, SoundCloud and local files.
+Add Nori Desktop and its terminal client from the official Linux release artifacts. Include the maintainer entry and update scripts for future release updates.
 
-Both packages target upstream **v1.3.5** and are built from the upstream Rust workspace using `rustPlatform.buildRustPackage`.
-
-### Packages
-
-- **`nori`**: Desktop application, built from the `nori-desktop` Cargo workspace package. It uses a pinned prebuilt Skia v0.157.0 binary archive for x86_64 Linux, avoiding the need to compile Skia from source. GTK3, WebKitGTK 4.1 and the other runtime dependencies are declared explicitly. The package installs its desktop entry, AppStream metadata and icon.
-- **`nori-cli`**: Terminal client, built from the `nori-cli` Cargo workspace package. It is compiled from source and does not rely on an upstream release binary or an FHS environment.
-
-### Packaging details
-
-- Upstream source pinned to v1.3.5.
-- Cargo dependencies locked through `Cargo.lock`.
-- Required UniFFI Git dependency hash pinned.
-- Native dependencies declared through Nixpkgs.
-- Both packages include installation checks.
-- Supported platform: `x86_64-linux`.
-- The desktop package uses a prebuilt Skia archive and declares `binaryNativeCode` source provenance.
-
-### Checks
-
-Both packages disable the upstream Cargo test phase (`doCheck = false`) for now.
-
-Nix installation checks are enabled:
-
-- `nori-cli`: checks the `--help` output.
-- `nori`: checks the `--help` output and validates the installed desktop file.
-
-The package-specific build results will be reported by OfBorg. The regular GitHub Actions checks have already passed parsing, nixpkgs-vet and evaluation, but those checks do not independently build these two package derivations.
-
-I'm adding myself (`juanqp07`) to the maintainer list and intend to maintain both packages.
-
-**AI disclosure:** ChatGPT (OpenAI GPT-6) assisted with the package expressions. I reviewed the resulting changes and will take responsibility for addressing review feedback.
-
-## Things done
-
-- Built on platform:
-
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-
-- Tested, as applicable:
-
-  - [ ] Basic functionality of all binary files.
-  - [ ] Ran nixpkgs-review on this PR. See [[nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)](https://github.com/Mic92/nixpkgs-review#usage).
-  - [ ] [[Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at `passthru.tests`.
-  - [ ] [[NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) in [[nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests).
-  - [ ] Tests in [[lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests)](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [[pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test) for functions and core functionality.
-
-- [x] Fits [[CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [[pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md)](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [[maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md)](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
-
-- [x] Follows the [[automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
-
+Assisted-by: ChatGPT (OpenAI GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585652
-base-commit: a7c2154d870124554730f7aa94ae4ffe0cd0a0a3
+ maintainers/maintainer-list.nix      |  5 ++
+ pkgs/by-name/no/nori-cli/package.nix | 76 ++++++++++++++++++++++++++++
+ pkgs/by-name/no/nori/package.nix     | 44 ++++++++++++++++
+ 3 files changed, 125 insertions(+)
+ create mode 100644 pkgs/by-name/no/nori-cli/package.nix
+ create mode 100644 pkgs/by-name/no/nori/package.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 15df498c74e2..8c1c13c9e19c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14571,6 +14571,11 @@
+     githubId = 810075;
+     name = "Juan Rodal";
+   };
++  juanqp07 = {
++    name = "JuanQ";
++    github = "juanqp07";
++    githubId = 87898162;
++  };
+   juboba = {
+     email = "juboba@gmail.com";
+     github = "juboba";
+diff --git a/pkgs/by-name/no/nori-cli/package.nix b/pkgs/by-name/no/nori-cli/package.nix
+new file mode 100644
+index 000000000000..41a3bd84366f
+--- /dev/null
++++ b/pkgs/by-name/no/nori-cli/package.nix
+@@ -0,0 +1,76 @@
++{ lib
++, stdenvNoCC
++, fetchurl
++, gnutar
++, gzip
++, buildFHSEnv
++, appimageTools
++, alsa-lib
++, webkitgtk_4_1
++, cacert
++, nix-update-script
++}:
++
++let
++  pname = "nori-cli";
++  version = "0.8.0";
++
++  src = fetchurl {
++    url = "https://github.com/norifm/nori/releases/download/v${version}/nori-cli-${version}-linux-x86_64.tar.gz";
++    hash = "sha256-lc7VlWSjBM/EHO2HcAkkreBaJFvJwy3ymhDdxbUt+kk=";
++  };
++
++  unpacked = stdenvNoCC.mkDerivation {
++    pname = "nori-cli-unpacked";
++    inherit version src;
++
++    dontUnpack = true;
++    nativeBuildInputs = [ gnutar gzip ];
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p "$TMPDIR/nori-cli" "$out/bin"
++      tar -xzf "$src" -C "$TMPDIR/nori-cli"
++
++      binary="$(find "$TMPDIR/nori-cli" -type f -name nori-cli -print -quit)"
++      test -n "$binary"
++      install -m755 "$binary" "$out/bin/nori-cli"
++
++      runHook postInstall
++    '';
++  };
++
++  fhsDefaults = appimageTools.defaultFhsEnvArgs;
++in
++buildFHSEnv (fhsDefaults // {
++  inherit pname version;
++
++  executableName = "nori-cli";
++  runScript = "${unpacked}/bin/nori-cli";
++
++  # The CLI uses CPAL/ALSA for audio and WebKitGTK for provider sign-in.
++  targetPkgs = pkgs:
++    fhsDefaults.targetPkgs pkgs
++    ++ (with pkgs; [
++      alsa-lib
++      webkitgtk_4_1
++    ]);
++
++  profile = ''
++    export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    maintainers = with lib.maintainers; [ juanqp07 ];
++    description = "Nori terminal music player for Navidrome, Subsonic and YouTube Music";
++    homepage = "https://norifm.com/";
++    changelog = "https://github.com/norifm/nori/releases/tag/v${version}";
++    license = lib.licenses.agpl3Plus;
++    mainProgram = "nori-cli";
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++})
+diff --git a/pkgs/by-name/no/nori/package.nix b/pkgs/by-name/no/nori/package.nix
+new file mode 100644
+index 000000000000..f5580c711153
+--- /dev/null
++++ b/pkgs/by-name/no/nori/package.nix
+@@ -0,0 +1,44 @@
++{ lib
++, appimageTools
++, fetchurl
++, nix-update-script
++}:
++
++appimageTools.wrapType2 (finalAttrs: {
++  pname = "nori";
++  version = "0.8.0";
++
++  src = fetchurl {
++    url = "https://github.com/norifm/nori/releases/download/v${finalAttrs.version}/nori-desktop-${finalAttrs.version}-linux-x86_64.AppImage";
++    hash = "sha256-6Es8SDpk3tMDTUZIvzwhnNi4CdH+atMxYi08DnJrv+4=";
++  };
++
++  # Nori's sign-in window uses the host WebKitGTK; it is intentionally not
++  # bundled in the upstream AppImage.
++  extraPkgs = pkgs: [
++    pkgs.webkitgtk_4_1
++  ];
++
++  extraInstallCommands = ''
++    install -Dm444 "${finalAttrs.contents}/dev.nori.desktop.desktop" \
++      "$out/share/applications/dev.nori.desktop.desktop"
++    substituteInPlace "$out/share/applications/dev.nori.desktop.desktop" \
++      --replace-fail 'Exec=nori-desktop' 'Exec=nori'
++
++    install -Dm444 "${finalAttrs.contents}/nori.png" \
++      "$out/share/icons/hicolor/512x512/apps/nori.png"
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    maintainers = with lib.maintainers; [ juanqp07 ];
++    description = "Music player for Navidrome, Subsonic and YouTube Music";
++    homepage = "https://norifm.com/";
++    changelog = "https://github.com/norifm/nori/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.agpl3Plus;
++    mainProgram = "nori";
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++})
