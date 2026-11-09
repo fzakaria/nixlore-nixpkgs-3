@@ -1,12 +1,12 @@
 From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.codecarbon: use logfire-sdk instead of logfire
-Date: Mon, 09 Nov 2026 07:02:52 +0000
-Message-ID: <585287.patch.af2358f84f76@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.agent-client-protocol: use logfire-sdk instead of logfire
+Date: Mon, 09 Nov 2026 07:02:53 +0000
+Message-ID: <585287.patch.3323aa3b2eb3@nixpkgs.nixlore.dev>
 In-Reply-To: <585287@nixpkgs.nixlore.dev>
 References: <585287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585287/commits/af2358f84f76c2da49f297296f16d3b2487b11b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585287/commits/3323aa3b2eb31a15a73f91deb298cdb8df7d1ee1
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Antigravity (Gemini)
 ---
- pkgs/development/python-modules/codecarbon/default.nix | 4 ++--
+ .../python-modules/agent-client-protocol/default.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/codecarbon/default.nix b/pkgs/development/python-modules/codecarbon/default.nix
-index 3817a47be147..fcdd1926cdf8 100644
---- a/pkgs/development/python-modules/codecarbon/default.nix
-+++ b/pkgs/development/python-modules/codecarbon/default.nix
-@@ -37,7 +37,7 @@
-   fastapi-pagination,
-   httpx,
-   jwt,
+diff --git a/pkgs/development/python-modules/agent-client-protocol/default.nix b/pkgs/development/python-modules/agent-client-protocol/default.nix
+index d25a7e8ffd02..a1a692a9477c 100644
+--- a/pkgs/development/python-modules/agent-client-protocol/default.nix
++++ b/pkgs/development/python-modules/agent-client-protocol/default.nix
+@@ -12,7 +12,7 @@
+ 
+   # optional-dependencies
+   httpx2,
 -  logfire,
 +  logfire-sdk,
-   psycopg2,
-   pydantic-settings,
-   pytestCheckHook,
-@@ -107,7 +107,7 @@ buildPythonPackage (finalAttrs: {
-     fastapi-pagination
-     httpx
-     jwt
--    logfire
-+    logfire-sdk
-     psycopg2
-     pydantic-settings
-     pytestCheckHook
+   opentelemetry-sdk,
+   starlette,
+   websockets,
+@@ -60,7 +60,7 @@ buildPythonPackage (finalAttrs: {
+     ]
+     ++ httpx2.optional-dependencies.http2;
+     logfire = [
+-      logfire
++      logfire-sdk
+       opentelemetry-sdk
+     ];
+   };
