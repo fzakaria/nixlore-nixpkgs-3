@@ -1,16 +1,17 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sable-desktop: init at 26.12.3
-Date: Mon, 02 Nov 2026 12:41:18 +0000
-Message-ID: <573087.c6577405332@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 15:46:27 +0000
+Message-ID: <573087.c6744353685@nixpkgs.nixlore.dev>
 In-Reply-To: <573087@nixpkgs.nixlore.dev>
 References: <573087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-6577405332
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-6744353685
+X-GitHub-Login: LashaKamadadze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261102124118.mFJ4DACTIb3PYLTfKC_MbvYkK6KDWI3N72lCD4E1C-E@z>
+Message-ID: <20261109154627.NqkXFXbXHiOEKU_CIXxQJ0LmUxeVFHa7VOXEbX6lVjA@z>
 
-2.3.0 builds fine on my end, only had to bump wasm-bindgen-cli :)
+I updated this PR to version 2.3.8
+can you guys test this out as well, since this is a big migration, from Tauri to Electron?
