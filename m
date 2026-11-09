@@ -1,140 +1,56 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] oneuptime-runner: init at 18.7.6
-Date: Tue, 08 Sep 2026 14:27:40 +0000
-Message-ID: <561283.patch.af168672a23a@nixpkgs.nixlore.dev>
-In-Reply-To: <561283@nixpkgs.nixlore.dev>
-References: <561283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] python3Packages.logfire: 4.41.0 -> 6.3.0, rename to logfire-sdk
+Date: Mon, 09 Nov 2026 07:02:47 +0000
+Message-ID: <585287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561283/commits/af168672a23a22c8504975925bd35b1f049c0534
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585287
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261109070247.386GR2ynbro5mi06oG5c4KHER3GVXF1m-6BJtJrtyzE@z>
+
+Diff: https://github.com/pydantic/logfire/compare/v4.41.0...v6.3.0
+
+Changelog: https://logfire.pydantic.dev/docs/release-notes
+
+## Things done
+
+- Add `logfire-sdk`
+- Drop `logfire`, which now includes a closed-source CLI, add warn alias
+- Update consumers to depend on the SDK
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- pkgs/by-name/on/oneuptime-runner/package.nix | 115 +++++++++++++++++++
- 1 file changed, 115 insertions(+)
- create mode 100644 pkgs/by-name/on/oneuptime-runner/package.nix
-
-diff --git a/pkgs/by-name/on/oneuptime-runner/package.nix b/pkgs/by-name/on/oneuptime-runner/package.nix
-new file mode 100644
-index 000000000000..e4becd45244e
---- /dev/null
-+++ b/pkgs/by-name/on/oneuptime-runner/package.nix
-@@ -0,0 +1,115 @@
-+{
-+  lib,
-+  bash,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  fetchNpmDeps,
-+  git,
-+  kubectl,
-+  makeWrapper,
-+  nodejs_26,
-+}:
-+
-+buildNpmPackage (finalAttrs: {
-+  pname = "oneuptime-runner";
-+  version = "18.7.6";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "OneUptime";
-+    repo = "oneuptime";
-+    tag = finalAttrs.version;
-+    hash = "sha256-gqjUg10qR8oEMPdtTlbCnl1nY56aNYto5l0kALdFWL8=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/packages/Runner";
-+
-+  nodejs = nodejs_26;
-+
-+  npmDepsHash = "sha256-K/aOwqISZlroQaSwzFNXGuUYUUyfQqmZ/3Cb8gFfdJo=";
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  # unpackPhase only makes sourceRoot writable, and Common sits outside it.
-+  postPatch = ''
-+    chmod -R u+w ..
-+
-+    substituteInPlace Utils/JavaScriptSandbox/SandboxNetwork.ts Utils/JavaScriptSandbox/SandboxProcess.ts \
-+      --replace-fail /usr/lib/oneuptime-runner $out/lib/oneuptime-runner
-+    # The setuid launcher comes from security.wrappers.
-+    substituteInPlace Utils/JavaScriptSandbox/SandboxIdentity.ts \
-+      --replace-fail /usr/lib/oneuptime-runner/javascript-sandbox /run/wrappers/bin/oneuptime-runner-javascript-sandbox
-+    # Move sandbox uids out of systemd's DynamicUser range (61184-65519).
-+    substituteInPlace Utils/JavaScriptSandbox/{SandboxIdentity.ts,Native/javascript-sandbox.c} \
-+      --replace-fail 61000 70000 \
-+      --replace-fail 64999 73999
-+  '';
-+
-+  # Runner depends on Common as `file:../Common`, so npm symlinks it rather than installing it.
-+  preBuild = ''
-+    (
-+      cd ../Common
-+      export npmDeps=${
-+        fetchNpmDeps {
-+          name = "oneuptime-common-npm-deps-${finalAttrs.version}";
-+          src = "${finalAttrs.src}/packages/Common";
-+          hash = "sha256-/2s0V0M3FrIkxNQJMieJOYcbwjT3BGde8AZNKmQJXlk=";
-+        }
-+      }
-+      npmConfigHook
-+    )
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    mkdir build
-+    for helper in javascript-sandbox javascript-sandbox-no-network; do
-+      $CC -O2 -o build/$helper Utils/JavaScriptSandbox/Native/$helper.c
-+    done
-+    ../Common/node_modules/.bin/esbuild Utils/JavaScriptSandbox/SandboxWorker.ts \
-+      --bundle --platform=node --external:isolated-vm --outfile=build/javascript-sandbox-worker.js
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -d $out/lib/oneuptime
-+    mv build $out/lib/oneuptime-runner
-+    cp -a ../Common $out/lib/oneuptime/Common
-+    cp -a . $out/lib/oneuptime/Runner
-+
-+    makeWrapper ${lib.getExe nodejs_26} $out/bin/oneuptime-runner \
-+      --chdir $out/lib/oneuptime/Runner \
-+      --add-flags "--no-node-snapshot --require ts-node/register $out/lib/oneuptime/Runner/Index.ts" \
-+      --set TS_NODE_TRANSPILE_ONLY 1 \
-+      --set APP_VERSION ${finalAttrs.version} \
-+      --prefix PATH : ${
-+        # Runbook steps run under bash, it also supports code fixes which run under git and AI cluster access which runs under kubectl
-+        lib.makeBinPath [
-+          bash
-+          git
-+          kubectl
-+        ]
-+      }
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Self-hosted agent that runs OneUptime runbook steps and AI code fixes inside your own infrastructure";
-+    homepage = "https://github.com/OneUptime/oneuptime";
-+    changelog = "https://github.com/OneUptime/oneuptime/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ kashw2 ];
-+    mainProgram = "oneuptime-runner";
-+    # Only arches the seccomp filter and isolated-vm prebuilds support.
-+    platforms = [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/585287
+base-commit: c210392b23556cef81f36eb754c4bae766331bd2
