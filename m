@@ -1,36 +1,31 @@
-From: "juanqp07" <odioelmando2@gmail.com>
+From: "JuanQ" <87898162+juanqp07@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] nori-cli: fix package formatting
-Date: Mon, 09 Nov 2026 19:16:53 +0000
-Message-ID: <585652.patch.b6204a56817c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] nori: add libsoup3 to AppImage runtime
+Date: Mon, 09 Nov 2026 19:16:54 +0000
+Message-ID: <585652.patch.0bf0a598c898@nixpkgs.nixlore.dev>
 In-Reply-To: <585652@nixpkgs.nixlore.dev>
 References: <585652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652/commits/b6204a56817c0234755c5c1c5b3cc3416744db17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652/commits/0bf0a598c898c086bbd669b3b3cbf457a7a62436
 X-GitHub-Login: juanqp07
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261109191653.MZB0MPQgiQEIpZ5qhjZ1Zsoqt_ST3L588E6Hc0DiYLQ@z>
+Message-ID: <20261109191654.KMlGHT5F1iuxwG9q-4se9kPw4rgtOc8q3apD0ilm_XQ@z>
 
 ---
- pkgs/by-name/no/nori-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/no/nori/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/no/nori-cli/package.nix b/pkgs/by-name/no/nori-cli/package.nix
-index 090b48f3e1d6..4a4103fcbf02 100644
---- a/pkgs/by-name/no/nori-cli/package.nix
-+++ b/pkgs/by-name/no/nori-cli/package.nix
-@@ -59,10 +59,10 @@ buildFHSEnv (
-     targetPkgs =
-       pkgs:
-       fhsDefaults.targetPkgs pkgs
--      ++ ([
-+      ++ [
-         alsa-lib
-         webkitgtk_4_1
--      ]);
-+      ];
+diff --git a/pkgs/by-name/no/nori/package.nix b/pkgs/by-name/no/nori/package.nix
+index b373e93a1962..71e467c35197 100644
+--- a/pkgs/by-name/no/nori/package.nix
++++ b/pkgs/by-name/no/nori/package.nix
+@@ -18,6 +18,7 @@ appimageTools.wrapType2 (finalAttrs: {
+   # bundled in the upstream AppImage.
+   extraPkgs = pkgs: [
+     pkgs.webkitgtk_4_1
++    pkgs.libsoup_3
+   ];
  
-     profile = ''
-       export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
+   extraInstallCommands = ''
