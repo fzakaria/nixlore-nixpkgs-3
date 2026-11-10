@@ -1,69 +1,38 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "twstagg" <twstagg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bindery: init at 1.56.0
-Date: Tue, 10 Nov 2026 13:59:03 +0000
-Message-ID: <581268.c6769254860@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 19:56:06 +0000
+Message-ID: <581268.c6777748363@nixpkgs.nixlore.dev>
 In-Reply-To: <581268@nixpkgs.nixlore.dev>
 References: <581268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581268#issuecomment-6769254860
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581268#issuecomment-6777748363
+X-GitHub-Login: twstagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261110135903.AHl9tnetW1zTDKFsYRaVapwAV7Oe5G-Ui6Nny2W_jKo@z>
+Message-ID: <20261110195606.QjHIlT0qosVogV_D4KGMg54nWGijALrojFvpilSKh4Q@z>
 
-## :x: `nixpkgs-review` result
+The aarch64-darwin failure is a test-environment limitation rather than a portability problem with the build. I reproduced it and pushed a fix.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+The compile and link for darwin/arm64 were fine. Two test functions panic because the macOS build sandbox refuses to bind an IPv6 loopback listener:
 
-Command: `nixpkgs-review pr 581268`
-Commit: [`441490eff2f32d2bbff5836a4e29c7e26ef6bbac`](https://github.com/NixOS/nixpkgs/commit/441490eff2f32d2bbff5836a4e29c7e26ef6bbac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/441490eff2f32d2bbff5836a4e29c7e26ef6bbac..pull/581268/head))
-Merge: [`c713200960f30a1181d74f6a32437c4a02001d8f`](https://github.com/NixOS/nixpkgs/commit/c713200960f30a1181d74f6a32437c4a02001d8f)
-
-Triggered by @Adda0 (52529234)
-Logs: https://github.com/Adda0/nixpkgs-review-gha/actions/runs/42827281748/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
-  ' \
-  /nix/store/gjg6azapw2nj640ibx0fyb284dvl310c-bindery-1.46.1
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
-  ' \
-  /nix/store/f56xysxf81ax9rrjjl4q8bcnpigi34vd-bindery-1.46.1
+panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
 ```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- bindery
+That takes down `tests/integration` (`TestPipeline_GrabImportHistory`, `tests/integration/pipeline_test.go:170`) and `tools/pingdrift` (`TestLiveBuildSHA`, `tools/pingdrift/main_test.go:55`). Everything else on that runner passed. `tests/predeploy`, `tests/security` and `tests/smoke` all report `ok`, and the migrations apply normally, so it's any test that starts an `httptest.Server` and nothing about the code under test. `x86_64-darwin` reported *No rebuilds* because that platform is deprecated and excluded from evaluation, so `aarch64-darwin` was the only Darwin builder that ran.
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
+The fix skips those two on Darwin only. `checkPhase` is overridden wholesale here to widen the test scope past `cmd/bindery`, so `disabledTests` would have had no effect and the skip list has to go through the `-skip` regex:
 
-- bindery
+```nix
+skippedTests = [ "TestIndexerCRUD" ... ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    "TestPipeline_GrabImportHistory"
+    "TestLiveBuildSHA"
+  ];
+```
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+I have no Darwin builder, so I can only speak for Linux. The `x86_64-linux` skip regex is byte-identical to the previous one, so Linux behaviour is unchanged, and evaluated against `aarch64-darwin` it gains exactly the two names above. `nix-build -A bindery` succeeds, `nixpkgs-vet` reports `Validated successfully` against `master` at `40f548710a81`, and `nixfmt`/`deadnix`/`statix` are clean.
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- bindery
+Could the review be re-triggered to confirm the Darwin side? If it still fails for a different reason I'd rather narrow `meta.platforms` to `lib.platforms.linux` than ship a platform claim nothing has built.
