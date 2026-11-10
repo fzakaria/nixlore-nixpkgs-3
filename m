@@ -1,96 +1,69 @@
-From: "twstagg" <twstagg@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bindery: init at 1.56.0
-Date: Sat, 31 Oct 2026 04:34:03 +0000
-Message-ID: <581268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bindery: init at 1.56.0
+Date: Tue, 10 Nov 2026 13:59:03 +0000
+Message-ID: <581268.c6769254860@nixpkgs.nixlore.dev>
+In-Reply-To: <581268@nixpkgs.nixlore.dev>
+References: <581268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581268
-X-GitHub-Login: twstagg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581268#issuecomment-6769254860
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261031043403.woQ6023eWdGWdntzfrV3u7nIPKIkCkcMlmjipDf9gqk@z>
+Message-ID: <20261110135903.AHl9tnetW1zTDKFsYRaVapwAV7Oe5G-Ui6Nny2W_jKo@z>
 
-Adds `bindery`, an ebook and audiobook manager for Usenet and torrents. It's a Go server with a React web interface embedded in the binary.
+## :x: `nixpkgs-review` result
 
-The frontend in `web/` is built with `buildNpmPackage` and copied into `internal/webui/dist` before the Go build, following upstream's Makefile. The release tarball only ships `.gitkeep` in that directory, which is ignored. I build `cmd/bindery`; `cmd/telemetry-server` and `cmd/discord-stats` are separate tools. `CGO_ENABLED = 0` matches upstream's release configuration, and the SQLite driver is the pure-Go one, so there's no C toolchain in the build.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
 
-The check phase runs the module's Go tests. Six indexer tests are skipped because they validate a URL with a real DNS lookup, which the sandbox can't do. I clear `subPackages` for test discovery so the tests outside `cmd/bindery` still run, and pass the skip pattern through `checkFlags`.
+Command: `nixpkgs-review pr 581268`
+Commit: [`441490eff2f32d2bbff5836a4e29c7e26ef6bbac`](https://github.com/NixOS/nixpkgs/commit/441490eff2f32d2bbff5836a4e29c7e26ef6bbac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/441490eff2f32d2bbff5836a4e29c7e26ef6bbac..pull/581268/head))
+Merge: [`c713200960f30a1181d74f6a32437c4a02001d8f`](https://github.com/NixOS/nixpkgs/commit/c713200960f30a1181d74f6a32437c4a02001d8f)
 
-Homepage: <https://github.com/vavallee/bindery>
-Changelog: <https://github.com/vavallee/bindery/blob/v1.56.0/CHANGELOG.md>
+Triggered by @Adda0 (52529234)
+Logs: https://github.com/Adda0/nixpkgs-review-gha/actions/runs/42827281748/attempts/1
 
-## Testing
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/gjg6azapw2nj640ibx0fyb284dvl310c-bindery-1.46.1
 ```
-$ nix-build -A bindery && ./result/bin/bindery
-...
-$ nix build .#bindery
-...
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/f56xysxf81ax9rrjjl4q8bcnpigi34vd-bindery-1.46.1
 ```
-The binary starts and logs `"version":"1.56.0"`. `nix fmt` is clean and the binary is statically linked. 85 Go packages pass.
-
-`__structuredAttrs = true` as nixpkgs-vet requires for new packages, `meta.mainProgram = "bindery"`, and `passthru.updateScript` uses `nix-update-script` against the `v${version}` tag. The built binary contains the SPA and serves it on port 8787.
-
-## Notes for reviewers
-
-Telemetry is off by default. Upstream sends a startup ping and daily pings to `api.getbindery.dev` for release builds. The payload is a random install UUID, the version, OS and architecture, feature counts and error-message counts; no paths, URLs, names or credentials, though the server still sees the client's IP as part of the request. The wrapper sets `BINDERY_TELEMETRY_DISABLED=true` with `--set-default` so users can set it to `false` to opt in. No upstream code is patched for this.
-
-Upstream added `./tests/integration/...` and `./tests/security/...` to its own test gate in v1.52.0, so this expression runs them as well. The grab/import/history integration test doesn't need a skip: its fixture sets `EnabledForBooks` as of v1.52.0, which is what made it fail when it was first written.
-
-Darwin tests need local networking. Tests that start an `httptest.Server` failed in the Darwin sandbox because binding to loopback returned `EPERM`, so the package sets `__darwinAllowLocalNetworking = true`. No test is skipped just for Darwin, and the six indexer tests still fail there because local networking isn't DNS.
-
-`__structuredAttrs` changes how the environment attributes are exposed, so `env.CGO_ENABLED` is set explicitly. The build produces a static binary, and patchelf's "cannot find section '.dynamic'" message is expected for it. `tests/canary` and `tests/upgrade` report `build constraints exclude all Go files` because they sit behind build tags; `buildGoDir` tolerates that and the check phase completes.
-
-## AI disclosure
-
-My LLM and I wrote the packaging based on upstream's release process, and the 1.56.0 update was produced with pi and Qwen3.8-Flash-Next. Afterwards, I proof-read it, and I ran the checks above.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review rev HEAD`
-Commit: `dbd5d6a8b4bdadb06757fd528d92dd9eb430720e`
-
 ---
 ### `x86_64-linux`
-
-  ✅ 1 package built:
+:white_check_mark: 1 package built:
 
 - bindery
 
-## Things done
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in `nixos/tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+- bindery
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581268
-base-commit: 342d50d2b34c0443f01dc9c12048743ba1873f86
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- bindery
