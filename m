@@ -1,52 +1,50 @@
-From: "Andrea Coradi" <andrea@coradi.me>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cutter: fix file picker crash with GTK
-Date: Thu, 18 Jun 2026 08:10:55 +0000
-Message-ID: <532917.patch.d404e9d30289@nixpkgs.nixlore.dev>
-In-Reply-To: <532917@nixpkgs.nixlore.dev>
-References: <532917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] duplicity: 3.0.7 -> 3.2.2
+Date: Tue, 10 Nov 2026 19:26:34 +0000
+Message-ID: <586336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532917/commits/d404e9d30289164c6b13971bd0ab08e746ddb73a
-X-GitHub-Login: andreacoradi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586336
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261110192634.GBm-Nd5abrYTaSU72rhwtYjXyrab-pd7PZIFWwAvis8@z>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/cu/cutter/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/by-name/cu/cutter/package.nix b/pkgs/by-name/cu/cutter/package.nix
-index 4872bb232346..0b16b4f2b361 100644
---- a/pkgs/by-name/cu/cutter/package.nix
-+++ b/pkgs/by-name/cu/cutter/package.nix
-@@ -7,6 +7,7 @@
-   # nativeBuildInputs
-   cmake,
-   pkg-config,
-+  wrapGAppsHook3,
-   # Qt
-   qt6,
-   # buildInputs
-@@ -33,6 +34,9 @@ let
-       pkg-config
-       python3
-       qt6.wrapQtAppsHook
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      wrapGAppsHook3
-     ];
- 
-     propagatedBuildInputs = [
-@@ -65,6 +69,11 @@ let
-       qtWrapperArgs+=(--prefix PYTHONPATH : "$PYTHONPATH")
-     '';
- 
-+    dontWrapGApps = true;
-+    preFixup = ''
-+      qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+    '';
-+
-     passthru = rec {
-       plugins = rizin.plugins // {
-         rz-ghidra = rizin.plugins.rz-ghidra.override {
+GitHub: https://github.com/NixOS/nixpkgs/pull/586336
+base-commit: 1ff32374dbc026c81aba6002c4badaeca0cfd884
