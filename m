@@ -1,42 +1,45 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/37] dyff: 1.12.0 -> 1.13.0
-Date: Wed, 11 Nov 2026 14:25:24 +0000
-Message-ID: <586747.patch.a3bb047895c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/37] dux-greeter: 2.2.1 -> 2.2.2
+Date: Wed, 11 Nov 2026 14:25:25 +0000
+Message-ID: <586747.patch.f8b5c6889bcf@nixpkgs.nixlore.dev>
 In-Reply-To: <586747@nixpkgs.nixlore.dev>
 References: <586747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586747/commits/a3bb047895c45c7cacbaf41b58b299c466072965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586747/commits/f8b5c6889bcf0f1f5175a6b77934bfe6f4740561
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dy/dyff/package.nix | 6 +++---
+ pkgs/by-name/du/dux-greeter/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/dy/dyff/package.nix b/pkgs/by-name/dy/dyff/package.nix
-index 6ae1214b2676..cf5e36789b78 100644
---- a/pkgs/by-name/dy/dyff/package.nix
-+++ b/pkgs/by-name/dy/dyff/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/by-name/du/dux-greeter/package.nix b/pkgs/by-name/du/dux-greeter/package.nix
+index 223221a6a283..7a2824db6708 100644
+--- a/pkgs/by-name/du/dux-greeter/package.nix
++++ b/pkgs/by-name/du/dux-greeter/package.nix
+@@ -10,7 +10,7 @@
+ }:
+ buildGo127Module (finalAttrs: {
+   pname = "dux-greeter";
+-  version = "2.2.1";
++  version = "2.2.2";
  
- buildGoModule (finalAttrs: {
-   pname = "dyff";
--  version = "1.12.0";
-+  version = "1.13.0";
+   __structuredAttrs = true;
  
-   src = fetchFromGitHub {
-     owner = "homeport";
-     repo = "dyff";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-4d6FP6k1atqCRw4rB1l1N9x8G1MFJiNCfyun85KY4FI=";
-+    sha256 = "sha256-cmPy9VTNukSzv3q+2DP1uWpTOIE58TRgUaDkTwIhw4A=";
+@@ -18,11 +18,11 @@ buildGo127Module (finalAttrs: {
+     owner = "duxlabs-dev";
+     repo = "dux-greeter";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LWb1Pz5Ns6rwtGbxheZhI+N1RnOUrGzf51T1PtKphRY=";
++    hash = "sha256-o3S+3Av0MBvf6g1IGv64QZvFyFRRB55vqmLsSqzbgU4=";
+     fetchSubmodules = true;
    };
  
--  vendorHash = "sha256-NJ/ekcYUT2DUdQygg41tnPRMWtZwNGrZDxbsp2tih9w=";
-+  vendorHash = "sha256-8SUsdmY2qltZeFDPV/Tw4ryu0fqy2s935EkzoZbWb30=";
+-  vendorHash = "sha256-MTl6SVQQ24cOLMUSINdCFwD/XmaI4jGDexLl3vDLbQ0=";
++  vendorHash = "sha256-woqG5FkLqVUeZt1dmdCAtrSf616WAaYAIsLX3meGjzc=";
  
-   subPackages = [
-     "cmd/dyff"
+   modRoot = "core";
+   subPackages = [ "cmd/dms-greeter" ];
