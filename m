@@ -1,52 +1,69 @@
-From: "amusingimpala75" <amusingimpala75@users.noreply.github.com>
+From: "amusingimpala75" <69653100+amusingimpala75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cogfly: add darwin build
-Date: Wed, 11 Nov 2026 05:30:35 +0000
-Message-ID: <586565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cogfly: add darwin build
+Date: Wed, 11 Nov 2026 05:30:36 +0000
+Message-ID: <586565.patch.77619a6980b6@nixpkgs.nixlore.dev>
+In-Reply-To: <586565@nixpkgs.nixlore.dev>
+References: <586565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586565/commits/77619a6980b6c8ca0430b9a860237a4518dd68e3
 X-GitHub-Login: amusingimpala75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261111053035.l_SYwakEUwYgDvI5X_z1AAk9NEeVuYjpaBMCzWNfrlQ@z>
-
-## Things done
-
-The patch was drafted by Sol 6.1 but reviewed and tested by me.
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux (unsupported)
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586565
-base-commit: 1536e0bdfb3f35233879113926c745239f41e68a
+ pkgs/by-name/co/cogfly/package.nix | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/co/cogfly/package.nix b/pkgs/by-name/co/cogfly/package.nix
+index 569c72ec872d..32f4c3003d53 100644
+--- a/pkgs/by-name/co/cogfly/package.nix
++++ b/pkgs/by-name/co/cogfly/package.nix
+@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+     copyDesktopItems
+   ];
+ 
+-  buildInputs = [
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+     zenity
+   ];
+ 
+@@ -71,13 +71,27 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     makeWrapper ${lib.getExe temurin-jre-bin-25} $out/bin/cogfly \
+       --add-flags "-jar $out/bin/${lib.strings.toSentenceCase finalAttrs.pname}-${finalAttrs.version}.jar" \
+-      --prefix PATH : ${lib.makeBinPath [ zenity ]}
++      ${lib.optionalString stdenv.hostPlatform.isDarwin ''
++        --add-flags "-Xdock:name=Cogfly" \
++        --add-flags "-Xdock:icon=$out/share/icons/hicolor/128x128/apps/cogfly.png" \
++      ''} \
++      ${lib.optionalString stdenv.hostPlatform.isLinux ''
++        --prefix PATH : ${lib.makeBinPath [ zenity ]}
++      ''}
+ 
+     copyDesktopItems
+ 
+     install -m 444 -D resources/icons/icon.png $out/share/icons/cogfly
+     install -m 444 -D resources/icons/icon.png $out/share/icons/hicolor/128x128/apps/cogfly.png
+-  '';
++  ''
++  + (lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir -p \
++      $out/Applications/Cogfly.app/Contents/MacOS \
++      $out/Applications/Cogfly.app/Contents/Resources
++    cp $out/bin/cogfly $out/Applications/Cogfly.app/Contents/MacOS/cogfly
++    cp resources/mac/Info.plist $out/Applications/Cogfly.app/Contents/Info.plist
++    cp resources/icons/icon.icns $out/Applications/Cogfly.app/Contents/Resources/Cogfly.icns
++  '');
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+@@ -92,6 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "cogfly";
+     platforms = [
+       "x86_64-linux"
++      "aarch64-darwin"
+     ];
+   };
+ })
