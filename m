@@ -1,30 +1,52 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "adevries17" <adevries17@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reader: fix license
-Date: Sat, 19 Dec 2026 01:26:12 +0000
-Message-ID: <603245.rc4985426775@nixpkgs.nixlore.dev>
-In-Reply-To: <603245.patch.6b7683b5999e@nixpkgs.nixlore.dev>
-References: <603245@nixpkgs.nixlore.dev> <603245.patch.6b7683b5999e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] p2poolv2: init at 0.19.1
+Date: Wed, 11 Nov 2026 18:33:18 +0000
+Message-ID: <586845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603245#discussion_r4985426775
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586845
+X-GitHub-Login: adevries17
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261111183318.hVb64rEeplNXv1TEnNwVLgB5vvOaqVDO0ejjmQxw2Lk@z>
 
-> diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
-> @@ -1471,6 +1471,12 @@ lib.mapAttrs mkLicense (
->        fullName = "Ruby License";
->      };
->  
-> +    segv = {
-> +      fullName = "SEGV License";
-> +      free = false;
-> +      url = "https://xn--gckvb8fzb.com/segv/";
-> +    };
+Adding the p2poolv2 project to nixpkgs
 
-I wonder if this could or should be marked as redistributable?
+## Things done
 
-It's unclear to me whether the license considers redistribution to non-eligible actors a breach of terms, or whether that responsibility lays solely with the end user (it doesn't seem to address it, but maybe I'm overlooking something).
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-On the other hand, we have marked [hl3](https://firstdonoharm.dev/version/3/0/full.html) as redistributable, which this license is based on. There doesn't seem to be any relevant discussion about it though: #242035
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586845
+base-commit: 9e960dc331a1049d38c20f0422d724e8f19dd132
