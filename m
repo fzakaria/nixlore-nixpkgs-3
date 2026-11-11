@@ -1,15 +1,15 @@
 From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/37] vscode-extensions.visualjj.visualjj: 0.37.3 -> 0.38.1 (#602476)
-Date: Wed, 11 Nov 2026 14:25:40 +0000
-Message-ID: <586747.patch.bc2b3dd29fe4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_29/37]_vscode-extensions.vitaliymaz.vscode-svg-previewer?= =?utf-8?q?:_0.7.0_->_0.8.0_(#5=E2=80=A6?=
+Date: Wed, 11 Nov 2026 14:25:41 +0000
+Message-ID: <586747.patch.2996381a2e5e@nixpkgs.nixlore.dev>
 In-Reply-To: <586747@nixpkgs.nixlore.dev>
 References: <586747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586747/commits/bc2b3dd29fe490aa6ae0adb2dc2981a5c238ce57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586747/commits/2996381a2e5e795cb45c4fa0d24255d4684a71f1
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bc2b3dd29fe490aa6ae0adb2dc2981a5c238ce57 is a merge and has no patch of its own.]
+[nixlore: commit 2996381a2e5e795cb45c4fa0d24255d4684a71f1 is a merge and has no patch of its own.]
