@@ -1,52 +1,34 @@
-From: "CosmicLatte914" <CosmicLatte914@users.noreply.github.com>
+From: "CosmicLatte914" <CosmitLatter914@git.local>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-remote-s3: init at 0.4.2
-Date: Wed, 11 Nov 2026 22:20:46 +0000
-Message-ID: <586938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add CosmicLatte914
+Date: Wed, 11 Nov 2026 22:20:47 +0000
+Message-ID: <586938.patch.bd034e89c4a0@nixpkgs.nixlore.dev>
+In-Reply-To: <586938@nixpkgs.nixlore.dev>
+References: <586938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586938/commits/bd034e89c4a03401cb71fd3b1a159369088b761d
 X-GitHub-Login: CosmicLatte914
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261111222046.7jrhIrRCr_nsydawZMPqsLIWKAbnTOw7QVa8MKuvQGQ@z>
-
-Add package for git-remote-s3 which is a remote helper to use S3 as a git remote and LFS server.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586938
-base-commit: 6fd3345e7e96487542b5d364adb7ddb331feb2da
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1a35da390bb2..72e8f301358c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6141,6 +6141,11 @@
+       { fingerprint = "2C92 F4C9 475D E7B8 A843  80E9 A852 3AE1 22FE 6E85"; }
+     ];
+   };
++  CosmicLatte914 = {
++    github = "CosmicLatte914";
++    name = "CosmicLatte914";
++    githubId = 355100641;
++  };
+   costrouc = {
+     email = "chris.ostrouchov@gmail.com";
+     github = "costrouc";
