@@ -1,38 +1,33 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/37] librecad: 2.2.1.6 -> 2.2.1.7
-Date: Wed, 11 Nov 2026 14:25:20 +0000
-Message-ID: <586747.patch.cd29c7929093@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/37] vscode-extensions.streetsidesoftware.code-spell-checker-german: 3.0.2 -> 3.0.4
+Date: Wed, 11 Nov 2026 14:25:21 +0000
+Message-ID: <586747.patch.344d87984383@nixpkgs.nixlore.dev>
 In-Reply-To: <586747@nixpkgs.nixlore.dev>
 References: <586747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586747/commits/cd29c7929093d90ce1b60b55b0cf015856a015e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586747/commits/344d8798438304ca45414e955e0161336a7ba688
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/librecad/package.nix | 4 ++--
+ .../streetsidesoftware.code-spell-checker-german/default.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/librecad/package.nix b/pkgs/by-name/li/librecad/package.nix
-index 1cce5d66dadc..7a01ad5ae405 100644
---- a/pkgs/by-name/li/librecad/package.nix
-+++ b/pkgs/by-name/li/librecad/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "librecad";
--  version = "2.2.1.6";
-+  version = "2.2.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "LibreCAD";
-     repo = "LibreCAD";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-84VHKXzGPTd5fZbtCjCXrnBbNOmFz9eSIUvnkDZKXFM=";
-+    hash = "sha256-uvz3LwXYOGRDEacrAc6rJgo1i+t1pgufnaKWZKNLrmI=";
+diff --git a/pkgs/applications/editors/vscode/extensions/streetsidesoftware.code-spell-checker-german/default.nix b/pkgs/applications/editors/vscode/extensions/streetsidesoftware.code-spell-checker-german/default.nix
+index 9b219ec5e480..660fd8ba06ed 100644
+--- a/pkgs/applications/editors/vscode/extensions/streetsidesoftware.code-spell-checker-german/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/streetsidesoftware.code-spell-checker-german/default.nix
+@@ -4,8 +4,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
+   mktplcRef = {
+     name = "code-spell-checker-german";
+     publisher = "streetsidesoftware";
+-    version = "3.0.2";
+-    hash = "sha256-oWTS5AwaqAzE9+OjX4XWjhqddcbLGstiYh8bE9COk3M=";
++    version = "3.0.4";
++    hash = "sha256-FbtIepjqHsT5NeR1WFHx4BWfwd8LPFlLe80/Lrt3E1E=";
    };
- 
-   buildInputs = [
+   meta = {
+     changelog = "https://marketplace.visualstudio.com/items/streetsidesoftware.code-spell-checker-german/changelog";
