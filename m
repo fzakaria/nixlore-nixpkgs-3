@@ -1,88 +1,20 @@
-From: "Andrew DeVries" <andrew@andrewdevries.net>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] p2poolv2: init at 0.21.0
-Date: Wed, 11 Nov 2026 18:33:20 +0000
-Message-ID: <586845.patch.c099979c7509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] p2poolv2: init at 0.21.0
+Date: Wed, 11 Nov 2026 19:00:26 +0000
+Message-ID: <586845.r5863985329@nixpkgs.nixlore.dev>
 In-Reply-To: <586845@nixpkgs.nixlore.dev>
 References: <586845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586845/commits/c099979c750993919a74f9ca8f8307b112495221
-X-GitHub-Login: adevries17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586845#pullrequestreview-5863985329
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261111190026.1ob-Qmtmz10enPAAlNk2W00I9EhOJjNuJpRFfYFDLYc@z>
 
----
- pkgs/by-name/p2/p2poolv2/package.nix | 63 ++++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/p2/p2poolv2/package.nix
+Changes requested.
 
-diff --git a/pkgs/by-name/p2/p2poolv2/package.nix b/pkgs/by-name/p2/p2poolv2/package.nix
-new file mode 100644
-index 000000000000..d744e4f59616
---- /dev/null
-+++ b/pkgs/by-name/p2/p2poolv2/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+
-+  aws-lc,
-+  cacert,
-+  makeWrapper,
-+  openssl,
-+  pkg-config,
-+  zstd,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  __structuredAttrs = true;
-+  pname = "p2poolv2";
-+  version = "0.21.0";
-+  useNextest = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "p2poolv2";
-+    repo = "p2poolv2";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-rqiKbAIYHFc7kB4B+AKoIdnjCpBbqgYdOJTpBUeWjVI=";
-+  };
-+
-+  cargoHash = "sha256-1nFJRIimM5N6aKIRJ3zxOWlb/1zDhOgnGb6sxUaCwkY=";
-+
-+  nativeBuildInputs = [
-+    rustPlatform.bindgenHook
-+    pkg-config
-+    openssl
-+    cacert
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+    zstd
-+  ];
-+
-+  postInstall = ''
-+    # copy static api files
-+    mkdir -p $out/share/p2poolv2
-+    cp -r p2poolv2_api/static $out/share/p2poolv2/static
-+    # --set-default: a user-supplied P2POOL_STATIC_DIR still wins
-+    wrapProgram $out/bin/p2poolv2 --set-default P2POOL_STATIC_DIR $out/share/p2poolv2/static
-+  '';
-+
-+  meta = {
-+    description = "Peer-to-peer Bitcoin mining pool where miners coordinate directly and verify their rewards without centralized operators";
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+
-+    maintainers = with lib.maintainers; [
-+      adevries17
-+      msgilligan
-+    ];
-+    mainProgram = "p2poolv2";
-+  };
-+})
+PR should be named `p2poolv2: init at 0.16.2` and failing checks should be addressed.
+
+See: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
