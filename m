@@ -1,38 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/37] sope: 5.12.14 -> 5.12.15
-Date: Wed, 11 Nov 2026 14:25:26 +0000
-Message-ID: <586747.patch.5900e10f5ad1@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/37] notifymuch: migrate to pyproject
+Date: Wed, 11 Nov 2026 14:25:27 +0000
+Message-ID: <586747.patch.0007baa401e7@nixpkgs.nixlore.dev>
 In-Reply-To: <586747@nixpkgs.nixlore.dev>
 References: <586747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586747/commits/5900e10f5ad1f553e4c0cb8ef04ec26f7be5907a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586747/commits/0007baa401e79d7fc5a565e36dbbe8709aa9434f
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/sope/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/no/notifymuch/package.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/so/sope/package.nix b/pkgs/by-name/so/sope/package.nix
-index dc1f0de15f75..7a61f06e53be 100644
---- a/pkgs/by-name/so/sope/package.nix
-+++ b/pkgs/by-name/so/sope/package.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/by-name/no/notifymuch/package.nix b/pkgs/by-name/no/notifymuch/package.nix
+index ee9b6d6176e0..83bad5c6a084 100644
+--- a/pkgs/by-name/no/notifymuch/package.nix
++++ b/pkgs/by-name/no/notifymuch/package.nix
+@@ -5,30 +5,33 @@
+   libnotify,
+   wrapGAppsHook3,
+   gtk3,
+-  python3,
++  python3Packages,
+ }:
  
- clangStdenv.mkDerivation rec {
-   pname = "sope";
--  version = "5.12.14";
-+  version = "5.12.15";
+-python3.pkgs.buildPythonApplication {
++python3Packages.buildPythonApplication {
+   pname = "notifymuch";
+   version = "0.1";
+-  format = "setuptools";
++  pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Alinto";
-     repo = "sope";
-     rev = "SOPE-${version}";
--    hash = "sha256-vvjvnSQSwnmD1K/YQmBU5jZr0OmBUNqCzhPRRZmZ4qo=";
-+    hash = "sha256-D9ohjuO+Mvd0o79jqgeVqJ7PlniY2aSUBIXASIMlOdg=";
+     owner = "kspi";
+     repo = "notifymuch";
+     # https://github.com/kspi/notifymuch/issues/11
+     rev = "9d4aaf54599282ce80643b38195ff501120807f0";
+-    sha256 = "1lssr7iv43mp5v6nzrfbqlfzx8jcc7m636wlfyhhnd8ydd39n6k4";
++    hash = "sha256-ZBqbRmseNQuhd5SbYephTKL+HcXL5W/NLrcOsuPJWtM=";
    };
  
-   postPatch = ''
++  build-system = with python3Packages; [ setuptools ];
++
+   propagatedBuildInputs = [
+     libnotify
+     gtk3
+-  ]
+-  ++ (with python3.pkgs; [
++  ];
++
++  dependencies = with python3Packages; [
+     notmuch
+     pygobject3
+-  ]);
++  ];
+ 
+   nativeBuildInputs = [
+     gobject-introspection
