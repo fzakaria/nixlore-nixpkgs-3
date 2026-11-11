@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/37] vscode-extensions.vitaliymaz.vscode-svg-previewer: 0.7.0 -> 0.8.0
-Date: Wed, 11 Nov 2026 14:25:14 +0000
-Message-ID: <586747.patch.21abacf37cb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/37] vscode-extensions.github.github-vscode-theme: 6.3.5 -> 6.5.0
+Date: Wed, 11 Nov 2026 14:25:15 +0000
+Message-ID: <586747.patch.4ba12f3a34aa@nixpkgs.nixlore.dev>
 In-Reply-To: <586747@nixpkgs.nixlore.dev>
 References: <586747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586747/commits/21abacf37cb54c36c4cbd3d58bb801f963e9042b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586747/commits/4ba12f3a34aabd7d7bf14d874d72a0a831309784
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index f87e2c80e57c..2b2a5ecc5d41 100644
+index 1320bd884123..9d574ac64a2b 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5153,8 +5153,8 @@ let
+@@ -1990,8 +1990,8 @@ let
          mktplcRef = {
-           name = "vscode-svg-previewer";
-           publisher = "vitaliymaz";
--          version = "0.7.0";
--          hash = "sha256-iX+Js2Pqz1gLDwrihuYtDwQG4ek7GiOhL3M0j3jHF/Y=";
-+          version = "0.8.0";
-+          hash = "sha256-1+K8k6gGBTUDzVIdIrjldeHzdoyUvSH30QMh4pabfNY=";
+           name = "github-vscode-theme";
+           publisher = "github";
+-          version = "6.3.5";
+-          hash = "sha256-dOadoYBPcYrpzmqOpJwG+/nPwTfJtlsOFDU3FctdR0o=";
++          version = "6.5.0";
++          hash = "sha256-NWSfa6zWN2lysBAsgsMNCxT9ITTj6tI8TX1ysc7WXXs=";
          };
          meta = {
-           changelog = "https://marketplace.visualstudio.com/items/vitaliymaz.vscode-svg-previewer/changelog";
+           description = "GitHub theme for VS Code";
