@@ -1,49 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goland: 2026.3.0.1 -> 2026.3.2
-Date: Tue, 10 Nov 2026 08:03:42 +0000
-Message-ID: <585984.patch.f59dd235360a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goland: 2026.3.0.1 -> 2026.3.2
+Date: Wed, 11 Nov 2026 12:21:39 +0000
+Message-ID: <585984.c6795667210@nixpkgs.nixlore.dev>
 In-Reply-To: <585984@nixpkgs.nixlore.dev>
 References: <585984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585984/commits/f59dd235360abe4e5fc5718cb9b6252ae5290669
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585984#issuecomment-6795667210
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261111122139.3U24JSxTf6-TP2_Sd8euQzJzAVlsVWaAiZ_JHD_QESk@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+
+Command: `nixpkgs-review pr 585984`
+Commit: [`0cb87065acd4241df97028969b3ffbb629cae16c`](https://github.com/NixOS/nixpkgs/commit/0cb87065acd4241df97028969b3ffbb629cae16c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0cb87065acd4241df97028969b3ffbb629cae16c..pull/585984/head))
+Merge: [`3bb014ab23ceec695b86f5e7d676be52174b8cc5`](https://github.com/NixOS/nixpkgs/commit/3bb014ab23ceec695b86f5e7d676be52174b8cc5)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43018611789/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/bps6r6d3w43l999bqwqqsqqq1w4abd9f-goland-2026.3
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/709kldb8gjkxjzv4nfxi0ak5cb4yzcfq-goland-2026.3
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/rwxz5viib1z3baw3srgikrvlahl5wz3r-goland-2026.3
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goland
 
 ---
- pkgs/by-name/go/goland/version.json | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/go/goland/version.json b/pkgs/by-name/go/goland/version.json
-index fabf1cd2d0c8..1a3a24be2f09 100644
---- a/pkgs/by-name/go/goland/version.json
-+++ b/pkgs/by-name/go/goland/version.json
-@@ -1,18 +1,18 @@
- {
--  "version": "2026.3.0.1",
--  "buildNumber": "263.7307.354",
-+  "version": "2026.3.2",
-+  "buildNumber": "263.9005.82",
-   "urls": {
-     "x86_64-linux": {
--      "url": "https://download.jetbrains.com/go/goland-2026.3.0.1.tar.gz",
--      "hash": "sha256-aaTDH8VwtQVOK4SBF8pP0nmoAUochVCloGWZarOWTjU="
-+      "url": "https://download.jetbrains.com/go/goland-2026.3.2.tar.gz",
-+      "hash": "sha256-Sb4N5hkWjAD1Uwz6MfmcdX4W1DRN+fv7TBzcZJkBo9M="
-     },
-     "aarch64-linux": {
--      "url": "https://download.jetbrains.com/go/goland-2026.3.0.1-aarch64.tar.gz",
--      "hash": "sha256-u3XbIl69LJ5+AnFT01JM6HaY7GhzqhYty800Kz2xg/4="
-+      "url": "https://download.jetbrains.com/go/goland-2026.3.2-aarch64.tar.gz",
-+      "hash": "sha256-fjASEadPNu72Q0w9bkpcHLjD3a45Qb/94qbXtRo1M2o="
-     },
-     "aarch64-darwin": {
--      "url": "https://download.jetbrains.com/go/goland-2026.3.0.1-aarch64.dmg",
--      "hash": "sha256-QjU3/ZW3fDskQ8Jy7cI6znrkohV2pkJ6EhHfudoc0TI="
-+      "url": "https://download.jetbrains.com/go/goland-2026.3.2-aarch64.dmg",
-+      "hash": "sha256-lAwKFgyrOpuL4hwcabtIe2eUnXBMFo4zBjB4EdRR1jM="
-     }
-   }
- }
+  :white_check_mark: 1 package built:
+
+- goland
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- goland
