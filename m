@@ -1,39 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/37] zapzap: 7.5.1 -> 7.5.3
-Date: Wed, 11 Nov 2026 14:25:22 +0000
-Message-ID: <586747.patch.6a1cc997ffba@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/37] d2: 0.12.0 -> 0.12.1
+Date: Wed, 11 Nov 2026 14:25:23 +0000
+Message-ID: <586747.patch.0cc3104cea50@nixpkgs.nixlore.dev>
 In-Reply-To: <586747@nixpkgs.nixlore.dev>
 References: <586747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586747/commits/6a1cc997ffba66978a2d4705ff54fd69f4527ecf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586747/commits/0cc3104cea50259a7242270d85ce8a0f3a94e8c4
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/za/zapzap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/d2/d2/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/za/zapzap/package.nix b/pkgs/by-name/za/zapzap/package.nix
-index 1b04629b54a2..024e5bfe32bf 100644
---- a/pkgs/by-name/za/zapzap/package.nix
-+++ b/pkgs/by-name/za/zapzap/package.nix
-@@ -26,14 +26,14 @@ let
- in
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "zapzap";
--  version = "7.5.1";
-+  version = "7.5.3";
-   pyproject = true;
+diff --git a/pkgs/by-name/d2/d2/package.nix b/pkgs/by-name/d2/d2/package.nix
+index 3e2f5de945bc..785ebf893d27 100644
+--- a/pkgs/by-name/d2/d2/package.nix
++++ b/pkgs/by-name/d2/d2/package.nix
+@@ -12,13 +12,13 @@
+ 
+ buildGo127Module (finalAttrs: {
+   pname = "d2";
+-  version = "0.12.0";
++  version = "0.12.1";
  
    src = fetchFromGitHub {
-     owner = "rafatosta";
-     repo = "zapzap";
-     tag = finalAttrs.version;
--    hash = "sha256-11XHhb7uwygcCIPV1mQydMtj4mXnjtzxxd+JNftHx7w=";
-+    hash = "sha256-h4RlEWlg1tF0xszm+YqFG49k72OUks6B5aXEYrcf8qs=";
+     owner = "d2lang";
+     repo = "d2";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Ct+8Qnwj9jgkpDDGYW+h/6G12vCaZdHWBfyCcSLebIo=";
++    hash = "sha256-U8d+wzybt0vFP8N8EEYM6pS4WbNQmlmWFsbuG7QfuRo=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''
+@@ -30,7 +30,7 @@ buildGo127Module (finalAttrs: {
+   # `go list -mod=readonly -deps`, which bypasses the vendor directory and needs
+   # a populated module cache.
+   proxyVendor = true;
+-  vendorHash = "sha256-H+VQhlGwjC/ZhL/dHxsegGTs1XEamLozEyO05ingmvg=";
++  vendorHash = "sha256-66BW57Snk8o73seU/UVITuWQBgNW+YLDe9zhwWfP08Y=";
+ 
+   # Allow localhost binding in tests on Darwin sandbox (TestMCPImageAccess uses httptest).
+   __darwinAllowLocalNetworking = true;
