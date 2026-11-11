@@ -1,33 +1,18 @@
-From: "devmobasa" <4170275+devmobasa@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wayscriber: add devmobasa and PerchunPak to maintainers
-Date: Tue, 03 Nov 2026 18:29:45 +0000
-Message-ID: <582779.patch.36ed04357249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wayscriber: 0.9.21 -> 0.9.33, add devmobasa and PerchunPak as maintainers
+Date: Wed, 11 Nov 2026 13:02:31 +0000
+Message-ID: <582779.r5859131447@nixpkgs.nixlore.dev>
 In-Reply-To: <582779@nixpkgs.nixlore.dev>
 References: <582779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582779/commits/36ed043572490bc022c35caba731c0fff2d431c4
-X-GitHub-Login: devmobasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582779#pullrequestreview-5859131447
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261111130231.iwz70CxsdaAQ1AV0YkWibLC0e9aOvWbiIcdfG-Le83w@z>
 
-devmobasa is the upstream maintainer, and PerchunPak requested to be
-added to maintain the package alongside a planned home-manager module.
----
- pkgs/by-name/wa/wayscriber/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/wa/wayscriber/package.nix b/pkgs/by-name/wa/wayscriber/package.nix
-index 4aa16afe16b8..e37a23c8cd9c 100644
---- a/pkgs/by-name/wa/wayscriber/package.nix
-+++ b/pkgs/by-name/wa/wayscriber/package.nix
-@@ -92,6 +92,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       leiserfg
-+      devmobasa
-+      PerchunPak
-     ];
-     mainProgram = "wayscriber";
-     platforms = lib.platforms.linux;
+Reviewed-by: leiserfg <leiserfg@users.noreply.github.com>
