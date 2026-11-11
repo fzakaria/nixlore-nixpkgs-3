@@ -1,52 +1,88 @@
-From: "adevries17" <adevries17@users.noreply.github.com>
+From: "Andrew DeVries" <andrew@andrewdevries.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] p2poolv2: init at 0.21.0
-Date: Wed, 11 Nov 2026 18:33:18 +0000
-Message-ID: <586845@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] p2poolv2: init at 0.21.0
+Date: Wed, 11 Nov 2026 18:33:20 +0000
+Message-ID: <586845.patch.c099979c7509@nixpkgs.nixlore.dev>
+In-Reply-To: <586845@nixpkgs.nixlore.dev>
+References: <586845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586845/commits/c099979c750993919a74f9ca8f8307b112495221
 X-GitHub-Login: adevries17
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261111183318.ed7rwbWixMAv9-aSy_-3p5j3SX4fnwmaIuFjNKgk1dc@z>
-
-Adding the p2poolv2 project to nixpkgs
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586845
-base-commit: 193eed81177c63025090127637bd64c1726c0194
+ pkgs/by-name/p2/p2poolv2/package.nix | 63 ++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/p2/p2poolv2/package.nix
+
+diff --git a/pkgs/by-name/p2/p2poolv2/package.nix b/pkgs/by-name/p2/p2poolv2/package.nix
+new file mode 100644
+index 000000000000..d744e4f59616
+--- /dev/null
++++ b/pkgs/by-name/p2/p2poolv2/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++
++  aws-lc,
++  cacert,
++  makeWrapper,
++  openssl,
++  pkg-config,
++  zstd,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  __structuredAttrs = true;
++  pname = "p2poolv2";
++  version = "0.21.0";
++  useNextest = true;
++
++  src = fetchFromGitHub {
++    owner = "p2poolv2";
++    repo = "p2poolv2";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-rqiKbAIYHFc7kB4B+AKoIdnjCpBbqgYdOJTpBUeWjVI=";
++  };
++
++  cargoHash = "sha256-1nFJRIimM5N6aKIRJ3zxOWlb/1zDhOgnGb6sxUaCwkY=";
++
++  nativeBuildInputs = [
++    rustPlatform.bindgenHook
++    pkg-config
++    openssl
++    cacert
++    makeWrapper
++  ];
++
++  buildInputs = [
++    aws-lc
++    zstd
++  ];
++
++  postInstall = ''
++    # copy static api files
++    mkdir -p $out/share/p2poolv2
++    cp -r p2poolv2_api/static $out/share/p2poolv2/static
++    # --set-default: a user-supplied P2POOL_STATIC_DIR still wins
++    wrapProgram $out/bin/p2poolv2 --set-default P2POOL_STATIC_DIR $out/share/p2poolv2/static
++  '';
++
++  meta = {
++    description = "Peer-to-peer Bitcoin mining pool where miners coordinate directly and verify their rewards without centralized operators";
++    license = with lib.licenses; [
++      asl20
++      mit
++    ];
++
++    maintainers = with lib.maintainers; [
++      adevries17
++      msgilligan
++    ];
++    mainProgram = "p2poolv2";
++  };
++})
