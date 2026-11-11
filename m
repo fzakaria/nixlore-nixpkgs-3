@@ -1,20 +1,28 @@
 From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] p2poolv2: init at 0.21.0
-Date: Wed, 11 Nov 2026 19:00:26 +0000
-Message-ID: <586845.r5863985329@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 20:07:20 +0000
+Message-ID: <586845.c6806084979@nixpkgs.nixlore.dev>
 In-Reply-To: <586845@nixpkgs.nixlore.dev>
 References: <586845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586845#pullrequestreview-5863985329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586845#issuecomment-6806084979
 X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261111190026.1ob-Qmtmz10enPAAlNk2W00I9EhOJjNuJpRFfYFDLYc@z>
+Message-ID: <20261111200720.Zi7tMGRAP3Ukadk39LG6qTGoXjb5k6Tjf4NMAmA9uZk@z>
 
-Changes requested.
+## `nixpkgs-review` result
 
-PR should be named `p2poolv2: init at 0.16.2` and failing checks should be addressed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-See: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+Command: `nixpkgs-review pr 586845`
+Commit: `aff428b20c2ad85674d7b2108387c79f1f0eaf27`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- p2poolv2
