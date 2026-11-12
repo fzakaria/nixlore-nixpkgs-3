@@ -1,66 +1,136 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] lean4: 4.35.0 -> 4.36.0, unify with `leanPackages.lean4`
-Date: Thu, 12 Nov 2026 23:14:35 +0000
-Message-ID: <587419@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] lean4: 4.35.0 -> 4.36.0
+Date: Thu, 12 Nov 2026 23:14:45 +0000
+Message-ID: <587419.patch.8849c25c08d9@nixpkgs.nixlore.dev>
+In-Reply-To: <587419@nixpkgs.nixlore.dev>
+References: <587419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587419/commits/8849c25c08d949ead1935b725b213d363a4db05e
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261112231435.v0ORhs627h-IEawTdWv7wNv-9bheVFfcPFAqKk0zktw@z>
 
-https://lean-lang.org/doc/reference/latest/releases/v4.36.0/#release-v4___36___0
+libcadical.a is now statically linked into libleanshared.so. Upstream
+builds libcadical.a with -fvisibility=hidden to avoid re-exporting its
+symbols.
 
-## Update to Lean 4.36.0
-- The main change with 4.36.0 re: packaging seems to be `libcadical.a` now being statically linked into `libleanshared.so`. Upstream builds CaDiCaL with `-fvisibility=hidden`; I added a patch that serves mostly the same purpose and lets us reuse Nixpkgs' `cadical` without changing how it is built.
+We can achieve the same result with suitable linker flags.
 
-## Unify `leanPackages.lean4` and `lean4`
-- I thought this would be better than having two different builds of the Lean 4 toolchain to risk having drift apart. As far as I can tell, the differences between the two builds were:
-    -  [This patch](https://github.com/NixOS/nixpkgs/blob/c676d821db8b339e1469a68e22b2bc167c84cf96/pkgs/development/lean-modules/lean4/default.nix#L58). I could not find a situation where removing it introduced a regression. Please correct me if not!
-    - [This wrapper tweak](https://github.com/NixOS/nixpkgs/blob/c676d821db8b339e1469a68e22b2bc167c84cf96/pkgs/development/lean-modules/lean4/default.nix#L117). Instead, I opted to symlink the `cadical` and `leantar` binaries where `lean`/`lake` expects to find them (and where upstream [installs them](https://github.com/leanprover/lean4/blob/v4.36.0-rc2/src/CMakeLists.txt#L1194-L1200)). Lean LSP integration works fine for me if I do this (tested lean.nvim, I imagine the VSCode plugin should work too).
-- I can confirm that the "mix lake packages from `/nix/store` and `.lake/packages` in a nix development shell" workflow still works. (Or rather, I think it still works.) I found that I had to manually symlink the [nix-built overrides file](https://github.com/NixOS/nixpkgs/blob/07b383c9d5f02bf2406bc98099c6aec83089621e/pkgs/build-support/lake/default.nix#L97) to `.lake/package-overrides.json` to get the environment to pick up "Nix-injected" lake dependencies. (Even before this PR.) Related: https://github.com/leanprover/lean4/issues/13344
+For this release, it seems that we are forced to build up to stage2 to
+get around an issue with the checked-in stage0 (it does not include this
+revert: https://github.com/leanprover/lean4/pull/15655).
 
-## Other changes
-- Run the `lean4` CTest-based test suite during its `checkPhase`
-- Allow one to build `stage2` or even `stage3` toolchain instead of the default `stage1`. For Lean 4.36 in particular building `stage1` is not enough. I ran into this bug: https://github.com/leanprover/downstream-lean4/pull/161
-- Fix an annoying issue with `lean4`'s `cmakeFlags`: it turns out moving to `cmakeBool`/`cmakeFeature` led to some flags not being forwarded to the per-stage builds (may be worth complaining about upstream? https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/CMakeLists.txt#L22)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Also, make the cadical' buildInput overridable.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587419
-base-commit: b89cfcdac59d885417f18e04bdc2ceec903505a8
+ pkgs/by-name/le/lean4/package.nix | 31 +++++++++++++++++++------------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/le/lean4/package.nix b/pkgs/by-name/le/lean4/package.nix
+index ca1ec5ff9e4c..385e5bc2428e 100644
+--- a/pkgs/by-name/le/lean4/package.nix
++++ b/pkgs/by-name/le/lean4/package.nix
+@@ -9,14 +9,17 @@
+   which,
+   gmp,
+   cadical,
++  cadical' ? cadical.override { version = "2.1.3"; },
+   leangz,
+   makeWrapper,
+   openssl,
+   pkg-config,
+   libuv,
+   enableMimalloc ? true,
++  fetchpatch,
+   ctestCheckHook,
+   coreutils,
++  curl,
+   perl,
+   python3,
+   tzdata,
+@@ -25,13 +28,9 @@
+ 
+   # Official releases go up to `stage2`.  It should typically be enough to build `stage1`, but
+   # obscure issues can arise if the checked-in `stage0` is not up-to-date.
+-  leanStage ? 1,
++  leanStage ? 2,
+ }:
+ 
+-let
+-  cadical' = cadical.override { version = "2.1.3"; };
+-in
+-
+ assert lib.elem leanStage [
+   1
+   2
+@@ -40,7 +39,7 @@ assert lib.elem leanStage [
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lean4";
+-  version = "4.35.0";
++  version = "4.36.0";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -49,15 +48,23 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "leanprover";
+     repo = "lean4";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WjyIRo2BvfnNq13r+YSnTc6VaYupKJIsgfQhFBMa0aU=";
++    hash = "sha256-9SOI50OuqCknfsJGGpIyzaDRDGADqsJza+5iWbeFmzc=";
+   };
+ 
+   patches = [
+     # Darwin's stdenv uses GNU sed and the GNU coreutils
+     ./macos-test-flags-gnu.patch
++
++    # Don't export `libcadical.a`'s symbols in Lean's shared libraries
++    (fetchpatch {
++      name = "cadical-no-reexport.patch";
++      url = "https://github.com/leanprover/lean4/commit/f6e08dbb2bc5e4f297d1a219f4da17d0abafde4d.patch";
++      hash = "sha256-MpXrHmGBWgEUX7E460fJX9CPfDoT5QEk4a1npCzVqJg=";
++    })
+   ];
+ 
+   postPatch = ''
++    chmod +x tests/lake/tests/samply/mock-samply.py
+     patchShebangs --build stage0/src/bin/ src/bin/ tests/
+ 
+     substituteInPlace src/lean.mk.in \
+@@ -86,16 +93,12 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    cadical'
+     gmp
+     libuv
+     openssl
+   ];
+ 
+-  postInstall = ''
+-    wrapProgram $out/bin/lean \
+-      --prefix PATH : ${cadical'}/bin
+-  '';
+-
+   # Using a vendored version rather than nixpkgs' version to match the exact version required by
+   # Lean.  Apparently, even a slight version change can impact greatly the final performance.
+   mimalloc-src = fetchFromGitHub {
+@@ -113,6 +116,9 @@ stdenv.mkDerivation (finalAttrs: {
+   # Intentionally untyped i.e. no `-DFOO:BOOL=FALSE`. The top-level CMakeLists.txt will not forward
+   # the flags to each stage otherwise.
+   cmakeFlags = [
++    "-DCADICAL_INCLUDE_DIR=${lib.getDev cadical'}/include"
++    "-DCADICAL_LIB=${lib.getLib cadical'}/lib/libcadical.a"
++
+     "-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
+     "-DUSE_MIMALLOC=${if enableMimalloc then "ON" else "OFF"}"
+ 
+@@ -141,6 +147,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeCheckInputs = [
+     ctestCheckHook
++    curl # Needed by tests/lake/tests/samply/test.sh
+     perl
+     python3
+     tzdata
