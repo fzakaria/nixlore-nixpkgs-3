@@ -1,52 +1,85 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "lzcunt" <lzcunt@rawr.fun>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ralsei-cursor: init at 0-unstable-2026-10-02
-Date: Thu, 12 Nov 2026 17:56:22 +0000
-Message-ID: <587284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ralsei-cursor: init at 0-unstable-2026-10-02
+Date: Thu, 12 Nov 2026 17:56:23 +0000
+Message-ID: <587284.patch.c5a8ef4b94be@nixpkgs.nixlore.dev>
+In-Reply-To: <587284@nixpkgs.nixlore.dev>
+References: <587284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587284/commits/c5a8ef4b94be641dea1d270765028b122e1550bb
 X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261112175622.qB56Sh-6AGVAhoKy6vElliL_3d23FupP0FjxkMqOPGU@z>
-
-Adds a new cursor theme. Versioning does not follow the GitHub release versions, those are unofficial. The github repo is being used as a mirror, the actual artist of the cursor theme only releases it for Windows, so using the mirrors version numbers didn't make sense. I used 0-unstable-2026-10-02 instead.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587284
-base-commit: f864bda02b1c17c04ccdc86891b62c5e63c3a082
+ pkgs/by-name/ra/ralsei-cursor/package.nix | 60 +++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/ra/ralsei-cursor/package.nix
+
+diff --git a/pkgs/by-name/ra/ralsei-cursor/package.nix b/pkgs/by-name/ra/ralsei-cursor/package.nix
+new file mode 100644
+index 000000000000..6e7bc73be71d
+--- /dev/null
++++ b/pkgs/by-name/ra/ralsei-cursor/package.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "ralsei-cursor";
++  version = "0-unstable-2026-10-02";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "rmarkus231";
++    repo = "ralseiCursor";
++    rev = "76e7cf7176a28bb02aa2fc71b98c34d37479f539";
++    hash = "sha256-1dk1ALIbuCXRfNOU2ShXEj5lTwgVTTa6uXjczBBXl88=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D index.theme $out/share/icons/ralseiCursor/index.theme
++    cp -r cursors $out/share/icons/ralseiCursor/
++
++    # Provide CSS / freedesktop cursor names missing from the upstream theme
++    cd $out/share/icons/ralseiCursor/cursors
++    alias_cursor() {
++      local target=$1
++      shift
++      for name in "$@"; do
++        [ -e "$name" ] || ln -s "$target" "$name"
++      done
++    }
++    alias_cursor left_ptr arrow top_left_arrow default context-menu copy alias cell dnd-ask dnd-copy dnd-link dnd-move dnd-none
++    alias_cursor pointer hand1 hand2 pointing_hand
++    alias_cursor xterm text ibeam vertical-text
++    alias_cursor fleur move all-scroll grab grabbing openhand closedhand
++    alias_cursor help question_arrow whats_this
++    alias_cursor not-allowed no-drop forbidden crossed_circle circle
++    alias_cursor wait watch progress half-busy left_ptr_watch
++    alias_cursor crosshair cross tcross
++    alias_cursor size_hor ew-resize col-resize sb_h_double_arrow h_double_arrow e-resize w-resize left_side right_side split_h
++    alias_cursor size_ver ns-resize row-resize sb_v_double_arrow v_double_arrow n-resize s-resize top_side bottom_side split_v
++    alias_cursor size_fdiag nwse-resize nw-resize se-resize top_left_corner bottom_right_corner
++    alias_cursor size_bdiag nesw-resize ne-resize sw-resize top_right_corner bottom_left_corner
++    alias_cursor left_ptr zoom-in zoom-out
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Ralsei X11 cursor theme";
++    homepage = "https://github.com/rmarkus231/ralseiCursor";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ lzcunt ];
++    platforms = lib.platforms.linux;
++  };
++}
