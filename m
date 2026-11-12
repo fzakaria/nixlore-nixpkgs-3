@@ -1,42 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] super: 0.3.0 -> 0.6.0
-Date: Thu, 12 Nov 2026 07:36:30 +0000
-Message-ID: <587057.patch.cadf8f810810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super: 0.3.0 -> 0.6.0
+Date: Thu, 12 Nov 2026 16:01:44 +0000
+Message-ID: <587057.c6828724820@nixpkgs.nixlore.dev>
 In-Reply-To: <587057@nixpkgs.nixlore.dev>
 References: <587057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587057/commits/cadf8f8108107cb4dbb6482e7cfc8462540baaca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587057#issuecomment-6828724820
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261112160144.4KpMEIbuMP5uaBUD00sXD51II6gtKOzMF2w69adU7Ak@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+
+Command: `nixpkgs-review pr 587057`
+Commit: [`c866e9d529272f5334f32b1c56af8c04ed6728ea`](https://github.com/NixOS/nixpkgs/commit/c866e9d529272f5334f32b1c56af8c04ed6728ea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c866e9d529272f5334f32b1c56af8c04ed6728ea..pull/587057/head))
+Merge: [`e58e336e15c4570d1669931bcf9ffc74403d4f1e`](https://github.com/NixOS/nixpkgs/commit/e58e336e15c4570d1669931bcf9ffc74403d4f1e)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43251534465/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/wwvqv7lp2d8a823cvim2nh2z49rsd37f-super-0.4.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/5knm76m3iybnmdn8h5zg7bxdbmpwsfm1-super-0.4.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/0nbrwr9ipsj3w3qmswcmxgf521fk5cid-super-0.4.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- super
 
 ---
- pkgs/by-name/su/super/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/su/super/package.nix b/pkgs/by-name/su/super/package.nix
-index 0c277f7d2641..6bd3e1b6af66 100644
---- a/pkgs/by-name/su/super/package.nix
-+++ b/pkgs/by-name/su/super/package.nix
-@@ -7,16 +7,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "super";
--  version = "0.3.0";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "superdb";
-     repo = "super";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-T/L5w15gZVTbs0jHTkHPnHwTJ2s+ILfouHyQMEXkq1M=";
-+    hash = "sha256-TgG1i+//NUvvSBLYbad1KT4+wVA2OqlsDB7emUq/iwY=";
-   };
- 
--  vendorHash = "sha256-EkQatync50uz4dSVrX0lIAh4FaEMRR6UTsYZATi+kNw=";
-+  vendorHash = "sha256-fX20nulnLkOnlIpIU/ujqVIMJIA3VMXqMe87q8Bi+Fw=";
- 
-   ldflags = [
-     "-s"
+  :white_check_mark: 1 package built:
+
+- super
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- super
