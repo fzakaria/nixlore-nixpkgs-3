@@ -1,42 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] node-glob: 10.3.3 -> 15.0.5
-Date: Thu, 12 Nov 2026 14:04:57 +0000
-Message-ID: <587207.patch.f292c332dcae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-glob: 10.3.3 -> 15.0.5
+Date: Thu, 12 Nov 2026 14:58:03 +0000
+Message-ID: <587207.c6827100949@nixpkgs.nixlore.dev>
 In-Reply-To: <587207@nixpkgs.nixlore.dev>
 References: <587207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587207/commits/f292c332dcaecd46e6fffdfaf7a0c3f74da7479e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587207#issuecomment-6827100949
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261112145803.SzEtSRcFTxdG0JQ-AvyWLRzKHxCrqmmIcl78einH9c8@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+
+Command: `nixpkgs-review pr 587207`
+Commit: [`917425458b184733ea1483ec2bc30ec6e25d4371`](https://github.com/NixOS/nixpkgs/commit/917425458b184733ea1483ec2bc30ec6e25d4371) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/917425458b184733ea1483ec2bc30ec6e25d4371..pull/587207/head))
+Merge: [`1ec833072ffafe0eedd361b6a6009bbd9add5cd3`](https://github.com/NixOS/nixpkgs/commit/1ec833072ffafe0eedd361b6a6009bbd9add5cd3)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43241771874/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/cqcqx3yvw6jxh4mi9k7fbnivqjmsf578-glob-14.0.6
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/xizj7x4d76lfiwjhdzpg4bjqkpal84mz-glob-14.0.6
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/pswv8br99nd06nb7pq6nnkjqqzs4p3fn-glob-14.0.6
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- node-glob
 
 ---
- pkgs/by-name/no/node-glob/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/no/node-glob/package.nix b/pkgs/by-name/no/node-glob/package.nix
-index fb26994e1aff..dfacadcafb2d 100644
---- a/pkgs/by-name/no/node-glob/package.nix
-+++ b/pkgs/by-name/no/node-glob/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "glob";
--  version = "10.3.3";
-+  version = "15.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "isaacs";
-     repo = "node-glob";
-     rev = "v${version}";
--    hash = "sha256-oLlNhQOnu/hlKjNWa5vjqslz1EarZJOpUEXUB+vGQvc=";
-+    hash = "sha256-xp0DUwLlkds9Op1xXfDajjnY/xREOrbJlgg2eIEy4yQ=";
-   };
- 
--  npmDepsHash = "sha256-78oODw+CBCk5JRJbDqLqVmzTVImP7Z7o6jRIimDxZDQ=";
-+  npmDepsHash = "sha256-0PZGmltBkV3UFg6Q3NSiDY6GNq7c+96kY0Vm/1WWAC0=";
- 
-   dontNpmBuild = true;
- 
+  :white_check_mark: 1 package built:
+
+- node-glob
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- node-glob
