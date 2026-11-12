@@ -1,16 +1,16 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mitos: init at 0.4.0
-Date: Thu, 12 Nov 2026 12:54:42 +0000
-Message-ID: <576743.c6824174201@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 13:20:48 +0000
+Message-ID: <576743.c6824757911@nixpkgs.nixlore.dev>
 In-Reply-To: <576743@nixpkgs.nixlore.dev>
 References: <576743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-6824174201
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-6824757911
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261112125442.d2SWp0kCMm-PpLPtLHelLcazbC_KrrlhJZE4OBYRENc@z>
+Message-ID: <20261112132048.YeAC8iv0iyHMzQ4V6ckjJ5IPpIDdI0Fr9T3amrPR_30@z>
 
-Upstream will always move faster. In this case the fix is to move to mitos 0.1.3. Mitos is at 0.2.1 already... The PR is approved, changing it now would require the whole chain again. If nothing happens in the next couple of days I will adapt it.
+I don't think it's important that this is approved. It's much easier to get one PR merged than get two PRs merged. And I'm not sure if anyone will be willing to merge an outdated PR.
