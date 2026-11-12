@@ -1,16 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] toolbox: 0.0.99.3 -> 0.4
-Date: Sun, 31 Aug 2025 13:34:18 +0000
-Message-ID: <432812.c3240150897@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 13:47:33 +0000
+Message-ID: <432812.c6825363177@nixpkgs.nixlore.dev>
 In-Reply-To: <432812@nixpkgs.nixlore.dev>
 References: <432812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432812#issuecomment-3240150897
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432812#issuecomment-6825363177
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20250831133418.eW_xcjgCELEtkb31lA3tNPwJg49d3Qm20y0n5Lo6ICQ@z>
+Message-ID: <20261112134733.x4dwzsI6FKQ9SLmfhDieSMaI0UFrd1ujoTI8o_Xek2o@z>
 
-Draft why?
+0.3 is available, as well as 0.0.99.5
