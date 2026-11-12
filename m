@@ -1,28 +1,28 @@
 From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] portable `argv` construction
-Date: Thu, 12 Nov 2026 13:40:52 +0000
-Message-ID: <583340.rc4551179513@nixpkgs.nixlore.dev>
-In-Reply-To: <583340.patch.35457ce56dfd@nixpkgs.nixlore.dev>
-References: <583340@nixpkgs.nixlore.dev> <583340.patch.35457ce56dfd@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 13:55:02 +0000
+Message-ID: <583340.rc4551341174@nixpkgs.nixlore.dev>
+In-Reply-To: <583340.patch.9d8655318817@nixpkgs.nixlore.dev>
+References: <583340@nixpkgs.nixlore.dev> <583340.patch.9d8655318817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583340#discussion_r4551179513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583340#discussion_r4551341174
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261112134052._onC0U-6uELC5bIcnFM8M4ubXdE50AGWg6TbCSk972o@z>
+Message-ID: <20261112135502.bXypZweUdO8n71EkneelqqrqMtFqQfFnQaPTR6En7z0@z>
 
-> diff --git a/doc/modules/generic.chapter.md b/doc/modules/generic.chapter.md
-> @@ -13,4 +13,103 @@ list-id: configuration-variable-list
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -2278,6 +2278,106 @@ let
 > [...]
-> +    type = lib.types.attrTag (
-> +      lib.mapAttrs (
-> +        name: module:
-> +        lib.mkOption {
-> +          description = "Run `wstunnel ${name}`.";
-> +          type = lib.types.submodule module;
-> +        }
-> +      ) (removeAttrs pkgs.wstunnel.commandModules.wstunnel [ "__functor" ])
+> +            let
+> +              subdir = dir + "/${name}";
+> +            in
+> +            tree subdir (if entries.${name} or null == "directory" then builtins.readDir subdir else { })
+> +            // {
+> +              __functor = _: _: {
+> +                imports = [
+> +                  (dir + "/${name}.nix")
 
-is there a clean way we could get rid of this `__functor` so we would not need to manually remove it, even for these maybe more niche cases such as `attrTag`?
+so this whole thing is kinda filed-pilled, what if this were just all module system basically?
