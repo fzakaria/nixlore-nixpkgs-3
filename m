@@ -1,27 +1,41 @@
-From: "friedrich" <friedrich@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update hans to version 2.0.0 and harden the module
-Date: Fri, 18 Dec 2026 00:52:19 +0000
-Message-ID: <602901.rc4971394326@nixpkgs.nixlore.dev>
-In-Reply-To: <602901.rc4965096954@nixpkgs.nixlore.dev>
-References: <602901@nixpkgs.nixlore.dev> <602901.rc4965096954@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] lean4: 4.37.0 -> 4.37.1 [WIP]
+Date: Thu, 12 Nov 2026 23:14:49 +0000
+Message-ID: <587419.patch.913d6bc80470@nixpkgs.nixlore.dev>
+In-Reply-To: <587419@nixpkgs.nixlore.dev>
+References: <587419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901#discussion_r4971394326
-X-GitHub-Login: friedrich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587419/commits/913d6bc804701c6c0d4dc9f687d03616491f96c1
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261112231449.CPHiaEToyTV2rgj1IKxvKI8ZQ8nKD3ckBL-URbfXRbU@z>
 
-> diff --git a/nixos/modules/services/networking/hans.nix b/nixos/modules/services/networking/hans.nix
-> @@ -1,151 +1,248 @@
-> [...]
-> +  };
-> +
-> +  passwordFileOption = lib.mkOption {
-> +    type = lib.types.str;
-> +    example = "/run/secrets/hans";
-> +    description = ''
-> +      File that contains the passphrase shared by client and server. It is
-> +      passed to the service as a systemd credential, so it only needs to be
+---
+ pkgs/by-name/le/lean4/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I removed the whole second sentence. Please let me know if I should reinstate the service part.
+diff --git a/pkgs/by-name/le/lean4/package.nix b/pkgs/by-name/le/lean4/package.nix
+index 24e0ed5bf189..628dae4cde45 100644
+--- a/pkgs/by-name/le/lean4/package.nix
++++ b/pkgs/by-name/le/lean4/package.nix
+@@ -39,7 +39,7 @@ assert lib.elem leanStage [
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lean4";
+-  version = "4.37.0";
++  version = "4.37.1";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "leanprover";
+     repo = "lean4";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-0UKMPAP99gZQDj59AfsmCFt9a/kgy7uNwVWmkY2ExLs=";
++    hash = "sha256-hQrGbXoGd6/j2taKTGeY3XQ+clK5YFHYPHoQhDgBZms=";
+   };
+ 
+   patches = [
