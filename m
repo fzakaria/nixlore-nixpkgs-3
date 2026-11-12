@@ -1,18 +1,16 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/37] libultrahdr: 1.4.0 -> 2.0.2
-Date: Wed, 11 Nov 2026 14:31:21 +0000
-Message-ID: <586747.r5860344016@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 05:17:42 +0000
+Message-ID: <586747.closed.1794460662@nixpkgs.nixlore.dev>
 In-Reply-To: <586747@nixpkgs.nixlore.dev>
 References: <586747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586747#pullrequestreview-5860344016
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586747
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261111143121.MypCD8JNNiM2ZBqKvYYUFL9GxZW4kQHNsZ4kH5tAWAQ@z>
+Message-ID: <20261112051742.rRLVwndepSxr2l5TVUtNOXfhv_TrkaDITNhoAjhCydQ@z>
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-Since this PR also causes 757 rebuilds, it may also be considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably either `staging-nixos` or `staging`).
+Closed without merging.
