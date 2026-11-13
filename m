@@ -1,105 +1,44 @@
 From: "Lukas Gierth" <lukas.gierth@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] purple-ssh: init at 3.34.2
-Date: Fri, 13 Nov 2026 09:06:12 +0000
-Message-ID: <587566.patch.2fbc500027d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] purple-ssh: fix test failures on nix-darwin
+Date: Fri, 13 Nov 2026 09:06:13 +0000
+Message-ID: <587566.patch.6b6aa62b668b@nixpkgs.nixlore.dev>
 In-Reply-To: <587566@nixpkgs.nixlore.dev>
 References: <587566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566/commits/2fbc500027d184be0a96d6d47573a46013e9ab0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566/commits/6b6aa62b668b29091534f40393e130d59aeb031a
 X-GitHub-Login: lukasgierth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261113090612.pSxNvtuZMD46Ctb8OH-OJ1RwB4pPiiYKcJXlV3BNy6E@z>
+Message-ID: <20261113090613.MrqGLYoJ6FPO1rlWN1Sq5xdZ8nHtxuqSzRnmT4rY34k@z>
 
-Assisted-by: goose deepseek/deepseek-v4.1-flash-1017
+nix-darwin's /etc/zshenv replaces PATH in every zsh, `zsh -c` included, so
+the fake docker the container tests put in PATH is not found and
+containers::tests::list_cmd_lists_containers_in_every_local_login_shell
+fails on /bin/zsh (6538 passed, 1 failed). Exporting
+__NIX_DARWIN_SET_ENVIRONMENT_DONE in preCheck skips that setup; all 6539
+tests pass. The sandboxed darwin builders have no nix-darwin, so they are
+unaffected.
+
+Co-authored-by: Pi AI Agent (deepseek-v4.1-flash-1017) <pi@users.noreply.local>
 ---
- pkgs/by-name/pu/purple-ssh/package.nix | 78 ++++++++++++++++++++++++++
- 1 file changed, 78 insertions(+)
- create mode 100644 pkgs/by-name/pu/purple-ssh/package.nix
+ pkgs/by-name/pu/purple-ssh/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/pu/purple-ssh/package.nix b/pkgs/by-name/pu/purple-ssh/package.nix
-new file mode 100644
-index 000000000000..ed52b5f06d41
---- /dev/null
+index ed52b5f06d41..f104253556d2 100644
+--- a/pkgs/by-name/pu/purple-ssh/package.nix
 +++ b/pkgs/by-name/pu/purple-ssh/package.nix
-@@ -0,0 +1,78 @@
-+{
-+  fetchFromGitHub,
-+  installShellFiles,
-+  lib,
-+  makeWrapper,
-+  nix-update-script,
-+  openssh,
-+  openssl,
-+  pkg-config,
-+  rustPlatform,
-+  stdenv,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "purple-ssh";
-+  version = "3.34.2";
-+
-+  __structuredAttrs = true;
-+  # mockito's tests bind a local socket.
-+  __darwinAllowLocalNetworking = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "erickochen";
-+    repo = "purple";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-om3KNppxM7c3hcc/tGkXcRTrZMX6ft8PAqU9m2zGcog=";
-+  };
-+
-+  cargoHash = "sha256-Oq6LN3wzSO5vdbYJ82q6RlfgJtbtYC8BIWVXjmkf0N8=";
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    makeWrapper
-+    pkg-config
-+  ];
-+
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
-+
-+  nativeCheckInputs = [
-+    openssh
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  checkFlags = [
-+    # Assumes /bin/sh is not bash: in the sandbox, bash prefixes the wrapped
-+    # run's error with "line 0:", so it differs from the plain run.
-+    "--skip=snippet::tests::test_wrap_interactive_runs_plainly_on_other_login_shells"
-+    # Hardcodes PATH=/usr/bin:/bin:/usr/local/bin and expects ssh there.
-+    "--skip=a_host_ssh_reports_as_direct_is_answered_on_a_prompt_it_cannot_place"
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd purple \
-+      --bash <($out/bin/purple --completions bash) \
-+      --fish <($out/bin/purple --completions fish) \
-+      --zsh <($out/bin/purple --completions zsh)
+@@ -37,6 +37,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
+ 
++  # nix-darwin's /etc/zshenv replaces PATH, hiding the test's fake docker.
++  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    export __NIX_DARWIN_SET_ENVIRONMENT_DONE=1
 +  '';
 +
-+  # ssh, scp, ssh-keygen and ssh-add are used for every core action
-+  postFixup = ''
-+    wrapProgram $out/bin/purple --suffix PATH : ${lib.makeBinPath [ openssh ]}
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Terminal SSH manager and SSH config editor";
-+    homepage = "https://getpurple.sh";
-+    license = lib.licenses.mit;
-+    mainProgram = "purple";
-+    maintainers = [ lib.maintainers.lukasgierth ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
+   nativeCheckInputs = [
+     openssh
+     writableTmpDirAsHomeHook
