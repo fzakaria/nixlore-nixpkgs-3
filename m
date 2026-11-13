@@ -1,25 +1,28 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_cc-wrapper:_use_64=E2=80=90bit_file_and_time_ty?= =?utf-8?q?pes_on_32=E2=80=90bit_platforms?=
-Date: Sun, 25 Oct 2026 07:07:01 +0000
-Message-ID: <578642.rc4369980650@nixpkgs.nixlore.dev>
-In-Reply-To: <578642.patch.e852ab0555c3@nixpkgs.nixlore.dev>
-References: <578642@nixpkgs.nixlore.dev> <578642.patch.e852ab0555c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] theia-ide: init at 1.78.100
+Date: Fri, 13 Nov 2026 18:58:42 +0000
+Message-ID: <561191.rc4567387097@nixpkgs.nixlore.dev>
+In-Reply-To: <561191.patch.ecce1d4ff009@nixpkgs.nixlore.dev>
+References: <561191@nixpkgs.nixlore.dev> <561191.patch.ecce1d4ff009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578642#discussion_r4369980650
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561191#discussion_r4567387097
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261025070701.azEq5PWDO0SSX_Dcy9LDvIPQ3-hhTue1jEdmpV4dHck@z>
+Message-ID: <20261113185842.ruP0TEY-V9cWOhCcInQE28ctuuAwLeTf7tBaKSDtBYc@z>
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -783,6 +783,12 @@ stdenvNoCC.mkDerivation {
->        + optionalString includeFortifyHeaders' ''
->          include "${fortifyIncludeFlag}" "${fortify-headers}/include" >> $out/nix-support/libc-cflags
->        ''
-> +      # Hey, don’t merge this until Emily has written a really great
-> +      # comment here. It would be so embarrassing. Seriously, do you
-> +      # want this to end up in the Git log for all of eternity?
+> diff --git a/pkgs/by-name/th/theia-ide/package.nix b/pkgs/by-name/th/theia-ide/package.nix
+> @@ -0,0 +1,240 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "theia-ide";
+> +  version = "1.77.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "eclipse-theia";
+> +    repo = "theia-ide";
+> +    rev = "93b8b1375b27e2455816993a8b3c3c0718bc960f";
 
-you are still trying to embarrass emily here btw :P
+Can you talk to upstream, so that they tag all there releases?
