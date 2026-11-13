@@ -1,43 +1,47 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] purple-ssh: init at 3.35.0
-Date: Fri, 13 Nov 2026 12:14:27 +0000
-Message-ID: <587566.r5890786869@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 23:32:47 +0000
+Message-ID: <587566.c6867603402@nixpkgs.nixlore.dev>
 In-Reply-To: <587566@nixpkgs.nixlore.dev>
 References: <587566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#pullrequestreview-5890786869
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#issuecomment-6867603402
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261113121427.vhyo-MwYuyI5sG8p3x5wseUj1MkB9WeLOOGg1kU17OQ@z>
+Message-ID: <20261113233247.Z8uL92QRE09auIrkq14y--mfvEjuP0I1_EaCASVoBJA@z>
 
-Changes requested.
+## :x: `nixpkgs-review` result
 
-Thanks for the package! Reviewed: naming, version, source, meta, dependencies; built and ran on x86_64-linux. Looks good apart from the points below; only 1 is blocking.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-1. **issue (blocking):** upstream doesn't disable the tests: `ci.yml` and `release.yml` run `cargo test --locked`. With `openssh` and `writableTmpDirAsHomeHook` in `nativeCheckInputs`, about 7,300 tests pass in the sandbox and only 2 fail, for environment reasons. The [Rust docs](https://nixos.org/manual/nixpkgs/unstable/#disabling-package-tests) ask to skip the failing subset with a comment rather than disable everything:
-   ```nix
-   nativeCheckInputs = [
-     openssh
-     writableTmpDirAsHomeHook
-   ];
+Command: `nixpkgs-review pr 587566`
+Commit: [`1f407cadd71999efec27b1e398f61e829136acd8`](https://github.com/NixOS/nixpkgs/commit/1f407cadd71999efec27b1e398f61e829136acd8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1f407cadd71999efec27b1e398f61e829136acd8..pull/587566/head))
+Merge: [`e3cdc3901735724de0678da23d6ab65e57608198`](https://github.com/NixOS/nixpkgs/commit/e3cdc3901735724de0678da23d6ab65e57608198)
 
-   checkFlags = [
-     # Assumes /bin/sh is not bash: in the sandbox, bash prefixes the wrapped
-     # run's error with "line 0:", so it differs from the plain run.
-     "--skip=snippet::tests::test_wrap_interactive_runs_plainly_on_other_login_shells"
-     # Hardcodes PATH=/usr/bin:/bin:/usr/local/bin and expects ssh there
-     "--skip=a_host_ssh_reports_as_direct_is_answered_on_a_prompt_it_cannot_place"
-   ];
-   ```
-2. **suggestion:** guard completion generation for cross builds, as in `doc/hooks/installShellFiles.section.md`:
-   `postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''`
-
-3. **nit:** `tag = "v${finalAttrs.version}";` instead of `rev` (fetchers chapter).
-
-4. **nit:** `doInstallCheck = true;` + `nativeInstallCheckInputs = [ versionCheckHook ];` works (`purple --version`).
+Triggered by @lukasgierth (18207828)
+Logs: https://github.com/lukasgierth/nixpkgs-review-gha/actions/runs/43494097527/attempts/2
 
 ---
-Review drafted with Claude (claude-opus-5-5) from a local build and test run; I read and checked it before posting.
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- purple-ssh
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- purple-ssh
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- purple-ssh
