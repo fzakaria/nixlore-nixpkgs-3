@@ -1,18 +1,16 @@
-From: "RAVENz46" <RAVENz46@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kata-runtime: 3.32.0 -> 4.4.0, switch to runtime-rs
-Date: Thu, 29 Oct 2026 13:11:43 +0000
-Message-ID: <572500.c6497614406@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 18:50:03 +0000
+Message-ID: <572500.c6861999349@nixpkgs.nixlore.dev>
 In-Reply-To: <572500@nixpkgs.nixlore.dev>
 References: <572500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572500#issuecomment-6497614406
-X-GitHub-Login: RAVENz46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572500#issuecomment-6861999349
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261029131143.xS-2wEfab4gmY9TjF-o-LWW1c3B5O5YBTzFeN_z1QnE@z>
+Message-ID: <20261113185003.x8YXsQBhB64AX-1g71UU2trGKtCp2LhL_4CQ0gY-7YM@z>
 
-@starcraft66 
-4.3.1 has been release.
-Could you bump version?
+Please clean up the commit history, especially the follow ups to previous changes in this PR.
