@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.45.2/0.66b2
-Date: Fri, 13 Nov 2026 16:42:27 +0000
-Message-ID: <585167.closed.1794588147@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 16:42:32 +0000
+Message-ID: <585167.reopened.1794588152@nixpkgs.nixlore.dev>
 In-Reply-To: <585167@nixpkgs.nixlore.dev>
 References: <585167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -11,6 +11,6 @@ X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261113164227._SXTAAyiiMQgY3u7qC2X4RrtEtB-qM9Jh9Igx7T_Nb8@z>
+Message-ID: <20261113164232.E7ZIPSi8161BVhYZLhO1YuJ7YivQvM_8ce8Ntlpi5OU@z>
 
-Closed without merging.
+Reopened.
