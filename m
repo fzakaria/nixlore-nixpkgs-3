@@ -1,19 +1,35 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] git-remote-s3: init at 0.4.2
-Date: Thu, 12 Nov 2026 15:30:03 +0000
-Message-ID: <586938.r5877169572@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 07:06:28 +0000
+Message-ID: <586938.c6846560236@nixpkgs.nixlore.dev>
 In-Reply-To: <586938@nixpkgs.nixlore.dev>
 References: <586938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586938#pullrequestreview-5877169572
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586938#issuecomment-6846560236
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261112153003.tlvkp-jf2iYKxHXSiVMiVQijgCiwsXFpaRGQtg_DbHU@z>
+Message-ID: <20261113070628.aU1X3DmR-lO8H6GOV5ixMOc_avrABctqpKT1vlIHrTc@z>
 
-`python3` can be dropped from the function inputs now. Probably should've
-specified that in the last comment, my bad.
+## `nixpkgs-review` result
 
-Otherwise LGTM.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586938`
+Commit: `6bedd3390f64d18b7fc4ac3c957ecf475a6fb8cd`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- git-remote-s3
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- git-remote-s3
