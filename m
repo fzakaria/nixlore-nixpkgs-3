@@ -1,34 +1,23 @@
-From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] headroom: remove opentelemetry-api dependency relax
-Date: Sun, 08 Nov 2026 22:59:57 +0000
-Message-ID: <585167.patch.69817958209a@nixpkgs.nixlore.dev>
-In-Reply-To: <585167@nixpkgs.nixlore.dev>
-References: <585167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.46.2/0.66b2
+Date: Fri, 13 Nov 2026 16:41:27 +0000
+Message-ID: <585167.rc4566029160@nixpkgs.nixlore.dev>
+In-Reply-To: <585167.patch.c00289d1aa13@nixpkgs.nixlore.dev>
+References: <585167@nixpkgs.nixlore.dev> <585167.patch.c00289d1aa13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167/commits/69817958209abbd4f353b52505cfeeb69ead6c65
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167#discussion_r4566029160
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261113164127.ICj5UjJQyLqVrCqBfXAHvGh0V58UZ5npJnHdgJq9xlo@z>
 
-Not needed any more after the recent OpenTelemetry update.
----
- pkgs/by-name/he/headroom/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -12914,10 +12918,6 @@ self: super: with self; {
+>      callPackage ../development/python-modules/opentelemetry-instrumentation-asgi
+>        { };
+>  
+> -  opentelemetry-instrumentation-botocore =
 
-diff --git a/pkgs/by-name/he/headroom/package.nix b/pkgs/by-name/he/headroom/package.nix
-index 9e73032b7a28..0d94324456d6 100644
---- a/pkgs/by-name/he/headroom/package.nix
-+++ b/pkgs/by-name/he/headroom/package.nix
-@@ -141,10 +141,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     rustPlatform.maturinBuildHook
-   ];
- 
--  pythonRelaxDeps = [
--    # Upstream only raised these floors for CVE fixes
--    "opentelemetry-api"
--  ];
-   inherit dependencies;
- 
-   nativeBuildInputs = [ pkg-config ];
+Please add an alias entry
