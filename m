@@ -1,31 +1,64 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "brudel" <brudel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.compiler.ghcHEAD: 10.1.20260810 -> 10.1.20261219
-Date: Sat, 19 Dec 2026 19:29:16 +0000
-Message-ID: <604765.patch.c8ba624d6a5a@nixpkgs.nixlore.dev>
-In-Reply-To: <604765@nixpkgs.nixlore.dev>
-References: <604765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] claude-desktop: init at 19.39161.1
+Date: Sat, 14 Nov 2026 06:48:05 +0000
+Message-ID: <587988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604765/commits/c8ba624d6a5af9b99ad8d897d91ce549535f526b
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988
+X-GitHub-Login: brudel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261114064805.tEXXMdRWXekdMupa01H2Gyv_QplD_zUEjlMhq3wrO-w@z>
+
+Repackaged from the official `.deb` (x86_64-linux, aarch64-linux).
+
+- Patches in `app.asar` paths from which the app runs helpers (`bash`, `ps`, `pgrep`, `ssh`, `busctl`, `secret-tool`)
+- Uses `claude-code` from nixpkgs instead of downloading it (also disables its auto-updater)
+- Python extensions run through a wrapped `uv` using nixpkgs' Python
+- Options:
+  - `withLocalCowork ? false`: Support legacy local VM sessions (QEMU/KVM, OVMF, virtiofsd) started before October 6th update
+  - `pythonExtensionLibraries`: shared libraries for Python extensions
+  - `commandLineArgs`
+- Installs the desktop entry, icons, MIME types, and GNOME search provider
+- `updateScript` reads the apt repository index
+
+Tested on x86_64-linux: Chat and Cowork, desktop integration, node and python local extensions.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/compilers/ghc/head.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index 628dc4f4c117..a4351f08fba1 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -1,5 +1,5 @@
- import ./common-hadrian.nix {
--  version = "10.1.20260810";
--  rev = "556db2f32f59ec2d3b1c225d24d677c60a695e3f";
--  sha256 = "sha256-lB4udTc9hQZEnldmvpllDkCtUVte65/ZMhZd7rf5xOY=";
-+  version = "10.1.20261219";
-+  rev = "59058fbf270c059176a610362dcf6a3159699bcd";
-+  sha256 = "sha256-xdDjfCo5x0Ez6ceETurOSc7JG6/tU3hmjmU+B6K5bOk=";
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/587988
+base-commit: 223aadb239d01d0a70d4cf973a36c75215a9ddde
