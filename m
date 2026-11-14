@@ -1,33 +1,34 @@
-From: "tlvince" <tlvince@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fastflowlm: init at 1.0.16
-Date: Fri, 13 Nov 2026 23:27:32 +0000
-Message-ID: <513841.c6867517501@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 22:26:40 +0000
+Message-ID: <513841.c6885168354@nixpkgs.nixlore.dev>
 In-Reply-To: <513841@nixpkgs.nixlore.dev>
 References: <513841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#issuecomment-6867517501
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#issuecomment-6885168354
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261113232732.1CdVFFw3Wh2qU_PNo79uHEkHxhIykklTz_FuzCGs9h4@z>
+Message-ID: <20261114222640.spk5w7IAvvVUpneVi9hQW-E44zcGMf8SgvstQLYat9k@z>
 
-This is throwing the following as of d4f25a3e562008648d45bcf2d70bcc7422cad84e
+## `nixpkgs-review` result
 
- ```
-   error: Cannot build '/nix/store/…-tokenizers-c-0.1.0.drv'.
-          Reason: builder failed with exit code 101.
-   >   --- stderr
-   >   thread 'main' (735) panicked at /build/cargo-vendor-dir/onig_sys-69.9.3/build.rs:281:17:
-   >   Unable to find oniguruma in pkg-config, and RUSTONIG_SYSTEM_LIBONIG is set: Could not run
-   >   `PKG_CONFIG_ALLOW_SYSTEM_LIBS=1 PKG_CONFIG_ALLOW_SYSTEM_CFLAGS=1 pkg-config --libs --cflags oniguruma 'oniguruma >= 6.9.3'`
-   >   The pkg-config command could not be found.
-   >   …
-   >   note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-   > warning: build failed, waiting for other jobs to finish...
- ```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Likely related to https://github.com/NixOS/nixpkgs/pull/537108.
+Command: `nixpkgs-review pr 513841`
+Commit: `89a920f939be301dcdc7f548d0cd06e994fd7ff6`
 
-Adding oniguruma as a build input seems to do the job https://github.com/tlvince/nixpkgs/commit/81667973074333ff7f64347272f39c4c75b60209
+---
+### `x86_64-linux`
+
+  ❌ 2 packages failed to build:
+
+- tokenizers-cpp
+- fastflowlm
+
+  ✅ 2 packages built:
+
+- xrt
+- xrt-amdxdna-plugin
