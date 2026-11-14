@@ -1,18 +1,18 @@
-From: "yippii" <yippii@users.noreply.github.com>
+From: "shaver" <shaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] notion-calendar-app: init at 1.144.0
-Date: Sat, 14 Nov 2026 00:34:44 +0000
-Message-ID: <587863.c6868576880@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 16:53:07 +0000
+Message-ID: <587863.r5905939414@nixpkgs.nixlore.dev>
 In-Reply-To: <587863@nixpkgs.nixlore.dev>
 References: <587863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587863#issuecomment-6868576880
-X-GitHub-Login: yippii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587863#pullrequestreview-5905939414
+X-GitHub-Login: shaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261114003444.uc60ldZ_P1dsn4pU_TU8xWeje7TQZ0te8tuwZkKKNNI@z>
+Message-ID: <20261114165307.26rw2YLeVDiL0bvNa9ghh662yCby81a554vG1fP5u7Q@z>
 
-> I _think_ the nixpkgs norm is to embed the version and URL and hash inside the package.nix, rather than carrying it separately. is it important that the json file exist?
+Approved.
 
-Fixed 👍
+Reviewed-by: shaver <shaver@users.noreply.github.com>
