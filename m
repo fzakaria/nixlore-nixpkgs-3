@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thadguidry" <thadguidry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tkinter doesn't work with Python
-Date: Mon, 13 Apr 2026 14:54:57 +0000
-Message-ID: <1479.c4237345279@nixpkgs.nixlore.dev>
-In-Reply-To: <1479@nixpkgs.nixlore.dev>
-References: <1479@nixpkgs.nixlore.dev>
+Subject: Re: How to handle cache files in environments such as gschemas.compiled
+Date: Sat, 14 Nov 2026 07:12:56 +0000
+Message-ID: <1455.c6873631568@nixpkgs.nixlore.dev>
+In-Reply-To: <1455@nixpkgs.nixlore.dev>
+References: <1455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1479#issuecomment-4237345279
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1455#issuecomment-6873631568
+X-GitHub-Login: thadguidry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Most of the past 13 years of Gnome, Glib, Gtk workarounds have already been documented from what I found reading through this stale issue to get it closed.
 
-https://discourse.nixos.org/t/tkinter-tclerror-python-visualization-library-problem/28208/3
+Great job DOCS team!
+
+I took 15 mins to throughly read through the Gnome section docs, where I think the existing documentation now makes it clear how to handle the problems folks have mentioned in this issue:
+
+https://github.com/NixOS/nixpkgs/blob/master/doc%2Flanguages-frameworks%2Fgnome.section.md
+
+Anything unclear or needing extra documentation in that Gnome section?
+
+Any down votes with replies on closing this issue now that we have this documented after 13 years?
