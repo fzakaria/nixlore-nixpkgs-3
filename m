@@ -1,47 +1,25 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "lukasgierth" <lukasgierth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] purple-ssh: init at 3.35.0
-Date: Sat, 14 Nov 2026 00:31:12 +0000
-Message-ID: <587566.c6868524771@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 00:32:36 +0000
+Message-ID: <587566.c6868545648@nixpkgs.nixlore.dev>
 In-Reply-To: <587566@nixpkgs.nixlore.dev>
 References: <587566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#issuecomment-6868524771
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#issuecomment-6868545648
+X-GitHub-Login: lukasgierth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261114003112.n0lXHCvwd7dC9BJatizcvaXAmytsWVTyYS1KoM7-IXQ@z>
+Message-ID: <20261114003236.KEGq-Oxv7bZuu3suGBiQQLOFMG-F9z8uufOn5ksN2uU@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Pushed `7e108392165c`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+1. **Tests enabled.** Removed `doCheck = false`, added `nativeCheckInputs = [ openssh writableTmpDirAsHomeHook ]` and both skips. Also `__darwinAllowLocalNetworking = true;` — the mockito tests bind a local socket, which the darwin sandbox blocks. x86_64-linux: 7366 passed, 0 failed, 2 filtered. Note: `--skip` matches the bare test name, so the integration test has no `oneshot_askpass_e2e::` prefix.
+2. Cross-build guard via `lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)`; completions unchanged.
+3. `tag` instead of `rev`; same hash and same output path.
+4. `doInstallCheck = true` + `versionCheckHook`; log: `Successfully managed to find version 3.34.2 ... bin/purple --version`.
 
-Command: `nixpkgs-review pr 587566`
-Commit: [`7e108392165c73a793f11e4fb737c5bfbde2bf75`](https://github.com/NixOS/nixpkgs/commit/7e108392165c73a793f11e4fb737c5bfbde2bf75) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7e108392165c73a793f11e4fb737c5bfbde2bf75..pull/587566/head))
-Merge: [`c88951520531315e6a8be7add0cdb53c99ffaa81`](https://github.com/NixOS/nixpkgs/commit/c88951520531315e6a8be7add0cdb53c99ffaa81)
+`nixfmt-rfc-style` and `nixpkgs-vet` clean. All nixpkgs-review builds are passing.
 
-Triggered by @lukasgierth (18207828)
-Logs: https://github.com/lukasgierth/nixpkgs-review-gha/actions/runs/43532731840/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- purple-ssh
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- purple-ssh
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- purple-ssh
+The `loginline-ops` review is the same change request, posted from the wrong account by mistake. Please dismiss it so it does not block the merge.
