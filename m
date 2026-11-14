@@ -1,24 +1,29 @@
-From: "NeuralModder" <NeuralModder@users.noreply.github.com>
+From: "brudel" <brudel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nerd-fonts: 3.5.0 -> 3.5.1
-Date: Fri, 25 Dec 2026 05:24:04 +0000
-Message-ID: <607128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] claude-desktop: init at 20.3155.1
+Date: Sat, 14 Nov 2026 06:48:05 +0000
+Message-ID: <587988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607128
-X-GitHub-Login: NeuralModder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988
+X-GitHub-Login: brudel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261225052404.TzVg7esyqWNZv9GyXFkioCLn13iMjkDKAeN4HDnd4c0@z>
+Message-ID: <20261114064805.a7SDvcDMv7u0kZyCvb63bYAN5m3YWiXkj5myExVMo6o@z>
 
-Diff: https://github.com/ryanoasis/nerd-fonts/compare/v3.5.0...v3.5.1 (can't view this currently, github seems to be having a moment)
-Changelog: https://github.com/ryanoasis/nerd-fonts/releases/tag/v3.5.0
+Repackaged from the official `.deb` (x86_64-linux, aarch64-linux).
 
-Just a basic updater.py run, upstream released this a couple weeks after the last update, though it seems nobody here noticed this until now.
+- Patches in `app.asar` paths from which the app runs helpers (`bash`, `ps`, `pgrep`, `ssh`, `busctl`, `secret-tool`)
+- Uses `claude-code` from nixpkgs instead of downloading it (also disables its auto-updater)
+- Python extensions run through a wrapped `uv` using nixpkgs' Python
+- Options:
+  - `withLocalCowork ? false`: Support legacy local VM sessions (QEMU/KVM, OVMF, virtiofsd) started before October 6th update
+  - `pythonExtensionLibraries`: shared libraries for Python extensions
+  - `commandLineArgs`
+- Installs the desktop entry, icons, MIME types, and GNOME search provider
+- `updateScript` reads the apt repository index
 
-Built a single variant locally instead of building every single one, hope that's ok.
-
-Cc @mdaniels5757 (reviewer of last package update)
+Tested on x86_64-linux: Chat and Cowork, desktop integration, node and python local extensions.
 
 ## Things done
 
@@ -29,16 +34,16 @@ Cc @mdaniels5757 (reviewer of last package update)
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [~] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [~] [Package tests] at `passthru.tests`.
-  - [~] [NixOS tests] in [nixos/tests].
-  - [~] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
-  - [~] Package update: when the change is major or breaking.
+  - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
-  - [~] Module addition: when adding a new NixOS module.
-  - [~] Module update: when the change is significant.
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -55,5 +60,5 @@ Cc @mdaniels5757 (reviewer of last package update)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607128
-base-commit: 5606428585071069beb163dd1449ae47c02c4309
+GitHub: https://github.com/NixOS/nixpkgs/pull/587988
+base-commit: 7371125030a3e71d21e48a098acce34939a5d1b5
