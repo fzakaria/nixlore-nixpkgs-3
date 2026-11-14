@@ -1,28 +1,16 @@
 From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hbkit: init at 0.5.4
-Date: Sat, 14 Nov 2026 18:13:55 +0000
-Message-ID: <550225.rc4575024461@nixpkgs.nixlore.dev>
-In-Reply-To: <550225.patch.c951484e902b@nixpkgs.nixlore.dev>
-References: <550225@nixpkgs.nixlore.dev> <550225.patch.c951484e902b@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 18:14:00 +0000
+Message-ID: <550225.r5906268779@nixpkgs.nixlore.dev>
+In-Reply-To: <550225@nixpkgs.nixlore.dev>
+References: <550225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550225#discussion_r4575024461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550225#pullrequestreview-5906268779
 X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261114181355.n8t2Xx5FaAtxiBT57rQ2ZTD9ds3D28BxFxAVZtXFPlQ@z>
+Message-ID: <20261114181400.2Vdv24d4U4Y_8eplHnSnUcaITeTnL7oWwoGMM7YXALY@z>
 
-> diff --git a/pkgs/by-name/hb/hbkit/package.nix b/pkgs/by-name/hb/hbkit/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +
-> +  # without it the tests that extract from synthetic archives skip themselves
-> +  preCheck = ''
-> +    export HBK_LZ4="${liblz4}"
-> +  '';
-> +
-> +  pythonImportsCheck = [ "hbkit" ];
-> +
-
-Also add  a versionCheckHook
+Changes requested.
