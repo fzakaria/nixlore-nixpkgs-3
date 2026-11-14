@@ -1,77 +1,322 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "Farid Zakaria" <farid.m.zakaria@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/binfmt: add relocatable executable support
-Date: Sat, 14 Nov 2026 04:46:23 +0000
-Message-ID: <587965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/binfmt: support bpf-backed registrations
+Date: Sat, 14 Nov 2026 04:46:24 +0000
+Message-ID: <587965.patch.835ec82aca07@nixpkgs.nixlore.dev>
+In-Reply-To: <587965@nixpkgs.nixlore.dev>
+References: <587965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587965/commits/835ec82aca071146b391fa440dc9697bf4cb93fc
 X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261114044623.9t-pgCFg2ls_eRr9RmMJkIcP5j5wAGt9XuF-7J2mfTo@z>
 
-Linux 7.3 added bpf-backed binfmt_misc handlers ([docs](https://docs.kernel.org/admin-guide/binfmt-misc.html#bpf-backed-handlers), [series](https://lore.kernel.org/linux-fsdevel/20260711-binfmt-misc-bpf-v2-v2-0-d6591ceaf207@gmail.com/)): a `B` entry hands matching and interpreter selection to a BPF struct_ops program. This PR uses that to run relocatable executables whose ELF loader or `#!` interpreter is named relative to the executable with `$ORIGIN`.
+Linux 7.3 lets a binfmt_misc entry be backed by a BPF struct_ops
+handler that picks the interpreter per binary [1][2].
 
-It is the runtime half of relocatable binaries. #534339 is the build half: it makes patchelf/auto-patchelf emit `$ORIGIN`-relative RPATHs.
+boot.binfmt.registrations gains recognitionType = "bpf". The handlers
+come from boot.binfmt.bpfHandlers and are registered with bpftool
+before systemd-binfmt writes the entries.
 
-### Changes
+[1] https://docs.kernel.org/admin-guide/binfmt-misc.html#bpf-backed-handlers
+[2] https://lore.kernel.org/linux-fsdevel/20260711-binfmt-misc-bpf-v2-v2-0-d6591ceaf207@gmail.com/
 
-- `boot.binfmt.registrations.<name>.recognitionType = "bpf"` plus `bpfHandler`, and `boot.binfmt.bpfHandlers.<name>.object`. A `binfmt-bpf-handlers.service` runs `bpftool struct_ops register` before `systemd-binfmt.service`, which `Requires` it, so a restart re-creates the entries against the new handlers.
-- `boot.binfmt.relocatable.enable` registers two handlers from the new `kernelPackages.binfmt-origin`. The package is compiled against that kernel's BTF via `ebpf-headers`, and the option asserts Linux >= 7.3 and requires `CONFIG_BINFMT_MISC_BPF=y`.
-  - `elf_origin`: native ELF64 binaries whose loader is `$ORIGIN/...` in `PT_INTERP`, or in a `PT_INTERP_ORIGIN` program header next to an absolute `PT_INTERP`. The second form keeps the binary working on kernels without the handler. The binary runs as a native exec with the resolved loader substituted (`BPF_BINPRM_LOADER`), so argv, `/proc/self/exe` and `AT_SECURE` are unchanged.
-  - `script_origin`: `#!$ORIGIN/... [arg]` on line 1, or on line 2 below an ordinary absolute `#!` line, optionally behind one comment token (`-- #!$ORIGIN/...`). The line-2 form keeps scripts working without the handler. Design discussion: https://discourse.nixos.org/t/designing-relocatable-shebangs/80755
-- `PT_INTERP_ORIGIN` has no agreed `p_type` yet. It defaults to `0x6f726967` ("orig", inside `PT_LOOS..PT_HIOS`) and is exposed as `boot.binfmt.relocatable.ptInterpOriginType` until one is settled.
-
-### Open questions
-
-- The `p_type` value, and whether the name should be `PT_INTERP_ORIGIN` or something more generic, since Bazel and GNOME OS have shown interest.
-- The line-2 shebang form differs from the `#!\t ` marker proposed on Discourse. It uses an explicit `#!$ORIGIN/` on line 2 instead of magic whitespace.
-
-### Testing
-
-`nixosTests.binfmt-relocatable` copies a binary, its `ld.so` and libc, and several scripts out of the store, moves the directory, and checks each case. It also checks the line-1 fallback with the script handler disabled, and a `systemd-binfmt` restart.
-
-`nix-build -A nixosTests.binfmt-relocatable` passes on x86_64-linux with Linux 7.3.4. aarch64-linux has only been evaluated, not run.
-
-AI disclosure: written with Claude Code (claude-opus-5-5). I reviewed the BPF programs, module and test, and the commit carries an `Assisted-by:` trailer.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (claude-opus-5-5)
+Assisted-by: Claude Code (claude-fable-5-2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587965
-base-commit: 269b213e51c4533f334c48a022f6739ddfde695a
+ .../manual/release-notes/rl-2705.section.md   |   2 +
+ nixos/modules/system/boot/binfmt.nix          | 197 +++++++++++++++---
+ 2 files changed, 174 insertions(+), 25 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 03a4254d5017..181f95ab017a 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -115,6 +115,8 @@
+ 
+ - `services.openssh` now generates an ECDSA NIST P-384 host key at {file}`/etc/ssh/ssh_host_ecdsa_nistp384_key` by default.
+ 
++- [boot.binfmt.registrations](#opt-boot.binfmt.registrations) accepts `recognitionType = "bpf"` for the bpf-backed binfmt_misc handlers added in Linux 7.3, loaded through [boot.binfmt.bpfHandlers](#opt-boot.binfmt.bpfHandlers).
++
+ - `services.hister` was renamed to `services.nogon`, existing data at `/var/lib/hister` should continue working till nixos 27.11.
+ 
+ - GARM can be configured declaratively with [services.garm.provision](#opt-services.garm.provision.enable), which applies its admin user, credentials, repositories, pools and scale sets with [garm-reconcile](https://github.com/katexochen/garm-reconcile).
+diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
+index 5506dc16bdc4..df754f4de562 100644
+--- a/nixos/modules/system/boot/binfmt.nix
++++ b/nixos/modules/system/boot/binfmt.nix
+@@ -15,6 +15,12 @@ let
+ 
+   cfg = config.boot.binfmt;
+ 
++  # Registrations backed by a bpf handler have no interpreter of their own.
++  staticRegistrations = lib.filterAttrs (_: reg: reg.recognitionType != "bpf") cfg.registrations;
++
++  # Where the struct_ops links of bpf handlers are pinned.
++  bpfHandlerPinDir = "/sys/fs/bpf/binfmt_misc";
++
+   makeBinfmtLine =
+     name:
+     {
+@@ -26,23 +32,29 @@ let
+       openBinary,
+       matchCredentials,
+       fixBinary,
++      bpfHandler,
+       ...
+     }:
+-    let
+-      type = if recognitionType == "magic" then "M" else "E";
+-      offset' = toString offset;
+-      mask' = toString mask;
+-      interpreter = "/run/binfmt/${name}";
+-      flags =
+-        if !(matchCredentials -> openBinary) then
+-          throw "boot.binfmt.registrations.${name}: you can't specify openBinary = false when matchCredentials = true."
+-        else
+-          optionalString preserveArgvZero "P"
+-          + optionalString (openBinary && !matchCredentials) "O"
+-          + optionalString matchCredentials "C"
+-          + optionalString fixBinary "F";
+-    in
+-    ":${name}:${type}:${offset'}:${magicOrExtension}:${mask'}:${interpreter}:${flags}";
++    # A bpf entry carries neither offset, magic nor mask, and its handler
++    # picks the invocation flags per exec.
++    if recognitionType == "bpf" then
++      ":${name}:B::::${bpfHandler}:"
++    else
++      let
++        type = if recognitionType == "magic" then "M" else "E";
++        offset' = toString offset;
++        mask' = toString mask;
++        interpreter = "/run/binfmt/${name}";
++        flags =
++          if !(matchCredentials -> openBinary) then
++            throw "boot.binfmt.registrations.${name}: you can't specify openBinary = false when matchCredentials = true."
++          else
++            optionalString preserveArgvZero "P"
++            + optionalString (openBinary && !matchCredentials) "O"
++            + optionalString matchCredentials "C"
++            + optionalString fixBinary "F";
++      in
++      ":${name}:${type}:${offset'}:${magicOrExtension}:${mask'}:${interpreter}:${flags}";
+ 
+   mkInterpreter =
+     name:
+@@ -79,13 +91,33 @@ in
+               options = {
+                 recognitionType = mkOption {
+                   default = "magic";
+-                  description = "Whether to recognize executables by magic number or extension.";
++                  description = ''
++                    Whether to recognize executables by magic number, by
++                    extension, or by a bpf handler (see {option}`bpfHandler`).
++                  '';
+                   type = types.enum [
+                     "magic"
+                     "extension"
++                    "bpf"
+                   ];
+                 };
+ 
++                bpfHandler = mkOption {
++                  default = null;
++                  example = "my_handler";
++                  description = ''
++                    Name of the `binfmt_misc_ops` struct_ops handler that
++                    matches executables and selects their interpreter, when
++                    {option}`recognitionType` is `"bpf"`. The handler has to
++                    be loaded through {option}`boot.binfmt.bpfHandlers`.
++                    Requires Linux 7.3 or newer.
++
++                    See the "bpf-backed handlers" section of the kernel docs
++                    for more details.
++                  '';
++                  type = types.nullOr types.str;
++                };
++
+                 offset = mkOption {
+                   default = null;
+                   description = "The byte offset of the magic number used for recognition.";
+@@ -93,8 +125,13 @@ in
+                 };
+ 
+                 magicOrExtension = mkOption {
+-                  description = "The magic number or extension to match on.";
+-                  type = types.str;
++                  default = null;
++                  description = ''
++                    The magic number or extension to match on. Required
++                    unless {option}`recognitionType` is `"bpf"`, where it
++                    cannot be set.
++                  '';
++                  type = types.nullOr types.str;
+                 };
+ 
+                 mask = mkOption {
+@@ -104,14 +141,18 @@ in
+                 };
+ 
+                 interpreter = mkOption {
++                  default = null;
+                   description = ''
+-                    The interpreter to invoke to run the program.
++                    The interpreter to invoke to run the program. Required
++                    unless {option}`recognitionType` is `"bpf"`, where the
++                    handler selects the interpreter and this option cannot
++                    be set.
+ 
+                     Note that the actual registration will point to
+                     /run/binfmt/''${name}, so the kernel interpreter length
+                     limit doesn't apply.
+                   '';
+-                  type = types.path;
++                  type = types.nullOr types.path;
+                 };
+ 
+                 preserveArgvZero = mkOption {
+@@ -186,6 +227,34 @@ in
+         );
+       };
+ 
++      bpfHandlers = mkOption {
++        default = { };
++        example = lib.literalExpression ''
++          {
++            my_handler.object = "''${pkgs.my-binfmt-handlers}/lib/bpf/my_handler.bpf.o";
++          }
++        '';
++        description = ''
++          BPF objects holding `binfmt_misc_ops` struct_ops handlers, which
++          registrations with {option}`recognitionType` `"bpf"` refer to by
++          name. Each object is registered with `bpftool struct_ops register`
++          before {command}`systemd-binfmt` writes the registrations.
++          Requires Linux 7.3 or newer with `CONFIG_BINFMT_MISC_BPF`.
++        '';
++        type = types.attrsOf (
++          types.submodule {
++            options.object = mkOption {
++              description = ''
++                Compiled BPF object with one or more `binfmt_misc_ops`
++                struct_ops maps. It has to carry BTF compatible with the
++                running kernel.
++              '';
++              type = types.path;
++            };
++          }
++        );
++      };
++
+       emulatedSystems = mkOption {
+         default = [ ];
+         example = [
+@@ -227,10 +296,47 @@ in
+   };
+ 
+   config = {
+-    assertions = lib.mapAttrsToList (name: reg: {
+-      assertion = reg.fixBinary -> !reg.wrapInterpreterInShell;
+-      message = "boot.binfmt.registrations.\"${name}\" cannot have fixBinary when the interpreter is invoked through a shell.";
+-    }) cfg.registrations;
++    assertions = lib.concatLists (
++      lib.mapAttrsToList (
++        name: reg:
++        let
++          isBpf = reg.recognitionType == "bpf";
++        in
++        [
++          {
++            assertion = reg.fixBinary -> !reg.wrapInterpreterInShell;
++            message = "boot.binfmt.registrations.\"${name}\" cannot have fixBinary when the interpreter is invoked through a shell.";
++          }
++          {
++            assertion = !isBpf -> (reg.magicOrExtension != null && reg.interpreter != null);
++            message = "boot.binfmt.registrations.\"${name}\" needs magicOrExtension and interpreter unless recognitionType is \"bpf\".";
++          }
++          {
++            # The handler does the matching and selects the interpreter.
++            assertion =
++              isBpf
++              -> (
++                reg.magicOrExtension == null && reg.interpreter == null && reg.offset == null && reg.mask == null
++              );
++            message = "boot.binfmt.registrations.\"${name}\": magicOrExtension, interpreter, offset and mask cannot be set when recognitionType is \"bpf\".";
++          }
++          {
++            assertion = isBpf -> reg.bpfHandler != null;
++            message = "boot.binfmt.registrations.\"${name}\" needs bpfHandler when recognitionType is \"bpf\".";
++          }
++          {
++            assertion = !isBpf -> reg.bpfHandler == null;
++            message = "boot.binfmt.registrations.\"${name}\": bpfHandler can only be set when recognitionType is \"bpf\".";
++          }
++          {
++            # The handler decides these per exec with bpf_binprm_set_flags().
++            assertion =
++              isBpf -> !(reg.preserveArgvZero || reg.openBinary || reg.matchCredentials || reg.fixBinary);
++            message = "boot.binfmt.registrations.\"${name}\": preserveArgvZero, openBinary, matchCredentials and fixBinary are chosen by the bpf handler and cannot be set.";
++          }
++        ]
++      ) cfg.registrations
++    );
+ 
+     boot.binfmt.registrations = builtins.listToAttrs (
+       map (
+@@ -297,7 +403,7 @@ in
+           "d /run/binfmt 0755 -"
+         ]
+         ++ lib.mapAttrsToList (name: interpreter: "L+ /run/binfmt/${name} - - - - ${interpreter}") (
+-          lib.mapAttrs mkInterpreter config.boot.binfmt.registrations
++          lib.mapAttrs mkInterpreter staticRegistrations
+         );
+       }
+ 
+@@ -310,6 +416,47 @@ in
+         services.systemd-binfmt.after = [ "systemd-tmpfiles-setup.service" ];
+         services.systemd-binfmt.restartTriggers = [ (builtins.toJSON config.boot.binfmt.registrations) ];
+       })
++
++      (lib.mkIf (cfg.bpfHandlers != { }) {
++        # Register the struct_ops handlers before systemd-binfmt writes the
++        # 'B' entries naming them. requiredBy makes systemd-binfmt Require
++        # this unit, so restarting it for a new object also restarts
++        # systemd-binfmt, which re-creates the entries against the new
++        # handlers.
++        services.binfmt-bpf-handlers = {
++          description = "Register BPF binfmt_misc handlers";
++          documentation = [
++            "https://docs.kernel.org/admin-guide/binfmt-misc.html#bpf-backed-handlers"
++          ];
++          before = [
++            "systemd-binfmt.service"
++            "shutdown.target"
++          ];
++          requiredBy = [ "systemd-binfmt.service" ];
++          conflicts = [ "shutdown.target" ];
++          unitConfig.DefaultDependencies = false;
++
++          serviceConfig = {
++            Type = "oneshot";
++            RemainAfterExit = true;
++            # Unpinning a handler's link unregisters its name; entries that
++            # already use it keep it alive until they are removed.
++            ExecStop = "${pkgs.coreutils}/bin/rm -rf ${bpfHandlerPinDir}";
++          };
++
++          script = ''
++            # Drop links pinned by an earlier run so the names are free.
++            rm -rf ${bpfHandlerPinDir}
++            mkdir -p ${bpfHandlerPinDir}
++          ''
++          + lib.concatStrings (
++            lib.mapAttrsToList (name: handler: ''
++              mkdir -p ${bpfHandlerPinDir}/${name}
++              ${lib.getExe' pkgs.bpftools "bpftool"} struct_ops register ${handler.object} ${bpfHandlerPinDir}/${name}
++            '') cfg.bpfHandlers
++          );
++        };
++      })
+     ];
+   };
+ }
