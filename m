@@ -1,20 +1,17 @@
-From: "TheStachelfisch" <TheStachelfisch@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.25.1, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Mon, 09 Nov 2026 01:18:03 +0000
-Message-ID: <574920.c6729946984@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 10:43:47 +0000
+Message-ID: <574920.c6876092123@nixpkgs.nixlore.dev>
 In-Reply-To: <574920@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-6729946984
-X-GitHub-Login: TheStachelfisch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-6876092123
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261109011803.wtT_-cvw_H4KC_DebSrXppnJkeTZJundmCHbaqitMDQ@z>
+Message-ID: <20261114104347.DFV8YUgm3Q5-dY8MblB9bu-ferP0ZEngVnmhVsuoXCA@z>
 
-I tried out this PR for my Bulwark deployment and had a couple issues getting plugins to work. I had to do two additional things to get them working:
-- Set `pluginSigningKeyFile` in `settings` to a PEM PKCS#8 Ed25519 private key
-- Build bulwark with `node scripts/build-plugin-sandbox.mjs` so the needed plugin-sandboxing is enabled.
-
-Otherwise I had zero issues with this PR, also works great on an aarch64-linux server
+@TheStachelfisch do I understand correctly that the key is used so the browser can verify the integrity of each plugin?
+I just added the plugin-sandbox script, as well as the `build-store-worker.mjs` and `build-pst-worker.mjs`.
