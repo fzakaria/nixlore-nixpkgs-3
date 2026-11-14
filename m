@@ -1,16 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RAVENz46" <RAVENz46@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kata-runtime: 3.32.0 -> 4.4.0, switch to runtime-rs
-Date: Fri, 13 Nov 2026 18:50:03 +0000
-Message-ID: <572500.c6861999349@nixpkgs.nixlore.dev>
-In-Reply-To: <572500@nixpkgs.nixlore.dev>
-References: <572500@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 02:43:19 +0000
+Message-ID: <572500.rc4571018611@nixpkgs.nixlore.dev>
+In-Reply-To: <572500.patch.609019ea6457@nixpkgs.nixlore.dev>
+References: <572500@nixpkgs.nixlore.dev> <572500.patch.609019ea6457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572500#issuecomment-6861999349
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572500#discussion_r4571018611
+X-GitHub-Login: RAVENz46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261113185003.x8YXsQBhB64AX-1g71UU2trGKtCp2LhL_4CQ0gY-7YM@z>
+Message-ID: <20261114024319.F7KH03qmuNW2cBGFUjOruXmUHjKK9oug0rU8-GYC1A4@z>
 
-Please clean up the commit history, especially the follow ups to previous changes in this PR.
+> diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
+> @@ -28,42 +47,101 @@ let
+> [...]
+> +      --replace-fail '&["/usr/sbin/useradd", "/sbin/useradd", "/bin/useradd"]' '&["${lib.getExe' shadow "useradd"}"]' \
+> +      --replace-fail '&["/usr/sbin/userdel", "/sbin/userdel", "/bin/userdel"]' '&["${lib.getExe' shadow "userdel"}"]' \
+> +      --replace-fail '&["/usr/sbin/nologin", "/sbin/nologin", "/bin/nologin"]' '&["${lib.getExe' shadow "nologin"}"]'
+> +  '';
+> +
+> +  env = {
+> +    # Use the system OpenSSL rather than building the vendored openssl-src
+> +    OPENSSL_NO_VENDOR = 1;
+
+This is not required anymore due to https://github.com/NixOS/nixpkgs/pull/537108 .
+Just remove it.
