@@ -1,59 +1,148 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] septabee: init at B_T36; nixos/septabee: init
-Date: Sat, 14 Nov 2026 18:12:04 +0000
-Message-ID: <588293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] septabee: init at B_T36
+Date: Sat, 14 Nov 2026 18:12:05 +0000
+Message-ID: <588293.patch.6a63cb31aa33@nixpkgs.nixlore.dev>
+In-Reply-To: <588293@nixpkgs.nixlore.dev>
+References: <588293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588293/commits/6a63cb31aa332a9eea02bda4b53e83342246137d
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261114181204.EXGhYp9jNrxJ2TBF0k_ifH-Z391XhlmoAAz5H_pbxBk@z>
-
-This PR adds a new package: `septabee` and a NixOS module `programs.septabee`
-The module is only used for giving the `septabee` executable the proper capabilities.
-
-Website: https://septabee.nekoweb.org/
-
-Related projects:
-- https://github.com/Ap6661/septabee-flake
-- https://codeberg.org/JuxGD/septabee-nix
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588293
-base-commit: 9164c30eb3ec7a24b0c70117f68fd8dc077ab07f
+ pkgs/by-name/se/septabee/package.nix | 123 +++++++++++++++++++++++++++
+ 1 file changed, 123 insertions(+)
+ create mode 100644 pkgs/by-name/se/septabee/package.nix
+
+diff --git a/pkgs/by-name/se/septabee/package.nix b/pkgs/by-name/se/septabee/package.nix
+new file mode 100644
+index 000000000000..e5f986842c5f
+--- /dev/null
++++ b/pkgs/by-name/se/septabee/package.nix
+@@ -0,0 +1,123 @@
++{
++  lib,
++  stdenv,
++
++  fetchurl,
++  makeDesktopItem,
++
++  _7zz,
++  autoPatchelfHook,
++  copyDesktopItems,
++  makeBinaryWrapper,
++
++  ffmpeg,
++  libx11,
++  pipewire,
++  vulkan-loader,
++
++  waylandSupport ? true,
++  libxkbcommon,
++  wayland,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "septabee";
++  version = "B_T36";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  # We're using the offline variant which has the LLVM JIT runtime built-in
++  src = fetchurl {
++    url = "https://downloads.septabee.com/SEPTABEE_DOWNLOADS/septabee_linux_${finalAttrs.version}_offline.7z";
++    hash = "sha256-tMWNnTm90O3C2hwX8lo6PxLimmz2l0oRrpDW3lJ/MKE=";
++  };
++
++  # This is not versioned, hopefully it doesn't change often
++  icon = fetchurl {
++    url = "https://septabee.nekoweb.org/important_stuff/icon.png";
++    hash = "sha256-snq/nOYU2gPzC4VR558VjeQ8oXmQE82IolNDDixvtTU=";
++  };
++
++  nativeBuildInputs = [
++    _7zz # automatically extracts the .7z archive
++    autoPatchelfHook
++    copyDesktopItems
++    makeBinaryWrapper
++  ];
++
++  buildInputs = [
++    stdenv.cc.cc.lib
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D ./* -t "$out/share/septabee/"
++
++    # Note: the icon is 1000x1000, but it's close enough, I guess
++    install -D "$icon" $out/share/icons/hicolor/1024x1024/apps/septabee.png
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      # underscore used so that it doesn't conflict with the autogenerated hidden septabee.desktop file
++      name = "septabee_";
++      desktopName = "s e p t a b e e";
++      exec = "septabee";
++      icon = "septabee";
++      comment = finalAttrs.meta.description;
++      categories = [
++        "AudioVideo"
++        "Audio"
++        "Music"
++        "Midi"
++      ];
++      genericName = "Septabee Digital Audio Workstation";
++    })
++  ];
++
++  # things added to the PATH
++  extraRuntimePrograms = [
++    ffmpeg
++  ];
++
++  extraRuntimeLibs = [
++    stdenv.cc.cc.lib # already patched into the main binary automatically, but the watchdog also needs it
++    libx11
++    pipewire
++    vulkan-loader
++  ]
++  ++ lib.optionals waylandSupport [
++    wayland
++    libxkbcommon
++  ];
++
++  # SEPTABEE_LIBRARBY acts like LD_LIBRARY_PATH (Is there a difference?)
++  # SEPTABEE_LINK_THINGY is used for the dynamic linker of the watchdog executable (generated at runtime, so we can't patch it during packaging)
++  # Note: the "LIBRARBY" typo is intentional
++  postFixup = ''
++    makeWrapper "$out/share/septabee/septabee" "$out/bin/septabee" \
++      --set-default SEPTABEE_LINK_THINGY "$(cat "$NIX_CC/nix-support/dynamic-linker")" \
++      --prefix SEPTABEE_LIBRARBY : ${lib.makeLibraryPath finalAttrs.extraRuntimeLibs} \
++      --prefix PATH : ${lib.makeBinPath finalAttrs.extraRuntimePrograms}
++  '';
++
++  meta = {
++    changelog = "https://septabee.miraheze.org/wiki/Changelog";
++    description = "Digital Audio Workstation"; # TODO: better description
++    downloadPage = "https://septabee.nekoweb.org";
++    homepage = "https://septabee.nekoweb.org";
++    license = lib.licenses.mkLicense {
++      shortName = "septabee";
++      free = true; # It's actually false; TODO: change back to false after testing is done
++      redistributable = true; # TODO: confirm upstream
++    };
++    mainProgram = "septabee";
++    maintainers = with lib.maintainers; [ tomasajt ];
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++  };
++})
