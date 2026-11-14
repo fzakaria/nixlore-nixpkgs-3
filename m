@@ -1,28 +1,28 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] purple-ssh: init at 3.35.0
-Date: Fri, 13 Nov 2026 23:32:47 +0000
-Message-ID: <587566.c6867603402@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 00:31:12 +0000
+Message-ID: <587566.c6868524771@nixpkgs.nixlore.dev>
 In-Reply-To: <587566@nixpkgs.nixlore.dev>
 References: <587566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#issuecomment-6867603402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#issuecomment-6868524771
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261113233247.Z8uL92QRE09auIrkq14y--mfvEjuP0I1_EaCASVoBJA@z>
+Message-ID: <20261114003112.23NcdzSJR9A1YazLFgknLj3DHmzKURbBJ9kSwqubiPM@z>
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
 Command: `nixpkgs-review pr 587566`
-Commit: [`1f407cadd71999efec27b1e398f61e829136acd8`](https://github.com/NixOS/nixpkgs/commit/1f407cadd71999efec27b1e398f61e829136acd8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1f407cadd71999efec27b1e398f61e829136acd8..pull/587566/head))
-Merge: [`e3cdc3901735724de0678da23d6ab65e57608198`](https://github.com/NixOS/nixpkgs/commit/e3cdc3901735724de0678da23d6ab65e57608198)
+Commit: [`7e108392165c73a793f11e4fb737c5bfbde2bf75`](https://github.com/NixOS/nixpkgs/commit/7e108392165c73a793f11e4fb737c5bfbde2bf75) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7e108392165c73a793f11e4fb737c5bfbde2bf75..pull/587566/head))
+Merge: [`c88951520531315e6a8be7add0cdb53c99ffaa81`](https://github.com/NixOS/nixpkgs/commit/c88951520531315e6a8be7add0cdb53c99ffaa81)
 
 Triggered by @lukasgierth (18207828)
-Logs: https://github.com/lukasgierth/nixpkgs-review-gha/actions/runs/43494097527/attempts/2
+Logs: https://github.com/lukasgierth/nixpkgs-review-gha/actions/runs/43532731840/attempts/1
 
 ---
 ### `x86_64-linux`
@@ -42,6 +42,6 @@ Logs: https://github.com/lukasgierth/nixpkgs-review-gha/actions/runs/43494097527
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
+:white_check_mark: 1 package built:
 
 - purple-ssh
