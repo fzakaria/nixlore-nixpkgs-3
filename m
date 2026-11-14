@@ -1,17 +1,20 @@
 From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.25.1, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Sat, 14 Nov 2026 12:43:10 +0000
-Message-ID: <574920.c6877429837@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 21:34:16 +0000
+Message-ID: <574920.c6884540237@nixpkgs.nixlore.dev>
 In-Reply-To: <574920@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-6877429837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-6884540237
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261114124310.upZeAdd-gfGHdjxiz2eLhKNLRxkQXMt0lzI6mlEGfuY@z>
+Message-ID: <20261114213416.6Ebgcax3jqgCQChAYKrLe0AWWSbgqMdEHz-yGiG7tJc@z>
 
-The signing key is now also provided, but Bulwark cannot sign plugins because the directory is read-only.
-We’ll have to sign the plugins at build time.
+The signatures can be generated using `openssl pkeyutl -sign -inkey ${cfg.settings.pluginSigningKeyFile} -out - -rawin -in ${plugin.package.outPath}/index.js | openssl enc -base64`.
+However it is not possible to do this at build-time because the signing key is not in the nix store.
+I asked in the matrix room and we could have a read-write plugin dir with the current declarative stuff being copied over when the service starts and the signatures being generated then (by Nix).
+
+One thing we’d need to consider is when the plugins are mutated through Bulwark (e.g. when adding a plugin manually) and then wiped. That would need a flag in Bulwark to prevent it from writing to the directory (I don’t know if `ADMIN_CONFIG_READONLY` also protects plugins).
