@@ -1,87 +1,45 @@
-From: "Victor Payno" <vpayno.oss@gmail.com>
+From: "LucasFA" <23667494+LucasFA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linuxPackages.qc71_laptop: install module through modules_install
-Date: Sun, 15 Nov 2026 02:21:56 +0000
-Message-ID: <588440.patch.01aa1266c7e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxPackages_6_1.qc71_laptop: fix build for Linux 6.1
+Date: Sun, 15 Nov 2026 02:21:57 +0000
+Message-ID: <588440.patch.ea6486b82f43@nixpkgs.nixlore.dev>
 In-Reply-To: <588440@nixpkgs.nixlore.dev>
 References: <588440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588440/commits/01aa1266c7e378a2ed178a497b04d31a7091b801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588440/commits/ea6486b82f4322f83d768ac734b545caa40b45b5
 X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```text
-./result
-└── lib
-    └── modules
-        └── 6.18.63
-            └── extra
-                └── qc71_laptop.ko
-```
+Patch sent upstream at https://github.com/pobrn/qc71_laptop/pull/27
 
-```text
-./result
-└── lib
-    └── modules
-        └── 6.18.63
-            └── extra
-                ├── qc71_laptop.ko.cer
-                └── qc71_laptop.ko.xz
-```
+Assisted-by: Claude Code (Claude Opus 5.6)
 ---
- .../os-specific/linux/qc71_laptop/default.nix | 26 ++++++++++++-------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+ pkgs/os-specific/linux/qc71_laptop/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/qc71_laptop/default.nix b/pkgs/os-specific/linux/qc71_laptop/default.nix
-index f326f7763ba7..4c3245bc829d 100644
+index 4c3245bc829d..fa3e79de3311 100644
 --- a/pkgs/os-specific/linux/qc71_laptop/default.nix
 +++ b/pkgs/os-specific/linux/qc71_laptop/default.nix
-@@ -7,7 +7,10 @@
-   nix-update-script,
- }:
+@@ -21,6 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-sRvxcdocYKnwMH/qYkKj66uClI1bSmMSxXHrHsc7uco=";
+   };
  
--stdenv.mkDerivation rec {
-+let
-+  KDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
-+in
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "qc71_laptop";
-   version = "0-unstable-2025-01-07";
- 
-@@ -21,15 +24,19 @@ stdenv.mkDerivation rec {
++  # https://github.com/pobrn/qc71_laptop/pull/27
++  postPatch = lib.optionalString (kernel.kernelOlder "6.2") ''
++    substituteInPlace battery.c \
++      --replace-fail 'KERNEL_VERSION(6, 2, 0)' 'KERNEL_VERSION(6, 1, 191)'
++  '';
++
    nativeBuildInputs = kernel.moduleBuildDependencies;
  
    makeFlags = kernelModuleMakeFlags ++ [
--    "VERSION=${version}"
--    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "VERSION=${finalAttrs.version}"
-+    "KDIR=${KDIR}"
-+    "INSTALL_MOD_PATH=${placeholder "out"}"
-+    "INSTALL_MOD_DIR=extra"
-   ];
- 
--  installPhase = ''
--    runHook preInstall
--    install -D qc71_laptop.ko -t $out/lib/modules/${kernel.modDirVersion}/extra
--    runHook postInstall
--  '';
-+  installTargets = [ "modules_install" ];
-+
-+  installFlags = [
-+    "-C"
-+    "${KDIR}"
-+    "M=$(PWD)"
-+  ];
- 
-   passthru.updateScript = nix-update-script {
-     extraArgs = [ "--version=branch" ];
-@@ -44,5 +51,6 @@ stdenv.mkDerivation rec {
+@@ -51,6 +57,5 @@ stdenv.mkDerivation (finalAttrs: {
        lucasfa
      ];
      platforms = [ "x86_64-linux" ];
-+    broken = kernel.kernelOlder "6.6";
+-    broken = kernel.kernelOlder "6.6";
    };
--}
-+})
+ })
