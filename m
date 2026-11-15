@@ -1,61 +1,27 @@
-From: "Alex Epelde" <alex@epelde.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] lean4: 4.37.0 -> 4.37.1, leanPackages.*: update
-Date: Thu, 12 Nov 2026 23:14:49 +0000
-Message-ID: <587419.patch.67d0f2afb9cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] lean4: 4.35.0 -> 4.37.1, unify with `leanPackages.lean4`
+Date: Sun, 15 Nov 2026 23:04:33 +0000
+Message-ID: <587419.r5913394166@nixpkgs.nixlore.dev>
 In-Reply-To: <587419@nixpkgs.nixlore.dev>
 References: <587419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587419/commits/67d0f2afb9ccc6780bb52a4c80872775477becc7
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587419#pullrequestreview-5913394166
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261115230433.FHBGXrp5IqLkcqN_YxaMw7MAYREGNHXO7SrTAty87Go@z>
 
----
- pkgs/by-name/le/lean4/package.nix                 | 4 ++--
- pkgs/development/lean-modules/mathlib/default.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/le/lean4/package.nix b/pkgs/by-name/le/lean4/package.nix
-index 24e0ed5bf189..628dae4cde45 100644
---- a/pkgs/by-name/le/lean4/package.nix
-+++ b/pkgs/by-name/le/lean4/package.nix
-@@ -39,7 +39,7 @@ assert lib.elem leanStage [
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lean4";
--  version = "4.37.0";
-+  version = "4.37.1";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "leanprover";
-     repo = "lean4";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0UKMPAP99gZQDj59AfsmCFt9a/kgy7uNwVWmkY2ExLs=";
-+    hash = "sha256-hQrGbXoGd6/j2taKTGeY3XQ+clK5YFHYPHoQhDgBZms=";
-   };
- 
-   patches = [
-diff --git a/pkgs/development/lean-modules/mathlib/default.nix b/pkgs/development/lean-modules/mathlib/default.nix
-index da7caa20656b..ddd9c6b26806 100644
---- a/pkgs/development/lean-modules/mathlib/default.nix
-+++ b/pkgs/development/lean-modules/mathlib/default.nix
-@@ -21,13 +21,13 @@ let
-   mathlib__archive = buildLakePackage (finalAttrs: {
-     pname = "lean4-mathlib";
-     # nixpkgs-update: no auto update
--    version = "4.37.0";
-+    version = "4.37.1";
- 
-     src = fetchFromGitHub {
-       owner = "leanprover-community";
-       repo = "mathlib4";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-Uac1JgNFKLrFAocnoko1Ci+kc5838ajbY/LwK3jQdmA=";
-+      hash = "sha256-6bvPrW7/U0eQlldkKh0hPyxIvKmQIEAE2VuZfFfifS0=";
-     };
- 
-     leanPackageName = "mathlib";
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
