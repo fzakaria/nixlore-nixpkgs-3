@@ -1,26 +1,32 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Package QTEE minkipc stack
-Date: Mon, 14 Dec 2026 19:56:38 +0000
-Message-ID: <602453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mago: 1.59.0 -> 1.66.2
+Date: Sun, 15 Nov 2026 19:59:37 +0000
+Message-ID: <588720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602453
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588720
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214195638.VUTDUy2ygdIpsDh_8lgsxiKbiV1m4CpEr1MDEGSjUVU@z>
+Message-ID: <20261115195937.8235dBxyH6Jlj4tTAb47YCkzGrijB5Og_ArSl-23LMg@z>
+
+Need https://github.com/NixOS/nixpkgs/pull/586088
+
+Diff: https://github.com/carthage-software/mago/compare/1.59.0...1.60.1
+
+Changelog: https://github.com/carthage-software/mago/releases/tag/1.60.1
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [ ] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -28,7 +34,7 @@ Message-ID: <20261214195638.VUTDUy2ygdIpsDh_8lgsxiKbiV1m4CpEr1MDEGSjUVU@z>
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -46,5 +52,5 @@ Message-ID: <20261214195638.VUTDUy2ygdIpsDh_8lgsxiKbiV1m4CpEr1MDEGSjUVU@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602453
-base-commit: 2063584bb14035bee103efc78c623f40fb86aaf2
+GitHub: https://github.com/NixOS/nixpkgs/pull/588720
+base-commit: 450337b8588b8250de764160766b2081aae7b34d
