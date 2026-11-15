@@ -1,47 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LRFLEW" <LRFLEW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.weather-radar-card: 4.1.0 -> 4.1.1
-Date: Tue, 22 Dec 2026 08:15:25 +0000
-Message-ID: <605907.patch.dad41615a489@nixpkgs.nixlore.dev>
-In-Reply-To: <605907@nixpkgs.nixlore.dev>
-References: <605907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] framework-settings: add LRFLEW as maintainer
+Date: Sun, 15 Nov 2026 03:14:49 +0000
+Message-ID: <588455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605907/commits/dad41615a489ea92f6fb4d89be98cd05a7d8c497
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588455
+X-GitHub-Login: LRFLEW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261115031449.wBLI6O_60eKbiPdgC63Jt6Azu80X6iuolFK7WLzQ7yg@z>
+
+Since [I was the person to submit this package](https://github.com/NixOS/nixpkgs/pull/581660), I figured I should go ahead and register myself as a maintainer for the framework-settings package. This would be the first package I would be a maintainer for here, so feel free to let me know if you want me to change something about my entry in the maintainers list. (I wasn't sure if I should put my real name for the name field, but I usually stick to just the username on GitHub, so I figured that was a better fit for "a name that people would know and recognize you by"). I also wasn't entirely sure if I needed to add a maintainer entry for the subpackage, so I added one just to be safe. Let me know if I should remove that. Also, I'm not sure if I need to do something to indicate myself as a maintainer for the [nixos module](https://github.com/NixOS/nixpkgs/blob/7c4dd840baa49252144616071a441529f8caab87/nixos/modules/programs/framework-settings.nix) for the package as well, but I didn't find any way of doing that.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../custom-lovelace-modules/weather-radar-card/package.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
-index 711a901fceb8..80a6a0f6ee0d 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
-@@ -7,13 +7,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "weather-radar-card";
--  version = "4.1.0";
-+  version = "4.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "jpettitt";
-     repo = "weather-radar-card";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WLyJxhllJ/Wbe6LDOkQsq+xPR2rLrKyp82QZgbicYhE=";
-+    hash = "sha256-xKT+0xHb8WCndTt1iilWOuOXj7IE9osX3QtXrqmxQB8=";
-   };
- 
-   postPatch = ''
-@@ -23,7 +23,7 @@ buildNpmPackage (finalAttrs: {
- 
-   npmDepsFetcherVersion = 2;
-   npmFlags = [ "--legacy-peer-deps" ];
--  npmDepsHash = "sha256-3ic2FFq58f6T0FhNHFWB+sbdqx5+1MzbZ7EGxM6Vmms=";
-+  npmDepsHash = "sha256-K3W/Bsji0vK7h1nwwm7Ef/kVAeCkICfe9HlV9yiovE0=";
- 
-   installPhase = ''
-     runHook preInstall
+GitHub: https://github.com/NixOS/nixpkgs/pull/588455
+base-commit: bb2bcc082fe2c7c78a4308c1e78484bbd968cb9b
