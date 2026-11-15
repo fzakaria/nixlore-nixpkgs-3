@@ -1,50 +1,53 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] misskey: 2026.11.0 -> 2026.12.0
-Date: Sun, 15 Nov 2026 05:42:05 +0000
-Message-ID: <588477.patch.7a37c9f2a9ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] misskey: 2026.10.1 -> 2026.12.0
+Date: Sun, 15 Nov 2026 13:17:35 +0000
+Message-ID: <588477.c6894897504@nixpkgs.nixlore.dev>
 In-Reply-To: <588477@nixpkgs.nixlore.dev>
 References: <588477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588477/commits/7a37c9f2a9baad298258406ada9c20fff416f210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588477#issuecomment-6894897504
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261115131735.NA_CF2P58FENjMX3YbsElFKnmStLbs_K6whNNdmsmBE@z>
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
+
+Command: `nixpkgs-review pr 588477 -a misskey.tests`
+Commit: [`3d3d75b9646109119d57fd7434170ef4d4d5747c`](https://github.com/NixOS/nixpkgs/commit/3d3d75b9646109119d57fd7434170ef4d4d5747c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d3d75b9646109119d57fd7434170ef4d4d5747c..pull/588477/head))
+Merge: [`08d11f15db614273f5bab9bcd0d89674efeea23d`](https://github.com/NixOS/nixpkgs/commit/08d11f15db614273f5bab9bcd0d89674efeea23d)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/43717283638/attempts/1
+
 ---
- pkgs/by-name/mi/misskey/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/mi/misskey/package.nix b/pkgs/by-name/mi/misskey/package.nix
-index c686ae4b253f..85804ac31397 100644
---- a/pkgs/by-name/mi/misskey/package.nix
-+++ b/pkgs/by-name/mi/misskey/package.nix
-@@ -22,7 +22,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "misskey";
--  version = "2026.11.0";
-+  version = "2026.12.0";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "misskey-dev";
-     repo = "misskey";
-     tag = finalAttrs.version;
--    hash = "sha256-Pwsj4UeoA8J2TPwqYtGdfbggm0COsiPVNW4tQZF1dZE=";
-+    hash = "sha256-/8bafn4VSkUn6DXT9ljYqv73SPoHLzYjJuDkfqRXIJc=";
-     fetchSubmodules = true;
-   };
- 
-@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     inherit pnpm;
-     fetcherVersion = 5;
--    hash = "sha256-zm25NWE+NaklRK/vc8Ti28QdDINqFp17MkT1uWuDF0M=";
-+    hash = "sha256-yhU8oPhrT7KREJ/kKp7OgZVDOCogE+Vfkz1IIyNhfEI=";
-   };
- 
-   # config.verify-deps-before-run during build time
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- misskey
+- misskey.tests.misskey
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :x: 1 package failed to build:
+
+- misskey.tests.misskey
+
+  :white_check_mark: 1 package built:
+
+- misskey
