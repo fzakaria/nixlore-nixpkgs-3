@@ -1,28 +1,30 @@
 From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
-Date: Mon, 16 Nov 2026 21:26:36 +0000
-Message-ID: <553364.rc4591814883@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4580311773@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4580311773@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 21:29:38 +0000
+Message-ID: <553364.rc4591850719@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4585776220@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4585776220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4591814883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4591850719
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261116212636.GeRNcOxr-MPrBCwj21iaMcXMQ1hNiGx8-M1K6G0iBsE@z>
+Message-ID: <20261116212938.11PaJIWclJBGmhrsTP5K5E-GBWwLB3FgQs8mZ6ziHbI@z>
 
 > diff --git a/lib/options.nix b/lib/options.nix
-> @@ -564,66 +575,459 @@ rec {
+> @@ -564,66 +575,480 @@ rec {
 > [...]
-> +                ]
-> +                ++ optional (doc.description == null) "description"
-> +              )
-> +              // tRes.schema
-> +              // optionalAttrs (opt ? default && isJsonValue opt.default) { default = opt.default; }
-> +              // optionalAttrs (doc ? default) { defaultText = doc.default; }
-> +              // {
-> +                nixType = doc.type;
+> +          type = "object";
+> +          properties = {
+> +            enable = {
+> +              default = false;
+> +              description = "Enable boot";
+> +              readOnly = false;
+> +              type = "boolean";
+> +              x-declarations = [ ];
 
-yes i included that before your review, i'm guessing you started the review before the push :)
+the nix-specific fields (`x-declarations`, `x-nixType`, etc.) are there mainly for parity with `optionAttrSetToDocList` - e.g. doc generators, search tools, or IDEs wanting jump-to-definition (`x-declarations`) and the original nix type string (`x-nixType`)
+
+fair point on bloat and locking in raw metadata though. right now `xExtensions` only toggles the `x-` prefix (for openapi compat), maybe we should have an option to omit nix-specific annotations completely (or omit them by default) and document each one?
