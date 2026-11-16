@@ -1,17 +1,17 @@
 From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] lib.options: add `optionToDoc`
-Date: Mon, 16 Nov 2026 11:47:54 +0000
-Message-ID: <553364.rc4585319000@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 11:50:02 +0000
+Message-ID: <553364.rc4585337928@nixpkgs.nixlore.dev>
 In-Reply-To: <553364.patch.f31d27db37a8@nixpkgs.nixlore.dev>
 References: <553364@nixpkgs.nixlore.dev> <553364.patch.f31d27db37a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4585319000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4585337928
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261116114754.lXAviNhg3m1UaRNfI6BHdqFY4m_lCz7b7SqhyXLoDBU@z>
+Message-ID: <20261116115002.mMIMKFA5f7ignp7kpK9BBZxdKdpR3GgNxp8aypkzYKk@z>
 
 > diff --git a/lib/options.nix b/lib/options.nix
 > @@ -564,66 +575,480 @@ rec {
@@ -25,4 +25,4 @@ Message-ID: <20261116114754.lXAviNhg3m1UaRNfI6BHdqFY4m_lCz7b7SqhyXLoDBU@z>
 > +              // tRes.schema
 > +              // optionalAttrs (opt ? default && isJsonValue opt.default) { default = opt.default; }
 
-has this taken into account [implicit defaults](https://github.com/NixOS/nixpkgs/pull/500104)?
+defaults involving nix metadata like priorities or `_type = override;` may leak into the JSON Schema default this way
