@@ -1,80 +1,53 @@
-From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
+From: "dshatz" <dshatz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ao3downloader: 2026.7.0 -> 2026.12.0
-Date: Thu, 31 Dec 2026 00:40:47 +0000
-Message-ID: <609645.patch.5deba6dd8f60@nixpkgs.nixlore.dev>
-In-Reply-To: <609645@nixpkgs.nixlore.dev>
-References: <609645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.google-adk: init at 2.17.1
+Date: Mon, 16 Nov 2026 20:29:44 +0000
+Message-ID: <589160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609645/commits/5deba6dd8f604960897240daec8e7e2cd35d9c80
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589160
+X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261116202944.kAZ84xQAjf2ihlbaKbG1OY9T9teCTYnTNEpATjRHEVU@z>
 
-Also fixes build by moving to python 3.14, as the only remaining problem was mobi
-And we already use a newer version that works with newer versions
+## Things done
+Package google-adk.
+
+Depends on https://github.com/NixOS/nixpkgs/pull/607759
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ao/ao3downloader/package.nix | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/by-name/ao/ao3downloader/package.nix b/pkgs/by-name/ao/ao3downloader/package.nix
-index 95e7ca6f86fd..07c015fd4f1d 100644
---- a/pkgs/by-name/ao/ao3downloader/package.nix
-+++ b/pkgs/by-name/ao/ao3downloader/package.nix
-@@ -1,38 +1,35 @@
- {
-   lib,
--  python312Packages,
-+  python3Packages,
-   fetchFromGitHub,
- }:
- 
--# ao3downloader explicitly does not support Python 3.13 yet
--# https://github.com/nianeyna/ao3downloader/blob/f8399bb8aca276ae7359157b90afd13925c90056/pyproject.toml#L8
--python312Packages.buildPythonApplication (finalAttrs: {
-+python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "ao3downloader";
--  version = "2026.7.0";
-+  version = "2026.12.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "nianeyna";
-     repo = "ao3downloader";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cyn4bWHKKfRGade8A1kAJRJzdcXCY46nGgVw5i0OUyQ=";
-+    hash = "sha256-McnScjG/6NXy+JjNIpOU/ZCxntAtRgQ6Yqw+LsmaYds=";
-   };
- 
--  build-system = with python312Packages; [
-+  build-system = with python3Packages; [
-     hatchling
-   ];
- 
--  dependencies = with python312Packages; [
-+  dependencies = with python3Packages; [
-     beautifulsoup4
-     mobi
--    pdfquery
-+    pypdf
-     requests
--    six
-     tqdm
-+    unidecode
-   ];
- 
-   pythonRelaxDeps = [
--    "requests"
-     # upstream is avoiding upgrade to support x86_64-darwin
-     # which we no longer support anyway
-     "cryptography"
-@@ -42,7 +39,7 @@ python312Packages.buildPythonApplication (finalAttrs: {
-     "ao3downloader"
-   ];
- 
--  nativeCheckInputs = with python312Packages; [
-+  nativeCheckInputs = with python3Packages; [
-     pytestCheckHook
-     syrupy
-   ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/589160
+base-commit: 7ae2716898213d42edf1f950a4b5c6b91d54f1d4
