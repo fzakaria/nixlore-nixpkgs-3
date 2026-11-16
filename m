@@ -1,28 +1,28 @@
 From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
-Date: Mon, 16 Nov 2026 10:32:07 +0000
-Message-ID: <553364.rc4584605179@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 10:34:04 +0000
+Message-ID: <553364.rc4584625027@nixpkgs.nixlore.dev>
 In-Reply-To: <553364.patch.b8604bf5f45c@nixpkgs.nixlore.dev>
 References: <553364@nixpkgs.nixlore.dev> <553364.patch.b8604bf5f45c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4584605179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4584625027
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261116103207.R7TSi36gw202t36LqUPS1Qksi0fHLw5ofvHSDEaf3cg@z>
+Message-ID: <20261116103404.-b6sxyVBqp023rbPjwoWHq4q0XlMOYGX1YtVY6XO880@z>
 
 > diff --git a/lib/options.nix b/lib/options.nix
 > @@ -564,66 +575,480 @@ rec {
 > [...]
-> +          properties = {
-> +            enable = {
-> +              default = false;
-> +              description = "Enable boot";
-> +              readOnly = false;
-> +              type = "boolean";
-> +              x-declarations = [ ];
-> +              x-defaultText = { _type = "literalExpression"; text = "false"; };
+> +        }
+> +      else
+> +        base;
+> +
+> +  typeToSchema = typeToSchema' [ ];
+> +
+> +  /**
+> +    Generate documentation template as a JSON Schema compatible attribute set preserving module option structure.
 
-even if one tried to make this legible by straight-up using `default`, which JSON Schema _does_ know, note that the nix-y `{ _type = "literalExpression"; ... }` would not make sense to it - and such custom info should instead go into custom annotations, yet not inside this same field, as `default` should then potentially already just be a string (in this `lib.literal*` case).
+it would be good to validate the claim of JSON Schema compliance using say [ajv](https://ajv.js.org/). [JSON-Schema-Test-Suite](https://github.com/json-schema-org/JSON-Schema-Test-Suite), and probably a bunch of test coverage for the various possible nix options out there.
