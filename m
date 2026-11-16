@@ -1,37 +1,33 @@
 From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
-Date: Mon, 16 Nov 2026 11:30:22 +0000
-Message-ID: <553364.rc4585160569@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 11:39:41 +0000
+Message-ID: <553364.rc4585245298@nixpkgs.nixlore.dev>
 In-Reply-To: <553364.patch.b8604bf5f45c@nixpkgs.nixlore.dev>
 References: <553364@nixpkgs.nixlore.dev> <553364.patch.b8604bf5f45c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4585160569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4585245298
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261116113022.GBI46SYv-rrtYi2A091_5uqV70Jj-FBNIu0PwBZdf74@z>
+Message-ID: <20261116113941.sb_PLMSda5N-81IjClFdsmrdHm3ct8wd1OTgbEDSP9I@z>
 
 > diff --git a/lib/options.nix b/lib/options.nix
 > @@ -564,66 +575,480 @@ rec {
 > [...]
-> +
-> +    # Inputs
->  
-> -        subOptions =
-> +    `mode` (optional, default `"input"`)
-> +
-> +    : When `"input"`, only options without defaults are marked in `required`.
-> +      When `"output"`, all evaluated options are marked in `required`.
+> +      name = showOption opt.loc;
+> +      visible = opt.visible or true;
+> +    in
+> +    {
+> +      description = opt.description or null;
+> +      declarations = filter (x: x != unknownModule) opt.declarations;
+> +      internal = opt.internal or false;
+> +      visible = if isBool visible then visible else visible == "shallow";
 
-These claims on `required` status seem to have taken into account [clan's insights](https://clan.lol/blog/json-schema-two/) on outputs vs inputs, but is in practice complicated by nix's lazy semantics: an option like [`services.displayManager.dux-greeter.compositor.name`](https://search.nixos.org/options?channel=unstable&query=niri&type=options#show=option%253Aservices.displayManager.dux-greeter.compositor.name) is listed as a string type without default value, for one. If a configuration editor like [nixos-conf-editor](https://github.com/snowfallorg/nixos-conf-editor) were to (whether or not using JSON Schema) allow editing a NixOS configuration - an option space that arguably would technically include that option - should a NixOS configuration then not validate (or allow submission) until that particular value had been filled?
+`internal` / `visible` would raise questions on proper handling across the envisioned use-cases.
+if one were to use JSON Schema to basically dump raw nix-y info, one would for example end up with these exposed downstream - even if stock consumers of JSON Schema would not consider these legible.
 
-This example demonstrates that, given in practice the use of an option may not end up evaluated, in this case at least due to a check like `mkIf config.services.displayManager.dux-greeter.enable` evaluating false (if not further such checks), whether something is _actually_ required may not always come down to whether they have `default` (explicit or implicit) values.
+the result might then be that, ignoring such metadata, visible (if not also 'required'?) form fields would be generated for options that arguably were intended to be internal and not visible.
 
-JSON Schema accommodates some such nuances using its support for [conditionals](https://json-schema.org/understanding-json-schema/reference/conditionals#ifthenelse), although some form generation libraries (RJSF?) iirc preceded that draft and had settled for handling that using `UISchema`s.
-One could potentially somehow parse the relevant nix expressions into that, or even have nix evaluation itself settle requiredness (rust implementations of the nix evaluator could potentially get wasm targets for running [in](https://github.com/ngi-nix/forge/pull/1094/changes/584ac74cf90bcdc8277019b63c00ebeee5531198) the [browser](https://github.com/numtide/iets/pull/377)), tho UI generation might prefer the JSON Schema level conditionals.
-
-Even then, using either route evaluating this may further be subject to the halting problem.
-
-While the form generation use-case may imply handling input validation, I hadn't put as much thought into LSP/IDE needs on this, fwiw.
+(HTML for one of course has a notion of hidden form fields - but then what downstream consumers, using what documented way of communicating this metadata, would be programming against that to get these reflected that way? are we prioritizing only such hypothetical consumers customized around how nix-specific metadata is exposed here, or will we default to or at least allow a way that actually makes for sensible default JSON Schema outputs?)
