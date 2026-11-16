@@ -1,51 +1,328 @@
-From: "dshatz" <dshatz@users.noreply.github.com>
+From: =?utf-8?q?Daniels_=C5=A0atcs?= <dev@dshatz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.google-adk: init at 2.17.1
-Date: Mon, 16 Nov 2026 20:29:44 +0000
-Message-ID: <589160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.google-adk: init at 2.17.1
+Date: Mon, 16 Nov 2026 20:29:45 +0000
+Message-ID: <589160.patch.6e8736dc3354@nixpkgs.nixlore.dev>
+In-Reply-To: <589160@nixpkgs.nixlore.dev>
+References: <589160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589160/commits/6e8736dc335497ba42939876ed34851c9b58f6c8
 X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261116202944.zh6-c3gUTVgAaB3_8WGGh8Lk5tc2VFobVYDRWr0QaE8@z>
-
-## Things done
-Package google-adk and google-cloud-aiplatform
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589160
-base-commit: 25d73b383b49a3ed264d753964109005e90ccab7
+ .../python-modules/google-adk/default.nix     | 289 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 291 insertions(+)
+ create mode 100644 pkgs/development/python-modules/google-adk/default.nix
+
+diff --git a/pkgs/development/python-modules/google-adk/default.nix b/pkgs/development/python-modules/google-adk/default.nix
+new file mode 100644
+index 000000000000..a3da4719aded
+--- /dev/null
++++ b/pkgs/development/python-modules/google-adk/default.nix
+@@ -0,0 +1,289 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildPythonPackage,
++  gitUpdater,
++
++  # build-system
++  flit-core_3,
++
++  # dependencies
++  aiosqlite,
++  authlib,
++  click,
++  cryptography,
++  fastapi,
++  google-auth,
++  google-genai,
++  graphviz,
++  httpx,
++  jsonschema,
++  opentelemetry-api,
++  opentelemetry-sdk,
++  packaging,
++  pydantic,
++  python-dotenv,
++  python-multipart,
++  pyyaml,
++  requests,
++  starlette,
++  tenacity,
++  typing-extensions,
++  uvicorn,
++  watchdog,
++  websockets,
++
++  # optional-dependencies
++  gepa,
++  google-cloud-aiplatform,
++  google-cloud-texttospeech,
++  jinja2,
++  nltk,
++  openpyxl,
++  pandas,
++  rouge-score,
++  tabulate,
++  xlrd,
++
++  # tests
++  a2a-sdk,
++  absl-py,
++  aiohttp,
++  anthropic,
++  anyio,
++  beautifulsoup4,
++  docker,
++  e2b,
++  fsspec,
++  google-api-core,
++  google-api-python-client,
++  google-cloud-bigquery,
++  google-cloud-bigquery-storage,
++  google-cloud-bigtable,
++  google-cloud-firestore,
++  google-cloud-pubsub,
++  google-cloud-resource-manager,
++  google-cloud-secret-manager,
++  google-cloud-spanner,
++  google-cloud-speech,
++  google-cloud-storage,
++  hypothesis,
++  langchain-core,
++  langgraph,
++  litellm,
++  llama-index-core,
++  llama-index-embeddings-google-genai,
++  lxml,
++  mcp,
++  oci,
++  openai,
++  opentelemetry-exporter-otlp-proto-http,
++  opentelemetry-instrumentation-grpc,
++  opentelemetry-instrumentation-httpx,
++  opentelemetry-resourcedetector-gcp,
++  pyarrow,
++  pytest-asyncio,
++  pytest-mock,
++  pytest-xdist,
++  pytestCheckHook,
++  python-dateutil,
++  slack-bolt,
++  sqlalchemy,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "google-adk";
++  version = "2.17.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "google";
++    repo = "adk-python";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-3vPKH/Xn6AXOl2w87oas0aQ/REoZ5v4jxfy8asjfW9E=";
++  };
++
++  build-system = [ flit-core_3 ];
++
++  pythonRelaxDeps = [
++    "websockets"
++    "google-genai"
++  ];
++
++  dependencies = [
++    aiosqlite
++    authlib
++    click
++    cryptography
++    fastapi
++    google-auth
++    google-genai
++    graphviz
++    httpx
++    jsonschema
++    opentelemetry-api
++    opentelemetry-sdk
++    packaging
++    pydantic
++    python-dotenv
++    python-multipart
++    pyyaml
++    requests
++    starlette
++    tenacity
++    typing-extensions
++    uvicorn
++    watchdog
++    websockets
++  ]
++  ++ google-auth.optional-dependencies.pyopenssl;
++
++  optional-dependencies = {
++    eval = [
++      gepa
++      google-cloud-aiplatform
++      google-cloud-texttospeech
++      jinja2
++      nltk
++      openpyxl
++      pandas
++      rouge-score
++      tabulate
++      xlrd
++    ];
++  };
++
++  nativeCheckInputs = [
++    a2a-sdk
++    absl-py
++    aiohttp
++    anthropic
++    anyio
++    beautifulsoup4
++    docker
++    e2b
++    fsspec
++    google-api-core
++    google-api-python-client
++    google-cloud-bigquery
++    google-cloud-bigquery-storage
++    google-cloud-bigtable
++    google-cloud-firestore
++    google-cloud-pubsub
++    google-cloud-resource-manager
++    google-cloud-secret-manager
++    google-cloud-spanner
++    google-cloud-speech
++    google-cloud-storage
++    hypothesis
++    langchain-core
++    langgraph
++    litellm
++    llama-index-core
++    llama-index-embeddings-google-genai
++    lxml
++    mcp
++    oci
++    openai
++    opentelemetry-exporter-otlp-proto-http
++    opentelemetry-instrumentation-grpc
++    opentelemetry-instrumentation-httpx
++    opentelemetry-resourcedetector-gcp
++    pyarrow
++    pytest-asyncio
++    pytest-mock
++    pytest-xdist
++    pytestCheckHook
++    python-dateutil
++    slack-bolt
++    sqlalchemy
++  ]
++  ++ finalAttrs.passthru.optional-dependencies.eval;
++
++  # integration/ and remote/ need network access and credentials
++  enabledTestPaths = [ "tests/unittests" ];
++
++  disabledTestPaths = [
++    # optional dependencies not packaged in nixpkgs
++    # google-antigravity
++    "tests/unittests/labs/antigravity"
++    # google-cloud-agentidentitycredentials
++    "tests/unittests/integrations/agent_identity"
++    "tests/unittests/integrations/agent_registry"
++    # google-cloud-dataplex
++    "tests/unittests/integrations/bigquery/test_bigquery_client.py"
++    "tests/unittests/integrations/bigquery/test_bigquery_search_tool.py"
++    # google-cloud-discoveryengine
++    "tests/unittests/integrations/discovery_engine"
++    "tests/unittests/agents/test_llm_agent_fields.py"
++    "tests/unittests/tools/test_discovery_engine_search_tool.py"
++    # google-cloud-eventarc-publishing
++    "tests/unittests/integrations/eventarc"
++    # google-cloud-modelarmor
++    "tests/unittests/integrations/model_armor"
++    # daytona, opensandbox
++    "tests/unittests/integrations/daytona"
++    "tests/unittests/integrations/opensandbox"
++    # opentelemetry-instrumentation-google-genai
++    "tests/unittests/telemetry/test_functional.py"
++    "tests/unittests/telemetry/test_genai_instrumentor_bypass.py"
++    "tests/unittests/telemetry/test_node_functional.py"
++    "tests/unittests/telemetry/test_semconv_conformance.py"
++    "tests/unittests/telemetry/test_smoke.py"
++    "tests/unittests/telemetry/test_web_ui_functional.py"
++    # sample agents use unpackaged integrations
++    "tests/unittests/test_samples.py"
++    # k8s-agent-sandbox
++    "tests/unittests/code_executors/test_gke_code_executor.py"
++    # check upstream's exact dependency set and pinned release bounds
++    "tests/unittests/test_import_loading.py"
++    "tests/unittests/test_release_dependencies.py"
++    # Requires network
++    "tests/unittests/tools/retrieval/test_files_retrieval.py::TestFilesRetrieval::test_files_retrieval_with_custom_embedding"
++    "tests/unittests/tools/retrieval/test_files_retrieval.py::TestFilesRetrieval::test_files_retrieval_uses_default_embedding"
++    "tests/unittests/tools/retrieval/test_files_retrieval.py::TestFilesRetrieval::test_backward_compatibility"
++    # litellm newer than upstream's pin (<1.106.3) reports reasoning support
++    # for these models
++    "tests/unittests/models/test_litellm.py::test_get_completion_inputs_ignores_unsupported_reasoning_params[minimax/MiniMax-M2.1-thinking_config2]"
++    "tests/unittests/models/test_litellm.py::test_get_completion_inputs_ignores_unsupported_reasoning_params[bedrock/us-gov-east-1/claude-sonnet-4-5-20250929-v1:0-thinking_config3]"
++    # Requires network
++    "tests/unittests/models/test_google_llm.py"
++  ];
++
++  disabledTests = [
++    # litellm installs process-wide log redaction that rewrites the key before
++    # adk's own filter runs; the key still does not leak, but the message no
++    # longer contains the "key=[REDACTED]" the test expects
++    "test_api_key_not_in_httpx_request_log"
++    # google-cloud-iamconnectorcredentials
++    "test_finalize_agent_identity_credentials"
++    # google-cloud-discoveryengine
++    "test_detect_error_discovery_engine_search_tool"
++    # opentelemetry-instrumentation-google-genai
++    "test_use_extra_generate_content_attributes"
++    # sqlalchemy-spanner
++    "test_load_dialect_impl_spanner"
++  ];
++
++  pythonImportsCheck = [ "google.adk" ];
++
++  __darwinAllowLocalNetworking = true;
++
++  passthru = {
++    # bulk updater uses wrong tag
++    skipBulkUpdate = true;
++    updateScript = gitUpdater { rev-prefix = "v"; };
++  };
++
++  meta = {
++    description = "Google Agent Development Kit (ADK)";
++    longDescription = ''
++      An open-source, code-first Python toolkit for building, evaluating,
++      and deploying sophisticated AI agents with flexibility and control.
++    '';
++    homepage = "https://github.com/google/adk-python";
++    changelog = "https://github.com/google/adk-python/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.dshatz ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ea280487aca0..3bcf8a3593cb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7180,6 +7180,8 @@ self: super: with self; {
+ 
+   google = callPackage ../development/python-modules/google { };
+ 
++  google-adk = callPackage ../development/python-modules/google-adk { };
++
+   google-ai-generativelanguage =
+     callPackage ../development/python-modules/google-ai-generativelanguage
+       { };
