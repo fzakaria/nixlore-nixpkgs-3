@@ -1,95 +1,119 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] t3code: use the desktop launcher for t3code:// links
-Date: Mon, 16 Nov 2026 19:10:40 +0000
-Message-ID: <589125.patch.dff3fa5c535b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] t3code: add Apple Speech support and macOS usage descriptions
+Date: Mon, 16 Nov 2026 19:10:41 +0000
+Message-ID: <589125.patch.1776d7986f6e@nixpkgs.nixlore.dev>
 In-Reply-To: <589125@nixpkgs.nixlore.dev>
 References: <589125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589125/commits/dff3fa5c535be56f4b10a4adebfb47ffd53be382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589125/commits/1776d7986f6e59cee1223ea216d64e1b7c35a3fa
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (GPT-6-Astra)
+Assisted-by: Codex (GPT-6.2-Astra)
 Assisted-by: Codex (GPT-6.3-Astra)
 ---
- pkgs/by-name/t3/t3code/package.nix   | 21 ++++++++-------------
- pkgs/by-name/t3/t3code/unwrapped.nix |  2 ++
- 2 files changed, 10 insertions(+), 13 deletions(-)
+ pkgs/by-name/t3/t3code/package.nix   |  1 +
+ pkgs/by-name/t3/t3code/unwrapped.nix | 46 ++++++++++++++++++++++------
+ 2 files changed, 38 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
-index 44d13adc42a8..44dbe49bdf76 100644
+index 44dbe49bdf76..7c4a4143df4b 100644
 --- a/pkgs/by-name/t3/t3code/package.nix
 +++ b/pkgs/by-name/t3/t3code/package.nix
-@@ -65,10 +65,6 @@ let
-     ++ lib.optionals enableJujutsu [ jujutsu ]
-     ++ lib.optionals enableOpencode [ opencode ];
- 
--  # The resource monitor sidecar is a separate Rust binary that upstream only
--  # builds in its electron-builder pipeline, not in `build:desktop`. The server
--  # checks this variable before any bundled location, and the desktop app's
--  # server child inherits it.
-   wrapperArgs =
-     lib.optionals (runtimePackages != [ ]) [
-       "--prefix"
-@@ -76,19 +72,18 @@ let
-       ":"
-       (lib.makeBinPath runtimePackages)
-     ]
--    # Use nixpkgs cloudflared for T3 Connect instead of downloading a copy at runtime.
-     ++ [
-+      # Use nixpkgs cloudflared for T3 Connect instead of downloading a copy at runtime.
-       "--set-default"
-       "T3CODE_CLOUDFLARED_PATH"
-       (lib.getExe cloudflared)
--    ]
--    # Upstream has no setting to turn telemetry off, so opt out by default.
--    # https://github.com/pingdotgg/t3code/issues/1397
--    ++ [
-+      # Opt out by default until upstream provides a setting.
-+      # https://github.com/pingdotgg/t3code/issues/1397
-       "--set-default"
-       "T3CODE_TELEMETRY_ENABLED"
-       (lib.boolToString enableTelemetry)
-     ]
-+    # Both launchers use the separately built resource monitor.
-     ++ lib.optionals enableResourceMonitor [
-       "--set-default"
-       "T3CODE_RESOURCE_MONITOR_PATH"
-@@ -114,10 +109,10 @@ symlinkJoin (finalAttrs: {
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
- 
--  postBuild = lib.optionalString (wrapperArgs != [ ]) ''
--    for program in "$out/bin"/*; do
--      wrapProgram "$program" ${lib.escapeShellArgs wrapperArgs}
--    done
-+  postBuild = ''
-+    wrapProgram "$out/bin/t3" ${lib.escapeShellArgs wrapperArgs}
-+    wrapProgram "$out/bin/t3code-desktop" ${lib.escapeShellArgs wrapperArgs} \
-+      --set-default T3CODE_DESKTOP_LAUNCHER_PATH "$out/bin/t3code-desktop"
-   '';
- 
-   passthru = {
+@@ -139,6 +139,7 @@ symlinkJoin (finalAttrs: {
+       sourceProvenance
+       maintainers
+       mainProgram
++      mainDarwinApp
+       platforms
+       ;
+   };
 diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
-index cdbaf29d0d98..91fef18e540a 100644
+index 91fef18e540a..f6d39a27f5a2 100644
 --- a/pkgs/by-name/t3/t3code/unwrapped.nix
 +++ b/pkgs/by-name/t3/t3code/unwrapped.nix
-@@ -219,6 +219,7 @@ stdenv.mkDerivation (
+@@ -17,6 +17,7 @@
+   nodejs_26,
+   pkg-config,
+   stdenv,
++  swift,
+   vulkan-loader,
+   writeDarwinBundle,
+   xcbuild,
+@@ -100,6 +101,7 @@ stdenv.mkDerivation (
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       cctools.libtool
+       libicns
++      swift
+       writeDarwinBundle
+       xcbuild
+     ];
+@@ -160,6 +162,37 @@ stdenv.mkDerivation (
+     # Speech backends load sibling libraries relative to their own directory.
+     autoPatchelfFlags = [ "--preserve-origin" ];
  
-       makeWrapper ${lib.getExe electron} "$out"/bin/t3code-desktop \
-         --add-flags "$out"/libexec/t3code/apps/desktop \
-+        --set-default T3CODE_DESKTOP_LAUNCHER_PATH "$out/bin/t3code-desktop" \
++    # Generate the bundle while the packaging scripts still have their dependencies.
++    preInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
++      mkdir --parents "$out/Applications/${appName}.app/Contents/"{MacOS,Resources}
++      png2icns \
++        "$out/Applications/${appName}.app/Contents/Resources/t3code.icns" \
++        ${desktopIcon}
++
++      # writeDarwinBundle is a shebangless bash script; run it explicitly via
++      # stdenv.shell to avoid Darwin's intermittent ENOEXEC fallback issues.
++      ${stdenv.shell} ${lib.getExe writeDarwinBundle} \
++        "$out" "${appName}" t3code-desktop t3code
++
++      # Import upstream's usage descriptions without running its packaging CLI.
++      pnpm --dir scripts exec node --input-type=module - \
++        "$out/Applications/${appName}.app/Contents/Info.plist" <<'EOF'
++      import { readFileSync, writeFileSync } from "node:fs";
++      import { Effect, Path } from "effect";
++      import plist from "plist";
++      import { createBuildConfig } from "./build-desktop-artifact.ts";
++
++      const config = createBuildConfig("mac", "dir", "${finalAttrs.version}", false, false);
++      const { mac } = await Effect.runPromise(Effect.provide(config, Path.layer));
++      const file = process.argv[2];
++      const info = plist.parse(readFileSync(file, "utf8"));
++      for (const [key, value] of Object.entries(mac.extendInfo)) {
++        if (/^NS.*UsageDescription$/.test(key)) info[key] = value;
++      }
++      writeFileSync(file, plist.build(info));
++      EOF
++    '';
++
+     installPhase = ''
+       runHook preInstall
+ 
+@@ -223,15 +256,9 @@ stdenv.mkDerivation (
          --inherit-argv0
      ''
      + lib.optionalString stdenv.hostPlatform.isDarwin ''
-@@ -286,6 +287,7 @@ stdenv.mkDerivation (
-         icon = "t3code";
-         startupWMClass = "com.t3tools.T3Code";
-         categories = [ "Development" ];
-+        mimeTypes = [ "x-scheme-handler/t3code" ];
-       })
-     ];
+-      mkdir --parents "$out/Applications/${appName}.app/Contents/"{MacOS,Resources}
+-      png2icns \
+-        "$out/Applications/${appName}.app/Contents/Resources/t3code.icns" \
+-        ${desktopIcon}
+-
+-      # writeDarwinBundle is a shebangless bash script; run it explicitly via
+-      # stdenv.shell to avoid Darwin's intermittent ENOEXEC fallback issues.
+-      ${stdenv.shell} ${lib.getExe writeDarwinBundle} \
+-        "$out" "${appName}" t3code-desktop t3code
++      # Shared Electron looks for the Apple Speech helper in the source tree layout.
++      helper=native/apple-speech/build/${nodeArch}/t3-apple-speech
++      install -Dm755 "$helper" "$out/libexec/t3code/$helper"
  
+       # ONNX ships a second copy under the full version number.
+       onnx="$out/libexec/t3code/apps/server/node_modules/onnxruntime-node/bin/napi-v6/darwin/${nodeArch}"
+@@ -316,6 +343,7 @@ stdenv.mkDerivation (
+         qweered
+       ];
+       mainProgram = "t3code-desktop";
++      mainDarwinApp = "${appName}.app";
+       inherit (nodejs.meta) platforms;
+     };
+   }
