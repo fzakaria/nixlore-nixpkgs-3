@@ -1,28 +1,28 @@
 From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
-Date: Mon, 16 Nov 2026 12:05:58 +0000
-Message-ID: <553364.rc4585490827@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 12:08:20 +0000
+Message-ID: <553364.rc4585512630@nixpkgs.nixlore.dev>
 In-Reply-To: <553364.patch.b8604bf5f45c@nixpkgs.nixlore.dev>
 References: <553364@nixpkgs.nixlore.dev> <553364.patch.b8604bf5f45c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4585490827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4585512630
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261116120558.i0s5doXgH1NXoqXuVwv6sKUttFI2TM5Mx3loW-_cr1U@z>
+Message-ID: <20261116120820._1qzg7HOyjZTYrmfnuqcJIz5R1y_sC2-HoXTN0yM2Ow@z>
 
 > diff --git a/lib/options.nix b/lib/options.nix
 > @@ -564,66 +575,480 @@ rec {
 > [...]
-> +            anyOf = flattenAnyOf (map (r: r.schema) results);
-> +          };
-> +          referenced = concatMap (r: r.referenced) results;
-> +          defs = foldl' (acc: r: acc // r.defs) { } results;
-> +        };
-> +
-> +        base =
-> +          if hasInfix "int" name then
+> +                additionalProperties = freeform;
+> +              };
+> +              defs = (subDocs.defs or { }) // (if ffRes != null then ffRes.defs else { });
+> +              referenced = (subDocs.referenced or [ ]) ++ (if ffRes != null then ffRes.referenced else [ ]);
+>              }
+> -        // optionalAttrs (opt ? relatedPackages && opt.relatedPackages != null) {
+> -          inherit (opt) relatedPackages;
+> +          else if nested ? elemType then
 
-`strMatching` puts the regular expression into the name, making this infix-matching not very robust
+this types `functionTo a` as `a`, rather than treating it as other nix types (like package) without a native representation in JSON Schema
