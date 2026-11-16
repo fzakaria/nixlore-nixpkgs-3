@@ -1,28 +1,28 @@
 From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.options: add `optionToDoc`
-Date: Sun, 15 Nov 2026 23:06:23 +0000
-Message-ID: <553364.rc4580655750@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 10:32:07 +0000
+Message-ID: <553364.rc4584605179@nixpkgs.nixlore.dev>
 In-Reply-To: <553364.patch.b8604bf5f45c@nixpkgs.nixlore.dev>
 References: <553364@nixpkgs.nixlore.dev> <553364.patch.b8604bf5f45c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4580655750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4584605179
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261115230623.Uygy3mXXir8cKpTjqbX4fK-KKGsltafDPgVAby3Uv6w@z>
+Message-ID: <20261116103207.R7TSi36gw202t36LqUPS1Qksi0fHLw5ofvHSDEaf3cg@z>
 
 > diff --git a/lib/options.nix b/lib/options.nix
 > @@ -564,66 +575,480 @@ rec {
 > [...]
-> +          referenced = concatMap (r: r.referenced) results;
-> +          defs = foldl' (acc: r: acc // r.defs) { } results;
-> +        };
-> +
-> +        base =
-> +          if hasInfix "int" name then
-> +            mkLeaf {
-> +              type = "integer";
+> +          properties = {
+> +            enable = {
+> +              default = false;
+> +              description = "Enable boot";
+> +              readOnly = false;
+> +              type = "boolean";
+> +              x-declarations = [ ];
+> +              x-defaultText = { _type = "literalExpression"; text = "false"; };
 
-nix further has derivative numeric types `ints.between`, `port`, `u8`/`u16`/`u32`, `unsigned`, `positive`, `numbers.*` - their respective bounds can be propagated as well
+even if one tried to make this legible by straight-up using `default`, which JSON Schema _does_ know, note that the nix-y `{ _type = "literalExpression"; ... }` would not make sense to it - and such custom info should instead go into custom annotations, yet not inside this same field, as `default` should then potentially already just be a string (in this `lib.literal*` case).
