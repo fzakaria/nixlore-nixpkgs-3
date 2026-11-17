@@ -1,30 +1,28 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.checkedDerivation: init
-Date: Wed, 24 Jun 2026 21:29:43 +0000
-Message-ID: <533770.rc3470437622@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2026 13:46:28 +0000
+Message-ID: <533770.rc4600425698@nixpkgs.nixlore.dev>
 In-Reply-To: <533770.patch.4d5935f2c3c2@nixpkgs.nixlore.dev>
 References: <533770@nixpkgs.nixlore.dev> <533770.patch.4d5935f2c3c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533770#discussion_r3470437622
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533770#discussion_r4600425698
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260624212943.nzgZfH3WcRZmgo3O6VWd8UIL1xRNeWgWXs8Z83Tzh8M@z>
+Message-ID: <20261117134628.4ZhHsksN0ufOfh07ujgv_NRt6rIcZMc2-Ko-TljfGnM@z>
 
 > diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -372,10 +372,104 @@ rec {
+> @@ -377,10 +377,104 @@ rec {
 > [...]
-> +      strict = derivationStrict drvAttrs;
-> +      commonAttrs =
-> +        drvAttrs
-> +        // (
-> +          if !drvAttrs ? outputs || outputs == defaultOutputs then
-> +            {
-> +              out = mkOutput "out";
-> +            }
+> +              map (name: {
+> +                inherit name;
+> +                value = mkOutput name;
+> +              }) outputs
+> +            )
+> +        )
+> +        // passthru
+> +        // {
 
-I think we can do better here: when there’s only one output, `commonAttrs` and `mkOutput "out"` should be functionally equivalent. We could set `outputSpecified` in `commonAttrs`, or just leave it out.
-
-Though the caveat is using `overrideAttrs` to add a new default output to a single‐output package…
+Very glad to see this change vs. `lib.extendDerivation`. The way that passthru could override some attrs is really unexpected. Is this the total set of attrs that `passthru` shouldn't override? My sense is that we could and should add more to this, possibly with `intersectAttrs` on passthru and static list.
