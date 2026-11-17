@@ -1,54 +1,51 @@
-From: "KeksNino" <KeksNino@users.noreply.github.com>
+From: "tcoenraad" <tcoenraad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] equibop: 3.3.4 -> 3.3.8
-Date: Mon, 21 Dec 2026 16:21:01 +0000
-Message-ID: <605605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgbackrest: 2.58.0 -> 2.60.2
+Date: Tue, 17 Nov 2026 08:06:37 +0000
+Message-ID: <589381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605605
-X-GitHub-Login: KeksNino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589381
+X-GitHub-Login: tcoenraad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221162101.C5capiAYHiKW_4sTY1qDu5gy_wcj2hd0AxSmW3PJdNU@z>
+Message-ID: <20261117080637.0XbsKHbqriwBs1l_jYzmwfo6maMlUvvdADZFAnJ1ObE@z>
 
-- Update Equibop from 3.3.4 to 3.3.8
-probably needs a backport because it fixes an issue where the xdg-desktop-portal dialog just doesnt open when starting a screenshare.
+## Summary
 
-Changelogs: https://github.com/Equicord/Equibop/releases
+Bumps pgbackrest from 2.58.0 to 2.60.1.
+
+Upstream changelog: https://github.com/pgbackrest/pgbackrest/releases/tag/release%2F2.60.1
+
+Build fixes required for 2.59+/2.60.x:
+
+- 2.59.0 added an optional libsystemd dependency (sd_notify). The nixpkgs meson hook enables auto features by default, so `systemdLibs` is added to `buildInputs` on Linux and `-Dlibsystemd=disabled` is passed on other platforms (libsystemd does not exist there, e.g. macOS).
+- The source tree now ships a top-level `build/` directory. With meson's default build dir inside the source tree, meson 1.12 mis-resolves the `../../..` paths in `depend_files` (ninja: `build/config.yaml ... missing and no known rule to make it`), so `mesonBuildDir = "../build"` is used.
+- The `build.py` code generator now imports PyYAML, provided via `python3.withPackages (ps: [ ps.pyyaml ])`.
 
 ## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md) and other READMEs.
+- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) — see disclosure below.
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
+  - [x] Basic functionality of all binary files: `result/bin/pgbackrest --version` prints `pgBackRest 2.60.1`
+  - [ ] Ran `nixpkgs-review` on this PR
+  - [ ] Package tests at `passthru.tests`
+  - [ ] NixOS tests in nixos/tests (`nixosTests.pgbackrest`) — left to CI
+  - [ ] Tests in lib/tests or pkgs/test
+- [Nixpkgs Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes)
   - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+- [NixOS Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes)
+  - [ ] Module addition / update.
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Notes: built and smoke-tested locally on aarch64-darwin (`nix build .#pgbackrest`); x86_64-linux/aarch64-linux builds and the NixOS test are expected to run in CI. cc @zaninime (maintainer).
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Disclosure: this change was prepared with assistance from Mistral Vibe (AI coding agent) and reviewed by @tcoenraad before submission.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605605
-base-commit: 1a778cbdb1754a89f3d3d4b5e28ffc74147853a3
+GitHub: https://github.com/NixOS/nixpkgs/pull/589381
+base-commit: d25ed7ede5458c8bc709beaf7bc97a192853bfea
