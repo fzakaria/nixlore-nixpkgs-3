@@ -1,275 +1,49 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] discourse: migrate to by-name
-Date: Tue, 17 Nov 2026 00:39:32 +0000
-Message-ID: <589257.patch.ab35bc619a23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] discourseAllPlugins: migrate to by-name
+Date: Tue, 17 Nov 2026 00:39:33 +0000
+Message-ID: <589257.patch.345dfacf7992@nixpkgs.nixlore.dev>
 In-Reply-To: <589257@nixpkgs.nixlore.dev>
 References: <589257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589257/commits/ab35bc619a2339d77641661f5c3e610c3d7f509c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589257/commits/345dfacf799240d8a29f73558ceedb9090f1a420
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../di/discourse/action_mailer_ca_cert.patch  |   12 +
- pkgs/by-name/di/discourse/admin_create.patch  |   48 +
- .../di/discourse/assets_rake_command.patch    |   13 +
- .../di/discourse/auto_generated_path.patch    |   13 +
- pkgs/by-name/di/discourse/how_to_update.md    |   24 +
- .../include-precompiled-bundles.patch         |   26 +
- .../di/discourse/live-plugin-assets.patch     |   38 +
- .../by-name/di/discourse/nixos_defaults.patch |   13 +
- .../di/discourse/notification_email.patch     |   19 +
- .../di/discourse/optimize-image-fix.patch     |   11 +
- pkgs/by-name/di/discourse/package.nix         |  644 +++
- .../di/discourse/plugin_gem_api_version.patch |   13 +
- pkgs/by-name/di/discourse/plugins/README      |    4 +
- .../di/discourse/plugins/all-plugins.nix      |   13 +
- .../discourse-bbcode-color/default.nix        |   21 +
- .../plugins/discourse-docs/default.nix        |   20 +
- .../plugins/discourse-events/Gemfile          |   14 +
- .../plugins/discourse-events/Gemfile.lock     |   38 +
- .../plugins/discourse-events/default.nix      |   22 +
- .../plugins/discourse-events/gemset.nix       |  107 +
- .../plugins/discourse-ldap-auth/Gemfile       |    8 +
- .../plugins/discourse-ldap-auth/Gemfile.lock  |   17 +
- .../plugins/discourse-ldap-auth/default.nix   |   23 +
- .../plugins/discourse-ldap-auth/gemset.nix    |   32 +
- .../plugins/discourse-prometheus/Gemfile      |    6 +
- .../plugins/discourse-prometheus/Gemfile.lock |   15 +
- .../plugins/discourse-prometheus/default.nix  |   29 +
- .../plugins/discourse-prometheus/gemset.nix   |   23 +
- .../discourse-prometheus/no-git-version.patch |   34 +
- .../prometheus_exporter_version               |    1 +
- .../spec-import-fix-abi-version.patch         |   16 +
- .../discourse-saved-searches/default.nix      |   20 +
- .../discourse-yearly-review/default.nix       |   21 +
- .../resolve_generated_assets_symlink.patch    |   13 +
- pkgs/by-name/di/discourse/rubyEnv/Gemfile     |  322 ++
- .../by-name/di/discourse/rubyEnv/Gemfile.lock | 1377 ++++++
- pkgs/by-name/di/discourse/rubyEnv/gemset.nix  | 4263 +++++++++++++++++
- .../discourse/safe-exec-from-nix-store.patch  |   15 +
- .../sass_embedded_vendored_dart_sass.patch    |   26 +
- pkgs/by-name/di/discourse/update.py           |  510 ++
- .../di/discourse/vips-socket-path.patch       |   23 +
- .../di/discourse/voice-plugin-assets.patch    |   38 +
- .../discourse/action_mailer_ca_cert.patch     |   12 -
- .../web-apps/discourse/admin_create.patch     |   48 -
- .../discourse/assets_rake_command.patch       |   13 -
- .../discourse/auto_generated_path.patch       |   13 -
- pkgs/servers/web-apps/discourse/default.nix   |  644 ---
- .../web-apps/discourse/how_to_update.md       |   24 -
- .../include-precompiled-bundles.patch         |   26 -
- .../discourse/live-plugin-assets.patch        |   38 -
- .../web-apps/discourse/nixos_defaults.patch   |   13 -
- .../discourse/notification_email.patch        |   19 -
- .../discourse/optimize-image-fix.patch        |   11 -
- .../discourse/plugin_gem_api_version.patch    |   13 -
- .../servers/web-apps/discourse/plugins/README |    4 -
- .../discourse/plugins/all-plugins.nix         |   13 -
- .../discourse-bbcode-color/default.nix        |   21 -
- .../plugins/discourse-docs/default.nix        |   20 -
- .../plugins/discourse-events/Gemfile          |   14 -
- .../plugins/discourse-events/Gemfile.lock     |   38 -
- .../plugins/discourse-events/default.nix      |   22 -
- .../plugins/discourse-events/gemset.nix       |  107 -
- .../plugins/discourse-ldap-auth/Gemfile       |    8 -
- .../plugins/discourse-ldap-auth/Gemfile.lock  |   17 -
- .../plugins/discourse-ldap-auth/default.nix   |   23 -
- .../plugins/discourse-ldap-auth/gemset.nix    |   32 -
- .../plugins/discourse-prometheus/Gemfile      |    6 -
- .../plugins/discourse-prometheus/Gemfile.lock |   15 -
- .../plugins/discourse-prometheus/default.nix  |   29 -
- .../plugins/discourse-prometheus/gemset.nix   |   23 -
- .../discourse-prometheus/no-git-version.patch |   34 -
- .../prometheus_exporter_version               |    1 -
- .../spec-import-fix-abi-version.patch         |   16 -
- .../discourse-saved-searches/default.nix      |   20 -
- .../discourse-yearly-review/default.nix       |   21 -
- .../resolve_generated_assets_symlink.patch    |   13 -
- .../web-apps/discourse/rubyEnv/Gemfile        |  322 --
- .../web-apps/discourse/rubyEnv/Gemfile.lock   | 1377 ------
- .../web-apps/discourse/rubyEnv/gemset.nix     | 4263 -----------------
- .../discourse/safe-exec-from-nix-store.patch  |   15 -
- .../sass_embedded_vendored_dart_sass.patch    |   26 -
- pkgs/servers/web-apps/discourse/update.py     |  510 --
- .../web-apps/discourse/vips-socket-path.patch |   23 -
- .../discourse/voice-plugin-assets.patch       |   38 -
- pkgs/top-level/all-packages.nix               |    2 -
- 85 files changed, 7945 insertions(+), 7947 deletions(-)
- create mode 100644 pkgs/by-name/di/discourse/action_mailer_ca_cert.patch
- create mode 100644 pkgs/by-name/di/discourse/admin_create.patch
- create mode 100644 pkgs/by-name/di/discourse/assets_rake_command.patch
- create mode 100644 pkgs/by-name/di/discourse/auto_generated_path.patch
- create mode 100644 pkgs/by-name/di/discourse/how_to_update.md
- create mode 100644 pkgs/by-name/di/discourse/include-precompiled-bundles.patch
- create mode 100644 pkgs/by-name/di/discourse/live-plugin-assets.patch
- create mode 100644 pkgs/by-name/di/discourse/nixos_defaults.patch
- create mode 100644 pkgs/by-name/di/discourse/notification_email.patch
- create mode 100644 pkgs/by-name/di/discourse/optimize-image-fix.patch
- create mode 100644 pkgs/by-name/di/discourse/package.nix
- create mode 100644 pkgs/by-name/di/discourse/plugin_gem_api_version.patch
- create mode 100644 pkgs/by-name/di/discourse/plugins/README
- create mode 100644 pkgs/by-name/di/discourse/plugins/all-plugins.nix
- create mode 100644 pkgs/by-name/di/discourse/plugins/discourse-bbcode-color/default.nix
- create mode 100644 pkgs/by-name/di/discourse/plugins/discourse-docs/default.nix
- create mode 100644 pkgs/by-name/di/discourse/plugins/discourse-events/Gemfile
- create mode 100644 pkgs/by-name/di/discourse/plugins/discourse-events/Gemfile.lock
- create mode 100644 pkgs/by-name/di/discourse/plugins/discourse-events/default.nix
- create mode 100644 pkgs/by-name/di/discourse/plugins/discourse-events/gemset.nix
- create mode 100644 pkgs/by-name/di/discourse/plugins/discourse-ldap-auth/Gemfile
- create mode 100644 pkgs/by-name/di/discourse/plugins/discourse-ldap-auth/Gemfile.lock
- create mode 100644 pkgs/by-name/di/discourse/plugins/discourse-ldap-auth/default.nix
- create mode 100644 pkgs/by-name/di/discourse/plugins/discourse-ldap-auth/gemset.nix
- create mode 100644 pkgs/by-name/di/discourse/plugins/discourse-prometheus/Gemfile
- create mode 100644 pkgs/by-name/di/discourse/plugins/discourse-prometheus/Gemfile.lock
- create mode 100644 pkgs/by-name/di/discourse/plugins/discourse-prometheus/default.nix
- create mode 100644 pkgs/by-name/di/discourse/plugins/discourse-prometheus/gemset.nix
- create mode 100644 pkgs/by-name/di/discourse/plugins/discourse-prometheus/no-git-version.patch
- create mode 100644 pkgs/by-name/di/discourse/plugins/discourse-prometheus/prometheus_exporter_version
- create mode 100644 pkgs/by-name/di/discourse/plugins/discourse-prometheus/spec-import-fix-abi-version.patch
- create mode 100644 pkgs/by-name/di/discourse/plugins/discourse-saved-searches/default.nix
- create mode 100644 pkgs/by-name/di/discourse/plugins/discourse-yearly-review/default.nix
- create mode 100644 pkgs/by-name/di/discourse/resolve_generated_assets_symlink.patch
- create mode 100644 pkgs/by-name/di/discourse/rubyEnv/Gemfile
- create mode 100644 pkgs/by-name/di/discourse/rubyEnv/Gemfile.lock
- create mode 100644 pkgs/by-name/di/discourse/rubyEnv/gemset.nix
- create mode 100644 pkgs/by-name/di/discourse/safe-exec-from-nix-store.patch
- create mode 100644 pkgs/by-name/di/discourse/sass_embedded_vendored_dart_sass.patch
- create mode 100755 pkgs/by-name/di/discourse/update.py
- create mode 100644 pkgs/by-name/di/discourse/vips-socket-path.patch
- create mode 100644 pkgs/by-name/di/discourse/voice-plugin-assets.patch
- delete mode 100644 pkgs/servers/web-apps/discourse/action_mailer_ca_cert.patch
- delete mode 100644 pkgs/servers/web-apps/discourse/admin_create.patch
- delete mode 100644 pkgs/servers/web-apps/discourse/assets_rake_command.patch
- delete mode 100644 pkgs/servers/web-apps/discourse/auto_generated_path.patch
- delete mode 100644 pkgs/servers/web-apps/discourse/default.nix
- delete mode 100644 pkgs/servers/web-apps/discourse/how_to_update.md
- delete mode 100644 pkgs/servers/web-apps/discourse/include-precompiled-bundles.patch
- delete mode 100644 pkgs/servers/web-apps/discourse/live-plugin-assets.patch
- delete mode 100644 pkgs/servers/web-apps/discourse/nixos_defaults.patch
- delete mode 100644 pkgs/servers/web-apps/discourse/notification_email.patch
- delete mode 100644 pkgs/servers/web-apps/discourse/optimize-image-fix.patch
- delete mode 100644 pkgs/servers/web-apps/discourse/plugin_gem_api_version.patch
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/README
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/all-plugins.nix
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-bbcode-color/default.nix
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-docs/default.nix
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-events/Gemfile
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-events/Gemfile.lock
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-events/default.nix
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-events/gemset.nix
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-ldap-auth/Gemfile
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-ldap-auth/Gemfile.lock
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-ldap-auth/default.nix
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-ldap-auth/gemset.nix
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/Gemfile
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/Gemfile.lock
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/default.nix
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/gemset.nix
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/no-git-version.patch
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/prometheus_exporter_version
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/spec-import-fix-abi-version.patch
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-saved-searches/default.nix
- delete mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-yearly-review/default.nix
- delete mode 100644 pkgs/servers/web-apps/discourse/resolve_generated_assets_symlink.patch
- delete mode 100644 pkgs/servers/web-apps/discourse/rubyEnv/Gemfile
- delete mode 100644 pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
- delete mode 100644 pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix
- delete mode 100644 pkgs/servers/web-apps/discourse/safe-exec-from-nix-store.patch
- delete mode 100644 pkgs/servers/web-apps/discourse/sass_embedded_vendored_dart_sass.patch
- delete mode 100755 pkgs/servers/web-apps/discourse/update.py
- delete mode 100644 pkgs/servers/web-apps/discourse/vips-socket-path.patch
- delete mode 100644 pkgs/servers/web-apps/discourse/voice-plugin-assets.patch
+ pkgs/by-name/di/discourseAllPlugins/package.nix | 8 ++++++++
+ pkgs/top-level/all-packages.nix                 | 4 ----
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/di/discourseAllPlugins/package.nix
 
-[nixlore: this patch is 499711 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/by-name/di/discourse/action_mailer_ca_cert.patch b/pkgs/by-name/di/discourse/action_mailer_ca_cert.patch
-diff --git a/pkgs/by-name/di/discourse/admin_create.patch b/pkgs/by-name/di/discourse/admin_create.patch
-diff --git a/pkgs/by-name/di/discourse/assets_rake_command.patch b/pkgs/by-name/di/discourse/assets_rake_command.patch
-diff --git a/pkgs/by-name/di/discourse/auto_generated_path.patch b/pkgs/by-name/di/discourse/auto_generated_path.patch
-diff --git a/pkgs/by-name/di/discourse/how_to_update.md b/pkgs/by-name/di/discourse/how_to_update.md
-diff --git a/pkgs/by-name/di/discourse/include-precompiled-bundles.patch b/pkgs/by-name/di/discourse/include-precompiled-bundles.patch
-diff --git a/pkgs/by-name/di/discourse/live-plugin-assets.patch b/pkgs/by-name/di/discourse/live-plugin-assets.patch
-diff --git a/pkgs/by-name/di/discourse/nixos_defaults.patch b/pkgs/by-name/di/discourse/nixos_defaults.patch
-diff --git a/pkgs/by-name/di/discourse/notification_email.patch b/pkgs/by-name/di/discourse/notification_email.patch
-diff --git a/pkgs/by-name/di/discourse/optimize-image-fix.patch b/pkgs/by-name/di/discourse/optimize-image-fix.patch
-diff --git a/pkgs/by-name/di/discourse/package.nix b/pkgs/by-name/di/discourse/package.nix
-diff --git a/pkgs/by-name/di/discourse/plugin_gem_api_version.patch b/pkgs/by-name/di/discourse/plugin_gem_api_version.patch
-diff --git a/pkgs/by-name/di/discourse/plugins/README b/pkgs/by-name/di/discourse/plugins/README
-diff --git a/pkgs/by-name/di/discourse/plugins/all-plugins.nix b/pkgs/by-name/di/discourse/plugins/all-plugins.nix
-diff --git a/pkgs/by-name/di/discourse/plugins/discourse-bbcode-color/default.nix b/pkgs/by-name/di/discourse/plugins/discourse-bbcode-color/default.nix
-diff --git a/pkgs/by-name/di/discourse/plugins/discourse-docs/default.nix b/pkgs/by-name/di/discourse/plugins/discourse-docs/default.nix
-diff --git a/pkgs/by-name/di/discourse/plugins/discourse-events/Gemfile b/pkgs/by-name/di/discourse/plugins/discourse-events/Gemfile
-diff --git a/pkgs/by-name/di/discourse/plugins/discourse-events/Gemfile.lock b/pkgs/by-name/di/discourse/plugins/discourse-events/Gemfile.lock
-diff --git a/pkgs/by-name/di/discourse/plugins/discourse-events/default.nix b/pkgs/by-name/di/discourse/plugins/discourse-events/default.nix
-diff --git a/pkgs/by-name/di/discourse/plugins/discourse-events/gemset.nix b/pkgs/by-name/di/discourse/plugins/discourse-events/gemset.nix
-diff --git a/pkgs/by-name/di/discourse/plugins/discourse-ldap-auth/Gemfile b/pkgs/by-name/di/discourse/plugins/discourse-ldap-auth/Gemfile
-diff --git a/pkgs/by-name/di/discourse/plugins/discourse-ldap-auth/Gemfile.lock b/pkgs/by-name/di/discourse/plugins/discourse-ldap-auth/Gemfile.lock
-diff --git a/pkgs/by-name/di/discourse/plugins/discourse-ldap-auth/default.nix b/pkgs/by-name/di/discourse/plugins/discourse-ldap-auth/default.nix
-diff --git a/pkgs/by-name/di/discourse/plugins/discourse-ldap-auth/gemset.nix b/pkgs/by-name/di/discourse/plugins/discourse-ldap-auth/gemset.nix
-diff --git a/pkgs/by-name/di/discourse/plugins/discourse-prometheus/Gemfile b/pkgs/by-name/di/discourse/plugins/discourse-prometheus/Gemfile
-diff --git a/pkgs/by-name/di/discourse/plugins/discourse-prometheus/Gemfile.lock b/pkgs/by-name/di/discourse/plugins/discourse-prometheus/Gemfile.lock
-diff --git a/pkgs/by-name/di/discourse/plugins/discourse-prometheus/default.nix b/pkgs/by-name/di/discourse/plugins/discourse-prometheus/default.nix
-diff --git a/pkgs/by-name/di/discourse/plugins/discourse-prometheus/gemset.nix b/pkgs/by-name/di/discourse/plugins/discourse-prometheus/gemset.nix
-diff --git a/pkgs/by-name/di/discourse/plugins/discourse-prometheus/no-git-version.patch b/pkgs/by-name/di/discourse/plugins/discourse-prometheus/no-git-version.patch
-diff --git a/pkgs/by-name/di/discourse/plugins/discourse-prometheus/prometheus_exporter_version b/pkgs/by-name/di/discourse/plugins/discourse-prometheus/prometheus_exporter_version
-diff --git a/pkgs/by-name/di/discourse/plugins/discourse-prometheus/spec-import-fix-abi-version.patch b/pkgs/by-name/di/discourse/plugins/discourse-prometheus/spec-import-fix-abi-version.patch
-diff --git a/pkgs/by-name/di/discourse/plugins/discourse-saved-searches/default.nix b/pkgs/by-name/di/discourse/plugins/discourse-saved-searches/default.nix
-diff --git a/pkgs/by-name/di/discourse/plugins/discourse-yearly-review/default.nix b/pkgs/by-name/di/discourse/plugins/discourse-yearly-review/default.nix
-diff --git a/pkgs/by-name/di/discourse/resolve_generated_assets_symlink.patch b/pkgs/by-name/di/discourse/resolve_generated_assets_symlink.patch
-diff --git a/pkgs/by-name/di/discourse/rubyEnv/Gemfile b/pkgs/by-name/di/discourse/rubyEnv/Gemfile
-diff --git a/pkgs/by-name/di/discourse/rubyEnv/Gemfile.lock b/pkgs/by-name/di/discourse/rubyEnv/Gemfile.lock
-diff --git a/pkgs/by-name/di/discourse/rubyEnv/gemset.nix b/pkgs/by-name/di/discourse/rubyEnv/gemset.nix
-diff --git a/pkgs/by-name/di/discourse/safe-exec-from-nix-store.patch b/pkgs/by-name/di/discourse/safe-exec-from-nix-store.patch
-diff --git a/pkgs/by-name/di/discourse/sass_embedded_vendored_dart_sass.patch b/pkgs/by-name/di/discourse/sass_embedded_vendored_dart_sass.patch
-diff --git a/pkgs/by-name/di/discourse/update.py b/pkgs/by-name/di/discourse/update.py
-diff --git a/pkgs/by-name/di/discourse/vips-socket-path.patch b/pkgs/by-name/di/discourse/vips-socket-path.patch
-diff --git a/pkgs/by-name/di/discourse/voice-plugin-assets.patch b/pkgs/by-name/di/discourse/voice-plugin-assets.patch
-diff --git a/pkgs/servers/web-apps/discourse/action_mailer_ca_cert.patch b/pkgs/servers/web-apps/discourse/action_mailer_ca_cert.patch
-diff --git a/pkgs/servers/web-apps/discourse/admin_create.patch b/pkgs/servers/web-apps/discourse/admin_create.patch
-diff --git a/pkgs/servers/web-apps/discourse/assets_rake_command.patch b/pkgs/servers/web-apps/discourse/assets_rake_command.patch
-diff --git a/pkgs/servers/web-apps/discourse/auto_generated_path.patch b/pkgs/servers/web-apps/discourse/auto_generated_path.patch
-diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
-diff --git a/pkgs/servers/web-apps/discourse/how_to_update.md b/pkgs/servers/web-apps/discourse/how_to_update.md
-diff --git a/pkgs/servers/web-apps/discourse/include-precompiled-bundles.patch b/pkgs/servers/web-apps/discourse/include-precompiled-bundles.patch
-diff --git a/pkgs/servers/web-apps/discourse/live-plugin-assets.patch b/pkgs/servers/web-apps/discourse/live-plugin-assets.patch
-diff --git a/pkgs/servers/web-apps/discourse/nixos_defaults.patch b/pkgs/servers/web-apps/discourse/nixos_defaults.patch
-diff --git a/pkgs/servers/web-apps/discourse/notification_email.patch b/pkgs/servers/web-apps/discourse/notification_email.patch
-diff --git a/pkgs/servers/web-apps/discourse/optimize-image-fix.patch b/pkgs/servers/web-apps/discourse/optimize-image-fix.patch
-diff --git a/pkgs/servers/web-apps/discourse/plugin_gem_api_version.patch b/pkgs/servers/web-apps/discourse/plugin_gem_api_version.patch
-diff --git a/pkgs/servers/web-apps/discourse/plugins/README b/pkgs/servers/web-apps/discourse/plugins/README
-diff --git a/pkgs/servers/web-apps/discourse/plugins/all-plugins.nix b/pkgs/servers/web-apps/discourse/plugins/all-plugins.nix
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-bbcode-color/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-bbcode-color/default.nix
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-docs/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-docs/default.nix
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-events/Gemfile b/pkgs/servers/web-apps/discourse/plugins/discourse-events/Gemfile
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-events/Gemfile.lock b/pkgs/servers/web-apps/discourse/plugins/discourse-events/Gemfile.lock
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-events/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-events/default.nix
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-events/gemset.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-events/gemset.nix
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-ldap-auth/Gemfile b/pkgs/servers/web-apps/discourse/plugins/discourse-ldap-auth/Gemfile
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-ldap-auth/Gemfile.lock b/pkgs/servers/web-apps/discourse/plugins/discourse-ldap-auth/Gemfile.lock
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-ldap-auth/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-ldap-auth/default.nix
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-ldap-auth/gemset.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-ldap-auth/gemset.nix
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/Gemfile b/pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/Gemfile
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/Gemfile.lock b/pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/Gemfile.lock
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/default.nix
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/gemset.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/gemset.nix
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/no-git-version.patch b/pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/no-git-version.patch
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/prometheus_exporter_version b/pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/prometheus_exporter_version
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/spec-import-fix-abi-version.patch b/pkgs/servers/web-apps/discourse/plugins/discourse-prometheus/spec-import-fix-abi-version.patch
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-saved-searches/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-saved-searches/default.nix
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-yearly-review/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-yearly-review/default.nix
-diff --git a/pkgs/servers/web-apps/discourse/resolve_generated_assets_symlink.patch b/pkgs/servers/web-apps/discourse/resolve_generated_assets_symlink.patch
-diff --git a/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile b/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile
-diff --git a/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock b/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
-diff --git a/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix b/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix
-diff --git a/pkgs/servers/web-apps/discourse/safe-exec-from-nix-store.patch b/pkgs/servers/web-apps/discourse/safe-exec-from-nix-store.patch
-diff --git a/pkgs/servers/web-apps/discourse/sass_embedded_vendored_dart_sass.patch b/pkgs/servers/web-apps/discourse/sass_embedded_vendored_dart_sass.patch
-diff --git a/pkgs/servers/web-apps/discourse/update.py b/pkgs/servers/web-apps/discourse/update.py
-diff --git a/pkgs/servers/web-apps/discourse/vips-socket-path.patch b/pkgs/servers/web-apps/discourse/vips-socket-path.patch
-diff --git a/pkgs/servers/web-apps/discourse/voice-plugin-assets.patch b/pkgs/servers/web-apps/discourse/voice-plugin-assets.patch
+diff --git a/pkgs/by-name/di/discourseAllPlugins/package.nix b/pkgs/by-name/di/discourseAllPlugins/package.nix
+new file mode 100644
+index 000000000000..b2fd27a27404
+--- /dev/null
++++ b/pkgs/by-name/di/discourseAllPlugins/package.nix
+@@ -0,0 +1,8 @@
++{
++  lib,
++  discourse,
++}:
++
++discourse.override {
++  plugins = lib.filter (p: p ? pluginName) (builtins.attrValues discourse.plugins);
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/ab35bc619a2339d77641661f5c3e610c3d7f509c.patch
+index 5103bdf36c47..01e56506a886 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1405,10 +1405,6 @@ with pkgs;
+ 
+   datasette = with python3Packages; toPythonApplication datasette;
+ 
+-  discourseAllPlugins = discourse.override {
+-    plugins = lib.filter (p: p ? pluginName) (builtins.attrValues discourse.plugins);
+-  };
+-
+   inherit (ocamlPackages) dot-merlin-reader;
+ 
+   inherit (ocamlPackages) dune-release;
