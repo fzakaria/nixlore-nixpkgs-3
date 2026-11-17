@@ -1,99 +1,40 @@
-From: "joe-saronic" <joe-saronic@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{mcap,mcap-protobuf-support}: init
-Date: Fri, 18 Dec 2026 06:23:49 +0000
-Message-ID: <560364.c7832251576@nixpkgs.nixlore.dev>
-In-Reply-To: <560364@nixpkgs.nixlore.dev>
-References: <560364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] srtp: 2.8.1 -> 2.8.2
+Date: Tue, 17 Nov 2026 21:07:30 +0000
+Message-ID: <589637.patch.7118594e62aa@nixpkgs.nixlore.dev>
+In-Reply-To: <589637@nixpkgs.nixlore.dev>
+References: <589637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364#issuecomment-7832251576
-X-GitHub-Login: joe-saronic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589637/commits/7118594e62aa728974ba1bb72e59e7f2f512c18a
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261117210730.Fts4PC2iF_tUQCfBElhQXDWhrEsp9eiVVcB7tGyPsnw@z>
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 560364`
-Commit: `f6c8d82b854015691c12bacf060e5f82cf018c6a`
-
+Changes: https://github.com/cisco/libsrtp/compare/v2.8.1...v2.8.2
 ---
-### `x86_64-linux`
+ pkgs/by-name/sr/srtp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  ❌ 4 packages failed to build:
-
-- python313Packages.mcap
-- python314Packages.mcap-protobuf-support
-- python314Packages.mcap
-- python313Packages.mcap-protobuf-support
-
----
-
-Error logs: `x86_64-linux`
-
-python313Packages.mcap
-<pre>      item.funcargs = None  # type: ignore[attr-defined]
-      ^^^^^^^^^^^^^
-  OSError: [Errno 9] Bad file descriptor
-
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
-
-tests/test_reader.py::test_explicit_time_range_bounds[SeekingReader]
-tests/test_reader.py::test_explicit_time_range_bounds[NonSeekingReader]
-  /build/source/python/mcap/tests/test_reader.py:168: DeprecationWarning: start_time is deprecated; use starting_at (inclusive) or starting_after (exclusive) instead
-    return sum(1 for _ in reader.iter_messages(**kwargs))
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 113 passed, 4 warnings in 0.21s ========================
-Finished executing pytestCheckPhase
-Running phase: pytestcachePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;pytestcachePhase&quot;}
-Running phase: pytestRemoveBytecodePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;pytestRemoveBytecodePhase&quot;}</pre>
-
-python314Packages.mcap-protobuf-support
-<pre>cachedir: .pytest_cache
-rootdir: /build/source/python/mcap-protobuf-support
-configfile: pyproject.toml
-collected 8 items
-
-tests/test_decoder.py::test_protobuf_decoder PASSED                      [ 12%]
-tests/test_decoder.py::test_with_disordered_file_descriptors PASSED      [ 25%]
-tests/test_decoder.py::test_decode_twice PASSED                          [ 37%]
-tests/test_writer.py::test_write_one PASSED                              [ 50%]
-tests/test_writer.py::test_write_wrong_schema PASSED                     [ 62%]
-tests/test_writer.py::test_write_metadata PASSED                         [ 75%]
-tests/test_writer.py::test_write_attachment PASSED                       [ 87%]
-tests/test_writer.py::test_write_custom_profile PASSED                   [100%]
-
-============================== 8 passed in 0.04s ===============================
-Finished executing pytestCheckPhase
-Running phase: pytestcachePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;pytestcachePhase&quot;}
-Running phase: pytestRemoveBytecodePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;pytestRemoveBytecodePhase&quot;}</pre>
-
-python314Packages.mcap
-<pre>    File &quot;/nix/store/cm4248xb5la4y4vmz5bb808g3plgnjdv-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/runner.py&quot;, line 150, in runtestprotocol
-      item.funcargs = None  # type: ignore[attr-defined]
-      ^^^^^^^^^^^^^
-  OSError: [Errno 9] Bad file descriptor
-
-    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
-
-tests/test_reader.py::test_explicit_time_range_bounds[SeekingReader]
-tests/test_reader.py::test_explicit_time_range_bounds[NonSeekingReader]
-  /build/source/python/mcap/tests/test_reader.py:168: DeprecationWarning: start_time is deprecated; use starting_at (inclusive) or starting_after (exclusive) instead
-    return sum(1 for _ in reader.iter_messages(**kwargs))
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 113 passed, 4 warnings in 0.22s ========================
-Finished executing pytestCheckPhase
-Running phase: pytestcachePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;pytestcachePhase&quot;}
-Running phase: pytestRemoveBytecodePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;pytestRemoveBytecodePhase&quot;}</pre>
+diff --git a/pkgs/by-name/sr/srtp/package.nix b/pkgs/by-name/sr/srtp/package.nix
+index af35dd735ac6..69a0cb37ce44 100644
+--- a/pkgs/by-name/sr/srtp/package.nix
++++ b/pkgs/by-name/sr/srtp/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libsrtp";
+-  version = "2.8.1";
++  version = "2.8.2";
+ 
+   src = fetchFromGitHub {
+     owner = "cisco";
+     repo = "libsrtp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-kLuz3gPVDhm1fzcrXL4xky+hrTprJbcxgQCyb4nVThQ=";
++    hash = "sha256-d4PMMtIMd5mRuJs60OyY5Rlf2DYYjLP+ZyjBmoygzYU=";
+   };
+ 
+   outputs = [
