@@ -1,159 +1,60 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "crimeminister" <crimeminister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alive2: fix build and enable checks
-Date: Mon, 28 Dec 2026 04:17:06 +0000
-Message-ID: <608292.c8138872324@nixpkgs.nixlore.dev>
-In-Reply-To: <608292@nixpkgs.nixlore.dev>
-References: <608292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] jolt: init at 0.8.37
+Date: Tue, 17 Nov 2026 02:22:50 +0000
+Message-ID: <589285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608292#issuecomment-8138872324
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589285
+X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261117022250.5oH5xzrEJa_48TXvr1lhPsPRZAAq9405VvwjNlsx3WE@z>
 
-## :white_check_mark: `npb` result for [#608292](https://github.com/NixOS/nixpkgs/pull/608292)
+Initial packaging of [Jolt](https://github.com/jolt-lang/jolt) (`0.8.37`), a Clojure implementation on Chez Scheme, along with a `programs.jolt` NixOS module and NixOS VM test.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/52219630599/attempts/1
+Changes included:
+- `maintainers: add yogthos` (`maintainers/maintainer-list.nix`)
+  - Adds `@yogthos` to `maintainers/maintainer-list.nix` and lists them as a maintainer alongside `@crimeminister` on both the `jolt` package and `programs.jolt` NixOS module.
+- `jolt: init at 0.8.37` (`pkgs/by-name/jo/jolt/package.nix`)
+  - Builds `jolt` from `v0.8.37` using `chez`, wraps runtime dependencies (`git`, `unzip`, `openssl`, `cacert`), and enables `versionCheckHook`.
+- `nixos/jolt: init module (`nixos/modules/programs/jolt.nix`, `nixos/modules/module-list.nix`, `nixos/tests/jolt.nix`, `nixos/tests/all-tests.nix`)
+  - Adds `programs.jolt` with `enable`, `package`, `extraPackages`, and `chezPackage` (`JOLT_CHEZ`) options, plus a NixOS test verifying `jolt --version` and `JOLT_CHEZ`.
+- `nixos/doc/rl-2611: add programs.jolt` (`nixos/doc/manual/release-notes/rl-2611.section.md`)
+  - Documents the new `programs.jolt` module in the 26.11 NixOS release notes.
 
-#### [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · bd26482d24fcfac3d7e297de9df7768ff70061fe → bd26482d24fcfac3d7e297de9df7768ff70061fe\* (`aarch64-linux`, `x86_64-linux`)
+## Things done
 
-Expand this for more info
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [NixOS tests] in [nixos/tests].
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-To reproduce this, run:
-```sh
-npb -s aarch64-linux -s x86_64-linux --base bd26482d24fcfac3d7e297de9df7768ff70061fe --head bd26482d24fcfac3d7e297de9df7768ff70061fe --patch /dev/stdin <<'PATCH'
-diff --git a/pkgs/by-name/al/alive2/package.nix b/pkgs/by-name/al/alive2/package.nix
-index 907b2201746cfacebdd04d1f03380bf43ad296f7..8781f517cc8dc0f1802d8bf978f1a4fe7df5c813 100644
---- a/pkgs/by-name/al/alive2/package.nix
-+++ b/pkgs/by-name/al/alive2/package.nix
-@@ -1,20 +1,33 @@
- {
-   lib,
--  clangStdenv,
-+  llvmPackages_21,
-   fetchFromGitHub,
-   re2c,
-   z3,
-   hiredis,
--  llvm,
-   cmake,
-   ninja,
-+  perl,
-+  python3,
-   nix-update-script,
- }:
--
--clangStdenv.mkDerivation (finalAttrs: {
-+let
-+  # pin to llvm_21 as alive2 v21 fails tests on llvm >= 22
-+  # unpin when updating to a release matching default llvmPackages
-+  # when bumping to an unstable commit before the next release:
-+  # - for llvm 22: rev 0dc2be5f passes all checks unpatched
-+  # - for llvm 23: rev a68009c9 passes all checks with following patches applied:
-+  #   - c5619c8a (null splat value conversion fix)
-+  #   - the ParamAttrs::NoFree part of 168974ae (omit NoFreeObj as it was added in llvm 24)
-+  llvmPackages = llvmPackages_21;
-+in
-+llvmPackages.stdenv.mkDerivation (finalAttrs: {
-   pname = "alive2";
-   version = "21.0";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "AliveToolkit";
-     repo = "alive2";
-@@ -27,12 +40,12 @@ clangStdenv.mkDerivation (finalAttrs: {
-     ninja
-     re2c
-   ];
-+
-   buildInputs = [
-     z3
-     hiredis
--    llvm
-+    llvmPackages.llvm
-   ];
--  strictDeps = true;
- 
-   cmakeFlags = [
-     (lib.cmakeFeature "BUILD_TV" "1")
-@@ -42,24 +55,40 @@ clangStdenv.mkDerivation (finalAttrs: {
-     substituteInPlace CMakeLists.txt \
-       --replace-fail '-Werror' "" \
-       --replace-fail 'find_package(Git REQUIRED)' ""
-+    substituteInPlace scripts/alivecc.in \
-+      --replace-fail '@LLVM_BINARY_DIR@/bin/clang' '${lib.getExe' llvmPackages.stdenv.cc "clang"}'
-+    substituteInPlace scripts/opt-alive.sh.in \
-+      --replace-fail '@LLVM_BINARY_DIR@/bin/opt' '${lib.getExe' llvmPackages.llvm "opt"}'
-   '';
- 
-   env = {
-     ALIVE2_HOME = "$PWD";
--    LLVM2_HOME = "${llvm}";
-+    LLVM2_HOME = "${llvmPackages.llvm}";
-     LLVM2_BUILD = "$LLVM2_HOME/build";
-   };
- 
-+  preConfigure = ''
-+    cmakeFlagsArray+=("-DTEST_NTHREADS=$NIX_BUILD_CORES")
-+  '';
-+
-   preBuild = ''
-     mkdir -p build
-   '';
- 
-+  doCheck = true;
-+  checkTarget = "check";
-+  nativeCheckInputs = [
-+    perl
-+    python3
-+  ];
-+  preCheck = ''
-+    patchShebangs opt-alive-test.sh alivecc alive++
-+  '';
-+
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out/bin
--    cp alive $out/bin/
--    cp alive-jobserver $out/bin/
--    cp alive-tv $out/bin/
-+    cp alive alive-jobserver alive-tv $out/bin/
-     rm -rf $out/bin/CMakeFiles $out/bin/*.o
-     runHook postInstall
-   '';
-@@ -71,8 +100,8 @@ clangStdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/AliveToolkit/alive2";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.all;
-+    mainProgram = "alive";
-     maintainers = with lib.maintainers; [ shogo ];
-     teams = [ lib.teams.ngi ];
--    mainProgram = "alive";
-   };
- })
-PATCH
-```
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-❌ → ✅ · 1 package
-- `alive2`
-
----
-
----
-### `x86_64-linux`
-
-❌ → ✅ · 1 package
-- `alive2`
+GitHub: https://github.com/NixOS/nixpkgs/pull/589285
+base-commit: 44ba04e6d1e86b2fd59908b6e15ae9dc67504fd0
