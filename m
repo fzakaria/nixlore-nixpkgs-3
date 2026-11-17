@@ -1,56 +1,72 @@
-From: "benjaminbugl" <benjaminbugl@users.noreply.github.com>
+From: "BUGL Benjamin / EVVA Wien" <b.bugl@evva.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fetchurl: Add resumable flag
-Date: Tue, 17 Nov 2026 13:01:45 +0000
-Message-ID: <589505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetchurl: Add resumable flag
+Date: Tue, 17 Nov 2026 13:01:46 +0000
+Message-ID: <589505.patch.4b6d66e037ff@nixpkgs.nixlore.dev>
+In-Reply-To: <589505@nixpkgs.nixlore.dev>
+References: <589505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589505/commits/4b6d66e037ffe6ebc5fbd6237185704c887d1b30
 X-GitHub-Login: benjaminbugl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261117130145.xWbuqzNUoG2LdTkfpbNAMwd3JswDxrhnGIOhoC3A_HE@z>
-
-curl fails when the flags `--data` and `--continue-at` are present. This breaks the `segger-jlink` package, as it is necessary to add `--data` for the download to succeed. Adding a normally `true` `resumable` flag to `fetchurl` does not change the default behavior but makes it possible to fix the aforementioned issue with `segger-jlink` in the future.
-
-See issue https://github.com/NixOS/nixpkgs/issues/580434
-
-Quick note: `--continue-at` was add twice in `fetchurl`, once in the curl command array and once at the curl call in the short form `-C -`. I had to obviously remove both of them.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261117130146.dE5Q2lz22ej3lqpH5xnzvIPCWEiuHbR7284d3qhaMjg@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589505
-base-commit: 279d7c5711ac6f787ac265d1e38edc702a2c42a3
+ pkgs/build-support/fetchurl/builder.sh  | 7 +++++--
+ pkgs/build-support/fetchurl/default.nix | 4 ++++
+ 2 files changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
+index 9a5a8e2f7987..44edcbc049fc 100644
+--- a/pkgs/build-support/fetchurl/builder.sh
++++ b/pkgs/build-support/fetchurl/builder.sh
+@@ -27,12 +27,15 @@ curl=(
+     --max-redirs 20
+     --retry 3
+     --retry-all-errors
+-    --continue-at -
+     --disable-epsv
+     --cookie-jar cookies
+     --user-agent "curl/$curlVersion Nixpkgs/$nixpkgsVersion"
+ )
+ 
++if [[ "$resumable" == "1" ]]; then
++  curl+=(--continue-at -)
++fi
++
+ if ! [ -f "$SSL_CERT_FILE" ]; then
+     curl+=(--insecure)
+ fi
+@@ -63,7 +66,7 @@ tryDownload() {
+     # if we get error code 18, resume partial download
+     while [ "$curlexit" -eq 18 ]; do
+        # keep this inside an if statement, since on failure it doesn't abort the script
+-       if "${curl[@]}" -C - --fail "$url" --output "$target" 2> >(tr '\r' '\n'); then
++       if "${curl[@]}" --fail "$url" --output "$target" 2> >(tr '\r' '\n'); then
+           success=1
+           break
+        else
+diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+index 0fff1c5861e0..54e836dff176 100644
+--- a/pkgs/build-support/fetchurl/default.nix
++++ b/pkgs/build-support/fetchurl/default.nix
+@@ -196,6 +196,9 @@ lib.extendMkDerivation {
+       # If true, set executable bit on downloaded file
+       executable ? false,
+ 
++      # Make download resumable
++      resumable ? true,
++
+       # If set, don't download the file, but write a list of all possible
+       # URLs (resulting from resolving mirror:// URLs) to $out.
+       showURLs ? false,
+@@ -375,6 +378,7 @@ lib.extendMkDerivation {
+       inherit
+         curlOptsList
+         downloadToTemp
++        resumable
+         executable
+         mirrorsListFile
+         postFetch
