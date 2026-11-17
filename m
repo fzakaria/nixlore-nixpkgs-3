@@ -1,44 +1,35 @@
-From: "Twan" <1204923+tcoenraad@users.noreply.github.com>
+From: "NoobInTheNet" <NoobInTheNet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pgbackrest: 2.60.1 -> 2.60.2
-Date: Tue, 17 Nov 2026 08:06:41 +0000
-Message-ID: <589381.patch.961da838dd87@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pgbackrest: 2.58.0 -> 2.60.2
+Date: Tue, 17 Nov 2026 17:08:48 +0000
+Message-ID: <589381.c6955182056@nixpkgs.nixlore.dev>
 In-Reply-To: <589381@nixpkgs.nixlore.dev>
 References: <589381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589381/commits/961da838dd87862c494690e2da2d286d72f061da
-X-GitHub-Login: tcoenraad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589381#issuecomment-6955182056
+X-GitHub-Login: NoobInTheNet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261117170848.IHlnSr0El7X3VZxKHqgQ1zbB0bhpt-gCJW4QckD113Y@z>
 
-Changelog: https://github.com/pgbackrest/pgbackrest/releases/tag/release%2F2.60.2
+Thanks for this. I needed 2.60.1 on Linux, so I applied the same changes as an override on `nixos-26.05` and built for `aarch64-linux`. The build fails at the first generated file:
 
-Fixes the archive-async regression from 2.59.0 with several repositories
-(pgbackrest/pgbackrest#2927).
+```
+[1/196] Generating src/command/help/help.auto.c.inc with a custom command
+FAILED: [code=126] src/command/help/help.auto.c.inc
+/build/source/src/../build/build.py help --repo-path=../source/src/command/help/../../.. --build-path=.
+sh: /build/source/src/../build/build.py: /usr/bin/env: bad interpreter: No such file or directory
+```
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
----
- pkgs/by-name/pg/pgbackrest/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`build/build.py` starts with `#!/usr/bin/env python3`, and the Linux sandbox has no `/usr/bin/env`. The Darwin sandbox is looser, which is probably why it built there. The CI jobs here only evaluate the package on Linux, they do not build it.
 
-diff --git a/pkgs/by-name/pg/pgbackrest/package.nix b/pkgs/by-name/pg/pgbackrest/package.nix
-index 64d92d08addd..8e2a9e3052b9 100644
---- a/pkgs/by-name/pg/pgbackrest/package.nix
-+++ b/pkgs/by-name/pg/pgbackrest/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pgbackrest";
--  version = "2.60.1";
-+  version = "2.60.2";
- 
-   src = fetchFromGitHub {
-     owner = "pgbackrest";
-     repo = "pgbackrest";
-     tag = "release/${finalAttrs.version}";
--    hash = "sha256-F/BAvdmUhXavvj75IY7lN+WhK4o4WwSH5wrDOsYHQcw=";
-+    hash = "sha256-wIu8rKAIP2CM/UNLapOQLSwllrrEs1UTyHf+9cinZac=";
-   };
- 
-   strictDeps = true;
+This fixed it for me:
+
+```nix
+postPatch = ''
+  patchShebangs --build build/build.py
+'';
+```
+
+With that line the package builds on `aarch64-linux`, and `archive-push`, `stanza-create` and a WAL archive test against two posix repositories run fine with the result. I have not built `x86_64-linux` or run `nixosTests.pgbackrest`.
