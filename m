@@ -1,69 +1,60 @@
-From: "teheidoma" <teheidoma@proton.me>
+From: "crimeminister" <crimeminister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signoz-mcp-server: init at 1.3.0
-Date: Mon, 28 Dec 2026 04:11:45 +0000
-Message-ID: <608345.patch.0949a52c353f@nixpkgs.nixlore.dev>
-In-Reply-To: <608345@nixpkgs.nixlore.dev>
-References: <608345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] jolt: init at 0.8.29
+Date: Tue, 17 Nov 2026 02:22:50 +0000
+Message-ID: <589285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608345/commits/0949a52c353fbd77d3286e1ccfd5851f953e3fb7
-X-GitHub-Login: teheidoma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589285
+X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261117022250.f9TLtoW8lmTTuYBM9RrlRdspBlY7QyW2H3I7_xqPuzk@z>
+
+Initial packaging of [Jolt](https://github.com/jolt-lang/jolt) (`0.8.29`), a Clojure implementation on Chez Scheme, along with a `programs.jolt` NixOS module and NixOS VM test.
+
+Changes included:
+- `maintainers: add yogthos` (`maintainers/maintainer-list.nix`)
+  - Adds `@yogthos` to `maintainers/maintainer-list.nix` and lists them as a maintainer alongside `@crimeminister` on both the `jolt` package and `programs.jolt` NixOS module.
+- `jolt: init at 0.8.29` (`pkgs/by-name/jo/jolt/package.nix`)
+  - Builds `jolt` from `v0.8.29` using `chez`, wraps runtime dependencies (`git`, `unzip`, `openssl`, `cacert`), and enables `versionCheckHook`.
+- `nixos/jolt: init at 0.8.29` (`nixos/modules/programs/jolt.nix`, `nixos/tests/jolt.nix`)
+  - Adds `programs.jolt` with `enable`, `package`, `extraPackages`, and `chezPackage` (`JOLT_CHEZ`) options, plus a NixOS test verifying `jolt --version` and `JOLT_CHEZ`.
+- `nixos/doc/rl-2611: add programs.jolt` (`nixos/doc/manual/release-notes/rl-2611.section.md`)
+  - Documents the new `programs.jolt` module in the 26.11 NixOS release notes.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [NixOS tests] in [nixos/tests].
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/si/signoz-mcp-server/package.nix | 44 +++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/si/signoz-mcp-server/package.nix
-
-diff --git a/pkgs/by-name/si/signoz-mcp-server/package.nix b/pkgs/by-name/si/signoz-mcp-server/package.nix
-new file mode 100644
-index 000000000000..55cbc06eb134
---- /dev/null
-+++ b/pkgs/by-name/si/signoz-mcp-server/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+buildGoModule rec {
-+  pname = "signoz-mcp-server";
-+  version = "1.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "SigNoz";
-+    repo = "signoz-mcp-server";
-+    rev = "v${version}";
-+    hash = "sha256-das0e27nm94M+ZctANgdvOHTo/bsbpnglZbdMc9tfAk=";
-+  };
-+
-+  vendorHash = "sha256-OxfaStD5Wy9Q1BUvsJ7tiZrqt9kPaCV6YRpTZyRWPj4=";
-+
-+  subPackages = ["cmd/server"];
-+
-+  postInstall = ''
-+    mv "$out/bin/server" "$out/bin/signoz-mcp-server"
-+  '';
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X 'github.com/SigNoz/signoz-mcp-server/pkg/version.Version=v${version}'"
-+  ];
-+
-+  # keep release version ldflags out of test binaries (tests expect the default "dev" version)
-+  checkFlags = [
-+    "-ldflags="
-+  ];
-+
-+  meta = {
-+    description = "MCP server for SigNoz";
-+    homepage = "https://github.com/SigNoz/signoz-mcp-server";
-+    license = lib.licenses.asl20;
-+    mainProgram = "signoz-mcp-server";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    maintainers = ["teheidoma"];
-+  };
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/589285
+base-commit: 44ba04e6d1e86b2fd59908b6e15ae9dc67504fd0
