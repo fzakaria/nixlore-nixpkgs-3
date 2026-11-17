@@ -1,147 +1,145 @@
 From: "Robert Medeiros" <robert@crimeminister.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] jolt: init at 0.8.37
-Date: Tue, 17 Nov 2026 02:22:52 +0000
-Message-ID: <589285.patch.41c0b3996a49@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/jolt: init module
+Date: Tue, 17 Nov 2026 02:22:53 +0000
+Message-ID: <589285.patch.24f95bbd9049@nixpkgs.nixlore.dev>
 In-Reply-To: <589285@nixpkgs.nixlore.dev>
 References: <589285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589285/commits/41c0b3996a49f98be83bf7a559f048a2a1174a39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589285/commits/24f95bbd9049baf0890dab49b98be62bf9d83076
 X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jo/jolt/package.nix | 122 +++++++++++++++++++++++++++++++
- 1 file changed, 122 insertions(+)
- create mode 100644 pkgs/by-name/jo/jolt/package.nix
+ .../manual/release-notes/rl-2611.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/jolt.nix               | 47 +++++++++++++++++++
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/jolt.nix                          | 25 ++++++++++
+ 5 files changed, 76 insertions(+)
+ create mode 100644 nixos/modules/programs/jolt.nix
+ create mode 100644 nixos/tests/jolt.nix
 
-diff --git a/pkgs/by-name/jo/jolt/package.nix b/pkgs/by-name/jo/jolt/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 79d06bf703b8..156a8b1d7005 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -131,6 +131,8 @@
+ 
+ - [CastSponsorSkip](https://github.com/gabe565/CastSponsorSkip/), skips YouTube sponsorships (and sometimes ads) on all local Google Cast devices.
+ 
++- [Jolt](https://github.com/jolt-lang/jolt), a Clojure implementation on Chez Scheme. Available as [programs.jolt](#opt-programs.jolt.enable).
++
+ - [MinusPod](https://github.com/ttlequals0/MinusPod), a self-hosted server that removes ads from podcasts before you ever hit play. Available as [services.minuspod](#opt-services.minuspod.enable).
+ 
+ - [Stump](https://www.stumpapp.dev/), a free and open source comics, manga and digital book server with OPDS support. Available as [services.stump](#opt-services.stump.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 69be155851b4..455fbdf150c3 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -258,6 +258,7 @@
+   ./programs/iotop.nix
+   ./programs/jai-jail.nix
+   ./programs/java.nix
++  ./programs/jolt.nix
+   ./programs/joycond-cemuhook.nix
+   ./programs/k3b.nix
+   ./programs/k40-whisperer.nix
+diff --git a/nixos/modules/programs/jolt.nix b/nixos/modules/programs/jolt.nix
 new file mode 100644
-index 000000000000..ace545062561
+index 000000000000..ae233fbb74bd
 --- /dev/null
-+++ b/pkgs/by-name/jo/jolt/package.nix
-@@ -0,0 +1,122 @@
++++ b/nixos/modules/programs/jolt.nix
+@@ -0,0 +1,47 @@
 +{
++  config,
++  pkgs,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchurl,
-+  linkFarm,
-+  chez,
-+  makeWrapper,
-+  pkg-config,
-+  xxd,
-+  lz4,
-+  zlib,
-+  ncurses,
-+  openssl,
-+  cacert,
-+  git,
-+  unzip,
-+  libuuid,
-+  libiconv,
-+  versionCheckHook,
++  ...
 +}:
 +
 +let
-+  runtimePath = lib.makeBinPath [
-+    git
-+    unzip
-+  ];
-+  opensslLibraryPath = lib.makeLibraryPath [ openssl ];
-+  cacertFile = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-+  # Upstream no longer tracks host/chez/seed/{prelude,image}.ss; pre-fetch the
-+  # bootstrap seed pinned in host/chez/stage0.lock for offline reminting.
-+  stage0Rev = "51c7848807873f745da5e11c40a428dbc2dacbf3";
-+  stage0Dir = linkFarm "jolt-stage0" [
-+    {
-+      name = "prelude.ss";
-+      path = fetchurl {
-+        url = "https://raw.githubusercontent.com/jolt-lang/jolt/${stage0Rev}/host/chez/seed/prelude.ss";
-+        hash = "sha256-s4l1mz/4QXZ456vBH9eOKKngOIDE50Qgq6JLwIspBlY=";
-+      };
-+    }
-+    {
-+      name = "image.ss";
-+      path = fetchurl {
-+        url = "https://raw.githubusercontent.com/jolt-lang/jolt/${stage0Rev}/host/chez/seed/image.ss";
-+        hash = "sha256-JT1JW0uQqX4OwRoiQzAM6RznV3gjzQ6MTkZC/QG20ig=";
-+      };
-+    }
-+  ];
++  cfg = config.programs.jolt;
 +in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "jolt";
-+  version = "0.8.37";
++{
++  options.programs.jolt = {
++    enable = lib.mkEnableOption "Jolt, a Clojure implementation on Chez Scheme";
 +
-+  src = fetchFromGitHub {
-+    owner = "jolt-lang";
-+    repo = "jolt";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-iAx51Ic8652X7vOlXrb0pmRXEn9QmR/CdPm6FuEtWOM=";
-+    fetchSubmodules = true;
++    package = lib.mkPackageOption pkgs "jolt" { };
++
++    extraPackages = lib.mkOption {
++      type = lib.types.listOf lib.types.package;
++      default = [ ];
++      description = ''
++        Additional packages to include alongside Jolt in the system environment.
++      '';
++    };
++
++    chezPackage = lib.mkOption {
++      type = lib.types.nullOr lib.types.package;
++      default = null;
++      example = lib.literalExpression "pkgs.chez";
++      description = ''
++        Optional custom Chez Scheme package to set in {env}`JOLT_CHEZ`.
++      '';
++    };
 +  };
 +
-+  strictDeps = true;
-+  __structuredAttrs = true;
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ] ++ cfg.extraPackages;
 +
-+  nativeBuildInputs = [
-+    chez
-+    makeWrapper
-+    pkg-config
-+    xxd
++    environment.variables = lib.mkIf (cfg.chezPackage != null) {
++      JOLT_CHEZ = lib.getExe' cfg.chezPackage "scheme";
++    };
++  };
++
++  meta.maintainers = with lib.maintainers; [
++    crimeminister
++    yogthos
++  ];
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index f5007208006c..deb1bcd9a8be 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -933,6 +933,7 @@ in
+   jibri = runTest ./jibri.nix;
+   jirafeau = runTest ./jirafeau.nix;
+   jitsi-meet = runTest ./jitsi-meet.nix;
++  jolt = runTest ./jolt.nix;
+   jool = import ./jool.nix {
+     pkgs = pkgsLinux;
+     inherit runTest;
+diff --git a/nixos/tests/jolt.nix b/nixos/tests/jolt.nix
+new file mode 100644
+index 000000000000..4d545565500c
+--- /dev/null
++++ b/nixos/tests/jolt.nix
+@@ -0,0 +1,25 @@
++{ lib, pkgs, ... }:
++
++{
++  name = "jolt";
++  meta.maintainers = with lib.maintainers; [
++    crimeminister
++    yogthos
 +  ];
 +
-+  buildInputs = [
-+    lz4
-+    zlib
-+    ncurses
-+    openssl
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ libuuid ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      programs.jolt = {
++        enable = true;
++        chezPackage = pkgs.chez;
++      };
++    };
 +
-+  env = {
-+    JOLT_VERSION = finalAttrs.version;
-+  };
-+
-+  dontConfigure = true;
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    JOLT_CHEZ=scheme JOLT_STAGE0_DIR=${stage0Dir} sh host/chez/remint.sh --if-stale
-+    scheme --script host/chez/build-jolt.ss release target/release/jolt
-+    runHook postBuild
++  testScript = ''
++    machine.start()
++    machine.wait_for_unit("multi-user.target")
++    machine.succeed("jolt --version | grep -q '${pkgs.jolt.version}'")
++    machine.succeed("test -x \"$JOLT_CHEZ\"")
 +  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 target/release/jolt $out/bin/jolt
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    wrapProgram "$out/bin/jolt" \
-+      --prefix PATH : "${runtimePath}" \
-+      --set-default JOLT_OPENSSL_LIBDIR "${opensslLibraryPath}" \
-+      --set-default SSL_CERT_FILE "${cacertFile}"
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  meta = {
-+    description = "Clojure implementation on Chez Scheme";
-+    homepage = "https://github.com/jolt-lang/jolt";
-+    changelog = "https://github.com/jolt-lang/jolt/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.epl20;
-+    maintainers = with lib.maintainers; [
-+      crimeminister
-+      yogthos
-+    ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "jolt";
-+  };
-+})
++}
