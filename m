@@ -1,42 +1,41 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.orbax-checkpoint: 0.12.11 -> 0.12.13
-Date: Wed, 18 Nov 2026 14:23:46 +0000
-Message-ID: <589937.patch.14028024eb1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.jax-tap: skip failing tests
+Date: Wed, 18 Nov 2026 14:23:47 +0000
+Message-ID: <589937.patch.f4c83500c67f@nixpkgs.nixlore.dev>
 In-Reply-To: <589937@nixpkgs.nixlore.dev>
 References: <589937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589937/commits/14028024eb1c4a91df179efe1f42f5fd82a0f22a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589937/commits/f4c83500c67fa655f34464e5b8670abc2a9b864c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/orbax/compare/v0.12.11...v0.12.13
-
-Changelog: https://github.com/google/orbax/blob/v0.12.13/checkpoint/CHANGELOG.md
 ---
- pkgs/development/python-modules/orbax-checkpoint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/jax-tap/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/development/python-modules/orbax-checkpoint/default.nix b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-index 906804b479c2..e024de2d1be8 100644
---- a/pkgs/development/python-modules/orbax-checkpoint/default.nix
-+++ b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-@@ -43,14 +43,14 @@
+diff --git a/pkgs/development/python-modules/jax-tap/default.nix b/pkgs/development/python-modules/jax-tap/default.nix
+index 7d8c468f8e4a..8cff9c7eb67c 100644
+--- a/pkgs/development/python-modules/jax-tap/default.nix
++++ b/pkgs/development/python-modules/jax-tap/default.nix
+@@ -51,6 +51,18 @@ buildPythonPackage (finalAttrs: {
+     pytestCheckHook
+   ];
  
- buildPythonPackage (finalAttrs: {
-   pname = "orbax-checkpoint";
--  version = "0.12.11";
-+  version = "0.12.13";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "orbax";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xeTZKIen7rze0VjbhQs2oeKoi1QYleuMZZ7sH+LSfRE=";
-+    hash = "sha256-r1L7DnW0HL3E3gx3V3kLlb/DgJ5bfmp4b6N8Z7QLg9g=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/checkpoint";
++  disabledTests = [
++    # 1-ULP float32 drift between tapped and untapped programs since jax 0.12.1 (XLA CPU codegen change)
++    # AssertionError: ... not bitwise identical
++    "test_ashell_cache_hit_new_context"
++    "test_identity_bitwise"
++    "test_jit_composition"
++    "test_m0_bitwise_still_holds"
++    "test_max_depth_0"
++    "test_where_no_match"
++    "test_where_outer_only"
++  ];
++
+   meta = {
+     description = "Make print-debugging great again";
+     homepage = "https://github.com/arcueil/jax-tap";
