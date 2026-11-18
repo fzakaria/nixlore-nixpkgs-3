@@ -1,65 +1,41 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.orbax-checkpoint: 0.12.11 -> 0.12.13
-Date: Wed, 18 Nov 2026 14:23:46 +0000
-Message-ID: <589937.patch.68f6fa8c309e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.jax-tap: skip failing tests
+Date: Wed, 18 Nov 2026 14:23:47 +0000
+Message-ID: <589937.patch.d75b6fec5daf@nixpkgs.nixlore.dev>
 In-Reply-To: <589937@nixpkgs.nixlore.dev>
 References: <589937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589937/commits/68f6fa8c309ef9efba7c67ca7d4504c363259274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589937/commits/d75b6fec5dafa1124619e833d26c4d26bb9227e7
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/orbax/compare/v0.12.11...v0.12.13
-
-Changelog: https://github.com/google/orbax/blob/v0.12.13/checkpoint/CHANGELOG.md
-
-Assisted-by: OpenCode (mistral-5-flash)
 ---
- .../python-modules/orbax-checkpoint/default.nix    | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/jax-tap/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/development/python-modules/orbax-checkpoint/default.nix b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-index c4c822835277..bcd83fe37f1c 100644
---- a/pkgs/development/python-modules/orbax-checkpoint/default.nix
-+++ b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-@@ -7,6 +7,7 @@
+diff --git a/pkgs/development/python-modules/jax-tap/default.nix b/pkgs/development/python-modules/jax-tap/default.nix
+index 7d8c468f8e4a..8cff9c7eb67c 100644
+--- a/pkgs/development/python-modules/jax-tap/default.nix
++++ b/pkgs/development/python-modules/jax-tap/default.nix
+@@ -51,6 +51,18 @@ buildPythonPackage (finalAttrs: {
+     pytestCheckHook
+   ];
  
-   # build-system
-   flit-core_3,
-+  grpcio-tools,
- 
-   # dependencies
-   aiofiles,
-@@ -43,19 +44,26 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "orbax-checkpoint";
--  version = "0.12.11";
-+  version = "0.12.13";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "orbax";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xeTZKIen7rze0VjbhQs2oeKoi1QYleuMZZ7sH+LSfRE=";
-+    hash = "sha256-r1L7DnW0HL3E3gx3V3kLlb/DgJ5bfmp4b6N8Z7QLg9g=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/checkpoint";
- 
--  build-system = [ flit-core_3 ];
-+  build-system = [
-+    flit-core_3
-+    grpcio-tools
++  disabledTests = [
++    # 1-ULP float32 drift between tapped and untapped programs since jax 0.12.1 (XLA CPU codegen change)
++    # AssertionError: ... not bitwise identical
++    "test_ashell_cache_hit_new_context"
++    "test_identity_bitwise"
++    "test_jit_composition"
++    "test_m0_bitwise_still_holds"
++    "test_max_depth_0"
++    "test_where_no_match"
++    "test_where_outer_only"
 +  ];
 +
-+  pythonRelaxBuildSystem = [
-+    "grpcio-tools"
-+  ];
- 
-   dependencies = [
-     absl-py
+   meta = {
+     description = "Make print-debugging great again";
+     homepage = "https://github.com/arcueil/jax-tap";
