@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libc should just be another library
-Date: Thu, 03 Sep 2026 17:55:13 +0000
-Message-ID: <26004.closed.1788458113@nixpkgs.nixlore.dev>
-In-Reply-To: <26004@nixpkgs.nixlore.dev>
-References: <26004@nixpkgs.nixlore.dev>
+Subject: Re: Derivations using maven are not deterministic
+Date: Wed, 18 Nov 2026 14:33:00 +0000
+Message-ID: <25686.c6981597788@nixpkgs.nixlore.dev>
+In-Reply-To: <25686@nixpkgs.nixlore.dev>
+References: <25686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26004
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25686#issuecomment-6981597788
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/mvnhash-missmatch-after-a-while-in-nixpkgs/80096/3
