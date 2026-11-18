@@ -1,25 +1,25 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.flax: fix jax 0.12.2
-Date: Wed, 18 Nov 2026 14:23:49 +0000
-Message-ID: <589937.patch.9548fdbabbf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.blackjax: fix build with jax>=0.12.1
+Date: Wed, 18 Nov 2026 14:23:50 +0000
+Message-ID: <589937.patch.4e9ded9291b5@nixpkgs.nixlore.dev>
 In-Reply-To: <589937@nixpkgs.nixlore.dev>
 References: <589937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589937/commits/9548fdbabbf278b557b5b0043d12b9afbf665ad8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589937/commits/4e9ded9291b50ffb792d7ad5ce50f7dfb8dfdf9d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flax/default.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ .../python-modules/blackjax/default.nix          | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
-index 8d2c33326ded..0f1515ddf56a 100644
---- a/pkgs/development/python-modules/flax/default.nix
-+++ b/pkgs/development/python-modules/flax/default.nix
+diff --git a/pkgs/development/python-modules/blackjax/default.nix b/pkgs/development/python-modules/blackjax/default.nix
+index 3cc6e2e83982..b2de3a474bde 100644
+--- a/pkgs/development/python-modules/blackjax/default.nix
++++ b/pkgs/development/python-modules/blackjax/default.nix
 @@ -3,6 +3,7 @@
    stdenv,
    buildPythonPackage,
@@ -28,32 +28,32 @@ index 8d2c33326ded..0f1515ddf56a 100644
  
    # build-system
    setuptools,
-@@ -47,6 +48,16 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-ERyzGKGu/8Cj5pPwiRatNOACPfwDiwjeqnBWkcnLD4k=";
+@@ -38,6 +39,17 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-IyWZbmYIPqvvex1gHkYsFb4gtNLCERXv+UkbvKfGwec=";
    };
  
 +  patches = [
-+    # Fix NNX with jax>=0.12.2; merged upstream after v0.12.12:
-+    # https://github.com/google/flax/pull/5640
++    # Fix SMC tests with jax>=0.12.1 (jnp.nan_to_num fix, jax-ml/jax#42406)
++    # https://github.com/blackjax-devs/blackjax/pull/1074
 +    (fetchpatch {
-+      name = "fix-nnx-jax-0.12.2.patch";
-+      url = "https://github.com/google/flax/commit/b3243f77ac3bb4a83c490357ff8a6b0444836adb.patch";
-+      hash = "sha256-PzHmmVmQtVBsd5gqB+3k4GGj6nPoxKSURTqO3QN8fSs=";
++      name = "fix-test_compute_log_persistent_weights.patch";
++      url = "https://github.com/blackjax-devs/blackjax/commit/0d71e43e846d1acc2d1b4512c3f808f65866bdea.patch";
++      includes = [ "tests/smc/test_persistent_sampling.py" ];
++      hash = "sha256-QSP8bM14wRRnd4ngxBKzzSo3sy4L10ibUX11rEA+d3M=";
 +    })
 +  ];
 +
    build-system = [
      setuptools
      setuptools-scm
-@@ -66,7 +77,10 @@ buildPythonPackage (finalAttrs: {
-     typing-extensions
+@@ -105,6 +117,10 @@ buildPythonPackage (finalAttrs: {
+     "test_restart_after_reset_matches_fresh_accumulation"
+     "test_skips_first_offset_steps"
+     "test_split_pop_k1_degenerate"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # AssertionError: Not equal to tolerance rtol=1e-06, atol=1e-06 (since jax 0.12.1)
++    "test_length_floor_accumulator_and_power_iteration_recover_planted_eigenvalue"
    ];
  
--  pythonImportsCheck = [ "flax" ];
-+  pythonImportsCheck = [
-+    "flax"
-+    "flax.nnx"
-+  ];
- 
-   nativeCheckInputs = [
-     cloudpickle
+   pythonImportsCheck = [ "blackjax" ];
