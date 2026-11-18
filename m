@@ -1,121 +1,61 @@
-From: "bodharma" <bohdan@lesiv.dev>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/k3s: preserve string types in YAML manifests
-Date: Tue, 29 Dec 2026 14:20:12 +0000
-Message-ID: <608946.patch.ef1377255f8f@nixpkgs.nixlore.dev>
-In-Reply-To: <608946@nixpkgs.nixlore.dev>
-References: <608946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python3Packages.jax: 0.12.0.1 -> 0.12.2
+Date: Wed, 18 Nov 2026 14:23:44 +0000
+Message-ID: <589937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608946/commits/ef1377255f8f6c83cbdf4abe5b5160afca5d7f77
-X-GitHub-Login: bodharma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589937
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261118142344.ZLYt7qPojl179GiPeC1nOzOZx-v2uG-XncyEtjWqK-s@z>
+
+
+cc @samuela @ConnorBaker @SomeoneSerge @YorikSar @ethancedwards8
+
+## Things done
+
+- **python3Packages.jax: 0.12.0.1 -> 0.12.2** ([Diff](https://github.com/jax-ml/jax/compare/jax-v0.12.0.1...jax-v0.12.2), [Changelog](https://docs.jax.dev/en/latest/changelog.html))
+- **python3Packages.orbax-checkpoint: 0.12.11 -> 0.12.13** ([Diff](https://github.com/google/orbax/compare/v0.12.11...v0.12.13), [Changelog](https://github.com/google/orbax/blob/v0.12.13/checkpoint/CHANGELOG.md))
+- **python3Packages.jax-tap: skip failing tests**
+- **python3Packages.flax: skip failing tests**
+- **python3Packages.blackjax: fix build with jax>=0.12.1**
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+Assisted-by: OpenCode (mistral-5-flash)
 
 ---
- .../services/cluster/rancher/default.nix      | 17 ++++++++++-
- nixos/tests/rancher/auto-deploy.nix           | 29 +++++++++++++++++++
- 2 files changed, 45 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/cluster/rancher/default.nix b/nixos/modules/services/cluster/rancher/default.nix
-index b000df971563..deea2d113859 100644
---- a/nixos/modules/services/cluster/rancher/default.nix
-+++ b/nixos/modules/services/cluster/rancher/default.nix
-@@ -30,7 +30,22 @@ let
-       containerdConfigTemplateV3File = "/var/lib/rancher/${name}/agent/etc/containerd/config-v3.toml.tmpl";
-       staticContentChartDir = "/var/lib/rancher/${name}/server/static/charts";
- 
--      manifestFormat = if jsonManifests then pkgs.formats.json { } else pkgs.formats.yaml_1_2 { };
-+      manifestFormat =
-+        if jsonManifests then
-+          pkgs.formats.json { }
-+        else
-+          let
-+            format = pkgs.formats.yaml_1_1 { };
-+          in
-+          format
-+          // {
-+            generate =
-+              name: value:
-+              pkgs.runCommand name { } ''
-+                # K3s cannot parse the YAML 1.1 version directive.
-+                sed '1{/^%YAML 1\.1$/d;}' ${format.generate name value} > "$out"
-+              '';
-+          };
-       # Manifests need a valid suffix to be respected
-       mkManifestTarget =
-         name:
-diff --git a/nixos/tests/rancher/auto-deploy.nix b/nixos/tests/rancher/auto-deploy.nix
-index 437c120f8aed..18b089bb0e7f 100644
---- a/nixos/tests/rancher/auto-deploy.nix
-+++ b/nixos/tests/rancher/auto-deploy.nix
-@@ -13,6 +13,12 @@
-   ...
- }:
- let
-+  manifestData = {
-+    off = "off";
-+    yes = "yes";
-+    zero = "0123";
-+    duration = "1:20";
-+  };
-   testImageEnv = pkgs.buildEnv {
-     name = "${rancherDistro}-test-image-env";
-     paths = with pkgs; [
-@@ -149,6 +155,13 @@ in
-             };
-           };
- 
-+          manifest-types.content = {
-+            apiVersion = "v1";
-+            kind = "ConfigMap";
-+            metadata.name = "manifest-types";
-+            data = manifestData;
-+          };
-+
-           manifest-hello.content = {
-             apiVersion = "batch/v1";
-             kind = "Job";
-@@ -199,6 +212,15 @@ in
-                 kind = "Namespace";
-                 metadata.name = "test";
-               }
-+              {
-+                apiVersion = "v1";
-+                kind = "ConfigMap";
-+                metadata = {
-+                  name = "extra-types";
-+                  namespace = "test";
-+                };
-+                data = manifestData;
-+              }
-               # extraDeploy item from a YAML file
-               (builtins.toFile "${rancherDistro}-test-chart-extra.yaml" ''
-                 apiVersion: v1
-@@ -231,6 +253,7 @@ in
-   testScript = # python
-     ''
-       import json
-+      from datetime import timedelta
- 
-       machine.wait_for_unit("${serviceName}")
- 
-@@ -259,12 +282,18 @@ in
-         machine.wait_until_succeeds("kubectl get ns foo")
-         machine.wait_until_succeeds("kubectl wait --for=condition=complete job/manifest-hello")
-         machine.fail("kubectl get ns absent")
-+        machine.wait_until_succeeds("kubectl get configmap manifest-types", timeout=timedelta(seconds=60))
-+        manifest_types = json.loads(machine.succeed("kubectl get configmap manifest-types -o json"))["data"]
-+        t.assertEqual(manifest_types, ${builtins.toJSON manifestData})
- 
-       with subtest("Completion of chart test jobs"):
-         machine.wait_until_succeeds("kubectl wait --for=condition=complete job/chart-hello")
-         machine.wait_until_succeeds("kubectl wait --for=condition=complete job/chart-values-file")
-         machine.wait_until_succeeds("kubectl -n test wait --for=condition=complete job/chart-advanced")
-         machine.succeed("kubectl -n test get configmap extra-from-file")
-+        machine.wait_until_succeeds("kubectl -n test get configmap extra-types", timeout=timedelta(seconds=60))
-+        extra_types = json.loads(machine.succeed("kubectl -n test get configmap extra-types -o json"))["data"]
-+        t.assertEqual(extra_types, ${builtins.toJSON manifestData})
- 
-       with subtest("Output of manifest test job"):
-         hello_output = machine.succeed("kubectl logs -l batch.kubernetes.io/job-name=manifest-hello")
+GitHub: https://github.com/NixOS/nixpkgs/pull/589937
+base-commit: b35872d6b4bfdb0c066a63d8e6a9d34915f0fb29
