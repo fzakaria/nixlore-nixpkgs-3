@@ -1,54 +1,116 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "Marius DAVID" <git@mariusdavid.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skytemple: Make it compatible with pillow 13.0.0
-Date: Wed, 18 Nov 2026 21:56:25 +0000
-Message-ID: <590094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skytemple: fix pillow 13 compatibility
+Date: Wed, 18 Nov 2026 21:56:26 +0000
+Message-ID: <590094.patch.31399c201002@nixpkgs.nixlore.dev>
+In-Reply-To: <590094@nixpkgs.nixlore.dev>
+References: <590094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590094/commits/31399c201002357224f6269ced38db1333151b41
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261118215625.pBg6fSo3YcoD8ZZ_ZX-52YjOsSduFgq923dxNzoP5aQ@z>
-
-## Things done
-
-Pillow 13.0.0 changed a bit how the palette data is stored, which broke SkyTemple in a number of way, including a test. This fix the issue with two patch that I developped. There are PR opened upstreamed (thought it’ll need some extra work, as I will also need to depreciate python 3.10 there, and introduce python 3.14, but that is not a concern as far as Nixpkgs goes)
-
-Also, not specifically done as part of ZHF, but it still fix an hydra failure, so adding reference to the issue as documented: ZHF: #584347
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590094
-base-commit: 931b2a18dc6f17bed84adbfc8945e13918635073
+ pkgs/by-name/sk/skytemple/package.nix     |  6 ++
+ pkgs/by-name/sk/skytemple/pillow-13.patch | 73 +++++++++++++++++++++++
+ 2 files changed, 79 insertions(+)
+ create mode 100644 pkgs/by-name/sk/skytemple/pillow-13.patch
+
+diff --git a/pkgs/by-name/sk/skytemple/package.nix b/pkgs/by-name/sk/skytemple/package.nix
+index 3b1d4d60997c..a08fc27afcc4 100644
+--- a/pkgs/by-name/sk/skytemple/package.nix
++++ b/pkgs/by-name/sk/skytemple/package.nix
+@@ -20,6 +20,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     hash = "sha256-jdiZLDQEfYESgpe7F5X/odkgXnvjhvfFArrpt4bpPbo=";
+   };
+ 
++  patches = [
++    # Fix compatibility with Pillow 13, pending upstream inclusion:
++    # https://github.com/SkyTemple/skytemple/pull/854
++    ./pillow-13.patch
++  ];
++
+   build-system = with python3Packages; [ setuptools ];
+ 
+   buildInputs = [
+diff --git a/pkgs/by-name/sk/skytemple/pillow-13.patch b/pkgs/by-name/sk/skytemple/pillow-13.patch
+new file mode 100644
+index 000000000000..70d190665093
+--- /dev/null
++++ b/pkgs/by-name/sk/skytemple/pillow-13.patch
+@@ -0,0 +1,73 @@
++From 31fa5972543795beb28bdb41217a29a84b836e3a Mon Sep 17 00:00:00 2001
++From: Marius DAVID <git@mariusdavid.fr>
++Date: Wed, 18 Nov 2026 22:21:11 +0100
++Subject: [PATCH] fixes for pillow 13.0.0
++
++---
++ skytemple/module/dungeon_graphics/widget/dungeon_bg.py | 2 +-
++ skytemple/module/dungeon_graphics/widget/tileset.py    | 2 +-
++ skytemple/module/map_bg/widget/bg.py                   | 2 +-
++ skytemple/module/tiled_img/widget/chunk_editor.py      | 4 ++--
++ 4 files changed, 5 insertions(+), 5 deletions(-)
++
++diff --git a/skytemple/module/dungeon_graphics/widget/dungeon_bg.py b/skytemple/module/dungeon_graphics/widget/dungeon_bg.py
++index 27d3f75c3..a8f1d7a70 100644
++--- a/skytemple/module/dungeon_graphics/widget/dungeon_bg.py
+++++ b/skytemple/module/dungeon_graphics/widget/dungeon_bg.py
++@@ -390,7 +390,7 @@ def _init_chunk_imgs(self):
++                     pal_for_frame = itertools.chain.from_iterable(
++                         self.dpla.apply_palette_animations(self.dpl.palettes, pal_ani)
++                     )
++-                    chunk_image.putpalette(pal_for_frame)
+++                    chunk_image.putpalette(list(pal_for_frame))
++                 ani_frames.append(pil_to_cairo_surface(chunk_image.convert("RGBA")))
++         # TODO: No DPLA animations at different speeds supported at the moment
++         ani_pal11 = 9999
++diff --git a/skytemple/module/dungeon_graphics/widget/tileset.py b/skytemple/module/dungeon_graphics/widget/tileset.py
++index c8e3230b9..249ebb724 100644
++--- a/skytemple/module/dungeon_graphics/widget/tileset.py
+++++ b/skytemple/module/dungeon_graphics/widget/tileset.py
++@@ -510,7 +510,7 @@ def _init_chunk_imgs(self):
++                     pal_for_frame = itertools.chain.from_iterable(
++                         self.dpla.apply_palette_animations(self.dpl.palettes, pal_ani)
++                     )
++-                    chunk_image.putpalette(pal_for_frame)
+++                    chunk_image.putpalette(list(pal_for_frame))
++                 ani_frames.append(pil_to_cairo_surface(chunk_image.convert("RGBA")))
++         # TODO: No DPLA animations at different speeds supported at the moment
++         ani_pal11 = 9999
++diff --git a/skytemple/module/map_bg/widget/bg.py b/skytemple/module/map_bg/widget/bg.py
++index 021176580..69cd0458a 100644
++--- a/skytemple/module/map_bg/widget/bg.py
+++++ b/skytemple/module/map_bg/widget/bg.py
++@@ -702,7 +702,7 @@ def _init_chunk_imgs(self):
++                         # Switch out the palette with that from the palette animation
++                         if has_pal_ani:
++                             pal_for_frame = itertools.chain.from_iterable(self.bpl.apply_palette_animations(pal_ani))
++-                            img.putpalette(pal_for_frame)
+++                            img.putpalette(list(pal_for_frame))
++                         # Remove alpha first
++                         img_mask = img.copy()
++                         img_mask.putpalette(MASK_PAL)
++diff --git a/skytemple/module/tiled_img/widget/chunk_editor.py b/skytemple/module/tiled_img/widget/chunk_editor.py
++index 40e7df6bc..d3fb87912 100644
++--- a/skytemple/module/tiled_img/widget/chunk_editor.py
+++++ b/skytemple/module/tiled_img/widget/chunk_editor.py
++@@ -126,7 +126,7 @@ def __init__(
++                     # Switch out the palette with that from the palette animation
++                     if has_pal_ani:
++                         pal_for_frame = itertools.chain.from_iterable(self.palettes.apply_palette_animations(pal_ani))
++-                        all_bpc_tiles_for_current_pal.putpalette(pal_for_frame)
+++                        all_bpc_tiles_for_current_pal.putpalette(list(pal_for_frame))
++                     pal_ani_tile.append(
++                         [
++                             pil_to_cairo_surface(
++@@ -162,7 +162,7 @@ def __init__(
++                                         pal_for_frame = itertools.chain.from_iterable(
++                                             self.palettes.apply_palette_animations(pal_ani)
++                                         )
++-                                        all_bpc_tiles_for_current_pal.putpalette(pal_for_frame)
+++                                        all_bpc_tiles_for_current_pal.putpalette(list(pal_for_frame))
++                                     bpa_ani_tile.append(
++                                         pil_to_cairo_surface(
++                                             frame.crop(
