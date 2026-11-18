@@ -2,16 +2,16 @@ From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openvino: 2026.4.0 -> 2026.5.1
 Date: Wed, 18 Nov 2026 04:35:54 +0000
-Message-ID: <589326.c6969176624@nixpkgs.nixlore.dev>
+Message-ID: <589326.c6969176628@nixpkgs.nixlore.dev>
 In-Reply-To: <589326@nixpkgs.nixlore.dev>
 References: <589326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589326#issuecomment-6969176624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589326#issuecomment-6969176628
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261118043554.LKhOKuCB6J_l21rerke-Y5m0qbRMmAhRPZu1kvG5J-U@z>
+Message-ID: <20261118043554.i7AcAECq9_4trcRJOkSr9Onul8_2gFLAaw2SGL6q-jA@z>
 
 ## `nixpkgs-review` result
 
