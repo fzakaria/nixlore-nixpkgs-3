@@ -1,49 +1,48 @@
 From: "Jason Bowman" <jason@json64.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/autorandr: build matrixOf's functor from exported bindings
-Date: Wed, 18 Nov 2026 01:40:38 +0000
-Message-ID: <589721.patch.29f1f5b5f232@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/autorandr: reject merging matrixOf types of different dimensions
+Date: Wed, 18 Nov 2026 01:40:39 +0000
+Message-ID: <589721.patch.4cb6e3fcd3ab@nixpkgs.nixlore.dev>
 In-Reply-To: <589721@nixpkgs.nixlore.dev>
 References: <589721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721/commits/29f1f5b5f232800342db5e3a5c9a8219ae83cd11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721/commits/4cb6e3fcd3ab3f9489e269a2a5abd5b786ed5cd9
 X-GitHub-Login: sini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261118014038.M2qXq69TSQ14trtOn9L3TMfmfYo88gvNMayfSvvhRWg@z>
+Message-ID: <20261118014039.TUwhzkCR64kE7hdzA2g8luXqhy5PAltti5xirCE6KjE@z>
 
-Assisted-by: Claude Code (claude-opus-5-5)
+Assisted-by: Claude Code (claude-opus-5-6)
 ---
- nixos/modules/services/misc/autorandr.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ nixos/modules/services/misc/autorandr.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
-index fb23e2442b12..c1024d8b9e94 100644
+index c1024d8b9e94..8c5bfb82a44e 100644
 --- a/nixos/modules/services/misc/autorandr.nix
 +++ b/nixos/modules/services/misc/autorandr.nix
-@@ -32,14 +32,16 @@ let
-         );
+@@ -33,14 +33,20 @@ let
        getSubModules = elemType.getSubModules;
        substSubModules = mod: matrixOf n m (elemType.substSubModules mod);
--      functor = (
--        lib.types.elemTypeFunctor "attrsWith" {
--          inherit
--            elemType
--            name
--            ;
--        }
--      );
-+      functor = lib.types.defaultFunctor name // {
-+        payload = { inherit elemType; };
-+        type = payload: matrixOf n m payload.elemType;
-+        binOp =
-+          a: b:
-+          let
-+            merged = a.elemType.typeMerge b.elemType.functor;
-+          in
-+          if merged == null then null else { elemType = merged; };
-+      };
+       functor = lib.types.defaultFunctor name // {
+-        payload = { inherit elemType; };
+-        type = payload: matrixOf n m payload.elemType;
++        payload = { inherit n m elemType; };
++        type = payload: matrixOf payload.n payload.m payload.elemType;
+         binOp =
+           a: b:
+           let
+             merged = a.elemType.typeMerge b.elemType.functor;
+           in
+-          if merged == null then null else { elemType = merged; };
++          if a.n != b.n || a.m != b.m || merged == null then
++            null
++          else
++            {
++              inherit (a) n m;
++              elemType = merged;
++            };
+       };
      };
  
-   profileModule = lib.types.submodule {
