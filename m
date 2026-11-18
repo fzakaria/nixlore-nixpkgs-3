@@ -1,63 +1,119 @@
-From: "sini" <sini@users.noreply.github.com>
+From: "Jason Bowman" <jason@json64.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib.types, nixos/autorandr: fix merging of matrixOf types
-Date: Wed, 18 Nov 2026 01:40:37 +0000
-Message-ID: <589721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.types: add elemTypeFunctorWith
+Date: Wed, 18 Nov 2026 01:40:38 +0000
+Message-ID: <589721.patch.43c3680bb0b6@nixpkgs.nixlore.dev>
+In-Reply-To: <589721@nixpkgs.nixlore.dev>
+References: <589721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721/commits/43c3680bb0b6712b1c5b9201fb233fd94c93dcfa
 X-GitHub-Login: sini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261118014037.lyYqbCaeeEhCXI_1nyyWYvFLwaj0e00_33Htrqd0R9M@z>
 
-Declaring autorandr's `transform` option twice fails, because `matrixOf` uses a helper that `lib.types` doesn't export:
-
-```
-error: attribute 'elemTypeFunctor' missing
-```
-
-- Adds `lib.types.elemTypeFunctorWith`, which is `elemTypeFunctor` with the type's constructor as an argument.
-- `matrixOf` uses it with its own `binOp`, which compares `n` and `m`, so matrices of different sizes don't merge.
-
-`elemTypeFunctor` keeps its signature, and existing types merge as before.
-
-I used an AI assistant (Claude Code) when working on this.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux (evaluation only; no builds run)
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-6, Claude Sonnet 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589721
-base-commit: 308ef9b958cee53e3494ef98c5ac83665671def3
+ lib/tests/misc.nix | 57 ++++++++++++++++++++++++++++++++++++++++++++++
+ lib/types.nix      | 13 +++++++----
+ 2 files changed, 66 insertions(+), 4 deletions(-)
+
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 0ac59c3e461b..fb274b32843b 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -5448,4 +5448,61 @@ runTests {
+       ))
+     ];
+   };
++
++  testElemTypeFunctorWithDefaultBinOp = {
++    expr =
++      let
++        payload = {
++          f = x: x;
++          elemType = types.int;
++        };
++      in
++      attrNames ((types.elemTypeFunctorWith "test" id payload).binOp payload payload);
++    expected = [ "elemType" ];
++  };
++
++  testElemTypeFunctorWithCustomBinOp = {
++    expr =
++      let
++        sizedListOf =
++          n: elemType:
++          lib.mkOptionType {
++            name = "sizedListOf";
++            functor =
++              types.elemTypeFunctorWith "sizedListOf" (payload: sizedListOf payload.n payload.elemType) {
++                inherit n elemType;
++              }
++              // {
++                binOp =
++                  a: b:
++                  let
++                    merged = a.elemType.typeMerge b.elemType.functor;
++                  in
++                  if a.n != b.n || merged == null then
++                    null
++                  else
++                    {
++                      inherit (a) n;
++                      elemType = merged;
++                    };
++              };
++          };
++        merge = a: b: a.typeMerge b.functor;
++        merged = merge (sizedListOf 3 types.int) (sizedListOf 3 types.int);
++      in
++      {
++        inherit (merged) name;
++        inherit (merged.functor.payload) n;
++        elemType = merged.functor.payload.elemType.name;
++        differentSize = merge (sizedListOf 3 types.int) (sizedListOf 2 types.int);
++        differentElemType = merge (sizedListOf 3 types.int) (sizedListOf 3 types.str);
++      };
++    expected = {
++      name = "sizedListOf";
++      n = 3;
++      elemType = "int";
++      differentSize = null;
++      differentElemType = null;
++    };
++  };
+ }
+diff --git a/lib/types.nix b/lib/types.nix
+index 9a461063d397..c636ced0a55b 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -98,12 +98,15 @@ let
+ 
+   # Internal functor to help for migrating functor.wrapped to functor.payload.elemType
+   # Note that individual attributes can be overridden if needed.
+-  elemTypeFunctor =
+-    name:
++  elemTypeFunctor = name: elemTypeFunctorWith name types.${name};
++
++  # Like elemTypeFunctor, for types that are not in lib.types.
++  # The default binOp only keeps elemType; override it if the payload has other parameters.
++  elemTypeFunctorWith =
++    name: type:
+     { elemType, ... }@payload:
+     {
+-      inherit name payload;
+-      type = types.${name};
++      inherit name type payload;
+       binOp =
+         a: b:
+         let
+@@ -179,6 +182,8 @@ rec {
+     else
+       f.type;
+ 
++  inherit elemTypeFunctorWith;
++
+   # Default type functor
+   defaultFunctor = name: {
+     inherit name;
