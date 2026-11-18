@@ -1,45 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] claude-desktop: init at 19.39161.1
-Date: Sat, 14 Nov 2026 06:58:35 +0000
-Message-ID: <587988.c6873467058@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 07:45:09 +0000
+Message-ID: <587988.r5952539243@nixpkgs.nixlore.dev>
 In-Reply-To: <587988@nixpkgs.nixlore.dev>
 References: <587988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#issuecomment-6873467058
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#pullrequestreview-5952539243
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261114065835.wVsOmnYf7sRDXP9EPfEwODcn-AUjTZlCnIXBM8kxAcE@z>
+Message-ID: <20261118074509.74zgX_2Azrof5lC87dlckc5Cl5DnGWKc0JGpvXEPaxo@z>
 
-## :white_check_mark: `nixpkgs-review` result
+@brudel I was able to verify basic functionality end-to-end.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+The `wayland` entry in `runtimeDependencies` looks redundant. It isn't listed as a dependency in the .deb, and libgdk-3 already links against libwayland-client/cursor/egl. I removed it and everything still ran fine in my Wayland environment.
 
-Command: `nixpkgs-review pr 587988`
-Commit: [`66bbf5a5f6412dbeae25983991592eb0e86529be`](https://github.com/NixOS/nixpkgs/commit/66bbf5a5f6412dbeae25983991592eb0e86529be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/66bbf5a5f6412dbeae25983991592eb0e86529be..pull/587988/head))
-Merge: [`46ebe5b6301839c983ed5111b02e692c8119e508`](https://github.com/NixOS/nixpkgs/commit/46ebe5b6301839c983ed5111b02e692c8119e508)
+On the other hand, the main binary references `libspeechd.so.2` and `libgssapi_krb5.so.2`, but neither is in the RUNPATH. Adding `speechd-minimal` and `krb5` to `runtimeDependencies` makes both resolve and only grows the closure by about 0.5 MiB. nixpkgs' electron-bin includes both as well.
 
-Triggered by @brudel (31035681)
-Logs: https://github.com/brudel/nixpkgs-review-gha/actions/runs/43568313352/attempts/1
+Cowork tasks also worked fine with `withCowork = false`. The app logs only show `workspace VM not supported`. When I asked, Claude said it was running in a cloud session. By default, cloud sessions seem to take priority even with `withCowork = true`. I looked for a setting to prefer a local environment but couldn't find one. How does it behave with your settings?
 
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- claude-desktop
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- claude-desktop
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+IMO defaulting `withCowork` to false would be preferable with what we know now. The closure would be 2.0 GiB rather than 2.7 GiB.
