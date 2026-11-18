@@ -1,27 +1,83 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "sini" <sini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] qt6: fix cross for most modules
-Date: Sun, 27 Dec 2026 17:22:20 +0000
-Message-ID: <550761.rc5067538525@nixpkgs.nixlore.dev>
-In-Reply-To: <550761.rc5066083408@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev> <550761.rc5066083408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/autorandr: build matrixOf's functor from exported bindings
+Date: Wed, 18 Nov 2026 01:40:37 +0000
+Message-ID: <589721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r5067538525
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721
+X-GitHub-Login: sini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261118014037.dJGNmFyu2xV4eqov9woTbr6_be260IZLRyySdgMWdbw@z>
 
-> diff --git a/pkgs/development/libraries/qt-6/qtModule.nix b/pkgs/development/libraries/qt-6/qtModule.nix
-> @@ -17,6 +19,52 @@ let
-> [...]
->    src = args.src or srcs.${pname}.src;
-> +  isCrossBuild = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-> +  # The CMake packages of build tools that modules install, and that builds
-> +  # against them have to be pointed at, see ./hooks/qt-cmake-tools-hook.sh.
-> +  # These are only the packages of runnable tools: a module's library packages,
-> +  # such as Qt6ShaderTools or Qt6UiTools, must keep coming from the module built
-> +  # for the host platform.
-> +  cmakeToolsPackages = {
+On stock nixpkgs, declaring autorandr's `transform` option twice makes `lib.evalModules` fail:
+```
+error: attribute 'elemTypeFunctor' missing
+```
+The module-local `matrixOf` type (used by `services.autorandr.profiles.<name>.config.<output>.transform`, since 0cb9aa055ccb) builds its functor with `lib.types.elemTypeFunctor`, which `lib/types.nix` doesn't export. Anything that forces the functor fails: a second declaration, where `typeMerge` runs, or a tool that inspects option types. A normal autorandr config doesn't hit it.
 
-Maybe we should have a `makeQtCrossHook { cmakeFileNames }` or similar? And then we can just propagate that from all the modules.
+This patch builds the functor locally from `lib.types.defaultFunctor`, with the same element-merging `binOp`, so the matrix type is preserved when declarations merge. It doesn't export a helper.
+
+Repro, from the repo root:
+```nix
+let
+  lib = import ./lib;
+  m = import ./nixos/modules/services/misc/autorandr.nix {
+    inherit lib; config.services.autorandr = { }; pkgs = { };
+  };
+  profile = m.options.services.autorandr.profiles.type.nestedTypes.elemType;
+  output = ((profile.getSubOptions [ ]).config).type.nestedTypes.elemType;
+  transform = (output.getSubOptions [ ]).transform.type;
+in
+(lib.evalModules {
+  modules = [
+    { options.y = lib.mkOption { type = transform; }; }
+    { options.y = lib.mkOption { type = transform; }; }
+    { config.y = [ [ 1.0 0.0 0.0 ] [ 0.0 1.0 0.0 ] [ 0.0 0.0 1.0 ] ]; }
+  ];
+}).config.y
+```
+Exporting `elemTypeFunctor` wouldn't be enough on its own -- it's called with `"attrsWith"`, so the merged type would come back as `attrsOf float` and reject the matrix.
+
+Checked by evaluation only: the repro fails before and returns the matrix after; a NixOS config with and without `transform` set evaluates the same; the `services.autorandr` option docs are unchanged. There's no autorandr NixOS test.
+
+I used an AI assistant (Claude Code) to track this down, write the fix and draft this description; I've reviewed both.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux (evaluation only; no builds run)
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589721
+base-commit: d02fad7fb84188a42ec5f647ee494c0edbc302a9
