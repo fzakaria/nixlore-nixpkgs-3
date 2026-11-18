@@ -1,42 +1,59 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.flax: skip failing tests
-Date: Wed, 18 Nov 2026 14:23:48 +0000
-Message-ID: <589937.patch.95ddacc78481@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.flax: fix jax 0.12.2
+Date: Wed, 18 Nov 2026 14:23:49 +0000
+Message-ID: <589937.patch.9548fdbabbf2@nixpkgs.nixlore.dev>
 In-Reply-To: <589937@nixpkgs.nixlore.dev>
 References: <589937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589937/commits/95ddacc78481edfba8ed15c4567ed5ac5822619b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589937/commits/9548fdbabbf278b557b5b0043d12b9afbf665ad8
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261118142348.JbtTWjd2pJFmnxTcfWmuX-X0p6QGJoVbdhnWDbJBwyI@z>
 
 ---
- pkgs/development/python-modules/flax/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/flax/default.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
-index 6ebc808eca12..8d2c33326ded 100644
+index 8d2c33326ded..0f1515ddf56a 100644
 --- a/pkgs/development/python-modules/flax/default.nix
 +++ b/pkgs/development/python-modules/flax/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
+@@ -3,6 +3,7 @@
+   stdenv,
    buildPythonPackage,
    fetchFromGitHub,
++  fetchpatch,
  
-@@ -120,6 +121,11 @@ buildPythonPackage (finalAttrs: {
-     "test_shared_modules"
-     # AttributeError: 'MLP' object has no attribute 'scope
-     "test_transforms"
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+    # 1-ULP mismatch between eager and jitted init since jax 0.12.1
-+    # AssertionError: Array([[1.7469548]], dtype=float32) != Array([[1.7469546]], dtype=float32)
-+    "test_jit_rng_equivalance"
+   # build-system
+   setuptools,
+@@ -47,6 +48,16 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-ERyzGKGu/8Cj5pPwiRatNOACPfwDiwjeqnBWkcnLD4k=";
+   };
+ 
++  patches = [
++    # Fix NNX with jax>=0.12.2; merged upstream after v0.12.12:
++    # https://github.com/google/flax/pull/5640
++    (fetchpatch {
++      name = "fix-nnx-jax-0.12.2.patch";
++      url = "https://github.com/google/flax/commit/b3243f77ac3bb4a83c490357ff8a6b0444836adb.patch";
++      hash = "sha256-PzHmmVmQtVBsd5gqB+3k4GGj6nPoxKSURTqO3QN8fSs=";
++    })
++  ];
++
+   build-system = [
+     setuptools
+     setuptools-scm
+@@ -66,7 +77,10 @@ buildPythonPackage (finalAttrs: {
+     typing-extensions
    ];
  
-   passthru = {
+-  pythonImportsCheck = [ "flax" ];
++  pythonImportsCheck = [
++    "flax"
++    "flax.nnx"
++  ];
+ 
+   nativeCheckInputs = [
+     cloudpickle
