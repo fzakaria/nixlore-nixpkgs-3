@@ -1,171 +1,56 @@
-From: "Manoj Manivannan" <manojm18@live.in>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tailremote: init at 2.5.1
-Date: Mon, 28 Dec 2026 19:12:43 +0000
-Message-ID: <608618.patch.5049504bc60d@nixpkgs.nixlore.dev>
-In-Reply-To: <608618@nixpkgs.nixlore.dev>
-References: <608618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] matrix-nexus: init at 1.1.4, nixos/matrix-nexus: init module
+Date: Wed, 18 Nov 2026 05:53:49 +0000
+Message-ID: <589765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608618/commits/5049504bc60df066c1d6acafc051e57122feca35
-X-GitHub-Login: manojmanivannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589765
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261118055349.AdTWOkrLMJznhM7pjreNks1UeUXSLNEpD1-2Xt3ZRWQ@z>
 
-Assisted-by: Claude Code (deepseek-v4.1-flash)
-Co-Authored-By: Claude Code <noreply@anthropic.com>
+Adds [Nexus](https://git.federated.nexus/Nexus/nexus), a Matrix client written in Flutter.
+
+Heavily based off of upstream's Nix source, with permission by the author for inclusion in Nixpkgs.
+
+A couple hacks were needed, primarily `wrap-pkg-config.nix`, which as explained in the comment in the package expr is luckily only temporarily necessary.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ta/tailremote/package.nix | 144 +++++++++++++++++++++++++
- 1 file changed, 144 insertions(+)
- create mode 100644 pkgs/by-name/ta/tailremote/package.nix
-
-diff --git a/pkgs/by-name/ta/tailremote/package.nix b/pkgs/by-name/ta/tailremote/package.nix
-new file mode 100644
-index 000000000000..f310c1080b32
---- /dev/null
-+++ b/pkgs/by-name/ta/tailremote/package.nix
-@@ -0,0 +1,144 @@
-+{
-+  lib,
-+  stdenv,
-+  cmake,
-+  ninja,
-+  pkg-config,
-+  fetchFromGitHub,
-+  wayland-scanner,
-+  wayland,
-+  wayland-protocols,
-+  libdrm,
-+  openssl,
-+  pipewire,
-+  systemd,
-+  libei,
-+  pam,
-+  makeWrapper,
-+  # dlopen()ed at runtime
-+  cairo,
-+  pango,
-+  glib,
-+  libxkbcommon,
-+  curl,
-+  libva-minimal,
-+  x264,
-+  openh264,
-+  wl-clipboard,
-+  libnotify,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "tailremote";
-+  version = "2.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "LewisOrton";
-+    repo = "tailremote";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-r12cGO6ju5S2a7cC3HIcKVmNIO1zWyftm019LPb5v6U=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    pkg-config
-+    wayland-scanner
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    wayland
-+    wayland-protocols
-+    libdrm
-+    openssl
-+    pipewire
-+    systemd
-+    libei
-+    pam
-+  ];
-+
-+  # The Linux host is built from the linux/ subdirectory; it pulls in the
-+  # sibling tailrtc/ and shared/ trees via add_subdirectory().
-+  cmakeDir = "../linux";
-+
-+  cmakeFlags = [
-+    "-DTAILREMOTE_VERSION=${finalAttrs.version}"
-+    "-DBUILD_TESTING=OFF"
-+    # The build uses LTO, which needs the plugin-aware gcc wrappers for
-+    # archiving rather than the plain binutils ar/ranlib.
-+    "-DCMAKE_AR=${stdenv.cc.cc}/bin/gcc-ar"
-+    "-DCMAKE_RANLIB=${stdenv.cc.cc}/bin/gcc-ranlib"
-+  ];
-+
-+  postPatch = ''
-+    # Make the static web assets discoverable from the Nix store.
-+    substituteInPlace linux/src/main.c \
-+      --replace-fail '"/usr/local/share/tailremote/web",' \
-+        '"${placeholder "out"}/share/tailremote/web",'
-+  '';
-+
-+  # Upstream's CMake project has no install() rules.
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 tailremote $out/bin/tailremote
-+
-+    install -Dm644 ${finalAttrs.src}/linux/packaging/tailremote-host.service \
-+      $out/lib/systemd/user/tailremote-host.service
-+    install -Dm644 ${finalAttrs.src}/linux/packaging/tailremote.desktop \
-+      $out/share/applications/tailremote.desktop
-+    install -Dm755 ${finalAttrs.src}/linux/packaging/waybar-tailremote.sh \
-+      $out/share/tailremote/waybar-tailremote.sh
-+
-+    mkdir -p $out/share/tailremote/web
-+    cp -r ${finalAttrs.src}/web/. $out/share/tailremote/web/
-+    install -Dm644 ${finalAttrs.src}/web/icon.svg \
-+      $out/share/icons/hicolor/scalable/apps/tailremote.svg
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    substituteInPlace $out/lib/systemd/user/tailremote-host.service \
-+      --replace-fail '/usr/bin/tailremote' "$out/bin/tailremote"
-+    substituteInPlace $out/share/applications/tailremote.desktop \
-+      --replace-fail '/usr/bin/tailremote' "$out/bin/tailremote"
-+
-+    wrapProgram $out/bin/tailremote \
-+      --prefix LD_LIBRARY_PATH : ${
-+        lib.makeLibraryPath [
-+          cairo
-+          pango
-+          glib
-+          libxkbcommon
-+          curl
-+          libva-minimal
-+          x264
-+          openh264
-+          pam
-+        ]
-+      } \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          wl-clipboard
-+          libnotify
-+        ]
-+      }
-+  '';
-+
-+  meta = {
-+    description = "Remote desktop host for Wayland and Tailscale";
-+    longDescription = ''
-+      TailRemote is a native, low-latency remote desktop host for Wayland
-+      compositors (Hyprland, Sway, GNOME, KDE Plasma). It streams the screen
-+      as hardware-accelerated HEVC/H.264 over WebRTC to any browser, using
-+      Tailscale or a LAN/VPN connection.
-+    '';
-+    homepage = "https://tailremote.com";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = [ lib.maintainers.manojmanivannan ];
-+    mainProgram = "tailremote";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/589765
+base-commit: f02081ed694d12e99cb9afce8c75e4f31507a12d
