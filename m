@@ -1,58 +1,40 @@
 From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/swap: allow using mkswap for swapfiles
-Date: Wed, 18 Nov 2026 16:55:16 +0000
-Message-ID: <589996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/swap: allow using mkswap for swapfiles
+Date: Wed, 18 Nov 2026 17:06:06 +0000
+Message-ID: <589996.c6985692868@nixpkgs.nixlore.dev>
+In-Reply-To: <589996@nixpkgs.nixlore.dev>
+References: <589996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#issuecomment-6985692868
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261118165516.s90V14CMJxrldirOpjha5Q1PDk6NhrrzWw-q99X3nL4@z>
+Message-ID: <20261118170606.Kfnxxv6QZT1R14GiVzalB91MQfQOv0fyKo23miYg0dI@z>
 
-For systems with slow disk IO, creating a large swapfile can take a while, causing the entire boot process to stall. This can be mitigated by using `mkswap` instead of `dd`.
+## :white_check_mark: `nixpkgs-review` result
 
-The original behavior is maintained through a new `allocationMethod` option (`"dd"` by default).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
 
-From my simple testing, using a 1GiB swapfile on a Raspberry Pi 4, init time was cut by 30 seconds.
+Command: `nixpkgs-review pr 589996`
+Commit: [`99232eb6613a64a5484620cc1aa1e29e5218381b`](https://github.com/NixOS/nixpkgs/commit/99232eb6613a64a5484620cc1aa1e29e5218381b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/99232eb6613a64a5484620cc1aa1e29e5218381b..pull/589996/head))
+Merge: [`c2827727edcbda133dfdb41de3dab3f16bc51a01`](https://github.com/NixOS/nixpkgs/commit/c2827727edcbda133dfdb41de3dab3f16bc51a01)
 
-A new NixOS test for a plain swapfile has been added as well.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/44354355268/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589996
-base-commit: 0d2a42e2a7845b7e281bdd41e8db2cc5bf652d75
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
