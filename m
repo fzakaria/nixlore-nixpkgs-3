@@ -1,44 +1,34 @@
 From: "Jason Bowman" <jason@json64.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/autorandr: fix merging of matrixOf types
-Date: Wed, 18 Nov 2026 01:40:39 +0000
-Message-ID: <589721.patch.5c47a9d31f48@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lib.types: clarify elemTypeFunctorWith parameter comment
+Date: Wed, 18 Nov 2026 01:40:40 +0000
+Message-ID: <589721.patch.2b98628a9f55@nixpkgs.nixlore.dev>
 In-Reply-To: <589721@nixpkgs.nixlore.dev>
 References: <589721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721/commits/5c47a9d31f48444baa677d46ec814d3435e381bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721/commits/2b98628a9f550340cf9418f40871b3324133fbc1
 X-GitHub-Login: sini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261118014039.SfZ8J6UoYmULuYiQYgvTG3iz59fSLsUgJEZgVi00Xk8@z>
 
-Assisted-by: Claude Code (claude-opus-5-5, claude-opus-5-6)
+The helper has no way to merge parameters other than elemType, so it requires them to be equal; the old wording implied they are inherently unmergeable.
+
+Assisted-by: Claude Code (Claude Sonnet 5.5)
 ---
- nixos/modules/services/misc/autorandr.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ lib/types.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
-index fb23e2442b12..598760965c54 100644
---- a/nixos/modules/services/misc/autorandr.nix
-+++ b/nixos/modules/services/misc/autorandr.nix
-@@ -32,14 +32,11 @@ let
-         );
-       getSubModules = elemType.getSubModules;
-       substSubModules = mod: matrixOf n m (elemType.substSubModules mod);
--      functor = (
--        lib.types.elemTypeFunctor "attrsWith" {
--          inherit
--            elemType
--            name
--            ;
--        }
--      );
-+      functor =
-+        lib.types.elemTypeFunctorWith name (payload: matrixOf payload.n payload.m payload.elemType)
-+          {
-+            inherit n m elemType;
-+          };
-     };
- 
-   profileModule = lib.types.submodule {
+diff --git a/lib/types.nix b/lib/types.nix
+index 49ed51937d93..fc2a652f6a5a 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -111,7 +111,7 @@ let
+         let
+           merged = a.elemType.typeMerge b.elemType.functor;
+         in
+-        # Parameters other than elemType have no merge operation, so they must agree.
++        # This helper cannot merge parameters other than elemType, so it requires them to be equal.
+         if merged == null || removeAttrs a [ "elemType" ] != removeAttrs b [ "elemType" ] then
+           null
+         else
