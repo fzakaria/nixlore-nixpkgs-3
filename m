@@ -1,41 +1,41 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.jax-tap: skip failing tests
-Date: Wed, 18 Nov 2026 14:23:47 +0000
-Message-ID: <589937.patch.f4c83500c67f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.flax: skip failing tests
+Date: Wed, 18 Nov 2026 14:23:48 +0000
+Message-ID: <589937.patch.b3f8033aa52f@nixpkgs.nixlore.dev>
 In-Reply-To: <589937@nixpkgs.nixlore.dev>
 References: <589937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589937/commits/f4c83500c67fa655f34464e5b8670abc2a9b864c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589937/commits/b3f8033aa52f1e5c6c71ed9d604bac2cd64f0f4e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jax-tap/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/development/python-modules/flax/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/jax-tap/default.nix b/pkgs/development/python-modules/jax-tap/default.nix
-index 7d8c468f8e4a..8cff9c7eb67c 100644
---- a/pkgs/development/python-modules/jax-tap/default.nix
-+++ b/pkgs/development/python-modules/jax-tap/default.nix
-@@ -51,6 +51,18 @@ buildPythonPackage (finalAttrs: {
-     pytestCheckHook
+diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
+index 6ebc808eca12..8d2c33326ded 100644
+--- a/pkgs/development/python-modules/flax/default.nix
++++ b/pkgs/development/python-modules/flax/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+ 
+@@ -120,6 +121,11 @@ buildPythonPackage (finalAttrs: {
+     "test_shared_modules"
+     # AttributeError: 'MLP' object has no attribute 'scope
+     "test_transforms"
++  ]
++  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
++    # 1-ULP mismatch between eager and jitted init since jax 0.12.1
++    # AssertionError: Array([[1.7469548]], dtype=float32) != Array([[1.7469546]], dtype=float32)
++    "test_jit_rng_equivalance"
    ];
  
-+  disabledTests = [
-+    # 1-ULP float32 drift between tapped and untapped programs since jax 0.12.1 (XLA CPU codegen change)
-+    # AssertionError: ... not bitwise identical
-+    "test_ashell_cache_hit_new_context"
-+    "test_identity_bitwise"
-+    "test_jit_composition"
-+    "test_m0_bitwise_still_holds"
-+    "test_max_depth_0"
-+    "test_where_no_match"
-+    "test_where_outer_only"
-+  ];
-+
-   meta = {
-     description = "Make print-debugging great again";
-     homepage = "https://github.com/arcueil/jax-tap";
+   passthru = {
