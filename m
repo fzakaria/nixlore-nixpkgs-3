@@ -1,12 +1,12 @@
 From: "Jason Bowman" <jason@json64.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] lib.types: keep and compare all parameters when merging in elemTypeFunctor
-Date: Wed, 18 Nov 2026 01:40:40 +0000
-Message-ID: <589721.patch.615524170bbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/autorandr: use elemTypeFunctor for matrixOf
+Date: Wed, 18 Nov 2026 01:40:41 +0000
+Message-ID: <589721.patch.3d92f96e4f58@nixpkgs.nixlore.dev>
 In-Reply-To: <589721@nixpkgs.nixlore.dev>
 References: <589721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721/commits/615524170bbcb08279bd06b36ca9c70c00ca00f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721/commits/3d92f96e4f5864395ed166b7f4da444a0da07cc8
 X-GitHub-Login: sini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,63 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-6)
 ---
- lib/tests/misc.nix | 21 +++++++++++++++++++++
- lib/types.nix      |  8 +++++++-
- 2 files changed, 28 insertions(+), 1 deletion(-)
+ nixos/modules/services/misc/autorandr.nix | 15 +--------------
+ 1 file changed, 1 insertion(+), 14 deletions(-)
 
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 0ac59c3e461b..e3d63ac4f309 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -5448,4 +5448,25 @@ runTests {
-       ))
-     ];
-   };
-+
-+  testElemTypeFunctorMergesElemTypeAndKeepsParameters = {
-+    expr =
-+      let
-+        inherit (types.elemTypeFunctor "test" { elemType = types.int; }) binOp;
-+        payload = n: elemType: { inherit n elemType; };
-+        merged = binOp (payload 3 types.int) (payload 3 types.int);
-+      in
-+      {
-+        n = merged.n;
-+        elemType = merged.elemType.name;
-+        differentParameters = binOp (payload 3 types.int) (payload 2 types.int);
-+        differentElemTypes = binOp (payload 3 types.int) (payload 3 types.str);
-+      };
-+    expected = {
-+      n = 3;
-+      elemType = "int";
-+      differentParameters = null;
-+      differentElemTypes = null;
-+    };
-+  };
- }
-diff --git a/lib/types.nix b/lib/types.nix
-index 9a461063d397..f5c98ac0e432 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -109,7 +109,11 @@ let
-         let
-           merged = a.elemType.typeMerge b.elemType.functor;
-         in
--        if merged == null then null else { elemType = merged; };
-+        # Parameters other than elemType have no merge operation, so they must agree.
-+        if merged == null || removeAttrs a [ "elemType" ] != removeAttrs b [ "elemType" ] then
-+          null
-+        else
-+          a // { elemType = merged; };
+diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
+index 8c5bfb82a44e..4e5847e18fcc 100644
+--- a/nixos/modules/services/misc/autorandr.nix
++++ b/nixos/modules/services/misc/autorandr.nix
+@@ -32,21 +32,8 @@ let
+         );
+       getSubModules = elemType.getSubModules;
+       substSubModules = mod: matrixOf n m (elemType.substSubModules mod);
+-      functor = lib.types.defaultFunctor name // {
+-        payload = { inherit n m elemType; };
++      functor = lib.types.elemTypeFunctor name { inherit n m elemType; } // {
+         type = payload: matrixOf payload.n payload.m payload.elemType;
+-        binOp =
+-          a: b:
+-          let
+-            merged = a.elemType.typeMerge b.elemType.functor;
+-          in
+-          if a.n != b.n || a.m != b.m || merged == null then
+-            null
+-          else
+-            {
+-              inherit (a) n m;
+-              elemType = merged;
+-            };
+       };
      };
  
-   checkDefsForError =
-@@ -179,6 +183,8 @@ rec {
-     else
-       f.type;
- 
-+  inherit elemTypeFunctor;
-+
-   # Default type functor
-   defaultFunctor = name: {
-     inherit name;
