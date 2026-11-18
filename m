@@ -1,103 +1,53 @@
-From: "Jairo Llopis" <jairo@moduon.team>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos: stop recommending Ed25519 in option examples
-Date: Mon, 14 Dec 2026 12:41:24 +0000
-Message-ID: <602306.patch.e15d207d20ad@nixpkgs.nixlore.dev>
-In-Reply-To: <602306@nixpkgs.nixlore.dev>
-References: <602306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] csharp-ls: 0.28.0 -> 0.29.0
+Date: Wed, 18 Nov 2026 10:06:58 +0000
+Message-ID: <589867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306/commits/e15d207d20add843d4d8e2b7ba024d29e5c463df
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589867
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261118100658.nBWLYzxtb5DFd5PAT3OR8uR3i23szhkRxk1MdJ4DFgA@z>
 
-Align the documentation examples of programs.ssh, boot.initrd.network.ssh
-and borgbackup with the new defaults of services.openssh. Only text
-changes, no behavior change.
+## Things done
 
-MT-17429
+Diff: https://github.com/razzmatazz/csharp-language-server/compare/0.28.0...0.29.0
+Changelog: https://github.com/razzmatazz/csharp-language-server/releases/tag/0.29.0
 
-Assisted-by: Goose + Claude Sonnet 5.5
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/modules/programs/ssh.nix               | 12 ++++++------
- nixos/modules/services/backup/borgbackup.nix |  4 ++--
- nixos/modules/system/boot/initrd-ssh.nix     |  6 +++---
- 3 files changed, 11 insertions(+), 11 deletions(-)
-
-diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
-index 8fa7fc473066..7674421b399e 100644
---- a/nixos/modules/programs/ssh.nix
-+++ b/nixos/modules/programs/ssh.nix
-@@ -127,8 +127,8 @@ in
-         type = lib.types.listOf lib.types.str;
-         default = [ ];
-         example = [
--          "ssh-ed25519"
--          "ssh-rsa"
-+          "ecdsa-sha2-nistp521"
-+          "ecdsa-sha2-nistp384"
-         ];
-         description = ''
-           Specifies the key lib.types that will be used for public key authentication.
-@@ -139,8 +139,8 @@ in
-         type = lib.types.listOf lib.types.str;
-         default = [ ];
-         example = [
--          "ssh-ed25519"
--          "ssh-rsa"
-+          "ecdsa-sha2-nistp521"
-+          "ecdsa-sha2-nistp384"
-         ];
-         description = ''
-           Specifies the host key algorithms that the client wants to use in order of preference.
-@@ -380,8 +380,8 @@ in
-         type = lib.types.nullOr (lib.types.listOf lib.types.str);
-         default = null;
-         example = [
--          "curve25519-sha256@libssh.org"
--          "diffie-hellman-group-exchange-sha256"
-+          "mlkem768x25519-sha256"
-+          "sntrup761x25519-sha512"
-         ];
-         description = ''
-           Specifies the available KEX (Key Exchange) algorithms.
-diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-index 5fe2694c513e..635cb7f62647 100644
---- a/nixos/modules/services/backup/borgbackup.nix
-+++ b/nixos/modules/services/backup/borgbackup.nix
-@@ -376,8 +376,8 @@ in
-           };
-         }
-         { # Root backing each day up to a remote backup server. We assume that you have
--          #   * created a password less key: ssh-keygen -N "" -t ed25519 -f /path/to/ssh_key
--          #     best practices are: use -t ed25519, /path/to = /run/keys
-+          #   * created a password less key: ssh-keygen -N "" -t ecdsa -b 384 -f /path/to/ssh_key
-+          #     best practices are: use -t ecdsa -b 384, /path/to = /run/keys
-           #   * the passphrase is in the file /run/keys/borgbackup_passphrase
-           #   * you have initialized the repository manually
-           paths = [ "/etc" "/home" ];
-diff --git a/nixos/modules/system/boot/initrd-ssh.nix b/nixos/modules/system/boot/initrd-ssh.nix
-index febd93d66f3c..76c677021f29 100644
---- a/nixos/modules/system/boot/initrd-ssh.nix
-+++ b/nixos/modules/system/boot/initrd-ssh.nix
-@@ -57,7 +57,7 @@ in
-       default = [ ];
-       example = [
-         "/etc/secrets/initrd/ssh_host_rsa_key"
--        "/etc/secrets/initrd/ssh_host_ed25519_key"
-+        "/etc/secrets/initrd/ssh_host_ecdsa_key"
-       ];
-       description = ''
-         Specify SSH host keys to import into the initrd.
-@@ -67,8 +67,8 @@ in
-         as root:
- 
-         ```
--        ssh-keygen -t rsa -N "" -f /etc/secrets/initrd/ssh_host_rsa_key
--        ssh-keygen -t ed25519 -N "" -f /etc/secrets/initrd/ssh_host_ed25519_key
-+        ssh-keygen -t rsa -b 4096 -N "" -f /etc/secrets/initrd/ssh_host_rsa_key
-+        ssh-keygen -t ecdsa -b 521 -N "" -f /etc/secrets/initrd/ssh_host_ecdsa_key
-         ```
- 
-         ::: {.warning}
+GitHub: https://github.com/NixOS/nixpkgs/pull/589867
+base-commit: bb75e1e06bd53b300af299f94172ce63132749bf
