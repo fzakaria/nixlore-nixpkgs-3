@@ -1,24 +1,23 @@
-From: "recutita" <recutita@users.noreply.github.com>
+From: "FraioVeio" <FraioVeio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] claude-desktop: init at 20.3155.1
-Date: Wed, 18 Nov 2026 07:45:09 +0000
-Message-ID: <587988.r5952539243@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 14:12:33 +0000
+Message-ID: <587988.r5958298602@nixpkgs.nixlore.dev>
 In-Reply-To: <587988@nixpkgs.nixlore.dev>
 References: <587988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#pullrequestreview-5952539243
-X-GitHub-Login: recutita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#pullrequestreview-5958298602
+X-GitHub-Login: FraioVeio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261118074509.SaCCvm8PNQfvP6kBCqHSA9lePF-A65h5PaWYBT-j_ow@z>
+Message-ID: <20261118141233.1tcecM98OBWZc8l04_h-oDQJahm7SPezTgdLTI6IlaY@z>
 
-@brudel I was able to verify basic functionality end-to-end.
+Tested with `nixpkgs-review pr 587988` on x86_64-linux, i3 on X11.
 
-The `wayland` entry in `runtimeDependencies` looks redundant. It isn't listed as a dependency in the .deb, and libgdk-3 already links against libwayland-client/cursor/egl. I removed it and everything still ran fine in my Wayland environment.
+- Builds fine and the app launches
+- Login and chat works
 
-On the other hand, the main binary references `libspeechd.so.2` and `libgssapi_krb5.so.2`, but neither is in the RUNPATH. Adding `speechd-minimal` and `krb5` to `runtimeDependencies` makes both resolve and only grows the closure by about 0.5 MiB. nixpkgs' electron-bin includes both as well.
++1 to defaulting `withCowork` to `false` as suggested by @recutita: since Cowork falls back to a cloud session anyway, it saves ~0.7 GiB of closure (qemu, OVMF, virtiofsd) for everyone who doesn't need the local VM. It could be mentioned in `longDescription` that `claude-desktop.override { withCowork = true; }` enables it.
 
-Cowork tasks also worked fine with `withCowork = false`. The app logs only show `workspace VM not supported`. When I asked, Claude said it was running in a cloud session. By default, cloud sessions seem to take priority even with `withCowork = true`. I looked for a setting to prefer a local environment but couldn't find one. How does it behave with your settings?
-
-IMO defaulting `withCowork` to false would be preferable with what we know now. The closure would be 2.0 GiB rather than 2.7 GiB.
+Thanks for working on this!
