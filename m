@@ -1,44 +1,44 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tests/swap-file-mkswap: init
-Date: Wed, 18 Nov 2026 16:55:19 +0000
-Message-ID: <589996.patch.5aebeecee905@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/swap-file: init
+Date: Wed, 18 Nov 2026 16:55:20 +0000
+Message-ID: <589996.patch.7bdb3ee8bc80@nixpkgs.nixlore.dev>
 In-Reply-To: <589996@nixpkgs.nixlore.dev>
 References: <589996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996/commits/5aebeecee905e31af20727a603ca4ec9d557263b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996/commits/7bdb3ee8bc806b727fbce77ccbd1045692141c46
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix        |  1 +
- nixos/tests/swap-file-mkswap.nix | 63 ++++++++++++++++++++++++++++++++
- 2 files changed, 64 insertions(+)
- create mode 100644 nixos/tests/swap-file-mkswap.nix
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/swap-file.nix | 62 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 63 insertions(+)
+ create mode 100644 nixos/tests/swap-file.nix
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index d428fc904590..880a346900b0 100644
+index 880a346900b0..a864b0993e22 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -1787,6 +1787,7 @@ in
+@@ -1786,6 +1786,7 @@ in
+     inherit lib runTest;
    };
    svnserve = runTest ./svnserve.nix;
++  swap-file = runTest ./swap-file.nix;
    swap-file-btrfs = runTest ./swap-file-btrfs.nix;
-+  swap-file-mkswap = runTest ./swap-file-mkswap.nix;
+   swap-file-mkswap = runTest ./swap-file-mkswap.nix;
    swap-partition = runTest ./swap-partition.nix;
-   swap-random-encryption = runTest ./swap-random-encryption.nix;
-   swapspace = handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./swapspace.nix { };
-diff --git a/nixos/tests/swap-file-mkswap.nix b/nixos/tests/swap-file-mkswap.nix
+diff --git a/nixos/tests/swap-file.nix b/nixos/tests/swap-file.nix
 new file mode 100644
-index 000000000000..5330a0e4bae5
+index 000000000000..35c00cedbafb
 --- /dev/null
-+++ b/nixos/tests/swap-file-mkswap.nix
-@@ -0,0 +1,63 @@
++++ b/nixos/tests/swap-file.nix
+@@ -0,0 +1,62 @@
 +{ lib, ... }:
 +{
-+  name = "swap-file-mkswap";
++  name = "swap-file";
 +
 +  meta.maintainers = with lib.maintainers; [ EpicEric ];
 +
@@ -75,7 +75,6 @@ index 000000000000..5330a0e4bae5
 +        {
 +          device = "/var/swapfile";
 +          size = 10; # 10MiB.
-+          allocationMethod = "mkswap";
 +        }
 +      ];
 +    };
@@ -84,7 +83,7 @@ index 000000000000..5330a0e4bae5
 +    machine.wait_for_unit('var-swapfile.swap')
 +    # Ensure the swap file creation script ran to completion without failing when creating the swap file
 +    machine.fail("systemctl is-failed --quiet mkswap-var-swapfile.service")
-+    machine.succeed("journalctl -b -u mkswap-var-swapfile.service | grep 'Creating swap file using mkswap'")
++    machine.succeed("journalctl -b -u mkswap-var-swapfile.service | grep 'Creating swap file using dd'")
 +    machine.succeed("stat --format=%s /var/swapfile | grep 10485760")
 +    # First run. Auto creation.
 +    machine.succeed("swapon --show | grep /var/swapfile")
