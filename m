@@ -1,41 +1,66 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "sini" <sini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.cypari: build against PARI 2.17
-Date: Sat, 24 Oct 2026 20:03:20 +0000
-Message-ID: <578481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/autorandr: build matrixOf's functor from exported bindings
+Date: Wed, 18 Nov 2026 01:40:37 +0000
+Message-ID: <589721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578481
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721
+X-GitHub-Login: sini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261024200320.xlRlyT1w89kQ7fb3C-aLbh-QVbrjE51ztyCgtGJm7jM@z>
+Message-ID: <20261118014037.Skk07tuqdW0V2N1jmiGzBgVMAEffa6EYxLRDMVk-v1I@z>
 
-Note: Part of the [PARI 2.17 compatibility patch](https://github.com/NixOS/nixpkgs/pull/578481/changes#diff-1b98770fe33d2edc56af54bf79bda0c418f4ca265f993d8b1bb57d6238c89b00) was produced with LLM assistance.
+On stock nixpkgs, declaring autorandr's `transform` option twice makes `lib.evalModules` fail:
+```
+error: attribute 'elemTypeFunctor' missing
+```
+The module-local `matrixOf` type (used by `services.autorandr.profiles.<name>.config.<output>.transform`, since 0cb9aa055ccb) builds its functor with `lib.types.elemTypeFunctor`, which `lib/types.nix` doesn't export. Anything that forces the functor fails: a second declaration, where `typeMerge` runs, or a tool that inspects option types. A normal autorandr config doesn't hit it.
 
-### Main changes
-- Add a `withStatic` switch to `pari`'s `callPackage` arguments to get `libpari.a` built and installed.
-- Patch `cypari` to be compatible with PARI 2.17 (requested upstream: https://github.com/3-manifolds/CyPari/pull/11).
+This patch builds the functor locally from `lib.types.defaultFunctor`, with the same element-merging `binOp`, so the matrix type is preserved when declarations merge. It doesn't export a helper.
 
-We can then avoid a call to `overrideAttrs` and use `pari.override { withStatic = true; }` directly when building `cypari`.
+Repro, from the repo root:
+```nix
+let
+  lib = import ./lib;
+  m = import ./nixos/modules/services/misc/autorandr.nix {
+    inherit lib; config.services.autorandr = { }; pkgs = { };
+  };
+  profile = m.options.services.autorandr.profiles.type.nestedTypes.elemType;
+  output = ((profile.getSubOptions [ ]).config).type.nestedTypes.elemType;
+  transform = (output.getSubOptions [ ]).transform.type;
+in
+(lib.evalModules {
+  modules = [
+    { options.y = lib.mkOption { type = transform; }; }
+    { options.y = lib.mkOption { type = transform; }; }
+    { config.y = [ [ 1.0 0.0 0.0 ] [ 0.0 1.0 0.0 ] [ 0.0 0.0 1.0 ] ]; }
+  ];
+}).config.y
+```
+Exporting `elemTypeFunctor` wouldn't be enough on its own -- it's called with `"attrsWith"`, so the merged type would come back as `attrsOf float` and reject the matrix.
+
+Checked by evaluation only: the repro fails before and returns the matrix after; a NixOS config with and without `transform` set evaluates the same; the `services.autorandr` option docs are unchanged. There's no autorandr NixOS test.
+
+I used an AI assistant (Claude Code) to track this down, write the fix and draft this description; I've reviewed both.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [x] x86_64-linux (evaluation only; no builds run)
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
+- [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
+- [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
@@ -50,7 +75,9 @@ We can then avoid a call to `overrideAttrs` and use `pari.override { withStatic 
 [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578481
-base-commit: 2bb6da1dfadbc4cf8dc81bee5cc53de1241640b8
+GitHub: https://github.com/NixOS/nixpkgs/pull/589721
+base-commit: abf9b7b703aa517e3e4af7e3292446396a0797d3
