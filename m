@@ -1,39 +1,58 @@
-From: "Myzel394" <50424412+Myzel394@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deck-app: 1.4.8 -> 1.4.9
-Date: Tue, 22 Dec 2026 14:53:39 +0000
-Message-ID: <605998.patch.03464a006bc8@nixpkgs.nixlore.dev>
-In-Reply-To: <605998@nixpkgs.nixlore.dev>
-References: <605998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/swap: allow using fallocate for swapfiles
+Date: Wed, 18 Nov 2026 16:55:16 +0000
+Message-ID: <589996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605998/commits/03464a006bc812fc652b1d97897732c0670d0cfb
-X-GitHub-Login: Myzel394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261118165516.QhKo2G68yEvdgaMPa2nMExVgzQBq9FGv_KeymT-RtHM@z>
 
-Diff: https://github.com/yuzeguitarist/Deck/compare/v1.4.8...v1.4.9
+For systems with slow disk IO, creating a large swapfile can take a while, causing the entire boot process to stall. This can be mitigated by using `fallocate` instead of `dd`.
 
-Changelog: https://github.com/yuzeguitarist/Deck/releases/tag/v1.4.9
+The original behavior is maintained through a new `allocationMethod` option (`"dd"` by default).
+
+From my simple testing, using a 1GiB swapfile on a Raspberry Pi 4, init time was cut by 30 seconds.
+
+A new NixOS test for a plain swapfile has been added as well.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/de/deck-app/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/de/deck-app/package.nix b/pkgs/by-name/de/deck-app/package.nix
-index 524a73b9c89e..66ec0b5a090c 100644
---- a/pkgs/by-name/de/deck-app/package.nix
-+++ b/pkgs/by-name/de/deck-app/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "deck-app";
--  version = "1.4.8";
-+  version = "1.4.9";
- 
-   src = fetchurl {
-     url = "https://github.com/yuzeguitarist/Deck/releases/download/v${finalAttrs.version}/Deck.dmg";
--    hash = "sha256-WD8kiFPw48lALybw7VJreqF9D2AE33yi7W+SPXm/DLo=";
-+    hash = "sha256-WIClGGUtdQtXeZYsyfeBfp1ARGipjrhh0iotAiBjp6Q=";
-   };
- 
-   nativeBuildInputs = [ undmg ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/589996
+base-commit: 1f01bceb76b3a61ce718dac3d8695cc7c1fce8cf
