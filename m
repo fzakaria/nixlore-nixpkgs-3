@@ -1,30 +1,56 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] headscale: 0.29.8 -> 0.29.9
-Date: Tue, 22 Dec 2026 20:41:13 +0000
-Message-ID: <606103.c7966919276@nixpkgs.nixlore.dev>
-In-Reply-To: <606103@nixpkgs.nixlore.dev>
-References: <606103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] matrix-nexus: init at 1.1.4, nixos/matrix-nexus: init module
+Date: Wed, 18 Nov 2026 05:53:49 +0000
+Message-ID: <589765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606103#issuecomment-7966919276
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589765
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261118055349.t4YBVxMV7ebrVivhhhOi0_PpvjUYgyIRg_gF8v5sE5w@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Adds [Nexus](https://git.federated.nexus/Nexus/nexus), a Matrix client written in Flutter.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`70252cf`](https://github.com/Defelo/nixpkgs-review-gha/commit/70252cf3fdb7c0ac485577b7a7787bde729393f7))
+Heavily based off of upstream's Nix source, with permission by the author for inclusion in Nixpkgs.
 
-Command: `nixpkgs-review pr 606103`
-Commit: [`e86eb5674d5ade8e8553c79f9165f2683ea08318`](https://github.com/NixOS/nixpkgs/commit/e86eb5674d5ade8e8553c79f9165f2683ea08318) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e86eb5674d5ade8e8553c79f9165f2683ea08318..pull/606103/head))
-Merge: [`6a8edbb4a80eb91c9afd1f61855303f103051103`](https://github.com/NixOS/nixpkgs/commit/6a8edbb4a80eb91c9afd1f61855303f103051103)
+A couple hacks were needed, primarily `wrap-pkg-config.nix`, which as explained in the comment in the package expr is luckily only temporarily necessary.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/51160368321/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- headscale
+GitHub: https://github.com/NixOS/nixpkgs/pull/589765
+base-commit: b40c02cd274f4acc4c94eb3261854e8aeeb5bb75
