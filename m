@@ -1,12 +1,12 @@
 From: "klea" <klea@iwnp.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/76] llvmPackages.tblgen: Add meta
-Date: Thu, 19 Nov 2026 16:44:47 +0000
-Message-ID: <590520.patch.c219bdaf6aa5@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/76] llvmPackages.bintools: Fix metadata
+Date: Thu, 19 Nov 2026 16:44:48 +0000
+Message-ID: <590520.patch.814176742702@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/c219bdaf6aa58ba65c7dff63ef672c69f3e8d192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/8141767427024c876549e96d634607dcc3d57844
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 Co-Authored-By: whispers <vcs@whispers.systems>
 ---
- pkgs/development/compilers/llvm/common/tblgen.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/compilers/llvm/common/bintools.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/common/tblgen.nix b/pkgs/development/compilers/llvm/common/tblgen.nix
-index 3f35595491f1..96cb654d58bc 100644
---- a/pkgs/development/compilers/llvm/common/tblgen.nix
-+++ b/pkgs/development/compilers/llvm/common/tblgen.nix
-@@ -123,6 +123,12 @@ let
-       mkdir -p $out/bin
-       cp "''${targets[@]/#/bin/}" $out/bin
-     '';
-+
+diff --git a/pkgs/development/compilers/llvm/common/bintools.nix b/pkgs/development/compilers/llvm/common/bintools.nix
+index a9bf5e2c3af6..0f1310aa3747 100644
+--- a/pkgs/development/compilers/llvm/common/bintools.nix
++++ b/pkgs/development/compilers/llvm/common/bintools.nix
+@@ -3,6 +3,7 @@
+   runCommand,
+   stdenv,
+   llvm,
++  llvm_meta,
+   lld,
+   version,
+   release_version,
+@@ -25,8 +26,9 @@ runCommand "${pname}-${version}"
+       inherit llvm lld;
+     };
+     __structuredAttrs = true;
+-    meta = {
+-      inherit (llvm.meta) teams;
 +    meta = llvm_meta // {
-+      description = "Target description to C++ code generator for LLVM";
-+      longDescription = "Help humans develop and maintain records of domain-specific information, by writing flexible descriptions and for common features of these records to be factored out, reducing the amount of duplication in the description, and the chance of error, making it easier to structure domain-specific information.";
-+      homepage = "https://llvm.org/docs/TableGen/";
-+    };
-   });
- in
- self
++      description = "LLVM binary utilities for manipulating object files and archives";
++      homepage = "https://llvm.org/docs/CommandGuide/";
+     };
+   }
+   ''
