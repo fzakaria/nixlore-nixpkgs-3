@@ -1,64 +1,33 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/53] python3Packages.langchain-google-genai: 4.5.0 -> 4.6.1
-Date: Thu, 19 Nov 2026 16:45:17 +0000
-Message-ID: <590520.patch.85a55829d044@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/53] python3Packages.langchain-openai: enable building in sandbox
+Date: Thu, 19 Nov 2026 16:45:18 +0000
+Message-ID: <590520.patch.93a3aebc8c9d@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/85a55829d04458b1bf0714fd2b76bf0555997248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/93a3aebc8c9d1fb2cb7f5f11dd8c39e2c773ffa0
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Devin SWE-2.1
 ---
- .../langchain-google-genai/default.nix           | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/langchain-openai/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/langchain-google-genai/default.nix b/pkgs/development/python-modules/langchain-google-genai/default.nix
-index 96a38f633186..324c83a74666 100644
---- a/pkgs/development/python-modules/langchain-google-genai/default.nix
-+++ b/pkgs/development/python-modules/langchain-google-genai/default.nix
-@@ -29,14 +29,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "langchain-google-genai";
--  version = "4.5.0";
-+  version = "4.6.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain-google";
-     tag = "libs/genai/v${finalAttrs.version}";
--    hash = "sha256-fLmgqT87sJNyfylySfQ3StYhkLk2ZGx9rEy1FTeG+LE=";
-+    hash = "sha256-bL88zeT8lvAPxBr2zD9bFxfMt0UcLvxB1C9NTRKvCIw=";
+diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
+index cd44dcd3e686..267b13383152 100644
+--- a/pkgs/development/python-modules/langchain-openai/default.nix
++++ b/pkgs/development/python-modules/langchain-openai/default.nix
+@@ -111,6 +111,9 @@ buildPythonPackage (finalAttrs: {
+     };
    };
  
-   sourceRoot = "${finalAttrs.src.name}/libs/genai";
-@@ -77,12 +77,24 @@ buildPythonPackage (finalAttrs: {
-     # pydantic_core._pydantic_core.ValidationError: 1 validation error for GenerateContentResponse
-     # extra inputs are not permitted
-     "test_grounding_metadata_to_citations_conversion"
-+    # Assert None is not None
-+    "test_httpx2_and_timeout_error_classification_and_scoped_client"
-   ];
- 
-   disabledTestPaths = [
-     # AssertionError: assert {'google_maps...s': None, ...} == {'google_maps...a'...
-     # https://github.com/langchain-ai/langchain-google/issues/1791
-     "tests/unit_tests/test_chat_models.py::test_response_to_result_grounding_metadata"
++  # required to build in the darwin sandbox
++  __darwinAllowLocalNetworking = true;
 +
-+    # E   AttributeError: type object 'ThinkingLevel' has no attribute 'XHIGH'. Did you mean: 'HIGH'?
-+    # Expects google-genai>=3.7.0
-+    "tests/unit_tests/test_chat_models.py"
-+    "tests/unit_tests/test_interactions_request_response.py::test_interactions_xhigh_thinking_level_supported_and_fallback"
-+
-+    # pydantic_core._pydantic_core.ValidationError
-+    "tests/unit_tests/test_interactions_request_response.py::test_mid_conversation_system_input_on_wire"
-+    "tests/unit_tests/test_interactions_request_response.py::test_tool_only_system_input_can_follow_an_explicit_interaction_id"
-+    "tests/unit_tests/test_interactions_request_response.py::test_stateless_system_input_replays_during_later_tool_loop"
-   ];
- 
-   pythonImportsCheck = [ "langchain_google_genai" ];
+   meta = {
+     changelog = "https://github.com/langchain-ai/langchain/releases/tag/${finalAttrs.src.tag}";
+     description = "Integration package connecting OpenAI and LangChain";
