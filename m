@@ -1,80 +1,116 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] bstone: add desktop entry and icon
-Date: Thu, 19 Nov 2026 15:01:37 +0000
-Message-ID: <590489.patch.bec9b52aea56@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] bstone: darwin fixes
+Date: Thu, 19 Nov 2026 15:01:38 +0000
+Message-ID: <590489.patch.b737a75b641c@nixpkgs.nixlore.dev>
 In-Reply-To: <590489@nixpkgs.nixlore.dev>
 References: <590489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590489/commits/bec9b52aea5633dc81d33d8de8d65d136461f6d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590489/commits/b737a75b641ccc56a34fbe423522f27feebbcffd
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261119150137.-ZlqokRNWsCjfzrDXX1qF5NnmWPILnid8yEQ-faL_YI@z>
 
 ---
- pkgs/by-name/bs/bstone/package.nix | 29 ++++++++++++++++++++++++++++-
- 1 file changed, 28 insertions(+), 1 deletion(-)
+ pkgs/by-name/bs/bstone/package.nix | 50 +++++++++++++++++++++++++++++-
+ 1 file changed, 49 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/bs/bstone/package.nix b/pkgs/by-name/bs/bstone/package.nix
-index 30f24cbf76fa..f001d01a7339 100644
+index f001d01a7339..31939a183c7e 100644
 --- a/pkgs/by-name/bs/bstone/package.nix
 +++ b/pkgs/by-name/bs/bstone/package.nix
-@@ -3,6 +3,9 @@
-   stdenv,
+@@ -4,8 +4,11 @@
    fetchFromGitHub,
    cmake,
-+  copyDesktopItems,
-+  icoutils,
-+  makeDesktopItem,
+   copyDesktopItems,
++  desktopToDarwinBundle,
+   icoutils,
+   makeDesktopItem,
++  makeWrapper,
++  moltenvk,
    nix-update-script,
    openal,
    sdl2-compat,
-@@ -34,7 +37,11 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail 'register_destroy_at();' ""
-   '';
- 
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [
-+    cmake
-+    copyDesktopItems
-+    icoutils
-+  ];
+@@ -41,6 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
+     copyDesktopItems
+     icoutils
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    desktopToDarwinBundle
++    makeWrapper
+   ];
  
    buildInputs = [
-     openal
-@@ -61,6 +68,12 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir -p $out/{bin,share/doc/bstone}
-     mv $out/bstone $out/bin
-     mv $out/*.txt $out/share/doc/bstone
+@@ -54,6 +61,11 @@ stdenv.mkDerivation (finalAttrs: {
+   # process::open_file_or_url test
+   nativeCheckInputs = [ xdg-utils ];
+ 
++  # The test runner links to a test library that is not installed in $out
++  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    export DYLD_LIBRARY_PATH="$NIX_BUILD_TOP/tests/bstone_tests"
++  '';
 +
-+    icotool -x $src/src/bstone/src/resources/win32/bstone_icon.ico
-+    for f in bstone_icon_*.png; do
-+      res=$(basename "$f" .png | cut -d_ -f4 | cut -dx -f1-2)
-+      install -Dm644 "$f" "$out/share/icons/hicolor/$res/apps/bstone.png"
+   checkPhase = ''
+     runHook preCheck
+     cmake --install . --prefix "$NIX_BUILD_TOP/tests"
+@@ -74,6 +86,32 @@ stdenv.mkDerivation (finalAttrs: {
+       res=$(basename "$f" .png | cut -d_ -f4 | cut -dx -f1-2)
+       install -Dm644 "$f" "$out/share/icons/hicolor/$res/apps/bstone.png"
+     done
++  ''
++  # desktopToDarwinBundle needs all ten macOS icon sizes; the .ico only has
++  # 16, 24, 32, 48 and 256, so make the others from the 256 one
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    for size in 16 32 128 256 512; do
++      for scale in 1 2; do
++        dir=''${size}x''${size}
++        [[ $scale == 2 ]] && dir+=@2
++        [[ -e $out/share/icons/hicolor/$dir/apps/bstone.png ]] && continue
++        px=$((size * scale))
++        filter=()
++        if ((px > 256)); then filter=(-filter point); fi
++        mkdir -p $out/share/icons/hicolor/$dir/apps
++        magick $out/share/icons/hicolor/256x256/apps/bstone.png "''${filter[@]}" -resize ''${px}x''${px} \
++          $out/share/icons/hicolor/$dir/apps/bstone.png
++      done
 +    done
++  '';
++
++  # SDL does not find MoltenVK on its own, and the OpenGL shaders fail on macOS.
++  # bstone sizes its picture in points, which is wrong on Retina displays;
++  # drop SDL_VIDEO_HIGHDPI_DISABLED once a release has upstream's SDL3 port.
++  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    wrapProgram $out/bin/bstone \
++      --set-default SDL_VULKAN_LIBRARY ${moltenvk}/lib/libMoltenVK.dylib \
++      --set-default SDL_VIDEO_HIGHDPI_DISABLED 1
    '';
  
    doInstallCheck = true;
-@@ -70,6 +83,20 @@ stdenv.mkDerivation (finalAttrs: {
-     writableTmpDirAsHomeHook
-   ];
+@@ -107,6 +145,13 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "bstone";
-+      categories = [
-+        "Game"
-+        "ActionGame"
-+      ];
-+      comment = finalAttrs.meta.description;
-+      desktopName = "BStone";
-+      exec = "bstone";
-+      icon = "bstone";
-+    })
-+  ];
-+
-   preVersionCheck = ''
-     export SDL_VIDEODRIVER=dummy
-   '';
+   meta = {
+     description = "Unofficial source port for the Blake Stone series";
++    longDescription = ''
++      BStone needs the data files of Blake Stone: Aliens of Gold or Planet
++      Strike (shareware or full version). Put them in
++      ~/.local/share/bibendovsky/bstone on Linux or
++      ~/Library/Application Support/bibendovsky/bstone on macOS, where the
++      desktop entry and BStone.app find them, or pass --data_dir.
++    '';
+     homepage = "https://bibendovsky.github.io/bstone";
+     changelog = "https://github.com/bibendovsky/bstone/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license =
+@@ -115,7 +160,10 @@ stdenv.mkDerivation (finalAttrs: {
+         gpl2Plus
+         mit
+       ];
+-    maintainers = with lib.maintainers; [ keenanweaver ];
++    maintainers = with lib.maintainers; [
++      iedame
++      keenanweaver
++    ];
+     platforms = lib.platforms.unix;
+     mainProgram = "bstone";
+   };
