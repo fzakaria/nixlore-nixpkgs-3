@@ -1,91 +1,40 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/76] python3Packages.langsmith: 0.15.0 -> 0.18.3
-Date: Thu, 19 Nov 2026 16:44:56 +0000
-Message-ID: <590520.patch.69dd73c07950@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/76] python3Packages.langchain-protocol: 0.0.21 -> 0.0.22
+Date: Thu, 19 Nov 2026 16:44:57 +0000
+Message-ID: <590520.patch.bfd4c2b003ce@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/69dd73c079500776e821dab7672819c24628bd09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/bfd4c2b003cedf4b7bd18e4929a1161ba0f6fc14
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langsmith/default.nix       | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ .../development/python-modules/langchain-protocol/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
-index fb01ab8b6772..b4e78cabdd1e 100644
---- a/pkgs/development/python-modules/langsmith/default.nix
-+++ b/pkgs/development/python-modules/langsmith/default.nix
-@@ -12,7 +12,8 @@
-   anyio,
-   distro,
-   httpx2,
--  orjson,
-+  meteorjson,
-+  packaging,
-   pydantic,
-   requests,
-   requests-toolbelt,
-@@ -25,9 +26,12 @@
- 
-   # tests
-   cachetools,
-+  claude-agent-sdk,
-   dataclasses-json,
-   multipart,
-   openai,
-+  opentelemetry-api,
-+  opentelemetry-exporter-otlp-proto-http,
-   opentelemetry-sdk,
-   pyjwt,
-   pytest-asyncio,
-@@ -41,20 +45,18 @@
+diff --git a/pkgs/development/python-modules/langchain-protocol/default.nix b/pkgs/development/python-modules/langchain-protocol/default.nix
+index e8f3e5ccf521..4ff3677ed6ed 100644
+--- a/pkgs/development/python-modules/langchain-protocol/default.nix
++++ b/pkgs/development/python-modules/langchain-protocol/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "langsmith";
--  version = "0.18.0";
-+  version = "0.18.3";
+   pname = "langchain-protocol";
+-  version = "0.0.21";
++  version = "0.0.22";
    pyproject = true;
  
-   src = fetchFromGitHub {
+   # Not available vis Github yet; required by langchain-core
+@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
      owner = "langchain-ai";
-     repo = "langsmith-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ta7AE9R4owTIHjmDhFx0iGdx+0pPuFUCMFCEwvXvnh0=";
-+    hash = "sha256-626YpYleyXA3YBA9gUQ1Jl0aIt7pqD2rby8JHi31qRw=";
+     repo = "agent-protocol";
+     tag = "langchain-protocol==${finalAttrs.version}";
+-    hash = "sha256-r+pD5szWXzcVVIEHo9cA4IHFXU6yEVcbBdBO2NFDQjQ=";
++    hash = "sha256-cBo+wAElPcHOnMx3VOy/GSeXStiESya1Cd73+mUWka8=";
    };
  
-   pythonRelaxBuildSystem = [ "hatchling" ];
- 
--  pythonRelaxDeps = [ "orjson" ];
--
-   build-system = [
-     hatchling
-     hatch-fancy-pypi-readme
-@@ -64,7 +66,8 @@ buildPythonPackage (finalAttrs: {
-     anyio
-     distro
-     httpx2
--    orjson
-+    meteorjson
-+    packaging
-     pydantic
-     requests
-     requests-toolbelt
-@@ -78,9 +81,12 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeCheckInputs = [
-     cachetools
-+    claude-agent-sdk
-     dataclasses-json
-     multipart
-     openai
-+    opentelemetry-api
-+    opentelemetry-exporter-otlp-proto-http
-     opentelemetry-sdk
-     pyjwt
-     pytest-asyncio
+   sourceRoot = "${finalAttrs.src.name}/streaming/py";
