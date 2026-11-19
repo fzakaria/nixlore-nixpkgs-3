@@ -1,62 +1,38 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/76] gtk3-x11: migrate wrapper to by-name
-Date: Thu, 19 Nov 2026 16:45:31 +0000
-Message-ID: <590520.patch.cba44de35cfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/76] cliproxyapi: 8.1.37 -> 8.1.43
+Date: Thu, 19 Nov 2026 16:45:32 +0000
+Message-ID: <590520.patch.0c293e787e1f@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/cba44de35cfbb95727f2b45a74568d8914bb54cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/0c293e787e1f8d328fd1b1c7c43c2f24ec8877d1
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gt/gtk3-x11/package.nix | 15 +++++++++++++++
- pkgs/top-level/all-packages.nix      | 10 ----------
- 2 files changed, 15 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/by-name/gt/gtk3-x11/package.nix
+ pkgs/by-name/cl/cliproxyapi/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gt/gtk3-x11/package.nix b/pkgs/by-name/gt/gtk3-x11/package.nix
-new file mode 100644
-index 000000000000..3fdb9f923aa9
---- /dev/null
-+++ b/pkgs/by-name/gt/gtk3-x11/package.nix
-@@ -0,0 +1,15 @@
-+{
-+  gtk3,
-+  cairo,
-+  pango,
-+}:
-+
-+# On darwin gtk uses cocoa by default instead of x11.
-+gtk3.override {
-+  cairo = cairo.override { x11Support = true; };
-+  pango = pango.override {
-+    cairo = cairo.override { x11Support = true; };
-+    x11Support = true;
-+  };
-+  x11Support = true;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7c1e7a295295..adbd45582a8b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5245,16 +5245,6 @@ with pkgs;
-     gdktarget = "x11";
+diff --git a/pkgs/by-name/cl/cliproxyapi/package.nix b/pkgs/by-name/cl/cliproxyapi/package.nix
+index 0758f45cc64f..15416ef85bd4 100644
+--- a/pkgs/by-name/cl/cliproxyapi/package.nix
++++ b/pkgs/by-name/cl/cliproxyapi/package.nix
+@@ -11,13 +11,13 @@ buildGoModule (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   pname = "cliproxyapi";
+-  version = "8.1.37";
++  version = "8.1.43";
+ 
+   src = fetchFromGitHub {
+     owner = "router-for-me";
+     repo = "CLIProxyAPI";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-n90NfraLyOCEDotLa46YsgDRjtdFd9+BRGrRn1OQk2g=";
++    hash = "sha256-3bXE1+gnu9fP8kWtKQyoTbOL+r8E8ylytoF/eMAq0F4=";
    };
  
--  # On darwin gtk uses cocoa by default instead of x11.
--  gtk3-x11 = gtk3.override {
--    cairo = cairo.override { x11Support = true; };
--    pango = pango.override {
--      cairo = cairo.override { x11Support = true; };
--      x11Support = true;
--    };
--    x11Support = true;
--  };
--
-   gtk-mac-integration-gtk2 = gtk-mac-integration.override {
-     gtk = gtk2;
-   };
+   vendorHash = "sha256-0Z+YLc70yYGHhsEqqLoHCsZe5n9lIFLiRQ+yzejqDfg=";
