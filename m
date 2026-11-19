@@ -1,48 +1,57 @@
 From: "twstagg" <twstagg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] forgetful-ai: init at 0.8.2
-Date: Thu, 19 Nov 2026 17:31:01 +0000
-Message-ID: <590528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mycelium-map: init at 0.5.0
+Date: Thu, 19 Nov 2026 17:45:57 +0000
+Message-ID: <590533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590533
 X-GitHub-Login: twstagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261119173101.dojWc8sPZxBDRFmbfWzgsk27J47CyYMp-ecYcohTCUo@z>
+Message-ID: <20261119174557.23-ys4zjqLll3S3jHW9sBhyiIBPV7xumeDV-ASsVOC0@z>
 
-Adds `forgetful-ai`. It's an MCP server that keeps memory for agents, SQLite or PostgreSQL underneath, with a FastAPI surface. Installs `forgetful-ai` and `forgetful`.
+Adds `mycelium-map`, a static analysis tool that maps the connections in a codebase. Rust core with a PyO3 extension module and a click CLI, built with maturin and `rustPlatform`.
 
-Source is the `v0.8.2` tag. The PyPI sdist for the same release has no `tests/`, so the check phase would be empty.
+Exposed twice. `python3Packages.mycelium-map` gives you the importable module, and `buildPythonPackage` installs the console script along with it. The top-level `mycelium-map` is a `toPythonApplication` reference in `pkgs/by-name/my/mycelium-map/package.nix`, which is where the python packaging docs put application references; the library expression stays under `pkgs/development/python-modules` because by-name does not take `python3Packages.callPackage`. Dropping the `python-packages.nix` entry breaks both attributes, dropping the by-name reference breaks only the top-level name.
 
-Homepage: <https://github.com/scottrbk/forgetful>
-Changelog: <https://github.com/scottrbk/forgetful/releases/tag/v0.8.2>
+Source is the GitHub tag, not the PyPI sdist. The sdist ships the crate test sources but not `tests/fixtures`, which two of those tests pull in with `include_str!("../../../tests/fixtures/...")`, so `cargo test` cannot compile from it. The tag carries both.
+
+Upstream requires Python 3.12 or newer, so the package is marked broken below that. Without the restriction every interpreter set in the tree gets an attribute, which includes ones upstream doesn't support.
+
+Homepage: <https://github.com/ScottRBK/mycelium>
+Changelog: <https://github.com/ScottRBK/mycelium/releases/tag/v0.5.0>
 
 ## Testing
 ```
-$ nix-build -A forgetful-ai && ./result/bin/forgetful-ai --version
-/nix/store/nikr07qz67k2ywklba60hd3hhym1i5ix-forgetful-ai-0.8.2
-forgetful-ai 0.8.2
+$ nix-build -A mycelium-map && ./result/bin/mycelium-map --help
+/nix/store/dpdx34i4fm66vk0hbxz16g8fln4hc5wv-python3.14-mycelium-map-0.5.0
+Usage: mycelium-map [OPTIONS] COMMAND [ARGS]...
+
+  Mycelium - Map the hidden network of connections in your codebase.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  analyze  Analyse a source code repository and produce a structural map.
+  export   Export a saved analysis map as Mermaid class diagrams in...
+$ nix-build -A python3Packages.mycelium-map
+/nix/store/rzz4rddg0irjsw95zjjf80hfb25jd5bq-python3.14-mycelium-map-0.5.0
 ```
-The check phase runs `tests/integration`: 1322 collected, 1276 pass, 46 deselected against 43 entries in `disabledTests`, nothing skipped.
+The check phase runs `cargo test --workspace`, 531 passed and 0 failed across 22 suites, then `pytest tests/test_bindings.py`, 10 passed, then `pytest tests/test_checkpoint_exports.py` against the installed CLI through `MYCELIUM_BIN`, 2 passed, then the CLI's `--help`, which imports the extension and so proves the module got built and linked.
 
-The expression carries `versionCheckHook` as an install check, so the build fails rather than silently shipping a binary whose `--version` output no longer matches the declared version.
+Ran the CLI against its own source tree, which carries fixtures in nine languages. 202 files, 1711 symbols, 2401 calls, 100 communities, 75 processes. `export` gave 36 Mermaid class diagrams.
 
-Runtime dep check is clean. Pull the relaxation and it comes back with 23 unsatisfiable pins.
-
-Ran the binary with a scratch `HOME` and `XDG_DATA_HOME`. Saved a memory, got an id back, read it back with every field intact, and search found it through the embedding index rather than lexical matching. Checked that in `vec_memories`.
+The module side I checked separately: in a `python.withPackages` env it resolves from that env's own site-packages and `mycelium.version()` says `0.5.0`. `patchelf --print-needed` on `_mycelium_rust.abi3.so` lists libgcc, libm, libc and the loader, with no libpython, and it imports under 3.12 and 3.14.
 
 ## Notes for reviewers
 
-The `mcp` is 1.x inside this derivation only, the rest of the package set is untouched. On current master `mcp` is 2.3.0 and `fastmcp-slim` 3.4.7 is marked broken.
+`platforms` is unrestricted on purpose. Upstream ships abi3 wheels for Linux, macOS and Windows. I only built x86_64-linux.
 
-I relaxed the version bounds globally rather than by name. The hook matches the distribution name literally, so relaxing `pydantic` also rewrites `pydantic-settings` and `pydantic-core` into bare `pydantic`. I ran the hook's own expression over sample metadata to confirm that before deciding.
+`tests/check_wheel.py` doesn't run. It wants `uv` and a built wheel. That's the only test file in the tag the check phase skips.
 
-The 43 disabled tests are grouped by what they actually do when I turn them back on, and 0.8.2 adds 13 names under the network group, 9 transports that fail name resolution, 1 runtime test on an HTTPS connection and 3 CLI dispatch tests that fail the same way as the entity-plugin pair above. Deselection counts 46 items because a few of these names match more than one test. 25 want DNS, an HTTP provider, or fastembed pulling its model off HuggingFace. 2 spawn an interpreter after replacing `PYTHONPATH`, so the child can't see `dotenv` in the closure. 3 assert the exact versions upstream pins and fail: the OpenAI SDK hands back a `Timeout` object where a float is asserted, dnspython stopped raising on a service port over 65535, and one rejects a trace-context header longer than 512 chars that the newer OpenTelemetry accepts.
-
-First write downloads ONNX models from HuggingFace into the data dir. Until that happens only the lexical half of search works.
-
-`platforms` is linux only. There's compiled code in the deps (`psycopg2-binary`, `sqlite-vec`, `tiktoken`) and I only built x86_64-linux.
+Building doesn't require network. Rust deps come from `fetchCargoVendor`, and the Python side is `click` and `rich`.
 
 ## AI disclosure
 
@@ -52,15 +61,17 @@ My LLM and I wrote the packaging based on the nix flake which was recently contr
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 590528`
-Commit: `91c79bc600d9694e700c74b87f4ec9ffaa5c5f58`
+Command: `nixpkgs-review pr 590533`
+Commit: `4e3a20f4478091b922dfb388e8820ebb2cec1ae0`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  ✅ 3 packages built:
 
-- forgetful-ai
+- mycelium-map
+- python314Packages.mycelium-map
+- python313Packages.mycelium-map
 
 ## Things done
 
@@ -97,5 +108,5 @@ Commit: `91c79bc600d9694e700c74b87f4ec9ffaa5c5f58`
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590528
+GitHub: https://github.com/NixOS/nixpkgs/pull/590533
 base-commit: 41f3c7352567c9ff7b2a8129db09d7572216e0ad
