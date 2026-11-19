@@ -1,53 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/76] reposilite: 3.6.9 -> 3.6.10
-Date: Thu, 19 Nov 2026 16:45:21 +0000
-Message-ID: <590520.patch.c50ef4b0a4b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/76] gitlab-ci-local: 4.78.0 -> 4.79.1
+Date: Thu, 19 Nov 2026 16:45:22 +0000
+Message-ID: <590520.patch.be51f5b1d477@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/c50ef4b0a4b65b16b4ca4e2d206e337162f8f975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/be51f5b1d4779966e533482f5925b29a776746d1
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/reposilite/package.nix  | 4 ++--
- pkgs/by-name/re/reposilite/plugins.json | 8 ++++----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/gi/gitlab-ci-local/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/re/reposilite/package.nix b/pkgs/by-name/re/reposilite/package.nix
-index 316e31f356a0..afd0aa236343 100644
---- a/pkgs/by-name/re/reposilite/package.nix
-+++ b/pkgs/by-name/re/reposilite/package.nix
-@@ -18,11 +18,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "Reposilite";
--  version = "3.6.9";
-+  version = "3.6.10";
+diff --git a/pkgs/by-name/gi/gitlab-ci-local/package.nix b/pkgs/by-name/gi/gitlab-ci-local/package.nix
+index f927ad7f9c5b..81112319fd36 100644
+--- a/pkgs/by-name/gi/gitlab-ci-local/package.nix
++++ b/pkgs/by-name/gi/gitlab-ci-local/package.nix
+@@ -15,13 +15,13 @@
  
-   src = fetchurl {
-     url = "https://maven.reposilite.com/releases/com/reposilite/reposilite/${finalAttrs.version}/reposilite-${finalAttrs.version}-all.jar";
--    hash = "sha256-yIg1pp0ex+mbs0pIgVXiIx50Iae7DYB3duDxuCAwTL0=";
-+    hash = "sha256-nSCzHICTpZHtYAz6Jc2xUOF39KJnGm433M8CIGj36+o=";
+ let
+   pname = "gitlab-ci-local";
+-  version = "4.78.0";
++  version = "4.79.1";
+ 
+   src = fetchFromGitHub {
+     owner = "firecow";
+     repo = "gitlab-ci-local";
+     rev = version;
+-    hash = "sha256-yOZgEX1ETUPmZAygV36auxzpUpMZCEMAf+TssH06nXU=";
++    hash = "sha256-KGrCCQ1PluybQ1GyhEMGGzGH05BMdp+w3EN6M1FacCU=";
    };
  
-   dontUnpack = true;
-diff --git a/pkgs/by-name/re/reposilite/plugins.json b/pkgs/by-name/re/reposilite/plugins.json
-index 5567f1423183..4ee55793d0b3 100644
---- a/pkgs/by-name/re/reposilite/plugins.json
-+++ b/pkgs/by-name/re/reposilite/plugins.json
-@@ -1,7 +1,7 @@
- {
--  "checksum": "sha256-HprBnE5TAD9twBMlzLL96XgjDN+DFHt2z5+KR91Y1MU=",
-+  "checksum": "sha256-pV2qtSNbbwLnI8LrhnPXqddAwAm9sHQ8j2G47DcNbI8=",
-   "groovy": "sha256-m2Yvdzv1a0MwN+vgFD8+Cdj/Lldq+zJC9l3bsYnXC/I=",
--  "migration": "sha256-WKL2tLNx86tXkjvoowzGrPnYrl7WlJtVeuyMwWq9gP0=",
--  "prometheus": "sha256-pzX8rTZ2vOg176wjecr3h7deB4lzSOT74syod4AxNF4=",
--  "swagger": "sha256-FBshJKrHiA2E2ePKDQv/zO7DXINWXT5frpc8CjShBE0="
-+  "migration": "sha256-shLgZwZz7Qc8HPChgQ1j21fyW/0H8pchWd6WUbgDlXU=",
-+  "prometheus": "sha256-M/byB7dcKteQAsZUzG4niNOaKnHtczIwFGLGRw4Yifc=",
-+  "swagger": "sha256-k+3Rm2Hn5XGrEJzq5ApuanaYdJVyCleTjKPSACYYd2I="
- }
+   node_modules = stdenv.mkDerivation {
+@@ -57,7 +57,7 @@ let
+       runHook postInstall
+     '';
+ 
+-    outputHash = "sha256-J7JpjojLdWK2uJRJ5ut0yPvIOvITS0I5U7CO7BHey7Q=";
++    outputHash = "sha256-axxfjo3xCmb06F4TDz1QUt6iyI+Srr24jQMdR4UfZzk=";
+ 
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
