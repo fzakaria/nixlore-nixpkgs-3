@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/76] cliproxyapi: 8.1.37 -> 8.1.43
-Date: Thu, 19 Nov 2026 16:45:32 +0000
-Message-ID: <590520.patch.0c293e787e1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/76] python3Packages.recipe-scrapers: 15.14.0 -> 15.15.1
+Date: Thu, 19 Nov 2026 16:45:33 +0000
+Message-ID: <590520.patch.da0d70fb9f39@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/0c293e787e1f8d328fd1b1c7c43c2f24ec8877d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/da0d70fb9f3944adbf735ea677f014766756a032
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/cliproxyapi/package.nix | 4 ++--
+ pkgs/development/python-modules/recipe-scrapers/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cl/cliproxyapi/package.nix b/pkgs/by-name/cl/cliproxyapi/package.nix
-index 0758f45cc64f..15416ef85bd4 100644
---- a/pkgs/by-name/cl/cliproxyapi/package.nix
-+++ b/pkgs/by-name/cl/cliproxyapi/package.nix
-@@ -11,13 +11,13 @@ buildGoModule (finalAttrs: {
-   __structuredAttrs = true;
+diff --git a/pkgs/development/python-modules/recipe-scrapers/default.nix b/pkgs/development/python-modules/recipe-scrapers/default.nix
+index bdff16b3f636..402ad6256fe1 100644
+--- a/pkgs/development/python-modules/recipe-scrapers/default.nix
++++ b/pkgs/development/python-modules/recipe-scrapers/default.nix
+@@ -16,14 +16,14 @@
  
-   pname = "cliproxyapi";
--  version = "8.1.37";
-+  version = "8.1.43";
+ buildPythonPackage (finalAttrs: {
+   pname = "recipe-scrapers";
+-  version = "15.14.0";
++  version = "15.15.1";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "router-for-me";
-     repo = "CLIProxyAPI";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-n90NfraLyOCEDotLa46YsgDRjtdFd9+BRGrRn1OQk2g=";
-+    hash = "sha256-3bXE1+gnu9fP8kWtKQyoTbOL+r8E8ylytoF/eMAq0F4=";
+     owner = "hhursev";
+     repo = "recipe-scrapers";
+     tag = finalAttrs.version;
+-    hash = "sha256-vnV+zWHIUIVzOEj0dK6SZt0+9+kUngbjFFW9aiy5MqA=";
++    hash = "sha256-1F/nYpM132WVqUTkt5wa/3PKtHsH7AJaplNttd3AT1Q=";
    };
  
-   vendorHash = "sha256-0Z+YLc70yYGHhsEqqLoHCsZe5n9lIFLiRQ+yzejqDfg=";
+   build-system = [ setuptools ];
