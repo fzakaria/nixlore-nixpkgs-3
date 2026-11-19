@@ -1,53 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nia" <46850780+nyakase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/53] reposilite: 3.6.9 -> 3.6.10
-Date: Thu, 19 Nov 2026 16:45:27 +0000
-Message-ID: <590520.patch.be5994152987@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/53] tpsecore: add darwin platforms
+Date: Thu, 19 Nov 2026 16:45:28 +0000
+Message-ID: <590520.patch.71835bc749da@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/be599415298710fca4700cba75ca27d884b9e32b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/71835bc749da22b41a9e715e091aadfb04b22b09
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/reposilite/package.nix  | 4 ++--
- pkgs/by-name/re/reposilite/plugins.json | 8 ++++----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/tp/tpsecore/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/re/reposilite/package.nix b/pkgs/by-name/re/reposilite/package.nix
-index 316e31f356a0..afd0aa236343 100644
---- a/pkgs/by-name/re/reposilite/package.nix
-+++ b/pkgs/by-name/re/reposilite/package.nix
-@@ -18,11 +18,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "Reposilite";
--  version = "3.6.9";
-+  version = "3.6.10";
- 
-   src = fetchurl {
-     url = "https://maven.reposilite.com/releases/com/reposilite/reposilite/${finalAttrs.version}/reposilite-${finalAttrs.version}-all.jar";
--    hash = "sha256-yIg1pp0ex+mbs0pIgVXiIx50Iae7DYB3duDxuCAwTL0=";
-+    hash = "sha256-nSCzHICTpZHtYAz6Jc2xUOF39KJnGm433M8CIGj36+o=";
+diff --git a/pkgs/by-name/tp/tpsecore/package.nix b/pkgs/by-name/tp/tpsecore/package.nix
+index 15b13b0106b8..a65b97ad6071 100644
+--- a/pkgs/by-name/tp/tpsecore/package.nix
++++ b/pkgs/by-name/tp/tpsecore/package.nix
+@@ -56,6 +56,6 @@ rustPlatform.buildRustPackage {
+     homepage = "https://gitlab.com/UniQMG/tpsecore";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ huantian ];
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
    };
- 
-   dontUnpack = true;
-diff --git a/pkgs/by-name/re/reposilite/plugins.json b/pkgs/by-name/re/reposilite/plugins.json
-index 5567f1423183..4ee55793d0b3 100644
---- a/pkgs/by-name/re/reposilite/plugins.json
-+++ b/pkgs/by-name/re/reposilite/plugins.json
-@@ -1,7 +1,7 @@
- {
--  "checksum": "sha256-HprBnE5TAD9twBMlzLL96XgjDN+DFHt2z5+KR91Y1MU=",
-+  "checksum": "sha256-pV2qtSNbbwLnI8LrhnPXqddAwAm9sHQ8j2G47DcNbI8=",
-   "groovy": "sha256-m2Yvdzv1a0MwN+vgFD8+Cdj/Lldq+zJC9l3bsYnXC/I=",
--  "migration": "sha256-WKL2tLNx86tXkjvoowzGrPnYrl7WlJtVeuyMwWq9gP0=",
--  "prometheus": "sha256-pzX8rTZ2vOg176wjecr3h7deB4lzSOT74syod4AxNF4=",
--  "swagger": "sha256-FBshJKrHiA2E2ePKDQv/zO7DXINWXT5frpc8CjShBE0="
-+  "migration": "sha256-shLgZwZz7Qc8HPChgQ1j21fyW/0H8pchWd6WUbgDlXU=",
-+  "prometheus": "sha256-M/byB7dcKteQAsZUzG4niNOaKnHtczIwFGLGRw4Yifc=",
-+  "swagger": "sha256-k+3Rm2Hn5XGrEJzq5ApuanaYdJVyCleTjKPSACYYd2I="
  }
