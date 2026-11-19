@@ -1,42 +1,53 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/76] python3Packages.turbohtml: 1.18.2 -> 1.19.0
-Date: Thu, 19 Nov 2026 16:45:20 +0000
-Message-ID: <590520.patch.2d8e011abf32@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/76] reposilite: 3.6.9 -> 3.6.10
+Date: Thu, 19 Nov 2026 16:45:21 +0000
+Message-ID: <590520.patch.c50ef4b0a4b6@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/2d8e011abf32971f707a90c363d83bc6a612bc10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/c50ef4b0a4b65b16b4ca4e2d206e337162f8f975
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tox-dev/turbohtml/compare/1.18.2...1.19.0
-
-Changelog: https://github.com/tox-dev/turbohtml/blob/1.19.0/docs/changelog.rst
 ---
- pkgs/development/python-modules/turbohtml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/re/reposilite/package.nix  | 4 ++--
+ pkgs/by-name/re/reposilite/plugins.json | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/turbohtml/default.nix b/pkgs/development/python-modules/turbohtml/default.nix
-index e1ee8e7bd1d3..5a6f2744205b 100644
---- a/pkgs/development/python-modules/turbohtml/default.nix
-+++ b/pkgs/development/python-modules/turbohtml/default.nix
-@@ -31,14 +31,14 @@ let
+diff --git a/pkgs/by-name/re/reposilite/package.nix b/pkgs/by-name/re/reposilite/package.nix
+index 316e31f356a0..afd0aa236343 100644
+--- a/pkgs/by-name/re/reposilite/package.nix
++++ b/pkgs/by-name/re/reposilite/package.nix
+@@ -18,11 +18,11 @@ let
  in
- buildPythonPackage (finalAttrs: {
-   pname = "turbohtml";
--  version = "1.18.2";
-+  version = "1.19.0";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "Reposilite";
+-  version = "3.6.9";
++  version = "3.6.10";
  
-   src = fetchFromGitHub {
-     owner = "tox-dev";
-     repo = "turbohtml";
-     tag = finalAttrs.version;
--    hash = "sha256-RW5Dk28zx2jgC+4ymagc5HZZFcQJpJfWymGxc+zmF/Q=";
-+    hash = "sha256-6CHy9n2PLH8IMcIZsSQcV3bqOCbLBBneylmTYSysISQ=";
+   src = fetchurl {
+     url = "https://maven.reposilite.com/releases/com/reposilite/reposilite/${finalAttrs.version}/reposilite-${finalAttrs.version}-all.jar";
+-    hash = "sha256-yIg1pp0ex+mbs0pIgVXiIx50Iae7DYB3duDxuCAwTL0=";
++    hash = "sha256-nSCzHICTpZHtYAz6Jc2xUOF39KJnGm433M8CIGj36+o=";
    };
  
-   postPatch = ''
+   dontUnpack = true;
+diff --git a/pkgs/by-name/re/reposilite/plugins.json b/pkgs/by-name/re/reposilite/plugins.json
+index 5567f1423183..4ee55793d0b3 100644
+--- a/pkgs/by-name/re/reposilite/plugins.json
++++ b/pkgs/by-name/re/reposilite/plugins.json
+@@ -1,7 +1,7 @@
+ {
+-  "checksum": "sha256-HprBnE5TAD9twBMlzLL96XgjDN+DFHt2z5+KR91Y1MU=",
++  "checksum": "sha256-pV2qtSNbbwLnI8LrhnPXqddAwAm9sHQ8j2G47DcNbI8=",
+   "groovy": "sha256-m2Yvdzv1a0MwN+vgFD8+Cdj/Lldq+zJC9l3bsYnXC/I=",
+-  "migration": "sha256-WKL2tLNx86tXkjvoowzGrPnYrl7WlJtVeuyMwWq9gP0=",
+-  "prometheus": "sha256-pzX8rTZ2vOg176wjecr3h7deB4lzSOT74syod4AxNF4=",
+-  "swagger": "sha256-FBshJKrHiA2E2ePKDQv/zO7DXINWXT5frpc8CjShBE0="
++  "migration": "sha256-shLgZwZz7Qc8HPChgQ1j21fyW/0H8pchWd6WUbgDlXU=",
++  "prometheus": "sha256-M/byB7dcKteQAsZUzG4niNOaKnHtczIwFGLGRw4Yifc=",
++  "swagger": "sha256-k+3Rm2Hn5XGrEJzq5ApuanaYdJVyCleTjKPSACYYd2I="
+ }
