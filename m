@@ -1,249 +1,112 @@
-From: "Tristin Stagg" <tristinstagg@gmail.com>
+From: "twstagg" <twstagg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgetful-ai: init at 0.8.2
-Date: Thu, 19 Nov 2026 17:31:02 +0000
-Message-ID: <590528.patch.5cdf2ed34392@nixpkgs.nixlore.dev>
-In-Reply-To: <590528@nixpkgs.nixlore.dev>
-References: <590528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mycelium-map: init at 0.5.0
+Date: Thu, 19 Nov 2026 17:45:57 +0000
+Message-ID: <590533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590528/commits/5cdf2ed34392a661c432dd6587956fe91b4f915c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590533
 X-GitHub-Login: twstagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261119174557.9xR-L1gTzoA2Lu3GfpWbh-s1yT5C8fkY-qbQ5PKtUs8@z>
 
-MCP server that keeps agent memory. SQLite or postgres underneath, FastAPI on the side. Installs two scripts, forgetful-ai and forgetful.
+Adds `mycelium-map`, a static analysis tool that maps the connections in a codebase. Rust core with a PyO3 extension module and a click CLI, built with maturin and `rustPlatform`.
 
-Pulled from the v0.8.2 tag. The sdist for the same release has no tests/, so the check phase would have nothing to run.
+Exposed twice. `python3Packages.mycelium-map` gives you the importable module, and `buildPythonPackage` installs the console script along with it. The top-level `mycelium-map` is a `toPythonApplication` reference in `pkgs/by-name/my/mycelium-map/package.nix`, which is where the python packaging docs put application references; the library expression stays under `pkgs/development/python-modules` because by-name does not take `python3Packages.callPackage`. Dropping the `python-packages.nix` entry breaks both attributes, dropping the by-name reference breaks only the top-level name.
 
-mcp is scoped to 1.x inside this package only. fastmcp-slim imports McpError, mcp 2 renamed it, and slim marks itself broken on 2 and up.
+Source is the GitHub tag, not the PyPI sdist. The sdist ships the crate test sources but not `tests/fixtures`, which two of those tests pull in with `include_str!("../../../tests/fixtures/...")`, so `cargo test` cannot compile from it. The tag carries both.
 
-Upstream pins its runtime deps to exact versions and most of them don't match what nixpkgs ships. I relaxed the bounds instead of switching the runtime dep check off, so it still catches a dep that's genuinely missing. dotenv is dropped from the metadata; python-dotenv is what provides the module and it's already in the closure.
+Upstream requires Python 3.12 or newer, so the package is marked broken below that. Without the restriction every interpreter set in the tree gets an attribute, which includes ones upstream doesn't support.
 
-The check phase runs tests/integration. The names in disabledTests are grouped by what they do when turned back on, network and model fetches, two tests that replace PYTHONPATH before spawning, three that assert upstream's exact pins. An install check asserts the binary reports the declared version.
+Homepage: <https://github.com/ScottRBK/mycelium>
+Changelog: <https://github.com/ScottRBK/mycelium/releases/tag/v0.5.0>
 
-Assisted-by: pi:deepseek-v4.1-flash
-Assisted-by: pi:Qwen3.8-Flash-Yamz
-Assisted-by: pi:muse-ember-1.1
+## Testing
+```
+$ nix-build -A mycelium-map && ./result/bin/mycelium-map --help
+/nix/store/dpdx34i4fm66vk0hbxz16g8fln4hc5wv-python3.14-mycelium-map-0.5.0
+Usage: mycelium-map [OPTIONS] COMMAND [ARGS]...
+
+  Mycelium - Map the hidden network of connections in your codebase.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  analyze  Analyse a source code repository and produce a structural map.
+  export   Export a saved analysis map as Mermaid class diagrams in...
+$ nix-build -A python3Packages.mycelium-map
+/nix/store/rzz4rddg0irjsw95zjjf80hfb25jd5bq-python3.14-mycelium-map-0.5.0
+```
+The check phase runs `cargo test --workspace`, 531 passed and 0 failed across 22 suites, then `pytest tests/test_bindings.py`, 10 passed, then `pytest tests/test_checkpoint_exports.py` against the installed CLI through `MYCELIUM_BIN`, 2 passed, then the CLI's `--help`, which imports the extension and so proves the module got built and linked.
+
+Ran the CLI against its own source tree, which carries fixtures in nine languages. 202 files, 1711 symbols, 2401 calls, 100 communities, 75 processes. `export` gave 36 Mermaid class diagrams.
+
+The module side I checked separately: in a `python.withPackages` env it resolves from that env's own site-packages and `mycelium.version()` says `0.5.0`. `patchelf --print-needed` on `_mycelium_rust.abi3.so` lists libgcc, libm, libc and the loader, with no libpython, and it imports under 3.12 and 3.14.
+
+## Notes for reviewers
+
+`platforms` is unrestricted on purpose. Upstream ships abi3 wheels for Linux, macOS and Windows. I only built x86_64-linux.
+
+`tests/check_wheel.py` doesn't run. It wants `uv` and a built wheel. That's the only test file in the tag the check phase skips.
+
+Building doesn't require network. Rust deps come from `fetchCargoVendor`, and the Python side is `click` and `rich`.
+
+## AI disclosure
+
+My LLM and I wrote the packaging based on the nix flake which was recently contributed upstream, and a second pass verified it, both on opencode-go/deepseek-v4.1-flash and Qwen3.8-Flash-Yamz models were used in the process. Afterwards, I proof-read it, and I ran the checks above.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590533`
+Commit: `4e3a20f4478091b922dfb388e8820ebb2cec1ae0`
+
 ---
- pkgs/by-name/fo/forgetful-ai/package.nix | 211 +++++++++++++++++++++++
- 1 file changed, 211 insertions(+)
- create mode 100644 pkgs/by-name/fo/forgetful-ai/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fo/forgetful-ai/package.nix b/pkgs/by-name/fo/forgetful-ai/package.nix
-new file mode 100644
-index 000000000000..2179e071e8da
---- /dev/null
-+++ b/pkgs/by-name/fo/forgetful-ai/package.nix
-@@ -0,0 +1,211 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  git,
-+  python3Packages,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+let
-+  # fastmcp pulls in fastmcp-slim, which is not compatible with mcp 2.x
-+  # (`McpError` was renamed to `MCPError` there, so the import fails outright).
-+  # Pin the mcp 1.x line for this package's scope until fastmcp ships a release
-+  # built against mcp 2, as other packages in nixpkgs already do.
-+  pythonPackages = python3Packages.overrideScope (
-+    final: prev: {
-+      mcp = final.mcp_1;
-+    }
-+  );
-+in
-+pythonPackages.buildPythonApplication (finalAttrs: {
-+  pname = "forgetful-ai";
-+  version = "0.8.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "scottrbk";
-+    repo = "forgetful";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-C+B/oqOcfNls6BuRoqP046970NXUwp81Tv/YNJyNtDg=";
-+  };
-+
-+  build-system = [
-+    pythonPackages.hatchling
-+    pythonPackages.hatch-vcs
-+  ];
-+
-+  # hatch-vcs reads the version from git metadata, which the release tarball
-+  # does not carry, so the packaged version is supplied explicitly.
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
-+
-+  dependencies =
-+    with pythonPackages;
-+    [
-+      aiosqlite
-+      alembic
-+      asyncpg
-+      certifi
-+      fastapi
-+      fastembed
-+      fastmcp
-+      filelock
-+      fsspec
-+      google-genai
-+      httpx
-+      ollama
-+      openai
-+      pgvector
-+      pillow
-+      platformdirs
-+      psycopg2-binary
-+      py-key-value-aio
-+      pydantic
-+      pydantic-settings
-+      pyjwt
-+      requests
-+      sqlalchemy
-+      sqlite-vec
-+      starlette
-+      tiktoken
-+      urllib3
-+      uvicorn
-+    ]
-+    ++ [
-+      # py-key-value-aio[filetree]
-+      pythonPackages.aiofile
-+      # sqlalchemy[asyncio]
-+      pythonPackages.greenlet
-+      # upstream depends on the legacy `dotenv` shim, which re-exports this
-+      pythonPackages.python-dotenv
-+    ];
-+
-+  # Upstream pins all 30 runtime dependencies to exact versions. nixpkgs does not
-+  # honour upstream's pins by design, so those constraints cannot be met here;
-+  # dropping the version bounds keeps the check itself live, which is the part
-+  # worth keeping - it still fails if a declared distribution is genuinely absent
-+  # from the closure. Relaxing by name would be unsafe: the hook matches the name
-+  # literally, so relaxing `pydantic` would also rewrite `pydantic-settings` down
-+  # to a bare `pydantic` requirement.
-+  pythonRelaxDeps = true;
-+
-+  # Upstream's metadata names the legacy `dotenv` distribution. nixpkgs ships that
-+  # module as `python-dotenv`, which is installed, so this is a naming error in the
-+  # metadata rather than a missing dependency.
-+  pythonRemoveDeps = [ "dotenv" ];
-+
-+  # upstream lists pytest and pytest-asyncio under runtime dependencies, but
-+  # nothing in app/ or main.py imports them, so they belong to the checks.
-+  nativeCheckInputs = [
-+    pythonPackages.pytestCheckHook
-+    pythonPackages.pytest-asyncio
-+    # test_harness_walkthrough shells out to git
-+    git
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  # 46 of the 1322 collected tests cannot run in the build sandbox. The 43 names
-+  # below account for all 46, since several are parametrised. Each group is
-+  # labelled by the failure actually observed when it was left enabled.
-+  disabledTests = [
-+    # Need network: MCP/REST provider clients resolve over DNS and fastembed
-+    # downloads the BAAI/bge-small-en embedding model from HuggingFace. The last
-+    # two were previously mislabelled as version drift; both fail on an HTTPS
-+    # connection. The entity-plugin pair was run on its own inside the sandbox and
-+    # fails there, so it belongs with the network group rather than beside it by
-+    # assumption.
-+    "test_build_runtime_wires_registry_and_memory_service"
-+    "test_skills_flag_off_omits_skill_service_and_tools"
-+    "test_skills_flag_on_wires_skill_service_and_tools"
-+    "test_dispose_runtime_is_idempotent"
-+    "test_scope_ceiling_denies_write_tool_with_required_scope"
-+    "test_local_flag_forces_local_even_with_server_configured"
-+    "test_default_is_local_mode"
-+    "test_entity_plugin_rejects_blocked_tag"
-+    "test_query_memory_with_token_budget"
-+    "test_query_memory_with_linked_memories"
-+    "test_provenance_fields_in_query_results"
-+    "test_query_memory_records_access_for_primaries_and_linked"
-+    "test_unobsolete_restores_query_visibility_and_clears_fields"
-+    "test_execute_create_then_get_memory_roundtrips"
-+    "test_execute_unknown_tool_raises_error_naming_available_tools"
-+    "test_list_tools_and_tool_info_expose_registry_metadata"
-+    "test_entity_mcp_warn_update_shape_rejection_and_read_isolation"
-+    "test_entity_mcp_delete_warn_reject_and_unavailable"
-+    "test_entity_rest_warnings_errors_and_flat_update"
-+    "test_entity_rest_delete_warning_rejection_and_unavailability"
-+    "test_entity_rest_delete_without_plugin_stays_minimal_shape"
-+    "test_entity_mcp_warn_and_reject_create"
-+    "test_plugin_warning_coexists_with_obsolete_match_and_query_stays_clean"
-+    "test_local_entity_create_plugin_warnings"
-+    "test_local_entity_create_without_plugin_has_no_warnings_in_json"
-+    # 0.8.2 adds document-plugin and entity-relationship-plugin tests with the
-+    # same failure modes, observed by running the suite with the list above
-+    # only: the transports fail resolving DNS, the runtime test on an HTTPS
-+    # connection, and the CLI dispatch tests fail the same way as the
-+    # existing entity-plugin CLI pair above.
-+    "test_document_mcp_delete_warn_reject_and_unavailable"
-+    "test_document_mcp_warn_and_reject_create"
-+    "test_document_mcp_warn_update_shape_rejection_and_read_isolation"
-+    "test_document_rest_delete_warning_rejection_and_unavailability"
-+    "test_document_rest_delete_without_plugin_stays_minimal_shape"
-+    "test_document_rest_warnings_errors_and_flat_update"
-+    "test_mcp_endpoint_policy_warnings_and_errors"
-+    "test_rest_warnings_errors_and_flat_shapes"
-+    "test_without_plugin_response_shapes_are_unchanged"
-+    "test_local_document_create_plugin_warnings"
-+    "test_local_document_create_without_plugin_has_no_warnings_in_json"
-+    "test_document_plugin_rejects_blocked_tag"
-+    "test_local_cli_exposes_warnings_and_rejections"
-+
-+    # These spawn a bare interpreter and import app.config.settings from it. The
-+    # test replaces PYTHONPATH instead of extending it, so the child interpreter
-+    # loses the closure and fails with `ModuleNotFoundError: No module named
-+    # 'dotenv'`. That works in a virtualenv, where the package and its
-+    # dependencies sit in the interpreter's own site-packages. A consequence of
-+    # packaging this as an application, not an upstream defect.
-+    "test_cwd_env_does_not_override_user_config"
-+    "test_shell_env_overrides_user_config"
-+
-+    # Assert behaviour of the exact dependency versions upstream pins, and fail
-+    # against the newer majors nixpkgs ships: the openai SDK now passes a Timeout
-+    # object where a float is asserted, and dnspython no longer raises on a
-+    # service port above 65535. These need an upstream fix, not a packaging one.
-+    "test_configured_timeout_reaches_the_shared_sdk_client"
-+    "test_wks_rejects_service_above_65535"
-+    "test_trace_context_rejects_input_above_512_characters"
-+  ];
-+
-+  # upstream CI runs pytest per directory rather than over the whole tree, and
-+  # only these subsets run without external services. tests/architecture needs
-+  # `grimp` (an unpackaged dev-only dependency of import-linter), tests/e2e
-+  # needs a real PostgreSQL, and tests/docker needs a docker daemon.
-+  pytestFlags = [
-+    "tests/integration"
-+  ];
-+
-+  # the suite writes into the user data directories that platformdirs derives
-+  # from HOME, which is read-only in the build sandbox.
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-+  pythonImportsCheck = [ "app" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "MCP server providing persistent, semantically searchable memory for AI agents";
-+    homepage = "https://github.com/scottrbk/forgetful";
-+    changelog = "https://github.com/scottrbk/forgetful/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.twstagg ];
-+    mainProgram = "forgetful-ai";
-+    # Built and tested on x86_64-linux only. Deliberately not platforms.unix:
-+    # the dependency set carries compiled code (psycopg2-binary, sqlite-vec,
-+    # tiktoken) that has not been built for Darwin here.
-+    platforms = lib.platforms.linux;
-+  };
-+})
+  ✅ 3 packages built:
+
+- mycelium-map
+- python314Packages.mycelium-map
+- python313Packages.mycelium-map
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590533
+base-commit: dc6eb5a19163df62e08ae518a251dd1142e55347
