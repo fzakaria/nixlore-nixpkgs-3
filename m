@@ -1,145 +1,112 @@
-From: "Dmitry Bogatov" <kaction.cc@gmail.com>
+From: "twstagg" <twstagg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter: build grammars into static archives under pkgsStatic
-Date: Fri, 18 Dec 2026 18:03:00 +0000
-Message-ID: <604332.patch.3eb904dc5c97@nixpkgs.nixlore.dev>
-In-Reply-To: <604332@nixpkgs.nixlore.dev>
-References: <604332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mycelium-map: init at 0.5.0
+Date: Thu, 19 Nov 2026 17:45:57 +0000
+Message-ID: <590533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604332/commits/3eb904dc5c97ecd8a7dc27cae786c36fc13d5fa9
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590533
+X-GitHub-Login: twstagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261119174557.DFQSaOzLFK4ioqn6f_LHa0Rlv1tZSd4v1NgND284pZs@z>
 
-Assisted-by: Claude Code (Claude Opus 4.8)
+Adds `mycelium-map`, a static analysis tool that maps the connections in a codebase. Rust core with a PyO3 extension module and a click CLI, built with maturin and `rustPlatform`.
+
+Exposed twice. `python3Packages.mycelium-map` gives you the importable module, and `buildPythonPackage` installs the console script along with it. There's also a top-level `mycelium-map` alias through `toPythonApplication`. Both wiring lines are needed: dropping the `python-packages.nix` entry breaks both attributes, dropping the `all-packages.nix` entry breaks only the top-level name.
+
+Source is the GitHub tag, not the PyPI sdist. The sdist ships the crate test sources but not `tests/fixtures`, which two of those tests pull in with `include_str!("../../../tests/fixtures/...")`, so `cargo test` cannot compile from it. The tag carries both.
+
+Upstream requires Python 3.12 or newer, so the package is marked broken below that. Without the restriction every interpreter set in the tree gets an attribute, which includes ones upstream doesn't support.
+
+Homepage: <https://github.com/ScottRBK/mycelium>
+Changelog: <https://github.com/ScottRBK/mycelium/releases/tag/v0.5.0>
+
+## Testing
+```
+$ nix-build -A mycelium-map && ./result/bin/mycelium-map --help
+/nix/store/sfg7qy2qnik5b34x96pprjnh2s37s4f0-python3.14-mycelium-map-0.5.0
+Usage: mycelium-map [OPTIONS] COMMAND [ARGS]...
+
+  Mycelium - Map the hidden network of connections in your codebase.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  analyze  Analyse a source code repository and produce a structural map.
+  export   Export a saved analysis map as Mermaid class diagrams in...
+$ nix-build -A python3Packages.mycelium-map
+/nix/store/xyls7bgqh3a89lcbybicjnl3x8z8r2kr-python3.14-mycelium-map-0.5.0
+```
+The check phase runs `cargo test --workspace`, 531 passed and 0 failed across 22 suites, then `pytest tests/test_bindings.py`, 10 passed, then `pytest tests/test_checkpoint_exports.py` against the installed CLI through `MYCELIUM_BIN`, 2 passed, then the CLI's `--help`, which imports the extension and so proves the module got built and linked.
+
+Ran the CLI against its own source tree, which carries fixtures in nine languages. 202 files, 1711 symbols, 2401 calls, 100 communities, 75 processes. `export` gave 36 Mermaid class diagrams.
+
+The module side I checked separately: in a `python.withPackages` env it resolves from that env's own site-packages and `mycelium.version()` says `0.5.0`. `patchelf --print-needed` on `_mycelium_rust.abi3.so` lists libgcc, libm, libc and the loader, with no libpython, and it imports under 3.12 and 3.14.
+
+## Notes for reviewers
+
+`platforms` is unrestricted on purpose. Upstream ships abi3 wheels for Linux, macOS and Windows. I only built x86_64-linux.
+
+`tests/check_wheel.py` doesn't run. It wants `uv` and a built wheel. That's the only test file in the tag the check phase skips.
+
+Building doesn't require network. Rust deps come from `fetchCargoVendor`, and the Python side is `click` and `rich`.
+
+## AI disclosure
+
+My LLM and I wrote the packaging based on the nix flake which was recently contributed upstream, and a second pass verified it, both on opencode-go/deepseek-v4.1-flash and Qwen3.8-Flash-Yamz models were used in the process. Afterwards, I proof-read it, and I ran the checks above.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590533`
+Commit: `2e4321042a3af9ef3242feab0ac7c2e9641d0a34`
+
 ---
- .../by-name/tr/tree-sitter/grammars/README.md |  8 ++++-
- .../tr/tree-sitter/grammars/build-grammar.nix | 30 +++++++++++++++++--
- pkgs/by-name/tr/tree-sitter/package.nix       | 22 ++++++++++++--
- 3 files changed, 55 insertions(+), 5 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/README.md b/pkgs/by-name/tr/tree-sitter/grammars/README.md
-index 623c581c63ec..281b21b68279 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/README.md
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/README.md
-@@ -167,7 +167,13 @@ builtins.attrValues pkgs.tree-sitter-grammars.derivations
- 
- ## Building WebAssembly Parsers
- 
--`buildGrammar` builds a native `$out/parser`.
-+`buildGrammar` builds a native `$out/parser` shared object.
-+On static package sets it installs a `$out/lib/libtree-sitter-<language>.a` archive instead, since shared objects cannot be built there:
-+
-+```nix
-+pkgsStatic.tree-sitter.builtGrammars.tree-sitter-c
-+```
-+
- To build grammars as WebAssembly instead, use the `wasm32-wasip1` cross package set, which installs `$out/parser.wasm`:
- 
- ```nix
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/build-grammar.nix b/pkgs/by-name/tr/tree-sitter/grammars/build-grammar.nix
-index 177c031e1d62..fa3eefe3036a 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/build-grammar.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/build-grammar.nix
-@@ -18,7 +18,16 @@
- 
- let
-   isWasi = stdenv.hostPlatform.isWasi;
--  parserOutput = if isWasi then "parser.wasm" else "parser";
-+  # Technically, "pkgsCross.wasm32-wasip1.stdenv.hostPlatform.isStatic = true",
-+  # but I mean as in pkgsStatic.
-+  isStatic = stdenv.hostPlatform.isStatic && !isWasi;
-+  parserOutput =
-+    if isWasi then
-+      "parser.wasm"
-+    else if isStatic then
-+      "lib/libtree-sitter-${language}.a"
-+    else
-+      "parser";
-   exportSymbol = "tree_sitter_${lib.replaceStrings [ "-" ] [ "_" ] language}";
- in
- stdenv.mkDerivation (
-@@ -60,7 +69,7 @@ stdenv.mkDerivation (
-       inherit language;
-     };
- 
--    stripDebugList = [ "parser" ];
-+    stripDebugList = [ "parser" ] ++ lib.optionals isStatic [ "lib" ];
- 
-     # Not all tree-sitter.json files follow the schema. If they're invalid,
-     # remove them. Note: these tree-sitter.json files are not validated here,
-@@ -131,6 +140,19 @@ stdenv.mkDerivation (
-             -nostdlib
-           runHook postBuild
-         ''
-+      else if isStatic then
-+        ''
-+          runHook preBuild
-+          if [[ -e src/scanner.cc ]]; then
-+            $CXX -fPIC -c src/scanner.cc -o scanner.o $CXXFLAGS
-+          elif [[ -e src/scanner.c ]]; then
-+            $CC -fPIC -c src/scanner.c -o scanner.o $CFLAGS
-+          fi
-+          $CC -fPIC -c src/parser.c -o parser.o $CFLAGS
-+          mkdir -p "$(dirname "${parserOutput}")"
-+          $AR rcs ${parserOutput} *.o
-+          runHook postBuild
-+        ''
-       else
-         ''
-           runHook preBuild
-@@ -156,6 +178,10 @@ stdenv.mkDerivation (
-         cp -r queries $out
-       fi
-       runHook postInstall
-+    ''
-+    + lib.optionalString isStatic ''
-+      mkdir -p $out/lib
-+      mv $out/*.a $out/lib
-     '';
- 
-     # Merge default meta attrs with any explicitly defined on the source.
-diff --git a/pkgs/by-name/tr/tree-sitter/package.nix b/pkgs/by-name/tr/tree-sitter/package.nix
-index 9f37aec7c971..dea63b46cdb9 100644
---- a/pkgs/by-name/tr/tree-sitter/package.nix
-+++ b/pkgs/by-name/tr/tree-sitter/package.nix
-@@ -225,11 +225,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ''
-     # when building on static platforms:
-     # 1. remove the `libtree-sitter.$(SOEXT)` step from `all`
--    # 2. remove references to shared object files in the Makefile
-+    # 2. remove the shared-object install recipes.
-     + lib.optionalString stdenv.hostPlatform.isStatic ''
-       substituteInPlace ./Makefile \
-           --replace-fail 'all: libtree-sitter.a libtree-sitter.$(SOEXT) tree-sitter.pc' 'all: libtree-sitter.a tree-sitter.pc'
--      sed -i '/^install:/,/^uninstall:/ { /$(SOEXT/d; }' ./Makefile
-+      sed -i -e '/install -m755 libtree-sitter.$(SOEXT)/d' \
-+             -e '/ln -sf libtree-sitter.$(SOEXT/d' ./Makefile
-     ''
-     # rquickjs-sys passes the raw rust target to clang, which does not know riscv64gc
-     + lib.optionalString stdenv.hostPlatform.isRiscV64 ''
-@@ -330,6 +331,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
-           test ! -e ${grammar}/parser
-           touch $out
-         '';
-+    }
-+    # wasm targets also report `isStatic`, but build `parser.wasm`, not an archive.
-+    // lib.optionalAttrs (stdenv.hostPlatform.isStatic && !isWasi) {
-+      staticGrammar =
-+        let
-+          grammar = builtGrammars.tree-sitter-nix;
-+        in
-+        runCommand "tree-sitter-static-grammar-test"
-+          { nativeBuildInputs = [ buildPackages.binutils-unwrapped ]; }
-+          ''
-+            test -f ${grammar}/lib/libtree-sitter-nix.a
-+            # Static archives start with the "!<arch>\n" magic.
-+            test "$(head -c8 ${grammar}/lib/libtree-sitter-nix.a)" = '!<arch>'
-+            test ! -e ${grammar}/parser
-+            "${stdenv.cc.targetPrefix}nm" ${grammar}/lib/libtree-sitter-nix.a | grep -q ' T tree_sitter_nix$'
-+            touch $out
-+          '';
-     };
-   };
- 
+  ✅ 3 packages built:
+
+- mycelium-map
+- python314Packages.mycelium-map
+- python313Packages.mycelium-map
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590533
+base-commit: 41f3c7352567c9ff7b2a8129db09d7572216e0ad
