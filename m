@@ -1,34 +1,98 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "twstagg" <twstagg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fireperf: init at 0.4.0
-Date: Thu, 26 Nov 2026 00:31:14 +0000
-Message-ID: <593361.rc4702525675@nixpkgs.nixlore.dev>
-In-Reply-To: <593361.patch.3f1591ec24e7@nixpkgs.nixlore.dev>
-References: <593361@nixpkgs.nixlore.dev> <593361.patch.3f1591ec24e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.agent-shell-py: init at 0.6.0
+Date: Thu, 19 Nov 2026 17:31:03 +0000
+Message-ID: <590529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593361#discussion_r4702525675
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590529
+X-GitHub-Login: twstagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126003114.H5j9__2Ehw-SSdorq1J2tsi0cxDn368pBLg6R2OxPnk@z>
+Message-ID: <20261119173103.CzcHwc3eZYpeYN3JzGgXu_VAUNzay3bdhN5KubPqh2k@z>
 
-> diff --git a/pkgs/by-name/fi/fireperf/package.nix b/pkgs/by-name/fi/fireperf/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  libxslt,
-> +  autoreconfHook,
-> +  docbook-xsl-ns,
-> +}:
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "fireperf";
-> +  version = "0.3.0";
-> +
+Adds `agent-shell-py`, a library for driving CLI coding agents headlessly. One adaptor per agent, execution hosts that start a command and collect its output, plus optional tmux and terminal-window transports.
 
-```suggestion
+No runtime deps, no console scripts, so it's wired into `python-packages.nix` instead of `pkgs/by-name`.
 
-  strictDeps = true;
-  __structuredAttrs = true;
+Homepage: <https://github.com/scottrbk/agent-shell>
+Changelog: <https://github.com/scottrbk/agent-shell/releases/tag/v0.6.0>
 
+## Testing
 ```
-We try to add these to *all* new (and *most* old) packages.  If you're interested in what they do, check out the documentation for [`strictDeps`](https://nixos.org/manual/nixpkgs/stable/#var-stdenv-strictDeps) and [`__structuredAttrs`](https://nixos.org/manual/nixpkgs/stable/#var-stdenv-__structuredAttrs), but it's enough to know that they're good to have when you can.
+$ nix-build -A python313Packages.agent-shell-py
+...
+$ nix-build -A python314Packages.agent-shell-py
+...
+$ nix-build -A python3Packages.agent-shell-py.passthru.tests.terminal-window
+...
+```
+Python 3.13 and 3.14 both: 1311 pass, 2 skip. The passthru test is 28 pass.
+
+The suite skips the PID namespace tests when `unshare` and `pkill` aren't on PATH, which inside the sandbox means always. That's why they're check inputs.
+
+I also drove it against the built output, installed with `python.withPackages`, with `tmux` and `unshare` on PATH. Subprocess host: a command that writes stdout, writes stderr and exits 3, and the handle gave me all three. tmux host: ran in a real session. PID namespace policy: ran in a fresh namespace, exit 0.
+
+## Notes for reviewers
+
+Upstream declares `Requires-Python: >=3.12`, and nixpkgs does not enforce that metadata, so the package is disabled below 3.12. Without that the attribute exists for 3.11 and a build is attempted there. I built and tested 3.13 and 3.14.
+
+`platforms` is `lib.platforms.unix`, however, I have only built on x86_64-linux only. Should not be an issue as this is just Python stdlib. I did not test on `aarch64-linux`, `aarch64-darwin` platforms, or with other python versions which are not listed.
+
+## AI disclosure
+
+My LLM and I wrote the packaging based on the nix flake which was recently contributed upstream, and a second pass verified it, both on opencode-go/deepseek-v4.1-flash and Qwen3.8-Flash-Yamz models were used in the process. Afterwards, I proof-read it, and I ran the checks above.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590529`
+Commit: `955aadbbc030`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.agent-shell-py
+- python314Packages.agent-shell-py
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/` (no console scripts).
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [x] Exercised the library API against the built package: subprocess, tmux and PID-namespace execution hosts.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590529
+base-commit: 6f00e79a76f2e71b4aef455077b68520cd944c70
