@@ -1,15 +1,18 @@
-From: "ROBERT-MCDOWELL" <ROBERT-MCDOWELL@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Merge branch 'NixOS:master' into ebook2audiobook-init
-Date: Tue, 17 Nov 2026 03:18:55 +0000
-Message-ID: <589294.patch.9aedc97c9c33@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ebook2audiobook: init at 26.12.16
+Date: Thu, 19 Nov 2026 17:51:28 +0000
+Message-ID: <589294.r5980400198@nixpkgs.nixlore.dev>
 In-Reply-To: <589294@nixpkgs.nixlore.dev>
 References: <589294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589294/commits/9aedc97c9c333d7b6922c60c6fecf631f727e0fd
-X-GitHub-Login: ROBERT-MCDOWELL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589294#pullrequestreview-5980400198
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261119175128.HVuSB_iEM3f86KwyFJUcH0cNJalX184uUwXIN83YfBc@z>
 
-[nixlore: commit 9aedc97c9c333d7b6922c60c6fecf631f727e0fd is a merge and has no patch of its own.]
+> The package commit carries an Assisted-by: trailer.
+
+It does not.
