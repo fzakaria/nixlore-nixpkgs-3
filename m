@@ -1,27 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "assembledev" <assembledev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] edgepad: init at 0.4.2; nixos/edgepad: init module
-Date: Thu, 19 Nov 2026 16:19:51 +0000
-Message-ID: <590512.r5978932313@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2026 16:47:31 +0000
+Message-ID: <590512.c7015739709@nixpkgs.nixlore.dev>
 In-Reply-To: <590512@nixpkgs.nixlore.dev>
 References: <590512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590512#pullrequestreview-5978932313
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590512#issuecomment-7015739709
+X-GitHub-Login: assembledev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261119161951.RadB9Tr2weDFJP0LIwzX38O0iDQ2XI-vatC2rzehpyE@z>
+Message-ID: <20261119164731.xe2zBT-Z_-012o4TUmLMijLvtPge773nSyD9_Vnbz8c@z>
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 590512`
+Commit: `b0e66a4ccb0c5d0cc6994b869dc7566c68d88579`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 1 package built:
+
+- edgepad
