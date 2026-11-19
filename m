@@ -1,42 +1,49 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/76] python315Packages.pymupdf: disable test_4392
-Date: Thu, 19 Nov 2026 16:44:51 +0000
-Message-ID: <590520.patch.dfebb68af410@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/76] onnx: 1.23.2 -> 1.24.0
+Date: Thu, 19 Nov 2026 16:44:52 +0000
+Message-ID: <590520.patch.b47331e07f37@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/dfebb68af410c028da3b41b82a7d30bde3dda8ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/b47331e07f374dc01a8b6bcf7b5da19998bbef9b
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test_4392 expects no warnings, but typing.ByteString is deprecated
----
- pkgs/development/python-modules/pymupdf/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Diff: https://github.com/onnx/onnx/compare/v1.23.2...v1.24.0
 
-diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-index f0ac072cf123..aa9b5333d539 100644
---- a/pkgs/development/python-modules/pymupdf/default.nix
-+++ b/pkgs/development/python-modules/pymupdf/default.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   fetchpatch,
-   python,
-+  pythonAtLeast,
-   toPythonModule,
+Changelog: https://github.com/onnx/onnx/releases/tag/v1.24.0
+---
+ pkgs/by-name/on/onnx/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/on/onnx/package.nix b/pkgs/by-name/on/onnx/package.nix
+index 1c4cf732b9b5..155fab031c95 100644
+--- a/pkgs/by-name/on/onnx/package.nix
++++ b/pkgs/by-name/on/onnx/package.nix
+@@ -32,18 +32,20 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
  
-   # build-system
-@@ -163,6 +164,10 @@ buildPythonPackage (finalAttrs: {
-     "test_5001"
-     # Warnings text not empty
-     "test_5049"
-+  ]
-+  ++ lib.optionals (pythonAtLeast "3.15") [
-+    # https://github.com/pymupdf/PyMuPDF/issues/5407
-+    "test_4392"
-   ];
+   pname = "onnx";
+-  version = "1.23.2";
++  version = "1.24.0";
  
-   disabledTestPaths = [
+   src = fetchFromGitHub {
+     owner = "onnx";
+     repo = "onnx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5o8WhE8nQbDWN2gDs+HF1wrXbMqYg5/h0FrF5y1cils=";
++    hash = "sha256-37Obka3+81H5XpEaYEE2VW3FbUt0bCoVmC34NmQ04dw=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "protobuf==6.31.1" "protobuf"
++      --replace-fail \
++        "protobuf==6.31.1" \
++        "protobuf"
+   '';
+ 
+   outputs = [
