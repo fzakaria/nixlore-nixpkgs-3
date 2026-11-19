@@ -1,44 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/53] uptime-kuma: 2.5.13 -> 2.5.14
-Date: Thu, 19 Nov 2026 16:45:31 +0000
-Message-ID: <590520.patch.1f52bf34aebb@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/53] amethyst-mod-manager-unfree: 2.6.6 -> 2.6.7
+Date: Thu, 19 Nov 2026 16:45:32 +0000
+Message-ID: <590520.patch.e032d127eda5@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/1f52bf34aebb53c10e641fbe2174665abfb93aa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/e032d127eda58a7990a9fcc249cab9d8f462fc7a
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/up/uptime-kuma/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/am/amethyst-mod-manager/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/up/uptime-kuma/package.nix b/pkgs/by-name/up/uptime-kuma/package.nix
-index b3c4e7c6043b..50c38bd277c0 100644
---- a/pkgs/by-name/up/uptime-kuma/package.nix
-+++ b/pkgs/by-name/up/uptime-kuma/package.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/by-name/am/amethyst-mod-manager/package.nix b/pkgs/by-name/am/amethyst-mod-manager/package.nix
+index 4491c94a25a1..37b76fa78cca 100644
+--- a/pkgs/by-name/am/amethyst-mod-manager/package.nix
++++ b/pkgs/by-name/am/amethyst-mod-manager/package.nix
+@@ -32,13 +32,13 @@
  
- buildNpmPackage (finalAttrs: {
-   pname = "uptime-kuma";
--  version = "2.5.13";
-+  version = "2.5.14";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "amethyst-mod-manager";
+-  version = "2.6.6";
++  version = "2.6.7";
  
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -18,10 +18,10 @@ buildNpmPackage (finalAttrs: {
-     owner = "louislam";
-     repo = "uptime-kuma";
-     tag = finalAttrs.version;
--    hash = "sha256-4pmSkrEa4YdIyNuxfY1umt1QKYqpQX3O7ZUEqH1f6ws=";
-+    hash = "sha256-roh4Acy6CDA1DU1Ryg8gIkGYZ44OEGJX/KG+v/n2bTE=";
+   src = fetchFromGitHub {
+     owner = "ChrisDKN";
+     repo = "Amethyst-Mod-Manager";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-YuXr2qsG0dYBf2DEjYdnaPs+yRWhWpjppPYI1DUvVjA=";
++    hash = "sha256-d0Rut3SBPOJ67YXCJ3wLIeaJ8TPrDRlIUPLYrXwuSLg=";
    };
  
--  npmDepsHash = "sha256-zwTMcKE9H6uQYtBhsPgjoi00NQ4rzj2o3DRtVI3OQbo=";
-+  npmDepsHash = "sha256-N7Cdjd72Cv2UGB7Sy6a4oCKjl4UmPk4M9Djk4aaZXNs=";
- 
    patches = [
-     # Fixes the permissions of the database being not set correctly
