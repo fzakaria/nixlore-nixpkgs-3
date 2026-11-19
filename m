@@ -1,48 +1,42 @@
-From: "AStephan" <alex.stephan@usd.de>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/76] hyperhdr: switch from unused mbedtls to openssl
-Date: Thu, 19 Nov 2026 16:44:50 +0000
-Message-ID: <590520.patch.c6f2ba22614f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/76] python315Packages.pymupdf: disable test_4392
+Date: Thu, 19 Nov 2026 16:44:51 +0000
+Message-ID: <590520.patch.dfebb68af410@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/c6f2ba22614f05787f6942bd2f2eaa143842a09b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/dfebb68af410c028da3b41b82a7d30bde3dda8ce
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+test_4392 expects no warnings, but typing.ByteString is deprecated
 ---
- pkgs/by-name/hy/hyperhdr/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pymupdf/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/hy/hyperhdr/package.nix b/pkgs/by-name/hy/hyperhdr/package.nix
-index 9a8886f3533e..b30f0fef54a8 100644
---- a/pkgs/by-name/hy/hyperhdr/package.nix
-+++ b/pkgs/by-name/hy/hyperhdr/package.nix
-@@ -9,7 +9,7 @@
-   flatbuffers,
-   libglvnd,
-   libjpeg_turbo,
--  mbedtls,
-+  openssl,
-   mdns,
-   pipewire,
-   qt6Packages,
-@@ -63,7 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DPLATFORM=linux"
-     (cmakeBool "USE_SYSTEM_FLATBUFFERS_LIBS" true)
-     (cmakeBool "USE_SYSTEM_LUNASVG_LIBS" true)
--    (cmakeBool "USE_SYSTEM_MBEDTLS_LIBS" true)
-     (cmakeBool "USE_SYSTEM_MQTT_LIBS" true)
-     (cmakeBool "USE_SYSTEM_NANOPB_LIBS" true)
-     (cmakeBool "USE_SYSTEM_SDBUS_CPP_LIBS" true)
-@@ -83,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libjpeg_turbo
-     linalg
-     lunasvg
--    mbedtls
-+    openssl
-     mdns
-     nanopb
-     pipewire
+diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
+index f0ac072cf123..aa9b5333d539 100644
+--- a/pkgs/development/python-modules/pymupdf/default.nix
++++ b/pkgs/development/python-modules/pymupdf/default.nix
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+   fetchpatch,
+   python,
++  pythonAtLeast,
+   toPythonModule,
+ 
+   # build-system
+@@ -163,6 +164,10 @@ buildPythonPackage (finalAttrs: {
+     "test_5001"
+     # Warnings text not empty
+     "test_5049"
++  ]
++  ++ lib.optionals (pythonAtLeast "3.15") [
++    # https://github.com/pymupdf/PyMuPDF/issues/5407
++    "test_4392"
+   ];
+ 
+   disabledTestPaths = [
