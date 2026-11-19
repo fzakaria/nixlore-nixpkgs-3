@@ -1,42 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shurectl: init at 2.21.2
-Date: Fri, 18 Dec 2026 17:32:47 +0000
-Message-ID: <594048.c7848286599@nixpkgs.nixlore.dev>
-In-Reply-To: <594048@nixpkgs.nixlore.dev>
-References: <594048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netdata: 2.12.3 -> 2.13.1
+Date: Thu, 19 Nov 2026 20:08:08 +0000
+Message-ID: <590575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594048#issuecomment-7848286599
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590575
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261119200808.ng1sv2MuwdduUbSSUk38ZJqDvZAaBQYsscqeIY-_tiY@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Fixes security issues netdata/netdata#24662 CVE-2026-146587
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+## Things done
 
-Command: `nixpkgs-review pr 594048`
-Commit: [`55ecd346512b78f6a83b9472fe82f113f7667281`](https://github.com/NixOS/nixpkgs/commit/55ecd346512b78f6a83b9472fe82f113f7667281) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55ecd346512b78f6a83b9472fe82f113f7667281..pull/594048/head))
-Merge: [`4b03d7d2cc36529c1610a6203a198accc88fb99b`](https://github.com/NixOS/nixpkgs/commit/4b03d7d2cc36529c1610a6203a198accc88fb99b)
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @jaredmontoya (49511278)
-Logs: https://github.com/jaredmontoya/nixpkgs-review-gha/actions/runs/50335467818/attempts/3
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+**cc**: @snue
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- shurectl
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- shurectl
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- shurectl
+GitHub: https://github.com/NixOS/nixpkgs/pull/590575
+base-commit: aa0497163d1d0b6cb19dadef1a2ce875fefeab27
