@@ -1,42 +1,31 @@
 From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/t3code: init
-Date: Thu, 19 Nov 2026 15:47:19 +0000
-Message-ID: <566470.rc4631181463@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2026 16:31:18 +0000
+Message-ID: <566470.rc4631818240@nixpkgs.nixlore.dev>
 In-Reply-To: <566470.patch.75d2c513797d@nixpkgs.nixlore.dev>
 References: <566470@nixpkgs.nixlore.dev> <566470.patch.75d2c513797d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4631181463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4631818240
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261119154719.PiEuyzQq5uiBEK6UqmlC6Ey-jQV0PwX4Me88OQEV168@z>
+Message-ID: <20261119163118.KXXHGZQNgSV1Bv9MTyfIjAdSYCOcdOZbA21KAT92fP4@z>
 
-> diff --git a/nixos/modules/services/web-apps/t3code.nix b/nixos/modules/services/web-apps/t3code.nix
-> @@ -0,0 +1,92 @@
+> diff --git a/nixos/tests/t3code.nix b/nixos/tests/t3code.nix
+> @@ -0,0 +1,20 @@
 > [...]
-> +      serviceConfig = {
-> +        WorkingDirectory = "~";
-> +        ExecStart = "${lib.getExe' cfg.package "t3"} serve --host ${utils.escapeSystemdExecArg cfg.host} --port ${toString cfg.port}";
-> +        KillMode = "mixed";
-> +        OOMPolicy = "continue";
-> +        Restart = "always";
-> +        RestartSec = 5;
-> +      };
+> +  nodes.machine.services.t3code.enable = true;
+> +
+> +  testScript = ''
+> +    machine.wait_for_unit("user@1000.service")
+> +    machine.wait_for_unit("t3code.service", "t3code")
+> +    machine.wait_until_succeeds("journalctl _SYSTEMD_USER_UNIT=t3code.service | grep 'T3 Code server is ready'")
+> +    machine.succeed("curl --fail -s --max-time 10 http://127.0.0.1:3773/ | grep -i '<html'")
+> +    machine.fail("journalctl _SYSTEMD_USER_UNIT=t3code.service | grep 'Failed to flush telemetry'")
 
-match upstream resource weights
+upstream removed this log line in 0.1.0, so the check can never fail
 
 ```suggestion
-      serviceConfig = {
-        WorkingDirectory = "~";
-        ExecStart = "${lib.getExe' cfg.package "t3"} serve --host ${utils.escapeSystemdExecArg cfg.host} --port ${toString cfg.port}";
-        KillMode = "mixed";
-        OOMPolicy = "continue";
-        # Keep the server responsive when agent scopes compete for CPU or disk.
-        CPUWeight = 1000;
-        IOWeight = 1000;
-        Restart = "always";
-        RestartSec = 5;
-      };
 ```
