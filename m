@@ -1,34 +1,42 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/53] python3Packages.nemo-relay: disable incompatible langchain-core test
-Date: Thu, 19 Nov 2026 16:45:21 +0000
-Message-ID: <590520.patch.82ffb13943a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/53] python315Packages.pymupdf: disable test_4392
+Date: Thu, 19 Nov 2026 16:45:22 +0000
+Message-ID: <590520.patch.788ee6534749@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/82ffb13943a669493a80cb30d13cbbadd699a767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/788ee653474910da82e219b60476e29c4072c673
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+test_4392 expects no warnings, but typing.ByteString is deprecated
 ---
- pkgs/development/python-modules/nemo-relay/default.nix | 5 +++++
+ pkgs/development/python-modules/pymupdf/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/nemo-relay/default.nix b/pkgs/development/python-modules/nemo-relay/default.nix
-index 413567dba678..ec923bd22f46 100644
---- a/pkgs/development/python-modules/nemo-relay/default.nix
-+++ b/pkgs/development/python-modules/nemo-relay/default.nix
-@@ -122,6 +122,11 @@ buildPythonPackage (finalAttrs: {
-   ]
-   ++ finalAttrs.passthru.optional-dependencies.langchain;
+diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
+index f0ac072cf123..aa9b5333d539 100644
+--- a/pkgs/development/python-modules/pymupdf/default.nix
++++ b/pkgs/development/python-modules/pymupdf/default.nix
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+   fetchpatch,
+   python,
++  pythonAtLeast,
+   toPythonModule,
  
-+  disabledTests = [
-+    # Incompatible output from langchain 1.9+
-+    "test_on_chain_end_prepares_command_outputs"
-+  ];
-+
+   # build-system
+@@ -163,6 +164,10 @@ buildPythonPackage (finalAttrs: {
+     "test_5001"
+     # Warnings text not empty
+     "test_5049"
++  ]
++  ++ lib.optionals (pythonAtLeast "3.15") [
++    # https://github.com/pymupdf/PyMuPDF/issues/5407
++    "test_4392"
+   ];
+ 
    disabledTestPaths = [
-     # wants to call uv
-     "python/tests/plugin/test_package_build.py::test_sdist_rebuilds_worker_bindings_without_checked_in_codegen"
