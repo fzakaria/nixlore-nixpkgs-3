@@ -1,34 +1,42 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/76] python3Packages.nemo-relay: disable incompatible langchain-core test
-Date: Thu, 19 Nov 2026 16:45:19 +0000
-Message-ID: <590520.patch.faba0aae32aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/76] python3Packages.turbohtml: 1.18.2 -> 1.19.0
+Date: Thu, 19 Nov 2026 16:45:20 +0000
+Message-ID: <590520.patch.2d8e011abf32@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/faba0aae32aaf7a33588a206c538b8df00127cd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/2d8e011abf32971f707a90c363d83bc6a612bc10
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nemo-relay/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Diff: https://github.com/tox-dev/turbohtml/compare/1.18.2...1.19.0
 
-diff --git a/pkgs/development/python-modules/nemo-relay/default.nix b/pkgs/development/python-modules/nemo-relay/default.nix
-index 413567dba678..ec923bd22f46 100644
---- a/pkgs/development/python-modules/nemo-relay/default.nix
-+++ b/pkgs/development/python-modules/nemo-relay/default.nix
-@@ -122,6 +122,11 @@ buildPythonPackage (finalAttrs: {
-   ]
-   ++ finalAttrs.passthru.optional-dependencies.langchain;
+Changelog: https://github.com/tox-dev/turbohtml/blob/1.19.0/docs/changelog.rst
+---
+ pkgs/development/python-modules/turbohtml/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/turbohtml/default.nix b/pkgs/development/python-modules/turbohtml/default.nix
+index e1ee8e7bd1d3..5a6f2744205b 100644
+--- a/pkgs/development/python-modules/turbohtml/default.nix
++++ b/pkgs/development/python-modules/turbohtml/default.nix
+@@ -31,14 +31,14 @@ let
+ in
+ buildPythonPackage (finalAttrs: {
+   pname = "turbohtml";
+-  version = "1.18.2";
++  version = "1.19.0";
+   pyproject = true;
  
-+  disabledTests = [
-+    # Incompatible output from langchain 1.9+
-+    "test_on_chain_end_prepares_command_outputs"
-+  ];
-+
-   disabledTestPaths = [
-     # wants to call uv
-     "python/tests/plugin/test_package_build.py::test_sdist_rebuilds_worker_bindings_without_checked_in_codegen"
+   src = fetchFromGitHub {
+     owner = "tox-dev";
+     repo = "turbohtml";
+     tag = finalAttrs.version;
+-    hash = "sha256-RW5Dk28zx2jgC+4ymagc5HZZFcQJpJfWymGxc+zmF/Q=";
++    hash = "sha256-6CHy9n2PLH8IMcIZsSQcV3bqOCbLBBneylmTYSysISQ=";
+   };
+ 
+   postPatch = ''
