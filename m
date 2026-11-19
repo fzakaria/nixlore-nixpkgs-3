@@ -1,42 +1,42 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/53] python315Packages.pymupdf: disable test_4392
-Date: Thu, 19 Nov 2026 16:45:22 +0000
-Message-ID: <590520.patch.788ee6534749@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/53] python3Packages.turbohtml: 1.18.2 -> 1.19.0
+Date: Thu, 19 Nov 2026 16:45:23 +0000
+Message-ID: <590520.patch.c44183cc7f45@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/788ee653474910da82e219b60476e29c4072c673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/c44183cc7f45f09155581819ad149d2321145c2b
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test_4392 expects no warnings, but typing.ByteString is deprecated
----
- pkgs/development/python-modules/pymupdf/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Diff: https://github.com/tox-dev/turbohtml/compare/1.18.2...1.19.0
 
-diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-index f0ac072cf123..aa9b5333d539 100644
---- a/pkgs/development/python-modules/pymupdf/default.nix
-+++ b/pkgs/development/python-modules/pymupdf/default.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   fetchpatch,
-   python,
-+  pythonAtLeast,
-   toPythonModule,
+Changelog: https://github.com/tox-dev/turbohtml/blob/1.19.0/docs/changelog.rst
+---
+ pkgs/development/python-modules/turbohtml/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/turbohtml/default.nix b/pkgs/development/python-modules/turbohtml/default.nix
+index e1ee8e7bd1d3..5a6f2744205b 100644
+--- a/pkgs/development/python-modules/turbohtml/default.nix
++++ b/pkgs/development/python-modules/turbohtml/default.nix
+@@ -31,14 +31,14 @@ let
+ in
+ buildPythonPackage (finalAttrs: {
+   pname = "turbohtml";
+-  version = "1.18.2";
++  version = "1.19.0";
+   pyproject = true;
  
-   # build-system
-@@ -163,6 +164,10 @@ buildPythonPackage (finalAttrs: {
-     "test_5001"
-     # Warnings text not empty
-     "test_5049"
-+  ]
-+  ++ lib.optionals (pythonAtLeast "3.15") [
-+    # https://github.com/pymupdf/PyMuPDF/issues/5407
-+    "test_4392"
-   ];
+   src = fetchFromGitHub {
+     owner = "tox-dev";
+     repo = "turbohtml";
+     tag = finalAttrs.version;
+-    hash = "sha256-RW5Dk28zx2jgC+4ymagc5HZZFcQJpJfWymGxc+zmF/Q=";
++    hash = "sha256-6CHy9n2PLH8IMcIZsSQcV3bqOCbLBBneylmTYSysISQ=";
+   };
  
-   disabledTestPaths = [
+   postPatch = ''
