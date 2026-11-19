@@ -1,18 +1,16 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "ROBERT-MCDOWELL" <ROBERT-MCDOWELL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ebook2audiobook: init at 26.11.16
-Date: Thu, 19 Nov 2026 17:51:28 +0000
-Message-ID: <589294.r5980400198@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2026 19:36:14 +0000
+Message-ID: <589294.c7020070130@nixpkgs.nixlore.dev>
 In-Reply-To: <589294@nixpkgs.nixlore.dev>
 References: <589294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589294#pullrequestreview-5980400198
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589294#issuecomment-7020070130
+X-GitHub-Login: ROBERT-MCDOWELL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261119175128.t2umpSb4KAaVPjQyQFKuwG3Af_50-KPBMDnDre_d3QA@z>
+Message-ID: <20261119193614.jNTeR-grY49FDRB3EqGtW357j_dtiyO3sfgyHm3E6uk@z>
 
-> The package commit carries an Assisted-by: trailer.
-
-It does not.
+I don't catch hwy it fails...
