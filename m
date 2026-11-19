@@ -1,42 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-js-debug: 1.140.0 -> 1.151.0
-Date: Tue, 17 Nov 2026 06:21:16 +0000
-Message-ID: <589348.patch.a3702568a198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-js-debug: 1.140.0 -> 1.151.0
+Date: Thu, 19 Nov 2026 00:07:09 +0000
+Message-ID: <589348.c6995404878@nixpkgs.nixlore.dev>
 In-Reply-To: <589348@nixpkgs.nixlore.dev>
 References: <589348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589348/commits/a3702568a198f5ee2c25bb86bfe207fcd4e3c028
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589348#issuecomment-6995404878
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261119000709.kuY51Va9ngzFRhdy7u2gMBJK6tOQCdkzsoRWlUCr8ts@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+
+Command: `nixpkgs-review pr 589348`
+Commit: [`d278d2a1291210bbdb60a83651efdbaa217c7cdc`](https://github.com/NixOS/nixpkgs/commit/d278d2a1291210bbdb60a83651efdbaa217c7cdc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d278d2a1291210bbdb60a83651efdbaa217c7cdc..pull/589348/head))
+Merge: [`67ca66da1cc0b3a6a64b8d32b793d44b8385cc28`](https://github.com/NixOS/nixpkgs/commit/67ca66da1cc0b3a6a64b8d32b793d44b8385cc28)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44417946180/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/9rx8x21wccszz0d5lqvvccdvbnly319p-vscode-js-debug-1.140.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/7igajkfb1q3dna6zhmhlshbvq2d5mw8n-vscode-js-debug-1.140.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/wpix3s9pgkh3ipv3xxp464sq8kmrf18k-vscode-js-debug-1.140.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-js-debug
 
 ---
- pkgs/by-name/vs/vscode-js-debug/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/vs/vscode-js-debug/package.nix b/pkgs/by-name/vs/vscode-js-debug/package.nix
-index 74bcdd18e4a2..2854f560da95 100644
---- a/pkgs/by-name/vs/vscode-js-debug/package.nix
-+++ b/pkgs/by-name/vs/vscode-js-debug/package.nix
-@@ -15,16 +15,16 @@
- }:
- buildNpmPackage rec {
-   pname = "vscode-js-debug";
--  version = "1.140.0";
-+  version = "1.151.0";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "vscode-js-debug";
-     rev = "v${version}";
--    hash = "sha256-4bYss4fWLGrOsmfKYbaF9zSGl45jmUH73GCuba2IFw0=";
-+    hash = "sha256-6FmwaCz+5bnPyIWIHUx5sF/H2cZ91GqB2CCMw9rqOuY=";
-   };
- 
--  npmDepsHash = "sha256-VoWBedocCL1EyMm7y2f4eOfl3s8SB6LujJQp6wAUJRM=";
-+  npmDepsHash = "sha256-Z2H/qmnS0cqImkhxWDZbE9cg29YEHAh7pPzm1/FyAq0=";
- 
-   nativeBuildInputs = [
-     pkg-config
+  :white_check_mark: 1 package built:
+
+- vscode-js-debug
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-js-debug
