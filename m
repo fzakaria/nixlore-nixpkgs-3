@@ -1,52 +1,39 @@
-From: "Andreas Wendleder" <andreas.wendleder@proton.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/76] libgdstk: 1.0.0 -> 1.0.2
-Date: Thu, 19 Nov 2026 16:44:45 +0000
-Message-ID: <590520.patch.ba6468ca4c68@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/76] python3Packages.torchmd-net: 3.1.0 -> 3.1.1
+Date: Thu, 19 Nov 2026 16:44:46 +0000
+Message-ID: <590520.patch.821b3f3f769e@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/ba6468ca4c68d26b2f3eaa832bfb1c2120e18b69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/821b3f3f769e370d4c760e3ac3d689ed5bb3e131
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/heitzmann/gdstk/blob/v1.0.2/CHANGELOG.md
-Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_015nagR3thVVbRLcqE9rSr6w
 ---
- pkgs/by-name/li/libgdstk/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/torchmd-net/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libgdstk/package.nix b/pkgs/by-name/li/libgdstk/package.nix
-index cf7ae872be40..89014fcb9ac6 100644
---- a/pkgs/by-name/li/libgdstk/package.nix
-+++ b/pkgs/by-name/li/libgdstk/package.nix
-@@ -15,16 +15,23 @@
+diff --git a/pkgs/development/python-modules/torchmd-net/default.nix b/pkgs/development/python-modules/torchmd-net/default.nix
+index 5d68e4300287..7167bc179191 100644
+--- a/pkgs/development/python-modules/torchmd-net/default.nix
++++ b/pkgs/development/python-modules/torchmd-net/default.nix
+@@ -26,14 +26,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libgdstk";
--  version = "1.0.0";
-+  version = "1.0.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "torchmd-net";
+-  version = "3.1.0";
++  version = "3.1.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "heitzmann";
-     repo = "gdstk";
+     owner = "torchmd";
+     repo = "torchmd-net";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-YDTtjHhc3mXDWj6Tg9ud1h95g2sQ9no1RLd0/cKJxEU=";
-+    hash = "sha256-PQ8KdUGQ2zXU7I6XaDpw6pwQGVKbsVuzsD+5T+jtVK8=";
+-    hash = "sha256-YfD9W7EFgDfFEnGPW3WCOQ1kcNCTX+hUgwBU+9F2OmI=";
++    hash = "sha256-aa1H19JqPzjrg7Vao09nWZ02W7PNZAFsH20tVBnHTc4=";
    };
  
-+  # CMAKE_INSTALL_{LIB,INCLUDE}DIR are absolute in nixpkgs
-+  postPatch = ''
-+    substituteInPlace cmake/gdstk.pc.in \
-+      --replace-fail '${"$"}{prefix}/@CMAKE_INSTALL_LIBDIR@' '@CMAKE_INSTALL_FULL_LIBDIR@' \
-+      --replace-fail '${"$"}{prefix}/@CMAKE_INSTALL_INCLUDEDIR@' '@CMAKE_INSTALL_FULL_INCLUDEDIR@'
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     ninja
+   build-system = [
