@@ -1,49 +1,56 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tzpfms: add package to stage-2 service PATH
-Date: Fri, 18 Dec 2026 18:22:52 +0000
-Message-ID: <604340.patch.e2eb6dcf933e@nixpkgs.nixlore.dev>
-In-Reply-To: <604340@nixpkgs.nixlore.dev>
-References: <604340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netdata: 2.12.3 -> 2.13.1
+Date: Thu, 19 Nov 2026 20:08:08 +0000
+Message-ID: <590575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604340/commits/e2eb6dcf933e5f31ffbbd7c5922105baa095a004
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590575
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261119200808.BoJYQSeQCd-dpjUIfRJ_f9vd5CX9C1Fij-y8BaOMMH4@z>
 
-Generated tzpfms-load-* services call zfs-tmp-* programs by name, &
-while added to initrd units, stage-2 wasn’t
+Fixes security issues
+- netdata/netdata#24662
+- #599271 CVE-2026-146587
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+**cc**: @snue
+
 ---
- nixos/modules/system/boot/tzpfms.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/system/boot/tzpfms.nix b/nixos/modules/system/boot/tzpfms.nix
-index bd40fb9e2cf4..63ea52b57283 100644
---- a/nixos/modules/system/boot/tzpfms.nix
-+++ b/nixos/modules/system/boot/tzpfms.nix
-@@ -83,6 +83,7 @@ let
-       pool,
-       mountUnits,
-       script,
-+      path ? [ ],
-     }:
-     {
-       description = "Load TPM keys for ZFS pool “${pool}”";
-@@ -94,7 +95,7 @@ let
-         Type = "oneshot";
-         RemainAfterExit = true;
-       };
--      inherit script;
-+      inherit script path;
-     };
- 
-   backendArgs = lib.escapeShellArgs (
-@@ -232,6 +233,7 @@ in
-           inherit pool;
-           mountUnits = mnts;
-           script = mkTzpfmsScript (datasetsByPool.${pool} or [ ]);
-+          path = [ cfg.package ];
-         };
-       }
-     );
+GitHub: https://github.com/NixOS/nixpkgs/pull/590575
+base-commit: f3ef1e368fc7d94e10c08949b92edf0f846f29c1
