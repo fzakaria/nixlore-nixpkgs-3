@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "klea" <klea@iwnp.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/76] python3Packages.torchmd-net: 3.1.0 -> 3.1.1
-Date: Thu, 19 Nov 2026 16:44:46 +0000
-Message-ID: <590520.patch.821b3f3f769e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/76] llvmPackages.tblgen: Add meta
+Date: Thu, 19 Nov 2026 16:44:47 +0000
+Message-ID: <590520.patch.c219bdaf6aa5@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/821b3f3f769e370d4c760e3ac3d689ed5bb3e131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/c219bdaf6aa58ba65c7dff63ef672c69f3e8d192
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: whispers <vcs@whispers.systems>
 ---
- pkgs/development/python-modules/torchmd-net/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/llvm/common/tblgen.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/torchmd-net/default.nix b/pkgs/development/python-modules/torchmd-net/default.nix
-index 5d68e4300287..7167bc179191 100644
---- a/pkgs/development/python-modules/torchmd-net/default.nix
-+++ b/pkgs/development/python-modules/torchmd-net/default.nix
-@@ -26,14 +26,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "torchmd-net";
--  version = "3.1.0";
-+  version = "3.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "torchmd";
-     repo = "torchmd-net";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YfD9W7EFgDfFEnGPW3WCOQ1kcNCTX+hUgwBU+9F2OmI=";
-+    hash = "sha256-aa1H19JqPzjrg7Vao09nWZ02W7PNZAFsH20tVBnHTc4=";
-   };
- 
-   build-system = [
+diff --git a/pkgs/development/compilers/llvm/common/tblgen.nix b/pkgs/development/compilers/llvm/common/tblgen.nix
+index 3f35595491f1..96cb654d58bc 100644
+--- a/pkgs/development/compilers/llvm/common/tblgen.nix
++++ b/pkgs/development/compilers/llvm/common/tblgen.nix
+@@ -123,6 +123,12 @@ let
+       mkdir -p $out/bin
+       cp "''${targets[@]/#/bin/}" $out/bin
+     '';
++
++    meta = llvm_meta // {
++      description = "Target description to C++ code generator for LLVM";
++      longDescription = "Help humans develop and maintain records of domain-specific information, by writing flexible descriptions and for common features of these records to be factored out, reducing the amount of duplication in the description, and the chance of error, making it easier to structure domain-specific information.";
++      homepage = "https://llvm.org/docs/TableGen/";
++    };
+   });
+ in
+ self
