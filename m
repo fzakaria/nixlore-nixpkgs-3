@@ -1,119 +1,91 @@
-From: "emilylange" <git@emilylange.de>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/76] nixos/tests/forgejo: use snake oil ssh keys for server too
-Date: Thu, 19 Nov 2026 16:44:55 +0000
-Message-ID: <590520.patch.a2cded466a76@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/76] python3Packages.langsmith: 0.15.0 -> 0.18.3
+Date: Thu, 19 Nov 2026 16:44:56 +0000
+Message-ID: <590520.patch.69dd73c07950@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/a2cded466a76b8090765c98c88ca2381be008644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/69dd73c079500776e821dab7672819c24628bd09
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix |  2 ++
- nixos/tests/forgejo.nix   | 41 ++++++++++++++++++++++++++-------------
- 2 files changed, 30 insertions(+), 13 deletions(-)
+ .../python-modules/langsmith/default.nix       | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 7a49c26188bd..866a2104b0e6 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -717,10 +717,12 @@ in
-   fontconfig-default-fonts = runTest ./fontconfig-default-fonts.nix;
-   forgejo = import ./forgejo.nix {
-     inherit runTest;
-+    pkgs = pkgsLinux;
-     forgejoPackage = pkgsLinux.forgejo;
+diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
+index fb01ab8b6772..b4e78cabdd1e 100644
+--- a/pkgs/development/python-modules/langsmith/default.nix
++++ b/pkgs/development/python-modules/langsmith/default.nix
+@@ -12,7 +12,8 @@
+   anyio,
+   distro,
+   httpx2,
+-  orjson,
++  meteorjson,
++  packaging,
+   pydantic,
+   requests,
+   requests-toolbelt,
+@@ -25,9 +26,12 @@
+ 
+   # tests
+   cachetools,
++  claude-agent-sdk,
+   dataclasses-json,
+   multipart,
+   openai,
++  opentelemetry-api,
++  opentelemetry-exporter-otlp-proto-http,
+   opentelemetry-sdk,
+   pyjwt,
+   pytest-asyncio,
+@@ -41,20 +45,18 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "langsmith";
+-  version = "0.18.0";
++  version = "0.18.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "langchain-ai";
+     repo = "langsmith-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ta7AE9R4owTIHjmDhFx0iGdx+0pPuFUCMFCEwvXvnh0=";
++    hash = "sha256-626YpYleyXA3YBA9gUQ1Jl0aIt7pqD2rby8JHi31qRw=";
    };
-   forgejo-lts = import ./forgejo.nix {
-     inherit runTest;
-+    pkgs = pkgsLinux;
-     forgejoPackage = pkgsLinux.forgejo-lts;
-   };
-   freescout = import ./freescout {
-diff --git a/nixos/tests/forgejo.nix b/nixos/tests/forgejo.nix
-index 1b3cb4f1ec89..0243c2d647ee 100644
---- a/nixos/tests/forgejo.nix
-+++ b/nixos/tests/forgejo.nix
-@@ -1,4 +1,5 @@
- {
-+  pkgs,
-   runTest,
-   forgejoPackage,
- }:
-@@ -21,6 +22,13 @@ let
  
-   metricSecret = "fakesecret";
+   pythonRelaxBuildSystem = [ "hatchling" ];
  
-+  inherit (import ./ssh-keys.nix pkgs)
-+    snakeOilEd25519PrivateKey
-+    snakeOilEd25519PublicKey
-+    snakeOilPrivateKey
-+    snakeOilPublicKey
-+    ;
-+
-   base =
-     {
-       lib,
-@@ -59,7 +67,15 @@ let
-               pkgs.file
-             ];
- 
--            services.openssh.enable = true;
-+            services.openssh = {
-+              enable = true;
-+              hostKeys = [
-+                {
-+                  type = "ed25519";
-+                  path = snakeOilEd25519PrivateKey;
-+                }
-+              ];
-+            };
- 
-             # "sshd-session[555]: User forgejo not allowed because account is locked"
-             # because NixOS container tests run with services.openssh.settings.UsePAM = false.
-@@ -109,20 +125,22 @@ let
-               };
-             };
- 
--            programs.ssh.extraConfig = ''
--              Host *
--                StrictHostKeyChecking no
--                IdentityFile ~/.ssh/privk
--            '';
+-  pythonRelaxDeps = [ "orjson" ];
 -
--            # Bad owner or permissions on /nix/store/[...]-systemd-262.2/lib/systemd/ssh_config.d/20-systemd-ssh-proxy.conf
--            programs.ssh.systemd-ssh-proxy.enable = false;
-+            programs.ssh = {
-+              hosts.server = {
-+                order = 100;
-+                IdentityFile = toString snakeOilPrivateKey;
-+              };
-+              knownHosts.server = {
-+                publicKey = snakeOilEd25519PublicKey;
-+              };
-+              # Bad owner or permissions on /nix/store/[...]-systemd-262.2/lib/systemd/ssh_config.d/20-systemd-ssh-proxy.conf
-+              systemd-ssh-proxy.enable = false;
-+            };
-           };
-       };
+   build-system = [
+     hatchling
+     hatch-fancy-pypi-readme
+@@ -64,7 +66,8 @@ buildPythonPackage (finalAttrs: {
+     anyio
+     distro
+     httpx2
+-    orjson
++    meteorjson
++    packaging
+     pydantic
+     requests
+     requests-toolbelt
+@@ -78,9 +81,12 @@ buildPythonPackage (finalAttrs: {
  
-       testScript =
-         let
--          inherit (import ./ssh-keys.nix pkgs) snakeOilPrivateKey snakeOilPublicKey;
-           remoteUri = "forgejo@server:test/repo";
-           remoteUriCheckoutAction = "forgejo@server:test/checkout";
- 
-@@ -151,9 +169,6 @@ let
- 
-           start_all()
- 
--          client.succeed("mkdir -p ~/.ssh")
--          client.succeed("(umask 0077; cat ${snakeOilPrivateKey} > ~/.ssh/privk)")
--
-           client.succeed("mkdir /tmp/repo")
-           client.succeed("git -C /tmp/repo init")
-           client.succeed("echo 'hello world' > /tmp/repo/testfile")
+   nativeCheckInputs = [
+     cachetools
++    claude-agent-sdk
+     dataclasses-json
+     multipart
+     openai
++    opentelemetry-api
++    opentelemetry-exporter-otlp-proto-http
+     opentelemetry-sdk
+     pyjwt
+     pytest-asyncio
