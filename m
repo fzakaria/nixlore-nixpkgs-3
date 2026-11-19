@@ -9,7 +9,7 @@ X-GitHub-Login: twstagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261119173103.CzcHwc3eZYpeYN3JzGgXu_VAUNzay3bdhN5KubPqh2k@z>
+Message-ID: <20261119173103.7Pc9fE-rO-Kjrnz0Y5lEuLWw9y_MThNXfuIxgLbjwpg@z>
 
 Adds `agent-shell-py`, a library for driving CLI coding agents headlessly. One adaptor per agent, execution hosts that start a command and collect its output, plus optional tmux and terminal-window transports.
 
@@ -48,7 +48,7 @@ My LLM and I wrote the packaging based on the nix flake which was recently contr
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 590529`
-Commit: `955aadbbc030`
+Commit: `0a9f62784e8e43895630d792fb20e3b44e8c9720`
 
 ---
 ### `x86_64-linux`
