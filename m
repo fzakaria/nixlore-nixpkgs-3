@@ -1,148 +1,38 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/53] python3Packages.bambi: fix pymc 6.5.1 compatibility
-Date: Thu, 19 Nov 2026 16:44:48 +0000
-Message-ID: <590520.patch.62fe9f26b40e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/53] cliproxyapi: 8.1.37 -> 8.1.43
+Date: Thu, 19 Nov 2026 16:44:49 +0000
+Message-ID: <590520.patch.ab4dc248d829@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/62fe9f26b40e90aeb86a39dc2977c2c99c1a4ac0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/ab4dc248d829d3fbfad9c606cb8edfabcb0135d7
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bambi/default.nix          |   7 ++
- .../bambi/hsgp-drop-first.patch               | 104 ++++++++++++++++++
- 2 files changed, 111 insertions(+)
- create mode 100644 pkgs/development/python-modules/bambi/hsgp-drop-first.patch
+ pkgs/by-name/cl/cliproxyapi/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bambi/default.nix b/pkgs/development/python-modules/bambi/default.nix
-index 3ff95e37be46..e19ef736ff3c 100644
---- a/pkgs/development/python-modules/bambi/default.nix
-+++ b/pkgs/development/python-modules/bambi/default.nix
-@@ -39,6 +39,13 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-nCgJZNCvmIqBoRrZdZYMXp8NsUN8QPuVVSl8cWdU0rg=";
+diff --git a/pkgs/by-name/cl/cliproxyapi/package.nix b/pkgs/by-name/cl/cliproxyapi/package.nix
+index 0758f45cc64f..15416ef85bd4 100644
+--- a/pkgs/by-name/cl/cliproxyapi/package.nix
++++ b/pkgs/by-name/cl/cliproxyapi/package.nix
+@@ -11,13 +11,13 @@ buildGoModule (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   pname = "cliproxyapi";
+-  version = "8.1.37";
++  version = "8.1.43";
+ 
+   src = fetchFromGitHub {
+     owner = "router-for-me";
+     repo = "CLIProxyAPI";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-n90NfraLyOCEDotLa46YsgDRjtdFd9+BRGrRn1OQk2g=";
++    hash = "sha256-3bXE1+gnu9fP8kWtKQyoTbOL+r8E8ylytoF/eMAq0F4=";
    };
  
-+  patches = [
-+    # PyMC 6.5.1 removed `drop_first` from `pm.gp.HSGP`.
-+    # Apply it in Bambi instead to preserve model building and prediction behavior.
-+    # https://github.com/pymc-devs/pymc/commit/2cc0afecbe6e3bb32ca363e3b9fa6c66fa357579
-+    ./hsgp-drop-first.patch
-+  ];
-+
-   build-system = [
-     setuptools
-     setuptools-scm
-diff --git a/pkgs/development/python-modules/bambi/hsgp-drop-first.patch b/pkgs/development/python-modules/bambi/hsgp-drop-first.patch
-new file mode 100644
-index 000000000000..89af99f217c1
---- /dev/null
-+++ b/pkgs/development/python-modules/bambi/hsgp-drop-first.patch
-@@ -0,0 +1,104 @@
-+diff --git a/bambi/backend/terms.py b/bambi/backend/terms.py
-+index 4869cb0e..7529562b 100644
-+--- a/bambi/backend/terms.py
-++++ b/bambi/backend/terms.py
-+@@ -542,12 +542,11 @@ class HSGPTerm:
-+                 hsgp = pm.gp.HSGP(
-+                     m=list(self.term.m),
-+                     L=list(self.term.L[i]),
-+-                    drop_first=self.term.drop_first,
-+                     cov_func=cov_func,
-+                 )
-+                 # Notice we pass all the values, for all the groups.
-+                 # Then we only keep the ones for the corresponding group.
-+-                phi, sqrt_psd = hsgp.prior_linearized(data[self.term.by == i])
-++                phi, sqrt_psd = self.term.prior_linearized(hsgp, data[self.term.by == i])
-+                 sqrt_psd_list.append(sqrt_psd)
-+                 phi_list.append(phi.eval())
-+ 
-+@@ -559,11 +558,10 @@ class HSGPTerm:
-+             self.term.hsgp = pm.gp.HSGP(
-+                 m=list(self.term.m),
-+                 L=list(self.term.L[0]),
-+-                drop_first=self.term.drop_first,
-+                 cov_func=cov_func,
-+             )
-+             # Get prior components
-+-            phi, sqrt_psd = self.term.hsgp.prior_linearized(data)
-++            phi, sqrt_psd = self.term.prior_linearized(self.term.hsgp, data)
-+             phi = phi.eval()
-+ 
-+         # Build weights coefficient
-+diff --git a/bambi/model_components.py b/bambi/model_components.py
-+index 4d8fc979..56a0c314 100644
-+--- a/bambi/model_components.py
-++++ b/bambi/model_components.py
-+@@ -262,14 +262,14 @@ class DistributionalComponent:
-+                 x_slice_centered = (x_slice.data - term.mean[by_values]) / maximum_distance
-+                 phi_list = []
-+                 for i, level in enumerate(term.by_levels):
-+-                    phi = term.hsgp[level].prior_linearized(x_slice_centered)[0].eval()
-++                    phi = term.prior_linearized(term.hsgp[level], x_slice_centered)[0].eval()
-+                     phi[by_values != i] = 0
-+                     phi_list.append(phi)
-+                 phi = np.column_stack(phi_list)
-+                 hsgp_to_stack_dims = (f"{term_aliased_name}_by",) + hsgp_to_stack_dims
-+             else:
-+                 x_slice_centered = (x_slice - term.mean) / maximum_distance
-+-                phi = term.hsgp.prior_linearized(x_slice_centered)[0].eval()
-++                phi = term.prior_linearized(term.hsgp, x_slice_centered)[0].eval()
-+ 
-+             # Convert 'phi' to xarray.DataArray for easier math operations
-+             # Notice the extra '_' in the dim name for the weights
-+diff --git a/bambi/terms/hsgp.py b/bambi/terms/hsgp.py
-+index 64bca297..7b044fce 100644
-+--- a/bambi/terms/hsgp.py
-++++ b/bambi/terms/hsgp.py
-+@@ -161,11 +161,18 @@ class HSGPTerm(BaseTerm):
-+     @property
-+     def coords(self):
-+         # This handles univariate and multivariate cases
-+-        coords = {f"{self.name}_weights_dim": np.arange(np.prod(self.m))}
-++        n_weights = np.prod(self.m) - int(self.drop_first)
-++        coords = {f"{self.name}_weights_dim": np.arange(n_weights)}
-+         if self.by_levels is not None:
-+             coords[f"{self.name}_by"] = self.by_levels
-+         return coords
-+ 
-++    def prior_linearized(self, hsgp, data):
-++        """Return the basis and scales, excluding the first one if requested."""
-++        phi, sqrt_psd = hsgp.prior_linearized(data)
-++        i = int(self.drop_first)
-++        return phi[:, i:], sqrt_psd[i:]
-++
-+     @property
-+     def name(self):
-+         if self.prefix:
-+diff --git a/tests/test_hsgp.py b/tests/test_hsgp.py
-+index bce14d5c..5c3b3db1 100644
-+--- a/tests/test_hsgp.py
-++++ b/tests/test_hsgp.py
-+@@ -279,6 +279,23 @@ def test_bad_prior(data_1d_single_group):
-+         bmb.Model("y ~ 0 + hsgp(x, m=10, c=2)", data_1d_single_group, priors=priors)
-+ 
-+ 
-++def test_drop_first(data_1d_single_group, mock_pymc_sample):
-++    term_name = "hsgp(x, c=1.5, m=10, drop_first=True)"
-++    model = bmb.Model(f"y ~ 0 + {term_name}", data_1d_single_group)
-++    model.build()
-++
-++    term = model.components["mu"].terms[term_name]
-++    assert np.array_equal(term.coords[f"{term_name}_weights_dim"], np.arange(9))
-++    assert model.backend.model[f"{term_name}_weights_raw"].eval().shape == (9,)
-++
-++    idata = model.fit(tune=10, draws=10, chains=1, random_seed=1234)
-++    assert idata.posterior[f"{term_name}_weights"].shape == (1, 10, 9)
-++
-++    new_data = pd.DataFrame({"x": np.linspace(0, 5, num=10)})
-++    new_idata = model.predict(idata, data=new_data, inplace=False)
-++    assert new_idata.posterior[term_name].shape == (1, 10, 10)
-++
-++
-+ def test_minimal_1d_predicts(data_1d_single_group, mock_pymc_sample):
-+     model = bmb.Model("y ~ 0 + hsgp(x, c=1.5, m=10)", data_1d_single_group)
-+     model.build()
+   vendorHash = "sha256-0Z+YLc70yYGHhsEqqLoHCsZe5n9lIFLiRQ+yzejqDfg=";
