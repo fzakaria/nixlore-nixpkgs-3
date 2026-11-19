@@ -1,46 +1,53 @@
-From: "Eamon Caton" <eamon@cy2sec.comm.eng.osaka-u.ac.jp>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/53] gfxstream: fix build on Darwin
-Date: Thu, 19 Nov 2026 16:45:26 +0000
-Message-ID: <590520.patch.2edc934edd8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/53] reposilite: 3.6.9 -> 3.6.10
+Date: Thu, 19 Nov 2026 16:45:27 +0000
+Message-ID: <590520.patch.be5994152987@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/2edc934edd8c6448a533dcd0d75804ca86049805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/be599415298710fca4700cba75ca27d884b9e32b
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gf/gfxstream/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/re/reposilite/package.nix  | 4 ++--
+ pkgs/by-name/re/reposilite/plugins.json | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/gf/gfxstream/package.nix b/pkgs/by-name/gf/gfxstream/package.nix
-index 5ec352798319..005a128afddd 100644
---- a/pkgs/by-name/gf/gfxstream/package.nix
-+++ b/pkgs/by-name/gf/gfxstream/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitiles,
--  fetchpatch,
-   meson,
-   ninja,
-   pkg-config,
-@@ -30,10 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
-     ./gfxstream-add-include-cstdint.patch
-   ];
+diff --git a/pkgs/by-name/re/reposilite/package.nix b/pkgs/by-name/re/reposilite/package.nix
+index 316e31f356a0..afd0aa236343 100644
+--- a/pkgs/by-name/re/reposilite/package.nix
++++ b/pkgs/by-name/re/reposilite/package.nix
+@@ -18,11 +18,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "Reposilite";
+-  version = "3.6.9";
++  version = "3.6.10";
  
--  # Ensure that meson can find an Objective-C compiler on Darwin.
-+  # Ensure that meson can find an Objective-C compiler on Darwin, and resolve pointer type errors
-+  # on new, stricter, LLVM default flags
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     substituteInPlace meson.build \
-       --replace-fail "project('gfxstream_backend', 'cpp', 'c'" "project('gfxstream_backend', 'cpp', 'c', 'objc'"
-+
-+    substituteInPlace host/gl/glestranslator/EGL/MacNative.m \
-+      --replace-fail 'IOSurfaceRef* surface = (IOSurfaceRef*)iosurface;' 'IOSurfaceRef surface = (IOSurfaceRef)iosurface;'
-   '';
+   src = fetchurl {
+     url = "https://maven.reposilite.com/releases/com/reposilite/reposilite/${finalAttrs.version}/reposilite-${finalAttrs.version}-all.jar";
+-    hash = "sha256-yIg1pp0ex+mbs0pIgVXiIx50Iae7DYB3duDxuCAwTL0=";
++    hash = "sha256-nSCzHICTpZHtYAz6Jc2xUOF39KJnGm433M8CIGj36+o=";
+   };
  
-   nativeBuildInputs = [
+   dontUnpack = true;
+diff --git a/pkgs/by-name/re/reposilite/plugins.json b/pkgs/by-name/re/reposilite/plugins.json
+index 5567f1423183..4ee55793d0b3 100644
+--- a/pkgs/by-name/re/reposilite/plugins.json
++++ b/pkgs/by-name/re/reposilite/plugins.json
+@@ -1,7 +1,7 @@
+ {
+-  "checksum": "sha256-HprBnE5TAD9twBMlzLL96XgjDN+DFHt2z5+KR91Y1MU=",
++  "checksum": "sha256-pV2qtSNbbwLnI8LrhnPXqddAwAm9sHQ8j2G47DcNbI8=",
+   "groovy": "sha256-m2Yvdzv1a0MwN+vgFD8+Cdj/Lldq+zJC9l3bsYnXC/I=",
+-  "migration": "sha256-WKL2tLNx86tXkjvoowzGrPnYrl7WlJtVeuyMwWq9gP0=",
+-  "prometheus": "sha256-pzX8rTZ2vOg176wjecr3h7deB4lzSOT74syod4AxNF4=",
+-  "swagger": "sha256-FBshJKrHiA2E2ePKDQv/zO7DXINWXT5frpc8CjShBE0="
++  "migration": "sha256-shLgZwZz7Qc8HPChgQ1j21fyW/0H8pchWd6WUbgDlXU=",
++  "prometheus": "sha256-M/byB7dcKteQAsZUzG4niNOaKnHtczIwFGLGRw4Yifc=",
++  "swagger": "sha256-k+3Rm2Hn5XGrEJzq5ApuanaYdJVyCleTjKPSACYYd2I="
+ }
