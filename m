@@ -1,38 +1,185 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/53] amethyst-mod-manager-unfree: 2.6.6 -> 2.6.7
-Date: Thu, 19 Nov 2026 16:45:32 +0000
-Message-ID: <590520.patch.e032d127eda5@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/53] nixos/tests/forgejo: migrate to systemd-nspawn
+Date: Thu, 19 Nov 2026 16:45:33 +0000
+Message-ID: <590520.patch.cbe8fd394a78@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/e032d127eda58a7990a9fcc249cab9d8f462fc7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/cbe8fd394a781f75c51018871a7c8339da78432f
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/am/amethyst-mod-manager/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/forgejo.nix | 92 +++++++++++++++++++++--------------------
+ 1 file changed, 48 insertions(+), 44 deletions(-)
 
-diff --git a/pkgs/by-name/am/amethyst-mod-manager/package.nix b/pkgs/by-name/am/amethyst-mod-manager/package.nix
-index 4491c94a25a1..37b76fa78cca 100644
---- a/pkgs/by-name/am/amethyst-mod-manager/package.nix
-+++ b/pkgs/by-name/am/amethyst-mod-manager/package.nix
-@@ -32,13 +32,13 @@
+diff --git a/nixos/tests/forgejo.nix b/nixos/tests/forgejo.nix
+index f688e5c492f1..1b3cb4f1ec89 100644
+--- a/nixos/tests/forgejo.nix
++++ b/nixos/tests/forgejo.nix
+@@ -33,11 +33,10 @@ let
+       name = "forgejo-${forgejoPackage.version}-${type}";
+       meta.maintainers = lib.teams.forgejo.members;
  
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "amethyst-mod-manager";
--  version = "2.6.6";
-+  version = "2.6.7";
+-      nodes = {
++      containers = {
+         server =
+           { config, pkgs, ... }:
+           {
+-            virtualisation.memorySize = 2047;
+             services.forgejo = {
+               enable = true;
+               package = forgejoPackage;
+@@ -52,54 +51,52 @@ let
+               settings.metrics.ENABLED = true;
+               secrets.metrics.TOKEN = pkgs.writeText "metrics_secret" metricSecret;
+             };
++
+             environment.systemPackages = [
+               config.services.forgejo.package
+               pkgs.gnupg
+               pkgs.jq
+               pkgs.file
+             ];
++
+             services.openssh.enable = true;
  
-   src = fetchFromGitHub {
-     owner = "ChrisDKN";
-     repo = "Amethyst-Mod-Manager";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YuXr2qsG0dYBf2DEjYdnaPs+yRWhWpjppPYI1DUvVjA=";
-+    hash = "sha256-d0Rut3SBPOJ67YXCJ3wLIeaJ8TPrDRlIUPLYrXwuSLg=";
-   };
+-            specialisation.forgejo-runner = {
+-              inheritParentConfig = true;
+-              configuration = (
+-                { config, ... }:
+-
+-                {
+-                  services.forgejo-runner = {
+-                    instances."test" = {
+-                      enable = true;
+-                      settings = {
+-                        runner.labels = [
+-                          # type ":host" does not depend on docker/podman/lxc
+-                          "native:host"
+-                        ];
+-                        server.connections.default = {
+-                          url = "http://localhost:3000";
+-                          uuid = "@UUID@";
+-                        };
+-                      };
+-                      secrets.server.connections.default.token_url = "/forgejo-runner_token";
+-                    };
++            # "sshd-session[555]: User forgejo not allowed because account is locked"
++            # because NixOS container tests run with services.openssh.settings.UsePAM = false.
++            users.users.forgejo.hashedPassword = "*";
++
++            services.forgejo-runner = {
++              instances."test" = {
++                enable = true;
++                settings = {
++                  runner.labels = [
++                    # type ":host" does not depend on docker/podman/lxc
++                    "native:host"
++                  ];
++                  server.connections.default = {
++                    url = "http://localhost:3000";
++                    uuid = "@UUID@";
+                   };
++                };
++                secrets.server.connections.default.token_url = "/forgejo-runner_token";
++              };
++            };
  
-   patches = [
+-                  # FIXME: Remove once upstream supports uuid_url just like token_url
+-                  systemd.services.forgejo-runner-test = {
+-                    preStart = ''
+-                      cp -v ${config.services.forgejo-runner.instances."test".configFile} ./config.yaml
+-                      chmod u+w ./config.yaml
+-                      ${lib.getExe pkgs.replace-secret} "@UUID@" "$CREDENTIALS_DIRECTORY/UUID" ./config.yaml
+-                      chmod u-w ./config.yaml
+-                    '';
+-                    serviceConfig = {
+-                      ExecStart = lib.mkForce "${lib.getExe config.services.forgejo-runner.package} daemon --config ./config.yaml";
+-                      LoadCredential = [ "UUID:/forgejo-runner_uuid" ];
+-                    };
+-                  };
+-                }
+-              );
++            # FIXME: Remove once upstream supports uuid_url just like token_url
++            systemd.services.forgejo-runner-test = {
++              preStart = ''
++                cp -v ${config.services.forgejo-runner.instances."test".configFile} ./config.yaml
++                chmod u+w ./config.yaml
++                ${lib.getExe pkgs.replace-secret} "@UUID@" "$CREDENTIALS_DIRECTORY/UUID" ./config.yaml
++                chmod u-w ./config.yaml
++              '';
++              serviceConfig = {
++                ExecStart = lib.mkForce "${lib.getExe config.services.forgejo-runner.package} daemon --config ./config.yaml";
++                LoadCredential = [ "UUID:/forgejo-runner_uuid" ];
++              };
+             };
+           };
++
+         client =
+           { ... }:
+           {
+@@ -111,19 +108,21 @@ let
+                 init.defaultBranch = "main";
+               };
+             };
++
+             programs.ssh.extraConfig = ''
+               Host *
+                 StrictHostKeyChecking no
+                 IdentityFile ~/.ssh/privk
+             '';
++
++            # Bad owner or permissions on /nix/store/[...]-systemd-262.2/lib/systemd/ssh_config.d/20-systemd-ssh-proxy.conf
++            programs.ssh.systemd-ssh-proxy.enable = false;
+           };
+       };
+ 
+       testScript =
+-        { nodes, ... }:
+         let
+           inherit (import ./ssh-keys.nix pkgs) snakeOilPrivateKey snakeOilPublicKey;
+-          serverSystem = nodes.server.system.build.toplevel;
+           remoteUri = "forgejo@server:test/repo";
+           remoteUriCheckoutAction = "forgejo@server:test/checkout";
+ 
+@@ -148,6 +147,7 @@ let
+         in
+         ''
+           import json
++          from datetime import timedelta
+ 
+           start_all()
+ 
+@@ -221,7 +221,7 @@ let
+           server.wait_until_succeeds(
+               'test "$(curl http://localhost:3000/api/v1/repos/test/repo/commits '
+               + '-H "Accept: application/json" | jq length)" = "1"',
+-              timeout=10
++              timeout=timedelta(seconds=10),
+           )
+ 
+           with subtest("Testing /metrics endpoint with token from cfg.secrets"):
+@@ -269,12 +269,16 @@ let
+               server.succeed(f"echo {runner_registration.get("token")} > /forgejo-runner_token")
+               server.succeed(f"echo {runner_registration.get("uuid")} > /forgejo-runner_uuid")
+ 
+-              server.succeed("${serverSystem}/specialisation/forgejo-runner/bin/switch-to-configuration test")
++              server.systemctl("reset-failed forgejo-runner-test.service")
++              server.systemctl("start forgejo-runner-test.service")
+               server.wait_for_unit("forgejo-runner-test.service")
+-              server.succeed("journalctl -o cat -u forgejo-runner-test.service | grep -q 'declared successfully'")
++              server.wait_until_succeeds(
++                "journalctl -I -u forgejo-runner-test.service --grep 'declared successfully'",
++                timeout=timedelta(seconds=30),
++              )
+ 
+               with server.nested("Waiting for the workflow run to be successful"):
+-                  retry(poll_workflow_action_status, 180)
++                  retry(poll_workflow_action_status, timeout=timedelta(seconds=180))
+         '';
+     };
+ in
