@@ -1,20 +1,16 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] maa-assistant-arknights: 5.24.2 -> 6.23.4
-Date: Fri, 23 Oct 2026 09:15:34 +0000
-Message-ID: <575756.r5626259953@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2026 09:32:18 +0000
+Message-ID: <575756.c7005217389@nixpkgs.nixlore.dev>
 In-Reply-To: <575756@nixpkgs.nixlore.dev>
 References: <575756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575756#pullrequestreview-5626259953
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575756#issuecomment-7005217389
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261023091534.xBAiFi9C-tRMWHyvCdX0AR9gaNwDUdKHCXtKgoFwleo@z>
+Message-ID: <20261119093218.RI-Dm6xmefAfCX2CwUHFgKFZQ1vqfuvHbZHhG1_XMqU@z>
 
-Approved.
-
-LGTM
-
-Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>
+bump to [6.22.0](https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/tag/v6.22.0) please?
