@@ -1,43 +1,46 @@
-From: "klea" <klea@iwnp.org>
+From: "Eamon Caton" <eamon@cy2sec.comm.eng.osaka-u.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/76] llvmPackages.bintools: Fix metadata
-Date: Thu, 19 Nov 2026 16:44:48 +0000
-Message-ID: <590520.patch.814176742702@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/76] gfxstream: fix build on Darwin
+Date: Thu, 19 Nov 2026 16:44:49 +0000
+Message-ID: <590520.patch.4e7604256f34@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/8141767427024c876549e96d634607dcc3d57844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/4e7604256f346c5a5a8e9f95880cb50ddf7b5226
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: whispers <vcs@whispers.systems>
 ---
- pkgs/development/compilers/llvm/common/bintools.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/gf/gfxstream/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/common/bintools.nix b/pkgs/development/compilers/llvm/common/bintools.nix
-index a9bf5e2c3af6..0f1310aa3747 100644
---- a/pkgs/development/compilers/llvm/common/bintools.nix
-+++ b/pkgs/development/compilers/llvm/common/bintools.nix
-@@ -3,6 +3,7 @@
-   runCommand,
+diff --git a/pkgs/by-name/gf/gfxstream/package.nix b/pkgs/by-name/gf/gfxstream/package.nix
+index 5ec352798319..005a128afddd 100644
+--- a/pkgs/by-name/gf/gfxstream/package.nix
++++ b/pkgs/by-name/gf/gfxstream/package.nix
+@@ -2,7 +2,6 @@
+   lib,
    stdenv,
-   llvm,
-+  llvm_meta,
-   lld,
-   version,
-   release_version,
-@@ -25,8 +26,9 @@ runCommand "${pname}-${version}"
-       inherit llvm lld;
-     };
-     __structuredAttrs = true;
--    meta = {
--      inherit (llvm.meta) teams;
-+    meta = llvm_meta // {
-+      description = "LLVM binary utilities for manipulating object files and archives";
-+      homepage = "https://llvm.org/docs/CommandGuide/";
-     };
-   }
-   ''
+   fetchFromGitiles,
+-  fetchpatch,
+   meson,
+   ninja,
+   pkg-config,
+@@ -30,10 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
+     ./gfxstream-add-include-cstdint.patch
+   ];
+ 
+-  # Ensure that meson can find an Objective-C compiler on Darwin.
++  # Ensure that meson can find an Objective-C compiler on Darwin, and resolve pointer type errors
++  # on new, stricter, LLVM default flags
+   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     substituteInPlace meson.build \
+       --replace-fail "project('gfxstream_backend', 'cpp', 'c'" "project('gfxstream_backend', 'cpp', 'c', 'objc'"
++
++    substituteInPlace host/gl/glestranslator/EGL/MacNative.m \
++      --replace-fail 'IOSurfaceRef* surface = (IOSurfaceRef*)iosurface;' 'IOSurfaceRef surface = (IOSurfaceRef)iosurface;'
+   '';
+ 
+   nativeBuildInputs = [
