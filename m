@@ -1,35 +1,19 @@
 From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/t3code: init
-Date: Thu, 19 Nov 2026 16:31:57 +0000
-Message-ID: <566470.rc4631826609@nixpkgs.nixlore.dev>
-In-Reply-To: <566470.patch.91daaee623fc@nixpkgs.nixlore.dev>
-References: <566470@nixpkgs.nixlore.dev> <566470.patch.91daaee623fc@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2026 16:33:07 +0000
+Message-ID: <566470.r5978108219@nixpkgs.nixlore.dev>
+In-Reply-To: <566470@nixpkgs.nixlore.dev>
+References: <566470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4631826609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#pullrequestreview-5978108219
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261119163157.YzKZEIjTlBryHf6ZY09kOcXuWugfmKPEWThqQ5Suivk@z>
+Message-ID: <20261119163307.RWPcac-0L6JpYexffFuUti6OsCFmeMVMrTCPmML6IKU@z>
 
-> diff --git a/nixos/tests/t3code.nix b/nixos/tests/t3code.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +    machine.fail("journalctl _SYSTEMD_USER_UNIT=t3code.service | grep 'Failed to flush telemetry'")
-> +    machine.succeed("su - t3code -c 't3 auth pairing create --json' | grep credential")
-> +    machine.succeed("su - t3code -c 'mkdir project && t3 project add project && t3 thread start --provider codex --model gpt-6-astra project hello'")
-> +    machine.wait_until_succeeds("journalctl _SYSTEMD_USER_UNIT=t3code.service | grep 'Agent scopes are on'")
-> +    machine.wait_until_succeeds("grep -l 't3code-codex-.*\\.scope' /proc/$(pgrep -u t3code -f 'codex app-server' | head -1)/cgroup")
-> +  '';
-> +
-> +  meta.maintainers = with lib.maintainers; [ jakob1379 ];
+Changes requested.
 
-I would like to co-maintain it
-
-```suggestion
-  meta.maintainers = with lib.maintainers; [
-    iamanaws
-    jakob1379
-  ];
-```
+sorry, I had give it a look before, but didn't get the time to properly review.
+It generally looks fine, I just found some details that would be nice to address
