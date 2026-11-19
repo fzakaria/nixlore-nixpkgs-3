@@ -1,58 +1,50 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/76] python3Packages.langchain-mongodb: 0.12.1 -> 0.12.2
-Date: Thu, 19 Nov 2026 16:45:12 +0000
-Message-ID: <590520.patch.650804299ef0@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/76] python3Packages.langgraph-store-mongodb: 0.4.0 -> 0.5.0
+Date: Thu, 19 Nov 2026 16:45:13 +0000
+Message-ID: <590520.patch.12313e0db1ff@nixpkgs.nixlore.dev>
 In-Reply-To: <590520@nixpkgs.nixlore.dev>
 References: <590520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/650804299ef00bc53cd1289434c1d63ea10c0848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520/commits/12313e0db1ffcde43e0404845918fe2a55916ea3
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain-mongodb/default.nix       | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../python-modules/langgraph-store-mongodb/default.nix    | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-mongodb/default.nix b/pkgs/development/python-modules/langchain-mongodb/default.nix
-index d4ff037c9378..59eb39e585bb 100644
---- a/pkgs/development/python-modules/langchain-mongodb/default.nix
-+++ b/pkgs/development/python-modules/langchain-mongodb/default.nix
-@@ -36,21 +36,24 @@
+diff --git a/pkgs/development/python-modules/langgraph-store-mongodb/default.nix b/pkgs/development/python-modules/langgraph-store-mongodb/default.nix
+index 6d5299896bd9..b4ca01f23871 100644
+--- a/pkgs/development/python-modules/langgraph-store-mongodb/default.nix
++++ b/pkgs/development/python-modules/langgraph-store-mongodb/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "langchain-mongodb";
--  version = "0.12.1";
-+  version = "0.12.2";
+   pname = "langgraph-store-mongodb";
+-  version = "0.4.0";
++  version = "0.5.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain-mongodb";
-     tag = "libs/langchain-mongodb/v${finalAttrs.version}";
--    hash = "sha256-cRp8wMKKmN9ONn5qJLYd3J+zEShubF49kADBxQCDu3g=";
-+    hash = "sha256-BJzGo4Zwb5zb1qo5950YEmJQ36r0/gVAo2JgFc2uDTY=";
+     tag = "libs/langgraph-store-mongodb/v${finalAttrs.version}";
+-    hash = "sha256-0cL28QpwcvjOQmaH1lpZZpqcThGN2fZVryWEzrN9Mrc=";
++    hash = "sha256-1k+RK43rctAq+mBSK9f19qdiFJyTmNpa/banh6yrP/E=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/libs/langchain-mongodb";
- 
-   build-system = [ hatchling ];
- 
--  pythonRelaxDeps = [ "langchain-core" ];
-+  pythonRelaxDeps = [
-+    "langchain-core"
-+    "pymongo"
-+  ];
- 
-   dependencies = [
-     langchain
-@@ -82,6 +85,7 @@ buildPythonPackage (finalAttrs: {
-   disabledTestPaths = [
-     # Expects a MongoDB cluster and are very slow
-     "tests/unit_tests/test_index.py"
-+    "tests/unit_tests/test_cache.py::test_mongodb_cache"
+   sourceRoot = "${finalAttrs.src.name}/libs/langgraph-store-mongodb";
+@@ -30,6 +30,10 @@ buildPythonPackage (finalAttrs: {
+     hatchling
    ];
  
-   pytestFlags = [
++  pythonRelaxDeps = [
++    "pymongo"
++  ];
++
+   dependencies = [
+     langgraph-checkpoint
+     langchain-mongodb
