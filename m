@@ -1,118 +1,50 @@
-From: "Uzlkav" <177883133+Uzlkav@users.noreply.github.com>
+From: "adibhanna" <adibhanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] db48x: init at v0.10.0
-Date: Mon, 21 Dec 2026 20:47:10 +0000
-Message-ID: <605705.patch.752eacb80b96@nixpkgs.nixlore.dev>
-In-Reply-To: <605705@nixpkgs.nixlore.dev>
-References: <605705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zennotes-desktop: 2.88.0 -> 2.101.0
+Date: Fri, 20 Nov 2026 16:37:31 +0000
+Message-ID: <590905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605705/commits/752eacb80b961f244e2e5b14ff78e82147627520
-X-GitHub-Login: Uzlkav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590905
+X-GitHub-Login: adibhanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261120163731.1ih5npMWCoVi6x2jV6QXeGdf6hcgsVbK2qhEI4Dvcz4@z>
+
+Update `zennotes-desktop` from 2.88.0 to 2.101.0. This updates the version, npm dependency hash and source hash. It also keeps the desktop entry rename from [ZenNotes/zennotes#1158](https://github.com/ZenNotes/zennotes/pull/1158). Electron registers with the XDG desktop portal as `zennotes`, so the desktop entry now uses that name and the portal can offer GlobalShortcuts permission. The command remains `zennotes-desktop %U`.
+
+[Release notes](https://github.com/ZenNotes/zennotes/releases/tag/v2.101.0)
+
+## Verification
+
+- I reproduced the 2.88.0 source hash on master using `nix store prefetch-file --unpack` against the GitHub tag archive. The same command returned `sha256-+tosK6BwJG9NWs3Ak/HYqvuapBmoDqceip22+dcVYCM=` for 2.101.0.
+- Copied `npmDepsHash` from [release-data.json](https://github.com/ZenNotes/zennotes/blob/3ecd94321a6bedcfc5bf046810d15a097b655ee6/packaging/nix/release-data.json) after the [hash update build](https://github.com/ZenNotes/zennotes/actions/runs/50894486024) passed.
+- The [upstream package build](https://github.com/ZenNotes/zennotes/actions/runs/50895202225) passed on x86_64 Linux.
+- The exact nixpkgs derivation still needs nixpkgs CI verification.
+
+- Built on platform (exact nixpkgs derivation):
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and core functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other contributing docs.
+- [x] Upstream desktop package build-verified on x86_64-linux.
+
+[NixOS tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
 
 ---
- pkgs/by-name/db/db48x/package.nix | 93 +++++++++++++++++++++++++++++++
- 1 file changed, 93 insertions(+)
- create mode 100644 pkgs/by-name/db/db48x/package.nix
-
-diff --git a/pkgs/by-name/db/db48x/package.nix b/pkgs/by-name/db/db48x/package.nix
-new file mode 100644
-index 000000000000..7b5dfdec98d5
---- /dev/null
-+++ b/pkgs/by-name/db/db48x/package.nix
-@@ -0,0 +1,93 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nix-update-script,
-+
-+  bash,
-+  coreutils,
-+  gnumake,
-+  pkg-config,
-+
-+  clang,
-+  freetype,
-+  git,
-+  libGL,
-+  qt6Packages,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "db48x";
-+  version = "0.10.0";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    fetchSubmodules = true;
-+    owner = "c3d";
-+    repo = "db48x";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-x5UJcwiDqV1ju9GROVKFcQkrJFJot6j3HEFti/u0Erk=";
-+  };
-+
-+  postPatch = ''
-+    patchShebangs recorder/ tools/ dmcp/
-+    substituteInPlace recorder/make-it-quick/rules.mk \
-+        --replace-fail "/bin/date" "${coreutils}/bin/date"
-+    substituteInPlace recorder/make-it-quick/config.mk \
-+        --replace-fail "/bin/echo" "${coreutils}/bin/echo"
-+  '';
-+
-+  nativeBuildInputs = [
-+    bash
-+    coreutils
-+    freetype
-+    git
-+
-+    gnumake
-+    pkg-config
-+    qt6Packages.qtbase
-+    qt6Packages.qtdeclarative
-+    qt6Packages.qtmultimedia
-+    qt6Packages.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    freetype
-+    libGL
-+    qt6Packages.qtbase
-+    qt6Packages.qtdeclarative
-+    qt6Packages.qtmultimedia
-+  ];
-+
-+  preBuild = ''
-+    export MAKEFLAGS+="-j $NIX_BUILD_CORES"
-+  '';
-+
-+  makeFlags = "sims";
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -D db48x $out/bin/db48x
-+    install -D db50x $out/bin/db50x
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex=v(.*)"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "RPL runtime for the DM42 calculator, in the spirit of HP48/49/50";
-+    homepage = "https://github.com/c3d/db48x";
-+    changelog = "https://github.com/c3d/db48x/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.lgpl3;
-+    maintainers = with lib.maintainers; [
-+      uzlkav
-+    ];
-+    mainProgram = "db48x";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/590905
+base-commit: 519a4e3f69a2c3a0aae9f4a189851d4502aa7cc2
