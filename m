@@ -1,40 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf: 0.76.0 -> 0.77.0
-Date: Sun, 27 Dec 2026 00:21:36 +0000
-Message-ID: <607827.patch.c36cd44225fb@nixpkgs.nixlore.dev>
-In-Reply-To: <607827@nixpkgs.nixlore.dev>
-References: <607827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lomiri.trust-store: 2.0.2 -> 2.0.4
+Date: Fri, 20 Nov 2026 00:16:31 +0000
+Message-ID: <590678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607827/commits/c36cd44225fb3ffdd2b615a079a9bf4333025826
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590678
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261120001631.KIwr3dia4sYMVaMVohu-qM6s_Q6DjTk3YbtUcanPWDE@z>
+
+https://gitlab.com/ubports/development/core/trust-store/-/blob/2.0.3/ChangeLog
+https://gitlab.com/ubports/development/core/trust-store/-/blob/2.0.4/ChangeLog
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+  Everything I do is 100% Human :green_heart:, `#NoAI`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/fz/fzf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fz/fzf/package.nix b/pkgs/by-name/fz/fzf/package.nix
-index 07809fc53254..5a386407a3c1 100644
---- a/pkgs/by-name/fz/fzf/package.nix
-+++ b/pkgs/by-name/fz/fzf/package.nix
-@@ -11,7 +11,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fzf";
--  version = "0.76.0";
-+  version = "0.77.0";
- 
-   __structuredAttrs = true;
- 
-@@ -19,7 +19,7 @@ buildGoModule (finalAttrs: {
-     owner = "junegunn";
-     repo = "fzf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BGcNH3VTWGtjpiGo7L3gD3L9uZlHu7L4FTTYxtq9UzM=";
-+    hash = "sha256-lEOZcUXsUr4a4io7Eu0ejJXYT/sDcnCMhSMrx1UoMP0=";
-   };
- 
-   vendorHash = "sha256-uzqrhBQRMzBdjuY+dWjVWkJDWqFSf57DhoU3W3amjCY=";
+GitHub: https://github.com/NixOS/nixpkgs/pull/590678
+base-commit: c871c185a6a390ac958b19353370022d84a1e2f1
