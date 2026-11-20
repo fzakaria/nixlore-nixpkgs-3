@@ -1,47 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orchard: 0.56.1 -> 0.59.0
-Date: Thu, 19 Nov 2026 08:07:26 +0000
-Message-ID: <590272.patch.7317c61f182d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchard: 0.56.1 -> 0.59.0
+Date: Fri, 20 Nov 2026 23:09:55 +0000
+Message-ID: <590272.c7052861174@nixpkgs.nixlore.dev>
 In-Reply-To: <590272@nixpkgs.nixlore.dev>
 References: <590272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590272/commits/7317c61f182d3c02224ee6a14fa028f97ddf704d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590272#issuecomment-7052861174
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261120230955.vfLLw7C862ne0ZlIywWcpZmDHH1O-1NKFsxpIXgfGi4@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
+
+Command: `nixpkgs-review pr 590272`
+Commit: [`30657acc02e6da2b5b7f3842183b9faba949e8b0`](https://github.com/NixOS/nixpkgs/commit/30657acc02e6da2b5b7f3842183b9faba949e8b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30657acc02e6da2b5b7f3842183b9faba949e8b0..pull/590272/head))
+Merge: [`7b4283f571e819ecf503a10fbae690fe85362ed3`](https://github.com/NixOS/nixpkgs/commit/7b4283f571e819ecf503a10fbae690fe85362ed3)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44832592551/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/r89p1p59g1b13ma1dahh82ncmvnzybiz-orchard-0.58.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/jhkj03hc7ci2f6wzx9dvivj0700yni41-orchard-0.58.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/4s0yk9c0y1wkahsc945c8vb4ydqqfzwc-orchard-0.58.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- orchard
 
 ---
- pkgs/by-name/or/orchard/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/or/orchard/package.nix b/pkgs/by-name/or/orchard/package.nix
-index f48de66fba1d..6f411e6e6372 100644
---- a/pkgs/by-name/or/orchard/package.nix
-+++ b/pkgs/by-name/or/orchard/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "orchard";
--  version = "0.56.1";
-+  version = "0.59.0";
- 
-   src = fetchFromGitHub {
-     owner = "openai";
-     repo = "orchard";
-     rev = version;
--    hash = "sha256-axzEWud7hY321RkbaFtVKhSn7WFHeYOFHDdKRh25zaY=";
-+    hash = "sha256-y1p8daH29fwmhdXx/mqsJN7ba3IEMYr2iBlvkAfKOg0=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -25,7 +25,7 @@ buildGoModule rec {
-     '';
-   };
- 
--  vendorHash = "sha256-yFqYNfBHvUiBQ6OZlNq4aUBg48g8VnuIBYEAKKrb6Y4=";
-+  vendorHash = "sha256-+ZbD5sUIT086DnwbIjuMDOD/C7gYT4kljuvfMuDIwAU=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+  :white_check_mark: 1 package built:
+
+- orchard
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- orchard
