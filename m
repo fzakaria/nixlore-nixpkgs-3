@@ -1,140 +1,103 @@
 From: "Andreas Wendleder" <andreas.wendleder@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.litex: init at 2026.08
-Date: Fri, 20 Nov 2026 02:45:34 +0000
-Message-ID: <590718.patch.dfac11bc3148@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.litedram: init at 2026.08
+Date: Fri, 20 Nov 2026 02:45:35 +0000
+Message-ID: <590718.patch.0030aa8de871@nixpkgs.nixlore.dev>
 In-Reply-To: <590718@nixpkgs.nixlore.dev>
 References: <590718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590718/commits/dfac11bc314899c6f1039cc7eb81dcb5f2f2c711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590718/commits/0030aa8de8710ab2c4122c266589d5ba97942767
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LiteX, the framework litedram, liteeth and the other LiteX cores build
-on. Adapted from the recipe in NixOS/nixpkgs#480895 at the current
-release; its patches touch only the SoC software build and no longer
-apply. Tests that need LiteX's sister cores, a RISC-V toolchain, git,
-/bin/bash or OpenOCD are disabled.
+LiteX's DRAM controller and litedram_gen, which emits a standalone
+controller in Verilog from a YAML description of a board's memory.
+Adapted from the recipe in NixOS/nixpkgs#480895 at the current release.
+Tests that need a VexRiscv CPU package, litex-boards or Verilator with
+pexpect are disabled.
 
 Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_015ELuVQnxYfvRGHKgZVYXSZ
 ---
- .../python-modules/litex/default.nix          | 92 +++++++++++++++++++
+ .../python-modules/litedram/default.nix       | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 94 insertions(+)
- create mode 100644 pkgs/development/python-modules/litex/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/litedram/default.nix
 
-diff --git a/pkgs/development/python-modules/litex/default.nix b/pkgs/development/python-modules/litex/default.nix
+diff --git a/pkgs/development/python-modules/litedram/default.nix b/pkgs/development/python-modules/litedram/default.nix
 new file mode 100644
-index 000000000000..2f906513dc32
+index 000000000000..e49dfc610d90
 --- /dev/null
-+++ b/pkgs/development/python-modules/litex/default.nix
-@@ -0,0 +1,92 @@
++++ b/pkgs/development/python-modules/litedram/default.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
-+  stdenv,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  migen,
-+  packaging,
-+  pyserial,
-+  requests,
++  litex,
++  pyyaml,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "litex";
++  pname = "litedram";
 +  version = "2026.08";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "enjoy-digital";
-+    repo = "litex";
++    repo = "litedram";
 +    tag = finalAttrs.version;
-+    hash = "sha256-Z2QK3EvzZ/EypPzrOwhshInDXnDzG329p3+umkZpNX0=";
++    hash = "sha256-AsySWooAyTV1L6ottZqOXklq6hp6MO8ZQ5Cg/rPi3t0=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    migen
-+    packaging
-+    pyserial
-+    requests
++    litex
++    pyyaml
 +  ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  # migen keeps every named object alive, which takes the test suite past 10 GB.
-+  preCheck = ''
-+    cat > test/conftest.py <<EOF
-+    from migen.fhdl import tracer
-+
-+    def pytest_runtest_teardown(item):
-+        tracer.classname_to_objs.clear()
-+    EOF
-+  '';
-+
 +  disabledTestPaths = [
-+    # Need amaranth, LiteX's sister cores (which depend on litex), a RISC-V toolchain,
-+    # a simulator, git, /bin/bash or OpenOCD.
-+    "test/hdl/test_amaranth2v_converter.py"
-+    "test/soc/test_cpu_gowin_ae350_native.py"
-+    "test/soc/test_integration.py"
-+    "test/tools/test_litex_setup.py"
-+    "test/tools/test_litex_release.py"
-+    "test/tools/test_jtag_uart.py"
-+    "test/build/test_build_bundle.py::TestBuildBundle::test_remote_build_works_with_local_fake_transport"
-+    "test/build/test_efinix.py::test_load_efinity_env_sources_setup"
-+    "test/build/test_sim_verilator.py::TestSimVerilatorUserHooks::test_generate_sim_variables_adds_extra_sources"
-+    "test/cores/test_video.py::TestVideoFrameBufferHelpers::test_unsupported_dma_port_is_rejected"
-+    "test/cores/test_video.py::TestVideoFrameBufferData::test_pixel_order_matches_across_dma_backends"
-+    "test/soc/test_builder.py::TestBuilderGeneratedFiles::test_generate_includes_with_bios_writes_linker_files"
-+    "test/soc/test_builder.py::TestBuilderGeneratedFiles::test_variables_contents_escapes_makefile_paths_and_validates_console"
-+    "test/soc/test_cpu_gowin_ae350.py::TestGowinAE350::test_ethernet_buffers_do_not_overlap_csrs"
-+    "test/soc/test_soc.py::TestSoCVideoFrameBuffer::test_native_sdram_port_is_read_only"
-+    "test/soc/test_soc.py::TestSoC::test_spi_flash_exports_erase_geometry"
-+    # Compiles C with -Werror, which nixpkgs' format hardening breaks.
-+    "test/software/test_spiflash.py"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Compile host C with gcc and GNU ld options.
-+    "test/software/test_bios_boot.py"
-+    "test/software/test_bios_commands.py"
-+    "test/software/test_bios_console.py"
-+    "test/software/test_bios_network.py"
-+    "test/software/test_litedram_accessors.py"
-+    "test/software/test_spisdcard.py"
-+    "test/software/test_timeout.py"
++    # Need a VexRiscv CPU package, litex-boards, or Verilator and pexpect.
++    "test/test_examples.py"
++    "test/test_init.py::TestInit::test_ddr3"
++    "test/test_init.py::TestInit::test_ddr4"
++    "test/test_init.py::TestInit::test_sdr"
++    "test/test_lpddr4.py::VerilatorLPDDR4Tests"
++    "test/test_lpddr5.py::VerilatorLPDDR5Tests"
 +  ];
 +
 +  pythonImportsCheck = [
-+    "litex"
-+    "litex.soc.integration.builder"
++    "litedram"
++    "litedram.gen"
 +  ];
 +
 +  meta = {
-+    description = "Framework to build FPGA cores and SoCs";
-+    homepage = "https://github.com/enjoy-digital/litex";
-+    changelog = "https://github.com/enjoy-digital/litex/releases/tag/${finalAttrs.src.tag}";
++    description = "Small footprint and configurable DRAM core";
++    homepage = "https://github.com/enjoy-digital/litedram";
++    changelog = "https://github.com/enjoy-digital/litedram/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.bsd2;
 +    maintainers = with lib.maintainers; [ gonsolo ];
++    mainProgram = "litedram_gen";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b183fdeee765..2fb7a5130906 100644
+index 2fb7a5130906..b73425b73481 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10252,6 +10252,8 @@ self: super: with self; {
+@@ -10242,6 +10242,8 @@ self: super: with self; {
  
-   litestar-htmx = callPackage ../development/python-modules/litestar-htmx { };
+   litecli = callPackage ../development/python-modules/litecli { };
  
-+  litex = callPackage ../development/python-modules/litex { };
++  litedram = callPackage ../development/python-modules/litedram { };
 +
-   littleutils = callPackage ../development/python-modules/littleutils { };
+   litellm = callPackage ../development/python-modules/litellm { };
  
-   livekit-api = callPackage ../development/python-modules/livekit-api { };
+   litellm-proxy-extras = callPackage ../development/python-modules/litellm-proxy-extras { };
