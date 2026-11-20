@@ -1,50 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libfrida-core: 17.26.2 -> 17.32.1
-Date: Fri, 20 Nov 2026 04:29:37 +0000
-Message-ID: <590734.patch.d76219d495d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfrida-core: 17.26.2 -> 17.32.1
+Date: Fri, 20 Nov 2026 21:18:25 +0000
+Message-ID: <590734.c7050860998@nixpkgs.nixlore.dev>
 In-Reply-To: <590734@nixpkgs.nixlore.dev>
 References: <590734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590734/commits/d76219d495d55275bed14e8864f5495a5ffb04ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590734#issuecomment-7050860998
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261120211825.O59pZpgVlc4oyfpSjibVT12jHmf0lUrPqc5l1HS4ptY@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
+
+Command: `nixpkgs-review pr 590734`
+Commit: [`14ef2686a83510bbea9c518e00120de9ff4e7885`](https://github.com/NixOS/nixpkgs/commit/14ef2686a83510bbea9c518e00120de9ff4e7885) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/14ef2686a83510bbea9c518e00120de9ff4e7885..pull/590734/head))
+Merge: [`2a95360fdeb0e284da443b1cbcf47e375f253261`](https://github.com/NixOS/nixpkgs/commit/2a95360fdeb0e284da443b1cbcf47e375f253261)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44817845230/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/nk6282yndrvbcn7w0yf1dis2y7bvbyam-libfrida-core-17.27.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/vfn17y9qcxsz4r6qf415n6a71rzmwcwb-libfrida-core-17.27.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/bwrbf0fhpdl0ysdqfcdikyajxhpysvsv-libfrida-core-17.27.2
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libfrida-core
 
 ---
- pkgs/by-name/li/libfrida-core/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/li/libfrida-core/package.nix b/pkgs/by-name/li/libfrida-core/package.nix
-index ec44d6bac209..5da73dac4f14 100644
---- a/pkgs/by-name/li/libfrida-core/package.nix
-+++ b/pkgs/by-name/li/libfrida-core/package.nix
-@@ -9,7 +9,7 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "libfrida-core";
--  version = "17.26.2";
-+  version = "17.32.1";
- 
-   src =
-     finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system}
-@@ -29,15 +29,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     sources = {
-       x86_64-linux = fetchurl {
-         url = "https://github.com/frida/frida/releases/download/${finalAttrs.version}/frida-core-devkit-${finalAttrs.version}-linux-x86_64.tar.xz";
--        hash = "sha256-bhdRm3Avgv+Lf7CNRLI5Mo3kyhpOY1Ky3dfS42fyPOw=";
-+        hash = "sha256-ZjsUgXdiBZlwu6Rcwhh9OalTz3lUbtOIjF62Eydsr+I=";
-       };
-       aarch64-linux = fetchurl {
-         url = "https://github.com/frida/frida/releases/download/${finalAttrs.version}/frida-core-devkit-${finalAttrs.version}-linux-arm64.tar.xz";
--        hash = "sha256-07lF3f0qwPn1fFSNlTk3XgDOSv/s/IJ3CwzTdpDbuS0=";
-+        hash = "sha256-HkbHF+/EQ+4n5ke9iltjCgT1OWAk1bVreLIf4K350EI=";
-       };
-       aarch64-darwin = fetchurl {
-         url = "https://github.com/frida/frida/releases/download/${finalAttrs.version}/frida-core-devkit-${finalAttrs.version}-macos-arm64.tar.xz";
--        hash = "sha256-om+G9Pqxud5rSBk3YZfzSQBolKz6gT0ZjJ9p40B6crQ=";
-+        hash = "sha256-nYXO33HvVn4g9tFvpQuA82BjWdUC/gEH7hGX/B/oZKg=";
-       };
-     };
-     updateScript = writeShellScript "update-libfrida-core" ''
+  :white_check_mark: 1 package built:
+
+- libfrida-core
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- libfrida-core
