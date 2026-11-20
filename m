@@ -1,42 +1,50 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "adibhanna" <adibhanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luxtorpeda-bin: 77.1.0 -> 78.0.0
-Date: Tue, 22 Dec 2026 23:34:17 +0000
-Message-ID: <606204.patch.3450dd77229f@nixpkgs.nixlore.dev>
-In-Reply-To: <606204@nixpkgs.nixlore.dev>
-References: <606204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zennotes-desktop: 2.88.0 -> 2.102.0
+Date: Fri, 20 Nov 2026 16:37:31 +0000
+Message-ID: <590905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606204/commits/3450dd77229fb5859f1d95fe7ca1d4986343201d
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590905
+X-GitHub-Login: adibhanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261120163731.kfin9E_6k6VAA0H_D1u6HJ4pltU0gKvHBhcSYIKP57A@z>
 
-Changelog: https://codeberg.org/luxtorpeda/luxtorpeda/releases/tag/v78.0.0
-Diff: https://codeberg.org/luxtorpeda/luxtorpeda/compare/v77.1.0...v78.0.0
+Update `zennotes-desktop` from 2.88.0 to 2.102.0. This updates the version, npm dependency hash and source hash. It also keeps the desktop entry rename from [ZenNotes/zennotes#1158](https://github.com/ZenNotes/zennotes/pull/1158). Electron registers with the XDG desktop portal as `zennotes`, so the desktop entry now uses that name and the portal can offer GlobalShortcuts permission. The command remains `zennotes-desktop %U`.
+
+[Release notes](https://github.com/ZenNotes/zennotes/releases/tag/v2.102.0)
+
+## Verification
+
+- I reproduced the 2.88.0 source hash on master using `nix store prefetch-file --unpack` against the GitHub tag archive. The same command returned `sha256-wT3lZaZTTVKaG2IPFtvXbRCvlOrq49YHvjEC0glsQuo=` for 2.102.0.
+- Copied `npmDepsHash` from [release-data.json](https://github.com/ZenNotes/zennotes/blob/ca3ec11838b330d07f009e454fd6b46c594af7d8/packaging/nix/release-data.json) after the [hash update build](https://github.com/ZenNotes/zennotes/actions/runs/51197535805) passed.
+- The [upstream package build](https://github.com/ZenNotes/zennotes/actions/runs/51198211220) passed on x86_64 Linux.
+- The exact nixpkgs derivation still needs nixpkgs CI verification.
+
+- Built on platform (exact nixpkgs derivation):
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and core functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other contributing docs.
+- [x] Upstream desktop package build-verified on x86_64-linux.
+
+[NixOS tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+
 ---
- pkgs/by-name/lu/luxtorpeda-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/lu/luxtorpeda-bin/package.nix b/pkgs/by-name/lu/luxtorpeda-bin/package.nix
-index 004ca5559814..3377a31dce70 100644
---- a/pkgs/by-name/lu/luxtorpeda-bin/package.nix
-+++ b/pkgs/by-name/lu/luxtorpeda-bin/package.nix
-@@ -7,7 +7,7 @@
- 
- mkProtonBinDerivation (finalAttrs: {
-   pname = "luxtorpeda-bin";
--  version = "77.1.0";
-+  version = "78.0.0";
- 
-   steamDisplayName = "Luxtorpeda";
- 
-@@ -15,7 +15,7 @@ mkProtonBinDerivation (finalAttrs: {
-     x86_64-linux = {
-       src = fetchzip {
-         url = "https://codeberg.org/luxtorpeda/luxtorpeda/releases/download/v${finalAttrs.version}/luxtorpeda-v${finalAttrs.version}.tar.xz";
--        hash = "sha256-9UR+VRDvyUIBHr9j0+pdi3qtK6M878QsaDhwb2oe7ow=";
-+        hash = "sha256-gUlwt2ytWs9aXsLH7ziWj0O2LFu/QkB5E26RhfXESKE=";
-       };
-       toolName = "Luxtorpeda";
-     };
+GitHub: https://github.com/NixOS/nixpkgs/pull/590905
+base-commit: df6653a7ec8dc8c4488e0f8b14591fb6a3fe6554
