@@ -1,37 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thesn10" <thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rgbds: 1.0.4 -> 1.0.5
-Date: Fri, 25 Dec 2026 12:25:24 +0000
-Message-ID: <607200.patch.16d5dbef9c33@nixpkgs.nixlore.dev>
-In-Reply-To: <607200@nixpkgs.nixlore.dev>
-References: <607200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] foundry: 1.8.6 -> 1.11.0
+Date: Fri, 20 Nov 2026 13:16:42 +0000
+Message-ID: <590855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607200/commits/16d5dbef9c33d2f5dfbe76e2cdc1b43a1ff06315
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590855
+X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261120131642.T3f-kSmAGNgdljiciHiTK-sO6SNvFA0mA4n_1G5eNwg@z>
+
+Changelog: https://github.com/foundry-rs/foundry/releases/tag/v1.11.0
+
+1.10.0 added the git dependency `tempo-chainspec`, whose build script looks for `mainnet-network-identity.json` and `testnet-network-identity.json` in its parent folders. Cargo vendoring only keeps the crate directory, so the build panicked. The files are already in the `vendorStaging` checkout, so `postPatch` copies them next to the vendored crates.
+
+`meta.changelog` pointed to a `CHANGELOG.md` that does not exist in foundry; it now points to the release page.
+
+Tested: `nix-build -A foundry` on x86_64-linux, `forge --version`, `anvil --version`.
+
+This PR was prepared with AI assistance (Claude Code); I reviewed the changes.
 
 ---
- pkgs/by-name/rg/rgbds/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/rg/rgbds/package.nix b/pkgs/by-name/rg/rgbds/package.nix
-index 45a0215e0c4a..889b45789896 100644
---- a/pkgs/by-name/rg/rgbds/package.nix
-+++ b/pkgs/by-name/rg/rgbds/package.nix
-@@ -10,12 +10,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rgbds";
--  version = "1.0.4";
-+  version = "1.0.5";
-   src = fetchFromGitHub {
-     owner = "gbdev";
-     repo = "rgbds";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NNw0ZsUEpbmTGq8GZqAszi3Im1Pj331xNSYa7Aq2wWM=";
-+    hash = "sha256-QvMFas+TzFDfRaxeHdBCHdvkyS4U3wNOU4yTvciB5IY=";
-   };
-   nativeBuildInputs = [
-     bison
+GitHub: https://github.com/NixOS/nixpkgs/pull/590855
+base-commit: 5d6c695483c18e08f8a3c5dff71e7f4a7e21f780
