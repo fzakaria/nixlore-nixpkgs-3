@@ -1,26 +1,66 @@
-From: "thesn10" <thesn10@users.noreply.github.com>
+From: "thesn10" <38666407+thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] foundry: 1.8.6 -> 1.11.0
-Date: Fri, 20 Nov 2026 13:16:42 +0000
-Message-ID: <590855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] foundry: 1.8.6 -> 1.11.0
+Date: Fri, 20 Nov 2026 13:16:43 +0000
+Message-ID: <590855.patch.50e8b04cdd32@nixpkgs.nixlore.dev>
+In-Reply-To: <590855@nixpkgs.nixlore.dev>
+References: <590855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590855/commits/50e8b04cdd32c370ea6bb82dda2b762714a14a65
 X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261120131642.T3f-kSmAGNgdljiciHiTK-sO6SNvFA0mA4n_1G5eNwg@z>
 
-Changelog: https://github.com/foundry-rs/foundry/releases/tag/v1.11.0
+tempo-chainspec's build script reads two network identity files from the
+tempo repository root, which cargo vendoring does not keep. Copy them from
+the vendor staging checkout next to the vendored crates.
 
-1.10.0 added the git dependency `tempo-chainspec`, whose build script looks for `mainnet-network-identity.json` and `testnet-network-identity.json` in its parent folders. Cargo vendoring only keeps the crate directory, so the build panicked. The files are already in the `vendorStaging` checkout, so `postPatch` copies them next to the vendored crates.
+meta.changelog pointed to a CHANGELOG.md that foundry does not have; use the
+release page instead.
 
-`meta.changelog` pointed to a `CHANGELOG.md` that does not exist in foundry; it now points to the release page.
-
-Tested: `nix-build -A foundry` on x86_64-linux, `forge --version`, `anvil --version`.
-
-This PR was prepared with AI assistance (Claude Code); I reviewed the changes.
-
+Assisted-by: Claude Code (claude-sonnet-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590855
-base-commit: 5d6c695483c18e08f8a3c5dff71e7f4a7e21f780
+ pkgs/by-name/fo/foundry/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/fo/foundry/package.nix b/pkgs/by-name/fo/foundry/package.nix
+index 37b83d4bde2a..97ad440d4d0b 100644
+--- a/pkgs/by-name/fo/foundry/package.nix
++++ b/pkgs/by-name/fo/foundry/package.nix
+@@ -17,7 +17,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "foundry";
+-  version = "1.8.6";
++  version = "1.11.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -25,10 +25,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "foundry-rs";
+     repo = "foundry";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BpyYQai8iR75wDKcKccuqhrwFxu/JChVxCTvpV2mYt8=";
++    hash = "sha256-p1+X5vkSpYruw+rZWcwDxaNlkbaf5HmNp43zOfR2OQc=";
+   };
+ 
+-  cargoHash = "sha256-2spjGbWSg1NpEgojA9tBeheqrYwlYMfablZfo9pAG/E=";
++  cargoHash = "sha256-djooREC0cLtzEs5THAZ6WL9T4c9LyAtt5T7/P26bT0E=";
++
++  # tempo-chainspec's build script searches its parent folders for these files, but vendoring drops them
++  postPatch = ''
++    cp ${finalAttrs.cargoDeps.vendorStaging}/git/*/{mainnet,testnet}-network-identity.json "$cargoDepsCopy"/
++  '';
+ 
+   nativeBuildInputs = [
+     # `sha3-asm`'s build script runs cryptogams perl scripts to generate
+@@ -78,7 +83,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   meta = {
+     homepage = "https://github.com/foundry-rs/foundry";
+     description = "Portable, modular toolkit for Ethereum application development written in Rust";
+-    changelog = "https://github.com/foundry-rs/foundry/blob/v${finalAttrs.version}/CHANGELOG.md";
++    changelog = "https://github.com/foundry-rs/foundry/releases/tag/v${finalAttrs.version}";
+     license = with lib.licenses; [
+       asl20
+       mit
