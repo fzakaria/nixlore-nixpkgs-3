@@ -1,30 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] renode: add python3 to the renode-test wrapper PATH
-Date: Fri, 01 Jan 2027 09:15:14 +0000
-Message-ID: <609904.c8277744847@nixpkgs.nixlore.dev>
-In-Reply-To: <609904@nixpkgs.nixlore.dev>
-References: <609904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.litex, python3Packages.litedram: init at 2026.08
+Date: Fri, 20 Nov 2026 02:45:33 +0000
+Message-ID: <590718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609904#issuecomment-8277744847
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590718
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261120024533.A8odmbZkumwZeEI0Ej9Aa8wCWGv5N_SH9L58DWf-K9U@z>
 
-@otavio wants to merge this PR.
+Packages LiteX and LiteDRAM at the current release, so `litedram_gen` can generate standalone DDR3 controllers, here for a Digilent Nexys Video built with the open yosys / nextpnr-xilinx / prjxray flow (#590687).
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: otavio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: otavio is a maintainer of all touched packages on the release-26.11 branch.
+- `python3Packages.litex: init at 2026.08`
+- `python3Packages.litedram: init at 2026.08`
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
+Adapted from #480895, which is stale and has merge conflicts. Its two patches touch only the SoC software build and VexRiscv SMP netlist generation, and no longer apply to 2026.08, so they are left out.
+
+Tests that need sister cores (liteeth, litespi, ...), a VexRiscv CPU package, litex-boards, a RISC-V toolchain, Verilator with pexpect, git, `/bin/bash` or OpenOCD are disabled, each with a reason in the expression. litex: 1368 passed; litedram: 338 passed.
+
+Tested on x86_64-linux: `litedram_gen` produces the Nexys Video's DDR3 controller, and a Verilator simulation of it (`--sim`) under real read/write traffic passes.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_015ELuVQnxYfvRGHKgZVYXSZ
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590718
+base-commit: b8697b4fbc2b6ef0a9d02a6911be2b4eea5c4763
