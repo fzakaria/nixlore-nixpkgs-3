@@ -1,103 +1,51 @@
 From: "Andreas Wendleder" <andreas.wendleder@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.litedram: init at 2026.08
-Date: Fri, 20 Nov 2026 02:45:35 +0000
-Message-ID: <590718.patch.0030aa8de871@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.litedram: backport the DDR3/DDR4 rtt_nom fix
+Date: Fri, 20 Nov 2026 02:45:36 +0000
+Message-ID: <590718.patch.729c1ce77cb1@nixpkgs.nixlore.dev>
 In-Reply-To: <590718@nixpkgs.nixlore.dev>
 References: <590718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590718/commits/0030aa8de8710ab2c4122c266589d5ba97942767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590718/commits/729c1ce77cb12127fdf24a8935820b51f963d606
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LiteX's DRAM controller and litedram_gen, which emits a standalone
-controller in Verilog from a YAML description of a board's memory.
-Adapted from the recipe in NixOS/nixpkgs#480895 at the current release.
-Tests that need a VexRiscv CPU package, litex-boards or Verilator with
-pexpect are disabled.
+2026.08 stored a configured rtt_nom where the init sequence does not read
+it, so DDR3 and DDR4 cores kept 60 ohm nominal termination.
 
 Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_015ELuVQnxYfvRGHKgZVYXSZ
 ---
- .../python-modules/litedram/default.nix       | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/litedram/default.nix
+ pkgs/development/python-modules/litedram/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/development/python-modules/litedram/default.nix b/pkgs/development/python-modules/litedram/default.nix
-new file mode 100644
-index 000000000000..e49dfc610d90
---- /dev/null
+index e49dfc610d90..68a6f744fb56 100644
+--- a/pkgs/development/python-modules/litedram/default.nix
 +++ b/pkgs/development/python-modules/litedram/default.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  litex,
-+  pyyaml,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "litedram";
-+  version = "2026.08";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "enjoy-digital";
-+    repo = "litedram";
-+    tag = finalAttrs.version;
-+    hash = "sha256-AsySWooAyTV1L6ottZqOXklq6hp6MO8ZQ5Cg/rPi3t0=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    litex
-+    pyyaml
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   setuptools,
+   litex,
+   pyyaml,
+@@ -20,6 +21,14 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-AsySWooAyTV1L6ottZqOXklq6hp6MO8ZQ5Cg/rPi3t0=";
+   };
+ 
++  patches = [
++    # A DDR3/DDR4 rtt_nom setting was stored where the init sequence does not read it.
++    (fetchpatch {
++      url = "https://github.com/enjoy-digital/litedram/commit/e7c7fc5ea61422b83ed236e12450417d97a1b69f.patch";
++      hash = "sha256-8PJAEBvnVmQx4ID8iu5ERTMAvBIRdfKKwaSA7h1Vl/E=";
++    })
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  disabledTestPaths = [
-+    # Need a VexRiscv CPU package, litex-boards, or Verilator and pexpect.
-+    "test/test_examples.py"
-+    "test/test_init.py::TestInit::test_ddr3"
-+    "test/test_init.py::TestInit::test_ddr4"
-+    "test/test_init.py::TestInit::test_sdr"
-+    "test/test_lpddr4.py::VerilatorLPDDR4Tests"
-+    "test/test_lpddr5.py::VerilatorLPDDR5Tests"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "litedram"
-+    "litedram.gen"
-+  ];
-+
-+  meta = {
-+    description = "Small footprint and configurable DRAM core";
-+    homepage = "https://github.com/enjoy-digital/litedram";
-+    changelog = "https://github.com/enjoy-digital/litedram/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ gonsolo ];
-+    mainProgram = "litedram_gen";
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2fb7a5130906..b73425b73481 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10242,6 +10242,8 @@ self: super: with self; {
+   build-system = [ setuptools ];
  
-   litecli = callPackage ../development/python-modules/litecli { };
- 
-+  litedram = callPackage ../development/python-modules/litedram { };
-+
-   litellm = callPackage ../development/python-modules/litellm { };
- 
-   litellm-proxy-extras = callPackage ../development/python-modules/litellm-proxy-extras { };
+   dependencies = [
