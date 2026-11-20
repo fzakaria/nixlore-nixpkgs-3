@@ -1,15 +1,28 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/tests/swap-file: init
-Date: Wed, 18 Nov 2026 16:55:20 +0000
-Message-ID: <589996.patch.605e06a8d9e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/swap: allow using fallocate for swapfiles
+Date: Fri, 20 Nov 2026 13:09:40 +0000
+Message-ID: <589996.rc4642809169@nixpkgs.nixlore.dev>
 In-Reply-To: <589996@nixpkgs.nixlore.dev>
 References: <589996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996/commits/605e06a8d9e7e1e4da20cc148ecfaf53548cfff6
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#discussion_r4642809169
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261120130940.6fw_9BHoPv8IDAI12vvhz9o4Mp2hIsaHmWHBUIBtba4@z>
 
-[nixlore: commit 605e06a8d9e7e1e4da20cc148ecfaf53548cfff6 is not available, so this message has no patch.]
+> diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
+> @@ -202,6 +202,17 @@ let
+> [...]
+>  
+> +        zeroize = mkOption {
+> +          default = true;
+> +          example = false;
+> +          type = types.bool;
+> +          description = ''
+> +            Whether the device should be initialized with zeros. If `false` and the device is a
+> +            non-btrfs swapfile, it will use {manpage}`fallocate(1)` instead of {manpage}`dd(1)`
+
+Is there any check to see if it is on btrfs? Would that even be relevant?
