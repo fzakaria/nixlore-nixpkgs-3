@@ -1,56 +1,30 @@
-From: "cornservant" <cornservant@users.noreply.github.com>
+From: "Long Huynh Huu" <long@putputlaw.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] tracy: 0.13.1 -> {0.14.1, 0.15.1}
-Date: Fri, 20 Nov 2026 15:06:52 +0000
-Message-ID: <590887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] tracy: add davidkern as maintainer
+Date: Fri, 20 Nov 2026 15:06:53 +0000
+Message-ID: <590887.patch.4853ce5b7094@nixpkgs.nixlore.dev>
+In-Reply-To: <590887@nixpkgs.nixlore.dev>
+References: <590887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590887/commits/4853ce5b7094787f113e3160ceacba6c0f1f5f6a
 X-GitHub-Login: cornservant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261120150652.uTi8_Rj2gDUvddm8w98oR4tYtwjBRd99bUXCjqpm9UQ@z>
-
-- packaged version 0.14.1 as `tracy_0_14`
-- packaged version 0.15.0 as `tracy_0_15` and `tracy`
-- apply patch for 0.15.0 that lifts an exact pandoc version requirement [`=3.12.1`](https://github.com/wolfpld/tracy/blob/f2a4f2529e7e71844c9e434b877770a21ecf7587/cmake/manual.cmake#L1)
-- removed older versions `tracy_0_11` and `tracy_0_12`
-- removed `README.md`
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590887
-base-commit: 537c71eefd8f5713e02cabcf06aaae093506e4ca
+ pkgs/by-name/tr/tracy/package-versions.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/tr/tracy/package-versions.nix b/pkgs/by-name/tr/tracy/package-versions.nix
+index 7209d58ecbaa..d11552a2588f 100644
+--- a/pkgs/by-name/tr/tracy/package-versions.nix
++++ b/pkgs/by-name/tr/tracy/package-versions.nix
+@@ -187,6 +187,7 @@ let
+         maintainers = with lib.maintainers; [
+           mpickering
+           nagisa
++          davidkern
+         ];
+         platforms = lib.platforms.linux ++ lib.optionals (!withWayland) lib.platforms.darwin;
+       };
