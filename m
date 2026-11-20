@@ -1,28 +1,27 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/swap: allow using fallocate for swapfiles
-Date: Fri, 20 Nov 2026 13:37:40 +0000
-Message-ID: <589996.rc4643078343@nixpkgs.nixlore.dev>
-In-Reply-To: <589996.rc4642809169@nixpkgs.nixlore.dev>
-References: <589996@nixpkgs.nixlore.dev> <589996.rc4642809169@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2026 16:45:44 +0000
+Message-ID: <589996.rc4645136825@nixpkgs.nixlore.dev>
+In-Reply-To: <589996.rc4642879680@nixpkgs.nixlore.dev>
+References: <589996@nixpkgs.nixlore.dev> <589996.rc4642879680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#discussion_r4643078343
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#discussion_r4645136825
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261120133740.N0T5wFaEiEmwKja7DTjq8FdJ-8Hv4A0sD8du9iV-kvg@z>
+Message-ID: <20261120164544.9JFEkGVzt1QSiXoSBaZY7uY0g92_UnK0BW-1PlC1t9s@z>
 
 > diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
-> @@ -202,6 +202,17 @@ let
-> [...]
+> @@ -311,9 +322,19 @@ in
+>                      truncate --size 0 "$DEVICE"
+>                      chattr +C "$DEVICE" 2>/dev/null || true
 >  
-> +        zeroize = mkOption {
-> +          default = true;
-> +          example = false;
-> +          type = types.bool;
-> +          description = ''
-> +            Whether the device should be initialized with zeros. If `false` and the device is a
-> +            non-btrfs swapfile, it will use {manpage}`fallocate(1)` instead of {manpage}`dd(1)`
+> -                    echo "Creating swap file using dd and mkswap."
+>                      mkdir -p "$(dirname "$DEVICE")"
+> -                    dd if=/dev/zero of="$DEVICE" bs=1M count=${toString sw.size} status=progress
+> +                    ${
+> +                      if sw.isDevice || sw.zeroize then
 
-right, I missed it.
+https://man.archlinux.org/man/swapon.8.en#Files_with_holes
