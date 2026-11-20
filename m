@@ -1,51 +1,58 @@
 From: "Andreas Wendleder" <andreas.wendleder@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.litedram: backport the DDR3/DDR4 rtt_nom fix
-Date: Fri, 20 Nov 2026 02:45:36 +0000
-Message-ID: <590718.patch.729c1ce77cb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.litedram: skip only the tests that need litex-boards
+Date: Fri, 20 Nov 2026 02:45:37 +0000
+Message-ID: <590718.patch.0bbe56afe29f@nixpkgs.nixlore.dev>
 In-Reply-To: <590718@nixpkgs.nixlore.dev>
 References: <590718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590718/commits/729c1ce77cb12127fdf24a8935820b51f963d606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590718/commits/0bbe56afe29f871a2461adfba761a7b9cc8bb0c6
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2026.08 stored a configured rtt_nom where the init sequence does not read
-it, so DDR3 and DDR4 cores kept 60 ohm nominal termination.
+Deselecting test_ddr3 by node id also dropped test_ddr3_dll_off and
+test_ddr3_electrical_settings, whose names start the same.
 
 Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_015ELuVQnxYfvRGHKgZVYXSZ
 ---
- pkgs/development/python-modules/litedram/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../python-modules/litedram/default.nix           | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/litedram/default.nix b/pkgs/development/python-modules/litedram/default.nix
-index e49dfc610d90..68a6f744fb56 100644
+index 68a6f744fb56..42df9b281c0d 100644
 --- a/pkgs/development/python-modules/litedram/default.nix
 +++ b/pkgs/development/python-modules/litedram/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   setuptools,
-   litex,
-   pyyaml,
-@@ -20,6 +21,14 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-AsySWooAyTV1L6ottZqOXklq6hp6MO8ZQ5Cg/rPi3t0=";
-   };
+@@ -29,6 +29,16 @@ buildPythonPackage (finalAttrs: {
+     })
+   ];
  
-+  patches = [
-+    # A DDR3/DDR4 rtt_nom setting was stored where the init sequence does not read it.
-+    (fetchpatch {
-+      url = "https://github.com/enjoy-digital/litedram/commit/e7c7fc5ea61422b83ed236e12450417d97a1b69f.patch";
-+      hash = "sha256-8PJAEBvnVmQx4ID8iu5ERTMAvBIRdfKKwaSA7h1Vl/E=";
-+    })
-+  ];
++  # These build boards from litex-boards, which depends on litedram; a deselect would also drop
++  # test_ddr3_dll_off and test_ddr3_electrical_settings, whose names start the same.
++  postPatch = ''
++    for t in sdr ddr3 ddr4; do
++      substituteInPlace test/test_init.py \
++        --replace-fail "    def test_$t(self):" "    @unittest.skip('needs litex-boards')
++        def test_$t(self):"
++    done
++  '';
 +
    build-system = [ setuptools ];
  
    dependencies = [
+@@ -39,11 +49,8 @@ buildPythonPackage (finalAttrs: {
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   disabledTestPaths = [
+-    # Need a VexRiscv CPU package, litex-boards, or Verilator and pexpect.
++    # Need a VexRiscv CPU package, or Verilator and pexpect.
+     "test/test_examples.py"
+-    "test/test_init.py::TestInit::test_ddr3"
+-    "test/test_init.py::TestInit::test_ddr4"
+-    "test/test_init.py::TestInit::test_sdr"
+     "test/test_lpddr4.py::VerilatorLPDDR4Tests"
+     "test/test_lpddr5.py::VerilatorLPDDR5Tests"
+   ];
