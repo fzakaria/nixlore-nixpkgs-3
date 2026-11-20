@@ -1,32 +1,30 @@
-From: "jdelStrother" <jdelStrother@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] manticoresearch: 15.1.0 -> 32.1.3
-Date: Tue, 15 Dec 2026 14:57:19 +0000
-Message-ID: <602803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openur-ffmpeg: 9.0.2.508 -> 9.1.0.534
+Date: Fri, 20 Nov 2026 15:56:03 +0000
+Message-ID: <590896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602803
-X-GitHub-Login: jdelStrother
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590896
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215145719.uvwkfiPbTKKcmjtO2XHPbBLbiuTo4jzNVllaK4WIby4@z>
-
-Bumped to 32.1.3
-
-https://manual.manticoresearch.com/Changelog
+Message-ID: <20261120155603.78Et8fjIdli8nSsoifW3u1goyPG_ie495pQbR2fd3jU@z>
 
 ## Things done
+
+to merge in master if #601400 is merged, merge to staging otherwise
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -50,5 +48,5 @@ https://manual.manticoresearch.com/Changelog
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602803
-base-commit: 6a59296c1cf00f803614f5562e958f280d9d1811
+GitHub: https://github.com/NixOS/nixpkgs/pull/590896
+base-commit: d6beba7be22e32af54b40d6f69b4b20a36a7b4d0
