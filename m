@@ -1,18 +1,45 @@
-From: "brudel" <brudel@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] claude-desktop: init at 20.3155.1
-Date: Fri, 20 Nov 2026 17:12:40 +0000
-Message-ID: <587988.c7045782504@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2026 18:30:56 +0000
+Message-ID: <587988.c7047495839@nixpkgs.nixlore.dev>
 In-Reply-To: <587988@nixpkgs.nixlore.dev>
 References: <587988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#issuecomment-7045782504
-X-GitHub-Login: brudel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#issuecomment-7047495839
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261120171240.TnwtMJZ1pFx8PHLyGugzWQh4fVtxy_exTo5YfF2yaH4@z>
+Message-ID: <20261120183056.UXCgHUzfLIdQp2jBcaFN936gV_kBVN9kv_vQmBWaoq8@z>
 
-Thank you for the reviews @recutita @FraioVeio. It seems that local VM Cowork option is no longer available since October 6th, and only remains in the package for compatibility with sessions started before it, I'm changing the default to false, and renaming to withLocalCowork.
+## :white_check_mark: `nixpkgs-review` result
 
-I'm also applying the suggested corrections about the libraries. And after reviewing the package statically, I found out that libuuid and libXtst are listed as Depends, and libayatana-appindicator as Recommends, but neither is ever used. I also tested basic software functionality and found no attempt to load them in the logs. Not sure if nixpkgs has a policy about this, I'm removing them for cleanliness, though the first 2 would add nothing to the closure size and the last one only 1.1 MiB.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+
+Command: `nixpkgs-review pr 587988`
+Commit: [`471c5f3e59bf37fae2f412c10b34970c455b7064`](https://github.com/NixOS/nixpkgs/commit/471c5f3e59bf37fae2f412c10b34970c455b7064) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/471c5f3e59bf37fae2f412c10b34970c455b7064..pull/587988/head))
+Merge: [`41f2d89ce1796cf255d2993bdf4829e3d3531609`](https://github.com/NixOS/nixpkgs/commit/41f2d89ce1796cf255d2993bdf4829e3d3531609)
+
+Triggered by @brudel (31035681)
+Logs: https://github.com/brudel/nixpkgs-review-gha/actions/runs/44781867314/attempts/3
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- claude-desktop
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- claude-desktop
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
