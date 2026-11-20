@@ -1,78 +1,101 @@
 From: "gerrydoro" <gerrydoro97@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pcp: fix pmlogger-daily failing on store paths in pcp.conf
-Date: Fri, 20 Nov 2026 00:05:39 +0000
-Message-ID: <590676.patch.cda4f17b0ce5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pcp: fix runtime paths seen by libpcp consumers and /run/pcp ownership
+Date: Fri, 20 Nov 2026 00:05:40 +0000
+Message-ID: <590676.patch.814932e9b207@nixpkgs.nixlore.dev>
 In-Reply-To: <590676@nixpkgs.nixlore.dev>
 References: <590676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590676/commits/cda4f17b0ce595048dd80f99e57bfce5e4985768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590676/commits/814932e9b207bf8aead125dd482811b8c02de5b1
 X-GitHub-Login: gerrydoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261120000539.sibgXJ3kgSk26tmXB25AazSJm6Gcmxyowwlxy6jOtvI@z>
+Message-ID: <20261120000540.4x8TZ1EpUVt1BRaBw_c7i-NwLgeeVcTlCS-CY5FcgBI@z>
 
-The packaged pcp.conf points PCP_REMOTE_ARCHIVE_DIR and PCP_SA_DIR at
-read-only store paths.  pmlogger_daily's do_compress cds into the
-former and exits 1 when that fails, so the nightly maintenance job
-fails on every NixOS host, and the pmlogger_daily_report callback
-would write its reports into the latter.
+The packaged pcp.conf bakes in build-time store paths.  libpcp
+consumers (pmpost, ...) read the conf file directly and do not
+consult the environment, so pmpost failed to post messages
+("cannot create directory /nix/store/...: Read-only file system").
+Generate a pcp.conf with the path variables rewritten to the runtime
+locations instead of pointing PCP_CONF at the packaged file.
 
-pcp.env leaves variables already set in the environment untouched,
-so override both to /var/log/pcp subdirectories and create the
-reports directory via tmpfiles.
-
-Also add which to the services' PATH: pmlogger_daily probes helper
-executables with which(1) when registering merge callbacks, and
-without it the pmlogger_daily_report callback is never registered.
+Also drop RuntimeDirectory = "pcp" from pmcd: it resets /run/pcp to
+root:root on every start, overriding the tmpfiles rule, and the
+pmlogger_daily -K run that pmlogger_check invokes as the pcp user
+then cannot write its pid file there.  The tmpfiles rule already
+creates the directory with the ownership the scripts need.
 
 Assisted-By: Qwen4 35B-A3B on omlx with OpenCode
 ---
- nixos/modules/services/monitoring/pcp.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ nixos/modules/services/monitoring/pcp.nix | 43 +++++++++++++++++++++--
+ 1 file changed, 41 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/monitoring/pcp.nix b/nixos/modules/services/monitoring/pcp.nix
-index b27dc8c52f2c..f751b5d4488d 100644
+index f751b5d4488d..af8a69448fa3 100644
 --- a/nixos/modules/services/monitoring/pcp.nix
 +++ b/nixos/modules/services/monitoring/pcp.nix
-@@ -29,6 +29,8 @@ let
-     tmpDir = "/var/lib/pcp/tmp";
-     runDir = "/run/pcp";
-     archiveDir = "/var/log/pcp/pmlogger";
-+    remoteArchiveDir = "/var/log/pcp/pmproxy";
-+    saDir = "/var/log/pcp/sa";
+@@ -7,7 +7,6 @@
+ let
+   cfg = config.services.pcp;
+ 
+-  pcpConf = "${cfg.package}/share/pcp/etc/pcp.conf";
+   pcpDir = "${cfg.package}/share/pcp";
+ 
+   # PMDA domain numbers
+@@ -33,6 +32,43 @@ let
+     saDir = "/var/log/pcp/sa";
    };
  
-   pmdaEntries = lib.concatStringsSep "\n" (
-@@ -71,6 +73,12 @@ let
-     PCP_TMP_DIR = paths.tmpDir;
-     PCP_RUN_DIR = paths.runDir;
-     PCP_ARCHIVE_DIR = paths.archiveDir;
-+    # The packaged pcp.conf points these at (read-only) store paths; the
-+    # maintenance scripts (pmlogger_daily) cd into the first and write
-+    # daily reports into the second.  pcp.env leaves variables already
-+    # set in the environment untouched, so overriding them here works.
++  # The packaged pcp.conf bakes in build-time store paths.  libpcp
++  # consumers (pmpost, ...) read the conf file directly and do not
++  # consult the environment, so rewrite the path variables to the
++  # runtime locations (the same ones the services get via pcpEnv).
++  pcpConfOverrides = {
++    PCP_LOG_DIR = paths.logDir;
++    PCP_VAR_DIR = paths.varDir;
++    PCP_TMP_DIR = paths.tmpDir;
++    PCP_RUN_DIR = paths.runDir;
++    PCP_ARCHIVE_DIR = paths.archiveDir;
 +    PCP_REMOTE_ARCHIVE_DIR = paths.remoteArchiveDir;
 +    PCP_SA_DIR = paths.saDir;
-     PWDCMND = "pwd";
-   };
- 
-@@ -131,6 +139,9 @@ let
-     pkgs.findutils
-     pkgs.util-linux
-     pkgs.procps
-+    # The PCP maintenance scripts (pmlogger_daily, ...) probe for helper
-+    # executables with which(1) when registering callbacks
-+    pkgs.which
-     cfg.package
-   ];
- in
-@@ -281,6 +292,7 @@ in
-       "d /var/log/pcp/pmlogger 0775 pcp pcp -"
-       "d /var/log/pcp/pmie     0775 pcp pcp -"
-       "d /var/log/pcp/pmproxy  0775 pcp pcp -"
-+      "d /var/log/pcp/sa       0775 pcp pcp -"
-       "d /run/pcp              0775 pcp pcp -"
-       "L+ /var/lib/pcp/pmns    - - - - ${cfg.package}/var/lib/pcp/pmns"
-       "L+ /var/lib/pcp/pmdas   - - - - ${cfg.package}/var/lib/pcp/pmdas"
++  };
++
++  pcpConf = pkgs.writeText "pcp.conf" (
++    lib.concatStringsSep "\n" (
++      map
++        (
++          line:
++          let
++            name = lib.head (lib.splitString "=" line);
++          in
++          if lib.hasAttr name pcpConfOverrides then "${name}=${pcpConfOverrides.${name}}" else line
++        )
++        # builtins.readFile propagates the store path context of the
++        # file to the result and lib.splitString propagates it further
++        # to every fragment; a fragment like "#" then makes
++        # builtins.hasAttr fail with "not allowed to refer to a store
++        # path", so drop the context up front.
++        (
++          lib.splitString "\n" (
++            builtins.unsafeDiscardStringContext (builtins.readFile "${cfg.package}/share/pcp/etc/pcp.conf")
++          )
++        )
++    )
++  );
++
+   pmdaEntries = lib.concatStringsSep "\n" (
+     lib.mapAttrsToList (
+       name: pmda:
+@@ -331,7 +367,10 @@ in
+         Type = if hasBccPmda then "simple" else "forking";
+         ExecStart = "${cfg.package}/libexec/pcp/bin/pmcd" + lib.optionalString hasBccPmda " -f -q 60 -t 30";
+         Restart = "on-failure";
+-        RuntimeDirectory = "pcp";
++        # /run/pcp comes from the tmpfiles rules above (pcp:pcp):
++        # pmlogger_check invokes pmlogger_daily -K as the pcp user,
++        # which needs to write its pid file there.  A RuntimeDirectory
++        # here would reset the ownership to root on every start.
+         StateDirectory = "pcp";
+       }
+       // lib.optionalAttrs (!hasBccPmda) {
