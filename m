@@ -1,40 +1,28 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/swap: allow using mkswap for swapfiles
-Date: Wed, 18 Nov 2026 17:06:06 +0000
-Message-ID: <589996.c6985692868@nixpkgs.nixlore.dev>
-In-Reply-To: <589996@nixpkgs.nixlore.dev>
-References: <589996@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2026 13:09:40 +0000
+Message-ID: <589996.rc4642809169@nixpkgs.nixlore.dev>
+In-Reply-To: <589996.patch.9a38de3cb3ae@nixpkgs.nixlore.dev>
+References: <589996@nixpkgs.nixlore.dev> <589996.patch.9a38de3cb3ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#issuecomment-6985692868
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#discussion_r4642809169
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261118170606.Kfnxxv6QZT1R14GiVzalB91MQfQOv0fyKo23miYg0dI@z>
+Message-ID: <20261120130940.bU5GkdVXbqqovrmaZ0AGWWWVMDpjI80L3Tt8E9n9v14@z>
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
+> @@ -202,6 +202,17 @@ let
+> [...]
+>  
+> +        zeroize = mkOption {
+> +          default = true;
+> +          example = false;
+> +          type = types.bool;
+> +          description = ''
+> +            Whether the device should be initialized with zeros. If `false` and the device is a
+> +            non-btrfs swapfile, it will use {manpage}`fallocate(1)` instead of {manpage}`dd(1)`
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
-
-Command: `nixpkgs-review pr 589996`
-Commit: [`99232eb6613a64a5484620cc1aa1e29e5218381b`](https://github.com/NixOS/nixpkgs/commit/99232eb6613a64a5484620cc1aa1e29e5218381b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/99232eb6613a64a5484620cc1aa1e29e5218381b..pull/589996/head))
-Merge: [`c2827727edcbda133dfdb41de3dab3f16bc51a01`](https://github.com/NixOS/nixpkgs/commit/c2827727edcbda133dfdb41de3dab3f16bc51a01)
-
-Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/44354355268/attempts/1
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+Is there any check to see if it is on btrfs? Would that even be relevant?
