@@ -1,126 +1,93 @@
 From: "Andreas Wendleder" <andreas.wendleder@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.fasm: init at 0.0.2-unstable-2023-10-09
-Date: Fri, 20 Nov 2026 00:56:24 +0000
-Message-ID: <590687.patch.2d79190ad6dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] prjxray: init at 0.9.2
+Date: Fri, 20 Nov 2026 00:56:25 +0000
+Message-ID: <590687.patch.9e190008fa82@nixpkgs.nixlore.dev>
 In-Reply-To: <590687@nixpkgs.nixlore.dev>
 References: <590687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590687/commits/2d79190ad6dc33f6af9ff4070613c73dc75966c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590687/commits/9e190008fa82ccc913d5c44bdb5cca3ed408cc69
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The FPGA Assembly parser that prjxray's fasm2frames uses to turn
-nextpnr-xilinx output into 7-series bitstream frames. The openXC7 fork,
-with its ANTLR parser built against nixpkgs' antlr4_9.
+The 7-series bitstream tools (fasm2frames, xc7frames2bit, bit2fasm) that
+complete the yosys + nextpnr-xilinx flow; the openXC7 fork, matching the
+database nextpnr-xilinx bundles.
 
 Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_015ELuVQnxYfvRGHKgZVYXSZ
 ---
- .../python-modules/fasm/default.nix           | 80 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/development/python-modules/fasm/default.nix
+ pkgs/by-name/pr/prjxray/package.nix | 61 +++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/pr/prjxray/package.nix
 
-diff --git a/pkgs/development/python-modules/fasm/default.nix b/pkgs/development/python-modules/fasm/default.nix
+diff --git a/pkgs/by-name/pr/prjxray/package.nix b/pkgs/by-name/pr/prjxray/package.nix
 new file mode 100644
-index 000000000000..198b48b0ec63
+index 000000000000..3a1d743dd2d0
 --- /dev/null
-+++ b/pkgs/development/python-modules/fasm/default.nix
-@@ -0,0 +1,80 @@
++++ b/pkgs/by-name/pr/prjxray/package.nix
+@@ -0,0 +1,61 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  stdenv,
 +  fetchFromGitHub,
-+  setuptools,
-+  cython,
 +  cmake,
-+  jre_headless,
-+  antlr4_9,
-+  textx,
-+  pytestCheckHook,
++  python3Packages,
 +}:
 +
-+buildPythonPackage {
-+  pname = "fasm";
-+  version = "0.0.2-unstable-2023-10-09";
-+  pyproject = true;
++stdenv.mkDerivation (finalAttrs: {
++  pname = "prjxray";
++  version = "0.9.2";
 +
-+  # The openXC7 fork, which nextpnr-xilinx and prjxray use.
++  # The openXC7 fork, which nextpnr-xilinx's database comes from.
 +  src = fetchFromGitHub {
 +    owner = "openXC7";
-+    repo = "fasm";
-+    rev = "2f57ccb1727a120e8cacbb95c578f3c71bdcc95a";
++    repo = "prjxray";
++    tag = finalAttrs.version;
 +    fetchSubmodules = true;
-+    hash = "sha256-4Na24czHPGvxuNuWKDiLkoBamsbqjGQkaQc8ogYHtuA=";
++    hash = "sha256-KrPYNm8ooh49WGiJOqZD1dYgptUYNRP/jKU9C4gvgiw=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "class CMakeExtension(Extension):" $'class CMakeExtension(Extension):\n    __hash__ = object.__hash__' \
-+      --replace-fail "self.antlr_runtime = 'static'" "self.antlr_runtime = 'shared'"
-+    substituteInPlace src/CMakeLists.txt \
-+      --replace-fail '$'{CMAKE_CURRENT_SOURCE_DIR}/../third_party/antlr4_lib/antlr-4.9.3-complete.jar \
-+        ${antlr4_9}/share/java/antlr-4.9.3-complete.jar
-+    substituteInPlace third_party/googletest/googletest/src/gtest-death-test.cc \
-+      --replace-fail "#include <utility>" $'#include <utility>\n#include <cstdint>'
-+  '';
-+
-+  # setup.py runs CMake for the ANTLR parser itself.
-+  dontUseCmakeConfigure = true;
-+  env = {
-+    CMAKE_POLICY_VERSION_MINIMUM = "3.5";
-+    ANTLR4_RUNTIME_INCLUDE = "${lib.getDev antlr4_9.runtime.cpp}/include/antlr4-runtime";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    cython
-+  ];
++  strictDeps = true;
++  __structuredAttrs = true;
 +
 +  nativeBuildInputs = [
 +    cmake
-+    jre_headless
++    python3Packages.wrapPython
 +  ];
 +
-+  buildInputs = [ antlr4_9.runtime.cpp ];
++  cmakeFlags = [ (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5") ];
 +
-+  dependencies = [ textx ];
++  pythonPath = with python3Packages; [
++    fasm
++    intervaltree
++    numpy
++    pyjson5
++    pyyaml
++    simplejson
++  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  # Test the installed package, which has the compiled parser.
-+  preCheck = ''
-+    rm -r fasm
++  # The Python library and the FASM-to-frames and bitstream-to-FASM converters.
++  postInstall = ''
++    mkdir -p $out/${python3Packages.python.sitePackages}
++    cp -r ../prjxray $out/${python3Packages.python.sitePackages}/
++    install -Dm755 ../utils/fasm2frames.py $out/bin/fasm2frames
++    install -Dm755 ../utils/bit2fasm.py $out/bin/bit2fasm
 +  '';
 +
-+  enabledTestPaths = [ "tests" ];
-+
-+  pythonImportsCheck = [
-+    "fasm"
-+    "fasm.parser.antlr"
-+  ];
++  postFixup = ''
++    wrapPythonPrograms
++  '';
 +
 +  meta = {
-+    description = "FPGA Assembly (FASM) parser and generator";
-+    homepage = "https://github.com/openXC7/fasm";
-+    license = lib.licenses.asl20;
++    description = "Documentation and tools for the Xilinx 7-series FPGA bitstream format";
++    homepage = "https://github.com/openXC7/prjxray";
++    license = lib.licenses.isc;
 +    maintainers = with lib.maintainers; [ gonsolo ];
++    platforms = lib.platforms.linux;
++    mainProgram = "xc7frames2bit";
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b183fdeee765..e9ffd3ff0652 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6070,6 +6070,8 @@ self: super: with self; {
- 
-   farama-notifications = callPackage ../development/python-modules/farama-notifications { };
- 
-+  fasm = callPackage ../development/python-modules/fasm { };
-+
-   fast-array-utils = callPackage ../development/python-modules/fast-array-utils { };
- 
-   fast-colorthief = callPackage ../development/python-modules/fast-colorthief { };
++})
