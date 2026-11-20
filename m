@@ -1,59 +1,78 @@
 From: "gerrydoro" <gerrydoro97@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pcp: 7.1.1-unstable-2026-03-28 -> 7.2.2
-Date: Fri, 20 Nov 2026 00:05:38 +0000
-Message-ID: <590676.patch.5d1cb8cac456@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pcp: fix pmlogger-daily failing on store paths in pcp.conf
+Date: Fri, 20 Nov 2026 00:05:39 +0000
+Message-ID: <590676.patch.cda4f17b0ce5@nixpkgs.nixlore.dev>
 In-Reply-To: <590676@nixpkgs.nixlore.dev>
 References: <590676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590676/commits/5d1cb8cac45631db66b086799194992f27500cf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590676/commits/cda4f17b0ce595048dd80f99e57bfce5e4985768
 X-GitHub-Login: gerrydoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261120000538.jGJy8p4QgdKP4RPKJwIBrb4vrxu4M3KjTpygzG1s7VE@z>
+Message-ID: <20261120000539.sibgXJ3kgSk26tmXB25AazSJm6Gcmxyowwlxy6jOtvI@z>
 
-Update to latest stable release 7.2.2 from November 2026.
-Upstream now tags releases consistently.
+The packaged pcp.conf points PCP_REMOTE_ARCHIVE_DIR and PCP_SA_DIR at
+read-only store paths.  pmlogger_daily's do_compress cds into the
+former and exits 1 when that fails, so the nightly maintenance job
+fails on every NixOS host, and the pmlogger_daily_report callback
+would write its reports into the latter.
 
-Fix broken pmtop.1.gz man page symlink (htop subdirectory not built).
+pcp.env leaves variables already set in the environment untouched,
+so override both to /var/log/pcp subdirectories and create the
+reports directory via tmpfiles.
+
+Also add which to the services' PATH: pmlogger_daily probes helper
+executables with which(1) when registering merge callbacks, and
+without it the pmlogger_daily_report callback is never registered.
+
+Assisted-By: Qwen4 35B-A3B on omlx with OpenCode
 ---
- pkgs/by-name/pc/pcp/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ nixos/modules/services/monitoring/pcp.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/by-name/pc/pcp/package.nix b/pkgs/by-name/pc/pcp/package.nix
-index f5fcbf1a50e4..4210e0441aeb 100644
---- a/pkgs/by-name/pc/pcp/package.nix
-+++ b/pkgs/by-name/pc/pcp/package.nix
-@@ -40,17 +40,17 @@
- 
- stdenv.mkDerivation {
-   pname = "pcp";
--  version = "7.1.1-unstable-2026-03-28";
-+  version = "7.2.2";
- 
--  # Upstream does not tag releases consistently, so we pin to a specific commit.
-+  # Upstream now tags releases consistently.
-   # NOTE: upstream has a flake.nix with package and NixOS module definitions:
-   # https://github.com/performancecopilot/pcp/blob/main/flake.nix
-   # For standalone use, `nix run github:performancecopilot/pcp` may be simpler.
-   src = fetchFromGitHub {
-     owner = "performancecopilot";
-     repo = "pcp";
--    rev = "fd1045aabffa72f9ad2ff3aa3372993ab767a7a3";
--    hash = "sha256-N+W+WqJTYqffFIEWOzWqF5Qz3picu1OPcxb3SHpqlfA=";
-+    rev = "87fc51f5ea667b1b532a03752b1a9091b5d6b3de";
-+    hash = "sha256-3AO8O6Ux2HkjiMEQg7GC6K/0q/c2GJGepmSlZt/a19c=";
+diff --git a/nixos/modules/services/monitoring/pcp.nix b/nixos/modules/services/monitoring/pcp.nix
+index b27dc8c52f2c..f751b5d4488d 100644
+--- a/nixos/modules/services/monitoring/pcp.nix
++++ b/nixos/modules/services/monitoring/pcp.nix
+@@ -29,6 +29,8 @@ let
+     tmpDir = "/var/lib/pcp/tmp";
+     runDir = "/run/pcp";
+     archiveDir = "/var/log/pcp/pmlogger";
++    remoteArchiveDir = "/var/log/pcp/pmproxy";
++    saDir = "/var/log/pcp/sa";
    };
  
-   outputs = [
-@@ -276,6 +276,9 @@ stdenv.mkDerivation {
-       mkdir -p $man/share
-       mv $out/share/man $man/share/
-     fi
-+    # Remove broken pmtop.1.gz symlink (points to non-existent pcp-htop.1.gz)
-+    # htop subdirectory is not built in current build system
-+    rm -f "$man/share/man/man1/pmtop.1.gz" 2>/dev/null || true
-     for docdir in $out/share/doc/pcp*; do
-       if [ -d "$docdir" ]; then
-         mkdir -p $doc/share/doc
+   pmdaEntries = lib.concatStringsSep "\n" (
+@@ -71,6 +73,12 @@ let
+     PCP_TMP_DIR = paths.tmpDir;
+     PCP_RUN_DIR = paths.runDir;
+     PCP_ARCHIVE_DIR = paths.archiveDir;
++    # The packaged pcp.conf points these at (read-only) store paths; the
++    # maintenance scripts (pmlogger_daily) cd into the first and write
++    # daily reports into the second.  pcp.env leaves variables already
++    # set in the environment untouched, so overriding them here works.
++    PCP_REMOTE_ARCHIVE_DIR = paths.remoteArchiveDir;
++    PCP_SA_DIR = paths.saDir;
+     PWDCMND = "pwd";
+   };
+ 
+@@ -131,6 +139,9 @@ let
+     pkgs.findutils
+     pkgs.util-linux
+     pkgs.procps
++    # The PCP maintenance scripts (pmlogger_daily, ...) probe for helper
++    # executables with which(1) when registering callbacks
++    pkgs.which
+     cfg.package
+   ];
+ in
+@@ -281,6 +292,7 @@ in
+       "d /var/log/pcp/pmlogger 0775 pcp pcp -"
+       "d /var/log/pcp/pmie     0775 pcp pcp -"
+       "d /var/log/pcp/pmproxy  0775 pcp pcp -"
++      "d /var/log/pcp/sa       0775 pcp pcp -"
+       "d /run/pcp              0775 pcp pcp -"
+       "L+ /var/lib/pcp/pmns    - - - - ${cfg.package}/var/lib/pcp/pmns"
+       "L+ /var/lib/pcp/pmdas   - - - - ${cfg.package}/var/lib/pcp/pmdas"
