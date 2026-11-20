@@ -1,15 +1,26 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "thesn10" <thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] velocitty: 1.1.2 -> 1.1.3
-Date: Mon, 21 Dec 2026 15:41:37 +0000
-Message-ID: <605584.merged.1797867697@nixpkgs.nixlore.dev>
-In-Reply-To: <605584@nixpkgs.nixlore.dev>
-References: <605584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] foundry: 1.8.6 -> 1.10.0
+Date: Fri, 20 Nov 2026 13:16:42 +0000
+Message-ID: <590855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605584
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590855
+X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261120131642.Brkc1XDb4RReBAZEe9uWIQvo--p4v-n0xagc3L7LltA@z>
 
-Merged into master as 21f822e3c6db309a89b01556bec685fa4f78f14c.
+Changelog: https://github.com/foundry-rs/foundry/releases/tag/v1.10.0
+
+1.10.0 adds the git dependency `tempo-chainspec`, whose build script looks for `mainnet-network-identity.json` and `testnet-network-identity.json` at the tempo repository root. Cargo vendoring only keeps the crate directory, so the build panicked. The two files are fetched from the pinned tempo revision and copied into the vendored crate in `postPatch`.
+
+`meta.changelog` pointed to a `CHANGELOG.md` that does not exist in foundry; it now points to the release page.
+
+Tested: `nix-build -A foundry` on x86_64-linux, `anvil --version`, `forge --version`, and a running `anvil` answering `eth_chainId` and `eth_blockNumber`.
+
+This PR was prepared with AI assistance (Claude Code); I reviewed the changes.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590855
+base-commit: 89c0d99ba783731a8b7d53066b97b1c62f09c205
