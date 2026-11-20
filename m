@@ -1,82 +1,1304 @@
-From: "gerrydoro" <gerrydoro@users.noreply.github.com>
+From: "randomizedcoder dave.seddon.ca@gmail.com" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pcp: init at 7.2.2, NixOS module and tests
-Date: Fri, 20 Nov 2026 00:05:36 +0000
-Message-ID: <590676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pcp: init at 7.1.1-unstable-2026-03-28
+Date: Fri, 20 Nov 2026 00:05:37 +0000
+Message-ID: <590676.patch.c6b29bed121e@nixpkgs.nixlore.dev>
+In-Reply-To: <590676@nixpkgs.nixlore.dev>
+References: <590676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590676/commits/c6b29bed121ea607a0a0e90277720666c05c8726
 X-GitHub-Login: gerrydoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261120000536.haD_EIVttajB8iY-IUkNLpFYwesaXC0Tbg_ADWSqpaM@z>
+Message-ID: <20261120000537.TX2-134cMw8Bt_XDPumiIthMx3VCQpFIrBdUo2bFLvM@z>
 
-## Overview
+- Add pcp package, NixOS module, and NixOS test
+- Add randomizedcoder as maintainer
+- Reference upstream flake.nix for standalone use
 
-This PR adds [Performance Co-Pilot (PCP)](https://pcp.io), a system performance monitoring toolkit from the Linux Foundation. PCP provides a framework for collecting, archiving, and analyzing system-level performance metrics.
-
-This is an update of the previously stale PR #495646, rebased to current master and updated to the latest stable release 7.2.2 (November 2026).
-
-**Package** (`pkgs/by-name/pc/pcp/package.nix`):
-- Builds from upstream 7.2.2 tag (upstream now tags releases consistently)
-- Feature flags: `withSystemd`, `withPfm`, `withBpf` (default off to avoid LLVM closure), `withSnmp`
-- Three outputs: `out`, `man`, `doc`
-- Five patches for Nix/NixOS compatibility:
-  1. GNUmakefile ownership flags and tmpfiles.d path
-  2. Python libpcp ctypes library discovery
-  3. Python pmapi no-reconnect fix (prevents IPC version table corruption)
-  4. Shell portable pwd detection
-  5. Perl install path fix for absolute prefixes
-- Removes previously removed/archived `pcp` alias (different project)
-
-**NixOS module** (`nixos/modules/services/monitoring/pcp.nix`):
-- `services.pcp.enable` with presets: `standalone` (full suite), `minimal` (pmcd only), `custom`
-- Four services: pmcd (collector daemon), pmlogger (archive logger), pmie (inference engine), pmproxy (REST API gateway)
-- Daily maintenance timers for pmlogger and pmie
-- Configurable PMDA registration, firewall rules, IP filtering, and systemd hardening
-- BCC PMDA support with appropriate capability grants
-
-**NixOS test** (`nixos/tests/pcp.nix`):
-- Starts pmcd and pmproxy, verifies ports 44321/44322, queries kernel metrics via `pminfo`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-> Co-Authored-By: OpenCode (Nemotron 3 Ultra) <noreply@opencode.ai>
-
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590676
-base-commit: 471c4206aa94b4e64d02031d48f18e9e740ca646
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/monitoring/pcp.nix     | 429 ++++++++++++++++++
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/pcp.nix                           |  27 ++
+ .../pc/pcp/gnumakefile-nix-fixes.patch        |  57 +++
+ pkgs/by-name/pc/pcp/package.nix               | 325 +++++++++++++
+ .../pc/pcp/perl-install-path-fix.patch        |  56 +++
+ pkgs/by-name/pc/pcp/python-libpcp-nix.patch   | 118 +++++
+ .../pc/pcp/python-pmapi-no-reconnect.patch    |  28 ++
+ pkgs/by-name/pc/pcp/shell-portable-pwd.patch  | 138 ++++++
+ pkgs/top-level/aliases.nix                    |   1 -
+ 11 files changed, 1180 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/services/monitoring/pcp.nix
+ create mode 100644 nixos/tests/pcp.nix
+ create mode 100644 pkgs/by-name/pc/pcp/gnumakefile-nix-fixes.patch
+ create mode 100644 pkgs/by-name/pc/pcp/package.nix
+ create mode 100644 pkgs/by-name/pc/pcp/perl-install-path-fix.patch
+ create mode 100644 pkgs/by-name/pc/pcp/python-libpcp-nix.patch
+ create mode 100644 pkgs/by-name/pc/pcp/python-pmapi-no-reconnect.patch
+ create mode 100644 pkgs/by-name/pc/pcp/shell-portable-pwd.patch
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 7ed613ef87f0..d957fdca8619 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1042,6 +1042,7 @@
+   ./services/monitoring/opentelemetry-collector.nix
+   ./services/monitoring/osquery.nix
+   ./services/monitoring/parsedmarc.nix
++  ./services/monitoring/pcp.nix
+   ./services/monitoring/perses.nix
+   ./services/monitoring/pgscv.nix
+   ./services/monitoring/prometheus/alertmanager-gotify-bridge.nix
+diff --git a/nixos/modules/services/monitoring/pcp.nix b/nixos/modules/services/monitoring/pcp.nix
+new file mode 100644
+index 000000000000..b27dc8c52f2c
+--- /dev/null
++++ b/nixos/modules/services/monitoring/pcp.nix
+@@ -0,0 +1,429 @@
++{
++  config,
++  pkgs,
++  lib,
++  ...
++}:
++let
++  cfg = config.services.pcp;
++
++  pcpConf = "${cfg.package}/share/pcp/etc/pcp.conf";
++  pcpDir = "${cfg.package}/share/pcp";
++
++  # PMDA domain numbers
++  pmdaDomains = {
++    pmcd = 2;
++    linux = 60;
++  };
++
++  # Well-known ports
++  ports = {
++    pmcd = 44321;
++    pmproxy = 44322;
++  };
++
++  # Standard paths
++  paths = {
++    logDir = "/var/log/pcp";
++    varDir = "/var/lib/pcp";
++    tmpDir = "/var/lib/pcp/tmp";
++    runDir = "/run/pcp";
++    archiveDir = "/var/log/pcp/pmlogger";
++  };
++
++  pmdaEntries = lib.concatStringsSep "\n" (
++    lib.mapAttrsToList (
++      name: pmda:
++      if pmda.type == "dso" then
++        "${name}\t${toString pmda.domain}\tdso\t${pmda.init}\t${pmda.path}"
++      else
++        "${name}\t${toString pmda.domain}\t${pmda.type}\t${pmda.flags}\t${pmda.command}"
++    ) cfg.pmdas
++  );
++
++  pmcdConf = pkgs.writeText "pmcd.conf" ''
++    #
++    # Performance Co-Pilot PMDA Configuration
++    # Generated by NixOS - do not edit directly
++    #
++    # Format: name domain_id type init_func/flags path/command
++    #
++
++    # --- Base Platform PMDAs ---
++    # Linux kernel metrics (DSO for performance)
++    linux	${toString pmdaDomains.linux}	dso	linux_init	${cfg.package}/var/lib/pcp/pmdas/linux/pmda_linux.so
++
++    # PMCD internal metrics (DSO)
++    pmcd	${toString pmdaDomains.pmcd}	dso	pmcd_init	${cfg.package}/var/lib/pcp/pmdas/pmcd/pmda_pmcd.so
++
++    ${lib.optionalString (pmdaEntries != "") ''
++      # --- Additional PMDAs ---
++      ${pmdaEntries}
++    ''}
++  '';
++
++  pcpEnv = {
++    PCP_CONF = pcpConf;
++    PCP_DIR = pcpDir;
++    PCP_PMCDCONF_PATH = "/etc/pcp/pmcd/pmcd.conf";
++    PCP_LOG_DIR = paths.logDir;
++    PCP_VAR_DIR = paths.varDir;
++    PCP_TMP_DIR = paths.tmpDir;
++    PCP_RUN_DIR = paths.runDir;
++    PCP_ARCHIVE_DIR = paths.archiveDir;
++    PWDCMND = "pwd";
++  };
++
++  baseHardening = {
++    PrivateTmp = true;
++    ProtectHome = true;
++    ProtectControlGroups = true;
++    ProtectKernelModules = true;
++    NoNewPrivileges = true;
++    RestrictRealtime = true;
++    LockPersonality = true;
++  };
++
++  hasBccPmda = cfg.pmdas ? bcc;
++
++  pmcdHardening = lib.recursiveUpdate baseHardening (
++    lib.optionalAttrs (cfg.relaxedPermissions || hasBccPmda) (
++      {
++        CapabilityBoundingSet =
++          lib.optionals cfg.relaxedPermissions [
++            "CAP_DAC_READ_SEARCH"
++            "CAP_SYS_PTRACE"
++          ]
++          ++ lib.optionals hasBccPmda [
++            "CAP_SYS_ADMIN"
++            "CAP_BPF"
++            "CAP_PERFMON"
++            "CAP_SYS_PTRACE"
++            "CAP_DAC_READ_SEARCH"
++          ];
++      }
++      // lib.optionalAttrs hasBccPmda {
++        AmbientCapabilities = [
++          "CAP_SYS_ADMIN"
++          "CAP_BPF"
++          "CAP_PERFMON"
++          "CAP_SYS_PTRACE"
++          "CAP_DAC_READ_SEARCH"
++        ];
++        NoNewPrivileges = false;
++      }
++    )
++  );
++
++  pmproxyHardening = baseHardening;
++
++  ipFiltering = lib.optionalAttrs (cfg.allowedNetworks != [ ]) {
++    IPAddressAllow = cfg.allowedNetworks;
++    IPAddressDeny = "any";
++  };
++
++  servicePath = [
++    pkgs.coreutils
++    pkgs.gawk
++    pkgs.gnused
++    pkgs.gnugrep
++    pkgs.hostname
++    pkgs.findutils
++    pkgs.util-linux
++    pkgs.procps
++    cfg.package
++  ];
++in
++{
++  options.services.pcp = {
++    enable = lib.mkEnableOption "Performance Co-Pilot monitoring services";
++
++    package = lib.mkPackageOption pkgs "pcp" { };
++
++    preset = lib.mkOption {
++      type = lib.types.enum [
++        "standalone"
++        "minimal"
++        "custom"
++      ];
++      default = "standalone";
++      description = ''
++        Deployment preset:
++        - standalone: Full PCP suite (pmcd + pmlogger + pmie + pmproxy)
++        - minimal: Only pmcd (for remote collection targets)
++        - custom: Manually configure each component
++      '';
++    };
++
++    pmlogger.enable = lib.mkOption {
++      type = lib.types.bool;
++      default = cfg.preset == "standalone";
++      defaultText = lib.literalExpression ''config.services.pcp.preset == "standalone"'';
++      description = "Enable pmlogger (archive logger).";
++    };
++
++    pmie.enable = lib.mkOption {
++      type = lib.types.bool;
++      default = cfg.preset == "standalone";
++      defaultText = lib.literalExpression ''config.services.pcp.preset == "standalone"'';
++      description = "Enable pmie (inference engine).";
++    };
++
++    pmproxy.enable = lib.mkOption {
++      type = lib.types.bool;
++      default = cfg.preset == "standalone";
++      defaultText = lib.literalExpression ''config.services.pcp.preset == "standalone"'';
++      description = "Enable pmproxy (REST API gateway).";
++    };
++
++    allowedNetworks = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
++      default = [ ];
++      example = [
++        "10.177.0.0/24"
++        "127.0.0.0/8"
++      ];
++      description = "IP ranges allowed to connect to pmcd/pmproxy.";
++    };
++
++    openFirewall = lib.mkOption {
++      type = lib.types.bool;
++      default = true;
++      description = "Automatically open firewall ports for enabled services.";
++    };
++
++    relaxedPermissions = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = ''
++        Enable additional capabilities for pmcd to collect more metrics.
++        When true, grants CAP_DAC_READ_SEARCH and CAP_SYS_PTRACE for
++        pmdaproc and other introspective PMDAs.
++        When false (default), pmcd runs with minimal privileges.
++      '';
++    };
++
++    pmdas = lib.mkOption {
++      type = lib.types.attrsOf (
++        lib.types.submodule {
++          options = {
++            domain = lib.mkOption {
++              type = lib.types.int;
++              description = "PMDA domain number (unique identifier, 0-511).";
++            };
++            type = lib.mkOption {
++              type = lib.types.enum [
++                "dso"
++                "pipe"
++                "socket"
++              ];
++              default = "pipe";
++              description = "PMDA type: dso (shared library), pipe (spawned process), socket (daemon).";
++            };
++            flags = lib.mkOption {
++              type = lib.types.str;
++              default = "binary";
++              description = "PMDA flags (e.g., 'binary', 'binary notready').";
++            };
++            command = lib.mkOption {
++              type = lib.types.str;
++              default = "";
++              description = "For pipe/socket PMDAs: command to execute.";
++            };
++            init = lib.mkOption {
++              type = lib.types.nullOr lib.types.str;
++              default = null;
++              description = "For DSO PMDAs: init function name.";
++            };
++            path = lib.mkOption {
++              type = lib.types.nullOr lib.types.str;
++              default = null;
++              description = "For DSO PMDAs: path to shared library.";
++            };
++          };
++        }
++      );
++      default = { };
++      description = ''
++        Additional PMDAs to register with pmcd.
++        These are added to pmcd.conf alongside the base platform PMDAs.
++      '';
++      example = lib.literalExpression ''
++        {
++          bcc = {
++            domain = 149;
++            type = "pipe";
++            flags = "binary notready";
++            command = "pmpython ''${cfg.package}/libexec/pcp/pmdas/bcc/pmdabcc.python -d 149";
++          };
++        }
++      '';
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++
++    users.users.pcp = {
++      isSystemUser = true;
++      group = "pcp";
++      description = "Performance Co-Pilot daemon user";
++    };
++    users.groups.pcp = { };
++
++    environment.variables = pcpEnv;
++
++    systemd.tmpfiles.rules = [
++      "d /var/lib/pcp          0755 pcp pcp -"
++      "d /var/lib/pcp/tmp      0775 pcp pcp -"
++      "d /var/log/pcp          0755 pcp pcp -"
++      "d /var/log/pcp/pmcd     0755 root root -"
++      "d /var/log/pcp/pmlogger 0775 pcp pcp -"
++      "d /var/log/pcp/pmie     0775 pcp pcp -"
++      "d /var/log/pcp/pmproxy  0775 pcp pcp -"
++      "d /run/pcp              0775 pcp pcp -"
++      "L+ /var/lib/pcp/pmns    - - - - ${cfg.package}/var/lib/pcp/pmns"
++      "L+ /var/lib/pcp/pmdas   - - - - ${cfg.package}/var/lib/pcp/pmdas"
++      "L+ /var/lib/pcp/pmcd    - - - - ${cfg.package}/var/lib/pcp/pmcd"
++      "d  /var/lib/pcp/config              0755 pcp pcp -"
++      "L+ /var/lib/pcp/config/derived      - - - - ${cfg.package}/var/lib/pcp/config/derived"
++      "L+ /var/lib/pcp/config/pmafm        - - - - ${cfg.package}/var/lib/pcp/config/pmafm"
++      "L+ /var/lib/pcp/config/pmieconf     - - - - ${cfg.package}/var/lib/pcp/config/pmieconf"
++      "L+ /var/lib/pcp/config/pmlogconf    - - - - ${cfg.package}/var/lib/pcp/config/pmlogconf"
++      "L+ /var/lib/pcp/config/pmlogredact  - - - - ${cfg.package}/var/lib/pcp/config/pmlogredact"
++      "L+ /var/lib/pcp/config/pmlogrewrite - - - - ${cfg.package}/var/lib/pcp/config/pmlogrewrite"
++      "d  /var/lib/pcp/config/pmda         0775 pcp pcp -"
++      "d  /var/lib/pcp/config/pmie         0775 pcp pcp -"
++      "d  /var/lib/pcp/config/pmlogger     0775 pcp pcp -"
++      "L+ /var/lib/pcp/config/pmlogger/config.pmstat  - - - - ${cfg.package}/var/lib/pcp/config/pmlogger/config.pmstat"
++      "L+ /var/lib/pcp/config/pmlogger/options.pmstat - - - - ${cfg.package}/var/lib/pcp/config/pmlogger/options.pmstat"
++      "L+ /etc/pcp.conf        - - - - ${cfg.package}/share/pcp/etc/pcp.conf"
++      "L+ /etc/pcp.env         - - - - ${cfg.package}/share/pcp/etc/pcp.env"
++      "d  /etc/pcp             0755 root root -"
++      "d  /etc/pcp/pmcd        0755 root root -"
++      "C  /etc/pcp/pmcd/pmcd.conf 0644 root root - ${pmcdConf}"
++      "L+ /etc/pcp/labels      - - - - ${cfg.package}/share/pcp/etc/pcp/labels"
++      "L+ /etc/pcp/pmie        - - - - ${cfg.package}/share/pcp/etc/pcp/pmie"
++      "L+ /etc/pcp/pmlogger    - - - - ${cfg.package}/share/pcp/etc/pcp/pmlogger"
++      "L+ /etc/pcp/pmproxy     - - - - ${cfg.package}/share/pcp/etc/pcp/pmproxy"
++      "L+ /etc/pcp/derived     - - - - ${cfg.package}/share/pcp/etc/pcp/derived"
++    ];
++
++    systemd.services.pmcd = {
++      description = "Performance Co-Pilot Collector Daemon";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++      wants = [ "network.target" ];
++      environment = pcpEnv;
++      serviceConfig = {
++        Type = if hasBccPmda then "simple" else "forking";
++        ExecStart = "${cfg.package}/libexec/pcp/bin/pmcd" + lib.optionalString hasBccPmda " -f -q 60 -t 30";
++        Restart = "on-failure";
++        RuntimeDirectory = "pcp";
++        StateDirectory = "pcp";
++      }
++      // lib.optionalAttrs (!hasBccPmda) {
++        PIDFile = "/run/pcp/pmcd.pid";
++      }
++      // lib.optionalAttrs hasBccPmda {
++        TimeoutStartSec = "300";
++      }
++      // pmcdHardening
++      // ipFiltering;
++    };
++
++    systemd.services.pmlogger = lib.mkIf cfg.pmlogger.enable {
++      description = "Performance Co-Pilot Archive Logger";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "pmcd.service" ];
++      bindsTo = [ "pmcd.service" ];
++      environment = pcpEnv;
++      path = servicePath;
++      serviceConfig = {
++        Type = "oneshot";
++        RemainAfterExit = true;
++        ExecStart = "${cfg.package}/libexec/pcp/bin/pmlogger_check -V";
++        ExecStop = "${cfg.package}/libexec/pcp/bin/pmlogger_check -s -V";
++        User = "pcp";
++        Group = "pcp";
++        StateDirectory = "pcp";
++        LogsDirectory = "pcp/pmlogger";
++        TimeoutStartSec = "120";
++      };
++    };
++
++    systemd.services.pmie = lib.mkIf cfg.pmie.enable {
++      description = "Performance Co-Pilot Inference Engine";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "pmcd.service" ];
++      bindsTo = [ "pmcd.service" ];
++      environment = pcpEnv;
++      path = servicePath;
++      serviceConfig = {
++        Type = "forking";
++        ExecStart = "${cfg.package}/libexec/pcp/bin/pmie_check";
++        Restart = "on-failure";
++        User = "pcp";
++        Group = "pcp";
++        StateDirectory = "pcp";
++        LogsDirectory = "pcp/pmie";
++      };
++    };
++
++    systemd.services.pmproxy = lib.mkIf cfg.pmproxy.enable {
++      description = "Performance Co-Pilot REST API Proxy";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "pmcd.service" ];
++      bindsTo = [ "pmcd.service" ];
++      environment = pcpEnv;
++      serviceConfig = {
++        Type = "forking";
++        ExecStart = "${cfg.package}/libexec/pcp/bin/pmproxy";
++        PIDFile = "/run/pcp/pmproxy.pid";
++        Restart = "on-failure";
++      }
++      // pmproxyHardening
++      // ipFiltering;
++    };
++
++    systemd.timers.pmlogger-daily = lib.mkIf cfg.pmlogger.enable {
++      wantedBy = [ "timers.target" ];
++      timerConfig = {
++        OnCalendar = "*-*-* 00:10:00";
++        Persistent = true;
++      };
++    };
++    systemd.services.pmlogger-daily = lib.mkIf cfg.pmlogger.enable {
++      description = "PCP Logger Daily Maintenance";
++      environment = pcpEnv;
++      path = servicePath;
++      serviceConfig = {
++        Type = "oneshot";
++        ExecStart = "${cfg.package}/libexec/pcp/bin/pmlogger_daily";
++      };
++    };
++
++    systemd.timers.pmie-daily = lib.mkIf cfg.pmie.enable {
++      wantedBy = [ "timers.target" ];
++      timerConfig = {
++        OnCalendar = "*-*-* 00:08:00";
++        Persistent = true;
++      };
++    };
++    systemd.services.pmie-daily = lib.mkIf cfg.pmie.enable {
++      description = "PCP Inference Engine Daily Maintenance";
++      environment = pcpEnv;
++      path = servicePath;
++      serviceConfig = {
++        Type = "oneshot";
++        ExecStart = "${cfg.package}/libexec/pcp/bin/pmie_daily";
++      };
++    };
++
++    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall (
++      [ ports.pmcd ] ++ lib.optional cfg.pmproxy.enable ports.pmproxy
++    );
++  };
++
++  meta.maintainers = [ lib.maintainers.randomizedcoder ];
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 638afcb5f721..de3dc2c26654 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1234,6 +1234,7 @@ in
+   pass-secret-service = runTest ./pass-secret-service.nix;
+   password-option-override-ordering = runTest ./password-option-override-ordering.nix;
+   patroni = handleTestOn [ "x86_64-linux" ] ./patroni.nix { };
++  pcp = runTest ./pcp.nix;
+   pcsclite = runTest ./pcsclite.nix;
+   pdfding = import ./web-apps/pdfding {
+     inherit (pkgs) lib;
+diff --git a/nixos/tests/pcp.nix b/nixos/tests/pcp.nix
+new file mode 100644
+index 000000000000..a9fa09e318b2
+--- /dev/null
++++ b/nixos/tests/pcp.nix
+@@ -0,0 +1,27 @@
++{ lib, ... }:
++{
++  name = "pcp";
++  # meta.maintainers = with lib.maintainers; [ randomizedcoder ];
++
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      services.pcp = {
++        enable = true;
++        preset = "custom";
++        pmlogger.enable = false;
++        pmie.enable = false;
++        pmproxy.enable = true;
++      };
++    };
++
++  testScript = ''
++    machine.wait_for_unit("multi-user.target")
++    machine.wait_for_unit("pmcd.service")
++    machine.wait_for_unit("pmproxy.service")
++    machine.wait_for_open_port(44321)
++    machine.wait_for_open_port(44322)
++    machine.succeed("pminfo -f kernel.all.load")
++    machine.succeed("pminfo -h localhost kernel.all.cpu.user")
++  '';
++}
+diff --git a/pkgs/by-name/pc/pcp/gnumakefile-nix-fixes.patch b/pkgs/by-name/pc/pcp/gnumakefile-nix-fixes.patch
+new file mode 100644
+index 000000000000..182b268a8f0a
+--- /dev/null
++++ b/pkgs/by-name/pc/pcp/gnumakefile-nix-fixes.patch
+@@ -0,0 +1,57 @@
++From: Nix Packaging
++Subject: Fix GNUmakefile for Nix build environment
++
++This patch makes three changes to GNUmakefile for Nix compatibility:
++
++1. Remove -o $(PCP_USER) -g $(PCP_GROUP) ownership flags from install commands.
++   The Nix sandbox cannot change file ownership (requires root). The NixOS
++   module handles proper ownership at activation time.
++
++2. Change the tmpfiles.d installation path from /usr/lib/tmpfiles.d to
++   $(PCP_SHARE_DIR)/tmpfiles.d. On NixOS, /usr/lib doesn't exist and we
++   need to install to the package output directory.
++
++3. Comment out 'SUBDIRS += qa' to skip testsuite installation. The QA suite
++   has thousands of scripts that significantly slow builds due to shebang
++   patching, and tests require a running pmcd daemon anyway.
++
++These changes improve portability and would benefit other non-FHS systems.
++
++--- a/GNUmakefile
+++++ b/GNUmakefile
++@@ -38,7 +38,8 @@ LDIRDIRT = pcp-[0-9]*.[0-9]*.[0-9]*  pcp-*-[0-9]*.[0-9]*.[0-9]*
++
++ SUBDIRS = vendor src
++ ifneq ($(TARGET_OS),mingw)
++-SUBDIRS += qa
+++# SUBDIRS += qa  # Disabled for Nix - testsuite not needed in package
+++# To run tests, build from source and use: cd qa && ./check
++ endif
++ SUBDIRS += man html images build debian
++
++@@ -80,9 +81,9 @@ endif
++ 	$(INSTALL) -m 755 -d $(PCP_PMNSADM_DIR)
++ 	$(INSTALL) -m 755 -d $(PCP_PMDASADM_DIR)
++ 	$(INSTALL) -m 755 -d $(PCP_SERVICES_DIR)
++-	$(INSTALL) -m 775 -o $(PCP_USER) -g $(PCP_GROUP) -d $(PCP_TMP_DIR)
+++	$(INSTALL) -m 775 -d $(PCP_TMP_DIR)
++ ifeq "$(ENABLE_SYSTEMD)" "true"
++-	# this works if PCP_RUN_DIR (and friends) are within a tmpfs that
+++	# This works if PCP_RUN_DIR (and friends) are within a tmpfs that
++ 	# is mounted empty on re-boot and managed by systemd-tmpfiles(8)
++-	$(INSTALL) -m 644 tmpfiles.init.setup /usr/lib/tmpfiles.d/pcp-reboot-init.conf
+++	$(INSTALL) -m 644 tmpfiles.init.setup $(PCP_SHARE_DIR)/tmpfiles.d/pcp-reboot-init.conf
++ endif
++@@ -102,8 +103,8 @@ endif
++ 	$(INSTALL) -m 755 -d $(PCP_VAR_DIR)/config
++ 	$(INSTALL) -m 755 -d $(PCP_VAR_DIR)/config/pmchart
++ 	$(INSTALL) -m 755 -d $(PCP_VAR_DIR)/config/pmieconf
++ 	$(INSTALL) -m 755 -d $(PCP_VAR_DIR)/config/pmlogconf
++-	$(INSTALL) -m 775 -o $(PCP_USER) -g $(PCP_GROUP) -d $(PCP_VAR_DIR)/config/pmda
++-	$(INSTALL) -m 775 -o $(PCP_USER) -g $(PCP_GROUP) -d $(PCP_LOG_DIR)
+++	$(INSTALL) -m 775 -d $(PCP_VAR_DIR)/config/pmda
+++	$(INSTALL) -m 775 -d $(PCP_LOG_DIR)
++ 	$(INSTALL) -m 755 -d $(PCP_PMDAS_DIR)
++ 	$(INSTALL) -m 755 -d $(PCP_DOC_DIR)
++ 	$(INSTALL) -m 755 -d $(PCP_DEMOS_DIR)
++
+diff --git a/pkgs/by-name/pc/pcp/package.nix b/pkgs/by-name/pc/pcp/package.nix
+new file mode 100644
+index 000000000000..f5fcbf1a50e4
+--- /dev/null
++++ b/pkgs/by-name/pc/pcp/package.nix
+@@ -0,0 +1,325 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoconf,
++  automake,
++  pkg-config,
++  bison,
++  flex,
++  which,
++  perl,
++  python3,
++  makeWrapper,
++  binutils,
++  zlib,
++  ncurses,
++  readline,
++  openssl,
++  libuv,
++  cyrus_sasl,
++  inih,
++  xz,
++  rrdtool,
++  avahi,
++  lvm2,
++  systemd,
++  libpfm,
++  libbpf,
++  bcc,
++  elfutils,
++  net-snmp,
++  llvmPackages,
++  perlPackages,
++  nixosTests,
++  withSystemd ? stdenv.hostPlatform.isLinux,
++  withPfm ? stdenv.hostPlatform.isLinux,
++  withBpf ? false,
++  withSnmp ? true,
++}:
++
++stdenv.mkDerivation {
++  pname = "pcp";
++  version = "7.1.1-unstable-2026-03-28";
++
++  # Upstream does not tag releases consistently, so we pin to a specific commit.
++  # NOTE: upstream has a flake.nix with package and NixOS module definitions:
++  # https://github.com/performancecopilot/pcp/blob/main/flake.nix
++  # For standalone use, `nix run github:performancecopilot/pcp` may be simpler.
++  src = fetchFromGitHub {
++    owner = "performancecopilot";
++    repo = "pcp";
++    rev = "fd1045aabffa72f9ad2ff3aa3372993ab767a7a3";
++    hash = "sha256-N+W+WqJTYqffFIEWOzWqF5Qz3picu1OPcxb3SHpqlfA=";
++  };
++
++  outputs = [
++    "out"
++    "man"
++    "doc"
++  ];
++
++  nativeBuildInputs = [
++    autoconf
++    automake
++    pkg-config
++    bison
++    flex
++    which
++    perl
++    python3
++    python3.pkgs.setuptools
++    makeWrapper
++    binutils
++  ]
++  ++ lib.optionals withBpf [
++    llvmPackages.clang
++    llvmPackages.llvm
++  ];
++
++  buildInputs = [
++    zlib
++    ncurses
++    readline
++    openssl
++    libuv
++    cyrus_sasl
++    inih
++    xz
++    python3
++    perl
++    rrdtool
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    avahi
++    lvm2
++  ]
++  ++ lib.optionals withSystemd [
++    systemd
++  ]
++  ++ lib.optionals withPfm [
++    libpfm
++  ]
++  ++ lib.optionals withBpf [
++    libbpf
++    bcc
++    elfutils
++  ]
++  ++ lib.optionals withSnmp [
++    net-snmp
++  ]
++  ++ [
++    python3.pkgs.requests
++    perlPackages.JSON
++    perlPackages.LWP
++  ];
++
++  configureFlags = lib.concatLists [
++    [
++      "--prefix=${placeholder "out"}"
++      "--sysconfdir=${placeholder "out"}/etc"
++      "--localstatedir=${placeholder "out"}/var"
++      "--with-rcdir=${placeholder "out"}/etc/init.d"
++      "--with-tmpdir=/tmp"
++      "--with-logdir=${placeholder "out"}/var/log/pcp"
++      "--with-rundir=/run/pcp"
++    ]
++    [
++      "--with-user=pcp"
++      "--with-group=pcp"
++    ]
++    [
++      "--with-make=make"
++      "--with-tar=tar"
++      "--with-python3=${lib.getExe python3}"
++    ]
++    [
++      "--with-perl=yes"
++      "--with-threads=yes"
++    ]
++    [
++      "--with-secure-sockets=yes"
++      "--with-transparent-decompression=yes"
++    ]
++    (if stdenv.hostPlatform.isLinux then [ "--with-discovery=yes" ] else [ "--with-discovery=no" ])
++    [
++      "--with-dstat-symlink=no"
++      "--with-pmdamongodb=no"
++      "--with-pmdamysql=no"
++      "--with-pmdanutcracker=no"
++      "--with-qt=no"
++      "--with-infiniband=no"
++      "--with-selinux=no"
++    ]
++    (if withSystemd then [ "--with-systemd=yes" ] else [ "--with-systemd=no" ])
++    (if withPfm then [ "--with-perfevent=yes" ] else [ "--with-perfevent=no" ])
++    (
++      if withBpf then
++        [
++          "--with-pmdabcc=yes"
++          "--with-pmdabpf=yes"
++          "--with-pmdabpftrace=yes"
++        ]
++      else
++        [
++          "--with-pmdabcc=no"
++          "--with-pmdabpf=no"
++          "--with-pmdabpftrace=no"
++        ]
++    )
++    (if stdenv.hostPlatform.isLinux then [ "--with-devmapper=yes" ] else [ "--with-devmapper=no" ])
++    (if withSnmp then [ "--with-pmdasnmp=yes" ] else [ "--with-pmdasnmp=no" ])
++  ];
++
++  patches = [
++    ./gnumakefile-nix-fixes.patch
++    ./python-libpcp-nix.patch
++    ./python-pmapi-no-reconnect.patch
++    ./shell-portable-pwd.patch
++    ./perl-install-path-fix.patch
++  ];
++
++  postPatch = ''
++    patchShebangs src build configure scripts man
++    for f in src/pmdas/bind2/mk.rewrite \
++             src/pmdas/jbd2/mk.rewrite \
++             src/pmdas/linux/mk.rewrite \
++             src/pmdas/linux_proc/mk.rewrite; do
++      if [ -f "$f" ]; then
++        substituteInPlace "$f" --replace-quiet '/var/tmp' "$TMPDIR"
++      fi
++    done
++  '';
++
++  preConfigure = ''
++    export AR="${stdenv.cc.bintools.bintools}/bin/ar"
++  '';
++
++  hardeningDisable = lib.optionals withBpf [ "zerocallusedregs" ];
++  BPF_CFLAGS = lib.optionalString withBpf "-fno-stack-protector -Wno-error=unused-command-line-argument";
++  CLANG = lib.optionalString withBpf (lib.getExe llvmPackages.clang);
++  AR = "${stdenv.cc.bintools.bintools}/bin/ar";
++
++  SYSTEMD_SYSTEMUNITDIR = lib.optionalString withSystemd "${placeholder "out"}/lib/systemd/system";
++  SYSTEMD_TMPFILESDIR = lib.optionalString withSystemd "${placeholder "out"}/lib/tmpfiles.d";
++  SYSTEMD_SYSUSERSDIR = lib.optionalString withSystemd "${placeholder "out"}/lib/sysusers.d";
++
++  postInstall = ''
++    (
++      cd $out/var/lib/pcp/pmns
++      export PCP_DIR=$out
++      export PCP_CONF=$out/etc/pcp.conf
++      . $out/etc/pcp.env
++      $out/libexec/pcp/bin/pmnsmerge -a \
++        $(ls $out/libexec/pcp/pmns/root_* | sort) \
++        root
++    )
++    rm -rf $out/var/{run,log} $out/var/lib/pcp/tmp || true
++    rm -f $out/var/lib/pcp/config/derived/mssql.conf || true
++    if [ -d "$out/etc" ]; then
++      mkdir -p $out/share/pcp/etc
++      mv $out/etc/* $out/share/pcp/etc/
++      rmdir $out/etc || true
++      substituteInPlace $out/share/pcp/etc/pcp.conf \
++        --replace-quiet "$out/etc/pcp" "$out/share/pcp/etc/pcp" \
++        --replace-quiet "$out/etc/sysconfig" "$out/share/pcp/etc/sysconfig" \
++        --replace-quiet "PCP_ETC_DIR=$out/etc" "PCP_ETC_DIR=$out/share/pcp/etc"
++      find $out/var/lib/pcp -type l | while read link; do
++        target=$(readlink "$link")
++        if [[ "$target" == *"/etc/pcp/"* ]]; then
++          suffix="''${target#*/etc/pcp/}"
++          rm "$link"
++          ln -sf "$out/share/pcp/etc/pcp/$suffix" "$link"
++        fi
++      done
++    fi
++    for broken_link in "$out/share/pcp/etc/pcp/pm"{search/pmsearch,series/pmseries}.conf; do
++      [[ -L "$broken_link" ]] && rm "$broken_link" && \
++        ln -sf "$out/share/pcp/etc/pcp/pmproxy/pmproxy.conf" "$broken_link"
++    done
++    if [[ -L "$out/share/pcp/etc/pcp/pmcd/rc.local" ]]; then
++      rm "$out/share/pcp/etc/pcp/pmcd/rc.local"
++      ln -sf "$out/libexec/pcp/services/local" "$out/share/pcp/etc/pcp/pmcd/rc.local"
++    fi
++    for procconf in $out/share/pcp/etc/pcp/derived/proc.conf $out/var/lib/pcp/config/derived/proc.conf; do
++      if [ -f "$procconf" ]; then
++        sed -i -e 's/novalue(type=u64, semantics=counter, units=Kbyte, indom=157\.2)/novalue(type=u64,semantics=counter,units=Kbyte)/g' \
++               -e 's/novalue(type=u64,semantics=counter,units=Kbyte,indom=157\.2)/novalue(type=u64,semantics=counter,units=Kbyte)/g' "$procconf"
++      fi
++    done
++    for pmda_dir in $out/libexec/pcp/pmdas/*/; do
++      for pyfile in "$pmda_dir"*.python; do
++        if [ -f "$pyfile" ]; then
++          base=$(basename "$pyfile" .python)
++          pylink="$pmda_dir$base.py"
++          if [ ! -e "$pylink" ]; then
++            ln -s "$(basename "$pyfile")" "$pylink"
++          fi
++        fi
++      done
++    done
++    find $out/libexec/pcp/pmdas -name "*.python" -type f 2>/dev/null | while read pyfile; do
++      base=$(basename "$pyfile" .python)
++      pylink="$(dirname "$pyfile")/$base.py"
++      if [ ! -e "$pylink" ]; then
++        ln -s "$(basename "$pyfile")" "$pylink"
++      fi
++    done
++    find $out/var/lib/pcp/pmdas -name "*.python" -type l 2>/dev/null | while read pyfile; do
++      base=$(basename "$pyfile" .python)
++      pylink="$(dirname "$pyfile")/$base.py"
++      if [ ! -e "$pylink" ]; then
++        ln -s "$(basename "$pyfile")" "$pylink"
++      fi
++    done
++    if [ -d "$out/share/man" ]; then
++      mkdir -p $man/share
++      mv $out/share/man $man/share/
++    fi
++    for docdir in $out/share/doc/pcp*; do
++      if [ -d "$docdir" ]; then
++        mkdir -p $doc/share/doc
++        mv "$docdir" $doc/share/doc/
++      fi
++    done
++  '';
++
++  postFixup = ''
++    for script in $out/libexec/pcp/bin/pcp-*; do
++      if head -1 "$script" 2>/dev/null | grep -q python; then
++        wrapProgram "$script" \
++          --set PCP_DIR "$out/share/pcp" \
++          --prefix PYTHONPATH : "$out/lib/${python3.libPrefix}/site-packages" \
++          --prefix LD_LIBRARY_PATH : "$out/lib"
++      fi
++    done
++    if [ -f "$out/bin/pmpython" ]; then
++      wrapProgram "$out/bin/pmpython" \
++        --set PCP_DIR "$out/share/pcp" \
++        --prefix PYTHONPATH : "$out/lib/${python3.libPrefix}/site-packages" \
++        --prefix LD_LIBRARY_PATH : "$out/lib"
++    fi
++    if [ -f "$out/bin/pcp" ]; then
++      wrapProgram "$out/bin/pcp" \
++        --set PCP_DIR "$out/share/pcp" \
++        --prefix PYTHONPATH : "$out/lib/${python3.libPrefix}/site-packages" \
++        --prefix LD_LIBRARY_PATH : "$out/lib"
++    fi
++  '';
++
++  doCheck = false;
++  enableParallelBuilding = true;
++
++  passthru.tests = {
++    inherit (nixosTests) pcp;
++  };
++
++  meta = {
++    description = "Performance Co-Pilot - system performance monitoring toolkit";
++    homepage = "https://pcp.io";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ randomizedcoder ];
++    mainProgram = "pminfo";
++  };
++}
+diff --git a/pkgs/by-name/pc/pcp/perl-install-path-fix.patch b/pkgs/by-name/pc/pcp/perl-install-path-fix.patch
+new file mode 100644
+index 000000000000..ef4f15a8b792
+--- /dev/null
++++ b/pkgs/by-name/pc/pcp/perl-install-path-fix.patch
+@@ -0,0 +1,56 @@
++From: Nix Packaging <nix@nixos.org>
++Subject: [PATCH] build: fix Perl install path for absolute prefixes
++
++When PERL_INSTALL_BASE is an absolute path (e.g., /nix/store/xxx) and
++DIST_ROOT is empty, the path concatenation "$$DIST_ROOT/$(PERL_INSTALL_BASE)"
++creates "//nix/store/xxx" (double slash), causing find commands to fail.
++
++Since PERL_INSTALL_BASE is derived from --prefix and always starts with /,
++remove the redundant / in the concatenation. This affects both the Gentoo
++and default (RPM-based) packaging code paths in PERL_GET_FILELIST.
++
++---
++ src/include/builddefs.in | 14 +++++++-------
++ 1 file changed, 7 insertions(+), 7 deletions(-)
++
++--- a/src/include/builddefs.in
+++++ b/src/include/builddefs.in
++@@ -642,9 +642,9 @@ PERL_GET_FILELIST = \
++ 	if [ -s $(2) ]; then rm -f pack.list; \
++ 	else echo "Arrgh ... no files to include in package via $(2), see pack.list"; exit 1; \
++ 	fi; \
++-	find "$$DIST_ROOT/$(PERL_INSTALL_BASE)" -name perllocal.pod -exec rm -f '{}' ';' ; \
++-	find "$$DIST_ROOT/$(PERL_INSTALL_BASE)" -name \*.bs  -exec rm -f '{}' ';' ; \
++-	find "$$DIST_ROOT/$(PERL_INSTALL_BASE)" -name $(3).so -exec chmod 755 '{}' ';'
+++	find "$$DIST_ROOT$(PERL_INSTALL_BASE)" -name perllocal.pod -exec rm -f '{}' ';' ; \
+++	find "$$DIST_ROOT$(PERL_INSTALL_BASE)" -name \*.bs  -exec rm -f '{}' ';' ; \
+++	find "$$DIST_ROOT$(PERL_INSTALL_BASE)" -name $(3).so -exec chmod 755 '{}' ';'
++ else
++ ifeq "$(PACKAGE_DISTRIBUTION)" "freebsd"
++ # FreeBSD Perl packaging is a broken mystery at this point in time
++@@ -661,14 +661,14 @@ endif
++ PERL_GET_FILELIST = \
++ 	$(PERLMAKE) -f Makefile $(1) DESTDIR="$$DIST_ROOT"; \
++-	find "$$DIST_ROOT/$(PERL_INSTALL_BASE)" -name .packlist -exec mv '{}' $(2) ';' ; \
+++	find "$$DIST_ROOT$(PERL_INSTALL_BASE)" -name .packlist -exec mv '{}' $(2) ';' ; \
++ 	if [ -s $(2) ] ; then \
++ 	    $(MANPAGE_SUFFIX) \
++             if [ "$(HAVE_MANPAGES)" = "false" ] ; then \
++ 		sed -e '/.*man[1-9].*/d' -e '/.*3pm.*/d' $(2) >$(2).tmp; \
++ 		mv $(2).tmp $(2); \
++-		find "$$DIST_ROOT/$(PERL_INSTALL_BASE)" -name "*3pm*" -exec rm -rf '{}' ';' ; \
+++		find "$$DIST_ROOT$(PERL_INSTALL_BASE)" -name "*3pm*" -exec rm -rf '{}' ';' ; \
++ 	    fi ;\
++ 	    sed -n -e '/\.bs$$/d' -e 's/\.[0-9]pm$$/&'"$$_sfx/" -e "s@^$$DIST_ROOT@@p" $(2) >$(2).tmp; \
++ 	    mv $(2).tmp $(2); \
++ 	else echo "Arrgh ... no files to include in package via $(2)"; exit 1; \
++ 	fi; \
++-	find "$$DIST_ROOT/$(PERL_INSTALL_BASE)" -name perllocal.pod -exec rm -f '{}' ';' ; \
++-	find "$$DIST_ROOT/$(PERL_INSTALL_BASE)" -name \*.bs  -exec rm -f '{}' ';' ; \
++-	find "$$DIST_ROOT/$(PERL_INSTALL_BASE)" -name $(3).so -exec chmod 755 '{}' ';'
+++	find "$$DIST_ROOT$(PERL_INSTALL_BASE)" -name perllocal.pod -exec rm -f '{}' ';' ; \
+++	find "$$DIST_ROOT$(PERL_INSTALL_BASE)" -name \*.bs  -exec rm -f '{}' ';' ; \
+++	find "$$DIST_ROOT$(PERL_INSTALL_BASE)" -name $(3).so -exec chmod 755 '{}' ';'
++ endif
++ endif
++ endif
+diff --git a/pkgs/by-name/pc/pcp/python-libpcp-nix.patch b/pkgs/by-name/pc/pcp/python-libpcp-nix.patch
+new file mode 100644
+index 000000000000..130037d4764e
+--- /dev/null
++++ b/pkgs/by-name/pc/pcp/python-libpcp-nix.patch
+@@ -0,0 +1,118 @@
++diff --git a/src/python/pcp/mmv.py b/src/python/pcp/mmv.py
++index 57bb7e2292..f2a4b6a73b 100644
++--- a/src/python/pcp/mmv.py
+++++ b/src/python/pcp/mmv.py
++@@ -78,7 +78,22 @@ from ctypes import Structure, POINTER
++ from ctypes import c_int, c_uint, c_long, c_char, c_char_p, c_double, c_void_p
++
++ # Performance Co-Pilot MMV library (C)
++-LIBPCP_MMV = ctypes.CDLL(ctypes.util.find_library("pcp_mmv"))
+++def _find_libpcp_mmv():
+++    """Find libpcp_mmv.so, with fallback for NixOS."""
+++    lib = ctypes.util.find_library("pcp_mmv")
+++    if lib:
+++        return ctypes.CDLL(lib)
+++    import os
+++    ld_path = os.environ.get("LD_LIBRARY_PATH", "")
+++    for path in ld_path.split(":"):
+++        if path:
+++            for libname in ("libpcp_mmv.so", "libpcp_mmv.so.1"):
+++                candidate = os.path.join(path, libname)
+++                if os.path.exists(candidate):
+++                    return ctypes.CDLL(candidate)
+++    return ctypes.CDLL("libpcp_mmv.so")
+++
+++LIBPCP_MMV = _find_libpcp_mmv()
++
++ ##############################################################################
++ #
++diff --git a/src/python/pcp/pmapi.py b/src/python/pcp/pmapi.py
++index 0d98a12121..9a13d8fd04 100644
++--- a/src/python/pcp/pmapi.py
+++++ b/src/python/pcp/pmapi.py
++@@ -116,7 +116,28 @@ from ctypes.util import find_library
++ #
++ # dynamic library loads
++ #
++-LIBPCP = CDLL(find_library("pcp"))
+++def _find_libpcp():
+++    """Find libpcp.so, with fallback for NixOS where find_library uses ldconfig."""
+++    # Try standard find_library first (works on FHS systems)
+++    lib = find_library("pcp")
+++    if lib:
+++        return CDLL(lib)
+++
+++    # Fallback: search LD_LIBRARY_PATH (for NixOS and similar)
+++    # Prefer libpcp.so (symlink to current version) over versioned names
+++    ld_path = os.environ.get("LD_LIBRARY_PATH", "")
+++    for path in ld_path.split(":"):
+++        if not path:
+++            continue
+++        for libname in ("libpcp.so", "libpcp.so.4", "libpcp.so.3"):
+++            candidate = os.path.join(path, libname)
+++            if os.path.exists(candidate):
+++                return CDLL(candidate)
+++
+++    # Last resort: try loading by name (might work if rpath is set)
+++    return CDLL("libpcp.so")
+++
+++LIBPCP = _find_libpcp()
++ libc_name = "c" if sys.platform != "win32" else "msvcrt"
++ LIBC = CDLL(find_library(libc_name))
++
++diff --git a/src/python/pcp/pmda.py b/src/python/pcp/pmda.py
++index 70b5a23a83..43748275eb 100644
++--- a/src/python/pcp/pmda.py
+++++ b/src/python/pcp/pmda.py
++@@ -33,7 +33,22 @@ from ctypes import CDLL, c_int, c_long, c_char_p, c_void_p
++ from ctypes import addressof, byref, POINTER, Structure
++
++ ## Performance Co-Pilot PMDA library (C)
++-LIBPCP_PMDA = CDLL(find_library("pcp_pmda"))
+++def _find_libpcp_pmda():
+++    """Find libpcp_pmda.so, with fallback for NixOS."""
+++    lib = find_library("pcp_pmda")
+++    if lib:
+++        return CDLL(lib)
+++    import os
+++    ld_path = os.environ.get("LD_LIBRARY_PATH", "")
+++    for path in ld_path.split(":"):
+++        if path:
+++            for libname in ("libpcp_pmda.so", "libpcp_pmda.so.3"):
+++                candidate = os.path.join(path, libname)
+++                if os.path.exists(candidate):
+++                    return CDLL(candidate)
+++    return CDLL("libpcp_pmda.so")
+++
+++LIBPCP_PMDA = _find_libpcp_pmda()
++
++
++ ###
++diff --git a/src/python/pcp/pmi.py b/src/python/pcp/pmi.py
++index 7b884c6e50..c9037b3aa3 100644
++--- a/src/python/pcp/pmi.py
+++++ b/src/python/pcp/pmi.py
++@@ -57,7 +57,22 @@ from datetime import datetime, timedelta, tzinfo
++ from math import modf
++
++ # Performance Co-Pilot PMI library (C)
++-LIBPCP_IMPORT = CDLL(find_library("pcp_import"))
+++def _find_libpcp_import():
+++    """Find libpcp_import.so, with fallback for NixOS."""
+++    lib = find_library("pcp_import")
+++    if lib:
+++        return CDLL(lib)
+++    import os
+++    ld_path = os.environ.get("LD_LIBRARY_PATH", "")
+++    for path in ld_path.split(":"):
+++        if path:
+++            for libname in ("libpcp_import.so", "libpcp_import.so.1"):
+++                candidate = os.path.join(path, libname)
+++                if os.path.exists(candidate):
+++                    return CDLL(candidate)
+++    return CDLL("libpcp_import.so")
+++
+++LIBPCP_IMPORT = _find_libpcp_import()
++
++ ##
++ # PMI Log Import Services
+diff --git a/pkgs/by-name/pc/pcp/python-pmapi-no-reconnect.patch b/pkgs/by-name/pc/pcp/python-pmapi-no-reconnect.patch
+new file mode 100644
+index 000000000000..3fb47db63ff5
+--- /dev/null
++++ b/pkgs/by-name/pc/pcp/python-pmapi-no-reconnect.patch
+@@ -0,0 +1,28 @@
++--- a/src/python/pcp/pmapi.py
+++++ b/src/python/pcp/pmapi.py
++@@ -1715,9 +1715,9 @@ class pmContext(object):
++             text = str(errmsg.value.decode())
++             LIBC.free(errmsg)
++             raise pmErr(c_api.PM_ERR_CONV, text)
++-        status = LIBPCP.pmReconnectContext(self.ctx)
++-        if status < 0:
++-            raise pmErr(status)
+++        # Note: pmReconnectContext removed here - calling it after each derived metric
+++        # registration corrupts the IPC version table when connected to pmcd, causing
+++        # subsequent PMNS lookups to fail with PM_ERR_NOPMNS. See NixOS MicroVM testing.
++
++     def pmLoadDerivedConfig(self, fname):
++         """PMAPI - Register derived metric names and definitions from a file
++@@ -1726,9 +1726,9 @@ class pmContext(object):
++         if not isinstance(fname, bytes):
++             fname = fname.encode('utf-8')
++         status = count = LIBPCP.pmLoadDerivedConfig(fname)
++-        if status < 0:
++-            raise pmErr(status)
++-        status = LIBPCP.pmReconnectContext(self.ctx)
+++        # Note: pmReconnectContext removed here - calling it after loading derived
+++        # configs corrupts the IPC version table when connected to pmcd, causing
+++        # subsequent PMNS lookups to fail with PM_ERR_NOPMNS. See NixOS MicroVM testing.
++         if status < 0:
++             raise pmErr(status)
++         return count
+diff --git a/pkgs/by-name/pc/pcp/shell-portable-pwd.patch b/pkgs/by-name/pc/pcp/shell-portable-pwd.patch
+new file mode 100644
+index 000000000000..ff568a97fa7b
+--- /dev/null
++++ b/pkgs/by-name/pc/pcp/shell-portable-pwd.patch
+@@ -0,0 +1,138 @@
++From: Nix Packaging <nix@nixos.org>
++Subject: [PATCH] build: use portable pwd detection with environment override
++
++On systems like NixOS, /bin/pwd does not exist. This patch makes two
++improvements:
++
++1. Check if PWDCMND is already set in the environment before searching,
++   allowing users/systems to override the pwd command path.
++
++2. Use 'pwd' (shell builtin) as the fallback instead of '/bin/pwd'.
++   The shell builtin is POSIX-compliant and supports -P on all modern
++   shells (bash, dash, ksh, zsh).
++
++Affected scripts:
++- src/pmlogger/pmlogger_check.sh
++- src/pmlogger/pmlogger_daily.sh
++- src/pmlogger/pmlogger_janitor.sh
++- src/pmlogger/utilproc.sh
++- src/pmie/pmie_check.sh
++- src/pmie/pmie_daily.sh
++
++---
++ src/pmie/pmie_check.sh           | 4 +++-
++ src/pmie/pmie_daily.sh           | 4 +++-
++ src/pmlogger/pmlogger_check.sh   | 4 +++-
++ src/pmlogger/pmlogger_daily.sh   | 4 +++-
++ src/pmlogger/pmlogger_janitor.sh | 4 +++-
++ src/pmlogger/utilproc.sh         | 3 ++-
++ 6 files changed, 17 insertions(+), 6 deletions(-)
++
++--- a/src/pmie/pmie_check.sh
+++++ b/src/pmie/pmie_check.sh
++@@ -96,12 +96,14 @@ umask 022
++
++ # determine path for pwd command to override shell built-in
++-PWDCMND=`which pwd 2>/dev/null | $PCP_AWK_PROG '
+++# Honor PWDCMND from environment if already set
+++[ -z "$PWDCMND" ] && PWDCMND=`which pwd 2>/dev/null | $PCP_AWK_PROG '
++ BEGIN	    	{ i = 0 }
++ / not in /  	{ i = 1 }
++ / aliased to /  { i = 1 }
++  	    	{ if ( i == 0 ) print }
++ '`
++-[ -z "$PWDCMND" ] && PWDCMND=/bin/pwd
+++# Fallback to shell builtin (portable, supports -P on POSIX shells)
+++[ -z "$PWDCMND" ] && PWDCMND=pwd
++ eval $PWDCMND -P >/dev/null 2>&1
++ [ $? -eq 0 ] && PWDCMND="$PWDCMND -P"
++ here=`$PWDCMND`
++--- a/src/pmie/pmie_daily.sh
+++++ b/src/pmie/pmie_daily.sh
++@@ -106,12 +106,14 @@ myname="$PCP_BINADM_DIR/pmie_daily"
++
++ # determine path for pwd command to override shell built-in
++-PWDCMND=`which pwd 2>/dev/null | $PCP_AWK_PROG '
+++# Honor PWDCMND from environment if already set
+++[ -z "$PWDCMND" ] && PWDCMND=`which pwd 2>/dev/null | $PCP_AWK_PROG '
++ BEGIN	    	{ i = 0 }
++ / not in /  	{ i = 1 }
++ / aliased to /  { i = 1 }
++  	    	{ if ( i == 0 ) print }
++ '`
++-[ -z "$PWDCMND" ] && PWDCMND=/bin/pwd
+++# Fallback to shell builtin (portable, supports -P on POSIX shells)
+++[ -z "$PWDCMND" ] && PWDCMND=pwd
++ eval $PWDCMND -P >/dev/null 2>&1
++ [ $? -eq 0 ] && PWDCMND="$PWDCMND -P"
++ here=`$PWDCMND`
++--- a/src/pmlogger/pmlogger_check.sh
+++++ b/src/pmlogger/pmlogger_check.sh
++@@ -86,12 +86,14 @@ trap "_cleanup; exit \$status" 0 1 2 3 15
++
++ # determine path for pwd command to override shell built-in
++-PWDCMND=`which pwd 2>/dev/null | $PCP_AWK_PROG '
+++# Honor PWDCMND from environment if already set
+++[ -z "$PWDCMND" ] && PWDCMND=`which pwd 2>/dev/null | $PCP_AWK_PROG '
++ BEGIN	    	{ i = 0 }
++ / not in /  	{ i = 1 }
++ / aliased to /  { i = 1 }
++  	    	{ if ( i == 0 ) print }
++ '`
++-[ -z "$PWDCMND" ] && PWDCMND=/bin/pwd
+++# Fallback to shell builtin (portable, supports -P on POSIX shells)
+++[ -z "$PWDCMND" ] && PWDCMND=pwd
++ eval $PWDCMND -P >/dev/null 2>&1
++ [ $? -eq 0 ] && PWDCMND="$PWDCMND -P"
++ here=`$PWDCMND`
++--- a/src/pmlogger/pmlogger_daily.sh
+++++ b/src/pmlogger/pmlogger_daily.sh
++@@ -336,12 +336,14 @@ myname="$PCP_BINADM_DIR/pmlogger_daily"
++
++ # determine path for pwd command to override shell built-in
++-PWDCMND=`which pwd 2>/dev/null | $PCP_AWK_PROG '
+++# Honor PWDCMND from environment if already set
+++[ -z "$PWDCMND" ] && PWDCMND=`which pwd 2>/dev/null | $PCP_AWK_PROG '
++ BEGIN	    	{ i = 0 }
++ / not in /  	{ i = 1 }
++ / aliased to /  { i = 1 }
++  	    	{ if ( i == 0 ) print }
++ '`
++-[ -z "$PWDCMND" ] && PWDCMND=/bin/pwd
+++# Fallback to shell builtin (portable, supports -P on POSIX shells)
+++[ -z "$PWDCMND" ] && PWDCMND=pwd
++ eval $PWDCMND -P >/dev/null 2>&1
++ [ $? -eq 0 ] && PWDCMND="$PWDCMND -P"
++ here=`$PWDCMND`
++--- a/src/pmlogger/pmlogger_janitor.sh
+++++ b/src/pmlogger/pmlogger_janitor.sh
++@@ -103,12 +103,14 @@ myname="$PCP_BINADM_DIR/pmlogger_janitor"
++
++ # determine path for pwd command to override shell built-in
++-PWDCMND=`which pwd 2>/dev/null | $PCP_AWK_PROG '
+++# Honor PWDCMND from environment if already set
+++[ -z "$PWDCMND" ] && PWDCMND=`which pwd 2>/dev/null | $PCP_AWK_PROG '
++ BEGIN	    	{ i = 0 }
++ / not in /  	{ i = 1 }
++ / aliased to /  { i = 1 }
++  	    	{ if ( i == 0 ) print }
++ '`
++-[ -z "$PWDCMND" ] && PWDCMND=/bin/pwd
+++# Fallback to shell builtin (portable, supports -P on POSIX shells)
+++[ -z "$PWDCMND" ] && PWDCMND=pwd
++ eval $PWDCMND -P >/dev/null 2>&1
++ [ $? -eq 0 ] && PWDCMND="$PWDCMND -P"
++ here=`$PWDCMND`
++--- a/src/pmlogger/utilproc.sh
+++++ b/src/pmlogger/utilproc.sh
++@@ -251,7 +251,8 @@ BEGIN           { i = 0 }
++ / not in /      { i = 1 }
++ / aliased to /  { i = 1 }
++                 { if ( i == 0 ) print }
++ '`
++-	[ -z "$_PWDCMD" ] && _PWDCMD=/bin/pwd
+++	# Fallback to shell builtin (portable, supports -P on POSIX shells)
+++	[ -z "$_PWDCMD" ] && _PWDCMD=pwd
++ 	eval $_PWDCMD -P >/dev/null 2>&1
++ 	[ $? -eq 0 ] && _PWDCMD="$_PWDCMD -P"
++     fi
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index b9a3e035fd98..9620e988a5e8 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1539,7 +1539,6 @@ mapAliases {
+   paup = throw "'paup' has been renamed to/replaced by 'paup-cli'"; # Converted to throw 2025-10-27
+   pcmanx-gtk2 = throw "'pcmanx-gtk2' has been removed has gtk2 has reach end of life"; # Added 2026-03-19
+   pcmciaUtils = warnAlias "'pcmciaUtils' has been renamed to 'pcmciautils'" pcmciautils; # Added 2026-02-12
+-  pcp = throw "'pcp' has been removed because the upstream repo was archived and it hasn't been updated since 2021"; # Added 2025-09-23
+   pcre16 = throw "'pcre16' has been removed because it is obsolete. Consider migrating to 'pcre2' instead."; # Added 2025-05-29
+   pcsctools = throw "'pcsctools' has been renamed to/replaced by 'pcsc-tools'"; # Converted to throw 2025-10-27
+   pdf2djvu = throw "pdf2djvu has been removed because it was broken and archived upstream"; # added 2025-12-06
