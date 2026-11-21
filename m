@@ -1,94 +1,136 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "tioan" <tioan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: 3.8 -> 3.8a
-Date: Tue, 22 Dec 2026 02:54:52 +0000
-Message-ID: <599888.c7934993096@nixpkgs.nixlore.dev>
-In-Reply-To: <599888@nixpkgs.nixlore.dev>
-References: <599888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.i3ipc: raise test timeout on darwin
+Date: Sat, 21 Nov 2026 05:04:45 +0000
+Message-ID: <591159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599888#issuecomment-7934993096
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591159
+X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261121050445.l5qMGx7PX-n-7bYHw09SNw6cR7HatU4qdmaJowSW_24@z>
 
-## `nixpkgs-review` result
+## Problem
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`pytest.ini` sets a test timeout of five seconds.
+On Darwin, the setup with Xvfb and i3 alone can occasionally take longer. As a result, individual asynchronous tests sporadically run into the timeout.
 
-Command: `nixpkgs-review pr 599888`
-Commit: `2381b8a86e198266a5fb954700243ce77a05075b`
+Affected are, among others:
+
+* `test_event_exceptions`
+* `test_get_marks`
+
+The failures occur intermittently on Hydra: builds fail, while other builds of the same package succeed. The problem could also be reproduced locally.
+
+Disabling a single test would not be a reliable solution, since other tests could then fail on the same timeout.
+
+## Change
+
+Raise the test timeout on Darwin to 30 seconds.
+The change applies to Darwin only and sets `--timeout=30`.
+No tests are disabled. Only the time available for running them is increased.
+
+## Tests
+
+Built successfully:
+
+* Python 3.13: three times
+* Python 3.14: once
+
+All four test runs each ended with:
+`22 passed`
+
+## Impact
+
+Affected dependent packages are, among others:
+
+* `i3a`
+* `kitti3`
+* `i3-balance-workspace`
+* `sway-inactive-windows-transparency`
+
+Example of a failed Hydra build: [354280892](https://hydra.nixos.org/build/354280892).
+
+ZHF: #584347
+
+## AI assistance
+
+Claude Code (Claude Opus 5.5) assisted with debugging, analysing the Hydra logs, developing the patch and the test builds. I reviewed and understood the changes myself. The commit contains an `Assisted-by` trailer. This description was written by me in German and machine-translated; the original is included below.
+
+Original (German)
+**Problem**
+Die `pytest.ini` setzt ein Test-Timeout von fünf Sekunden.
+Auf Darwin kann bereits das Setup mit Xvfb und i3 gelegentlich länger dauern. Dadurch laufen einzelne asynchrone Tests sporadisch in das Timeout.
+Betroffen sind unter anderem:
+
+* `test_event_exceptions`
+* `test_get_marks`
+
+Die Fehler treten auf Hydra wechselnd auf: Builds schlagen fehl, während andere Builds desselben Pakets erfolgreich sind. Das Problem ließ sich auch lokal reproduzieren.
+Das Abschalten eines einzelnen Tests wäre keine zuverlässige Lösung, da anschließend andere Tests am gleichen Timeout scheitern könnten.
+
+**Änderung**
+Das Test-Timeout auf Darwin auf 30 Sekunden erhöhen.
+Die Änderung erfolgt ausschließlich auf Darwin und setzt `--timeout=30`.
+Es werden keine Tests deaktiviert. Lediglich die verfügbare Zeit für ihre Ausführung wird erhöht.
+
+**Tests**
+Erfolgreich gebaut:
+
+* Python 3.13: dreimal
+* Python 3.14: einmal
+
+Alle vier Testläufe endeten jeweils mit:
+`22 passed`
+
+**Auswirkungen**
+Betroffene abhängige Pakete sind unter anderem:
+
+* `i3a`
+* `kitti3`
+* `i3-balance-workspace`
+* `sway-inactive-windows-transparency`
+
+Beispiel eines fehlgeschlagenen Hydra-Builds: 354280892.
+
+**KI-Unterstützung**
+Claude Code (Claude Opus 5.5) hat bei der Fehlersuche, der Analyse der Hydra-Logs, der Entwicklung des Patches und den Test-Builds unterstützt. Ich habe die Änderungen selbst überprüft und verstanden. Der Commit enthält einen `Assisted-by`-Trailer.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin`
-
-  ❌ 7 packages failed to build:
-
-- arsenal
-- python314Packages.libtmux
-- python313Packages.libtmux
-- tmuxPlugins.tmux-window-name
-- tmuxp
-- python314Packages.presenterm-export
-- python313Packages.presenterm-export
-
-  ✅ 12 packages built:
-
-- hostmux
-- gwq
-- byobu
-- overmind
-- smux
-- tmux
-- tmux-cssh
-- tmuxPlugins.lazy-restore
-- tmuxPlugins.search-panes
-- wemux
-- tmuxPlugins.pass
-- germinal
-
----
-
-python314Packages.libtmux
-<pre>ERROR tests/test_window.py::test_window_search_panes_no_filter_equivalent_to_property - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_bell_flag] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_active_sessions_list] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_activity_flag] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_bigger] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_format] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_end_flag] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_flags] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_active_clients_list] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_last_flag] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_refresh_raises_when_window_id_is_none - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_start_flag] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_flags_field_returns_string - OSError: No username set in the environment
-ERROR tests/test_window.py::test_rename_window_name_starting_with_a_dash - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_silence_flag] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_new_pane - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_display_message_text_starting_with_a_dash - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_visible_layout] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_select_pane_index_targets_its_own_window - OSError: No username set in the environment
-====================== 1661 errors, 3322 rerun in 13.23s =======================</pre>
-
-python313Packages.libtmux
-<pre>ERROR tests/test_window.py::test_window_zoomed_flag_field_toggle - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_activity_flag] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_search_panes_filter_by_id - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_bigger] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_flags] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_end_flag] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_active_sessions_list] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_search_panes_no_filter_equivalent_to_property - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_silence_flag] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_last_flag] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_format] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_start_flag] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_rename_window_name_starting_with_a_dash - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_refresh_raises_when_window_id_is_none - OSError: No username set in the environment
-ERROR tests/test_window.py::test_select_pane_index_targets_its_own_window - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_format_field_declared_and_hydrated[window_visible_layout] - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_flags_field_returns_string - OSError: No username set in the environment
-ERROR tests/test_window.py::test_new_pane - OSError: No username set in the environment
-ERROR tests/test_window.py::test_window_display_message_text_starting_with_a_dash - OSError: No username set in the environment
-======================= 1661 errors, 3322 rerun in 7.25s =======================</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/591159
+base-commit: 515ad50cabb3d6ec4a34021bc17bcd71178632e9
