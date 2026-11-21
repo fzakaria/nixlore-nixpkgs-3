@@ -1,44 +1,49 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] rmatrix: 0.4.0 -> 0.5.0
-Date: Sat, 21 Nov 2026 12:32:42 +0000
-Message-ID: <591265.patch.82b24a71d3d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] clion: 2026.3.2 -> 2026.3.2.1
+Date: Sat, 21 Nov 2026 12:32:43 +0000
+Message-ID: <591265.patch.6ef01b409c9b@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/82b24a71d3d7678dcec9e7d9d42551316688a58b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/6ef01b409c9b62da7716ab8592585c0390cb1bcd
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/rm/rmatrix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/cl/clion/version.json | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/rm/rmatrix/package.nix b/pkgs/by-name/rm/rmatrix/package.nix
-index 0ba18cf03457..e3d83bd400aa 100644
---- a/pkgs/by-name/rm/rmatrix/package.nix
-+++ b/pkgs/by-name/rm/rmatrix/package.nix
-@@ -6,7 +6,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rmatrix";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   __structuredAttrs = true;
- 
-@@ -14,10 +14,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "Tripstack-Corp";
-     repo = "rmatrix";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-l1sL2uiLsXj9FXNIXJFUMd9WKHrTNBJvOsuaZSRL84A=";
-+    hash = "sha256-DcnCCBiOAxhqvcaa/oG8+nDECT9Z8lJ79QAYA3nXcbk=";
-   };
- 
--  cargoHash = "sha256-IuV1/DdowSGoxzXUHyR3DLwmvRdGidrZPfTketjxLz8=";
-+  cargoHash = "sha256-JtFNmvqgKyyQY1UfgBB0r36kVuOROr9Gmmdk0pxgyFA=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+diff --git a/pkgs/by-name/cl/clion/version.json b/pkgs/by-name/cl/clion/version.json
+index 59800c595b51..aa43a6cdd8be 100644
+--- a/pkgs/by-name/cl/clion/version.json
++++ b/pkgs/by-name/cl/clion/version.json
+@@ -1,18 +1,18 @@
+ {
+-  "version": "2026.3.2",
+-  "buildNumber": "263.9005.81",
++  "version": "2026.3.2.1",
++  "buildNumber": "263.9005.122",
+   "urls": {
+     "x86_64-linux": {
+-      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2.tar.gz",
+-      "hash": "sha256-npIXgZWAtQ6z3usyLIoD0jZXZmmRIlgVAzeBAgxd9LQ="
++      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2.1.tar.gz",
++      "hash": "sha256-XUn88xin/hTAe7gjRTuqcsn8RiqkgKEFgFIpV94XFlA="
+     },
+     "aarch64-linux": {
+-      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2-aarch64.tar.gz",
+-      "hash": "sha256-S/TvCWXhW32Fwz4vK0mi3A85cNMTewTD2+3NwAyus8c="
++      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2.1-aarch64.tar.gz",
++      "hash": "sha256-+n2ZwK4V1l+dTtnvf8EPb7O2Ei87Y2ve1BgP7Pbh4I8="
+     },
+     "aarch64-darwin": {
+-      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2-aarch64.dmg",
+-      "hash": "sha256-9z9+jHIxis9PXMn4HePZSiN1UV3MDJu33YSIbVLZk64="
++      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2.1-aarch64.dmg",
++      "hash": "sha256-1DT5AknI5fG4B+mIYYgKIUuwps2+U/hNJ9Kx6KUwOsQ="
+     }
+   }
+ }
