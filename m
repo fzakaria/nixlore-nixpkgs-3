@@ -1,32 +1,32 @@
 From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rhine-music: init at 1.3.25
-Date: Sat, 21 Nov 2026 11:25:30 +0000
-Message-ID: <587941.rc4652222949@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 11:26:09 +0000
+Message-ID: <587941.rc4652225988@nixpkgs.nixlore.dev>
 In-Reply-To: <587941.patch.1769f07c087b@nixpkgs.nixlore.dev>
 References: <587941@nixpkgs.nixlore.dev> <587941.patch.1769f07c087b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587941#discussion_r4652222949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587941#discussion_r4652225988
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261121112530.oEfV07hwvd10nDhObt7Am_qOWrzSWamL7NrE0aIkzmE@z>
+Message-ID: <20261121112609.-R6JpSkfXbFbdtNM_t7IeelgR9_pfDOfA02H7TVsLs4@z>
 
 > diff --git a/pkgs/by-name/rh/rhine-music/package.nix b/pkgs/by-name/rh/rhine-music/package.nix
 > @@ -0,0 +1,156 @@
 > [...]
-> +    inherit (finalAttrs) src;
-> +    hash = "sha256-FhQS3SNK31NFf4UuVMXcaEbt6ZL4K/S9fi3/khPENJI=";
-> +  };
+> +    qtsvg
+> +    qtimageformats
+> +  ];
+> +  npmFlags = [ "--ignore-scripts" ];
 > +
-> +  bridgeDeps = fetchNpmDeps {
-> +    name = "rhine-music-bridge-npm-deps";
-> +    inherit (finalAttrs) src;
-> +    sourceRoot = "source/MusicBridge";
+> +  preConfigure = ''
+> +    npm ci --prefix MusicBridge --cache ${finalAttrs.bridgeDeps} --offline \
+> +      --ignore-scripts --omit=dev --no-audit --no-fund
 
-Avoid hardcoding `"source/..."`; `fetchFromGitHub` exposes `src.name`:
+We can reuse `npmConfigHook` with `npmRoot` here, so lockfile fixups, shebang patching, and offline flags stay consistent. See [the `npmConfigHook` docs](https://nixos.org/manual/nixpkgs/stable/#npm-config-hook).
 
 ```suggestion
-    sourceRoot = "${finalAttrs.src.name}/MusicBridge";
+    (npmRoot=MusicBridge npmDeps=${finalAttrs.bridgeDeps} npmConfigHook)
 ```
