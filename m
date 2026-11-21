@@ -1,41 +1,37 @@
 From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] nixos/movim: remove unneeded -n in xargs calls
-Date: Sat, 21 Nov 2026 05:45:41 +0000
-Message-ID: <591174.patch.a90392ef30dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] nixos/movim: use makeBinaryWrapper over an inline Dash script
+Date: Sat, 21 Nov 2026 05:45:42 +0000
+Message-ID: <591174.patch.4ac892599c71@nixpkgs.nixlore.dev>
 In-Reply-To: <591174@nixpkgs.nixlore.dev>
 References: <591174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174/commits/a90392ef30dda2b53a9e529ce1e5359c1d369cb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174/commits/4ac892599c71f1ad52b6e850fa39c190a49aeb20
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261121054541.kC_1fPEX2ISEnq4TrE0qTFTKJojk0ZKpTbVMvxyb7FQ@z>
+Message-ID: <20261121054542.mbvHloEo4LKfjsAduyGJwXSoiiERbFDipOciRhN_voU@z>
 
+This seems to exist effectively to curry in the appDir
 ---
- nixos/modules/services/web-apps/movim.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/movim.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
-index 7294748cbf89..0bda5f9ab849 100644
+index 0bda5f9ab849..683301c72795 100644
 --- a/nixos/modules/services/web-apps/movim.nix
 +++ b/nixos/modules/services/web-apps/movim.nix
-@@ -586,7 +586,7 @@ in
-                     lib.optionalString enable /* bash */ ''
-                       echo -n "Precompressing static files with Brotli …"
-                       find ${appDir}/public -type f ${findTextFileNames} -print0 \
--                        | xargs -0 -P$NIX_BUILD_CORES -n1 -I{} \
-+                        | xargs -0 -P$NIX_BUILD_CORES -I{} \
-                             ${lib.getExe package} --keep --quality=${toString compressionLevel} --output={}.br {}
-                       echo " done."
-                     ''
-@@ -602,7 +602,7 @@ in
-                     lib.optionalString enable /* bash */ ''
-                       echo -n "Precompressing static files with Gzip …"
-                       find ${appDir}/public -type f ${findTextFileNames} -print0 \
--                        | xargs -0 -P$NIX_BUILD_CORES -n1 -I{} \
-+                        | xargs -0 -P$NIX_BUILD_CORES -I{} \
-                             ${lib.getExe package} -c -${toString compressionLevel} {} >{}.gz
-                       echo " done."
-                     ''
+@@ -553,10 +553,8 @@ in
+                     ln -s ${cfg.logDir} ${appDir}/log
+                     ln -s ${cfg.runtimeDir}/cache ${appDir}/cache
+                     # Expose PHP Composer for scripts
+-                    mkdir -p $out/bin
+-                    echo "#!${lib.getExe pkgs.dash}" >"$out/bin/movim-composer"
+-                    echo "${finalAttrs.php.packages.composer}/bin/composer --working-dir="${appDir}" \"\$@\"" >>"$out/bin/movim-composer"
+-                    chmod +x "$out/bin/movim-composer"
++                    makeBinaryWrapper "${lib.getBin finalAttrs.php.packages.composer}/bin/composer" "$out/bin/movim-composer" \
++                      --add-flags "--working-dir=${appDir}"
+                   ''
+                   + lib.optionalString (podConfigFlags != "") (
+                     lib.concatStringsSep "\n" (
