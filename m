@@ -1,52 +1,27 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/userborn: fix ordering cycle with a separate /var
-Date: Sat, 21 Nov 2026 12:05:35 +0000
-Message-ID: <591255.patch.2deb82491468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/userborn: fix ordering cycle with a separate /var
+Date: Sat, 21 Nov 2026 12:06:14 +0000
+Message-ID: <591255.r6005075892@nixpkgs.nixlore.dev>
 In-Reply-To: <591255@nixpkgs.nixlore.dev>
 References: <591255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591255/commits/2deb824914680f4facedd2fb9dd7b52032b8f994
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591255#pullrequestreview-6005075892
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261121120614.inPe3mGhwC_zUzmo9le0C2ph_XUnGv8dGn9R6vInr0Q@z>
 
-userborn is ordered before systemd-tmpfiles-setup-dev.service, which
-is ordered before local-fs-pre.target. StateDirectory=userborn implies
-RequiresMountsFor=/var/lib/userborn, so with /var or /var/lib on a
-separate mount, userborn is also ordered after that mount. Mounts are
-ordered after local-fs-pre.target, so this creates a loop:
+Thanks for contributing to the documentation.
 
-  var.mount
-    after local-fs-pre.target
-    after systemd-tmpfiles-setup-dev.service
-    after userborn.service
-    after var.mount
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Create the directory with mkdir instead. /var and /var/lib are in
-pathsNeededForBoot, so the initrd has already mounted them.
----
- nixos/modules/services/system/userborn.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-diff --git a/nixos/modules/services/system/userborn.nix b/nixos/modules/services/system/userborn.nix
-index 74ea7ea3c79b..ec191c393ba5 100644
---- a/nixos/modules/services/system/userborn.nix
-+++ b/nixos/modules/services/system/userborn.nix
-@@ -236,11 +236,14 @@ in
-           Type = "oneshot";
-           RemainAfterExit = true;
-           TimeoutSec = "90s";
--          StateDirectory = "userborn";
- 
-           ExecStart = "${lib.getExe cfg.package} ${userbornConfigJson} ${cfg.passwordFilesLocation}";
- 
-           ExecStartPre = lib.mkMerge [
-+            # StateDirectory= would order us after var.mount, which is an
-+            # ordering cycle. The initrd already mounted /var.
-+            [ "${pkgs.coreutils}/bin/mkdir -p ${dirOf previousConfigPath}" ]
-+
-             (lib.mkIf (cfg.passwordFilesLocation != "/etc") [
-               "${pkgs.coreutils}/bin/mkdir -p ${cfg.passwordFilesLocation}"
-             ])
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
