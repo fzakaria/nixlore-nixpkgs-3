@@ -1,40 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_067/100]_ocamlPackages.mad:_0.5.3_=E2=86=92_0.5.4?=
-Date: Sat, 21 Nov 2026 12:32:27 +0000
-Message-ID: <591265.patch.698882528095@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] fermyon-spin: 4.3.1 -> 4.4.0 (#608588)
+Date: Sat, 21 Nov 2026 12:32:28 +0000
+Message-ID: <591265.patch.3f1d26fc8dd0@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/698882528095586748ae87808b1c57f6876b8b12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/3f1d26fc8dd03b6b908947b0455d4033fe00ac61
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/mad/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/mad/default.nix b/pkgs/development/ocaml-modules/mad/default.nix
-index 65478fe093d1..89ff1b212c4a 100644
---- a/pkgs/development/ocaml-modules/mad/default.nix
-+++ b/pkgs/development/ocaml-modules/mad/default.nix
-@@ -8,15 +8,13 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "mad";
--  version = "0.5.3";
--
--  minimalOCamlVersion = "4.06";
-+  version = "0.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-mad";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rSFzWyUYTrGL7GvVsY5qKdCXqY/XJQkuBerexG838jc=";
-+    hash = "sha256-Zv/yc0206zYPOzR0IJgkQXsyNi9vv1sTToXqBsdbPX8=";
-   };
- 
-   buildInputs = [ dune-configurator ];
+[nixlore: commit 3f1d26fc8dd03b6b908947b0455d4033fe00ac61 is a merge and has no patch of its own.]
