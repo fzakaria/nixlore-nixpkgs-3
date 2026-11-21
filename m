@@ -1,12 +1,12 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] openbsd.snmpd_metrics: init
-Date: Sat, 21 Nov 2026 12:32:59 +0000
-Message-ID: <591265.patch.ab68d5fadc74@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] openbsd.snmp_mibs: init
+Date: Sat, 21 Nov 2026 12:33:00 +0000
+Message-ID: <591265.patch.1b732330cc47@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/ab68d5fadc741624d722033aff6cb250551ddb8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/1b732330cc4733a0c33a30222e29444a2cc4deb8
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (GPT-6.3-Astra)
 ---
- .../bsd/openbsd/pkgs/snmpd_metrics.nix        | 32 +++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/snmpd_metrics.nix
+ .../bsd/openbsd/pkgs/snmp_mibs.nix            | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+ create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/snmp_mibs.nix
 
-diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/snmpd_metrics.nix b/pkgs/os-specific/bsd/openbsd/pkgs/snmpd_metrics.nix
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/snmp_mibs.nix b/pkgs/os-specific/bsd/openbsd/pkgs/snmp_mibs.nix
 new file mode 100644
-index 000000000000..90281b69eccc
+index 000000000000..124eb1aa9221
 --- /dev/null
-+++ b/pkgs/os-specific/bsd/openbsd/pkgs/snmpd_metrics.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  mkDerivation,
-+  libagentx,
-+  libevent,
-+  libkvm,
-+}:
++++ b/pkgs/os-specific/bsd/openbsd/pkgs/snmp_mibs.nix
+@@ -0,0 +1,24 @@
++{ lib, mkDerivation }:
 +
 +mkDerivation {
-+  path = "libexec/snmpd/snmpd_metrics";
++  pname = "snmp-mibs";
++  path = "share/snmp";
++  noCC = true;
 +
-+  buildInputs = [
-+    libagentx
-+    libevent
-+    libkvm
-+  ];
++  makeFlags = [ "BINDIR=$(out)/share" ];
 +
-+  makeFlags = [
-+    "BINDIR=$(out)/libexec/snmpd"
-+    "DPADD=" # The libraries come from buildInputs.
-+  ];
++  preInstall = ''
++    mkdir -p "$out/share/snmp/mibs"
++  '';
 +
 +  meta = {
-+    description = "OpenBSD AgentX subagent for system and network metrics";
++    description = "Management Information Base (MIB) files for OpenBSD's SNMP daemon";
 +    license =
 +      with lib.licenses;
 +      AND [
-+        isc
-+        bsd2 # pf.c
++        isc # OpenBSD
++        bsd2 # IETF and IANA
++        free # Older IETF MIBs
 +      ];
 +  };
 +}
