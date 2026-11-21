@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] yggdrasil-ng: 0.3.2 -> 0.3.3
-Date: Sat, 21 Nov 2026 12:32:47 +0000
-Message-ID: <591265.patch.238453044e3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] sub-store: 2.44.51 -> 2.45.0
+Date: Sat, 21 Nov 2026 12:32:48 +0000
+Message-ID: <591265.patch.6d64ce28da67@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/238453044e3ab5218862307b0e105534de369cac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/6d64ce28da67f96ab0f8fb7fa88b16645c01f7df
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/yg/yggdrasil-ng/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/su/sub-store/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/yg/yggdrasil-ng/package.nix b/pkgs/by-name/yg/yggdrasil-ng/package.nix
-index 2d04e4491453..3dd0a772eee6 100644
---- a/pkgs/by-name/yg/yggdrasil-ng/package.nix
-+++ b/pkgs/by-name/yg/yggdrasil-ng/package.nix
-@@ -5,16 +5,16 @@
- }:
- rustPlatform.buildRustPackage (oldAttrs: {
-   pname = "yggdrasil-ng";
--  version = "0.3.2";
-+  version = "0.3.3";
+diff --git a/pkgs/by-name/su/sub-store/package.nix b/pkgs/by-name/su/sub-store/package.nix
+index a805eee38d96..9668fe58f185 100644
+--- a/pkgs/by-name/su/sub-store/package.nix
++++ b/pkgs/by-name/su/sub-store/package.nix
+@@ -16,13 +16,13 @@ let
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "sub-store";
+-  version = "2.44.51";
++  version = "2.45.0";
  
    src = fetchFromGitHub {
-     owner = "Revertron";
-     repo = "Yggdrasil-ng";
-     tag = "v${oldAttrs.version}";
--    hash = "sha256-UAux898QNT+2EyU4oLJZjmPZmHvv81SyHhx24uV+UeA=";
-+    hash = "sha256-F41lJeFzy4c4ZrDFK7Z8VvK2fPv9CRYSRTi/6sl/GPw=";
+     owner = "sub-store-org";
+     repo = "Sub-Store";
+     tag = finalAttrs.version;
+-    hash = "sha256-P+H2FQrGz0qmLMP2q8Go7TyvLZW/oqiK+fnXy8eK+GY=";
++    hash = "sha256-XTYVYf8hxbPwlZsJ8wkKqa3JPk0j4iyUM9w9SRDfP3I=";
    };
  
--  cargoHash = "sha256-wcfMhqQXkHxqPXoZC6jWdtjpEcF/LHG9eOvckJFB6Ok=";
-+  cargoHash = "sha256-4kNWYPqDUtq/XNzd6CbFmgbD76XPU8NTig9sBPvj5Lw=";
- 
-   __structuredAttrs = true;
- 
+   sourceRoot = "${finalAttrs.src.name}/backend";
