@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.waste_collection_schedule: 2.36.0 -> 2.37.2
-Date: Sun, 20 Dec 2026 00:12:01 +0000
-Message-ID: <604861.patch.074c7c7cfd3a@nixpkgs.nixlore.dev>
-In-Reply-To: <604861@nixpkgs.nixlore.dev>
-References: <604861@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] haskellPackages: stackage Nightly 2026-09-13 -> Nightly 2026-12-18
+Date: Sat, 21 Nov 2026 12:31:20 +0000
+Message-ID: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604861/commits/074c7c7cfd3a5391749690152a37d4a5f1991bc9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220001201.9rNTSnjUjTNw_NSAkqiPJIpd0TIxoIIBgkXkARrJraE@z>
+Message-ID: <20261121123120.7NIUz3pD0MKGOaMVeEc2ixvrV312_55iaPMU7iy9Cuo@z>
+
+### This Merge
+
+This PR is the regular merge of the `haskell-updates` branch into `staging`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once ~~every two weeks~~. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `staging` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
 
 ---
- .../custom-components/waste_collection_schedule/package.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
-index b3db21acf9ba..ad068b77ba2b 100644
---- a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
-@@ -20,13 +20,13 @@
- buildHomeAssistantComponent rec {
-   owner = "mampfes";
-   domain = "waste_collection_schedule";
--  version = "2.36.0";
-+  version = "2.37.2";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "hacs_waste_collection_schedule";
-     tag = "v${version}";
--    hash = "sha256-uCWvglnDeJ4/QE1+gnLqM4i6tb5XVb7aQDQC3xOZjfg=";
-+    hash = "sha256-cYUmF19K0KiwFiGfru2TwAaLrhCSvad1PrZgntKvfJI=";
-   };
- 
-   dependencies = [
+This is the follow-up to #521260. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591265
+base-commit: a21275e745b4220333427e68f76b3994a39123ee
