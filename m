@@ -1,43 +1,40 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] optee: 4.7.0 -> 4.11.0, add riscv support
-Date: Tue, 15 Dec 2026 00:22:56 +0000
-Message-ID: <602133.rc4922365688@nixpkgs.nixlore.dev>
-In-Reply-To: <602133.rc4921885209@nixpkgs.nixlore.dev>
-References: <602133@nixpkgs.nixlore.dev> <602133.rc4921885209@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] ggml: 1.1.1 -> 1.2.0
+Date: Sat, 21 Nov 2026 12:31:21 +0000
+Message-ID: <591265.patch.b23cc0ca6799@nixpkgs.nixlore.dev>
+In-Reply-To: <591265@nixpkgs.nixlore.dev>
+References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4922365688
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/b23cc0ca6799577827a6e51a70b70172ecfc52d1
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/optee-os/default.nix b/pkgs/misc/optee-os/default.nix
-> @@ -24,18 +26,44 @@ let
-> [...]
->  
->      let
-> -      inherit (stdenv.hostPlatform) is32bit is64bit;
-> +      inherit (stdenv.hostPlatform)
-> +        is64bit
-> +        isAarch32
-> +        isAarch64
-> +        isRiscV
+---
+ pkgs/by-name/gg/ggml/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Idk if it's okay to ship vendored pinned kernel just for the test
-
-```nix
-      riscvKernel = pkgs.buildLinux {
-        version = "6.19.0-rc2";
-        src = pkgs.fetchFromGitLab {
-          owner = "riseproject/riscv-optee";
-          repo = "linux";
-          rev = "optee-ci-20260817";
-          hash = "sha256-plMgIsiyPS+oaQjI7aii2H5hSD0dChb8pDPbrvPmRK4=";
-        };
-        structuredExtraConfig = with lib.kernel; {
-          OPTEE = yes;
-          RISCV_SBI_MPXY_MBOX = yes;
-        };
-      };
- ```
+diff --git a/pkgs/by-name/gg/ggml/package.nix b/pkgs/by-name/gg/ggml/package.nix
+index b6d5296c38f8..d0bd39c66785 100644
+--- a/pkgs/by-name/gg/ggml/package.nix
++++ b/pkgs/by-name/gg/ggml/package.nix
+@@ -7,7 +7,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ggml";
+-  version = "1.1.1";
++  version = "1.2.0";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "ggml-org";
+     repo = "ggml";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ojZTJv0nbzk6iYvFfyxj5Cq2LBpB/xkxMbhTFWAdMHo=";
++    hash = "sha256-LVz7txSf2+YdaHHOdPqNacSq+BmC/73yrqr6GTDgvHU=";
+   };
+ 
+   # The cmake package does not handle absolute CMAKE_INSTALL_LIBDIR and CMAKE_INSTALL_INCLUDEDIR
