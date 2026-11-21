@@ -1,45 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gaugePlugins.html-report: 4.3.2 -> 4.5.0
-Date: Sat, 21 Nov 2026 19:07:39 +0000
-Message-ID: <591424.patch.fb350646af60@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gaugePlugins.html-report: 4.3.2 -> 4.5.0
+Date: Sat, 21 Nov 2026 21:52:27 +0000
+Message-ID: <591424.c7069779943@nixpkgs.nixlore.dev>
 In-Reply-To: <591424@nixpkgs.nixlore.dev>
 References: <591424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591424/commits/fb350646af60d25f4bebc6e5017a73b96be2944a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591424#issuecomment-7069779943
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261121215227.fVgYZtlX043ozZ807t32UO0EWG9RjUsbtDpCI1_FgQk@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
+
+Command: `nixpkgs-review pr 591424`
+Commit: [`a607fbf015e111e34fe6486e397f10f1a0c53221`](https://github.com/NixOS/nixpkgs/commit/a607fbf015e111e34fe6486e397f10f1a0c53221) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a607fbf015e111e34fe6486e397f10f1a0c53221..pull/591424/head))
+Merge: [`161558c19658512cea14256ccc2376ff4350ee7e`](https://github.com/NixOS/nixpkgs/commit/161558c19658512cea14256ccc2376ff4350ee7e)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44953348353/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/ldlaplaa7r67f8vki63l1p2xi3v3i50r-gauge-plugin-html-report-4.4.9
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/5cgp0q08nbp9yqcdgl495bbisilr3hfn-gauge-plugin-html-report-4.4.9
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/d5w7xqip6piiw3xpxr7ykdmk2lks8ihs-gauge-plugin-html-report-4.4.9
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gaugePlugins.html-report
 
 ---
- .../by-name/ga/gauge/plugins/html-report/data.json | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/ga/gauge/plugins/html-report/data.json b/pkgs/by-name/ga/gauge/plugins/html-report/data.json
-index 8e797b972857..47151c02d549 100644
---- a/pkgs/by-name/ga/gauge/plugins/html-report/data.json
-+++ b/pkgs/by-name/ga/gauge/plugins/html-report/data.json
-@@ -1,15 +1,15 @@
- {
--  "version": "4.3.2",
-+  "version": "4.5.0",
-   "aarch64-darwin": {
--    "url": "https://github.com/getgauge/html-report/releases/download/v4.3.2/html-report-4.3.2-darwin.arm64.zip",
--    "hash": "sha256-30RW9I9QTGncnwNTj0/rLlVCQ1wo8oJ2Q0gchHk+ioM="
-+    "url": "https://github.com/getgauge/html-report/releases/download/v4.5.0/html-report-4.5.0-darwin.arm64.zip",
-+    "hash": "sha256-o2eMCgP7pSgBN1lyy2zAgteEzZTWy8ceHURH63Y2QiQ="
-   },
-   "aarch64-linux": {
--    "url": "https://github.com/getgauge/html-report/releases/download/v4.3.2/html-report-4.3.2-linux.arm64.zip",
--    "hash": "sha256-sayeQCuoJbeDWK7s/86ApMhzxHhxsyBB4D9QCMxJ/p8="
-+    "url": "https://github.com/getgauge/html-report/releases/download/v4.5.0/html-report-4.5.0-linux.arm64.zip",
-+    "hash": "sha256-DEr3LR0KDdmCH3aFhTYMIejhs0EN/hu+d1KMKxjGeWY="
-   },
-   "x86_64-linux": {
--    "url": "https://github.com/getgauge/html-report/releases/download/v4.3.2/html-report-4.3.2-linux.x86_64.zip",
--    "hash": "sha256-Dq/GubhDB1RsuK2Rp5T8L+evmImNPN/d5n29ET9n0MI="
-+    "url": "https://github.com/getgauge/html-report/releases/download/v4.5.0/html-report-4.5.0-linux.x86_64.zip",
-+    "hash": "sha256-mHKdlxPrWsj8b64R2SKsDUXz2MFHsay1lzv4RPGsmKw="
-   }
- }
+  :white_check_mark: 1 package built:
+
+- gaugePlugins.html-report
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gaugePlugins.html-report
