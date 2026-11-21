@@ -1,36 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xnviewmp: 1.12.2 -> 1.12.4
-Date: Sat, 21 Nov 2026 09:26:10 +0000
-Message-ID: <591217.patch.e8ee82ebb03b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xnviewmp: 1.12.2 -> 1.12.4
+Date: Sat, 21 Nov 2026 21:56:52 +0000
+Message-ID: <591217.c7069831170@nixpkgs.nixlore.dev>
 In-Reply-To: <591217@nixpkgs.nixlore.dev>
 References: <591217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591217/commits/e8ee82ebb03be33a82bb54770f6c01058a11dd5b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591217#issuecomment-7069831170
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261121215652.dOwq7nYVyyvN4R833mMOX4dPEtoY-rBFLLpujbjX6wA@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
+
+Command: `nixpkgs-review pr 591217`
+Commit: [`a913bc40086b97e82c105f518b141a0960783017`](https://github.com/NixOS/nixpkgs/commit/a913bc40086b97e82c105f518b141a0960783017) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a913bc40086b97e82c105f518b141a0960783017..pull/591217/head))
+Merge: [`e6ad632bf3927cffd61501e14a8aa4beee76a65a`](https://github.com/NixOS/nixpkgs/commit/e6ad632bf3927cffd61501e14a8aa4beee76a65a)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44953919623/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/l6ppaz1n86rbahrddp8wjpjrsgc85g5r-xnviewmp-1.12.3
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/y48gw05g6wywdl921pdfqgi49k3fin17-xnviewmp-1.12.3
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xnviewmp
 
 ---
- pkgs/by-name/xn/xnviewmp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/xn/xnviewmp/package.nix b/pkgs/by-name/xn/xnviewmp/package.nix
-index a3c5acfd4da3..40afe4ca86ed 100644
---- a/pkgs/by-name/xn/xnviewmp/package.nix
-+++ b/pkgs/by-name/xn/xnviewmp/package.nix
-@@ -25,11 +25,11 @@ let
- in
- appimageTools.wrapType2 rec {
-   pname = "xnviewmp";
--  version = "1.12.2";
-+  version = "1.12.4";
- 
-   src = fetchurl {
-     url = "https://download.xnview.com/old_versions/XnView_MP/XnView_MP-${version}.glibc2.34-x86_64.AppImage";
--    hash = "sha256-K7S5cdwATPdaiLzQBLgn2kzEmrYRTqAfizpQKg30qCE=";
-+    hash = "sha256-+aoKb0QqOoQZhRZ2qyXyJFyvyPNB0aDG8eTLi2ZAPfc=";
-   };
- 
-   nativeBuildInputs = [
+  :white_check_mark: 1 package built:
+
+- xnviewmp
