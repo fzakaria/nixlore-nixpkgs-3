@@ -1,78 +1,41 @@
-From: "Steven Allen" <steven@stebalien.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-swap: 280 -> 287
-Date: Wed, 30 Dec 2026 00:18:05 +0000
-Message-ID: <609210.patch.4e8bc06141a5@nixpkgs.nixlore.dev>
-In-Reply-To: <609210@nixpkgs.nixlore.dev>
-References: <609210@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] haskellPackages: stackage Nightly 2026-09-13 -> Nightly 2026-12-18
+Date: Sat, 21 Nov 2026 12:31:20 +0000
+Message-ID: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609210/commits/4e8bc06141a56fbc69c6f18e3b95484a4fa8117d
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261121123120.huZkW24I666dXHHE-iBxfukNeIk-HYrDvwQtcpiYpsE@z>
 
-Exclude `cmd/svg-generator`, used upstream to generate animated SVGs
-for the README.
+### This Merge
 
-Release notes:
+This PR is the regular merge of the `haskell-updates` branch into `staging`.
 
-- https://github.com/mostlygeek/llama-swap/blob/main/changelog/v281.md
-- https://github.com/mostlygeek/llama-swap/blob/main/changelog/v282.md
-- https://github.com/mostlygeek/llama-swap/blob/main/changelog/v283.md
-- https://github.com/mostlygeek/llama-swap/blob/main/changelog/v284.md
-- https://github.com/mostlygeek/llama-swap/blob/main/changelog/v285.md
-- https://github.com/mostlygeek/llama-swap/blob/main/changelog/v286.md
-- https://github.com/mostlygeek/llama-swap/blob/main/changelog/v287.md
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
 
-Assisted-By: Qwen3.8-Flash-Next in pi/1.11.0.
+We roughly aim to merge these `haskell-updates` PRs at least once ~~every two weeks~~. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `staging` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
+
 ---
- pkgs/by-name/ll/llama-swap/package.nix | 7 +++++--
- pkgs/by-name/ll/llama-swap/ui.nix      | 2 +-
- 2 files changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ll/llama-swap/package.nix b/pkgs/by-name/ll/llama-swap/package.nix
-index e8164c2d2742..b2a996d4f03d 100644
---- a/pkgs/by-name/ll/llama-swap/package.nix
-+++ b/pkgs/by-name/ll/llama-swap/package.nix
-@@ -21,7 +21,7 @@ let
- in
- buildGo127Module (finalAttrs: {
-   pname = "llama-swap";
--  version = "280";
-+  version = "287";
- 
-   outputs = [
-     "out"
-@@ -35,7 +35,7 @@ buildGo127Module (finalAttrs: {
-     owner = "mostlygeek";
-     repo = "llama-swap";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6rN/iTjQvxPFrZxHGfgh82dJowmumlG+hASr/HCMrj0=";
-+    hash = "sha256-IrTSJAsmTYxhLrFQtGW8bJR0LEkM3L2SmVrX6OH5iZ4=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -100,6 +100,9 @@ buildGo127Module (finalAttrs: {
-     "docbot/gensource"
-     # development tool run via `go generate ./docs`; not a user-facing binary
-     "docs/gen"
-+    # development tool run via `go run ./cmd/svg-generator` to regenerate the
-+    # animated README tour; not a user-facing binary
-+    "cmd/svg-generator"
-   ]
-   ++ lib.optionals finalAttrs.doCheck [
-     # some tests expect to execute `simple-something`; if it can't be executed
-diff --git a/pkgs/by-name/ll/llama-swap/ui.nix b/pkgs/by-name/ll/llama-swap/ui.nix
-index eb5f71f725d1..2f57e8072ec3 100644
---- a/pkgs/by-name/ll/llama-swap/ui.nix
-+++ b/pkgs/by-name/ll/llama-swap/ui.nix
-@@ -7,7 +7,7 @@
- buildNpmPackage (finalAttrs: {
-   pname = "${llama-swap.pname}-ui";
-   inherit (llama-swap) version src;
--  npmDepsHash = "sha256-VDw00KHXSyShQgMXop4+3lSDcXMtQmdMeOak9HX8msk=";
-+  npmDepsHash = "sha256-pd8HRJu0qW4CPKeGf6pbV05KinZwrZAvC8AbOMlcRjE=";
- 
-   postPatch = ''
-     substituteInPlace vite.config.ts \
+This is the follow-up to #521260. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591265
+base-commit: 3e5a26792a4ad737697e7c4eb591c9840664a71c
