@@ -1,42 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Michael Fairley" <4374785+mfairley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] livekit-ingress: 1.6.0 -> 1.7.0
-Date: Sat, 21 Nov 2026 12:32:32 +0000
-Message-ID: <591265.patch.7bf1600696f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] fleet: 4.92.1 -> 4.96.1
+Date: Sat, 21 Nov 2026 12:32:33 +0000
+Message-ID: <591265.patch.005935a8a016@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/7bf1600696f305cba269cbd5180870ae73b34760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/005935a8a01671991bce494c23303cf568775d43
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Antigravity (Gemini)
 ---
- pkgs/by-name/li/livekit-ingress/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fl/fleet/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/li/livekit-ingress/package.nix b/pkgs/by-name/li/livekit-ingress/package.nix
-index 30cd6714c488..58994301f174 100644
---- a/pkgs/by-name/li/livekit-ingress/package.nix
-+++ b/pkgs/by-name/li/livekit-ingress/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "livekit-ingress";
--  version = "1.6.0";
-+  version = "1.7.0";
- 
+diff --git a/pkgs/by-name/fl/fleet/package.nix b/pkgs/by-name/fl/fleet/package.nix
+index 3e94178e94c8..777e7012ced6 100644
+--- a/pkgs/by-name/fl/fleet/package.nix
++++ b/pkgs/by-name/fl/fleet/package.nix
+@@ -12,12 +12,12 @@
+ }:
+ let
+   pname = "fleet";
+-  version = "4.92.1";
++  version = "4.96.1";
    src = fetchFromGitHub {
-     owner = "livekit";
-     repo = "ingress";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rvfBg9i2KlqBDM7GoiU3YzKI/IiocBWM42reAWrag7g=";
-+    hash = "sha256-6dmGI8WMCzpbmfIWUHjWal+GsfQq+5hhOB2fkFSm0Sg=";
+     owner = "fleetdm";
+     repo = "fleet";
+     tag = "fleet-v${version}";
+-    hash = "sha256-O6BXxILefLY8zAUGsiAGixcD35+mpm/631s6711A5RE=";
++    hash = "sha256-cwsxvan19BwG6IJ5ThcT4Zqm3JFldAadKCmhzYYI/Es=";
    };
  
--  vendorHash = "sha256-YKwtohomUS8Z+ssfdhR0yzXKJnwQ9tLFXMirbathDDg=";
-+  vendorHash = "sha256-M1yS/gBxg1/P2YF4qgCARiRC9p7abdHQmz7r3X7fzJ4=";
+   frontend = stdenvNoCC.mkDerivation {
+@@ -32,12 +32,16 @@ let
  
-   subPackages = [ "cmd/server" ];
+     yarnOfflineCache = fetchYarnDeps {
+       yarnLock = src + "/yarn.lock";
+-      hash = "sha256-ZhkCkaX6mzavOAfSyK81s6wVN59VvBkRVBfgIfw17vE=";
++      hash = "sha256-yKTz9aGcrcgopyqF3QUMX9sdJHEWRx8UfMUoiDhGDJY=";
+     };
  
+     NODE_ENV = "production";
+     yarnBuildScript = "webpack";
+ 
++    preBuild = ''
++      yarn generate:osquery-sql-parser
++    '';
++
+     installPhase = ''
+       runHook preInstall
+ 
+@@ -54,7 +58,7 @@ in
+ buildGoModule (finalAttrs: {
+   inherit pname version src;
+ 
+-  vendorHash = "sha256-PdJ6oCLC5CNLAXCS5KSrCTxUNcSxYLrx4myZ1e1TR58=";
++  vendorHash = "sha256-FIPWgHmiqfeXhhMc4DsZed/ajQnhEuD1DMXe/88lG+I=";
+ 
+   subPackages = [
+     "cmd/fleet"
