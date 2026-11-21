@@ -1,46 +1,62 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firecracker: 1.18.0 -> 1.19.0
-Date: Fri, 18 Dec 2026 21:49:44 +0000
-Message-ID: <604400.c7854302781@nixpkgs.nixlore.dev>
-In-Reply-To: <604400@nixpkgs.nixlore.dev>
-References: <604400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pkgs/orca-ide: init at 1.4.264
+Date: Sat, 21 Nov 2026 20:05:04 +0000
+Message-ID: <591444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604400#issuecomment-7854302781
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591444
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261121200504.Cxx-QuQ5Qc1W6XjjbSBHxmQ7-s2XA-J5xDyW1YDdGAo@z>
 
-## :white_check_mark: `nixpkgs-review` result
+### Changes:
+This PR adds Orca IDE as a package to nixpkgs. I need help with someone testing this on aarch as I don't have an aarch machine.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+- Adds Orca ADE (IDE) package.
+- Adds me as the maintainer.
 
-Command: `nixpkgs-review pr 604400`
-Commit: [`f469086adc93593fa712dc819432a79cb48f526a`](https://github.com/NixOS/nixpkgs/commit/f469086adc93593fa712dc819432a79cb48f526a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f469086adc93593fa712dc819432a79cb48f526a..pull/604400/head))
-Merge: [`9e65b5d14e8d87e20d9986c19855123fb9e12053`](https://github.com/NixOS/nixpkgs/commit/9e65b5d14e8d87e20d9986c19855123fb9e12053)
+> PS: There's already a [PR](https://github.com/NixOS/nixpkgs/pull/585502), however, it is messy and does too much for something so simple and easy.
 
-Triggered by @iamanaws (78835633)
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/50391142919/attempts/1
+### Links:
+- Upstream: https://github.com/stablyai/orca/
+- Homepage: https://orca.dev/
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-:white_check_mark: 3 packages built:
-
-- firecracker
-- nixpkgs-manual
-- flintlock
-
----
-### `aarch64-linux`
-:fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-:white_check_mark: 3 packages built:
-
-- firecracker
-- flintlock
-- nixpkgs-manual
+GitHub: https://github.com/NixOS/nixpkgs/pull/591444
+base-commit: f657589a605aaa836018e7092920395d5d2ec2ea
