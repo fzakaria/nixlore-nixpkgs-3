@@ -1,15 +1,15 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] sprite: 2026-11-03 -> 2026-12-02 (#597746)
-Date: Sat, 21 Nov 2026 12:32:38 +0000
-Message-ID: <591265.patch.1949f973deb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] extra-container: 1.0.1 -> 1.1.0 (security fix) (#602624)
+Date: Sat, 21 Nov 2026 12:32:39 +0000
+Message-ID: <591265.patch.c1c1647dbed4@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/1949f973deb1d3beb573a38fe79a5c0acedb523f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/c1c1647dbed453772e4b98664735d536079ddd38
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1949f973deb1d3beb573a38fe79a5c0acedb523f is a merge and has no patch of its own.]
+[nixlore: commit c1c1647dbed453772e4b98664735d536079ddd38 is a merge and has no patch of its own.]
