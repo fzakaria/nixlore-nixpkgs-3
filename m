@@ -1,15 +1,15 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] homepage-dashboard: 2.9.1 -> 2.10.0 (#602267)
-Date: Sat, 21 Nov 2026 12:32:36 +0000
-Message-ID: <591265.patch.350d26f49c3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] picgo: 3.0.5 -> 3.1.0 (#602268)
+Date: Sat, 21 Nov 2026 12:32:37 +0000
+Message-ID: <591265.patch.773e32c7a314@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/350d26f49c3a3514661147a390c93f1d10d3d6cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/773e32c7a314cb9416df21d49eeb61b67d766998
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 350d26f49c3a3514661147a390c93f1d10d3d6cc is a merge and has no patch of its own.]
+[nixlore: commit 773e32c7a314cb9416df21d49eeb61b67d766998 is a merge and has no patch of its own.]
