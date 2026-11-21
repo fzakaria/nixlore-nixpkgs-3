@@ -1,69 +1,31 @@
-From: "Marcos Kanagawa" <marcos@kanagawa.io>
+From: "Polyfloyd" <floyd@polyfloyd.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] rayforge: 1.11.2 -> 1.14.0
-Date: Sat, 21 Nov 2026 12:31:27 +0000
-Message-ID: <591265.patch.428958f783fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] networkmanagerapplet: Add myself as maintainer
+Date: Sat, 21 Nov 2026 12:31:28 +0000
+Message-ID: <591265.patch.060fecaf0a0a@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/428958f783fa1001806f777a44e22c4083502c3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/060fecaf0a0a1a13d8ccfaa843870de37b7824d4
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/barebaric/rayforge/releases/tag/1.14.0
-
-Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/ra/rayforge/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/by-name/ne/networkmanagerapplet/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ra/rayforge/package.nix b/pkgs/by-name/ra/rayforge/package.nix
-index 208573b005ee..249bda1bf094 100644
---- a/pkgs/by-name/ra/rayforge/package.nix
-+++ b/pkgs/by-name/ra/rayforge/package.nix
-@@ -16,14 +16,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "rayforge";
--  version = "1.11.2";
-+  version = "1.14.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "barebaric";
-     repo = "rayforge";
-     tag = finalAttrs.version;
--    hash = "sha256-7aWfU73PipmHkovCZEyBIK+CV3PAGGP/yKmTaYnDqrY=";
-+    hash = "sha256-U17FdBJmwCCBxlHNODuBazVBXKqdLvFURrlzfCcAobI=";
+diff --git a/pkgs/by-name/ne/networkmanagerapplet/package.nix b/pkgs/by-name/ne/networkmanagerapplet/package.nix
+index 5651428171bc..541b9e4809a8 100644
+--- a/pkgs/by-name/ne/networkmanagerapplet/package.nix
++++ b/pkgs/by-name/ne/networkmanagerapplet/package.nix
+@@ -91,7 +91,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://gitlab.gnome.org/GNOME/network-manager-applet/";
+     description = "NetworkManager control applet for GNOME";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ polyfloyd ];
+     mainProgram = "nm-applet";
+     platforms = lib.platforms.linux;
    };
- 
-   # setuptools-git-versioning derives the version from a git repository, which
-@@ -78,11 +78,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     pyserial
-     pyvips
-     pyyaml
-+    raydriver
-     raygeo
-     ruida-pa
-     scipy
-     semver
-     svgelements
-+    threadpoolctl
-     trimesh
-     vtracer
-     websockets
-@@ -106,7 +108,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   checkPhase = ''
-     runHook preCheck
--    xvfb-run -s '-screen 0 1280x1024x24' pytest
-+    # The raydriver daemon lists serial ports in its replies, and the
-+    # enumeration panics in the sandbox, which has no /sys/class/tty.
-+    xvfb-run -s '-screen 0 1280x1024x24' pytest \
-+      --deselect tests/machine/discovery/test_raydriver_channel.py::test_enumerates_devices \
-+      --deselect tests/machine/discovery/test_raydriver_channel.py::test_telnet_device_uses_generic_driver
-     runHook postCheck
-   '';
- 
