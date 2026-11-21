@@ -1,36 +1,45 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] nixos/oxidized: delay restarts triggered due to the restart policy
-Date: Sat, 21 Nov 2026 12:32:12 +0000
-Message-ID: <591265.patch.0bf9fda360db@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] viu: 1.6.1 -> 1.7.0
+Date: Sat, 21 Nov 2026 12:32:13 +0000
+Message-ID: <591265.patch.95dfa87684b2@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/0bf9fda360dbee6d85e5ac97a93d519c11e4968a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/95dfa87684b2afc780920c24101194a287a91e16
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default when Oxidized fails to start it attempts another restart after
-just 100ms and exhausts its start-limit after just five attempts.
-
-In our case sometimes luck has it that the NetBox API we rely on is still
-stuck in migrations and Oxidized chokes on the HTML error page of the
-reverse proxy.
 ---
- nixos/modules/services/admin/oxidized.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/vi/viu/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/admin/oxidized.nix b/nixos/modules/services/admin/oxidized.nix
-index d6c9496b48c5..34627bf73ff5 100644
---- a/nixos/modules/services/admin/oxidized.nix
-+++ b/nixos/modules/services/admin/oxidized.nix
-@@ -245,6 +245,7 @@ in
-         WorkingDirectory = cfg.dataDir;
-         KillSignal = "SIGKILL";
-         PIDFile = "${cfg.dataDir}/.config/oxidized/pid";
-+        RestartSec = "15s";
-       };
-     };
+diff --git a/pkgs/by-name/vi/viu/package.nix b/pkgs/by-name/vi/viu/package.nix
+index c3431d4d2296..ae4bcbdeeda1 100644
+--- a/pkgs/by-name/vi/viu/package.nix
++++ b/pkgs/by-name/vi/viu/package.nix
+@@ -8,19 +8,19 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "viu";
+-  version = "1.6.1";
++  version = "1.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "atanunq";
+     repo = "viu";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+6oo6cJ0L3XuMWZL/8DEKMk6PI7D5IcfoemqIQiOJto=";
++    hash = "sha256-kHSDLCfkkp9qCTNdWbT33tlnQgyEb57ZRZcWCdYPq7c=";
    };
+ 
+   # tests need an interactive terminal
+   doCheck = false;
+ 
+-  cargoHash = "sha256-gqMG3ATyGTx54Q43Hquc8A/H8fhdgVP1JLh5FGtWTTU=";
++  cargoHash = "sha256-AzvvTGJPVXcietfnnqVwblXfTO+8jDdiFPQs5cTITU4=";
+ 
+   buildFeatures = lib.optional withSixel "sixel";
+   buildInputs = lib.optional withSixel libsixel;
