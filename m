@@ -1,75 +1,58 @@
-From: "thislooksfun" <tlf@thislooks.fun>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/calibre-web: add options.logLevel
-Date: Tue, 29 Dec 2026 05:48:29 +0000
-Message-ID: <608816.patch.2291f983c5b3@nixpkgs.nixlore.dev>
-In-Reply-To: <608816@nixpkgs.nixlore.dev>
-References: <608816@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] nixos/movim: finalPackage pattern + canonicalScheme + fixups
+Date: Sat, 21 Nov 2026 05:45:38 +0000
+Message-ID: <591174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608816/commits/2291f983c5b348b59e149eea18d564436b514e18
-X-GitHub-Login: thislooksfun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261121054538.wj9IH4m-aWXiE3jQv-ouoWPJwOHHQoNqjxaP8oqwZyw@z>
 
-While it is possible to change the log level via the web interface,
-doing so requires the web interface to be reachable, and for the
-settings to be saveable, which might not be the case if you are trying
-to get to the debug logs. Also it isn't declarative.
+`finalPackage` is a better way to wrap up the final overrides. Movim can technically support both 80 + 443 simultaneously for almost all functionality—which we use since it gives NixOS users the choice to pick either or both (such as supporting retrocomputing that doesn’t have access to the latest TLS crypto algorithms)—but if trying to make a public post, one of these schemes needs to be deemed canonical to be a make a valid Atom feed item. The way Movim is coded + does validations, if a valid Atom feed item can’t be created, the post fails to be allowed to go public.
+
+I tried to get the validator to just pass in a pull request upstream, but it was closed to point out the Atom feed issue. There isn’t a solid solution without some retooling upstream to allow `DAEMON_URL` vs. a doesn’t-yet-exist `PUBLIC_POST_URL` to cover the schemeless scenario. The new `canonicalScheme` option can be used if the user wants public posts (everything else works) with a warning when it’s left null (default). There isn’t a good heuristic to guess if the user wants the canonical scheme to be `http` or `https`—hence making the user choose (or not as social posts aren’t the primary goal anymore vs. all the chat features to make in _the_ XMPP competitor to proprietary Discord).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
 ---
- .../modules/services/web-apps/calibre-web.nix | 28 +++++++++++++++++++
- 1 file changed, 28 insertions(+)
-
-diff --git a/nixos/modules/services/web-apps/calibre-web.nix b/nixos/modules/services/web-apps/calibre-web.nix
-index b40ecea9b4c6..775b379d5726 100644
---- a/nixos/modules/services/web-apps/calibre-web.nix
-+++ b/nixos/modules/services/web-apps/calibre-web.nix
-@@ -9,6 +9,15 @@ let
-   cfg = config.services.calibre-web;
-   dataDir = if lib.hasPrefix "/" cfg.dataDir then cfg.dataDir else "/var/lib/${cfg.dataDir}";
- 
-+  logLevel =
-+    {
-+      debug = 10;
-+      info = 20;
-+      warning = 30;
-+      error = 40;
-+    }
-+    .${cfg.options.logLevel} or null;
-+
-   inherit (lib)
-     concatStringsSep
-     mkEnableOption
-@@ -111,6 +120,22 @@ in
-           '';
-         };
- 
-+        logLevel = mkOption {
-+          type = types.nullOr (
-+            types.enum [
-+              "debug"
-+              "info"
-+              "warning"
-+              "error"
-+            ]
-+          );
-+          default = null;
-+          description = ''
-+            Log level
-+          '';
-+          example = "info";
-+        };
-+
-         reverseProxyAuth = {
-           enable = mkOption {
-             type = types.bool;
-@@ -167,6 +192,9 @@ in
-             "config_binariesdir = '${cfg.calibrePackage}/bin/'"
-           ]
-           ++ optional cfg.options.enableKepubify "config_kepubifypath = '${pkgs.kepubify}/bin/kepubify'"
-+          ++ optional (
-+            logLevel != null
-+          ) "config_log_level = '${toString logLevel}'"
-         );
-       in
-       {
+GitHub: https://github.com/NixOS/nixpkgs/pull/591174
+base-commit: ee1394c2db38df628588ca0fc39e5d17fc73247d
