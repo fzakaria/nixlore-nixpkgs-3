@@ -1,15 +1,15 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.mariadb: 1.1.14 -> 1.1.15 (#573291)
-Date: Sat, 21 Nov 2026 12:32:02 +0000
-Message-ID: <591265.patch.d3993734714f@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] Merge master into staging-nixos
+Date: Sat, 21 Nov 2026 12:32:03 +0000
+Message-ID: <591265.patch.f6ba541f46f4@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/d3993734714f486ce9fdf3f3830d57cf0497f2fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/f6ba541f46f462f0094b9da3b1ec9b3badb5004b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d3993734714f486ce9fdf3f3830d57cf0497f2fd is a merge and has no patch of its own.]
+[nixlore: commit f6ba541f46f462f0094b9da3b1ec9b3badb5004b is a merge and has no patch of its own.]
