@@ -1,71 +1,46 @@
 From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] nixos/movim: a few more systemd unit cleanups
-Date: Sat, 21 Nov 2026 05:45:51 +0000
-Message-ID: <591174.patch.08a3468105b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] nixos/movim: move to systemd-nspawn
+Date: Sat, 21 Nov 2026 05:45:52 +0000
+Message-ID: <591174.patch.44e7f236ec5e@nixpkgs.nixlore.dev>
 In-Reply-To: <591174@nixpkgs.nixlore.dev>
 References: <591174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174/commits/08a3468105b23c99d3459910568ad6e34971f3d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174/commits/44e7f236ec5e9903f216f17340c72fa54db48464
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261121054551.ukg_9yYLJ83AmwbbzNj1tI0IXuLc21oVxk1PWTeQz8A@z>
+Message-ID: <20261121054552.plRIgpP1YfQc94ePCm2hI1Mce1MU_A9--NYqf0tru-k@z>
 
 ---
- nixos/modules/services/web-apps/movim.nix | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ nixos/tests/web-apps/movim/ejabberd-h2o.nix  | 2 +-
+ nixos/tests/web-apps/movim/prosody-nginx.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
-index 4df57d48e506..454a8a3bbd27 100644
---- a/nixos/modules/services/web-apps/movim.nix
-+++ b/nixos/modules/services/web-apps/movim.nix
-@@ -942,12 +942,17 @@ in
-         before = [ "movim.service" ] ++ lib.optional (webServerService != null) webServerService;
-         wants = [ "network.target" ];
-         requires = [ "movim-data-setup.service" ] ++ lib.optional cfg.database.createLocally dbUnit;
--        after = [ "movim-data-setup.service" ] ++ lib.optional cfg.database.createLocally dbUnit;
-+        after = [
-+          "network.target"
-+          "movim-data-setup.service"
-+        ]
-+        ++ lib.optional cfg.database.createLocally dbUnit;
-       };
+diff --git a/nixos/tests/web-apps/movim/ejabberd-h2o.nix b/nixos/tests/web-apps/movim/ejabberd-h2o.nix
+index f1a49bc2c981..5761ea1ef036 100644
+--- a/nixos/tests/web-apps/movim/ejabberd-h2o.nix
++++ b/nixos/tests/web-apps/movim/ejabberd-h2o.nix
+@@ -182,7 +182,7 @@ in
+     maintainers = with lib.maintainers; [ toastal ];
+   };
  
-       services.movim = {
-         description = "Movim daemon";
--        wantedBy = [ "multi-user.target" ];
-+        wantedBy = [ "multi-user.target" ] ++ lib.optional (webServerService != null) webServerService;
-+        before = lib.optional (webServerService != null) webServerService;
-         wants = [
-           "network.target"
-           "local-fs.target"
-@@ -956,14 +961,14 @@ in
-           "movim-data-setup.service"
-           "${phpExecutionUnit}.service"
-         ]
--        ++ lib.optional cfg.database.createLocally dbUnit
--        ++ lib.optional (webServerService != null) webServerService;
-+        ++ lib.optional cfg.database.createLocally dbUnit;
-         after = [
-+          "network.target"
-+          "local-fs.target"
-           "movim-data-setup.service"
-           "${phpExecutionUnit}.service"
-         ]
--        ++ lib.optional cfg.database.createLocally dbUnit
--        ++ lib.optional (webServerService != null) webServerService;
-+        ++ lib.optional cfg.database.createLocally dbUnit;
-         environment = {
-           WS_PORT = toString cfg.port;
-         };
-@@ -972,6 +977,8 @@ in
-           User = cfg.user;
-           Group = cfg.group;
-           WorkingDirectory = "${cfg.finalPackage}/share/php/movim";
-+          Restart = "on-failure";
-+          RestartSec = 5;
-           ExecStart = "${lib.getExe cfg.finalPackage} start";
-         };
-       };
+-  nodes = {
++  containers = {
+     server =
+       { pkgs, ... }:
+       {
+diff --git a/nixos/tests/web-apps/movim/prosody-nginx.nix b/nixos/tests/web-apps/movim/prosody-nginx.nix
+index f79b22018691..2363ddf8250e 100644
+--- a/nixos/tests/web-apps/movim/prosody-nginx.nix
++++ b/nixos/tests/web-apps/movim/prosody-nginx.nix
+@@ -23,7 +23,7 @@ in
+     maintainers = with lib.maintainers; [ toastal ];
+   };
+ 
+-  nodes = {
++  containers = {
+     server =
+       { pkgs, ... }:
+       {
