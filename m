@@ -1,32 +1,39 @@
-From: "Matt Dembiczak" <matt@dembiczak.net>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] passage: fix platform script path
-Date: Sat, 21 Nov 2026 12:31:26 +0000
-Message-ID: <591265.patch.02bb5ecd03b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] pinchflat-ngx: use beamMinimal
+Date: Sat, 21 Nov 2026 12:31:27 +0000
+Message-ID: <591265.patch.e9639fed96e3@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/02bb5ecd03b307366231b71ab061880c4fd22662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/e9639fed96e36f3723e1fca3ddc2567181a6eed2
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: pi (Gemini 4 Neon)
 ---
- pkgs/by-name/pa/passage/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/pi/pinchflat-ngx/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pa/passage/package.nix b/pkgs/by-name/pa/passage/package.nix
-index 72f556375c96..0914fa193258 100644
---- a/pkgs/by-name/pa/passage/package.nix
-+++ b/pkgs/by-name/pa/passage/package.nix
-@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # Since we reuse the pass wrapper the extension will also live in its directory not the passage specific one
-     substituteInPlace Makefile \
-       --replace-fail 's:^SYSTEM_EXTENSION_DIR=.*:SYSTEM_EXTENSION_DIR="$(LIBDIR)/passage/extensions":' "" \
--      --replace-fail '"$(DESTDIR)$(LIBDIR)/passage' '"$(DESTDIR)$(LIBDIR)/password-store'
-+      --replace-fail '$(LIBDIR)/passage' '$(LIBDIR)/password-store'
-     substituteInPlace src/password-store.sh \
-       --replace-fail 'SYSTEM_EXTENSION_DIR=""' 'SYSTEM_EXTENSION_DIR="''${SYSTEM_EXTENSION_DIR:-${placeholder "out"}/lib/password-store/extensions}"'
-   '';
+diff --git a/pkgs/by-name/pi/pinchflat-ngx/package.nix b/pkgs/by-name/pi/pinchflat-ngx/package.nix
+index 1b3e7975a132..2c261f9085b7 100644
+--- a/pkgs/by-name/pi/pinchflat-ngx/package.nix
++++ b/pkgs/by-name/pi/pinchflat-ngx/package.nix
+@@ -1,6 +1,6 @@
+ {
+   apprise,
+-  beam29Packages,
++  beamMinimal29Packages,
+   esbuild,
+   fetchFromGitHub,
+   fetchYarnDeps,
+@@ -16,7 +16,7 @@
+   yt-dlp,
+ }:
+ let
+-  beamPackages = beam29Packages.overrideScope (final: _: { elixir = final.elixir_1_20; });
++  beamPackages = beamMinimal29Packages.overrideScope (final: _: { elixir = final.elixir_1_20; });
+ in
+ beamPackages.mixRelease rec {
+   pname = "pinchflat-ngx";
