@@ -1,42 +1,223 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] yandex-music: 5.131.0 -> 5.132.0
-Date: Sat, 21 Nov 2026 12:31:28 +0000
-Message-ID: <591265.patch.ee889a4f22a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python3Packages.aiolibdatachannel: init at 2026.12.20
+Date: Sat, 21 Nov 2026 12:31:29 +0000
+Message-ID: <591265.patch.d3b281bd1c3b@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/ee889a4f22a6192560125b24022229b9aaf8ee42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/d3b281bd1c3be4511150c61e8395c2f77d5b1ebb
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ya/yandex-music/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../mu/music-assistant/aiolibdatachannel.nix  | 80 ------------------
+ pkgs/by-name/mu/music-assistant/package.nix   |  3 -
+ .../aiolibdatachannel/default.nix             | 81 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 4 files changed, 83 insertions(+), 83 deletions(-)
+ delete mode 100644 pkgs/by-name/mu/music-assistant/aiolibdatachannel.nix
+ create mode 100644 pkgs/development/python-modules/aiolibdatachannel/default.nix
 
-diff --git a/pkgs/by-name/ya/yandex-music/package.nix b/pkgs/by-name/ya/yandex-music/package.nix
-index 7538b48d5698..007c8c3a45d7 100644
---- a/pkgs/by-name/ya/yandex-music/package.nix
-+++ b/pkgs/by-name/ya/yandex-music/package.nix
-@@ -10,16 +10,16 @@
-   _7zz,
- }:
+diff --git a/pkgs/by-name/mu/music-assistant/aiolibdatachannel.nix b/pkgs/by-name/mu/music-assistant/aiolibdatachannel.nix
+deleted file mode 100644
+index 6557c4f3a091..000000000000
+--- a/pkgs/by-name/mu/music-assistant/aiolibdatachannel.nix
++++ /dev/null
+@@ -1,80 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  cmake,
+-  fetchFromGitHub,
+-  music-assistant,
+-  nanobind,
+-  ninja,
+-  openssl,
+-  pytest-asyncio,
+-  pytestCheckHook,
+-  scikit-build-core,
+-  setuptools-scm,
+-}:
+-
+-buildPythonPackage {
+-  pname = "aiolibdatachannel";
+-  version = "2026.5.22-unstable-2026-07-23";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "music-assistant";
+-    repo = "aiolibdatachannel";
+-    # feat/certpem-testdrive branch
+-    rev = "950e7f0fef33000e701bae48e4872913cebbcc9a";
+-    fetchSubmodules = true;
+-    hash = "sha256-y9tnlAQK+BAfXxy7sdNpxA5jOukMw+XkYEwPBj0JZC4=";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail 'setuptools-scm>=8,<9' 'setuptools-scm>=8' \
+-      --replace-fail 'dynamic = ["version"]' 'version = "2026.5.22"'
+-  '';
+-
+-  env.AIOLIB_REQUIRE_NATIVE = "1";
+-
+-  nativeBuildInputs = [
+-    cmake
+-    ninja
+-  ];
+-
+-  dontUseCmakeConfigure = true;
+-
+-  build-system = [
+-    nanobind
+-    scikit-build-core
+-    setuptools-scm
+-  ];
+-
+-  buildInputs = [
+-    openssl
+-  ];
+-
+-  preCheck = ''
+-    rm -r aiolibdatachannel
+-  '';
+-
+-  nativeCheckInputs = [
+-    openssl
+-    pytest-asyncio
+-    pytestCheckHook
+-  ];
+-
+-  disabledTestPaths = [
+-    # require local networking
+-    "tests/test_async_iterators.py::test_ice_candidates_terminates_on_gathering_complete"
+-    "tests/test_events.py::test_events_emits_expected_types_during_gathering"
+-    "tests/test_loopback.py::test_loopback_datachannel"
+-  ];
+-
+-  pythonImportsCheck = [ "aiolibdatachannel" ];
+-
+-  meta = {
+-    description = "asyncio-friendly Python wrapper for libdatachannel (WebRTC Data Channels)";
+-    homepage = "https://github.com/music-assistant/aiolibdatachannel/tree/feat/certpem-testdrive";
+-    license = lib.licenses.mpl20;
+-    inherit (music-assistant.meta) maintainers;
+-  };
+-}
+diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
+index 42838ab20d7b..8ddfd9f7cddb 100644
+--- a/pkgs/by-name/mu/music-assistant/package.nix
++++ b/pkgs/by-name/mu/music-assistant/package.nix
+@@ -16,9 +16,6 @@
  let
--  version = "5.131.0";
-+  version = "5.132.0";
+   pythonPackages = python3Packages.overrideScope (
+     final: prev: {
+-      # TODO: package properly when no longer using a fork
+-      aiolibdatachannel = final.callPackage ./aiolibdatachannel.nix { };
+-
+       fastmcp = final.fastmcp_4;
  
-   linuxSrc = fetchurl {
-     url = "https://desktop.app.music.yandex.net/stable/Yandex_Music_amd64_${version}.deb";
--    hash = "sha256-7dr0g4Ylw8BmO1hsyrtxNoomt3GGq6Fh3bAnXK/6EVM=";
-+    hash = "sha256-p/h2rzLNrm+wtJrp7+wL2ZsLhpIV8/KZRf6YFoqPl1E=";
-   };
+       fastmcp-slim = final.fastmcp-slim_4;
+diff --git a/pkgs/development/python-modules/aiolibdatachannel/default.nix b/pkgs/development/python-modules/aiolibdatachannel/default.nix
+new file mode 100644
+index 000000000000..0c14d25fce29
+--- /dev/null
++++ b/pkgs/development/python-modules/aiolibdatachannel/default.nix
+@@ -0,0 +1,81 @@
++{
++  lib,
++  buildPythonPackage,
++  cmake,
++  fetchFromGitHub,
++  nanobind,
++  ninja,
++  openssl,
++  pytest-asyncio,
++  pytestCheckHook,
++  scikit-build-core,
++  setuptools-scm,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "aiolibdatachannel";
++  version = "2026.12.20";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "social-home-io";
++    repo = "aiolibdatachannel";
++    tag = finalAttrs.version;
++    fetchSubmodules = true;
++    hash = "sha256-/UL5QYToZDkCnIndIo4WPVSWekSMpbOFhe1iSFsvPdA=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'setuptools-scm>=8,<9' 'setuptools-scm>=8'
++  '';
++
++  env.AIOLIB_REQUIRE_NATIVE = "1";
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++  ];
++
++  dontUseCmakeConfigure = true;
++
++  build-system = [
++    nanobind
++    scikit-build-core
++    setuptools-scm
++  ];
++
++  buildInputs = [
++    openssl
++  ];
++
++  preCheck = ''
++    rm -r aiolibdatachannel
++  '';
++
++  nativeCheckInputs = [
++    openssl
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  disabledTestPaths = [
++    # require local networking
++    "tests/test_async_iterators.py::test_ice_candidates_terminates_on_gathering_complete"
++    "tests/test_callback_registration_deadlock.py::test_reregistering_callbacks_on_open_channel_does_not_deadlock"
++    "tests/test_events.py::test_events_emits_expected_types_during_gathering"
++    "tests/test_loopback.py::test_loopback_datachannel"
++    "tests/test_loopback.py::test_send_after_drain_below_threshold_does_not_hang"
++    "tests/test_loopback.py::test_send_input_types_round_trip"
++    "tests/test_persistent_certificate.py::test_supplied_certificate_is_used_for_the_connection"
++  ];
++
++  pythonImportsCheck = [ "aiolibdatachannel" ];
++
++  meta = {
++    description = "asyncio-friendly Python wrapper for libdatachannel (WebRTC Data Channels)";
++    homepage = "https://github.com/social-home-io/aiolibdatachannel";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ SuperSandro2000 ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b4ee251ea11a..370d23ece217 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -430,6 +430,8 @@ self: super: with self; {
  
-   darwinSrc = fetchurl {
-     url = "https://desktop.app.music.yandex.net/stable/Yandex_Music_universal_${version}.dmg";
--    hash = "sha256-c6sCfK8Dj40mPCCan4bFdjIw35vYYfPVwJbmmZR/a2c=";
-+    hash = "sha256-rZ488ExfgDMQ0o7ULH6Y/gH3WJkVqOu7cLii2Y7G4UQ=";
-   };
- in
- stdenvNoCC.mkDerivation {
+   aiokem = callPackage ../development/python-modules/aiokem { };
+ 
++  aiolibdatachannel = callPackage ../development/python-modules/aiolibdatachannel { };
++
+   aiolibrenms = callPackage ../development/python-modules/aiolibrenms { };
+ 
+   aiolibresync = callPackage ../development/python-modules/aiolibresync { };
