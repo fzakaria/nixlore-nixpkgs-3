@@ -1,15 +1,40 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Gene Liverman" <gene@technicalissues.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] Merge a2bc81dfa2ad8a28beb277984ff7902f7d24755c into haskell-updates
-Date: Sat, 21 Nov 2026 12:32:04 +0000
-Message-ID: <591265.patch.cd291a7750a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] immich-kiosk: add nixosTests to passthru.tests
+Date: Sat, 21 Nov 2026 12:32:05 +0000
+Message-ID: <591265.patch.aa66b7d74fea@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/cd291a7750a7ba249c7caabda5f3a65f61d5ba89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/aa66b7d74feadf17942738359f6fd0873b4c332c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit cd291a7750a7ba249c7caabda5f3a65f61d5ba89 is a merge and has no patch of its own.]
+Assisted-by: Claude Code (Claude Opus 5.5)
+---
+ pkgs/by-name/im/immich-kiosk/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/im/immich-kiosk/package.nix b/pkgs/by-name/im/immich-kiosk/package.nix
+index b6f7199d616d..320c6ff8b777 100644
+--- a/pkgs/by-name/im/immich-kiosk/package.nix
++++ b/pkgs/by-name/im/immich-kiosk/package.nix
+@@ -6,6 +6,7 @@
+   fetchNpmDeps,
+   npmHooks,
+   go-task,
++  nixosTests,
+ }:
+ 
+ buildGo127Module rec {
+@@ -69,6 +70,8 @@ buildGo127Module rec {
+   # Tests require network access to an Immich server
+   doCheck = false;
+ 
++  passthru.tests = { inherit (nixosTests) immich-kiosk; };
++
+   meta = {
+     description = "Lightweight slideshow for running on kiosk devices and browsers that uses Immich as a data source";
+     longDescription = ''
