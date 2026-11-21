@@ -1,15 +1,15 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] officecli: 1.0.164 -> 1.0.165 (#605106)
-Date: Sat, 21 Nov 2026 12:32:20 +0000
-Message-ID: <591265.patch.e8e734310710@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python3Packages.pgpy-dtc: fix license (#581779)
+Date: Sat, 21 Nov 2026 12:32:21 +0000
+Message-ID: <591265.patch.4f0d581cc506@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/e8e7343107105112bc74962e883724fc780f2019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/4f0d581cc506b486d0f505f14844cc511532b591
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e8e7343107105112bc74962e883724fc780f2019 is a merge and has no patch of its own.]
+[nixlore: commit 4f0d581cc506b486d0f505f14844cc511532b591 is a merge and has no patch of its own.]
