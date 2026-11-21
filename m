@@ -1,28 +1,28 @@
 From: "zibaone" <zibaone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] kodiPackages.sendtokodi: 0.9.924 -> 0.10.3
-Date: Sat, 21 Nov 2026 08:03:42 +0000
-Message-ID: <570970.rc4651489690@nixpkgs.nixlore.dev>
-In-Reply-To: <570970.rc4220230070@nixpkgs.nixlore.dev>
-References: <570970@nixpkgs.nixlore.dev> <570970.rc4220230070@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 08:03:44 +0000
+Message-ID: <570970.rc4651489859@nixpkgs.nixlore.dev>
+In-Reply-To: <570970.rc4504175361@nixpkgs.nixlore.dev>
+References: <570970@nixpkgs.nixlore.dev> <570970.rc4504175361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570970#discussion_r4651489690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570970#discussion_r4651489859
 X-GitHub-Login: zibaone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261121080342.MH-ODFHKiiDeNldCOti6fy8R6R1Oo0imEQ8jhR2L5-w@z>
+Message-ID: <20261121080344.5RmkquSN2PlhzseYaMLJitEe3pxujUWN5hFzKAnOr0g@z>
 
 > diff --git a/pkgs/applications/video/kodi/addons/sendtokodi/default.nix b/pkgs/applications/video/kodi/addons/sendtokodi/default.nix
-> @@ -5,40 +5,69 @@
+> @@ -5,40 +5,85 @@
 > [...]
-> +    ${lib.concatMapAttrsStringSep "\n" (
-> +      id: value:
-> +      "sed -i '/<setting[^>]*id=\"${id}\"/,/<\\/setting>/ s#<default>[^<]*</default>#<default>${settingValueToString value}</default>#' resources/settings.xml"
-> +    ) settings}
->    '';
-> 
-> +  passthru = {
-> +    pythonPath = "lib";
+> +    # yt-dlp's JS-challenge solver scripts (used by its "deno" provider) are
+> +    # shipped in the yt-dlp-ejs python package; expose them as well so that
+> +    # no solver script is downloaded at runtime.
+> +    ln -s ${kodi.pythonPackages.yt-dlp-ejs}/${kodi.pythonPackages.python.sitePackages}/yt_dlp_ejs lib/
+> +
+> +    # Patch the default values of the given add-on settings.
+> +    yq -p=xml -o=xml -i '
+> +    ${yqAssignment}
 
-`passthru.pythonPath` is now only set when `settings.ytdlp_source == "system"`.
+Done: the yq command now receives `id` and `value` as exported shell variables and uses `strenv`, so neither the shell nor the yq expression has to quote them. The guard compares the value read back from `settings.xml`.
