@@ -1,49 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] clion: 2026.3.2 -> 2026.3.2.1
-Date: Sat, 21 Nov 2026 12:32:43 +0000
-Message-ID: <591265.patch.6ef01b409c9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] copybara: 20261207 -> 20261221 (#605917)
+Date: Sat, 21 Nov 2026 12:32:44 +0000
+Message-ID: <591265.patch.8840c05b332d@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/6ef01b409c9b62da7716ab8592585c0390cb1bcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/8840c05b332d54c07edcf7f78ad20945c62d9ae0
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clion/version.json | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/cl/clion/version.json b/pkgs/by-name/cl/clion/version.json
-index 59800c595b51..aa43a6cdd8be 100644
---- a/pkgs/by-name/cl/clion/version.json
-+++ b/pkgs/by-name/cl/clion/version.json
-@@ -1,18 +1,18 @@
- {
--  "version": "2026.3.2",
--  "buildNumber": "263.9005.81",
-+  "version": "2026.3.2.1",
-+  "buildNumber": "263.9005.122",
-   "urls": {
-     "x86_64-linux": {
--      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2.tar.gz",
--      "hash": "sha256-npIXgZWAtQ6z3usyLIoD0jZXZmmRIlgVAzeBAgxd9LQ="
-+      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2.1.tar.gz",
-+      "hash": "sha256-XUn88xin/hTAe7gjRTuqcsn8RiqkgKEFgFIpV94XFlA="
-     },
-     "aarch64-linux": {
--      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2-aarch64.tar.gz",
--      "hash": "sha256-S/TvCWXhW32Fwz4vK0mi3A85cNMTewTD2+3NwAyus8c="
-+      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2.1-aarch64.tar.gz",
-+      "hash": "sha256-+n2ZwK4V1l+dTtnvf8EPb7O2Ei87Y2ve1BgP7Pbh4I8="
-     },
-     "aarch64-darwin": {
--      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2-aarch64.dmg",
--      "hash": "sha256-9z9+jHIxis9PXMn4HePZSiN1UV3MDJu33YSIbVLZk64="
-+      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2.1-aarch64.dmg",
-+      "hash": "sha256-1DT5AknI5fG4B+mIYYgKIUuwps2+U/hNJ9Kx6KUwOsQ="
-     }
-   }
- }
+[nixlore: commit 8840c05b332d54c07edcf7f78ad20945c62d9ae0 is a merge and has no patch of its own.]
