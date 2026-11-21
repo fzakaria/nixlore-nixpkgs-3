@@ -1,15 +1,15 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] lasuite-docs: don't check Python metadata (#608354)
-Date: Sat, 21 Nov 2026 12:31:31 +0000
-Message-ID: <591265.patch.e2e48fc1415a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_012/100]_chameleon-cli:_2.3.0-unstable-2026-11-11_->_2.3?= =?utf-8?q?.0-unstable-2026-12-20=E2=80=A6?=
+Date: Sat, 21 Nov 2026 12:31:32 +0000
+Message-ID: <591265.patch.c92969f2b58b@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/e2e48fc1415a326b54ce8d7e386980f0f460d70c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/c92969f2b58bf14b45a0321ad559672770408088
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e2e48fc1415a326b54ce8d7e386980f0f460d70c is a merge and has no patch of its own.]
+[nixlore: commit c92969f2b58bf14b45a0321ad559672770408088 is a merge and has no patch of its own.]
