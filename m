@@ -1,28 +1,28 @@
 From: "zibaone" <zibaone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] kodiPackages.sendtokodi: 0.9.924 -> 0.11.3
-Date: Sat, 21 Nov 2026 08:03:47 +0000
-Message-ID: <570970.rc4651490158@nixpkgs.nixlore.dev>
-In-Reply-To: <570970.rc4504184490@nixpkgs.nixlore.dev>
-References: <570970@nixpkgs.nixlore.dev> <570970.rc4504184490@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 08:03:49 +0000
+Message-ID: <570970.rc4651490300@nixpkgs.nixlore.dev>
+In-Reply-To: <570970.rc4504225668@nixpkgs.nixlore.dev>
+References: <570970@nixpkgs.nixlore.dev> <570970.rc4504225668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570970#discussion_r4651490158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570970#discussion_r4651490300
 X-GitHub-Login: zibaone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261121080347.34jwIxGBxOS2HNdORHfcL6X98rvrtON2yxTuveVmkeI@z>
+Message-ID: <20261121080349.yuV4h48kYByDt_vIiKsh_JzlsvMFDTjr-q9mXRIfbzc@z>
 
 > diff --git a/pkgs/applications/video/kodi/addons/sendtokodi/default.nix b/pkgs/applications/video/kodi/addons/sendtokodi/default.nix
 > @@ -5,40 +5,85 @@
 > [...]
-> +  settingValueToString =
-> +    value: if builtins.isBool value then lib.boolToString value else toString value;
+> +    # add-ons do.
+> +    mkdir -p lib
+> +    ln -s ${ytdlp}/${kodi.pythonPackages.python.sitePackages}/yt_dlp lib/
 > +
-> +  # yq expression assigning each requested default (XML-aware: attributes are
-> +  # addressed as `+@attr`, settings live in `.settings.section.category[].group.setting[]`).
-> +  yqAssignment = lib.concatMapAttrsStringSep "\n    | " (
-> +    id: value:
-> +    "(.settings.section.category[].group.setting[] | select(.\"+@id\" == \"${id}\") | .default) = \"${settingValueToString value}\""
+> +    # yt-dlp's JS-challenge solver scripts (used by its "deno" provider) are
+> +    # shipped in the yt-dlp-ejs python package; expose them as well so that
+> +    # no solver script is downloaded at runtime.
+> +    ln -s ${kodi.pythonPackages.yt-dlp-ejs}/${kodi.pythonPackages.python.sitePackages}/yt_dlp_ejs lib/
 
-Done: switched to a Nix indented string; no more escaped double quotes.
+Both links and `passthru.pythonPath` are now gated on `settings.ytdlp_source == "system"`. I did not gate the `yt_dlp_ejs` link on `deno_autodownload`: `yt_dlp.extractor.youtube.jsc._builtin.ejs` imports `yt_dlp_ejs` whenever the system yt-dlp is used, independent of how Deno is provided, and without the package it falls back to `ScriptSource.WEB` (a runtime download). The add-on itself never manages ejs (`core/deno_manager.py` only downloads the Deno binary).
