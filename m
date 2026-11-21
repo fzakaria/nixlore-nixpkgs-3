@@ -1,39 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qacow37" <daily.cow37@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python3Packages.fastcore: 2.3.24 -> 2.3.27
-Date: Sat, 21 Nov 2026 12:32:12 +0000
-Message-ID: <591265.patch.99d3f81853fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] vimPlugins.cord-nvim: 2.2.7 -> 2.3.29
+Date: Sat, 21 Nov 2026 12:32:13 +0000
+Message-ID: <591265.patch.218f15fcc683@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/99d3f81853fe0afa8aa1ac80e791431246868977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/218f15fcc683cff3945081b541288feab409b625
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/vyfor/cord.nvim/releases/tag/v2.3.29
 
-diff --git a/pkgs/development/python-modules/fastcore/default.nix b/pkgs/development/python-modules/fastcore/default.nix
-index 17efb4abeb5c..ae61eb19f5cb 100644
---- a/pkgs/development/python-modules/fastcore/default.nix
-+++ b/pkgs/development/python-modules/fastcore/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fastcore";
--  version = "2.3.24";
-+  version = "2.3.27";
-   pyproject = true;
- 
+Added nvimSkipModule for "cord.api.log.file" because it requires an ENV
+variable to pass the check.
+---
+ .../vim/plugins/non-generated/cord-nvim/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/cord-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/cord-nvim/default.nix
+index d0fc34aa2514..44432116683d 100644
+--- a/pkgs/applications/editors/vim/plugins/non-generated/cord-nvim/default.nix
++++ b/pkgs/applications/editors/vim/plugins/non-generated/cord-nvim/default.nix
+@@ -7,12 +7,12 @@
+   vimUtils,
+ }:
+ let
+-  version = "2.2.7";
++  version = "2.3.29";
    src = fetchFromGitHub {
-     owner = "AnswerDotAI";
-     repo = "fastcore";
-     tag = finalAttrs.version;
--    hash = "sha256-KS0kp3KOy9AFa6ggjOv3zdBvOTMudqalyioUDuV+wJY=";
-+    hash = "sha256-ITAK0ShZRMhD/Sa+CoD0Gzq86ZMl47NR05z1Pj/7ODg=";
+     owner = "vyfor";
+     repo = "cord.nvim";
+     tag = "v${version}";
+-    hash = "sha256-SONErPOIaRltx51+GCsGtR0FDSWp/36x3lDbYLSMxXM=";
++    hash = "sha256-zQNkfw3YrEvs9JMgC5UnVE09S/bCIRT+R1j4KaAA0Kc=";
+   };
+   cord-server = rustPlatform.buildRustPackage {
+     pname = "cord";
+@@ -23,10 +23,10 @@ let
+     # The version in .github/server-version.txt differs from the one in Cargo.toml
+     postPatch = ''
+       substituteInPlace .github/server-version.txt \
+-        --replace-fail "2.2.6" "${version}"
++        --replace-fail "2.3.13" "${version}"
+     '';
+ 
+-    cargoHash = "sha256-14u3rhpDYNKZ4YLoGp6OPeeXDo3EzGYO3yhE9BkDSC0=";
++    cargoHash = "sha256-f2bYDfWFfOm2H4iy0FS4g3NFW7uTB5/1CE7AQSr5llM=";
+ 
+     # cord depends on nightly features
+     env.RUSTC_BOOTSTRAP = 1;
+@@ -62,6 +62,11 @@ vimUtils.buildVimPlugin {
+     inherit cord-server;
    };
  
-   build-system = [ setuptools ];
++  # The lua file `lua/cord/api/log/file.lua` requires
++  # the ENV `CORD_LOG_FILE` to be set,
++  # without the ENV requiring the file fails.
++  nvimSkipModule = [ "cord.api.log.file" ];
++
+   meta = {
+     homepage = "https://github.com/vyfor/cord.nvim";
+     license = lib.licenses.asl20;
