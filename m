@@ -1,15 +1,15 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] zsh: 5.9.2 -> 5.9.3 (#604492)
-Date: Sat, 21 Nov 2026 12:31:39 +0000
-Message-ID: <591265.patch.1d6a7e372708@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] obs-studio-plugins.obs-ptz: init at 0.19.2 (#604156)
+Date: Sat, 21 Nov 2026 12:31:40 +0000
+Message-ID: <591265.patch.9185add7f3ed@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/1d6a7e3727080fecd274102d3d130abbdbb37883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/9185add7f3ed866babe116daab1682a96ad11c85
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1d6a7e3727080fecd274102d3d130abbdbb37883 is a merge and has no patch of its own.]
+[nixlore: commit 9185add7f3ed866babe116daab1682a96ad11c85 is a merge and has no patch of its own.]
