@@ -1,42 +1,42 @@
 From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] nixos/movim: make new .env atomic
-Date: Sat, 21 Nov 2026 05:45:48 +0000
-Message-ID: <591174.patch.035cf7cbfc7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] nixos/movim: make sure the required fs directories are mounted
+Date: Sat, 21 Nov 2026 05:45:49 +0000
+Message-ID: <591174.patch.3cf207eaee60@nixpkgs.nixlore.dev>
 In-Reply-To: <591174@nixpkgs.nixlore.dev>
 References: <591174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174/commits/035cf7cbfc7ca0b4c9ab52377f9702c34d1469d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174/commits/3cf207eaee60c4bc5d1659ebff2908823c6d1613
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rather than rm then write, write then mv
 ---
- nixos/modules/services/web-apps/movim.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ nixos/modules/services/web-apps/movim.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
-index b5c6a6d465b4..830e80d3d1e2 100644
+index 830e80d3d1e2..f7c3f618aa76 100644
 --- a/nixos/modules/services/web-apps/movim.nix
 +++ b/nixos/modules/services/web-apps/movim.nix
-@@ -895,13 +895,13 @@ in
-         script = # sh
-         ''
-           # Env vars
--          rm -f ${cfg.dataDir}/.env
--          cp --no-preserve=all ${configFile} ${cfg.dataDir}/.env
--          echo -e '\n' >> ${cfg.dataDir}/.env
-+          cp --no-preserve=all ${configFile} ${cfg.dataDir}/.env.tmp
-+          echo -e '\n' >> ${cfg.dataDir}/.env.tmp
-           if [[ -f "$CREDENTIALS_DIRECTORY/env-secrets"  ]]; then
--            cat "$CREDENTIALS_DIRECTORY/env-secrets" >> ${cfg.dataDir}/.env
--            echo -e '\n' >> ${cfg.dataDir}/.env
-+            cat "$CREDENTIALS_DIRECTORY/env-secrets" >> ${cfg.dataDir}/.env.tmp
-+            echo -e '\n' >> ${cfg.dataDir}/.env.tmp
-           fi
-+          mv ${cfg.dataDir}/.env.tmp ${cfg.dataDir}.env
+@@ -880,13 +880,18 @@ in
+         before = [ "${phpExecutionUnit}.service" ];
+         wants = [ "local-fs.target" ];
+         requires = lib.optional cfg.database.createLocally dbUnit;
+-        after = lib.optional cfg.database.createLocally dbUnit;
++        after = [ "local-fs.target" ] ++ lib.optional cfg.database.createLocally dbUnit;
  
-           # Caches, logs
-           mkdir -p ${cfg.dataDir}/public/{cache,images} ${cfg.logDir} ${cfg.runtimeDir}/cache
+         serviceConfig = {
+           Type = "oneshot";
+           User = cfg.user;
+           Group = cfg.group;
+           UMask = "077";
++          RequiresMountsFor = [
++            cfg.dataDir
++            cfg.logDir
++            cfg.runtimeDir
++          ];
+         }
+         // lib.optionalAttrs (cfg.secretFile != null) {
+           LoadCredential = "env-secrets:${cfg.secretFile}";
