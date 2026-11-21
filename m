@@ -1,47 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jeppe Wolff Johansen" <JeppeToftlund@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] music-assistant-desktop: 0.8.2 -> 0.8.3
-Date: Sat, 21 Nov 2026 12:31:52 +0000
-Message-ID: <591265.patch.3e2cb3f3b1dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] gameconf: init at v1.0.0
+Date: Sat, 21 Nov 2026 12:31:53 +0000
+Message-ID: <591265.patch.c85ca730a137@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/3e2cb3f3b1ddeb7b5c8809d76e768ab0cb5e2deb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/c85ca730a1377f5469b3912547a92163e2c552b4
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/music-assistant-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Gameconf is a tool for exporting and importing game configs eg. launch
+options or proton version.
+The goal is to make it easier to get started gaming on linux
 
-diff --git a/pkgs/by-name/mu/music-assistant-desktop/package.nix b/pkgs/by-name/mu/music-assistant-desktop/package.nix
-index 76c804859d71..efe83ad15eb1 100644
---- a/pkgs/by-name/mu/music-assistant-desktop/package.nix
-+++ b/pkgs/by-name/mu/music-assistant-desktop/package.nix
-@@ -33,13 +33,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "music-assistant-desktop";
--  version = "0.8.2";
-+  version = "0.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "music-assistant";
-     repo = "desktop-app";
-     tag = finalAttrs.version;
--    hash = "sha256-tFDQxmH3Gg7Tmwkj7nzf507r/woFGB7o78RX+mGYWis=";
-+    hash = "sha256-ywweRmC8k/rulkVXZPu2i9O0QxLvapljSCqXgKxjBFg=";
-   };
- 
-   patches = [
-@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoRoot = "src-tauri";
-   buildAndTestSubdir = finalAttrs.cargoRoot;
- 
--  cargoHash = "sha256-2pLvJc8+Voikk8h03ybi6QGbC4NaKhzp/PTW4BSX+mQ=";
-+  cargoHash = "sha256-f2CfX+AkzLFeY/ij4bA5r9CLnLbmtl9UqSeW5idWgLM=";
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
+Oops
+---
+ pkgs/by-name/ga/gameconf/package.nix | 44 ++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/ga/gameconf/package.nix
+
+diff --git a/pkgs/by-name/ga/gameconf/package.nix b/pkgs/by-name/ga/gameconf/package.nix
+new file mode 100644
+index 000000000000..6d6b02160a47
+--- /dev/null
++++ b/pkgs/by-name/ga/gameconf/package.nix
+@@ -0,0 +1,44 @@
++{
++  stdenv,
++  lib,
++  fetchFromCodeberg,
++  zig_0_16,
++}:
++let
++  zig = zig_0_16;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gameconf";
++  version = "1.0.0";
++
++  src = fetchFromCodeberg {
++    owner = "JeppeUseNixos";
++    repo = "gameconf";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-6K4s1dy9+kcw1SfduCsxYByK7buXa6cVDX/Xu9Dhifs=";
++  };
++
++  nativeBuildInputs = [ zig.hook ];
++
++  zigDeps = zig.fetchDeps {
++    inherit (finalAttrs) src pname version;
++    fetchAll = true;
++    hash = "sha256-Rem8TXZz/UFgqqN8D+3SeTgBc5XFdhTIwpoVy+mJHOQ=";
++  };
++
++  strictDeps = true;
++  postConfigure = ''
++    ln -s ${finalAttrs.zigDeps} "$ZIG_GLOBAL_CACHE_DIR/p"
++  '';
++
++  __structuredAttrs = true;
++
++  meta = {
++    homepage = "https://codeberg.org/JeppeUseNixos/gameconf";
++    description = "Tool for configuring steam games";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ jeppe ];
++    platforms = lib.platforms.linux;
++  };
++
++})
