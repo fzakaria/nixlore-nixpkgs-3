@@ -1,49 +1,73 @@
 From: "Adam Pyle" <adam@pyle.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos-container: pass gcroots dir to clearContainerState on create
-Date: Sat, 21 Nov 2026 10:41:42 +0000
-Message-ID: <591238.patch.ccac809ff11d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos-container: build flake containers straight into their profile
+Date: Sat, 21 Nov 2026 10:41:43 +0000
+Message-ID: <591238.patch.54f6fbbfc009@nixpkgs.nixlore.dev>
 In-Reply-To: <591238@nixpkgs.nixlore.dev>
 References: <591238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591238/commits/ccac809ff11d5ad15d2bc53382972874c4a910be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591238/commits/54f6fbbfc0094d180cdf74545b67ca562a111911
 X-GitHub-Login: pyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (Claude Opus 5.5)
 Assisted-by: Antigravity (Gemini Neon)
 ---
- pkgs/by-name/ni/nixos-container/nixos-container.pl | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../ni/nixos-container/nixos-container.pl     | 27 ++++++++++---------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/by-name/ni/nixos-container/nixos-container.pl b/pkgs/by-name/ni/nixos-container/nixos-container.pl
-index 1ff84afe5b35..a294a10f5ab2 100755
+index a294a10f5ab2..7f858cc86d7e 100755
 --- a/pkgs/by-name/ni/nixos-container/nixos-container.pl
 +++ b/pkgs/by-name/ni/nixos-container/nixos-container.pl
-@@ -294,6 +294,7 @@ if ($action eq "create") {
-     mkpath($profileDir, 0, 0700);
-     $profileDir = "$profileDir/$containerName";
-     mkpath($profileDir, 0, 0755);
-+    my $gcRootsDir = "/nix/var/nix/gcroots/per-container/$containerName";
+@@ -196,12 +196,14 @@ EOF
+     write_file($nixosConfigFile, $nixosConfig);
+ }
+ 
++# Build the flake's system straight into the container's profile. This needs
++# no out-link, so concurrent runs for different containers cannot read each
++# other's build, and the result is rooted by the profile before `nix build`
++# returns.
+ sub buildFlake {
+-    system("nix", "build", "-o", "$systemPath.tmp", @nixFlags, "--",
+-           "$flake#nixosConfigurations.\"$flakeAttr\".config.system.build.toplevel") == 0
+-        or die "$0: failed to build container from flake '$flake'\n";
+-    $systemPath = readlink("$systemPath.tmp") or die;
+-    unlink("$systemPath.tmp");
++    my ($profileDir) = @_;
++    return system("nix", "build", "--no-link", "--profile", "$profileDir/system", @nixFlags, "--",
++                  "$flake#nixosConfigurations.\"$flakeAttr\".config.system.build.toplevel") == 0;
+ }
+ 
+ sub clearContainerState {
+@@ -298,10 +300,12 @@ if ($action eq "create") {
  
      # Build/set the initial configuration.
      if (defined $flake) {
-@@ -303,7 +304,7 @@ if ($action eq "create") {
-     if (defined $systemPath) {
+-        buildFlake();
+-    }
+-
+-    if (defined $systemPath) {
++        buildFlake($profileDir)
++            or do {
++                clearContainerState($profileDir, $gcRootsDir, $root, $confFile);
++                die "$0: failed to build container from flake '$flake'\n";
++            };
++    } elsif (defined $systemPath) {
          system("nix-env", "-p", "$profileDir/system", "--set", $systemPath) == 0
              or do {
--                clearContainerState($profileDir, "$profileDir/$containerName", $root, $confFile);
-+                clearContainerState($profileDir, $gcRootsDir, $root, $confFile);
-                 die "$0: failed to set initial container configuration\n";
-             };
+                 clearContainerState($profileDir, $gcRootsDir, $root, $confFile);
+@@ -481,9 +485,8 @@ elsif ($action eq "update") {
+         if (isAtLeast2511($nixpkgsVersion) && evalAttributeFlake("config.boot.isNspawnContainer") ne "true") {
+             die "$0: on 25.11 and newer, containers require boot.isNspawnContainer=true. Please set this in $flake";
+         }
+-        buildFlake();
+-        system("nix-env", "-p", "$profileDir/system", "--set", $systemPath) == 0
+-            or die "$0: failed to set container configuration\n";
++        buildFlake($profileDir)
++            or die "$0: failed to build container from flake '$flake'\n";
      } else {
-@@ -317,7 +318,7 @@ if ($action eq "create") {
-                "-I", "nixos-config=$nixosConfigFile", "-f", "$nixenvF",
-                "--set", "-A", "system", @nixFlags) == 0
-             or do {
--                clearContainerState($profileDir, "$profileDir/$containerName", $root, $confFile);
-+                clearContainerState($profileDir, $gcRootsDir, $root, $confFile);
-                 die "$0: failed to build initial container configuration\n"
-             };
-     }
+ 
+         my $nixosConfigFile = "$root/etc/nixos/configuration.nix";
