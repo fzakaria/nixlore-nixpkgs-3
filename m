@@ -1,15 +1,15 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] Merge master into staging-nixos
-Date: Sat, 21 Nov 2026 12:32:03 +0000
-Message-ID: <591265.patch.f6ba541f46f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] claude-agent-acp: 0.117.0 -> 0.117.1 (#602629)
+Date: Sat, 21 Nov 2026 12:32:04 +0000
+Message-ID: <591265.patch.e23d797a89e5@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/f6ba541f46f462f0094b9da3b1ec9b3badb5004b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/e23d797a89e5b62a3076dcb6de47aeab4384c15d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f6ba541f46f462f0094b9da3b1ec9b3badb5004b is a merge and has no patch of its own.]
+[nixlore: commit e23d797a89e5b62a3076dcb6de47aeab4384c15d is a merge and has no patch of its own.]
