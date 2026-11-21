@@ -1,31 +1,28 @@
-From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
+From: "zibaone" <zibaone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] kodiPackages.sendtokodi: 0.9.924 -> 0.10.3
-Date: Sun, 08 Nov 2026 00:05:50 +0000
-Message-ID: <570970.rc4504255650@nixpkgs.nixlore.dev>
-In-Reply-To: <570970.patch.acffd9931148@nixpkgs.nixlore.dev>
-References: <570970@nixpkgs.nixlore.dev> <570970.patch.acffd9931148@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 08:03:38 +0000
+Message-ID: <570970.rc4651489416@nixpkgs.nixlore.dev>
+In-Reply-To: <570970.rc4220149963@nixpkgs.nixlore.dev>
+References: <570970@nixpkgs.nixlore.dev> <570970.rc4220149963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570970#discussion_r4504255650
-X-GitHub-Login: Zocker1999NET
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570970#discussion_r4651489416
+X-GitHub-Login: zibaone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261108000550.obPJIr9yARrAsTUUoKLNN7zLugKM0Cfw0QWZUXOeuxc@z>
+Message-ID: <20261121080338.IYptUdyUVpUJBpsVbjVoay0h5S0xGFeHL8IDqBfWY5A@z>
 
 > diff --git a/pkgs/applications/video/kodi/addons/sendtokodi/default.nix b/pkgs/applications/video/kodi/addons/sendtokodi/default.nix
-> @@ -5,40 +5,85 @@
+> @@ -5,40 +5,69 @@
 > [...]
+> +  settings ? {
+> +    ytdlp_source = "system";
+> +    deno_autodownload = false;
 > +  },
 >  }:
 >  
 > +let
-> +  settingValueToString =
-> +    value: if builtins.isBool value then lib.boolToString value else toString value;
-> +
-> +  # yq expression assigning each requested default (XML-aware: attributes are
+> +  # Nix does not coerce booleans to strings, unlike integers.
 
-nixpkgs bundles `yt-dlp` & `deno` so IMO the add-on should not accidentally manage its own packaging.
-So I suggest also setting the `enable="false"` attr on the `<setting>` tag, as described [in the Kodi Wiki](https://kodi.wiki/view/Add-on_settings#Conditions), to prevent Kodi users from changing this setting accidentally. Comparable to other packages here where native auto-updating is force disabled.
-
-Nixpkgs users who want the plugin to manage its own stuff can then override the package with `settings = { };` if they really want this.
+Removed in the updated revision.
