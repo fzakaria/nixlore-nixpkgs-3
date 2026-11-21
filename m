@@ -1,80 +1,181 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] gitify: 8.2.0 -> 8.4.0
-Date: Sat, 21 Nov 2026 12:31:49 +0000
-Message-ID: <591265.patch.fd45f35b435d@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] treewide: pin newly broken packages to pnpm_11_27_0
+Date: Sat, 21 Nov 2026 12:31:50 +0000
+Message-ID: <591265.patch.0af733c2b946@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/fd45f35b435d84b49ca3bb7ed5233bb99cec8b34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/0af733c2b9462cb909def6b9f03e6924a79d2c02
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gitify-app/gitify/releases/tag/v8.3.0
-https://github.com/gitify-app/gitify/releases/tag/v8.4.0
+After upgrading pnpm_11, some packages didn't work properly anymore. Pin
+them to the (now insecure) previous version.
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/gi/gitify/package.nix | 22 ++++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ pkgs/by-name/de/deadlock-mod-manager/package.nix | 8 ++++----
+ pkgs/by-name/ka/karakeep/package.nix             | 6 +++---
+ pkgs/by-name/n8/n8n/package.nix                  | 6 +++---
+ pkgs/by-name/vu/vue-language-server/package.nix  | 4 ++--
+ pkgs/development/tools/pnpm/default.nix          | 8 ++++++++
+ pkgs/top-level/all-packages.nix                  | 1 +
+ 6 files changed, 21 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gitify/package.nix b/pkgs/by-name/gi/gitify/package.nix
-index 380b5d67c3d4..aa5edc1cf039 100644
---- a/pkgs/by-name/gi/gitify/package.nix
-+++ b/pkgs/by-name/gi/gitify/package.nix
-@@ -5,8 +5,8 @@
-   pnpm_11,
+diff --git a/pkgs/by-name/de/deadlock-mod-manager/package.nix b/pkgs/by-name/de/deadlock-mod-manager/package.nix
+index e40142d4a5f3..6e2e47a14ab4 100644
+--- a/pkgs/by-name/de/deadlock-mod-manager/package.nix
++++ b/pkgs/by-name/de/deadlock-mod-manager/package.nix
+@@ -7,7 +7,7 @@
+   cargo-tauri,
+   cef-binary,
+   nodejs,
+-  pnpm_11,
++  pnpm_11_27_0,
    fetchPnpmDeps,
    pnpmConfigHook,
--  nodejs_24,
--  electron_44,
-+  nodejs-slim_26,
-+  electron_45,
-   makeDesktopItem,
-   copyDesktopItems,
-   imagemagick,
-@@ -16,23 +16,25 @@
-   nix-update-script,
- }:
- let
--  pnpm = pnpm_11;
--  nodejs = nodejs_24;
--  electron = electron_44;
-+  nodejs-slim = nodejs-slim_26;
-+  pnpm = pnpm_11.override {
-+    inherit nodejs-slim;
-+  };
-+  electron = electron_45;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gitify";
--  version = "8.2.0";
-+  version = "8.4.0";
+   pkg-config,
+@@ -114,7 +114,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     rustPlatform.cargoSetupHook
+     nodejs
+     pnpmConfigHook
+-    pnpm_11
++    pnpm_11_27_0
+     pkg-config
+     protobuf
+     wrapGAppsHook3
+@@ -169,7 +169,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       version
+       src
+       ;
+-    pnpm = pnpm_11;
++    pnpm = pnpm_11_27_0;
+     fetcherVersion = 4;
+     sourceRoot = "source";
+     hash = "sha256-qgT14GNFoBCNMOIUWkmcuTYyMJ2nPtpuZ/+VNB2YwC8=";
+@@ -214,7 +214,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   }
+   // lib.optionalAttrs withCef {
+     # Makes tauri-cli skip its npm/Rust version check, as when run via pnpm upstream
+-    npm_config_user_agent = "pnpm/${pnpm_11.version} npm/? node/v${nodejs.version} linux x64";
++    npm_config_user_agent = "pnpm/${pnpm_11_27_0.version} npm/? node/v${nodejs.version} linux x64";
+     CEF_PATH = "${cefDist}";
+   };
  
-   src = fetchFromGitHub {
-     owner = "gitify-app";
-     repo = "gitify";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KzirrOKuJHMVsNCC3J3YKjRE4H7gtSelPrnnzxntLM0=";
-+    hash = "sha256-v3Ipx2z/+HDBEXvGo27/QLR2OzljGaZPG/lROu91WDI=";
+diff --git a/pkgs/by-name/ka/karakeep/package.nix b/pkgs/by-name/ka/karakeep/package.nix
+index 3b89c9e6d5a0..5a67bf181669 100644
+--- a/pkgs/by-name/ka/karakeep/package.nix
++++ b/pkgs/by-name/ka/karakeep/package.nix
+@@ -12,7 +12,7 @@
+   python3,
+   srcOnly,
+   removeReferencesTo,
+-  pnpm_11,
++  pnpm_11_27_0,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   versionCheckHook,
+@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+     nodejs
+     node-gyp
+     pnpmConfigHook
+-    pnpm_11
++    pnpm_11_27_0
+   ];
+ 
+   buildInputs = [
+@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+       src
+       patches
+       ;
+-    pnpm = pnpm_11;
++    pnpm = pnpm_11_27_0;
+     fetcherVersion = 4;
+     hash = "sha256-NdJtw0RoGVlXaxGnpPF09P2H+xhfH1antgmUJz0kzFE=";
+   };
+diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
+index 90aefea770fa..d8f018d84bd8 100644
+--- a/pkgs/by-name/n8/n8n/package.nix
++++ b/pkgs/by-name/n8/n8n/package.nix
+@@ -4,7 +4,7 @@
+   nixosTests,
+   fetchFromGitHub,
+   nodejs,
+-  pnpm_11,
++  pnpm_11_27_0,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   python3,
+@@ -38,14 +38,14 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+-    pnpm = pnpm_11;
++    pnpm = pnpm_11_27_0;
+     fetcherVersion = 4;
+     hash = "sha256-yL95w+Jd5I5R6r/qNihvAJ4MX2LMyS9ICZzJnLxHR4s=";
    };
  
    nativeBuildInputs = [
--    nodejs
-+    nodejs-slim
      pnpmConfigHook
-     pnpm
-     copyDesktopItems
-@@ -50,8 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
--    fetcherVersion = 4;
--    hash = "sha256-ShMuQ4GG0MAhHrk4YhLC2EMziWIKkZaYjuAaajZWURk=";
-+    fetcherVersion = 5;
-+    hash = "sha256-mM1LhimXdGP/PCK4XP/MBDsYDozGwyCrvBMPpWtdMVU=";
-   };
- 
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+-    pnpm_11
++    pnpm_11_27_0
+     python3 # required to build sqlite3 bindings
+     node-gyp # required to build sqlite3 bindings
+     makeWrapper
+diff --git a/pkgs/by-name/vu/vue-language-server/package.nix b/pkgs/by-name/vu/vue-language-server/package.nix
+index cc1ec17a3f1c..a81309217645 100644
+--- a/pkgs/by-name/vu/vue-language-server/package.nix
++++ b/pkgs/by-name/vu/vue-language-server/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+-  pnpm_11,
++  pnpm_11_27_0,
+   nodejs-slim,
+   nix-update-script,
+   makeBinaryWrapper,
+@@ -12,7 +12,7 @@
+   vue-language-server,
+ }:
+ let
+-  pnpm = pnpm_11;
++  pnpm = pnpm_11_27_0;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vue-language-server";
+diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
+index 374dcb8c5394..9813553561ca 100644
+--- a/pkgs/development/tools/pnpm/default.nix
++++ b/pkgs/development/tools/pnpm/default.nix
+@@ -49,6 +49,14 @@ let
+       version = "10.34.7";
+       hash = "sha256-xyn2U44AXSNIiZEEZv0cTESv+wso6obZP8+IqhrvppQ=";
+     };
++    "11_27_0" = {
++      version = "11.27.0";
++      hash = "sha256-QKMlFaJVB/jyJt+74lOA4vBTlEwuzGTAwcuYtBy7ke8=";
++      knownVulnerabilities = [
++        "CVE-2026-151531"
++        "CVE-2026-151532"
++      ];
++    };
+     "11" = {
+       version = "11.29.1";
+       hash = "sha256-gNs8Vqk+kVJo6eD0TPmN9BvoEaABS8Abu5wacy/CEc8=";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2bd8e470e910..7f9bfb76e2d0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2382,6 +2382,7 @@ with pkgs;
+     pnpm_10_29_2
+     pnpm_10_34_0
+     pnpm_10
++    pnpm_11_27_0
+     pnpm_11
+     pnpm_12
+     ;
