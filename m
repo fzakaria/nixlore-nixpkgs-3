@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] monocle: 1.6.3 -> 1.6.4
-Date: Sat, 21 Nov 2026 12:31:34 +0000
-Message-ID: <591265.patch.8ad24cb0a3ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] font-smc-chilanka: use installFonts
+Date: Sat, 21 Nov 2026 12:31:35 +0000
+Message-ID: <591265.patch.1cb819453b64@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/8ad24cb0a3ed6cdfa3c1812b2d732c2ef404a28c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/1cb819453b6435b0aca8a50327b4d4c82d821ffb
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mo/monocle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fo/font-smc-chilanka/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/mo/monocle/package.nix b/pkgs/by-name/mo/monocle/package.nix
-index 560260a58f93..043637b84338 100644
---- a/pkgs/by-name/mo/monocle/package.nix
-+++ b/pkgs/by-name/mo/monocle/package.nix
-@@ -14,16 +14,16 @@
+diff --git a/pkgs/by-name/fo/font-smc-chilanka/package.nix b/pkgs/by-name/fo/font-smc-chilanka/package.nix
+index 8d4393422591..6b3e9ac66aa4 100644
+--- a/pkgs/by-name/fo/font-smc-chilanka/package.nix
++++ b/pkgs/by-name/fo/font-smc-chilanka/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchzip,
++  installFonts,
+ }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "monocle";
--  version = "1.6.3";
-+  version = "1.6.4";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -19,14 +20,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "bgpkit";
-     repo = "monocle";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wdm2nHT0fP3av0U3g4wEUccN/1AyCJavE56AZZcBa2I=";
-+    hash = "sha256-zmrBAVTDmPIlS5Acn1LmMq5rZVOVJyM7WAU0itAFaB4=";
-   };
+   dontBuild = true;
  
--  cargoHash = "sha256-6Va3wsWQ2QDxvWxb/XDNwQ+DscM2KWMsh8RL+Xluco0=";
-+  cargoHash = "sha256-IxRQ8QmTDIeWw4QuDav1InUyCGBWTQu4X9A6XgM32Jc=";
+-  installPhase = ''
+-    runHook preInstall
+-
+-    find . -name "*.otf" -exec install -Dm644 {} -t "$out/share/fonts/opentype" \;
+-    find . -name "*.ttf" -exec install -Dm644 {} -t "$out/share/fonts/truetype" \;
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
  
-   env = {
-     AWS_LC_SYS_USE_SYSTEM = true;
+   meta = {
+     description = "Chilanka is a Malayalam handwriting style font designed by Santhosh Thottingal. It follows the common style one can see in everyday handwriting of Malayalam. It has a comprehensive Malayalam glyph set that contains most of the unique Malayalam conjuncts. Maintained by SMC";
