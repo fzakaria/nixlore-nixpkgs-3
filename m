@@ -1,45 +1,68 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] home-assistant-custom-lovelace-modules.tankerkoenig-card: 1.12.0 -> 1.12.1
-Date: Sat, 21 Nov 2026 12:31:52 +0000
-Message-ID: <591265.patch.afd92f37c530@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] rush-lyrics: 7.5.5 -> 7.5.6
+Date: Sat, 21 Nov 2026 12:31:53 +0000
+Message-ID: <591265.patch.eb3344591228@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/afd92f37c530f91266db633df9f15ff271111c6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/eb33445912284e182f3079b12e543ed4ed95400b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/timmaurice/lovelace-tankerkoenig-card/compare/1.12.0...1.12.1
-
-Changelog: https://github.com/timmaurice/lovelace-tankerkoenig-card/releases/tag/1.12.1
 ---
- .../custom-lovelace-modules/tankerkoenig-card/package.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ru/rush-lyrics/deps.json   | 18 +++++++++---------
+ pkgs/by-name/ru/rush-lyrics/package.nix |  4 ++--
+ 2 files changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/tankerkoenig-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/tankerkoenig-card/package.nix
-index dccca9c8af56..e52c717038f3 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/tankerkoenig-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/tankerkoenig-card/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/ru/rush-lyrics/deps.json b/pkgs/by-name/ru/rush-lyrics/deps.json
+index 2447d6188eaf..895dc01b3263 100644
+--- a/pkgs/by-name/ru/rush-lyrics/deps.json
++++ b/pkgs/by-name/ru/rush-lyrics/deps.json
+@@ -2056,15 +2056,15 @@
+    "jar": "sha256-m6e1pVcxky8q7JThOLDxUWYVjliBSX37VV2zCDa31gc=",
+    "pom": "sha256-AcQzRdHxDNt/hLVN8IpdurohBLThkh0bM0uN243i6Io="
+   },
+-  "net/engawapg/lib#zoomable-desktop/2.16.0": {
+-   "jar": "sha256-Jo5gi24ftmzWEYHCvpV1l7SOhALw0v9vixDURldOyYw=",
+-   "module": "sha256-DGPM4LLF2T3GaNkgn/MBgOzabStHSr+/ts/DptjdB7A=",
+-   "pom": "sha256-i7GPE2UabCNGe03SiQk1QpkuPUvIp7CvJ6kyB7Y5alQ="
+-  },
+-  "net/engawapg/lib#zoomable/2.16.0": {
+-   "jar": "sha256-LcRA9S8SxdChy3y33IJ6p79EYpcZOhQpXT0ciX2emaQ=",
+-   "module": "sha256-rmFEiTz9tDYhKp0bAtDmaGwIye7VtahRdgYqTsgoYzk=",
+-   "pom": "sha256-qBerkMvDMrEWAFnuZKhp+XrSGbc3Gal1sau6PdnheIU="
++  "net/engawapg/lib#zoomable-desktop/2.17.0": {
++   "jar": "sha256-9DEkODqA3/C8KYoT5bI72v5ITeLyNybC4wsfOmPa0RE=",
++   "module": "sha256-cqKtRZBZrQkjAxWKy7snIzwIjiO4GxoEvn+mHb5WJok=",
++   "pom": "sha256-tcbK9yki2dlwHrx2YX7ymTz/JUYCMBAydi6SNxEyTJY="
++  },
++  "net/engawapg/lib#zoomable/2.17.0": {
++   "jar": "sha256-XuJeaUMKne1TDapuqLAorWbp4amDHgfgrmwxLsjC0Ao=",
++   "module": "sha256-lelbJruX2ZHn2RkXUSLOc9GbDY2AKwG4p6F3gNY9tYc=",
++   "pom": "sha256-Bxp6aXrMSy8f+dB35HEUc7Zb2xSphi+vCwkt/QK88vk="
+   },
+   "net/java/dev/jna#jna-platform/5.13.0": {
+    "jar": "sha256-R017iPbpcAm27B2YwwJN2VwjGHxl2r+8NTMbysPRc90=",
+diff --git a/pkgs/by-name/ru/rush-lyrics/package.nix b/pkgs/by-name/ru/rush-lyrics/package.nix
+index c755a311f8d6..e181f33f9bf7 100644
+--- a/pkgs/by-name/ru/rush-lyrics/package.nix
++++ b/pkgs/by-name/ru/rush-lyrics/package.nix
+@@ -35,13 +35,13 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
  
- buildNpmPackage (finalAttrs: {
-   pname = "tankerkoenig-card";
--  version = "1.12.0";
-+  version = "1.12.1";
+   pname = "rush-lyrics";
+-  version = "7.5.5";
++  version = "7.5.6";
  
    src = fetchFromGitHub {
-     owner = "timmaurice";
-     repo = "lovelace-tankerkoenig-card";
+     owner = "shub39";
+     repo = "Rush";
      tag = finalAttrs.version;
--    hash = "sha256-ZA+w8Txd1kOjTwxYMRkAhTo+heAUzlEj8BS1v/hXwIw=";
-+    hash = "sha256-d6OYeNZzVWCKR+fzqSMD8aVdErj+fdZtqVf5g+cEBXo=";
+-    hash = "sha256-d2pTwZ+S5uQt4DUBmqf3n/9DkGs/jnGhfYlhcgHX74w=";
++    hash = "sha256-xoizgbJuJl/uGKSQKmTqdbYDkj6N5a5NxbAMZF61JNE=";
    };
  
--  npmDepsHash = "sha256-aBR8of1WgRm6Xx6jBNa1oje5UO6lPNOP0cFNfbBk+Ts=";
-+  npmDepsHash = "sha256-UI7QhUyZCdqvcvSO3pAT/ulpk/+w21FVFS8u2St9xZk=";
- 
-   installPhase = ''
-     runHook preInstall
+   patches = [
