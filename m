@@ -1,44 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] truehdd: 0.7.1 -> 0.8.0
-Date: Sat, 21 Nov 2026 12:31:50 +0000
-Message-ID: <591265.patch.3f138306aaeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] libinput: 1.32.0 -> 1.33.0
+Date: Sat, 21 Nov 2026 12:31:51 +0000
+Message-ID: <591265.patch.427fff698fcb@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/3f138306aaebc73e38107712add71c07e2f5efc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/427fff698fcb5691132f50c6b4aae7bee8aa367e
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/truehdd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://gitlab.freedesktop.org/libinput/libinput/-/compare/1.32.0...1.33.0
 
-diff --git a/pkgs/by-name/tr/truehdd/package.nix b/pkgs/by-name/tr/truehdd/package.nix
-index e186a61a5605..d208997fe6e0 100644
---- a/pkgs/by-name/tr/truehdd/package.nix
-+++ b/pkgs/by-name/tr/truehdd/package.nix
-@@ -6,7 +6,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "truehdd";
--  version = "0.7.1";
-+  version = "0.8.0";
+Changelog: https://gitlab.freedesktop.org/libinput/libinput/-/releases/1.33.0
+---
+ pkgs/by-name/li/libinput/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libinput/package.nix b/pkgs/by-name/li/libinput/package.nix
+index ebfcd092c0a5..cc9ee381ed64 100644
+--- a/pkgs/by-name/li/libinput/package.nix
++++ b/pkgs/by-name/li/libinput/package.nix
+@@ -53,7 +53,7 @@ in
  
-   __structuredAttrs = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libinput";
+-  version = "1.32.0";
++  version = "1.33.0";
  
-@@ -14,10 +14,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "truehdd";
-     repo = "truehdd";
+   outputs = [
+     "bin"
+@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libinput";
+     repo = "libinput";
      tag = finalAttrs.version;
--    hash = "sha256-FTWZ2o6Cl1TPwh3t+c1r/pT/NGmMDRI3nS2DOWyIxfg=";
-+    hash = "sha256-sfl4yN6xhWeU+x7DgpZbFjO0QtaRoYLFKJf98Ccxo+U=";
+-    hash = "sha256-nPvnFqb/t+1IKbdDzmr5ht/BG2OAl1AJm1c24lBULoM=";
++    hash = "sha256-4LJv98JW2UUfFpukn4L47Kt+DXb3pa8uSzew8k2uo1k=";
    };
  
--  cargoHash = "sha256-8DRzRwswv+U2VoPPd6nlCwAHZTh+gipi8hMFHAxSr4A=";
-+  cargoHash = "sha256-exAG74h37JazIEwTzKrmhc/UhviWCQ7GYfOu4HL3on8=";
- 
-   env.VERGEN_GIT_DESCRIBE = finalAttrs.version;
- 
+   nativeBuildInputs = [
