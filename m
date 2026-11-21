@@ -1,22 +1,62 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve.mkDerivation: export the correct overrideAttrs
-Date: Fri, 18 Dec 2026 21:56:28 +0000
-Message-ID: <603305.c7854442454@nixpkgs.nixlore.dev>
-In-Reply-To: <603305@nixpkgs.nixlore.dev>
-References: <603305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pkgs/orca-ide: init at 1.4.264
+Date: Sat, 21 Nov 2026 20:05:04 +0000
+Message-ID: <591444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603305#issuecomment-7854442454
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591444
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218215628.JyWriCQzj782rmn8xW7b_C3UeedU8OHCLC4Ys9syfVQ@z>
+Message-ID: <20261121200504.2wILMpgOLnoeRT36wF3DYxzgGuXDgM42cgnlQBPbb4A@z>
 
-@tejing1 Could use your thoughts on something.
+### Changes:
+This PR adds Orca IDE as a package to nixpkgs. I need help with someone testing this on aarch as I don't have an aarch machine.
 
-This won't work as-is because overriding would just expose the unresholved copy. I think I know how to fix it (replace overrideAttrs with a function that calls unresholved.overrideAttrs and then also resholves it), but I've hesitated because of a design question around the right way to support overriding both the inner and outer drvs (and how to deal with any breaking changes).
+- Adds Orca ADE (IDE) package.
+- Adds me as the maintainer.
 
-The most obvious options to me are:
-1. keep the `overrideAttrs` name like everyone expects and depend on people who need it to figure out that the first override affects the inner drv but that ~chaining on a second will affect the outer drv. As pihole illustrates, this is a breaking change. I'm not sure if there's precedent here.
-2. explicitly name distinct `override(Inner|Unresholved)Attrs` and `override(Outer|Resholved)Attrs` functions and either make plain `overrideAttrs` an error or point it at one of these. We might be able to avoid the breaking change if `overrideAttrs` points at the outer drv (but I do think that's what fewer people expect and causes more ongoing confusion).
+> PS: There's already a [PR](https://github.com/NixOS/nixpkgs/pull/585502), however, it is messy and does too much for something so simple and easy.
+
+### Links:
+- Upstream: https://github.com/stablyai/orca/
+- Homepage: https://orca.dev/
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591444
+base-commit: f657589a605aaa836018e7092920395d5d2ec2ea
