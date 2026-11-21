@@ -1,27 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkl: 0.32.2 -> 0.33.2
-Date: Tue, 17 Nov 2026 06:35:16 +0000
-Message-ID: <589352.r5934044403@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 10:11:55 +0000
+Message-ID: <589352.c7061069464@nixpkgs.nixlore.dev>
 In-Reply-To: <589352@nixpkgs.nixlore.dev>
 References: <589352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589352#pullrequestreview-5934044403
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589352#issuecomment-7061069464
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261117063516.AZBE2Upw1mqmz2cGCdorEZ2VkGtQF46NhJCuWT0pfHY@z>
+Message-ID: <20261121101155.34VG-yiKG9VAy1be-gtVxK7ApzcRno9vMgz8S_tVVRk@z>
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+sorry i hadn't seen this PR. if you resolve conflicts i can help you getting it merged
