@@ -1,46 +1,65 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "pyle" <pyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-pce: 0-unstable-2026-11-22 -> 0-unstable-2026-12-27
-Date: Fri, 01 Jan 2027 21:25:24 +0000
-Message-ID: <610255.c8291296527@nixpkgs.nixlore.dev>
-In-Reply-To: <610255@nixpkgs.nixlore.dev>
-References: <610255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos-container: build flake containers straight into their profile
+Date: Sat, 21 Nov 2026 10:41:41 +0000
+Message-ID: <591238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610255#issuecomment-8291296527
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591238
+X-GitHub-Login: pyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261121104141.KKT1nkqpb3seuymWAgk7ZUif-Q23PVkFVPIrBUDm_RE@z>
 
-## :white_check_mark: `nixpkgs-review` result
+When two containers on the same machine are built from flakes, they can override each other's temporary build link. If they're created or updated at similar times from the same directory, they can get confused with one another and load each other's system. This has already been observed in #562850.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ec410f9`](https://github.com/Defelo/nixpkgs-review-gha/commit/ec410f96b9d80040ed7a587000a7d8f76731cc23))
+Resolves #562850
 
-Command: `nixpkgs-review pr 610255 --tests`
-Commit: [`bc54a4c19ca63c08a04901d1baba88de90bed178`](https://github.com/NixOS/nixpkgs/commit/bc54a4c19ca63c08a04901d1baba88de90bed178) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bc54a4c19ca63c08a04901d1baba88de90bed178..pull/610255/head))
-Merge: [`7c4ffc2aa8cf51e2a803ed43cf89a0a105102028`](https://github.com/NixOS/nixpkgs/commit/7c4ffc2aa8cf51e2a803ed43cf89a0a105102028)
+- nixos-container: pass gcroots dir to clearContainerState on create
+- nixos-container: build flake containers straight into their profile
+- nixos-container: reject --flake together with --system-path
+- nixosTests.containers-flake-update: init
 
-Triggered by @github-actions[bot] (41898282)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/53187823003/attempts/1
+Not covered by the new test:
+- declarative `container@` first start (same `buildFlake`)
+- the moment inside `nix build` before the profile updates (Nix's temporary GC roots)
+
+We found this organically while working on a NixOS system together with Claude Code (Claude Opus 5.5), in collaboration. Claude Code also helped write the fix and the test; I've reviewed both and run the tests. Later i refreshed this PR with Gemini Neon.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- libretro.beetle-pce
-- retroarch-free
-- retroarch-full
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- libretro.beetle-pce
-- retroarch-full
-- retroarch-free
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- libretro.beetle-pce
+GitHub: https://github.com/NixOS/nixpkgs/pull/591238
+base-commit: 6f96c93f0c6b2c48432665d70b47e58fb448d807
