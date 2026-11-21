@@ -1,15 +1,15 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] thunar: 4.20.10 -> 4.20.11 (#601646)
-Date: Sat, 21 Nov 2026 12:32:16 +0000
-Message-ID: <591265.patch.4f044badff77@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] Pantheon updates 2026-12-13 (#601757)
+Date: Sat, 21 Nov 2026 12:32:17 +0000
+Message-ID: <591265.patch.10d9b3cf9a8a@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/4f044badff77c30c8e5798bd1a4448f386879980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/10d9b3cf9a8a186caaa54e1e9dd7f1fa803ec9b9
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4f044badff77c30c8e5798bd1a4448f386879980 is a merge and has no patch of its own.]
+[nixlore: commit 10d9b3cf9a8a186caaa54e1e9dd7f1fa803ec9b9 is a merge and has no patch of its own.]
