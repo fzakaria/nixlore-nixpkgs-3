@@ -1,59 +1,47 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] tamarin-prover: build with default GHC
-Date: Sat, 21 Nov 2026 12:31:41 +0000
-Message-ID: <591265.patch.be32464103ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] betteralign: 0.16.2 -> 0.16.3
+Date: Sat, 21 Nov 2026 12:31:42 +0000
+Message-ID: <591265.patch.cdf9193976a3@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/be32464103ac119ac136e93fab7b7ed14f363dc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/cdf9193976a38d99a5253602eaeed83abe11c3e2
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/tamarin-prover/package.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ pkgs/by-name/be/betteralign/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ta/tamarin-prover/package.nix b/pkgs/by-name/ta/tamarin-prover/package.nix
-index a1b46a8bd22a..0d33f7b9a43a 100644
---- a/pkgs/by-name/ta/tamarin-prover/package.nix
-+++ b/pkgs/by-name/ta/tamarin-prover/package.nix
-@@ -1,8 +1,9 @@
- {
--  haskell,
-+  haskellPackages,
-   fetchFromGitHub,
-   lib,
-   stdenv,
-+  fetchpatch,
-   # the following are non-haskell dependencies
-   makeWrapper,
-   which,
-@@ -13,10 +14,6 @@
- }:
+diff --git a/pkgs/by-name/be/betteralign/package.nix b/pkgs/by-name/be/betteralign/package.nix
+index a6308de7a94c..380f829eeb9d 100644
+--- a/pkgs/by-name/be/betteralign/package.nix
++++ b/pkgs/by-name/be/betteralign/package.nix
+@@ -8,13 +8,13 @@
  
- let
--  # 2025-03-07: dependency fclabels doesn't compile with GHC >= 9.8
--  # https://github.com/sebastiaanvisser/fclabels/issues/46
--  haskellPackages = haskell.packages.ghc96;
--
-   inherit (haskellPackages) mkDerivation;
+ buildGoModule (finalAttrs: {
+   pname = "betteralign";
+-  version = "0.16.2";
++  version = "0.16.3";
  
-   version = "1.12.0";
-@@ -163,6 +160,14 @@ in
- mkDerivation (
-   common "tamarin-prover" src
-   // {
-+    patches = [
-+      (fetchpatch {
-+        name = "fix-build-with-ghc-9.8+";
-+        url = "https://github.com/tamarin-prover/tamarin-prover/commit/601373756286a55a2b206b903d4f9829e4e254fd.patch";
-+        hash = "sha256-sv7KZa9+s2ZlLcV3xl1E1ihJ/Ybj4crG9m7gfrpvW+Q=";
-+      })
-+    ];
-+
-     isLibrary = false;
-     isExecutable = true;
+   src = fetchFromGitHub {
+     owner = "dkorunic";
+     repo = "betteralign";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-hVQUzq9A/Th6BiW5PGHWNyTvO4RC5TKf6TeojsuTNDY=";
++    hash = "sha256-kUXkAk0zUZ7mFedCMXB3r8CEeHRzEJ/Nau57GCXKSF0=";
+ 
+     # Trick for getting accurate commit, source date and timestamp for ldflags
+     # Required by upstream https://github.com/dkorunic/betteralign/blob/346baa9c9dd024bfe55302c9d7d0ca46b2734c1c/.goreleaser.yml
+@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
+     '';
+   };
+ 
+-  vendorHash = "sha256-oD/vjHnloVGV4I9G/6fADGAkxLehp8JRXsGUfwdRCVY=";
++  vendorHash = "sha256-QMG1ODnzw5Mqmsds86K+nQCRcRdZu7zjp14T/RxA4AM=";
+ 
+   env.CGO_ENABLED = 0;
  
