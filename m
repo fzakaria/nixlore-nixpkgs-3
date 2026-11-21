@@ -1,68 +1,79 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] rush-lyrics: 7.5.5 -> 7.5.6
-Date: Sat, 21 Nov 2026 12:31:53 +0000
-Message-ID: <591265.patch.eb3344591228@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] microsoft-edge: 159.0.4402.55 -> 159.0.4402.72
+Date: Sat, 21 Nov 2026 12:31:54 +0000
+Message-ID: <591265.patch.80350d47a40c@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/eb33445912284e182f3079b12e543ed4ed95400b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/80350d47a40c1dbee2b39c470ed8246106f8f1da
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ru/rush-lyrics/deps.json   | 18 +++++++++---------
- pkgs/by-name/ru/rush-lyrics/package.nix |  4 ++--
- 2 files changed, 11 insertions(+), 11 deletions(-)
+ pkgs/by-name/mi/microsoft-edge/package.nix | 10 +++++-----
+ pkgs/by-name/ms/msedgedriver/package.nix   |  8 ++++----
+ 2 files changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/ru/rush-lyrics/deps.json b/pkgs/by-name/ru/rush-lyrics/deps.json
-index 2447d6188eaf..895dc01b3263 100644
---- a/pkgs/by-name/ru/rush-lyrics/deps.json
-+++ b/pkgs/by-name/ru/rush-lyrics/deps.json
-@@ -2056,15 +2056,15 @@
-    "jar": "sha256-m6e1pVcxky8q7JThOLDxUWYVjliBSX37VV2zCDa31gc=",
-    "pom": "sha256-AcQzRdHxDNt/hLVN8IpdurohBLThkh0bM0uN243i6Io="
-   },
--  "net/engawapg/lib#zoomable-desktop/2.16.0": {
--   "jar": "sha256-Jo5gi24ftmzWEYHCvpV1l7SOhALw0v9vixDURldOyYw=",
--   "module": "sha256-DGPM4LLF2T3GaNkgn/MBgOzabStHSr+/ts/DptjdB7A=",
--   "pom": "sha256-i7GPE2UabCNGe03SiQk1QpkuPUvIp7CvJ6kyB7Y5alQ="
--  },
--  "net/engawapg/lib#zoomable/2.16.0": {
--   "jar": "sha256-LcRA9S8SxdChy3y33IJ6p79EYpcZOhQpXT0ciX2emaQ=",
--   "module": "sha256-rmFEiTz9tDYhKp0bAtDmaGwIye7VtahRdgYqTsgoYzk=",
--   "pom": "sha256-qBerkMvDMrEWAFnuZKhp+XrSGbc3Gal1sau6PdnheIU="
-+  "net/engawapg/lib#zoomable-desktop/2.17.0": {
-+   "jar": "sha256-9DEkODqA3/C8KYoT5bI72v5ITeLyNybC4wsfOmPa0RE=",
-+   "module": "sha256-cqKtRZBZrQkjAxWKy7snIzwIjiO4GxoEvn+mHb5WJok=",
-+   "pom": "sha256-tcbK9yki2dlwHrx2YX7ymTz/JUYCMBAydi6SNxEyTJY="
-+  },
-+  "net/engawapg/lib#zoomable/2.17.0": {
-+   "jar": "sha256-XuJeaUMKne1TDapuqLAorWbp4amDHgfgrmwxLsjC0Ao=",
-+   "module": "sha256-lelbJruX2ZHn2RkXUSLOc9GbDY2AKwG4p6F3gNY9tYc=",
-+   "pom": "sha256-Bxp6aXrMSy8f+dB35HEUc7Zb2xSphi+vCwkt/QK88vk="
-   },
-   "net/java/dev/jna#jna-platform/5.13.0": {
-    "jar": "sha256-R017iPbpcAm27B2YwwJN2VwjGHxl2r+8NTMbysPRc90=",
-diff --git a/pkgs/by-name/ru/rush-lyrics/package.nix b/pkgs/by-name/ru/rush-lyrics/package.nix
-index c755a311f8d6..e181f33f9bf7 100644
---- a/pkgs/by-name/ru/rush-lyrics/package.nix
-+++ b/pkgs/by-name/ru/rush-lyrics/package.nix
-@@ -35,13 +35,13 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
+diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
+index d47e7adbd209..14d345c21515 100644
+--- a/pkgs/by-name/mi/microsoft-edge/package.nix
++++ b/pkgs/by-name/mi/microsoft-edge/package.nix
+@@ -186,11 +186,11 @@ let
  
-   pname = "rush-lyrics";
--  version = "7.5.5";
-+  version = "7.5.6";
+   linux = stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit pname meta;
+-    version = "159.0.4402.55";
++    version = "159.0.4402.72";
  
-   src = fetchFromGitHub {
-     owner = "shub39";
-     repo = "Rush";
-     tag = finalAttrs.version;
--    hash = "sha256-d2pTwZ+S5uQt4DUBmqf3n/9DkGs/jnGhfYlhcgHX74w=";
-+    hash = "sha256-xoizgbJuJl/uGKSQKmTqdbYDkj6N5a5NxbAMZF61JNE=";
-   };
+     src = fetchurl {
+       url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
+-      hash = "sha256-h5XOYLgSW12cjYqaLodVP5/ukj3oIx/y6sui9CPyFLs=";
++      hash = "sha256-HLb/Q9a7nLOINTobyQWgTHWLyyKoKq5ufxzvXtjhWeo=";
+     };
  
-   patches = [
+     # With strictDeps on, some shebangs were not being patched correctly
+@@ -296,12 +296,12 @@ let
+ 
+   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit pname meta;
+-    version = "159.0.4402.55";
+-    uuid = "fbca0922-9e63-4dc1-8060-76d4e588a8ff";
++    version = "159.0.4402.72";
++    uuid = "4a9e0f88-49ce-4355-8c11-c6c0d56cc807";
+ 
+     src = fetchurl {
+       url = "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/${finalAttrs.uuid}/MicrosoftEdge-${finalAttrs.version}.dmg";
+-      hash = "sha256-1O8bO0K5/Col6YaLMoh7Ccf8PAnW8lt3HOfqEvNCtDo=";
++      hash = "sha256-k9CuhYb0b1CkOUAwOk0/WjNagkjjVcTXcaMLFskvFJw=";
+     };
+ 
+     dontPatch = true;
+diff --git a/pkgs/by-name/ms/msedgedriver/package.nix b/pkgs/by-name/ms/msedgedriver/package.nix
+index b37ef8e9dfaa..cd99c4ac6e48 100644
+--- a/pkgs/by-name/ms/msedgedriver/package.nix
++++ b/pkgs/by-name/ms/msedgedriver/package.nix
+@@ -12,7 +12,7 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "msedgedriver";
+-  version = "159.0.4402.55";
++  version = "159.0.4402.72";
+ 
+   src =
+     let
+@@ -28,9 +28,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       url = "https://msedgedriver.microsoft.com/${finalAttrs.version}/edgedriver_${driverArch}.zip";
+       hash =
+         {
+-          mac64_m1 = "sha256-iNeNxWsq5XuJzQJ5zQUcbMpH/d7KKTVXChanu5oSZEQ=";
+-          mac64 = "sha256-B0ol3RCXpcidq7fbgiWQGW0SzI/0I+4J5zzL7Lo+DlM=";
+-          linux64 = "sha256-8rd/cOBjDCJZEx7iLWMN3mWwhyfYCb8fF9gk80cpheA=";
++          mac64_m1 = "sha256-VAlA/z95d5GoIfU5YBtmDLNmRn61/kQy9kJmBE4wiIg=";
++          mac64 = "sha256-FK6XdLA7n5Zs8qbulMEUbvbv7ri4yHjVTuexKIveRkk=";
++          linux64 = "sha256-NeikOPm9G35CkHDY3Y3J+tPNzvr6nJkOrPI96EHevrg=";
+         }
+         .${driverArch};
+       stripRoot = false;
