@@ -1,89 +1,73 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] toothspin: 0.7.1 -> 0.8.0
-Date: Sat, 21 Nov 2026 12:31:44 +0000
-Message-ID: <591265.patch.f31410964e50@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] fetchPnpmDeps: pass fetcherVersion as env var
+Date: Sat, 21 Nov 2026 12:31:45 +0000
+Message-ID: <591265.patch.d445ceb9c375@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/f31410964e50313bdd26466f04c4188d24f131bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/d445ceb9c375f8cfa4b5060d475a70cb04d99c66
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/eknoes/toothspin/compare/v0.7.1...v0.8.0
----
- .../by-name/to/toothspin/aiosendspin-11.patch | 35 -------------------
- pkgs/by-name/to/toothspin/package.nix         |  6 ++--
- 2 files changed, 2 insertions(+), 39 deletions(-)
- delete mode 100644 pkgs/by-name/to/toothspin/aiosendspin-11.patch
+This value can now be consumed by tools such as pnpm-fixup-state-db to
+apply workarounds/fixups depending on the version
 
-diff --git a/pkgs/by-name/to/toothspin/aiosendspin-11.patch b/pkgs/by-name/to/toothspin/aiosendspin-11.patch
-deleted file mode 100644
-index 4e92fc9ccd38..000000000000
---- a/pkgs/by-name/to/toothspin/aiosendspin-11.patch
-+++ /dev/null
-@@ -1,35 +0,0 @@
--diff --git a/src/toothspin/source.py b/src/toothspin/source.py
----- a/src/toothspin/source.py
--+++ b/src/toothspin/source.py
--@@ -17,4 +17,3 @@
-- from aiosendspin.models.core import DeviceInfo
-- from aiosendspin.models.player import SupportedAudioFormat
---from aiosendspin.models.source import ClientHelloSourceFeatures, ClientHelloSourceSupport
-- from aiosendspin.models.types import AudioCodec, GoodbyeReason, Roles, SignalState
--@@ -131,7 +130,4 @@
--             )
--             if self._pin_pairing
--             else None,
---            source_support=ClientHelloSourceSupport(
---                features=ClientHelloSourceFeatures(line_sense=True)
---            ),
--         )
--diff --git a/tests/test_source_integration.py b/tests/test_source_integration.py
----- a/tests/test_source_integration.py
--+++ b/tests/test_source_integration.py
--@@ -11,6 +11,6 @@
-- from aiosendspin.models.types import SignalState
-- from aiosendspin.noise.keys import Identity, generate_psk, psk_id_for
---from aiosendspin.noise.trust_store import InMemoryServerPairingStore, PairingPsk
--+from aiosendspin.noise.trust_store import InMemoryServerPairingStore, PairingPsk, StagedPairingPsk
-- from aiosendspin.server.roles.source.events import (
--     SourceSignalChangedEvent,
--     SourceStreamStartedEvent,
--@@ -65,3 +65,6 @@
--     pairing = PairingPsk(psk_id=psk_id_for(psk), psk=psk)
--     await source._store.set_pairing_psk(pairing)  # noqa: SLF001
---    await server_store.stage_pairing_psk(source.client.identity.peer_id, pairing)
--+    await server_store.stage_pairing_psk(
--+        source.client.identity.peer_id,
--+        StagedPairingPsk(psk_id=pairing.psk_id, psk=pairing.psk),
--+    )
-diff --git a/pkgs/by-name/to/toothspin/package.nix b/pkgs/by-name/to/toothspin/package.nix
-index 2665ff36b3ef..bc7afa1dd1ac 100644
---- a/pkgs/by-name/to/toothspin/package.nix
-+++ b/pkgs/by-name/to/toothspin/package.nix
-@@ -6,20 +6,18 @@
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+---
+ pkgs/build-support/node/fetch-pnpm-deps/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
+index 7f8b7859ba29..40537a0f90f5 100644
+--- a/pkgs/build-support/node/fetch-pnpm-deps/default.nix
++++ b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
+@@ -94,6 +94,11 @@ in
+           impureEnvVars =
+             lib.fetchers.proxyImpureEnvVars ++ [ "NIX_NPM_REGISTRY" ] ++ args.impureEnvVars or [ ];
  
- python3Packages.buildPythonApplication rec {
-   pname = "toothspin";
--  version = "0.7.1";
-+  version = "0.8.0";
-   pyproject = true;
++          env = {
++            NIXPKGS_PNPM_FETCHER_VERSION = fetcherVersion;
++          }
++          // args.env or { };
++
+           installPhase = ''
+             runHook preInstall
  
-   src = fetchFromGitHub {
-     owner = "eknoes";
-     repo = "toothspin";
-     tag = "v${version}";
--    hash = "sha256-NgZFL+EQumvlPy+y7yLnykz5DuxDjcTZrZwMs9HGRuk=";
-+    hash = "sha256-AQWnATyfSGIamT/Fiod9ZvLrB8TNJszL9y/hhtRBZ98=";
-   };
+@@ -115,6 +120,7 @@ in
  
-   pythonRelaxDeps = [ "aiosendspin" ];
+             pushd "$HOME"
+             pnpmVersion=$(pnpm --version)
++            export NIXPKGS_PNPM_VERSION="$pnpmVersion"
  
--  patches = [ ./aiosendspin-11.patch ];
--
-   build-system = with python3Packages; [ setuptools ];
+             if versionAtLeast "$pnpmVersion" "11"; then
+               # pnpm 11 uses a different mechanism to manage package manager versions
+@@ -139,7 +145,7 @@ in
+             # Run any additional pnpm configuration commands that users provide.
+             ${prePnpmInstall}
  
-   dependencies = with python3Packages; [
+-            if [[ ${toString fetcherVersion} -ge 5 ]]; then
++            if [[ "$NIXPKGS_PNPM_FETCHER_VERSION" -ge 5 ]]; then
+               # The virtual store is a derived installation artifact. Keep it
+               # outside the content-addressable store archived by this fetcher.
+               virtualStorePath=$(mktemp -d)
+@@ -174,7 +180,7 @@ in
+                 "''${installFlagsArray[@]}"
+ 
+             # Record the fetcherVersion in the output for introspection.
+-            echo ${toString fetcherVersion} > $out/.fetcher-version
++            echo "$NIXPKGS_PNPM_FETCHER_VERSION" > $out/.fetcher-version
+ 
+             runHook postInstall
+           '';
+@@ -193,7 +199,7 @@ in
+               # Dump the SQLite database to a SQL text file for reproducibility.
+               # SQLite's binary format is non-deterministic (version-valid-for number, etc),
+               # so we store the logical contents as SQL statements and reconstruct during build.
+-              if [[ ${toString fetcherVersion} -ge 4 ]]; then
++              if [[ "$NIXPKGS_PNPM_FETCHER_VERSION" -ge 4 ]]; then
+                 sqlite3 "$storePath/v11/index.db" .dump > "$storePath/v11/index.db.sql"
+                 rm "$storePath/v11/index.db"
+                 ${lib.optionalString (lib.versionAtLeast sqlite.version "3.53.0") ''
