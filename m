@@ -1,34 +1,31 @@
 From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] nixos/movim: make daemon URL default so can be overridden
-Date: Sat, 21 Nov 2026 05:45:45 +0000
-Message-ID: <591174.patch.7cd4fe2119f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] nixos/movim: remove PUBLIC_URL (no longer used)
+Date: Sat, 21 Nov 2026 05:45:46 +0000
+Message-ID: <591174.patch.805f25952f48@nixpkgs.nixlore.dev>
 In-Reply-To: <591174@nixpkgs.nixlore.dev>
 References: <591174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174/commits/7cd4fe2119f1a15556e88989076c79adf9abd5ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174/commits/805f25952f4880b4f4cf3bce0613448d9d2fce91
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261121054545.AoxUmJehGAeyVMducggIqSWgnoWsmCrFPcIF0jgb9Hg@z>
+Message-ID: <20261121054546.ulahy03q8vX5plXNDCa46nR492Nmt1sHvZ95p_79arw@z>
 
-Use by default we provide scheme-less, but this has value to be
-overidden
 ---
- nixos/modules/services/web-apps/movim.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/web-apps/movim.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
-index 08a574b337d7..f8f72c420015 100644
+index f8f72c420015..1db9647fe56f 100644
 --- a/nixos/modules/services/web-apps/movim.nix
 +++ b/nixos/modules/services/web-apps/movim.nix
-@@ -612,7 +612,7 @@ in
+@@ -924,7 +924,6 @@ in
+         ++ lib.optional cfg.database.createLocally dbUnit
+         ++ lib.optional (webServerService != null) webServerService;
+         environment = {
+-          PUBLIC_URL = "//${cfg.domain}";
+           WS_PORT = toString cfg.port;
+         };
  
-         settings = mkMerge [
-           {
--            DAEMON_URL = "//${cfg.domain}";
-+            DAEMON_URL = mkDefault "//${cfg.domain}";
-             DAEMON_PORT = cfg.port;
-             DAEMON_INTERFACE = "127.0.0.1";
-             DAEMON_DEBUG = cfg.debug;
