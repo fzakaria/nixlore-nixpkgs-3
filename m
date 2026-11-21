@@ -1,88 +1,43 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] ms-teams-cli: init at 0.14.0
-Date: Sat, 21 Nov 2026 12:31:22 +0000
-Message-ID: <591265.patch.56b8488f1563@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] sqlc: 1.31.1 -> 1.32.0
+Date: Sat, 21 Nov 2026 12:31:23 +0000
+Message-ID: <591265.patch.75c76b9acfb2@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/56b8488f1563a6b73a59c9bf94657b6eb8e78826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/75c76b9acfb21056bce2ae45d64fccf5a8831b78
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ms/ms-teams-cli/package.nix | 63 ++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/ms/ms-teams-cli/package.nix
+ pkgs/by-name/sq/sqlc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ms/ms-teams-cli/package.nix b/pkgs/by-name/ms/ms-teams-cli/package.nix
-new file mode 100644
-index 000000000000..adf24276dba4
---- /dev/null
-+++ b/pkgs/by-name/ms/ms-teams-cli/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  aws-lc,
-+  cacert,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "ms-teams-cli";
-+  version = "0.14.0";
-+  __structuredAttrs = true;
-+  __darwinAllowLocalNetworking = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "osodevops";
-+    repo = "ms-teams-cli";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-b61CjzEnUqzTNHqNJH14rQON/vXXoMlkKfDbA9B9cxI=";
-+  };
-+
-+  cargoHash = "sha256-kJWPvyeLXvmykqdIslREByKvTREhATRfIUjG/8JlSE0=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+  ];
-+
-+  nativeCheckInputs = [ cacert ];
-+
-+  # buildRustPackage sets RUST_LOG="" by default, which causes tracing_subscriber
-+  # to suppress warn! logs that the CLI tests assert on.
-+  preCheck = ''
-+    unset RUST_LOG
-+  '';
-+
-+  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # rustls-platform-verifier calls Security.framework (trustd), which is
-+    # blocked in the Darwin Nix sandbox (OSStatus -26276).
-+    "--skip=a_command_holds_presence_through_set_presence_when_asked"
-+    "--skip=a_command_sends_no_presence_write_by_default"
-+    "--skip=a_root_trusted_through_ssl_cert_file_gets_requests_through_an_inspecting_proxy"
-+    "--skip=chat_members_add_keeps_the_location_id_when_the_read_back_fails"
-+    "--skip=chat_members_add_reads_the_member_back_after_an_empty_201"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "A fast, single-binary Microsoft Teams CLI built in Rust — agent-first design, structured JSON output, real-time webhooks, and full Graph API coverage";
-+    homepage = "https://github.com/osodevops/ms-teams-cli";
-+    changelog = "https://github.com/osodevops/ms-teams-cli/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "ms-teams-cli";
-+  };
-+})
+diff --git a/pkgs/by-name/sq/sqlc/package.nix b/pkgs/by-name/sq/sqlc/package.nix
+index eca36eae22f0..9fe4013647e4 100644
+--- a/pkgs/by-name/sq/sqlc/package.nix
++++ b/pkgs/by-name/sq/sqlc/package.nix
+@@ -9,17 +9,17 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "sqlc";
+-  version = "1.31.1";
++  version = "1.32.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sqlc-dev";
+     repo = "sqlc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/skb7p3s9TaQE699UCprk1D6S+G/T8Ek9/ADOtS/n44=";
++    hash = "sha256-8YJGSfnOkf5fXL1T4GvDIrBbU67sSeDuE3kBY3a9u7w=";
+   };
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-+kSAupLQwTzJdgnhlqulEtRcDj9gqSq8uTnWNyDLZew=";
++  vendorHash = "sha256-LxytAz3iRwE5Hspcijp11eJYmrqz2WhRDCwfWvLi+ag=";
+ 
+   subPackages = [ "cmd/sqlc" ];
+ 
