@@ -1,46 +1,42 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] systemctl-tui: 0.8.0 -> 0.9.2
-Date: Sat, 21 Nov 2026 12:31:30 +0000
-Message-ID: <591265.patch.3f098f51581a@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] mongodb-compass: 1.53.4 -> 1.54.0
+Date: Sat, 21 Nov 2026 12:31:31 +0000
+Message-ID: <591265.patch.25ceadc92d7d@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/3f098f51581aaf6002f8fd72d3b7e73ae9de4460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/25ceadc92d7db7a5ceb258598fb668e37b27575c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rgwood/systemctl-tui/compare/v0.8.0...v0.9.2
-
-Changelog: https://github.com/rgwood/systemctl-tui/releases/tag/v0.9.2
 ---
- pkgs/by-name/sy/systemctl-tui/package.nix | 6 +++---
+ pkgs/by-name/mo/mongodb-compass/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sy/systemctl-tui/package.nix b/pkgs/by-name/sy/systemctl-tui/package.nix
-index 6d9ad2013e7e..c57ef9c9dfe2 100644
---- a/pkgs/by-name/sy/systemctl-tui/package.nix
-+++ b/pkgs/by-name/sy/systemctl-tui/package.nix
-@@ -8,17 +8,17 @@
+diff --git a/pkgs/by-name/mo/mongodb-compass/package.nix b/pkgs/by-name/mo/mongodb-compass/package.nix
+index 84cf1f955b98..c143da7bfb27 100644
+--- a/pkgs/by-name/mo/mongodb-compass/package.nix
++++ b/pkgs/by-name/mo/mongodb-compass/package.nix
+@@ -52,7 +52,7 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "systemctl-tui";
--  version = "0.8.0";
-+  version = "0.9.2";
-   __structuredAttrs = true;
+ let
+   pname = "mongodb-compass";
+-  version = "1.53.4";
++  version = "1.54.0";
  
-   src = fetchFromGitHub {
-     owner = "rgwood";
-     repo = "systemctl-tui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vsllvCDHQy9EH0X1RRp5N3DISTrWFi6rywUp3wL42ks=";
-+    hash = "sha256-Xo7AMuKEq9ytwX8+taJ7ciwNK2MYI2ypNQCpnGpOJ9w=";
+   selectSystem =
+     attrs:
+@@ -66,8 +66,8 @@ let
+       }
+     }";
+     hash = selectSystem {
+-      x86_64-linux = "sha256-33jfWjCsN1EodwNrG/J6ny5L9Y3qTxFzBOmuS+YFVS4=";
+-      aarch64-darwin = "sha256-WeggpBXEPPj/euA4sqP9O0AbDawF4U3QrLCJGjDIBdg=";
++      x86_64-linux = "sha256-o063vOyThWTKXTwYLjthhxnavovx8HeOYbt0BFwLWy4=";
++      aarch64-darwin = "sha256-IOlpjz55/PwXyg/3XxjoFqjmGWC2qklSBGPUd8dIcZ8=";
+     };
    };
  
--  cargoHash = "sha256-kb56IKlwPW5VMdFMz+6tgfqBTeqJbDECO2LXNAQleuI=";
-+  cargoHash = "sha256-1TYTXa04ePiuv5yTJXTy1SlVDWuuoh46tCRncBzfIz4=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
