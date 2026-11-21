@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] libretro.o2em: 0-unstable-2026-07-21 -> 0-unstable-2026-12-13
-Date: Sat, 21 Nov 2026 12:31:38 +0000
-Message-ID: <591265.patch.2001df4d2aa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] pelican-panel: update + pelican-wings: update (#600723)
+Date: Sat, 21 Nov 2026 12:31:39 +0000
+Message-ID: <591265.patch.a29428085378@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/2001df4d2aa659d077611135ea795529c922f3b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/a29428085378e863e99e1fec124af794f9f2c807
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/o2em.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/li/libretroPackages/cores/o2em.nix b/pkgs/by-name/li/libretroPackages/cores/o2em.nix
-index 69a97ed4021e..1014c5a46dde 100644
---- a/pkgs/by-name/li/libretroPackages/cores/o2em.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/o2em.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "o2em";
--  version = "0-unstable-2026-07-21";
-+  version = "0-unstable-2026-12-13";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "libretro-o2em";
--    rev = "679d6fec04963f6e70a7ec217e3d0ebb1fe472fc";
--    hash = "sha256-s09Enxt3ziiAITNWk6FVgOblE2T2t1UjyI2TFbl3LtQ=";
-+    rev = "14629e951febf3ff15d3ecb47cc8b4d010e8f535";
-+    hash = "sha256-rAnKA55DVyfb5jsuctCCZdFVeCVBpka7O7Bt0Sln8DE=";
-   };
- 
-   makefile = "Makefile";
+[nixlore: commit a29428085378e863e99e1fec124af794f9f2c807 is a merge and has no patch of its own.]
