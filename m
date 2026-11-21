@@ -1,16 +1,16 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zed-editor: avoid pulling livekit-libwebrtc.dev into the runtime closure
-Date: Mon, 21 Dec 2026 08:10:58 +0000
-Message-ID: <604983.c7905836370@nixpkgs.nixlore.dev>
-In-Reply-To: <604983@nixpkgs.nixlore.dev>
-References: <604983@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] xsys35c: init at 1.14.0 (#605007)
+Date: Sat, 21 Nov 2026 12:31:21 +0000
+Message-ID: <591265.patch.094269fdfedb@nixpkgs.nixlore.dev>
+In-Reply-To: <591265@nixpkgs.nixlore.dev>
+References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604983#issuecomment-7905836370
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/094269fdfedbd5baf01fa69cf20ec160c2ee3486
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221081058.UoYMaxQl_3oaV3SblnFeJp0rAQ7cUjDXuct3yvKRN5A@z>
+Message-ID: <20261121123121.awutVP2UbJ1St6srH9dvio8tWw60jXgpPu9YX0wuDPs@z>
 
-They are not, and in fact this supposed "cleanup" (2256f2032cf3ddcccb3b2aeb832d52a49cd1189d) makes it look super ugly and hard to read. The theoretical benefit of not causing a build invalidation when changing the comments is negligible and not worth the now introduced hardship on the reader of the code.
+[nixlore: commit 094269fdfedbd5baf01fa69cf20ec160c2ee3486 is a merge and has no patch of its own.]
