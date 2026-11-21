@@ -1,75 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python3Packages.jamo: cleanup, fix
-Date: Sat, 21 Nov 2026 12:32:10 +0000
-Message-ID: <591265.patch.a590523aeaa7@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] phpExtensions.redis: 6.3.0 -> 6.4.0 (#607931)
+Date: Sat, 21 Nov 2026 12:32:11 +0000
+Message-ID: <591265.patch.84e5a0c65cf3@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/a590523aeaa7cc386c98a653d6701cc7b7ed8796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/84e5a0c65cf392aa4bcd5e20f2880dbadee9a14c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jamo/default.nix           | 28 +++++++++++++++----
- 1 file changed, 22 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/jamo/default.nix b/pkgs/development/python-modules/jamo/default.nix
-index 0786cb031561..15d8c94e40ee 100644
---- a/pkgs/development/python-modules/jamo/default.nix
-+++ b/pkgs/development/python-modules/jamo/default.nix
-@@ -2,30 +2,46 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # tests
-   pytestCheckHook,
- }:
--
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "jamo";
-   version = "0.4.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "JDongian";
-     repo = "python-jamo";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-QHI3Rqf1aQOsW49A/qnIwRnPuerbtyerf+eWIiEvyho=";
-   };
- 
-+  postPatch = ''
-+    cat jamo/__init__.py
-+    substituteInPlace jamo/__init__.py \
-+      --replace-fail \
-+        "__version__ = '0.4.2'" \
-+        "__version__ = '${finalAttrs.version}'"
-+  '';
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-   pythonImportsCheck = [ "jamo" ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   meta = {
--    changelog = "https://github.com/JDongian/python-jamo/releases/tag/v${version}";
-     description = "Hangul syllable decomposition and synthesis using jamo";
-     homepage = "https://github.com/JDongian/python-jamo";
-+    changelog = "https://github.com/JDongian/python-jamo/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     teams = [ lib.teams.tts ];
-   };
--}
-+})
+[nixlore: commit 84e5a0c65cf392aa4bcd5e20f2880dbadee9a14c is a merge and has no patch of its own.]
