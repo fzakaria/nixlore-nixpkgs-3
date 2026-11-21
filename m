@@ -1,92 +1,40 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] various: fetchFromGitea with domain=codeberg.org -> fetchFromCodeberg
-Date: Sat, 21 Nov 2026 12:32:04 +0000
-Message-ID: <591265.patch.b7967ee7ceb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] linuxPackages.odp-dpdk: 1.51.0.0_DPDK_24.11 -> 1.52.0.0_DPDK_24.11
+Date: Sat, 21 Nov 2026 12:32:05 +0000
+Message-ID: <591265.patch.5e0c4b6236cc@nixpkgs.nixlore.dev>
 In-Reply-To: <591265@nixpkgs.nixlore.dev>
 References: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/b7967ee7ceb9e22f992b5bbdd769903f19ea16d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265/commits/5e0c4b6236cc9f6d186dc82c10e41a2b83f58578
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/bo/bootvine/package.nix                | 5 ++---
- pkgs/by-name/gt/gtk-nocsd/package.nix               | 6 ++----
- pkgs/development/python-modules/reinkpy/default.nix | 5 ++---
- 3 files changed, 6 insertions(+), 10 deletions(-)
+ pkgs/by-name/od/odp-dpdk/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bo/bootvine/package.nix b/pkgs/by-name/bo/bootvine/package.nix
-index ee88a0e58c70..bb788e9fe5f1 100644
---- a/pkgs/by-name/bo/bootvine/package.nix
-+++ b/pkgs/by-name/bo/bootvine/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   rustPlatform,
--  fetchFromGitea,
-+  fetchFromCodeberg,
-   pkg-config,
-   dbus,
-   systemdLibs,
-@@ -15,8 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   version = "0.2.0";
-   __structuredAttrs = true;
+diff --git a/pkgs/by-name/od/odp-dpdk/package.nix b/pkgs/by-name/od/odp-dpdk/package.nix
+index c11143fa6c1f..2d6052f9554d 100644
+--- a/pkgs/by-name/od/odp-dpdk/package.nix
++++ b/pkgs/by-name/od/odp-dpdk/package.nix
+@@ -22,7 +22,7 @@
  
--  src = fetchFromGitea {
--    domain = "codeberg.org";
-+  src = fetchFromCodeberg {
-     owner = "wvhulle";
-     repo = "bootvine";
-     tag = "v${finalAttrs.version}";
-diff --git a/pkgs/by-name/gt/gtk-nocsd/package.nix b/pkgs/by-name/gt/gtk-nocsd/package.nix
-index b79ef0c7107f..adfcc7a57fe9 100644
---- a/pkgs/by-name/gt/gtk-nocsd/package.nix
-+++ b/pkgs/by-name/gt/gtk-nocsd/package.nix
-@@ -3,9 +3,8 @@
-   stdenv,
-   libadwaita,
-   glib,
--  patchelf,
-   pkg-config,
--  fetchFromGitea,
-+  fetchFromCodeberg,
-   nix-update-script,
- }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "odp-dpdk";
+-  version = "1.51.0.0_DPDK_24.11";
++  version = "1.52.0.0_DPDK_24.11";
  
-@@ -16,8 +15,7 @@ stdenv.mkDerivation rec {
    __structuredAttrs = true;
    strictDeps = true;
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "OpenDataPlane";
+     repo = "odp-dpdk";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-L6lF8VaycAz7PcFArAgLhI8+sc0jnAHY3gum/uDIYz4=";
++    hash = "sha256-9oOK149X4CGwaqhC107tAR3cg7LX72whcFDd/ZU+8JY=";
+   };
  
--  src = fetchFromGitea {
--    domain = "codeberg.org";
-+  src = fetchFromCodeberg {
-     owner = "MorsMortium";
-     repo = "GTK-NoCSD";
-     tag = version;
-diff --git a/pkgs/development/python-modules/reinkpy/default.nix b/pkgs/development/python-modules/reinkpy/default.nix
-index f3c6437dbbac..6ee8bde36804 100644
---- a/pkgs/development/python-modules/reinkpy/default.nix
-+++ b/pkgs/development/python-modules/reinkpy/default.nix
-@@ -2,7 +2,7 @@
-   lib,
-   buildPythonPackage,
-   pythonOlder,
--  fetchFromGitea,
-+  fetchFromCodeberg,
-   setuptools,
-   setuptools-scm,
-   pyusb,
-@@ -17,8 +17,7 @@ buildPythonPackage {
-   pyproject = true;
-   disabled = pythonOlder "3.11";
- 
--  src = fetchFromGitea {
--    domain = "codeberg.org";
-+  src = fetchFromCodeberg {
-     owner = "atufi";
-     repo = "reinkpy";
-     rev = "56af2c8277059f3ddccd9e4b9b51cfac65569531";
+   # fix build w/ glibc-2.44
