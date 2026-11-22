@@ -1,86 +1,39 @@
-From: "PeHeReBe" <54329944+PeHeReBe@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/24] vscode: 1.150.0 -> 1.151.0 and drop linux-armhf support
-Date: Sun, 22 Nov 2026 08:01:37 +0000
-Message-ID: <591631.patch.1da507fc51c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/24] fzf-zsh-plugin: 1.0.0-unstable-2026-11-02 -> 1.0.0-unstable-2026-12-16
+Date: Sun, 22 Nov 2026 08:01:38 +0000
+Message-ID: <591631.patch.1020148d518b@nixpkgs.nixlore.dev>
 In-Reply-To: <591631@nixpkgs.nixlore.dev>
 References: <591631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591631/commits/1da507fc51c1491d6a06f2cfaaa401061cf31460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591631/commits/1020148d518b1632512e10ad98aefc631d758c43
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update Visual Studio Code from 1.150.0 to 1.151.0
-
-Breaking change: Drop 32-bit armv7l-linux support because Microsoft no longer provides Linux ARMHF builds.
-https://code.visualstudio.com/updates/v1_151#_deprecated-features-and-settings
-
-Changelog: https://code.visualstudio.com/updates/v1_151
-
-The ARMHF platform removal is necessary because the upstream download URL returns HTTP 404.
-See: https://update.code.visualstudio.com/api/versions/1.151.0/linux-armhf/stable
 ---
- pkgs/applications/editors/vscode/vscode.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ pkgs/by-name/fz/fzf-zsh-plugin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index 8213d855508e..db51cecc89fb 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -26,7 +26,6 @@ let
-       x86_64-linux = "linux-x64";
-       aarch64-linux = "linux-arm64";
-       aarch64-darwin = "darwin-arm64";
--      armv7l-linux = "linux-armhf";
-     }
-     .${system} or throwSystem;
+diff --git a/pkgs/by-name/fz/fzf-zsh-plugin/package.nix b/pkgs/by-name/fz/fzf-zsh-plugin/package.nix
+index c0321880bcef..1daac154e0fd 100644
+--- a/pkgs/by-name/fz/fzf-zsh-plugin/package.nix
++++ b/pkgs/by-name/fz/fzf-zsh-plugin/package.nix
+@@ -9,13 +9,13 @@
  
-@@ -34,16 +33,15 @@ let
+ stdenv.mkDerivation {
+   pname = "fzf-zsh-plugin";
+-  version = "1.0.0-unstable-2026-11-02";
++  version = "1.0.0-unstable-2026-12-16";
  
-   hash =
-     {
--      x86_64-linux = "sha256-7smy/vfyAuqWTCn0rSegkl9ZgOS5kyIHplVc2HVmEQU=";
--      aarch64-linux = "sha256-Wro8LRO+NwDwtp4zRo1jub6OzNHiO1t9TcsxYjibGFg=";
--      aarch64-darwin = "sha256-MakN3v5oqV62Fkqm406fy/Vlyg/VAPkTX8hWKf8aijM=";
--      armv7l-linux = "sha256-JEiDAL4bAFehxjGnOZHg2q3yqHKud/Xk3R2hJPzP62U=";
-+      x86_64-linux = "sha256-zkYNI8HlVsnxQDDBn70FbKAiTxAowFuIM/zZkzRy6sI=";
-+      aarch64-linux = "sha256-5B9AaqcpSIIpTcGpHy5S+wiC5W9jKhLoxcZP4A7oz9o=";
-+      aarch64-darwin = "sha256-jJiVF6O0jo524nJlyCv+N7SBeRmqZ9YwOqWg51MaZiQ=";
-     }
-     .${system} or throwSystem;
- 
-   # Please backport all compatible updates to the stable release.
-   # This is important for the extension ecosystem.
--  version = "1.150.0";
-+  version = "1.151.0";
- 
-   # The update server (update.code.visualstudio.com) expects the version path
-   # segment in X.Y.Z form, so we normalize X.Y to X.Y.0 (e.g. "1.110" → "1.110.0").
-@@ -51,7 +49,7 @@ let
-   downloadVersion = lib.versions.pad 3 version;
- 
-   # This is used for VS Code - Remote SSH test
--  rev = "c1c08d4bc39acf595a956a93846b9cd257d466af";
-+  rev = "b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97";
-   longName = "Visual Studio Code" + lib.optionalString isInsiders " - Insiders";
- in
- buildVscode {
-@@ -85,7 +83,7 @@ buildVscode {
-     src = fetchurl {
-       name = "vscode-server-${rev}.tar.gz";
-       url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
--      hash = "sha256-6XgNoOUxh7dUkIUCw8ugGNmyVswk64bfYQeZxlnWaVo=";
-+      hash = "sha256-b1UyCAEKV9a6gTDe2ZxCEzeXGLf+DoeyiZ+FmEQmIEE=";
-     };
-     stdenv = stdenvNoCC;
+   src = fetchFromGitHub {
+     owner = "unixorn";
+     repo = "fzf-zsh-plugin";
+-    rev = "824f508faa36ca5fdbeefaf471393acb0b2c5415";
+-    hash = "sha256-xcg8vszfpaSaxGc2UL0ReFXqX9oTz1iRfSVIAyHL7fE=";
++    rev = "fc63436fab4ce1c5ae254e8c42a489089ffcd7d7";
++    hash = "sha256-1eZTiJluFfIntrqSj4x//0TXGANySTw8K3TA1xQ33/w=";
    };
-@@ -137,7 +135,6 @@ buildVscode {
-       "x86_64-linux"
-       "aarch64-darwin"
-       "aarch64-linux"
--      "armv7l-linux"
-     ];
-   };
- }
+ 
+   strictDeps = true;
