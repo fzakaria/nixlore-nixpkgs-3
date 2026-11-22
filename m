@@ -1,44 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onefetch: 3.2.0 -> 3.5.0
-Date: Sun, 22 Nov 2026 01:10:40 +0000
-Message-ID: <591546.patch.b084e06e03c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onefetch: 3.2.0 -> 3.5.0
+Date: Sun, 22 Nov 2026 09:20:44 +0000
+Message-ID: <591546.c7077089290@nixpkgs.nixlore.dev>
 In-Reply-To: <591546@nixpkgs.nixlore.dev>
 References: <591546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591546/commits/b084e06e03c29cbeb55807e587b3ce880fdd2179
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591546#issuecomment-7077089290
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261122092044.SjVRVGOC0fr03kRJENJjkpKD0P9dvsogtA5KNiq7OoY@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+
+Command: `nixpkgs-review pr 591546`
+Commit: [`ec9e7b5a8a2c5dd586ff728a6612708e085b0876`](https://github.com/NixOS/nixpkgs/commit/ec9e7b5a8a2c5dd586ff728a6612708e085b0876) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec9e7b5a8a2c5dd586ff728a6612708e085b0876..pull/591546/head))
+Merge: [`b10e7b17b12a1a0b4b7f26ef1f46e46bb423ed66`](https://github.com/NixOS/nixpkgs/commit/b10e7b17b12a1a0b4b7f26ef1f46e46bb423ed66)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45006099665/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/l2kqih26bwmkrxnq23241a0qmsz3mrw9-onefetch-3.3.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/xgm31giahj7m1j4b0cd0mp6s3bhyisay-onefetch-3.3.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/wvkfswqr6jl7qfdrkcppzkc7v8ajghd5-onefetch-3.3.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- onefetch
 
 ---
- pkgs/by-name/on/onefetch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/on/onefetch/package.nix b/pkgs/by-name/on/onefetch/package.nix
-index e3b7e90b65eb..8f1c368f79d3 100644
---- a/pkgs/by-name/on/onefetch/package.nix
-+++ b/pkgs/by-name/on/onefetch/package.nix
-@@ -16,7 +16,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "onefetch";
--  version = "3.2.0";
-+  version = "3.5.0";
-   # Use the system zstd library.
-   env.ZSTD_SYS_USE_PKG_CONFIG = "1";
- 
-@@ -24,10 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "o2sh";
-     repo = "onefetch";
-     tag = finalAttrs.version;
--    hash = "sha256-deGpYwdqCSYPGtM2GaecwCXCCE3wixTbdot6YwjfImk=";
-+    hash = "sha256-zzlW1rHeKdvLOgdmoQMelN+iaqc+GA+gRngmFNyCRqA=";
-   };
- 
--  cargoHash = "sha256-omR/5jKnjDWta1gj7e0Zha5B9IlzBdm16YJf8fOTDdk=";
-+  cargoHash = "sha256-9Mslt1VebQ2btC/Lfv2Kq+/mPifUI4tgkD8t4ZSUbCE=";
- 
-   nativeBuildInputs = [
-     cmake
+  :white_check_mark: 1 package built:
+
+- onefetch
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- onefetch
