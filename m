@@ -1,46 +1,27 @@
-From: "Alex Epelde" <alex@epelde.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] lean4-unwrapped: clean up nativeBuildInputs
-Date: Sun, 22 Nov 2026 17:56:09 +0000
-Message-ID: <591796.patch.5f9890c7e802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lean4: bundle external kernels
+Date: Sun, 22 Nov 2026 17:56:48 +0000
+Message-ID: <591796.r6013617745@nixpkgs.nixlore.dev>
 In-Reply-To: <591796@nixpkgs.nixlore.dev>
 References: <591796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796/commits/5f9890c7e8026c458a2450f7983a539442512b7b
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796#pullrequestreview-6013617745
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261122175648.88XrdRMBcs3lYSP7Jy9m2Fbskvt50BngL6atxFga-hQ@z>
 
----
- pkgs/by-name/le/lean4-unwrapped/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/le/lean4-unwrapped/package.nix b/pkgs/by-name/le/lean4-unwrapped/package.nix
-index 589240871f16..49b1ee47c4cc 100644
---- a/pkgs/by-name/le/lean4-unwrapped/package.nix
-+++ b/pkgs/by-name/le/lean4-unwrapped/package.nix
-@@ -82,10 +82,8 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   nativeBuildInputs = [
--    cadical'
-     cmake
-     pkg-config
--    leangz # Provides leantar
-     gitMinimal
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-@@ -116,9 +114,12 @@ stdenv.mkDerivation (finalAttrs: {
-   # Intentionally untyped i.e. no `-DFOO:BOOL=FALSE`. The top-level CMakeLists.txt will not forward
-   # the flags to each stage otherwise.
-   cmakeFlags = [
-+    "-DCADICAL=${lib.getExe cadical'}"
-     "-DCADICAL_INCLUDE_DIR=${lib.getDev cadical'}/include"
-     "-DCADICAL_LIB=${lib.getLib cadical'}/lib/libcadical.a"
- 
-+    "-DLEANTAR=${lib.getExe leangz}"
-+
-     "-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
-     "-DUSE_MIMALLOC=${if enableMimalloc then "ON" else "OFF"}"
- 
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
