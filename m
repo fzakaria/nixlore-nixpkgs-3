@@ -1,54 +1,57 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lean4: bundle external kernels
-Date: Sun, 22 Nov 2026 17:56:05 +0000
-Message-ID: <591796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] con-leche: init at 0-unstable-2026-12-15
+Date: Sun, 22 Nov 2026 17:56:06 +0000
+Message-ID: <591796.patch.52414c9fa640@nixpkgs.nixlore.dev>
+In-Reply-To: <591796@nixpkgs.nixlore.dev>
+References: <591796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796/commits/52414c9fa64040ab043c891dbd4cd97598cca045
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261122175605.gE5UHWU06rLvYzwZFtxUfH338mZsR2rmh2HsWp86fB0@z>
-
-Note: includes #587419
-
-I have tested that `lake check --paranoid` works. I have not checked if this breaks the mathlib build.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591796
-base-commit: c07e0e3f01bc17f8be24dc6bb4a783472827aa70
+ pkgs/by-name/co/con-leche/package.nix | 32 +++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/co/con-leche/package.nix
+
+diff --git a/pkgs/by-name/co/con-leche/package.nix b/pkgs/by-name/co/con-leche/package.nix
+new file mode 100644
+index 000000000000..b4ae60a79d25
+--- /dev/null
++++ b/pkgs/by-name/co/con-leche/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  leanPackages,
++  fetchFromGitHub,
++}:
++
++leanPackages.buildLakePackage {
++  pname = "con-leche";
++  version = "0-unstable-2026-12-15";
++
++  isLibrary = false;
++
++  src = fetchFromGitHub {
++    owner = "leanprover";
++    repo = "con-leche";
++    # Make sure https://github.com/leanprover/con-leche/blob/${rev}/lean-toolchain matches our `lean4`
++    rev = "61dd3abd7ed891256ca75f5033a3653f2f3d0179";
++    hash = "sha256-R+YL3cuT7pILV5ugQs+Uh2ssU8iaPYkCcemy3uKr6gM=";
++  };
++
++  buildTargets = [ "con-leche" ];
++
++  meta = {
++    description = "External lean checker with a proof of consistency";
++    license = lib.licenses.asl20;
++    homepage = "https://github.com/leanprover/con-leche";
++    maintainers = with lib.maintainers; [
++      alejo7797
++      stephen-huan
++    ];
++  };
++}
