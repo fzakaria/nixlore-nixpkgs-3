@@ -1,48 +1,54 @@
-From: "Polyfloyd" <floyd@polyfloyd.nl>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zitadel: mark as insecure
-Date: Tue, 15 Dec 2026 15:27:26 +0000
-Message-ID: <602813.patch.bbca6a4759b8@nixpkgs.nixlore.dev>
-In-Reply-To: <602813@nixpkgs.nixlore.dev>
-References: <602813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] c-blosc2: 3.5.0 -> 3.9.2, python3Packages.blosc2: 4.14.1 -> 4.17.0
+Date: Sun, 22 Nov 2026 13:13:20 +0000
+Message-ID: <591727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602813/commits/bbca6a4759b8816b5b73fdf05b9d6a6ad94d1b18
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591727
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261122131320.w_6Cg8wZwIWL9oewP93PVXhe3RxgSvEQOEB_3_hbaTc@z>
 
-2.71.7 is affected by multiple CVEs reported by the nixpkgs security
-tracker. CVEs whose advisories exclude 2.x are not listed.
+Bumps and cherry-picked commit from #591157
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+`nixpkgs-review` reveals no new failures, x86_64 linux.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/zi/zitadel/package.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
-
-diff --git a/pkgs/by-name/zi/zitadel/package.nix b/pkgs/by-name/zi/zitadel/package.nix
-index 0906e905a638..0caeffbb724c 100644
---- a/pkgs/by-name/zi/zitadel/package.nix
-+++ b/pkgs/by-name/zi/zitadel/package.nix
-@@ -158,5 +158,21 @@ buildGoModule rec {
-     license = lib.licenses.asl20;
-     sourceProvenance = [ lib.sourceTypes.fromSource ];
-     maintainers = [ lib.maintainers.nrabulinski ];
-+    knownVulnerabilities = [
-+      "CVE-2026-27840: truncated opaque tokens are still valid"
-+      "CVE-2026-27945: potential SSRF via Actions"
-+      "CVE-2026-27946: users can self-verify email/phone via UpdateHumanUser API"
-+      "CVE-2026-33132: missing enforcement of organization scopes"
-+      "CVE-2026-54693: users can self-verify email/phone via API"
-+      "CVE-2026-55669: missing token audience (aud) validation in JWT IdP provider"
-+      "CVE-2026-55670: cross-tenant user leakage via recycled identifiers"
-+      "CVE-2026-55672: missing client_id binding in OIDC code exchange and refresh token flows"
-+      "CVE-2026-56664: missing token lifecycle (exp and iat) validation in JWT IdP provider"
-+      "CVE-2026-56666: email auto-linking does not check IdP-side email verification"
-+      "CVE-2026-56668: unauthorized token privilege escalation in OAuth2 token exchange"
-+      "CVE-2026-76081: improper role revocation on granted projects during multiple role deletions"
-+      "CVE-2026-105214: SSRF via organization domain HTTP verification"
-+      "CVE-2026-105215: account pre-hijacking via forged external IdP callback"
-+    ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/591727
+base-commit: f539fef59d4582a2072a378c2ceb9ee9e6d90de5
