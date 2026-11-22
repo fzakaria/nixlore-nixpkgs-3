@@ -1,54 +1,66 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] lean4: bundle external kernels
-Date: Sun, 22 Nov 2026 17:56:05 +0000
-Message-ID: <591796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nanoda-lib: 0.3.2 -> 0.4.33
+Date: Sun, 22 Nov 2026 17:56:06 +0000
+Message-ID: <591796.patch.9461967d506a@nixpkgs.nixlore.dev>
+In-Reply-To: <591796@nixpkgs.nixlore.dev>
+References: <591796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796/commits/9461967d506ad7df06e0a74b9e3c92f71d1d351a
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261122175605.D5lDc3AXTSu-iEqXKPhPQa9J_flsyhXj3docaQNxKlU@z>
-
-Upstream is not bundling lean4lean or nanoda at the moment: https://github.com/leanprover/lean4/pull/16903
-
-[This issue](https://github.com/leanprover/lean4/issues/14977) looks like the one to follow
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591796
-base-commit: 364687c94adcc359af7e25d9fb8177bb4487f878
+ pkgs/by-name/na/nanoda-lib/package.nix | 22 ++++------------------
+ 1 file changed, 4 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/na/nanoda-lib/package.nix b/pkgs/by-name/na/nanoda-lib/package.nix
+index 8f20e95711c8..4af667d147b8 100644
+--- a/pkgs/by-name/na/nanoda-lib/package.nix
++++ b/pkgs/by-name/na/nanoda-lib/package.nix
+@@ -2,39 +2,25 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
+-  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nanoda-lib";
+-  version = "0.3.2";
++  version = "0.4.33";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ammkrn";
+     repo = "nanoda_lib";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-YKoexQz/2Z+sxdNtJfNvkZRbLFff1SXaWRzTcrU9Oz4=";
++    rev = "a815a6a0e75c191c840b2c6fec03c7ec5f46da91";
++    hash = "sha256-7h3Kvi8QdAZ5NLWjqGY7c0G30zUGERUV7IczyMYbQaU=";
+   };
+ 
+-  cargoHash = "sha256-Low43L/Yd/OLjfE+9om1gztfrdFhZptjJJEZg92m3xg=";
+-
+-  checkFlags = [
+-    # Error: "failed to open configuration file: Os { code: 2, kind: NotFound, message: \"No such file or directory\" }"
+-    "--skip=tests::declar::aesop_goal_unsafe"
+-    "--skip=tests::declar::mutual_def"
+-    "--skip=tests::natlit::e_nat_tests"
+-    "--skip=tests::pretty_printer::pp_prelude"
+-    "--skip=tests::stringlit::string_lit_tests"
+-    "--skip=tests::util::check_prelude"
+-  ];
+-
+-  passthru.updateScript = nix-update-script { };
++  cargoHash = "sha256-CMH2WOvzBCl3nNLiwlZoO5ISkhE0c7EXHYS+civFlo8=";
+ 
+   meta = {
+     description = "Library implementing type inference/checking functionality based on the Lean theorem prover";
+     homepage = "https://github.com/ammkrn/nanoda_lib";
+-    changelog = "https://github.com/ammkrn/nanoda_lib/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ drupol ];
+     mainProgram = "nanoda_bin";
