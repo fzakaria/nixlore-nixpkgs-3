@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/24] tiddit: 3.9.7 -> 3.10.0
-Date: Sun, 22 Nov 2026 08:01:33 +0000
-Message-ID: <591631.patch.f1c0eab59902@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_03/24]_jasmin-compiler:_2026.09.0_=E2=86=92_2026.09.1?=
+Date: Sun, 22 Nov 2026 08:01:34 +0000
+Message-ID: <591631.patch.392a9e5e52b0@nixpkgs.nixlore.dev>
 In-Reply-To: <591631@nixpkgs.nixlore.dev>
 References: <591631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591631/commits/f1c0eab59902ba185e1f9591096445e088e9d47b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591631/commits/392a9e5e52b0d3b8b5d65a16e2600e1fc252dbca
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ti/tiddit/package.nix | 4 ++--
+ pkgs/by-name/ja/jasmin-compiler/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ti/tiddit/package.nix b/pkgs/by-name/ti/tiddit/package.nix
-index 4ea18e935141..33abd6989cea 100644
---- a/pkgs/by-name/ti/tiddit/package.nix
-+++ b/pkgs/by-name/ti/tiddit/package.nix
-@@ -8,14 +8,14 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "tiddit";
--  version = "3.9.7";
-+  version = "3.10.0";
-   pyproject = true;
+diff --git a/pkgs/by-name/ja/jasmin-compiler/package.nix b/pkgs/by-name/ja/jasmin-compiler/package.nix
+index 5a1c116b1a97..983d8e134b38 100644
+--- a/pkgs/by-name/ja/jasmin-compiler/package.nix
++++ b/pkgs/by-name/ja/jasmin-compiler/package.nix
+@@ -10,11 +10,11 @@
  
-   src = fetchFromGitHub {
-     owner = "SciLifeLab";
-     repo = "TIDDIT";
-     tag = "TIDDIT-${finalAttrs.version}";
--    hash = "sha256-B3vUxLEnOdX733iGOfMmueVaSEqMmlp6fN4M8oElNNQ=";
-+    hash = "sha256-kEQVuZ3pjuVthO0+tDqJFPRi/qVVZLHcoZRUkOvLyzw=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "jasmin-compiler";
+-  version = "2026.09.0";
++  version = "2026.09.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/jasmin-lang/jasmin/releases/download/v${finalAttrs.version}/jasmin-compiler-v${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-Ef7Fce+597Okf+oyS04qaCieC3OyJI0jfszxObUhgZA=";
++    hash = "sha256-XYdXZ7wZoLfJlvQYZEn8dxjI5GiEUe4ijnWChxYpkjM=";
    };
  
-   build-system = with python3Packages; [
+   nativeBuildInputs = with ocamlPackages; [
