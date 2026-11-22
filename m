@@ -1,20 +1,54 @@
-From: "andrew-field" <andrew-field@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quill-log: init at 10.1.0
-Date: Fri, 18 Dec 2026 15:43:29 +0000
-Message-ID: <602827.c7845372126@nixpkgs.nixlore.dev>
-In-Reply-To: <602827@nixpkgs.nixlore.dev>
-References: <602827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] lean4: bundle external kernels
+Date: Sun, 22 Nov 2026 17:56:05 +0000
+Message-ID: <591796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602827#issuecomment-7845372126
-X-GitHub-Login: andrew-field
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218154329.i7aWih2LawY6pYigWQovdng-9zC-0sou1ZqXJe_Nq_A@z>
+Message-ID: <20261122175605.gE5UHWU06rLvYzwZFtxUfH338mZsR2rmh2HsWp86fB0@z>
 
-> Ah, my mistake, didn't realize this was already packaged with the newer version.
-> 
-> @odygrd hi! Thanks for updating the upstream code, that helps a lot. If that weren't the case, I'd be fine with adding the new 10.1 package temporarily, but now that your patch is available, we could actually apply it to iw4x ahead of time and wouldn't need a separate quill-log package at all. @andrew-field what do you think about that approach?
+Note: includes #587419
 
-Yes indeed an upstream patch and/or intermediate patch seems cleaner than having two packages :) I hope it is merged soon. If only the bdep and bpkg projects would be updated to use the latest libodb and libodb-sqlite versions in the same way.
+I have tested that `lake check --paranoid` works. I have not checked if this breaks the mathlib build.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591796
+base-commit: c07e0e3f01bc17f8be24dc6bb4a783472827aa70
