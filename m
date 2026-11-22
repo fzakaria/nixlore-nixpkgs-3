@@ -1,39 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Daaboulex" <39669593+Daaboulex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/24] fzf-zsh-plugin: 1.0.0-unstable-2026-11-02 -> 1.0.0-unstable-2026-12-16
-Date: Sun, 22 Nov 2026 08:01:38 +0000
-Message-ID: <591631.patch.1020148d518b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/24] nixos/ananicy: remove the python ananicy leftovers
+Date: Sun, 22 Nov 2026 08:01:39 +0000
+Message-ID: <591631.patch.1ca7030765ec@nixpkgs.nixlore.dev>
 In-Reply-To: <591631@nixpkgs.nixlore.dev>
 References: <591631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591631/commits/1020148d518b1632512e10ad98aefc631d758c43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591631/commits/1ca7030765ec1c3ef53aa38568a6460ac11b6b1f
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fz/fzf-zsh-plugin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+With the python implementation gone, the package check that picked the
+unit name and the default settings always chose ananicy-cpp. Use the
+ananicy-cpp unit and defaults directly.
 
-diff --git a/pkgs/by-name/fz/fzf-zsh-plugin/package.nix b/pkgs/by-name/fz/fzf-zsh-plugin/package.nix
-index c0321880bcef..1daac154e0fd 100644
---- a/pkgs/by-name/fz/fzf-zsh-plugin/package.nix
-+++ b/pkgs/by-name/fz/fzf-zsh-plugin/package.nix
-@@ -9,13 +9,13 @@
+Assisted-by: Claude Code (Claude Opus 5.5)
+---
+ nixos/modules/services/misc/ananicy.nix | 26 ++++++-------------------
+ 1 file changed, 6 insertions(+), 20 deletions(-)
+
+diff --git a/nixos/modules/services/misc/ananicy.nix b/nixos/modules/services/misc/ananicy.nix
+index 0909f582d146..1a676228f56f 100644
+--- a/nixos/modules/services/misc/ananicy.nix
++++ b/nixos/modules/services/misc/ananicy.nix
+@@ -17,8 +17,6 @@ let
+   extraCgroups = pkgs.writeText "extraCgroups" (
+     lib.concatMapStringsSep "\n" (l: builtins.toJSON l) cfg.extraCgroups
+   );
+-  servicename =
+-    if ((lib.getName cfg.package) == (lib.getName pkgs.ananicy-cpp)) then "ananicy-cpp" else "ananicy";
+ in
+ {
+   options.services.ananicy = {
+@@ -131,7 +129,6 @@ in
+           '';
+     };
  
- stdenv.mkDerivation {
-   pname = "fzf-zsh-plugin";
--  version = "1.0.0-unstable-2026-11-02";
-+  version = "1.0.0-unstable-2026-12-16";
+-    # ananicy and ananicy-cpp have different default settings
+     services.ananicy.settings =
+       let
+         mkOD = lib.mkOptionDefault;
+@@ -146,26 +143,15 @@ in
+         apply_sched = mkOD true;
+         apply_oom_score_adj = mkOD true;
+         apply_cgroup = mkOD true;
+-      }
+-      // (
+-        if servicename == "ananicy-cpp" then
+-          {
+-            # https://gitlab.com/ananicy-cpp/ananicy-cpp/-/blob/master/src/config.cpp#L12
+-            loglevel = mkOD "warn"; # default is info but its spammy
+-            cgroup_realtime_workaround = mkOD true;
+-            log_applied_rule = mkOD false;
+-          }
+-        else
+-          {
+-            # https://github.com/Nefelim4ag/Ananicy/blob/master/ananicy.d/ananicy.conf
+-            check_disks_schedulers = mkOD true;
+-            check_freq = mkOD 5;
+-          }
+-      );
++        # https://gitlab.com/ananicy-cpp/ananicy-cpp/-/blob/master/src/config.cpp#L12
++        loglevel = mkOD "warn"; # default is info but its spammy
++        cgroup_realtime_workaround = mkOD true;
++        log_applied_rule = mkOD false;
++      };
  
-   src = fetchFromGitHub {
-     owner = "unixorn";
-     repo = "fzf-zsh-plugin";
--    rev = "824f508faa36ca5fdbeefaf471393acb0b2c5415";
--    hash = "sha256-xcg8vszfpaSaxGc2UL0ReFXqX9oTz1iRfSVIAyHL7fE=";
-+    rev = "fc63436fab4ce1c5ae254e8c42a489089ffcd7d7";
-+    hash = "sha256-1eZTiJluFfIntrqSj4x//0TXGANySTw8K3TA1xQ33/w=";
-   };
- 
-   strictDeps = true;
+     systemd = {
+       packages = [ cfg.package ];
+-      services."${servicename}" = {
++      services.ananicy-cpp = {
+         wantedBy = [ "default.target" ];
+         serviceConfig.Delegate = "yes";
+       };
