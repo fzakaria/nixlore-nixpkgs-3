@@ -1,54 +1,53 @@
 From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] con-leche: init at 0-unstable-2026-12-15
-Date: Sun, 22 Nov 2026 17:56:06 +0000
-Message-ID: <591796.patch.52414c9fa640@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] con-ron: init at 0-unstable-2026-12-15
+Date: Sun, 22 Nov 2026 17:56:07 +0000
+Message-ID: <591796.patch.83a9838fa221@nixpkgs.nixlore.dev>
 In-Reply-To: <591796@nixpkgs.nixlore.dev>
 References: <591796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796/commits/52414c9fa64040ab043c891dbd4cd97598cca045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796/commits/83a9838fa221e428b5edba2f3033db92c8885a67
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/con-leche/package.nix | 32 +++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/co/con-leche/package.nix
+ pkgs/by-name/co/con-ron/package.nix | 31 +++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/co/con-ron/package.nix
 
-diff --git a/pkgs/by-name/co/con-leche/package.nix b/pkgs/by-name/co/con-leche/package.nix
+diff --git a/pkgs/by-name/co/con-ron/package.nix b/pkgs/by-name/co/con-ron/package.nix
 new file mode 100644
-index 000000000000..b4ae60a79d25
+index 000000000000..8266fffef876
 --- /dev/null
-+++ b/pkgs/by-name/co/con-leche/package.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/by-name/co/con-ron/package.nix
+@@ -0,0 +1,31 @@
 +{
 +  lib,
-+  leanPackages,
++  rustPlatform,
 +  fetchFromGitHub,
 +}:
 +
-+leanPackages.buildLakePackage {
-+  pname = "con-leche";
++rustPlatform.buildRustPackage {
++  pname = "con-ron";
 +  version = "0-unstable-2026-12-15";
 +
-+  isLibrary = false;
++  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "leanprover";
-+    repo = "con-leche";
-+    # Make sure https://github.com/leanprover/con-leche/blob/${rev}/lean-toolchain matches our `lean4`
-+    rev = "61dd3abd7ed891256ca75f5033a3653f2f3d0179";
-+    hash = "sha256-R+YL3cuT7pILV5ugQs+Uh2ssU8iaPYkCcemy3uKr6gM=";
++    repo = "con-ron";
++    rev = "f902c7760ff8f4a63d711d8427ba6b10401630da";
++    hash = "sha256-QOdV6yPOBnWlqdCZON4q8vnpUoyQP6k/9IOU42aLHFg=";
 +  };
 +
-+  buildTargets = [ "con-leche" ];
++  cargoHash = "sha256-cxUCIOZDmZ1F2YoNQ2+C5XRUxPowGHZdVJ7ZPhnOjUc=";
 +
 +  meta = {
-+    description = "External lean checker with a proof of consistency";
++    description = "Rust port of con-leche";
 +    license = lib.licenses.asl20;
-+    homepage = "https://github.com/leanprover/con-leche";
++    homepage = "https://github.com/leanprover/con-ron";
 +    maintainers = with lib.maintainers; [
 +      alejo7797
 +      stephen-huan
