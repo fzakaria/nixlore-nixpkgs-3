@@ -1,39 +1,120 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/24] python3Packages.pynintendoparental: 2.7.1 -> 2.7.2
-Date: Sun, 22 Nov 2026 08:01:41 +0000
-Message-ID: <591631.patch.216dffb16646@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/24] claude-code: 2.1.351 -> 2.1.352
+Date: Sun, 22 Nov 2026 08:01:42 +0000
+Message-ID: <591631.patch.b954bbbfd493@nixpkgs.nixlore.dev>
 In-Reply-To: <591631@nixpkgs.nixlore.dev>
 References: <591631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591631/commits/216dffb16646b02bf8adf47f82d14921e6624b38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591631/commits/b954bbbfd4935b3407be6d5ca0470148922777c1
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/pynintendoparental/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 
-diff --git a/pkgs/development/python-modules/pynintendoparental/default.nix b/pkgs/development/python-modules/pynintendoparental/default.nix
-index 8fb0f4209365..2f40b0a53fe6 100644
---- a/pkgs/development/python-modules/pynintendoparental/default.nix
-+++ b/pkgs/development/python-modules/pynintendoparental/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pynintendoparental";
--  version = "2.7.1";
-+  version = "2.7.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pantherale0";
-     repo = "pynintendoparental";
-     tag = finalAttrs.version;
--    hash = "sha256-qIEuYxAkRuk9qjrrzqQFCHP0DCsmR+2dGv+nEZ9AQLs=";
-+    hash = "sha256-JXcebFEpM0r1TumHhZeAvP6v7HGCJEfinOJLj+kMJw4=";
-   };
- 
-   postPatch = ''
+Assisted-by: Claude Code (Claude Opus 5.5)
+---
+ pkgs/by-name/cl/claude-code/manifest.zst.json | 50 +++++++++----------
+ 1 file changed, 25 insertions(+), 25 deletions(-)
+
+diff --git a/pkgs/by-name/cl/claude-code/manifest.zst.json b/pkgs/by-name/cl/claude-code/manifest.zst.json
+index 28e8aec392d7..6518a77ef836 100644
+--- a/pkgs/by-name/cl/claude-code/manifest.zst.json
++++ b/pkgs/by-name/cl/claude-code/manifest.zst.json
+@@ -1,61 +1,60 @@
+ {
+-  "version": "2.1.351",
++  "version": "2.1.352",
+   "manifestSignatureEnforcement": "flag",
+-  "commit": "f1393792ba7448b6d19914a4a7360999ce2d9e84",
+-  "buildDate": "2026-12-16T22:00:03Z",
++  "commit": "123a529f7471a9db5873bcac0e7d7b3e5e95eb5f",
++  "buildDate": "2026-12-17T02:55:54Z",
+   "platforms": {
+     "darwin-arm64": {
+       "binary": "claude.zst",
+-      "checksum": "b13c2a56cafaaa49e341729f5590af1389614e0c08c974a73f07093b3afda39b",
+-      "size": 116804859,
++      "checksum": "04078d14d71f7b91cac2d3b219c3b0cb2cb0e43e28e720d0655a689bd1b31a70",
++      "size": 117905048,
+       "bundle": {
+-        "checksum": "f4f43b9b4fde3b0f158e763cda26e73e48d775f5b80f674956a6e4a17170d4fe",
+-        "size": 116797370
++        "checksum": "ab4ef419b2ae1d0e49928903d62343b4591fa45c82169d3fc48dd09ed4de8a03",
++        "size": 117921505
+       }
+     },
+     "darwin-x64": {
+       "binary": "claude.zst",
+-      "checksum": "00e802b1f12125fa703eef4b1edd8abc4c1ef3466a0f5350bbb64b3b168d04db",
+-      "size": 121353448,
++      "checksum": "5d8631896564231d878d7447690e082ce2bb88c98df8f66e3ecf5c780b9e13c0",
++      "size": 122514062,
+       "bundle": {
+-        "checksum": "c84ac0d855447cfc1022290ee664d5f001891407a0d6575952ea15173e19a21f",
+-        "size": 121362862
++        "checksum": "a05b03499dfd6673ed310e7c09dd692e72bb9dcbe8bfe645912e7fcbffadd432",
++        "size": 122518248
+       }
+     },
+     "linux-arm64": {
+       "binary": "claude.zst",
+-      "checksum": "152da5e7090517c7c63e65116597fa5f60b4f7f51a02a2372c9725b19e8af753",
+-      "size": 125883749
++      "checksum": "1f3b1201fc96e87f68cb2653db49673242c8b1035b24847db9e0db0354316a2b",
++      "size": 127023618
+     },
+     "linux-x64": {
+       "binary": "claude.zst",
+-      "checksum": "bd7fa666e497eee61ba934dba1135d0b625cd65eb668d77c81707cd910d41ed8",
+-      "size": 127070987
++      "checksum": "300b913d935ff95808859086b1e9c5649cc1218ff62ec6922085f005719eb5db",
++      "size": 128209291
+     },
+     "linux-arm64-musl": {
+       "binary": "claude.zst",
+-      "checksum": "502e19df872d810495786e1a657578ecae1bd2b195464450561cd5d5990f9dc9",
+-      "size": 121988072
++      "checksum": "d224d6500c44b66e34b71734a03d51dee8e9b643c7588221cc5bf9ace20c6fd1",
++      "size": 123020294
+     },
+     "linux-x64-musl": {
+       "binary": "claude.zst",
+-      "checksum": "896e356a088ced33c9e1061b41a5cb99e3db4def92d9f10462e61593b9b62a3c",
+-      "size": 122995528
++      "checksum": "133dc58f8d6c39185f0af661864c22aa0d473fca75fd67a3bf7138ef3511099c",
++      "size": 124124885
+     },
+     "win32-x64": {
+       "binary": "claude.exe.zst",
+-      "checksum": "bf1cc5f9bdea802bd130fac5da7617462148f7d00d0909891b286be8338471a4",
+-      "size": 129597749
++      "checksum": "5edfc5887702be4cb7896be314422926166aeff9ed65e49d45204c9a237e1f48",
++      "size": 130679967
+     },
+     "win32-arm64": {
+       "binary": "claude.exe.zst",
+-      "checksum": "a1a78c45f7d870fe623abb24846e0e3cf7de53950f6e2def0e24435c5611b865",
+-      "size": 125622307
++      "checksum": "b73e51cd9b707366d4d278826841b023af6a372aec0bb530f17ca90577c288f7",
++      "size": 126706051
+     }
+   },
+   "sdkCompat": {
+     "testedWrapperVersions": [
+-      "0.3.316",
+       "0.3.317",
+       "0.3.318",
+       "0.3.319",
+@@ -84,7 +83,8 @@
+       "0.3.347",
+       "0.3.348",
+       "0.3.349",
+-      "0.3.350"
++      "0.3.350",
++      "0.3.351"
+     ],
+     "harnessSchema": 1
+   }
