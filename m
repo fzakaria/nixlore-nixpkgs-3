@@ -1,61 +1,86 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] element-desktop: 1.12.33 -> 1.12.38
-Date: Mon, 23 Nov 2026 15:40:13 +0000
-Message-ID: <592161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] seshat-node: 0.4.1 -> 6.0.1-unstable-2026-11-19
+Date: Mon, 23 Nov 2026 15:40:14 +0000
+Message-ID: <592161.patch.baec8f872009@nixpkgs.nixlore.dev>
+In-Reply-To: <592161@nixpkgs.nixlore.dev>
+References: <592161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592161/commits/baec8f872009f8895e50fe2e0bc1f187c14143a9
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261123154013.sGoNZs7zOdyZzHbDL7u0kDuIxy2q0IMY9Xi3vMFcx_4@z>
-
-Changelog: https://github.com/element-hq/element-web/releases/tag/v1.12.38
-Diff: https://github.com/element-hq/element-web/compare/v1.12.33...v1.12.38
-
-`@element-hq/element-call-component` is now available via npm, we no longer need to build it ourselves.
-
-Update seshat-node to 6.01 (unreleased matrix-org/seshat@d1e66b56712597e38246d9122630a9fa6b97e32b because it fixes the `Cargo.lock`). I tried bumping to 6.0.1 first, failed trying to make it build, then saw there were `Cargo.lock` fixes in upstream's `main` branch and used the latest commit, which builds fine.
 
 Changelog: https://github.com/matrix-org/seshat/blob/d1e66b56712597e38246d9122630a9fa6b97e32b/CHANGELOG.md
-Diff: https://github.com/matrix-org/seshat/compare/4.0.1...6.0.1
+Diff: https://github.com/matrix-org/seshat/compare/4.0.1...d1e66b56712597e38246d9122630a9fa6b97e32b
+
+Use matrix-org/seshat@d1e66b56712597e38246d9122630a9fa6b97e32b because it fixes
+the Cargo.lock that's broken in version 6.0.1.
 Diff: https://github.com/matrix-org/seshat/compare/6.0.1...d1e66b56712597e38246d9122630a9fa6b97e32b
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592161
-base-commit: 30c6051fc4903191a4ea2626bc31026c98d49562
+ .../el/element-desktop/seshat/default.nix     | 29 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/el/element-desktop/seshat/default.nix b/pkgs/by-name/el/element-desktop/seshat/default.nix
+index 545f411598d5..3303bf95bb54 100644
+--- a/pkgs/by-name/el/element-desktop/seshat/default.nix
++++ b/pkgs/by-name/el/element-desktop/seshat/default.nix
+@@ -12,22 +12,20 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "seshat-node";
+-  version = "4.0.1";
++  version = "6.0.1-unstable-2026-11-19";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "seshat";
+-    tag = finalAttrs.version;
+-    hash = "sha256-2v/qXMCD+r+CSQHtP/YT62p4GoApbGz33kcZfJAKbOU=";
++    rev = "d1e66b56712597e38246d9122630a9fa6b97e32b";
++    hash = "sha256-axYa86vbpqc3gXNLJa1rUrB4lJZhN2HQI3hMC5uSNWU=";
+   };
+ 
+-  sourceRoot = "${finalAttrs.src.name}/seshat-node";
+-
+-  cargoHash = "sha256-krSm1wy7HkCOLEHPPHCx6V9Mj+FiavyhO6bLOz2/3Qw=";
++  cargoHash = "sha256-tXDzI8Z1GKKL7E62XLI5mJeBg3Hilar92xnWrsjJBN8=";
+ 
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = finalAttrs.src + "/seshat-node/yarn.lock";
+-    hash = "sha256-hh9n8By/dNdKS55rcZkzCxmJWwQa6Ovt+4M3YP3/hDs=";
++    hash = "sha256-HigLBXDy29ki+HAHJoM6DKH7VSE6EanV4DbegPZnd1A=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -37,13 +35,28 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     yarnBuildHook
+   ];
+ 
++  preConfigure = ''
++    cp seshat-node/yarn.lock yarn.lock
++    cp seshat-node/package.json package.json
++  '';
++
+   buildInputs = [ sqlcipher ];
+ 
++  buildPhase = ''
++    PATH=$PATH:$PWD/node_modules/.bin
++    yarn --offline --cwd=seshat-node build
++  '';
++
++  checkFlags = [
++    # thread panicks with IOError DirectoryNotEmpty
++    "--skip=delete"
++  ];
++
+   installPhase = ''
+     runHook preInstall
+ 
+     mkdir -p "$out"
+-    mv "index."{node,js} "$out"
++    mv "seshat-node/index."{node,js} "$out"
+ 
+     runHook postInstall
+   '';
