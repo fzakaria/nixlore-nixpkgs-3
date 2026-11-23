@@ -1,76 +1,149 @@
-From: "glop102" <glop102@users.noreply.github.com>
+From: "glop102" <alexlikeschess@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rust platform: cross-compilation correct libs for build platform linking
-Date: Mon, 23 Nov 2026 22:21:24 +0000
-Message-ID: <592304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustPlatform.cargoSetupHook: fix pkg-config for build dependencies
+Date: Mon, 23 Nov 2026 22:21:25 +0000
+Message-ID: <592304.patch.f651db53c884@nixpkgs.nixlore.dev>
+In-Reply-To: <592304@nixpkgs.nixlore.dev>
+References: <592304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592304/commits/f651db53c8847033d0436565fc482f627d2f9c1f
 X-GitHub-Login: glop102
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261123222124.bq3phcv7flWuh_iLOczPCxfNg4gFmIsRQgsWvXOonM4@z>
 
-Cargo builds from cross compiling was breaking. I have a downstream repo that had a few packages that were hitting this problem but i found a reproduction of the same issue in nixpkgs. (extra eval to remove the aws-lc which is a different problem to fix)
-```
-nix build --impure --no-link -L --expr '
-  let
-    pkgs = import ./. { localSystem = "x86_64-linux"; };
-    cross = pkgs.pkgsCross.aarch64-multiplatform;
-  in
-  (cross.rustical.override { aws-lc = null; }).overrideAttrs (old: {
-    nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.sqlite ];
-    dontCargoUseSystemLibs = true;
-    env = old.env // { AWS_LC_SYS_USE_SYSTEM = false; };
-  })
-'
-```
-This looks like it is grabbing the aarch64 lib while trying to get a build step finished for the sqlx-macros to build so it can run something. The build platform needs to be what it actually links against since it is running a binary on the build platform to perform the macro work before generating the actual target binary.
+Assign the build dependencies from pkg-config to another
+env variable for pkg-config-rs to pick up.
 
-I had my agent search for similar things and ran across https://github.com/NixOS/nixpkgs/pull/196333 which seems to have stalled?
+pkg-config provides PKG_CONFIG_FOR_BUILD
+pkg-config-rs looks at HOST_PKG_CONFIG
 
-In short, if the package is not defining in its ENV its own `HOST_PKG_CONFIG` then we can set it to the provided value from `PKG_CONFIG_FOR_BUILD` which come from pkg-config. This just transfers the env variable name to have pkg-config-rs pick it up.
+This is to let cross-compilation that has an intermediary
+step of running a tool built for the host link aginst
+the correct libraries to run on the build host.
 
-(code changes made by GPT 6.2 Sol)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-    - rustPlatform.cargoSetupHook.tests.pkgConfig
-    - rustPlatform.cargoSetupHook.tests.pkgConfigCross
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-(still waiting on nixpkgs-review - have to compile a lot to do it on the staging branch)
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: OpenCode (GPT-6.2 Sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592304
-base-commit: fa5cd055a6edd81835467900c009fa72bc86ddee
+ doc/languages-frameworks/rust.section.md      | 20 ++++++++++++
+ .../rust/hooks/cargo-setup-hook.sh            | 10 ++++++
+ pkgs/build-support/rust/hooks/default.nix     |  3 ++
+ .../build-support/rust/hooks/test/default.nix | 31 +++++++++++++++++++
+ 4 files changed, 64 insertions(+)
+
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index 8f74466615ec..682d0b903488 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -302,6 +302,26 @@ where they are known to differ. But there are ways to customize the argument:
+    --target /nix/store/...-rust/mips64el_mips3-unknown-linux-gnuabi64.json
+    ```
+ 
++If a crate uses `pkg-config` to find a native library for both a build
++dependency (such as a procedural macro) and the final program, declare both
++versions of the library. For example:
++
++```nix
++rustPlatform.buildRustPackage {
++  # ...
++  depsBuildBuild = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++    sqlite
++  ];
++  buildInputs = [ sqlite ];
++}
++```
++
++`cargoSetupHook` makes the `depsBuildBuild` wrapper available as
++`HOST_PKG_CONFIG`, which is the name the Rust `pkg-config` crate uses for
++build-platform probes. Probes for the final program keep using `PKG_CONFIG`.
++
+ ### Running package tests {#running-package-tests}
+ 
+ When using `buildRustPackage`, the `checkPhase` is enabled by default and runs
+diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
+index 6cafeef0e3d1..0cc0e38066a7 100644
+--- a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
+@@ -158,6 +158,16 @@ cargoSetupBuildJobs() {
+ 
+ postUnpackHooks+=(cargoSetupBuildJobs)
+ 
++# pkg-config-rs calls Cargo's build platform HOST. Without this mapping,
++# build dependencies and proc macros can probe libraries for the Nix host.
++cargoSetupPkgConfig() {
++  if [[ -n "${PKG_CONFIG_FOR_BUILD-}" && ! -v HOST_PKG_CONFIG ]]; then
++    export HOST_PKG_CONFIG="$PKG_CONFIG_FOR_BUILD"
++  fi
++}
++
++preConfigureHooks+=(cargoSetupPkgConfig)
++
+ if [[ -z "${dontCargoUseSystemLibs-}" ]]; then
+   preConfigureHooks+=(cargoUseSystemLibs)
+ fi
+diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
+index 45dda1fd0dce..b5442398c5fd 100644
+--- a/pkgs/build-support/rust/hooks/default.nix
++++ b/pkgs/build-support/rust/hooks/default.nix
+@@ -107,8 +107,11 @@
+ 
+     passthru.tests = {
+       test = tests.rust-hooks.cargoSetupHook;
++      pkgConfig = tests.rust-hooks.cargoSetupHookPkgConfig;
+       ${if stdenv.hostPlatform.isLinux then "testCross" else null} =
+         pkgsCross.riscv64.tests.rust-hooks.cargoSetupHook;
++      ${if stdenv.hostPlatform.isLinux then "pkgConfigCross" else null} =
++        pkgsCross.aarch64-multiplatform.tests.rust-hooks.cargoSetupHookPkgConfig;
+     };
+     meta.license = lib.licenses.mit;
+   } ./cargo-setup-hook.sh;
+diff --git a/pkgs/build-support/rust/hooks/test/default.nix b/pkgs/build-support/rust/hooks/test/default.nix
+index 505c3edd577a..24bcdf74728e 100644
+--- a/pkgs/build-support/rust/hooks/test/default.nix
++++ b/pkgs/build-support/rust/hooks/test/default.nix
+@@ -2,6 +2,10 @@
+   rustPlatform,
+   stdenv,
+   cargo,
++  lib,
++  pkg-config,
++  buildPackages,
++  zlib,
+ }:
+ {
+   /*
+@@ -26,6 +30,33 @@
+     '';
+   };
+ 
++  cargoSetupHookPkgConfig = stdenv.mkDerivation {
++    name = "test-cargoSetupHook-pkg-config";
++    strictDeps = true;
++    dontCargoSetupPostUnpack = true;
++    dontCargoUseSystemLibs = true;
++    cargoVendorDir = ".";
++    depsBuildBuild = [ pkg-config ];
++    nativeBuildInputs = [
++      rustPlatform.cargoSetupHook
++      pkg-config
++      zlib
++    ];
++    buildInputs = [ zlib ];
++
++    phases = [
++      "configurePhase"
++      "installPhase"
++    ];
++    postConfigure = ''
++      test "$("$HOST_PKG_CONFIG" --variable=includedir zlib)" = "${lib.getDev buildPackages.zlib}/include"
++      test "$("$PKG_CONFIG" --variable=includedir zlib)" = "${lib.getDev zlib}/include"
++    '';
++    installPhase = ''
++      touch "$out"
++    '';
++  };
++
+   cargoBuildHook = stdenv.mkDerivation {
+     name = "test-cargoBuildHook";
+     src = ./example-rust-project;
