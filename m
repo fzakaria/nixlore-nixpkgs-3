@@ -1,120 +1,50 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] neovimUtils.grammarToPlugin: drop unused plugin hooks
-Date: Mon, 23 Nov 2026 02:24:31 +0000
-Message-ID: <591944.patch.211e82e7f40b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] neovim: fix wrapper check passing on startup errors
+Date: Mon, 23 Nov 2026 02:24:32 +0000
+Message-ID: <591944.patch.58cebcf7a720@nixpkgs.nixlore.dev>
 In-Reply-To: <591944@nixpkgs.nixlore.dev>
 References: <591944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591944/commits/211e82e7f40b44f943151144eb927535f2ac4329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591944/commits/58cebcf7a720e3101430bf0ee66304b7446d3838
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/neovim/utils.nix | 84 +++++++++++-----------
- 1 file changed, 41 insertions(+), 43 deletions(-)
+ pkgs/applications/editors/neovim/wrapper.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
-index 31836dd316f8..add1a6068c23 100644
---- a/pkgs/applications/editors/neovim/utils.nix
-+++ b/pkgs/applications/editors/neovim/utils.nix
-@@ -11,8 +11,6 @@
-   wrapNeovimUnstable,
- }:
- let
--  inherit (vimUtils) toVimPlugin;
--
-   /*
-     transform all plugins into an attrset
-     { optional = bool; plugin = package; }
-@@ -300,47 +298,47 @@ let
-         name = toGrammarName grammar;
-       in
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index 9c66c701a6f3..d332e95278ec 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -278,6 +278,8 @@ let
+             (lib.makeBinPath finalAttrs.runtimeDeps)
+           ];
  
--      (toVimPlugin (
--        stdenv.mkDerivation (finalAttrs: {
--          pname = "nvim-treesitter-grammar-${name}";
--          inherit (grammar) version;
--
--          origGrammar = grammar;
--          grammarName = name;
--
--          # Queries for nvim-treesitter's (not just tree-sitter's) officially
--          # supported languages are bundled with nvim-treesitter
--          # Queries from repositories for such languages are incompatible
--          # with nvim's implementation of treesitter.
--          #
--          # We try our best effort to only include queries for niche languages
--          # (there are grammars for them in nixpkgs, but they're in
--          # `tree-sitter-grammars.tree-sitter-*`; `vimPlugins.nvim-treesitter-parsers.*`
--          # only includes officially supported languages)
--          #
--          # To use grammar for a niche language, users usually do:
--          #   packages.all.start = with final.vimPlugins; [
--          #     (pkgs.neovimUtils.grammarToPlugin pkgs.tree-sitter-grammars.tree-sitter-LANG)
--          #   ]
--          #
--          # See also https://github.com/NixOS/nixpkgs/pull/344849#issuecomment-2381447839
--          installQueries = !isNvimGrammar grammar;
--
--          dontUnpack = true;
--          __structuredAttrs = true;
--
--          nativeBuildInputs = [ toNvimTreesitterGrammar ];
--
--          passthru = grammar.passthru or { } // {
--            isTreesitterGrammar = true;
--          };
--
--          meta = {
--            platforms = lib.platforms.all;
--          }
--          // grammar.meta;
--        })
--      ));
-+      stdenv.mkDerivation (finalAttrs: {
-+        name = "vimplugin-${finalAttrs.pname}-${finalAttrs.version}";
-+        pname = "nvim-treesitter-grammar-${name}";
-+        inherit (grammar) version;
++        initLua = writeText "init.lua" finalAttrs.luaRcContent;
 +
-+        origGrammar = grammar;
-+        grammarName = name;
-+
-+        # Queries for nvim-treesitter's (not just tree-sitter's) officially
-+        # supported languages are bundled with nvim-treesitter
-+        # Queries from repositories for such languages are incompatible
-+        # with nvim's implementation of treesitter.
-+        #
-+        # We try our best effort to only include queries for niche languages
-+        # (there are grammars for them in nixpkgs, but they're in
-+        # `tree-sitter-grammars.tree-sitter-*`; `vimPlugins.nvim-treesitter-parsers.*`
-+        # only includes officially supported languages)
-+        #
-+        # To use grammar for a niche language, users usually do:
-+        #   packages.all.start = with final.vimPlugins; [
-+        #     (pkgs.neovimUtils.grammarToPlugin pkgs.tree-sitter-grammars.tree-sitter-LANG)
-+        #   ]
-+        #
-+        # See also https://github.com/NixOS/nixpkgs/pull/344849#issuecomment-2381447839
-+        installQueries = !isNvimGrammar grammar;
-+
-+        dontUnpack = true;
-+        __structuredAttrs = true;
-+
-+        nativeBuildInputs = [ toNvimTreesitterGrammar ];
-+
-+        passthru = grammar.passthru or { } // {
-+          isTreesitterGrammar = true;
-+          vimPlugin = true;
-+        };
-+
-+        meta = {
-+          platforms = lib.platforms.all;
-+        }
-+        // grammar.meta;
-+      });
+         providerLuaRc =
+           let
+             hostPython3 =
+@@ -324,7 +326,7 @@ let
+         ++ lib.optionals finalAttrs.wrapRc [
+           "--set-default"
+           "VIMINIT"
+-          "lua dofile('${writeText "init.lua" finalAttrs.luaRcContent}')"
++          "lua dofile('${initLua}')"
+         ]
+         ++ finalAttrs.generatedWrapperArgs;
  
-   /*
-     Fork of vimUtils.packDir that additionally generates a propagated-build-inputs-file that
+@@ -453,7 +455,8 @@ let
+         checkPhase = ''
+           runHook preCheck
+ 
+-          $out/bin/nvim -i NONE -e +quitall!
++          # -es exits non-zero on errors, but only loads the config passed with -u
++          $out/bin/nvim -i NONE -es -V1 ${lib.optionalString finalAttrs.wrapRc "-u ${initLua}"} +quitall!
+           runHook postCheck
+         '';
+ 
