@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mediawiki-mcp-server: init at 0.25.0
-Date: Mon, 19 Oct 2026 20:48:54 +0000
-Message-ID: <575651.rc4318712656@nixpkgs.nixlore.dev>
-In-Reply-To: <575651.patch.5410712f1daf@nixpkgs.nixlore.dev>
-References: <575651@nixpkgs.nixlore.dev> <575651.patch.5410712f1daf@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 11:55:19 +0000
+Message-ID: <575651.rc4665457781@nixpkgs.nixlore.dev>
+In-Reply-To: <575651.rc4318712656@nixpkgs.nixlore.dev>
+References: <575651@nixpkgs.nixlore.dev> <575651.rc4318712656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575651#discussion_r4318712656
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575651#discussion_r4665457781
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261019204854._fgtXlMOMRTpqAa2wjvihq7SUrtbhRWoWOAPovV3Fr0@z>
+Message-ID: <20261123115519.nMPh6yZRohkzwnXx9v9_GNHnD1q75DlLJfIT51eNkdg@z>
 
 > diff --git a/pkgs/by-name/me/mediawiki-mcp-server/package.nix b/pkgs/by-name/me/mediawiki-mcp-server/package.nix
 > @@ -0,0 +1,43 @@
@@ -25,7 +25,4 @@ Message-ID: <20261019204854._fgtXlMOMRTpqAa2wjvihq7SUrtbhRWoWOAPovV3Fr0@z>
 > +  preBuild = ''
 > +    ${jq}/bin/jq 'del(.scripts.prepare)' package.json > package.json.tmp
 
-```suggestion
-    jq 'del(.scripts.prepare)' package.json > package.json.tmp
-```
-add that to nativeBuildInputs instead
+why is it preferable to work with `nativeBuildInputs` even though they can cause dead imports?
