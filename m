@@ -1,91 +1,52 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.wgpu: 0.32.0 -> 0.33.0
-Date: Fri, 25 Dec 2026 16:14:46 +0000
-Message-ID: <607278.patch.536131476164@nixpkgs.nixlore.dev>
-In-Reply-To: <607278@nixpkgs.nixlore.dev>
-References: <607278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi: 3.273.0 -> 3.283.0
+Date: Mon, 23 Nov 2026 12:51:15 +0000
+Message-ID: <592110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607278/commits/53613147616418191088ea6258633df929cdcc45
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592110
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261123125115.M-fwzEjuLmhGsIPH_urmy4g9nXCsbRRfTdoCi21YVgo@z>
 
-Diff: https://github.com/pygfx/wgpu-py/compare/v0.32.0...v0.33.0
+https://github.com/pulumi/pulumi/compare/v3.273.0...v3.279.0
 
-Changelog: https://github.com/pygfx/wgpu-py/blob/v0.33.0/CHANGELOG.md
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../python-modules/wgpu/default.nix           | 25 +++++++++++++------
- 1 file changed, 17 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/python-modules/wgpu/default.nix b/pkgs/development/python-modules/wgpu/default.nix
-index cf1bb998a6c5..6db3ebe3cd09 100644
---- a/pkgs/development/python-modules/wgpu/default.nix
-+++ b/pkgs/development/python-modules/wgpu/default.nix
-@@ -39,14 +39,14 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "wgpu";
--  version = "0.32.0";
-+  version = "0.33.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pygfx";
-     repo = "wgpu-py";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YkzZ0ZTq+zJfCctRn9WtoBI6l36uPnMlc/wc+OSJ8jQ=";
-+    hash = "sha256-IP4PBv1r+oIydZUuW+Nkhka8eq+NVhk7xyECZM5FpZE=";
-   };
- 
-   postPatch =
-@@ -55,9 +55,15 @@ buildPythonPackage (finalAttrs: {
-     # remove an extra dependency.
-     ''
-       substituteInPlace pyproject.toml \
--        --replace-fail 'requires = ["requests", "hatchling"]' 'requires = ["hatchling"]' \
--        --replace-fail '[tool.hatch.build.targets.wheel.hooks.custom]' "" \
--        --replace-fail 'path = "tools/hatch_build.py"' ""
-+        --replace-fail \
-+          'requires = ["requests", "hatchling"]' \
-+          'requires = ["hatchling"]' \
-+        --replace-fail \
-+          '[tool.hatch.build.targets.wheel.hooks.custom]' \
-+          "" \
-+        --replace-fail \
-+          'path = "tools/hatch_build.py"' \
-+          ""
-     ''
-     # Skip the compute_textures example during testing, as it uses `imageio` to
-     # retrieve an image of an astronaut, which touches the network.
-@@ -65,7 +71,9 @@ buildPythonPackage (finalAttrs: {
-     # as they depend on imgui_bundle which has not been packaged for nixpkgs.
-     + ''
-       substituteInPlace examples/{compute_textures.py,imgui_backend_sea.py,imgui_basic_example.py} \
--        --replace-fail 'import wgpu' 'import wgpu # run_example = false'
-+        --replace-fail \
-+          'import wgpu' \
-+          'import wgpu # run_example = false'
-     '';
- 
-   # wgpu-py expects to have an appropriately named wgpu-native library in wgpu/resources
-@@ -76,6 +84,9 @@ buildPythonPackage (finalAttrs: {
- 
-   build-system = [ hatchling ];
- 
-+  pythonRemoveDeps = [
-+    "requests"
-+  ];
-   dependencies =
-     # Runtime dependencies
-     [
-@@ -100,8 +111,6 @@ buildPythonPackage (finalAttrs: {
-     ];
-   };
- 
--  pythonRemoveDeps = [ "requests" ];
--
-   pythonImportsCheck = [ "wgpu" ];
- 
-   nativeCheckInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/592110
+base-commit: fe26bfef8c0855b6797f103d4354c25645fef303
