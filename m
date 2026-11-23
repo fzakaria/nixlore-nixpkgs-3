@@ -1,42 +1,38 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] djv: 3.1.1 -> 3.8.0, dependencies update, add VuiMuich to maintainers
-Date: Fri, 18 Dec 2026 12:16:15 +0000
-Message-ID: <604187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] element-web-unwrapped, element-desktop: 1.12.33 -> 1.12.38
+Date: Mon, 23 Nov 2026 15:40:13 +0000
+Message-ID: <592161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604187
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592161
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261218121615.8Tl_i5zWnHMds-tvzsDiLInKDgVDDuiedk7_Cp25Cig@z>
+Message-ID: <20261123154013.6ySGNIIvVEWHu-g6w3RNcMAfmPy_Gj-Pp-7w3mL7O1E@z>
 
-Diff: https://github.com/grizzlypeak3d/DJV/compare/3.1.1...3.8.0
-Changelog: https://github.com/grizzlypeak3d/DJV/releases (3.2.0 through 3.8.0)
+Changelog: https://github.com/element-hq/element-web/releases/tag/v1.12.38
+Diff: https://github.com/element-hq/element-web/compare/v1.12.33...v1.12.38
 
-- **feather-tk: 0.4.0 -> 0.21.0**
-- **subprocess-h: init at unstable-2026-08-14**
-- **tlrender: 0.10.0 -> 0.29.0**
-- **djv: 3.1.1 -> 3.8.0**
-- **djv, tlrender, feather-tk: add VuiMuich to maintainers**
+`@element-hq/element-call-component` is now available via npm, we no longer need to build it ourselves.
 
-Along those version bumps I tried to clean up a little bit in the dependencies, like removing `SDL2`.
+Update seshat-node to 6.01 (unreleased matrix-org/seshat@d1e66b56712597e38246d9122630a9fa6b97e32b because it fixes the `Cargo.lock`). I tried bumping to 6.0.1 first, failed trying to make it build, then saw there were `Cargo.lock` fixes in upstream's `main` branch and used the latest commit, which builds fine.
 
-Ai Disclaimer: Anthropic Claude Sonnet 5.5 in chat mode was used to debug build errors and find obsolete dependencies.
-
-Closes #576046
+Changelog: https://github.com/matrix-org/seshat/blob/d1e66b56712597e38246d9122630a9fa6b97e32b/CHANGELOG.md
+Diff: https://github.com/matrix-org/seshat/compare/4.0.1...6.0.1
+Diff: https://github.com/matrix-org/seshat/compare/6.0.1...d1e66b56712597e38246d9122630a9fa6b97e32b
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -61,5 +57,5 @@ Closes #576046
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604187
-base-commit: b60df52833dacac5d8b4cbcca016dd4b091f3701
+GitHub: https://github.com/NixOS/nixpkgs/pull/592161
+base-commit: 30c6051fc4903191a4ea2626bc31026c98d49562
