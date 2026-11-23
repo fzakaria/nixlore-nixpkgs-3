@@ -1,86 +1,209 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] seshat-node: 0.4.1 -> 6.0.1-unstable-2026-11-19
-Date: Mon, 23 Nov 2026 15:40:14 +0000
-Message-ID: <592161.patch.baec8f872009@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] element-desktop: 1.12.33 -> 1.12.38
+Date: Mon, 23 Nov 2026 15:40:15 +0000
+Message-ID: <592161.patch.b3664789885d@nixpkgs.nixlore.dev>
 In-Reply-To: <592161@nixpkgs.nixlore.dev>
 References: <592161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592161/commits/baec8f872009f8895e50fe2e0bc1f187c14143a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592161/commits/b3664789885d8bf8ea97e150bb7514099b61215e
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/matrix-org/seshat/blob/d1e66b56712597e38246d9122630a9fa6b97e32b/CHANGELOG.md
-Diff: https://github.com/matrix-org/seshat/compare/4.0.1...d1e66b56712597e38246d9122630a9fa6b97e32b
+Changelog: https://github.com/element-hq/element-web/releases/tag/v1.12.38
+Diff: https://github.com/element-hq/element-web/compare/v1.12.33...v1.12.38
 
-Use matrix-org/seshat@d1e66b56712597e38246d9122630a9fa6b97e32b because it fixes
-the Cargo.lock that's broken in version 6.0.1.
-Diff: https://github.com/matrix-org/seshat/compare/6.0.1...d1e66b56712597e38246d9122630a9fa6b97e32b
+Security fixes:
+- GHSA-4crj-gcvp-hvww (Critical)
+- GHSA-8fmh-74r3-896m (High)
+- GHSA-89q7-hxw8-r9wg (Moderate)
+- GHSA-p3h8-qrg2-7vv2 (Moderate)
+- GHSA-rfx9-27rr-8754 (Moderate)
+- GHSA-j29r-r7hh-58p6 (Moderate)
 ---
- .../el/element-desktop/seshat/default.nix     | 29 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 8 deletions(-)
+ pkgs/by-name/el/element-desktop/package.nix   | 16 ++--
+ .../el/element-web-unwrapped/package.nix      | 74 ++-----------------
+ 2 files changed, 14 insertions(+), 76 deletions(-)
 
-diff --git a/pkgs/by-name/el/element-desktop/seshat/default.nix b/pkgs/by-name/el/element-desktop/seshat/default.nix
-index 545f411598d5..3303bf95bb54 100644
---- a/pkgs/by-name/el/element-desktop/seshat/default.nix
-+++ b/pkgs/by-name/el/element-desktop/seshat/default.nix
-@@ -12,22 +12,20 @@
+diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
+index 36b62357ea70..2594c679c026 100644
+--- a/pkgs/by-name/el/element-desktop/package.nix
++++ b/pkgs/by-name/el/element-desktop/package.nix
+@@ -5,7 +5,7 @@
+   makeWrapper,
+   makeDesktopItem,
+   nodejs,
+-  electron_44,
++  electron_45,
+   element-web,
+   callPackage,
+   typescript_7,
+@@ -17,7 +17,7 @@
+   commandLineArgs ? "",
+   fetchPnpmDeps,
+   pnpmConfigHook,
+-  pnpm_11,
++  pnpm_12,
+   faketty,
+   asar,
+   copyDesktopItems,
+@@ -26,19 +26,19 @@
+ }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "seshat-node";
--  version = "4.0.1";
-+  version = "6.0.1-unstable-2026-11-19";
+ let
+-  pnpm = pnpm_11;
+-  electron = electron_44;
++  pnpm = pnpm_12;
++  electron = electron_45;
+   seshat = callPackage ./seshat { };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "element-desktop";
+-  version = "1.12.33";
++  version = "1.12.38";
  
    src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "seshat";
--    tag = finalAttrs.version;
--    hash = "sha256-2v/qXMCD+r+CSQHtP/YT62p4GoApbGz33kcZfJAKbOU=";
-+    rev = "d1e66b56712597e38246d9122630a9fa6b97e32b";
-+    hash = "sha256-axYa86vbpqc3gXNLJa1rUrB4lJZhN2HQI3hMC5uSNWU=";
+     owner = "element-hq";
+     repo = "element-web";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-eNa91kkOPH4su4xp5Nejrd6Y1gnrNjHhjfoLRckpxAY=";
++    hash = "sha256-DHb5ThUo1yUPgeiGvjo1Z6jqDzQ0sJtgzr08o473l0M=";
    };
  
--  sourceRoot = "${finalAttrs.src.name}/seshat-node";
--
--  cargoHash = "sha256-krSm1wy7HkCOLEHPPHCx6V9Mj+FiavyhO6bLOz2/3Qw=";
-+  cargoHash = "sha256-tXDzI8Z1GKKL7E62XLI5mJeBg3Hilar92xnWrsjJBN8=";
+   pnpmDeps = fetchPnpmDeps {
+@@ -48,8 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
+       src
+       ;
+     inherit pnpm;
+-    fetcherVersion = 4;
+-    hash = "sha256-x/fZlTMVrsYUzZJWZ6RTeDhrKh0Si+mnTbx0eESP/qM=";
++    fetcherVersion = 5;
++    hash = "sha256-b1z7NrRVdyyUsBjPDZevefWqM9E3ftoRogsJCmTMrQE=";
+   };
  
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/seshat-node/yarn.lock";
--    hash = "sha256-hh9n8By/dNdKS55rcZkzCxmJWwQa6Ovt+4M3YP3/hDs=";
-+    hash = "sha256-HigLBXDy29ki+HAHJoM6DKH7VSE6EanV4DbegPZnd1A=";
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+diff --git a/pkgs/by-name/el/element-web-unwrapped/package.nix b/pkgs/by-name/el/element-web-unwrapped/package.nix
+index b4f402715efb..c5c13461b606 100644
+--- a/pkgs/by-name/el/element-web-unwrapped/package.nix
++++ b/pkgs/by-name/el/element-web-unwrapped/package.nix
+@@ -5,72 +5,14 @@
+   jq,
+   nodejs,
+   jitsi-meet,
+-  element-call,
+   fetchPnpmDeps,
+-  pnpm_11,
++  pnpm_12,
+   pnpmConfigHook,
+   faketty,
+ }:
+ 
+ let
+-  pnpm = pnpm_11;
+-  element-call-component = element-call.overrideAttrs (
+-    finalAttrs: previousAttrs: {
+-      pname = "element-call-component";
+-      version = "0-unstable-2026-10-11";
+-
+-      src = fetchFromGitHub {
+-        owner = "element-hq";
+-        repo = "element-call";
+-        rev = "6438c18b73773904557baa0b359f3ebed1be76e2";
+-        hash = "sha256-A2+siwOyGjqoC/9anm5X3CsRe8iGMU+koYuASCbgjoE=";
+-      };
+-
+-      pnpmDeps = fetchPnpmDeps {
+-        inherit (finalAttrs) pname version src;
+-        inherit pnpm;
+-        fetcherVersion = 4;
+-        hash = "sha256-azoAg2QMTyDVPK7tN5M8o9rycAnpQNcozDjInX6gQv8=";
+-      };
+-
+-      matrix-js-sdk = element-call.matrix-js-sdk.overrideAttrs (sdkAttrs: {
+-        version = "43.0.0-unstable-2026-10-01";
+-
+-        src = fetchFromGitHub {
+-          owner = "matrix-org";
+-          repo = "matrix-js-sdk";
+-          rev = "fa4772a4ddd335a5a8bfbf8bb21df49b70f7a999";
+-          hash = "sha256-ldquetRKrjgI+YN2zp6mXzqEqSpBFqKCwJw8UEoD+gY=";
+-        };
+-
+-        pnpmDeps = fetchPnpmDeps {
+-          inherit (sdkAttrs) pname version src;
+-          inherit pnpm;
+-          fetcherVersion = 4;
+-          hash = "sha256-TPr/z7D9FkvToUE1gQEZwXMMllx5U224s8+O9yNT2BM=";
+-        };
+-      });
+-
+-      buildPhase = ''
+-        runHook preBuild
+-        cp -r ${finalAttrs.matrix-js-sdk}/* node_modules/matrix-js-sdk/
+-        pnpm build:component
+-        runHook postBuild
+-      '';
+-
+-      installPhase = ''
+-        runHook preInstall
+-        cp -r component $out
+-        runHook postInstall
+-      '';
+-
+-      passthru.tests = { };
+-      meta = previousAttrs.meta // {
+-        changelog = "https://github.com/element-hq/element-call/commits/${finalAttrs.src.rev}";
+-        description = "Element Call React component";
+-      };
+-    }
+-  );
++  pnpm = pnpm_12;
+   noPhoningHome = {
+     disable_guests = true; # disable automatic guest account registration at matrix.org
+   };
+@@ -83,21 +25,21 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "element-web";
+-  version = "1.12.33";
++  version = "1.12.38";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "element-web";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-eNa91kkOPH4su4xp5Nejrd6Y1gnrNjHhjfoLRckpxAY=";
++    hash = "sha256-DHb5ThUo1yUPgeiGvjo1Z6jqDzQ0sJtgzr08o473l0M=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     pname = "element";
+     inherit (finalAttrs) version src;
+     inherit pnpm;
+-    fetcherVersion = 4;
+-    hash = "sha256-x/fZlTMVrsYUzZJWZ6RTeDhrKh0Si+mnTbx0eESP/qM=";
++    fetcherVersion = 5;
++    hash = "sha256-b1z7NrRVdyyUsBjPDZevefWqM9E3ftoRogsJCmTMrQE=";
    };
  
    nativeBuildInputs = [
-@@ -37,13 +35,28 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     yarnBuildHook
-   ];
+@@ -113,8 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
+   buildPhase = ''
+     runHook preBuild
  
-+  preConfigure = ''
-+    cp seshat-node/yarn.lock yarn.lock
-+    cp seshat-node/package.json package.json
-+  '';
-+
-   buildInputs = [ sqlcipher ];
+-    cp -r ${element-call-component}/dist apps/web/node_modules/@element-hq/element-call-component/
+-
+     cd apps/web
  
-+  buildPhase = ''
-+    PATH=$PATH:$PWD/node_modules/.bin
-+    yarn --offline --cwd=seshat-node build
-+  '';
-+
-+  checkFlags = [
-+    # thread panicks with IOError DirectoryNotEmpty
-+    "--skip=delete"
-+  ];
-+
-   installPhase = ''
-     runHook preInstall
- 
-     mkdir -p "$out"
--    mv "index."{node,js} "$out"
-+    mv "seshat-node/index."{node,js} "$out"
- 
+     export VERSION=${finalAttrs.version}
+@@ -134,8 +74,6 @@ stdenv.mkDerivation (finalAttrs: {
      runHook postInstall
    '';
+ 
+-  passthru = { inherit element-call-component; };
+-
+   meta = {
+     description = "Matrix client for the web";
+     homepage = "https://element.io/";
