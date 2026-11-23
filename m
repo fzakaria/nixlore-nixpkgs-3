@@ -1,56 +1,427 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "nat" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] electrum-ltc: switch to a maintained fork
-Date: Mon, 23 Nov 2026 15:57:39 +0000
-Message-ID: <592169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] electrum-ltc: move to pkgs/by-name
+Date: Mon, 23 Nov 2026 15:57:40 +0000
+Message-ID: <592169.patch.4972c0b996c2@nixpkgs.nixlore.dev>
+In-Reply-To: <592169@nixpkgs.nixlore.dev>
+References: <592169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592169/commits/4972c0b996c216aa1ff8cf258f17f0330a4d9d90
 X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261123155739.5nuVYp9mXw-tqycHQViTMRV3cmxltRxeIerEEwbW4dQ@z>
-
-supersedes #466664, closes #466516
-
-Switch from the unmaintained project (last release 2022) to the maintained ltc-electrum fork. 4.2.2.1 is affected by CVE-2026-117601, fixed in 4.8.3. Also added update script.
-
-worth noting there's also this fork https://github.com/litecoin-foundation/electrum-ltc/ but it's not ready to use yet
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592169
-base-commit: 4acbfe3a56c932a702fdf17276f3279a681faa42
+ pkgs/applications/misc/electrum/ltc.nix  | 190 -----------------------
+ pkgs/by-name/el/electrum-ltc/package.nix | 190 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |   2 -
+ 3 files changed, 190 insertions(+), 192 deletions(-)
+ delete mode 100644 pkgs/applications/misc/electrum/ltc.nix
+ create mode 100644 pkgs/by-name/el/electrum-ltc/package.nix
+
+diff --git a/pkgs/applications/misc/electrum/ltc.nix b/pkgs/applications/misc/electrum/ltc.nix
+deleted file mode 100644
+index 75cfb73d5d52..000000000000
+--- a/pkgs/applications/misc/electrum/ltc.nix
++++ /dev/null
+@@ -1,190 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  fetchFromGitHub,
+-  python3,
+-  zbar,
+-  secp256k1,
+-  enableQt ? true,
+-  qt5,
+-}:
+-
+-let
+-  version = "4.2.2.1";
+-
+-  libsecp256k1_name =
+-    if stdenv.hostPlatform.isLinux then
+-      "libsecp256k1.so.0"
+-    else if stdenv.hostPlatform.isDarwin then
+-      "libsecp256k1.0.dylib"
+-    else
+-      "libsecp256k1${stdenv.hostPlatform.extensions.sharedLibrary}";
+-
+-  libzbar_name =
+-    if stdenv.hostPlatform.isLinux then
+-      "libzbar.so.0"
+-    else if stdenv.hostPlatform.isDarwin then
+-      "libzbar.0.dylib"
+-    else
+-      "libzbar${stdenv.hostPlatform.extensions.sharedLibrary}";
+-
+-  # Not provided in official source releases, which are what upstream signs.
+-  tests = fetchFromGitHub {
+-    owner = "pooler";
+-    repo = "electrum-ltc";
+-    rev = version;
+-    sha256 = "sha256-qu72LIV07pgHqvKv+Kcw9ZmNk6IBz+4/vdJELlT5tE4=";
+-
+-    postFetch = ''
+-      mv $out ./all
+-      mv ./all/electrum_ltc/tests $out
+-    '';
+-  };
+-
+-in
+-
+-python3.pkgs.buildPythonApplication {
+-  pname = "electrum-ltc";
+-  inherit version;
+-  format = "setuptools";
+-
+-  src = fetchurl {
+-    url = "https://electrum-ltc.org/download/Electrum-LTC-${version}.tar.gz";
+-    hash = "sha256-7F28cve+HD5JDK5igfkGD/NvTCfA33g+DmQJ5mwPM9Q=";
+-  };
+-
+-  postUnpack = ''
+-    # can't symlink, tests get confused
+-    cp -ar ${tests} $sourceRoot/electrum_ltc/tests
+-  '';
+-
+-  nativeBuildInputs = lib.optionals enableQt [ qt5.wrapQtAppsHook ];
+-
+-  propagatedBuildInputs =
+-    with python3.pkgs;
+-    [
+-      aiohttp
+-      aiohttp-socks
+-      aiorpcx
+-      attrs
+-      bitstring
+-      certifi
+-      cryptography
+-      dnspython
+-      jsonrpclib-pelix
+-      matplotlib
+-      pbkdf2
+-      protobuf
+-      pysocks
+-      qrcode
+-      requests
+-      scrypt
+-      # plugins
+-      btchip-python
+-      ckcc-protocol
+-      keepkey
+-      trezor
+-      distutils
+-    ]
+-    ++ lib.optionals enableQt [
+-      pyqt5
+-      qdarkstyle
+-    ];
+-
+-  patches = [
+-    # electrum-ltc attempts to pin to aiorpcX < 0.23, but nixpkgs
+-    # has moved to newer versions.
+-    #
+-    # electrum-ltc hasn't been updated in some time, so we replicate
+-    # the patch from electrum (BTC) and alter it to be usable with
+-    # electrum-ltc.
+-    #
+-    # Similar to the BTC patch, we need to overwrite the symlink
+-    # at electrum_ltc/electrum-ltc with the patched run_electrum
+-    # in postPatch.
+-    ./ltc-aiorpcX-version-bump.patch
+-  ];
+-
+-  postPatch = ''
+-    # copy the patched `/run_electrum` over `/electrum/electrum`
+-    # so the aiorpcx compatibility patch is used
+-    cp run_electrum electrum_ltc/electrum-ltc
+-
+-    # refresh stale generated code, per electrum_ltc/paymentrequest.py line 40
+-    protoc --proto_path=electrum_ltc/ --python_out=electrum_ltc/ electrum_ltc/paymentrequest.proto
+-  '';
+-
+-  preBuild = ''
+-    sed -i 's,usr_share = .*,usr_share = "'$out'/share",g' setup.py
+-    substituteInPlace ./electrum_ltc/ecc_fast.py \
+-      --replace ${libsecp256k1_name} ${secp256k1}/lib/libsecp256k1${stdenv.hostPlatform.extensions.sharedLibrary}
+-  ''
+-  + (
+-    if enableQt then
+-      ''
+-        substituteInPlace ./electrum_ltc/qrscanner.py \
+-          --replace ${libzbar_name} ${zbar.lib}/lib/libzbar${stdenv.hostPlatform.extensions.sharedLibrary}
+-      ''
+-    else
+-      ''
+-        sed -i '/qdarkstyle/d' contrib/requirements/requirements.txt
+-      ''
+-  );
+-
+-  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+-    # Despite setting usr_share above, these files are installed under
+-    # $out/nix ...
+-    mv $out/${python3.sitePackages}/nix/store"/"*/share $out
+-    rm -rf $out/${python3.sitePackages}/nix
+-
+-    substituteInPlace $out/share/applications/electrum-ltc.desktop \
+-      --replace 'Exec=sh -c "PATH=\"\\$HOME/.local/bin:\\$PATH\"; electrum-ltc %u"' \
+-                "Exec=$out/bin/electrum-ltc %u" \
+-      --replace 'Exec=sh -c "PATH=\"\\$HOME/.local/bin:\\$PATH\"; electrum-ltc --testnet %u"' \
+-                "Exec=$out/bin/electrum-ltc --testnet %u"
+-
+-  '';
+-
+-  postFixup = lib.optionalString enableQt ''
+-    wrapQtApp $out/bin/electrum-ltc
+-  '';
+-
+-  nativeCheckInputs = with python3.pkgs; [
+-    pytestCheckHook
+-    pyaes
+-    pycryptodomex
+-  ];
+-  buildInputs = lib.optional stdenv.hostPlatform.isLinux qt5.qtwayland;
+-
+-  enabledTestPaths = [ "electrum_ltc/tests" ];
+-
+-  disabledTests = [
+-    "test_loop" # test tries to bind 127.0.0.1 causing permission error
+-    "test_is_ip_address" # fails spuriously https://github.com/spesmilo/electrum/issues/7307
+-    # electrum_ltc.lnutil.RemoteMisbehaving: received commitment_signed without pending changes
+-    "test_reestablish_replay_messages_rev_then_sig"
+-    "test_reestablish_replay_messages_sig_then_rev"
+-    # stuck on hydra
+-    "test_reestablish_with_old_state"
+-  ];
+-
+-  postCheck = ''
+-    $out/bin/electrum-ltc help >/dev/null
+-  '';
+-
+-  meta = {
+-    description = "Lightweight Litecoin Client";
+-    mainProgram = "electrum-ltc";
+-    longDescription = ''
+-      Electrum-LTC is a simple, but powerful Litecoin wallet. A unique secret
+-      phrase (or “seed”) leaves intruders stranded and your peace of mind
+-      intact. Keep it on paper, or in your head... and never worry about losing
+-      your litecoins to theft or hardware failure.
+-    '';
+-    homepage = "https://electrum-ltc.org/";
+-    license = lib.licenses.mit;
+-    platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ bbjubjub ];
+-  };
+-}
+diff --git a/pkgs/by-name/el/electrum-ltc/package.nix b/pkgs/by-name/el/electrum-ltc/package.nix
+new file mode 100644
+index 000000000000..75cfb73d5d52
+--- /dev/null
++++ b/pkgs/by-name/el/electrum-ltc/package.nix
+@@ -0,0 +1,190 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  fetchFromGitHub,
++  python3,
++  zbar,
++  secp256k1,
++  enableQt ? true,
++  qt5,
++}:
++
++let
++  version = "4.2.2.1";
++
++  libsecp256k1_name =
++    if stdenv.hostPlatform.isLinux then
++      "libsecp256k1.so.0"
++    else if stdenv.hostPlatform.isDarwin then
++      "libsecp256k1.0.dylib"
++    else
++      "libsecp256k1${stdenv.hostPlatform.extensions.sharedLibrary}";
++
++  libzbar_name =
++    if stdenv.hostPlatform.isLinux then
++      "libzbar.so.0"
++    else if stdenv.hostPlatform.isDarwin then
++      "libzbar.0.dylib"
++    else
++      "libzbar${stdenv.hostPlatform.extensions.sharedLibrary}";
++
++  # Not provided in official source releases, which are what upstream signs.
++  tests = fetchFromGitHub {
++    owner = "pooler";
++    repo = "electrum-ltc";
++    rev = version;
++    sha256 = "sha256-qu72LIV07pgHqvKv+Kcw9ZmNk6IBz+4/vdJELlT5tE4=";
++
++    postFetch = ''
++      mv $out ./all
++      mv ./all/electrum_ltc/tests $out
++    '';
++  };
++
++in
++
++python3.pkgs.buildPythonApplication {
++  pname = "electrum-ltc";
++  inherit version;
++  format = "setuptools";
++
++  src = fetchurl {
++    url = "https://electrum-ltc.org/download/Electrum-LTC-${version}.tar.gz";
++    hash = "sha256-7F28cve+HD5JDK5igfkGD/NvTCfA33g+DmQJ5mwPM9Q=";
++  };
++
++  postUnpack = ''
++    # can't symlink, tests get confused
++    cp -ar ${tests} $sourceRoot/electrum_ltc/tests
++  '';
++
++  nativeBuildInputs = lib.optionals enableQt [ qt5.wrapQtAppsHook ];
++
++  propagatedBuildInputs =
++    with python3.pkgs;
++    [
++      aiohttp
++      aiohttp-socks
++      aiorpcx
++      attrs
++      bitstring
++      certifi
++      cryptography
++      dnspython
++      jsonrpclib-pelix
++      matplotlib
++      pbkdf2
++      protobuf
++      pysocks
++      qrcode
++      requests
++      scrypt
++      # plugins
++      btchip-python
++      ckcc-protocol
++      keepkey
++      trezor
++      distutils
++    ]
++    ++ lib.optionals enableQt [
++      pyqt5
++      qdarkstyle
++    ];
++
++  patches = [
++    # electrum-ltc attempts to pin to aiorpcX < 0.23, but nixpkgs
++    # has moved to newer versions.
++    #
++    # electrum-ltc hasn't been updated in some time, so we replicate
++    # the patch from electrum (BTC) and alter it to be usable with
++    # electrum-ltc.
++    #
++    # Similar to the BTC patch, we need to overwrite the symlink
++    # at electrum_ltc/electrum-ltc with the patched run_electrum
++    # in postPatch.
++    ./ltc-aiorpcX-version-bump.patch
++  ];
++
++  postPatch = ''
++    # copy the patched `/run_electrum` over `/electrum/electrum`
++    # so the aiorpcx compatibility patch is used
++    cp run_electrum electrum_ltc/electrum-ltc
++
++    # refresh stale generated code, per electrum_ltc/paymentrequest.py line 40
++    protoc --proto_path=electrum_ltc/ --python_out=electrum_ltc/ electrum_ltc/paymentrequest.proto
++  '';
++
++  preBuild = ''
++    sed -i 's,usr_share = .*,usr_share = "'$out'/share",g' setup.py
++    substituteInPlace ./electrum_ltc/ecc_fast.py \
++      --replace ${libsecp256k1_name} ${secp256k1}/lib/libsecp256k1${stdenv.hostPlatform.extensions.sharedLibrary}
++  ''
++  + (
++    if enableQt then
++      ''
++        substituteInPlace ./electrum_ltc/qrscanner.py \
++          --replace ${libzbar_name} ${zbar.lib}/lib/libzbar${stdenv.hostPlatform.extensions.sharedLibrary}
++      ''
++    else
++      ''
++        sed -i '/qdarkstyle/d' contrib/requirements/requirements.txt
++      ''
++  );
++
++  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
++    # Despite setting usr_share above, these files are installed under
++    # $out/nix ...
++    mv $out/${python3.sitePackages}/nix/store"/"*/share $out
++    rm -rf $out/${python3.sitePackages}/nix
++
++    substituteInPlace $out/share/applications/electrum-ltc.desktop \
++      --replace 'Exec=sh -c "PATH=\"\\$HOME/.local/bin:\\$PATH\"; electrum-ltc %u"' \
++                "Exec=$out/bin/electrum-ltc %u" \
++      --replace 'Exec=sh -c "PATH=\"\\$HOME/.local/bin:\\$PATH\"; electrum-ltc --testnet %u"' \
++                "Exec=$out/bin/electrum-ltc --testnet %u"
++
++  '';
++
++  postFixup = lib.optionalString enableQt ''
++    wrapQtApp $out/bin/electrum-ltc
++  '';
++
++  nativeCheckInputs = with python3.pkgs; [
++    pytestCheckHook
++    pyaes
++    pycryptodomex
++  ];
++  buildInputs = lib.optional stdenv.hostPlatform.isLinux qt5.qtwayland;
++
++  enabledTestPaths = [ "electrum_ltc/tests" ];
++
++  disabledTests = [
++    "test_loop" # test tries to bind 127.0.0.1 causing permission error
++    "test_is_ip_address" # fails spuriously https://github.com/spesmilo/electrum/issues/7307
++    # electrum_ltc.lnutil.RemoteMisbehaving: received commitment_signed without pending changes
++    "test_reestablish_replay_messages_rev_then_sig"
++    "test_reestablish_replay_messages_sig_then_rev"
++    # stuck on hydra
++    "test_reestablish_with_old_state"
++  ];
++
++  postCheck = ''
++    $out/bin/electrum-ltc help >/dev/null
++  '';
++
++  meta = {
++    description = "Lightweight Litecoin Client";
++    mainProgram = "electrum-ltc";
++    longDescription = ''
++      Electrum-LTC is a simple, but powerful Litecoin wallet. A unique secret
++      phrase (or “seed”) leaves intruders stranded and your peace of mind
++      intact. Keep it on paper, or in your head... and never worry about losing
++      your litecoins to theft or hardware failure.
++    '';
++    homepage = "https://electrum-ltc.org/";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ bbjubjub ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7c1e7a295295..ba59e09dc6ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7637,8 +7637,6 @@ with pkgs;
+ 
+   electrum = callPackage ../applications/misc/electrum { };
+ 
+-  electrum-ltc = callPackage ../applications/misc/electrum/ltc.nix { };
+-
+   inherit (recurseIntoAttrs (callPackage ../applications/editors/emacs { }))
+     emacs31
+     emacs31-gtk3
