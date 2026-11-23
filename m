@@ -1,24 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] element-web-unwrapped, element-desktop: 1.12.33 -> 1.12.38
-Date: Mon, 23 Nov 2026 21:22:36 +0000
-Message-ID: <592161.c7114377131@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 22:03:11 +0000
+Message-ID: <592161.c7115262174@nixpkgs.nixlore.dev>
 In-Reply-To: <592161@nixpkgs.nixlore.dev>
 References: <592161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592161#issuecomment-7114377131
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592161#issuecomment-7115262174
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261123212236.ZjN5LZIA9fN0bC5Jk8xMe-nLwNsGuGgTz-hz92UjlRc@z>
+Message-ID: <20261123220311.YFFAZghuCjf6JAT3gpPCY9lhFjHcB8OtkW6P-WsDdZg@z>
 
-I'd like to see some justification for moving away from an upstream release:
+@bjornfor See PR description:
+> Update seshat-node to 6.01 (https://github.com/matrix-org/seshat/commit/d1e66b56712597e38246d9122630a9fa6b97e32b because it fixes the Cargo.lock).
 
-```patch
-   pname = "seshat-node";
--  version = "4.0.1";
-+  version = "0-unstable-2026-11-19";
-```
-
-Has upstream been contacted / do they know users want a new release?
+I tried bumping to 6.0.1 first, tried to make it build and failed, then saw there were Cargo.lock fixes in upstream's main branch and used the latest commit.
