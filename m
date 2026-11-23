@@ -1,17 +1,26 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] [staging-next] treewide: unpin rustPackages_1_100
-Date: Sun, 20 Dec 2026 21:33:51 +0000
-Message-ID: <605228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] element-web-unwrapped, element-desktop: 1.12.33 -> 1.12.38
+Date: Mon, 23 Nov 2026 15:40:13 +0000
+Message-ID: <592161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605228
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592161
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220213351.olKo5z_ncC-j-qJ5NmLkb-_SwDprPhFwrkw-O2EzX6M@z>
+Message-ID: <20261123154013.I7CntjfKrmT3GN7Y1x9SVQ8Pg4byzvVKpkydcrYhWHI@z>
 
-we do not generally ship multiple rust versions to master, and this happened to be an exception thanks to delays in shipping 1.100 (not wanting to ship a fairly breaking release right before branch-off and extra juggling of staging cycles around the release). 1.100 is now the default on -next, which will likely be merged relatively(?) soon, so let us return to our normal state on master of no explicit rust versions. doing now to make it easier for the rust update later this week, which will drop 1.100 in favor of 1.101 on staging.
+Changelog: https://github.com/element-hq/element-web/releases/tag/v1.12.38
+Diff: https://github.com/element-hq/element-web/compare/v1.12.33...v1.12.38
+
+`@element-hq/element-call-component` is now available via npm, we no longer need to build it ourselves.
+
+Update seshat-node to 6.01 (unreleased matrix-org/seshat@d1e66b56712597e38246d9122630a9fa6b97e32b because it fixes the `Cargo.lock`). I tried bumping to 6.0.1 first, failed trying to make it build, then saw there were `Cargo.lock` fixes in upstream's `main` branch and used the latest commit, which builds fine.
+
+Changelog: https://github.com/matrix-org/seshat/blob/d1e66b56712597e38246d9122630a9fa6b97e32b/CHANGELOG.md
+Diff: https://github.com/matrix-org/seshat/compare/4.0.1...6.0.1
+Diff: https://github.com/matrix-org/seshat/compare/6.0.1...d1e66b56712597e38246d9122630a9fa6b97e32b
 
 ## Things done
 
@@ -19,10 +28,10 @@ we do not generally ship multiple rust versions to master, and this happened to 
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [ ] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -48,5 +57,5 @@ we do not generally ship multiple rust versions to master, and this happened to 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605228
-base-commit: 4236c324ffd7899561ebdddf71e3e416fc0694d4
+GitHub: https://github.com/NixOS/nixpkgs/pull/592161
+base-commit: 232acd26611256edb6500593680f7ed968b21c51
