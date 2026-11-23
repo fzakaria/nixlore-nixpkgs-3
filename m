@@ -1,45 +1,28 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "FraioVeio" <FraioVeio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] claude-desktop: init at 20.3155.1
-Date: Fri, 20 Nov 2026 18:30:56 +0000
-Message-ID: <587988.c7047495839@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 10:49:52 +0000
+Message-ID: <587988.r6020309867@nixpkgs.nixlore.dev>
 In-Reply-To: <587988@nixpkgs.nixlore.dev>
 References: <587988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#issuecomment-7047495839
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#pullrequestreview-6020309867
+X-GitHub-Login: FraioVeio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261120183056.UXCgHUzfLIdQp2jBcaFN936gV_kBVN9kv_vQmBWaoq8@z>
+Message-ID: <20261123104952.hHqN8SweirW9CjnvYxbhZnMv6kXzg0QMnxIY6X24k2A@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+Re-tested 6.28899.6 with `nixpkgs-review` on x86_64-linux, i3 on X11:
 
-Command: `nixpkgs-review pr 587988`
-Commit: [`471c5f3e59bf37fae2f412c10b34970c455b7064`](https://github.com/NixOS/nixpkgs/commit/471c5f3e59bf37fae2f412c10b34970c455b7064) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/471c5f3e59bf37fae2f412c10b34970c455b7064..pull/587988/head))
-Merge: [`41f2d89ce1796cf255d2993bdf4829e3d3531609`](https://github.com/NixOS/nixpkgs/commit/41f2d89ce1796cf255d2993bdf4829e3d3531609)
+- Builds fine and the app launches
+- Login and chat work
+- Tray icon shows up in i3bar and its context menu works (so `libdbusmenu` does the job without `libayatana-appindicator`)
 
-Triggered by @brudel (31035681)
-Logs: https://github.com/brudel/nixpkgs-review-gha/actions/runs/44781867314/attempts/3
+Also checked the upstream amd64 .deb: `libudev.so.1` is a direct `NEEDED` of the main binary, so dropping `systemd` from `runtimeDependencies` is fine since it stays in `buildInputs`, and the added libraries match the dlopen'd sonames (`libdbusmenu-glib`, `libgssapi_krb5`, `libspeechd`, `libpulse`).
 
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+Thanks for addressing the feedback!
 
-- claude-desktop
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- claude-desktop
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Reviewed-by: FraioVeio <FraioVeio@users.noreply.github.com>
