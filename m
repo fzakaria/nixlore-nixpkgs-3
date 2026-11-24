@@ -1,42 +1,27 @@
-From: "Moraxyc" <i@qaq.li>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] modsecurity_standalone: add updateScript
-Date: Tue, 24 Nov 2026 07:01:08 +0000
-Message-ID: <592450.patch.e56b611a49c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modsecurity-crs: 3.3.4 -> 4.32.0
+Date: Tue, 24 Nov 2026 07:02:01 +0000
+Message-ID: <592450.r6034991843@nixpkgs.nixlore.dev>
 In-Reply-To: <592450@nixpkgs.nixlore.dev>
 References: <592450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592450/commits/e56b611a49c395ea014cf11a485d25df5d530f1c
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592450#pullrequestreview-6034991843
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261124070201.dbwh9NgQlDsstYSmb3uCWjF8eXtiCAFMGy7EB00bz1A@z>
 
----
- pkgs/by-name/mo/modsecurity_standalone/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/mo/modsecurity_standalone/package.nix b/pkgs/by-name/mo/modsecurity_standalone/package.nix
-index 774b07c0bfb1..5bc08c4401b9 100644
---- a/pkgs/by-name/mo/modsecurity_standalone/package.nix
-+++ b/pkgs/by-name/mo/modsecurity_standalone/package.nix
-@@ -14,6 +14,7 @@
-   lua5_5,
-   perl,
-   versionCheckHook,
-+  nix-update-script,
- }:
- 
- let
-@@ -77,7 +78,11 @@ stdenv.mkDerivation (finalAttrs: {
-   versionCheckProgramArg = "-v";
-   versionCheckProgram = "${placeholder "out"}/bin/mlogc";
- 
-+  # The upstream repository also hosts the v3 library (libmodsecurity) tags.
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=^v(2\\..*)$" ]; };
-+
-   meta = {
-+    changelog = "https://github.com/owasp-modsecurity/ModSecurity/releases/tag/${finalAttrs.src.tag}";
-     description = "Open source, cross-platform web application firewall (WAF)";
-     license = lib.licenses.asl20;
-     homepage = "https://github.com/owasp-modsecurity/ModSecurity";
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
