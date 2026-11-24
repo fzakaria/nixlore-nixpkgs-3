@@ -1,27 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] karere: 3.1.1 -> 4.7.1
-Date: Tue, 24 Nov 2026 15:53:13 +0000
-Message-ID: <592630.r6042673592@nixpkgs.nixlore.dev>
-In-Reply-To: <592630@nixpkgs.nixlore.dev>
-References: <592630@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 15:58:31 +0000
+Message-ID: <592630.rc4682765828@nixpkgs.nixlore.dev>
+In-Reply-To: <592630.patch.cadad4263b30@nixpkgs.nixlore.dev>
+References: <592630@nixpkgs.nixlore.dev> <592630.patch.cadad4263b30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592630#pullrequestreview-6042673592
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592630#discussion_r4682765828
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261124155313.tA8NvuaWqbTpoSIqubHYfPL2fuxNsy5Ozk1hC2MZtEY@z>
+Message-ID: <20261124155831.9WV9sJF4KFyjmnWQ-ydGodQA4Pqwtb47UiJYLegCLoM@z>
 
-Thanks for contributing to the documentation.
+> diff --git a/pkgs/by-name/ka/karere/package.nix b/pkgs/by-name/ka/karere/package.nix
+> @@ -50,34 +110,42 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  };
+>  
+>    meta = {
+>      description = "Gtk4 Whatsapp client";
+>      homepage = "https://github.com/tobagin/karere";
+>      changelog = "https://github.com/tobagin/karere/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+> -    license = lib.licenses.gpl3Only;
+> +    license = lib.licenses.gpl3Plus;
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+https://github.com/tobagin/karere/blob/aa9f6421bbfe9fc54468f8bcd5df103010a95030/Cargo.toml#L7
