@@ -1,27 +1,30 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.51.1
-Date: Tue, 24 Nov 2026 11:00:23 +0000
-Message-ID: <584562.c7129529741@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 11:06:26 +0000
+Message-ID: <584562.c7129663939@nixpkgs.nixlore.dev>
 In-Reply-To: <584562@nixpkgs.nixlore.dev>
 References: <584562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562#issuecomment-7129529741
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562#issuecomment-7129663939
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261124110023.yhjON4TNZ-64uiekRyS110ID3FJUnOhxlGT2vBVc5g4@z>
+Message-ID: <20261124110626.-BIAi08TkSBuPTTci8_kfUDqPodAM5Wktj75PvAnMx0@z>
 
-Rebuilt. Here is what appeared on the terminal (stderr I guess?) when visiting https://get.webgl.org again:
+@endgame Thanks for retesting. Did you also activate a NixOS configuration with the updated graphics module? Could you check whether your running system has the driver dependency list?
 
-> 132734.738 Compositor(3736651): vkCreateInstance returned -9
-> 132734.738 Compositor(3736651): Vulkan context creation failed: Application instance creation failed
-> qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.ladybird.Ladybird'")
-> ERR: Display.cpp:1079 (initialize): ANGLE Display::initialize error 12289: Failed to get system egl display
-> ERR: Display.cpp:1079 (initialize): ANGLE Display::initialize error 12289: Failed to get system egl display
-> 132760.087 Compositor(3736651): Failed to initialize EGL
-> ERR: Display.cpp:1079 (initialize): ANGLE Display::initialize error 12289: Failed to get system egl display
-> ERR: Display.cpp:1079 (initialize): ANGLE Display::initialize error 12289: Failed to get system egl display
-> 132760.088 Compositor(3736651): Failed to initialize EGL
-> ATTENTION: default value of option mesa_glthread overridden by environment.
+```sh
+ls -l /run/opengl-driver-closure
+test -s /run/opengl-driver-closure && head /run/opengl-driver-closure
+```
+
+If the file is missing and your NixOS flake has an input named `nixpkgs`, you can temporarily activate your configuration against the PR revision:
+
+```sh
+sudo nixos-rebuild test --flake /path/to/your/config#hostname \
+  --override-input nixpkgs github:schembriaiden/nixpkgs/94043e0d2db26e47b6bf469047b6edb70233d78b
+```
+
+This leaves your default boot generation in place. Once the file exists, could you relaunch the Ladybird build from the PR and try https://get.webgl.org/ again? If WebGL still fails, please share the output of `ls -l /run/opengl-driver-closure` and the new terminal logs.
