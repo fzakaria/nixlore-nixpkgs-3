@@ -1,16 +1,16 @@
 From: "lukasgierth" <lukasgierth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] purple-ssh: init at 3.35.0
-Date: Sat, 14 Nov 2026 11:35:32 +0000
-Message-ID: <587566.c6876671938@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 15:41:08 +0000
+Message-ID: <587566.c7136440063@nixpkgs.nixlore.dev>
 In-Reply-To: <587566@nixpkgs.nixlore.dev>
 References: <587566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#issuecomment-6876671938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#issuecomment-7136440063
 X-GitHub-Login: lukasgierth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261114113532.1o65YaLhvT1XmJ-PfXD3A81rFoNTtVhdjmUTfuraZ-U@z>
+Message-ID: <20261124154108.EkJh0KAR1sGhnP8oiWiE3ldviEy5DxyBvfl2dpw1zCs@z>
 
-That's a great idea, will do the upstream pull request later.
+@NixOS/nixpkgs-merge-bot merge
