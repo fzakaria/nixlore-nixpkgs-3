@@ -1,19 +1,21 @@
-From: "frahz" <frahz@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] single-file-cli: 1.1.49 -> 2.39.0
-Date: Fri, 04 Dec 2026 20:30:40 +0000
-Message-ID: <597638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] karere: 3.1.1 -> 4.7.1
+Date: Tue, 24 Nov 2026 15:52:14 +0000
+Message-ID: <592630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597638
-X-GitHub-Login: frahz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592630
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204203040.MGAt5RJ_ctw93bDZscgYc5EtfnWgwQM-fk0UXgQZPVw@z>
+Message-ID: <20261124155214.Aznh5wBwrMuqy6q5oYRzs43V3vw6BQI2xAyou3t3wa0@z>
 
-Updates `single-file-cli` to the latest release and adds an update script.
+https://github.com/tobagin/karere/blob/v4.6.3/CHANGELOG.md
 
-Changelog: https://github.com/gildas-lormeau/single-file-cli/releases/tag/v2.39.0
+v4 replaces WebKitGTK with CEF. It uses upstream's own CEF 156.0.26 build, the same archive [the Flathub manifest uses](https://github.com/flathub/io.github.tobagin.karere/blob/f5d69e96e929/io.github.tobagin.karere.yml#L65-L70). Unlike nixpkgs's `cef-binary`, it is built with H.264/AAC (WhatsApp videos) and upstream's [patches](https://github.com/tobagin/karere/tree/v4.6.3/tools/cef-patches).
+
+E.g. one of the patches fixes high CPU use on one core while idle. I reproduced this with `cef-binary` overridden to 156.0.26, and also confirmed idle CPU stays at ~0% with upstream's CEF.
 
 ## Things done
 
@@ -25,8 +27,8 @@ Changelog: https://github.com/gildas-lormeau/single-file-cli/releases/tag/v2.39.
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -50,5 +52,5 @@ Changelog: https://github.com/gildas-lormeau/single-file-cli/releases/tag/v2.39.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597638
-base-commit: aab97139d42162c4f883fdab1618bb3cb7e2b3c8
+GitHub: https://github.com/NixOS/nixpkgs/pull/592630
+base-commit: 1ac492b464cbcc3b0f1eb9d62931652694a72ced
