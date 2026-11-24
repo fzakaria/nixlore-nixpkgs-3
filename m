@@ -1,6 +1,6 @@
 From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] accountsservice pure users
+Subject: [PATCH 0/5] accountsservice: add support for immutable users + sandboxing
 Date: Tue, 24 Nov 2026 16:11:33 +0000
 Message-ID: <592634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -9,7 +9,7 @@ X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261124161133.jS5nhZYgrbYypOyiVbQBSptdTM7slCBAoOY3NZ8UBzA@z>
+Message-ID: <20261124161133.ooX9h_NDHCF-x2y2CEPKPcDRduaGvmvkNLXm1M3tXrk@z>
 
 ## Issue
 
