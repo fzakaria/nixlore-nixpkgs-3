@@ -9,7 +9,7 @@ X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261124161133.jtWPYJMG0zTliS_tUHQUq6dHo647-KfnypNBx1rZegg@z>
+Message-ID: <20261124161133.jS5nhZYgrbYypOyiVbQBSptdTM7slCBAoOY3NZ8UBzA@z>
 
 ## Issue
 
@@ -86,6 +86,13 @@ immutable # [   12.396416] accounts-daemon[790]: segfault at 55d8a7d36a7b ip 000
 > SetAccountType runs usermod, SetPasswordExpirationPolicy and SetUserExpirationPolicy run chage, and SetAutomaticLogin writes the display manager config. With `users.mutableUsers = false`, activation overwrites these changes. SetPasswordExpirationPolicy also lets users change the password aging of their own account without admin rights ([accountsservice!190](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/merge_requests/190)).
 >
 > Return the same NotSupported error as the other disabled methods.
+
+- **nixos/accountsservice: sandbox accounts-daemon when users are immutable**
+> The upstream unit gives the daemon write access to `/etc` and the home folders, and every capability, for the shadow tools it runs. With `users.mutableUsers = false`, our patch rejects every method that runs these tools.
+>
+> Now we remove write access to `/etc` and the home folders, keep only `CAP_SETUID` and `CAP_SETGID` for reading icons as the caller, and add `NoNewPrivileges`, a system call filter and protection for the clock, hostname and kernel logs.
+>
+> The score in `systemd-analyze security` drops from 5.5 MEDIUM to 1.7 OK. Systems with mutable users are unchanged.
 
 - **nixos/tests/accountsservice: test immutable users**
 > Add a node with `users.mutableUsers = false`. Check that users are still listed for the greeter, that they can still set their icon, email and language, that every method that changes users is rejected, that `/etc/passwd`, `/etc/shadow` and `/etc/group` do not change, and that the daemon cannot write to `/etc` or home folders. Check that users can still be created, renamed and deleted on the node with mutable users.
