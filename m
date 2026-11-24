@@ -1,29 +1,28 @@
 From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] karere: 3.1.1 -> 4.6.3
-Date: Tue, 24 Nov 2026 16:08:07 +0000
-Message-ID: <592630.rc4682894651@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 16:28:38 +0000
+Message-ID: <592630.rc4683167337@nixpkgs.nixlore.dev>
 In-Reply-To: <592630.patch.cadad4263b30@nixpkgs.nixlore.dev>
 References: <592630@nixpkgs.nixlore.dev> <592630.patch.cadad4263b30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592630#discussion_r4682894651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592630#discussion_r4683167337
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261124160807.gq9ACDkRZdONDDWEjOnTHQAAjvJ_d1fwyH8vUC0LYP8@z>
+Message-ID: <20261124162838.nwsqaIJA89pukbW8xi2BElw3SlDWUDoPdcRM9O_IN8A@z>
 
 > diff --git a/pkgs/by-name/ka/karere/package.nix b/pkgs/by-name/ka/karere/package.nix
-> @@ -50,34 +110,42 @@ stdenv.mkDerivation (finalAttrs: {
+> @@ -12,30 +13,87 @@
 > [...]
-> +      grep -A1 '^name = "cef-dll-sys"$' "$cargoDepsLockfile" |
-> +        sed -nE 's/^version = ".*\+(.*)"$/\1/p'
->      )
+> +        };
+> +      };
 > +
-> +    if [ "$cefVersion" != "${cef.version}" ]; then
-> +      echo "karere: Cargo.lock wants CEF '$cefVersion', but karere-cef is ${cef.version}" >&2
-> +      exit 1
-> +    fi
+> +      # Flat layout with archive.json, as cef-dll-sys expects in CEF_PATH. CEF
+> +      # looks up its resources next to libcef.so.
+> +      postInstall = ''
+> +        find $out -mindepth 1 -delete
+> +        mv Release/* Resources/* include $out/
 
-Taken from:
-https://github.com/NixOS/nixpkgs/blob/2786a2a72088ecf32aea5b3ec52099e6a7cff78f/pkgs/by-name/re/readest/package.nix#L140-L150
+https://github.com/flathub/io.github.tobagin.karere/blob/f5d69e96e929df75b2cdf74495c64445c09cba12/io.github.tobagin.karere.yml#L56-L59
