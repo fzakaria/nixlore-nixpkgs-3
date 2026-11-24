@@ -1,44 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cc-switch-cli: 5.11.3 -> 5.13.0
-Date: Tue, 24 Nov 2026 12:17:10 +0000
-Message-ID: <592546.patch.162c4417f341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-switch-cli: 5.11.3 -> 5.13.0
+Date: Tue, 24 Nov 2026 21:20:40 +0000
+Message-ID: <592546.c7144804242@nixpkgs.nixlore.dev>
 In-Reply-To: <592546@nixpkgs.nixlore.dev>
 References: <592546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592546/commits/162c4417f341956bf72c190fb3ebf8f32b8f97d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592546#issuecomment-7144804242
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261124212040.KHgsN_8UeUpO5CdvsGi6GOQLRoGZjB-k04nCN62hkNg@z>
+
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+
+Command: `nixpkgs-review pr 592546`
+Commit: [`ebd81f52856432a6cfc19b71ca14440b7400f8aa`](https://github.com/NixOS/nixpkgs/commit/ebd81f52856432a6cfc19b71ca14440b7400f8aa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ebd81f52856432a6cfc19b71ca14440b7400f8aa..pull/592546/head))
+Merge: [`ddc2095702f9cfd73f934d299261d43a2632fabd`](https://github.com/NixOS/nixpkgs/commit/ddc2095702f9cfd73f934d299261d43a2632fabd)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45485770931/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/y5svi795kl4cc21s0vrcdp6v3g78w0l0-cc-switch-cli-5.11.4
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/3j22w6j7x94ij0s7kmz2lajn5nw0m7lj-cc-switch-cli-5.11.4
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cc-switch-cli
 
 ---
- pkgs/by-name/cc/cc-switch-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/cc/cc-switch-cli/package.nix b/pkgs/by-name/cc/cc-switch-cli/package.nix
-index 384b0fb3a8eb..e1f8474b54c8 100644
---- a/pkgs/by-name/cc/cc-switch-cli/package.nix
-+++ b/pkgs/by-name/cc/cc-switch-cli/package.nix
-@@ -14,18 +14,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cc-switch-cli";
--  version = "5.11.3";
-+  version = "5.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "SaladDay";
-     repo = "cc-switch-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xws/t6NKnIwK651uC/IzhGLW90/VZBJtaDX8QzVBFEs=";
-+    hash = "sha256-0sbRCQtbR1+54+CByTYdQL0cXAOT+wlMnX9LQ6SiKKM=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src-tauri";
- 
--  cargoHash = "sha256-VEpDWh8fHG+889IMVFmq2d+6TGStbqdJolD2cpfkjxc=";
-+  cargoHash = "sha256-saKyQZ0cKQolA4PphPFcOjex2vB4UBGh+LlL3c4r4UQ=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+  :white_check_mark: 1 package built:
+
+- cc-switch-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- cc-switch-cli
