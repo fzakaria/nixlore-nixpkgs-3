@@ -1,88 +1,123 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] python: performance cleanups
-Date: Tue, 24 Nov 2026 19:50:29 +0000
-Message-ID: <592689@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] pkgs/python/passthrufun: inherit lib functions
+Date: Tue, 24 Nov 2026 19:50:30 +0000
+Message-ID: <592689.patch.b3b089445d7e@nixpkgs.nixlore.dev>
+In-Reply-To: <592689@nixpkgs.nixlore.dev>
+References: <592689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592689/commits/b3b089445d7e157f1130394aa96f7720d738470f
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261124195029.v6xQfXSOrZo6lleBxneQWd7eBi-MHrFYlxarv2ctniI@z>
-
-This notably removes `extendDerivation` from every single python package, which is quite bad for performance. Instead, we simply do the checking at eval time. Two packages failed these evaluation checks, so they're cleaned up in prior commits.
-
-Now that these checks always pass, we can consider only running these checks in CI. However, it's not clear how to best gate it - `meta.problems` would still trigger every time, and I don't want to use `config.checkMeta`. So I just added a TODO comment.
-
-Finally, note that ccba20226b99e22dae59aa1025fa903037dc9ea9 is a bit of a readability regression. I'll drop it if requested.
-
-Stats diff for `nixos-rebuild-ng` as a representative python package:
-```json
-{
-  "attrset": {
-    "lookups": "-1.05%",
-    "merges": "-0.27%",
-    "mergeCopies": "-0.02%"
-  },
-  "list": {
-    "concats": "-2.43%"
-  },
-  "parser": {
-    "expressions": "+0.01%"
-  },
-  "memoryBytes": {
-    "envs": "-0.7%",
-    "list": "-1.64%",
-    "sets": "-0.05%",
-    "symbols": "+0.05%",
-    "values": "-0.47%",
-    "total": "-0.23%"
-  },
-  "speed": {
-    "primops": "-0.27%",
-    "functionCalls": "-0.88%",
-    "thunksMade": "-1.05%",
-    "thunksAvoided": "-0.27%"
-  }
-}
-```
-
-## Things done
-
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592689
-base-commit: 1b60685a40332e48a7e1da1ee1c3d78cecc23198
+ .../interpreters/python/passthrufun.nix       | 44 +++++++++++++------
+ 1 file changed, 31 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/passthrufun.nix b/pkgs/development/interpreters/python/passthrufun.nix
+index 70aafed11466..269914780bf7 100644
+--- a/pkgs/development/interpreters/python/passthrufun.nix
++++ b/pkgs/development/interpreters/python/passthrufun.nix
+@@ -8,6 +8,24 @@
+   ...
+ }:
+ 
++let
++  inherit (lib)
++    attrByPath
++    composeExtensions
++    composeManyExtensions
++    elem
++    extendDerivation
++    extends
++    hasInfix
++    isDerivation
++    mapAttrs
++    optionalAttrs
++    optionals
++    substring
++    versionAtLeast
++    versionOlder
++    ;
++in
+ {
+   implementation,
+   libPrefix,
+@@ -36,20 +54,20 @@ let
+           exceptions = [
+             stdenv
+           ];
+-          providesSetupHook = lib.attrByPath [ "provides" "setupHook" ] false;
++          providesSetupHook = attrByPath [ "provides" "setupHook" ] false;
+           valid =
+-            value: pythonPackages.hasPythonModule value || providesSetupHook value || lib.elem value exceptions;
++            value: pythonPackages.hasPythonModule value || providesSetupHook value || elem value exceptions;
+           func =
+             name: value:
+-            if lib.isDerivation value then
+-              lib.extendDerivation (
++            if isDerivation value then
++              extendDerivation (
+                 valid value
+                 || throw "${name} should use `buildPythonPackage` or `toPythonModule` if it is to be part of the Python packages set."
+               ) { } value
+             else
+               value;
+         in
+-        lib.mapAttrs func items;
++        mapAttrs func items;
+     in
+     ensurePythonModules (
+       callPackage
+@@ -78,10 +96,10 @@ let
+             };
+             hooks = import ./hooks/default.nix;
+             keep = self: hooks self { };
+-            optionalExtensions = cond: as: lib.optionals cond as;
++            optionalExtensions = cond: as: optionals cond as;
+             pythonExtension = import ../../../top-level/python-packages.nix;
+             python2Extension = import ../../misc/resholve/python2-packages.nix;
+-            extensions = lib.composeManyExtensions (
++            extensions = composeManyExtensions (
+               [
+                 hooks
+                 pythonExtension
+@@ -96,11 +114,11 @@ let
+             );
+             aliases =
+               self: super:
+-              lib.optionalAttrs config.allowAliases (import ../../../top-level/python-aliases.nix lib self super);
++              optionalAttrs config.allowAliases (import ../../../top-level/python-aliases.nix lib self super);
+           in
+           makeScopeWithSplicing' {
+             inherit otherSplices keep;
+-            f = lib.extends (lib.composeExtensions aliases extensions) pythonPackagesFun;
++            f = extends (composeExtensions aliases extensions) pythonPackagesFun;
+           }
+         )
+         {
+@@ -114,9 +132,9 @@ rec {
+   isPy312 = pythonVersion == "3.12";
+   isPy313 = pythonVersion == "3.13";
+   isPy314 = pythonVersion == "3.14";
+-  isPy3 = lib.strings.substring 0 1 pythonVersion == "3";
++  isPy3 = substring 0 1 pythonVersion == "3";
+   isPy3k = isPy3;
+-  isPyPy = lib.hasInfix "pypy" interpreter;
++  isPyPy = hasInfix "pypy" interpreter;
+ 
+   buildEnv = callPackage ./wrapper.nix {
+     python = self;
+@@ -134,8 +152,8 @@ rec {
+     sitePackages
+     ;
+   inherit sourceVersion;
+-  pythonAtLeast = lib.versionAtLeast pythonVersion;
+-  pythonOlder = lib.versionOlder pythonVersion;
++  pythonAtLeast = versionAtLeast pythonVersion;
++  pythonOlder = versionOlder pythonVersion;
+   inherit hasDistutilsCxxPatch;
+   inherit
+     pythonOnBuildForBuild
