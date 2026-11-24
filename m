@@ -1,31 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] capacities: 1.72.7 -> 1.74.9
-Date: Tue, 24 Nov 2026 02:33:29 +0000
-Message-ID: <592388.patch.302ad7055d69@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capacities: 1.72.7 -> 1.74.9
+Date: Tue, 24 Nov 2026 04:20:46 +0000
+Message-ID: <592388.c7121933082@nixpkgs.nixlore.dev>
 In-Reply-To: <592388@nixpkgs.nixlore.dev>
 References: <592388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592388/commits/302ad7055d69474da34b00b73a4d8ac32ca040ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592388#issuecomment-7121933082
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261124042046.VmYpQU-iKPnm4w_sxWhOic1lmrgAKnN5IAX11lZnbyc@z>
 
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+
+Command: `nixpkgs-review pr 592388`
+Commit: [`6881e525679608d219fadc83786e0bc9d5e669c1`](https://github.com/NixOS/nixpkgs/commit/6881e525679608d219fadc83786e0bc9d5e669c1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6881e525679608d219fadc83786e0bc9d5e669c1..pull/592388/head))
+Merge: [`d923de168dd851f9c52d72b5e5f4afa466966349`](https://github.com/NixOS/nixpkgs/commit/d923de168dd851f9c52d72b5e5f4afa466966349)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45325175468/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/qg4wbarkmq2bng45kv6nfmqj26kcp51d-capacities-1.74.1
+```
 ---
- pkgs/by-name/ca/capacities/version.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ca/capacities/version.json b/pkgs/by-name/ca/capacities/version.json
-index aca7044d4b61..e299bc7fadb8 100644
---- a/pkgs/by-name/ca/capacities/version.json
-+++ b/pkgs/by-name/ca/capacities/version.json
-@@ -1,5 +1,5 @@
- {
--  "url": "https://web.archive.org/web/20261031015941/https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-1.72.7.AppImage",
--  "sha256": "141jqnrnihjy60390m2ggsflbfq8m7rb94ig44bghwh2g2v5m0ps",
--  "version": "1.72.7"
-+  "url": "https://web.archive.org/web/20261212011229/https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-1.74.9.AppImage",
-+  "sha256": "0d693figz3zjx9k4xr3kr691l4k6w41j61n965wsklmwmfdg03cz",
-+  "version": "1.74.9"
- }
+  :white_check_mark: 1 package built:
+
+- capacities
