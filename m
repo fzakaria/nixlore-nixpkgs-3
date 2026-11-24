@@ -1,48 +1,54 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] pkgs/python/mk-python-derivation: choose format in a single condition
-Date: Tue, 24 Nov 2026 19:50:36 +0000
-Message-ID: <592689.patch.83988e98fdbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] pkgs/python/mk-python-derivation: avoid pos variable until necessary
+Date: Tue, 24 Nov 2026 19:50:37 +0000
+Message-ID: <592689.patch.c27bf480faed@nixpkgs.nixlore.dev>
 In-Reply-To: <592689@nixpkgs.nixlore.dev>
 References: <592689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592689/commits/83988e98fdbe42df3f0b089d2faddcc1ac9e3adb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592689/commits/c27bf480faed468b034415879d2a5744cd7c647a
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python/mk-python-derivation.nix            | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ .../python/mk-python-derivation.nix           | 24 ++++++++++---------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index b5f7cb7f21e8..c457e0e8c3c5 100644
+index c457e0e8c3c5..6a3048c13c8b 100644
 --- a/pkgs/development/interpreters/python/mk-python-derivation.nix
 +++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -379,14 +379,18 @@ lib.extendMkDerivation {
-         ) relaxDepsHooks
-         ++ optionals removeBinBytecode removeBytecodeHooks
-         ++ optionals (attrs ? src.name && hasZipSuffix attrs.src.name) zipInputs
--        ++ optionals (format' == "setuptools") setupToolsFormatHooks
--        ++ optionals (format' == "pyproject") (
--          if isBootstrapPackage then bootstrappedPyprojectFormatHooks else pyprojectFormatHooks
-+        ++ (
-+          if format' == "setuptools" then
-+            setupToolsFormatHooks
-+          else if format' == "pyproject" then
-+            (if isBootstrapPackage then bootstrappedPyprojectFormatHooks else pyprojectFormatHooks)
-+          else if format' == "wheel" then
-+            (if isBootstrapPackage then bootstrappedWheelFormatHooks else wheelFormatHooks)
-+          else if format' == "egg" then
-+            eggFormatHooks
-+          else
-+            [ ]
-         )
--        ++ optionals (format' == "wheel") (
--          if isBootstrapPackage then bootstrappedWheelFormatHooks else wheelFormatHooks
--        )
--        ++ optionals (format' == "egg") eggFormatHooks
-         ++ optionals (format' != "other") (
-           if isBootstrapInstallPackage then bootstrappedPypaFormatHooks else pypaFormatHooks
-         )
+@@ -276,18 +276,20 @@ lib.extendMkDerivation {
+ 
+     let
+       getFinalPassthru =
+-        let
+-          pos = unsafeGetAttrPos "passthru" finalAttrs;
+-        in
+         attrName:
+-        finalAttrs.passthru.${attrName} or (throw (
+-          ''
+-            ${finalAttrs.name}: passthru.${attrName} missing after overrideAttrs overriding.
+-          ''
+-          + optionalString (pos != null) ''
+-            Last overridden at ${pos.file}:${toString pos.line}
+-          ''
+-        ));
++        finalAttrs.passthru.${attrName} or (
++          let
++            pos = unsafeGetAttrPos "passthru" finalAttrs;
++          in
++          throw (
++            ''
++              ${finalAttrs.name}: passthru.${attrName} missing after overrideAttrs overriding.
++            ''
++            + optionalString (pos != null) ''
++              Last overridden at ${pos.file}:${toString pos.line}
++            ''
++          )
++        );
+ 
+       format' =
+         assert (getFinalPassthru "pyproject" != null) -> (format == null);
