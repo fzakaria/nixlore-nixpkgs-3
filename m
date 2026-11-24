@@ -1,16 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] qt6: fix cross for most modules
-Date: Tue, 24 Nov 2026 00:36:27 +0000
-Message-ID: <550761.c7118244754@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 00:42:20 +0000
+Message-ID: <550761.c7118345957@nixpkgs.nixlore.dev>
 In-Reply-To: <550761@nixpkgs.nixlore.dev>
 References: <550761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#issuecomment-7118244754
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#issuecomment-7118345957
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261124003627.lZdwAnfRsID57WT4cVyzCzWbDD0ive5YpP3SGc0C3QE@z>
+Message-ID: <20261124004220.GR905lNbm26Z686tfAPlYM0q4WL0nbrYlCCTmZ-bMi0@z>
 
-I think using hooks and adding the dependencies properly instead of using cmake flags would be better here.
+Builds just finished and no bad diffs detected
+
+[differences-qt6Packages-qt6-cross-staging-base-unstable-e79b0880c56f.tar.gz](https://github.com/user-attachments/files/35305270/differences-qt6Packages-qt6-cross-staging-base-unstable-e79b0880c56f.tar.gz)
+
+Ignore the -debug lines as they're https://github.com/NixOS/nixpkgs/issues/582405
+`-stripping (with command strip and flags -S -p) in /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-qttools-6.12.0-debug/lib`
