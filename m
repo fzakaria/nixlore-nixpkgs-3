@@ -1,56 +1,24 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] busybox: enable structuredAttrs
-Date: Tue, 24 Nov 2026 14:52:48 +0000
-Message-ID: <592610.patch.41679a885f4b@nixpkgs.nixlore.dev>
-In-Reply-To: <592610@nixpkgs.nixlore.dev>
-References: <592610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: enable structuredAttrs
+Date: Tue, 24 Nov 2026 22:35:34 +0000
+Message-ID: <592610.rc4687472796@nixpkgs.nixlore.dev>
+In-Reply-To: <592610.patch.41679a885f4b@nixpkgs.nixlore.dev>
+References: <592610@nixpkgs.nixlore.dev> <592610.patch.41679a885f4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592610/commits/41679a885f4b1c70f4a2c9ce4051611dc7dbaf50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592610#discussion_r4687472796
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261124223534.CdxmGKtv_pnwf6_psWB6gnGTQuUQmiPrPoH5u0h96i4@z>
 
----
- pkgs/by-name/bu/busybox/package.nix | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/by-name/bu/busybox/package.nix b/pkgs/by-name/bu/busybox/package.nix
+> @@ -197,7 +197,7 @@ stdenv'.mkDerivation (finalAttrs: {
+>    '';
+>  
+>    postConfigure = lib.optionalString (useMusl && stdenv.hostPlatform.libc != "musl") ''
+> -    makeFlagsArray+=("CC=${stdenv'.cc.targetPrefix}cc -isystem ${musl.dev}/include -B${musl}/lib -L${musl}/lib")
+> +    makeFlags+=("CC=${stdenv'.cc.targetPrefix}cc -isystem ${musl.dev}/include -B${musl}/lib -L${musl}/lib")
 
-diff --git a/pkgs/by-name/bu/busybox/package.nix b/pkgs/by-name/bu/busybox/package.nix
-index a5afbcb92b2c..2e9720b66340 100644
---- a/pkgs/by-name/bu/busybox/package.nix
-+++ b/pkgs/by-name/bu/busybox/package.nix
-@@ -196,11 +196,19 @@ stdenv'.mkDerivation (finalAttrs: {
-     runHook postConfigure
-   '';
- 
--  postConfigure = lib.optionalString (useMusl && stdenv.hostPlatform.libc != "musl") ''
--    makeFlagsArray+=("CC=${stdenv'.cc.targetPrefix}cc -isystem ${musl.dev}/include -B${musl}/lib -L${musl}/lib")
--  '';
--
--  makeFlags = [ "SKIP_STRIP=y" ];
-+  makeFlags = [
-+    "SKIP_STRIP=y"
-+  ]
-+  ++ lib.optional (useMusl && stdenv.hostPlatform.libc != "musl") (
-+    # Yes, this is one list element
-+    lib.concatStringsSep " " [
-+      "CC=${stdenv'.cc.targetPrefix}cc"
-+      "-isystem"
-+      "${musl.dev}/include"
-+      "-B${musl}/lib"
-+      "-L${musl}/lib"
-+    ]
-+  );
- 
-   postInstall = ''
-     sed -e '
-@@ -289,6 +297,8 @@ stdenv'.mkDerivation (finalAttrs: {
-     });
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Tiny versions of common UNIX utilities in a single small executable";
-     homepage = "https://busybox.net/";
+We probably should be able to move this into makeFlags directly (conditionally), but I'm not sure which build combination triggers the condition? `pkgsStatic.pkgsCross.something`?
