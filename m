@@ -1,147 +1,123 @@
-From: "81reap" <81reap@users.noreply.github.com>
+From: "81reap" <prayag.bhakar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] accountsservice pure users
-Date: Tue, 24 Nov 2026 16:11:33 +0000
-Message-ID: <592634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] accountsservice: return TRUE from methods disabled for immutable users
+Date: Tue, 24 Nov 2026 16:11:34 +0000
+Message-ID: <592634.patch.d39ecf019dcd@nixpkgs.nixlore.dev>
+In-Reply-To: <592634@nixpkgs.nixlore.dev>
+References: <592634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592634/commits/d39ecf019dcd27af9e546cb45792c23e7dc4183b
 X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261124161133.NCQ6gdPT4NtJPqs3Svwmgim6VKNy0EnLByu6iHzwvXM@z>
 
-## Issue
+The D-Bus method handlers return gboolean, but the guards in Disable-methods-that-change-files-in-etc.patch end with a bare return. GDBus then gets an undefined value after the error reply is sent.
 
-I found a crash in accounts-daemon that only affects NixOS systems with `users.mutableUsers = false`. It is caused by a nixpkgs patch.
+With `users.mutableUsers = false`, a call such as `SetRealName` on one's own account crashes accounts-daemon in `g_object_unref`. GCC 14 reports this as an error, and `-Wno-error=return-mismatch` hid it.
 
-### Who is impacted?
+Drop that flag, so the compiler catches this mistake again.
 
-NixOS systems with `users.mutableUsers = false` and `services.accounts-daemon.enable = true`. GNOME, COSMIC, Cinnamon, Pantheon and LightDM enable the daemon.
-
-### Reproudction
-```accountservice-crash.nix
-{
-  nixpkgs ? ./.,
-}:
-let
-  pkgs = import nixpkgs { };
-in
-pkgs.testers.runNixOSTest {
-  name = "as-crash";
-  nodes.immutable = {
-    services.accounts-daemon.enable = true;
-    security.polkit.enable = true;
-    users.mutableUsers = false;
-    users.allowNoPasswordLogin = true;
-    users.users.alice = {
-      isNormalUser = true;
-    };
-  };
-  testScript = ''
-    immutable.start_job("accounts-daemon.service")
-    immutable.wait_for_unit("accounts-daemon.service")
-    pid = immutable.succeed("systemctl show -p MainPID --value accounts-daemon").strip()
-    for method in ["SetRealName s Eve", "SetShell s /bin/sh", "SetPassword ss x y"]:
-        print("### alice " + method + ": " + immutable.execute(f"su - alice -c 'busctl call -- org.freedesktop.Accounts /org/freedesktop/Accounts/User1000 org.freedesktop.Accounts.User {method}' 2>&1")[1])
-        immutable.sleep(2)
-        print("### MainPID " + immutable.execute("systemctl show -p MainPID -p NRestarts -p ActiveState accounts-daemon | tr '\\n' ' '")[1])
-    print("### coredumps: " + immutable.execute("coredumpctl list --no-pager 2>&1 | tail -n +2 | wc -l")[1])
-    print("### start pid " + pid)
-  '';
-}
-```
-```bash
-$ nix-build accountsservice-crash.nix --arg nixpkgs 'fetchTarball "https://github.com/NixOS/nixpkgs/archive/9861f4a9fe3d.tar.gz"' --no-out-link
-unpacking 'https://github.com/NixOS/nixpkgs/archive/9861f4a9fe3d.tar.gz' into the Git cache...
-/nix/store/g59by66pggn0fr816vc53nj8mchsv7az-vm-test-run-as-crash
-
-$ nix log $(nix-instantiate accountsservice-crash.nix --arg nixpkgs 'fetchTarball "https://github.com/NixOS/nixpkgs/archive/9861f4a9fe3d.tar.gz"') | grep -E '^### |segfault'
-warning: you did not specify '--add-root'; the result might be removed by the garbage collector
-immutable # [    8.010518] accounts-daemon[548]: segfault at 5cb3013465f7 ip 00007bcca6b0adcd sp 00007ffeae6496a8 error 4 in libgobject-2.0.so.0.9000.1[41dcd,7bcca6ada000+3a000] likely on CPU 0 (core 0, socket 0)
-### alice SetRealName s Eve: Call failed: Modifying users not supported without users.mutableUsers
-### MainPID ActiveState=failed MainPID=0 NRestarts=0 
-immutable # [   10.214487] accounts-daemon[755]: segfault at 5727d774acce ip 00007a9c49ed4dcd sp 00007ffc9e1149e8 error 4 in libgobject-2.0.so.0.9000.1[41dcd,7a9c49ea4000+3a000] likely on CPU 0 (core 0, socket 0)
-### alice SetShell s /bin/sh: Call failed: Modifying users not supported without users.mutableUsers
-### MainPID ActiveState=failed MainPID=0 NRestarts=0 
-immutable # [   12.396416] accounts-daemon[790]: segfault at 55d8a7d36a7b ip 000074a75a65ddcd sp 00007ffcd36683c8 error 4 in libgobject-2.0.so.0.9000.1[41dcd,74a75a62d000+3a000] likely on CPU 0 (core 0, socket 0)
-### alice SetPassword ss x y: Call failed: Modifying users not supported without users.mutableUsers
-### MainPID ActiveState=failed MainPID=0 NRestarts=0 
-### coredumps: 3
-### start pid 548
-```
-## Commits
-
-- **accountsservice: return TRUE from methods disabled for immutable users**
-> The D-Bus method handlers return gboolean, but the guards in Disable-methods-that-change-files-in-etc.patch end with a bare return. GDBus then gets an undefined value after the error reply is sent.
->
-> With `users.mutableUsers = false`, a call such as `SetRealName` on one's own account crashes accounts-daemon in `g_object_unref`. GCC 14 reports this as an error, and `-Wno-error=return-mismatch` hid it.
->
-> The package now builds without that flag and without the other two GCC 14 workarounds.
-- **accountsservice: reject account type, expiration and auto-login changes when users are immutable**
-> SetAccountType runs usermod, SetPasswordExpirationPolicy and SetUserExpirationPolicy run chage, and SetAutomaticLogin writes the display manager config. With `users.mutableUsers = false`, activation overwrites these changes. SetPasswordExpirationPolicy also lets users change the password aging of their own account without admin rights ([accountsservice!190](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/merge_requests/190)).
->
-> Return the same NotSupported error as the other disabled methods.
-- **nixos/accountsservice: sandbox accounts-daemon when users are immutable** (ref NixOS/nixpkgs#377827)
-> The upstream unit gives the daemon write access to `/etc` and the home folders, and every capability, for the shadow tools it runs. With `users.mutableUsers = false`, every method is disabled.
->
-> Now we remove write access to `/etc` and the home folders, keep only `CAP_SETUID` and `CAP_SETGID` for reading icons as the caller, and add `NoNewPrivileges`, a system call filter and protection for the clock, hostname and kernel logs.
->
-> The score in `systemd-analyze security` drops from 5.5 MEDIUM to 1.7 OK. Systems with mutable users are unchanged.
-- **nixos/tests/accountsservice: test immutable users**
-> Add a node with `users.mutableUsers = false`. Check that users can still set their icon, email and language, that every method that changes users is rejected, that `/etc/passwd`, `/etc/shadow` and `/etc/group` do not change, and that the daemon cannot write to `/etc` or home folders. Check that users can still be created, renamed and deleted on the node with mutable users.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-```bash
-$ systemd-analyze security --offline=true $(nix-build accountsservice-score.nix --arg nixpkgs 'fetchTarball "https://github.com/NixOS/nixpkgs/archive/9861f4a9fe3d.tar.gz"' --no-out-link)/accounts-daemon.service | tail -1
-→ Overall exposure level for accounts-daemon.service: 5.5 MEDIUM 😐
-
-$ systemd-analyze security --offline=true $(nix-build accountsservice-score.nix --no-out-link)/accounts-daemon.service | tail -1
-→ Overall exposure level for accounts-daemon.service: 1.7 OK 🙂
-```
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-```bash
-
-```
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-```bash
-
-```
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-```bash
-$ nix-build -A nixosTests.accountsservice --no-out-link
-/nix/store/4b43bd7d0pnp61q44ac0jpbxy6202yh2-vm-test-run-accountsservice
-```
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-By: Claude Code Opus 5.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592634
-base-commit: 23f814119ad78e2259748d44dc985ee0adda6f79
+ ...able-methods-that-change-files-in-etc.patch | 18 +++++++++---------
+ pkgs/by-name/ac/accountsservice/package.nix    |  1 -
+ 2 files changed, 9 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/ac/accountsservice/Disable-methods-that-change-files-in-etc.patch b/pkgs/by-name/ac/accountsservice/Disable-methods-that-change-files-in-etc.patch
+index 23e1de95fdff..86185b4c077b 100644
+--- a/pkgs/by-name/ac/accountsservice/Disable-methods-that-change-files-in-etc.patch
++++ b/pkgs/by-name/ac/accountsservice/Disable-methods-that-change-files-in-etc.patch
+@@ -19,7 +19,7 @@ index 861430f..aefaf2d 100644
+  {
+ +        if (getenv("NIXOS_USERS_PURE")) {
+ +                throw_error (context, ERROR_NOT_SUPPORTED, "Modifying users not supported without users.mutableUsers");
+-+                return;
+++                return TRUE;
+ +        }
+ +
+          Daemon *daemon = (Daemon *) accounts;
+@@ -31,7 +31,7 @@ index 861430f..aefaf2d 100644
+  {
+ +        if (getenv("NIXOS_USERS_PURE")) {
+ +                throw_error (context, ERROR_NOT_SUPPORTED, "Modifying users not supported without users.mutableUsers");
+-+                return;
+++                return TRUE;
+ +        }
+ +
+          Daemon *daemon = (Daemon *) accounts;
+@@ -47,7 +47,7 @@ index 28170db..df947a1 100644
+  {
+ +        if (getenv("NIXOS_USERS_PURE")) {
+ +                throw_error (context, ERROR_NOT_SUPPORTED, "Modifying users not supported without users.mutableUsers");
+-+                return;
+++                return TRUE;
+ +        }
+ +
+          User *user = (User *) auser;
+@@ -59,7 +59,7 @@ index 28170db..df947a1 100644
+  {
+ +        if (getenv("NIXOS_USERS_PURE")) {
+ +                throw_error (context, ERROR_NOT_SUPPORTED, "Modifying users not supported without users.mutableUsers");
+-+                return;
+++                return TRUE;
+ +        }
+ +
+          User *user = (User *) auser;
+@@ -71,7 +71,7 @@ index 28170db..df947a1 100644
+  {
+ +        if (getenv("NIXOS_USERS_PURE")) {
+ +                throw_error (context, ERROR_NOT_SUPPORTED, "Modifying users not supported without users.mutableUsers");
+-+                return;
+++                return TRUE;
+ +        }
+ +
+          User *user = (User *) auser;
+@@ -83,7 +83,7 @@ index 28170db..df947a1 100644
+  {
+ +        if (getenv("NIXOS_USERS_PURE")) {
+ +                throw_error (context, ERROR_NOT_SUPPORTED, "Modifying users not supported without users.mutableUsers");
+-+                return;
+++                return TRUE;
+ +        }
+ +
+          User *user = (User *) auser;
+@@ -95,7 +95,7 @@ index 28170db..df947a1 100644
+  {
+ +        if (getenv("NIXOS_USERS_PURE")) {
+ +                throw_error (context, ERROR_NOT_SUPPORTED, "Modifying users not supported without users.mutableUsers");
+-+                return;
+++                return TRUE;
+ +        }
+ +
+          User *user = (User *) auser;
+@@ -107,7 +107,7 @@ index 28170db..df947a1 100644
+  {
+ +        if (getenv("NIXOS_USERS_PURE")) {
+ +                throw_error (context, ERROR_NOT_SUPPORTED, "Modifying users not supported without users.mutableUsers");
+-+                return;
+++                return TRUE;
+ +        }
+ +
+          User *user = (User *) auser;
+@@ -119,7 +119,7 @@ index 28170db..df947a1 100644
+  {
+ +        if (getenv("NIXOS_USERS_PURE")) {
+ +                throw_error (context, ERROR_NOT_SUPPORTED, "Modifying users not supported without users.mutableUsers");
+-+                return;
+++                return TRUE;
+ +        }
+ +
+          User *user = (User *) auser;
+diff --git a/pkgs/by-name/ac/accountsservice/package.nix b/pkgs/by-name/ac/accountsservice/package.nix
+index 3eb9907c5487..344c9ecb5707 100644
+--- a/pkgs/by-name/ac/accountsservice/package.nix
++++ b/pkgs/by-name/ac/accountsservice/package.nix
+@@ -89,7 +89,6 @@ stdenv.mkDerivation (finalAttrs: {
+         NIX_CFLAGS_COMPILE = toString [
+           "-Wno-error=deprecated-declarations"
+           "-Wno-error=implicit-function-declaration"
+-          "-Wno-error=return-mismatch"
+         ];
+       };
+ 
