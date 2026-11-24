@@ -1,41 +1,43 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] pkgs/python/mk-python-derivation: move platform comparison upwards
-Date: Tue, 24 Nov 2026 19:50:40 +0000
-Message-ID: <592689.patch.fb733dfe5211@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] pkgs/python/mk-python-derivation: move pythonAtLeast call upwards
+Date: Tue, 24 Nov 2026 19:50:41 +0000
+Message-ID: <592689.patch.8391ecf89625@nixpkgs.nixlore.dev>
 In-Reply-To: <592689@nixpkgs.nixlore.dev>
 References: <592689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592689/commits/fb733dfe52115c5d097d70fc25180505b3d48a3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592689/commits/8391ecf89625c3ca666a5a57fd455c116cab1b01
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also use the more correct `lib.systems.equals`.
 ---
- pkgs/development/interpreters/python/mk-python-derivation.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../interpreters/python/mk-python-derivation.nix           | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 9e8dbb4a8d7a..0faa3ef191b8 100644
+index 0faa3ef191b8..29d3c26a3fba 100644
 --- a/pkgs/development/interpreters/python/mk-python-derivation.nix
 +++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -53,6 +53,8 @@ let
-     stringLength
+@@ -54,6 +54,7 @@ let
      ;
  
-+  buildIsHost = lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform;
-+
+   buildIsHost = lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform;
++  pythonAtLeast33 = python.pythonAtLeast "3.3";
+ 
    leftPadName =
      name: against:
-     let
-@@ -400,7 +402,7 @@ lib.extendMkDerivation {
-           if isBootstrapInstallPackage then bootstrappedPypaFormatHooks else pypaFormatHooks
-         )
-         # This is a test, however, it should be ran independent of the checkPhase and checkInputs
--        ++ optionals (stdenv.buildPlatform == stdenv.hostPlatform) importsCheckHooks
-+        ++ optionals buildIsHost importsCheckHooks
+@@ -406,10 +407,8 @@ lib.extendMkDerivation {
          ++ optionals (
            finalAttrs ? pname && finalAttrs ? version && !isBootstrapPackage && pyproject != false
          ) metadataCheckHooks
+-        ++ optionals (
+-          # Optionally enforce PEP420 for python3
+-          python.pythonAtLeast "3.3"
+-        ) namespaceHooks
++        # Optionally enforce PEP420 for python3
++        ++ optionals pythonAtLeast33 namespaceHooks
+         ++ optionals withDistOutput withDistHooks
+         ++ nativeBuildInputs
+         ++ getFinalPassthru "build-system";
