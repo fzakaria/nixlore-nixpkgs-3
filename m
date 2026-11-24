@@ -1,19 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] qt6: fix cross for most modules
-Date: Tue, 24 Nov 2026 08:56:20 +0000
-Message-ID: <550761.c7126751059@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2026 12:24:23 +0000
+Message-ID: <550761.c7131393531@nixpkgs.nixlore.dev>
 In-Reply-To: <550761@nixpkgs.nixlore.dev>
 References: <550761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#issuecomment-7126751059
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#issuecomment-7131393531
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261124085620.WHyh9S4TACC0zfpdF1KM0wV0vi3pfZNU2XpA42eWqUk@z>
+Message-ID: <20261124122423.i8x9AR9cz5ip9LCuebDUob6BBTV3p28qfftIZx3H1jA@z>
 
-The last force pushes fixed most of my review comments. Now I'm working on answering the questions raised in the last 2 remaining threads:
-
-- https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743959105
-- https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743808487
+The problem with not using hooks is that when dependencies change, we might need to set more cmake flags instead of relying on the hooks and things work automatically. Also this is probably also relevant for cross compilation of programs using qt, right?
