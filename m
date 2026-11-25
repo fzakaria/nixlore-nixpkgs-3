@@ -1,19 +1,58 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: handle ide diskInterface properly
-Date: Sun, 27 Dec 2026 15:20:40 +0000
-Message-ID: <605056.c8123657076@nixpkgs.nixlore.dev>
-In-Reply-To: <605056@nixpkgs.nixlore.dev>
-References: <605056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] golem: 1.5.10 -> 1.6.5
+Date: Wed, 25 Nov 2026 20:42:10 +0000
+Message-ID: <593270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605056#issuecomment-8123657076
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593270
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261125204210.K3UkhwdlGeHajtwFnP234sRlumFajfDzA1yrgOzKlhQ@z>
 
-> I hit this same bug recently and started fixing it, but then found that qemu aarch64 has no built-in ide bus, and so ended up adding ahci support instead in #607912.
-> 
-> Does ahci work for your usecase too? If so, maybe we can drop this ide enum value (I have a draft in #607942) since it's been broken since 2019 anyway.
+Update to 1.6.3 with the 1.6 build fixes:
+- embed the built-in artifact manifest (GOLEM_BUILTIN_RELEASE=1)
+- restore the implicit mac_address feature in golem-common
+- add a custom update script
+- disable integration test for postgres as they try to spawn container which fails in the sanbox
 
-AHCI seems to work as well but why not keep both, it's quite straightforward.
+https://github.com/golemcloud/golem/releases/tag/v1.6.3
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/593270
+base-commit: 29f7a4bfe2d5aa08a2279a91e78e2ae091e3f8ba
