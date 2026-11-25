@@ -1,58 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monologue: init at 0.4.1
-Date: Sat, 02 Jan 2027 04:13:10 +0000
-Message-ID: <587620.c8298583981@nixpkgs.nixlore.dev>
-In-Reply-To: <587620@nixpkgs.nixlore.dev>
-References: <587620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.tomlkit: 0.15.2 -> 0.15.3
+Date: Wed, 25 Nov 2026 22:44:05 +0000
+Message-ID: <593327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587620#issuecomment-8298583981
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593327
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261125224405.LbGv4Y1xsRQ4vnUwsLGGvuywdDuJ6DxlaPvD7q29I6Y@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Changelog: https://github.com/python-poetry/tomlkit/blob/0.15.3/CHANGELOG.md
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`51f61dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/51f61dd32a95b5d2e953d060153c1b6792aee7dd))
+wait for https://github.com/python-attrs/cattrs/issues/842
 
-Command: `nixpkgs-review pr 587620`
-Commit: [`1c7e9fddf25a1d5eefae5bc4133ae4970e7dc6e9`](https://github.com/NixOS/nixpkgs/commit/1c7e9fddf25a1d5eefae5bc4133ae4970e7dc6e9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1c7e9fddf25a1d5eefae5bc4133ae4970e7dc6e9..pull/587620/head))
-Merge: [`3256c9f60661b99e0f413a395038ec2a993b1456`](https://github.com/NixOS/nixpkgs/commit/3256c9f60661b99e0f413a395038ec2a993b1456)
+## Things done
 
-Triggered by @kleinbem (1173376)
-Logs: https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/53246369018/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Download packages from cache:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://kleinbem-nixpkgs-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    kleinbem-nixpkgs-review.cachix.org-1:JVJSauhW05AExFFqnrWtsfg4hxNieKFFq7tntGb63q4=
-  ' \
-  /nix/store/ffki3np82gkkcnks7f2vvswwxjmlw0xk-monologue-0.4.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://kleinbem-nixpkgs-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    kleinbem-nixpkgs-review.cachix.org-1:JVJSauhW05AExFFqnrWtsfg4hxNieKFFq7tntGb63q4=
-  ' \
-  /nix/store/985hhnr7drj5y5lsi20ccjyp59nkxric-monologue-0.4.1
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- monologue
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- monologue
+GitHub: https://github.com/NixOS/nixpkgs/pull/593327
+base-commit: e610b50bf4ef96b2d5f01123146533e60cb7e5cb
