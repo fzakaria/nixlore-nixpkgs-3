@@ -1,37 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] t3code: 0.1.8 -> 0.1.17
-Date: Wed, 25 Nov 2026 19:19:05 +0000
-Message-ID: <589125.c7172129982@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2026 20:40:04 +0000
+Message-ID: <589125.c7174010117@nixpkgs.nixlore.dev>
 In-Reply-To: <589125@nixpkgs.nixlore.dev>
 References: <589125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589125#issuecomment-7172129982
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589125#issuecomment-7174010117
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261125191905.X3rDphO2VB1FKWpFrHPe8hpBMYctLX5_j8b-Fe9df1c@z>
+Message-ID: <20261125204004.BbYf7AhYWGSMSjS-DmVKRD6KyOQJHTEzxF_ZND4p8JE@z>
 
-## :white_check_mark: `nixpkgs-review` result
+@iamanaws Thanks for keeping this current. Beyond features, 0.1.12 (= upstream pingdotgg/t3code@ca81b7b97a1c4b91e5ac25768d0f6629f37732fd) carries a batch of security and privacy fixes that 0.1.8 lacks, which may justify prioritizing the merge and a `release-26.11` backport (that branch still has 0.1.8):
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+- pingdotgg/t3code#39483: secret names could escape the secrets directory (path traversal via relay proof claims, reachable before device approval)
+- pingdotgg/t3code#41756: credentials in remote URLs, webhook URLs and GitLab tokens are no longer shown or sent to the wrong host
+- pingdotgg/t3code#42299: the server stops reading `~/.codex/auth.json` and `~/.claude.json`. On 0.1.8 both `AnalyticsService` (`getTelemetryIdentity`) and server startup (`getServerOwners`) read them unconditionally, even with our `T3CODE_TELEMETRY_ENABLED=false` wrapper default
+- pingdotgg/t3code#42504: MCP apps only get a bridge through the server's handover script
+- pingdotgg/t3code#42413: owner-only file mode for the desktop Clerk token
+- pingdotgg/t3code#36419: optional approval for new T3 Connect devices
 
-Command: `nixpkgs-review pr 589125`
-Commit: [`6119be72b7a9ab3ac31a2c752cc3670978d66508`](https://github.com/NixOS/nixpkgs/commit/6119be72b7a9ab3ac31a2c752cc3670978d66508) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6119be72b7a9ab3ac31a2c752cc3670978d66508..pull/589125/head))
-Merge: [`5716cbcd73c246321847a7ca529b6fefbf06fe9e`](https://github.com/NixOS/nixpkgs/commit/5716cbcd73c246321847a7ca529b6fefbf06fe9e)
+I checked that each is an ancestor of the `v0.1.12` tag. Happy to test on x86_64-linux if useful.
 
-Triggered by @iamanaws (78835633)
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/45679659187/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- t3code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- t3code
+Separately, for upstream issues that are still open (e.g. pingdotgg/t3code#15353, Claude Auto mode skipping escalated approvals), I'd rather not carry out-of-tree patches given upstream's velocity. Instead I plan a follow-up to `nixos/t3code` (#566470) adding a `settings.policy` option that renders `/etc/t3code/policy.json` (upstream's Linux managed-policy path), so users can cap `maxRuntimeMode` and disable `connect`, `webhookTasks` and `previewTunnel` declaratively. Would you be OK with that direction?
