@@ -1,47 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.cattrs: fix tests with tomlkit 0.15.3
-Date: Wed, 25 Nov 2026 22:44:07 +0000
-Message-ID: <593327.patch.c1768fb16918@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.tomlkit: add cattrs to passthru.tests
+Date: Wed, 25 Nov 2026 22:44:08 +0000
+Message-ID: <593327.patch.0f4f7dac6b41@nixpkgs.nixlore.dev>
 In-Reply-To: <593327@nixpkgs.nixlore.dev>
 References: <593327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593327/commits/c1768fb16918a7fc86490de6bd6b517f4bc75302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593327/commits/0f4f7dac6b41215353bda14f1f31c0b59857f2d6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261125224407.CSqfKIU4oWwZAayUUpHcpIBu-g281st0v5gzBaDj2W4@z>
+Message-ID: <20261125224408.Vv24I0RY9p2WvWB4xVLL71PXUT_aDEHu6NufiDmo0MI@z>
 
 ---
- pkgs/development/python-modules/cattrs/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/python-modules/tomlkit/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/cattrs/default.nix b/pkgs/development/python-modules/cattrs/default.nix
-index 255ea87bec76..fa189f2fa13f 100644
---- a/pkgs/development/python-modules/cattrs/default.nix
-+++ b/pkgs/development/python-modules/cattrs/default.nix
-@@ -4,6 +4,7 @@
-   buildPythonPackage,
-   cbor2,
-   fetchFromGitHub,
-+  fetchpatch,
-   hatchling,
-   hatch-vcs,
-   hypothesis,
-@@ -35,6 +36,15 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-i1C7TvtQhiEZPi4YELxPHkiz33nNw2rtgRTqs98PVlc=";
+diff --git a/pkgs/development/python-modules/tomlkit/default.nix b/pkgs/development/python-modules/tomlkit/default.nix
+index 17bd6c03233a..7df983bc93cb 100644
+--- a/pkgs/development/python-modules/tomlkit/default.nix
++++ b/pkgs/development/python-modules/tomlkit/default.nix
+@@ -11,6 +11,7 @@
+   pyyaml,
+ 
+   # passthru.tests
++  cattrs,
+   remarshal,
+   tomlkit,
+ }:
+@@ -38,7 +39,7 @@ buildPythonPackage (finalAttrs: {
+   pythonImportsCheck = [ "tomlkit" ];
+ 
+   passthru.tests = {
+-    inherit remarshal;
++    inherit cattrs remarshal;
+     pytest = tomlkit.overrideAttrs { doCheck = true; };
    };
  
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-string-enum-serialization-with-tomlkit-0.15.3.patch";
-+      url = "https://github.com/python-attrs/cattrs/pull/843.patch";
-+      excludes = [ "HISTORY.md" ];
-+      hash = "sha256-PLSun+CdM0Rvla6HyXyVEmdygO3yaE2tSR/FAadifSs=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail "-l --benchmark-sort=fullname --benchmark-warmup=true --benchmark-warmup-iterations=5  --benchmark-group-by=fullname" ""
