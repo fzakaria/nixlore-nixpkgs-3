@@ -1,29 +1,23 @@
 From: "NikoPit" <NikoPit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rxtop: init at 0.2.0
-Date: Sun, 22 Nov 2026 09:50:00 +0000
-Message-ID: <591675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] agent-desktop: init at 1.3.1
+Date: Wed, 25 Nov 2026 19:21:53 +0000
+Message-ID: <593240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593240
 X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261122095000.Hg_ezSuJdLSEf3hYxnYJATH-levI3pdyqlkfon5fGpo@z>
+Message-ID: <20261125192153.HbQDfHHvhEKHWL5OePd6aM3NDS4IHnxOtljwpU-N6J8@z>
 
-https://github.com/NikoPit/rxtop
+> Computer use for AI agents: see and operate desktop apps on macOS, Windows, and Linux through the OS accessibility tree.
+>
+> Source: https://github.com/vercel-labs/agent-desktop/blob/v1.3.1/README.md
+>
+LLM assistance disclosed: OpenAI Codex, GPT-6 and GPT-6.1-sol.
 
-```text
-nix-init 0.3.6
-Assisted-by: OpenAI Codex (GPT-6)
-
-nix-build -A rxtop --no-out-link --option sandbox true -j 2
-warning: ignoring the client-specified setting 'sandbox', because it is a restricted setting and you are not a trusted user
-
-nix-build lib/tests/maintainers.nix --no-out-link
-nixfmt --check pkgs/by-name/rx/rxtop/package.nix maintainers/maintainer-list.nix
-NIXPKGS_VET_NIX_PACKAGE=/run/current-system/sw nixpkgs-vet --base ../nixpkgs-base .
-```
+> Human review completed. No issues.
 
 ## Things done
 
@@ -34,7 +28,7 @@ NIXPKGS_VET_NIX_PACKAGE=/run/current-system/sw nixpkgs-vet --base ../nixpkgs-bas
   - [ ] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -60,5 +54,5 @@ NIXPKGS_VET_NIX_PACKAGE=/run/current-system/sw nixpkgs-vet --base ../nixpkgs-bas
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/591675
-base-commit: e786267e67db75548849bf85280a414b1d1adbe6
+GitHub: https://github.com/NixOS/nixpkgs/pull/593240
+base-commit: 6b70d204de0d00e673ecea4854453b7cffe8e0e4
