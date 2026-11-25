@@ -1,60 +1,34 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/ccache: love and attention
-Date: Wed, 25 Nov 2026 05:03:52 +0000
-Message-ID: <592824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ccache: respect /etc/ccache.conf
+Date: Wed, 25 Nov 2026 05:03:53 +0000
+Message-ID: <592824.patch.692bf1dfb51b@nixpkgs.nixlore.dev>
+In-Reply-To: <592824@nixpkgs.nixlore.dev>
+References: <592824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592824/commits/692bf1dfb51bce6910585ca700f44a669f8233f1
 X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261125050352.DOlWsIL69nb8dL6JUXC1b5izC1Bw1yUWWsBbVAgvNSg@z>
-
-The `programs.ccache` module could use a little sprucing up. See release notes entry for user-oriented description of the changes. But briefly:
-
-- Add `nix.settings.extra-sandbox-paths` management.
-- Apply settings to any use of `ccache` inside the build sandbox, even in standalone projects.
-- RFC-42-style settings for the cache.
-- Make the test actually test.
-- Adopt all the unmaintained things.
-
-Closes #446353.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592824
-base-commit: 3cd365f4f59303a8ed73f0c2a1022e20977b185e
+ pkgs/by-name/cc/ccache/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/cc/ccache/package.nix b/pkgs/by-name/cc/ccache/package.nix
+index 06aae208b92c..b297f62fc15f 100644
+--- a/pkgs/by-name/cc/ccache/package.nix
++++ b/pkgs/by-name/cc/ccache/package.nix
+@@ -84,7 +84,10 @@ stdenv.mkDerivation (finalAttrs: {
+     zstd
+   ];
+ 
+-  cmakeFlags = lib.optional (!finalAttrs.finalPackage.doCheck) "-DENABLE_TESTING=OFF";
++  cmakeFlags = [
++    "-DCMAKE_INSTALL_SYSCONFDIR=/etc"
++  ]
++  ++ lib.optional (!finalAttrs.finalPackage.doCheck) "-DENABLE_TESTING=OFF";
+ 
+   doCheck = true;
+ 
