@@ -1,41 +1,28 @@
-From: "Jeremy Fleischman" <me@jfly.fyi>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kodi: drop unneeded libtool
-Date: Wed, 25 Nov 2026 07:58:50 +0000
-Message-ID: <592915.patch.e436ce2586e9@nixpkgs.nixlore.dev>
-In-Reply-To: <592915@nixpkgs.nixlore.dev>
-References: <592915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kodi: 21.2 -> 22.0
+Date: Wed, 25 Nov 2026 16:50:08 +0000
+Message-ID: <592915.rc4698001137@nixpkgs.nixlore.dev>
+In-Reply-To: <592915.patch.e436ce2586e9@nixpkgs.nixlore.dev>
+References: <592915@nixpkgs.nixlore.dev> <592915.patch.e436ce2586e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592915/commits/e436ce2586e9b436a1c483a601654ce3762eacaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592915#discussion_r4698001137
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261125165008.J1qF6VlE0fwpX5U8-mjF09s00TWq1AQGuwueZrWk08s@z>
 
-I noticed the comment, and tried removing it. Still builds!
+> diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+> @@ -144,25 +146,19 @@ let
+> [...]
+>    # We can build these externally but FindLibDvd.cmake forces us to build it
+>    # them, so we currently just use them for the src.
+> -  libdvdcss = fetchFromGitHub {
+> -    owner = "xbmc";
+> -    repo = "libdvdcss";
+> -    rev = "1.4.3-Next-Nexus-Alpha2-2";
+> -    hash = "sha256-CJMGH50mNAkovccNcol5ArF3zUnZKfbVB9EXyQgu5k4=";
+> +  libdvdcss = fetchzip {
 
-I did not try to track down when this became unnecessary.
----
- pkgs/applications/video/kodi/unwrapped.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
-index d4110ea1b832..020dcca215b6 100644
---- a/pkgs/applications/video/kodi/unwrapped.nix
-+++ b/pkgs/applications/video/kodi/unwrapped.nix
-@@ -5,7 +5,6 @@
-   fetchzip,
-   autoconf,
-   automake,
--  libtool,
-   makeWrapper,
-   pkg-config,
-   cecSupport ? true,
-@@ -389,7 +388,6 @@ stdenv.mkDerivation (
-       pkg-config
-       autoconf
-       automake
--      # <<< libtool # still needed for some components. Check if that is the case with 19.0 <<<
-       jre_headless
-       yasm
-       gettext
+I couldn't find appropriate commits for these repos in the xbmc forks. I found these URLs by following error messages. Is this ok? Should I reach out to upstream about this?
