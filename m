@@ -1,30 +1,16 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "Shangshui0302" <Shangshui0302@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/t3code: init
-Date: Mon, 23 Nov 2026 16:11:57 +0000
-Message-ID: <566470.rc4668474370@nixpkgs.nixlore.dev>
-In-Reply-To: <566470.patch.75d2c513797d@nixpkgs.nixlore.dev>
-References: <566470@nixpkgs.nixlore.dev> <566470.patch.75d2c513797d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] strata: init at 1.5.0
+Date: Wed, 25 Nov 2026 06:23:42 +0000
+Message-ID: <570118.c7154745268@nixpkgs.nixlore.dev>
+In-Reply-To: <570118@nixpkgs.nixlore.dev>
+References: <570118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4668474370
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-7154745268
+X-GitHub-Login: Shangshui0302
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261123161157.IzyRWSwuKjt-FiK4yom-I6bks7A-LzjHgilQLWtIwzI@z>
+Message-ID: <20261125062342.DbvFoWp_zhx6k_uvsWcNDTJNqzobyfjMqa4PTU6za-A@z>
 
-> diff --git a/nixos/modules/services/web-apps/t3code.nix b/nixos/modules/services/web-apps/t3code.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +    # A user unit, as upstream installs it, so agents get their own scopes in the user's systemd manager.
-> +    systemd.user.services.t3code = {
-> +      description = "T3 Code server";
-> +      wantedBy = [ "default.target" ];
-> +      startLimitIntervalSec = 300;
-> +      startLimitBurst = 5;
-> +      unitConfig.ConditionUser = cfg.user;
-> +      environment.T3CODE_TELEMETRY_ENABLED = lib.mkDefault "false";
-
-telemetry disabled differs from packaging, upstream and home-manager module. (upstream defaults to enabled, both package and hm module don't touch it afaict)
-
-maintainers probably should decide on what to default to?
+Updated the PR to `1.2.1` (`48e7d6d`), and I'll keep it frozen at `1.2.1` until merge so review/build results stay valid. All CI checks are green and the earlier review requests (2-commit history and `finalAttrs.src.tag` changelog) remain resolved. Ready for final review and merge.
