@@ -1,18 +1,16 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opkssh: 0.17.0 -> 0.21.0
-Date: Wed, 25 Nov 2026 19:04:35 +0000
-Message-ID: <576169.r6063372560@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2026 19:27:47 +0000
+Message-ID: <576169.c7172329956@nixpkgs.nixlore.dev>
 In-Reply-To: <576169@nixpkgs.nixlore.dev>
 References: <576169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576169#pullrequestreview-6063372560
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576169#issuecomment-7172329956
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261125190435.GGC7BnzlNNAB6iaTvszlCAoxwUvD178A2_CU_WeSPvU@z>
+Message-ID: <20261125192747.Bgc73F6Bp2a3XfO8CMqW7-GAFwNFoVdLkk_yNM-M9Wo@z>
 
-Approved.
-
-Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>
+@sarcasticadmin you need to `@NixOS/nixpkgs-merge-bot merge`
