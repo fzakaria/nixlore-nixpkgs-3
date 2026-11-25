@@ -1,18 +1,20 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "NoobInTheNet" <NoobInTheNet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pgbackrest: 2.58.0 -> 2.60.2
-Date: Wed, 25 Nov 2026 09:04:33 +0000
-Message-ID: <589381.r6054596668@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2026 23:56:25 +0000
+Message-ID: <589381.c7178223950@nixpkgs.nixlore.dev>
 In-Reply-To: <589381@nixpkgs.nixlore.dev>
 References: <589381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589381#pullrequestreview-6054596668
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589381#issuecomment-7178223950
+X-GitHub-Login: NoobInTheNet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261125090433.8nTcxv_J5iG_1mjGqEYCA5Cvih1xS8NYxvvI0qZ9O40@z>
+Message-ID: <20261125235625.g6y-xPrjFGE2tyvN6lKXN2M4Vyka3NThIKXlRdFsxmw@z>
 
-Approved.
+Update to [my heads-up](https://github.com/NixOS/nixpkgs/pull/589381#issuecomment-7136537200): pgBackRest won't release the fix before its next patch release on 21 December. Its maintainer, advises staying on 2.58 for now, as 2.59 still has fallout ([his comment](https://github.com/pgbackrest/pgbackrest/pull/2927#issuecomment-7167459633)).
 
-Reviewed-by: zaninime <zaninime@users.noreply.github.com>
+Given that, and since 26.11 has branched with 2.58.0, would it make sense to keep this PR open and move it to the December release? Your build fixes should carry over as they are, and I'd be glad to test it on x86_64-linux, aarch64-linux and aarch64-darwin when it's out.
+
+@tcoenraad, happy to go with whatever you and the reviewers prefer 😄.
