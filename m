@@ -1,41 +1,24 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_7_4: init at 7.4
-Date: Mon, 21 Dec 2026 01:46:01 +0000
-Message-ID: <605308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] dnscrypt-proxy: 2.1.20 -> 2.1.22
+Date: Wed, 25 Nov 2026 23:34:09 +0000
+Message-ID: <593341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605308
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593341
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221014601.Adyyro0y3XuEu84lUTDfeeG5wQIKOxlH9sUlfRMjl8k@z>
+Message-ID: <20261125233409.I9Ej8U8BKoYWaFd19duAq5Jwz5bNm-XBpmudg9xNSOU@z>
 
-Some things to consider:
+### `dnscrypt-proxy`: 2.1.20 -> 2.1.22
 
-1. We should wait until the tarball is actually released. The hash here is computed in the following way:
-```bash
-git clone --no-checkout --depth 1 --branch v7.4 https://github.com/torvalds/linux linux
-git -C linux archive --prefix linux-7.4/ v7.4 | xz -6e > linux-7.4.tar.xz
-```
-2. Consider the new Kconfig options:
-  - [FUSE_VDAX](https://github.com/torvalds/linux/blob/v7.4/fs/fuse/Kconfig#L43): renamed from FUSE_DAX, which was on by default while FUSE_VDAX is disabled by default
-  - [PNFS_BLOCK_LAYOUT](https://github.com/torvalds/linux/blob/v7.4/fs/nfs/Kconfig#L127): no longer part of PNFS_BLOCK and now defaults to off
-  - [BT_HCIBTUSB_QCOM](https://github.com/torvalds/linux/blob/v7.4/drivers/bluetooth/Kconfig#L93): new; bluetooth on Qualcomm QCC2072
-  - [LEDS_TRIGGERS_HW_CHANGED](https://github.com/torvalds/linux/blob/v7.4/drivers/leds/trigger/Kconfig#L12): not sure if we should enable this, we enable LEDS_BRIGHTNESS_HW_CHANGED
-  - [NET_9P_VSOCK](https://github.com/torvalds/linux/blob/v7.4/net/9p/Kconfig#L35): 9p over vsock
-  - [ANDROID_BINDER_IPC_RUST](https://github.com/torvalds/linux/blob/v7.4/drivers/android/Kconfig#L4): replaces ANDROID_BINDERFS and ANDROID_BINDER_IPC
-  - [COREBOOT_FIRMWARE](https://github.com/torvalds/linux/blob/v7.4/drivers/firmware/coreboot/Kconfig#L2): renamed from GOOGLE_FIRMWARE
+- Now marked broken on Darwin as `TestUDPListenerReplySource` fails.
+- Added `meta.changelog`.
 
-Right now, the 7.4 Kconfig has the following changes with respect to 7.3:
-
-- ANDROID_BINDER_IPC_RUST is enabled by default, matching how ANDROID_BINDERFS was enabled by default
-- COREBOOT_FIRMWARE is enabled, renamed from GOOGLE_FIRMWARE
-- NET_9P_VSOCK is enabled: it's a small feature which can be useful for VMs on Hyper-V
-- LEDS_TRIGGERS_HW_CHANGED is enabled: it's supposed to default to LEDS_BRIGHTNESS_HW_CHANGED (which nixpkgs enables), but due to the 2-stage config setup we need to enable this option manually
-- BT_HCIBTUSB_QCOM is enabled: matches BT_HCIBTUSB_MTK
-- PNFS_BLOCK_LAYOUT is disabled: I assume upstream made this non-default for a reason. NFSv4 should be using SCSI.
-- FUSE_VDAX is disabled: Same as above
+Release:
+https://github.com/DNSCrypt/dnscrypt-proxy/releases/tag/2.1.22
+https://github.com/DNSCrypt/dnscrypt-proxy/releases/tag/2.1.21
 
 ## Things done
 
@@ -46,10 +29,10 @@ Right now, the 7.4 Kconfig has the following changes with respect to 7.3:
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -72,5 +55,5 @@ Right now, the 7.4 Kconfig has the following changes with respect to 7.3:
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/605308
+GitHub: https://github.com/NixOS/nixpkgs/pull/593341
 base-commit: 1455adddf67584694e26692fd7a87e4c5d779219
