@@ -1,58 +1,63 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] dnscrypt-proxy: 2.1.20 -> 2.1.21
-Date: Wed, 25 Nov 2026 23:34:09 +0000
-Message-ID: <593341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] dnscrypt-proxy: 2.1.20 -> 2.1.22
+Date: Wed, 25 Nov 2026 23:34:10 +0000
+Message-ID: <593341.patch.10a862a9830d@nixpkgs.nixlore.dev>
+In-Reply-To: <593341@nixpkgs.nixlore.dev>
+References: <593341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593341/commits/10a862a9830df93712be0b372d7c650525d911e9
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261125233409.keDIUkFIat-YSGWXOuwavkSlYiK2NijtAHEpKZOXMFc@z>
 
-### `dnscrypt-proxy`: 2.1.20 -> 2.1.21
-
-- Now marked broken on Darwin as `TestUDPListenerReplySource` fails.
-- Added `meta.changelog`.
+Patch updated to use a commit sha instead of main to prevent
+the pin breaking when Arch updates the hash, see #592807.
 
 Release:
+https://github.com/DNSCrypt/dnscrypt-proxy/releases/tag/2.1.22
 https://github.com/DNSCrypt/dnscrypt-proxy/releases/tag/2.1.21
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593341
-base-commit: 1455adddf67584694e26692fd7a87e4c5d779219
+ pkgs/by-name/dn/dnscrypt-proxy/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/dn/dnscrypt-proxy/package.nix b/pkgs/by-name/dn/dnscrypt-proxy/package.nix
+index 4d46cb5ce1d8..1780296cc4db 100644
+--- a/pkgs/by-name/dn/dnscrypt-proxy/package.nix
++++ b/pkgs/by-name/dn/dnscrypt-proxy/package.nix
+@@ -1,14 +1,14 @@
+ {
+   lib,
+-  buildGo127Module,
++  buildGoModule,
+   fetchFromGitHub,
+   fetchpatch,
+   nixosTests,
+ }:
+ 
+-buildGo127Module (finalAttrs: {
++buildGoModule (finalAttrs: {
+   pname = "dnscrypt-proxy";
+-  version = "2.1.20";
++  version = "2.1.22";
+ 
+   vendorHash = null;
+ 
+@@ -16,13 +16,13 @@ buildGo127Module (finalAttrs: {
+     owner = "DNSCrypt";
+     repo = "dnscrypt-proxy";
+     rev = finalAttrs.version;
+-    hash = "sha256-mNOtMC5GXIE/SSPNyuEBbXQvYj4vvVAc83cQ2jeT978=";
++    hash = "sha256-3iW+DVsd4/BtahRaUsSJF9xEH6kPvxXxT6cPrwupUA4=";
+   };
+ 
+   patches = [
+     (fetchpatch {
+-      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/dnscrypt-proxy/-/raw/main/0001-Make-configuration-file-hierarchy-compliant.patch";
+-      hash = "sha256-DDHDEd812ko7qYgu0zTn4toek9KZRVQEarxZIe1Mrcg=";
++      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/dnscrypt-proxy/-/raw/0589dd15bbc273b4f3340a9d4fa723dfa4b762f6/0001-Make-configuration-file-hierarchy-compliant.patch";
++      hash = "sha256-acq1U6weRDgn5l4nfnOMWjlOBV0d80Dk07J9lQKpG0w=";
+     })
+   ];
+ 
