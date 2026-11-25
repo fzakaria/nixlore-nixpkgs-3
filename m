@@ -1,18 +1,18 @@
-From: "NoobInTheNet" <NoobInTheNet@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pgbackrest: 2.58.0 -> 2.60.2
-Date: Tue, 24 Nov 2026 15:44:38 +0000
-Message-ID: <589381.c7136537200@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2026 09:04:33 +0000
+Message-ID: <589381.r6054596668@nixpkgs.nixlore.dev>
 In-Reply-To: <589381@nixpkgs.nixlore.dev>
 References: <589381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589381#issuecomment-7136537200
-X-GitHub-Login: NoobInTheNet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589381#pullrequestreview-6054596668
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261124154438.yhJhVDXDjWtAyF5v5_HcNYl0RnS7kW664M7dtexIY20@z>
+Message-ID: <20261125090433.ojgVZeGRBrxjskayi7Y_FqrHEopyVmLSQnvU81FMXvk@z>
 
-@tcoenraad @zaninime Heads-up: 2.59.0 introduced a regression for setups with several repositories and `archive-async`. While one repo fails, WAL stops reaching the healthy ones (pgbackrest/pgbackrest#2926). The fix is in pgbackrest/pgbackrest#2927, and I confirmed it works on Linux. No release yet.
+Approved.
 
-This shouldn't hold up this PR: 2.60.1 is fine for single-repo setups, and getting it in before the 26.11 branch-off is the best path. Once pgBackRest releases the fix, I'll open a follow-up bump and ask for a backport to `release-26.11`.
+Reviewed-by: zaninime <zaninime@users.noreply.github.com>
