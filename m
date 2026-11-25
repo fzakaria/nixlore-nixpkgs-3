@@ -1,59 +1,47 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chatgpt: 26.1218.51550 -> 26.1218.151242
-Date: Sat, 02 Jan 2027 04:12:05 +0000
-Message-ID: <610427.patch.436b01c28555@nixpkgs.nixlore.dev>
-In-Reply-To: <610427@nixpkgs.nixlore.dev>
-References: <610427@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.cattrs: fix tests with tomlkit 0.15.3
+Date: Wed, 25 Nov 2026 22:44:07 +0000
+Message-ID: <593327.patch.c1768fb16918@nixpkgs.nixlore.dev>
+In-Reply-To: <593327@nixpkgs.nixlore.dev>
+References: <593327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610427/commits/436b01c28555bd1382cb196078e0e6e89de32b34
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593327/commits/c1768fb16918a7fc86490de6bd6b517f4bc75302
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261125224407.CSqfKIU4oWwZAayUUpHcpIBu-g281st0v5gzBaDj2W4@z>
 
 ---
- pkgs/by-name/ch/chatgpt/source.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/cattrs/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/ch/chatgpt/source.json b/pkgs/by-name/ch/chatgpt/source.json
-index cd62e4dd420b..024dd3766787 100644
---- a/pkgs/by-name/ch/chatgpt/source.json
-+++ b/pkgs/by-name/ch/chatgpt/source.json
-@@ -1,16 +1,16 @@
- {
-   "aarch64-darwin": {
--    "version": "26.1218.51550",
-+    "version": "26.1218.151242",
-     "src": {
--      "url": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1218.51550.zip",
--      "hash": "sha256-yNrBLtT8K/uMuMTP/eYGkinxoecOw9b1UK/WIdwTKZs="
-+      "url": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1218.151242.zip",
-+      "hash": "sha256-yjfvdlgmB/HZDuTl0BqcGQ92SJSjfNhHSzVj0HxxN+4="
-     }
-   },
-   "aarch64-linux": {
--    "version": "26.1218.51550",
-+    "version": "26.1218.151242",
-     "src": {
--      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.51550_arm64.deb",
--      "hash": "sha256-te63elVq6DvFc+Ghx1bfHkoSbo0eNKuXd2iKXi7r7CY="
-+      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.151242_arm64.deb",
-+      "hash": "sha256-0JdX5eFmw6b7CtmsooBRnWwnrtGKMYn2rzA/SZq/MGc="
-     },
-     "primaryRuntime": {
-       "version": "26.1221.11919",
-@@ -21,10 +21,10 @@
-     }
-   },
-   "x86_64-linux": {
--    "version": "26.1218.51550",
-+    "version": "26.1218.151242",
-     "src": {
--      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.51550_amd64.deb",
--      "hash": "sha256-yyNjmfhOfHH1UHvzxfG+vtXh0j5pyUH/0zaJmgBEQgE="
-+      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.151242_amd64.deb",
-+      "hash": "sha256-NRQA3yY88sfuNZC4qz+c8Nu9gbzc9mUGlEERRDm13Nk="
-     },
-     "primaryRuntime": {
-       "version": "26.1221.11919",
+diff --git a/pkgs/development/python-modules/cattrs/default.nix b/pkgs/development/python-modules/cattrs/default.nix
+index 255ea87bec76..fa189f2fa13f 100644
+--- a/pkgs/development/python-modules/cattrs/default.nix
++++ b/pkgs/development/python-modules/cattrs/default.nix
+@@ -4,6 +4,7 @@
+   buildPythonPackage,
+   cbor2,
+   fetchFromGitHub,
++  fetchpatch,
+   hatchling,
+   hatch-vcs,
+   hypothesis,
+@@ -35,6 +36,15 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-i1C7TvtQhiEZPi4YELxPHkiz33nNw2rtgRTqs98PVlc=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "fix-string-enum-serialization-with-tomlkit-0.15.3.patch";
++      url = "https://github.com/python-attrs/cattrs/pull/843.patch";
++      excludes = [ "HISTORY.md" ];
++      hash = "sha256-PLSun+CdM0Rvla6HyXyVEmdygO3yaE2tSR/FAadifSs=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail "-l --benchmark-sort=fullname --benchmark-warmup=true --benchmark-warmup-iterations=5  --benchmark-group-by=fullname" ""
