@@ -1,66 +1,165 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kodi: 21.2 -> 22.0
-Date: Wed, 25 Nov 2026 07:58:47 +0000
-Message-ID: <592915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kodi: 21.3 -> 22.0a3
+Date: Wed, 25 Nov 2026 07:58:48 +0000
+Message-ID: <592915.patch.5fddaab5d4e6@nixpkgs.nixlore.dev>
+In-Reply-To: <592915@nixpkgs.nixlore.dev>
+References: <592915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592915/commits/5fddaab5d4e6ab78909aede7308f9557ad70612c
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261125075847.Pvi-Zfiq5J2ORcTN7P1y3KjJVOGMXrwfaocl8U1JGhU@z>
-
-## Things done
-
-This is a continuation of @aanderse's work in https://github.com/NixOS/nixpkgs/pull/450717, taking us all the way to Kodi 22.0rc2.
-
-- It's not a blocker, but it would also be nice to land this taglib update: <https://github.com/NixOS/nixpkgs/pull/519041#pullrequestreview-6053385377>
-- `ffmpeg` bumped from `6` to ~`7`~ ~`8`~ `9`: <https://kodi.tv/article/kodi-22-piers-rc-1/>
-- [pcre-cpp has been dropped](https://github.com/xbmc/xbmc/pull/24128)
-- [added exif2 as dependency](https://github.com/xbmc/xbmc/pull/24109)
-- [replaced rapidjson with nlohmann_json](https://github.com/xbmc/xbmc/pull/26612)
-- Various components now require meson/ninja, and the capitalization of their corresponding `*_URL` variables changed, such as `-Dlibdvdcss_URL` -> `-DLIBDVDCSS_URL`. For example, here's what happened with libdvdcss: https://github.com/xbmc/xbmc/commit/9370ea763c1cd2d47f85be897dee2bb1750115a2
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
+ .../addons/addon-update-script/default.nix    |  2 +-
+ pkgs/applications/video/kodi/unwrapped.nix    | 24 ++++++++++---------
+ pkgs/top-level/all-packages.nix               |  3 ---
+ 3 files changed, 14 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/592915
-base-commit: 4f97322be813edbe52ff87f9fd68d75ca1f19bbe
+diff --git a/pkgs/applications/video/kodi/addons/addon-update-script/default.nix b/pkgs/applications/video/kodi/addons/addon-update-script/default.nix
+index 9d48ae795867..326cc56d06af 100644
+--- a/pkgs/applications/video/kodi/addons/addon-update-script/default.nix
++++ b/pkgs/applications/video/kodi/addons/addon-update-script/default.nix
+@@ -10,7 +10,7 @@
+ { attrPath }:
+ 
+ let
+-  url = "http://mirrors.kodi.tv/addons/omega/addons.xml.gz";
++  url = "http://mirrors.kodi.tv/addons/piers/addons.xml.gz";
+   updateScript = writeShellScript "update.sh" ''
+     set -ex
+ 
+diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+index 8c38d3960c06..eeb5f4a201b5 100644
+--- a/pkgs/applications/video/kodi/unwrapped.nix
++++ b/pkgs/applications/video/kodi/unwrapped.nix
+@@ -18,6 +18,7 @@
+   boost,
+   avahi,
+   lame,
++  exiv2,
+   gettext,
+   pcre2,
+   yajl,
+@@ -37,7 +38,7 @@
+   alsa-lib,
+   libGLU,
+   libGL,
+-  ffmpeg,
++  ffmpeg_8,
+   fontconfig,
+   freetype,
+   ftgl,
+@@ -72,7 +73,7 @@
+   libcec_platform,
+   dcadec,
+   libuuid,
+-  libcrossguid,
++  crossguid,
+   libmicrohttpd,
+   bluez,
+   cacert,
+@@ -89,7 +90,7 @@
+   zlib,
+   flatbuffers,
+   fstrcmp,
+-  rapidjson,
++  nlohmann_json,
+   lirc,
+   mesa-gl-headers,
+   x11Support ? true,
+@@ -243,14 +244,14 @@ stdenv.mkDerivation (
+   in
+   {
+     pname = "kodi";
+-    version = "21.3";
+-    kodiReleaseName = "Omega";
++    version = "22.0a3";
++    kodiReleaseName = "Piers";
+ 
+     src = fetchFromGitHub {
+       owner = "xbmc";
+       repo = "xbmc";
+       rev = "${finalAttrs.version}-${finalAttrs.kodiReleaseName}";
+-      hash = "sha256-36wBAqGEDCRZ4t1ygTg03Pyk7Gg9quUTUGD3SBp6nCk=";
++      hash = "sha256-z9MnqMvo2jChmogYOmVz4D42NLgGbmjL19/sRs1AZSI=";
+     };
+ 
+     patches = [
+@@ -295,6 +296,7 @@ stdenv.mkDerivation (
+       python3Packages.python
+       boost
+       libmicrohttpd
++      exiv2
+       gettext
+       pcre2
+       yajl
+@@ -344,17 +346,17 @@ stdenv.mkDerivation (
+       libuuid
+       libxcrypt
+       libunistring
+-      libcrossguid
++      crossguid
+       libplist
+       bluez
+       glib
+       harfbuzz
+       lcms2
+       libpthread-stubs
+-      ffmpeg
++      ffmpeg_8.dev
+       flatbuffers
+       fstrcmp
+-      rapidjson
++      nlohmann_json
+       lirc
+       mesa-gl-headers
+ 
+@@ -444,7 +446,7 @@ stdenv.mkDerivation (
+       "-DGIT_VERSION=${finalAttrs.version}-${finalAttrs.kodiReleaseName}"
+       "-DENABLE_EVENTCLIENTS=ON"
+       "-DENABLE_INTERNAL_CROSSGUID=OFF"
+-      "-DENABLE_INTERNAL_RapidJSON=OFF"
++      "-DENABLE_INTERNAL_NLOHMANNJ=OFF"
+       "-DENABLE_OPTICAL=${if opticalSupport then "ON" else "OFF"}"
+       "-DENABLE_VDPAU=${if vdpauSupport then "ON" else "OFF"}"
+       "-DENABLE_CEC=${if cecSupport then "ON" else "OFF"}"
+@@ -537,7 +539,7 @@ stdenv.mkDerivation (
+ 
+     passthru = {
+       pythonPackages = python3Packages;
+-      ffmpeg = ffmpeg;
++      ffmpeg = ffmpeg_8;
+       kodi = finalAttrs.finalPackage;
+     };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2513ea78bce9..ab63d83a7d16 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8636,7 +8636,6 @@ with pkgs;
+   kodiPackages = recurseIntoAttrs (kodi.packages);
+ 
+   kodi = callPackage ../applications/video/kodi {
+-    ffmpeg = ffmpeg_6;
+     # JDK 11 has no riscv64 port.
+     jre_headless =
+       if lib.meta.availableOn stdenv.buildPlatform jdk11_headless then
+@@ -8646,7 +8645,6 @@ with pkgs;
+   };
+ 
+   kodi-wayland = callPackage ../applications/video/kodi {
+-    ffmpeg = ffmpeg_6;
+     # JDK 11 has no riscv64 port.
+     jre_headless =
+       if lib.meta.availableOn stdenv.buildPlatform jdk11_headless then
+@@ -8657,7 +8655,6 @@ with pkgs;
+   };
+ 
+   kodi-gbm = callPackage ../applications/video/kodi {
+-    ffmpeg = ffmpeg_6;
+     # JDK 11 has no riscv64 port.
+     jre_headless =
+       if lib.meta.availableOn stdenv.buildPlatform jdk11_headless then
