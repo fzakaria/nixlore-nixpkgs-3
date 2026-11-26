@@ -1,12 +1,12 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos/vscodium-server: init module
-Date: Thu, 26 Nov 2026 19:56:14 +0000
-Message-ID: <593801.patch.2bea42693e5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] vscodium-from-source: add auto-updater and prevent IFD
+Date: Thu, 26 Nov 2026 19:56:15 +0000
+Message-ID: <593801.patch.a5c79237cbc6@nixpkgs.nixlore.dev>
 In-Reply-To: <593801@nixpkgs.nixlore.dev>
 References: <593801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593801/commits/2bea42693e5f9321867a30b408024ff640aa7c4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593801/commits/a5c79237cbc6449680552ff9ea89b4727dd957ad
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,265 +14,172 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: pi agent, deepseek-v4.1-flash-1017
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../services/web-apps/vscodium-server.nix     | 239 ++++++++++++++++++
- 2 files changed, 240 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/vscodium-server.nix
+ .../vscode/update-vscodium-from-source.sh     | 47 +++++++++++++++++++
+ .../vscode/vscodium-from-source-meta.json     | 23 +++++++++
+ .../vscode/vscodium-from-source-stable.json   |  4 ++
+ .../editors/vscode/vscodium-from-source.nix   | 19 ++++----
+ 4 files changed, 84 insertions(+), 9 deletions(-)
+ create mode 100755 pkgs/applications/editors/vscode/update-vscodium-from-source.sh
+ create mode 100644 pkgs/applications/editors/vscode/vscodium-from-source-meta.json
+ create mode 100644 pkgs/applications/editors/vscode/vscodium-from-source-stable.json
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 149e80a60f7a..75c237395cf8 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1909,6 +1909,7 @@
-   ./services/web-apps/twenty.nix
-   ./services/web-apps/umami.nix
-   ./services/web-apps/vikunja.nix
-+  ./services/web-apps/vscodium-server.nix
-   ./services/web-apps/wakapi.nix
-   ./services/web-apps/wanderer.nix
-   ./services/web-apps/wealthfolio.nix
-diff --git a/nixos/modules/services/web-apps/vscodium-server.nix b/nixos/modules/services/web-apps/vscodium-server.nix
-new file mode 100644
-index 000000000000..1416a3be7c74
+diff --git a/pkgs/applications/editors/vscode/update-vscodium-from-source.sh b/pkgs/applications/editors/vscode/update-vscodium-from-source.sh
+new file mode 100755
+index 000000000000..c11b7588985c
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/vscodium-server.nix
-@@ -0,0 +1,239 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
++++ b/pkgs/applications/editors/vscode/update-vscodium-from-source.sh
+@@ -0,0 +1,47 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p bash cacert common-updater-scripts coreutils curl gnused jq nix nix-prefetch-github
 +
-+let
-+  cfg = config.services.vscodium-server;
-+  defaultUser = "vscodium-server";
-+  defaultGroup = defaultUser;
-+in
++set -euo pipefail
++
++scriptDir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
++attr=vscodiumFromSource
++
++latestVersion=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL https://api.github.com/repos/VSCodium/vscodium/releases/latest | jq -r .tag_name)
++currentVersion=$(nix-instantiate --eval -E "with import ./. {}; $attr.version" | tr -d '"')
++
++echo "latest  version: $latestVersion"
++echo "current version: $currentVersion"
++
++if [[ "$latestVersion" == "$currentVersion" ]]; then
++  echo "package is up-to-date"
++  exit 0
++fi
++
++tmp=$(mktemp -d)
++trap 'rm -rf "$tmp"' EXIT
++
++curl --fail --silent --show-error -L \
++  "https://raw.githubusercontent.com/VSCodium/vscodium/refs/tags/$latestVersion/upstream/stable.json" \
++  | jq --sort-keys . > "$tmp/stable.json"
++vscodeRev=$(jq -r .commit "$tmp/stable.json")
++
++curl --fail --silent --show-error -L \
++  "https://raw.githubusercontent.com/Microsoft/vscode/$vscodeRev/.npmrc" > "$tmp/npmrc"
++electronVersion=$(sed -nE 's/^target="?([0-9.]+)"?$/\1/p' "$tmp/npmrc")
++
++curl --fail --silent --show-error -L \
++  "https://raw.githubusercontent.com/Microsoft/vscode/$vscodeRev/product.json" \
++  | jq --arg electronVersion "$electronVersion" \
++    '{ electronVersion: $electronVersion, builtInExtensions: [ .builtInExtensions[] | { name, version, sha256, repo } ] }' \
++    > "$tmp/meta.json"
++
++srcHash=$(nix-prefetch-github --rev "$latestVersion" VSCodium vscodium | jq -r .hash)
++vscodeHash=$(nix-prefetch-github --rev "$vscodeRev" Microsoft vscode | jq -r .hash)
++
++update-source-version "$attr" "$latestVersion" "$srcHash"
++
++mv "$tmp/stable.json" "$scriptDir/vscodium-from-source-stable.json"
++mv "$tmp/meta.json" "$scriptDir/vscodium-from-source-meta.json"
++
++update-source-version "$attr" "" "$vscodeHash" --source-key=vscodeSrc --ignore-same-version --ignore-same-hash
++update-source-version "$attr" "" --source-key=npmCache --ignore-same-version
+diff --git a/pkgs/applications/editors/vscode/vscodium-from-source-meta.json b/pkgs/applications/editors/vscode/vscodium-from-source-meta.json
+new file mode 100644
+index 000000000000..38d9642ccc15
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/vscodium-from-source-meta.json
+@@ -0,0 +1,23 @@
 +{
-+  options =
-+    with lib;
-+    with types;
++  "electronVersion": "43.7.7",
++  "builtInExtensions": [
 +    {
-+      services.vscodium-server = {
-+        enable = mkEnableOption "vscodium-server";
-+
-+        binary = mkOption {
-+          type = str;
-+          default = "${pkgs.vscodiumFromSource.web}/bin/codium-server";
-+          defaultText = "\${pkgs.vscodiumFromSource.web}/bin/codium-server";
-+          description = ''
-+            VSCodium Web binary
-+          '';
-+        };
-+
-+        extraPackages = mkOption {
-+          default = [ ];
-+          description = ''
-+            Additional packages to add to the vscodium-server {env}`PATH`.
-+          '';
-+          example = literalExpression "[ pkgs.go ]";
-+          type = listOf package;
-+        };
-+
-+        extraEnvironment = mkOption {
-+          type = attrsOf str;
-+          description = ''
-+            Additional environment variables to pass to vscodium-server.
-+          '';
-+          default = { };
-+          example = {
-+            PKG_CONFIG_PATH = "/run/current-system/sw/lib/pkgconfig";
-+          };
-+        };
-+
-+        extraArguments = mkOption {
-+          default = [ ];
-+          description = ''
-+            Additional arguments to pass to vscodium-server.
-+          '';
-+          example = literalExpression ''[ "--log=info" ]'';
-+          type = listOf str;
-+        };
-+
-+        host = mkOption {
-+          default = "localhost";
-+          description = ''
-+            The host name or IP address the server should listen to.
-+          '';
-+          type = str;
-+        };
-+
-+        port = mkOption {
-+          default = 3000;
-+          description = ''
-+            The port the server should listen to. If 0 is passed a random free port is picked. If a range in the format num-num is passed, a free port from the range (end inclusive) is selected.
-+          '';
-+          type = port;
-+        };
-+
-+        user = mkOption {
-+          default = defaultUser;
-+          example = "yourUser";
-+          description = ''
-+            The user to run vscodium-server as.
-+            By default, a user named `${defaultUser}` will be created.
-+          '';
-+          type = str;
-+        };
-+
-+        group = mkOption {
-+          default = defaultGroup;
-+          example = "yourGroup";
-+          description = ''
-+            The group to run vscodium-server under.
-+            By default, a group named `${defaultGroup}` will be created.
-+          '';
-+          type = str;
-+        };
-+
-+        extraGroups = mkOption {
-+          default = [ ];
-+          description = ''
-+            An array of additional groups for the `${defaultUser}` user.
-+          '';
-+          example = [ "docker" ];
-+          type = listOf str;
-+        };
-+
-+        withoutConnectionToken = mkOption {
-+          default = false;
-+          description = ''
-+            Run without a connection token. Only use this if the connection is secured by other means.
-+          '';
-+          example = true;
-+          type = bool;
-+        };
-+
-+        socketPath = mkOption {
-+          default = null;
-+          example = "/run/vscodium/socket";
-+          description = ''
-+            The path to a socket file for the server to listen to.
-+          '';
-+          type = nullOr str;
-+        };
-+
-+        userDataDir = mkOption {
-+          default = null;
-+          description = ''
-+            Specifies the directory that user data is kept in. Can be used to open multiple distinct instances of Code.
-+          '';
-+          type = nullOr str;
-+        };
-+
-+        serverDataDir = mkOption {
-+          default = null;
-+          description = ''
-+            Specifies the directory that server data is kept in.
-+          '';
-+          type = nullOr str;
-+        };
-+
-+        extensionsDir = mkOption {
-+          default = null;
-+          description = ''
-+            Set the root path for extensions.
-+          '';
-+          type = nullOr str;
-+        };
-+
-+        telemetryLevel = mkOption {
-+          default = null;
-+          example = "crash";
-+          description = ''
-+            Sets the initial telemetry level. Valid levels are: 'off', 'crash', 'error' and 'all'.
-+          '';
-+          type = nullOr (enum [
-+            "off"
-+            "crash"
-+            "error"
-+            "all"
-+          ]);
-+        };
-+
-+        connectionToken = mkOption {
-+          default = null;
-+          example = "secret-token";
-+          description = ''
-+            A secret that must be included with all requests.
-+          '';
-+          type = nullOr str;
-+        };
-+
-+        connectionTokenFile = mkOption {
-+          default = null;
-+          description = ''
-+            Path to a file that contains the connection token.
-+          '';
-+          type = nullOr str;
-+        };
-+
-+      };
-+    };
-+
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.vscodium-server = {
-+      description = "VSCodium server";
-+      wantedBy = [ "multi-user.target" ];
-+      wants = [ "network-online.target" ];
-+      after = [ "network-online.target" ];
-+      path = cfg.extraPackages;
-+      environment = cfg.extraEnvironment;
-+      serviceConfig = {
-+        ExecStart = ''
-+          ${cfg.binary} \
-+            --host=${cfg.host} \
-+            --port=${toString cfg.port} \
-+        ''
-+        + lib.optionalString (cfg.telemetryLevel != null) ''
-+          --telemetry-level=${cfg.telemetryLevel} \
-+        ''
-+        + lib.optionalString (cfg.withoutConnectionToken) ''
-+          --without-connection-token \
-+        ''
-+        + lib.optionalString (cfg.socketPath != null) ''
-+          --socket-path=${cfg.socketPath} \
-+        ''
-+        + lib.optionalString (cfg.userDataDir != null) ''
-+          --user-data-dir=${cfg.userDataDir} \
-+        ''
-+        + lib.optionalString (cfg.serverDataDir != null) ''
-+          --server-data-dir=${cfg.serverDataDir} \
-+        ''
-+        + lib.optionalString (cfg.extensionsDir != null) ''
-+          --extensions-dir=${cfg.extensionsDir} \
-+        ''
-+        + lib.optionalString (cfg.connectionToken != null) ''
-+          --connection-token=${cfg.connectionToken} \
-+        ''
-+        + lib.optionalString (cfg.connectionTokenFile != null) ''
-+          --connection-token-file=${cfg.connectionTokenFile} \
-+        ''
-+        + lib.escapeShellArgs cfg.extraArguments;
-+        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-+        RuntimeDirectory = cfg.user;
-+        User = cfg.user;
-+        Group = cfg.group;
-+        Restart = "on-failure";
-+      };
-+    };
-+
-+    users.users."${cfg.user}" = {
-+      isNormalUser = true;
-+      description = "vscodium-server user";
-+      inherit (cfg) group;
-+      packages = cfg.extraPackages;
-+      inherit (cfg) extraGroups;
-+    };
-+
-+    users.groups."${defaultGroup}" = lib.mkIf (cfg.group == defaultGroup) { };
-+  };
-+
-+  meta.maintainers = [ ];
++      "name": "ms-vscode.js-debug-companion",
++      "version": "1.1.3",
++      "sha256": "7380a890787452f14b2db7835dfa94de538caf358ebc263f9d46dd68ac52de93",
++      "repo": "https://github.com/microsoft/vscode-js-debug-companion"
++    },
++    {
++      "name": "ms-vscode.js-debug",
++      "version": "1.140.0",
++      "sha256": "d535f02a47031671f8c988bb7e79d6fec1a881883d9c9fa15ff81f28eae98500",
++      "repo": "https://github.com/microsoft/vscode-js-debug"
++    },
++    {
++      "name": "ms-vscode.vscode-js-profile-table",
++      "version": "1.0.11",
++      "sha256": "a962a1e6a3baf74c9354b7f47fa96e6d6f0423a63bff55d7f976b6134a748ae9",
++      "repo": "https://github.com/microsoft/vscode-js-profile-visualizer"
++    }
++  ]
 +}
+diff --git a/pkgs/applications/editors/vscode/vscodium-from-source-stable.json b/pkgs/applications/editors/vscode/vscodium-from-source-stable.json
+new file mode 100644
+index 000000000000..489353b39936
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/vscodium-from-source-stable.json
+@@ -0,0 +1,4 @@
++{
++  "commit": "e646868227c3e3a9e3f24277c8c7220be42c0be7",
++  "tag": "1.143.1"
++}
+diff --git a/pkgs/applications/editors/vscode/vscodium-from-source.nix b/pkgs/applications/editors/vscode/vscodium-from-source.nix
+index a500eb4b8dae..bbc966b24125 100644
+--- a/pkgs/applications/editors/vscode/vscodium-from-source.nix
++++ b/pkgs/applications/editors/vscode/vscodium-from-source.nix
+@@ -41,6 +41,9 @@ stdenv.mkDerivation (
+   finalAttrs:
+   let
+ 
++    stableJson = lib.importJSON ./vscodium-from-source-stable.json;
++    productMeta = lib.importJSON ./vscodium-from-source-meta.json;
++
+     builtInExtensionVsix = lib.listToAttrs (
+       map (ext: {
+         name = ext.name;
+@@ -53,7 +56,7 @@ stdenv.mkDerivation (
+             toHashFormat = "sri";
+           };
+         };
+-      }) (lib.importJSON "${finalAttrs.vscodeSrc}/product.json").builtInExtensions
++      }) productMeta.builtInExtensions
+     );
+ 
+     # The `vscode-*-packing` gulp task assembles the desktop app by merging the
+@@ -62,11 +65,7 @@ stdenv.mkDerivation (
+     # gulp-vinyl-zip), so repackage the nixpkgs-provided Electron, instead of
+     # downloading the upstream prebuilt. ELECTRON_SKIP_BINARY_DOWNLOAD only
+     # covers the npm `electron` package and does not stop this path
+-    electronVersion = builtins.head (
+-      builtins.match ".*target=\"([0-9.]+)\".*" (
+-        builtins.replaceStrings [ "\n" ] [ " " ] (builtins.readFile "${finalAttrs.vscodeSrc}/.npmrc")
+-      )
+-    );
++    electronVersion = productMeta.electronVersion;
+     electronPlatform = if stdenv.hostPlatform.isDarwin then "darwin" else "linux";
+     electronArch =
+       {
+@@ -95,19 +94,19 @@ stdenv.mkDerivation (
+   in
+   {
+     pname = "vscodium";
+-    version = "1.143.17183";
++    version = "1.143.17232";
+ 
+     src = fetchFromGitHub {
+       owner = "VSCodium";
+       repo = "vscodium";
+       rev = finalAttrs.version;
+-      hash = "sha256-wzOie7h/jwJL/dnM1z7k0cz7rSATVCQ6nsuPjcx1NWs=";
++      hash = "sha256-4zKukdMZewlsQqEGXhI5goAv9vo5WMwEsVm18hFzzUs=";
+     };
+ 
+     vscodeSrc = fetchFromGitHub {
+       owner = "Microsoft";
+       repo = "vscode";
+-      rev = (lib.importJSON "${finalAttrs.src}/upstream/stable.json").commit;
++      rev = stableJson.commit;
+       hash = "sha256-GuR+613RHZ876yC1e1glj0TC+4syMDG0SV7IVKY7S+4=";
+     };
+ 
+@@ -524,6 +523,8 @@ stdenv.mkDerivation (
+ 
+     passthru = {
+       inherit electron;
++      inherit (finalAttrs) vscodeSrc npmCache;
++      updateScript = ./update-vscodium-from-source.sh;
+     };
+ 
+     meta = {
