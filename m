@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Santiago Fraire Willemoes" <santiwilly@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python3Packages.safety-schemas: 0.0.21 -> 0.0.22
-Date: Thu, 26 Nov 2026 14:41:14 +0000
-Message-ID: <593662.patch.dc57eeb8af5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] CONTRIBUTING: Use master to speedup fetch
+Date: Thu, 26 Nov 2026 14:41:15 +0000
+Message-ID: <593662.patch.e1bbd2e774b1@nixpkgs.nixlore.dev>
 In-Reply-To: <593662@nixpkgs.nixlore.dev>
 References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/dc57eeb8af5bc874e10f9ac1f822a4a79547ae54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/e1bbd2e774b13055cfb9e37ca74967b79356f2e6
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126144114.T_jzdbBqBOBL0uxB_QnhVqP9P5FeV83h9jVrJrnqhw0@z>
+Message-ID: <20261126144115.AxUoXvMKBQqrKcTe9AM8_jnScos30byFj6jty8Ej37g@z>
 
 ---
- pkgs/development/python-modules/safety-schemas/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ CONTRIBUTING.md | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/safety-schemas/default.nix b/pkgs/development/python-modules/safety-schemas/default.nix
-index 2643574b565a..2583a4c02b8e 100644
---- a/pkgs/development/python-modules/safety-schemas/default.nix
-+++ b/pkgs/development/python-modules/safety-schemas/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index 9692e1769d78..dac6bd82b943 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -47,7 +47,7 @@ This section describes how changes can be proposed with a pull request (PR).
  
- buildPythonPackage (finalAttrs: {
-   pname = "safety-schemas";
--  version = "0.0.21";
-+  version = "0.0.22";
-   pyproject = true;
+    ```bash
+    # Make sure you have the latest changes from upstream Nixpkgs
+-   git fetch upstream
++   git fetch upstream master
  
-   src = fetchPypi {
-     pname = "safety_schemas";
-     inherit (finalAttrs) version;
--    hash = "sha256-BrbSiUZK0VHDrbnoMe6jH5oigNC5vNN1A9uw0D00JfI=";
-+    hash = "sha256-TdTAFrwOTG6z6R4LuHkEy6wC+KVKgqG+OPzOIU3S31M=";
-   };
- 
-   postPatch = ''
+    # Create and switch to a new branch, based on the base branch in Nixpkgs
+    git switch --create update-hello upstream/master
+@@ -117,8 +117,9 @@ This section describes how changes can be proposed with a pull request (PR).
+    - If there are merge conflicts, you will have to [rebase the branch](https://git-scm.com/book/en/v2/Git-Branching-Rebasing) onto the current **base branch**.
+      Sometimes this can be done [on GitHub directly](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch#updating-your-pull-request-branch).
+      To rebase locally:
+-     ```
+-     git fetch upstream
++
++     ```bash
++     git fetch upstream master
+      git rebase upstream/master
+      git push --force-with-lease
+      ```
