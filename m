@@ -1,47 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.jsonschema-rs: 0.61.2 -> 0.63.2
-Date: Thu, 26 Nov 2026 14:40:43 +0000
-Message-ID: <593662.patch.f35965af7284@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] transfer-sh: 1.6.1 -> 1.7.0
+Date: Thu, 26 Nov 2026 14:40:44 +0000
+Message-ID: <593662.patch.c79ad66f4934@nixpkgs.nixlore.dev>
 In-Reply-To: <593662@nixpkgs.nixlore.dev>
 References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/f35965af72845955e51c4c5e2803a83f73ad9dc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/c79ad66f493485a9d3f65ca9794624924308334d
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126144043.X-loFZ7uMcp6FALn_Zu7YAfb9OjJ-hXzlGFQnnv4KIs@z>
+Message-ID: <20261126144044.ZA8vBut875osxmN8YuFl4y2N1uVhSQXxNswTA33pfiQ@z>
 
 ---
- pkgs/development/python-modules/jsonschema-rs/default.nix | 6 +++---
+ pkgs/by-name/tr/transfer-sh/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonschema-rs/default.nix b/pkgs/development/python-modules/jsonschema-rs/default.nix
-index e83746dfb656..2a3c1f9c7752 100644
---- a/pkgs/development/python-modules/jsonschema-rs/default.nix
-+++ b/pkgs/development/python-modules/jsonschema-rs/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/by-name/tr/transfer-sh/package.nix b/pkgs/by-name/tr/transfer-sh/package.nix
+index 8e99f9ffcd43..4c8b670de1c4 100644
+--- a/pkgs/by-name/tr/transfer-sh/package.nix
++++ b/pkgs/by-name/tr/transfer-sh/package.nix
+@@ -8,16 +8,16 @@
  
- buildPythonPackage rec {
-   pname = "jsonschema-rs";
--  version = "0.61.2";
-+  version = "0.63.2";
+ buildGoModule (finalAttrs: {
+   pname = "transfer-sh";
+-  version = "1.6.1";
++  version = "1.7.0";
  
-   pyproject = true;
- 
-@@ -21,12 +21,12 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "jsonschema_rs";
--    hash = "sha256-jqI2STRQwBPwldXU2dO45W+gFT+zBRB/mnE06ha89Ws=";
-+    hash = "sha256-lYJX9ISBasDCL8Git79eGfFyR7aHt+kBkRFJlZYOl2g=";
+   src = fetchFromGitHub {
+     owner = "dutchcoders";
+     repo = "transfer.sh";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-V8E6RwzxKB6KeGPer5074e7y6XHn3ZD24PQMwTxw5lQ=";
++    hash = "sha256-ktvmzIww9qHVnM85EDN/Z8x6zUzA/yfqI4u63y2rToc=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-nNu8ZJGRXyQ6I0INfKDWo7u/t9O0qrb//TRk0rfr0dQ=";
-+    hash = "sha256-jRP4HoSLetcfHc2L4AQU6/cTbothoM0cJqKAhmk9U78=";
-   };
+-  vendorHash = "sha256-C8ZfUIGT9HiQQiJ2hk18uwGaQzNCIKp/Jiz6ePZkgDQ=";
++  vendorHash = "sha256-nYvzJbfd48S/pMT8bxC2V1xTw6barllNEwcihmefyBM=";
  
-   nativeBuildInputs = with rustPlatform; [
+   passthru = {
+     tests = {
