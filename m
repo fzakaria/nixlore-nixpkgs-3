@@ -1,54 +1,42 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/systemd/coredump: use runCommand instead of substitute
-Date: Thu, 26 Nov 2026 20:21:33 +0000
-Message-ID: <593818.patch.06286ee69460@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] build-support/substitute: remove unused substitute-all.sh script
+Date: Thu, 26 Nov 2026 20:21:34 +0000
+Message-ID: <593818.patch.36481a53cd29@nixpkgs.nixlore.dev>
 In-Reply-To: <593818@nixpkgs.nixlore.dev>
 References: <593818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593818/commits/06286ee694602248639009fd84380be6bd9f4eed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593818/commits/36481a53cd29bcd05742cce3695cb89e60ec82d9
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/system/boot/systemd/coredump.nix  | 25 +++++++++++--------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+ pkgs/build-support/substitute/substitute-all.sh | 17 -----------------
+ 1 file changed, 17 deletions(-)
+ delete mode 100644 pkgs/build-support/substitute/substitute-all.sh
 
-diff --git a/nixos/modules/system/boot/systemd/coredump.nix b/nixos/modules/system/boot/systemd/coredump.nix
-index 99b37c0ae497..3e23b65870e4 100644
---- a/nixos/modules/system/boot/systemd/coredump.nix
-+++ b/nixos/modules/system/boot/systemd/coredump.nix
-@@ -67,17 +67,20 @@ in
-           # the path to `systemd` with a symlink that has a constant-length path.
-           #
-           # See: https://github.com/NixOS/nixpkgs/issues/213408
--          pkgs.substitute {
--            src = "${systemd}/example/sysctl.d/50-coredump.conf";
--            substitutions = [
--              "--replace-fail"
--              "${systemd}"
--              "${pkgs.symlinkJoin {
--                name = "systemd";
--                paths = [ systemd ];
--              }}"
--            ];
--          };
-+          pkgs.runCommand "50-coredump.conf"
-+            {
-+              strictDeps = true;
-+              __structuredAttrs = true;
-+            }
-+            ''
-+              substitute "${systemd}/example/sysctl.d/50-coredump.conf" $out \
-+                --replace-fail "${systemd}" "${
-+                  pkgs.symlinkJoin {
-+                    name = "systemd";
-+                    paths = [ systemd ];
-+                  }
-+                }"
-+            '';
-       };
- 
-       users.users.systemd-coredump = {
+diff --git a/pkgs/build-support/substitute/substitute-all.sh b/pkgs/build-support/substitute/substitute-all.sh
+deleted file mode 100644
+index cffba925ce82..000000000000
+--- a/pkgs/build-support/substitute/substitute-all.sh
++++ /dev/null
+@@ -1,17 +0,0 @@
+-eval "$preInstall"
+-
+-args=
+-
+-target=$out
+-if test -n "$dir"; then
+-    target=$out/$dir/$name
+-    mkdir -p $out/$dir
+-fi
+-
+-substituteAll $src $target
+-
+-if test -n "$isExecutable"; then
+-    chmod +x $target
+-fi
+-
+-eval "$postInstall"
