@@ -1,46 +1,39 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] miniflux: 2.3.5 -> 2.3.6
-Date: Thu, 26 Nov 2026 14:40:54 +0000
-Message-ID: <593662.patch.edab2caa9406@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] valhalla: 3.9.1 -> 3.9.3
+Date: Thu, 26 Nov 2026 14:40:55 +0000
+Message-ID: <593662.patch.3e892f56bb14@nixpkgs.nixlore.dev>
 In-Reply-To: <593662@nixpkgs.nixlore.dev>
 References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/edab2caa9406790c4b55d000301d702cd4c48718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/3e892f56bb14b71f88ae26a21071c5fef4da3132
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126144054.0VpsW4-qor39UDBUzOpxmqPjPCrDJmzGZ0bwRuKz8-I@z>
+Message-ID: <20261126144055.lsqvsgLfGcaVINzwXgO_J2atnnCB36E_ltPHV5X8Iq4@z>
 
-Diff: https://github.com/miniflux/v2/compare/2.3.5...2.3.6
-
-Changelog: https://miniflux.app/releases/2.3.6.html
 ---
- pkgs/by-name/mi/miniflux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/va/valhalla/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mi/miniflux/package.nix b/pkgs/by-name/mi/miniflux/package.nix
-index 12ed9213ae46..1de1340ec2ed 100644
---- a/pkgs/by-name/mi/miniflux/package.nix
-+++ b/pkgs/by-name/mi/miniflux/package.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/by-name/va/valhalla/package.nix b/pkgs/by-name/va/valhalla/package.nix
+index 559dc1e6725f..9abc121cd576 100644
+--- a/pkgs/by-name/va/valhalla/package.nix
++++ b/pkgs/by-name/va/valhalla/package.nix
+@@ -30,13 +30,13 @@
  
- buildGoModule (finalAttrs: {
-   pname = "miniflux";
--  version = "2.3.5";
-+  version = "2.3.6";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "valhalla";
+-  version = "3.9.1";
++  version = "3.9.3";
  
    src = fetchFromGitHub {
-     owner = "miniflux";
-     repo = "v2";
+     owner = "valhalla";
+     repo = "valhalla";
      tag = finalAttrs.version;
--    hash = "sha256-qia5Xnmku0w6o2UVfxKvAHicF/1pAKcXIfQf8A/wmVM=";
-+    hash = "sha256-bNy2ARqMTWJBjbEm/8ioJ0EQHPN8UKbWChP3VU/ETO0=";
+-    hash = "sha256-qgp4lkZ414fe5/X88e8po3ynygcoUN3UM+R1hbz00WY=";
++    hash = "sha256-lrt1dDAOUkHstmc+PlF2zhy+AEAtmr57Vvj+9w1mXU8=";
+     fetchSubmodules = true;
    };
- 
--  vendorHash = "sha256-st4lJ12JwHv1AwxNEEzus+8GkDn5C3bmBJjJtzVt1v0=";
-+  vendorHash = "sha256-LaDqhRy/f9psuOXSLvl0kFOAiaBsIMBoNZsNUKDvYBw=";
- 
-   nativeBuildInputs = [ installShellFiles ];
  
