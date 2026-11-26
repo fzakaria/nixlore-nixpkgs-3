@@ -1,54 +1,65 @@
-From: "whispers" <vcs@whispers.systems>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] lixPackageSets.*.nix-eval-jobs: remove trivial conditionals
-Date: Tue, 15 Dec 2026 22:23:42 +0000
-Message-ID: <602979.patch.ced85e1fb558@nixpkgs.nixlore.dev>
-In-Reply-To: <602979@nixpkgs.nixlore.dev>
-References: <602979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] heroic-unwrapped: 2.22.4 -> 3.0.0-beta.3
+Date: Thu, 26 Nov 2026 01:44:58 +0000
+Message-ID: <593389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602979/commits/ced85e1fb5580cea599663387db2843d3236c3ec
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593389
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261126014458.BM6QSP1Zn4FpDX8ZXG4aBSQfKrrJ1dumkE_NtnkX_R8@z>
+
+Depends on: https://github.com/NixOS/nixpkgs/pull/593344 & https://github.com/NixOS/nixpkgs/pull/593374
+
+Draft until those are merged. Intention is to rebase & merge this when 3.0.0 final is out.
+
+Unsure on dropping the Heroic specific comet, but it looks like they'll be kept up to date now. We can revert if that's not the case.
+
+Changelog: https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/tag/v3.0.0-beta.3
+Diff: https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/compare/v2.22.4...v3.0.0-beta.3
+
+- New support added for itch.io & Steam with `butler` and `aurelia` respectively.
+
+In my testing, all is good. However, something to take note of is Steam games through Heroic do not use umu, so I've taken the common Wine deps from Lutris and added them to the wrapper. When you don't have Steam running, Heroic automatically defaults to 'Auto (No Steam)', so it tries to launch games without it. That's where I noticed errors of missing FreeType & GnuTLS. My understanding so far is just keep Steam running if you want to play them through Heroic as the autodetection is weird and you're seamlessly crossing between 'host' and 'Steam runtime container' without knowing it.
+
+Steam & Itch games work, Zoom games do not, but that's a preexisting issue. Everything else is working, as far as I can tell.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../package-management/lix/common-nix-eval-jobs.nix  | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/tools/package-management/lix/common-nix-eval-jobs.nix b/pkgs/tools/package-management/lix/common-nix-eval-jobs.nix
-index b43526bcc264..50d156d4e5fe 100644
---- a/pkgs/tools/package-management/lix/common-nix-eval-jobs.nix
-+++ b/pkgs/tools/package-management/lix/common-nix-eval-jobs.nix
-@@ -24,13 +24,11 @@ stdenv.mkDerivation {
-   pname = "nix-eval-jobs";
-   version = "${version}${suffix}";
-   inherit src patches;
--  sourceRoot = if lib.versionAtLeast version "2.93" then "source/subprojects/nix-eval-jobs" else null;
-+  sourceRoot = "source/subprojects/nix-eval-jobs";
-   buildInputs = [
-     nlohmann_json
-     lix
-     boost
--  ]
--  ++ lib.optionals (lib.versionAtLeast version "2.93") [
-     capnproto
-   ];
-   nativeBuildInputs = [
-@@ -56,15 +54,9 @@ stdenv.mkDerivation {
-   meta = {
-     description = "Hydra's builtin `hydra-eval-jobs` as a standalone tool";
-     mainProgram = "nix-eval-jobs";
--    homepage =
--      # Starting with 2.93, `nix-eval-jobs` lives in the `lix` repository.
--      if lib.versionAtLeast version "2.93" then
--        "https://git.lix.systems/lix-project/lix/src/branch/main/subprojects/nix-eval-jobs"
--      else
--        "https://git.lix.systems/lix-project/nix-eval-jobs";
-+    homepage = "https://git.lix.systems/lix-project/lix/src/branch/main/subprojects/nix-eval-jobs";
-     license = lib.licenses.gpl3;
-     teams = [ lib.teams.lix ];
-     platforms = lib.platforms.unix;
--    broken = lib.versionOlder version "2.94" && stdenv.hostPlatform.isStatic;
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/593389
+base-commit: 0c903b320ec5a9fd16303b897e7a0b92a6b36ffd
