@@ -1,37 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] flix: 0.80.0 -> 0.81.0
-Date: Thu, 26 Nov 2026 14:40:40 +0000
-Message-ID: <593662.patch.cd8d2f329b76@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.langchain-fireworks: 1.7.3 -> 1.8.0
+Date: Thu, 26 Nov 2026 14:40:41 +0000
+Message-ID: <593662.patch.50472c78ec17@nixpkgs.nixlore.dev>
 In-Reply-To: <593662@nixpkgs.nixlore.dev>
 References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/cd8d2f329b76050dc363316729e104e0142a86fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/50472c78ec1756a468aac21870ce8a4037dc4bca
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126144040.FP9HABrkPfVMNQbsYi9k6q_QY3N0NMT-iZ8rYxCEiVY@z>
+Message-ID: <20261126144041.MAlgTCE9yEEHy-ic4ngPzeebQ6L_jNNIPzHkREJ6mHI@z>
 
 ---
- pkgs/by-name/fl/flix/package.nix | 4 ++--
+ .../python-modules/langchain-fireworks/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fl/flix/package.nix b/pkgs/by-name/fl/flix/package.nix
-index f38ab9deba0f..311685214c45 100644
---- a/pkgs/by-name/fl/flix/package.nix
-+++ b/pkgs/by-name/fl/flix/package.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/langchain-fireworks/default.nix b/pkgs/development/python-modules/langchain-fireworks/default.nix
+index cc7e0610a3df..05d6d34b44df 100644
+--- a/pkgs/development/python-modules/langchain-fireworks/default.nix
++++ b/pkgs/development/python-modules/langchain-fireworks/default.nix
+@@ -24,14 +24,14 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "flix";
--  version = "0.80.0";
-+  version = "0.81.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "langchain-fireworks";
+-  version = "1.7.3";
++  version = "1.8.0";
+   pyproject = true;
  
-   src = fetchurl {
-     url = "https://github.com/flix/flix/releases/download/v${version}/flix.jar";
--    sha256 = "sha256-Dp3sHpMHGtpeq6Lhh0mfCIC1dOfk72KTfW8xxmHB/aA=";
-+    sha256 = "sha256-itwg1g4qYieqFneCRIAy6xeoe1WRr3pAwY8yiXMsm3Q=";
+   src = fetchFromGitHub {
+     owner = "langchain-ai";
+     repo = "langchain";
+     tag = "langchain-fireworks==${finalAttrs.version}";
+-    hash = "sha256-ylAEmkwQ89xFhDyBnGrKJoYAhiZydQgJD3iVpadsOWU=";
++    hash = "sha256-HdvLQHazyvh9E0EGnX6GPAVFTiW6FDpsRQO7fTqc3ZE=";
    };
  
-   dontUnpack = true;
+   sourceRoot = "${finalAttrs.src.name}/libs/partners/fireworks";
