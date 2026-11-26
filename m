@@ -1,139 +1,111 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] heroic-unwrapped: 2.22.4 -> 3.0.0-beta.3
-Date: Thu, 26 Nov 2026 01:44:59 +0000
-Message-ID: <593389.patch.2337ed0e7070@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] comet-gog{,_heroic}: drop heroic version pin
+Date: Thu, 26 Nov 2026 01:45:00 +0000
+Message-ID: <593389.patch.0156bcd5839c@nixpkgs.nixlore.dev>
 In-Reply-To: <593389@nixpkgs.nixlore.dev>
 References: <593389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593389/commits/2337ed0e7070e7da572ccbd714a279716231e221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593389/commits/0156bcd5839cdfa791f343fac5d0230aec4262bb
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126014459.wClnRT9tIpHgQ_0Hw0RRNh0BeNqS4zoc4W6Q_L8tvUQ@z>
+Message-ID: <20261126014500.IsvHDVdPymcCTdCMt7tW5NQN0je1tMUjl75uwWoQtrs@z>
 
-Changelog: https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/tag/v3.0.0-beta.3
 ---
- pkgs/by-name/he/heroic-unwrapped/package.nix | 39 ++++++++++++++------
- 1 file changed, 28 insertions(+), 11 deletions(-)
+ pkgs/by-name/co/comet-gog/package.nix | 29 ++++++++-------------------
+ pkgs/top-level/aliases.nix            |  1 +
+ pkgs/top-level/all-packages.nix       |  2 --
+ 3 files changed, 9 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/by-name/he/heroic-unwrapped/package.nix b/pkgs/by-name/he/heroic-unwrapped/package.nix
-index 2cd14b02baa4..a29fd0142138 100644
---- a/pkgs/by-name/he/heroic-unwrapped/package.nix
-+++ b/pkgs/by-name/he/heroic-unwrapped/package.nix
-@@ -12,14 +12,18 @@
-   nodejs,
-   makeWrapper,
-   desktop-file-utils,
+diff --git a/pkgs/by-name/co/comet-gog/package.nix b/pkgs/by-name/co/comet-gog/package.nix
+index 5f4bcc1fca56..6467cbb6b365 100644
+--- a/pkgs/by-name/co/comet-gog/package.nix
++++ b/pkgs/by-name/co/comet-gog/package.nix
+@@ -1,6 +1,4 @@
+ {
+-  comet-gog_kind ? "latest",
+-
+   lib,
+   stdenv,
+   rustPlatform,
+@@ -9,38 +7,22 @@
+   pkg-config,
+   sqlite,
+   aws-lc,
 +  versionCheckHook,
-   writableTmpDirAsHomeHook,
  
-   # Electron updates can break Heroic, so try to use same version as upstream.
-   # If the used electron version is higher than upstream's then the node-abi package might need to be updated
--  electron_43,
-+  # Electron version: devDependencies.electron in upstream package.json
-+  electron_45,
+   meson,
+   ninja,
+   pkgsCross,
+ }:
  
-   # Helper versions: RELEASE_TAGS in upstream meta/downloadHelperBinaries.ts
--  comet-gog_heroic,
-+  aurelia,
-+  butler,
-+  comet-gog,
-   gogdl,
-   legendary-gl,
-   nile,
-@@ -29,7 +33,7 @@
+-let
+-  versionInfoTable = {
+-    "latest" = {
+-      version = "0.4.1";
+-      srcHash = "sha256-NK3td9huujLM2sSU/gMPV0Bak+i+6BDwre/z/JNlR1M=";
+-      cargoHash = "sha256-iOG52ZT1oRjqUVd81UhRdXUgDkIky0qrboZfVJjuoSk=";
+-    };
+-    # version pin that is compatible with heroic
+-    "heroic" = {
+-      version = "0.2.0";
+-      srcHash = "sha256-LAEt2i/SRABrz+y2CTMudrugifLgHNxkMSdC8PXYF0E=";
+-      cargoHash = "sha256-SvDE+QqaSK0+4XgB3bdmqOtwxBDTlf7yckTR8XjmMXc=";
+-    };
+-  };
+-
+-  versionInfo = versionInfoTable.${comet-gog_kind};
+-in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "comet-gog";
+-  inherit (versionInfo) version cargoHash;
++  version = "0.4.1";
  
- let
-   pnpm = pnpm_12;
--  electron = electron_43;
-+  electron = electron_45;
-   appId = "com.heroicgameslauncher.hgl";
- 
-   epic-integration = callPackage ./epic-integration.nix { };
-@@ -38,7 +42,9 @@ let
-   helpersDir = "$out/share/heroic/resources/app.asar.unpacked/build/bin";
-   linuxHelpersDir = "${helpersDir}/${stdenv.hostPlatform.node.arch}/linux";
-   linuxHelpers = lib.concatMapStringsSep " " lib.getExe [
--    comet-gog_heroic
-+    aurelia
-+    butler
-+    comet-gog
-     gogdl
-     legendary-gl
-     nile
-@@ -47,7 +53,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "heroic-unwrapped";
--  version = "2.22.4";
-+  version = "3.0.0-beta.3";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -56,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "Heroic-Games-Launcher";
-     repo = "HeroicGamesLauncher";
+   src = fetchFromGitHub {
+     owner = "imLinguin";
+     repo = "comet";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-3P2u2Pzle3KpYPehfJXGrqg3OAxUrTIlUH3yiWBDPpg=";
-+    hash = "sha256-lhNjsCrr6c1ZuPNq+MdnAkpQbKgCQFEYC95kaPV94us=";
+-    hash = versionInfo.srcHash;
++    hash = "sha256-NK3td9huujLM2sSU/gMPV0Bak+i+6BDwre/z/JNlR1M=";
+     fetchSubmodules = true;
    };
  
-   pnpmDeps = fetchPnpmDeps {
-@@ -66,8 +72,8 @@ stdenv.mkDerivation (finalAttrs: {
-       src
-       ;
-     inherit pnpm;
--    fetcherVersion = 4;
--    hash = "sha256-ffvwX+R4b8VezeJiKR9k3kRhf2tVXTUGUFw606lKL9A=";
-+    fetcherVersion = 5;
-+    hash = "sha256-BtIjpg2H+CqvaL/T9O0uCx+wn2ZSGmXJQ9NxdrJIOfQ=";
-   };
- 
-   patches = [
-@@ -76,6 +82,13 @@ stdenv.mkDerivation (finalAttrs: {
-     ./fix-notification-name.patch
+@@ -63,6 +45,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     sqlite
    ];
  
-+  postPatch = ''
-+    substituteInPlace src/frontend/screens/Game/GameSubMenu/__tests__/GameSubMenu.test.tsx \
-+      --replace-fail "frontend/helpers/steamPrefix" "common/steamPrefix"
-+    substituteInPlace src/frontend/screens/Settings/sections/LogSettings/__tests__/LogSettings.test.tsx \
-+      --replace-fail "sideloadedLibrary: []" "humbleBundle: { library: [] }, sideloadedLibrary: []"
-+  '';
++  cargoHash = "sha256-iOG52ZT1oRjqUVd81UhRdXUgDkIky0qrboZfVJjuoSk=";
 +
-   nativeBuildInputs = [
-     nodejs
-     pnpmConfigHook
-@@ -116,6 +129,9 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postCheck
-   '';
- 
 +  doInstallCheck = true;
 +  nativeInstallCheckInputs = [ versionCheckHook ];
 +
-   installPhase = ''
-     runHook preInstall
+   passthru.dummy-service = stdenv.mkDerivation {
+     pname = "galaxy-dummy-service";
+     inherit (finalAttrs) version src;
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 4ffc1b3f86b0..7289a4cc9b35 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -632,6 +632,7 @@ mapAliases {
+   collada2gltf = throw "collada2gltf has been removed from Nixpkgs, as it has been unmaintained upstream for 5 years and does not build with supported GCC versions"; # Added 2025-08-08
+   colloid-kde = throw "'colloid-kde' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
+   colorstorm = throw "'colorstorm' has been removed because it was unmaintained in nixpkgs and upstream was rewritten."; # Added 2025-06-15
++  comet-gog_heroic = throw "'comet-gog_heroic' has been removed, as Heroic now uses 'comet-gog'"; # Added 2026-11-25
+   commonsBcel = warnAlias "'commonsBcel' has been renamed to 'commons-bcel'" commons-bcel; # Added 2026-02-08
+   commonsBsf = warnAlias "'commonsBsf' has been renamed to 'commons-bsf'" commons-bsf; # Added 2026-02-08
+   commonsCompress = warnAlias "'commonsCompress' has been renamed to 'commons-compress'" commons-compress; # Added 2026-02-08
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 98b7cc9dcdcc..dfab288351a0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1744,8 +1744,6 @@ with pkgs;
  
-@@ -132,8 +148,9 @@ stdenv.mkDerivation (finalAttrs: {
-       --set-key=Exec --set-value="heroic %u" \
-       --set-key=StartupWMClass --set-value=${appId} \
-       flatpak/${appId}.desktop
--    install -Dm644 src/frontend/assets/heroic-icon.svg $out/share/icons/hicolor/scalable/apps/${appId}.svg
--    install -Dm644 flatpak/${appId}.png $out/share/icons/hicolor/128x128/apps/${appId}.png
-+    for icon in public/icons/*.png; do
-+      install -Dm644 $icon $out/share/icons/hicolor/$(basename $icon .png)/apps/${appId}.png
-+    done
+   cmdpack = callPackages ../tools/misc/cmdpack { };
  
-     # Replace the bundled helper binaries with ours.
-     rm -r ${helpersDir}
-@@ -142,7 +159,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # Copied, not symlinked, so Windows programs under Wine/Proton aren't confused.
-     cp -t ${helpersDir}/x64/win32 \
--      ${comet-gog_heroic.dummy-service}/GalaxyCommunication.exe \
-+      ${comet-gog.dummy-service}/GalaxyCommunication.exe \
-       ${epic-integration}/EpicGamesLauncher.exe
-   '';
- 
+-  comet-gog_heroic = callPackage ../by-name/co/comet-gog/package.nix { comet-gog_kind = "heroic"; };
+-
+   # The `coreutils` package (in pkgs/by-name) is built with dependencies from
+   # bootstrapping. We cannot override it for `coreutils-full`, because that
+   # pulls in openssl from the previous stage as well.
