@@ -1,57 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kicad-testing-small: 10.0-2026-11-20 -> 10.0-2026-12-15
-Date: Wed, 25 Nov 2026 05:35:32 +0000
-Message-ID: <592833.patch.b8648c9d34ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad-testing-small: 10.0-2026-11-20 -> 10.0-2026-12-15
+Date: Thu, 26 Nov 2026 03:07:12 +0000
+Message-ID: <592833.c7181412192@nixpkgs.nixlore.dev>
 In-Reply-To: <592833@nixpkgs.nixlore.dev>
 References: <592833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592833/commits/b8648c9d34ee5a48835f591c4221e20fdb57ae90
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592833#issuecomment-7181412192
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261126030712.GDD7HaQHrN-FFmFBX-_lFh5m9W654ZwV-ZDZHHbhdjo@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+
+Command: `nixpkgs-review pr 592833`
+Commit: [`a1b11acc48d49895d29df6d6cfdbffb3a532d0c3`](https://github.com/NixOS/nixpkgs/commit/a1b11acc48d49895d29df6d6cfdbffb3a532d0c3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a1b11acc48d49895d29df6d6cfdbffb3a532d0c3..pull/592833/head))
+Merge: [`b31a8e7c2169a6da4630129ff089f8c7fc509ce4`](https://github.com/NixOS/nixpkgs/commit/b31a8e7c2169a6da4630129ff089f8c7fc509ce4)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45737677407/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/qnah8v3ny3lj69i8s0wmkki7r8pb47y8-kicad-testing-10.0-2026-11-21 \
+  /nix/store/55kkz65ami3m9lmpzlwk1cpj6py9hy5i-kicad-testing-small-10.0-2026-11-21
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/58j04gzpzfbvcpl0giyswkmh0d8y6qdh-kicad-testing-small-10.0-2026-11-21 \
+  /nix/store/7rq1xjria25y42j571jf5mc7xgnjrqs4-kicad-testing-10.0-2026-11-21
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kicad-testing-small
+- kicad-testing
 
 ---
- pkgs/by-name/ki/kicad/versions.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/ki/kicad/versions.nix b/pkgs/by-name/ki/kicad/versions.nix
-index 8cc3ae4076af..80098ba0e5d9 100644
---- a/pkgs/by-name/ki/kicad/versions.nix
-+++ b/pkgs/by-name/ki/kicad/versions.nix
-@@ -25,23 +25,23 @@
-   };
-   "kicad-testing" = {
-     kicadVersion = {
--      version = "10.0-2026-11-20";
-+      version = "10.0-2026-12-15";
-       src = {
--        rev = "8d1aa23b624f170f762f012e732170313e74a901";
--        sha256 = "136f6dccz6f8ak26j0h5q89rq9nxllm9q5gp5drk8n410hnmszbg";
-+        rev = "04bc6739bee6beb625473a42311294076838bcb3";
-+        sha256 = "0mn8g7y6pggbynbhkghs5wrg6mpzp0d13jzq7hg3aq2v1n02k24y";
-       };
-     };
-     libVersion = {
--      version = "10.0-2026-11-20";
-+      version = "10.0-2026-12-15";
-       libSources = {
--        symbols.rev = "402e704beb3ed5d6d15f689d31a3273fdce7240f";
--        symbols.sha256 = "043jj2wadj5w9f0w9rh3fr2c36cf5alb4qyd16x8gr9h87v7grg1";
--        templates.rev = "8adfc177a031f82bd3a6ad20aa08c68f7ab0a06b";
-+        symbols.rev = "9cadaba5b0e1e2cb930d345b04ff95c14cea961d";
-+        symbols.sha256 = "1w41y51znq0dqvvl6hknvc1bmr1whf0q3lhyih97zm49nmvz410v";
-+        templates.rev = "efba354770a1c00e1e4d4f5216a03831c358f918";
-         templates.sha256 = "0zs29zn8qjgxv0w1vyr8yxmj02m8752zagn4vcraqgik46dwg2id";
--        footprints.rev = "99694033651ae651ef44771b0755ebb4c81d63b9";
--        footprints.sha256 = "16fjhdnzwigabr8kh0cm1kgxqy8hcmzdkmaayzb18y1fcax7fda1";
--        packages3d.rev = "52b42dcd8b733a0ac3f1630343058f235e93a3bb";
--        packages3d.sha256 = "10ipxri2qxjhsd1rhy8q9mra8ws5545bb7prniw8wyinxg2s8v7f";
-+        footprints.rev = "00895ad91daaad4927cd5e4ac2b8f36ff251f2f6";
-+        footprints.sha256 = "0qiql3ih53gr69id4s49f927vcnx8wxn0zg2d3ccl2qghfdjwkk4";
-+        packages3d.rev = "c2c18beda8d5077a610b6b5d9c21f0a245a0eb9b";
-+        packages3d.sha256 = "0q01c2zxsbrlwq3naz77axbi41a1z4imscv9q09j81wbmvb8kl06";
-       };
-     };
-   };
+  :white_check_mark: 2 packages built:
+
+- kicad-testing-small
+- kicad-testing
