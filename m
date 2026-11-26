@@ -1,36 +1,36 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] dart.flutter-secure-storage-linux: enable strictDeps, enable structuredAttrs
-Date: Thu, 26 Nov 2026 14:41:20 +0000
-Message-ID: <593662.patch.1986fd13acb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] dart.super_native_extensions: enable strictDeps, structuredAttrs
+Date: Thu, 26 Nov 2026 14:41:21 +0000
+Message-ID: <593662.patch.7d0b9d881021@nixpkgs.nixlore.dev>
 In-Reply-To: <593662@nixpkgs.nixlore.dev>
 References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/1986fd13acb288c162862603645c116244fd605c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/7d0b9d881021ad1d9d055ba61cb993f53f790a78
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126144120.LUClslII9TIsm2rMbKkOGQvOAu0wJv8Zca0HBqL7PRU@z>
+Message-ID: <20261126144121.LNEHUi9zMVpWtM1y0oaCeGVkc7FxOHQs8Y6Z-rfQdCI@z>
 
 ---
- .../flutter-secure-storage-linux/default.nix                  | 4 ++++
+ .../super_native_extensions/default.nix                       | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/compilers/dart/package-source-builders/flutter-secure-storage-linux/default.nix b/pkgs/development/compilers/dart/package-source-builders/flutter-secure-storage-linux/default.nix
-index 761a57b3c922..237acac96286 100644
---- a/pkgs/development/compilers/dart/package-source-builders/flutter-secure-storage-linux/default.nix
-+++ b/pkgs/development/compilers/dart/package-source-builders/flutter-secure-storage-linux/default.nix
-@@ -30,6 +30,8 @@ stdenv.mkDerivation {
-     libgpg-error
-   ];
+diff --git a/pkgs/development/compilers/dart/package-source-builders/super_native_extensions/default.nix b/pkgs/development/compilers/dart/package-source-builders/super_native_extensions/default.nix
+index 37454836f44a..d1fd067aa7e0 100644
+--- a/pkgs/development/compilers/dart/package-source-builders/super_native_extensions/default.nix
++++ b/pkgs/development/compilers/dart/package-source-builders/super_native_extensions/default.nix
+@@ -77,6 +77,8 @@ stdenv.mkDerivation {
+   inherit version src;
+   inherit (src) passthru;
  
 +  strictDeps = true;
 +
    installPhase = ''
      runHook preInstall
  
-@@ -38,4 +40,6 @@ stdenv.mkDerivation {
+@@ -92,4 +94,6 @@ stdenv.mkDerivation {
  
      runHook postInstall
    '';
