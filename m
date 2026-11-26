@@ -1,15 +1,15 @@
 From: "Merded" <Merded@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] unison-ucm: 1.5.0 -> 2.0.2
-Date: Thu, 26 Nov 2026 14:40:50 +0000
-Message-ID: <593662.patch.be70e337d6b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] home-assistant-custom-components.arpscan_tracker: 2.2.2 -> 2.3.0
+Date: Thu, 26 Nov 2026 14:40:51 +0000
+Message-ID: <593662.patch.0ce4777885cd@nixpkgs.nixlore.dev>
 In-Reply-To: <593662@nixpkgs.nixlore.dev>
 References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/be70e337d6b8f0a9cd6fd0a06d712f47811c6750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/0ce4777885cd9ba5bb32b7c899389d15a00685eb
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit be70e337d6b8f0a9cd6fd0a06d712f47811c6750 is not available, so this message has no patch.]
+[nixlore: commit 0ce4777885cd9ba5bb32b7c899389d15a00685eb is not available, so this message has no patch.]
