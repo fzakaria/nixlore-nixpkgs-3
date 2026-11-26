@@ -1,39 +1,39 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] simple-live-app: make extraWrapProgramArgs a list
-Date: Thu, 26 Nov 2026 14:41:40 +0000
-Message-ID: <593662.patch.1f29215328b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] yubioath-flutter: make extraWrapProgramArgs a list
+Date: Thu, 26 Nov 2026 14:41:41 +0000
+Message-ID: <593662.patch.39407eb4cbd3@nixpkgs.nixlore.dev>
 In-Reply-To: <593662@nixpkgs.nixlore.dev>
 References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/1f29215328b0ff635df3449ad9a08905d1e667ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/39407eb4cbd3e28379769d99968eccc6d2893a82
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126144140.6A4CEBFfODZl0srOQJl8r6zjjki9f74_LrQK4KRvA2U@z>
+Message-ID: <20261126144141.csXfejYTRtspvHkqnUndLZzvo5rWvb9heRHLLxFkIJ0@z>
 
 ---
- pkgs/by-name/si/simple-live-app/package.nix | 9 ++++++---
+ pkgs/by-name/yu/yubioath-flutter/package.nix | 9 ++++++---
  1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/si/simple-live-app/package.nix b/pkgs/by-name/si/simple-live-app/package.nix
-index 1f1b4f0e81d3..5898181e7fdc 100644
---- a/pkgs/by-name/si/simple-live-app/package.nix
-+++ b/pkgs/by-name/si/simple-live-app/package.nix
-@@ -47,9 +47,12 @@ flutter332.buildFlutterApplication rec {
-     install -Dm644 assets/logo.png $out/share/icons/simple-live-app.png
+diff --git a/pkgs/by-name/yu/yubioath-flutter/package.nix b/pkgs/by-name/yu/yubioath-flutter/package.nix
+index 9949d2530d9e..b9b40358eab4 100644
+--- a/pkgs/by-name/yu/yubioath-flutter/package.nix
++++ b/pkgs/by-name/yu/yubioath-flutter/package.nix
+@@ -74,9 +74,12 @@ flutter347.buildFlutterApplication rec {
    '';
  
+   # Needed for QR scanning to work
 -  extraWrapProgramArgs = ''
--    --prefix LD_LIBRARY_PATH : $out/app/simple-live-app/lib
+-    --prefix PATH : ${lib.makeBinPath [ gnome-screenshot ]}
 -  '';
 +  extraWrapProgramArgs = [
 +    "--prefix"
-+    "LD_LIBRARY_PATH"
++    "PATH"
 +    ":"
-+    "$out/app/simple-live-app/lib"
++    (lib.makeBinPath [ gnome-screenshot ])
 +  ];
  
-   passthru.updateScript = ./update.sh;
- 
+   passthru = {
+     helper = python3Packages.callPackage ./helper.nix { inherit src version meta; };
