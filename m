@@ -1,59 +1,39 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] kelivo: make extraWrapProgramArgs a list, clean up
-Date: Thu, 26 Nov 2026 14:41:33 +0000
-Message-ID: <593662.patch.70968db6634d@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] localsend: make extraWrapProgramArgs a list
+Date: Thu, 26 Nov 2026 14:41:34 +0000
+Message-ID: <593662.patch.15a4655048f0@nixpkgs.nixlore.dev>
 In-Reply-To: <593662@nixpkgs.nixlore.dev>
 References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/70968db6634dd7dfda6344a60ef84ec4a1026153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/15a4655048f0203fa4a0c94b44cc38f289e3284b
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126144133.v-KBhvPzX_fuePGnAcHdZ5H5bBB4QqYV6XeYrBUFk5Q@z>
+Message-ID: <20261126144134.U0Y5M9UFprd0MehcGNYEuL_qZqo4iEcUXsaP2kYBTyg@z>
 
 ---
- pkgs/by-name/ke/kelivo/package.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ pkgs/by-name/lo/localsend/linux.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ke/kelivo/package.nix b/pkgs/by-name/ke/kelivo/package.nix
-index d8c542f5c664..2b42729aa06a 100644
---- a/pkgs/by-name/ke/kelivo/package.nix
-+++ b/pkgs/by-name/ke/kelivo/package.nix
-@@ -15,9 +15,6 @@ flutter344.buildFlutterApplication (finalAttrs: {
-   pname = "kelivo";
-   version = "1.3.4";
- 
--  strictDeps = true;
--  __structuredAttrs = true;
--
-   src = fetchFromGitHub {
-     owner = "Chevey339";
-     repo = "kelivo";
-@@ -27,9 +24,6 @@ flutter344.buildFlutterApplication (finalAttrs: {
- 
-   pubspecLock = lib.importJSON ./pubspec.lock.json;
- 
--  # Under `__structuredAttrs = true`, passAsFile leaves pubspecLockFilePath empty.
--  env.pubspecLockFilePath = "./pubspec.lock.json";
--
-   nativeBuildInputs = [ copyDesktopItems ];
- 
-   buildInputs = [
-@@ -41,9 +35,12 @@ flutter344.buildFlutterApplication (finalAttrs: {
-     libayatana-appindicator
-   ];
+diff --git a/pkgs/by-name/lo/localsend/linux.nix b/pkgs/by-name/lo/localsend/linux.nix
+index bcd14e8756f3..5af1a024f2ed 100644
+--- a/pkgs/by-name/lo/localsend/linux.nix
++++ b/pkgs/by-name/lo/localsend/linux.nix
+@@ -88,9 +88,12 @@ flutter341.buildFlutterApplication (finalAttrs: {
+     done
+   '';
  
 -  extraWrapProgramArgs = ''
--    --prefix LD_LIBRARY_PATH : $out/app/kelivo/lib
+-    --prefix LD_LIBRARY_PATH : $out/app/localsend/lib
 -  '';
 +  extraWrapProgramArgs = [
 +    "--prefix"
 +    "LD_LIBRARY_PATH"
 +    ":"
-+    "$out/app/kelivo/lib"
++    "$out/app/localsend/lib"
 +  ];
  
-   postInstall = ''
-     install -Dm644 assets/app_icon.png $out/share/icons/hicolor/1024x1024/apps/kelivo.png
+   desktopItems = [
+     (makeDesktopItem {
