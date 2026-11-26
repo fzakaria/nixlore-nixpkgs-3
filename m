@@ -1,39 +1,36 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] interstellar: make extraWrapProgramArgs a list
-Date: Thu, 26 Nov 2026 14:41:31 +0000
-Message-ID: <593662.patch.93c4c985a989@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] intiface: make extraWrapProgramArgs a list
+Date: Thu, 26 Nov 2026 14:41:32 +0000
+Message-ID: <593662.patch.e1256b0f1b5a@nixpkgs.nixlore.dev>
 In-Reply-To: <593662@nixpkgs.nixlore.dev>
 References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/93c4c985a9899f3e04387c4aaec14fb89d57da62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/e1256b0f1b5a86c3ffd6886c8053ce30ef700765
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126144131.Mz5xsijlnETp6qmeSN2juHCsjg6aI1Gv1IeA4tDdWZ8@z>
+Message-ID: <20261126144132.gZrWFedpp4oJyhCpoLMWsw4vW-0Eh1xui-7leMLvJcU@z>
 
 ---
- pkgs/by-name/in/interstellar/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/in/intiface-central/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/in/interstellar/package.nix b/pkgs/by-name/in/interstellar/package.nix
-index d1ceeada317a..cef4270b6785 100644
---- a/pkgs/by-name/in/interstellar/package.nix
-+++ b/pkgs/by-name/in/interstellar/package.nix
-@@ -71,9 +71,12 @@ flutter341.buildFlutterApplication (finalAttrs: {
-     install -D --mode=0644 linux/appimage/interstellar.desktop --target-directory $out/share/applications
+diff --git a/pkgs/by-name/in/intiface-central/package.nix b/pkgs/by-name/in/intiface-central/package.nix
+index a8f6436ace13..3ad6d78cd18a 100644
+--- a/pkgs/by-name/in/intiface-central/package.nix
++++ b/pkgs/by-name/in/intiface-central/package.nix
+@@ -154,7 +154,11 @@ flutter347.buildFlutterApplication {
    '';
  
--  extraWrapProgramArgs = ''
--    --prefix LD_LIBRARY_PATH : $out/app/${finalAttrs.pname}/lib
--  '';
+   # without this, only the splash screen will be shown
+-  extraWrapProgramArgs = "--set FRB_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR $out/app/intiface-central/lib";
 +  extraWrapProgramArgs = [
-+    "--prefix"
-+    "LD_LIBRARY_PATH"
-+    ":"
-+    "$out/app/${finalAttrs.pname}/lib"
++    "--set"
++    "FRB_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR"
++    "$out/app/intiface-central/lib"
 +  ];
  
-   passthru = {
-     pubspecSource =
+   postInstall = ''
+     install -Dm644 $out/app/intiface-central/data/flutter_assets/assets/icons/intiface_central_icon.png $out/share/icons/hicolor/512x512/apps/intiface-central.png
