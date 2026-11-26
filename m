@@ -1,34 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] vscode-extensions.ltex-plus.vscode-ltex-plus: 15.7.1 -> 16.0.0
-Date: Thu, 26 Nov 2026 14:40:45 +0000
-Message-ID: <593662.patch.fc82422b412e@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] packer: 1.16.2 -> 1.16.3
+Date: Thu, 26 Nov 2026 14:40:46 +0000
+Message-ID: <593662.patch.678f5c0941f9@nixpkgs.nixlore.dev>
 In-Reply-To: <593662@nixpkgs.nixlore.dev>
 References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/fc82422b412ec68802578e6319cc58f49b34e61c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/678f5c0941f923c460767c15c9700bd54eef9ba3
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126144045.vg9C9M0HqLUtkpL8d0N1kt-a_FUGNIDEefuSMBs5jCA@z>
+Message-ID: <20261126144046.eOzMVwksVhqJAiDUjNHsoEnXHGuIiuSZzg8GcOuyVmw@z>
 
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pa/packer/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 9d0c9c6ed824..2e3be2da5f02 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2950,8 +2950,8 @@ let
-         mktplcRef = {
-           name = "vscode-ltex-plus";
-           publisher = "ltex-plus";
--          version = "15.7.1";
--          hash = "sha256-wOwOD/rsUdwGJ24n6NkH1XY5Hf4T6LE34nFDOteubLY=";
-+          version = "16.0.0";
-+          hash = "sha256-O/dozoClhUTBMBIj3p1Lp8WurtCOQE6uYC1/9hktnwc=";
-         };
-         meta = {
-           description = "VS Code extension for grammar/spell checking using LanguageTool with support for LaTeX, Markdown, and others";
+diff --git a/pkgs/by-name/pa/packer/package.nix b/pkgs/by-name/pa/packer/package.nix
+index 966fe666d893..333a250189f2 100644
+--- a/pkgs/by-name/pa/packer/package.nix
++++ b/pkgs/by-name/pa/packer/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "packer";
+-  version = "1.16.2";
++  version = "1.16.3";
+ 
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+     repo = "packer";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-QHpOkhPnR9K3Nd5J2tcrwDRpl1udiaHgvHSFard+uK0=";
++    hash = "sha256-Bv3qQxTIdyqSai/xUEXVKLJWVdqbLAtLkGl+ovy09js=";
+   };
+ 
+-  vendorHash = "sha256-s0KvpPgkActwu7UFhfzZ5a8Qv8b+sNVScLLCwCxzrE8=";
++  vendorHash = "sha256-DAhfRUHED5pb+g/MCv/J37xWhnmiQVR1PwoxH/EE1k0=";
+ 
+   subPackages = [ "." ];
+ 
