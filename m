@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.redisvl: 0.32.0 -> 0.33.0
-Date: Thu, 26 Nov 2026 14:40:53 +0000
-Message-ID: <593662.patch.1d8a3066af3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] miniflux: 2.3.5 -> 2.3.6
+Date: Thu, 26 Nov 2026 14:40:54 +0000
+Message-ID: <593662.patch.edab2caa9406@nixpkgs.nixlore.dev>
 In-Reply-To: <593662@nixpkgs.nixlore.dev>
 References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/1d8a3066af3b18fae7c7090c36dac12b1496ca13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/edab2caa9406790c4b55d000301d702cd4c48718
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126144053.2vQ-bPvitKWk-rhZhVyg-Ilz90JyaI-rpd1GCCRu0mM@z>
+Message-ID: <20261126144054.0VpsW4-qor39UDBUzOpxmqPjPCrDJmzGZ0bwRuKz8-I@z>
 
+Diff: https://github.com/miniflux/v2/compare/2.3.5...2.3.6
+
+Changelog: https://miniflux.app/releases/2.3.6.html
 ---
- pkgs/development/python-modules/redisvl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mi/miniflux/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/redisvl/default.nix b/pkgs/development/python-modules/redisvl/default.nix
-index a466b615a6e3..c1e3d2e25503 100644
---- a/pkgs/development/python-modules/redisvl/default.nix
-+++ b/pkgs/development/python-modules/redisvl/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/by-name/mi/miniflux/package.nix b/pkgs/by-name/mi/miniflux/package.nix
+index 12ed9213ae46..1de1340ec2ed 100644
+--- a/pkgs/by-name/mi/miniflux/package.nix
++++ b/pkgs/by-name/mi/miniflux/package.nix
+@@ -9,16 +9,16 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "redisvl";
--  version = "0.32.0";
-+  version = "0.33.0";
-   pyproject = true;
+ buildGoModule (finalAttrs: {
+   pname = "miniflux";
+-  version = "2.3.5";
++  version = "2.3.6";
  
    src = fetchFromGitHub {
-     owner = "redis";
-     repo = "redis-vl-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GTjAJezmgEE8Z4pV4cqvbl4PjDqunZray36CiYiLST4=";
-+    hash = "sha256-XtNmRTxGenHuT5nLFfDx1gc+Eje6bdSi8PTk0d5i9UU=";
+     owner = "miniflux";
+     repo = "v2";
+     tag = finalAttrs.version;
+-    hash = "sha256-qia5Xnmku0w6o2UVfxKvAHicF/1pAKcXIfQf8A/wmVM=";
++    hash = "sha256-bNy2ARqMTWJBjbEm/8ioJ0EQHPN8UKbWChP3VU/ETO0=";
    };
  
-   build-system = [ hatchling ];
+-  vendorHash = "sha256-st4lJ12JwHv1AwxNEEzus+8GkDn5C3bmBJjJtzVt1v0=";
++  vendorHash = "sha256-LaDqhRy/f9psuOXSLvl0kFOAiaBsIMBoNZsNUKDvYBw=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
