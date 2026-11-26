@@ -1,65 +1,138 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] heroic-unwrapped: 2.22.4 -> 3.0.0-beta.3, add Darwin support
-Date: Thu, 26 Nov 2026 01:44:58 +0000
-Message-ID: <593389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] heroic-unwrapped: 2.22.4 -> 3.0.0-beta.3
+Date: Thu, 26 Nov 2026 01:44:59 +0000
+Message-ID: <593389.patch.642bfe5e13ad@nixpkgs.nixlore.dev>
+In-Reply-To: <593389@nixpkgs.nixlore.dev>
+References: <593389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593389/commits/642bfe5e13ad913b5880d6eb82f12897666bea7c
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126014458.m6Z6dA5aGFmjR7yH8qPA8ydKA4Pb-nh5LYniwznZk6g@z>
-
-Depends on: https://github.com/NixOS/nixpkgs/pull/593344 & https://github.com/NixOS/nixpkgs/pull/593374
-
-Draft until those are merged. Intention is to rebase & merge this when 3.0.0 final is out.
-
-Unsure on dropping the Heroic specific comet, but it looks like they'll be kept up to date now. We can revert if that's not the case.
 
 Changelog: https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/tag/v3.0.0-beta.3
-Diff: https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/compare/v2.22.4...v3.0.0-beta.3
-
-- New support added for itch.io & Steam with `butler` and `aurelia` respectively.
-
-In my testing, all is good. However, something to take note of is Steam games through Heroic do not use umu, so I've taken the common Wine deps from Lutris and added them to the wrapper. When you don't have Steam running, Heroic automatically defaults to 'Auto (No Steam)', so it tries to launch games without it. That's where I noticed errors of missing FreeType & GnuTLS. My understanding so far is just keep Steam running if you want to play them through Heroic as the autodetection is weird and you're seamlessly crossing between 'host' and 'Steam runtime container' without knowing it.
-
-Steam & Itch games work, Zoom games do not, but that's a preexisting issue. Everything else is working, as far as I can tell.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593389
-base-commit: 232acd26611256edb6500593680f7ed968b21c51
+ pkgs/by-name/he/heroic-unwrapped/package.nix | 39 ++++++++++++++------
+ 1 file changed, 28 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/he/heroic-unwrapped/package.nix b/pkgs/by-name/he/heroic-unwrapped/package.nix
+index aef236ac17b3..c565230aef68 100644
+--- a/pkgs/by-name/he/heroic-unwrapped/package.nix
++++ b/pkgs/by-name/he/heroic-unwrapped/package.nix
+@@ -12,14 +12,18 @@
+   nodejs,
+   makeWrapper,
+   desktop-file-utils,
++  versionCheckHook,
+   writableTmpDirAsHomeHook,
+ 
+   # Electron updates can break Heroic, so try to use same version as upstream.
+   # If the used electron version is higher than upstream's then the node-abi package might need to be updated
+-  electron_43,
++  # Electron version: devDependencies.electron in upstream package.json
++  electron_45,
+ 
+   # Helper versions: RELEASE_TAGS in upstream meta/downloadHelperBinaries.ts
+-  comet-gog_heroic,
++  aurelia,
++  butler,
++  comet-gog,
+   gogdl,
+   legendary-gl,
+   nile,
+@@ -29,7 +33,7 @@
+ 
+ let
+   pnpm = pnpm_12;
+-  electron = electron_43;
++  electron = electron_45;
+   appId = "com.heroicgameslauncher.hgl";
+ 
+   epic-integration = callPackage ./epic-integration.nix { };
+@@ -38,7 +42,9 @@ let
+   helpersDir = "$out/share/heroic/resources/app.asar.unpacked/build/bin";
+   linuxHelpersDir = "${helpersDir}/${stdenv.hostPlatform.node.arch}/linux";
+   linuxHelpers = lib.concatMapStringsSep " " lib.getExe [
+-    comet-gog_heroic
++    aurelia
++    butler
++    comet-gog
+     gogdl
+     legendary-gl
+     nile
+@@ -47,7 +53,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "heroic-unwrapped";
+-  version = "2.22.4";
++  version = "3.0.0-beta.3";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -56,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "Heroic-Games-Launcher";
+     repo = "HeroicGamesLauncher";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-3P2u2Pzle3KpYPehfJXGrqg3OAxUrTIlUH3yiWBDPpg=";
++    hash = "sha256-lhNjsCrr6c1ZuPNq+MdnAkpQbKgCQFEYC95kaPV94us=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+@@ -66,8 +72,8 @@ stdenv.mkDerivation (finalAttrs: {
+       src
+       ;
+     inherit pnpm;
+-    fetcherVersion = 4;
+-    hash = "sha256-ffvwX+R4b8VezeJiKR9k3kRhf2tVXTUGUFw606lKL9A=";
++    fetcherVersion = 5;
++    hash = "sha256-BtIjpg2H+CqvaL/T9O0uCx+wn2ZSGmXJQ9NxdrJIOfQ=";
+   };
+ 
+   patches = [
+@@ -76,6 +82,13 @@ stdenv.mkDerivation (finalAttrs: {
+     ./fix-notification-name.patch
+   ];
+ 
++  postPatch = ''
++    substituteInPlace src/frontend/screens/Game/GameSubMenu/__tests__/GameSubMenu.test.tsx \
++      --replace-fail "frontend/helpers/steamPrefix" "common/steamPrefix"
++    substituteInPlace src/frontend/screens/Settings/sections/LogSettings/__tests__/LogSettings.test.tsx \
++      --replace-fail "sideloadedLibrary: []" "humbleBundle: { library: [] }, sideloadedLibrary: []"
++  '';
++
+   nativeBuildInputs = [
+     nodejs
+     pnpmConfigHook
+@@ -116,6 +129,9 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postCheck
+   '';
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
+   installPhase = ''
+     runHook preInstall
+ 
+@@ -132,8 +148,9 @@ stdenv.mkDerivation (finalAttrs: {
+       --set-key=Exec --set-value="heroic %u" \
+       --set-key=StartupWMClass --set-value=${appId} \
+       flatpak/${appId}.desktop
+-    install -Dm644 src/frontend/assets/heroic-icon.svg $out/share/icons/hicolor/scalable/apps/${appId}.svg
+-    install -Dm644 flatpak/${appId}.png $out/share/icons/hicolor/128x128/apps/${appId}.png
++    for icon in public/icons/*.png; do
++      install -Dm644 $icon $out/share/icons/hicolor/$(basename $icon .png)/apps/${appId}.png
++    done
+ 
+     # Replace the bundled helper binaries with ours.
+     rm -r ${helpersDir}
+@@ -142,7 +159,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # Copied, not symlinked, so Windows programs under Wine/Proton aren't confused.
+     cp -t ${helpersDir}/x64/win32 \
+-      ${comet-gog_heroic.dummy-service}/GalaxyCommunication.exe \
++      ${comet-gog.dummy-service}/GalaxyCommunication.exe \
+       ${epic-integration}/EpicGamesLauncher.exe
+   '';
+ 
