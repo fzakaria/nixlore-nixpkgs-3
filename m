@@ -1,35 +1,37 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] rubyPackages.rugged: fix reproducibility and reduce closure size
-Date: Thu, 26 Nov 2026 14:41:07 +0000
-Message-ID: <593662.patch.b10ba74ac915@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] haproxy: 3.4.8 -> 3.4.9
+Date: Thu, 26 Nov 2026 14:41:08 +0000
+Message-ID: <593662.patch.b114cb1f509f@nixpkgs.nixlore.dev>
 In-Reply-To: <593662@nixpkgs.nixlore.dev>
 References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/b10ba74ac9150eff7df22196d1c2e7c0e9097822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/b114cb1f509fde866bba62a9e58c48dfedf41acb
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126144107.MCesk8-_XAvLKlsXCimOiSsmMV04nAnSNr42fWZv5cE@z>
+Message-ID: <20261126144108.W7cG8B-VAUXpmQByJQjf8lUq_Uv5dtqYnNJGTRElNHM@z>
 
 ---
- pkgs/development/ruby-modules/gem-config/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ha/haproxy/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index 8c074b0f64c0..88b713d30a7a 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -1092,6 +1092,11 @@ in
-     ];
-     dontUseCmakeConfigure = true;
-     buildFlags = [ "--with-ssh" ];
-+    # fix reproducibility and reduce closure size:
-+    # the build directory of the vendored libgit2 contains (unreproducible) logs and other junk
-+    postInstall = ''
-+      rm -r $out/lib/ruby/gems/*/gems/rugged-*/vendor/libgit2/build
-+    '';
+diff --git a/pkgs/by-name/ha/haproxy/package.nix b/pkgs/by-name/ha/haproxy/package.nix
+index ef7d14f4c598..83cde90e24dd 100644
+--- a/pkgs/by-name/ha/haproxy/package.nix
++++ b/pkgs/by-name/ha/haproxy/package.nix
+@@ -39,11 +39,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "haproxy";
+-  version = "3.4.8";
++  version = "3.4.9";
+ 
+   src = fetchurl {
+     url = "https://www.haproxy.org/download/${lib.versions.majorMinor finalAttrs.version}/src/haproxy-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-AkvVIabLvjK0JoUxR+a71qibEHxaNBRIRhk/7lt8btE=";
++    hash = "sha256-iWxVtgKewqhBYX6SoyejNfNqiWjn1RpH6toVlnPC8yA=";
    };
  
-   rbtrace =
+   buildInputs = [
