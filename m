@@ -1,40 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.reportlab: 5.1.3 -> 5.2.0
-Date: Thu, 24 Dec 2026 11:17:44 +0000
-Message-ID: <606862.patch.f5d72605047e@nixpkgs.nixlore.dev>
-In-Reply-To: <606862@nixpkgs.nixlore.dev>
-References: <606862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] substitute: enable strictDeps, structuredAttrs, deprecate, clean up
+Date: Thu, 26 Nov 2026 20:21:31 +0000
+Message-ID: <593818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606862/commits/f5d72605047e1ba16899089fc420320010b7b04d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593818
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261126202131.HlIvMvEuPUk9-Tyk0QuRDOcIqX_oU5v_7lq2r7oJ15g@z>
+
+~Unfortunately this rebuilds the world, but it's used in a limited number of places in `nixpkgs` and it Looks Safe (TM) (via `git grep -A10 "substitute {"`), and the function did get simplified by removing the old code.~
+
+~All calls from `nixpkgs` are just three arguments in a list; I don't see any weird stuff.~
+
+~This needs https://github.com/NixOS/nixpkgs/pull/595864 to hit staging first to reduce build count to almost zero.~
+~It needs to target staging because we definitely need https://github.com/NixOS/nixpkgs/pull/595702 / https://github.com/NixOS/nixpkgs/pull/595872 which had to go into staging.~
+
+This cleans up and modernizes the `substitute` nix function, but also removes the last remaining call site from nixpkgs.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/reportlab/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/reportlab/default.nix b/pkgs/development/python-modules/reportlab/default.nix
-index 76047bee1f02..8e906d594055 100644
---- a/pkgs/development/python-modules/reportlab/default.nix
-+++ b/pkgs/development/python-modules/reportlab/default.nix
-@@ -17,7 +17,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "reportlab";
--  version = "5.1.3";
-+  version = "5.2.0";
-   pyproject = true;
- 
-   # See https://bitbucket.org/pypy/compatibility/wiki/reportlab%20toolkit
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-jmotD7SEEHLyFKFH3MTqY56OJ2806XQvvRAoSVvXqmo=";
-+    hash = "sha256-S7kn/au/9uxS1M31OiZoOIxakmHlCXl3gncsnNJaHaI=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/593818
+base-commit: cd84a95fde7069ec01791f8899f8366c75b0126b
