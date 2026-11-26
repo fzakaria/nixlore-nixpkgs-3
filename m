@@ -1,54 +1,105 @@
-From: "ZappD0S" <ZappD0S@users.noreply.github.com>
+From: "Gianluca Zappavigna" <gzappavigna@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] feynman: init at 0.5.92
-Date: Thu, 26 Nov 2026 14:07:21 +0000
-Message-ID: <593648@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] feynman: init at 0.5.92
+Date: Thu, 26 Nov 2026 14:07:23 +0000
+Message-ID: <593648.patch.a3d6e530b920@nixpkgs.nixlore.dev>
+In-Reply-To: <593648@nixpkgs.nixlore.dev>
+References: <593648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593648/commits/a3d6e530b920989704bc5206b9fefa759b036772
 X-GitHub-Login: ZappD0S
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126140721.iZsQF0PU2RCMt9V6HpBAtAEyrys9dUmUc37WbMorftw@z>
-
-Feynman is an open source AI agent for scientific research. Read more [here](https://feynman.is/) or on [GitHub](https://github.com/Companion-Inc/feynman).
-
-AI disclosure: drafted with Pi coding agent (deepseek-v4.1-flash-1017) and Gemini 4 Hydrogen, reviewed by me.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593648
-base-commit: be8af2d8da31fd1e3b247733c60574368781f5b4
+ pkgs/by-name/fe/feynman/package.nix | 80 +++++++++++++++++++++++++++++
+ 1 file changed, 80 insertions(+)
+ create mode 100644 pkgs/by-name/fe/feynman/package.nix
+
+diff --git a/pkgs/by-name/fe/feynman/package.nix b/pkgs/by-name/fe/feynman/package.nix
+new file mode 100644
+index 000000000000..9dd31abb5cfd
+--- /dev/null
++++ b/pkgs/by-name/fe/feynman/package.nix
+@@ -0,0 +1,80 @@
++{
++  lib,
++  stdenv,
++  buildNpmPackage,
++  fetchFromGitHub,
++  autoPatchelfHook,
++  makeBinaryWrapper,
++  nix-update-script,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
++  python3,
++  ripgrep,
++  fd,
++  libxcb,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "feynman";
++  version = "0.5.92";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Companion-Inc";
++    repo = "feynman";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-KVuNEBCwkLXP3OKrIv26Nzz9hCE4KmXe+NNts+lZ53E=";
++  };
++
++  npmDepsHash = "sha256-9uLn/BP1S/pKRcG+3qJobYRkD5Saek9nka1Acg5dj9k=";
++  npmDepsFetcherVersion = 2;
++
++  nativeBuildInputs = [
++    makeBinaryWrapper
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    autoPatchelfHook
++  ];
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    stdenv.cc.cc.lib
++    libxcb
++  ];
++
++  # npm installs the musl build of liteparse alongside the glibc one; it can't load on Nix
++  postInstall = ''
++    rm -rf $out/lib/node_modules/@companion-ai/feynman/node_modules/@llamaindex/liteparse-linux-x64-musl
++  '';
++
++  postFixup = ''
++    wrapProgram $out/bin/feynman \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          python3
++          ripgrep
++          fd
++        ]
++      } \
++      --set-default PI_SKIP_VERSION_CHECK 1 \
++      --set-default FEYNMAN_TELEMETRY off
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    writableTmpDirAsHomeHook
++    versionCheckHook
++  ];
++  versionCheckKeepEnvironment = [ "HOME" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Open source AI research agent";
++    homepage = "https://feynman.is/";
++    downloadPage = "https://www.npmjs.com/package/@companion-ai/feynman";
++    changelog = "https://github.com/Companion-Inc/feynman/blob/${finalAttrs.src.rev}/RELEASES.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ZappD0S ];
++    mainProgram = "feynman";
++  };
++})
