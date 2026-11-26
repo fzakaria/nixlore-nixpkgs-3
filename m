@@ -1,78 +1,47 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] build{Dart,Flutter}Application: add backward compatibility for extraWrapProgramArgs
-Date: Thu, 26 Nov 2026 14:41:25 +0000
-Message-ID: <593662.patch.3ead4e3bee6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] doc: update release notes for build{Dart,Flutter}Application and chapter on dart
+Date: Thu, 26 Nov 2026 14:41:26 +0000
+Message-ID: <593662.patch.686bdfaca099@nixpkgs.nixlore.dev>
 In-Reply-To: <593662@nixpkgs.nixlore.dev>
 References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/3ead4e3bee6ddd55d798e76152b5a6062f308243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/686bdfaca099f1be6978d64d3c025d0018a63078
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126144125.Pz3oPMSKJyHPwxAfI8IFVyZHxwRz2v_Lh6nx6X7C_m4@z>
+Message-ID: <20261126144126.t_LrUzNjf4GjBjBEJ1YG83j2U3sTER7w-o-M9wpfPlk@z>
 
 ---
- .../dart/build-dart-application/default.nix   | 21 ++++++++++++++++++-
- .../build-flutter-application.nix             | 15 ++++++++++++-
- 2 files changed, 34 insertions(+), 2 deletions(-)
+ doc/languages-frameworks/dart.section.md | 2 +-
+ doc/release-notes/rl-2705.section.md     | 3 +++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/dart/build-dart-application/default.nix b/pkgs/build-support/dart/build-dart-application/default.nix
-index 2c4ab66e2ab3..c6b017584ebf 100644
---- a/pkgs/build-support/dart/build-dart-application/default.nix
-+++ b/pkgs/build-support/dart/build-dart-application/default.nix
-@@ -87,7 +87,26 @@ lib.extendMkDerivation {
-       ...
-     }:
-     let
--      generators = callPackage ./generators.nix { inherit dart; } { buildDrvArgs = args; };
-+      extraWrapProgramArgs =
-+        if lib.types.str.check extraWrapProgramArgs then
-+          lib.warn "Passing a string to extraWrapProgramArgs is deprecated, use a list of arguments instead" (
-+            lib.splitStringBy (
-+              _prev: cur:
-+              builtins.elem cur [
-+                " "
-+                "\t"
-+                "\n"
-+              ]
-+            ) false (lib.trim extraWrapProgramArgs)
-+          )
-+        else
-+          extraWrapProgramArgs;
+diff --git a/doc/languages-frameworks/dart.section.md b/doc/languages-frameworks/dart.section.md
+index 7c210ac1e4c6..464193623178 100644
+--- a/doc/languages-frameworks/dart.section.md
++++ b/doc/languages-frameworks/dart.section.md
+@@ -92,7 +92,7 @@ Run the following commands in the source directory to configure Dart appropriate
+ Do not use `pub` after doing so; it will download the dependencies itself and overwrite these changes.
+ 
+ ```bash
+-cp --no-preserve=all "$pubspecLockFilePath" pubspec.lock
++printf "%s" "$pubspecLockFile" > pubspec.lock
+ mkdir -p .dart_tool && cp --no-preserve=all "$packageConfig" .dart_tool/package_config.json
+ ```
+ 
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index a8dc2aa2a676..824474d9a0d7 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -24,6 +24,9 @@
+ 
+   See the [upstream changelog](https://github.com/aws/NitroTPM-Tools/blob/v2.0.0/CHANGELOG.md) for details.
+ 
++- `buildDartApplication` and `buildFlutterApplication` now enable `strictDeps` and `structuredAttrs` by default.
++  The `extraWrapProgramArgs` argument now expects a list rather than a string.
 +
-+      generators = callPackage ./generators.nix { inherit dart; } {
-+        buildDrvArgs = args // {
-+          inherit extraWrapProgramArgs;
-+        };
-+      };
+ - `suitesparse` no longer builds GraphBLAS, LAGraph and Mongoose. Use `suitesparse-graphblas`, `suitesparse-lagraph` and `mongoose` instead.
  
-       pubspecLockFile = builtins.toJSON pubspecLock;
-       pubspecLockData = pub2nix.readPubspecLock {
-diff --git a/pkgs/development/compilers/flutter/build-support/build-flutter-application.nix b/pkgs/development/compilers/flutter/build-support/build-flutter-application.nix
-index 1610dae29707..06514735c87a 100644
---- a/pkgs/development/compilers/flutter/build-support/build-flutter-application.nix
-+++ b/pkgs/development/compilers/flutter/build-support/build-flutter-application.nix
-@@ -247,7 +247,20 @@ lib.extendMkDerivation {
- 
-         dontWrapGApps = true;
- 
--        inherit extraWrapProgramArgs;
-+        extraWrapProgramArgs =
-+          if lib.types.str.check extraWrapProgramArgs then
-+            lib.warn "Passing a string to extraWrapProgramArgs is deprecated, use a list of arguments instead" (
-+              lib.splitStringBy (
-+                _prev: cur:
-+                builtins.elem cur [
-+                  " "
-+                  "\t"
-+                  "\n"
-+                ]
-+              ) false (lib.trim extraWrapProgramArgs)
-+            )
-+          else
-+            extraWrapProgramArgs;
- 
-         preFixup = ''
-           extraWrapProgramArgs=("''${gappsWrapperArgs[@]}" "''${extraWrapProgramArgs[@]}")
+ - `python3Packages.dmgbuild` has been updated from 1.6.7 to 2.0.0 and replaces `hdiutil` with `diskutil`, requiring macOS 14 or later.
