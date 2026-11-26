@@ -1,45 +1,65 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] bluebubbles: modernize
-Date: Thu, 26 Nov 2026 14:41:44 +0000
-Message-ID: <593662.patch.8fdf72f430d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] butterfly: modernize
+Date: Thu, 26 Nov 2026 14:41:45 +0000
+Message-ID: <593662.patch.a1a9e83c1933@nixpkgs.nixlore.dev>
 In-Reply-To: <593662@nixpkgs.nixlore.dev>
 References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/8fdf72f430d5ac20e44011b6b933ecd55c3eae9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/a1a9e83c19331b5137b0aefc06819decf80314bb
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126144144.WRXU2ETOXZsk7HF3MEORCJk3A-lZOIzHXW4-y9ohiO0@z>
+Message-ID: <20261126144145.Vu0OwEcL2xpDwtpHdz3pyVC_eHW0TY4BGGEv-bNK8XA@z>
 
 ---
- pkgs/by-name/bl/bluebubbles/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/bu/butterfly/package.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/bl/bluebubbles/package.nix b/pkgs/by-name/bl/bluebubbles/package.nix
-index 88a601023d1a..090c55cf9f7f 100644
---- a/pkgs/by-name/bl/bluebubbles/package.nix
-+++ b/pkgs/by-name/bl/bluebubbles/package.nix
-@@ -26,14 +26,14 @@ let
-     };
-   };
- in
--flutter344.buildFlutterApplication rec {
+diff --git a/pkgs/by-name/bu/butterfly/package.nix b/pkgs/by-name/bu/butterfly/package.nix
+index 5e57df137fba..6979c524d782 100644
+--- a/pkgs/by-name/bu/butterfly/package.nix
++++ b/pkgs/by-name/bu/butterfly/package.nix
+@@ -9,23 +9,20 @@
+   dart,
+ }:
+ 
+-let
 +flutter344.buildFlutterApplication (finalAttrs: {
-   pname = "bluebubbles";
-   version = "2.1.1";
++  pname = "butterfly";
+   version = "2.5.5";
  
    src = fetchFromGitHub {
-     owner = "BlueBubblesApp";
-     repo = "bluebubbles-app";
--    tag = "v${version}+91";
-+    tag = "v${finalAttrs.version}+91";
-     hash = "sha256-NYX30yt7cFlhTQKLKzYKEjaA4ZKLNWg5HuKSgQiZIDM=";
+     owner = "LinwoodDev";
+     repo = "Butterfly";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-TRIchx3BK+ImF+oORU922BeOnUKG8nvyOh8luLTpi5E=";
    };
+-in
+-flutter344.buildFlutterApplication {
+-  pname = "butterfly";
+-  inherit version src;
  
-@@ -107,4 +107,4 @@ flutter344.buildFlutterApplication rec {
-       zacharyweiss
+   pubspecLock = lib.importJSON ./pubspec.lock.json;
+ 
+-  sourceRoot = "${src.name}/app";
++  sourceRoot = "${finalAttrs.src.name}/app";
+ 
+   gitHashes = lib.importJSON ./git-hashes.json;
+ 
+@@ -37,7 +34,7 @@ flutter344.buildFlutterApplication {
+     pubspecSource =
+       runCommand "pubspec.lock.json"
+         {
+-          inherit src;
++          inherit (finalAttrs) src;
+           strictDeps = true;
+           __structuredAttrs = true;
+           nativeBuildInputs = [ yq-go ];
+@@ -91,4 +88,4 @@ flutter344.buildFlutterApplication {
+       "x86_64-linux"
      ];
    };
 -}
