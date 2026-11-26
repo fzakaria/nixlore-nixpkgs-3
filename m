@@ -1,46 +1,65 @@
-From: "Superredstone" <patrickcanal3@gmail.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rufin: 0.22.0 -> 0.23.0
-Date: Sun, 20 Dec 2026 20:48:58 +0000
-Message-ID: <605205.patch.0bca25cafcce@nixpkgs.nixlore.dev>
-In-Reply-To: <605205@nixpkgs.nixlore.dev>
-References: <605205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] heroic-unwrapped: 2.22.4 -> 3.0.0-beta.3
+Date: Thu, 26 Nov 2026 01:44:58 +0000
+Message-ID: <593389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605205/commits/0bca25cafcce6c5dbc62d7c8ddd0cef409798670
-X-GitHub-Login: Superredstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593389
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261126014458.neAOqQYb5UNQZjJT0fchJmmU_Zz17RKNtuFkNeHd5IU@z>
+
+Depends on: https://github.com/NixOS/nixpkgs/pull/593344 & https://github.com/NixOS/nixpkgs/pull/593374
+
+Draft until those are merged. Intention is to rebase & merge this when 3.0.0 final is out.
+
+Unsure on dropping the Heroic specific comet, but it looks like they'll be kept up to date now. We can revert if that's not the case.
+
+Changelog: https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/tag/v3.0.0-beta.3
+Diff: https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/compare/v2.22.4...v3.0.0-beta.3
+
+- New support added for itch.io & Steam with `butler` and `aurelia` respectively.
+
+In my testing, all is good. However, something to take note of is Steam games through Heroic do not use umu, so I've taken the common Wine deps from Lutris and added them to the wrapper. When you don't have Steam running, Heroic automatically defaults to 'Auto (No Steam)', so it tries to launch games without it. That's where I noticed errors of missing FreeType & GnuTLS. My understanding so far is just keep Steam running if you want to play them through Heroic as the autodetection is weird and you're seamlessly crossing between 'host' and 'Steam runtime container' without knowing it.
+
+Steam & Itch games work, Zoom games do not, but that's a preexisting issue. Everything else is working, as far as I can tell.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ru/rufin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ru/rufin/package.nix b/pkgs/by-name/ru/rufin/package.nix
-index 70e8ec29f7c6..bebeec3012b7 100644
---- a/pkgs/by-name/ru/rufin/package.nix
-+++ b/pkgs/by-name/ru/rufin/package.nix
-@@ -25,7 +25,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rufin";
--  version = "0.22.0";
-+  version = "0.23.0";
- 
-   __structuredAttrs = true;
- 
-@@ -33,12 +33,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "rufin-app";
-     repo = "rufin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-S/sPoDTqBk3/gjciLC4zOuhtgNlSSG0ht76DoAwyHt0=";
-+    hash = "sha256-XjSBPQIuCeOIj6ReW0cu3OUrs/t++9wB82ZbgKAtn94=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-kJF8IzxyPRDmDocH+D19gWSERcCErXijQSaKq9vIrkw=";
-+    hash = "sha256-7GucI0ykeEpYeXsHaPgi+gbnsnDDxAevfV6cTo5qDbY=";
-   };
- 
-   strictDeps = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/593389
+base-commit: 0c903b320ec5a9fd16303b897e7a0b92a6b36ffd
