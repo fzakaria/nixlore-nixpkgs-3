@@ -1,43 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] moon: 2.6.5 -> 2.6.7
-Date: Thu, 26 Nov 2026 14:40:57 +0000
-Message-ID: <593662.patch.7a05cbb26b9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] tenv: 4.16.4 -> 4.16.9
+Date: Thu, 26 Nov 2026 14:40:58 +0000
+Message-ID: <593662.patch.52b73027d2de@nixpkgs.nixlore.dev>
 In-Reply-To: <593662@nixpkgs.nixlore.dev>
 References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/7a05cbb26b9b84ab40c3fd40621aebda35cdf58e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/52b73027d2deaf485cd64c540866a6c3dbfa0577
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126144057.5UJrgX-l7SD6HfHahofInUcm3sSOTJH5cs5ktnToWsg@z>
+Message-ID: <20261126144058.DFGCqvmJp5YxeHzV5u6E245WsDwCn-WlZQ3zNxPigxo@z>
 
 ---
- pkgs/by-name/mo/moon/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/te/tenv/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mo/moon/package.nix b/pkgs/by-name/mo/moon/package.nix
-index f21aaae0651d..6a8360552b1a 100644
---- a/pkgs/by-name/mo/moon/package.nix
-+++ b/pkgs/by-name/mo/moon/package.nix
-@@ -17,16 +17,16 @@
+diff --git a/pkgs/by-name/te/tenv/package.nix b/pkgs/by-name/te/tenv/package.nix
+index f13b64f37023..27ec1a08e2bd 100644
+--- a/pkgs/by-name/te/tenv/package.nix
++++ b/pkgs/by-name/te/tenv/package.nix
+@@ -10,13 +10,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "moon";
--  version = "2.6.5";
-+  version = "2.6.7";
+ buildGoModule (finalAttrs: {
+   pname = "tenv";
+-  version = "4.16.4";
++  version = "4.16.9";
  
    src = fetchFromGitHub {
-     owner = "moonrepo";
-     repo = "moon";
+     owner = "tofuutils";
+     repo = "tenv";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-8hFkMycHklfFZEdEzqxAt63ajQ8Wk5dusC65bpiNxbw=";
-+    hash = "sha256-GVrf3+tCMBNriMBtYpA8TS7dNDvQB5PLjHO/ZqHSCUY=";
+-    hash = "sha256-bb0FzcjWnapFEjaQBX5u1Amny6cBDy5sj4Lr02ZbHJA=";
++    hash = "sha256-9ypMB9cCqCpqh/8xd/cp38qyGqaIiCYG+2HKqk94mOI=";
    };
  
--  cargoHash = "sha256-UqyfHdHN4i7Cuw1bN2BH8mQh3TAdl4JN9pP4q2EiNcQ=";
-+  cargoHash = "sha256-lz4afjYvvR1JAQXQn3xMw3vO5foO44zGRuW7gtwcvko=";
- 
-   env = {
-     RUSTFLAGS = "-C strip=symbols";
+   vendorHash = "sha256-HRBkamzY1SPC/Wz+z2aXzwOwniWE90PbIH2GRee3Y3I=";
