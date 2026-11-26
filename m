@@ -1,44 +1,96 @@
-From: "Santiago Fraire Willemoes" <santiwilly@gmail.com>
+From: "pharra" <typechasing@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] CONTRIBUTING: Use master to speedup fetch
-Date: Thu, 26 Nov 2026 14:41:15 +0000
-Message-ID: <593662.patch.e1bbd2e774b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] vscode: patchelf OpenSSL 3 libraries in vscode for Copilot SDK runtime
+Date: Thu, 26 Nov 2026 14:41:16 +0000
+Message-ID: <593662.patch.fd0253e834db@nixpkgs.nixlore.dev>
 In-Reply-To: <593662@nixpkgs.nixlore.dev>
 References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/e1bbd2e774b13055cfb9e37ca74967b79356f2e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/fd0253e834db739088c0ba2687af1e91397da98b
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126144115.AxUoXvMKBQqrKcTe9AM8_jnScos30byFj6jty8Ej37g@z>
+Message-ID: <20261126144116.3Ojr00wkk2czhJ21FnryETSm_FJU4HwRw3j-c7NPUhM@z>
 
 ---
- CONTRIBUTING.md | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vscode/generic.nix | 50 +++++++++++++-------
+ 1 file changed, 33 insertions(+), 17 deletions(-)
 
-diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-index 9692e1769d78..dac6bd82b943 100644
---- a/CONTRIBUTING.md
-+++ b/CONTRIBUTING.md
-@@ -47,7 +47,7 @@ This section describes how changes can be proposed with a pull request (PR).
- 
-    ```bash
-    # Make sure you have the latest changes from upstream Nixpkgs
--   git fetch upstream
-+   git fetch upstream master
- 
-    # Create and switch to a new branch, based on the base branch in Nixpkgs
-    git switch --create update-hello upstream/master
-@@ -117,8 +117,9 @@ This section describes how changes can be proposed with a pull request (PR).
-    - If there are merge conflicts, you will have to [rebase the branch](https://git-scm.com/book/en/v2/Git-Branching-Rebasing) onto the current **base branch**.
-      Sometimes this can be done [on GitHub directly](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch#updating-your-pull-request-branch).
-      To rebase locally:
--     ```
--     git fetch upstream
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 0d4f23929221..864aa850aeac 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -180,6 +180,22 @@ stdenv.mkDerivation (
+         customizedArgs = customizeFHSEnv defaultArgs;
+       in
+       buildFHSEnv customizedArgs;
 +
-+     ```bash
-+     git fetch upstream master
-      git rebase upstream/master
-      git push --force-with-lease
-      ```
++    # see https://www.npmjs.com/package/@vscode/ripgrep-universal?activeTab=code
++    targetSystem =
++      {
++        aarch64-darwin = "darwin-arm64";
++        armv7l-linux = "linux-arm";
++        aarch64-linux = "linux-arm64";
++        i686-linux = "linux-ia32";
++        loongarch64-linux = "linux-loong64";
++        powerpc64-linux = "linux-ppc64";
++        riscv64-linux = "linux-riscv64";
++        s390x-linux = "linux-s390x";
++        x86_64-linux = "linux-x64";
++      }
++      .${stdenv.hostPlatform.system}
++        or (throw "Unknown system for ripgrep-universal: ${stdenv.hostPlatform.system}");
+   in
+   {
+     inherit
+@@ -459,25 +475,9 @@ stdenv.mkDerivation (
+             else
+               "resources/app/node_modules";
+ 
+-          # see https://www.npmjs.com/package/@vscode/ripgrep-universal?activeTab=code
+-          ripgrepSystem =
+-            {
+-              aarch64-darwin = "darwin-arm64";
+-              armv7l-linux = "linux-arm";
+-              aarch64-linux = "linux-arm64";
+-              i686-linux = "linux-ia32";
+-              loongarch64-linux = "linux-loong64";
+-              powerpc64-linux = "linux-ppc64";
+-              riscv64-linux = "linux-riscv64";
+-              s390x-linux = "linux-s390x";
+-              x86_64-linux = "linux-x64";
+-            }
+-            .${stdenv.hostPlatform.system}
+-              or (throw "Unknown system for ripgrep-universal: ${stdenv.hostPlatform.system}");
+-
+           ripgrepPath =
+             if lib.versionAtLeast vscodeVersion "1.122.0" then
+-              "@vscode/ripgrep-universal/bin/${ripgrepSystem}/rg"
++              "@vscode/ripgrep-universal/bin/${targetSystem}/rg"
+             else
+               "@vscode/ripgrep/bin/rg";
+ 
+@@ -502,6 +502,22 @@ stdenv.mkDerivation (
+           --add-needed ${libglvnd}/lib/libEGL.so.1 \
+           $out/lib/${libraryName}/${executableName}
+       ''
++      + (
++        if lib.versionAtLeast vscodeVersion "1.148.0" then
++          ''
++            patchelf \
++              --add-needed ${lib.getLib openssl}/lib/libssl.so.3 \
++              $out/lib/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-${targetSystem}/prebuilds/${targetSystem}/runtime.node
++          ''
++        else if lib.versionAtLeast vscodeVersion "1.146.0" then
++          ''
++            patchelf \
++              --add-needed ${lib.getLib openssl}/lib/libssl.so.3 \
++              $out/lib/vscode/resources/app/node_modules.asar.unpacked/@github/copilot-sdk-${targetSystem}/prebuilds/${targetSystem}/runtime.node
++          ''
++        else
++          ""
++      )
+       # restore original vsce-sign, which has integrity checks
+       + (lib.optionalString hasVsceSign ''
+         cp -r ./resources/app/node_modules/@vscode/vsce-sign/bin/vsce-sign "$out/lib/vscode/resources/app/node_modules/@vscode/vsce-sign/bin/vsce-sign"
