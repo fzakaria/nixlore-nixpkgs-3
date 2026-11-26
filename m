@@ -1,43 +1,34 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] transfer-sh: 1.6.1 -> 1.7.0
-Date: Thu, 26 Nov 2026 14:40:44 +0000
-Message-ID: <593662.patch.c79ad66f4934@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] vscode-extensions.ltex-plus.vscode-ltex-plus: 15.7.1 -> 16.0.0
+Date: Thu, 26 Nov 2026 14:40:45 +0000
+Message-ID: <593662.patch.fc82422b412e@nixpkgs.nixlore.dev>
 In-Reply-To: <593662@nixpkgs.nixlore.dev>
 References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/c79ad66f493485a9d3f65ca9794624924308334d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/fc82422b412ec68802578e6319cc58f49b34e61c
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126144044.ZA8vBut875osxmN8YuFl4y2N1uVhSQXxNswTA33pfiQ@z>
+Message-ID: <20261126144045.vg9C9M0HqLUtkpL8d0N1kt-a_FUGNIDEefuSMBs5jCA@z>
 
 ---
- pkgs/by-name/tr/transfer-sh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/tr/transfer-sh/package.nix b/pkgs/by-name/tr/transfer-sh/package.nix
-index 8e99f9ffcd43..4c8b670de1c4 100644
---- a/pkgs/by-name/tr/transfer-sh/package.nix
-+++ b/pkgs/by-name/tr/transfer-sh/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "transfer-sh";
--  version = "1.6.1";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "dutchcoders";
-     repo = "transfer.sh";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-V8E6RwzxKB6KeGPer5074e7y6XHn3ZD24PQMwTxw5lQ=";
-+    hash = "sha256-ktvmzIww9qHVnM85EDN/Z8x6zUzA/yfqI4u63y2rToc=";
-   };
- 
--  vendorHash = "sha256-C8ZfUIGT9HiQQiJ2hk18uwGaQzNCIKp/Jiz6ePZkgDQ=";
-+  vendorHash = "sha256-nYvzJbfd48S/pMT8bxC2V1xTw6barllNEwcihmefyBM=";
- 
-   passthru = {
-     tests = {
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 9d0c9c6ed824..2e3be2da5f02 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2950,8 +2950,8 @@ let
+         mktplcRef = {
+           name = "vscode-ltex-plus";
+           publisher = "ltex-plus";
+-          version = "15.7.1";
+-          hash = "sha256-wOwOD/rsUdwGJ24n6NkH1XY5Hf4T6LE34nFDOteubLY=";
++          version = "16.0.0";
++          hash = "sha256-O/dozoClhUTBMBIj3p1Lp8WurtCOQE6uYC1/9hktnwc=";
+         };
+         meta = {
+           description = "VS Code extension for grammar/spell checking using LanguageTool with support for LaTeX, Markdown, and others";
