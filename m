@@ -1,39 +1,32 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] bluebubbles: make extraWrapProgramArgs a list
-Date: Thu, 26 Nov 2026 14:41:27 +0000
-Message-ID: <593662.patch.654bec4c79f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] butterfly: enable strictDeps, structuredAttrs for runCommand
+Date: Thu, 26 Nov 2026 14:41:28 +0000
+Message-ID: <593662.patch.7340c275313b@nixpkgs.nixlore.dev>
 In-Reply-To: <593662@nixpkgs.nixlore.dev>
 References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/654bec4c79f7bec2929e65356bcd9e03b5cc55cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/7340c275313b5e09e6842d6a74c67f2b7afadd80
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126144127.UjAJlxY9X2zk3LvMeOzSKaTrExYrf-vnoWJ7SupqjNA@z>
+Message-ID: <20261126144128.B_53-th2-4cqDLQtGri2A42mLuKG71F-QPCNHGDJjD0@z>
 
 ---
- pkgs/by-name/bl/bluebubbles/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/bu/butterfly/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/bl/bluebubbles/package.nix b/pkgs/by-name/bl/bluebubbles/package.nix
-index c83423650a0d..88a601023d1a 100644
---- a/pkgs/by-name/bl/bluebubbles/package.nix
-+++ b/pkgs/by-name/bl/bluebubbles/package.nix
-@@ -79,9 +79,12 @@ flutter344.buildFlutterApplication rec {
-     install -Dm0644 flatpak/icon/128x128.png $out/share/icons/hicolor/128x128/apps/bluebubbles.png
-   '';
- 
--  extraWrapProgramArgs = ''
--    --prefix LD_LIBRARY_PATH : $out/app/bluebubbles/lib
--  '';
-+  extraWrapProgramArgs = [
-+    "--prefix"
-+    "LD_LIBRARY_PATH"
-+    ":"
-+    "$out/app/bluebubbles/lib"
-+  ];
- 
-   meta = {
-     description = "Cross-platform iMessage client";
+diff --git a/pkgs/by-name/bu/butterfly/package.nix b/pkgs/by-name/bu/butterfly/package.nix
+index 4ad3e4a05c1d..5e57df137fba 100644
+--- a/pkgs/by-name/bu/butterfly/package.nix
++++ b/pkgs/by-name/bu/butterfly/package.nix
+@@ -38,6 +38,8 @@ flutter344.buildFlutterApplication {
+       runCommand "pubspec.lock.json"
+         {
+           inherit src;
++          strictDeps = true;
++          __structuredAttrs = true;
+           nativeBuildInputs = [ yq-go ];
+         }
+         ''
