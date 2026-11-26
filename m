@@ -1,33 +1,37 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Sergey" <merdedok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dwarf-fortress-packages.dwarf-fortress_0_44_12.dfhack: fix build with CMake 4
-Date: Thu, 17 Dec 2026 12:58:35 +0000
-Message-ID: <603762.patch.a19aba6f96e4@nixpkgs.nixlore.dev>
-In-Reply-To: <603762@nixpkgs.nixlore.dev>
-References: <603762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add Merded
+Date: Thu, 26 Nov 2026 14:40:29 +0000
+Message-ID: <593662.patch.10c930fc3458@nixpkgs.nixlore.dev>
+In-Reply-To: <593662@nixpkgs.nixlore.dev>
+References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603762/commits/a19aba6f96e4c967134c66c6b839284beb743a44
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/10c930fc3458856951409c8717a099753f0f8f34
+X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/dw/dwarf-fortress/dfhack/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/dw/dwarf-fortress/dfhack/default.nix b/pkgs/by-name/dw/dwarf-fortress/dfhack/default.nix
-index 108f3bbe908f..9bfa9f1b2934 100644
---- a/pkgs/by-name/dw/dwarf-fortress/dfhack/default.nix
-+++ b/pkgs/by-name/dw/dwarf-fortress/dfhack/default.nix
-@@ -208,6 +208,9 @@ stdenv.mkDerivation {
-     # Ruby support with dfhack is very spotty and was removed in version 50.
-     "-DBUILD_RUBY=OFF"
-   ]
-+  ++ optionals (versionOlder version "0.47") [
-+    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
-+  ]
-   ++ optionals enableStoneSense [
-     "-DBUILD_STONESENSE=ON"
-     "-DSTONESENSE_INTERNAL_SO=OFF"
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a1a668673ba9..88c3cf9087f4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19402,6 +19402,14 @@
+     github = "Mephistophiles";
+     githubId = 4850908;
+   };
++  Merded = {
++    name = "Sergey";
++    github = "Merded";
++    githubId = 41290484;
++    email = "merdedok@gmail.com";
++    matrix = "@merededdo:matrix.org";
++    keys = [ { fingerprint = "86F3 EBA7 B264 E805 9E42  8B52 8C44 1853 4EC1 2580"; } ];
++  };
+   Merikei = {
+     name = "Merikei";
+     github = "Merikei";
