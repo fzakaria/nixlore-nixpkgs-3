@@ -1,28 +1,25 @@
-From: "adam-stamand" <adam-stamand@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xilinx-bootgen: xilinx_v2024.2 -> xilinx_v2026.2
-Date: Sun, 20 Dec 2026 04:55:30 +0000
-Message-ID: <604940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/cleanuparr: init
+Date: Thu, 26 Nov 2026 11:57:53 +0000
+Message-ID: <593588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604940
-X-GitHub-Login: adam-stamand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593588
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261220045530._qqO0hHX1DSoU9InGZJDxUpAVR8AOpyTeQ7t2m4qRcU@z>
+Message-ID: <20261126115753.Ta4hGOgL-LSUqMvdkqrDfUnER6HJ6Y2Z-hG684r1yI8@z>
 
-Release: https://github.com/Xilinx/bootgen/releases/tag/xilinx_v2026.2
-
-- The binary is now built into build/bin/.
-- The package description now lists Versal and Spartan UltraScale+, which `bootgen -arch` accepts
+Adds a module for cleanuparr
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 - Built on platform:
   - [ ] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
@@ -33,7 +30,7 @@ Release: https://github.com/Xilinx/bootgen/releases/tag/xilinx_v2026.2
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
+  - [X] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -51,5 +48,5 @@ Release: https://github.com/Xilinx/bootgen/releases/tag/xilinx_v2026.2
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604940
+GitHub: https://github.com/NixOS/nixpkgs/pull/593588
 base-commit: a7184fe992754623569e1ed770642884de06253d
