@@ -1,215 +1,265 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] timeshift-unwrapped: migrate to by-name
-Date: Thu, 26 Nov 2026 14:20:41 +0000
-Message-ID: <593653.patch.21fab29c6a4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] timeshift: migrate to by-name
+Date: Thu, 26 Nov 2026 14:20:42 +0000
+Message-ID: <593653.patch.1a08ce87b3fa@nixpkgs.nixlore.dev>
 In-Reply-To: <593653@nixpkgs.nixlore.dev>
 References: <593653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593653/commits/21fab29c6a4febd97a309ca0d59ec829b30a01e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593653/commits/1a08ce87b3fa6816e5feac1d0aa5a4cf6d4e724e
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../backup/timeshift/unwrapped.nix            | 83 -------------------
- .../ti/timeshift-unwrapped/package.nix        | 83 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 83 insertions(+), 85 deletions(-)
- delete mode 100644 pkgs/applications/backup/timeshift/unwrapped.nix
- create mode 100644 pkgs/by-name/ti/timeshift-unwrapped/package.nix
+ .../applications/backup/timeshift/default.nix | 36 -----------
+ .../applications/backup/timeshift/wrapper.nix | 62 -------------------
+ pkgs/by-name/ti/timeshift/package.nix         | 37 +++++++++++
+ pkgs/by-name/ti/timeshift/wrapper.nix         | 62 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  7 ---
+ 5 files changed, 99 insertions(+), 105 deletions(-)
+ delete mode 100644 pkgs/applications/backup/timeshift/default.nix
+ delete mode 100644 pkgs/applications/backup/timeshift/wrapper.nix
+ create mode 100644 pkgs/by-name/ti/timeshift/package.nix
+ create mode 100644 pkgs/by-name/ti/timeshift/wrapper.nix
 
-diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
+diff --git a/pkgs/applications/backup/timeshift/default.nix b/pkgs/applications/backup/timeshift/default.nix
 deleted file mode 100644
-index 4df6f969efa7..000000000000
---- a/pkgs/applications/backup/timeshift/unwrapped.nix
+index c5123672fbf2..000000000000
+--- a/pkgs/applications/backup/timeshift/default.nix
 +++ /dev/null
-@@ -1,83 +0,0 @@
+@@ -1,36 +0,0 @@
 -{
+-  callPackage,
+-  btrfs-progs,
+-  coreutils,
+-  cron,
+-  debianutils,
+-  grubPackage,
+-  mount,
+-  psmisc,
+-  rsync,
+-  timeshift-unwrapped,
+-  umount,
+-}:
+-let
+-  timeshift-wrapper = callPackage ./wrapper.nix { };
+-in
+-(timeshift-wrapper timeshift-unwrapped [
+-  btrfs-progs
+-  coreutils
+-  cron
+-  debianutils
+-  grubPackage
+-  mount
+-  psmisc
+-  rsync
+-  umount
+-]).overrideAttrs
+-  (oldAttrs: {
+-    meta = oldAttrs.meta // {
+-      description = oldAttrs.meta.description;
+-      longDescription = oldAttrs.meta.longDescription + ''
+-        This package comes with runtime dependencies of command utilities provided by rsync, coreutils, mount, umount, psmisc, cron and btrfs.
+-        If you want to use the commands provided by the system, use timeshift-minimal instead.
+-      '';
+-    };
+-  })
+diff --git a/pkgs/applications/backup/timeshift/wrapper.nix b/pkgs/applications/backup/timeshift/wrapper.nix
+deleted file mode 100644
+index 144463b78da6..000000000000
+--- a/pkgs/applications/backup/timeshift/wrapper.nix
++++ /dev/null
+@@ -1,62 +0,0 @@
+-{
+-  stdenvNoCC,
 -  lib,
--  stdenv,
--  fetchFromGitHub,
--  gettext,
--  help2man,
--  meson,
--  ninja,
--  pkg-config,
--  vala,
--  gtk3,
--  json-glib,
--  libgee,
--  util-linuxMinimal,
--  vte,
--  xapp,
+-  wrapGAppsHook3,
+-  gdk-pixbuf,
+-  librsvg,
+-  lndir,
+-  shared-mime-info,
+-  xapp-symbolic-icons,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "timeshift";
--  version = "26.11.3";
--  outputs = [
--    "out"
--    "man"
--  ];
+-timeshift-unwrapped: runtimeDeps:
+-stdenvNoCC.mkDerivation {
+-  inherit (timeshift-unwrapped) pname version outputs;
 -
--  src = fetchFromGitHub {
--    owner = "linuxmint";
--    repo = "timeshift";
--    tag = finalAttrs.version;
--    hash = "sha256-Zk1RxrIyaUnlRs4vakvujlM3dZR8hGgDGOgwhC4HC98=";
--  };
--
--  postPatch = ''
--    for FILE in src/Core/Main.vala src/Utility/Device.vala; do
--      substituteInPlace "$FILE" \
--        --replace-fail "/sbin/blkid" "${lib.getExe' util-linuxMinimal "blkid"}"
--    done
--
--    substituteInPlace ./src/Utility/IconManager.vala \
--      --replace-fail "/usr/share" "$out/share"
--
--    # Substitute app_command to look for the `timeshift-gtk` in $out.
--    substituteInPlace ./src/timeshift-launcher \
--      --replace-fail "app_command='timeshift-gtk'" "app_command=$out/bin/timeshift-gtk"
--  '';
+-  dontUnpack = true;
 -
 -  nativeBuildInputs = [
--    gettext
--    help2man
--    meson
--    ninja
--    pkg-config
--    vala
+-    wrapGAppsHook3
+-    lndir
 -  ];
 -
--  buildInputs = [
--    gtk3
--    json-glib
--    libgee
--    vte
--    xapp
--  ];
+-  installPhase = ''
+-    runHook preInstall
+-  ''
+-  + lib.concatMapStrings (outputName: ''
+-    mkdir -p "''$${outputName}"
+-    lndir -silent "${timeshift-unwrapped.${outputName}}" "''$${outputName}"
+-  '') timeshift-unwrapped.outputs
+-  + ''
+-    runHook postInstall
+-  '';
 -
--  env = lib.optionalAttrs stdenv.cc.isGNU {
--    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
--  };
+-  dontWrapGApps = true;
 -
--  meta = {
--    description = "System restore tool for Linux";
--    longDescription = ''
--      TimeShift creates filesystem snapshots using rsync+hardlinks or BTRFS snapshots.
--      Snapshots can be restored using TimeShift installed on the system or from Live CD or USB.
--    '';
--    homepage = "https://github.com/linuxmint/timeshift";
--    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [
--      ShamrockLee
--      bobby285271
--    ];
--  };
--})
-diff --git a/pkgs/by-name/ti/timeshift-unwrapped/package.nix b/pkgs/by-name/ti/timeshift-unwrapped/package.nix
+-  preFixup = ''
+-    makeWrapperArgs=(
+-      ${lib.optionalString (runtimeDeps != [ ]) "--prefix PATH : ${lib.makeBinPath runtimeDeps}"}
+-    )
+-    gappsWrapperArgs+=(
+-      # Thumbnailers
+-      --prefix XDG_DATA_DIRS : "${
+-        lib.makeSearchPath "share" [
+-          gdk-pixbuf
+-          librsvg
+-          shared-mime-info
+-          xapp-symbolic-icons
+-        ]
+-      }"
+-      "''${makeWrapperArgs[@]}"
+-    )
+-    wrapProgram "$out/bin/timeshift" "''${makeWrapperArgs[@]}"
+-    wrapProgram "$out/bin/timeshift-gtk" "''${gappsWrapperArgs[@]}"
+-    # Substitute app_command to look for the `timeshift-gtk` in $out.
+-    unlink "$out/bin/timeshift-launcher"
+-    substitute ${lib.getExe' timeshift-unwrapped "timeshift-launcher"} "$out/bin/timeshift-launcher" \
+-      --replace-fail "app_command=${lib.getExe' timeshift-unwrapped "timeshift-gtk"}" "app_command=$out/bin/timeshift-gtk"
+-    chmod +x "$out/bin/timeshift-launcher"
+-  '';
+-
+-  inherit (timeshift-unwrapped) meta;
+-}
+diff --git a/pkgs/by-name/ti/timeshift/package.nix b/pkgs/by-name/ti/timeshift/package.nix
 new file mode 100644
-index 000000000000..4df6f969efa7
+index 000000000000..7ca5cf4e7a2d
 --- /dev/null
-+++ b/pkgs/by-name/ti/timeshift-unwrapped/package.nix
-@@ -0,0 +1,83 @@
++++ b/pkgs/by-name/ti/timeshift/package.nix
+@@ -0,0 +1,37 @@
 +{
++  callPackage,
++  btrfs-progs,
++  coreutils,
++  cron,
++  debianutils,
++  grubPackage ? grub2,
++  grub2,
++  mount,
++  psmisc,
++  rsync,
++  timeshift-unwrapped,
++  umount,
++}:
++let
++  timeshift-wrapper = callPackage ./wrapper.nix { };
++in
++(timeshift-wrapper timeshift-unwrapped [
++  btrfs-progs
++  coreutils
++  cron
++  debianutils
++  grubPackage
++  mount
++  psmisc
++  rsync
++  umount
++]).overrideAttrs
++  (oldAttrs: {
++    meta = oldAttrs.meta // {
++      description = oldAttrs.meta.description;
++      longDescription = oldAttrs.meta.longDescription + ''
++        This package comes with runtime dependencies of command utilities provided by rsync, coreutils, mount, umount, psmisc, cron and btrfs.
++        If you want to use the commands provided by the system, use timeshift-minimal instead.
++      '';
++    };
++  })
+diff --git a/pkgs/by-name/ti/timeshift/wrapper.nix b/pkgs/by-name/ti/timeshift/wrapper.nix
+new file mode 100644
+index 000000000000..144463b78da6
+--- /dev/null
++++ b/pkgs/by-name/ti/timeshift/wrapper.nix
+@@ -0,0 +1,62 @@
++{
++  stdenvNoCC,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  gettext,
-+  help2man,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  vala,
-+  gtk3,
-+  json-glib,
-+  libgee,
-+  util-linuxMinimal,
-+  vte,
-+  xapp,
++  wrapGAppsHook3,
++  gdk-pixbuf,
++  librsvg,
++  lndir,
++  shared-mime-info,
++  xapp-symbolic-icons,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "timeshift";
-+  version = "26.11.3";
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
++timeshift-unwrapped: runtimeDeps:
++stdenvNoCC.mkDerivation {
++  inherit (timeshift-unwrapped) pname version outputs;
 +
-+  src = fetchFromGitHub {
-+    owner = "linuxmint";
-+    repo = "timeshift";
-+    tag = finalAttrs.version;
-+    hash = "sha256-Zk1RxrIyaUnlRs4vakvujlM3dZR8hGgDGOgwhC4HC98=";
-+  };
-+
-+  postPatch = ''
-+    for FILE in src/Core/Main.vala src/Utility/Device.vala; do
-+      substituteInPlace "$FILE" \
-+        --replace-fail "/sbin/blkid" "${lib.getExe' util-linuxMinimal "blkid"}"
-+    done
-+
-+    substituteInPlace ./src/Utility/IconManager.vala \
-+      --replace-fail "/usr/share" "$out/share"
-+
-+    # Substitute app_command to look for the `timeshift-gtk` in $out.
-+    substituteInPlace ./src/timeshift-launcher \
-+      --replace-fail "app_command='timeshift-gtk'" "app_command=$out/bin/timeshift-gtk"
-+  '';
++  dontUnpack = true;
 +
 +  nativeBuildInputs = [
-+    gettext
-+    help2man
-+    meson
-+    ninja
-+    pkg-config
-+    vala
++    wrapGAppsHook3
++    lndir
 +  ];
 +
-+  buildInputs = [
-+    gtk3
-+    json-glib
-+    libgee
-+    vte
-+    xapp
-+  ];
++  installPhase = ''
++    runHook preInstall
++  ''
++  + lib.concatMapStrings (outputName: ''
++    mkdir -p "''$${outputName}"
++    lndir -silent "${timeshift-unwrapped.${outputName}}" "''$${outputName}"
++  '') timeshift-unwrapped.outputs
++  + ''
++    runHook postInstall
++  '';
 +
-+  env = lib.optionalAttrs stdenv.cc.isGNU {
-+    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
-+  };
++  dontWrapGApps = true;
 +
-+  meta = {
-+    description = "System restore tool for Linux";
-+    longDescription = ''
-+      TimeShift creates filesystem snapshots using rsync+hardlinks or BTRFS snapshots.
-+      Snapshots can be restored using TimeShift installed on the system or from Live CD or USB.
-+    '';
-+    homepage = "https://github.com/linuxmint/timeshift";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [
-+      ShamrockLee
-+      bobby285271
-+    ];
-+  };
-+})
++  preFixup = ''
++    makeWrapperArgs=(
++      ${lib.optionalString (runtimeDeps != [ ]) "--prefix PATH : ${lib.makeBinPath runtimeDeps}"}
++    )
++    gappsWrapperArgs+=(
++      # Thumbnailers
++      --prefix XDG_DATA_DIRS : "${
++        lib.makeSearchPath "share" [
++          gdk-pixbuf
++          librsvg
++          shared-mime-info
++          xapp-symbolic-icons
++        ]
++      }"
++      "''${makeWrapperArgs[@]}"
++    )
++    wrapProgram "$out/bin/timeshift" "''${makeWrapperArgs[@]}"
++    wrapProgram "$out/bin/timeshift-gtk" "''${gappsWrapperArgs[@]}"
++    # Substitute app_command to look for the `timeshift-gtk` in $out.
++    unlink "$out/bin/timeshift-launcher"
++    substitute ${lib.getExe' timeshift-unwrapped "timeshift-launcher"} "$out/bin/timeshift-launcher" \
++      --replace-fail "app_command=${lib.getExe' timeshift-unwrapped "timeshift-gtk"}" "app_command=$out/bin/timeshift-gtk"
++    chmod +x "$out/bin/timeshift-launcher"
++  '';
++
++  inherit (timeshift-unwrapped) meta;
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 26d84d9504fa..d7bbe8708b89 100644
+index d7bbe8708b89..dc5a9527916b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8402,10 +8402,8 @@ with pkgs;
+@@ -8400,13 +8400,6 @@ with pkgs;
+     versionSuffix = "esr";
+   };
  
-   inherit
-     ({
--      timeshift-unwrapped = callPackage ../applications/backup/timeshift/unwrapped.nix { };
-       timeshift = callPackage ../applications/backup/timeshift { grubPackage = grub2; };
-     })
--    timeshift-unwrapped
-     timeshift
-     ;
+-  inherit
+-    ({
+-      timeshift = callPackage ../applications/backup/timeshift { grubPackage = grub2; };
+-    })
+-    timeshift
+-    ;
+-
+   tlp = callPackage ../tools/misc/tlp { };
  
+   trustedqsl = tqsl; # Alias added 2019-02-10
