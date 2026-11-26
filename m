@@ -1,50 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] vscode-extensions.astral-sh.ty: 2026.92.0 -> 2026.122.0
-Date: Thu, 26 Nov 2026 14:40:35 +0000
-Message-ID: <593662.patch.2cf49e83e8c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] fishPlugins.nvm: 2.2.18 -> 3.0.0
+Date: Thu, 26 Nov 2026 14:40:36 +0000
+Message-ID: <593662.patch.ea6e0d7a38c3@nixpkgs.nixlore.dev>
 In-Reply-To: <593662@nixpkgs.nixlore.dev>
 References: <593662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/2cf49e83e8c1ca110083319942f7a09ea78e0c26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593662/commits/ea6e0d7a38c31ae6c5f0b06f26746261e92f2029
 X-GitHub-Login: Merded
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126144035.hm6wD_uUmHvtFeuwwXgA07vRxufhXoBJY14ryQbsoeo@z>
+Message-ID: <20261126144036.M7xpHwp4IfyTbuL25g72wdfh8MZMdhhWPf2nEEuuMEk@z>
 
 ---
- .../editors/vscode/extensions/astral-sh.ty/default.nix    | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/shells/fish/plugins/nvm.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/astral-sh.ty/default.nix b/pkgs/applications/editors/vscode/extensions/astral-sh.ty/default.nix
-index c0e8f7fe59f4..4df147ee60bc 100644
---- a/pkgs/applications/editors/vscode/extensions/astral-sh.ty/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/astral-sh.ty/default.nix
-@@ -12,22 +12,22 @@ vscode-utils.buildVscodeMarketplaceExtension {
-       sources = {
-         "x86_64-linux" = {
-           arch = "linux-x64";
--          hash = "sha256-NQwvWS9tFaUE6haBX9sEgBanMGD12XXmdGdKkGKz7c0=";
-+          hash = "sha256-OU+G3qeLA2CzqvLq+iY0P+GTqaqFBcCbxnnopvlaBXY=";
-         };
-         "aarch64-linux" = {
-           arch = "linux-arm64";
--          hash = "sha256-DapGv5Xv/M4sg7HVMXsyxYZaxRbDgowXQ0V0Qs/uENI=";
-+          hash = "sha256-emGP/yvnv+plKSQ6B63m795b0G1+UTRdlCM61ano1Ag=";
-         };
-         "aarch64-darwin" = {
-           arch = "darwin-arm64";
--          hash = "sha256-t4PLLdYCmoqBSCP0FBu+gP7vAK96BQhx1WagcsQWw7I=";
-+          hash = "sha256-PLLBPao2EYqIuci5QHCPCVfQCUajrOtg5RdYdwXiPdg=";
-         };
-       };
-     in
-     {
-       name = "ty";
-       publisher = "astral-sh";
--      version = "2026.92.0";
-+      version = "2026.122.0";
-     }
-     // sources.${stdenvNoCC.hostPlatform.system}
-       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
+diff --git a/pkgs/shells/fish/plugins/nvm.nix b/pkgs/shells/fish/plugins/nvm.nix
+index f93482bd6a6a..930d3570df3e 100644
+--- a/pkgs/shells/fish/plugins/nvm.nix
++++ b/pkgs/shells/fish/plugins/nvm.nix
+@@ -5,12 +5,12 @@
+ }:
+ buildFishPlugin (finalAttrs: {
+   pname = "nvm";
+-  version = "2.2.18";
++  version = "3.0.0";
+   src = fetchFromGitHub {
+     owner = "jorgebucaran";
+     repo = "nvm.fish";
+     tag = finalAttrs.version;
+-    hash = "sha256-u3qhoYBDZ0zBHbD+arDxLMM8XoLQlNI+S84wnM3nDzg=";
++    hash = "sha256-LyIsLe/NFsVb8rH7NpHqweuqO6QZDmS5I/AYRy7tXPs=";
+   };
+ 
+   meta = {
