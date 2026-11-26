@@ -1,66 +1,56 @@
-From: "pouya-abbassi" <pouya-abbassi@users.noreply.github.com>
+From: "Pouya Abbassi" <abbassi.pouya@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] v2raya: 2.2.7.5 -> 2.5.18
-Date: Thu, 26 Nov 2026 01:30:23 +0000
-Message-ID: <593383@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] v2raya: 2.5.16 -> 2.5.18
+Date: Thu, 26 Nov 2026 01:30:25 +0000
+Message-ID: <593383.patch.9db69c9cd672@nixpkgs.nixlore.dev>
+In-Reply-To: <593383@nixpkgs.nixlore.dev>
+References: <593383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593383/commits/9db69c9cd67284ec5aba42768edbf2483f898732
 X-GitHub-Login: pouya-abbassi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126013023.3k1WyAhwRgtD_WLfrffcOTKZmA_U4c4UIVlTfbs_rFA@z>
-
-## Things done
-Update v2raya from 2.2.7.5 to 2.5.16.
-
-This update builds v2rayA from its upstream source and packages its components:
-
-- Go service binary
-- Go core binary
-- Web frontend assets
-
-The package also provides the GeoIP and GeoSite data files through the v2ray-geoip and v2ray-domain-list-community dependencies.
-
-The service binary is wrapped with V2RAYA_V2RAY_ASSETSDIR pointing to the bundled assets directory.
-
-## Testing
-Built the package with nix build .#v2raya.
-Tested the v2rayA service and confirmed that it starts successfully.
-Tested VPN connections successfully.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593383
-base-commit: 29278ef6c220dac951bc685f9b47b361cd932680
+ pkgs/by-name/v2/v2raya/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/v2/v2raya/package.nix b/pkgs/by-name/v2/v2raya/package.nix
+index 178fc1662975..489c345b7b12 100644
+--- a/pkgs/by-name/v2/v2raya/package.nix
++++ b/pkgs/by-name/v2/v2raya/package.nix
+@@ -14,13 +14,13 @@
+ }:
+ let
+   pname = "v2raya";
+-  version = "2.5.16";
++  version = "2.5.18";
+ 
+   src = fetchFromGitHub {
+     owner = "v2rayA";
+     repo = "v2rayA";
+     tag = "v${version}";
+-    hash = "sha256-+nqGhb3cOH/gwdRl41FQ6nsYTiS4uia960MKDox3QaQ=";
++    hash = "sha256-3YRyIh4k1WFBH/VD3O8Naa+DekoWbtKd+CObqfbjPdQ=";
+   };
+ 
+   core = buildGoModule {
+@@ -29,7 +29,7 @@ let
+ 
+     sourceRoot = "${src.name}/core";
+ 
+-    vendorHash = "sha256-0jMl0unNB5Atau+yKO7n4bR/Y1qzOKSG16S0Cu4lDz8=";
++    vendorHash = "sha256-+qPqtsLScL0UafNnwQK2+bS5g+4KzkabU/Q0kOCpnU8=";
+ 
+     subPackages = [ "./main" ];
+ 
+@@ -54,7 +54,7 @@ let
+     offlineCache = fetchYarnDeps {
+       yarnLock = "${src}/gui/yarn.lock";
+       mirrorUrl = "https://registry.npmjs.org/";
+-      hash = "sha256-7HAmziWqrJ3uASgN/CCMdBHxBAOk6O30z3KJ3QCNMM8=";
++      hash = "sha256-vxvvB4xvOiACX3kgY8DEVtnNo3CNoLOtpoouPFTCZ68=s";
+     };
+ 
+     env.OUTPUT_DIR = placeholder "out";
