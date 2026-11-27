@@ -1,17 +1,17 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.25.1, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Fri, 27 Nov 2026 15:32:13 +0000
-Message-ID: <574920.rc4721199101@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 15:46:16 +0000
+Message-ID: <574920.rc4721325544@nixpkgs.nixlore.dev>
 In-Reply-To: <574920.rc4721118633@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev> <574920.rc4721118633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4721199101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4721325544
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127153213.gUFzY_J63aGijv6kFV2TJFp_zsJOXRrjst2hcB3uUt8@z>
+Message-ID: <20261127154616.K4Q3D-bO0p1bS6N2tviw51tPJ4UjndpOJeZ8q_Sn2Zk@z>
 
 > diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
 > @@ -648,10 +773,138 @@ in
@@ -25,28 +25,4 @@ Message-ID: <20261127153213.gUFzY_J63aGijv6kFV2TJFp_zsJOXRrjst2hcB3uUt8@z>
 > +
 > +          ${pkgs.coreutils}/bin/cp ${config-json} config.json
 
-If they don't have to be writeable I'd propose this:
-
-```diff
-modified   nixos/modules/services/web-apps/bulwark.nix
-@@ -885,12 +885,11 @@ in
-           ${pkgs.coreutils}/bin/mkdir ${cfg.admin_config_dir}
-           cd ${cfg.admin_config_dir}
- 
--          ${pkgs.coreutils}/bin/cp ${config-json} config.json
--          ${pkgs.coreutils}/bin/cp ${policy-json} policy.json
--          ${pkgs.coreutils}/bin/cp -r ${plugins} plugins
--          ${pkgs.coreutils}/bin/chmod u+w plugins
--          ${pkgs.coreutils}/bin/cp -r ${plugin-config} plugin-config
--          ${pkgs.coreutils}/bin/cp -r ${themes} themes
-+          ln -sf ${config-json} config.json
-+          ln -sf ${policy-json} policy.json
-+          ln -sf ${plugin-config} plugin-config
-+          ln -sf ${themes} themes
-+          ${pkgs.coreutils}/bin/cp --no-preserve=mode -r ${plugins} plugins
-           ${if (cfg.admin != null) then "${pkgs.coreutils}/bin/cp ${admin-json} admin.json" else ""}
- 
-           # Create plugin signatures
-```
-
-That works across service restarts.
+I appreciate you trying to do the right thing with `pkgs.coreutils` everwhere but you should either construct `PATH` with a list of packages through one of the helper functions in nixpkgs or in this case not bother because all stage2 services have coreutils, findutils, grep, sed, systemd, … on their path (see relevant recent change: https://github.com/NixOS/nixpkgs/commit/b8a8774af048bb10ac6eee923ee0a951aec061fc).
