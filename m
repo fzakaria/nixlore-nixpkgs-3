@@ -1,54 +1,51 @@
-From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ultralytics: 8.4.51 -> 8.4.271
-Date: Fri, 01 Jan 2027 00:23:59 +0000
-Message-ID: <609992.patch.cd2df08ebf60@nixpkgs.nixlore.dev>
-In-Reply-To: <609992@nixpkgs.nixlore.dev>
-References: <609992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] sabnzbd: multiple package improvements (tests, dependencies, locales, out cleanup...)
+Date: Fri, 27 Nov 2026 19:39:16 +0000
+Message-ID: <594319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609992/commits/cd2df08ebf602bbe0e8923db09a5ed3931bae653
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594319
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261127193916.0kOMI3qqYGYHwKKRim3VnLeUstiMrbZgu6cZO3mtlIM@z>
 
-Diff: https://github.com/ultralytics/ultralytics/compare/v8.4.51...v8.4.271
 
-Changelog: https://github.com/ultralytics/ultralytics/releases/tag/v8.4.271
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../python-modules/ultralytics/default.nix           | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ultralytics/default.nix b/pkgs/development/python-modules/ultralytics/default.nix
-index 35ddc003b47e..04c801e34cad 100644
---- a/pkgs/development/python-modules/ultralytics/default.nix
-+++ b/pkgs/development/python-modules/ultralytics/default.nix
-@@ -34,26 +34,18 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ultralytics";
--  version = "8.4.51";
-+  version = "8.4.271";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ultralytics";
-     repo = "ultralytics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vaedx45NlFi2RbrQj16M0bAWuSz+ZlVL8Ivykp54mQU=";
-+    hash = "sha256-UonRFfaaGqu9kOwJO7VvvKQvdR2/ec2iOAnP0PIODoI=";
-   };
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml --replace-fail '"setuptools>=70.0.0,<=82.0.1"' '"setuptools"'
--  '';
--
-   build-system = [ setuptools ];
- 
--  pythonRelaxDeps = [
--    "numpy"
--  ];
--
-   dependencies = [
-     lap
-     matplotlib
+GitHub: https://github.com/NixOS/nixpkgs/pull/594319
+base-commit: 14bae43366cb730d894f5b67d85ea135332bd0c8
