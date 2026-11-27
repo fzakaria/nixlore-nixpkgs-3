@@ -1,121 +1,55 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamPackages.elixir: set default version to 1.20
-Date: Fri, 18 Dec 2026 14:16:14 +0000
-Message-ID: <604222.c7842975223@nixpkgs.nixlore.dev>
-In-Reply-To: <604222@nixpkgs.nixlore.dev>
-References: <604222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] various: Improve meta.position accuracy
+Date: Fri, 27 Nov 2026 11:47:59 +0000
+Message-ID: <594068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604222#issuecomment-7842975223
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594068
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261127114759.gd9o_c8mSYuchpmcU8Rg7GlyhAfqBdLm02QKIgWTxUk@z>
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 604222`
-Commit: `918e70b2b52bacb9059334521f7af66884bbf6bd`
+This is part of #531180 and an already be included without all the other changes as it strictly improves the accuracy of the `meta.position` value in a few cases.
 
----
-### `x86_64-linux`
+This is work original done by @infinisil as part of #531180 which I rebased.
 
-  ⏩ 1 package marked as broken and skipped:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- pinchflat
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  ✅ 42 packages built:
-
-- beam27Packages.elixir-ls
-- beam27Packages.hex
-- beam27Packages.expert
-- beam28Packages.elixir-ls
-- beam28Packages.ex_doc
-- beam28Packages.expert
-- beam28Packages.hex
-- beam27Packages.ex_doc
-- beam27Packages.livebook
-- elixir-ls (beam29Packages.elixir-ls)
-- beam29Packages.ex_doc
-- beam29Packages.deps_nix
-- beam29Packages.hex
-- beam29Packages.livebook
-- beam29Packages.expert
-- beam28Packages.livebook
-- beamMinimal27Packages.elixir-ls
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.hex
-- beamMinimal27Packages.livebook
-- beamMinimal28Packages.deps_nix
-- beamMinimal28Packages.elixir-ls
-- beamMinimal28Packages.ex_doc
-- beamMinimal28Packages.expert
-- beamMinimal28Packages.hex
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal29Packages.deps_nix
-- beam28Packages.deps_nix
-- beamMinimal29Packages.ex_doc
-- beamMinimal29Packages.expert
-- beamMinimal29Packages.hex
-- beamMinimal29Packages.livebook
-- beamMinimal27Packages.deps_nix
-- beam27Packages.deps_nix
-- beamMinimal27Packages.expert
-- beamMinimal29Packages.elixir-ls
-- mix2nix
-- firezone-server-web
-- protoc-gen-elixir
-- firezone-server (firezone-server-domain)
-- firezone-server-api
-- pinchflat-ngx
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin`
-
-  ⏩ 1 package marked as broken and skipped:
-
-- pinchflat
-
-  ✅ 39 packages built:
-
-- beam27Packages.elixir-ls
-- beam27Packages.hex
-- beam28Packages.deps_nix
-- beam28Packages.elixir-ls
-- beam28Packages.ex_doc
-- beam28Packages.expert
-- beam28Packages.hex
-- beam27Packages.expert
-- beam29Packages.deps_nix
-- elixir-ls (beam29Packages.elixir-ls)
-- beam29Packages.ex_doc
-- beam29Packages.expert
-- beam29Packages.hex
-- beam27Packages.ex_doc
-- beamMinimal27Packages.deps_nix
-- beamMinimal27Packages.elixir-ls
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.expert
-- beamMinimal27Packages.hex
-- beam27Packages.deps_nix
-- beamMinimal28Packages.deps_nix
-- beamMinimal28Packages.elixir-ls
-- beamMinimal28Packages.ex_doc
-- beamMinimal28Packages.expert
-- beamMinimal28Packages.hex
-- beam29Packages.livebook
-- beam27Packages.livebook
-- beamMinimal29Packages.elixir-ls
-- beam28Packages.livebook
-- beamMinimal27Packages.livebook
-- beamMinimal29Packages.hex
-- livebook (beamMinimal28Packages.livebook)
-- mix2nix
-- beamMinimal29Packages.livebook
-- protoc-gen-elixir
-- beamMinimal29Packages.deps_nix
-- beamMinimal29Packages.ex_doc
-- beamMinimal29Packages.expert
-- pinchflat-ngx
+GitHub: https://github.com/NixOS/nixpkgs/pull/594068
+base-commit: cd5063abf6ab6102311696138c9d5d8e92ea9914
