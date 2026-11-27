@@ -1,32 +1,33 @@
 From: "NikoPit" <NikoPit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pigma: init at 0.3.0
-Date: Fri, 27 Nov 2026 02:47:04 +0000
-Message-ID: <593947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] spacewalk: init at 0.1.2
+Date: Fri, 27 Nov 2026 14:59:01 +0000
+Message-ID: <594213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594213
 X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127024704.vUXxlQ1XkF-gYhERMaxq0sBq3nN15chp8Lud6otcObk@z>
+Message-ID: <20261127145901.kaXe2RWJE9rCFVq7qsIf0hoyCwxVtrMJodxyNSYk6wY@z>
 
-A new package for [pigma](https://github.com/akirco/pigma), a Rust TUI client for NetEase Cloud Music and local audio playback.
+[Spacewalk](https://github.com/InsaneArts/Spacewalk)
 
-The package builds the upstream `v0.3.0` release from source, including its `y7dl` submodule, installs shell completions, and provides Linux ALSA support.
+LLM assistance: OpenAI Codex (GPT-6).
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
@@ -44,11 +45,7 @@ The package builds the upstream `v0.3.0` release from source, including its `y7d
 [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-Automation disclosure: This contribution was prepared with assistance from OpenAI Codex (GPT-6) and manually reviewed and tested by the contributor.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593947
-base-commit: 99f76be95300f80312f917bda993d0df8bcd3bc3
+GitHub: https://github.com/NixOS/nixpkgs/pull/594213
+base-commit: 3066a992538b48ef9eea64cd4d160cf7e1af09ff
