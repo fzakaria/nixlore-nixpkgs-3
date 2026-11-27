@@ -1,52 +1,170 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "DarkOnion0" <darkonion0@clapot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drawio: 32.6.10 -> 32.8.8
-Date: Fri, 27 Nov 2026 21:48:54 +0000
-Message-ID: <594352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drawio: 32.6.10 -> 32.8.8
+Date: Fri, 27 Nov 2026 21:48:55 +0000
+Message-ID: <594352.patch.f7996dc51c40@nixpkgs.nixlore.dev>
+In-Reply-To: <594352@nixpkgs.nixlore.dev>
+References: <594352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594352/commits/f7996dc51c40b707a7dfeb91cbebf821fcc9187f
 X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127214854.xSfa9rRT8-LFlCnCnKF791hNcr9u6cWjY-pHzMqUXPo@z>
-
-Update drawio to the [latest](https://github.com/jgraph/drawio-desktop/releases/tag/v32.8.8) version.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594352
-base-commit: 4c008fc0337e5e0de547ad1f878d89d87aab83d1
+ pkgs/by-name/dr/drawio/package.nix | 84 ++++++++++++++++--------------
+ 1 file changed, 45 insertions(+), 39 deletions(-)
+
+diff --git a/pkgs/by-name/dr/drawio/package.nix b/pkgs/by-name/dr/drawio/package.nix
+index fe6ffc5f332e..831abf8c6284 100644
+--- a/pkgs/by-name/dr/drawio/package.nix
++++ b/pkgs/by-name/dr/drawio/package.nix
+@@ -2,55 +2,66 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchzip,
+   fetchNpmDeps,
+   makeDesktopItem,
+   copyDesktopItems,
+   npm-lockfile-fix,
+   makeWrapper,
+-  darwin,
+   nodejs,
+-  electron_44,
+-  nix-update-script,
++  electron_45,
+ }:
+-
++let
++  dist =
++    {
++      x86_64-linux = {
++        hashSrc = "sha256-/nHAOczQphlEsUmtojqrFx7SXxYKqxcJVtc2Dhhap08=";
++        hashCache = "sha256-UXhYxaNtyjT+KZXBXVy6IY5qTdfpp2o3TwmyjwF+bXg=";
++      };
++      aarch64-darwin = {
++        hash = "sha256-SC4XHbtg+8mlyeCitOFSBXF8+/pucvBW+oBc3hwlaFE=";
++      };
++    }
++    ."${stdenv.hostPlatform.system}"
++      or (throw "drawio: No source for system: ${stdenv.hostPlatform.system}");
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "drawio";
+-  version = "32.6.10";
+-
+-  src = fetchFromGitHub {
+-    owner = "jgraph";
+-    repo = "drawio-desktop";
+-    rev = "v${finalAttrs.version}";
+-    fetchSubmodules = true;
+-    hash = "sha256-R8l0yxh7oyrjL/AbPE4xl2iwkM5czjGSIyApsTms1Y8=";
+-  };
+-
+-  # `@electron/fuses` tries to run `codesign` and fails. Disable and use autoSignDarwinBinariesHook instead
+-  postPatch = ''
+-    substituteInPlace ./build/fuses.mjs \
+-      --replace-fail "resetAdHocDarwinSignature:" "// resetAdHocDarwinSignature:"
+-  '';
+-
+-  offlineCache = fetchNpmDeps {
++  version = "32.8.8";
++
++  src =
++    if !stdenv.hostPlatform.isDarwin then
++      fetchFromGitHub {
++        owner = "jgraph";
++        repo = "drawio-desktop";
++        rev = "v${finalAttrs.version}";
++        fetchSubmodules = true;
++        hash = dist.hashSrc;
++      }
++    else
++      fetchzip {
++        url = "https://github.com/jgraph/drawio-desktop/releases/download/v${finalAttrs.version}/draw.io-arm64-${finalAttrs.version}.zip";
++        inherit (dist) hash;
++        stripRoot = false;
++      };
++
++  offlineCache = lib.optionalString (!stdenv.hostPlatform.isDarwin) (fetchNpmDeps {
+     src = finalAttrs.src;
+-    hash = "sha256-N+htyaQHULcrZmSleIsmDB0GPxgod7OEhtHhl9PhSOQ=";
+-  };
++    hash = dist.hashCache;
++  });
+ 
+   nativeBuildInputs = [
+-    npm-lockfile-fix
+     makeWrapper
+-    nodejs
+   ]
+   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++    npm-lockfile-fix
++    nodejs
+     copyDesktopItems
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.autoSignDarwinBinariesHook
+   ];
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = true;
+ 
+-  configurePhase = ''
++  configurePhase = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+     runHook preConfigure
+ 
+     export HOME="$TMPDIR"
+@@ -62,21 +73,18 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postConfigure
+   '';
+ 
+-  buildPhase = ''
++  buildPhase = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+     runHook preBuild
+ 
+     electron_dist="$(mktemp -d)"
+-    cp -r ${electron_44.dist}/. "$electron_dist"
++    cp -r ${electron_45.dist}/. "$electron_dist"
+     chmod -R u+w "$electron_dist"
+ 
+-    sed -i "/afterSign/d" electron-builder-linux-mac.json
+-
+     npm exec electron-builder -- \
+       --dir \
+       --config electron-builder-linux-mac.json \
+       -c.electronDist="$electron_dist" \
+-      -c.electronVersion=${electron_44.version} \
+-      -c.mac.identity=null
++      -c.electronVersion=${electron_45.version}
+ 
+     runHook postBuild
+   '';
+@@ -87,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ''
+   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     mkdir -p $out/{Applications,bin}
+-    mv dist/mac*/draw.io.app $out/Applications
++    mv ./draw.io.app $out/Applications
+ 
+     # Symlinking `draw.io` doesn't work; seems to look for files in the wrong place.
+     makeWrapper $out/Applications/draw.io.app/Contents/MacOS/draw.io $out/bin/drawio
+@@ -98,7 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     install -Dm644 build/icon.svg "$out/share/icons/hicolor/scalable/apps/drawio.svg"
+ 
+-    makeWrapper '${electron_44}/bin/electron' "$out/bin/drawio" \
++    makeWrapper '${electron_45}/bin/electron' "$out/bin/drawio" \
+       --add-flags "$out/share/lib/drawio/resources/app.asar" \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+       --inherit-argv0
+@@ -124,8 +132,6 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
+ 
+-  passthru.updateScript = nix-update-script { };
+-
+   meta = {
+     description = "Desktop version of draw.io for creating diagrams";
+     homepage = "https://about.draw.io/";
