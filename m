@@ -1,42 +1,52 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] top-level/release-haskell: add maintained-next jobset
-Date: Sun, 20 Dec 2026 13:05:37 +0000
-Message-ID: <605061.patch.f34a624cfd09@nixpkgs.nixlore.dev>
-In-Reply-To: <605061@nixpkgs.nixlore.dev>
-References: <605061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drawio: 32.6.10 -> 32.8.8
+Date: Fri, 27 Nov 2026 21:48:54 +0000
+Message-ID: <594352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605061/commits/f34a624cfd09b2473753a78b4ab9d246df9c3fd8
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594352
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261127214854.qFp70j0mzPbFpeBpkl8WnJIeQmPTy4B1Vd576fpyx6o@z>
 
-Similar to mergeable-next, just to get a preview of issues with the next
-GHC version.
+Update drawio to the [latest](https://github.com/jgraph/drawio-desktop/releases/tag/v32.8.8) version.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/top-level/release-haskell.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 029f44bea1b5..e083e0fd6eb8 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -724,6 +724,17 @@ let
-         );
-       };
- 
-+      maintained-next = pkgs.releaseTools.aggregate {
-+        name = "maintained-haskell-packages-next";
-+        meta = {
-+          description = "Aggregate jobset of all haskell packages with a maintainer for the next GHC version";
-+          teams = [ lib.teams.haskell ];
-+        };
-+        constituents = accumulateDerivations (
-+          map (name: jobs.haskellPackages."${name}") (maintainedPkgNames pkgs.haskell.packages.ghc914)
-+        );
-+      };
-+
-       muslGHCs = pkgs.releaseTools.aggregate {
-         name = "haskell-pkgsMusl-ghcs";
-         meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/594352
+base-commit: e446bed326624c8851fc7e03d16c100f0d99d5f2
