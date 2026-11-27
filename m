@@ -1,17 +1,17 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.25.1, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Fri, 27 Nov 2026 17:11:31 +0000
-Message-ID: <574920.rc4722044497@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 17:25:27 +0000
+Message-ID: <574920.rc4722149817@nixpkgs.nixlore.dev>
 In-Reply-To: <574920.rc4721977738@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev> <574920.rc4721977738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4722044497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4722149817
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127171131.3pDEDDo7V4yOL4xDO_ELS1P5IA-EJliJTWf8TRWYKJM@z>
+Message-ID: <20261127172527.kjhk2rW_Vw_3BUn3-eRf3R2sylMpufyXt8y71VWxuwI@z>
 
 > diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
 > @@ -28,23 +39,54 @@ let
@@ -25,18 +25,8 @@ Message-ID: <20261127171131.3pDEDDo7V4yOL4xDO_ELS1P5IA-EJliJTWf8TRWYKJM@z>
 > +
 > +  credentials = filterAttrsRecursive (n: v: isAttrs v || (hasSuffix "File" n && v != null)) {
 
-This could be a solution for this case. I'm not entirely happy as this should probably be done by the `path` type instead?!
+```
+            type = coercedTo path toString str;
+```
 
-```patch
-diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
-index 141d357e1e10..d3212520257d 100644
---- a/nixos/modules/services/web-apps/bulwark.nix
-+++ b/nixos/modules/services/web-apps/bulwark.nix
-@@ -402,6 +405,7 @@ in
- 
-           pluginSigningKeyFile = mkOption {
-             type = path;
-+            apply = toString;
-             description = ''
-               Path to a file containing an Ed25519 private key, which is used for signing plugins, so the browser can verify them.
- ```
+would be another option if you want to have it in the "type system".
