@@ -1,33 +1,38 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] sabnzbd: build translations
-Date: Fri, 27 Nov 2026 19:39:20 +0000
-Message-ID: <594319.patch.96aa51051d9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] sabnzbd: don't install unused files
+Date: Fri, 27 Nov 2026 19:39:21 +0000
+Message-ID: <594319.patch.4507e38a2d9f@nixpkgs.nixlore.dev>
 In-Reply-To: <594319@nixpkgs.nixlore.dev>
 References: <594319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594319/commits/96aa51051d9e17910090ddc207cfd8ad1fa148a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594319/commits/4507e38a2d9fe5017eb52963584676be95bad168
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Test and build files creeped into the package.
 ---
- pkgs/by-name/sa/sabnzbd/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/sa/sabnzbd/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/sa/sabnzbd/package.nix b/pkgs/by-name/sa/sabnzbd/package.nix
-index 95a9499e4c30..99976e641701 100644
+index 99976e641701..93cab114733b 100644
 --- a/pkgs/by-name/sa/sabnzbd/package.nix
 +++ b/pkgs/by-name/sa/sabnzbd/package.nix
-@@ -131,6 +131,10 @@ python3Packages.buildPythonApplication rec {
-     "test_nntp"
-   ];
- 
-+  preBuild = ''
-+    ${python3Packages.python.interpreter} tools/make_mo.py
-+  '';
-+
+@@ -138,9 +138,11 @@ python3Packages.buildPythonApplication rec {
    installPhase = ''
      runHook preInstall
  
+-    mkdir -p $out
+-    cp -R * $out/
+-    mkdir $out/bin
++    mkdir -p $out/bin $out/icons
++    cp -R SABnzbd.py sabnzbd email interfaces locale $out/
++    cp icons/*.svg $out/icons/
++    cp -R COPYRIGHT.txt GPL2.txt GPL3.txt LICENSE.txt licenses $out/
++
+     makeWrapper ${python3Packages.python.interpreter} $out/bin/sabnzbd \
+       --add-flags "$out/SABnzbd.py" \
+       --set PATH ${path}
