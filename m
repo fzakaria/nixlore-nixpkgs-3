@@ -1,30 +1,18 @@
 From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lean4: bundle external kernels
-Date: Fri, 27 Nov 2026 14:48:17 +0000
-Message-ID: <591796.rc4720766759@nixpkgs.nixlore.dev>
-In-Reply-To: <591796.patch.54e9fb20b763@nixpkgs.nixlore.dev>
-References: <591796@nixpkgs.nixlore.dev> <591796.patch.54e9fb20b763@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 14:50:53 +0000
+Message-ID: <591796.r6089579918@nixpkgs.nixlore.dev>
+In-Reply-To: <591796@nixpkgs.nixlore.dev>
+References: <591796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796#discussion_r4720766759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796#pullrequestreview-6089579918
 X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127144817.1TJoBSTAY0YU5r8idV4Jt-qg__09rbpXAsZywnb2zs4@z>
+Message-ID: <20261127145053.PFukE48ThIb22IUrwf3V1w8e8tg7xP1pj9cNx8qxfzo@z>
 
-> diff --git a/pkgs/by-name/na/nanoda-lib/package.nix b/pkgs/by-name/na/nanoda-lib/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  version = "0-unstable-2026-11-07";
-> +
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "ammkrn";
-> +    repo = "nanoda_lib";
-> +    rev = "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929";
+Changes requested.
 
-```suggestion
-    rev = "4c544ed4099c8227f07d5de77ad1e69fb0740a27";
-```
+Mainly I would suggest to use the revisions from upstream: <https://github.com/leanprover/lean4/blob/v4.36.0/src/CMakeLists.txt>.
