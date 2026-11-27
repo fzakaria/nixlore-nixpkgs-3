@@ -1,29 +1,29 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
-Date: Fri, 13 Nov 2026 17:07:34 +0000
-Message-ID: <579760.rc4566301526@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 18:54:57 +0000
+Message-ID: <579760.rc4722814620@nixpkgs.nixlore.dev>
 In-Reply-To: <579760.patch.b893283acb0e@nixpkgs.nixlore.dev>
 References: <579760@nixpkgs.nixlore.dev> <579760.patch.b893283acb0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4566301526
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4722814620
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261113170734.agBgD4aJ4OxBO5c7gG0MyCv7dQm4jzZhIuvP06RHbmw@z>
+Message-ID: <20261127185457.Sx_AvEROnjNnIGIjBRXRYPZvHVFxMl6UZNctU2UweBE@z>
 
-> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
-> @@ -862,4 +864,8 @@ The following compliance items are not yet automated and must be verified manual
->    A service with `warnings = [ "..." ]` must surface the warning to the user.
->    On NixOS these are `builtins.warn` messages emitted during evaluation.
->  
-> +- **sharedDir is writable by every service user.**
-> +  Services may run as distinct users (per-service identity is the default on platforms that support users), and each of them writes to its own subdirectory of `sharedDir`.
-> +  The integration must ensure `sharedDir` is available and writable by all of them; on NixOS this is done with a `systemd.tmpfiles.rules` entry creating it with mode `1777`.
+> diff --git a/nixos/doc/manual/development/modular-services.md b/nixos/doc/manual/development/modular-services.md
+> @@ -78,6 +78,83 @@ This can be achieved in two ways:
+> [...]
+> +
+> +```nix
+> +{
+> +  system.services.my-app = { config, ... }: {
+> +    # imports = [ ... ];
+> +    services.web = {
+> +      # Run the web instance as the worker sub-service's user.
+> +      identity.sameUser = config.services.example-2;
 
-```suggestion
-  The integration must ensure `sharedDir` is available and writable by all of them.
-```
-
-Avoid bitrot
+it's unclear what example-2 is in this example (is it another toplevel app? Another 'component' in the current app?)
+We could refer to `config.services.api` (and define it) instead to make the example self-contained?
