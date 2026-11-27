@@ -1,29 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.{hassette,hassette-client,hassette-wire}: init at 0.70.0
-Date: Fri, 27 Nov 2026 13:44:04 +0000
-Message-ID: <582923.rc4720117620@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 13:44:41 +0000
+Message-ID: <582923.rc4720124273@nixpkgs.nixlore.dev>
 In-Reply-To: <582923.patch.1b9e2e2d65f4@nixpkgs.nixlore.dev>
 References: <582923@nixpkgs.nixlore.dev> <582923.patch.1b9e2e2d65f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#discussion_r4720117620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#discussion_r4720124273
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127134404.18BijG1MD0aFz1zkv9RlxH06QEFGdx1_5ghHwktDt1A@z>
+Message-ID: <20261127134441.1i4rDUpXOBHSivXlgnUyfjhpBuPWMMQp8OI7NQEFDXw@z>
 
-> diff --git a/pkgs/development/python-modules/hassette/default.nix b/pkgs/development/python-modules/hassette/default.nix
-> @@ -0,0 +1,106 @@
+> diff --git a/pkgs/development/python-modules/fair-async-rlock/default.nix b/pkgs/development/python-modules/fair-async-rlock/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +    repo = "hassette";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-EbodQdt9yZZ7HTlnxFbw/Aa+SZ7f6322CSKEKOmyqxQ=";
-> +  };
 > +
-> +  build-system = [ uv-build ];
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "fair-async-rlock";
+> +  version = "1.0.7";
+> +  pyproject = true;
 > +
-> +  # nixpkgs ships aiohttp 3.14.3, upstream requires >= 3.14.4.
+> +  # Upstream publishes no tags; this is the commit that `setup.py` reports as
+> +  # 1.0.7.
 
-```suggestion
-```
+We should ask upstream to tag this release and new ones
