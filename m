@@ -1,27 +1,30 @@
 From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] lean4: bundle external kernels
-Date: Fri, 27 Nov 2026 14:24:11 +0000
-Message-ID: <591796.rc4720518754@nixpkgs.nixlore.dev>
-In-Reply-To: <591796.r6089579918@nixpkgs.nixlore.dev>
-References: <591796@nixpkgs.nixlore.dev> <591796.r6089579918@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 14:43:45 +0000
+Message-ID: <591796.rc4720718974@nixpkgs.nixlore.dev>
+In-Reply-To: <591796.patch.aa2482822310@nixpkgs.nixlore.dev>
+References: <591796@nixpkgs.nixlore.dev> <591796.patch.aa2482822310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796#discussion_r4720518754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796#discussion_r4720718974
 X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127142411.tbUXsnTOGqFAOy3-61Umt-NCwdF_0vnv_ne2Gwj458k@z>
+Message-ID: <20261127144345.DnX3fMPfqs4E__03gtuD-Oud1WcZ3AC1IQNr-E_HY1s@z>
 
-> diff --git a/pkgs/by-name/na/nanoda/package.nix b/pkgs/by-name/na/nanoda/package.nix
-> @@ -0,0 +1,29 @@
-> +{
-> +  lib,
-> +  rustPlatform,
-> +  fetchFromGitHub,
-> +}:
+> diff --git a/pkgs/by-name/co/con-leche/package.nix b/pkgs/by-name/co/con-leche/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  version = "0-unstable-2026-11-21";
 > +
-> +rustPlatform.buildRustPackage {
-> +  pname = "nanoda";
+> +  isLibrary = false;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "leanprover";
+> +    repo = "con-leche";
+> +    rev = "5ea446d5c79d23ef1f954215d094db2162f1ab6f";
 
-There already is a nanoda (`nanoda-lib`) introduced in https://github.com/NixOS/nixpkgs/pull/592248.
+```suggestion
+    rev = "b46cb0e6138d975e657857526839a3c7d8a1df20";
+```
