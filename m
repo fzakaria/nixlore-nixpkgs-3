@@ -1,39 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] toofan: 2.4.2 -> 2.5.1
-Date: Thu, 26 Nov 2026 12:59:11 +0000
-Message-ID: <593608.patch.10e83a6c0408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toofan: 2.4.2 -> 2.5.1
+Date: Fri, 27 Nov 2026 05:12:48 +0000
+Message-ID: <593608.c7210444376@nixpkgs.nixlore.dev>
 In-Reply-To: <593608@nixpkgs.nixlore.dev>
 References: <593608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593608/commits/10e83a6c0408d2f772d273f2a90f22b8b3a85945
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593608#issuecomment-7210444376
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261127051248.W0UdaWUNOsxS3mE34_q1hsRxxJ29AxbGD94lKOcDvhY@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+
+Command: `nixpkgs-review pr 593608`
+Commit: [`91eca4ba13b07c12608d3604a3f7292051e7e0e2`](https://github.com/NixOS/nixpkgs/commit/91eca4ba13b07c12608d3604a3f7292051e7e0e2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/91eca4ba13b07c12608d3604a3f7292051e7e0e2..pull/593608/head))
+Merge: [`cedb1acd5e031c929cf9f6325eb8c4c96ea8f12e`](https://github.com/NixOS/nixpkgs/commit/cedb1acd5e031c929cf9f6325eb8c4c96ea8f12e)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45943763981/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/99vl7132anhasf6mf0m10fx7vfm8jlzz-toofan-2.4.3
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/glwqp19bif9q5ly5xd5pq6agy4f0ka8v-toofan-2.4.3
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/mxpmqfvrriqg0idd5180m88pj5r4z8bg-toofan-2.4.3
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- toofan
 
 ---
- pkgs/by-name/to/toofan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/to/toofan/package.nix b/pkgs/by-name/to/toofan/package.nix
-index 03e74389f395..cbff189991e8 100644
---- a/pkgs/by-name/to/toofan/package.nix
-+++ b/pkgs/by-name/to/toofan/package.nix
-@@ -6,14 +6,14 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "toofan";
--  version = "2.4.2";
-+  version = "2.5.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "vyrx-dev";
-     repo = "toofan";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-koYZKGDYI+8JN5fEvBWYbHefGm/oxv61Rw04M/XxoaY=";
-+    hash = "sha256-9p/7SKewWf+KQ5GeW5K0Zl+v2JwgX69OyIkrkMBfcR0=";
-   };
- 
-   vendorHash = "sha256-YSjJ8NOL97hXZLnfGYIjoKmARv+gWOsv+5qkl9konnA=";
+  :white_check_mark: 1 package built:
+
+- toofan
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- toofan
