@@ -1,18 +1,18 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] lean4: bundle external kernels
-Date: Fri, 27 Nov 2026 14:50:53 +0000
-Message-ID: <591796.r6089579918@nixpkgs.nixlore.dev>
-In-Reply-To: <591796@nixpkgs.nixlore.dev>
-References: <591796@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 14:53:31 +0000
+Message-ID: <591796.rc4720820357@nixpkgs.nixlore.dev>
+In-Reply-To: <591796.patch.88796af012e5@nixpkgs.nixlore.dev>
+References: <591796@nixpkgs.nixlore.dev> <591796.patch.88796af012e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796#pullrequestreview-6089579918
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796#discussion_r4720820357
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127145053.7TurqizO1y0sArIpxFbSB-uzeQ0uxrkjPY3O4gIS9xs@z>
+Message-ID: <20261127145331.bp-iGQg5wKkpOO_xh3_uA-iLFjYJPrXWV0G4Nk6EhAI@z>
 
-Changes requested.
+> diff --git a/pkgs/by-name/na/nanoda-lib/package.nix b/pkgs/by-name/na/nanoda-lib/package.nix
 
-Mainly I would suggest to use the revisions from upstream: <https://github.com/leanprover/lean4/blob/v4.36.0/src/CMakeLists.txt>.
+`nanoda-lib` is already in `nixpkgs`
