@@ -1,34 +1,28 @@
 From: "NikoPit" <NikoPit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] agent-desktop: init at 1.3.1
-Date: Wed, 25 Nov 2026 19:21:53 +0000
-Message-ID: <593240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pigma: init at 0.3.0
+Date: Fri, 27 Nov 2026 02:47:04 +0000
+Message-ID: <593947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593947
 X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261125192153.HbQDfHHvhEKHWL5OePd6aM3NDS4IHnxOtljwpU-N6J8@z>
+Message-ID: <20261127024704.vUXxlQ1XkF-gYhERMaxq0sBq3nN15chp8Lud6otcObk@z>
 
-> Computer use for AI agents: see and operate desktop apps on macOS, Windows, and Linux through the OS accessibility tree.
->
-> Source: https://github.com/vercel-labs/agent-desktop/blob/v1.3.1/README.md
->
-LLM assistance disclosed: OpenAI Codex, GPT-6 and GPT-6.1-sol.
+A new package for [pigma](https://github.com/akirco/pigma), a Rust TUI client for NetEase Cloud Music and local audio playback.
 
-> Human review completed. No issues.
+The package builds the upstream `v0.3.0` release from source, including its `y7dl` submodule, installs shell completions, and provides Linux ALSA support.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -53,6 +47,8 @@ LLM assistance disclosed: OpenAI Codex, GPT-6 and GPT-6.1-sol.
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
+Automation disclosure: This contribution was prepared with assistance from OpenAI Codex (GPT-6) and manually reviewed and tested by the contributor.
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593240
-base-commit: 6b70d204de0d00e673ecea4854453b7cffe8e0e4
+GitHub: https://github.com/NixOS/nixpkgs/pull/593947
+base-commit: 99f76be95300f80312f917bda993d0df8bcd3bc3
