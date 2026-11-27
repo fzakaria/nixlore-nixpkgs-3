@@ -1,39 +1,28 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/bulwark: plugin signing try escaping
-Date: Fri, 16 Oct 2026 17:47:18 +0000
-Message-ID: <574920.patch.14d8fa025ee3@nixpkgs.nixlore.dev>
-In-Reply-To: <574920@nixpkgs.nixlore.dev>
-References: <574920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.24.0, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
+Date: Fri, 27 Nov 2026 15:23:36 +0000
+Message-ID: <574920.rc4721118633@nixpkgs.nixlore.dev>
+In-Reply-To: <574920.patch.14d8fa025ee3@nixpkgs.nixlore.dev>
+References: <574920@nixpkgs.nixlore.dev> <574920.patch.14d8fa025ee3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920/commits/14d8fa025ee340008fc2f791fc011b8d51efcf4a
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4721118633
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261127152336.D7Ghd6LHuda_EjhAktDEfOIKiAohAJMfwIJlKEM7YdQ@z>
 
----
- nixos/modules/services/web-apps/bulwark.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
+> @@ -648,10 +773,138 @@ in
+> [...]
+> +          admin-json = format.generate "admin.json" (recursiveUpdate cfg.admin credentials_systemd.admin);
+> +        in
+> +        ''
+> +          ${pkgs.coreutils}/bin/rm -rf ${cfg.admin_config_dir}
+> +          ${pkgs.coreutils}/bin/mkdir ${cfg.admin_config_dir}
+> +          cd ${cfg.admin_config_dir}
+> +
+> +          ${pkgs.coreutils}/bin/cp ${config-json} config.json
 
-diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
-index f32b5f3dedf2..03ad6d36949a 100644
---- a/nixos/modules/services/web-apps/bulwark.nix
-+++ b/nixos/modules/services/web-apps/bulwark.nix
-@@ -991,13 +991,15 @@ in
-                       key = json.load(key_file)["secretKey"]
-                       statement = sys.argv[2]
- 
--                      print(json.dumps({"alg": "mldsa65-ed25519", "statement": statement, "signature": sign_plugin_statement(key, statement)}))
-+                      print(json.dumps({"alg": "mldsa65-ed25519", "statement": statement, "signature": sign_plugin_statement(key, statement.replace('"', '\"'))}))
-                   '';
-                 in
-                 ''
-                   bundleHash=$(sha256sum ${plugin.package.outPath}/index.js | cut -d " " -f 1)
-                   statement=$(echo ${escapeShellArg (toString (lib.toJSON statement))} | ${pkgs.jq}/bin/jq -c --arg bundleHash "$bundleHash" '{id, version, "bundleHash": $bundleHash, tier, permissions, httpOrigins, apiPostPaths, frameOrigins, credentials}')
-                   ${plugin_statement_signer} ${pluginSigningPQKeyFile} $(echo $statement) > ${plugin.package.pluginName}.sig.json
-+
-+                  cat ${plugin.package.pluginName}.sig.json
-                 ''
-               ) cfg.plugins
-             )
+Do all these files have to be mutable? I see that the plugins must be in a writeable directory for the signatures to be generated but the other files could probably be R/O and just symlinks into the store?
