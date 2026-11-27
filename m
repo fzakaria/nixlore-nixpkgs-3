@@ -1,54 +1,93 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "jaredmontoya" <49511278+jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shurectl: init at 2.21.0
-Date: Fri, 27 Nov 2026 10:03:57 +0000
-Message-ID: <594048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shurectl: init at 2.21.2
+Date: Fri, 27 Nov 2026 10:03:58 +0000
+Message-ID: <594048.patch.55ecd346512b@nixpkgs.nixlore.dev>
+In-Reply-To: <594048@nixpkgs.nixlore.dev>
+References: <594048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594048/commits/55ecd346512b78f6a83b9472fe82f113f7667281
 X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127100357.KPN0H6glqqU3-0y5o3_W6KpVPKcmbcwsOS1SL32Z63w@z>
 
-Add a terminal UI for configuring Shure USB microphones and audio interfaces. Includes the upstream udev rules for non-root access on Linux.
+https://github.com/Humblemonk/shurectl/releases/tag/v2.21.2
 
-https://github.com/Humblemonk/shurectl/releases/tag/v2.21.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: pi (OpenAI GPT-6.3-astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594048
-base-commit: c07e0e3f01bc17f8be24dc6bb4a783472827aa70
+ pkgs/by-name/sh/shurectl/package.nix | 65 ++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/sh/shurectl/package.nix
+
+diff --git a/pkgs/by-name/sh/shurectl/package.nix b/pkgs/by-name/sh/shurectl/package.nix
+new file mode 100644
+index 000000000000..106af7b8eb39
+--- /dev/null
++++ b/pkgs/by-name/sh/shurectl/package.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  stdenv,
++  alsa-lib,
++  udev,
++  testers,
++  nix-update-script,
++  writableTmpDirAsHomeHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  __structuredAttrs = true;
++
++  pname = "shurectl";
++  version = "2.21.2";
++
++  src = fetchFromGitHub {
++    owner = "Humblemonk";
++    repo = "shurectl";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-KxVPK5ffjRCk2S1f0TIgCluNbBIXGlwc4Jcn/HwKOrY=";
++  };
++
++  cargoHash = "sha256-jnosZEMHUl+YqWQCc1wJVUXmxpqWKvG4dtrkvkkSqT4=";
++
++  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    alsa-lib
++    udev
++  ];
++
++  # The mock-device integration tests need a feature not enabled in release builds.
++  checkFeatures = [ "qa" ];
++
++  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    # The test assumes mock writes complete within a fixed wall-clock window.
++    "--skip=tests::a_write_pushes_the_next_live_poll_back"
++  ];
++
++  # The PTY smoke test uses HOME as the child process's working directory.
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
++
++  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
++    install -Dm644 62-shure.rules "$out/lib/udev/rules.d/62-shure.rules"
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
++  };
++
++  meta = {
++    description = "Terminal UI for configuring Shure USB audio interfaces and microphones";
++    homepage = "https://github.com/Humblemonk/shurectl";
++    changelog = "https://github.com/Humblemonk/shurectl/blob/${finalAttrs.src.tag}/doc/CHANGELOG.md";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ jaredmontoya ];
++    mainProgram = "shurectl";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++})
