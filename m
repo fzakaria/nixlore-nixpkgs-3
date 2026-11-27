@@ -1,37 +1,30 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] coal: fix cmake for octomap v2
-Date: Fri, 27 Nov 2026 20:22:27 +0000
-Message-ID: <594333.patch.8794875a7594@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] dartsim: use system fcl
+Date: Fri, 27 Nov 2026 20:22:28 +0000
+Message-ID: <594333.patch.37163f99fabd@nixpkgs.nixlore.dev>
 In-Reply-To: <594333@nixpkgs.nixlore.dev>
 References: <594333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594333/commits/8794875a7594e936ff2639a60949bf2d08d8bdcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594333/commits/37163f99fabdfebf4000df025df26778d2007bd7
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/coal/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/da/dartsim/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/co/coal/package.nix b/pkgs/by-name/co/coal/package.nix
-index 98d764680a91..68a9c76e404d 100644
---- a/pkgs/by-name/co/coal/package.nix
-+++ b/pkgs/by-name/co/coal/package.nix
-@@ -22,6 +22,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-lCTybqJPP7CuqdACjzuiR/kufu6fJxKhpa71/Z3oWXA=";
-   };
- 
-+  # fix octomap v2 support
-+  # ref. https://github.com/coal-library/coal/issues/928
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+      "ADD_PROJECT_DEPENDENCY(octomap 1.8.0" \
-+      "ADD_PROJECT_DEPENDENCY(octomap"
-+  '';
-+
-   strictDeps = true;
- 
-   nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
+diff --git a/pkgs/by-name/da/dartsim/package.nix b/pkgs/by-name/da/dartsim/package.nix
+index 61e08c9b955a..4e01fe476377 100644
+--- a/pkgs/by-name/da/dartsim/package.nix
++++ b/pkgs/by-name/da/dartsim/package.nix
+@@ -127,6 +127,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "DART_VERBOSE" true)
+     (lib.cmakeBool "DART_BUILD_DARTPY" pythonSupport)
+     (lib.cmakeBool "DART_BUILD_EXAMPLES" false)
++    (lib.cmakeBool "DART_USE_SYSTEM_FCL" true)
+     (lib.cmakeBool "DART_USE_SYSTEM_GOOGLEBENCHMARK" true)
+     (lib.cmakeBool "DART_USE_SYSTEM_GOOGLETEST" true)
+     (lib.cmakeBool "DART_USE_SYSTEM_IMGUI" true)
