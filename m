@@ -1,53 +1,159 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] sabnzbd: enable unit tests
-Date: Fri, 27 Nov 2026 19:39:16 +0000
-Message-ID: <594319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] sabnzbd: use buildPythonApplication
+Date: Fri, 27 Nov 2026 19:39:17 +0000
+Message-ID: <594319.patch.28de636cafb0@nixpkgs.nixlore.dev>
+In-Reply-To: <594319@nixpkgs.nixlore.dev>
+References: <594319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594319/commits/28de636cafb02f61eb5b2f192b10f5670a40379b
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127193916.c6FmjTvBBugBVCNgfXw20hMC1VqVao0YuUheQd6PTlI@z>
 
-- **sabnzbd: use buildPythonApplication**
-- **sabnzbd: enable unit tests**
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex, GPT-6.1-Sol high
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594319
-base-commit: 2c41bb54a8a128820c3ec3fd9832dace0f685487
+ pkgs/by-name/sa/sabnzbd/package.nix | 93 ++++++++++++++++-------------
+ 1 file changed, 50 insertions(+), 43 deletions(-)
+
+diff --git a/pkgs/by-name/sa/sabnzbd/package.nix b/pkgs/by-name/sa/sabnzbd/package.nix
+index f79ced345995..9a9baeb67b39 100644
+--- a/pkgs/by-name/sa/sabnzbd/package.nix
++++ b/pkgs/by-name/sa/sabnzbd/package.nix
+@@ -1,10 +1,9 @@
+ {
+   lib,
+-  stdenv,
+   coreutils,
+   fetchFromGitHub,
+   fetchPypi,
+-  python3,
++  python3Packages,
+   unzip,
+   unrar,
+   _7zz,
+@@ -17,42 +16,6 @@ let
+   sabctoolsVersion = "10.5.0";
+   sabctoolsHash = "sha256-9j0+kY8Quz+4A+e4naw+Srh+KNbVGid4hrCov8M/msE=";
+ 
+-  pythonEnv = python3.withPackages (
+-    ps: with ps; [
+-      apprise
+-      babelfish
+-      cffi
+-      configobj
+-      cryptography
+-      ct3
+-      feedparser
+-      guessit
+-      hachoir
+-      httptools
+-      itsdangerous
+-      more-itertools
+-      notify2
+-      puremagic
+-      pycparser
+-      pysocks
+-      python-dateutil
+-      python-multipart
+-      rarfile
+-      rebulk
+-      # sabnzbd requires a specific version of sabctools
+-      (sabctools.overridePythonAttrs (_: {
+-        version = sabctoolsVersion;
+-        src = fetchPypi {
+-          pname = "sabctools";
+-          version = sabctoolsVersion;
+-          hash = sabctoolsHash;
+-        };
+-      }))
+-      six
+-      starlette
+-      uvicorn
+-    ]
+-  );
+   path = lib.makeBinPath [
+     coreutils
+     unrar
+@@ -61,9 +24,11 @@ let
+     util-linux
+   ];
+ in
+-stdenv.mkDerivation rec {
++python3Packages.buildPythonApplication rec {
+   version = "5.2.0";
+   pname = "sabnzbd";
++  # Upstream's pyproject.toml only configures development tools.
++  pyproject = false;
+ 
+   src = fetchFromGitHub {
+     owner = "sabnzbd";
+@@ -73,7 +38,43 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ pythonEnv ];
++
++  dependencies = with python3Packages; [
++    apprise
++    babelfish
++    cffi
++    configobj
++    cryptography
++    ct3
++    feedparser
++    guessit
++    hachoir
++    httptools
++    itsdangerous
++    more-itertools
++    notify2
++    puremagic
++    pycparser
++    pysocks
++    python-dateutil
++    python-multipart
++    rarfile
++    rebulk
++    # sabnzbd requires a specific version of sabctools
++    (sabctools.overridePythonAttrs (_: {
++      version = sabctoolsVersion;
++      src = fetchPypi {
++        pname = "sabctools";
++        version = sabctoolsVersion;
++        hash = sabctoolsHash;
++      };
++    }))
++    six
++    starlette
++    uvicorn
++  ];
++
++  doCheck = false;
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -81,13 +82,19 @@ stdenv.mkDerivation rec {
+     mkdir -p $out
+     cp -R * $out/
+     mkdir $out/bin
+-    echo "${pythonEnv}/bin/python $out/SABnzbd.py \$*" > $out/bin/sabnzbd
+-    chmod +x $out/bin/sabnzbd
+-    wrapProgram $out/bin/sabnzbd --set PATH ${path}
++    makeWrapper ${python3Packages.python.interpreter} $out/bin/sabnzbd \
++      --add-flags "$out/SABnzbd.py" \
++      --set PATH ${path}
+ 
+     runHook postInstall
+   '';
+ 
++  # Keep the entry point next to its data files without wrapping importable modules.
++  postFixup = ''
++    buildPythonPath "$out"
++    patchPythonScript "$out/SABnzbd.py"
++  '';
++
+   passthru = {
+     tests.smoke-test = nixosTests.sabnzbd;
+     updateScript = ./update.sh;
