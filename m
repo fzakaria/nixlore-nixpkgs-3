@@ -1,63 +1,106 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.25.1, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Fri, 27 Nov 2026 17:03:01 +0000
-Message-ID: <574920.rc4721977738@nixpkgs.nixlore.dev>
-In-Reply-To: <574920.patch.727aa0e7f701@nixpkgs.nixlore.dev>
-References: <574920@nixpkgs.nixlore.dev> <574920.patch.727aa0e7f701@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 17:10:09 +0000
+Message-ID: <574920.rc4722033961@nixpkgs.nixlore.dev>
+In-Reply-To: <574920.rc4721929052@nixpkgs.nixlore.dev>
+References: <574920@nixpkgs.nixlore.dev> <574920.rc4721929052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4721977738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4722033961
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127170301.q4B3mj3GlUMRfCyHU5ufZo8p9i74S7AXadfpwI5dJqI@z>
+Message-ID: <20261127171009.E-e1-JMmxAbv22a2QQHZCxZ2JYx9DbZM459lByrAado@z>
 
 > diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
 > @@ -28,23 +39,54 @@ let
 > [...]
-> +
-> +  merge_level =
 > +    parent_name: v:
 > +    mapAttrs' (child_name: child_value: nameValuePair "${parent_name}_${child_name}" child_value) v;
 > +  flatten =
 > +    attrs: concatMapAttrs (n: v: if isAttrs v then flatten (merge_level n v) else { ${n} = v; }) attrs;
 > +
 > +  credentials = filterAttrsRecursive (n: v: isAttrs v || (hasSuffix "File" n && v != null)) {
+> +    settings =
+> +      removeAttrs
 
-This filter here is causing your inifinite recursion issue with the `signingKeyFile`. 
+This seems to do the job:
 
-If you filter out derivations it doesn't recurse anymore:
-
-```shell
-nix-repl> :p lib.filterAttrsRecursive (n: v: (lib.isAttrs v && !lib.isDerivation v)  || (lib.hasSuffix "File" n && v != null)) { settings = systemEval.config.services.bulwark.settings; } 
-{
-  settings = {
-    branding = { };
-    domainBranding = «repeated»;
-    jmapServers = «repeated»;
-    oauth = «error: The option `services.bulwark.settings.oauth.clientId' was accessed but has no value defined. Try setting the option.»;
-    pluginSigningKeyFile = {
-      drvAttrs = {
-        passAsFile = [ "buildCommand" ];
-      };
-      meta = {
-        identifiers = {
-          cpeParts = «repeated»;
-          purlParts = «repeated»;
-          v1 = {
-            cpeParts = «repeated»;
-          };
-        };
-        problems = «repeated»;
-      };
-      passAsFile = [ "buildCommand" ];
-      passthru = «repeated»;
-    };
-  };
-}
+```diff
+diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
+index 141d357e1e10..d3212520257d 100644
+--- a/nixos/modules/services/web-apps/bulwark.nix
++++ b/nixos/modules/services/web-apps/bulwark.nix
+@@ -69,18 +69,21 @@ let
+   flatten =
+     attrs: concatMapAttrs (n: v: if isAttrs v then flatten (merge_level n v) else { ${n} = v; }) attrs;
+ 
++  filteredSettings = (
++    removeAttrs
++      (
++        cfg.settings
++        // cfg.settings.branding
++        // optionalAttrs cfg.settings.oauth.enabled (renameOptions "oauth")
++      )
++      [
++        "branding"
++        "oauth"
++      ]
++  );
++
+   credentials = filterAttrsRecursive (n: v: isAttrs v || (hasSuffix "File" n && v != null)) {
+-    settings =
+-      removeAttrs
+-        (
+-          cfg.settings
+-          // cfg.settings.branding
+-          // optionalAttrs cfg.settings.oauth.enabled (renameOptions "oauth")
+-        )
+-        [
+-          "branding"
+-          "oauth"
+-        ];
++    settings = filteredSettings;
+     admin = cfg.admin;
+   };
+   credentials_systemd = mapAttrsRecursive (
+@@ -778,28 +782,15 @@ in
+         let
+           config-json = format.generate "config.json" (
+             recursiveUpdate (filterConfig (
+-              lib.mapAttrs'
+-                (
+-                  n: v:
+-                  if n == "jmapServers" then
+-                    flattenAttrSet n "id" v
+-                  else if n == "domainBranding" then
+-                    flattenAttrSet n "host" v
+-                  else
+-                    nameValuePair n v
+-                )
+-                (
+-                  removeAttrs
+-                    (
+-                      cfg.settings
+-                      // cfg.settings.branding
+-                      // optionalAttrs cfg.settings.oauth.enabled (renameOptions "oauth")
+-                    )
+-                    [
+-                      "branding"
+-                      "oauth"
+-                    ]
+-                )
++              lib.mapAttrs' (
++                n: v:
++                if n == "jmapServers" then
++                  flattenAttrSet n "id" v
++                else if n == "domainBranding" then
++                  flattenAttrSet n "host" v
++                else
++                  nameValuePair n v
++              ) filteredSettings
+               // {
+                 setupComplete = true;
+               }
 ```
-
-But as you can see it doesn't do what is expected. It spits out the attributes attached to the derivation instead.
-
-Perhaps that option shouldn't be in `settings`. As far as I understand that keyfile doesn't have to be exposed to the application?
