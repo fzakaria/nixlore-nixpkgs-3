@@ -1,171 +1,55 @@
-From: "DarkOnion0" <darkonion0@clapot.org>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drawio: 32.6.10 -> 33.0.9
-Date: Fri, 27 Nov 2026 21:48:55 +0000
-Message-ID: <594352.patch.813ecbc4b7bb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: 32.6.10 -> 33.0.9
+Date: Fri, 27 Nov 2026 22:29:18 +0000
+Message-ID: <594352.c7229368695@nixpkgs.nixlore.dev>
 In-Reply-To: <594352@nixpkgs.nixlore.dev>
 References: <594352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594352/commits/813ecbc4b7bb30efc4b4a91650646fc92ff4f61c
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594352#issuecomment-7229368695
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261127222918.emZTlkzskkeFCwKASpC9RuqwYTC22OkfiTYAged7DnM@z>
+
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 594352`
+Commit: [`01af612332b5e12a5cfd20e95e89f7b81e0fa02b`](https://github.com/NixOS/nixpkgs/commit/01af612332b5e12a5cfd20e95e89f7b81e0fa02b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/01af612332b5e12a5cfd20e95e89f7b81e0fa02b..pull/594352/head))
+Merge: [`fb6a3490ef66279bf353a47a1e55af8f7d211a90`](https://github.com/NixOS/nixpkgs/commit/fb6a3490ef66279bf353a47a1e55af8f7d211a90)
+
+Triggered by @samirbgno (96266166)
+Logs: https://github.com/samirbgno/nixpkgs-review-gha/actions/runs/46076415660/attempts/1
 
 ---
- pkgs/by-name/dr/drawio/package.nix | 85 ++++++++++++++++--------------
- 1 file changed, 46 insertions(+), 39 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 5 packages built:
 
-diff --git a/pkgs/by-name/dr/drawio/package.nix b/pkgs/by-name/dr/drawio/package.nix
-index fe6ffc5f332e..029a8cc8665e 100644
---- a/pkgs/by-name/dr/drawio/package.nix
-+++ b/pkgs/by-name/dr/drawio/package.nix
-@@ -2,55 +2,67 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchzip,
-   fetchNpmDeps,
-   makeDesktopItem,
-   copyDesktopItems,
-   npm-lockfile-fix,
-   makeWrapper,
--  darwin,
-   nodejs,
--  electron_44,
--  nix-update-script,
-+  electron_45,
- }:
--
-+let
-+  dist =
-+    rec {
-+      x86_64-linux = {
-+        hashSrc = "sha256-4KInWNa7ordsKMH9EFFKeQ89JnFiGRosjqvpIUtLdp0=";
-+        hashCache = "sha256-9TcBCwkSmV8mMVdiE8WOor5cw++4pNW6v/m2LnkTYds=";
-+      };
-+      aarch64-linux = x86_64-linux;
-+      aarch64-darwin = {
-+        hash = "sha256-ppMiflr2ki98c3UL7E2k7n/PGP7/FmSRZso9NJpjeK4=";
-+      };
-+    }
-+    ."${stdenv.hostPlatform.system}"
-+      or (throw "drawio: No source for system: ${stdenv.hostPlatform.system}");
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "drawio";
--  version = "32.6.10";
--
--  src = fetchFromGitHub {
--    owner = "jgraph";
--    repo = "drawio-desktop";
--    rev = "v${finalAttrs.version}";
--    fetchSubmodules = true;
--    hash = "sha256-R8l0yxh7oyrjL/AbPE4xl2iwkM5czjGSIyApsTms1Y8=";
--  };
--
--  # `@electron/fuses` tries to run `codesign` and fails. Disable and use autoSignDarwinBinariesHook instead
--  postPatch = ''
--    substituteInPlace ./build/fuses.mjs \
--      --replace-fail "resetAdHocDarwinSignature:" "// resetAdHocDarwinSignature:"
--  '';
--
--  offlineCache = fetchNpmDeps {
-+  version = "33.0.9";
-+
-+  src =
-+    if !stdenv.hostPlatform.isDarwin then
-+      fetchFromGitHub {
-+        owner = "jgraph";
-+        repo = "drawio-desktop";
-+        rev = "v${finalAttrs.version}";
-+        fetchSubmodules = true;
-+        hash = dist.hashSrc;
-+      }
-+    else
-+      fetchzip {
-+        url = "https://github.com/jgraph/drawio-desktop/releases/download/v${finalAttrs.version}/draw.io-arm64-${finalAttrs.version}.zip";
-+        inherit (dist) hash;
-+        stripRoot = false;
-+      };
-+
-+  offlineCache = lib.optionalString (!stdenv.hostPlatform.isDarwin) (fetchNpmDeps {
-     src = finalAttrs.src;
--    hash = "sha256-N+htyaQHULcrZmSleIsmDB0GPxgod7OEhtHhl9PhSOQ=";
--  };
-+    hash = dist.hashCache;
-+  });
- 
-   nativeBuildInputs = [
--    npm-lockfile-fix
-     makeWrapper
--    nodejs
-   ]
-   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-+    npm-lockfile-fix
-+    nodejs
-     copyDesktopItems
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    darwin.autoSignDarwinBinariesHook
-   ];
- 
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = true;
- 
--  configurePhase = ''
-+  configurePhase = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-     runHook preConfigure
- 
-     export HOME="$TMPDIR"
-@@ -62,21 +74,18 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postConfigure
-   '';
- 
--  buildPhase = ''
-+  buildPhase = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-     runHook preBuild
- 
-     electron_dist="$(mktemp -d)"
--    cp -r ${electron_44.dist}/. "$electron_dist"
-+    cp -r ${electron_45.dist}/. "$electron_dist"
-     chmod -R u+w "$electron_dist"
- 
--    sed -i "/afterSign/d" electron-builder-linux-mac.json
--
-     npm exec electron-builder -- \
-       --dir \
-       --config electron-builder-linux-mac.json \
-       -c.electronDist="$electron_dist" \
--      -c.electronVersion=${electron_44.version} \
--      -c.mac.identity=null
-+      -c.electronVersion=${electron_45.version}
- 
-     runHook postBuild
-   '';
-@@ -87,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ''
-   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     mkdir -p $out/{Applications,bin}
--    mv dist/mac*/draw.io.app $out/Applications
-+    mv ./draw.io.app $out/Applications
- 
-     # Symlinking `draw.io` doesn't work; seems to look for files in the wrong place.
-     makeWrapper $out/Applications/draw.io.app/Contents/MacOS/draw.io $out/bin/drawio
-@@ -98,7 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     install -Dm644 build/icon.svg "$out/share/icons/hicolor/scalable/apps/drawio.svg"
- 
--    makeWrapper '${electron_44}/bin/electron' "$out/bin/drawio" \
-+    makeWrapper '${electron_45}/bin/electron' "$out/bin/drawio" \
-       --add-flags "$out/share/lib/drawio/resources/app.asar" \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-       --inherit-argv0
-@@ -124,8 +133,6 @@ stdenv.mkDerivation (finalAttrs: {
-     })
-   ];
- 
--  passthru.updateScript = nix-update-script { };
--
-   meta = {
-     description = "Desktop version of draw.io for creating diagrams";
-     homepage = "https://about.draw.io/";
+- drawio
+- drawio-headless
+- pandoc-drawio-filter
+- python314Packages.mkdocs-drawio-exporter
+- python313Packages.mkdocs-drawio-exporter
+
+---
+### `aarch64-linux`
+:white_check_mark: 5 packages built:
+
+- drawio
+- drawio-headless
+- pandoc-drawio-filter
+- python313Packages.mkdocs-drawio-exporter
+- python314Packages.mkdocs-drawio-exporter
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 5 packages failed to build:
+
+- drawio
+- drawio-headless
+- pandoc-drawio-filter
+- python313Packages.mkdocs-drawio-exporter
+- python314Packages.mkdocs-drawio-exporter
