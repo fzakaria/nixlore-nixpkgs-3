@@ -1,30 +1,58 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "MuntasirSZN" <MuntasirSZN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustpbx: init at 0.5.2
-Date: Mon, 14 Dec 2026 10:19:01 +0000
-Message-ID: <599123.rc4911412240@nixpkgs.nixlore.dev>
-In-Reply-To: <599123.rc4911115799@nixpkgs.nixlore.dev>
-References: <599123@nixpkgs.nixlore.dev> <599123.rc4911115799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] app-manager: init at 4.0.0-beta7
+Date: Fri, 27 Nov 2026 15:31:13 +0000
+Message-ID: <594228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599123#discussion_r4911412240
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594228
+X-GitHub-Login: MuntasirSZN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214101901.p4p7PTM6sESFEC9RfeyIZ_Uz_nTsaWZkWSL7h9pgpKc@z>
+Message-ID: <20261127153113.63zT5x5_6Dik_QEIynrVWYsWrvJtheeJIHaFQzx5Z6Y@z>
 
-> diff --git a/pkgs/by-name/ru/rustpbx/package.nix b/pkgs/by-name/ru/rustpbx/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "restsend";
-> +    repo = "rustpbx";
-> +    rev = "d29013bf1b4020bdf320bd90aa00157b80ebbcbe";
-> +    hash = "sha256-QBXSgjAddv2SfOdxBD/PEpCbnMUEg+bUT6YTgZiOwHA=";
-> +  };
+https://github.com/kem-a/AppManager
 
-> \# The common `v` prefix is not used in the upstream project.
+Found gearlever having a lot of issues, and too much flatpak based. This isn't, is written in gtk4, and modern!
 
-no need for this.
+Not using stable and using beta, because has a lot of new features, for example sandboxing.
+
+Signed-off-by: Muntasir Mahmud <muntasir.joypurhat@gmail.com>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/594228
+base-commit: 082643466abda56ec087bdb1279e1e1777d9c5ca
