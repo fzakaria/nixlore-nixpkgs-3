@@ -1,28 +1,63 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.25.1, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Fri, 27 Nov 2026 16:56:58 +0000
-Message-ID: <574920.rc4721929052@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 17:03:01 +0000
+Message-ID: <574920.rc4721977738@nixpkgs.nixlore.dev>
 In-Reply-To: <574920.patch.727aa0e7f701@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev> <574920.patch.727aa0e7f701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4721929052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4721977738
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127165658.HdUVoRm-QYcGjJEgDa4CxaMqvoAoks4x9KEvR-jOhXM@z>
+Message-ID: <20261127170301.q4B3mj3GlUMRfCyHU5ufZo8p9i74S7AXadfpwI5dJqI@z>
 
 > diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
 > @@ -28,23 +39,54 @@ let
 > [...]
+> +
+> +  merge_level =
 > +    parent_name: v:
 > +    mapAttrs' (child_name: child_value: nameValuePair "${parent_name}_${child_name}" child_value) v;
 > +  flatten =
 > +    attrs: concatMapAttrs (n: v: if isAttrs v then flatten (merge_level n v) else { ${n} = v; }) attrs;
 > +
 > +  credentials = filterAttrsRecursive (n: v: isAttrs v || (hasSuffix "File" n && v != null)) {
-> +    settings =
-> +      removeAttrs
 
-This entirte sections seems to be duplicated in this file at least once. Perhaps worth either having that as a conversion function of the settings type or have it done once in this let binding at the top.
+This filter here is causing your inifinite recursion issue with the `signingKeyFile`. 
+
+If you filter out derivations it doesn't recurse anymore:
+
+```shell
+nix-repl> :p lib.filterAttrsRecursive (n: v: (lib.isAttrs v && !lib.isDerivation v)  || (lib.hasSuffix "File" n && v != null)) { settings = systemEval.config.services.bulwark.settings; } 
+{
+  settings = {
+    branding = { };
+    domainBranding = «repeated»;
+    jmapServers = «repeated»;
+    oauth = «error: The option `services.bulwark.settings.oauth.clientId' was accessed but has no value defined. Try setting the option.»;
+    pluginSigningKeyFile = {
+      drvAttrs = {
+        passAsFile = [ "buildCommand" ];
+      };
+      meta = {
+        identifiers = {
+          cpeParts = «repeated»;
+          purlParts = «repeated»;
+          v1 = {
+            cpeParts = «repeated»;
+          };
+        };
+        problems = «repeated»;
+      };
+      passAsFile = [ "buildCommand" ];
+      passthru = «repeated»;
+    };
+  };
+}
+```
+
+But as you can see it doesn't do what is expected. It spits out the attributes attached to the derivation instead.
+
+Perhaps that option shouldn't be in `settings`. As far as I understand that keyfile doesn't have to be exposed to the application?
