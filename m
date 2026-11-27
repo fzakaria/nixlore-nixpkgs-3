@@ -1,28 +1,28 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] bulwark: 1.14.2 -> 1.24.0, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Fri, 27 Nov 2026 15:23:36 +0000
-Message-ID: <574920.rc4721118633@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 16:56:58 +0000
+Message-ID: <574920.rc4721929052@nixpkgs.nixlore.dev>
 In-Reply-To: <574920.patch.c241818b7d51@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev> <574920.patch.c241818b7d51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4721118633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4721929052
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127152336.pZGajem3kIn6Cbt2p1WT-oiu2VN2tRATvQKFx9xo9yI@z>
+Message-ID: <20261127165658.9L3bDoy8zVQrBSW290ncaDGy_Mb6QN0VZqv1p_l5vIY@z>
 
 > diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
-> @@ -648,10 +773,138 @@ in
+> @@ -28,23 +39,54 @@ let
 > [...]
-> +          admin-json = format.generate "admin.json" (recursiveUpdate cfg.admin credentials_systemd.admin);
-> +        in
-> +        ''
-> +          ${pkgs.coreutils}/bin/rm -rf ${cfg.admin_config_dir}
-> +          ${pkgs.coreutils}/bin/mkdir ${cfg.admin_config_dir}
-> +          cd ${cfg.admin_config_dir}
+> +    parent_name: v:
+> +    mapAttrs' (child_name: child_value: nameValuePair "${parent_name}_${child_name}" child_value) v;
+> +  flatten =
+> +    attrs: concatMapAttrs (n: v: if isAttrs v then flatten (merge_level n v) else { ${n} = v; }) attrs;
 > +
-> +          ${pkgs.coreutils}/bin/cp ${config-json} config.json
+> +  credentials = filterAttrsRecursive (n: v: isAttrs v || (hasSuffix "File" n && v != null)) {
+> +    settings =
+> +      removeAttrs
 
-Do all these files have to be mutable? I see that the plugins must be in a writeable directory for the signatures to be generated but the other files could probably be R/O and just symlinks into the store?
+This entirte sections seems to be duplicated in this file at least once. Perhaps worth either having that as a conversion function of the settings type or have it done once in this let binding at the top.
