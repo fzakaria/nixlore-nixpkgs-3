@@ -1,47 +1,28 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] bulwark: 1.22.2 -> 1.23.0
-Date: Fri, 16 Oct 2026 17:47:26 +0000
-Message-ID: <574920.patch.d5ec50899d6d@nixpkgs.nixlore.dev>
-In-Reply-To: <574920@nixpkgs.nixlore.dev>
-References: <574920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] bulwark: 1.14.2 -> 1.22.1, nixos/bulwark: remove default policies and refer to upstream; update upstream config references, bulwark-plugins: add missing plugins from extension store, bulwark-plugins: update
+Date: Fri, 27 Nov 2026 15:23:36 +0000
+Message-ID: <574920.rc4721118633@nixpkgs.nixlore.dev>
+In-Reply-To: <574920.patch.77b863a17eb4@nixpkgs.nixlore.dev>
+References: <574920@nixpkgs.nixlore.dev> <574920.patch.77b863a17eb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920/commits/d5ec50899d6deed1240f2717c8e4e1c7eb3dc82b
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4721118633
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261127152336.4Z7KqJNTRKcG-QqX-g-rZaHrdX4C2pcDZbEQrQs0RgY@z>
 
----
- pkgs/by-name/bu/bulwark/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
+> @@ -648,10 +773,138 @@ in
+> [...]
+> +          admin-json = format.generate "admin.json" (recursiveUpdate cfg.admin credentials_systemd.admin);
+> +        in
+> +        ''
+> +          ${pkgs.coreutils}/bin/rm -rf ${cfg.admin_config_dir}
+> +          ${pkgs.coreutils}/bin/mkdir ${cfg.admin_config_dir}
+> +          cd ${cfg.admin_config_dir}
+> +
+> +          ${pkgs.coreutils}/bin/cp ${config-json} config.json
 
-diff --git a/pkgs/by-name/bu/bulwark/package.nix b/pkgs/by-name/bu/bulwark/package.nix
-index aaa9a0193de2..d36855485a77 100644
---- a/pkgs/by-name/bu/bulwark/package.nix
-+++ b/pkgs/by-name/bu/bulwark/package.nix
-@@ -10,13 +10,13 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "bulwark";
--  version = "1.22.2";
-+  version = "1.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "bulwarkmail";
-     repo = "webmail";
-     tag = finalAttrs.version;
--    hash = "sha256-Ap2i0TpFew7vBBY4GeHuG1b5oCsHAol60JZMCPH+jno=";
-+    hash = "sha256-xYlduKAQCMTosWBXDFX0Q+HzvDvEEASTnmuOy6hhKJY=";
-     leaveDotGit = true;
-     postFetch = ''
-       cd "$out"
-@@ -24,7 +24,7 @@ buildNpmPackage (finalAttrs: {
-       find "$out" -name .git -print0 | xargs -0 rm -rf
-     '';
-   };
--  npmDepsHash = "sha256-OEHTXSzaydDlZ0A6BzIa7wg9QS6QsI59+3e3gsF91QM=";
-+  npmDepsHash = "sha256-GsA6N+JI9t4vK7x+RYEGtHB0raLNdXfSVNyJ6PrxO1I=";
- 
-   strictDeps = true;
- 
+Do all these files have to be mutable? I see that the plugins must be in a writeable directory for the signatures to be generated but the other files could probably be R/O and just symlinks into the store?
