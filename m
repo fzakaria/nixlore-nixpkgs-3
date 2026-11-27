@@ -1,42 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runn: 1.11.1 -> 1.12.0
-Date: Thu, 26 Nov 2026 21:07:22 +0000
-Message-ID: <593845.patch.93a96838ebe7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runn: 1.11.1 -> 1.12.0
+Date: Fri, 27 Nov 2026 04:19:15 +0000
+Message-ID: <593845.c7209702716@nixpkgs.nixlore.dev>
 In-Reply-To: <593845@nixpkgs.nixlore.dev>
 References: <593845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593845/commits/93a96838ebe726f71c5802fb8445165e06d2395a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593845#issuecomment-7209702716
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261127041915.zXKylkCO6eNaZagBum9ZP2yfJ5Otdd1lY9zuLfSU9xk@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+
+Command: `nixpkgs-review pr 593845`
+Commit: [`e8bbabba7c2b48ea3fa0341221798841e6c1160c`](https://github.com/NixOS/nixpkgs/commit/e8bbabba7c2b48ea3fa0341221798841e6c1160c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e8bbabba7c2b48ea3fa0341221798841e6c1160c..pull/593845/head))
+Merge: [`c0c5ab29dc136394956378059d34ed5c27addcc1`](https://github.com/NixOS/nixpkgs/commit/c0c5ab29dc136394956378059d34ed5c27addcc1)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45938329832/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/sfanqmw9zha970ck9qrb56y78cskwf72-runn-1.11.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/az3yr2fq899fxi79d153ja7g2mx0ls83-runn-1.11.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/458lxms2mhhf6nn7q6affcs1m0p3q5dr-runn-1.11.2
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- runn
 
 ---
- pkgs/by-name/ru/runn/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/ru/runn/package.nix b/pkgs/by-name/ru/runn/package.nix
-index 1587a9f56ba5..699c49b2d7be 100644
---- a/pkgs/by-name/ru/runn/package.nix
-+++ b/pkgs/by-name/ru/runn/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "runn";
--  version = "1.11.1";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "k1LoW";
-     repo = "runn";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UKqjPNZmljzWlM6/vgXcUAhe9ggd46WprwvBhYpagj0=";
-+    hash = "sha256-Jnf/Z+Fdu8G2z+IqkiL9Jgsat6q2h1mBbqoZvMxy6ww=";
-   };
- 
--  vendorHash = "sha256-yrrn3/NcH35L9u56XWbGRKaHCQv8hIFhoULAZKFzR6w=";
-+  vendorHash = "sha256-yO/2obKNkzNck23H5wcawcDORtlVoM77NJ+QVvA3xO8=";
- 
-   subPackages = [ "cmd/runn" ];
- 
+  :white_check_mark: 1 package built:
+
+- runn
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- runn
