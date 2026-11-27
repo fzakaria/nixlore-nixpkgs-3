@@ -1,67 +1,63 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.{changelog-d,dconf2nix}: Propagate maintainers
-Date: Fri, 27 Nov 2026 11:54:31 +0000
-Message-ID: <594070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dconf2nix: add --maintainer to update script
+Date: Fri, 27 Nov 2026 11:54:32 +0000
+Message-ID: <594070.patch.449f4a6ec0ab@nixpkgs.nixlore.dev>
+In-Reply-To: <594070@nixpkgs.nixlore.dev>
+References: <594070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594070/commits/449f4a6ec0ab246f3158e867f8f7852013124506
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127115431.6SMpKyOcgZu-LHlZQG6aGPIFEAZJB24buvLZNwxRAuY@z>
 
-## Things done
-
-Pass the haskellPackages.{changelog-d,dconf2nix} maintainer metadata on to their actually exposed attributes.
-
-Before this change:
-
-```repl
-$ nix repl -f .
-nix-repl> :p haskellPackages.changelog-d.meta.maintainers
-[ ]
-```
-
-after this change:
-
-```repl
-$ nix repl -f .
-nix-repl> :p haskellPackages.changelog-d.meta.maintainers
-[
-  {
-    email = "nixpkgs@roberthensing.nl";
-    github = "roberth";
-    githubId = 496447;
-    matrix = "@roberthensing:matrix.org";
-    name = "Robert Hensing";
-  }
-]
-```
-
-This is part of the #531180 work and can probably be landed already as it already provide an improvement regardless of the other changes.
-
-These changes don't trigger any rebuilds.
-
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+While adding the --maintainer line I've also fixed the update script
+that broke when the repo moved to nix-community. Build is identical just
+carries the update script generated version strings and maintainer lines
+now.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594070
-base-commit: 8ff9574f368b9040d01fb749c16fa7709bf85c0d
+ pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix | 5 +++--
+ pkgs/development/tools/haskell/dconf2nix/update.sh     | 4 ++--
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix b/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix
+index 0b3ff069c812..245dc85a7c93 100644
+--- a/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix
++++ b/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix
+@@ -15,7 +15,7 @@ mkDerivation {
+   pname = "dconf2nix";
+   version = "0.1.1";
+   src = fetchgit {
+-    url = "https://github.com/gvolpe/dconf2nix.git";
++    url = "https://github.com/nix-community/dconf2nix.git";
+     sha256 = "0frqnq7ryr4gvkbb67n0615d9h1blps2kp55ic05n7wxyh26adgz";
+     rev = "2fc3b0dfbbce9f1ea2ee89f3689a7cb95b33b63f";
+     fetchSubmodules = true;
+@@ -40,6 +40,7 @@ mkDerivation {
+     text
+   ];
+   description = "Convert dconf files to Nix, as expected by Home Manager";
+-  license = lib.licenses.asl20;
++  license = lib.meta.getLicenseFromSpdxId "Apache-2.0";
+   mainProgram = "dconf2nix";
++  maintainers = [ lib.maintainers.jtojnar ];
+ }
+diff --git a/pkgs/development/tools/haskell/dconf2nix/update.sh b/pkgs/development/tools/haskell/dconf2nix/update.sh
+index 8129824e256b..bfe16c727672 100755
+--- a/pkgs/development/tools/haskell/dconf2nix/update.sh
++++ b/pkgs/development/tools/haskell/dconf2nix/update.sh
+@@ -16,11 +16,11 @@ dconf2nix_derivation_file="${script_dir}/dconf2nix.nix"
+ old_version="$(sed -En 's/.*\bversion = "(.*?)".*/\1/p' "$dconf2nix_derivation_file")"
+ 
+ # This is the latest release version of dconf2nix on GitHub.
+-new_version=$(curl --silent "https://api.github.com/repos/gvolpe/dconf2nix/releases" | jq '.[0].tag_name' --raw-output)
++new_version=$(curl --silent "https://api.github.com/repos/nix-community/dconf2nix/releases" | jq '.[0].tag_name' --raw-output)
+ 
+ echo "Updating dconf2nix from old version $old_version to new version $new_version."
+ echo "Running cabal2nix and outputting to ${dconf2nix_derivation_file}..."
+ 
+-cabal2nix --revision "$new_version" "https://github.com/gvolpe/dconf2nix.git" > "$dconf2nix_derivation_file"
++cabal2nix --maintainer "jtojnar" --revision "$new_version" "https://github.com/nix-community/dconf2nix.git" > "$dconf2nix_derivation_file"
+ 
+ echo "Finished."
