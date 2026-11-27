@@ -1,55 +1,38 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jactionlint: 2.7.1 -> 3.0.0; rename to arbitre
-Date: Fri, 18 Dec 2026 04:42:18 +0000
-Message-ID: <604031.c7830419368@nixpkgs.nixlore.dev>
-In-Reply-To: <604031@nixpkgs.nixlore.dev>
-References: <604031@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fcl: patch for octomap 2
+Date: Fri, 27 Nov 2026 20:22:28 +0000
+Message-ID: <594333.patch.6e0355b8036c@nixpkgs.nixlore.dev>
+In-Reply-To: <594333@nixpkgs.nixlore.dev>
+References: <594333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604031#issuecomment-7830419368
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594333/commits/6e0355b8036ca968eeaa85087f781fdc036630d7
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
-
-Command: `nixpkgs-review pr 604031`
-Commit: [`ca20114c5e4cdf393bff6efd9a8ebe4cc1a3a799`](https://github.com/NixOS/nixpkgs/commit/ca20114c5e4cdf393bff6efd9a8ebe4cc1a3a799) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ca20114c5e4cdf393bff6efd9a8ebe4cc1a3a799..pull/604031/head))
-Merge: [`72dfd73f554958ceecdaf996594454338d750459`](https://github.com/NixOS/nixpkgs/commit/72dfd73f554958ceecdaf996594454338d750459)
-
-Triggered by @Malix-Labs (76160668)
-Logs: https://github.com/Malix-Labs/nixpkgs-review-gha/actions/runs/50223939691/attempts/1
-
 ---
-### `x86_64-linux`
-:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+ pkgs/by-name/fc/fcl/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-- jactionlint
-:white_check_mark: 1 package built:
-
-- arbitre
-
----
-### `aarch64-linux`
-:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
-
-- jactionlint
-:white_check_mark: 1 package built:
-
-- arbitre
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
-
-- jactionlint
-:x: 1 package failed to build:
-
-- arbitre
+diff --git a/pkgs/by-name/fc/fcl/package.nix b/pkgs/by-name/fc/fcl/package.nix
+index de781eded5c1..4a8c525c8a44 100644
+--- a/pkgs/by-name/fc/fcl/package.nix
++++ b/pkgs/by-name/fc/fcl/package.nix
+@@ -19,6 +19,15 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "0f5lhg6f9np7w16s6wz4mb349bycil1irk8z8ylfjwllxi4n6x7a";
+   };
+ 
++  # fix for octomap 2
++  # ref. https://github.com/flexible-collision-library/fcl/pull/672
++  postPatch = ''
++    substituteInPlace src/CMakeLists.txt \
++      --replace-fail \
++        "PUBLIC octomap" \
++        "PUBLIC octomap::octomap octomap::octomath"
++  '';
++
+   nativeBuildInputs = [ cmake ];
+   propagatedBuildInputs = [
+     eigen
