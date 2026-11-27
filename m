@@ -1,28 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neon-cli: init at 9.13.0
-Date: Sun, 22 Nov 2026 13:08:23 +0000
-Message-ID: <553137.rc4658228560@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 13:10:11 +0000
+Message-ID: <553137.rc4719785866@nixpkgs.nixlore.dev>
 In-Reply-To: <553137.patch.404983d22bcc@nixpkgs.nixlore.dev>
 References: <553137@nixpkgs.nixlore.dev> <553137.patch.404983d22bcc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553137#discussion_r4658228560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553137#discussion_r4719785866
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261122130823.2q6KZvwfT7UiOo1WAIVMiQ6lc6Q1Hr9gebGMhVTfh-g@z>
+Message-ID: <20261127131011.5602KOnfyqMUWOWZp1V_mdDs_pOUfQDNS9_nA3fWtOk@z>
 
 > diff --git a/pkgs/by-name/ne/neon-cli/package.nix b/pkgs/by-name/ne/neon-cli/package.nix
-> @@ -0,0 +1,88 @@
+> @@ -0,0 +1,58 @@
 > [...]
-> +        fetchurl {
-> +          url = "https://registry.npmjs.org/neon/-/neon-${finalAttrs.version}.tgz";
-> +          hash = "sha256-LJg1/v/Wfit1ITtLr9SRGn3a9SgkJIWWR5rK3Dj24OY=";
-> +        }
-> +      } -C $out --strip-components=1
-> +      cp ${./package-lock.json} $out/package-lock.json
-> +    '';
-> +  };
+> +  version = "9.10.0";
+> +
+> +  # Source: pre-built npm tarball plus a vendored package-lock.json. The
+> +  # tarball has the dist/ pre-built by tsdown (the monorepo's `pnpm build`
+> +  # produces the same output, but building it from source in nix had a
+> +  # pnpm-10 + offline-filter issue that left wsl-utils uninstalled for the
+> +  # cli's `open` import). The lockfile is vendored because nixpkgs builds
+> +  # are sandboxed and cannot run `npm install` to generate one.
 
-You want to use the fetchurl with postFetch instead
+This comment still reads awful. We are using the dist download, because the lock file is not working, so we still need it? I can't follow that. If we have the lock file, we can build from source, otherwise we don't need it, or at least that would be logical to me. Otherwise this should be clearly explained in this comment.
