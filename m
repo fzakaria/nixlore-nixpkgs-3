@@ -1,63 +1,71 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dconf2nix: add --maintainer to update script
-Date: Fri, 27 Nov 2026 11:54:32 +0000
-Message-ID: <594070.patch.449f4a6ec0ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages.{changelog-d,dconf2nix}: Propagate maintainers
+Date: Fri, 27 Nov 2026 11:54:33 +0000
+Message-ID: <594070.patch.00b6dd510f3f@nixpkgs.nixlore.dev>
 In-Reply-To: <594070@nixpkgs.nixlore.dev>
 References: <594070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594070/commits/449f4a6ec0ab246f3158e867f8f7852013124506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594070/commits/00b6dd510f3f0b9440c6b9be358727f6933d9ff1
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While adding the --maintainer line I've also fixed the update script
-that broke when the repo moved to nix-community. Build is identical just
-carries the update script generated version strings and maintainer lines
-now.
 ---
- pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix | 5 +++--
- pkgs/development/tools/haskell/dconf2nix/update.sh     | 4 ++--
- 2 files changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/ch/changelog-d/package.nix                  | 1 -
+ .../development/haskell-modules/non-hackage-packages.nix | 4 +++-
+ pkgs/development/tools/haskell/dconf2nix/default.nix     | 9 +--------
+ 3 files changed, 4 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix b/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix
-index 0b3ff069c812..245dc85a7c93 100644
---- a/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix
-+++ b/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix
-@@ -15,7 +15,7 @@ mkDerivation {
-   pname = "dconf2nix";
-   version = "0.1.1";
-   src = fetchgit {
--    url = "https://github.com/gvolpe/dconf2nix.git";
-+    url = "https://github.com/nix-community/dconf2nix.git";
-     sha256 = "0frqnq7ryr4gvkbb67n0615d9h1blps2kp55ic05n7wxyh26adgz";
-     rev = "2fc3b0dfbbce9f1ea2ee89f3689a7cb95b33b63f";
-     fetchSubmodules = true;
-@@ -40,6 +40,7 @@ mkDerivation {
-     text
-   ];
-   description = "Convert dconf files to Nix, as expected by Home Manager";
--  license = lib.licenses.asl20;
-+  license = lib.meta.getLicenseFromSpdxId "Apache-2.0";
-   mainProgram = "dconf2nix";
-+  maintainers = [ lib.maintainers.jtojnar ];
- }
-diff --git a/pkgs/development/tools/haskell/dconf2nix/update.sh b/pkgs/development/tools/haskell/dconf2nix/update.sh
-index 8129824e256b..bfe16c727672 100755
---- a/pkgs/development/tools/haskell/dconf2nix/update.sh
-+++ b/pkgs/development/tools/haskell/dconf2nix/update.sh
-@@ -16,11 +16,11 @@ dconf2nix_derivation_file="${script_dir}/dconf2nix.nix"
- old_version="$(sed -En 's/.*\bversion = "(.*?)".*/\1/p' "$dconf2nix_derivation_file")"
+diff --git a/pkgs/by-name/ch/changelog-d/package.nix b/pkgs/by-name/ch/changelog-d/package.nix
+index b9ad1fb887ff..a439247a1bc4 100644
+--- a/pkgs/by-name/ch/changelog-d/package.nix
++++ b/pkgs/by-name/ch/changelog-d/package.nix
+@@ -24,7 +24,6 @@ let
  
- # This is the latest release version of dconf2nix on GitHub.
--new_version=$(curl --silent "https://api.github.com/repos/gvolpe/dconf2nix/releases" | jq '.[0].tag_name' --raw-output)
-+new_version=$(curl --silent "https://api.github.com/repos/nix-community/dconf2nix/releases" | jq '.[0].tag_name' --raw-output)
+     meta = oldAttrs.meta // {
+       homepage = "https://codeberg.org/fgaz/changelog-d";
+-      maintainers = [ lib.maintainers.roberth ];
+     };
  
- echo "Updating dconf2nix from old version $old_version to new version $new_version."
- echo "Running cabal2nix and outputting to ${dconf2nix_derivation_file}..."
+   };
+diff --git a/pkgs/development/haskell-modules/non-hackage-packages.nix b/pkgs/development/haskell-modules/non-hackage-packages.nix
+index c976743b3b6b..41c48084060c 100644
+--- a/pkgs/development/haskell-modules/non-hackage-packages.nix
++++ b/pkgs/development/haskell-modules/non-hackage-packages.nix
+@@ -22,7 +22,9 @@ in
+ self: super:
+ {
  
--cabal2nix --revision "$new_version" "https://github.com/gvolpe/dconf2nix.git" > "$dconf2nix_derivation_file"
-+cabal2nix --maintainer "jtojnar" --revision "$new_version" "https://github.com/nix-community/dconf2nix.git" > "$dconf2nix_derivation_file"
+-  changelog-d = self.callPackage ../misc/haskell/changelog-d { };
++  changelog-d = haskellLib.overrideCabal (oldAttrs: {
++    maintainers = (oldAttrs.maintainers or [ ]) ++ [ lib.maintainers.roberth ];
++  }) (self.callPackage ../misc/haskell/changelog-d { });
  
- echo "Finished."
+   dconf2nix = self.callPackage ../tools/haskell/dconf2nix/dconf2nix.nix { };
+ 
+diff --git a/pkgs/development/tools/haskell/dconf2nix/default.nix b/pkgs/development/tools/haskell/dconf2nix/default.nix
+index dc07938f5d59..2cdd2e41ef43 100644
+--- a/pkgs/development/tools/haskell/dconf2nix/default.nix
++++ b/pkgs/development/tools/haskell/dconf2nix/default.nix
+@@ -1,18 +1,11 @@
+ {
+   haskell,
+   haskellPackages,
+-  lib,
+   runCommand,
+ }:
+ 
+ let
+-  dconf2nix = haskell.lib.compose.justStaticExecutables (
+-    haskell.lib.compose.overrideCabal (oldAttrs: {
+-      maintainers = (oldAttrs.maintainers or [ ]) ++ [
+-        lib.maintainers.gvolpe
+-      ];
+-    }) haskellPackages.dconf2nix
+-  );
++  dconf2nix = haskell.lib.compose.justStaticExecutables haskellPackages.dconf2nix;
+ in
+ 
+ dconf2nix.overrideAttrs (oldAttrs: {
