@@ -1,45 +1,67 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.4
-Date: Fri, 18 Dec 2026 13:39:16 +0000
-Message-ID: <603606.c7842049353@nixpkgs.nixlore.dev>
-In-Reply-To: <603606@nixpkgs.nixlore.dev>
-References: <603606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.{changelog-d,dconf2nix}: Propagate maintainers
+Date: Fri, 27 Nov 2026 11:54:31 +0000
+Message-ID: <594070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#issuecomment-7842049353
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594070
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261127115431.6SMpKyOcgZu-LHlZQG6aGPIFEAZJB24buvLZNwxRAuY@z>
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Pass the haskellPackages.{changelog-d,dconf2nix} maintainer metadata on to their actually exposed attributes.
 
-Command: `nixpkgs-review pr 603606`
-Commit: [`121a8878c2a10a1d13b87e5a97dbed89bdb690e5`](https://github.com/NixOS/nixpkgs/commit/121a8878c2a10a1d13b87e5a97dbed89bdb690e5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/121a8878c2a10a1d13b87e5a97dbed89bdb690e5..pull/603606/head))
-Merge: [`52a8e6ad5eea8f5749d1b223c4d28e3604cf1c7f`](https://github.com/NixOS/nixpkgs/commit/52a8e6ad5eea8f5749d1b223c4d28e3604cf1c7f)
+Before this change:
 
-Triggered by @MishowHD (84620724)
-Logs: https://github.com/MishowHD/nixpkgs-review-gha/actions/runs/50022573147/attempts/17
+```repl
+$ nix repl -f .
+nix-repl> :p haskellPackages.changelog-d.meta.maintainers
+[ ]
+```
+
+after this change:
+
+```repl
+$ nix repl -f .
+nix-repl> :p haskellPackages.changelog-d.meta.maintainers
+[
+  {
+    email = "nixpkgs@roberthensing.nl";
+    github = "roberth";
+    githubId = 496447;
+    matrix = "@roberthensing:matrix.org";
+    name = "Robert Hensing";
+  }
+]
+```
+
+This is part of the #531180 work and can probably be landed already as it already provide an improvement regardless of the other changes.
+
+These changes don't trigger any rebuilds.
+
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/594070
+base-commit: 8ff9574f368b9040d01fb749c16fa7709bf85c0d
