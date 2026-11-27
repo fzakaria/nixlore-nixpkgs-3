@@ -1,54 +1,81 @@
-From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
+From: "Irgendeinwer" <irgendeinwer@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpvScripts.material-osc: init at 0.0.16
-Date: Fri, 27 Nov 2026 22:05:14 +0000
-Message-ID: <594355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpvScripts.material-osc: init at 0.0.16
+Date: Fri, 27 Nov 2026 22:05:15 +0000
+Message-ID: <594355.patch.24adcdf88947@nixpkgs.nixlore.dev>
+In-Reply-To: <594355@nixpkgs.nixlore.dev>
+References: <594355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594355/commits/24adcdf889479dc0946a306f3bdb59769a1cb79e
 X-GitHub-Login: Irgendeinwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127220514.-Rsab6MmJb75g-QSZ1hl1V0kbGVzqf8-wk-U7idKo3k@z>
-
-Init `mpvScripts.material-osc` at `0.0.16`.
-
-`material-osc` is a quality of life OSC for `mpv`: https://github.com/brahmkshatriya/material-osc
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594355
-base-commit: 86102a371ef79b8a44284e6abad854f2e08ee367
+ pkgs/by-name/mp/mpv/scripts/material-osc.nix | 56 ++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/mp/mpv/scripts/material-osc.nix
+
+diff --git a/pkgs/by-name/mp/mpv/scripts/material-osc.nix b/pkgs/by-name/mp/mpv/scripts/material-osc.nix
+new file mode 100644
+index 000000000000..9da070b1e5ad
+--- /dev/null
++++ b/pkgs/by-name/mp/mpv/scripts/material-osc.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  buildLua,
++  curl,
++  fetchFromGitHub,
++  nix-update-script,
++  python3,
++}:
++
++buildLua (finalAttrs: {
++  pname = "material-osc";
++  version = "0.0.15";
++
++  src = fetchFromGitHub {
++    owner = "brahmkshatriya";
++    repo = "material-osc";
++    tag = finalAttrs.version;
++    hash = "sha256-xd9EocbiOVY5Z21Hf7Mnn392BHGQ+btBgOBjmGditNE=";
++  };
++
++  dontBuild = false;
++
++  nativeBuildInputs = [
++    (python3.withPackages (ps: [ ps.fonttools ]))
++  ];
++
++  runtime-dependencies = [ curl ];
++
++  buildPhase = ''
++    runHook preBuild
++    python3 bundle.py "${finalAttrs.version}"
++    runHook postBuild
++  '';
++
++  scriptPath = "build/${finalAttrs.version}/scripts/material-osc.lua";
++
++  postInstall = ''
++    install -Dm644 "build/${finalAttrs.version}/fonts"/* -t "$out/share/fonts"
++  '';
++
++  passthru = {
++    fontDirectories = [ "${finalAttrs.finalPackage}/share/fonts" ];
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Quality of life OSC for mpv";
++    homepage = "https://github.com/brahmkshatriya/material-osc";
++    license = [
++      lib.licenses.gpl3Only
++      lib.licenses.ofl
++      lib.licenses.asl20
++    ];
++    maintainers = [ lib.maintainers.irgendeinwer ];
++  };
++})
