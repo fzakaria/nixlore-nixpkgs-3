@@ -1,107 +1,65 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] octomap: 1.10.1 -> 2.0.1
-Date: Fri, 27 Nov 2026 20:22:26 +0000
-Message-ID: <594333.patch.68817c6def49@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] fcl: patch for octomap 2
+Date: Fri, 27 Nov 2026 20:22:27 +0000
+Message-ID: <594333.patch.5162d3eb4ac6@nixpkgs.nixlore.dev>
 In-Reply-To: <594333@nixpkgs.nixlore.dev>
 References: <594333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594333/commits/68817c6def49a54b909af9d4a97fc2ad912803b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594333/commits/5162d3eb4ac65b1ddff68893f860616b5c725534
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/OctoMap/octomap/compare/v1.10.1...v2.0.1
-
-Changelog: https://github.com/OctoMap/octomap/releases/tag/v2.0.1
 ---
- pkgs/by-name/oc/octomap/package.nix | 53 +++++++++++++++++++----------
- 1 file changed, 35 insertions(+), 18 deletions(-)
+ pkgs/by-name/fc/fcl/package.nix | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/oc/octomap/package.nix b/pkgs/by-name/oc/octomap/package.nix
-index 559cfd7eacd1..84cf6be47e4a 100644
---- a/pkgs/by-name/oc/octomap/package.nix
-+++ b/pkgs/by-name/oc/octomap/package.nix
-@@ -2,40 +2,55 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch2,
+diff --git a/pkgs/by-name/fc/fcl/package.nix b/pkgs/by-name/fc/fcl/package.nix
+index de781eded5c1..8626d812a696 100644
+--- a/pkgs/by-name/fc/fcl/package.nix
++++ b/pkgs/by-name/fc/fcl/package.nix
+@@ -5,6 +5,7 @@
    cmake,
+   eigen,
+   libccd,
 +  llvmPackages,
-+  nix-update-script,
-+  testers,
-+  enableOpenmp ? true,
+   octomap,
  }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "octomap";
--  version = "1.10.1";
-+  version = "2.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "OctoMap";
-     repo = "octomap";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GlYfAZGSMO8nMQxFyvFs+ZM8vBRMlnpfiIXe6kCUJa0=";
-+    hash = "sha256-oCBvmYbFZ9aSn/3ljItccrrvaBHngshvn2HTLTzN8kg=";
+@@ -19,12 +20,33 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "0f5lhg6f9np7w16s6wz4mb349bycil1irk8z8ylfjwllxi4n6x7a";
    };
  
-+  outputs = [
-+    "out"
-+    "dev"
-+    "bin"
-+  ];
++  # fix for octomap 2
++  # ref. https://github.com/flexible-collision-library/fcl/pull/672
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail \
++        "find_package(octomap QUIET)" \
++        "find_package(octomap REQUIRED CONFIG)" \
++      --replace-fail \
++        "TARGET octomap" \
++        "TARGET octomap::octomap"
 +
-   sourceRoot = "${finalAttrs.src.name}/octomap";
++    substituteInPlace src/CMakeLists.txt \
++      --replace-fail \
++        "TARGET octomap" \
++        "TARGET octomap::octomap" \
++      --replace-fail \
++        "PUBLIC octomap" \
++        "PUBLIC octomap::octomap octomap::octomath"
++  '';
++
+   nativeBuildInputs = [ cmake ];
+   propagatedBuildInputs = [
+     eigen
+     libccd
+     octomap
+-  ];
++  ]
++  ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
  
--  patches = [
--    (fetchpatch2 {
--      name = "prepare-for-next-patch.patch";
--      url = "https://github.com/OctoMap/octomap/commit/c5c714139a82969915b84cd5548dedcd257ebf1e.patch?full_index=1";
--      stripLen = 1;
--      excludes = [ ".gitignore" ];
--      hash = "sha256-p/qvBiqeZt93aI7p7MYG6SUwcRlchHV9AnXKVTzBhRs=";
--    })
--    (fetchpatch2 {
--      name = "fix-gcc16.patch";
--      url = "https://github.com/OctoMap/octomap/commit/d7e54ca1c4074f88381c07bfdd685bd4fced0636.patch?full_index=1";
--      stripLen = 1;
--      hash = "sha256-8ZwX1CJFykMduEEXIqTRH9VHn7ItvO/ZfdNNDIDmtss=";
--    })
-+  nativeBuildInputs = [ cmake ];
-+
-+  propagatedBuildInputs = lib.optional (enableOpenmp && stdenv.cc.isClang) llvmPackages.openmp;
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
-+    (lib.cmakeBool "OCTOMAP_USE_OPENMP" enableOpenmp)
-   ];
- 
--  nativeBuildInputs = [ cmake ];
-+  doCheck = true;
-+
-+  passthru = {
-+    inherit enableOpenmp;
-+    tests = {
-+      cmake-config = testers.hasCmakeConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-+    };
-+    updateScript = nix-update-script { };
-+  };
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -50,5 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
-       nim65s
-     ];
-     platforms = lib.platforms.unix ++ lib.platforms.windows;
-+    cmakeConfigModules = [ "octomap" ];
-+    pkgConfigModules = [ "octomap" ];
-   };
- })
+   outputs = [
+     "out"
