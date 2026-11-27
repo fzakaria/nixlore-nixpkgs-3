@@ -1,17 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.24.0, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Fri, 27 Nov 2026 15:46:16 +0000
-Message-ID: <574920.rc4721325544@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 15:55:45 +0000
+Message-ID: <574920.rc4721413228@nixpkgs.nixlore.dev>
 In-Reply-To: <574920.rc4721118633@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev> <574920.rc4721118633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4721325544
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4721413228
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127154616.1XzlY8MgNWXb95srWFONhNPZnuGlBV-JaHusunJiABw@z>
+Message-ID: <20261127155545.RPiOZ4E3F0vR1mPFN5hy3wlj0eVr22-i6HqDhbunAc4@z>
 
 > diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
 > @@ -648,10 +773,138 @@ in
@@ -25,4 +25,4 @@ Message-ID: <20261127154616.1XzlY8MgNWXb95srWFONhNPZnuGlBV-JaHusunJiABw@z>
 > +
 > +          ${pkgs.coreutils}/bin/cp ${config-json} config.json
 
-I appreciate you trying to do the right thing with `pkgs.coreutils` everwhere but you should either construct `PATH` with a list of packages through one of the helper functions in nixpkgs or in this case not bother because all stage2 services have coreutils, findutils, grep, sed, systemd, … on their path (see relevant recent change: https://github.com/NixOS/nixpkgs/commit/b8a8774af048bb10ac6eee923ee0a951aec061fc).
+Ah ok, first I didn’t use it but then I found modules using it. And symlinks definitely make sense.
