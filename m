@@ -1,30 +1,30 @@
 From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] lean4: bundle external kernels
-Date: Fri, 27 Nov 2026 14:43:45 +0000
-Message-ID: <591796.rc4720718974@nixpkgs.nixlore.dev>
-In-Reply-To: <591796.patch.aa2482822310@nixpkgs.nixlore.dev>
-References: <591796@nixpkgs.nixlore.dev> <591796.patch.aa2482822310@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2026 14:44:08 +0000
+Message-ID: <591796.rc4720722709@nixpkgs.nixlore.dev>
+In-Reply-To: <591796.patch.29bde4562e74@nixpkgs.nixlore.dev>
+References: <591796@nixpkgs.nixlore.dev> <591796.patch.29bde4562e74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796#discussion_r4720718974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796#discussion_r4720722709
 X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127144345.DnX3fMPfqs4E__03gtuD-Oud1WcZ3AC1IQNr-E_HY1s@z>
+Message-ID: <20261127144408.03L3b_O4WlVRpH4XcN1QYjG53s-rT3EdMFJkfwrhsxw@z>
 
-> diff --git a/pkgs/by-name/co/con-leche/package.nix b/pkgs/by-name/co/con-leche/package.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/by-name/co/con-ron/package.nix b/pkgs/by-name/co/con-ron/package.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +  version = "0-unstable-2026-11-21";
+> +  version = "0-unstable-2026-11-17";
 > +
-> +  isLibrary = false;
+> +  __structuredAttrs = true;
 > +
 > +  src = fetchFromGitHub {
 > +    owner = "leanprover";
-> +    repo = "con-leche";
-> +    rev = "5ea446d5c79d23ef1f954215d094db2162f1ab6f";
+> +    repo = "con-ron";
+> +    rev = "de06320fcdce1ee999bb7a751725e5840d54c3fe";
 
 ```suggestion
-    rev = "b46cb0e6138d975e657857526839a3c7d8a1df20";
+    rev = "cb54c9a4e5f604a678b0230f96b8358b9fd73c82";
 ```
