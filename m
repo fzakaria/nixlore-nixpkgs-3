@@ -1,142 +1,37 @@
-From: "Muntasir Mahmud" <muntasir.joypurhat@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] app-manager: init at 4.0.2
-Date: Fri, 27 Nov 2026 15:31:16 +0000
-Message-ID: <594228.patch.2c5ec717f9de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] app-manager: init at 4.0.2
+Date: Fri, 27 Nov 2026 15:39:28 +0000
+Message-ID: <594228.c7222324056@nixpkgs.nixlore.dev>
 In-Reply-To: <594228@nixpkgs.nixlore.dev>
 References: <594228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594228/commits/2c5ec717f9de32a81518e71fff8ffd1e0a50490a
-X-GitHub-Login: MuntasirSZN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594228#issuecomment-7222324056
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261127153928.STXZvT0SDUVTWddFut2vBgTv3DXLzk0oB2pCTcplXOs@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 594228 --tests`
+Commit: [`c96b806902a8914758f7572388a86a9b378e68de`](https://github.com/NixOS/nixpkgs/commit/c96b806902a8914758f7572388a86a9b378e68de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c96b806902a8914758f7572388a86a9b378e68de..pull/594228/head))
+Merge: [`00f43aace54d6ff4a8196e93439b6ea2953746c5`](https://github.com/NixOS/nixpkgs/commit/00f43aace54d6ff4a8196e93439b6ea2953746c5)
+
+Triggered by @MuntasirSZN (161931072)
+Logs: https://github.com/MuntasirSZN/nixpkgs-review-gha/actions/runs/46026052130/attempts/1
 
 ---
- pkgs/by-name/ap/app-manager/package.nix | 117 ++++++++++++++++++++++++
- 1 file changed, 117 insertions(+)
- create mode 100644 pkgs/by-name/ap/app-manager/package.nix
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/ap/app-manager/package.nix b/pkgs/by-name/ap/app-manager/package.nix
-new file mode 100644
-index 000000000000..fcea5c8897c7
---- /dev/null
-+++ b/pkgs/by-name/ap/app-manager/package.nix
-@@ -0,0 +1,117 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  vala,
-+  gettext,
-+  wayland-scanner,
-+  desktop-file-utils,
-+  wrapGAppsHook4,
-+  makeWrapper,
-+  gtk4,
-+  libadwaita,
-+  glib,
-+  glib-networking,
-+  json-glib,
-+  libgee,
-+  libsoup_3,
-+  libsecret,
-+  gnutls,
-+  libseccomp,
-+  wayland,
-+  squashfs-tools,
-+  squashfuse,
-+  dwarfs,
-+  zsync-rs,
-+  appimage-thumbnailer,
-+  bubblewrap,
-+  xdg-dbus-proxy,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "app-manager";
-+  version = "4.0.2";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "kem-a";
-+    repo = "AppManager";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-6uyxBixTZpVRjzbYqKPlqWLU9jWVAxkiW19RrEkN9yI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    vala
-+    gettext
-+    wayland-scanner
-+    desktop-file-utils
-+    wrapGAppsHook4
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    gtk4
-+    libadwaita
-+    glib
-+    glib-networking
-+    json-glib
-+    libgee
-+    libsoup_3
-+    libsecret
-+    gnutls
-+    libseccomp
-+    wayland
-+  ];
-+
-+  mesonFlags = [
-+    "-Dbundle_dwarfs=false"
-+    "-Dbundle_zsync=false"
-+    "-Dbundle_unsquashfs=false"
-+    "-Dbundle_squashfuse=false"
-+    "-Dseccomp=enabled"
-+    "-Dwayland_security_context=enabled"
-+  ];
-+
-+  dontWrapGApps = true;
-+
-+  postInstall = ''
-+    mkdir -p $out/share/thumbnailers
-+    ln -s ${appimage-thumbnailer}/share/thumbnailers/appimage-thumbnailer.thumbnailer \
-+      $out/share/thumbnailers/appimage-thumbnailer.thumbnailer
-+  '';
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/app-manager \
-+      "''${gappsWrapperArgs[@]}" \
-+      --prefix PATH : "${
-+        lib.makeBinPath [
-+          squashfs-tools
-+          squashfuse
-+          dwarfs
-+          zsync-rs
-+          appimage-thumbnailer
-+          bubblewrap
-+          xdg-dbus-proxy
-+          gtk4
-+          desktop-file-utils
-+        ]
-+      }:/run/wrappers/bin"
-+  '';
-+
-+  meta = {
-+    description = "AppImage installer and manager with a macOS-style drag-and-drop interface";
-+    homepage = "https://github.com/kem-a/AppManager";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ MuntasirSZN ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "app-manager";
-+  };
-+})
+- app-manager
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- app-manager
