@@ -1,35 +1,28 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/test/bulwark: add test plugin
-Date: Fri, 16 Oct 2026 17:47:17 +0000
-Message-ID: <574920.patch.fc8de115a77f@nixpkgs.nixlore.dev>
-In-Reply-To: <574920@nixpkgs.nixlore.dev>
-References: <574920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] bulwark: 1.14.2 -> 1.24.0, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
+Date: Fri, 27 Nov 2026 15:23:36 +0000
+Message-ID: <574920.rc4721118633@nixpkgs.nixlore.dev>
+In-Reply-To: <574920.patch.a505a4ccdb7c@nixpkgs.nixlore.dev>
+References: <574920@nixpkgs.nixlore.dev> <574920.patch.a505a4ccdb7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920/commits/fc8de115a77f16d61d2ed6cef854287bdfd22a88
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4721118633
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261016174717.4hrNkewzCAvTyqdFEbcX9IQpWhww_BjrqebuCVA7Gvg@z>
+Message-ID: <20261127152336.t-Q9YSO6xK8w-sfL7LZQ-yAZUvrAhhe-DMgdGOHWeZM@z>
 
----
- nixos/tests/bulwark.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
+> @@ -648,10 +773,138 @@ in
+> [...]
+> +          admin-json = format.generate "admin.json" (recursiveUpdate cfg.admin credentials_systemd.admin);
+> +        in
+> +        ''
+> +          ${pkgs.coreutils}/bin/rm -rf ${cfg.admin_config_dir}
+> +          ${pkgs.coreutils}/bin/mkdir ${cfg.admin_config_dir}
+> +          cd ${cfg.admin_config_dir}
+> +
+> +          ${pkgs.coreutils}/bin/cp ${config-json} config.json
 
-diff --git a/nixos/tests/bulwark.nix b/nixos/tests/bulwark.nix
-index e78fa3203d04..91ad2c844fe6 100644
---- a/nixos/tests/bulwark.nix
-+++ b/nixos/tests/bulwark.nix
-@@ -11,6 +11,11 @@
-     services.bulwark = {
-       enable = true;
-       settings.allowCustomJmapEndpoint = true;
-+      plugins = with pkgs.bulwark-plugins; [
-+        {
-+          package = external-link-warning;
-+        }
-+      ];
-     };
-   };
- 
+Do all these files have to be mutable? I see that the plugins must be in a writeable directory for the signatures to be generated but the other files could probably be R/O and just symlinks into the store?
