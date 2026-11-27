@@ -1,58 +1,61 @@
-From: "MuntasirSZN" <MuntasirSZN@users.noreply.github.com>
+From: "Muntasir Mahmud" <muntasir.joypurhat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] app-manager: init at 4.0.0-beta7
-Date: Fri, 27 Nov 2026 15:31:13 +0000
-Message-ID: <594228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zsync-rs: init at 0.3.0
+Date: Fri, 27 Nov 2026 15:31:14 +0000
+Message-ID: <594228.patch.48024e491bd9@nixpkgs.nixlore.dev>
+In-Reply-To: <594228@nixpkgs.nixlore.dev>
+References: <594228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594228/commits/48024e491bd9a50401aca6113587fa7a4a15878f
 X-GitHub-Login: MuntasirSZN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127153113.668TJmvFeR0BPDlYbT_V7IuausBAPGYzuXoRBC-2F5E@z>
-
-https://github.com/kem-a/AppManager
-
-Found gearlever having a lot of issues, and too much flatpak based. This isn't, is written in gtk4, and modern!
-
-Not using stable and using beta, because has a lot of new features, for example sandboxing.
-
-Signed-off-by: Muntasir Mahmud <muntasir.joypurhat@gmail.com>
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594228
-base-commit: 7cd98d60280a662ac98d0130c99fce38d04b3ecc
+ pkgs/by-name/zs/zsync-rs/package.nix | 36 ++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/zs/zsync-rs/package.nix
+
+diff --git a/pkgs/by-name/zs/zsync-rs/package.nix b/pkgs/by-name/zs/zsync-rs/package.nix
+new file mode 100644
+index 000000000000..067a07101804
+--- /dev/null
++++ b/pkgs/by-name/zs/zsync-rs/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  rustPlatform,
++  fetchCrate,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "zsync-rs";
++  version = "0.3.0";
++
++  src = fetchCrate {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-LAU51dbMNl79reHkC6EyHfyZANyFVqgmceOzs54iB10=";
++  };
++
++  cargoHash = "sha256-HUba2g4UTzsDc62DoDVyrYWSN3kGyeo28nHFPR5C0Ic=";
++
++  postInstall = ''
++    mv $out/bin/zsync $out/bin/zsync-rs
++  '';
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  # The HTTP tests bind a local port, which the Darwin sandbox blocks.
++  __darwinAllowLocalNetworking = true;
++
++  meta = {
++    description = "Rsync algorithm over HTTP with JSON progress";
++    homepage = "https://github.com/QaidVoid/zsync-rs";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ MuntasirSZN ];
++    platforms = lib.platforms.unix;
++    mainProgram = "zsync-rs";
++  };
++})
