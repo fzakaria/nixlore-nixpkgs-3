@@ -1,84 +1,28 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/test/bulwark: test plugin signature validity
-Date: Fri, 16 Oct 2026 17:47:17 +0000
-Message-ID: <574920.patch.92baf91256bf@nixpkgs.nixlore.dev>
-In-Reply-To: <574920@nixpkgs.nixlore.dev>
-References: <574920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] bulwark: 1.14.2 -> 1.25.1, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
+Date: Fri, 27 Nov 2026 15:23:36 +0000
+Message-ID: <574920.rc4721118633@nixpkgs.nixlore.dev>
+In-Reply-To: <574920.patch.74eabad7f2f6@nixpkgs.nixlore.dev>
+References: <574920@nixpkgs.nixlore.dev> <574920.patch.74eabad7f2f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920/commits/92baf91256bf65ad837a35404c99edcff35fe75c
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4721118633
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261127152336.Eu9cQxTQ5fzM4KCkz_B1sHykiNOF96qay-L-gLtedME@z>
 
----
- nixos/tests/bulwark.nix | 38 +++++++++++++++++++++++++++++++++++---
- 1 file changed, 35 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
+> @@ -648,10 +773,138 @@ in
+> [...]
+> +          admin-json = format.generate "admin.json" (recursiveUpdate cfg.admin credentials_systemd.admin);
+> +        in
+> +        ''
+> +          ${pkgs.coreutils}/bin/rm -rf ${cfg.admin_config_dir}
+> +          ${pkgs.coreutils}/bin/mkdir ${cfg.admin_config_dir}
+> +          cd ${cfg.admin_config_dir}
+> +
+> +          ${pkgs.coreutils}/bin/cp ${config-json} config.json
 
-diff --git a/nixos/tests/bulwark.nix b/nixos/tests/bulwark.nix
-index e78fa3203d04..e3b4dd289f82 100644
---- a/nixos/tests/bulwark.nix
-+++ b/nixos/tests/bulwark.nix
-@@ -1,4 +1,8 @@
- { pkgs, ... }:
-+let
-+  forwardedPort = 3000;
-+  internalPort = 3000;
-+in
- {
-   name = "bulwark";
-   meta = with pkgs.lib.maintainers; {
-@@ -8,21 +12,49 @@
-   };
- 
-   nodes.machine = {
-+    virtualisation.forwardPorts = [
-+      {
-+        host.port = forwardedPort;
-+        guest.port = internalPort;
-+      }
-+    ];
-+    networking.firewall.allowedTCPPorts = [ internalPort ];
-+
-     services.bulwark = {
-       enable = true;
-+      port = internalPort;
-       settings.allowCustomJmapEndpoint = true;
-+      # Password "admin"
-+      admin.passwordHashFile = pkgs.writeText "bulwark-admin" ''
-+        $scrypt$N=16384,r=8,p=1$p+G5gy2J4oeH/2r1ej7mjJzCDVMdBp9oTQ2Jq0wuJfY=$NYYjzIGt31IUUhqWTE44nHVwhE/ycpqagBK9TY1CA+3ga7V0TFujUE2AbgwoTlZBjSxlFKRVqMT7jzb8lCMU/Q==
-+      '';
-+      plugins = with pkgs.bulwark-plugins; [
-+        {
-+          package = external-link-warning;
-+        }
-+      ];
-     };
-   };
- 
-+  extraPythonPackages = p: [
-+    p.requests
-+  ];
-+
-   testScript = ''
--    import json
-+    import json, requests
- 
-     machine.wait_for_unit("bulwark")
--    machine.wait_for_open_port(3000)
-+    machine.wait_for_open_port(${toString internalPort})
- 
--    status = machine.succeed("curl -f http://localhost:3000/api/health")
-+    status = machine.succeed("curl -f http://localhost:${toString internalPort}/api/health")
-     assert json.loads(status)["status"] == "healthy", "The fetched config does not match"
- 
-+    with subtest("Verify plugin signatures"):
-+      admin_session = requests.Session()
-+      admin_session.post("http://localhost:${toString forwardedPort}/api/admin/auth", json = {"password": "admin"})
-+      plugin_signing = admin_session.get("http://localhost:${toString forwardedPort}/api/admin/plugin-signing")
-+      assert plugin_signing.json()["refused"] == [], "Some plugins are not signed correctly"
-+
-     machine.wait_until_succeeds("journalctl -u bulwark | grep -q 'scheduler not started'")
-     machine.fail("journalctl -u bulwark | grep -q 'init skipped'")
-   '';
+Do all these files have to be mutable? I see that the plugins must be in a writeable directory for the signatures to be generated but the other files could probably be R/O and just symlinks into the store?
