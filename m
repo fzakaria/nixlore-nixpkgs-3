@@ -1,28 +1,29 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] inTreeCargoUpdater: init, use for Rust packages with in-tree source
-Date: Sun, 27 Dec 2026 09:16:58 +0000
-Message-ID: <607971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drawio: 32.6.10 -> 33.0.9
+Date: Fri, 27 Nov 2026 21:48:54 +0000
+Message-ID: <594352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607971
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594352
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227091658.R5KtO-nUhTxnjVLxFAhK6ux0PMQu4lO8jR-ZeNgj6Ic@z>
+Message-ID: <20261127214854.aag3yErnL10HDpwpfv12xwAfx4yjJNWWqfR3kA9yE_g@z>
 
+Update drawio to the [latest](https://github.com/jgraph/drawio-desktop/releases/tag/v33.0.9) version.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -47,5 +48,5 @@ Message-ID: <20261227091658.R5KtO-nUhTxnjVLxFAhK6ux0PMQu4lO8jR-ZeNgj6Ic@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607971
+GitHub: https://github.com/NixOS/nixpkgs/pull/594352
 base-commit: d690dd457dea4c8992895b185aedb2387e6a31ee
