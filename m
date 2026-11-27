@@ -1,66 +1,28 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] [WIP] nixos/bulwark: use path type for file options
-Date: Fri, 16 Oct 2026 17:47:25 +0000
-Message-ID: <574920.patch.fd241b2429c0@nixpkgs.nixlore.dev>
-In-Reply-To: <574920@nixpkgs.nixlore.dev>
-References: <574920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] bulwark: 1.14.2 -> 1.22.1, nixos/bulwark: remove default policies and refer to upstream; update upstream config references, bulwark-plugins: add missing plugins from extension store, bulwark-plugins: update
+Date: Fri, 27 Nov 2026 15:23:36 +0000
+Message-ID: <574920.rc4721118633@nixpkgs.nixlore.dev>
+In-Reply-To: <574920.patch.fd241b2429c0@nixpkgs.nixlore.dev>
+References: <574920@nixpkgs.nixlore.dev> <574920.patch.fd241b2429c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920/commits/fd241b2429c0f7b09db4d146d57d4cbfb26aa43f
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4721118633
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261127152336.ghB3i_O_SThLPiDjeQMDVOViEsHUulgD7vbz9hYKezg@z>
 
----
- nixos/modules/services/web-apps/bulwark.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
+> @@ -648,10 +773,138 @@ in
+> [...]
+> +          admin-json = format.generate "admin.json" (recursiveUpdate cfg.admin credentials_systemd.admin);
+> +        in
+> +        ''
+> +          ${pkgs.coreutils}/bin/rm -rf ${cfg.admin_config_dir}
+> +          ${pkgs.coreutils}/bin/mkdir ${cfg.admin_config_dir}
+> +          cd ${cfg.admin_config_dir}
+> +
+> +          ${pkgs.coreutils}/bin/cp ${config-json} config.json
 
-diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
-index 6f4ef35b39d0..6334c007f981 100644
---- a/nixos/modules/services/web-apps/bulwark.nix
-+++ b/nixos/modules/services/web-apps/bulwark.nix
-@@ -34,11 +34,13 @@ let
-   inherit (lib.types)
-     attrsOf
-     bool
-+    coercedTo
-     enum
-     int
-     listOf
-     nullOr
-     package
-+    path
-     port
-     str
-     submodule
-@@ -278,7 +280,8 @@ in
-                   description = "OAuth client ID registered with your identity provider.";
-                 };
-                 clientSecretFile = mkOption {
--                  type = nullOr str;
-+                  type = nullOr (coercedTo path toString str);
-+                  apply = toString;
-                   description = "Path to a file containing the OAuth client secret (server-side only, never exposed to the browser).";
-                 };
-                 issuerUrl = mkOption {
-@@ -326,7 +329,8 @@ in
-           };
- 
-           sessionSecretFile = mkOption {
--            type = nullOr str;
-+            type = nullOr (coercedTo path toString str);
-+            apply = toString;
-             description = ''
-               Path to a file containing the secret key for encrypting "Remember me" sessions and settings sync data.
-               Required for both "Remember me" and settings sync features.
-@@ -448,7 +452,8 @@ in
- 
-         options = {
-           passwordHashFile = mkOption {
--            type = str;
-+            type = coercedTo path toString str;
-+            apply = toString;
-             description = ''
-               File containing the admin password hash
- 
+Do all these files have to be mutable? I see that the plugins must be in a writeable directory for the signatures to be generated but the other files could probably be R/O and just symlinks into the store?
