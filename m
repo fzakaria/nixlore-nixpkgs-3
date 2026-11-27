@@ -1,244 +1,54 @@
-From: "Etienne Robert" <etiennerobert33@gmail.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] writers.makeScriptWriter: add runtimeInputs and inheritPath
-Date: Thu, 10 Dec 2026 15:46:29 +0000
-Message-ID: <600384.patch.01cb11af5697@nixpkgs.nixlore.dev>
-In-Reply-To: <600384@nixpkgs.nixlore.dev>
-References: <600384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] octomap: 1.10.1 -> 2.0.1
+Date: Fri, 27 Nov 2026 20:22:25 +0000
+Message-ID: <594333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600384/commits/01cb11af5697a6477cf5e855af60007e73c20e18
-X-GitHub-Login: etrobert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594333
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261127202225.-30teW96e2UWgygmcNOB4Vn_zrG82PFDw9dFU_BLnF8@z>
 
-Assisted-by: Claude Code (claude-opus-5-5)
+Diff: https://github.com/OctoMap/octomap/compare/v1.10.1...v2.0.1
+
+Changelog: https://github.com/OctoMap/octomap/releases/tag/v2.0.1
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/build-support/writers/scripts.nix | 63 +++++++++++++-------------
- pkgs/build-support/writers/test.nix    | 42 +++++++++++++++++
- 2 files changed, 74 insertions(+), 31 deletions(-)
-
-diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
-index 24673d2bd6ce..8f36ff1bfca9 100644
---- a/pkgs/build-support/writers/scripts.nix
-+++ b/pkgs/build-support/writers/scripts.nix
-@@ -33,6 +33,10 @@ rec {
-       : the [interpreter](https://en.wikipedia.org/wiki/Shebang_(Unix)) to use for the script.
-     : `check` (String)
-       : A command to check the script. For example, this could be a linting check.
-+    : `runtimeInputs` (Optional, [Derivation or String], Default: [])
-+      : Inputs to add to the script's `$PATH` at runtime, as in [`lib.strings.makeBinPath`](#function-library-lib.strings.makeBinPath).
-+    : `inheritPath` (Optional, Boolean, Default: true)
-+      : Whether the script will inherit the `PATH` from its parent environment.
-     : `makeWrapperArgs` (Optional, [String], Default: [])
-       : Arguments forwarded to (`makeWrapper`)[#fun-makeWrapper].
- 
-@@ -94,6 +98,8 @@ rec {
-     {
-       interpreter,
-       check ? "",
-+      runtimeInputs ? [ ],
-+      inheritPath ? true,
-       makeWrapperArgs ? [ ],
-     }:
-     nameOrPath: content:
-@@ -105,6 +111,21 @@ rec {
-       nameIsPath = types.path.check nameOrPath;
-       name = last (builtins.split "/" nameOrPath);
-       path = if nameIsPath then nameOrPath else "/bin/${name}";
-+      pathWrapperArgs =
-+        if inheritPath then
-+          lib.optionals (runtimeInputs != [ ]) [
-+            "--prefix"
-+            "PATH"
-+            ":"
-+            (lib.makeBinPath runtimeInputs)
-+          ]
-+        else
-+          [
-+            "--set"
-+            "PATH"
-+            # An empty value would be lost when makeWrapperArgs is split into words.
-+            (if runtimeInputs == [ ] then "${pkgs.emptyDirectory}" else lib.makeBinPath runtimeInputs)
-+          ];
-       # The inner derivation which creates the executable under $out/bin (never at $out directly)
-       # This is required in order to support wrapping, as wrapped programs consist of
-       # at least two files: the executable and the wrapper.
-@@ -112,7 +133,7 @@ rec {
-         pkgs.runCommandLocal name
-           (
-             {
--              inherit makeWrapperArgs;
-+              makeWrapperArgs = pathWrapperArgs ++ makeWrapperArgs;
-               nativeBuildInputs = [ makeBinaryWrapper ];
-               meta.mainProgram = name;
-             }
-@@ -319,9 +340,7 @@ rec {
-     ```nix
-     writeBash "example"
-     {
--      makeWrapperArgs = [
--        "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
--      ];
-+      runtimeInputs = [ pkgs.hello ];
-     }
-     ''
-       hello
-@@ -358,9 +377,7 @@ rec {
-     ```nix
-     writeBashBin "example"
-     {
--      makeWrapperArgs = [
--        "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
--      ];
-+      runtimeInputs = [ pkgs.hello ];
-     }
-     ''
-       hello
-@@ -392,9 +409,7 @@ rec {
-     ```nix
-     writeDash "example"
-     {
--      makeWrapperArgs = [
--        "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
--      ];
-+      runtimeInputs = [ pkgs.hello ];
-     }
-     ''
-       hello
-@@ -440,9 +455,7 @@ rec {
-     ```nix
-     writeDashBin "example"
-     {
--      makeWrapperArgs = [
--        "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
--      ];
-+      runtimeInputs = [ pkgs.hello ];
-     }
-     ''
-       hello
-@@ -473,9 +486,7 @@ rec {
-     ```nix
-     writeFish "example"
-     {
--      makeWrapperArgs = [
--        "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
--      ];
-+      runtimeInputs = [ pkgs.hello ];
-     }
-     ''
-       hello
-@@ -521,9 +532,7 @@ rec {
-     ```nix
-     writeFishBin "example"
-     {
--      makeWrapperArgs = [
--        "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
--      ];
-+      runtimeInputs = [ pkgs.hello ];
-     }
-     ''
-       hello
-@@ -556,9 +565,7 @@ rec {
-     ```nix
-     writeBabashka "example"
-     {
--      makeWrapperArgs = [
--        "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
--      ];
-+      runtimeInputs = [ pkgs.hello ];
-     }
-     ''
-       (require '[babashka.tasks :as tasks])
-@@ -876,9 +883,7 @@ rec {
-     ```nix
-     writeNu "example"
-       {
--        makeWrapperArgs = [
--          "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
--        ];
-+        runtimeInputs = [ pkgs.hello ];
-       }
-       ''
-         hello
-@@ -936,9 +941,7 @@ rec {
-     ```nix
-     writeNuBin "example"
-       {
--        makeWrapperArgs = [
--          "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
--        ];
-+        runtimeInputs = [ pkgs.hello ];
-       }
-       ''
-         hello
-@@ -1474,9 +1477,7 @@ rec {
-     ```nix
-     writeCosh "example"
-       {
--        makeWrapperArgs = [
--          "--prefix" "PATH" ":" "${lib.makeBinPath [ pkgs.hello ]}"
--        ];
-+        runtimeInputs = [ pkgs.hello ];
-       }
-       ''
-         hello exec; exit
-diff --git a/pkgs/build-support/writers/test.nix b/pkgs/build-support/writers/test.nix
-index 894be508c660..cc7d375901ac 100644
---- a/pkgs/build-support/writers/test.nix
-+++ b/pkgs/build-support/writers/test.nix
-@@ -1,5 +1,6 @@
- {
-   haskellPackages,
-+  hello,
-   lib,
-   guile-lib,
-   akkuPackages,
-@@ -670,6 +671,47 @@ recurseIntoAttrs {
-         ''
-     );
- 
-+    runtime-inputs = expectSuccess (
-+      writeBash "test-writers-wrapping-runtime-inputs" { runtimeInputs = [ hello ]; } ''
-+        if command -v hello > /dev/null && command -v ls > /dev/null; then
-+          echo "success"
-+        fi
-+      ''
-+    );
-+
-+    no-inherit-path = expectSuccess (
-+      writeBash "test-writers-wrapping-no-inherit-path"
-+        {
-+          runtimeInputs = [ hello ];
-+          inheritPath = false;
-+        }
-+        ''
-+          if command -v hello > /dev/null && ! command -v ls > /dev/null; then
-+            echo "success"
-+          fi
-+        ''
-+    );
-+
-+    no-inherit-path-no-runtime-inputs = expectSuccess (
-+      writeBash "test-writers-wrapping-no-inherit-path-no-runtime-inputs" { inheritPath = false; } ''
-+        if ! command -v ls > /dev/null; then
-+          echo "success"
-+        fi
-+      ''
-+    );
-+
-+    no-inherit-path-nu = expectSuccess (
-+      writeNu "test-writers-wrapping-no-inherit-path-nu"
-+        {
-+          runtimeInputs = [ hello ];
-+          inheritPath = false;
-+        }
-+        ''
-+          let externals = which --all hello ls | where type == external | get command
-+          if $externals == [ hello ] { print "success" }
-+        ''
-+    );
-+
-     no-empty-wrapper =
-       let
-         bin = writeBashBin "bin" { makeWrapperArgs = [ ]; } "true";
+GitHub: https://github.com/NixOS/nixpkgs/pull/594333
+base-commit: 12d058e186edeb75ce9c8cc159de1273dc5b8ec5
