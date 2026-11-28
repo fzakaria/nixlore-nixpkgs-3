@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.azure-mgmt-web: 11.0.1 -> 11.1.0
-Date: Sat, 19 Dec 2026 18:16:44 +0000
-Message-ID: <604749.patch.647ddb1b3a4f@nixpkgs.nixlore.dev>
-In-Reply-To: <604749@nixpkgs.nixlore.dev>
-References: <604749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-26.11] python3Packages.uvloop: fix build
+Date: Sat, 28 Nov 2026 20:39:05 +0000
+Message-ID: <594705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604749/commits/647ddb1b3a4fff9e123f08a41213b0266d8019f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594705
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261128203905.8_s6rEJ4B8VnPmti_6_u72EGSY4veLDVzZgco9vTdGA@z>
+
+Bot-based backport to `staging-26.11`, triggered by a label in #587140.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
- pkgs/development/python-modules/azure-mgmt-web/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/azure-mgmt-web/default.nix b/pkgs/development/python-modules/azure-mgmt-web/default.nix
-index c91d71fb40a3..e36950a780f7 100644
---- a/pkgs/development/python-modules/azure-mgmt-web/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-web/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-web";
--  version = "11.0.1";
-+  version = "11.1.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "azure_mgmt_web";
-     inherit version;
--    hash = "sha256-HOjtf9aeHdTIIKKXZWQ+k5S1j0KLUBM2QT1RfAJ6FFk=";
-+    hash = "sha256-3V53pNdPxHk1xCDDN+fpY4XJW8Hakrf1Zgh9+Nu+5bQ=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/594705
+base-commit: 168d88328537facb27774afaa66b69fc4e339d9e
