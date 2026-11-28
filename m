@@ -1,53 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yandex-cloud: 1.46.0 -> 1.55.0
-Date: Sat, 28 Nov 2026 08:34:13 +0000
-Message-ID: <594496.patch.be027e7402e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-cloud: 1.46.0 -> 1.55.0
+Date: Sat, 28 Nov 2026 08:59:13 +0000
+Message-ID: <594496.c7236937862@nixpkgs.nixlore.dev>
 In-Reply-To: <594496@nixpkgs.nixlore.dev>
 References: <594496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594496/commits/be027e7402e7f16b98538e6f141383d43efe0444
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594496#issuecomment-7236937862
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261128085913.8hUPmCZV-Ql5TdRW-qiCKZo7aZVYYWKBD5OLh9RuBiQ@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+
+Command: `nixpkgs-review pr 594496`
+Commit: [`15d0c4be01b47d601780d23ac5f96d853f8ba1b8`](https://github.com/NixOS/nixpkgs/commit/15d0c4be01b47d601780d23ac5f96d853f8ba1b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/15d0c4be01b47d601780d23ac5f96d853f8ba1b8..pull/594496/head))
+Merge: [`3dcd88df24ca47d7680a40a0a382b542679c8b46`](https://github.com/NixOS/nixpkgs/commit/3dcd88df24ca47d7680a40a0a382b542679c8b46)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46127849665/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/3pfw5gramy0m3s9f1kl4v1y8qkpjccbp-yandex-cloud-1.48.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/xcfa49vcl8qnfzran5cj4bvyns1y5m7z-yandex-cloud-1.48.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/9dk6x861bpbfl8p2lrybw6xdlpsprw7x-yandex-cloud-1.48.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yandex-cloud
 
 ---
- pkgs/by-name/ya/yandex-cloud/sources.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/ya/yandex-cloud/sources.json b/pkgs/by-name/ya/yandex-cloud/sources.json
-index c134de9a84e7..439cd4c0ec47 100644
---- a/pkgs/by-name/ya/yandex-cloud/sources.json
-+++ b/pkgs/by-name/ya/yandex-cloud/sources.json
-@@ -1,21 +1,21 @@
- {
--  "version": "1.46.0",
-+  "version": "1.55.0",
-   "binaries": {
-     "aarch64-darwin": {
--      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/1.46.0/darwin/arm64/yc",
--      "hash": "sha256-1dP2DEKOynQ60+bY/efPQsoN/pv/VaYDqSLgOYdLqmE="
-+      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/1.55.0/darwin/arm64/yc",
-+      "hash": "sha256-GSOq+me4Y0ZBo3qUrHB0CkhXeBskXlnJC9nzVcnRY7w="
-     },
-     "aarch64-linux": {
--      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/1.46.0/linux/arm64/yc",
--      "hash": "sha256-fqlI2cZPRL35rCH5oLXRzy47jetcMoVYB+wNQ6gnwh8="
-+      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/1.55.0/linux/arm64/yc",
-+      "hash": "sha256-pm5xPV80rEAO5mUPhqKFXZQAHT1iGknRJK+Aq4hg3Hw="
-     },
-     "i686-linux": {
--      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/1.46.0/linux/386/yc",
--      "hash": "sha256-hcWPzrLNADuod5esMGV6oC6p9WEFT9xG2WbkUNyrD4s="
-+      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/1.55.0/linux/386/yc",
-+      "hash": "sha256-sfrLbOWOoczWYzIv6P9Dn0lzhmYJ2iXnqqZwp4CX3DA="
-     },
-     "x86_64-linux": {
--      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/1.46.0/linux/amd64/yc",
--      "hash": "sha256-9v3YYz4FWugJslTHv+Pv920FhgTMVmxenaFccl109AE="
-+      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/1.55.0/linux/amd64/yc",
-+      "hash": "sha256-+202Cdt/7Sg1kkUvjQTO20j/8ZFpKMNpFpxEL8+v6yQ="
-     }
-   }
- }
+  :white_check_mark: 1 package built:
+
+- yandex-cloud
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- yandex-cloud
