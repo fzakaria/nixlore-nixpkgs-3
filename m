@@ -1,28 +1,28 @@
 From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] odin4: init at 7.6.0
-Date: Fri, 27 Nov 2026 03:29:21 +0000
-Message-ID: <593936.rc4715394773@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 02:29:52 +0000
+Message-ID: <593936.rc4725067573@nixpkgs.nixlore.dev>
 In-Reply-To: <593936.patch.01589af52a4e@nixpkgs.nixlore.dev>
 References: <593936@nixpkgs.nixlore.dev> <593936.patch.01589af52a4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593936#discussion_r4715394773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593936#discussion_r4725067573
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127032921.fHQowl4fZonVu2dinnN9gxkaPR4rZ9EyA8cMFLkT93I@z>
+Message-ID: <20261128022952.k7gP2yZKAsw92wg74BG0cf6KK3Wjk6T57Mw3S8Vwutc@z>
 
 > diff --git a/pkgs/by-name/od/odin4/package.nix b/pkgs/by-name/od/odin4/package.nix
-> @@ -0,0 +1,70 @@
+> @@ -0,0 +1,79 @@
 > [...]
+> +  libusb1,
+> +  qt6,
+> +  pkg-config,
+> +}:
+> +
 > +stdenv.mkDerivation (finalAttrs: {
 > +  pname = "odin4";
 > +  version = "7.3.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Llucs";
-> +    repo = "odin4";
-> +    rev = "v${finalAttrs.version}";
 
-Can you use tag instead of rev
+bump
