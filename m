@@ -1,54 +1,54 @@
-From: "giorgiga" <giorgiga@users.noreply.github.com>
+From: "Giorgio Gallo" <giorgio.gallo@bitnic.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] watchexec: 2.5.1 -> 2.8.0
-Date: Sat, 28 Nov 2026 21:29:39 +0000
-Message-ID: <594731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] watchexec: 2.5.1 -> 2.10.0
+Date: Sat, 28 Nov 2026 21:29:40 +0000
+Message-ID: <594731.patch.510208758ba4@nixpkgs.nixlore.dev>
+In-Reply-To: <594731@nixpkgs.nixlore.dev>
+References: <594731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594731/commits/510208758ba43b1b41478cafb43257dde96f0cd8
 X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261128212939.u_6BEpX_W4gKe6xDRn6LhBVaoAd_lqX1KcHGB4PkJvI@z>
-
-This bumps the version of watchexec to 2.8.0.
-
-A few unit tests fail in the build sandbox so I excluded them (they do work when building outside nix; I didn't check if they require the network or what).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594731
-base-commit: 7aa4dbf9a33fe2f13e599c7fc26c26ae269b24cc
+ pkgs/by-name/wa/watchexec/package.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/wa/watchexec/package.nix b/pkgs/by-name/wa/watchexec/package.nix
+index 0bf91b22f52a..350edaf85d44 100644
+--- a/pkgs/by-name/wa/watchexec/package.nix
++++ b/pkgs/by-name/wa/watchexec/package.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "watchexec";
+-  version = "2.5.1";
++  version = "2.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "watchexec";
+     repo = "watchexec";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Dobb+l24nL01od+KET3PGgDzFaYr1LPhkPrbpA3G6y4=";
++    hash = "sha256-gaFi5j5UmJzkNNR06yv9VAh1QPPsKTPXJhra8T1wgJ4=";
+   };
+ 
+-  cargoHash = "sha256-ZwF5nNI2ESwgaH129MhcJPlhtmxqwhhQ9W49u9bilRk=";
++  cargoHash = "sha256-mHzXhrJ0s62/CD/+XMmsczNN20X89oUEiQoxuKOy2Fg=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -29,11 +29,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ];
+   };
+ 
+-  checkFlags = [
+-    "--skip=help"
+-    "--skip=help_short"
+-  ];
+-
+   postPatch = ''
+     rm .cargo/config.toml
+   '';
