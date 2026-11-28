@@ -1,27 +1,34 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] lean4: bundle external kernels
-Date: Fri, 27 Nov 2026 20:07:17 +0000
-Message-ID: <591796.c7227194527@nixpkgs.nixlore.dev>
-In-Reply-To: <591796@nixpkgs.nixlore.dev>
-References: <591796@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2026 18:13:06 +0000
+Message-ID: <591796.rc4728255031@nixpkgs.nixlore.dev>
+In-Reply-To: <591796.rc4720746223@nixpkgs.nixlore.dev>
+References: <591796@nixpkgs.nixlore.dev> <591796.rc4720746223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796#issuecomment-7227194527
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796#discussion_r4728255031
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127200717.ebFJMEtQzYbAGj4SVuygixIHMmMEQbAD7CygAykQ3TQ@z>
+Message-ID: <20261128181306.dHOPJ_GLCtqfdV9Pb9nvN8lB82JpO89KBQP0CvnnF0E@z>
 
-> > Mainly I would suggest to use the revisions from upstream: https://github.com/leanprover/lean4/blob/v4.36.0/src/CMakeLists.txt.
-> 
-> I agree with this in spirit, but there is the annoying issue that upstream builds `lean4lean` and `con-leche` with an older version of the Lean toolchain (by using `elan` during the build).
-> 
-> I'm not sure what the best solution here is. For now I have pinned `lean4lean` and `con-leche` to the first refs bumping [their](https://github.com/digama0/lean4lean/blob/master/lean-toolchain) [`lean-toolchain`](https://github.com/leanprover/con-leche/blob/master/lean-toolchain) files to 4.36.0 and did approximately the same with [con-ron](https://github.com/leanprover/con-ron/blob/master/proof/lean-toolchain).
+> diff --git a/pkgs/by-name/le/lean4lean/package.nix b/pkgs/by-name/le/lean4lean/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  isLibrary = false;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "digama0";
+> +    repo = "lean4lean";
+> +    rev = "23fd0341e823a332ce5df21a1897c8afcbf34471";
+> +    hash = "sha256-uxhqjvkFDP+LCtczFqiiTqFQPfA1Q+V/O6p6xr3F2QI=";
 
-Ah, I noticed this as well. I guess it's okay then. (Upstream has a bit of a circular reference, in the sense that they cannot build lean4lean and con-leche with v4.36.0 without first _releasing_ v4.36.0. We can just wait for the release.)
+> Might need to be patched, see [here](https://github.com/stephen-huan/nixpkgs/blob/782eb94f144c13cefe9860258f9ca38ceeaf952f/pkgs/by-name/le/lean4lean/0001-fix-fix-build.patch).
 
-> 
-> I'm also not sure how/if we can add update scripts that do what we want them to do. (In particular I removed the update script on `nanoda-lib` for now. Maybe we can politely ask upstream to push tags when they bump the version in Cargo.toml ^^')
+So as it turns out using Kha's fork is advisable for the time being. digama0's master does not understand the `--import` CLI flag used by `lake check --paranoid`: https://github.com/digama0/lean4lean/compare/master...Kha:lean4-bundle-4.35
 
-Yeah I'm not sure either. I don't think there's any way of automatically determining this right now.
+(I did not actually test `lake check --paranoid` with digama0/master ^^')
+
+I've added a test under `lean4.passthru.tests.checktest` that exercises `lake check --paranoid` and `lake comparator --paranoid` too.
