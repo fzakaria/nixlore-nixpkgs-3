@@ -1,52 +1,106 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: 262.2 -> 263
-Date: Sat, 28 Nov 2026 13:41:30 +0000
-Message-ID: <594575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd: 262.2 -> 263
+Date: Sat, 28 Nov 2026 13:41:31 +0000
+Message-ID: <594575.patch.cad88cbf91bf@nixpkgs.nixlore.dev>
+In-Reply-To: <594575@nixpkgs.nixlore.dev>
+References: <594575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594575/commits/cad88cbf91bfe759a97e27e977724e5686df3bae
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261128134130.4uqiJCa86DbbSYmtSIRL1UU89F5KouRzwdWh5XB_WN0@z>
 
-Drops 0004-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch because systemd added a new meson flag that can be used to set an extra search path. Now we can just use that so that systemd can find it's own binaries in it's $out.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit c2f272dd1d0160d07ca0648d3c93b02e8d7dfced)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594575
-base-commit: b1d7c93afa07a725b2fc20f07998e3dc9ec4b556
+ nixos/modules/config/console.nix             | 12 ++++++++----
+ nixos/modules/system/boot/systemd.nix        | 12 ++++++++----
+ nixos/modules/system/boot/systemd/initrd.nix |  4 ++++
+ 3 files changed, 20 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
+index 194b8d68bae5..bc7db2665733 100644
+--- a/nixos/modules/config/console.nix
++++ b/nixos/modules/config/console.nix
+@@ -176,11 +176,11 @@ in
+             "/etc/vconsole.conf".source = vconsoleConf cfg.earlySetup;
+             # Add everything if we want full console setup...
+             "/etc/kbd" = lib.mkIf cfg.earlySetup {
+-              source = "${consoleEnv config.boot.initrd.systemd.package.kbd}/share";
++              source = "${consoleEnv pkgs.kbd}/share";
+             };
+             # ...but only the keymaps if we don't
+             "/etc/kbd/keymaps" = lib.mkIf (!cfg.earlySetup) {
+-              source = "${consoleEnv config.boot.initrd.systemd.package.kbd}/share/keymaps";
++              source = "${consoleEnv pkgs.kbd}/share/keymaps";
+             };
+           };
+           boot.initrd.systemd.additionalUpstreamUnits = [
+@@ -188,8 +188,8 @@ in
+           ];
+           boot.initrd.systemd.storePaths = [
+             "${config.boot.initrd.systemd.package}/lib/systemd/systemd-vconsole-setup"
+-            "${config.boot.initrd.systemd.package.kbd}/bin/setfont"
+-            "${config.boot.initrd.systemd.package.kbd}/bin/loadkeys"
++            "${pkgs.kbd}/bin/setfont"
++            "${pkgs.kbd}/bin/loadkeys"
+           ]
+           ++ lib.optionals (cfg.font != null && cfg.earlySetup && lib.hasPrefix builtins.storeDir cfg.font) [
+             "${cfg.font}"
+@@ -202,6 +202,10 @@ in
+             "systemd-vconsole-setup.service"
+           ];
+ 
++          # systemd-vconsole-setup reads loadkeys and setfont from PATH
++          boot.initrd.systemd.services."systemd-vconsole-setup".path = [ pkgs.kbd ];
++          systemd.services."systemd-vconsole-setup".path = [ pkgs.kbd ];
++
+           # When imperative, seed /etc/vconsole.conf on first boot from declared
+           # defaults so the keymap isn't lost before localectl is ever used
+           systemd.tmpfiles.rules = lib.mkIf i18nCfg.imperativeLocale [
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 8aa463fd50d0..5aafde86f36e 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -207,6 +207,7 @@ let
+   ++ optionals cfg.package.withTimedated [
+     "dbus-org.freedesktop.timedate1.service"
+     "systemd-timedated.service"
++    "systemd-timedated.socket"
+   ]
+   ++ optionals cfg.package.withLocaled [
+     "dbus-org.freedesktop.locale1.service"
+@@ -857,10 +858,13 @@ in
+     systemd.services.systemd-pstore.wantedBy = [ "sysinit.target" ]; # see #81138
+ 
+     # NixOS has kernel modules in a different location, so override that here.
+-    systemd.services.kmod-static-nodes.unitConfig.ConditionFileNotEmpty = [
+-      "" # required to unset the previous value!
+-      "/run/booted-system/kernel-modules/lib/modules/%v/modules.devname"
+-    ];
++    systemd.services.kmod-static-nodes = {
++      unitConfig.ConditionFileNotEmpty = [
++        "" # required to unset the previous value!
++        "/run/booted-system/kernel-modules/lib/modules/%v/modules.devname"
++      ];
++      serviceConfig.ExecSearchPath = lib.makeBinPath [ pkgs.kmod ];
++    };
+ 
+     # Don't bother with certain units in containers.
+     systemd.services.systemd-remount-fs.unitConfig.ConditionVirtualization = "!container";
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index a89f30e65500..098fbf182597 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -690,6 +690,10 @@ in
+         serviceConfig.ExecSearchPath = lib.makeBinPath [ cfg.package.kmod ];
+       };
+ 
++      services."kmod-static-nodes" = lib.mkIf withKmod {
++        serviceConfig.ExecSearchPath = lib.makeBinPath [ cfg.package.kmod ];
++      };
++
+       services.initrd-find-nixos-closure = lib.mkIf (!config.system.nixos-init.enable) {
+         description = "Find NixOS closure";
+ 
