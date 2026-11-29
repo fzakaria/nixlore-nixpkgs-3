@@ -1,36 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] schemacrawler: 18.0.3 -> 18.2.0
-Date: Sun, 29 Nov 2026 05:26:06 +0000
-Message-ID: <594892.patch.1e1aa9975392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schemacrawler: 18.0.3 -> 18.2.0
+Date: Sun, 29 Nov 2026 07:43:52 +0000
+Message-ID: <594892.c7252654630@nixpkgs.nixlore.dev>
 In-Reply-To: <594892@nixpkgs.nixlore.dev>
 References: <594892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594892/commits/1e1aa9975392b1d33b5b4b792aee5697c7bf8cbf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594892#issuecomment-7252654630
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261129074352.NTSdmRFZg7eyURWyIMjxrpVwAda61nzUPljYrmXJPts@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+
+Command: `nixpkgs-review pr 594892`
+Commit: [`7f32a95ad73163cb45300b4502ff9be2c9c80084`](https://github.com/NixOS/nixpkgs/commit/7f32a95ad73163cb45300b4502ff9be2c9c80084) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7f32a95ad73163cb45300b4502ff9be2c9c80084..pull/594892/head))
+Merge: [`2348785b58d78ed44d5b26b17f5ebaa48e0e5885`](https://github.com/NixOS/nixpkgs/commit/2348785b58d78ed44d5b26b17f5ebaa48e0e5885)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/46238701720/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/q0dw4i9s5mf6kgcy55mwcl91bhh0fkxm-schemacrawler-18.0.4
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/vkrpbacfjd7a4v7bkg6jp0dxlabap1za-schemacrawler-18.0.4
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/cq17qbszwpzpiy78d5n3jihsdl9cm9cn-schemacrawler-18.0.4
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- schemacrawler
 
 ---
- pkgs/by-name/sc/schemacrawler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/sc/schemacrawler/package.nix b/pkgs/by-name/sc/schemacrawler/package.nix
-index 557cbc958db6..93206d1f99b7 100644
---- a/pkgs/by-name/sc/schemacrawler/package.nix
-+++ b/pkgs/by-name/sc/schemacrawler/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "schemacrawler";
--  version = "18.0.3";
-+  version = "18.2.0";
- 
-   src = fetchzip {
-     url = "https://github.com/schemacrawler/SchemaCrawler/releases/download/v${finalAttrs.version}/schemacrawler-${finalAttrs.version}-bin.zip";
--    hash = "sha256-x0xFRaarOUQ1uSREnWwql0LMdXBVGAHZsT/QXf1Rfak=";
-+    hash = "sha256-Tp57rtgA7vTmhCQ45QDoRqSPv4pDGHc27dTziJdXcm8=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+  :white_check_mark: 1 package built:
+
+- schemacrawler
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- schemacrawler
