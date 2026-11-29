@@ -1,36 +1,27 @@
-From: "Zackary Loevseth" <307867630+ZackaryLoevseth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] spandsp3: use libtoolize on darwin
-Date: Sun, 29 Nov 2026 14:40:27 +0000
-Message-ID: <595060.patch.1e9f138f395c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freeswitch: 1.11.1 -> 1.11.4, sofia_sip: 1.13.17 -> 1.13.19, spandsp3: 3.0.0 -> 3.1.1
+Date: Sun, 29 Nov 2026 14:41:01 +0000
+Message-ID: <595060.r6103346081@nixpkgs.nixlore.dev>
 In-Reply-To: <595060@nixpkgs.nixlore.dev>
 References: <595060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595060/commits/1e9f138f395c8cf7b37e47b0e53bb1c1b3e0e3d8
-X-GitHub-Login: ZackaryLoevseth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595060#pullrequestreview-6103346081
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261129144101.Zx3Fsya3lK_XPz-eBkq4JVPRyj2ckKo8dHMnfnhkPSw@z>
 
----
- pkgs/development/libraries/spandsp/3.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/development/libraries/spandsp/3.nix b/pkgs/development/libraries/spandsp/3.nix
-index f67372876257..9b4a3d6346b6 100644
---- a/pkgs/development/libraries/spandsp/3.nix
-+++ b/pkgs/development/libraries/spandsp/3.nix
-@@ -27,6 +27,13 @@
-         libjpeg
-       ];
- 
-+      # 3.1 added a Darwin branch to autogen.sh that requires Homebrew's
-+      # glibtoolize; the libtool package provides it as libtoolize
-+      postPatch = previousAttrs.postPatch + ''
-+        substituteInPlace autogen.sh \
-+          --replace-fail 'version_compare glibtoolize' 'version_compare libtoolize'
-+      '';
-+
-       disabledTests = previousAttrs.disabledTests ++ [
-         # Need /dev/spandsp, like pseudo_terminal_tests
-         "sprt_tests"
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
