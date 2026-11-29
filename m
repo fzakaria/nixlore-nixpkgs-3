@@ -1,58 +1,50 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "kilyanni" <github@nkilian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] dragonflydb: 1.39.0 -> 2.2.1
-Date: Sun, 29 Nov 2026 18:16:02 +0000
-Message-ID: <595159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] dragonflydb: fix build
+Date: Sun, 29 Nov 2026 18:16:03 +0000
+Message-ID: <595159.patch.4c05f9768370@nixpkgs.nixlore.dev>
+In-Reply-To: <595159@nixpkgs.nixlore.dev>
+References: <595159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595159/commits/4c05f976837054ce97788c4b054ad6981f3f7d7c
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261129181602.DGdRPttYhwLor6TU5hzYBUb8YOGCuEv860Uuk3PniMo@z>
-
-Update dragonflydb to latest ver. Despite the major version bump, this is apparently not a breaking change, upstream just wanted a bigger number.
-
-2.1 relicenses the project to their own bespoke license, which is less permissive than BSL.
-
-Closes #575912, the update fixes some security issues. I backport an open PR for this. The PR seems to be on road to being merged, but is by a third party, so LMK if we should tolerate the CVE instead (its pretty low impact afaict).
-
-https://github.com/dragonflydb/dragonfly/compare/v1.39.0...v2.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261129181603.t71yaiZLaVOiL1Rbp3GH_SnhC9WHBWYimYzN9xCbSWw@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595159
-base-commit: 19eb869fa6c0ea9304bbae8a9856ea0f7f928ed5
+ pkgs/by-name/dr/dragonflydb/external-libs.patch | 3 +--
+ pkgs/by-name/dr/dragonflydb/package.nix         | 4 ++++
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/dr/dragonflydb/external-libs.patch b/pkgs/by-name/dr/dragonflydb/external-libs.patch
+index 7b0a7130171a..23a3de6ec996 100644
+--- a/pkgs/by-name/dr/dragonflydb/external-libs.patch
++++ b/pkgs/by-name/dr/dragonflydb/external-libs.patch
+@@ -31,9 +31,8 @@ index 5a98540..1c5ab6d 100644
+  add_third_party(
+    reflex
+ -  URL https://github.com/Genivia/RE-flex/archive/refs/tags/v5.2.2.tar.gz
+--  PATCH_COMMAND autoreconf -fi
+ +  DOWNLOAD_COMMAND cp -r ${CMAKE_BINARY_DIR}/deps-nixpkgs/reflex/. <SOURCE_DIR>
+-+  PATCH_COMMAND echo
++   PATCH_COMMAND autoreconf -fi
+    CONFIGURE_COMMAND <SOURCE_DIR>/configure --disable-avx2 --prefix=${THIRD_PARTY_LIB_DIR}/reflex
+            CXX=${CMAKE_CXX_COMPILER} CC=${CMAKE_C_COMPILER}
+  )
+diff --git a/pkgs/by-name/dr/dragonflydb/package.nix b/pkgs/by-name/dr/dragonflydb/package.nix
+index 44b10952c423..ca8d91024706 100644
+--- a/pkgs/by-name/dr/dragonflydb/package.nix
++++ b/pkgs/by-name/dr/dragonflydb/package.nix
+@@ -141,6 +141,10 @@ stdenv.mkDerivation {
+ 
+   postPatch = ''
+     chmod +x helio/blaze.sh
++
++    # xxhash 0.8.4 moved cmake_unofficial/ to build/cmake/
++    substituteInPlace helio/cmake/third_party.cmake \
++      --replace-fail "SOURCE_SUBDIR cmake_unofficial" "SOURCE_SUBDIR build/cmake"
+   '';
+ 
+   preConfigure = ''
