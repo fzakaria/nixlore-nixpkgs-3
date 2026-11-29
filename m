@@ -1,28 +1,16 @@
 From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] bun: build from source
-Date: Sun, 29 Nov 2026 00:41:13 +0000
-Message-ID: <555390.rc4729437854@nixpkgs.nixlore.dev>
-In-Reply-To: <555390.patch.88bcf33c8f42@nixpkgs.nixlore.dev>
-References: <555390@nixpkgs.nixlore.dev> <555390.patch.88bcf33c8f42@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2026 00:42:46 +0000
+Message-ID: <555390.r6100753946@nixpkgs.nixlore.dev>
+In-Reply-To: <555390@nixpkgs.nixlore.dev>
+References: <555390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555390#discussion_r4729437854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555390#pullrequestreview-6100753946
 X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261129004113.51gqQhswkjojLqMbY2IA6sl3r8gjRnvpnRx2WF_O044@z>
+Message-ID: <20261129004246.n0Plg9YhqDTeLV0hikxyMF_UNcW7PTz7QHBwafCILko@z>
 
-> diff --git a/pkgs/by-name/bu/bun-unwrapped/package.nix b/pkgs/by-name/bu/bun-unwrapped/package.nix
-> @@ -0,0 +1,493 @@
-> [...]
-> +    runHook preInstall
-> +
-> +    install -Dm755 build/release/bun "$out/bin/bun"
-> +    ln -s bun "$out/bin/bunx"
-> +    installShellCompletion --cmd bun \
-> +      --bash completions/bun.bash \
-> +      --fish completions/bun.fish \
-> +      --zsh completions/bun.zsh
-
-`installShellCompletion` should be conditional on `stdenv.buildPlatform.canExecute stdenv.hostPlatform`. For an example, see https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/es/espflash/package.nix?rgh-link-date=2026-11-16T03%3A19%3A20.000Z#L40.
+Changes requested.
