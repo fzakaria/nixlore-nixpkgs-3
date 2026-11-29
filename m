@@ -1,27 +1,21 @@
 From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/swap: allow using mkswap for swapfiles
-Date: Sun, 29 Nov 2026 17:04:22 +0000
-Message-ID: <589996.rc4732324548@nixpkgs.nixlore.dev>
-In-Reply-To: <589996.rc4642879680@nixpkgs.nixlore.dev>
-References: <589996@nixpkgs.nixlore.dev> <589996.rc4642879680@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2026 17:07:26 +0000
+Message-ID: <589996.r6103896698@nixpkgs.nixlore.dev>
+In-Reply-To: <589996@nixpkgs.nixlore.dev>
+References: <589996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#discussion_r4732324548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#pullrequestreview-6103896698
 X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261129170422.eY92JBFNxuqhBzIshYY3sPAsoEAUugdAPuirF9FVcOU@z>
+Message-ID: <20261129170726.OBwl7B71ayIzt7-MYIJgIKVitmaR7kFHY5WJFQJ1AQo@z>
 
-> diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
-> @@ -311,9 +322,19 @@ in
->                      truncate --size 0 "$DEVICE"
->                      chattr +C "$DEVICE" 2>/dev/null || true
->  
-> -                    echo "Creating swap file using dd and mkswap."
->                      mkdir -p "$(dirname "$DEVICE")"
-> -                    dd if=/dev/zero of="$DEVICE" bs=1M count=${toString sw.size} status=progress
-> +                    ${
-> +                      if sw.isDevice || sw.zeroize then
+Approved.
 
-Missed it too and in addition if you don't set size it is ignored too. I should have read it more accurately.
+- Diffs look good to me
+- Tested it by running the tests, I don't think I would have manually tested more. The tests check that it has the right size and that it is used as swap.
+
+Reviewed-by: mBornand <mBornand@users.noreply.github.com>
