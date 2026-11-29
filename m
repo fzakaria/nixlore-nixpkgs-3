@@ -1,35 +1,30 @@
 From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/limine: add expandGenerations and extraEntriesPosition options
-Date: Sun, 29 Nov 2026 11:01:44 +0000
-Message-ID: <594651.rc4731109289@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2026 11:02:30 +0000
+Message-ID: <594651.rc4731111470@nixpkgs.nixlore.dev>
 In-Reply-To: <594651.patch.4ffb4304ee9b@nixpkgs.nixlore.dev>
 References: <594651@nixpkgs.nixlore.dev> <594651.patch.4ffb4304ee9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594651#discussion_r4731109289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594651#discussion_r4731111470
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261129110144.2pYjOtP0xbWC_1o9lrIg8zLiSmitjUJXKl971-9AU7I@z>
+Message-ID: <20261129110230.0C0bj-TDOqZCacOu2Gc9lRUCvFmBkZFIbvl9EFtuGgg@z>
 
-> diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
-> @@ -605,12 +606,15 @@ def install_bootloader() -> None:
->      config_header += config_entry(
->          1, current_system_boot_spec, str(config("distroName")), time, generation
->      )
-> +    if config("extraEntriesPosition") == "beforeGenerations":
-> +        config_header += str(config("extraEntries"))
->      config_file = config_header + config_file
+> diff --git a/pkgs/by-name/li/limine-install-ng/src/install/conf.rs b/pkgs/by-name/li/limine-install-ng/src/install/conf.rs
+> @@ -76,10 +77,12 @@ impl Renderer<'_> {
+> [...]
+> -            config.extra_entries
+> -        );
+> +        let (before, after) = match config.extra_entries_position {
+> +            ExtraEntriesPosition::End => ("", config.extra_entries.as_str()),
+> +            ExtraEntriesPosition::BeforeGenerations => (config.extra_entries.as_str(), ""),
+> +        };
+> +        let conf =
+> +            format!("{header}{before}{generations}\n# {distro} boot entries end here\n\n{after}");
 
-`lib.types.lines` doesn't guarantee a trailing newline (e.g. `extraEntries = "/Windows\n  protocol: efi";`). If `extraEntries` doesn't end with `\n`, concatenating `config_header + config_file` will glue `/NixOS generations` onto the end of the last line of `extraEntries`, corrupting both entries.
+Same issue as in `limine-install.py`: if `config.extra_entries` is non-empty and doesn't end with `\n`, `{before}{generations}` will concatenate `/{expand}{distro} generations` directly onto the last line of `extra_entries`.
 
-Could we ensure a trailing newline when `extraEntries` is non-empty? For example:
-
-```python
-    if config("extraEntriesPosition") == "beforeGenerations":
-        extra_entries = str(config("extraEntries"))
-        if extra_entries and not extra_entries.endswith("\n"):
-            extra_entries += "\n"
-        config_header += extra_entries
-```
+Ensuring a `\n` separator when `before` is non-empty and doesn't end with `\n` would prevent that.
