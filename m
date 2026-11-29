@@ -1,46 +1,60 @@
-From: "tioan" <mail@tioan.org>
+From: "tioan" <tioan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.i3ipc: raise test timeout on darwin
-Date: Sat, 21 Nov 2026 05:04:46 +0000
-Message-ID: <591159.patch.86a8510d14ff@nixpkgs.nixlore.dev>
-In-Reply-To: <591159@nixpkgs.nixlore.dev>
-References: <591159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] adguardexporter: init at 1.3.0
+Date: Sun, 29 Nov 2026 21:59:16 +0000
+Message-ID: <595249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591159/commits/86a8510d14ff3b2a60d1c618f8b96bed54d19043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595249
 X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261129215916.opdbj02IhdolgyWvlgFZN8INBXbgi37VfsyQBksDtW8@z>
 
-Assisted-by: Claude Code (Claude Opus 5.5)
-Assisted-by: Claude Code (Claude Sonnet 5.6)
+### What the package is
+
+`adguardexporter` is a Prometheus exporter for AdGuard Home. It reads the data through the HTTP API of AdGuard Home and provides it as metrics: statistics, status and counters from the query log. Every entry in the query log is counted exactly once, even if queries overlap in time.
+
+Optionally, the exporter provides GeoIP metrics. For this, you add your own GeoLite2-City database via the environment variable `GEOIP_DB`. The database is not part of the package. The exporter is configured only through environment variables and has no command line options.
+
+* Upstream: https://github.com/znandev/adguardexporter
+* License: MIT
+* Language: Go
+* Current release: v1.3.0 from 2026-11-06
+
+### Distinction from #489129
+
+This exporter is a different project from the `prometheus-adguard-exporter` by henrywhitaker3 proposed in #489129. So the two PRs do not overlap. The package name `adguardexporter` follows the name of the repository and of the binary.
+
+### Commits
+
+#### `maintainers: add tioan`
+
+I am adding myself as a maintainer for the first time, with `name`, `github` and `githubId`, without an email address. This commit contains no package changes. I am taking over the maintenance of the package.
+
+#### `adguardexporter: init at 1.3.0`
+
+* Built with `buildGoModule` and `finalAttrs`; the source is specified with `tag =` instead of `rev =`.
+* `changelog` points to the `CHANGELOG.md` in the release tag.
+* The tests run during the build, namely:
+  * the unit tests;
+  * the end-to-end tests. They start the binary against a simulated AdGuard API on localhost and take about 95 seconds.
+* `platforms = unix`.
+* There is no `versionCheckHook`, because the binary has no `--version` switch.
+* There is no NixOS module. If there is demand, that would be a separate PR.
+
+### Tested
+
+* Built with tests on x86_64-linux and aarch64-darwin, against master 374677f8d2f6.
+* Started briefly: the program starts and binds to its port (default 9617).
+* I have been using the same build myself since 2026-11-07 as a local package together with AdGuard Home.
+
+### AI assistance
+
+This change was made with the assistance of Claude Code (Claude Opus 5.5). Both commits carry the corresponding `Assisted-by` trailer.
+
+This description was written by me in German and machine-translated into English with Claude Code.
+
 ---
- pkgs/development/python-modules/i3ipc/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/i3ipc/default.nix b/pkgs/development/python-modules/i3ipc/default.nix
-index fab3e9406f7d..902722664fe4 100644
---- a/pkgs/development/python-modules/i3ipc/default.nix
-+++ b/pkgs/development/python-modules/i3ipc/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   fetchpatch,
-@@ -65,11 +66,13 @@ buildPythonPackage rec {
-     xvfb
-   ];
- 
-+  # Starting Xvfb and i3 for each test can exceed the 5 s timeout from pytest.ini on Darwin
-+  pytestFlags = lib.optionals stdenv.hostPlatform.isDarwin [ "--timeout=30" ];
-+
-   disabledTestPaths = [
-     # Timeout
-     "test/test_shutdown_event.py::TestShutdownEvent::test_shutdown_event_reconnect"
-     "test/aio/test_shutdown_event.py::TestShutdownEvent::test_shutdown_event_reconnect"
--    "test/aio/test_event_exceptions.py::TestEventExceptions::test_event_exceptions"
-     # Flaky
-     "test/test_window.py::TestWindow::test_detailed_window_event"
-     "test/aio/test_workspace.py::TestWorkspace::test_workspace"
+GitHub: https://github.com/NixOS/nixpkgs/pull/595249
+base-commit: 515ad50cabb3d6ec4a34021bc17bcd71178632e9
