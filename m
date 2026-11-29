@@ -1,28 +1,18 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mediawiki-mcp-server: init at 0.25.0
-Date: Sun, 29 Nov 2026 12:22:20 +0000
-Message-ID: <575651.rc4731357902@nixpkgs.nixlore.dev>
-In-Reply-To: <575651.rc4318712656@nixpkgs.nixlore.dev>
-References: <575651@nixpkgs.nixlore.dev> <575651.rc4318712656@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2026 12:52:44 +0000
+Message-ID: <575651.c7256127986@nixpkgs.nixlore.dev>
+In-Reply-To: <575651@nixpkgs.nixlore.dev>
+References: <575651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575651#discussion_r4731357902
-X-GitHub-Login: malikwirin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575651#issuecomment-7256127986
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261129122220.VMP_yxWb_ZmmunuVtPLwu44AWW0ONBIX_fjceR_2OHw@z>
+Message-ID: <20261129125244.Jnmjye3IaQBmsiCgDEWbDxQAoxonmUIvJkSSL8nZkBQ@z>
 
-> diff --git a/pkgs/by-name/me/mediawiki-mcp-server/package.nix b/pkgs/by-name/me/mediawiki-mcp-server/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    hash = "sha256-TZ4SwtZ69Eg4tRpWjaeRx7bBFeO94SOYvWFGllVxxOE=";
-> +  };
-> +
-> +  # Drop the `prepare` lifecycle script: npm runs it automatically after
-> +  # `npm install` and it usually triggers a build/bundle step that
-> +  # reaches for paths outside the Nix store.
-> +  preBuild = ''
-> +    ${jq}/bin/jq 'del(.scripts.prepare)' package.json > package.json.tmp
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I see, my research says it has to do with splicing and cross-platform building
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3552
