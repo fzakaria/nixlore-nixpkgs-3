@@ -1,17 +1,18 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mitos: init at 0.4.0
-Date: Tue, 24 Nov 2026 21:05:23 +0000
-Message-ID: <576743.c7144460169@nixpkgs.nixlore.dev>
-In-Reply-To: <576743@nixpkgs.nixlore.dev>
-References: <576743@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2026 15:33:38 +0000
+Message-ID: <576743.rc4732008421@nixpkgs.nixlore.dev>
+In-Reply-To: <576743.patch.5bb7f72f8e4c@nixpkgs.nixlore.dev>
+References: <576743@nixpkgs.nixlore.dev> <576743.patch.5bb7f72f8e4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-7144460169
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#discussion_r4732008421
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261124210523.qEhvpgakHrsupwtoQk5KBtuL8hHPOF1T_wEv7r5Wxqw@z>
+Message-ID: <20261129153338.8TX6M-uvuws6xZeoxmdwxZAIR6wBmB3r0qolPv3doCo@z>
 
-👋🏻 im interested in helping with PR
-`mitos` is 0.2.1 as of right now
+> diff --git a/pkgs/by-name/mi/mitos-unwrapped/package.nix b/pkgs/by-name/mi/mitos-unwrapped/package.nix
+
+Nitpick: if you move this to where it's used you can reduce a level of indent.
