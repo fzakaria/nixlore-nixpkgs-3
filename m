@@ -1,54 +1,85 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] easytier: make easytier-web optional and default withQuic to true
-Date: Sun, 29 Nov 2026 13:39:59 +0000
-Message-ID: <595038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] easytier: make easytier-web optional and default withQuic to true
+Date: Sun, 29 Nov 2026 13:40:00 +0000
+Message-ID: <595038.patch.252d84045957@nixpkgs.nixlore.dev>
+In-Reply-To: <595038@nixpkgs.nixlore.dev>
+References: <595038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595038/commits/252d84045957198e2a4dbad3d1cbbc3f80bde06c
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261129133959.2F-zmUJNlbJ19eOsXWThnigsvzgOzxjXhMhHGNW7x_o@z>
-
-- Upstream default-members includes `easytier-web`, which pulls in sqlite and heavy web/orm crates (axum, sea-orm, sqlx) that are unused by our modules and dependents.
-
-- Upstream already enables the quic feature by default. Default `withQuic` to true, and warn if `withQuic = false` is set where it has no effect.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595038
-base-commit: da658f17fadd5c23f057c05236fee05251fa1c1b
+ doc/release-notes/rl-2705.section.md |  4 ++++
+ pkgs/by-name/ea/easytier/package.nix | 23 +++++++++++++++++------
+ 2 files changed, 21 insertions(+), 6 deletions(-)
+
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index 675b4c5d2cff..e3fe5430067c 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -75,6 +75,10 @@
+ 
+ - `renovate` has been updated to major version 45, which contains breaking changes. See the [upstream release notes](https://github.com/renovatebot/renovate/releases/tag/45.0.0).
+ 
++- `easytier` no longer builds `easytier-web` by default.
++  Use `easytier.override { withWeb = true; }` if you need the `easytier-web` config server.
++  QUIC support is now enabled by default upstream, so `withQuic` defaults to `true`.
++
+ - `nitrotpm-tools` has been updated from 1.1.2 to 2.0.0, which contains several breaking changes:
+   - `nitro-tpm-attest` now needs the kernel resource manager `/dev/tpmrm0`, and `TPM_RESOURCE_MANAGER_DEVICE` sets its path.
+   - On kernels before 6.3, `nitro-tpm-attest` also needs `/dev/tpm0`, and `TPM_DEVICE` now only sets the path of this device.
+diff --git a/pkgs/by-name/ea/easytier/package.nix b/pkgs/by-name/ea/easytier/package.nix
+index 697aa21464c5..4d9f169fb74a 100644
+--- a/pkgs/by-name/ea/easytier/package.nix
++++ b/pkgs/by-name/ea/easytier/package.nix
+@@ -12,13 +12,18 @@
+   nix-update-script,
+   installShellFiles,
+   mold,
+-  withQuic ? false, # with QUIC protocol support
++  withQuic ? true, # kept for compatibility; QUIC is enabled by default upstream
++  withWeb ? false, # with easytier-web config server
+ 
+   formats,
+   bash,
+   iproute2,
+ }:
+ 
++assert lib.warnIf (!withQuic)
++  "easytier: `withQuic = false` has no effect because QUIC is part of upstream default features"
++  true;
++
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "easytier";
+   version = "2.7.1";
+@@ -43,15 +48,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   buildInputs = [
+     aws-lc
+     zstd
+-    sqlite
++  ]
++  ++ lib.optional withWeb sqlite;
++
++  cargoBuildFlags = [
++    "--package"
++    "easytier"
++  ]
++  ++ lib.optionals withWeb [
++    "--package"
++    "easytier-web"
+   ];
+ 
+-  buildNoDefaultFeatures = stdenv.hostPlatform.isMips;
+   buildFeatures = [
+     "system-certificates"
+-  ]
+-  ++ lib.optional stdenv.hostPlatform.isMips "mips"
+-  ++ lib.optional withQuic "quic";
++  ];
+ 
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd easytier-cli \
