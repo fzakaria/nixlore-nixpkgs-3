@@ -1,22 +1,28 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drawio: 32.6.10 -> 32.8.8
-Date: Fri, 27 Nov 2026 21:48:54 +0000
-Message-ID: <594352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] dragonflydb: 1.39.0 -> 2.2.1
+Date: Sun, 29 Nov 2026 18:16:02 +0000
+Message-ID: <595159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594352
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595159
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127214854.R3bVpBNAPXrRmH8lH-hC0CsJFd0Uw_mGDFY6Y8lo0lI@z>
+Message-ID: <20261129181602.DGdRPttYhwLor6TU5hzYBUb8YOGCuEv860Uuk3PniMo@z>
 
-Update drawio to the [latest](https://github.com/jgraph/drawio-desktop/releases/tag/v32.8.8) version.
+Update dragonflydb to latest ver. Despite the major version bump, this is apparently not a breaking change, upstream just wanted a bigger number.
+
+2.1 relicenses the project to their own bespoke license, which is less permissive than BSL.
+
+Closes #575912, the update fixes some security issues. I backport an open PR for this. The PR seems to be on road to being merged, but is by a third party, so LMK if we should tolerate the CVE instead (its pretty low impact afaict).
+
+https://github.com/dragonflydb/dragonfly/compare/v1.39.0...v2.1
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
@@ -28,7 +34,7 @@ Update drawio to the [latest](https://github.com/jgraph/drawio-desktop/releases/
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
+  - [x] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
@@ -48,5 +54,5 @@ Update drawio to the [latest](https://github.com/jgraph/drawio-desktop/releases/
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594352
+GitHub: https://github.com/NixOS/nixpkgs/pull/595159
 base-commit: 19eb869fa6c0ea9304bbae8a9856ea0f7f928ed5
