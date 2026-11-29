@@ -1,100 +1,57 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/userborn: unmount the password files before the legacy import
-Date: Sat, 21 Nov 2026 12:05:36 +0000
-Message-ID: <591255.patch.76e0ad170c26@nixpkgs.nixlore.dev>
-In-Reply-To: <591255@nixpkgs.nixlore.dev>
-References: <591255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/filesystems: remove boot.specialFileSystems
+Date: Sun, 29 Nov 2026 22:05:12 +0000
+Message-ID: <595252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591255/commits/76e0ad170c26dcf4f9791a2a3edc108204db504d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595252
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261129220512.od42ETy4Afj2Nso2r-4FlhxhsQenQhSDk-WkohXfLbA@z>
 
-With immutable users, userborn bind-mounts the password files
-read-only over their source in passwordFilesLocation. Moving the
-import marker makes the legacy import run once more on systems that
-already migrated, and during a switch it would then hit those
-read-only files and fail.
+systemd already mounts the API file systems, so remounting them from the activation script just duplicated systemd's mount table, and this was already slightly out of sync.
+
+The options that can be customised using nixos options now go into `/etc/fstab` and `systemd-remount-fs.service` applies them at boot.
+
+@ElvishJerricco I was motivated by https://github.com/NixOS/nixpkgs/pull/527922#discussion_r3471581309
+@nikstur this kills another activation script
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/modules/services/system/userborn.nix | 14 ++++++++------
- nixos/tests/userborn-migration.nix         | 20 ++++++++++++++++++++
- 2 files changed, 28 insertions(+), 6 deletions(-)
-
-diff --git a/nixos/modules/services/system/userborn.nix b/nixos/modules/services/system/userborn.nix
-index 507da302a01d..8c8cdd959f84 100644
---- a/nixos/modules/services/system/userborn.nix
-+++ b/nixos/modules/services/system/userborn.nix
-@@ -69,6 +69,12 @@ let
-     "subuid"
-     "subgid"
-   ];
-+  # Make the source files writable, userborn bind-mounts them read-only.
-+  unmountPasswordFiles = lib.mkIf (!userCfg.mutableUsers) (
-+    lib.map (file: "-${pkgs.util-linux}/bin/umount ${cfg.passwordFilesLocation}/${file}") (
-+      passwordFiles ++ subIdFiles
-+    )
-+  );
- 
- in
- {
-@@ -197,6 +203,7 @@ in
-         serviceConfig = {
-           Type = "oneshot";
-           RemainAfterExit = true;
-+          ExecStartPre = unmountPasswordFiles;
-           ExecStart = "${lib.getExe pkgs.userborn-import-legacy} --nogroup-gid ${toString config.ids.gids.nogroup} ${cfg.passwordFilesLocation}";
-         };
-       };
-@@ -244,12 +251,7 @@ in
-               "${pkgs.coreutils}/bin/mkdir -p ${cfg.passwordFilesLocation}"
-             ])
- 
--            # Make the source files writable before executing userborn.
--            (lib.mkIf (!userCfg.mutableUsers) (
--              lib.map (file: "-${pkgs.util-linux}/bin/umount ${cfg.passwordFilesLocation}/${file}") (
--                passwordFiles ++ subIdFiles
--              )
--            ))
-+            unmountPasswordFiles
-           ];
- 
-           ExecStartPost =
-diff --git a/nixos/tests/userborn-migration.nix b/nixos/tests/userborn-migration.nix
-index ff90d20d3cbc..b8c49c128697 100644
---- a/nixos/tests/userborn-migration.nix
-+++ b/nixos/tests/userborn-migration.nix
-@@ -55,6 +55,14 @@
-         services.userborn.importLegacyState = false;
-         users.users.intruder.enable = true;
-       };
-+
-+      # userborn bind-mounts the password files read-only.
-+      userborn-immutable.configuration = {
-+        services.userborn.enable = lib.mkForce true;
-+        users.mutableUsers = lib.mkForce false;
-+        users.allowNoPasswordLogin = true;
-+        users.users.intruder.enable = true;
-+      };
-     };
-   };
- 
-@@ -158,5 +166,17 @@
-       with subtest("legacy import service can be excluded"):
-           switch("userborn-without-import")
-           machine.fail("systemctl cat userborn-import-legacy.service")
-+
-+      with subtest("legacy import reruns over read-only password files"):
-+          switch("userborn-immutable")
-+          machine.succeed("findmnt --noheadings --options ro /etc/group")
-+          machine.succeed(
-+              "sed -i 's/^{/{\"phantom\":4242,/' /var/lib/nixos/gid-map",
-+              "rm /etc/previous-userborn.json",
-+          )
-+          machine.succeed("systemctl restart userborn-import-legacy.service")
-+          machine.wait_for_unit("userborn.service")
-+          t.assertEqual(machine.succeed("getent group phantom").strip(), "phantom:x:4242:")
-+          machine.succeed("findmnt --noheadings --options ro /etc/group")
-     '';
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/595252
+base-commit: f43c82e900d694e2cced8660cb017425adf3f62f
