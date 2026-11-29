@@ -1,20 +1,23 @@
-From: "mandeepsan" <mandeepsan@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.51.1
-Date: Sun, 29 Nov 2026 14:14:18 +0000
-Message-ID: <584562.c7257147560@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2026 14:32:41 +0000
+Message-ID: <584562.c7257385572@nixpkgs.nixlore.dev>
 In-Reply-To: <584562@nixpkgs.nixlore.dev>
 References: <584562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562#issuecomment-7257147560
-X-GitHub-Login: mandeepsan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562#issuecomment-7257385572
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261129141418.7QkKh6Mz_KuoGjwEYCodMXlWL8gioVx4pbKsnF6JfyM@z>
+Message-ID: <20261129143241.heucy-eNza9YaF7SmmXoUPwYt_5CgBq3WgsYqogFpys@z>
 
-I tested the cached `x86_64-linux` build of Ladybird `2026.48.1` for PR head `4054f48` on Debian 13 with Intel UHD 620 (`i915`), launched through `nixGLIntel`.
+@mandeepsan Thanks for testing. Could you try the spinning cube at https://get.webgl.org/ in the graphical GNOME session using the same cached build?
 
-The browser opens from GNOME and shows the CPU-painting banner. In a separate headless WebGL pixel test with a temporary profile, `getContext("webgl")` returned `null`. ANGLE logged `Failed to get system egl display`, followed by `Compositor: Failed to initialize EGL`.
+ ```sh
+ LADYBIRD_SANDBOX_DEBUG=1 nixGLIntel /path/to/Ladybird \
+   --temporary-profile https://get.webgl.org/
+```
 
-The previous nixpkgs build (`0-unstable-2026-11-01`) also failed the same test, with `Could not dlopen native EGL: libEGL.so.1`. Adding `nixVulkanIntel` to the PR build still failed and also logged `vkCreateInstance returned -9`.
+If it still fails, could you share any `Sandbox refusal` lines from the `Compositor` around the EGL error? That would help identify which nixGL driver paths are still blocked.
