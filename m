@@ -1,95 +1,131 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] buildRubyGem: enable strictDeps and structuredAttrs by default
-Date: Mon, 30 Nov 2026 16:58:56 +0000
-Message-ID: <595670.patch.06b5a839655d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] bundlerEnv: enable strictDeps, enable structuredAttrs
+Date: Mon, 30 Nov 2026 16:58:57 +0000
+Message-ID: <595670.patch.054fbcb7b1ca@nixpkgs.nixlore.dev>
 In-Reply-To: <595670@nixpkgs.nixlore.dev>
 References: <595670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595670/commits/06b5a839655d98b6ee0c861c28679497f5f91b7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595670/commits/054fbcb7b1ca6249a4fab4decc6142584888efc0
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/release-notes/rl-2705.section.md             |  2 ++
- .../ruby-modules/gem-config/default.nix          |  3 ---
- pkgs/development/ruby-modules/gem/default.nix    | 16 ++++++++++++++++
- 3 files changed, 18 insertions(+), 3 deletions(-)
+ .../ruby-modules/bundled-common/default.nix   | 47 +++++++++++++------
+ .../ruby-modules/bundler-env/default.nix      | 22 ++++++---
+ 2 files changed, 48 insertions(+), 21 deletions(-)
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index d2d55e4dff0a..256a81b672ad 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -43,6 +43,8 @@
-   If a `BackupStorageLocation` or `VolumeSnapshotLocation` uses `spec.config.credentialsFile`, switch to a Kubernetes Secret referenced by `spec.credential`.
-   See the [upstream release notes](https://github.com/velero-io/velero/releases/tag/v1.19.0#breaking-changes).
+diff --git a/pkgs/development/ruby-modules/bundled-common/default.nix b/pkgs/development/ruby-modules/bundled-common/default.nix
+index 75acf01e5df3..2654554540c4 100644
+--- a/pkgs/development/ruby-modules/bundled-common/default.nix
++++ b/pkgs/development/ruby-modules/bundled-common/default.nix
+@@ -114,14 +114,20 @@ let
+   # We have to normalize the Gemfile.lock, otherwise bundler tries to be
+   # helpful by doing so at run time, causing executables to immediately bail
+   # out. Yes, I'm serious.
+-  confFiles = runCommand "gemfile-and-lockfile" { } ''
+-    mkdir -p $out
+-    ${maybeCopyAll mainGemName}
+-    cp ${gemFiles.gemfile} $out/Gemfile || ls -l $out/Gemfile
+-    cp ${gemFiles.lockfile} $out/Gemfile.lock || ls -l $out/Gemfile.lock
++  confFiles =
++    runCommand "gemfile-and-lockfile"
++      {
++        strictDeps = true;
++        __structuredAttrs = true;
++      }
++      ''
++        mkdir -p $out
++        ${maybeCopyAll mainGemName}
++        cp ${gemFiles.gemfile} $out/Gemfile || ls -l $out/Gemfile
++        cp ${gemFiles.lockfile} $out/Gemfile.lock || ls -l $out/Gemfile.lock
  
-+- `buildRubyGem` now enables `strictDeps` and `__structuredAttrs` by default.
+-    ${lib.concatMapStringsSep "\n" (path: "cp -r ${path} $out/") extraConfigPaths}
+-  '';
++        ${lib.concatMapStringsSep "\n" (path: "cp -r ${path} $out/") extraConfigPaths}
++      '';
+ 
+   buildGem =
+     name: attrs:
+@@ -185,6 +191,9 @@ let
+ 
+           nativeBuildInputs = [ makeBinaryWrapper ];
+ 
++          strictDeps = true;
++          __structuredAttrs = true;
 +
- - `nitrotpm-tools` has been updated from 1.1.2 to 2.0.0, which contains several breaking changes:
-   - `nitro-tpm-attest` now needs the kernel resource manager `/dev/tpmrm0`, and `TPM_RESOURCE_MANAGER_DEVICE` sets its path.
-   - On kernels before 6.3, `nitro-tpm-attest` also needs `/dev/tpm0`, and `TPM_DEVICE` now only sets the path of this device.
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index 7a8e3b8f6a5f..12d79f489080 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -823,8 +823,6 @@ in
-       pango
-     ];
+           dontUnpack = true;
  
--    strictDeps = true;
--
-     # The ruby build script takes care of this
-     dontUseCmakeConfigure = true;
+           buildPhase = ''
+@@ -221,6 +230,8 @@ let
+           in
+           stdenv.mkDerivation {
+             name = "${pname'}-interactive-environment";
++            strictDeps = true;
++            __structuredAttrs = true;
+             nativeBuildInputs = [
+               wrappedRuby
+               basicEnv
+@@ -243,13 +254,21 @@ let
  
-@@ -1042,7 +1040,6 @@ in
-   };
- 
-   patron = attrs: {
--    strictDeps = true; # order of libraries changes when this is enabled
-     buildInputs = [ curl ];
-   };
- 
-diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
-index ba2a5dddcb84..4d40681945b5 100644
---- a/pkgs/development/ruby-modules/gem/default.nix
-+++ b/pkgs/development/ruby-modules/gem/default.nix
-@@ -60,6 +60,8 @@ lib.makeOverridable (
-     # At the cost of increasing the store size, you can keep the gems to have closer
-     # alignment with what Bundler expects.
-     keepGemCache ? false,
-+    strictDeps ? true,
-+    __structuredAttrs ? true,
-     ...
-   }@attrs:
- 
-@@ -106,6 +108,8 @@ lib.makeOverridable (
- 
-     documentFlag = if document == [ ] then "-N" else "--document ${lib.concatStringsSep "," document}";
- 
-+    inherit (lib) warn;
-+
+   basicEnv =
+     if copyGemFiles then
+-      runCommand name' (basicEnvArgs // { __structuredAttrs = true; }) ''
+-        mkdir -p $out
+-        for i in $paths; do
+-          ${buildPackages.rsync}/bin/rsync -a $i/lib $out/
+-        done
+-        eval "$postBuild"
+-      ''
++      runCommand name'
++        (
++          basicEnvArgs
++          // {
++            __structuredAttrs = true;
++            strictDeps = true;
++          }
++        )
++        ''
++          mkdir -p $out
++          for i in $paths; do
++            ${buildPackages.rsync}/bin/rsync -a $i/lib $out/
++          done
++          eval "$postBuild"
++        ''
+     else
+       buildEnv basicEnvArgs;
+ in
+diff --git a/pkgs/development/ruby-modules/bundler-env/default.nix b/pkgs/development/ruby-modules/bundler-env/default.nix
+index 614c4719baca..58ac3e4d7c94 100644
+--- a/pkgs/development/ruby-modules/bundler-env/default.nix
++++ b/pkgs/development/ruby-modules/bundler-env/default.nix
+@@ -102,12 +102,20 @@ else
+     };
    in
- 
-   stdenv.mkDerivation (
-@@ -135,6 +139,18 @@ lib.makeOverridable (
- 
-       inherit src;
- 
-+      __structuredAttrs =
-+        if attrs.__structuredAttrs or false then
-+          warn "Explicitly setting `__structuredAttrs = true;` for Ruby package ${name} is redundant" __structuredAttrs
-+        else
-+          __structuredAttrs;
-+
-+      strictDeps =
-+        if attrs.strictDeps or false then
-+          warn "Explicitly setting `strictDeps = true;` for Ruby package ${name} is redundant" strictDeps
-+        else
-+          strictDeps;
-+
-       unpackPhase =
-         attrs.unpackPhase or ''
-           runHook preUnpack
+   if copyGemFiles then
+-    runCommand basicEnv.name (bundlerEnvArgs // { __structuredAttrs = true; }) ''
+-      mkdir -p $out
+-      for i in $paths; do
+-        ${buildPackages.rsync}/bin/rsync -a $i/lib $out/
+-      done
+-      eval "$postBuild"
+-    ''
++    runCommand basicEnv.name
++      (
++        bundlerEnvArgs
++        // {
++          __structuredAttrs = true;
++          strictDeps = true;
++        }
++      )
++      ''
++        mkdir -p $out
++        for i in $paths; do
++          ${buildPackages.rsync}/bin/rsync -a $i/lib $out/
++        done
++        eval "$postBuild"
++      ''
+   else
+     buildEnv bundlerEnvArgs
