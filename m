@@ -1,52 +1,80 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flatbuffers: enable strictDeps, __structuredAttrs, modernize
-Date: Mon, 30 Nov 2026 07:34:56 +0000
-Message-ID: <595444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flatbuffers: enable strictDeps, __structuredAttrs, modernize
+Date: Mon, 30 Nov 2026 07:34:57 +0000
+Message-ID: <595444.patch.9c8bbbf13262@nixpkgs.nixlore.dev>
+In-Reply-To: <595444@nixpkgs.nixlore.dev>
+References: <595444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595444/commits/9c8bbbf132624ea61114ab4b8b9ae8f9b7f61a38
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261130073456.12EDVX2OZp4iLf4rBijHIjaxiZ1DNgSITmKK-EooZ9g@z>
 
 No change in CA hash of the output (when cherry-picked onto master).
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595444
-base-commit: 23c02325588616e5f287ee74d1dd7a7fbf12dddb
+ pkgs/by-name/fl/flatbuffers/package.nix | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/fl/flatbuffers/package.nix b/pkgs/by-name/fl/flatbuffers/package.nix
+index 4ab64ae642ab..ba2c2aee4088 100644
+--- a/pkgs/by-name/fl/flatbuffers/package.nix
++++ b/pkgs/by-name/fl/flatbuffers/package.nix
+@@ -4,16 +4,17 @@
+   fetchFromGitHub,
+   cmake,
+   python3,
++  testers,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "flatbuffers";
+   version = "25.12.19";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "flatbuffers";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-I4PthsQOOV8tsi5uRYudyqBPcbE+ZH8Q9j0Ms4HP9Ec=";
+   };
+ 
+@@ -23,13 +24,23 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   cmakeFlags = [
+-    "-DFLATBUFFERS_BUILD_TESTS=${if doCheck then "ON" else "OFF"}"
+-    "-DFLATBUFFERS_OSX_BUILD_UNIVERSAL=OFF"
++    (lib.cmakeBool "FLATBUFFERS_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeBool "FLATBUFFERS_OSX_BUILD_UNIVERSAL" false)
+   ];
+ 
+   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+   checkTarget = "test";
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  passthru.tests = {
++    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    cmake-config = testers.hasCmakeConfigModules {
++      package = finalAttrs.finalPackage;
++    };
++  };
++
+   meta = {
+     description = "Memory Efficient Serialization Library";
+     longDescription = ''
+@@ -43,5 +54,7 @@ stdenv.mkDerivation rec {
+     maintainers = [ lib.maintainers.teh ];
+     mainProgram = "flatc";
+     platforms = lib.platforms.unix;
++    pkgConfigModules = [ "flatbuffers" ];
++    cmakeConfigModules = [ "flatbuffers" ];
+   };
+-}
++})
