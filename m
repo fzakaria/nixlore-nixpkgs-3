@@ -1,43 +1,58 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] proton-wineland-wow64-bin: 11.0-20261211-hf1 -> 11.0-20261217
-Date: Thu, 17 Dec 2026 23:28:02 +0000
-Message-ID: <603995.patch.d87fe0dc9a61@nixpkgs.nixlore.dev>
-In-Reply-To: <603995@nixpkgs.nixlore.dev>
-References: <603995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] fetchgit: miscellaneous tidying
+Date: Mon, 30 Nov 2026 16:43:28 +0000
+Message-ID: <595660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603995/commits/d87fe0dc9a61e458151691187e2432de675b85dd
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595660
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261130164328.fmFrqISNXxCXoir4K5Abe7orV_IflZexybNQ5cb-B0A@z>
 
-https://github.com/nanomatters/proton-salkim/releases/tag/wineland-11.0-20261217
+Three changes here, bundled together because I think they're all fairly straightforward:
 
-https://github.com/nanomatters/proton-salkim/compare/wineland-11.0-20261211-hf1...wineland-11.0-20261217
+- Remove the `deterministic-git` script.  This isn't used anywhere in Nixpkgs and isn't exposed externally, so having it exist and duplicate code in the `nix-prefetch-git` script is just confusing.  The last place using it was dropped in feb24aa60343 (flutter: skip making Git repo deterministic, 2026-10-17) / #575372.
+
+- Update `nix-prefetch-git` to fail loudly if someone tries to use `make_deterministic_repo` on a Git repository that uses reftables.  I can't imagine why anyone would try, at least before Git v3 is released and makes reftables the default for new repositories / clones, but failing loudly is better than having unreproducible FOD hashes.
+
+- Add documentation for `fetchgit`'s `postCheckout` hook.  This can be used for more-or-less the same things as the `postFetch` hook, but notably is run *before* `.git` directories are deleted, meaning it's possible to run commands like `git describe` without requiring `leaveDotGit = true`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/pr/proton-wineland-wow64-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pr/proton-wineland-wow64-bin/package.nix b/pkgs/by-name/pr/proton-wineland-wow64-bin/package.nix
-index 71117597cfd7..5f270086d0f0 100644
---- a/pkgs/by-name/pr/proton-wineland-wow64-bin/package.nix
-+++ b/pkgs/by-name/pr/proton-wineland-wow64-bin/package.nix
-@@ -7,7 +7,7 @@
- 
- mkProtonBinDerivation (finalAttrs: {
-   pname = "proton-wineland-wow64-bin";
--  version = "11.0-20261211-hf1";
-+  version = "11.0-20261217";
- 
-   steamDisplayName = "Proton-Wineland-wow64";
- 
-@@ -15,7 +15,7 @@ mkProtonBinDerivation (finalAttrs: {
-     x86_64-linux = {
-       src = fetchzip {
-         url = "https://github.com/nanomatters/proton-salkim/releases/download/wineland-${finalAttrs.version}/proton-wineland-${finalAttrs.version}-x86_64_wow64.tar.xz";
--        hash = "sha256-ZZJQa2/XxUZvMWBRRITtSvbdLk40tA6MhiENRaGU9Do=";
-+        hash = "sha256-KtZozglWQIzBCg2HJ7bEeiRRvdVBKsy5/tYONbjKkE8=";
-       };
- 
-       toolName = "proton-wineland-${finalAttrs.version}-x86_64_wow64";
+GitHub: https://github.com/NixOS/nixpkgs/pull/595660
+base-commit: bbcc320a7e1b9439db8f1dd62e08e710b6ae8e33
