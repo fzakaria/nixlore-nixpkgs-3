@@ -1,17 +1,17 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] atlauncher: 3.4.42.0 -> 3.4.43.1, fix darwin build
-Date: Mon, 30 Nov 2026 19:21:04 +0000
-Message-ID: <595266.rc4744253365@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 19:24:14 +0000
+Message-ID: <595266.rc4744294805@nixpkgs.nixlore.dev>
 In-Reply-To: <595266.rc4743284657@nixpkgs.nixlore.dev>
 References: <595266@nixpkgs.nixlore.dev> <595266.rc4743284657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266#discussion_r4744253365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266#discussion_r4744294805
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261130192104.8iKUxYpNFcAS0fYguCJNIlaofvAPAJ_JyfKRhNpBWf0@z>
+Message-ID: <20261130192414.zcRAHXhn1uSCsfWkW0mb_L9lecqwVkbvjanjhN53d4Y@z>
 
 > diff --git a/pkgs/by-name/at/atlauncher/package.nix b/pkgs/by-name/at/atlauncher/package.nix
 > @@ -64,17 +75,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
@@ -25,8 +25,8 @@ Message-ID: <20261130192104.8iKUxYpNFcAS0fYguCJNIlaofvAPAJ_JyfKRhNpBWf0@z>
 > +          libxcursor
 > +          libxxf86vm
 
-I just launched a modpack with the darwin build: the game uses Apple's OpenGL (Metal) and OpenAL through CoreAudio, and loads none of these libraries. Sound is working as expected, pretty cool music.
+https://github.com/user-attachments/assets/e463d5ae-5066-428e-9556-f9b8e5a9a838
+https://github.com/user-attachments/assets/72dae3ee-05b2-47a9-8631-da2e7a44012c
+https://github.com/user-attachments/assets/fcdf7d12-273e-45a1-9e22-45d1cb0bb069
 
-https://github.com/user-attachments/assets/bb33a2cb-a044-443d-addd-157e8eca72b0
-
-https://github.com/user-attachments/assets/b37c526d-293f-48e6-8a86-dd575dbec5d9
+No issues so far. Anything specific I should test?
