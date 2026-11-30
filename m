@@ -1,12 +1,12 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] xdg-utils-nu: init at 0-unstable-2026-12-05
-Date: Mon, 30 Nov 2026 11:29:30 +0000
-Message-ID: <595518.patch.e4cb19f9b153@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nushellPlugins.dbus: 0.14.0 -> 0-unstable-2026-12-05
+Date: Mon, 30 Nov 2026 11:29:31 +0000
+Message-ID: <595518.patch.f1226b41b417@nixpkgs.nixlore.dev>
 In-Reply-To: <595518@nixpkgs.nixlore.dev>
 References: <595518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595518/commits/e4cb19f9b1536111b4d275161d6512b9670a24e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595518/commits/f1226b41b4176cd0bbe2010af57670b18d259289
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,149 +14,69 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-6.3 Astra)
 ---
- pkgs/by-name/xd/xdg-utils-nu/package.nix | 136 +++++++++++++++++++++++
- 1 file changed, 136 insertions(+)
- create mode 100644 pkgs/by-name/xd/xdg-utils-nu/package.nix
+ .../nu/nushell/plugins/dbus/package.nix       | 37 ++++++++++---------
+ 1 file changed, 20 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/by-name/xd/xdg-utils-nu/package.nix b/pkgs/by-name/xd/xdg-utils-nu/package.nix
-new file mode 100644
-index 000000000000..2dcedff1f5f7
---- /dev/null
-+++ b/pkgs/by-name/xd/xdg-utils-nu/package.nix
-@@ -0,0 +1,136 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  nix-update-script,
-+  nushell,
-+  nushellPlugins,
-+  makeWrapper,
-+  coreutils,
-+  glib,
-+}:
-+let
-+  runtimeDeps = [
-+    coreutils
-+    glib.bin
-+    nushell
+diff --git a/pkgs/by-name/nu/nushell/plugins/dbus/package.nix b/pkgs/by-name/nu/nushell/plugins/dbus/package.nix
+index 16acc15008d9..726b715067a3 100644
+--- a/pkgs/by-name/nu/nushell/plugins/dbus/package.nix
++++ b/pkgs/by-name/nu/nushell/plugins/dbus/package.nix
+@@ -3,38 +3,41 @@
+   lib,
+   rustPlatform,
+   pkg-config,
+-  nix-update-script,
+-  fetchFromGitHub,
++  xdg-utils-nu,
+   dbus,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nu_plugin_dbus";
+-  version = "0.14.0";
++  inherit (xdg-utils-nu)
++    version
++    src
++    cargoDeps
++    ;
+ 
+-  src = fetchFromGitHub {
+-    owner = "devyn";
+-    repo = "nu_plugin_dbus";
+-    tag = finalAttrs.version;
+-    hash = "sha256-Ga+1zFwS/v+3iKVEz7TFmJjyBW/gq6leHeyH2vjawto=";
+-  };
++  sourceRoot = "${finalAttrs.src.name}/plugins";
+ 
+-  cargoHash = "sha256-7pD5LA1ytO7VqFnHwgf7vW9eS3olnZBgdsj+rmcHkbU=";
++  cargoBuildFlags = [
++    "-p"
++    "nu_plugin_dbus"
 +  ];
-+
-+  # Plugins are loaded via a build-time registry so that the wrapped
-+  # scripts can call `dbus ...` / `xdg ...` directly.
-+  plugins = [
-+    (lib.getExe nushellPlugins.dbus)
-+    (lib.getExe nushellPlugins.xdg)
++  cargoTestFlags = [
++    "-p"
++    "nu_plugin_dbus"
 +  ];
-+in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "xdg-utils-nu";
-+  version = "0-unstable-2026-12-05";
-+
-+  src = fetchFromGitHub {
-+    owner = "manic-systems";
-+    repo = "xdg-utils.nu";
-+    rev = "907550e00bf9e6888443b845eb8d720334872df1";
-+    hash = "sha256-gmCkOXUOD7Dgq3BICuyi3rp/CXMeos+R1glSmvXLxnM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    nushell
-+  ];
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ nushell ];
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    # Parse-check every installed script with the plugin registry loaded
-+    nu --plugin-config $out/share/nu-plugins/registry.msgpackz --commands '
-+      glob $"($env.out)/libexec/xdg-utils-nu/xdg-*"
-+        | where {|s| ($s | path basename) != "xdg-utils-common.nu" }
-+        | each {|script|
-+            let diags = (
-+              nu --plugin-config $"($env.out)/share/nu-plugins/registry.msgpackz" --ide-check 100 $script
-+                | lines
-+                | each {|l| try { $l | from json } catch { null } }
-+                | where {|d| $d != null and $d.type == "diagnostic" }
-+            )
-+            if not ($diags | is-empty) {
-+              print --stderr $"Parse errors in ($script):"
-+              $diags | each {|d| print --stderr ($d | to json --raw) }
-+              exit 1
-+            }
-+          }
-+        | ignore
-+    '
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/libexec/xdg-utils-nu $out/share/nu-plugins
-+
-+    # Install Nushell scripts to libexec.
-+    for f in scripts/xdg-*.nu; do
-+      base=$(basename "$f" .nu)
-+      # Keep .nu extension on the common module for `use` resolution.
-+      if [ "$base" = "xdg-utils-common" ]; then
-+        cp "$f" "$out/libexec/xdg-utils-nu/xdg-utils-common.nu"
-+      else
-+        cp "$f" "$out/libexec/xdg-utils-nu/$base"
-+      fi
-+    done
-+
-+    # Build a plugin registry pointing at the nix-store plugin binaries.
-+    export HOME=$TMPDIR
-+    reg=$out/share/nu-plugins/registry.msgpackz
-+    for plugin in ${lib.escapeShellArgs plugins}; do
-+      nu --plugin-config "$reg" --commands "plugin add $plugin"
-+    done
-+
-+    # Keep uncompressed plugin store references in each wrapper since Nix cannot
-+    # discover them inside the compressed registry when computing the closure.
-+    pluginPath="${
-+      lib.makeBinPath [
-+        nushellPlugins.dbus
-+        nushellPlugins.xdg
-+      ]
-+    }"
-+    for f in $out/libexec/xdg-utils-nu/xdg-*; do
-+      base=$(basename "$f")
-+      [ "$base" = "xdg-utils-common.nu" ] && continue
-+      makeWrapper ${nushell}/bin/nu "$out/bin/$base" \
-+        --add-flags "--plugin-config $reg" \
-+        --add-flags "$f" \
-+        --prefix PATH ":" "$out/bin:${lib.makeBinPath runtimeDeps}:$pluginPath"
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    # Both Nushell plugins use the same Cargo workspace.
-+    cargoDeps = rustPlatform.fetchCargoVendor {
-+      inherit (finalAttrs) pname version src;
-+      cargoRoot = "plugins";
-+      hash = "sha256-AYBN8GKwsIO0C98JVR/SyXldX1Yr+h2lQ2EDmfaR4o8=";
-+    };
-+    updateScript = nix-update-script {
-+      extraArgs = [ "--version=branch" ];
-+    };
-+  };
-+
-+  meta = {
-+    description = "Modern and compatible xdg-utils replacement powered by Nushell";
+ 
+   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+   buildInputs = [ dbus ];
+ 
+-  passthru.updateScript = nix-update-script { };
+-
+   meta = {
+     description = "Nushell plugin for communicating with D-Bus";
+     mainProgram = "nu_plugin_dbus";
+-    homepage = "https://github.com/devyn/nu_plugin_dbus";
 +    homepage = "https://github.com/manic-systems/xdg-utils.nu";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ qweered ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ aftix ];
++    maintainers = with lib.maintainers; [
++      aftix
++      qweered
++    ];
+     platforms = lib.platforms.linux;
+-    # "Plugin `dbus` is compiled for nushell version 0.101.0, which is not
+-    # compatible with version 0.115.1"
+-    broken = true;
+   };
+ })
