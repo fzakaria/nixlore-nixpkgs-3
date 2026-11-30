@@ -1,53 +1,52 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-gyp: 13.1.0 -> 13.2.0
-Date: Thu, 17 Dec 2026 22:32:09 +0000
-Message-ID: <601054.c7823281879@nixpkgs.nixlore.dev>
-In-Reply-To: <601054@nixpkgs.nixlore.dev>
-References: <601054@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] verus: init at 0.2026.12.06.d8ac11a
+Date: Mon, 30 Nov 2026 18:24:41 +0000
+Message-ID: <595697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601054#issuecomment-7823281879
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261130182441.44z6VDCsKDUdSpVcWNYMWF-qmpIqp1eldkyrWugLNlU@z>
 
-## `nixpkgs-review` result
+Supersedes https://github.com/NixOS/nixpkgs/pull/452386
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 601054`
-Commit: `a4f3d8697640378b54c3595a102b230caf66fd70`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 27 packages built:
-
-- anytype
-- balena-cli
-- code-server
-- devcontainer
-- documenso
-- element-desktop
-- github-desktop
-- grist-core
-- immich
-- karakeep
-- librechat
-- maintainerr
-- marktext
-- misskey
-- mister-companion
-- n8n
-- node-gyp
-- nodehun
-- obsidian-headless
-- paperless-ngx
-- papra
-- rocketchat-desktop
-- sharedown
-- signal-desktop
-- t3code
-- vscode-js-debug
-- zipline
+GitHub: https://github.com/NixOS/nixpkgs/pull/595697
+base-commit: 90835ff4ff75a5b17e5b58be4b9348c9e7275194
