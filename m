@@ -9,7 +9,7 @@ X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261130165855.khAw97RAmvCoLJDRjGwFpULXoMVBMtKw-xivFrFA2NY@z>
+Message-ID: <20261130165855.yUCdKyVbIeVdG5h_lFLeXvAEQ2TYgMv1h2GtrUTAWjw@z>
 
 Depends on https://github.com/NixOS/nixpkgs/pull/595519 (merged into staging).
 
@@ -1011,4 +1011,4 @@ I think this PR is now ready to go.
 
 ---
 GitHub: https://github.com/NixOS/nixpkgs/pull/595670
-base-commit: 85796a4587e9e52e3cecf5dad9504076cf54eb0a
+base-commit: 7f1a78482de4d3a1f08a547e64585e5823d0bdfc
