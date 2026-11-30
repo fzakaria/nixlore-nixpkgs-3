@@ -1,45 +1,52 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 2.5.1 -> 2.6.3
-Date: Thu, 17 Dec 2026 23:45:15 +0000
-Message-ID: <603606.c7824892108@nixpkgs.nixlore.dev>
-In-Reply-To: <603606@nixpkgs.nixlore.dev>
-References: <603606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] verus: init at 0.2026.12.06.d8ac11a
+Date: Mon, 30 Nov 2026 18:24:41 +0000
+Message-ID: <595697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603606#issuecomment-7824892108
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261130182441.VoT8z4Aj_UpoVmqC2SiDvIb2FeAf-uvnsmBmPu1Kf74@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Supersedes https://github.com/NixOS/nixpkgs/pull/452386
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+## Things done
 
-Command: `nixpkgs-review pr 603606`
-Commit: [`1cc7e2c0672b5ce2a02cb805fc075528a811160b`](https://github.com/NixOS/nixpkgs/commit/1cc7e2c0672b5ce2a02cb805fc075528a811160b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1cc7e2c0672b5ce2a02cb805fc075528a811160b..pull/603606/head))
-Merge: [`7d24030c1ce04ac29be3060b30e645fc01078fd4`](https://github.com/NixOS/nixpkgs/commit/7d24030c1ce04ac29be3060b30e645fc01078fd4)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @MishowHD (84620724)
-Logs: https://github.com/MishowHD/nixpkgs-review-gha/actions/runs/50022573147/attempts/15
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/595697
+base-commit: 1c8bd1d9e52c50927aa5ece2e0cbdc606066d2f0
