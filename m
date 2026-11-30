@@ -1,58 +1,73 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fetchgit: miscellaneous tidying
-Date: Mon, 30 Nov 2026 16:43:28 +0000
-Message-ID: <595660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fetchgit: remove unused script
+Date: Mon, 30 Nov 2026 16:43:29 +0000
+Message-ID: <595660.patch.19d995c069db@nixpkgs.nixlore.dev>
+In-Reply-To: <595660@nixpkgs.nixlore.dev>
+References: <595660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595660/commits/19d995c069dbdb8b2e066363325e929fdec0f68e
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261130164328.fmFrqISNXxCXoir4K5Abe7orV_IflZexybNQ5cb-B0A@z>
+Message-ID: <20261130164329.USocBqvtOUpZEFAfczS_sDvfFNDcDPo7JS-rlxKroKg@z>
 
-Three changes here, bundled together because I think they're all fairly straightforward:
-
-- Remove the `deterministic-git` script.  This isn't used anywhere in Nixpkgs and isn't exposed externally, so having it exist and duplicate code in the `nix-prefetch-git` script is just confusing.  The last place using it was dropped in feb24aa60343 (flutter: skip making Git repo deterministic, 2026-10-17) / #575372.
-
-- Update `nix-prefetch-git` to fail loudly if someone tries to use `make_deterministic_repo` on a Git repository that uses reftables.  I can't imagine why anyone would try, at least before Git v3 is released and makes reftables the default for new repositories / clones, but failing loudly is better than having unreproducible FOD hashes.
-
-- Add documentation for `fetchgit`'s `postCheckout` hook.  This can be used for more-or-less the same things as the `postFetch` hook, but notably is run *before* `.git` directories are deleted, meaning it's possible to run commands like `git describe` without requiring `leaveDotGit = true`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+The `deterministic-git` script in the fetchgit directory doesn't seem to
+be used or referenced anywhere at all, so remove it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595660
-base-commit: bbcc320a7e1b9439db8f1dd62e08e710b6ae8e33
+ pkgs/build-support/fetchgit/deterministic-git | 45 -------------------
+ 1 file changed, 45 deletions(-)
+ delete mode 100755 pkgs/build-support/fetchgit/deterministic-git
+
+diff --git a/pkgs/build-support/fetchgit/deterministic-git b/pkgs/build-support/fetchgit/deterministic-git
+deleted file mode 100755
+index 67f585559116..000000000000
+--- a/pkgs/build-support/fetchgit/deterministic-git
++++ /dev/null
+@@ -1,45 +0,0 @@
+-#!/bin/sh
+-
+-# some git commands print to stdout, which would contaminate our JSON output
+-clean_git(){
+-    git "$@" >&2
+-}
+-
+-# Remove all remote branches, remove tags not reachable from HEAD, do a full
+-# repack and then garbage collect unreferenced objects.
+-make_deterministic_repo(){
+-    local repo="$1"
+-
+-    # run in sub-shell to not touch current working directory
+-    (
+-    cd "$repo"
+-    # Remove files that contain timestamps or otherwise have non-deterministic
+-    # properties.
+-    rm -rf .git/logs/ .git/hooks/ .git/index .git/FETCH_HEAD .git/ORIG_HEAD \
+-        .git/refs/remotes/origin/HEAD .git/config
+-
+-    # Remove all remote branches.
+-    git branch -r | while read -r branch; do
+-        clean_git branch -rD "$branch"
+-    done
+-
+-    # Remove tags not reachable from HEAD. If we're exactly on a tag, don't
+-    # delete it.
+-    maybe_tag=$(git tag --points-at HEAD)
+-    git tag --contains HEAD | while read -r tag; do
+-        if [ "$tag" != "$maybe_tag" ]; then
+-            clean_git tag -d "$tag"
+-        fi
+-    done
+-
+-    # Do a full repack. Must run single-threaded, or else we lose determinism.
+-    clean_git config pack.threads 1
+-    clean_git repack -A -d -f
+-    rm -f .git/config
+-
+-    # Garbage collect unreferenced objects.
+-    # Note: --keep-largest-pack prevents non-deterministic ordering of packs
+-    #   listed in .git/objects/info/packs by only using a single pack
+-    clean_git gc --prune=all --keep-largest-pack
+-    )
+-}
