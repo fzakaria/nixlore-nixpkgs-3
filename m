@@ -1,52 +1,76 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] verus: init at 0.2026.12.06.d8ac11a
-Date: Mon, 30 Nov 2026 18:24:41 +0000
-Message-ID: <595697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] verusfmt: init at 0.7.4
+Date: Mon, 30 Nov 2026 18:24:42 +0000
+Message-ID: <595697.patch.9e04e9fe6527@nixpkgs.nixlore.dev>
+In-Reply-To: <595697@nixpkgs.nixlore.dev>
+References: <595697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697/commits/9e04e9fe6527110be01d55a3aca4823e79e6c535
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261130182441.twwnY9ZOrODrsw4MWGCWpGIgYBoySdZQu168dR6mTmY@z>
 
-Supersedes https://github.com/NixOS/nixpkgs/pull/452386
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Anish Pallati <i@anish.land>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595697
-base-commit: 13b7f6a24eb460ed19a34c5ce1f6a5151dc49ed1
+ pkgs/by-name/ve/verusfmt/package.nix | 50 ++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/ve/verusfmt/package.nix
+
+diff --git a/pkgs/by-name/ve/verusfmt/package.nix b/pkgs/by-name/ve/verusfmt/package.nix
+new file mode 100644
+index 000000000000..eae579a14093
+--- /dev/null
++++ b/pkgs/by-name/ve/verusfmt/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  makeBinaryWrapper,
++  rustfmt,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "verusfmt";
++  version = "0.7.4";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "verus-lang";
++    repo = "verusfmt";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Zaw90tm6R8hhcwLGyotNmoW86ZHQPmn/iqJvHqxXCbM=";
++  };
++
++  cargoHash = "sha256-uZwL5DTdcvpNkuTDh3YJY9/SPWm5yDRi/5qBldhd6ro=";
++
++  # drop axoupdater self-updater
++  buildNoDefaultFeatures = true;
++
++  nativeBuildInputs = [ makeBinaryWrapper ];
++
++  nativeCheckInputs = [ rustfmt ];
++
++  postInstall = ''
++    wrapProgram $out/bin/verusfmt --suffix PATH : ${lib.makeBinPath [ rustfmt ]}
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Opinionated formatter for Verus";
++    homepage = "https://github.com/verus-lang/verusfmt";
++    changelog = "https://github.com/verus-lang/verusfmt/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ anish ];
++    mainProgram = "verusfmt";
++  };
++})
