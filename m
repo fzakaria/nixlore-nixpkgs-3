@@ -1,39 +1,47 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] atlauncher: 3.4.43.0 -> 3.4.43.1
-Date: Sun, 29 Nov 2026 22:47:09 +0000
-Message-ID: <595266.patch.6811371b5f16@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] atlauncher: 3.4.42.0 -> 3.4.43.1, fix darwin build
+Date: Mon, 30 Nov 2026 02:49:32 +0000
+Message-ID: <595266.c7267350489@nixpkgs.nixlore.dev>
 In-Reply-To: <595266@nixpkgs.nixlore.dev>
 References: <595266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266/commits/6811371b5f16ba32e73f23f282d2edd8c05e5238
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266#issuecomment-7267350489
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261130024932.hM3bEj7LMJJ95lfzeB34ZzZSQ_lHRLFMN6hH7s_94qU@z>
 
-Assisted-by: Claude Code (claude-opus-5-5)
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 595266`
+Commit: [`7283d83e0771919668b175621224a34f7acdecaa`](https://github.com/NixOS/nixpkgs/commit/7283d83e0771919668b175621224a34f7acdecaa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7283d83e0771919668b175621224a34f7acdecaa..pull/595266/head))
+Merge: [`e526a66329eab3bbe403c881a50389fec5ad6689`](https://github.com/NixOS/nixpkgs/commit/e526a66329eab3bbe403c881a50389fec5ad6689)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/46319762865/attempts/2
+
 ---
- pkgs/by-name/at/atlauncher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/at/atlauncher/package.nix b/pkgs/by-name/at/atlauncher/package.nix
-index 1ab655bf9373..10622189beff 100644
---- a/pkgs/by-name/at/atlauncher/package.nix
-+++ b/pkgs/by-name/at/atlauncher/package.nix
-@@ -28,13 +28,13 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "atlauncher";
--  version = "3.4.43.0";
-+  version = "3.4.43.1";
- 
-   src = fetchFromGitHub {
-     owner = "ATLauncher";
-     repo = "ATLauncher";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Oi4vznVNLRyxeFcHFFCiJeDfN0cYPqbHQTkWuLshd4g=";
-+    hash = "sha256-6XTPPGzCBfbpM7XOLCseW7c4P8V5Df9YQ6dvhNszXzo=";
-   };
- 
-   patches = [
+- atlauncher
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- atlauncher
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- atlauncher
