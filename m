@@ -1,52 +1,75 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] soundtouch: enable strictDeps, __structuredAttrs, modernize
-Date: Mon, 30 Nov 2026 16:23:11 +0000
-Message-ID: <595652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] soundtouch: enable strictDeps, __structuredAttrs, modernize
+Date: Mon, 30 Nov 2026 16:23:12 +0000
+Message-ID: <595652.patch.d1f1f627138c@nixpkgs.nixlore.dev>
+In-Reply-To: <595652@nixpkgs.nixlore.dev>
+References: <595652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595652/commits/d1f1f627138c37c123b84c5ba2b7fbbcb44b3af7
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261130162311.w8z-wdTOq00JzEUWv4fdc1CdYYH6T-rug1mes_NeWlU@z>
 
-No change in CA hash of the output (when cherry-picked onto master).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595652
-base-commit: 57b9ced23726866bf6f136828ffe05813f67815a
+ pkgs/by-name/so/soundtouch/package.nix | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/so/soundtouch/package.nix b/pkgs/by-name/so/soundtouch/package.nix
+index 5042f9087517..2dc1d531e644 100644
+--- a/pkgs/by-name/so/soundtouch/package.nix
++++ b/pkgs/by-name/so/soundtouch/package.nix
+@@ -2,9 +2,8 @@
+   stdenv,
+   lib,
+   fetchFromCodeberg,
+-  autoconf,
+-  automake,
+-  libtool,
++  autoreconfHook,
++  testers,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -14,20 +13,25 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromCodeberg {
+     owner = "soundtouch";
+     repo = "soundtouch";
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     hash = "sha256-srSeFykj6jxAO2OaFCgA8J7SbD2REOKtRp3V17bCFQI=";
+   };
+ 
+-  nativeBuildInputs = [
+-    autoconf
+-    automake
+-    libtool
+-  ];
++  # Upstream forgot to bump the version for 2.4.1
++  postPatch = ''
++    substituteInPlace configure.ac \
++      --replace-fail 'AC_INIT([SoundTouch],[2.4.0]' 'AC_INIT([SoundTouch],[${finalAttrs.version}]'
++  '';
+ 
+-  preConfigure = "./bootstrap";
++  nativeBuildInputs = [ autoreconfHook ];
+ 
+   enableParallelBuilding = true;
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
+   meta = {
+     description = "Program and library for changing the tempo, pitch and playback rate of audio";
+     homepage = "https://www.surina.net/soundtouch/";
+@@ -35,5 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = [ ];
+     mainProgram = "soundstretch";
+     platforms = lib.platforms.all;
++    pkgConfigModules = [ "soundtouch" ];
+   };
+ })
