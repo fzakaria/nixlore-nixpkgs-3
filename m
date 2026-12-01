@@ -1,29 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.{hassette,hassette-client,hassette-wire}: init at 0.70.0
-Date: Fri, 27 Nov 2026 13:44:04 +0000
-Message-ID: <582923.rc4720117620@nixpkgs.nixlore.dev>
-In-Reply-To: <582923.patch.827d9a36ee1c@nixpkgs.nixlore.dev>
-References: <582923@nixpkgs.nixlore.dev> <582923.patch.827d9a36ee1c@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 17:52:48 +0000
+Message-ID: <582923.rc4758482697@nixpkgs.nixlore.dev>
+In-Reply-To: <582923.patch.8dc565fe8df3@nixpkgs.nixlore.dev>
+References: <582923@nixpkgs.nixlore.dev> <582923.patch.8dc565fe8df3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#discussion_r4720117620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#discussion_r4758482697
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127134404.GHS8ESpxGPHdKEf0_fPP55oYdobdM3tl2ZXANpqEeOU@z>
+Message-ID: <20261201175248.Frdga3hb3464JUxUPt0IgMUJqkwZEzFKVk5ELUeQifA@z>
 
-> diff --git a/pkgs/development/python-modules/hassette/default.nix b/pkgs/development/python-modules/hassette/default.nix
-> @@ -0,0 +1,106 @@
+> diff --git a/pkgs/servers/home-assistant/custom-components/hassette/package.nix b/pkgs/servers/home-assistant/custom-components/hassette/package.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +    repo = "hassette";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-EbodQdt9yZZ7HTlnxFbw/Aa+SZ7f6322CSKEKOmyqxQ=";
-> +  };
+> +  # The manifest pins the client release the integration was built against, but
+> +  # the server and this integration release independently.
+> +  ignoreVersionRequirement = [ "hassette-client" ];
 > +
-> +  build-system = [ uv-build ];
-> +
-> +  # nixpkgs ships aiohttp 3.14.3, upstream requires >= 3.14.4.
+> +  # The suite mocks the client, so it needs no running server, but it does need
+> +  # `pytest-homeassistant` (the harness upstream moved to), which nixpkgs does
+> +  # not carry yet.
+> +  doCheck = false;
 
-```suggestion
-```
+We have that now in tree
