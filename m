@@ -1,45 +1,31 @@
-From: "Otavio Salvador" <otavio@ossystems.tech>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fetchRepoProject: do not put openssh on PATH
-Date: Tue, 01 Dec 2026 16:57:10 +0000
-Message-ID: <596177.patch.cb406a835a88@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-repo: 2.68.1 -> 2.75
+Date: Tue, 01 Dec 2026 19:04:28 +0000
+Message-ID: <596177.c7322119091@nixpkgs.nixlore.dev>
 In-Reply-To: <596177@nixpkgs.nixlore.dev>
 References: <596177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596177/commits/cb406a835a88e1811618b4f38d7bcb6af97e7208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596177#issuecomment-7322119091
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261201190428.njqQA0UdUjx7N4t1UJEeaOax7tXMhKa9QluMP3lnPSk@z>
 
-`repo sync` runs `ssh -V` before it fetches. When the build UID has no
-passwd entry, as with `auto-allocate-uids`, OpenSSH stops with
-"No user exists for uid ..." and `repo` exits:
+## `nixpkgs-review` result
 
-    fatal: unable to detect ssh version (code=255, ...)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The fetcher cannot use ssh: `HOME` is the build directory and
-`SSH_AUTH_SOCK` is not passed in, so no key is available. Use a `gitRepo`
-without `openssh`. When `ssh` is not found, `repo` does not use it and
-the sync continues.
+Command: `nixpkgs-review pr 596177`
+Commit: `69d7e5891dab821bb08a3ac03b0c1016d028f85e`
 
-The fixed-output hashes of `tests.fetchRepoProject` do not change.
-
-Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/build-support/fetchrepoproject/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/build-support/fetchrepoproject/default.nix b/pkgs/build-support/fetchrepoproject/default.nix
-index 9d3005b92078..a8cf16ead20d 100644
---- a/pkgs/build-support/fetchrepoproject/default.nix
-+++ b/pkgs/build-support/fetchrepoproject/default.nix
-@@ -75,7 +75,7 @@ lib.fetchers.withNormalizedHash { } (
-     ];
- 
-     nativeBuildInputs = [
--      gitRepo
-+      (gitRepo.override { openssh = null; })
-       cacert
-     ];
- 
+  ✅ 4 packages built:
+
+- gitRepo (git-repo)
+- tests.fetchRepoProject.manifest-demo-by-rev
+- tests.fetchRepoProject.sel4test-by-tag
+- tests.fetchRepoProject.sel4test-manifestName
