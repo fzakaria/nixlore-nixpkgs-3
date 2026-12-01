@@ -1,73 +1,67 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] nixosTests.wine: also run on aarch64-linux
-Date: Tue, 01 Dec 2026 15:42:21 +0000
-Message-ID: <596152.patch.f0289023acaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] wine: use vulkan-loader even on Darwin
+Date: Tue, 01 Dec 2026 15:42:22 +0000
+Message-ID: <596152.patch.757a7019ec4c@nixpkgs.nixlore.dev>
 In-Reply-To: <596152@nixpkgs.nixlore.dev>
 References: <596152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596152/commits/f0289023acafca3b48a2a1be31bcf3ef787acc07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596152/commits/757a7019ec4cfa00832cba0fc56b4d38a51bdfbb
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/wine.nix | 33 ++++++++++++++++++++++++++-------
- 1 file changed, 26 insertions(+), 7 deletions(-)
+ pkgs/applications/emulators/wine/base.nix     | 5 +----
+ pkgs/applications/emulators/wine/default.nix  | 1 -
+ pkgs/applications/emulators/wine/packages.nix | 1 -
+ 3 files changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/nixos/tests/wine.nix b/nixos/tests/wine.nix
-index e1b0ebd3feae..50a186199ede 100644
---- a/nixos/tests/wine.nix
-+++ b/nixos/tests/wine.nix
-@@ -14,6 +14,8 @@ let
+diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
+index 2ee370d9a0b0..ce92f01764a5 100644
+--- a/pkgs/applications/emulators/wine/base.nix
++++ b/pkgs/applications/emulators/wine/base.nix
+@@ -21,7 +21,6 @@
+   nixosTests,
+   pnameSuffix ? "",
+   patches,
+-  moltenvk,
+   buildScript ? null,
+   configureFlags ? [ ],
+   mainProgram ? "wine",
+@@ -198,9 +197,7 @@ stdenv.mkDerivation (
+         ++ lib.optional pulseaudioSupport pkgs.libpulseaudio
+         ++ lib.optional (xineramaSupport && x11Support) pkgs.libxinerama
+         ++ lib.optional udevSupport pkgs.udev
+-        ++ lib.optional vulkanSupport (
+-          if stdenv.hostPlatform.isDarwin then moltenvk else pkgs.vulkan-loader
+-        )
++        ++ lib.optional vulkanSupport pkgs.vulkan-loader
+         ++ lib.optional sdlSupport pkgs.SDL2
+         ++ lib.optional usbSupport pkgs.libusb1
+         ++ lib.optionals gstreamerSupport (
+diff --git a/pkgs/applications/emulators/wine/default.nix b/pkgs/applications/emulators/wine/default.nix
+index 9dc379a7a06a..4c69464d4712 100644
+--- a/pkgs/applications/emulators/wine/default.nix
++++ b/pkgs/applications/emulators/wine/default.nix
+@@ -51,7 +51,6 @@ args@{
+   x11Support ? false,
+   ffmpegSupport ? false,
+   embedInstallers ? false, # The Mono and Gecko MSI installers
+-  moltenvk, # Allow users to override MoltenVK easily
+   smartcardSupport ? false,
+ }:
  
-   hello32 = "${pkgs.pkgsCross.mingw-msvcrt-i686.hello}/bin/hello.exe";
-   hello64 = "${pkgs.pkgsCross.mingw-msvcrt-x86_64.hello}/bin/hello.exe";
-+  helloArm64ec = "${pkgs.pkgsCross.mingw-ucrt-arm64ec.hello}/bin/hello.exe";
-+  helloArm64 = "${pkgs.pkgsCross.mingw-ucrt-aarch64.hello}/bin/hello.exe";
- 
-   makeWineTest = packageSet: exes: variant: rec {
-     name = "${packageSet}-${variant}";
-@@ -60,17 +62,34 @@ let
-     "wayland"
-   ];
- 
-+  excludedVariants = [
-+    # This wayland combination times out after spending many hours.
-+    # https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.wine.wineWowPackages-wayland.x86_64-linux
-+    "wayland"
-+  ]
-+  # TODO: Drop once Wine 12.0 is the stable release.
-+  # Wine 11.0 does not support ARM64EC. Only run the tests on Wine 11.23 or newer.
-+  ++ lib.optionals pkgs.stdenv.hostPlatform.isAarch64 [
-+    "base"
-+    "full"
-+    "minimal"
-+  ];
-+
- in
- listToAttrs (
--  map (makeWineTest "winePackages" [ hello32 ]) variants
-+  lib.optionals (!pkgs.stdenv.hostPlatform.isAarch64) (
-+    map (makeWineTest "winePackages" [ hello32 ]) variants
-+  )
-   ++ optionals pkgs.stdenv.hostPlatform.is64bit (
--    map
--      (makeWineTest "wineWow64Packages" [
-+    map (makeWineTest "wineWow64Packages" (
-+      lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
-         hello32
-         hello64
--      ])
--      # This wayland combination times out after spending many hours.
--      # https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.wine.wineWowPackages-wayland.x86_64-linux
--      (lib.remove "wayland" variants)
-+      ]
-+      ++ lib.optionals pkgs.stdenv.hostPlatform.isAarch64 [
-+        helloArm64
-+        helloArm64ec
-+      ]
-+    )) (lib.subtractLists excludedVariants variants)
-   )
- )
+diff --git a/pkgs/applications/emulators/wine/packages.nix b/pkgs/applications/emulators/wine/packages.nix
+index 76f400144b3a..2c891a3c7328 100644
+--- a/pkgs/applications/emulators/wine/packages.nix
++++ b/pkgs/applications/emulators/wine/packages.nix
+@@ -6,7 +6,6 @@
+   pkgsCross,
+   callPackage,
+   replaceVars,
+-  moltenvk,
+   src,
+   pnameSuffix ? "",
+   useStaging ? false,
