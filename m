@@ -1,16 +1,18 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "MarkusZoppelt" <MarkusZoppelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anomaly-hex: 3.4.0 -> 3.9.1
-Date: Tue, 01 Dec 2026 07:33:33 +0000
-Message-ID: <595970.c7304202614@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 11:02:21 +0000
+Message-ID: <595970.r6129946421@nixpkgs.nixlore.dev>
 In-Reply-To: <595970@nixpkgs.nixlore.dev>
 References: <595970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#issuecomment-7304202614
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#pullrequestreview-6129946421
+X-GitHub-Login: MarkusZoppelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201073333.d4XxnmCrXhDp-jiC1_6-JJbFhADfXtBJL25Jci2hCjo@z>
+Message-ID: <20261201110221.eYKYCch5oTckNMEKA9Fat0NehqPwHHH9552Q5SXxHck@z>
 
-Log that pointed me to the update script issue: https://nixpkgs-update-logs.nixos.org/anomaly-hex/2026-11-28.log
+Approved.
+
+Reviewed-by: MarkusZoppelt <MarkusZoppelt@users.noreply.github.com>
