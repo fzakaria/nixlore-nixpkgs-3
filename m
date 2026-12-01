@@ -1,16 +1,53 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "abanksss" <abanksss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.hyperframe: 6.1.0 -> 6.2.1
-Date: Wed, 30 Dec 2026 05:08:30 +0000
-Message-ID: <609281.c8210681109@nixpkgs.nixlore.dev>
-In-Reply-To: <609281@nixpkgs.nixlore.dev>
-References: <609281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] nixos/freshrss: add Apache and OIDC support
+Date: Tue, 01 Dec 2026 06:25:52 +0000
+Message-ID: <595963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609281#issuecomment-8210681109
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963
+X-GitHub-Login: abanksss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261201062552.q5F_eABDlMciP7A10bYJ4z1stLyVTiT-N8U-j3ePBuw@z>
 
-This breaks mitmproxy.
-cc @SuperSandro2000 @Misaka13514
+**Changes:**
+- New FreshRSS Module Features: Adds Apache httpd webserver support which is required for the freshrss oidc implementation and adds options to configure the oidc settings through the nix module. Oidc is enabled through the preexisting authType option.
+- New Packages: Packaged mod_auth_openidc 2.4.20.6, which provides Apache's oidc authentication functionality.
+
+**Maintainership:** I have added myself as the maintainer of `mod_auth_openidc`.
+
+**Backport:** I'd also like to request a backport to release 26.11 once this is merged into master. The new package and FreshRSS module options should be backward-compatible, and having OIDC available on stable would be useful.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] Tested FreshRSS OIDC authentication through Authelia in a deployed NixOS MicroVM.
+- [NixOS Release Notes]
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595963
+base-commit: c59c1e8882987e1c79bbaa879543da08443c6510
