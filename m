@@ -1,28 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.{hassette,hassette-client,hassette-wire}: init at 0.70.0
-Date: Fri, 27 Nov 2026 13:44:41 +0000
-Message-ID: <582923.rc4720124273@nixpkgs.nixlore.dev>
-In-Reply-To: <582923.patch.96378e299fc9@nixpkgs.nixlore.dev>
-References: <582923@nixpkgs.nixlore.dev> <582923.patch.96378e299fc9@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 17:52:48 +0000
+Message-ID: <582923.rc4758482697@nixpkgs.nixlore.dev>
+In-Reply-To: <582923.patch.e62c1f28a4e5@nixpkgs.nixlore.dev>
+References: <582923@nixpkgs.nixlore.dev> <582923.patch.e62c1f28a4e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#discussion_r4720124273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582923#discussion_r4758482697
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127134441.73B0exUN4WxdrqmV2gJuwK3uInIZMc8yMLi8Tjmyk10@z>
+Message-ID: <20261201175248.dYHFOEqG0MEftI2LCrHhG3MRTChQndCLwVYwfMk8OKE@z>
 
-> diff --git a/pkgs/development/python-modules/fair-async-rlock/default.nix b/pkgs/development/python-modules/fair-async-rlock/default.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/servers/home-assistant/custom-components/hassette/package.nix b/pkgs/servers/home-assistant/custom-components/hassette/package.nix
+> @@ -0,0 +1,38 @@
 > [...]
+> +  # The manifest pins the client release the integration was built against, but
+> +  # the server and this integration release independently.
+> +  ignoreVersionRequirement = [ "hassette-client" ];
 > +
-> +buildPythonPackage (finalAttrs: {
-> +  pname = "fair-async-rlock";
-> +  version = "1.0.7";
-> +  pyproject = true;
-> +
-> +  # Upstream publishes no tags; this is the commit that `setup.py` reports as
-> +  # 1.0.7.
+> +  # The suite mocks the client, so it needs no running server, but it does need
+> +  # `pytest-homeassistant` (the harness upstream moved to), which nixpkgs does
+> +  # not carry yet.
+> +  doCheck = false;
 
-We should ask upstream to tag this release and new ones
+We have that now in tree
