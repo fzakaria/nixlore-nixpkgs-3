@@ -1,20 +1,20 @@
-From: "HHR2020" <HHR2020@users.noreply.github.com>
+From: "silicalet" <silicalet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clash-verge-rev: remove
-Date: Tue, 01 Dec 2026 05:42:56 +0000
-Message-ID: <595497.c7302059888@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 06:52:47 +0000
+Message-ID: <595497.c7303387295@nixpkgs.nixlore.dev>
 In-Reply-To: <595497@nixpkgs.nixlore.dev>
 References: <595497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595497#issuecomment-7302059888
-X-GitHub-Login: HHR2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595497#issuecomment-7303387295
+X-GitHub-Login: silicalet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201054256.wBv6PFwtPrfpYErL4a1AJ9X1rXnj76uicPt0hLQ0wmk@z>
+Message-ID: <20261201065247.-TKG2ljR8SggbsO24YmHVi9EDs7nH8axdZAtEEjEUBY@z>
 
-> > [@RanEigen](https://github.com/RanEigen) [@n0099](https://github.com/n0099) [@silicalet](https://github.com/silicalet)我看到你最近为这个软件包做出了贡献，你是否愿意采用这个软件包？
-> 
-> Sorry,I can't adopt this package .It is a pity that the upstream don't take the nixos and nixpkgs into consideration.It will be so difficult to maintain the package.I have to be pessimistic for its future in nixos,if it can't get the help of upstream.I maybe give up it too soon.
+I don't use Clash Verge Rev anymore either, so I won't be taking over the nixpkgs package or the NixOS module.
 
-Yeah, the service is implemented in an imperative way, which makes it hard to adapt to nixos.
+On Linux, I think Clash Verge Rev's TUN design is needlessly complicated compared to v2rayN's. v2rayN starts the proxy core with `sudo` on demand, while Clash Verge Rev expects a separate privileged service when the GUI runs as a normal user. The upstream install and repair workflow for that service is a poor fit for declarative NixOS packaging.
+
+That said, repackaging the official `.deb` for the GUI and unprivileged Sidecar mode still looks feasible. I might do that in my NUR, without trying to replace the existing Service Mode or TUN integration.
