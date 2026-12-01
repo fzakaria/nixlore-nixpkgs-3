@@ -1,18 +1,28 @@
-From: "MarkusZoppelt" <MarkusZoppelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] anomaly-hex: 3.4.0 -> 3.9.1
-Date: Tue, 01 Dec 2026 11:02:21 +0000
-Message-ID: <595970.r6129946421@nixpkgs.nixlore.dev>
-In-Reply-To: <595970@nixpkgs.nixlore.dev>
-References: <595970@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 17:44:11 +0000
+Message-ID: <595970.rc4758375019@nixpkgs.nixlore.dev>
+In-Reply-To: <595970.patch.fa8e6ef90ce8@nixpkgs.nixlore.dev>
+References: <595970@nixpkgs.nixlore.dev> <595970.patch.fa8e6ef90ce8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#pullrequestreview-6129946421
-X-GitHub-Login: MarkusZoppelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#discussion_r4758375019
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201110221.29vgMmRP8rkF9cDNAPk4lT_sDM4lPBfyKhX-4smCfQ8@z>
+Message-ID: <20261201174411.jgp7e90QoQ4SYdHdwLWugFU-190YedR73e_kKGpwnBA@z>
 
-Approved.
+> diff --git a/pkgs/by-name/an/anomaly-hex/package.nix b/pkgs/by-name/an/anomaly-hex/package.nix
+> @@ -159,6 +188,13 @@ let
+> [...]
+>      dontUseCmakeConfigure = true;
+>  
+> +    dontUseCargoParallelTests = true;
+> +    postPatch = ''
+> +      for dir in "$cargoDepsCopy"/source-git-*/rune-0.0.1; do
+> +        ln -sfn rune-0.0.1 "$(dirname "$dir")/rune"
+> +      done
+> +    '';
 
-Reviewed-by: MarkusZoppelt <MarkusZoppelt@users.noreply.github.com>
+That is very odd. We should add a comment here
