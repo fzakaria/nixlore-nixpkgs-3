@@ -1,17 +1,17 @@
 From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ilspycmd: fix version scripts and enable tests
-Date: Tue, 01 Dec 2026 15:27:43 +0000
-Message-ID: <596145.rc4756490230@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 15:28:12 +0000
+Message-ID: <596145.rc4756497166@nixpkgs.nixlore.dev>
 In-Reply-To: <596145.rc4756468205@nixpkgs.nixlore.dev>
 References: <596145@nixpkgs.nixlore.dev> <596145.rc4756468205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596145#discussion_r4756490230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596145#discussion_r4756497166
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201152743.6SszwC4tMtOrI9_zn8qQ_sbhf6SdJQUtl-tI0uvV1HQ@z>
+Message-ID: <20261201152812.ssfBIe1KdLttYfVXFtrOfHEdCuyKACRp2TSPrCfn5yo@z>
 
 > diff --git a/pkgs/by-name/il/ilspycmd/package.nix b/pkgs/by-name/il/ilspycmd/package.nix
 > @@ -77,9 +99,7 @@ buildDotnetModule.override
@@ -23,4 +23,6 @@ Message-ID: <20261201152743.6SszwC4tMtOrI9_zn8qQ_sbhf6SdJQUtl-tI0uvV1HQ@z>
 > -    # doCheck = true;
 > +    doCheck = true;
 
-whuh
+ok edit: it's default for LANGUAGE SPECIFIC HELPERS
+
+I have been bamboozled, apologie
