@@ -1,29 +1,190 @@
 From: "abanksss" <25509383+abanksss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixos/freshrss: add 27.05 release note
-Date: Tue, 01 Dec 2026 06:25:56 +0000
-Message-ID: <595963.patch.b15f067a44a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] mod_auth_openidc: move to apacheHttpdPackages and update to 2.4.20.6
+Date: Tue, 01 Dec 2026 06:25:57 +0000
+Message-ID: <595963.patch.2a7a4a7dc758@nixpkgs.nixlore.dev>
 In-Reply-To: <595963@nixpkgs.nixlore.dev>
 References: <595963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963/commits/b15f067a44a9887dd30b4c656a6c163eefaef04e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963/commits/2a7a4a7dc758119e979a441bbc820d739300d71c
 X-GitHub-Login: abanksss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201062556.f-cso1F28U76SicFRkJcs-Ipkn6IeyjyFnu5waZFT5c@z>
 
 ---
- nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ maintainers/maintainer-list.nix               |  5 ++
+ pkgs/by-name/mo/mod_auth_openidc/package.nix  | 64 -------------------
+ .../mod_auth_openidc/default.nix              | 63 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 4 files changed, 69 insertions(+), 64 deletions(-)
+ delete mode 100644 pkgs/by-name/mo/mod_auth_openidc/package.nix
+ create mode 100644 pkgs/servers/http/apache-modules/mod_auth_openidc/default.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index b5357101c7f4..ec55b1a17b9e 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -30,3 +30,5 @@
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
- - `limine-install-ng`, a Rust rewrite of the Limine bootloader installer, is available for testing. It removes Python from the installer closure and can be enabled with {option}`boot.loader.limine.enableNg`. Unlike the Python installer, it fails the installation when `limine bios-install`, `limine enroll-config` or `sbctl` fail instead of ignoring the error. The Python installer is deprecated and is planned to be replaced by `limine-install-ng` in a future release, so please report any issues.
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 110ae4a64860..52c7781db990 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -551,6 +551,11 @@
+     githubId = 202316;
+     name = "Ashik Salahudeen";
+   };
++  abanksss = {
++    name = "abanksss";
++    github = "abanksss";
++    githubId = 25509383;
++  };
+   abathur = {
+     email = "travis.a.everett+nixpkgs@gmail.com";
+     github = "abathur";
+diff --git a/pkgs/by-name/mo/mod_auth_openidc/package.nix b/pkgs/by-name/mo/mod_auth_openidc/package.nix
+deleted file mode 100644
+index a3a5e1ff0963..000000000000
+--- a/pkgs/by-name/mo/mod_auth_openidc/package.nix
++++ /dev/null
+@@ -1,64 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  autoreconfHook,
+-  pkg-config,
+-  libtool,
+-  apacheHttpd,
+-  cjose,
+-  curl,
+-  jansson,
+-  openssl,
+-  pcre2,
+-  apr,
+-  aprutil,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "mod_auth_openidc";
+-  version = "2.4.20.5";
+-
+-  strictDeps = true;
+-  __structuredAttrs = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "OpenIDC";
+-    repo = "mod_auth_openidc";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-7OABctSDC3ex7t3m5inMARPZ3TDvYI4Qei3CHQnYez0=";
+-  };
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-    libtool
+-  ];
+-  buildInputs = [
+-    apacheHttpd
+-    apr
+-    aprutil
+-    cjose
+-    curl
+-    jansson
+-    openssl
+-    pcre2
+-  ];
+-
+-  configureFlags = [ "--with-apxs=${apacheHttpd.dev}/bin/apxs" ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-    module=$(find . -name mod_auth_openidc.so -print -quit)
+-    test -n "$module"
+-    install -Dm755 "$module" "$out/modules/mod_auth_openidc.so"
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    description = "OpenID Connect authentication module for Apache HTTP Server";
+-    homepage = "https://github.com/OpenIDC/mod_auth_openidc";
+-    license = lib.licenses.asl20;
+-    platforms = lib.platforms.linux;
+-  };
+-})
+diff --git a/pkgs/servers/http/apache-modules/mod_auth_openidc/default.nix b/pkgs/servers/http/apache-modules/mod_auth_openidc/default.nix
+new file mode 100644
+index 000000000000..0dc57d0c6eb4
+--- /dev/null
++++ b/pkgs/servers/http/apache-modules/mod_auth_openidc/default.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  pkg-config,
++  apacheHttpd,
++  cjose,
++  curl,
++  jansson,
++  openssl,
++  pcre2,
++  apr,
++  aprutil,
++}:
 +
-+- The FreshRSS NixOS module now supports Apache httpd and OpenID Connect authentication. OIDC can be enabled through the existing `services.freshrss.authType` option, with its settings configurable through the module.
++stdenv.mkDerivation (finalAttrs: {
++  pname = "mod_auth_openidc";
++  version = "2.4.20.6";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "OpenIDC";
++    repo = "mod_auth_openidc";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-q4wbk1KPvUHbtDn3Cj7bfVn9x3AFqb+QUWuFDEt1MtU=";
++  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
++  buildInputs = [
++    apacheHttpd
++    apr
++    aprutil
++    cjose
++    curl
++    jansson
++    openssl
++    pcre2
++  ];
++
++  configureFlags = [ "--with-apxs=${apacheHttpd.dev}/bin/apxs" ];
++
++  installPhase = ''
++    runHook preInstall
++    module=$(find . -name mod_auth_openidc.so -print -quit)
++    test -n "$module"
++    install -Dm755 "$module" "$out/modules/mod_auth_openidc.so"
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "OpenID Connect authentication module for Apache HTTP Server";
++    homepage = "https://github.com/OpenIDC/mod_auth_openidc";
++    maintainers = with lib.maintainers; [ abanksss ];
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c62c649d4c9d..9b1635452f95 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6556,6 +6556,7 @@ with pkgs;
+     {
+       inherit apacheHttpd;
+       mod_auth_mellon = callPackage ../servers/http/apache-modules/mod_auth_mellon { };
++      mod_auth_openidc = callPackage ../servers/http/apache-modules/mod_auth_openidc { };
+       mod_ca = callPackage ../servers/http/apache-modules/mod_ca { };
+       mod_crl = callPackage ../servers/http/apache-modules/mod_crl { };
+       mod_cspnonce = callPackage ../servers/http/apache-modules/mod_cspnonce { };
