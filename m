@@ -1,54 +1,91 @@
-From: "abanksss" <abanksss@users.noreply.github.com>
+From: "abanksss" <25509383+abanksss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos/freshrss: add Apache and OIDC support
-Date: Tue, 01 Dec 2026 06:25:52 +0000
-Message-ID: <595963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] mod_auth_openidc: init at 2.4.20.5
+Date: Tue, 01 Dec 2026 06:25:53 +0000
+Message-ID: <595963.patch.0bfcfcda2425@nixpkgs.nixlore.dev>
+In-Reply-To: <595963@nixpkgs.nixlore.dev>
+References: <595963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963/commits/0bfcfcda24250ea34c041ae9513ad7ae990b0f56
 X-GitHub-Login: abanksss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201062552.ncV0Y7sML1oMEnJWGflXfig3g7xFvU0HdS3hTnraMYk@z>
+Message-ID: <20261201062553.eQFsOTxVfOvBq9xiHxGAdnXqz0Ud8orGDbmh5_F0g0s@z>
 
-**Changes:**
-- New FreshRSS Module Features: Adds Apache httpd webserver support which is required for the freshrss oidc implementation and adds options to configure the oidc settings through the nix module. Oidc is enabled through the preexisting authType option.
-- FreshRSS Module Changes: Added default baseUrl derived from virtualHost
-- New Packages: Packaged mod_auth_openidc 2.4.20.5, which provides Apache's oidc authentication functionality.
-
-**Maintainership:** The new mod_auth_openidc package still needs a maintainer. I'd prefer to find an existing nixpkgs maintainer willing to take responsibility for it, but I'm willing to maintain it myself if nobody volunteers.
-
-**Backport:** I'd also like to request a backport to release 26.11 once this is merged into master. The new package and FreshRSS module options should be backward-compatible, and having OIDC available on stable would be useful.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] Tested FreshRSS OIDC authentication through Authelia in a deployed NixOS MicroVM.
-- [NixOS Release Notes]
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: ChatGPT (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595963
-base-commit: ae9082dbe85953067aed53cdeb46f1985a416854
+ pkgs/by-name/mo/mod_auth_openidc/package.nix | 64 ++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/mo/mod_auth_openidc/package.nix
+
+diff --git a/pkgs/by-name/mo/mod_auth_openidc/package.nix b/pkgs/by-name/mo/mod_auth_openidc/package.nix
+new file mode 100644
+index 000000000000..a3a5e1ff0963
+--- /dev/null
++++ b/pkgs/by-name/mo/mod_auth_openidc/package.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  pkg-config,
++  libtool,
++  apacheHttpd,
++  cjose,
++  curl,
++  jansson,
++  openssl,
++  pcre2,
++  apr,
++  aprutil,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "mod_auth_openidc";
++  version = "2.4.20.5";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "OpenIDC";
++    repo = "mod_auth_openidc";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-7OABctSDC3ex7t3m5inMARPZ3TDvYI4Qei3CHQnYez0=";
++  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    libtool
++  ];
++  buildInputs = [
++    apacheHttpd
++    apr
++    aprutil
++    cjose
++    curl
++    jansson
++    openssl
++    pcre2
++  ];
++
++  configureFlags = [ "--with-apxs=${apacheHttpd.dev}/bin/apxs" ];
++
++  installPhase = ''
++    runHook preInstall
++    module=$(find . -name mod_auth_openidc.so -print -quit)
++    test -n "$module"
++    install -Dm755 "$module" "$out/modules/mod_auth_openidc.so"
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "OpenID Connect authentication module for Apache HTTP Server";
++    homepage = "https://github.com/OpenIDC/mod_auth_openidc";
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.linux;
++  };
++})
