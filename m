@@ -1,38 +1,28 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/t3code: init
-Date: Sat, 28 Nov 2026 10:08:31 +0000
-Message-ID: <566470.rc4726521687@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 23:20:05 +0000
+Message-ID: <566470.rc4762437575@nixpkgs.nixlore.dev>
 In-Reply-To: <566470.patch.75d2c513797d@nixpkgs.nixlore.dev>
 References: <566470@nixpkgs.nixlore.dev> <566470.patch.75d2c513797d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4726521687
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4762437575
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261128100831.Wgz4hHk2TGtUa5xHEG1nr1NdVo_d4cf9CVRm7-r0zQc@z>
+Message-ID: <20261201232005.3VkZX49uBGKC5EI8TzATvKLR9LOtNnEB-TY5Lt-0UnM@z>
 
-> diff --git a/nixos/modules/services/web-apps/t3code.nix b/nixos/modules/services/web-apps/t3code.nix
-> @@ -0,0 +1,99 @@
+> diff --git a/nixos/tests/t3code.nix b/nixos/tests/t3code.nix
+> @@ -0,0 +1,22 @@
 > [...]
-> +      }
-> +      (lib.mkIf (cfg.user == "t3code") {
-> +        isNormalUser = true;
-> +        description = "T3 Code user";
-> +      })
-> +    ];
+> +    machine.succeed("curl --fail -s --max-time 10 http://127.0.0.1:3773/ | grep -i '<html'")
+> +    machine.succeed("su - t3code -c 't3 auth pairing create --json' | grep credential")
+> +    machine.succeed("su - t3code -c 'mkdir project && t3 project add project && t3 thread start --provider codex --model gpt-6-astra project hello'")
+> +    machine.wait_until_succeeds("journalctl _SYSTEMD_USER_UNIT=t3code.service | grep 'Agent scopes are on'")
+> +    machine.wait_until_succeeds("grep -l 't3code-codex-.*\\.scope' /proc/$(pgrep -u t3code -f 'codex app-server' | head -1)/cgroup")
+> +  '';
 > +
-> +    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
+> +  meta.maintainers = with lib.maintainers; [
 
-LibreWolf, and Firefox set to delete cookies and site data on close, sign out of T3 Code at every restart.  When `programs.firefox` is enabled, the module could exempt the server's origin:
-
-```suggestion
-    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
-
-    # Keep the T3 Code sign-in when the browser clears site data on exit, as LibreWolf does by default.
-    programs.firefox.policies.Cookies.Allow = lib.mkIf config.programs.firefox.enable [
-      "http://localhost:${toString cfg.port}"
-      "http://127.0.0.1:${toString cfg.port}"
-    ];
-```
+Please inherit from the package
