@@ -1,12 +1,12 @@
 From: "Simon Andrews" <simon-andrews@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.harlequin-snowflake: init at 0.1.0
-Date: Tue, 01 Dec 2026 17:20:44 +0000
-Message-ID: <596192.patch.9cca38900079@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] harlequin: add snowflake adapter
+Date: Tue, 01 Dec 2026 17:20:45 +0000
+Message-ID: <596192.patch.d506f7505a8c@nixpkgs.nixlore.dev>
 In-Reply-To: <596192@nixpkgs.nixlore.dev>
 References: <596192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596192/commits/9cca389000794a39f6ccc7cfc97821c5e78d8150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596192/commits/d506f7505a8c4b7988f82f1bec7f4eb1a1108dc5
 X-GitHub-Login: simon-andrews
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,77 +14,40 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- .../harlequin-snowflake/default.nix           | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/harlequin-snowflake/default.nix
+ pkgs/by-name/ha/harlequin/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/harlequin-snowflake/default.nix b/pkgs/development/python-modules/harlequin-snowflake/default.nix
-new file mode 100644
-index 000000000000..4ff46c2e84e6
---- /dev/null
-+++ b/pkgs/development/python-modules/harlequin-snowflake/default.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  pandas,
-+  snowflake-connector-python,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "harlequin-snowflake";
-+  version = "0.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "tconbeer";
-+    repo = "harlequin-snowflake";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-K4O29idbsFZuditnqO9S9br36qxGBdFIGnMlMi4tLmA=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  pythonRemoveDeps = [
-+    # circular dependency
-+    "harlequin"
-+  ];
-+  pythonRelaxDeps = [
-+    "pandas"
-+    "snowflake-connector-python"
-+  ];
-+  dependencies = [
-+    pandas
-+    snowflake-connector-python
+diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
+index 9ed5fd658c3e..12ab81b65038 100644
+--- a/pkgs/by-name/ha/harlequin/package.nix
++++ b/pkgs/by-name/ha/harlequin/package.nix
+@@ -10,6 +10,7 @@
+   withPostgresAdapter ? true,
+   withBigQueryAdapter ? true,
+   withOdbcAdapter ? true,
++  withSnowflakeAdapter ? true,
+ }:
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "harlequin";
+@@ -61,7 +62,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     ]
+     ++ lib.optionals withPostgresAdapter [ harlequin-postgres ]
+     ++ lib.optionals withBigQueryAdapter [ harlequin-bigquery ]
+-    ++ lib.optionals withOdbcAdapter [ harlequin-odbc ];
++    ++ lib.optionals withOdbcAdapter [ harlequin-odbc ]
++    ++ lib.optionals withSnowflakeAdapter [ harlequin-snowflake ];
+ 
+   pythonImportsCheck = [
+     "harlequin"
+@@ -120,6 +122,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     # declare at least one.
+     "test_spec_covers_every_installed_adapter"
+   ]
++  ++ lib.optionals withSnowflakeAdapter [
++    # snowflake-connector-python warns on stderr that pyarrow is newer than it
++    # supports, and this test parses the first lines of stderr.
++    "test_config_schema_writes_a_document_and_reads_no_file"
 +  ]
-+  ++ snowflake-connector-python.optional-dependencies.pandas;
-+
-+  # Circular dependency with harlequin
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Harlequin adapter for Snowflake";
-+    homepage = "https://github.com/tconbeer/harlequin-snowflake";
-+    changelog = "https://github.com/tconbeer/harlequin-snowflake/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ simon-andrews ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 61399e0c398d..e10b4d1d173d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7669,6 +7669,8 @@ self: super: with self; {
- 
-   harlequin-postgres = callPackage ../development/python-modules/harlequin-postgres { };
- 
-+  harlequin-snowflake = callPackage ../development/python-modules/harlequin-snowflake { };
-+
-   hass-client = callPackage ../development/python-modules/hass-client { };
- 
-   hass-nabucasa = callPackage ../development/python-modules/hass-nabucasa { };
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # Test seems to be failing because of concurrency issues
+     "test_a_second_client_waits_its_turn"
