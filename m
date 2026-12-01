@@ -1,65 +1,165 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] wine: enable build on aarch64-darwin
-Date: Tue, 01 Dec 2026 15:42:15 +0000
-Message-ID: <596152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] wine64: build with LLVM from Nixpkgs instead of a binary distribution
+Date: Tue, 01 Dec 2026 15:42:16 +0000
+Message-ID: <596152.patch.dcb50c41eaab@nixpkgs.nixlore.dev>
+In-Reply-To: <596152@nixpkgs.nixlore.dev>
+References: <596152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596152/commits/dcb50c41eaabcfa245889253cdf9451cba86cb0c
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201154215.2JsMzVeJFho72TFN_UhsCmJVLYVdkFG78cLeZkbNbqQ@z>
-
-This PR builds Wine for aarch64-darwin. This support has limitations. You must have a paid developer account or disable AMFI.
-
-I have a paid developer account, so I followed the [instructions on the Wine wiki](https://gitlab.winehq.org/wine/wine/-/wikis/MacOS-Building/ARM64-Provisioning-Profiles) to obtain a provisioning profile. I then performed the following steps:
-
-1. Copied the provisioning profile to `<wine>/lib/wine/aarch64-unix/wine.app/Contents/embedded.provisionprofile`; then
-2. Re-signed the `wine.app` bundle:
-    ```shell
-    $ codesign -s $developer_id -f --entitlements $plist_path/wine_arm64_entitlements.plist $wine_path/<wine>/lib/wine/aarch64-unix/wine.app
-    ```
-I was able to download and install the ARM64 Vulkan SDK. See below for its ARM64 Windows build of Vulkan Caps Viewer running on aarch64-darwin with KosmicKrisp.
-
-https://github.com/user-attachments/assets/0aa69216-ed13-41f8-8769-2da0145f5fbc
-
-Closes https://github.com/NixOS/nixpkgs/issues/524221
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261201154216.8dqlnYUfzW6Oc8ydqIfK_nJSh7iC6A4vTv9EX4rQgWA@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596152
-base-commit: 1b62caec864ee16c72122f833b35e183cbc7e85e
+ pkgs/applications/emulators/wine/base.nix     |   3 +
+ .../emulators/wine/llvm-mingw.nix             | 105 ++++++++++--------
+ 2 files changed, 60 insertions(+), 48 deletions(-)
+
+diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
+index 2e22b5077888..e02bb8a788b7 100644
+--- a/pkgs/applications/emulators/wine/base.nix
++++ b/pkgs/applications/emulators/wine/base.nix
+@@ -302,6 +302,9 @@ stdenv.mkDerivation (
+     # Just here to avoid rebuilds for now.
+     env.NIX_CFLAGS_COMPILE = "";
+ 
++    # Wine uses, e.g., `arm64ec-windows` instead of `arm64ec-w64-mingw32`, which causes tons of wrapper warnings.
++    env.NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING = stdenv.hostPlatform.isAarch64;
++
+     # Don't shrink the ELF RPATHs in order to keep the extra RPATH
+     # elements specified above.
+     dontPatchELF = true;
+diff --git a/pkgs/applications/emulators/wine/llvm-mingw.nix b/pkgs/applications/emulators/wine/llvm-mingw.nix
+index 78ce2530b964..9ee04f598806 100644
+--- a/pkgs/applications/emulators/wine/llvm-mingw.nix
++++ b/pkgs/applications/emulators/wine/llvm-mingw.nix
+@@ -1,69 +1,78 @@
+ {
+   lib,
++  buildEnv,
++  llvmPackages_23,
++  lndir,
++  pkgsCross,
+   stdenvNoCC,
+-  fetchurl,
+-  autoPatchelfHook,
+-  zlib,
+-  stdenv,
+ }:
+ 
+-# Used as a workaround for mingw-ucrt-aarch64.
+-# compiler-rt due to pthread.h not being found during cross-build.
+-
+ let
+-  version = "20260421";
++  mingwPkgsCross = [
++    pkgsCross.mingw-ucrt-i686-llvm
++    pkgsCross.mingw-ucrt-x86_64-llvm
++    pkgsCross.mingw-ucrt-aarch64
++    pkgsCross.mingw-ucrt-arm64ec
++  ];
+ 
+-  hostArch =
+-    if stdenv.hostPlatform.isAarch64 then
+-      "aarch64"
+-    else if stdenv.hostPlatform.isx86_64 then
+-      "x86_64"
+-    else
+-      throw "llvm-mingw: unsupported host platform ${stdenv.hostPlatform.system}";
++  mkSysroot =
++    cross:
++    let
++      # FIXME:  Using `llvmPackages_23` due to bugs in ARM64EC support. Once LLVM 23 is the default, use `llvmPackages`.
++      inherit (cross.llvmPackages_23) stdenv;
++      inherit (cross.windows) pthreads;
++      triple = cross.stdenv.hostPlatform.config;
++    in
++    buildEnv {
++      name = "${triple}-sysroot";
+ 
+-  hashes = {
+-    aarch64 = "sha256-6c+lqTKQy4Utxaa5DM3iVUA6YzMmSL4XFHDKPBrTeCg=";
+-    x86_64 = "sha256-+LjM53mv/qtHvK7Gzm6edosWYJSjZhI+9kstCzicwSE=";
+-  };
++      paths = [
++        pthreads
++        stdenv.cc
++        stdenv.cc.bintools
++        stdenv.cc.libc
++        stdenv.cc.libcxx
++      ];
++
++      pathsToLink = [
++        "/bin"
++        "/include"
++        "/lib"
++      ];
++      ignoreCollisions = true;
++    };
+ in
+ stdenvNoCC.mkDerivation {
+-  pname = "llvm-mingw-${hostArch}";
+-  inherit version;
++  pname = "llvm-mingw";
++  version = llvmPackages_23.release_version;
+ 
+-  src = fetchurl {
+-    url = "https://github.com/mstorsjo/llvm-mingw/releases/download/${version}/llvm-mingw-${version}-ucrt-ubuntu-22.04-${hostArch}.tar.xz";
+-    hash = hashes.${hostArch};
+-  };
+-
+-  nativeBuildInputs = [ autoPatchelfHook ];
+-  buildInputs = [
+-    (lib.getLib stdenv.cc.cc) # libstdc++
+-    zlib
+-  ];
++  strictDeps = true;
+ 
+-  dontConfigure = true;
+-  dontBuild = true;
++  nativeBuildInputs = [ lndir ];
+ 
+-  installPhase = ''
+-    runHook preInstall
++  sysroots = lib.listToAttrs (
++    map (pkgs: {
++      name = pkgs.stdenv.hostPlatform.config;
++      value = mkSysroot pkgs;
++    }) mingwPkgsCross
++  );
+ 
+-    mkdir -p $out
+-    cp -r * $out/
++  buildCommand = ''
++    mkdir -p "$out/bin"
++    for sysroot in "''${!sysroots[@]}"; do
++      mkdir -p "$out/$sysroot"
++      lndir ''${sysroots[$sysroot]} "$out/$sysroot"
++      mv "$out/$sysroot/bin"/$sysroot* "$out/bin"
++    done
+ 
+-    runHook postInstall
++    lndir ${llvmPackages_23.lld}/bin "$out/bin"
+   '';
+ 
+-  autoPatchelfIgnoreMissingDeps = [ "*.dll" ];
+-  dontStrip = true;
++  __structuredAttrs = true;
+ 
+   meta = {
+-    description = "LLVM/Clang/LLD-based mingw-w64 toolchain (prebuilt)";
+-    homepage = "https://github.com/mstorsjo/llvm-mingw";
+-    license = lib.licenses.zlib;
+-    platforms = [
+-      "aarch64-linux"
+-      "x86_64-linux"
+-    ];
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    description = "LLVM-based MinGW toolchain for building Wine";
++    inherit (llvmPackages_23.llvm.meta) license;
++    inherit (llvmPackages_23.llvm.meta) platforms;
+   };
+ }
