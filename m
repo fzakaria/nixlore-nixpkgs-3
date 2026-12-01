@@ -1,52 +1,47 @@
 From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rift-wm: 0.8.5 -> 0.9.0
-Date: Tue, 01 Dec 2026 06:09:26 +0000
-Message-ID: <595960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rift-wm: 0.8.5 -> 0.9.1
+Date: Tue, 01 Dec 2026 06:09:27 +0000
+Message-ID: <595960.patch.6bab5a5c793a@nixpkgs.nixlore.dev>
+In-Reply-To: <595960@nixpkgs.nixlore.dev>
+References: <595960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595960/commits/6bab5a5c793a221246ba35e7a328df78a7e5d207
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201060926.QjMyutw0JTd6bPjlXYyTgZyq8sgfIhoL_PPa1xRvGIU@z>
-
-https://github.com/acsandmann/rift/releases
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595960
-base-commit: 4050be55ab9c4cecbdb2cfa7c216a963e252056b
+ pkgs/by-name/ri/rift-wm/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ri/rift-wm/package.nix b/pkgs/by-name/ri/rift-wm/package.nix
+index c08c97c5e3b5..6e5cb122d492 100644
+--- a/pkgs/by-name/ri/rift-wm/package.nix
++++ b/pkgs/by-name/ri/rift-wm/package.nix
+@@ -8,21 +8,21 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rift-wm";
+-  version = "0.8.5";
++  version = "0.9.1";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "acsandmann";
+     repo = "rift";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5DBFfe4WIbFRg1hCg61h33QMvORrLkA6iHBSmUA2LJo=";
++    hash = "sha256-4r1WSsI16u58+9XHuS/JkMiaUIsK4DQb9c0WVzqk9So=";
+   };
+ 
+   nativeBuildInputs = [
+     apple-sdk
+   ];
+ 
+-  cargoHash = "sha256-UbXSHPfv69Pq7X/JWAwK4mf2Kx9Reap35ubgUzKrnME=";
++  cargoHash = "sha256-vf4cyhM9WmXlXr8smqj2NQTL0MF0+X2gGbaPWVhaEv4=";
+   useNextest = true; # CI uses nextest.
+ 
+   passthru.updateScript = nix-update-script { };
