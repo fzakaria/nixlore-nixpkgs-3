@@ -1,17 +1,27 @@
-From: "KingRocco21" <KingRocco21@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: basalt-monado
-Date: Thu, 31 Dec 2026 19:19:41 +0000
-Message-ID: <607493.c8263332211@nixpkgs.nixlore.dev>
-In-Reply-To: <607493@nixpkgs.nixlore.dev>
-References: <607493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] glib-networking: 2.90.0 -> 2.90.1
+Date: Tue, 01 Dec 2026 13:40:45 +0000
+Message-ID: <596109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/607493#issuecomment-8263332211
-X-GitHub-Login: KingRocco21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596109
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261201134045.LSe7ktVNlJp_XTdqkfU2svraONSwEO7TqYLnBlLmQo4@z>
 
-> It mentions here that its an issue with nixpkgs, so im not really sure what exactly needs to be done by who, but just updating the actual package is unlikely to be the fix.
+Bot-based backport to `staging-26.11`, triggered by a label in #594405.
 
-Sorry, I think I confused myself by testing [#583820](https://github.com/NixOS/nixpkgs/pull/583820) while simultaneously testing an older version of nixpkgs. I reopened the upstream issue with your analysis.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+Security tracker issue: https://github.com/NixOS/nixpkgs/issues/581362
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596109
+base-commit: aae4d7b3a36980314b4b8deebae55f90e63e4014
