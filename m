@@ -1,16 +1,24 @@
-From: "cornservant" <cornservant@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] tracy: 0.13.1 -> {0.14.1, 0.15.1}
-Date: Mon, 30 Nov 2026 16:04:21 +0000
-Message-ID: <590887.c7284067397@nixpkgs.nixlore.dev>
-In-Reply-To: <590887@nixpkgs.nixlore.dev>
-References: <590887@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 17:03:08 +0000
+Message-ID: <590887.rc4757846256@nixpkgs.nixlore.dev>
+In-Reply-To: <590887.patch.2af51c01bac8@nixpkgs.nixlore.dev>
+References: <590887@nixpkgs.nixlore.dev> <590887.patch.2af51c01bac8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590887#issuecomment-7284067397
-X-GitHub-Login: cornservant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590887#discussion_r4757846256
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261130160421.eAVlkhZTeFtzGH-I8D5PiQNL8x1vriGTplrriQWuNs0@z>
+Message-ID: <20261201170308.fkhh-7vdSkN7pjfPyI1I7lYdtwhfAE--sm0Af9RUUTE@z>
 
-Tracy 0.14 and 0.15 can be built using usearch from nixpkgs now, thanks to @SuperSandro2000
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1813,9 +1813,9 @@ with pkgs;
+>    tsm-client-withGui = callPackage ../by-name/ts/tsm-client/package.nix { enableGui = true; };
+>  
+>    inherit (callPackages ../by-name/tr/tracy/package-versions.nix { })
+> -    tracy_0_11
+> -    tracy_0_12
+
+Shouldnt these deprecations come with their corresponding `throw`s?
