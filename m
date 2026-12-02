@@ -1,104 +1,93 @@
-From: "ccicnce113424" <ccicnce113424@gmail.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svt-av1-hdr: 4.3.1 -> 4.3.2
-Date: Sat, 02 Jan 2027 08:33:32 +0000
-Message-ID: <610487.patch.e0c5630f75a9@nixpkgs.nixlore.dev>
-In-Reply-To: <610487@nixpkgs.nixlore.dev>
-References: <610487@nixpkgs.nixlore.dev>
+Subject: Tracking: Packages depending on `mpv` that should depend on `mpv-unwrapped` instead
+Date: Wed, 02 Dec 2026 08:23:02 +0000
+Message-ID: <596480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610487/commits/e0c5630f75a95e747b356c26ad89452d82d3e66f
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596480
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261202082302.5rb56DKIp8sXAnbJQuH_Ovumvn6kK7ScwQbaba7Hijk@z>
+
+There are many packages that depend on `mpv` but should depend on `mpv-unwrapped` instead. Using `mpv-unwrapped` has the benefit of smaller closure size and less rebuilds, mainly because it does not depend on `yt-dlp`. The expected reduction in closure size is about 240 MiB for each affected package that does not already depend on `yt-dlp`.
+
+Here is a list of packages that I believe should make the change:
+
+- [ ] `ani-cli`
+- [ ] `bluebubbles` #596758
+- [x] `celluloid` #463164
+- [ ] `castero`
+- [ ] `cine` #604821
+- [ ] `cplay-ng` #609725
+- [ ] `curseradio`
+- [ ] `delfin` #596752
+- [ ] `dmlive`
+- [x] `feishin` #495910
+- [ ] `ff2mpv`
+- [ ] `gophertube`
+- [ ] `gonic`
+- [ ] `hydrus`
+- [ ] `hypnotix`
+- [ ] `invidtui`
+- [ ] `jellytui`
+- [x] `jellyfin-mpv-shim` #596761
+- [ ] `jellyfin-tui`
+- [ ] `jftui`
+- [ ] `kdePackages.kalarm`
+- [ ] `kikoplay`
+- [ ] `klipperscreen`
+- [ ] `linux-wallpaperengine`
+- [ ] `losange`
+- [x] `memento` #597292
+- [ ] `minitube`
+- [ ] `mov-cli`
+- [ ] `mpc-qt`
+- [ ] `mpvpaper`
+- [ ] `photoqt`
+- [ ] `pipe-viewer`
+- [ ] `previewqt`
+- [ ] `python3Packages.mpv`
+- [ ] `python3Packages.python-mpv-jsonipc`
+- [ ] `qimgv`
+- [ ] `qtgreet`
+- [ ] `radio-cli`
+- [ ] `radioboat`
+- [ ] `simple-live-app`
+- [ ] `stremio-linux-shell`
+- [ ] `somafm-cli`
+- [ ] `switchfin`
+- [ ] `tplay`
+- [ ] `vidcutter`
+- [ ] `wtwitch`
+- [ ] `ytfzf`
+- [ ] `ytui-music`
+
+Packages that already depend on `yt-dlp` in addition to `mpv` (they benefit very little in terms of closure sizes) are:
+
+- `ani-cli`
+- `gophertube`
+- `hypnotix`
+- `invidtui`
+- `memento`
+- `pipe-viewer`
+- `ytfzf`
+- `ytui-music`
+
+Packages that depend on `mpv` but does not have it in the closure (they do no benefit at all in terms of closure sizes) are:
+
+- `ff2mpv`: `mpv` is only a build input
+- `jftui`: only `libmpv` enters the closure
+- `python3Packages.python-mpv-jsonipc`: `mpv` is only a test input
+
+Packages that depend on `mpv` but should not depend on `mpv-unwrapped`:
+
+- `ff2mpv-go`: relies on the wrapper
+- `svp`: overrides the wrapper
+- `youtube-tui`: relies on the wrapper
+
+The change is easy to make: simply replacing `mpv` with `mpv-unwrapped` should work. For each package in the list, this is simply a 2-line diff.
 
 ---
- pkgs/by-name/sv/svt-av1-hdr/package.nix | 43 +++++++++++++------------
- 1 file changed, 23 insertions(+), 20 deletions(-)
-
-diff --git a/pkgs/by-name/sv/svt-av1-hdr/package.nix b/pkgs/by-name/sv/svt-av1-hdr/package.nix
-index 3dddfdac0762..e7812d3c3939 100644
---- a/pkgs/by-name/sv/svt-av1-hdr/package.nix
-+++ b/pkgs/by-name/sv/svt-av1-hdr/package.nix
-@@ -4,45 +4,43 @@
-   fetchFromGitHub,
-   cmake,
-   pkg-config,
-+  ninja,
-   yasm,
--  cpuinfo,
-   libdovi,
-   hdr10plus,
--  nix-update-script,
-+  gitUpdater,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "svt-av1-hdr";
--  version = "4.3.1";
-+  version = "4.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "juliobbv-p";
-     repo = "svt-av1-hdr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GmTXVO6otyhUtpvlwwWn4eWWwcvS7ba86vn+AN0qovk=";
-+    hash = "sha256-0lGlUFHb8k1KAr8V9jIipn6m63o5x5DSoa2CmCTfEYo=";
-   };
- 
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-   strictDeps = true;
-   __structuredAttrs = true;
- 
-   cmakeBuildType = "Release";
- 
--  cmakeFlags =
--    lib.mapAttrsToList
--      (
--        n: v:
--        lib.cmakeOptionType (builtins.typeOf v) n (
--          if builtins.isBool v then lib.boolToString v else toString v
--        )
--      )
--      {
--        LIBDOVI_FOUND = true;
--        LIBHDR10PLUS_RS_FOUND = true;
--      };
-+  cmakeFlags = [
-+    (lib.cmakeBool "LIBDOVI_FOUND" true)
-+    (lib.cmakeBool "LIBHDR10PLUS_RS_FOUND" true)
-+  ];
- 
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-+    ninja
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isx86_64 [
-     yasm
-@@ -51,12 +49,17 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     libdovi
-     hdr10plus
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isx86_64 [
--    cpuinfo
-   ];
- 
--  passthru.updateScript = nix-update-script { };
-+  # CMake LTO check
-+  preConfigure = ''
-+    prependToVar cmakeFlags "-DCMAKE_C_COMPILER_AR=$(command -v $AR)"
-+    prependToVar cmakeFlags "-DCMAKE_C_COMPILER_RANLIB=$(command -v $RANLIB)"
-+    prependToVar cmakeFlags "-DCMAKE_CXX_COMPILER_AR=$(command -v $AR)"
-+    prependToVar cmakeFlags "-DCMAKE_CXX_COMPILER_RANLIB=$(command -v $RANLIB)"
-+  '';
-+
-+  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
- 
-   meta = {
-     homepage = "https://github.com/juliobbv-p/svt-av1-hdr";
+GitHub: https://github.com/NixOS/nixpkgs/issues/596480
