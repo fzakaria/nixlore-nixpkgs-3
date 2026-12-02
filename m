@@ -1,32 +1,342 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fetchurl: Add resumable flag
-Date: Fri, 27 Nov 2026 09:10:37 +0000
-Message-ID: <589505.c7214369010@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2026 03:08:44 +0000
+Message-ID: <589505.c7333581633@nixpkgs.nixlore.dev>
 In-Reply-To: <589505@nixpkgs.nixlore.dev>
 References: <589505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589505#issuecomment-7214369010
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589505#issuecomment-7333581633
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127091037.jAeNwUhW7JqRxuoQlf1XcLP9PEuVgtt1pDqhKIaJr90@z>
+Message-ID: <20261202030844.I2uw3zHeHUnAyTQ8TQ5omTOz9kgywMawsCmPdkYKNJk@z>
 
-> So about the checkboxes up top. Should I just leave the ones that are not relevant unchecked or check them?
+## :x: `nixpkgs-review` result
 
-Most people leave them unchecked. If it's not reasonably obvious why you've left something unchecked, I like to add a note (in italic after the existing text and/or in a sub-bullet) explaining why, but that's not at all required.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-The aim of the checkboxes, at least as they're used here, is for people to see what you've done and therefore whether there are things they should be particularly thinking about, not as a comprehensive list of what needs to be done.
+Command: `nixpkgs-review pr 589505`
+Commit: [`4b6d66e037ffe6ebc5fbd6237185704c887d1b30`](https://github.com/NixOS/nixpkgs/commit/4b6d66e037ffe6ebc5fbd6237185704c887d1b30) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4b6d66e037ffe6ebc5fbd6237185704c887d1b30..pull/589505/head))
+Merge: [`144a3900a1e368ff137a0e70f475b08a980124f2`](https://github.com/NixOS/nixpkgs/commit/144a3900a1e368ff137a0e70f475b08a980124f2)
 
-> And what do I do about e.g. the linux-aarch64 checkbox? I don't have such a system. I also don't believe, that the changes are different across different systems.
+Triggered by @Sped0n (197479310)
+Logs: https://github.com/Sped0n/nixpkgs-review-gha/actions/runs/46799453363/attempts/1
 
-That's absolutely fine, and is one of the most common reasons for leaving checkboxes unchecked. If I'm reviewing a PR and I think it's particularly likely to affect a particular platform, or there's particular risk to a particular platform, seeing that the PR author hasn't been able to test it is useful for me to know what I should be thinking about.
+---
+### `x86_64-linux`
+:x: 3 packages failed to build:
 
-> Also is there a way to run all nixos tests with one command? The documentation about that is a little meh.
+- tests.fetchRepoProject.manifest-demo-by-rev
+- tests.fetchRepoProject.sel4test-by-tag
+- tests.fetchRepoProject.sel4test-manifestName
+:white_check_mark: 94 packages built:
 
-In theory, `nix-build -A nixosTests <path-to-nixpkgs-checkout>`.
+- tests.fetchFirefoxAddon.simple (tests.fetchFirefoxAddon.overridden-source)
+- tests.fetchFromBitbucket.withEncodedWhitespace
+- tests.fetchFromBitbucket.withEncodedWhitespaceGit
+- tests.fetchFromBitbucket.withoutWhitespace
+- tests.fetchFromGitHub.describe-tag
+- tests.fetchFromGitHub.dumb-http-signed-tag
+- tests.fetchFromGitHub.fetchTags
+- tests.fetchFromGitHub.leave-git
+- tests.fetchFromGitHub.overrideAttrs-rev
+- tests.fetchFromGitHub.overrideAttrs-tag
+- tests.fetchFromGitHub.rootDir
+- tests.fetchFromGitHub.simple
+- tests.fetchFromGitHub.simple-tag
+- tests.fetchFromGitHub.sparseCheckout
+- tests.fetchFromGitHub.sparseCheckoutNonConeMode
+- tests.fetchFromGitHub.submodule-deep
+- tests.fetchFromGitHub.submodule-leave-git
+- tests.fetchFromGitHub.submodule-leave-git-deep
+- tests.fetchFromGitHub.submodule-simple
+- tests.fetchFromHuggingFace.rootDir
+- tests.fetchFromHuggingFace.simple
+- tests.fetchNextcloudApp.simple-sha256
+- tests.fetchNextcloudApp.simple-sha512
+- tests.fetchgit.collect-rev
+- tests.fetchgit.describe-tag
+- tests.fetchgit.dumb-http-signed-tag
+- tests.fetchgit.fetchTags
+- tests.fetchgit.leave-git
+- tests.fetchgit.prefetch-git-no-add-path
+- tests.fetchgit.rootDir
+- tests.fetchgit.simple
+- tests.fetchgit.simple-tag
+- tests.fetchgit.sparseCheckout
+- tests.fetchgit.sparseCheckoutNonConeMode
+- tests.fetchgit.submodule-deep
+- tests.fetchgit.submodule-leave-git
+- tests.fetchgit.submodule-leave-git-deep
+- tests.fetchgit.submodule-revision-count
+- tests.fetchgit.submodule-simple
+- tests.fetchgit.withGitConfig
+- tests.fetchpatch.decode
+- tests.fetchpatch.fileWithApostrophe
+- tests.fetchpatch.fileWithSpace
+- tests.fetchpatch.full
+- tests.fetchpatch.hunks
+- tests.fetchpatch.relative
+- tests.fetchpatch.simple
+- tests.fetchpatch2.decode
+- tests.fetchpatch2.fileWithApostrophe
+- tests.fetchpatch2.fileWithSpace
+- tests.fetchpatch2.full
+- tests.fetchpatch2.hunks
+- tests.fetchpatch2.relative
+- tests.fetchpatch2.simple
+- tests.fetchurl.flag-appending-curlOpts
+- tests.fetchurl.flag-appending-curlOptsEnv
+- tests.fetchurl.flag-appending-curlOptsList
+- tests.fetchurl.flag-appending-netrcPhase-curlOpts
+- tests.fetchurl.flag-appending-netrcPhase-curlOptsList
+- tests.fetchurl.hashedMirrors
+- tests.fetchurl.hashedMirrorsFromEnv
+- tests.fetchurl.header
+- tests.fetchurl.multipleHashedMirrors
+- tests.fetchurl.no-skipPostFetch
+- tests.fetchurl.showURLs-urls-mirrors
+- tests.fetchurl.urls-env-mirrors
+- tests.fetchurl.urls-mirrors
+- tests.fetchurl.urls-simple
+- tests.fetchzip.hiddenDir
+- tests.fetchzip.postFetch
+- tests.fetchzip.simple
+- tests.go.goModules.deleteVendor
+- tests.go.goModules.env
+- tests.go.goModules.modPostBuild
+- tests.go.goModules.modRoot
+- tests.go.goModules.overrideModAttrs
+- tests.go.goModules.patches
+- tests.go.goModules.proxyVendor
+- tests.go.goModules.proxyVendor-modRoot
+- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
+- tests.pnpm.pnpm-workspaces.legacy
+- tests.pnpm.pnpm-workspaces.structured
+- tests.pnpm.pnpm_11_v4
+- tests.pnpm.pnpm_12_v4
+- tests.pnpm.pnpm_12_v5
+- tests.pnpm.pnpm_12_v5_gvs
+- tests.prefer-remote-fetch.fetchFromGitHub
+- tests.prefer-remote-fetch.fetchgit
+- tests.prefer-remote-fetch.fetchurl
+- tests.prefer-remote-fetch.fetchzip
+- tests.testers.runCommand.bork
+- tests.testers.runCommand.dns-resolution
+- tests.pnpm.pnpm-fixup-state-db
+- tests.haskell.cabalSdist.localHasNoDirectReference
 
-In practice, it's not documented because it's not something you want to do or something that is ever likely to work without a significant amount of care. There are a lot of tests, including plenty that spin up several virtual machines and do some fairly chunky work, so trying to run them all is a pretty big endeavour.
+---
+### `aarch64-linux`
+:x: 3 packages failed to build:
 
-I'd only expect to see someone running specific NixOS tests that are related to their PR, e.g. if you were updating the Syncthing NixOS module, it'd be good to run the Syncthing NixOS tests. But even then it's not a requirement. If I were reviewing a Syncthing PR that hadn't run the tests, I wouldn't merge it myself until I'd run them myself, and that might mean it'd take longer to get merged, but I'd still be willing to merge it.
+- tests.fetchRepoProject.manifest-demo-by-rev
+- tests.fetchRepoProject.sel4test-by-tag
+- tests.fetchRepoProject.sel4test-manifestName
+:white_check_mark: 94 packages built:
+
+- tests.fetchFirefoxAddon.simple (tests.fetchFirefoxAddon.overridden-source)
+- tests.fetchFromBitbucket.withEncodedWhitespace
+- tests.fetchFromBitbucket.withEncodedWhitespaceGit
+- tests.fetchFromBitbucket.withoutWhitespace
+- tests.fetchFromGitHub.describe-tag
+- tests.fetchFromGitHub.dumb-http-signed-tag
+- tests.fetchFromGitHub.fetchTags
+- tests.fetchFromGitHub.leave-git
+- tests.fetchFromGitHub.overrideAttrs-rev
+- tests.fetchFromGitHub.overrideAttrs-tag
+- tests.fetchFromGitHub.rootDir
+- tests.fetchFromGitHub.simple
+- tests.fetchFromGitHub.simple-tag
+- tests.fetchFromGitHub.sparseCheckout
+- tests.fetchFromGitHub.sparseCheckoutNonConeMode
+- tests.fetchFromGitHub.submodule-deep
+- tests.fetchFromGitHub.submodule-leave-git
+- tests.fetchFromGitHub.submodule-leave-git-deep
+- tests.fetchFromGitHub.submodule-simple
+- tests.fetchFromHuggingFace.rootDir
+- tests.fetchFromHuggingFace.simple
+- tests.fetchNextcloudApp.simple-sha256
+- tests.fetchNextcloudApp.simple-sha512
+- tests.fetchgit.collect-rev
+- tests.fetchgit.describe-tag
+- tests.fetchgit.dumb-http-signed-tag
+- tests.fetchgit.fetchTags
+- tests.fetchgit.leave-git
+- tests.fetchgit.prefetch-git-no-add-path
+- tests.fetchgit.rootDir
+- tests.fetchgit.simple
+- tests.fetchgit.simple-tag
+- tests.fetchgit.sparseCheckout
+- tests.fetchgit.sparseCheckoutNonConeMode
+- tests.fetchgit.submodule-deep
+- tests.fetchgit.submodule-leave-git
+- tests.fetchgit.submodule-leave-git-deep
+- tests.fetchgit.submodule-revision-count
+- tests.fetchgit.submodule-simple
+- tests.fetchgit.withGitConfig
+- tests.fetchpatch.decode
+- tests.fetchpatch.fileWithApostrophe
+- tests.fetchpatch.fileWithSpace
+- tests.fetchpatch.full
+- tests.fetchpatch.hunks
+- tests.fetchpatch.relative
+- tests.fetchpatch2.decode
+- tests.fetchpatch2.fileWithApostrophe
+- tests.fetchpatch2.fileWithSpace
+- tests.fetchpatch2.full
+- tests.fetchpatch2.hunks
+- tests.fetchpatch2.relative
+- tests.fetchpatch2.simple
+- tests.fetchurl.flag-appending-curlOpts
+- tests.fetchurl.flag-appending-curlOptsEnv
+- tests.fetchurl.flag-appending-curlOptsList
+- tests.fetchurl.flag-appending-netrcPhase-curlOpts
+- tests.fetchurl.flag-appending-netrcPhase-curlOptsList
+- tests.fetchurl.hashedMirrors
+- tests.fetchurl.hashedMirrorsFromEnv
+- tests.fetchurl.header
+- tests.fetchurl.multipleHashedMirrors
+- tests.fetchurl.no-skipPostFetch
+- tests.fetchurl.showURLs-urls-mirrors
+- tests.fetchurl.urls-env-mirrors
+- tests.fetchurl.urls-mirrors
+- tests.fetchurl.urls-simple
+- tests.fetchzip.hiddenDir
+- tests.fetchzip.postFetch
+- tests.fetchzip.simple
+- tests.go.goModules.deleteVendor
+- tests.go.goModules.env
+- tests.go.goModules.modPostBuild
+- tests.go.goModules.modRoot
+- tests.go.goModules.overrideModAttrs
+- tests.go.goModules.patches
+- tests.go.goModules.proxyVendor
+- tests.go.goModules.proxyVendor-modRoot
+- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
+- tests.pnpm.pnpm-fixup-state-db
+- tests.pnpm.pnpm-workspaces.legacy
+- tests.pnpm.pnpm-workspaces.structured
+- tests.pnpm.pnpm_11_v4
+- tests.pnpm.pnpm_12_v4
+- tests.pnpm.pnpm_12_v5
+- tests.pnpm.pnpm_12_v5_gvs
+- tests.prefer-remote-fetch.fetchFromGitHub
+- tests.prefer-remote-fetch.fetchgit
+- tests.prefer-remote-fetch.fetchurl
+- tests.prefer-remote-fetch.fetchzip
+- tests.testers.runCommand.bork
+- tests.testers.runCommand.dns-resolution
+- tests.fetchpatch.simple
+- tests.haskell.cabalSdist.localHasNoDirectReference
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 3 packages failed to build:
+
+- tests.pnpm.pnpm-workspaces.legacy
+- tests.pnpm.pnpm-workspaces.structured
+- tests.pnpm.pnpm_12_v4
+:white_check_mark: 95 packages built:
+
+- tests.fetchFirefoxAddon.simple (tests.fetchFirefoxAddon.overridden-source)
+- tests.fetchFromBitbucket.withEncodedWhitespace
+- tests.fetchFromBitbucket.withEncodedWhitespaceGit
+- tests.fetchFromBitbucket.withoutWhitespace
+- tests.fetchFromGitHub.describe-tag
+- tests.fetchFromGitHub.dumb-http-signed-tag
+- tests.fetchFromGitHub.fetchTags
+- tests.fetchFromGitHub.leave-git
+- tests.fetchFromGitHub.overrideAttrs-rev
+- tests.fetchFromGitHub.overrideAttrs-tag
+- tests.fetchFromGitHub.rootDir
+- tests.fetchFromGitHub.simple
+- tests.fetchFromGitHub.simple-tag
+- tests.fetchFromGitHub.sparseCheckout
+- tests.fetchFromGitHub.sparseCheckoutNonConeMode
+- tests.fetchFromGitHub.submodule-deep
+- tests.fetchFromGitHub.submodule-leave-git
+- tests.fetchFromGitHub.submodule-leave-git-deep
+- tests.fetchFromGitHub.submodule-simple
+- tests.fetchFromHuggingFace.rootDir
+- tests.fetchFromHuggingFace.simple
+- tests.fetchNextcloudApp.simple-sha256
+- tests.fetchNextcloudApp.simple-sha512
+- tests.fetchRepoProject.manifest-demo-by-rev
+- tests.fetchRepoProject.sel4test-by-tag
+- tests.fetchRepoProject.sel4test-manifestName
+- tests.fetchgit.collect-rev
+- tests.fetchgit.describe-tag
+- tests.fetchgit.dumb-http-signed-tag
+- tests.fetchgit.fetchTags
+- tests.fetchgit.leave-git
+- tests.fetchgit.prefetch-git-no-add-path
+- tests.fetchgit.rootDir
+- tests.fetchgit.simple
+- tests.fetchgit.simple-tag
+- tests.fetchgit.sparseCheckout
+- tests.fetchgit.sparseCheckoutNonConeMode
+- tests.fetchgit.submodule-deep
+- tests.fetchgit.submodule-leave-git
+- tests.fetchgit.submodule-leave-git-deep
+- tests.fetchgit.submodule-revision-count
+- tests.fetchgit.submodule-simple
+- tests.fetchgit.withGitConfig
+- tests.fetchpatch.decode
+- tests.fetchpatch.fileWithApostrophe
+- tests.fetchpatch.fileWithSpace
+- tests.fetchpatch.full
+- tests.fetchpatch.hunks
+- tests.fetchpatch.relative
+- tests.fetchpatch.simple
+- tests.fetchpatch2.decode
+- tests.fetchpatch2.fileWithApostrophe
+- tests.fetchpatch2.fileWithSpace
+- tests.fetchpatch2.full
+- tests.fetchpatch2.hunks
+- tests.fetchpatch2.relative
+- tests.fetchpatch2.simple
+- tests.fetchurl.flag-appending-curlOpts
+- tests.fetchurl.flag-appending-curlOptsEnv
+- tests.fetchurl.flag-appending-curlOptsList
+- tests.fetchurl.flag-appending-netrcPhase-curlOpts
+- tests.fetchurl.flag-appending-netrcPhase-curlOptsList
+- tests.fetchurl.hashedMirrors
+- tests.fetchurl.hashedMirrorsFromEnv
+- tests.fetchurl.header
+- tests.fetchurl.multipleHashedMirrors
+- tests.fetchurl.no-skipPostFetch
+- tests.fetchurl.showURLs-urls-mirrors
+- tests.fetchurl.urls-env-mirrors
+- tests.fetchurl.urls-mirrors
+- tests.fetchurl.urls-simple
+- tests.fetchzip.hiddenDir
+- tests.fetchzip.postFetch
+- tests.fetchzip.simple
+- tests.go.goModules.deleteVendor
+- tests.go.goModules.env
+- tests.go.goModules.modPostBuild
+- tests.go.goModules.modRoot
+- tests.go.goModules.overrideModAttrs
+- tests.go.goModules.patches
+- tests.go.goModules.proxyVendor
+- tests.go.goModules.proxyVendor-modRoot
+- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
+- tests.haskell.cabalSdist.localHasNoDirectReference
+- tests.pnpm.pnpm-fixup-state-db
+- tests.pnpm.pnpm_11_v4
+- tests.pnpm.pnpm_12_v5
+- tests.pnpm.pnpm_12_v5_gvs
+- tests.prefer-remote-fetch.fetchFromGitHub
+- tests.prefer-remote-fetch.fetchgit
+- tests.prefer-remote-fetch.fetchurl
+- tests.prefer-remote-fetch.fetchzip
+- tests.testers.runCommand.bork
+- tests.testers.runCommand.dns-resolution
+- tests.testers.runCommand.nonDefault-hash
