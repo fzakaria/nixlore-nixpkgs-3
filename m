@@ -1,12 +1,12 @@
 From: "flouffy0" <louisquentin.pa.noe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python3Packages.quadrants: init at 1.4.0
-Date: Wed, 02 Dec 2026 21:10:12 +0000
-Message-ID: <596808.patch.84f93318d441@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python3Packages.coacd: init at 1.0.14
+Date: Wed, 02 Dec 2026 21:10:13 +0000
+Message-ID: <596808.patch.d52257ac2704@nixpkgs.nixlore.dev>
 In-Reply-To: <596808@nixpkgs.nixlore.dev>
 References: <596808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596808/commits/84f93318d441f14ce9f017f752ac0de5c2dc3b5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596808/commits/d52257ac2704aa80f0a8d4b5f4d522308875251a
 X-GitHub-Login: flouffy0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,122 +14,92 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (DeepSeek V4.1 Flash 1017)
 ---
- .../python-modules/quadrants/default.nix      | 95 +++++++++++++++++++
+ .../python-modules/coacd/default.nix          | 65 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 97 insertions(+)
- create mode 100644 pkgs/development/python-modules/quadrants/default.nix
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/coacd/default.nix
 
-diff --git a/pkgs/development/python-modules/quadrants/default.nix b/pkgs/development/python-modules/quadrants/default.nix
+diff --git a/pkgs/development/python-modules/coacd/default.nix b/pkgs/development/python-modules/coacd/default.nix
 new file mode 100644
-index 000000000000..5a31aaf533d2
+index 000000000000..2e8c0cdc891a
 --- /dev/null
-+++ b/pkgs/development/python-modules/quadrants/default.nix
-@@ -0,0 +1,95 @@
++++ b/pkgs/development/python-modules/coacd/default.nix
+@@ -0,0 +1,65 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
-+  python,
 +  stdenv,
 +  autoPatchelfHook,
++  zlib,
 +  numpy,
-+  colorama,
-+  cffi,
-+  dill,
-+  pydantic,
-+  rich,
-+  setuptools,
 +}:
 +
 +let
-+  # quadrants is a Taichi fork that only publishes manylinux wheels; there is
-+  # no source distribution. See https://pypi.org/project/quadrants/#files
-+  interpreter = "cp${lib.replaceStrings [ "." ] [ "" ] python.pythonVersion}";
-+
-+  supportedInterpreters = [
-+    "cp312"
-+    "cp313"
-+    "cp314"
-+  ];
-+
-+  wheelPlatforms = {
-+    x86_64-linux = "manylinux_2_27_x86_64.manylinux_2_28_x86_64";
-+    aarch64-linux = "manylinux_2_27_aarch64.manylinux_2_34_aarch64";
-+  };
-+
-+  hashes = {
++  # coacd is published as an abi3 wheel for CPython >= 3.9, one per platform.
++  # See https://pypi.org/project/coacd/#files
++  sources = {
 +    x86_64-linux = {
-+      cp312 = "sha256-hE1gqtzM2JR8j9FMn6JZMqsqquN8ClKlQia14cr+qsU=";
-+      cp313 = "sha256-EAuHGzFMRJ9PFq8dLpBwFxmUiRxGPDsaeSi3VZ8Mkek=";
-+      cp314 = "sha256-aREgsQ4QG+ILL1KGoKoxM1/9qNUI2NCRAPLdxp9MMRk=";
++      platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
++      hash = "sha256-bBNbcXrwllI7vr8f2NMm6JUMAkI3/pgGrUbe3YtMMfA=";
 +    };
 +    aarch64-linux = {
-+      cp312 = "sha256-9dAPUvj7R+F9Hmd1+mO67/eC5tgc/ukiFI2owSry7gQ=";
-+      cp313 = "sha256-CbO8g+fcwL5gfQf3kWJddf9u8WvjCI6UBOlJA8CtG8k=";
-+      cp314 = "sha256-N/zkvsBgDsdko9wkzFSxl/ZmjIYvutc2nUjVk6wQLZY=";
++      platform = "manylinux_2_17_aarch64.manylinux2014_aarch64";
++      hash = "sha256-EkKUH8nUnrywNoxo8xyG4ni5pvGiVdEdovFmh5fiYm4=";
 +    };
 +  };
 +
-+  wheelPlatform = wheelPlatforms.${stdenv.hostPlatform.system} or null;
-+
-+  supported = wheelPlatform != null && builtins.elem interpreter supportedInterpreters;
++  source = sources.${stdenv.hostPlatform.system} or null;
 +in
 +buildPythonPackage (finalAttrs: {
-+  pname = "quadrants";
-+  version = "1.4.0";
++  pname = "coacd";
++  version = "1.0.14";
 +  format = "wheel";
 +
-+  # Upstream ships no wheel for Python < 3.12 or outside these two Linux
-+  # platforms.
-+  disabled = !supported;
++  # Upstream ships no wheel outside these two Linux platforms.
++  disabled = source == null;
 +
 +  src =
-+    if supported then
++    if source != null then
 +      fetchPypi {
 +        inherit (finalAttrs) pname version;
 +        format = "wheel";
-+        dist = interpreter;
-+        python = interpreter;
-+        abi = interpreter;
-+        platform = wheelPlatform;
-+        hash = hashes.${stdenv.hostPlatform.system}.${interpreter};
++        dist = "cp39";
++        python = "cp39";
++        abi = "abi3";
++        inherit (source) platform hash;
 +      }
 +    else
 +      null;
 +
 +  nativeBuildInputs = [ autoPatchelfHook ];
 +
-+  dependencies = [
-+    numpy
-+    colorama
-+    cffi
-+    dill
-+    pydantic
-+    rich
-+    setuptools
-+  ];
++  buildInputs = [ zlib ];
 +
-+  pythonImportsCheck = [ "quadrants" ];
++  dependencies = [ numpy ];
++
++  pythonImportsCheck = [ "coacd" ];
 +
 +  meta = {
-+    description = "Compiler for high-performance physics simulation, forked from Taichi";
-+    homepage = "https://github.com/Genesis-Embodied-AI/quadrants";
-+    license = lib.licenses.asl20;
++    description = "Approximate convex decomposition for 3D meshes with collision-aware concavity and tree search";
++    homepage = "https://github.com/colin97/CoACD";
++    license = lib.licenses.mit;
++    mainProgram = "coacd";
 +    maintainers = [ lib.maintainers.flouffy0 ];
 +    platforms = lib.platforms.linux;
 +    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 994f8d0ca5dc..2033979fb270 100644
+index 2033979fb270..1ff913c29782 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18182,6 +18182,8 @@ self: super: with self; {
+@@ -3427,6 +3427,8 @@ self: super: with self; {
  
-   quadprog = callPackage ../development/python-modules/quadprog { };
+   co2signal = callPackage ../development/python-modules/co2signal { };
  
-+  quadrants = callPackage ../development/python-modules/quadrants { };
++  coacd = callPackage ../development/python-modules/coacd { };
 +
-   qualysclient = callPackage ../development/python-modules/qualysclient { };
+   coal = callPackage ../development/python-modules/coal { inherit (pkgs) coal; };
  
-   quandl = callPackage ../development/python-modules/quandl { };
+   coapthon3 = callPackage ../development/python-modules/coapthon3 { };
