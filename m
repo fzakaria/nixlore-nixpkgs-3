@@ -1,47 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ConnorNelson" <ConnorNelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xremap: 0.15.20 -> 0.15.21
-Date: Wed, 16 Dec 2026 07:33:48 +0000
-Message-ID: <603093.patch.e0f5a2ffbf87@nixpkgs.nixlore.dev>
-In-Reply-To: <603093@nixpkgs.nixlore.dev>
-References: <603093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghidra-extensions.kuna: init at 1.1000
+Date: Wed, 02 Dec 2026 17:40:44 +0000
+Message-ID: <596723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603093/commits/e0f5a2ffbf879c4f3f1afce25dfeb9f603199fd1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596723
+X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261202174044.IN7F6ekXpWfT_6Z6V2M3pnyY_z8eyhUFM-XFHW8lmjQ@z>
+
+Adds Kuna as an optional decompiler backend for Ghidra.
+
+AI disclosure: This contribution and pull request description were prepared with OpenAI Codex (GPT-6). I reviewed and tested the resulting changes and take responsibility for them.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/xr/xremap/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/xr/xremap/package.nix b/pkgs/by-name/xr/xremap/package.nix
-index cd19174674ce..2506c07d03df 100644
---- a/pkgs/by-name/xr/xremap/package.nix
-+++ b/pkgs/by-name/xr/xremap/package.nix
-@@ -68,13 +68,13 @@ assert (
- );
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xremap${variant.suffix or ""}";
--  version = "0.15.20";
-+  version = "0.15.21";
- 
-   src = fetchFromGitHub {
-     owner = "xremap";
-     repo = "xremap";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZrHoxnm5R2dtxvIGlG49PW+pKlY5/dcVPcKfpratvGE=";
-+    hash = "sha256-minzYC8jmC8zartB6JAFjwAZQdYcuvLCpNwO+YtdCRw=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -82,7 +82,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildNoDefaultFeatures = true;
-   buildFeatures = variant.features;
- 
--  cargoHash = "sha256-p8EMQ98uqzTVHYkMr5Zt7QzQP+aUzk7UeUhcOHFB6tM=";
-+  cargoHash = "sha256-sEx13d71Ru04QSAUfhltkyc0Xo1ZsKPET3LOZBYQQgk=";
- 
-   passthru = lib.mapAttrs (name: lib.const (xremap.override { withVariant = name; })) variants;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/596723
+base-commit: dab4bb3309c761dbe4c8fec6626053983fe8159c
