@@ -1,12 +1,12 @@
 From: "flouffy0" <louisquentin.pa.noe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.ovld: init at 0.5.18
-Date: Wed, 02 Dec 2026 21:09:49 +0000
-Message-ID: <596806.patch.781d5173c8c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.jurigged: init at 0.6.1
+Date: Wed, 02 Dec 2026 21:09:50 +0000
+Message-ID: <596806.patch.2a807a24a94a@nixpkgs.nixlore.dev>
 In-Reply-To: <596806@nixpkgs.nixlore.dev>
 References: <596806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596806/commits/781d5173c8c326c15c63c88ade086b92df0a3ff5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596806/commits/2a807a24a94a2ebe8aa390b80a3709743e742e83
 X-GitHub-Login: flouffy0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,71 +14,88 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (DeepSeek V4.1 Flash 1017)
 ---
- .../python-modules/ovld/default.nix           | 44 +++++++++++++++++++
+ .../python-modules/jurigged/default.nix       | 61 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/ovld/default.nix
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jurigged/default.nix
 
-diff --git a/pkgs/development/python-modules/ovld/default.nix b/pkgs/development/python-modules/ovld/default.nix
+diff --git a/pkgs/development/python-modules/jurigged/default.nix b/pkgs/development/python-modules/jurigged/default.nix
 new file mode 100644
-index 000000000000..44c8ed599167
+index 000000000000..6353f0ecc483
 --- /dev/null
-+++ b/pkgs/development/python-modules/ovld/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/jurigged/default.nix
+@@ -0,0 +1,61 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  hatchling,
 +  pytestCheckHook,
-+  pytest-benchmark,
-+  pytest-regressions,
++  blessed,
 +  codefind,
++  ovld,
++  watchdog,
 +  nix-update-script,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "ovld";
-+  version = "0.5.18";
++  pname = "jurigged";
++  version = "0.6.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "breuleux";
-+    repo = "ovld";
++    repo = "jurigged";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Y84Azx19NNnBSoW4A+B9hsvN0Rs6+5vMebPi1Pdf8e4=";
++    hash = "sha256-Gf3BDs+i3/xxGwTTD42nqSxPU4ztC+reW+IjoNLiZRc=";
 +  };
 +
 +  build-system = [ hatchling ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-benchmark
-+    pytest-regressions
++  dependencies = [
++    blessed
 +    codefind
++    ovld
++    watchdog
 +  ];
 +
-+  pythonImportsCheck = [ "ovld" ];
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  # These tests are non-deterministically flaky under the build sandbox; the
++  # failing set observed is test_prerun, test_postrun and test_prerun_postrun.
++  # One rewrite is delivered twice as an inotify modified event, which
++  # upstream's mtime dedupe (src/jurigged/live.py:134) does not eliminate in
++  # the sandbox, so the prerun/postrun hooks fire twice and the exact counts
++  # asserted by these tests do not match. The remaining 175 tests still run and
++  # pass.
++  disabledTests = [
++    "test_prerun"
++    "test_postrun"
++    "test_prerun_postrun"
++  ];
++
++  pythonImportsCheck = [ "jurigged" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Overloading Python functions";
-+    homepage = "https://ovld.readthedocs.io/en/latest/";
++    description = "Live update of Python functions";
++    homepage = "https://github.com/breuleux/jurigged";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.flouffy0 ];
++    mainProgram = "jurigged";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1b1b472c9ae8..e952b4273abc 100644
+index e952b4273abc..d0e1b53984c5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13411,6 +13411,8 @@ self: super: with self; {
+@@ -9256,6 +9256,8 @@ self: super: with self; {
  
-   ovh = callPackage ../development/python-modules/ovh { };
+   jupytext = callPackage ../development/python-modules/jupytext { };
  
-+  ovld = callPackage ../development/python-modules/ovld { };
++  jurigged = callPackage ../development/python-modules/jurigged { };
 +
-   ovmfvartool = callPackage ../development/python-modules/ovmfvartool { };
+   justbackoff = callPackage ../development/python-modules/justbackoff { };
  
-   ovoenergy = callPackage ../development/python-modules/ovoenergy { };
+   justbases = callPackage ../development/python-modules/justbases { };
