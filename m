@@ -1,50 +1,50 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vector: 0.63.0 -> 0.64.0
-Date: Tue, 15 Dec 2026 00:43:11 +0000
-Message-ID: <602588.patch.cb3aa684d064@nixpkgs.nixlore.dev>
-In-Reply-To: <602588@nixpkgs.nixlore.dev>
-References: <602588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factplusplus: fix naming conflict with C++ concepts
+Date: Wed, 02 Dec 2026 18:40:06 +0000
+Message-ID: <596750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602588/commits/cb3aa684d06445a7b3dfaa1754b98ad3d3dac60f
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596750
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261202184006.qS1CAd2vfjAjBIdEddH7yG8s9TynPizV57Csii3a0qo@z>
 
-Diff: https://github.com/vectordotdev/vector/compare/v0.63.0...v0.64.0
+## Things done
 
-Changelog: https://github.com/vectordotdev/vector/releases/tag/v0.64.0
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ve/vector/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ve/vector/package.nix b/pkgs/by-name/ve/vector/package.nix
-index c989eb6c674a..1b4d1f7761d1 100644
---- a/pkgs/by-name/ve/vector/package.nix
-+++ b/pkgs/by-name/ve/vector/package.nix
-@@ -31,13 +31,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "vector";
--  version = "0.63.0";
-+  version = "0.64.0";
- 
-   src = fetchFromGitHub {
-     owner = "vectordotdev";
-     repo = "vector";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZlfIWwRgPgHR8+55AVEF2k+BvO2DylUoWuFHMS+0q8c=";
-+    hash = "sha256-y98i6tmhWrKO1/TVaVRu+aGW/WSsSbaAuvGDa0Aox/A=";
-   };
- 
-   cargoPatches = [
-@@ -52,7 +52,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ./mongodb-metrics-system-ca.patch
-   ];
- 
--  cargoHash = "sha256-sEnps6rqW5as6oxdTyId4mgYiJyerYRbuqQeOpJYN1I=";
-+  cargoHash = "sha256-uPTYbq9wrao44nG1cLisllDxfyPoy6MkS4RP9UdNMMw=";
- 
-   # cargo-auditable passes Vector's aws-config feature to vdev, which has no such feature.
-   auditable = false;
+GitHub: https://github.com/NixOS/nixpkgs/pull/596750
+base-commit: 700ca3f2f638004f28c086739f74e44a33913b5f
