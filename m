@@ -1,12 +1,12 @@
 From: "flouffy0" <louisquentin.pa.noe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] python3Packages.libigl: init at 2.6.3
-Date: Wed, 02 Dec 2026 21:10:17 +0000
-Message-ID: <596808.patch.3c9121e7060c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] python3Packages.pysplashsurf: init at 0.14.1.0
+Date: Wed, 02 Dec 2026 21:10:18 +0000
+Message-ID: <596808.patch.fe3f6efa2fab@nixpkgs.nixlore.dev>
 In-Reply-To: <596808@nixpkgs.nixlore.dev>
 References: <596808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596808/commits/3c9121e7060c08c7b972d097c1ee7a1925fbcaad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596808/commits/fe3f6efa2fabbb21eda1f3400813e83605b1c3ac
 X-GitHub-Login: flouffy0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,155 +14,121 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (DeepSeek V4.1 Flash 1017)
 ---
- .../python-modules/libigl/default.nix         | 128 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 130 insertions(+)
- create mode 100644 pkgs/development/python-modules/libigl/default.nix
+ .../python-modules/pysplashsurf/default.nix   | 94 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 96 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysplashsurf/default.nix
 
-diff --git a/pkgs/development/python-modules/libigl/default.nix b/pkgs/development/python-modules/libigl/default.nix
+diff --git a/pkgs/development/python-modules/pysplashsurf/default.nix b/pkgs/development/python-modules/pysplashsurf/default.nix
 new file mode 100644
-index 000000000000..8d76278f4582
+index 000000000000..483e75e0f9ed
 --- /dev/null
-+++ b/pkgs/development/python-modules/libigl/default.nix
-@@ -0,0 +1,128 @@
++++ b/pkgs/development/python-modules/pysplashsurf/default.nix
+@@ -0,0 +1,94 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
-+  # build-system
-+  nanobind,
-+  packaging,
-+  scikit-build-core,
-+  typing-extensions,
++  # crate hooks
++  rustPlatform,
++  stdenv,
 +
-+  # nativeBuildInputs
-+  cmake,
-+  ninja,
-+
-+  # buildInputs
-+  cgal,
-+  eigen,
-+  embree,
-+
-+  # dependencies (also declared as pyproject build requirements)
++  # dependencies
 +  numpy,
-+  scipy,
++  meshio,
 +
-+  # options
-+  withCGAL ? false,
-+  withEmbree ? false,
-+  withTetgen ? false,
-+  withTriangle ? false,
++  # tests
++  pytestCheckHook,
++  trimesh,
 +}:
 +
++# The Python distribution version is the PEP 440 string "0.14.1.0", while the
++# upstream release tag and the Cargo crate version are "v0.14.1"/"0.14.1".
 +let
-+  # CMakeLists.txt pulls libigl in through FetchContent. The nixpkgs `libigl`
-+  # package is headers-only: it installs no CMake package targets, so it cannot
-+  # satisfy libigl's own CMakeLists. Pin the exact commit the 2.6.3 bindings are
-+  # tested against instead and hand it over via FETCHCONTENT_SOURCE_DIR_LIBIGL.
-+  libigl-src = fetchFromGitHub {
-+    owner = "libigl";
-+    repo = "libigl";
-+    rev = "f68f01c23ac82351e2543ce8c529b6d4c89fdf16";
-+    hash = "sha256-uef7aTF2U3iPVAWDGRIsH0YV0l/w8VxtYFPYVkuC1dI=";
++  splashsurfTag = "v0.14.1";
++  splashsurfSrc = fetchFromGitHub {
++    owner = "InteractiveComputerGraphics";
++    repo = "splashsurf";
++    tag = splashsurfTag;
++    hash = "sha256-jm2fTZHkQlzBUuCfdJGP/GcEM0zi4U29MpJhmzuI2J0=";
 +  };
 +in
 +
-+buildPythonPackage {
-+  pname = "libigl";
-+  version = "2.6.3";
++buildPythonPackage (finalAttrs: {
++  pname = "pysplashsurf";
++  version = "0.14.1.0";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "libigl";
-+    repo = "libigl-python-bindings";
-+    tag = "2.6.3";
-+    hash = "sha256-m/bHn7DFu2BIj0Pgd9+0t5JeY1kLlMTJsWvKMwZNVYU=";
-+  };
++  src = splashsurfSrc;
 +
-+  # pyproject.toml declares all of these under [build-system].requires and
-+  # pypa build verifies them against the installed build environment.
-+  build-system = [
-+    scikit-build-core
-+    nanobind
-+    numpy
-+    scipy
-+    packaging
-+    typing-extensions
-+  ];
++  # Use fetchCargoVendor rather than importCargoLock: the latter reads
++  # ${src}/Cargo.lock at evaluation time, which nixpkgs CI rejects with
++  # allow-import-from-derivation = false. fetchCargoVendor is a fixed-output
++  # derivation and keeps evaluation free of IFD.
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-Dlu+uFt2Nu0DHnFmg/CbMAKP89oT5Xsd42TuZTQLLXo=";
++  };
 +
 +  nativeBuildInputs = [
-+    cmake
-+    ninja
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
 +  ];
 +
-+  buildInputs = lib.optionals withCGAL [ cgal ] ++ lib.optionals withEmbree [ embree ];
++  dependencies = [ numpy ];
 +
-+  dependencies = [
-+    numpy
-+    scipy
++  optional-dependencies.meshio = [ meshio ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    meshio
++    trimesh
 +  ];
 +
-+  # The CMake project fetches nanobind, eigen and libigl itself; point all three
-+  # at the pinned sources and forbid any network access during configuration.
-+  env = {
-+    CMAKE_ARGS = lib.concatStringsSep " " (
-+      [
-+        "-DFETCHCONTENT_SOURCE_DIR_NANOBIND=${nanobind.src}"
-+        "-DFETCHCONTENT_SOURCE_DIR_EIGEN=${eigen.src}"
-+        "-DFETCHCONTENT_SOURCE_DIR_LIBIGL=${libigl-src}"
-+        "-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
-+        "-DCMAKE_POLICY_DEFAULT_CMP0169=OLD"
++  # test_calling.py shells out to the splashsurf CLI for its end-to-end
++  # comparisons, and no splashsurf package exists in nixpkgs. The two
++  # marching-cubes tests in that file still run; the four CLI tests do not.
++  disabledTests = [
++    "test_no_post_processing_f32"
++    "test_no_post_processing_f64"
++    "test_with_post_processing_f32"
++    "test_with_post_processing_f64"
++  ];
 +
-+        "-DLIBIGL_COPYLEFT_CORE=ON"
-+        (lib.cmakeFeature "LIBIGL_COPYLEFT_CGAL" (lib.boolToString withCGAL))
-+        (lib.cmakeFeature "LIBIGL_EMBREE" (lib.boolToString withEmbree))
-+        (lib.cmakeFeature "LIBIGL_COPYLEFT_TETGEN" (lib.boolToString withTetgen))
-+        (lib.cmakeFeature "LIBIGL_RESTRICTED_TRIANGLE" (lib.boolToString withTriangle))
-+        "-DLIBIGL_SPECTRA=OFF"
-+        "-DLIBIGL_PREDICATES=OFF"
-+        "-DLIBIGL_CYCODEBASE=OFF"
-+        "-DLIBIGL_RESTRICTED_MATLAB=OFF"
-+        "-DLIBIGL_RESTRICTED_MOSEK=OFF"
-+      ]
-+      ++ lib.optionals withEmbree [
-+        "-Dembree_DIR=${embree}/lib/cmake/embree-4"
-+      ]
-+    );
-+  };
-+
-+  # scikit-build-core drives CMake itself.
-+  dontUseCmakeConfigure = true;
-+
++  # The Python bindings live in the pysplashsurf subdirectory and link against
++  # the splashsurf crates of the same workspace. Build those first so maturin
++  # reuses the compiled release artifacts instead of rebuilding them.
 +  preBuild = ''
-+    export CMAKE_GENERATOR=Ninja
++    cargo build \
++      --release \
++      --target ${stdenv.targetPlatform.rust.rustcTargetSpec} \
++      -p splashsurf_lib \
++      -p splashsurf
 +  '';
 +
-+  # tests/test_all.py imports igl.triangle, igl.copyleft.cgal/tetgen,
-+  # igl.embree, igl.spectra, igl.predicates and igl.cycodebase, all of which
-+  # this build disables.
-+  doCheck = false;
++  buildAndTestSubdir = "pysplashsurf";
 +
-+  pythonImportsCheck = [ "igl" ];
++  pythonImportsCheck = [ "pysplashsurf" ];
 +
 +  meta = {
-+    description = "Python bindings for the libigl geometry processing library";
-+    homepage = "https://libigl.github.io/libigl-python-bindings/";
-+    license = with lib.licenses; [ mpl20 ] ++ lib.optionals (withCGAL || withTetgen) [ gpl3Plus ];
++    description = "Python bindings for the splashsurf SPH surface reconstruction library";
++    homepage = "https://github.com/InteractiveComputerGraphics/splashsurf";
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.flouffy0 ];
++    mainProgram = "pysplashsurf";
 +  };
-+}
++})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0bb5894bd3c4..4b3473099473 100644
+index 4b3473099473..2cd216554981 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9887,6 +9887,8 @@ self: super: with self; {
+@@ -16766,6 +16766,8 @@ self: super: with self; {
  
-   libgravatar = callPackage ../development/python-modules/libgravatar { };
+   pyspinel = callPackage ../development/python-modules/pyspinel { };
  
-+  libigl = callPackage ../development/python-modules/libigl { };
++  pysplashsurf = callPackage ../development/python-modules/pysplashsurf { };
 +
-   libiio =
-     (toPythonModule (
-       pkgs.libiio.override {
+   pyspnego = callPackage ../development/python-modules/pyspnego { };
+ 
+   pysptk = callPackage ../development/python-modules/pysptk { };
