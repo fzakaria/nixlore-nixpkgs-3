@@ -1,28 +1,28 @@
 From: "brudel" <brudel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] claude-desktop: init at 20.3155.1
-Date: Wed, 02 Dec 2026 04:42:06 +0000
-Message-ID: <587988.rc4764833358@nixpkgs.nixlore.dev>
-In-Reply-To: <587988.rc4762322748@nixpkgs.nixlore.dev>
-References: <587988@nixpkgs.nixlore.dev> <587988.rc4762322748@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2026 04:42:23 +0000
+Message-ID: <587988.rc4764835156@nixpkgs.nixlore.dev>
+In-Reply-To: <587988.rc4762330571@nixpkgs.nixlore.dev>
+References: <587988@nixpkgs.nixlore.dev> <587988.rc4762330571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#discussion_r4764833358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#discussion_r4764835156
 X-GitHub-Login: brudel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261202044206.V-TxUbz2ovLE9W_xOoc4vrIWFMgTVHm7lKzG6eU2HWM@z>
+Message-ID: <20261202044223.MESVPto-wnjoghmnP602PpwNUr4-8BX30kHew0II0Mc@z>
 
 > diff --git a/pkgs/by-name/cl/claude-desktop/package.nix b/pkgs/by-name/cl/claude-desktop/package.nix
 > @@ -0,0 +1,281 @@
 > [...]
-> +  systemd,
-> +  uv,
-> +  virtiofsd,
-> +  vulkan-loader,
-> +  xdg-utils,
-> +  # Needed to import Chrome data on KDE, pulls in Qt
-> +  withKwallet ? false,
-> +  # Deprecated, local Cowork tasks started before October 2026 run in a QEMU/KVM VM
+> +
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +  # The upstream binaries are already stripped
+> +  dontStrip = true;
 
-The option to create new local VM sessions doesn't exist anymore, but upstream still ships with QEMU/KVM to support sessions started before it. Removing support for it on our end would have low impact, but having the option with default false has virtually no cost, and follows upstream gradual deprecation process.
+They don't break anything. But after checking I found that dontConfigure and dontBuild change nothing. Should I remove them to keep the package lean?
