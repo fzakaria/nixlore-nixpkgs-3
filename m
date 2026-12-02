@@ -1,70 +1,84 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "flouffy0" <flouffy0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sv-lang: 12.2 -> 12.3
-Date: Thu, 31 Dec 2026 10:31:23 +0000
-Message-ID: <609776.patch.658126a27bae@nixpkgs.nixlore.dev>
-In-Reply-To: <609776@nixpkgs.nixlore.dev>
-References: <609776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.{codefind,ovld,jurigged}: init at v0.6.1
+Date: Wed, 02 Dec 2026 21:09:46 +0000
+Message-ID: <596806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609776/commits/658126a27bae032c16cb1535f89d31fdf8e32000
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596806
+X-GitHub-Login: flouffy0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261202210946.kqWEgWMq799lxN8DjXQ-IQ0JmPA6hW4KoMTq2swwd_M@z>
 
-Diff: https://github.com/MikePopoloski/slang/compare/v12.2...v12.3
+Add `jurigged` 0.6.1 together with its dependencies `codefind` 0.1.7 and `ovld` 0.5.18.
+
+Depends on #596805 (maintainer entry).
+
+## Packages
+
+- `python3Packages.codefind` 0.1.7, https://github.com/breuleux/codefind
+- `python3Packages.ovld` 0.5.18, https://github.com/breuleux/ovld
+- `python3Packages.jurigged` 0.6.1, https://github.com/breuleux/jurigged (depends on the other two)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [python.section.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (`jurigged --help` prints its usage)
+  - [x] Ran `nixpkgs-review` on this PR. (6 packages built, 0 failed)
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+## Verification
+
+```console
+$ nix-build --no-out-link -E 'with import ./. {}; python3Packages.codefind'
+$ nix-build --no-out-link -E 'with import ./. {}; python3Packages.ovld'
+$ nix-build --no-out-link -E 'with import ./. {}; python3Packages.jurigged'
+...
+175 passed, 3 deselected
+$ nix-build --no-out-link -E 'with import ./. {}; python313Packages.codefind'
+$ nix-build --no-out-link -E 'with import ./. {}; python313Packages.ovld'
+$ nix-build --no-out-link -E 'with import ./. {}; python313Packages.jurigged'
+...
+175 passed, 3 deselected
+$ nixpkgs-review rev HEAD -b master --no-shell
+6 packages built, 0 failed
+```
+
+Test counts: codefind 13 passed, ovld 226 passed with 1 xfailed, jurigged 175 passed with 3 deselected.
+
+## Notes
+
+- The three deselected jurigged tests are `test_prerun`, `test_postrun` and `test_prerun_postrun`. They are flaky in the build sandbox because one rewrite is delivered twice by inotify, and the comment in the expression records that.
+- `meta.mainProgram` is set for `jurigged`.
+
+Assisted-by: OpenCode (DeepSeek V4.1 Flash 1017)
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[python.section.md]: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests
+[nixos/tests]: https://github.com/NixOS/nixpkgs/tree/master/nixos/tests
+[lib/tests]: https://github.com/NixOS/nixpkgs/tree/master/lib/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/tree/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/tree/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/sv/sv-lang/package.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/by-name/sv/sv-lang/package.nix b/pkgs/by-name/sv/sv-lang/package.nix
-index 799369b81b65..700ee30584f5 100644
---- a/pkgs/by-name/sv/sv-lang/package.nix
-+++ b/pkgs/by-name/sv/sv-lang/package.nix
-@@ -15,29 +15,30 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sv-lang";
--  version = "12.2";
-+  version = "12.3";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
- 
-   src = fetchFromGitHub {
-     owner = "MikePopoloski";
-     repo = "slang";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-l0Me0m/x6iaRF8js8laWhqY3DarZdRDrG02wydzLegk=";
-+    hash = "sha256-NX0F7l4ECgtuubnW40kQndPF0nU5Tl5uX6zh3WafDlo=";
-   };
- 
-   cmakeFlags = [
-     # fix for https://github.com/NixOS/nixpkgs/issues/144170
--    "-DCMAKE_INSTALL_INCLUDEDIR=include"
--    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
-+    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
- 
-     (lib.cmakeBool "SLANG_USE_SYSTEM_FMT" true)
-     (lib.cmakeBool "SLANG_USE_SYSTEM_BOOST" true)
-     (lib.cmakeBool "SLANG_USE_SYSTEM_TOMLPLUSPLUS" true)
- 
--    "-DSLANG_INCLUDE_TESTS=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
-+    (lib.cmakeBool "SLANG_INCLUDE_TESTS" finalAttrs.finalPackage.doCheck)
-   ];
- 
--  __structuredAttrs = true;
--
-   nativeBuildInputs = [
-     cmake
-     python3
-@@ -48,8 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
-     llvmPackages.clang-tools
-   ];
- 
--  strictDeps = true;
--
-   buildInputs = [
-     boost
-     fmt
+GitHub: https://github.com/NixOS/nixpkgs/pull/596806
+base-commit: df2921101561c357e5742625ff868ac9e78acfd9
