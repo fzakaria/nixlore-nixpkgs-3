@@ -1,12 +1,12 @@
 From: "flouffy0" <louisquentin.pa.noe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] python3Packages.pygel3d: init at 0.8.2
-Date: Wed, 02 Dec 2026 21:10:16 +0000
-Message-ID: <596808.patch.d16033249df8@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] python3Packages.libigl: init at 2.6.3
+Date: Wed, 02 Dec 2026 21:10:17 +0000
+Message-ID: <596808.patch.3c9121e7060c@nixpkgs.nixlore.dev>
 In-Reply-To: <596808@nixpkgs.nixlore.dev>
 References: <596808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596808/commits/d16033249df857fa400d758ed3209802df069b02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596808/commits/3c9121e7060c08c7b972d097c1ee7a1925fbcaad
 X-GitHub-Login: flouffy0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,107 +14,155 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (DeepSeek V4.1 Flash 1017)
 ---
- .../python-modules/pygel3d/default.nix        | 80 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/development/python-modules/pygel3d/default.nix
+ .../python-modules/libigl/default.nix         | 128 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 130 insertions(+)
+ create mode 100644 pkgs/development/python-modules/libigl/default.nix
 
-diff --git a/pkgs/development/python-modules/pygel3d/default.nix b/pkgs/development/python-modules/pygel3d/default.nix
+diff --git a/pkgs/development/python-modules/libigl/default.nix b/pkgs/development/python-modules/libigl/default.nix
 new file mode 100644
-index 000000000000..3691c57a4c6c
+index 000000000000..8d76278f4582
 --- /dev/null
-+++ b/pkgs/development/python-modules/pygel3d/default.nix
-@@ -0,0 +1,80 @@
++++ b/pkgs/development/python-modules/libigl/default.nix
+@@ -0,0 +1,128 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
 +  # build-system
-+  setuptools,
++  nanobind,
++  packaging,
++  scikit-build-core,
++  typing-extensions,
++
++  # nativeBuildInputs
 +  cmake,
 +  ninja,
 +
-+  # nativeBuildInputs
-+  autoPatchelfHook,
-+  pythonRelaxDepsHook,
++  # buildInputs
++  cgal,
++  eigen,
++  embree,
 +
-+  # dependencies
++  # dependencies (also declared as pyproject build requirements)
 +  numpy,
-+  plotly,
 +  scipy,
++
++  # options
++  withCGAL ? false,
++  withEmbree ? false,
++  withTetgen ? false,
++  withTriangle ? false,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "pygel3d";
-+  version = "0.8.2";
++let
++  # CMakeLists.txt pulls libigl in through FetchContent. The nixpkgs `libigl`
++  # package is headers-only: it installs no CMake package targets, so it cannot
++  # satisfy libigl's own CMakeLists. Pin the exact commit the 2.6.3 bindings are
++  # tested against instead and hand it over via FETCHCONTENT_SOURCE_DIR_LIBIGL.
++  libigl-src = fetchFromGitHub {
++    owner = "libigl";
++    repo = "libigl";
++    rev = "f68f01c23ac82351e2543ce8c529b6d4c89fdf16";
++    hash = "sha256-uef7aTF2U3iPVAWDGRIsH0YV0l/w8VxtYFPYVkuC1dI=";
++  };
++in
++
++buildPythonPackage {
++  pname = "libigl";
++  version = "2.6.3";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "janba";
-+    repo = "GEL";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hr67YOqxWhosBeE/8xn5ytSQ6bvB/wmGAglpONzu9Vg=";
++    owner = "libigl";
++    repo = "libigl-python-bindings";
++    tag = "2.6.3";
++    hash = "sha256-m/bHn7DFu2BIj0Pgd9+0t5JeY1kLlMTJsWvKMwZNVYU=";
 +  };
 +
-+  # setup.py hardcodes -DUse_GLGraphics=ON, which makes CMake FetchContent
-+  # download and build GLFW at build time. The OpenGL viewer is only useful
-+  # interactively, so build the headless library instead; with the option off
-+  # CMakeLists.txt already excludes src/PyGEL/Viewer.cpp from the PyGEL target.
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "-DUse_GLGraphics=ON" "-DUse_GLGraphics=OFF"
-+  '';
-+
++  # pyproject.toml declares all of these under [build-system].requires and
++  # pypa build verifies them against the installed build environment.
 +  build-system = [
-+    setuptools
++    scikit-build-core
++    nanobind
++    numpy
++    scipy
++    packaging
++    typing-extensions
++  ];
++
++  nativeBuildInputs = [
 +    cmake
 +    ninja
 +  ];
 +
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    pythonRelaxDepsHook
-+  ];
++  buildInputs = lib.optionals withCGAL [ cgal ] ++ lib.optionals withEmbree [ embree ];
 +
 +  dependencies = [
 +    numpy
-+    plotly
 +    scipy
 +  ];
 +
-+  # Upstream pins plotly <6; nixpkgs ships plotly 6 and the modules used here
-+  # (plotly.graph_objects) still work with it.
-+  pythonRelaxDeps = [ "plotly" ];
++  # The CMake project fetches nanobind, eigen and libigl itself; point all three
++  # at the pinned sources and forbid any network access during configuration.
++  env = {
++    CMAKE_ARGS = lib.concatStringsSep " " (
++      [
++        "-DFETCHCONTENT_SOURCE_DIR_NANOBIND=${nanobind.src}"
++        "-DFETCHCONTENT_SOURCE_DIR_EIGEN=${eigen.src}"
++        "-DFETCHCONTENT_SOURCE_DIR_LIBIGL=${libigl-src}"
++        "-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
++        "-DCMAKE_POLICY_DEFAULT_CMP0169=OLD"
 +
-+  # setup.py configures and builds the CMake project itself.
++        "-DLIBIGL_COPYLEFT_CORE=ON"
++        (lib.cmakeFeature "LIBIGL_COPYLEFT_CGAL" (lib.boolToString withCGAL))
++        (lib.cmakeFeature "LIBIGL_EMBREE" (lib.boolToString withEmbree))
++        (lib.cmakeFeature "LIBIGL_COPYLEFT_TETGEN" (lib.boolToString withTetgen))
++        (lib.cmakeFeature "LIBIGL_RESTRICTED_TRIANGLE" (lib.boolToString withTriangle))
++        "-DLIBIGL_SPECTRA=OFF"
++        "-DLIBIGL_PREDICATES=OFF"
++        "-DLIBIGL_CYCODEBASE=OFF"
++        "-DLIBIGL_RESTRICTED_MATLAB=OFF"
++        "-DLIBIGL_RESTRICTED_MOSEK=OFF"
++      ]
++      ++ lib.optionals withEmbree [
++        "-Dembree_DIR=${embree}/lib/cmake/embree-4"
++      ]
++    );
++  };
++
++  # scikit-build-core drives CMake itself.
 +  dontUseCmakeConfigure = true;
 +
-+  pythonImportsCheck = [
-+    "pygel3d"
-+    "pygel3d.hmesh"
-+    "pygel3d.graph"
-+    "pygel3d.jupyter_display"
-+    "pygel3d.spatial"
-+  ];
++  preBuild = ''
++    export CMAKE_GENERATOR=Ninja
++  '';
++
++  # tests/test_all.py imports igl.triangle, igl.copyleft.cgal/tetgen,
++  # igl.embree, igl.spectra, igl.predicates and igl.cycodebase, all of which
++  # this build disables.
++  doCheck = false;
++
++  pythonImportsCheck = [ "igl" ];
 +
 +  meta = {
-+    description = "Python bindings for the GEL polygonal mesh processing library";
-+    homepage = "https://github.com/janba/GEL";
-+    license = lib.licenses.mit;
++    description = "Python bindings for the libigl geometry processing library";
++    homepage = "https://libigl.github.io/libigl-python-bindings/";
++    license = with lib.licenses; [ mpl20 ] ++ lib.optionals (withCGAL || withTetgen) [ gpl3Plus ];
 +    maintainers = [ lib.maintainers.flouffy0 ];
 +  };
-+})
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d131bb2d8748..0bb5894bd3c4 100644
+index 0bb5894bd3c4..4b3473099473 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15449,6 +15449,8 @@ self: super: with self; {
+@@ -9887,6 +9887,8 @@ self: super: with self; {
  
-   pygdbmi = callPackage ../development/python-modules/pygdbmi { };
+   libgravatar = callPackage ../development/python-modules/libgravatar { };
  
-+  pygel3d = callPackage ../development/python-modules/pygel3d { };
++  libigl = callPackage ../development/python-modules/libigl { };
 +
-   pygelf = callPackage ../development/python-modules/pygelf { };
- 
-   pygeocodio = callPackage ../development/python-modules/pygeocodio { };
+   libiio =
+     (toPythonModule (
+       pkgs.libiio.override {
