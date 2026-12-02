@@ -1,27 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mattchrist" <mattchrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/freshrss: add Apache and OIDC support
-Date: Wed, 02 Dec 2026 01:16:24 +0000
-Message-ID: <595963.r6143133150@nixpkgs.nixlore.dev>
+Date: Wed, 02 Dec 2026 03:38:37 +0000
+Message-ID: <595963.c7334091682@nixpkgs.nixlore.dev>
 In-Reply-To: <595963@nixpkgs.nixlore.dev>
 References: <595963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963#pullrequestreview-6143133150
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963#issuecomment-7334091682
+X-GitHub-Login: mattchrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261202011624.5bCY_-zu9JVaZB-mMuMSyZGRD4CcfdMAbVzZ-w-SCCA@z>
+Message-ID: <20261202033837.tknCO_RsWZKvuQfyEMJzUwSSQo6rvaBKclp49ULHRpU@z>
 
-Thanks for contributing to the documentation.
+Dropping a link to a comment I made previously. In case someone reading this wants to do OIDC with nginx.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+https://github.com/NixOS/nixpkgs/issues/386011#issuecomment-2692319280
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+I'll try to review this PR properly soon.
