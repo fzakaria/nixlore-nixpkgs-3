@@ -1,52 +1,60 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ha-philipsjs: 3.3.4 -> 3.3.1
-Date: Fri, 01 Jan 2027 20:04:17 +0000
-Message-ID: <610264.patch.af0738b6d2b8@nixpkgs.nixlore.dev>
-In-Reply-To: <610264@nixpkgs.nixlore.dev>
-References: <610264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webkitgtk_{4_1,6_0}: 2.54.3 -> 2.54.6
+Date: Wed, 02 Dec 2026 19:52:45 +0000
+Message-ID: <596781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610264/commits/af0738b6d2b80c9fab38e9c358cd07786a358ad4
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596781
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261202195245.bXp2rf91OgdP7gyFRQjMCda7s7R9sx6m_UzuGM9sH_4@z>
 
-Diff: https://github.com/danielperna84/ha-philipsjs/compare/3.2.4...3.3.1
+Diff: https://github.com/WebKit/WebKit/compare/webkitgtk-2.54.3...webkitgtk-2.54.5
 
-Changelog: https://github.com/danielperna84/ha-philipsjs/releases/tag/3.3.1
+Changelogs:
+- https://webkitgtk.org/2026/12/02/webkitgtk2.54.4-released.html
+- https://webkitgtk.org/2026/12/14/webkitgtk2.54.5-released.html
+- https://webkitgtk.org/2026/12/23/webkitgtk2.54.6-released.html
+
+Security advisory: https://webkitgtk.org/security/WSA-2026-0008.html
+Related security tracker issue: https://github.com/NixOS/nixpkgs/issues/603749
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux — `webkitgtk_{6_0,4_1}`, `epiphany` (revdep of `webkitgtk_6_0`), `devhelp` (revdep of `webkitgtk_4_1`)
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`. — `epiphany` and `devhelp` on `x86_64-linux`
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`. — Only the pkg-config tests, the `webkitgtk_4_1` experimental build
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/ha-philipsjs/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ha-philipsjs/default.nix b/pkgs/development/python-modules/ha-philipsjs/default.nix
-index 99624cd564cb..791946497299 100644
---- a/pkgs/development/python-modules/ha-philipsjs/default.nix
-+++ b/pkgs/development/python-modules/ha-philipsjs/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "ha-philipsjs";
--  version = "3.3.4"; # FIXME Can we check metadata again?
-+  version = "3.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "danielperna84";
-     repo = "ha-philipsjs";
-     tag = version;
--    hash = "sha256-Ui15KtTpyfVTHmiHNVx/99qiUtKLZeyOOtAuQvfnU8k=";
-+    hash = "sha256-xEio6SBwwGokDYLJw38FnH2ImDYqjAiOXerPmv+Oq10=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -39,9 +39,6 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "haphilipsjs" ];
- 
--  # the tag 3.3.4 actually corresponds to version 3.2.4
--  dontCheckPythonMetadata = true;
--
-   meta = {
-     description = "Library to interact with Philips TVs with jointSPACE API";
-     homepage = "https://github.com/danielperna84/ha-philipsjs";
+GitHub: https://github.com/NixOS/nixpkgs/pull/596781
+base-commit: 986bead06d2ec061bae3c1cab2b720b135af44a8
