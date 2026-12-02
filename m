@@ -1,25 +1,26 @@
 From: "fluffy-den" <fluffy-den@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.{codefind,ovld,jurigged}: init at v0.6.1
-Date: Wed, 02 Dec 2026 21:09:46 +0000
-Message-ID: <596806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.{grimp,import-linter}: init at v2.17
+Date: Wed, 02 Dec 2026 21:10:31 +0000
+Message-ID: <596810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596810
 X-GitHub-Login: fluffy-den
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261202210946.KQtIX8vaqwS6eb45zKhZI9RNfj3wvgWQYhbuPkFmX4g@z>
+Message-ID: <20261202211031.HNgwfjo1gIJwqxJei-EMwkLEcPv6ldZiJD2WO8kbVNo@z>
 
-Add `jurigged` 0.6.1 together with its dependencies `codefind` 0.1.7 and `ovld` 0.5.18.
+Add `import-linter` 2.17 together with its dependency `grimp` 3.20.
 
 Depends on #596805 (maintainer entry).
 
+This supersedes #455958 (grimp 3.12 and import-linter 2.5.2), which is stale and has merge conflicts.
+
 ## Packages
 
-- `python3Packages.codefind` 0.1.7, https://github.com/breuleux/codefind
-- `python3Packages.ovld` 0.5.18, https://github.com/breuleux/ovld
-- `python3Packages.jurigged` 0.6.1, https://github.com/breuleux/jurigged (depends on the other two)
+- `python3Packages.grimp` 3.20, https://github.com/python-grimp/grimp
+- `python3Packages.import-linter` 2.17, https://github.com/import-linter/import-linter (depends on grimp)
 
 ## Things done
 
@@ -30,9 +31,9 @@ Depends on #596805 (maintainer entry).
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (`jurigged --help` prints its usage)
-  - [x] Ran `nixpkgs-review` on this PR. (6 packages built, 0 failed)
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (`lint-imports --help` and `import-linter --help`)
+  - [x] Ran `nixpkgs-review` on this PR. (4 packages built, 0 failed)
+  - [x] [Package tests] at `passthru.tests`. (`grimp.passthru.tests.build-graph`)
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -44,26 +45,26 @@ Depends on #596805 (maintainer entry).
 ## Verification
 
 ```console
-$ nix-build --no-out-link -E 'with import ./. {}; python3Packages.codefind'
-$ nix-build --no-out-link -E 'with import ./. {}; python3Packages.ovld'
-$ nix-build --no-out-link -E 'with import ./. {}; python3Packages.jurigged'
+$ nix-build --no-out-link -E 'with import ./. {}; python3Packages.grimp'
+$ nix-build --no-out-link -E 'with import ./. {}; python3Packages.import-linter'
 ...
-175 passed, 3 deselected
-$ nix-build --no-out-link -E 'with import ./. {}; python313Packages.codefind'
-$ nix-build --no-out-link -E 'with import ./. {}; python313Packages.ovld'
-$ nix-build --no-out-link -E 'with import ./. {}; python313Packages.jurigged'
+653 passed
+$ nix-build --no-out-link -E 'with import ./. {}; python313Packages.grimp'
+$ nix-build --no-out-link -E 'with import ./. {}; python313Packages.import-linter'
 ...
-175 passed, 3 deselected
+653 passed
+$ nix-build --no-out-link -E 'with import ./. {}; python3Packages.grimp.passthru.tests.build-graph'
+$ cat $(nix-build --no-out-link -E 'with import ./. {}; python3Packages.grimp.passthru.tests.build-graph')
+23
 $ nixpkgs-review rev HEAD -b master --no-shell
-6 packages built, 0 failed
+4 packages built, 0 failed
 ```
-
-Test counts: codefind 13 passed, ovld 226 passed with 1 xfailed, jurigged 175 passed with 3 deselected.
 
 ## Notes
 
-- The three deselected jurigged tests are `test_prerun`, `test_postrun` and `test_prerun_postrun`. They are flaky in the build sandbox because one rewrite is delivered twice by inotify, and the comment in the expression records that.
-- `meta.mainProgram` is set for `jurigged`.
+- grimp is built from the PyPI sdist because the GitHub repository has no `Cargo.lock`; the sdist bundles `rust/Cargo.lock`, which makes `cargoDeps` reproducible. `cargoRoot = "rust"` is set, and maturin discovers the crate.
+- `grimp` sets `doCheck = false` because the sdist ships only Rust tests, not a Python suite. `passthru.tests.build-graph` builds a real import graph through the compiled `_rustgrimp` extension.
+- import-linter's UI tests are deselected: they need the optional `[ui]` dependencies (`fastapi`, `uvicorn`, `httpx`) and they spawn the `import-linter` console script, which does not exist during `checkPhase`.
 
 Assisted-by: OpenCode (DeepSeek V4.1 Flash 1017)
 
@@ -80,5 +81,5 @@ Assisted-by: OpenCode (DeepSeek V4.1 Flash 1017)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596806
+GitHub: https://github.com/NixOS/nixpkgs/pull/596810
 base-commit: 3641c97741f76bdc5e1ffbd2d56a33421bc65118
