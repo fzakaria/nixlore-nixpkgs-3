@@ -1,12 +1,12 @@
 From: "flouffy0" <louisquentin.pa.noe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] python3Packages.pysplashsurf: init at 0.14.1.0
-Date: Wed, 02 Dec 2026 21:10:18 +0000
-Message-ID: <596808.patch.fe3f6efa2fab@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] python3Packages.genesis-world: init at 1.4.7
+Date: Wed, 02 Dec 2026 21:10:19 +0000
+Message-ID: <596808.patch.4882d8c581b9@nixpkgs.nixlore.dev>
 In-Reply-To: <596808@nixpkgs.nixlore.dev>
 References: <596808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596808/commits/fe3f6efa2fabbb21eda1f3400813e83605b1c3ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596808/commits/4882d8c581b996b63e783c82e3f16b80ec1b320f
 X-GitHub-Login: flouffy0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,121 +14,199 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (DeepSeek V4.1 Flash 1017)
 ---
- .../python-modules/pysplashsurf/default.nix   | 94 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 96 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysplashsurf/default.nix
+ .../python-modules/genesis-world/default.nix  | 172 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 174 insertions(+)
+ create mode 100644 pkgs/development/python-modules/genesis-world/default.nix
 
-diff --git a/pkgs/development/python-modules/pysplashsurf/default.nix b/pkgs/development/python-modules/pysplashsurf/default.nix
+diff --git a/pkgs/development/python-modules/genesis-world/default.nix b/pkgs/development/python-modules/genesis-world/default.nix
 new file mode 100644
-index 000000000000..483e75e0f9ed
+index 000000000000..f5c8f55e094d
 --- /dev/null
-+++ b/pkgs/development/python-modules/pysplashsurf/default.nix
-@@ -0,0 +1,94 @@
++++ b/pkgs/development/python-modules/genesis-world/default.nix
+@@ -0,0 +1,172 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  runCommand,
 +
-+  # crate hooks
-+  rustPlatform,
-+  stdenv,
++  # build-system
++  setuptools,
++  wheel,
++  cython,
++  numpy,
 +
 +  # dependencies
-+  numpy,
-+  meshio,
-+
-+  # tests
-+  pytestCheckHook,
++  psutil,
++  quadrants,
++  pydantic,
++  frozendict,
 +  trimesh,
++  xacro,
++  libigl,
++  py-cpuinfo,
++  mujoco,
++  moviepy,
++  av,
++  zstandard,
++  pyglet,
++  freetype-py,
++  pyopengl,
++  numba,
++  pymeshlab,
++  pycollada,
++  pygltflib,
++  dracopy,
++  tetgen,
++  pygel3d,
++  pillow,
++  opencv-python,
++  scikit-image,
++  coacd,
++  rtree,
++  openexr,
++  fast-simplification,
++  pysplashsurf,
++  torch,
++
++  # passthru tests
++  python,
++  pythonOlder,
++  pythonAtLeast,
 +}:
 +
-+# The Python distribution version is the PEP 440 string "0.14.1.0", while the
-+# upstream release tag and the Cargo crate version are "v0.14.1"/"0.14.1".
-+let
-+  splashsurfTag = "v0.14.1";
-+  splashsurfSrc = fetchFromGitHub {
-+    owner = "InteractiveComputerGraphics";
-+    repo = "splashsurf";
-+    tag = splashsurfTag;
-+    hash = "sha256-jm2fTZHkQlzBUuCfdJGP/GcEM0zi4U29MpJhmzuI2J0=";
-+  };
-+in
-+
 +buildPythonPackage (finalAttrs: {
-+  pname = "pysplashsurf";
-+  version = "0.14.1.0";
++  pname = "genesis-world";
++  version = "1.4.7";
 +  pyproject = true;
 +
-+  src = splashsurfSrc;
-+
-+  # Use fetchCargoVendor rather than importCargoLock: the latter reads
-+  # ${src}/Cargo.lock at evaluation time, which nixpkgs CI rejects with
-+  # allow-import-from-derivation = false. fetchCargoVendor is a fixed-output
-+  # derivation and keeps evaluation free of IFD.
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-Dlu+uFt2Nu0DHnFmg/CbMAKP89oT5Xsd42TuZTQLLXo=";
++  src = fetchFromGitHub {
++    owner = "Genesis-Embodied-AI";
++    repo = "genesis-world";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-/aJBZpBow+avGqCt2s2kZAbwpzL8gfuzjbRBDMmfdSg=";
 +  };
 +
-+  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
++  build-system = [
++    setuptools
++    wheel
++    cython
++    numpy
 +  ];
 +
-+  dependencies = [ numpy ];
-+
-+  optional-dependencies.meshio = [ meshio ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    meshio
++  dependencies = [
++    psutil
++    quadrants
++    pydantic
++    numpy
++    frozendict
 +    trimesh
++    xacro
++    libigl
++    py-cpuinfo
++    mujoco
++    moviepy
++    av
++    zstandard
++    pyglet
++    freetype-py
++    pyopengl
++    numba
++    pymeshlab
++    pycollada
++    pygltflib
++    dracopy
++    tetgen
++    pygel3d
++    pillow
++    opencv-python
++    scikit-image
++    coacd
++    rtree
++    openexr
++    fast-simplification
++    pysplashsurf
++    # Imported unconditionally by genesis/__init__.py; upstream asks the user
++    # to install PyTorch first (README "Quick Installation"), so it is not in
++    # pyproject.toml, but it is a hard runtime requirement.
++    torch
 +  ];
 +
-+  # test_calling.py shells out to the splashsurf CLI for its end-to-end
-+  # comparisons, and no splashsurf package exists in nixpkgs. The two
-+  # marching-cubes tests in that file still run; the four CLI tests do not.
-+  disabledTests = [
-+    "test_no_post_processing_f32"
-+    "test_no_post_processing_f64"
-+    "test_with_post_processing_f32"
-+    "test_with_post_processing_f64"
-+  ];
-+
-+  # The Python bindings live in the pysplashsurf subdirectory and link against
-+  # the splashsurf crates of the same workspace. Build those first so maturin
-+  # reuses the compiled release artifacts instead of rebuilding them.
-+  preBuild = ''
-+    cargo build \
-+      --release \
-+      --target ${stdenv.targetPlatform.rust.rustcTargetSpec} \
-+      -p splashsurf_lib \
-+      -p splashsurf
++  postPatch = ''
++    # gs-madrona is an optional batch renderer imported under try/except.
++    # Packaging it would require two proprietary NVIDIA CUDA wheels
++    # (nvidia-cuda-nvrtc-cu12, nvidia-nvjitlink-cu12).
++    sed -i '/gs-madrona/d' pyproject.toml
 +  '';
 +
-+  buildAndTestSubdir = "pysplashsurf";
++  # The upstream suite requires a GPU backend (tests/gpu_info.py) and downloads
++  # scene assets at test time; neither works in the Nix sandbox.
++  doCheck = false;
 +
-+  pythonImportsCheck = [ "pysplashsurf" ];
++  # numba's cache=True decorators write compiled kernels next to the sources;
++  # point them at a writable directory so the import check never touches $out.
++  env.NUMBA_CACHE_DIR = "/build/numba-cache";
++
++  # pymeshlab installs everything under site-packages/pymeshlab and ships no
++  # top-level .dist-info, so pythonRuntimeDepsCheck cannot resolve it even
++  # though it is importable.
++  dontCheckRuntimeDeps = true;
++
++  # upstream declares requires-python ">=3.12,<3.15", and quadrants has no
++  # wheel past cp314.
++  disabled = pythonOlder "3.12" || pythonAtLeast "3.15";
++
++  pythonImportsCheck = [ "genesis" ];
++
++  passthru.tests.import =
++    runCommand "genesis-world-import"
++      {
++        nativeBuildInputs = [ (python.withPackages (_: [ finalAttrs.finalPackage ])) ];
++      }
++      ''
++        # numba's cache=True decorators need a writable cache directory; the
++        # Nix store is read-only.
++        export NUMBA_CACHE_DIR=$(mktemp -d)
++        python -c "import genesis as gs; print(gs.__version__)" > $out
++        grep -qF "${finalAttrs.version}" $out
++      '';
++
++  passthru.tests.init =
++    runCommand "genesis-world-init-cpu"
++      {
++        nativeBuildInputs = [ (python.withPackages (_: [ finalAttrs.finalPackage ])) ];
++      }
++      ''
++        # numba's cache=True decorators need a writable cache directory; the
++        # Nix store is read-only.
++        export NUMBA_CACHE_DIR=$(mktemp -d)
++        python -c "import genesis as gs; gs.init(backend=gs.cpu, logging_level='warning'); print(gs.__version__)" > $out
++        grep -qF "${finalAttrs.version}" $out
++      '';
 +
 +  meta = {
-+    description = "Python bindings for the splashsurf SPH surface reconstruction library";
-+    homepage = "https://github.com/InteractiveComputerGraphics/splashsurf";
-+    license = lib.licenses.mit;
++    description = "Universal and generative physics engine";
++    homepage = "https://github.com/Genesis-Embodied-AI/genesis-world";
++    license = lib.licenses.asl20;
 +    maintainers = [ lib.maintainers.flouffy0 ];
-+    mainProgram = "pysplashsurf";
++    mainProgram = "gs";
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4b3473099473..2cd216554981 100644
+index 2cd216554981..90782890c473 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16766,6 +16766,8 @@ self: super: with self; {
+@@ -6896,6 +6896,8 @@ self: super: with self; {
  
-   pyspinel = callPackage ../development/python-modules/pyspinel { };
+   generic = callPackage ../development/python-modules/generic { };
  
-+  pysplashsurf = callPackage ../development/python-modules/pysplashsurf { };
++  genesis-world = callPackage ../development/python-modules/genesis-world { };
 +
-   pyspnego = callPackage ../development/python-modules/pyspnego { };
+   genie-partner-sdk = callPackage ../development/python-modules/genie-partner-sdk { };
  
-   pysptk = callPackage ../development/python-modules/pysptk { };
+   geniushub-client = callPackage ../development/python-modules/geniushub-client { };
