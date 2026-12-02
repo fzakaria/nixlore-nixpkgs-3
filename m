@@ -1,120 +1,85 @@
-From: "flouffy0" <louisquentin.pa.noe@gmail.com>
+From: "flouffy0" <flouffy0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyrenderdocapp: init at 0.1.5
-Date: Wed, 02 Dec 2026 21:10:21 +0000
-Message-ID: <596809.patch.d72063665aca@nixpkgs.nixlore.dev>
-In-Reply-To: <596809@nixpkgs.nixlore.dev>
-References: <596809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.{grimp,import-linter}: init at v2.17
+Date: Wed, 02 Dec 2026 21:10:31 +0000
+Message-ID: <596810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596809/commits/d72063665acabf1e44fe238b13ae603b6b0bd68d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596810
 X-GitHub-Login: flouffy0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261202211031.McOwFzZmTt_iEpbq6nQcNhqpsE3ft0daXeOtz37as6E@z>
+
+Add `import-linter` 2.17 together with its dependency `grimp` 3.20.
+
+Depends on #596805 (maintainer entry).
+
+This supersedes #455958 (grimp 3.12 and import-linter 2.5.2), which is stale and has merge conflicts.
+
+## Packages
+
+- `python3Packages.grimp` 3.20, https://github.com/python-grimp/grimp
+- `python3Packages.import-linter` 2.17, https://github.com/import-linter/import-linter (depends on grimp)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [python.section.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (`lint-imports --help` and `import-linter --help`)
+  - [x] Ran `nixpkgs-review` on this PR. (4 packages built, 0 failed)
+  - [x] [Package tests] at `passthru.tests`. (`grimp.passthru.tests.build-graph`)
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+## Verification
+
+```console
+$ nix-build --no-out-link -E 'with import ./. {}; python3Packages.grimp'
+$ nix-build --no-out-link -E 'with import ./. {}; python3Packages.import-linter'
+...
+653 passed
+$ nix-build --no-out-link -E 'with import ./. {}; python313Packages.grimp'
+$ nix-build --no-out-link -E 'with import ./. {}; python313Packages.import-linter'
+...
+653 passed
+$ nix-build --no-out-link -E 'with import ./. {}; python3Packages.grimp.passthru.tests.build-graph'
+$ cat $(nix-build --no-out-link -E 'with import ./. {}; python3Packages.grimp.passthru.tests.build-graph')
+23
+$ nixpkgs-review rev HEAD -b master --no-shell
+4 packages built, 0 failed
+```
+
+## Notes
+
+- grimp is built from the PyPI sdist because the GitHub repository has no `Cargo.lock`; the sdist bundles `rust/Cargo.lock`, which makes `cargoDeps` reproducible. `cargoRoot = "rust"` is set, and maturin discovers the crate.
+- `grimp` sets `doCheck = false` because the sdist ships only Rust tests, not a Python suite. `passthru.tests.build-graph` builds a real import graph through the compiled `_rustgrimp` extension.
+- import-linter's UI tests are deselected: they need the optional `[ui]` dependencies (`fastapi`, `uvicorn`, `httpx`) and they spawn the `import-linter` console script, which does not exist during `checkPhase`.
 
 Assisted-by: OpenCode (DeepSeek V4.1 Flash 1017)
----
- .../python-modules/pyrenderdocapp/default.nix | 80 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyrenderdocapp/default.nix
 
-diff --git a/pkgs/development/python-modules/pyrenderdocapp/default.nix b/pkgs/development/python-modules/pyrenderdocapp/default.nix
-new file mode 100644
-index 000000000000..83efd2a3cb0a
---- /dev/null
-+++ b/pkgs/development/python-modules/pyrenderdocapp/default.nix
-@@ -0,0 +1,80 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  nix-update-script,
-+  python,
-+  renderdoc,
-+  runCommand,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "pyrenderdocapp";
-+  version = "0.1.5";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "space928";
-+    repo = "pyRenderdocApp";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-dK5ZEyaUmYqcwDGMnSY523ZaXlvpr1MJ+29vjxE+kkU=";
-+  };
-+
-+  build-system = [ hatchling ];
-+
-+  buildInputs = [ renderdoc ];
-+
-+  postPatch = ''
-+    # Drop the bundled RenderDoc libraries; nixpkgs provides renderdoc.
-+    rm -f \
-+      pyRenderdocApp/lib/librenderdoc.so \
-+      pyRenderdocApp/lib/renderdoc.dll \
-+      pyRenderdocApp/lib/renderdoc_64.dll
-+  '';
-+
-+  postInstall = ''
-+    libDir="$out/${python.sitePackages}/pyRenderdocApp/lib"
-+
-+    mkdir -p "$libDir"
-+
-+    ln -s \
-+      "${renderdoc}/lib/librenderdoc.so" \
-+      "$libDir/librenderdoc.so"
-+  '';
-+
-+  # No automated test suite: upstream only ships a top-level manual smoke
-+  # script (test.py) which drives a live RenderDoc session and is not
-+  # pytest-collectable.
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "pyRenderdocApp"
-+    "pyRenderdocApp.renderdoc_api"
-+    "pyRenderdocApp.renderdoc_enums"
-+  ];
-+
-+  passthru = {
-+    tests.api-version =
-+      runCommand "pyrenderdocapp-api-version"
-+        {
-+          nativeBuildInputs = [
-+            (python.withPackages (_: [ finalAttrs.finalPackage ]))
-+          ];
-+        }
-+        ''
-+          python -c "from pyRenderdocApp import load_render_doc; print(load_render_doc().get_api_version())" > $out
-+          grep -qF "(1, 7, 0)" $out
-+        '';
-+
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Python ctypes wrapper for the RenderDoc in-application API";
-+    homepage = "https://github.com/space928/pyRenderdocApp";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-+    maintainers = [ lib.maintainers.flouffy0 ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f4aac9b95c65..854207532220 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16455,6 +16455,8 @@ self: super: with self; {
-     inherit (pkgs) mesa;
-   };
- 
-+  pyrenderdocapp = callPackage ../development/python-modules/pyrenderdocapp { };
-+
-   pyrepetierng = callPackage ../development/python-modules/pyrepetierng { };
- 
-   pyreqwest = callPackage ../development/python-modules/pyreqwest { zstd-c = pkgs.zstd; };
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[python.section.md]: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests
+[nixos/tests]: https://github.com/NixOS/nixpkgs/tree/master/nixos/tests
+[lib/tests]: https://github.com/NixOS/nixpkgs/tree/master/lib/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/tree/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/tree/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/596810
+base-commit: 28bfa4f6f5cc650bb321fb154e51087968364a31
