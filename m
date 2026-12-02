@@ -1,78 +1,54 @@
-From: "dishu305" <dishusangwan04@gmail.com>
+From: "robertodr" <robertodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freedv: wrap binary to include numpy in PYTHONPATH
-Date: Wed, 16 Dec 2026 08:44:15 +0000
-Message-ID: <603107.patch.71bddf530b04@nixpkgs.nixlore.dev>
-In-Reply-To: <603107@nixpkgs.nixlore.dev>
-References: <603107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oleafly: init at 0.4.15
+Date: Wed, 02 Dec 2026 13:38:43 +0000
+Message-ID: <596607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603107/commits/71bddf530b043cee676028635dc941f1446918c3
-X-GitHub-Login: dishu305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596607
+X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216084415.Xw8s5PCyq6xJPElRO3FFjq774NVu75o_SUvQ5QsGk0Y@z>
+Message-ID: <20261202133843.QG0qc1j1cguvqJzYBPqnTtUf-kRydBV9_CI-HlsFFJc@z>
+
+Adds [Oleafly](https://oleafly.com/), a desktop workspace for writing research papers in LaTeX, Typst, and Markdown. [GitHub repo](https://github.com/Oleafly/Oleafly).
+
+Assisted-by: Pi:gpt-6.2-sol/high
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tesed, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/fr/freedv/package.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/by-name/fr/freedv/package.nix b/pkgs/by-name/fr/freedv/package.nix
-index c45ae8ece971..2d95afd77a48 100644
---- a/pkgs/by-name/fr/freedv/package.nix
-+++ b/pkgs/by-name/fr/freedv/package.nix
-@@ -25,6 +25,8 @@
-   apple-sdk_15,
-   nix-update-script,
-   wget,
-+  python3,
-+  python3Packages,
- }:
- 
- let
-@@ -130,6 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libtool
-     cmake
-     pkg-config
-+    makeWrapper
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     (macdylibbundler.overrideAttrs {
-@@ -139,7 +142,6 @@ stdenv.mkDerivation (finalAttrs: {
-           --replace-fail "--deep --preserve-metadata=entitlements,requirements,flags,runtime" ""
-       '';
-     })
--    makeWrapper
-     darwin.autoSignDarwinBinariesHook
-     darwin.sigtool
-   ];
-@@ -153,6 +155,8 @@ stdenv.mkDerivation (finalAttrs: {
-     hamlib_4
-     wxwidgets_3_2
-     openssl
-+    python3
-+    python3Packages.numpy
-   ]
-   ++ (
-     if stdenv.hostPlatform.isLinux then
-@@ -189,15 +193,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doCheck = false;
- 
--  postInstall =
--    lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
--      install -Dm755 _deps/freedv_backend-build/rade_build/src/librade.* -t $out/lib
--    ''
--    + lib.optionalString stdenv.hostPlatform.isDarwin ''
--      mkdir -p $out/Applications
--      mv $out/bin/FreeDV.app $out/Applications
--      makeWrapper $out/Applications/FreeDV.app/Contents/MacOS/FreeDV $out/bin/freedv
--    '';
-+  postInstall = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-+    install -Dm755 _deps/freedv_backend-build/rade_build/src/librade.* -t $out/lib
-+    wrapProgram $out/bin/freedv \
-+      --prefix PYTHONPATH : "${python3Packages.numpy}/${python3.sitePackages}"
-+  '';
- 
-   passthru.updateScript = nix-update-script {
-     extraArgs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/596607
+base-commit: 9758c2fa64e23d21947b316945730c55fad0de2f
