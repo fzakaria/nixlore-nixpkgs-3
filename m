@@ -1,12 +1,12 @@
 From: "flouffy0" <louisquentin.pa.noe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] python3Packages.coacd: init at 1.0.14
-Date: Wed, 02 Dec 2026 21:10:13 +0000
-Message-ID: <596808.patch.d52257ac2704@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] python3Packages.tetgen: init at 0.8.4
+Date: Wed, 02 Dec 2026 21:10:14 +0000
+Message-ID: <596808.patch.2707ce1243b0@nixpkgs.nixlore.dev>
 In-Reply-To: <596808@nixpkgs.nixlore.dev>
 References: <596808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596808/commits/d52257ac2704aa80f0a8d4b5f4d522308875251a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596808/commits/2707ce1243b0729f5e16c48c2fe15567465adcb6
 X-GitHub-Login: flouffy0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,92 +14,111 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (DeepSeek V4.1 Flash 1017)
 ---
- .../python-modules/coacd/default.nix          | 65 +++++++++++++++++++
+ .../python-modules/tetgen/default.nix         | 84 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/coacd/default.nix
+ 2 files changed, 86 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tetgen/default.nix
 
-diff --git a/pkgs/development/python-modules/coacd/default.nix b/pkgs/development/python-modules/coacd/default.nix
+diff --git a/pkgs/development/python-modules/tetgen/default.nix b/pkgs/development/python-modules/tetgen/default.nix
 new file mode 100644
-index 000000000000..2e8c0cdc891a
+index 000000000000..3186d31c4541
 --- /dev/null
-+++ b/pkgs/development/python-modules/coacd/default.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/development/python-modules/tetgen/default.nix
+@@ -0,0 +1,84 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
-+  stdenv,
++  fetchFromGitHub,
++
++  # build-system
++  scikit-build-core,
++  nanobind,
++
++  # nativeBuildInputs
++  cmake,
++  ninja,
 +  autoPatchelfHook,
-+  zlib,
++
++  # buildInputs
++  python,
 +  numpy,
++
++  # tests
++  pytestCheckHook,
++  meshio,
++  pyvista,
 +}:
 +
-+let
-+  # coacd is published as an abi3 wheel for CPython >= 3.9, one per platform.
-+  # See https://pypi.org/project/coacd/#files
-+  sources = {
-+    x86_64-linux = {
-+      platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
-+      hash = "sha256-bBNbcXrwllI7vr8f2NMm6JUMAkI3/pgGrUbe3YtMMfA=";
-+    };
-+    aarch64-linux = {
-+      platform = "manylinux_2_17_aarch64.manylinux2014_aarch64";
-+      hash = "sha256-EkKUH8nUnrywNoxo8xyG4ni5pvGiVdEdovFmh5fiYm4=";
-+    };
++buildPythonPackage (finalAttrs: {
++  pname = "tetgen";
++  version = "0.8.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "pyvista";
++    repo = "tetgen";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-oBr1OtA6dlT5UFmyQjBVt8XwXDz23x/o/O5FlkD7HMI=";
 +  };
 +
-+  source = sources.${stdenv.hostPlatform.system} or null;
-+in
-+buildPythonPackage (finalAttrs: {
-+  pname = "coacd";
-+  version = "1.0.14";
-+  format = "wheel";
++  build-system = [
++    scikit-build-core
++    nanobind
++  ];
 +
-+  # Upstream ships no wheel outside these two Linux platforms.
-+  disabled = source == null;
++  nativeBuildInputs = [
++    cmake
++    ninja
++    autoPatchelfHook
++  ];
 +
-+  src =
-+    if source != null then
-+      fetchPypi {
-+        inherit (finalAttrs) pname version;
-+        format = "wheel";
-+        dist = "cp39";
-+        python = "cp39";
-+        abi = "abi3";
-+        inherit (source) platform hash;
-+      }
-+    else
-+      null;
++  buildInputs = [
++    python
++    numpy
++  ];
 +
-+  nativeBuildInputs = [ autoPatchelfHook ];
++  # CMakeLists.txt imports nanobind with find_package(nanobind CONFIG), which
++  # does not look at site-packages on its own. The nanobind Python package
++  # ships its CMake config under site-packages/nanobind/cmake.
++  preConfigure = ''
++    export nanobind_DIR="${nanobind}/lib/${python.libPrefix}/site-packages/nanobind/cmake"
++  '';
 +
-+  buildInputs = [ zlib ];
++  # scikit-build-core drives CMake itself.
++  dontUseCmakeConfigure = true;
 +
-+  dependencies = [ numpy ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    meshio
++    pyvista
++  ];
 +
-+  pythonImportsCheck = [ "coacd" ];
++  # test_mesh_repair requires pymeshfix, which is not packaged in nixpkgs.
++  disabledTests = [ "test_mesh_repair" ];
++
++  pythonImportsCheck = [ "tetgen" ];
 +
 +  meta = {
-+    description = "Approximate convex decomposition for 3D meshes with collision-aware concavity and tree search";
-+    homepage = "https://github.com/colin97/CoACD";
-+    license = lib.licenses.mit;
-+    mainProgram = "coacd";
++    description = "Python interface to the TetGen tetrahedral mesh generator";
++    homepage = "https://github.com/pyvista/tetgen";
++    # The bindings are MIT, the bundled TetGen C++ sources are AGPL-3.0-or-later.
++    license = [
++      lib.licenses.mit
++      lib.licenses.agpl3Plus
++    ];
 +    maintainers = [ lib.maintainers.flouffy0 ];
-+    platforms = lib.platforms.linux;
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2033979fb270..1ff913c29782 100644
+index 1ff913c29782..f15952b108b1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3427,6 +3427,8 @@ self: super: with self; {
+@@ -21098,6 +21098,8 @@ self: super: with self; {
  
-   co2signal = callPackage ../development/python-modules/co2signal { };
+   testtools = callPackage ../development/python-modules/testtools { };
  
-+  coacd = callPackage ../development/python-modules/coacd { };
++  tetgen = callPackage ../development/python-modules/tetgen { };
 +
-   coal = callPackage ../development/python-modules/coal { inherit (pkgs) coal; };
+   texsoup = callPackage ../development/python-modules/texsoup { };
  
-   coapthon3 = callPackage ../development/python-modules/coapthon3 { };
+   text-unidecode = callPackage ../development/python-modules/text-unidecode { };
