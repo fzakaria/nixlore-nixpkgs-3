@@ -1,12 +1,12 @@
 From: "flouffy0" <louisquentin.pa.noe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.grimp: init at 3.20
-Date: Wed, 02 Dec 2026 21:10:33 +0000
-Message-ID: <596810.patch.f6201d606a3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.import-linter: init at 2.17
+Date: Wed, 02 Dec 2026 21:10:34 +0000
+Message-ID: <596810.patch.a1bd36ab746b@nixpkgs.nixlore.dev>
 In-Reply-To: <596810@nixpkgs.nixlore.dev>
 References: <596810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596810/commits/f6201d606a3c63639a1f5a740310059ffc508c56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596810/commits/a1bd36ab746bfdf0f7bae8b9efde33cba858d93e
 X-GitHub-Login: flouffy0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,104 +14,90 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (DeepSeek V4.1 Flash 1017)
 ---
- .../python-modules/grimp/default.nix          | 77 +++++++++++++++++++
+ .../python-modules/import-linter/default.nix  | 63 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 79 insertions(+)
- create mode 100644 pkgs/development/python-modules/grimp/default.nix
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/import-linter/default.nix
 
-diff --git a/pkgs/development/python-modules/grimp/default.nix b/pkgs/development/python-modules/grimp/default.nix
+diff --git a/pkgs/development/python-modules/import-linter/default.nix b/pkgs/development/python-modules/import-linter/default.nix
 new file mode 100644
-index 000000000000..0ea558bb3a8d
+index 000000000000..8b790829e0aa
 --- /dev/null
-+++ b/pkgs/development/python-modules/grimp/default.nix
-@@ -0,0 +1,77 @@
++++ b/pkgs/development/python-modules/import-linter/default.nix
+@@ -0,0 +1,63 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  click,
++  fetchFromGitHub,
++  grimp,
++  hatchling,
 +  nix-update-script,
-+  python,
-+  runCommand,
-+  rustPlatform,
++  pytestCheckHook,
++  pyyaml,
++  rich,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "grimp";
-+  version = "3.20";
++buildPythonPackage rec {
++  pname = "import-linter";
++  version = "2.17";
 +
 +  pyproject = true;
 +
-+  # The GitHub repository does not commit a Cargo.lock, but the PyPI sdist
-+  # ships rust/Cargo.lock. Fetching the sdist is therefore the only way to
-+  # vendor the Rust dependencies reproducibly.
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-9uMFLZzoWvLZMK1ShdLtUxHq0q8VQq3Z9y5YfvZ5wls=";
++  src = fetchFromGitHub {
++    owner = "import-linter";
++    repo = "import-linter";
++    tag = "v${version}";
++    hash = "sha256-F1vBAsWqc+p3vwleARIQGc6W/C5rvCGbF5dbWxinXFM=";
 +  };
 +
-+  # The crate lives in rust/, so cargoSetupHook needs cargoRoot to locate the
-+  # lockfile it validates.
-+  cargoRoot = "rust";
++  build-system = [ hatchling ];
 +
-+  # importCargoLock cannot read a file inside the sdist tarball, so vendor
-+  # from the unpacked source instead.
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      cargoRoot
-+      ;
-+    hash = "sha256-2PsROjwHYmT95DUdLo3KalZ3RQF6d6u56hsQThu14E8=";
-+  };
-+
-+  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
++  dependencies = [
++    click
++    grimp
++    rich
 +  ];
 +
-+  dependencies = [ ];
++  nativeCheckInputs = [
++    pyyaml
++    pytestCheckHook
++  ];
 +
-+  # The sdist ships no Python test suite: upstream's tests/ directory exists
-+  # only in the git repository, and the bundled rust/tests are cargo tests
-+  # that maturinBuildHook does not run. The Python suite would additionally
-+  # need pytest, pytest-benchmark, pyyaml, syrupy, pytest-stub and the flask,
-+  # django, sqlalchemy and requests sample projects.
-+  doCheck = false;
++  enabledTestPaths = [ "tests" ];
 +
-+  pythonImportsCheck = [ "grimp" ];
++  disabledTestPaths = [
++    # Benchmarks need pytest-benchmark and only measure performance.
++    "tests/benchmarking"
++    # The UI tests need the optional [ui] dependencies (fastapi, uvicorn and
++    # httpx for fastapi.testclient). They also spawn the `import-linter`
++    # console script, which does not exist yet while checkPhase runs.
++    "tests/functional/test_ui.py"
++    "tests/unit/ui"
++  ];
 +
-+  passthru = {
-+    tests.build-graph =
-+      runCommand "grimp-build-graph"
-+        {
-+          nativeBuildInputs = [ (python.withPackages (_: [ finalAttrs.finalPackage ])) ];
-+        }
-+        ''
-+          python -c "import grimp; g = grimp.build_graph('grimp', include_external_packages=False); assert len(g.modules) > 0; print(len(g.modules))" > $out
-+          grep -qE '^[0-9]+$' $out
-+        '';
++  pythonImportsCheck = [ "importlinter" ];
 +
-+    updateScript = nix-update-script { };
-+  };
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Builds a queryable graph of the imports within one or more Python packages";
-+    homepage = "https://github.com/python-grimp/grimp";
++    description = "Lint your Python architecture";
++    homepage = "https://github.com/import-linter/import-linter";
 +    license = lib.licenses.bsd2;
 +    maintainers = [ lib.maintainers.flouffy0 ];
++    mainProgram = "lint-imports";
 +  };
-+})
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f4aac9b95c65..5d70febc883f 100644
+index 5d70febc883f..4e7861ef24c2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7515,6 +7515,8 @@ self: super: with self; {
+@@ -8531,6 +8531,8 @@ self: super: with self; {
  
-   griffelib = callPackage ../development/python-modules/griffelib { };
+   import-expression = callPackage ../development/python-modules/import-expression { };
  
-+  grimp = callPackage ../development/python-modules/grimp { };
++  import-linter = callPackage ../development/python-modules/import-linter { };
 +
-   grip = callPackage ../development/python-modules/grip { };
+   importlab = callPackage ../development/python-modules/importlab { };
  
-   groestlcoin-hash = callPackage ../development/python-modules/groestlcoin-hash { };
+   importlib-metadata = callPackage ../development/python-modules/importlib-metadata { };
