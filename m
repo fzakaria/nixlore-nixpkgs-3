@@ -1,12 +1,12 @@
 From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] zmap: unbreak on darwin
-Date: Wed, 02 Dec 2026 06:49:20 +0000
-Message-ID: <596451.patch.e22b82d026ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] mruby: unbreak on darwin
+Date: Wed, 02 Dec 2026 06:49:21 +0000
+Message-ID: <596451.patch.eecfc6060bca@nixpkgs.nixlore.dev>
 In-Reply-To: <596451@nixpkgs.nixlore.dev>
 References: <596451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596451/commits/e22b82d026ab15d3f37cc80bbced86b016e86eb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596451/commits/eecfc6060bca195d10738c9e59bd011fe2545e44
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Crush:copilot/gemini-4-neon
 ---
- pkgs/by-name/zm/zmap/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/mr/mruby/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/zm/zmap/package.nix b/pkgs/by-name/zm/zmap/package.nix
-index bba2dc310d7a..f9c0de51bd1b 100644
---- a/pkgs/by-name/zm/zmap/package.nix
-+++ b/pkgs/by-name/zm/zmap/package.nix
-@@ -55,6 +55,5 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Fast single packet network scanner designed for Internet-wide network surveys";
-     maintainers = with lib.maintainers; [ ma27 ];
-     platforms = lib.platforms.unix;
+diff --git a/pkgs/by-name/mr/mruby/package.nix b/pkgs/by-name/mr/mruby/package.nix
+index aa6178a73c1d..380b95ef3abe 100644
+--- a/pkgs/by-name/mr/mruby/package.nix
++++ b/pkgs/by-name/mr/mruby/package.nix
+@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = true;
+ 
++  __darwinAllowLocalNetworking = true;
++
+   checkTarget = "test";
+ 
+   passthru.tests = {
+@@ -52,6 +54,5 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.mit;
+     platforms = lib.platforms.all;
+     mainProgram = "mruby";
 -    broken = stdenv.hostPlatform.isDarwin;
    };
  })
