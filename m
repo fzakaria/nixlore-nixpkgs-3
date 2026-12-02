@@ -1,53 +1,30 @@
-From: "Simon Andrews" <simon-andrews@users.noreply.github.com>
+From: "pcboy" <pcboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] harlequin: add snowflake adapter
-Date: Tue, 01 Dec 2026 17:20:45 +0000
-Message-ID: <596192.patch.ab1681190e9f@nixpkgs.nixlore.dev>
-In-Reply-To: <596192@nixpkgs.nixlore.dev>
-References: <596192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.harlequin-snowflake: init at 0.1.0, harlequin: add snowflake adapter
+Date: Wed, 02 Dec 2026 22:27:24 +0000
+Message-ID: <596192.rc4776997595@nixpkgs.nixlore.dev>
+In-Reply-To: <596192.patch.ecd8b5ffe4e8@nixpkgs.nixlore.dev>
+References: <596192@nixpkgs.nixlore.dev> <596192.patch.ecd8b5ffe4e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596192/commits/ab1681190e9fe4aa7c75a275bef903529cb50819
-X-GitHub-Login: simon-andrews
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596192#discussion_r4776997595
+X-GitHub-Login: pcboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261202222724.BjkQFKcBaXNbb8Ocs_HB6KdgYYMRc0xhOePgCMiWSHs@z>
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/ha/harlequin/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/harlequin-snowflake/default.nix b/pkgs/development/python-modules/harlequin-snowflake/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "harlequin-snowflake";
+> +  version = "0.1.0";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
 
-diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
-index 9ed5fd658c3e..12ab81b65038 100644
---- a/pkgs/by-name/ha/harlequin/package.nix
-+++ b/pkgs/by-name/ha/harlequin/package.nix
-@@ -10,6 +10,7 @@
-   withPostgresAdapter ? true,
-   withBigQueryAdapter ? true,
-   withOdbcAdapter ? true,
-+  withSnowflakeAdapter ? true,
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "harlequin";
-@@ -61,7 +62,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     ]
-     ++ lib.optionals withPostgresAdapter [ harlequin-postgres ]
-     ++ lib.optionals withBigQueryAdapter [ harlequin-bigquery ]
--    ++ lib.optionals withOdbcAdapter [ harlequin-odbc ];
-+    ++ lib.optionals withOdbcAdapter [ harlequin-odbc ]
-+    ++ lib.optionals withSnowflakeAdapter [ harlequin-snowflake ];
- 
-   pythonImportsCheck = [
-     "harlequin"
-@@ -120,6 +122,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     # declare at least one.
-     "test_spec_covers_every_installed_adapter"
-   ]
-+  ++ lib.optionals withSnowflakeAdapter [
-+    # snowflake-connector-python warns on stderr that pyarrow is newer than it
-+    # supports, and this test parses the first lines of stderr.
-+    "test_config_schema_writes_a_document_and_reads_no_file"
-+  ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # Test seems to be failing because of concurrency issues
-     "test_a_second_client_waits_its_turn"
+Can you use the source from github directly by any chance?
+
+https://github.com/tconbeer/harlequin-snowflake
