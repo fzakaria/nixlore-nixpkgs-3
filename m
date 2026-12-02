@@ -1,12 +1,12 @@
 From: "flouffy0" <louisquentin.pa.noe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] python3Packages.tetgen: init at 0.8.4
-Date: Wed, 02 Dec 2026 21:10:14 +0000
-Message-ID: <596808.patch.2707ce1243b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] python3Packages.dracopy: init at 2.2.0
+Date: Wed, 02 Dec 2026 21:10:15 +0000
+Message-ID: <596808.patch.c3854905ccf5@nixpkgs.nixlore.dev>
 In-Reply-To: <596808@nixpkgs.nixlore.dev>
 References: <596808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596808/commits/2707ce1243b0729f5e16c48c2fe15567465adcb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596808/commits/c3854905ccf5bd9076e06c2b8285fff22587f863
 X-GitHub-Login: flouffy0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,111 +14,102 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (DeepSeek V4.1 Flash 1017)
 ---
- .../python-modules/tetgen/default.nix         | 84 +++++++++++++++++++
+ .../python-modules/dracopy/default.nix        | 75 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/development/python-modules/tetgen/default.nix
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dracopy/default.nix
 
-diff --git a/pkgs/development/python-modules/tetgen/default.nix b/pkgs/development/python-modules/tetgen/default.nix
+diff --git a/pkgs/development/python-modules/dracopy/default.nix b/pkgs/development/python-modules/dracopy/default.nix
 new file mode 100644
-index 000000000000..3186d31c4541
+index 000000000000..d3cc459b1957
 --- /dev/null
-+++ b/pkgs/development/python-modules/tetgen/default.nix
-@@ -0,0 +1,84 @@
++++ b/pkgs/development/python-modules/dracopy/default.nix
+@@ -0,0 +1,75 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
 +  # build-system
-+  scikit-build-core,
-+  nanobind,
++  setuptools,
++  scikit-build,
++  wheel,
 +
 +  # nativeBuildInputs
 +  cmake,
-+  ninja,
-+  autoPatchelfHook,
-+
-+  # buildInputs
-+  python,
++  gnumake,
++  cython,
 +  numpy,
++  autoPatchelfHook,
 +
 +  # tests
 +  pytestCheckHook,
-+  meshio,
-+  pyvista,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "tetgen";
-+  version = "0.8.4";
++  pname = "dracopy";
++  version = "2.2.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "pyvista";
-+    repo = "tetgen";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-oBr1OtA6dlT5UFmyQjBVt8XwXDz23x/o/O5FlkD7HMI=";
++    owner = "seung-lab";
++    repo = "DracoPy";
++    tag = "${finalAttrs.version}";
++    hash = "sha256-nrGEHbBJ7BQFzJPq/KfMCe/LsYN7KViqEbfubo5W6GE=";
++    fetchSubmodules = true;
 +  };
 +
 +  build-system = [
-+    scikit-build-core
-+    nanobind
++    setuptools
++    scikit-build
++    wheel
 +  ];
 +
 +  nativeBuildInputs = [
 +    cmake
-+    ninja
++    gnumake
++    cython
++    numpy
 +    autoPatchelfHook
 +  ];
 +
-+  buildInputs = [
-+    python
-+    numpy
-+  ];
++  dependencies = [ numpy ];
 +
-+  # CMakeLists.txt imports nanobind with find_package(nanobind CONFIG), which
-+  # does not look at site-packages on its own. The nanobind Python package
-+  # ships its CMake config under site-packages/nanobind/cmake.
-+  preConfigure = ''
-+    export nanobind_DIR="${nanobind}/lib/${python.libPrefix}/site-packages/nanobind/cmake"
++  # The mesh-building code passes a str literal where a Cython char* is
++  # expected, which fails to compile with Cython 3.
++  postPatch = ''
++    sed -i 's/push_back("")/push_back(b"")/g' src/DracoPy.pyx
 +  '';
 +
-+  # scikit-build-core drives CMake itself.
++  # setup.py drives scikit-build against ./draco itself; there is no top-level
++  # CMakeLists.txt for the CMake hook to configure.
 +  dontUseCmakeConfigure = true;
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    meshio
-+    pyvista
++    numpy
 +  ];
 +
-+  # test_mesh_repair requires pymeshfix, which is not packaged in nixpkgs.
-+  disabledTests = [ "test_mesh_repair" ];
-+
-+  pythonImportsCheck = [ "tetgen" ];
++  pythonImportsCheck = [ "DracoPy" ];
 +
 +  meta = {
-+    description = "Python interface to the TetGen tetrahedral mesh generator";
-+    homepage = "https://github.com/pyvista/tetgen";
-+    # The bindings are MIT, the bundled TetGen C++ sources are AGPL-3.0-or-later.
-+    license = [
-+      lib.licenses.mit
-+      lib.licenses.agpl3Plus
-+    ];
++    description = "Python wrapper for the Draco mesh compression library";
++    homepage = "https://github.com/seung-lab/DracoPy";
++    license = lib.licenses.asl20;
++    mainProgram = "draco_encoder";
 +    maintainers = [ lib.maintainers.flouffy0 ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1ff913c29782..f15952b108b1 100644
+index f15952b108b1..d131bb2d8748 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21098,6 +21098,8 @@ self: super: with self; {
+@@ -5328,6 +5328,8 @@ self: super: with self; {
  
-   testtools = callPackage ../development/python-modules/testtools { };
+   draccus = callPackage ../development/python-modules/draccus { };
  
-+  tetgen = callPackage ../development/python-modules/tetgen { };
++  dracopy = callPackage ../development/python-modules/dracopy { };
 +
-   texsoup = callPackage ../development/python-modules/texsoup { };
+   drafthorse = callPackage ../development/python-modules/drafthorse { };
  
-   text-unidecode = callPackage ../development/python-modules/text-unidecode { };
+   draftjs-exporter = callPackage ../development/python-modules/draftjs-exporter { };
