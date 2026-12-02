@@ -1,44 +1,93 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serialdv: 1.1.5 -> 1.2.1
-Date: Mon, 28 Dec 2026 21:34:00 +0000
-Message-ID: <608426.c8165005658@nixpkgs.nixlore.dev>
-In-Reply-To: <608426@nixpkgs.nixlore.dev>
-References: <608426@nixpkgs.nixlore.dev>
+Subject: Tracking: Packages depending on `mpv` that should depend on `mpv-unwrapped` instead
+Date: Wed, 02 Dec 2026 08:23:02 +0000
+Message-ID: <596480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608426#issuecomment-8165005658
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596480
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261202082302.-44tphdF55WV0L3o4pzcWeMDTWoGR2GpHagpjVa5Stw@z>
 
-## :x: `nixpkgs-review` result
+There are many packages that depend on `mpv` but should depend on `mpv-unwrapped` instead. Using `mpv-unwrapped` has the benefit of smaller closure size and less rebuilds, mainly because it does not depend on `yt-dlp`. The expected reduction in closure size is about 240 MiB for each affected package that does not already depend on `yt-dlp`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+Here is a list of packages that I believe should make the change:
 
-Command: `nixpkgs-review pr 608426`
-Commit: [`c9b6d09fec2a58172d8541336885a6304b6b654d`](https://github.com/NixOS/nixpkgs/commit/c9b6d09fec2a58172d8541336885a6304b6b654d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9b6d09fec2a58172d8541336885a6304b6b654d..pull/608426/head))
-Merge: [`9a4a7abf2eee305f6b1b26740e0f75602e4d684b`](https://github.com/NixOS/nixpkgs/commit/9a4a7abf2eee305f6b1b26740e0f75602e4d684b)
+- [ ] `ani-cli`
+- [ ] `bluebubbles` #596758
+- [x] `celluloid` #463164
+- [ ] `castero`
+- [ ] `cine`
+- [ ] `cplay-ng`
+- [ ] `curseradio`
+- [ ] `delfin` #596752
+- [ ] `dmlive`
+- [x] `feishin` #495910
+- [ ] `ff2mpv`
+- [ ] `gophertube`
+- [ ] `gonic`
+- [ ] `hydrus`
+- [ ] `hypnotix`
+- [ ] `invidtui`
+- [ ] `jellytui`
+- [ ] `jellyfin-mpv-shim` #596761
+- [ ] `jellyfin-tui`
+- [ ] `jftui`
+- [ ] `kdePackages.kalarm`
+- [ ] `kikoplay`
+- [ ] `klipperscreen`
+- [ ] `linux-wallpaperengine`
+- [ ] `losange`
+- [x] `memento` #597292
+- [ ] `minitube`
+- [ ] `mov-cli`
+- [ ] `mpc-qt`
+- [ ] `mpvpaper`
+- [ ] `photoqt`
+- [ ] `pipe-viewer`
+- [ ] `previewqt`
+- [ ] `python3Packages.mpv`
+- [ ] `python3Packages.python-mpv-jsonipc`
+- [ ] `qimgv`
+- [ ] `qtgreet`
+- [ ] `radio-cli`
+- [ ] `radioboat`
+- [ ] `simple-live-app`
+- [ ] `stremio-linux-shell`
+- [ ] `somafm-cli`
+- [ ] `switchfin`
+- [ ] `tplay`
+- [ ] `vidcutter`
+- [ ] `wtwitch`
+- [ ] `ytfzf`
+- [ ] `ytui-music`
 
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/52386040063/attempts/1
+Packages that already depend on `yt-dlp` in addition to `mpv` (they benefit very little in terms of closure sizes) are:
+
+- `ani-cli`
+- `gophertube`
+- `hypnotix`
+- `invidtui`
+- `memento`
+- `pipe-viewer`
+- `ytfzf`
+- `ytui-music`
+
+Packages that depend on `mpv` but does not have it in the closure (they do no benefit at all in terms of closure sizes) are:
+
+- `ff2mpv`: `mpv` is only a build input
+- `jftui`: only `libmpv` enters the closure
+- `python3Packages.python-mpv-jsonipc`: `mpv` is only a test input
+
+Packages that depend on `mpv` but should not depend on `mpv-unwrapped`:
+
+- `ff2mpv-go`: relies on the wrapper
+- `svp`: overrides the wrapper
+- `youtube-tui`: relies on the wrapper
+
+The change is easy to make: simply replacing `mpv` with `mpv-unwrapped` should work. For each package in the list, this is simply a 2-line diff.
 
 ---
-### `x86_64-linux`
-:x: 1 package failed to build:
-
-- sdrangel
-:white_check_mark: 2 packages built:
-
-- serialdv
-- dsdcc
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- sdrangel
-:white_check_mark: 2 packages built:
-
-- serialdv
-- dsdcc
+GitHub: https://github.com/NixOS/nixpkgs/issues/596480
