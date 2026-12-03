@@ -1,52 +1,124 @@
-From: "0rgl" <0rgl@users.noreply.github.com>
+From: "0rgl" <30941756+0rgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nordend: init at 0.17.0
-Date: Thu, 03 Dec 2026 13:32:38 +0000
-Message-ID: <597060@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nordend: init at 0.17.0
+Date: Thu, 03 Dec 2026 13:32:40 +0000
+Message-ID: <597060.patch.7fbbcdd7e296@nixpkgs.nixlore.dev>
+In-Reply-To: <597060@nixpkgs.nixlore.dev>
+References: <597060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597060/commits/7fbbcdd7e2963ff3fea2d268004a9bd62909b9bc
 X-GitHub-Login: 0rgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203133238.9QRQ-mm00WDBHOVJIDnbaHyGyNrsrwP0aG74DF3FEOU@z>
 
-[Nordend](https://github.com/0rgl/nordend-fm) 0.16.0, a fast and safe native C++20 Wayland file manager (GLES 3.00, no GTK/Qt/GLib) designed for photographers and large directories, with raw/DNG/TIFF/JXL/WebP previews, Quick Look, `xdg-desktop-portal` file chooser, archive browsing, split view, batch rename, and a built-in disk usage analyzer.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597060
-base-commit: 59d6a4cf04cf02412c11a0ad5fad93169e33414b
+ pkgs/by-name/no/nordend/package.nix | 98 +++++++++++++++++++++++++++++
+ 1 file changed, 98 insertions(+)
+ create mode 100644 pkgs/by-name/no/nordend/package.nix
+
+diff --git a/pkgs/by-name/no/nordend/package.nix b/pkgs/by-name/no/nordend/package.nix
+new file mode 100644
+index 000000000000..39188d7431df
+--- /dev/null
++++ b/pkgs/by-name/no/nordend/package.nix
+@@ -0,0 +1,98 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  gettext,
++  ninja,
++  pkg-config,
++  makeWrapper,
++  wayland,
++  wayland-protocols,
++  wayland-scanner,
++  libGL,
++  libxkbcommon,
++  harfbuzz,
++  freetype,
++  fontconfig,
++  tomlplusplus,
++  libwebp,
++  libjxl,
++  lcms2,
++  pcre2,
++  zlib,
++  doctest,
++  shared-mime-info,
++  hicolor-icon-theme,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "nordend";
++  version = "0.17.0";
++
++  src = fetchFromGitHub {
++    owner = "0rgl";
++    repo = "nordend";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Pb2JjBwXtogy3JG5pGmPEgxx0gqDIwRbSkk/Y7QLACU=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    cmake
++    gettext
++    ninja
++    pkg-config
++    wayland-scanner
++    makeWrapper
++  ];
++
++  buildInputs = [
++    wayland
++    wayland-protocols
++    wayland-scanner
++    libGL
++    libxkbcommon
++    harfbuzz
++    freetype
++    fontconfig
++    tomlplusplus
++    libwebp
++    libjxl
++    lcms2
++    pcre2
++    zlib
++  ];
++
++  checkInputs = [
++    doctest
++    shared-mime-info
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "NORDEND_WERROR" false)
++    (lib.cmakeBool "NORDEND_BUILD_TESTS" true)
++  ];
++
++  doCheck = true;
++
++  postFixup = ''
++    wrapProgram $out/bin/nordend \
++      --suffix XDG_DATA_DIRS : ${shared-mime-info}/share:${hicolor-icon-theme}/share
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Fast, native file manager for Wayland, made for photographers";
++    homepage = "https://github.com/0rgl/nordend";
++    changelog = "https://github.com/0rgl/nordend/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "nordend";
++    maintainers = [ lib.maintainers._0rgl ];
++  };
++})
