@@ -1,18 +1,28 @@
-From: "JakeGinesin" <JakeGinesin@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] verus: init at 0.2026.12.13.c2ee748
-Date: Mon, 30 Nov 2026 18:33:23 +0000
-Message-ID: <595697.c7288021964@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 00:48:14 +0000
+Message-ID: <595697.rc4778292471@nixpkgs.nixlore.dev>
 In-Reply-To: <595697@nixpkgs.nixlore.dev>
 References: <595697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#issuecomment-7288021964
-X-GitHub-Login: JakeGinesin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4778292471
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261130183323.uXeDyUVP2280r-9oI09kMtZ2T6_nzGjiHBed8vSNFmg@z>
+Message-ID: <20261203004814.XT5VZ-5QhM2TT_MLA8xCNVTLZQbML4kcbGw-YJJTHLg@z>
 
-Glad to see this revived! 
+> diff --git a/pkgs/by-name/ve/verus/build-without-git-or-rustup.patch b/pkgs/by-name/ve/verus/build-without-git-or-rustup.patch
+> @@ -0,0 +1,49 @@
+> [...]
+> +index 28052aa4..c059470c 100644
+> +--- a/verus/build.rs
+> ++++ b/verus/build.rs
+> +@@ -1,6 +1,13 @@
+> + use regex::Regex;
+> + 
+> + fn main() {
+> ++    println!("cargo:rerun-if-env-changed=VARGO_TOOLCHAIN");
 
-@ap-1 you may be able to take further inspiration from the [Verus flake](https://github.com/JakeGinesin/verus-flake) and from [Verus SpecCheck's flake](https://github.com/verus-lang/verus-spec-check), if you haven't seen these already.
+Upstream seems to be deprecating the Vargo build in favor of cargo ([link](https://github.com/verus-lang/verus/blob/main/BUILD.md#build-with-vargo)), so you can likely omit the Vargo build.
