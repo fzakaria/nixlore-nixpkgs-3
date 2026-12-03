@@ -1,20 +1,18 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] verus: init at 0.2026.12.06.d8ac11a
-Date: Thu, 03 Dec 2026 17:46:58 +0000
-Message-ID: <595697.c7387052439@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 17:51:11 +0000
+Message-ID: <595697.r6175345244@nixpkgs.nixlore.dev>
 In-Reply-To: <595697@nixpkgs.nixlore.dev>
 References: <595697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#issuecomment-7387052439
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#pullrequestreview-6175345244
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203174658.ZtqlgKxIpfMheRE_VYVmEG-mg8SQoNdws4HnulM28t8@z>
+Message-ID: <20261203175111.H8hiWZNstD-Dm91vF4BgZxgGrPaWI5O0XeeY6IxItho@z>
 
-> Just minor nitpicks, looks good.
+Approved.
 
-Applied, thanks!
-
-I also swapped the vendored patch for `fetchpatch`.
+Reviewed-by: Skyb0rg007 <Skyb0rg007@users.noreply.github.com>
