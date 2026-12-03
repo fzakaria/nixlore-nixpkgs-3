@@ -1,129 +1,52 @@
-From: "Skye Soss" <skye@soss.website>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ublksrv: init at 1.10
-Date: Sat, 26 Dec 2026 09:36:39 +0000
-Message-ID: <607570.patch.1ac9c6c49ea7@nixpkgs.nixlore.dev>
-In-Reply-To: <607570@nixpkgs.nixlore.dev>
-References: <607570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.rubicon-objc: 0.5.3 -> 0.6.0
+Date: Thu, 03 Dec 2026 22:08:25 +0000
+Message-ID: <597229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607570/commits/1ac9c6c49ea74af761aee6f98b1e81ddbda7e2cb
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597229
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261203220825.KPNFiO0PgQqi5I01Inqa00gZk7ekukmf-Ib9MaeM6-w@z>
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ub/ublksrv/package.nix | 104 ++++++++++++++++++++++++++++
- 1 file changed, 104 insertions(+)
- create mode 100644 pkgs/by-name/ub/ublksrv/package.nix
-
-diff --git a/pkgs/by-name/ub/ublksrv/package.nix b/pkgs/by-name/ub/ublksrv/package.nix
-new file mode 100644
-index 000000000000..cb6f2faa8275
---- /dev/null
-+++ b/pkgs/by-name/ub/ublksrv/package.nix
-@@ -0,0 +1,104 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  stdenv,
-+  pkg-config,
-+  liburing,
-+  testers,
-+  autoreconfHook,
-+  validatePkgConfig,
-+  udevCheckHook,
-+  versionCheckHook,
-+  coreutils,
-+  libnfs,
-+  libiscsi,
-+  gnutls,
-+  bashNonInteractive,
-+  nix-update-script,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ublksrv";
-+  version = "1.10";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ublk-org";
-+    repo = "ublksrv";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hlGVS+6+X1Jht729wkxfRD5yRFjD9SRdnbMyNmZZNqY=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    liburing
-+    libnfs
-+    libiscsi
-+    gnutls
-+    bashNonInteractive
-+  ];
-+
-+  configureFlags = [
-+    (lib.withFeature true "libnfs")
-+    (lib.withFeature true "libiscsi")
-+    (lib.withFeature true "gnutls")
-+  ];
-+
-+  postPatch = ''
-+    echo "${finalAttrs.version}" > VERSION
-+  '';
-+
-+  postInstall = ''
-+    mkdir -p $out/libexec $out/lib/udev/rules.d
-+
-+    mv $out/sbin/ublk_{chown{,_docker}.sh,user_id} $out/libexec
-+    substituteInPlace $out/libexec/ublk_chown{,_docker}.sh \
-+      --replace-fail /usr/bin/chown ${lib.getExe' coreutils "chown"}
-+
-+    install -m644 -t $out/lib/udev/rules.d utils/ublk_dev.rules
-+    substituteInPlace $out/lib/udev/rules.d/ublk_dev.rules \
-+      --replace-fail /usr/local/sbin/ublk_chown.sh $out/libexec/ublk_chown.sh
-+  '';
-+
-+  nativeInstallCheckInputs = [
-+    validatePkgConfig
-+    udevCheckHook
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests = {
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-+    };
-+  };
-+
-+  meta = {
-+    description = "Userspace daemon of the ublk framework";
-+    homepage = "https://github.com/ublk-org/ublksrv";
-+    mainProgram = "ublk";
-+    platforms = lib.platforms.linux;
-+    license =
-+      with lib.licenses;
-+      AND [
-+        (OR [
-+          mit
-+          gpl2Only
-+        ])
-+        (OR [
-+          mit
-+          lgpl21Only
-+        ])
-+        gpl2Only
-+      ];
-+    pkgConfigModules = [ "ublksrv" ];
-+    maintainers = [ lib.maintainers.skyesoss ];
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/597229
+base-commit: a4de6b13b9aba933e30fa48836e4ca89b527cfa9
