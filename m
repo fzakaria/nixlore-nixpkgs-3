@@ -1,50 +1,63 @@
-From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
+From: "kruziikrel13" <dev@michaelpetersen.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grayjay: 21 -> 29
-Date: Thu, 03 Dec 2026 06:17:56 +0000
-Message-ID: <596925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grayjay: 21 -> 29
+Date: Thu, 03 Dec 2026 06:17:57 +0000
+Message-ID: <596925.patch.396dd7f4eec7@nixpkgs.nixlore.dev>
+In-Reply-To: <596925@nixpkgs.nixlore.dev>
+References: <596925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596925/commits/396dd7f4eec7a4327b08db22085a79c3c4c23cbb
 X-GitHub-Login: Kruziikrel13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203061756.In0z4Wds1IrRUy5GgF4dLW8aXGp9tZwUdM9Tjw4oieg@z>
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596925
-base-commit: a2bc81dfa2ad8a28beb277984ff7902f7d24755c
+ pkgs/by-name/gr/grayjay/deps.json   | 4 ++--
+ pkgs/by-name/gr/grayjay/package.nix | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/gr/grayjay/deps.json b/pkgs/by-name/gr/grayjay/deps.json
+index 3c835bc2e51a..1785393218ce 100644
+--- a/pkgs/by-name/gr/grayjay/deps.json
++++ b/pkgs/by-name/gr/grayjay/deps.json
+@@ -236,8 +236,8 @@
+   },
+   {
+     "pname": "runtime.linux-arm64.Microsoft.DotNet.ILCompiler",
+-    "version": "8.0.33",
+-    "hash": "sha256-Nqn16qXGa1LABaBTvTJKRQpedPPlFt4QFdakMVSQE90="
++    "version": "8.0.34",
++    "hash": "sha256-Uj69+1Jyp1460myFEVCR5OoBi1IIyzunV1L3ngsmBFY="
+   },
+   {
+     "pname": "runtime.native.System",
+diff --git a/pkgs/by-name/gr/grayjay/package.nix b/pkgs/by-name/gr/grayjay/package.nix
+index 49f9a224bc1f..485f58741b0b 100644
+--- a/pkgs/by-name/gr/grayjay/package.nix
++++ b/pkgs/by-name/gr/grayjay/package.nix
+@@ -48,20 +48,20 @@
+   unzip,
+ }:
+ let
+-  version = "21";
+-  justcefVersion = "22";
++  version = "29";
++  justcefVersion = "25";
+   src = fetchFromGitLab {
+     domain = "gitlab.futo.org";
+     owner = "videostreaming";
+     repo = "Grayjay.Desktop";
+     tag = version;
+-    hash = "sha256-R1OzQdoA2w9sl/PDXeahy8HsuzO60fIU4Pq3pqIGmXU=";
++    hash = "sha256-Lr/GF2rwUXsltRRMibiJpbNb8jwJCmFnZ2TMDQT5fl0=";
+     fetchSubmodules = true;
+     fetchLFS = true;
+   };
+   justcefNative = fetchurl {
+     url = "https://static.grayjay.app/justcef/${justcefVersion}/JustCefNative-linux-x64.zip";
+-    hash = "sha256-Ehv4JoF/KOn5TM9p8ZrWdre+wblDIoEp0/PXFl56q5s=";
++    hash = "sha256-6TH5qd5t8o0Vyh+FFvicyfPu4svsw1TzElKKSjDMUks=";
+   };
+   getLibrary =
+     pkg: libnm:
