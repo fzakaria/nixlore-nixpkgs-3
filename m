@@ -1,28 +1,28 @@
 From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] verus: init at 0.2026.12.13.c2ee748
-Date: Thu, 03 Dec 2026 17:35:57 +0000
-Message-ID: <595697.rc4788804792@nixpkgs.nixlore.dev>
-In-Reply-To: <595697.patch.f58b04995710@nixpkgs.nixlore.dev>
-References: <595697@nixpkgs.nixlore.dev> <595697.patch.f58b04995710@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 17:37:56 +0000
+Message-ID: <595697.rc4788830114@nixpkgs.nixlore.dev>
+In-Reply-To: <595697.patch.9e04e9fe6527@nixpkgs.nixlore.dev>
+References: <595697@nixpkgs.nixlore.dev> <595697.patch.9e04e9fe6527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4788804792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4788830114
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203173557._6Q3qUDjAFp57ODxvo58n2dBHSoeHcV0PeetpNvllPc@z>
+Message-ID: <20261203173756.WbR8tTXGrA3NlpupPZeKW27dNOqNo0b8lFZRYqqjyK8@z>
 
-> diff --git a/pkgs/by-name/ve/verus/package.nix b/pkgs/by-name/ve/verus/package.nix
-> @@ -0,0 +1,150 @@
+> diff --git a/pkgs/by-name/ve/verusfmt/package.nix b/pkgs/by-name/ve/verusfmt/package.nix
+> @@ -0,0 +1,49 @@
 > [...]
+> +    repo = "verusfmt";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-Zaw90tm6R8hhcwLGyotNmoW86ZHQPmn/iqJvHqxXCbM=";
+> +  };
 > +
-> +  meta = {
-> +    description = "Verified Rust for low-level systems code";
-> +    homepage = "https://github.com/verus-lang/verus";
-> +    changelog = "https://github.com/verus-lang/verus/releases/tag/${finalAttrs.src.tag}";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ anish ];
-> +    platforms = with lib.platforms; linux ++ darwin;
+> +  cargoHash = "sha256-uZwL5DTdcvpNkuTDh3YJY9/SPWm5yDRi/5qBldhd6ro=";
+> +
+> +  buildNoDefaultFeatures = true;
 
-You might want to intersect this with rustc.meta.platforms
+Put a comment explaining why this is disabled
