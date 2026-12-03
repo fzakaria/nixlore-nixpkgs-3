@@ -1,23 +1,45 @@
-From: "brudel" <brudel@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] claude-desktop: init at 19.39161.1
-Date: Thu, 03 Dec 2026 04:38:47 +0000
-Message-ID: <587988.c7367888543@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 04:52:51 +0000
+Message-ID: <587988.c7368141165@nixpkgs.nixlore.dev>
 In-Reply-To: <587988@nixpkgs.nixlore.dev>
 References: <587988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#issuecomment-7367888543
-X-GitHub-Login: brudel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#issuecomment-7368141165
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203043847.id24nVmanUv-J6s1qEYgKMLwXc3Z6ndxJQxs94AfA7s@z>
+Message-ID: <20261203045251.zOFxrhT8OmLMVJCc8Uhza_VzpGaqvW7QMwFLo2RJrAY@z>
 
-Version bump: 6.28899.6 -> 18.19841.1
-Remove `withKwallet` option because now KWallet is read directly over D-Bus. So the option is not needed anymore and would break the build.
+## :white_check_mark: `nixpkgs-review` result
 
-Other changes:
-Remove substituteInPlace in `searchProvider.js`: pattern changed because `searchProvider.js` was minified, and "claude-desktop" is enough to find the binary.
-Remove substituteInPlace in the .desktop: works without it, seems to be the default on most of nixpkgs, and avoid errors on users copying the .desktop around.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-.desktop tested directly, KWallet and searchProvider.js simulating interaction over D-Bus.
+Command: `nixpkgs-review pr 587988`
+Commit: [`772066c738629c68b2b1f52a18a1030f86858426`](https://github.com/NixOS/nixpkgs/commit/772066c738629c68b2b1f52a18a1030f86858426) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/772066c738629c68b2b1f52a18a1030f86858426..pull/587988/head))
+Merge: [`75947d28a071d69e702cbd018c9e174709ce59e4`](https://github.com/NixOS/nixpkgs/commit/75947d28a071d69e702cbd018c9e174709ce59e4)
+
+Triggered by @brudel (31035681)
+Logs: https://github.com/brudel/nixpkgs-review-gha/actions/runs/47037931142/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- claude-desktop
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- claude-desktop
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
