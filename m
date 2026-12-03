@@ -1,28 +1,28 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] linuxcnc: module init
-Date: Fri, 27 Nov 2026 16:39:00 +0000
-Message-ID: <513364.rc4721777920@nixpkgs.nixlore.dev>
-In-Reply-To: <513364.patch.ed6ebdb1540f@nixpkgs.nixlore.dev>
-References: <513364@nixpkgs.nixlore.dev> <513364.patch.ed6ebdb1540f@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 16:40:24 +0000
+Message-ID: <513364.rc4788026663@nixpkgs.nixlore.dev>
+In-Reply-To: <513364.rc4721767131@nixpkgs.nixlore.dev>
+References: <513364@nixpkgs.nixlore.dev> <513364.rc4721767131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#discussion_r4721777920
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#discussion_r4788026663
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127163900.RNDqZZXR5LIu7zATjvsV133rdOH9vMK7o2WuhhvreZQ@z>
+Message-ID: <20261203164024.pI9EoL7fodOo2H0tdJRwnQpkTqheZPMFDuixVfEVdtY@z>
 
-> diff --git a/pkgs/by-name/li/linuxcnc/package.nix b/pkgs/by-name/li/linuxcnc/package.nix
-> @@ -0,0 +1,395 @@
+> diff --git a/pkgs/by-name/me/mesaflash/package.nix b/pkgs/by-name/me/mesaflash/package.nix
+> @@ -0,0 +1,48 @@
 > [...]
+> +  ];
+> +  buildInputs = [
+> +    libmd
+> +    pciutils
+> +  ];
 > +
-> +  patches = [
-> +    ./fix-hardcoded-executable-paths.patch
-> +
-> +    # TODO remove on the next release after 2.9
-> +    # Make LinuxCNC wait until spindle is at-speed also when the speed was set to 0 via `M5`.
-> +    # See https://github.com/LinuxCNC/linuxcnc/pull/4160 for context.
-> +    ./backport-pr4160-to-2.9.8.patch
+> +  # the makefile uses `-o0`, which doesn't work with fortify hardening
+> +  hardeningDisable = [ "fortify" ];
 
-Since the PR has been merged we can fetch the merged commit instead of vendoring it
+Good idea, done!
