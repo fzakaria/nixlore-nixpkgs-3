@@ -1,28 +1,30 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] verus: init at 0.2026.12.20.7c69201
-Date: Thu, 03 Dec 2026 11:43:02 +0000
-Message-ID: <595697.rc4784154571@nixpkgs.nixlore.dev>
-In-Reply-To: <595697.rc4778292471@nixpkgs.nixlore.dev>
-References: <595697@nixpkgs.nixlore.dev> <595697.rc4778292471@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 17:34:59 +0000
+Message-ID: <595697.rc4788792481@nixpkgs.nixlore.dev>
+In-Reply-To: <595697.patch.b50bb07ef56e@nixpkgs.nixlore.dev>
+References: <595697@nixpkgs.nixlore.dev> <595697.patch.b50bb07ef56e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4784154571
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4788792481
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203114302.slitTsBBnO0poM3FMB4imh2jQ5rnr4FfqW51UjO_RHI@z>
+Message-ID: <20261203173459.02DZqIS52wZSwZ_GJd-kqVaVHGCsjcfZKbea9GIo8Vw@z>
 
-> diff --git a/pkgs/by-name/ve/verus/build-without-git-or-rustup.patch b/pkgs/by-name/ve/verus/build-without-git-or-rustup.patch
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/by-name/ve/verus/package.nix b/pkgs/by-name/ve/verus/package.nix
+> @@ -0,0 +1,150 @@
 > [...]
-> +index 28052aa4..c059470c 100644
-> +--- a/verus/build.rs
-> ++++ b/verus/build.rs
-> +@@ -1,6 +1,13 @@
-> + use regex::Regex;
-> + 
-> + fn main() {
-> ++    println!("cargo:rerun-if-env-changed=VARGO_TOOLCHAIN");
+> +
+> +  passthru = {
+> +    z3 = z3';
+> +    updateScript = _experimental-update-script-combinators.sequence [
+> +      (nix-update-script {
+> +        extraArgs = [
+> +          "--version-regex"
+> +          "^release/(\\d+\\.\\d{4}\\.\\d{2}\\.\\d{2}\\.[0-9a-f]{7})$"
 
-This doesn't use vargo, the patch is for the plain cargo build. It seems like they just kept the old `VARGO_*` names
+Nit: use `"--version-regex=^...$"` to not split up the arguments. I think you can do `"--package=X"` for `cargoBuildFlags` too.
+
+Also, I'd relax the regex to `^release/([0-9.]+\\.[0-9a-f]+)$` (or even `^release/([0-9a-f.]+)$`) since upstream deciding to use a slightly different version scheme isn't off the table.
