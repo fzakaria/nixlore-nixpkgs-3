@@ -1,34 +1,24 @@
 From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nightcap: init at 0.7.0
-Date: Thu, 03 Dec 2026 22:58:59 +0000
-Message-ID: <595036.rc4792757324@nixpkgs.nixlore.dev>
-In-Reply-To: <595036.patch.8ed006ee702e@nixpkgs.nixlore.dev>
-References: <595036@nixpkgs.nixlore.dev> <595036.patch.8ed006ee702e@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 23:03:03 +0000
+Message-ID: <595036.r6180102101@nixpkgs.nixlore.dev>
+In-Reply-To: <595036@nixpkgs.nixlore.dev>
+References: <595036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595036#discussion_r4792757324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595036#pullrequestreview-6180102101
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203225859.40hd5ZAN629CfB87ZSR36Ka5eKHCSaqMvI5sOO-98B0@z>
+Message-ID: <20261203230303.U3TVk6Fg_nEvPCXSjphs-RyrSRuZHo_YJlB-vGgkchI@z>
 
-> diff --git a/pkgs/by-name/ni/nightcap/package.nix b/pkgs/by-name/ni/nightcap/package.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +    "-DBUILD_TESTING=OFF"
-> +  ];
-> +
-> +  postInstall = ''
-> +    rm $out/bin/mocktail
-> +    makeWrapper $out/lib/mocktail/mocktail $out/bin/mocktail \
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs} \
-> +      --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules"
+Changes requested.
 
-```suggestion
-      --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules"
-      
-      ln -s $out/bin/mocktail $out/bin/nightcap
-```
+3 more changes aside from the comments below:
 
-to match the pname
+- if possible install libraries and binaries to `$out/libexec/` instead of `$out/libexec/mocktail/` (the cmake might be hardcoded to add that mocktail dir, so not a blocker)
+- ~~there are other binaries aside from `mocktail`, I'm not sure whether those are completely internal or user facing? if the latter make sure to symlink to them in `$out/bin/` (and possibly also make `nightcap_*` symlinks)~~
+- ~~are the other libraries left currently in the mocktail dir also some pinned version? if so, remove them from `buildInputs`; if not, remove them from the directory~~
+
+the crossed out ones are explained by @CoderDayton below, the suggestions still stand
