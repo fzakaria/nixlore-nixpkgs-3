@@ -9,7 +9,7 @@ X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203220825.EOfyw-am9LAThcOn7b2e8nwHj643zFy2r8W2GfA8o44@z>
+Message-ID: <20261203220825.NttFPvh2mxS3EUyHvLyYSJyJrlX5BVg7H2_P5JqnKkI@z>
 
 Assisted-by: Claude Code (claude-opus-5-5)
 
@@ -18,8 +18,8 @@ Assisted-by: Claude Code (claude-opus-5-5)
 - [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
