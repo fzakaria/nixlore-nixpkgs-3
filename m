@@ -1,17 +1,17 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] verus: init at 0.2026.12.13.c2ee748
-Date: Thu, 03 Dec 2026 00:48:14 +0000
-Message-ID: <595697.rc4778292471@nixpkgs.nixlore.dev>
-In-Reply-To: <595697@nixpkgs.nixlore.dev>
-References: <595697@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 11:43:02 +0000
+Message-ID: <595697.rc4784154571@nixpkgs.nixlore.dev>
+In-Reply-To: <595697.rc4778292471@nixpkgs.nixlore.dev>
+References: <595697@nixpkgs.nixlore.dev> <595697.rc4778292471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4778292471
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4784154571
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203004814.XT5VZ-5QhM2TT_MLA8xCNVTLZQbML4kcbGw-YJJTHLg@z>
+Message-ID: <20261203114302.FMv-sLLhDNo-SFHAy7xTtVLv9lQV_wtxk0MFwqePIvE@z>
 
 > diff --git a/pkgs/by-name/ve/verus/build-without-git-or-rustup.patch b/pkgs/by-name/ve/verus/build-without-git-or-rustup.patch
 > @@ -0,0 +1,49 @@
@@ -25,4 +25,4 @@ Message-ID: <20261203004814.XT5VZ-5QhM2TT_MLA8xCNVTLZQbML4kcbGw-YJJTHLg@z>
 > + fn main() {
 > ++    println!("cargo:rerun-if-env-changed=VARGO_TOOLCHAIN");
 
-Upstream seems to be deprecating the Vargo build in favor of cargo ([link](https://github.com/verus-lang/verus/blob/main/BUILD.md#build-with-vargo)), so you can likely omit the Vargo build.
+This doesn't use vargo, the patch is for the plain cargo build. It seems like they just kept the old `VARGO_*` names
