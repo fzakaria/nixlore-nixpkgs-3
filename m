@@ -1,49 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sesh: 2.34.0 -> 2.39.0
-Date: Thu, 03 Dec 2026 05:35:15 +0000
-Message-ID: <596919.patch.f4f60b02b1c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sesh: 2.34.0 -> 2.39.0
+Date: Thu, 03 Dec 2026 09:46:15 +0000
+Message-ID: <596919.c7374209934@nixpkgs.nixlore.dev>
 In-Reply-To: <596919@nixpkgs.nixlore.dev>
 References: <596919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596919/commits/f4f60b02b1c8765a5271e4fe443024dbc850b833
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596919#issuecomment-7374209934
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261203094615.njCBzpRlFIumzbZqH3MtUOi4B929RMUGstluKv88WfU@z>
+
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6c44435`](https://github.com/Defelo/nixpkgs-review-gha/commit/6c44435108bc2248e80d85effc2071e00292c861))
+
+Command: `nixpkgs-review pr 596919`
+Commit: [`65832ee7ad930a22ce89c0185e5d19e24bfb4463`](https://github.com/NixOS/nixpkgs/commit/65832ee7ad930a22ce89c0185e5d19e24bfb4463) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/65832ee7ad930a22ce89c0185e5d19e24bfb4463..pull/596919/head))
+Merge: [`7a01d7a888485d55cf87cec2082255b47d295a79`](https://github.com/NixOS/nixpkgs/commit/7a01d7a888485d55cf87cec2082255b47d295a79)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47077972624/attempts/1
 
 ---
- pkgs/by-name/se/sesh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `aarch64-darwin` (sandbox = true)
 
-diff --git a/pkgs/by-name/se/sesh/package.nix b/pkgs/by-name/se/sesh/package.nix
-index bcf6d35c76ba..5001620db0ce 100644
---- a/pkgs/by-name/se/sesh/package.nix
-+++ b/pkgs/by-name/se/sesh/package.nix
-@@ -8,7 +8,7 @@
- }:
- buildGo127Module (finalAttrs: {
-   pname = "sesh";
--  version = "2.34.0";
-+  version = "2.39.0";
-   __structuredAttrs = true;
- 
-   nativeBuildInputs = [
-@@ -20,7 +20,7 @@ buildGo127Module (finalAttrs: {
-     owner = "joshmedeski";
-     repo = "sesh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wuG+vcHrMXkHqUUBQrQ5F+DcpszfX/1c+0fHzYe8t/w=";
-+    hash = "sha256-GOarTdIel5txY0+1Bu2Pjq9SX+DiwMIOM/Yf6/qBan8=";
-   };
- 
-   # NOTE: prevent crash when getting vendor deps/hash
-@@ -32,7 +32,7 @@ buildGo127Module (finalAttrs: {
-     mockery
-   '';
- 
--  vendorHash = "sha256-8CMqOlq3rAXPpzABxd2pp2DhMOvKAN+jHVZ2bLZUN0w=";
-+  vendorHash = "sha256-q0Epbh69ASkV/KJSKoKzvbUL27OK36YXEuBUPpnB4Eo=";
- 
-   ldflags = [
-     "-s"
+  :x: 1 package failed to build:
+
+- sesh
