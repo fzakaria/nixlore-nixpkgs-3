@@ -1,71 +1,18 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fail2ban-dashboard: init at 0.6.5, add service module
-Date: Tue, 08 Sep 2026 15:12:48 +0000
-Message-ID: <429780.rc3959400345@nixpkgs.nixlore.dev>
-In-Reply-To: <429780.patch.86a610e57de0@nixpkgs.nixlore.dev>
-References: <429780@nixpkgs.nixlore.dev> <429780.patch.86a610e57de0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cheat-engine: init at 7.7.3.1
+Date: Thu, 03 Dec 2026 13:11:31 +0000
+Message-ID: <560244.r6170455600@nixpkgs.nixlore.dev>
+In-Reply-To: <560244@nixpkgs.nixlore.dev>
+References: <560244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429780#discussion_r3959400345
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560244#pullrequestreview-6170455600
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260908151248.x1X6t7Z-LtxupacGkrG0pER1k2FqHc6oAwo_R3Ci4Sg@z>
+Message-ID: <20261203131131.xA-7VFU1-Om3Nn06-Y_GmZQjmV0Pfw4-n5IOzAy-AQc@z>
 
-> diff --git a/nixos/tests/fail2ban-dashboard.nix b/nixos/tests/fail2ban-dashboard.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    start_all()
-> +
-> +    machine.wait_for_unit("fail2ban.service")
-> +    machine.wait_for_unit("fail2ban-dashboard.service")
-> +
-> +    machine.succeed("curl --fail http://localhost:5123")
-> +  '';
-> +}
+Changes requested.
 
-```suggestion
-{ pkgs, ... }:
-{
-  name = "fail2ban-dashboard";
-
-  nodes.machine = _: {
-    services.fail2ban = {
-      enable = true;
-      bantime-increment.enable = true;
-    };
-
-    services.fail2ban-dashboard = {
-      enable = true;
-      authPasswordFile = pkgs.writeText "auth-password" "hunter2";
-      settings = {
-        address = "127.0.0.1:5123";
-        auth-user = "admin";
-        metrics = true;
-        metrics-address = "127.0.0.1:9101";
-      };
-    };
-
-    environment.systemPackages = [ pkgs.curl ];
-  };
-
-  testScript = ''
-    start_all()
-
-    machine.wait_for_unit("fail2ban.service")
-    machine.wait_for_unit("fail2ban-dashboard.service")
-
-    machine.wait_until_succeeds(
-        "journalctl -u fail2ban-dashboard --no-pager | grep -q 'fail2ban version found'"
-    )
-    machine.fail(
-        "journalctl -u fail2ban-dashboard --no-pager | grep -q 'Could not connect to fail2ban socket'"
-    )
-
-    machine.fail("curl --fail http://localhost:5123")
-    machine.succeed("curl --fail -u admin:hunter2 http://localhost:5123")
-    machine.succeed("curl --fail http://localhost:9101/metrics")
-  '';
-}
-```
+Please bump to the latest version
