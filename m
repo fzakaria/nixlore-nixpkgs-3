@@ -1,60 +1,66 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "4evy" <git@evy.pink>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rex-terminal, rex-server, rex-terminfo: init
-Date: Thu, 03 Dec 2026 19:40:39 +0000
-Message-ID: <597185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rex-terminfo: init at 1.0.1
+Date: Thu, 03 Dec 2026 19:40:40 +0000
+Message-ID: <597185.patch.536604a24b32@nixpkgs.nixlore.dev>
+In-Reply-To: <597185@nixpkgs.nixlore.dev>
+References: <597185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597185/commits/536604a24b323bc6cb7c50a1c85112d5bebc6c83
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203194039.gsbcBryLK-jENXlnJ-9xpZdwZoccsAlk6eKXUDawPKA@z>
 
-Website: https://www.superlogical.com/rex
-
-Announcement: https://twitter.com/mitchellh/status/2128542537535365125 (https://teapawt.net/mitchellh/status/2128542537535365125)
-
-Tested Rex on my M1 Mac and server on my x86_64 Linux laptop
-
-AI Disclosure:
-
-`Assisted-by: omp (openai-codex/gpt-6.2-sol)`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: omp (openai-codex/gpt-6.2-astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597185
-base-commit: c98d5cd9bbc7360eb1079bb00cb8cfe26cce65db
+ pkgs/by-name/re/rex-server/terminfo.nix | 40 +++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/re/rex-server/terminfo.nix
+
+diff --git a/pkgs/by-name/re/rex-server/terminfo.nix b/pkgs/by-name/re/rex-server/terminfo.nix
+new file mode 100644
+index 000000000000..588f202bca4d
+--- /dev/null
++++ b/pkgs/by-name/re/rex-server/terminfo.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  canExecute,
++  isDarwin,
++  tic,
++  bundle,
++}:
++''
++  mkdir rex-data
++  (
++    cd rex-data
++    db="$terminfo/share/terminfo"
++    tar -xzf ${bundle} rex/50-rex.conf ${if canExecute then "" else "rex/xterm-rex.bin"}
++    install -Dm644 rex/50-rex.conf "$sshConfig/share/rex/ssh_config.d/50-rex.conf"
++
++    ${
++      if canExecute then
++        ''
++          set -o pipefail
++          mkdir -p "$db"
++          "$out/bin/rex" terminfo show | ${tic} -x -o "$db" -
++        ''
++      else
++        ''
++          # Cross builds cannot run the target CLI; use its pinned release entry
++          install -Dm644 rex/xterm-rex.bin "$db/x/xterm-rex"
++          mkdir "$db/r"
++          ln -s ../x/xterm-rex "$db/r/rex"
++        ''
++    }
++    ${lib.optionalString isDarwin ''
++      # Apple's ncurses only reads hex paths; tic can emit letter paths
++      if [ -d "$db/x" ]; then
++        mkdir "$db/78" "$db/72"
++        ln -s ../x/xterm-rex "$db/78/xterm-rex"
++        ln -s ../r/rex "$db/72/rex"
++      fi
++    ''}
++  )
++''
