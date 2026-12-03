@@ -1,43 +1,52 @@
 From: "NikoPit" <NikoPit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] untcc: init at 1.1
-Date: Sun, 29 Nov 2026 10:47:48 +0000
-Message-ID: <594976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mihomosh: init at 2.3.2
+Date: Thu, 03 Dec 2026 04:31:04 +0000
+Message-ID: <596909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596909
 X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261129104748.vMFIHmOipA1mP_Hm3QJoMGNmrfVtgoV0HR-S7k4J8ds@z>
+Message-ID: <20261203043104.hgRKM94-K7gIFI0JZy3Vlcj-WjpwNnXvnT1mEqHI_tI@z>
 
-packaged [untcc](https://github.com/sunnyyoung/untcc)
+packaged [mihomosh](https://github.com/SamuNatsu/mihomosh)
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
 [automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
 [maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-Assisted-by: Codex (GPT-6.2-sol)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594976
-base-commit: 237a7c5f01287b4def3526e717369e44d3a836b5
+GitHub: https://github.com/NixOS/nixpkgs/pull/596909
+base-commit: a07134836c5a0d8c63204bc22514344be25ae7ba
