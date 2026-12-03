@@ -1,30 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-musicfox: 5.3.2 -> 5.4.0
-Date: Wed, 23 Dec 2026 18:01:20 +0000
-Message-ID: <606331.c8003192607@nixpkgs.nixlore.dev>
-In-Reply-To: <606331@nixpkgs.nixlore.dev>
-References: <606331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lis: 2.1.24 -> 2.1.27
+Date: Thu, 03 Dec 2026 12:07:13 +0000
+Message-ID: <597043.patch.960c19f22fd4@nixpkgs.nixlore.dev>
+In-Reply-To: <597043@nixpkgs.nixlore.dev>
+References: <597043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606331#issuecomment-8003192607
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597043/commits/960c19f22fd4437a75d11ae62d8bdb39e8e23772
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261203120713.WBvjkYYjGXzjRUcOGbBFpr-Jf3wXTjyUeK72pIc731c@z>
 
-@Ruixi-rebirth wants to merge this PR.
+---
+ pkgs/by-name/li/lis/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Ruixi-rebirth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Ruixi-rebirth is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/pkgs/by-name/li/lis/package.nix b/pkgs/by-name/li/lis/package.nix
+index 16f1498b2c9d..ad53782b3871 100644
+--- a/pkgs/by-name/li/lis/package.nix
++++ b/pkgs/by-name/li/lis/package.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lis";
+-  version = "2.1.24";
++  version = "2.1.27";
+ 
+   src = fetchzip {
+     url = "https://www.ssisc.org/lis/dl/lis-${finalAttrs.version}.zip";
+-    hash = "sha256-JFiMZjeov/4tbl2Gaiz2ibrP2jAdXicLdQ548wsgvkg=";
++    hash = "sha256-XGixZLUk6JwhsqQNIcP14dvDFTTTGuL/Er6u4iOtbmQ=";
+   };
+ 
+   enableParallelBuilding = true;
