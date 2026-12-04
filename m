@@ -1,28 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/t3code: init
-Date: Tue, 01 Dec 2026 23:20:08 +0000
-Message-ID: <566470.rc4762438006@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2026 09:18:48 +0000
+Message-ID: <566470.rc4797843053@nixpkgs.nixlore.dev>
 In-Reply-To: <566470.patch.91daaee623fc@nixpkgs.nixlore.dev>
 References: <566470@nixpkgs.nixlore.dev> <566470.patch.91daaee623fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4762438006
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#discussion_r4797843053
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201232008.3iYHZWibmeTg3fd75eWM_k0BcwocvW-BPHbTkg6WamE@z>
+Message-ID: <20261204091848.73EHbl9MSYKZ7pHAU591cg0TU_kuTLfFcr_zU4Ksb8Y@z>
 
 > diff --git a/nixos/modules/services/web-apps/t3code.nix b/nixos/modules/services/web-apps/t3code.nix
 > @@ -0,0 +1,99 @@
 > [...]
-> +        description = "T3 Code user";
-> +      })
-> +    ];
+> +        RestartSec = 5;
+> +      };
+> +    };
 > +
-> +    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
-> +  };
-> +
-> +  meta.maintainers = with lib.maintainers; [
+> +    users.users.${cfg.user} = lib.mkMerge [
+> +      {
+> +        linger = true;
+> +        packages = [ cfg.package ];
 
-Please inherit from the package
+```suggestion
+        packages = [ cfg.package ] ++ cfg.package.runtimePackages or [ ];
+```
+
+#597431
