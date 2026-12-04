@@ -1,22 +1,22 @@
-From: "fractuscontext" <fractuscontext@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fex: build DLLs for ARM64 Wine
-Date: Thu, 03 Dec 2026 23:51:34 +0000
-Message-ID: <596488.c7396079303@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2026 15:03:23 +0000
+Message-ID: <596488.c7415267164@nixpkgs.nixlore.dev>
 In-Reply-To: <596488@nixpkgs.nixlore.dev>
 References: <596488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-7396079303
-X-GitHub-Login: fractuscontext
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-7415267164
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203235134.hAqfy5QJUh0HHGuE8oSNtWF_DSarlNKrTX-sKB7oEB8@z>
+Message-ID: <20261204150323.R1H-E5LNGfMXnJplGLvmErqZj6GPKcY_bqI3r6poKBw@z>
 
+> Nice, I’ll clean up this pkg if upstream is merged
 
-> With ARM64EC as a cross-compilation target, the runtimes stuff can be dropped because we can build a sysroot out of the target’s stdenv. Most of the `postPatch` can be dropped as well because everything is laid out or configured the way Clang expects it to be. I’ve also confirmed it allows building on aarch64-linux.
+I should hopefully get the PR opened later today. I ended up also having to fix MinGW LLVM support in Nixpkgs, which took some extra time, but we will be able to build both FEX and Wine with LLVM from Nixpkgs.
 
+See below for a screenshot running Vulkan Caps Viewer from the Vulkan SDK on x86_64. This is using Wine and FEX built with LLVM 23 from Nixpkgs. Thanks for your work on this!
 
-> My hope is that this might also let us use LLVM from Nixpkgs to build Wine instead of relying on llvm-mingw’s binaries.
-
-Nice, I’ll clean up this pkg if upstream is merged
+https://github.com/user-attachments/assets/5abe6e4c-80ec-4dc5-bdc1-cafdbda662d5
