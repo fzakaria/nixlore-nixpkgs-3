@@ -1,34 +1,51 @@
-From: "rake5k" <rake5k@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] linuxPackages.hid-fanatecff: 0.2.3 -> 0.3.2
-Date: Fri, 04 Dec 2026 23:23:58 +0000
-Message-ID: <597714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] linuxPackages.hid-fanatecff: 0.2.3 -> 0.3.2
+Date: Fri, 04 Dec 2026 23:23:59 +0000
+Message-ID: <597714.patch.44e18aca4ca0@nixpkgs.nixlore.dev>
+In-Reply-To: <597714@nixpkgs.nixlore.dev>
+References: <597714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597714/commits/44e18aca4ca0d0d5c3f3017a70a853d2f121add4
 X-GitHub-Login: rake5k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204232358.lC-FdUC47n7WmZ0GoLFMhkIBsNZOhIyNsKWKDMaEwfg@z>
-
-This replaces the automatic update by [nixpkgs-update](https://github.com/NixOS/nixpkgs-update) in #596839, since the driver contains breaking changes and needs some more work, as described in the release note: https://github.com/gotzl/hid-fanatecff/releases/tag/0.3.0.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module update: when the change is significant.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597714
-base-commit: bfa16c535bd93bec20d41c97927ef1eac8790a43
+ pkgs/os-specific/linux/hid-fanatecff/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/hid-fanatecff/default.nix b/pkgs/os-specific/linux/hid-fanatecff/default.nix
+index 46a8b3a1621e..a569d867607f 100644
+--- a/pkgs/os-specific/linux/hid-fanatecff/default.nix
++++ b/pkgs/os-specific/linux/hid-fanatecff/default.nix
+@@ -14,24 +14,24 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hid-fanatecff";
+-  version = "0.2.3";
++  version = "0.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "gotzl";
+     repo = "hid-fanatecff";
+     tag = finalAttrs.version;
+-    hash = "sha256-lJ+Pn1OLgZK+T1dsV1mwzAwJJgsouFFwDH7bFUD1SGI=";
++    hash = "sha256-J8stgAocOHRR+CvQWZsycFBBGPcCaSFxGJjvpRXstJk=";
+   };
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+ 
+   postInstall = ''
+     install -Dm644 fanatec.rules \
+-      "$out/lib/udev/rules.d/99-fanatec.rules"
++      "$out/lib/udev/rules.d/71-fanatec.rules"
+   '';
+ 
+   postPatch = ''
+-    substituteInPlace fanatec.rules \
++    substituteInPlace 71-fanatec.rules \
+       --replace-fail '/usr/bin/evdev-joystick' '${lib.getExe' linuxconsoletools "evdev-joystick"}' \
+       --replace-fail '/bin/sh' '${lib.getExe bashNonInteractive}'
+   '';
