@@ -1,55 +1,104 @@
-From: "1Jo1" <1Jo1@users.noreply.github.com>
+From: "Seong Yong-ju" <sei40kr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] workmux init at 0.1.284
-Date: Fri, 04 Dec 2026 13:05:59 +0000
-Message-ID: <597493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] workmux: init at 0.1.184
+Date: Fri, 04 Dec 2026 13:06:00 +0000
+Message-ID: <597493.patch.a36232519611@nixpkgs.nixlore.dev>
+In-Reply-To: <597493@nixpkgs.nixlore.dev>
+References: <597493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597493/commits/a3623251961146a4b37e6148adb822909d57e400
 X-GitHub-Login: 1Jo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204130559.qj3BZ81zO_cm-D81_aCtbRJ260c0l8FGbtnV6hfeAGY@z>
+Message-ID: <20261204130600.CFBh4taTo2htthUaaqkMlXlzQW81NrzksvI37Cehn3s@z>
 
-New package: [workmux](https://github.com/raine/workmux) 0.1.284
+Giga-opinionated zero-friction workflow tool for managing git worktrees
+and tmux windows as isolated development environments, useful for running
+multiple AI agents in parallel without conflict.
 
-it allows you to use multiple AI agents in tmux in a very smooth way
-the first commit is @sei40kr's `workmux: init at 0.1.184` from #511317, rebased into master and otherwise unchanged
+Ported from numtide/llm-agents.nix.
 
-Supersedes #511317
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Seong Yong-ju <sei40kr@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597493
-base-commit: 09dc63daaa2c3f5e96acefafb2203d287b7b958b
+ pkgs/by-name/wo/workmux/package.nix | 71 +++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/wo/workmux/package.nix
+
+diff --git a/pkgs/by-name/wo/workmux/package.nix b/pkgs/by-name/wo/workmux/package.nix
+new file mode 100644
+index 000000000000..dddef2c5208a
+--- /dev/null
++++ b/pkgs/by-name/wo/workmux/package.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  gitMinimal,
++  installShellFiles,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "workmux";
++  version = "0.1.184";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "raine";
++    repo = "workmux";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-zrR1CNkAl9KiQp6B0cY/5kIh21zRDVVX67hSz3KtJCM=";
++  };
++
++  cargoHash = "sha256-2Q8ronyiU1ATwxMnWvr/rp7M09lphzHOUpvTyToVi/g=";
++
++  nativeBuildInputs = [
++    installShellFiles
++    writableTmpDirAsHomeHook
++  ];
++
++  nativeCheckInputs = [ gitMinimal ];
++
++  checkFlags = [
++    # Sandbox RPC and network proxy tests bind Unix/TCP sockets, which the
++    # Nix build sandbox on Darwin doesn't permit.
++    "--skip=sandbox::network_proxy::tests"
++    "--skip=sandbox::rpc::tests"
++  ];
++
++  postInstall =
++    lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++      installShellCompletion --cmd workmux \
++        --bash <($out/bin/workmux completions bash) \
++        --fish <($out/bin/workmux completions fish) \
++        --zsh <($out/bin/workmux completions zsh)
++    ''
++    + ''
++      mkdir -p $out/share/workmux
++      cp -r skills $out/share/workmux/skills
++    '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  # workmux writes a log file under $HOME on startup; pass HOME (set by
++  # writableTmpDirAsHomeHook) through versionCheckHook's env-stripping subshell.
++  versionCheckKeepEnvironment = [ "HOME" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Git worktrees + tmux windows for zero-friction parallel dev";
++    homepage = "https://github.com/raine/workmux";
++    changelog = "https://github.com/raine/workmux/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    mainProgram = "workmux";
++    maintainers = with lib.maintainers; [ sei40kr ];
++    platforms = lib.platforms.unix;
++  };
++})
