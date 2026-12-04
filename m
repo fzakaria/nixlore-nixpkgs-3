@@ -1,57 +1,69 @@
 From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.exllamav3: 1.6.6 -> 1.7.6
-Date: Fri, 04 Dec 2026 18:17:29 +0000
-Message-ID: <597598.patch.01fae0582549@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tabbyapi: 0-unstable-2026-11-01 -> 0-unstable-2026-12-25
+Date: Fri, 04 Dec 2026 18:17:30 +0000
+Message-ID: <597598.patch.306148e533cb@nixpkgs.nixlore.dev>
 In-Reply-To: <597598@nixpkgs.nixlore.dev>
 References: <597598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597598/commits/01fae05825491a7300f6960a12ac4c6757b87b82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597598/commits/306148e533cb7df107f0163c3245a9dd5555065b
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/exllamav3/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ta/tabbyapi/package.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/exllamav3/default.nix b/pkgs/development/python-modules/exllamav3/default.nix
-index 63f5abdd3f20..571f84eb378b 100644
---- a/pkgs/development/python-modules/exllamav3/default.nix
-+++ b/pkgs/development/python-modules/exllamav3/default.nix
-@@ -22,7 +22,7 @@
-   typing-extensions,
+diff --git a/pkgs/by-name/ta/tabbyapi/package.nix b/pkgs/by-name/ta/tabbyapi/package.nix
+index f2641121b9df..d3e28a15e557 100644
+--- a/pkgs/by-name/ta/tabbyapi/package.nix
++++ b/pkgs/by-name/ta/tabbyapi/package.nix
+@@ -7,14 +7,14 @@
  }:
- let
--  # https://github.com/turboderp-org/exllamav3/blob/master/.github/workflows/build.yml#L55
-+  # https://github.com/turboderp-org/exllamav3/blob/v1.7.6/.github/workflows/build.yml#L57
-   # https://github.com/turboderp-org/exllamav3/issues/44
-   # Using unsupported platforms the build will fail
-   cudaCapabilities = lib.intersectLists torch.cudaCapabilities [
-@@ -35,7 +35,7 @@ let
-     "12.0"
-   ];
- 
--  # https://github.com/turboderp-org/exllamav3/blob/master/.github/workflows/build.yml#L77
-+  # https://github.com/turboderp-org/exllamav3/blob/v1.7.6/.github/workflows/build.yml#L84
-   # Only consumer RDNA cards are supported
-   rocmGpuTargets = lib.filter (lib.hasPrefix "gfx1") (lib.splitString ";" torch.gpuTargetString);
- 
-@@ -45,14 +45,14 @@ let
- in
- buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
-   pname = "exllamav3";
--  version = "1.6.6";
-+  version = "1.7.6";
+ python3Packages.buildPythonApplication {
+   pname = "tabbyapi";
+-  version = "0-unstable-2026-11-01";
++  version = "0-unstable-2026-12-25";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "turboderp-org";
-     repo = "exllamav3";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5ndUpO096vejSrnhOaBmOw8Uv8l0JX1o7C5w+IE0ZeE=";
-+    hash = "sha256-cX3oupdp7vyYWBFgXzOaCeBQSJfLZQiu7wnmVvPR3LM=";
+     owner = "theroyallab";
+     repo = "tabbyAPI";
+-    rev = "01f939c0ee10f10b5f5350047462effad01a4274";
+-    hash = "sha256-Sgn7/WeLuby899gHpGNxnaTxsbYdq2yxpt3fNeLhpn8=";
++    rev = "e3fead4f08b309e40693da7ecf071ce48c17bbd4";
++    hash = "sha256-xEqY1/eOnW38fF2hABCNN+KIWUmQi1IQpZKHpweyP7s=";
    };
  
-   pythonRelaxDeps = [
+   build-system = with python3Packages; [
+@@ -62,22 +62,22 @@ python3Packages.buildPythonApplication {
+   '';
+ 
+   optional-dependencies = with python3Packages; {
+-    dev = [
+-      ruff
+-    ];
++    # dev = [
++    #   ruff
++    # ];
+     extras = [
+-      infinity-emb
++      # infinity-emb
+       sentence-transformers
+     ];
+   };
+ 
+   postInstall = ''
+     cp *.py $out/${python3Packages.python.sitePackages}/
+-    cp -r {common,endpoints,backends,templates} $out/${python3Packages.python.sitePackages}/
++    cp -r {common,endpoints,backends} $out/${python3Packages.python.sitePackages}/
+ 
+     # They are wanted during runtime
+     mkdir -p $out/share/tabbyapi
+-    cp -r sampler_overrides $out/share/tabbyapi/
++    cp -r sampler_overrides templates $out/share/tabbyapi/
+   '';
+ 
+   postFixup = ''
