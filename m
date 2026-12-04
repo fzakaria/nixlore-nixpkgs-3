@@ -1,54 +1,35 @@
-From: "frahz" <frahz@users.noreply.github.com>
+From: "frahz" <me@frahz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] single-file-cli: 1.1.49 -> 2.39.0
-Date: Fri, 04 Dec 2026 20:30:40 +0000
-Message-ID: <597638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add frahz
+Date: Fri, 04 Dec 2026 20:30:41 +0000
+Message-ID: <597638.patch.d7ce9af6d50e@nixpkgs.nixlore.dev>
+In-Reply-To: <597638@nixpkgs.nixlore.dev>
+References: <597638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597638/commits/d7ce9af6d50ee970a23af33586757963f085bbf7
 X-GitHub-Login: frahz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204203040.Nlbozjyqz3JkxRYvSHom066_aXbUP1rLs-04OYLcL3c@z>
-
-Updates `single-file-cli` to the latest release and adds an update script.
-
-Changelog: https://github.com/gildas-lormeau/single-file-cli/releases/tag/v2.38.2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597638
-base-commit: aab97139d42162c4f883fdab1618bb3cb7e2b3c8
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 752968209f35..05796902b905 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10108,6 +10108,12 @@
+     githubId = 189939;
+     name = "Santhosh Raju";
+   };
++  frahz = {
++    email = "contact@frahz.dev";
++    github = "frahz";
++    githubId = 57733316;
++    name = "frahz";
++  };
+   frai3mega = {
+     email = "frai3mega@213742.xyz";
+     github = "FraI3mega";
