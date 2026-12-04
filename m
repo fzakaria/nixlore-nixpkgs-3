@@ -1,71 +1,89 @@
 From: "Shahar \"Dawn\" Or" <mightyiampresence@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixpkgs-manual: allow overriding Nixpkgs in shell
-Date: Fri, 04 Dec 2026 12:55:05 +0000
-Message-ID: <597489.patch.fba23fa0cfde@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixpkgs-manual: implement devmode using conveyorbelt
+Date: Fri, 04 Dec 2026 12:55:06 +0000
+Message-ID: <597489.patch.871fce3acbf0@nixpkgs.nixlore.dev>
 In-Reply-To: <597489@nixpkgs.nixlore.dev>
 References: <597489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597489/commits/fba23fa0cfde018116e6b8d2380a40be0699cb4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597489/commits/871fce3acbf07fddbe980e729d3041e42b2471e3
 X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Useful in development during which a new package is introduced.
 ---
- doc/.envrc.example | 2 ++
- doc/README.md      | 7 +++++++
- doc/default.nix    | 4 ++--
- doc/shell.nix      | 5 ++++-
- 4 files changed, 15 insertions(+), 3 deletions(-)
+ .gitignore                  |  1 +
+ doc/README.md               |  3 +--
+ doc/doc-support/package.nix | 16 +++++++++++-----
+ 3 files changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/doc/.envrc.example b/doc/.envrc.example
-index 1d953f4bd735..f7f344eab89e 100644
---- a/doc/.envrc.example
-+++ b/doc/.envrc.example
-@@ -1 +1,3 @@
- use nix
-+# alternatively, unpinned:
-+#use nix --arg nixpkgs ../.
+diff --git a/.gitignore b/.gitignore
+index 4792063f47d8..fb7d74dfbe28 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -10,6 +10,7 @@
+ .helix/
+ outputs/
+ result-*
++result.tmp-*
+ result
+ repl-result-*
+ tags
 diff --git a/doc/README.md b/doc/README.md
-index 31f40c416a8d..ebb0b38127e4 100644
+index ebb0b38127e4..adce2c9e2d3a 100644
 --- a/doc/README.md
 +++ b/doc/README.md
-@@ -47,6 +47,13 @@ The `nixpkgs-manual` top-level attribute is—as most packages are—built in th
- The `default.nix` and `shell.nix` in this directory use a different scope.
- For convenience, they use a checkout for which the public cache is populated.
+@@ -33,8 +33,7 @@ $ nix-shell
  
-+An unpinned dev shell can be obtained:
-+
-+```ShellSession
-+$ cd /path/to/nixpkgs/doc
-+$ nix-shell --arg nixpkgs ../.
-+```
-+
- ### Updating redirects
+ ### Live preview
  
- After adding content or moving it to another page, update the [redirects file](../pkgs/by-name/ni/nixos-render-docs/README.md#redirects-system) within the developer environment:
-diff --git a/doc/default.nix b/doc/default.nix
-index d77e3c616a5b..17abef146f66 100644
---- a/doc/default.nix
-+++ b/doc/default.nix
-@@ -1,6 +1,6 @@
- {
--  pkgs ? (import ../ci { }).docPkgs,
--  nixpkgs ? { },
-+  pkgs ? (import ../ci { inherit nixpkgs; }).docPkgs,
-+  nixpkgs ? null,
- }:
+-Within the developer environment, run [`devmode`](../pkgs/by-name/de/devmode/README.md) for a live preview while editing the manual.
+-If the `nixos-render-docs` source-code changes, `devmode` must be restarted.
++Within the developer environment, run `devmode` for a live preview while editing the manual.
  
- pkgs.callPackage ./doc-support/package.nix { inherit nixpkgs; }
-diff --git a/doc/shell.nix b/doc/shell.nix
-index fbd4670b9465..e2819c3c2db5 100644
---- a/doc/shell.nix
-+++ b/doc/shell.nix
-@@ -1 +1,4 @@
--(import ./default.nix { }).shell
-+{
-+  nixpkgs ? null,
-+}:
-+(import ./default.nix { inherit nixpkgs; }).shell
+ ### Building the docs
+ 
+diff --git a/doc/doc-support/package.nix b/doc/doc-support/package.nix
+index 27b3e28db6f3..772a94364917 100644
+--- a/doc/doc-support/package.nix
++++ b/doc/doc-support/package.nix
+@@ -5,11 +5,12 @@
+   lib,
+   stdenvNoCC,
+   callPackage,
+-  devmode,
++  conveyorbelt,
+   mkShellNoCC,
+   documentation-highlighter,
+   nixos-render-docs,
+   nixos-render-docs-redirects,
++  writeShellApplication,
+   writeShellScriptBin,
+   nixpkgs ? { },
+   markdown-code-runner,
+@@ -163,15 +164,20 @@ stdenvNoCC.mkDerivation (
+ 
+       shell =
+         let
+-          devmode' = devmode.override {
+-            buildArgs = toString ../.;
+-            open = "/share/doc/nixpkgs/index.html";
++          devmode = writeShellApplication {
++            name = "devmode";
++            runtimeInputs = [ conveyorbelt ];
++            text = ''
++              set -x
++              conveyorbelt result/share/doc/nixpkgs -- nix-build
++            '';
+           };
+           nixos-render-docs-redirects' = writeShellScriptBin "redirects" ''${lib.getExe nixos-render-docs-redirects} --file '${toString ../redirects.json}' "$@"'';
+         in
+         mkShellNoCC {
+           packages = [
+-            devmode'
++            devmode
++            conveyorbelt
+             nixos-render-docs-redirects'
+             markdown-code-runner
+           ];
