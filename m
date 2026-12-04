@@ -1,17 +1,17 @@
 From: "NikoPit" <NikoPit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mihomosh: init at 2.3.2
-Date: Thu, 03 Dec 2026 04:31:04 +0000
-Message-ID: <596909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] claude-code: fix darwin CA fallback without a shell environment
+Date: Fri, 04 Dec 2026 07:19:27 +0000
+Message-ID: <597377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597377
 X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203043104.hgRKM94-K7gIFI0JZy3Vlcj-WjpwNnXvnT1mEqHI_tI@z>
+Message-ID: <20261204071927.g8LUyrPtIuw_KSWBCK-K7kn5s9-f8Iwb3zt1rNVGPAw@z>
 
-packaged [mihomosh](https://github.com/SamuNatsu/mihomosh)
+Fixed #596917
 
 ## Things done
 
@@ -48,5 +48,5 @@ packaged [mihomosh](https://github.com/SamuNatsu/mihomosh)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596909
-base-commit: a07134836c5a0d8c63204bc22514344be25ae7ba
+GitHub: https://github.com/NixOS/nixpkgs/pull/597377
+base-commit: f032e769377b7e44c37c5e32d4a2ef84006ce235
