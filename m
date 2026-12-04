@@ -1,94 +1,89 @@
 From: "Shahar \"Dawn\" Or" <mightyiampresence@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] conveyorbelt: init at 1.2.1
-Date: Fri, 04 Dec 2026 12:55:05 +0000
-Message-ID: <597489.patch.de4aa6c2a0a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixpkgs-manual: implement devmode using conveyorbelt
+Date: Fri, 04 Dec 2026 12:55:06 +0000
+Message-ID: <597489.patch.50534782a2e8@nixpkgs.nixlore.dev>
 In-Reply-To: <597489@nixpkgs.nixlore.dev>
 References: <597489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597489/commits/de4aa6c2a0a692924e89ba4e60b4dc3512c7d079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597489/commits/50534782a2e8ed028f3e23e708a81457a11a912b
 X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/conveyorbelt/package.nix | 69 ++++++++++++++++++++++++
- 1 file changed, 69 insertions(+)
- create mode 100644 pkgs/by-name/co/conveyorbelt/package.nix
+ .gitignore                  |  1 +
+ doc/README.md               |  3 +--
+ doc/doc-support/package.nix | 16 +++++++++++-----
+ 3 files changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/co/conveyorbelt/package.nix b/pkgs/by-name/co/conveyorbelt/package.nix
-new file mode 100644
-index 000000000000..94e68ed15867
---- /dev/null
-+++ b/pkgs/by-name/co/conveyorbelt/package.nix
-@@ -0,0 +1,69 @@
-+{
-+  bash,
-+  brave,
-+  coreutils,
-+  dbus,
-+  fetchFromGitHub,
-+  lib,
-+  libgit2,
-+  makeFontsConf,
-+  nix-update-script,
-+  nushell,
-+  pkg-config,
-+  rustPlatform,
-+  stdenv,
-+  westonLite,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "conveyorbelt";
-+  version = "1.2.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "molybdenumsoftware";
-+    repo = "conveyorbelt";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-F/A/ukzm0PX+VEQlD8aGKFpnvD8RonBkhit9TT/nSF0=";
-+  };
-+
-+  cargoHash = "sha256-gw3PXXthr3W3PD9F5ALZmluBPTGrH2mn2woicNAj8EU=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ libgit2 ];
-+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
-+
-+  # these are all for tests and they don't end up in the runtime closure
-+  env = {
-+    # seems to be the only chromium available for darwin
-+    CHROMIUM_EXE = lib.getExe brave;
-+    LN_EXE = lib.getExe' coreutils "ln";
-+    NU_EXE = lib.getExe nushell;
-+    UNLINK_EXE = lib.getExe' coreutils "unlink";
-+    _BASH_EXE = lib.getExe bash;
-+    _FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+    DBUS_DAEMON_EXE = lib.getExe' dbus "dbus-daemon";
-+    DBUS_SESSION_CONFIG_FILE = "${dbus}/share/dbus-1/session.conf";
-+    WESTON_EXE = lib.getExe westonLite;
-+  };
-+
-+  dontStrip = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Static server & watch➜exec➜reloader for web dev; stack-agnostic; hand coded 🦀";
-+    homepage = "https://github.com/molybdenumsoftware/conveyorbelt";
-+    license = lib.licenses.mit;
-+    mainProgram = "conveyorbelt";
-+    maintainers = with lib.maintainers; [
-+      brainrape
-+      mightyiam
-+      shivaraj-bh
-+    ];
-+    platforms = with lib.platforms; linux ++ darwin;
-+  };
-+})
+diff --git a/.gitignore b/.gitignore
+index 4792063f47d8..fb7d74dfbe28 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -10,6 +10,7 @@
+ .helix/
+ outputs/
+ result-*
++result.tmp-*
+ result
+ repl-result-*
+ tags
+diff --git a/doc/README.md b/doc/README.md
+index ebb0b38127e4..adce2c9e2d3a 100644
+--- a/doc/README.md
++++ b/doc/README.md
+@@ -33,8 +33,7 @@ $ nix-shell
+ 
+ ### Live preview
+ 
+-Within the developer environment, run [`devmode`](../pkgs/by-name/de/devmode/README.md) for a live preview while editing the manual.
+-If the `nixos-render-docs` source-code changes, `devmode` must be restarted.
++Within the developer environment, run `devmode` for a live preview while editing the manual.
+ 
+ ### Building the docs
+ 
+diff --git a/doc/doc-support/package.nix b/doc/doc-support/package.nix
+index 27b3e28db6f3..772a94364917 100644
+--- a/doc/doc-support/package.nix
++++ b/doc/doc-support/package.nix
+@@ -5,11 +5,12 @@
+   lib,
+   stdenvNoCC,
+   callPackage,
+-  devmode,
++  conveyorbelt,
+   mkShellNoCC,
+   documentation-highlighter,
+   nixos-render-docs,
+   nixos-render-docs-redirects,
++  writeShellApplication,
+   writeShellScriptBin,
+   nixpkgs ? { },
+   markdown-code-runner,
+@@ -163,15 +164,20 @@ stdenvNoCC.mkDerivation (
+ 
+       shell =
+         let
+-          devmode' = devmode.override {
+-            buildArgs = toString ../.;
+-            open = "/share/doc/nixpkgs/index.html";
++          devmode = writeShellApplication {
++            name = "devmode";
++            runtimeInputs = [ conveyorbelt ];
++            text = ''
++              set -x
++              conveyorbelt result/share/doc/nixpkgs -- nix-build
++            '';
+           };
+           nixos-render-docs-redirects' = writeShellScriptBin "redirects" ''${lib.getExe nixos-render-docs-redirects} --file '${toString ../redirects.json}' "$@"'';
+         in
+         mkShellNoCC {
+           packages = [
+-            devmode'
++            devmode
++            conveyorbelt
+             nixos-render-docs-redirects'
+             markdown-code-runner
+           ];
