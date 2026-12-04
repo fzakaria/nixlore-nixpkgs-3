@@ -1,68 +1,97 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "Shahar \"Dawn\" Or" <mightyiampresence@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] conveyorbelt: init and replace devmode
-Date: Fri, 04 Dec 2026 12:55:01 +0000
-Message-ID: <597489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] conveyorbelt: init at 1.2.2
+Date: Fri, 04 Dec 2026 12:55:02 +0000
+Message-ID: <597489.patch.3c413c98c98c@nixpkgs.nixlore.dev>
+In-Reply-To: <597489@nixpkgs.nixlore.dev>
+References: <597489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597489/commits/3c413c98c98cc136e98c3bc228d0b3e5f851c6f4
 X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204125501.9qXUcqZAYPeP6hfutUWozfx2WigTTdVvn-SqZxU2ptI@z>
-
-Back in 2023 I wanted to contribute to this ecosystem's documentation.
-The first thing that bothered me is the dev experience.
-After making a change I had to execute a command and after that succeeded, reload the browser.
-Oh, and I had to open the browser and browse to the correct file, as well.
-
-So, in #243062 @alejandrosame and I made a bash script that kind of does that for us.
-It was called devmode.
-The following year @fricklerhandwerk made devmode reusable in #354556,
-last year @eljamm fixed a bug in #404401 and @dtomvan refactored and modernized it in #409766.
-
-Throughout that time I was fumbling with attempts at making a Nix-powered docs authoring library.
-In that context, I made [htnl](https://htnl.molybdenum.software/).
-And in that context as well, I wanted a pleasant and reliable tool.
-So, in an epic detour into systems programming with Rust, @brainrake, @shivaraj-bh and I made [molybdenumsoftware/conveyorbelt: Static server & watch➜exec➜reloader for web dev; stack-agnostic; hand coded 🦀](https://github.com/molybdenumsoftware/conveyorbelt) (shoutout also to @fkeglevich and @MadeInShineA).
-We hope it helps you in your projects.
-
-This pull request adds a conveyorbelt package and replaces devmode.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597489
-base-commit: e0ac71e41891a4ae05334b667e491eb2a63735b2
+ pkgs/by-name/co/conveyorbelt/package.nix | 72 ++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/co/conveyorbelt/package.nix
+
+diff --git a/pkgs/by-name/co/conveyorbelt/package.nix b/pkgs/by-name/co/conveyorbelt/package.nix
+new file mode 100644
+index 000000000000..9a82f0f64ec4
+--- /dev/null
++++ b/pkgs/by-name/co/conveyorbelt/package.nix
+@@ -0,0 +1,72 @@
++{
++  bash,
++  brave,
++  coreutils,
++  dbus,
++  fetchFromGitHub,
++  lib,
++  libgit2,
++  makeFontsConf,
++  nix-update-script,
++  nushell,
++  pkg-config,
++  rustPlatform,
++  stdenv,
++  westonLite,
++  writableTmpDirAsHomeHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "conveyorbelt";
++  version = "1.2.2";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "molybdenumsoftware";
++    repo = "conveyorbelt";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-Xt4/j0T9Xbmmiiamx+DO0TLm3LidXGBuXZmnRXfmToQ=";
++  };
++
++  cargoHash = "sha256-dc9cCJIruPJEUdvYzopyQuqWCPUb00fa7gRj8f/0CUg=";
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ libgit2 ];
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
++
++  # these are all for tests and they don't end up in the runtime closure
++  env = {
++    # seems to be the only chromium available for darwin
++    CHROMIUM_EXE = lib.getExe brave;
++    LN_EXE = lib.getExe' coreutils "ln";
++    NU_EXE = lib.getExe nushell;
++    UNLINK_EXE = lib.getExe' coreutils "unlink";
++    _BASH_EXE = lib.getExe bash;
++    _FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isLinux {
++    DBUS_DAEMON_EXE = lib.getExe' dbus "dbus-daemon";
++    DBUS_SESSION_CONFIG_FILE = "${dbus}/share/dbus-1/session.conf";
++    WESTON_EXE = lib.getExe westonLite;
++  };
++
++  # upstream checks on darwin pass, but only outside the nix sandbox
++  doCheck = !stdenv.hostPlatform.isDarwin;
++
++  dontStrip = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Static server & watch➜exec➜reloader for web dev; stack-agnostic; hand coded 🦀";
++    homepage = "https://github.com/molybdenumsoftware/conveyorbelt";
++    license = lib.licenses.mit;
++    mainProgram = "conveyorbelt";
++    maintainers = with lib.maintainers; [
++      brainrape
++      mightyiam
++      shivaraj-bh
++    ];
++    platforms = with lib.platforms; linux ++ darwin;
++  };
++})
