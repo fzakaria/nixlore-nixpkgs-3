@@ -1,36 +1,35 @@
 From: "Josef Grieb" <josef.grieb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] maintainers: add _1Jo1
-Date: Fri, 04 Dec 2026 13:06:05 +0000
-Message-ID: <597493.patch.47f01de1e9c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] workmux: add _1Jo1 to maintainers
+Date: Fri, 04 Dec 2026 13:06:06 +0000
+Message-ID: <597493.patch.2ffc760dd2f1@nixpkgs.nixlore.dev>
 In-Reply-To: <597493@nixpkgs.nixlore.dev>
 References: <597493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597493/commits/47f01de1e9c507f46e93d0757e9f1a8a378a5d1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597493/commits/2ffc760dd2f1876d2f0f2a10eae72fa1a3f32456
 X-GitHub-Login: 1Jo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204130605.F593zRh214Qc0U53R3PEnFJmpSUq2VHaDkN8WU26CYM@z>
+Message-ID: <20261204130606.mdKxiKcTuZBdtBs36VJi1mTZ6Mhp0YDAQmZ5Hql1Mb8@z>
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/wo/workmux/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8ea20ae31b76..e3368b85ecc2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -207,6 +207,12 @@
-     github = "13r0ck";
-     githubId = 58987761;
+diff --git a/pkgs/by-name/wo/workmux/package.nix b/pkgs/by-name/wo/workmux/package.nix
+index 6230c7f6f50e..8ef6ef2205a4 100644
+--- a/pkgs/by-name/wo/workmux/package.nix
++++ b/pkgs/by-name/wo/workmux/package.nix
+@@ -102,7 +102,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     changelog = "https://github.com/raine/workmux/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     mainProgram = "workmux";
+-    maintainers = with lib.maintainers; [ sei40kr ];
++    maintainers = with lib.maintainers; [
++      sei40kr
++      _1Jo1
++    ];
+     platforms = lib.platforms.unix;
    };
-+  _1Jo1 = {
-+    email = "josef.grieb@gmail.com";
-+    github = "1Jo1";
-+    githubId = 9006797;
-+    name = "Josef Grieb";
-+  };
-   _1nv0k32 = {
-     name = "Armin";
-     email = "Armin.Mahdilou@gmail.com";
+ })
