@@ -1,39 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "faretek1" <faretek1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tempo: 3.1.1 -> 3.1.2
-Date: Wed, 16 Dec 2026 20:27:06 +0000
-Message-ID: <603396.patch.3fe86b2e9da1@nixpkgs.nixlore.dev>
-In-Reply-To: <603396@nixpkgs.nixlore.dev>
-References: <603396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kde-thumbnailer-apk: init at 2.0
+Date: Fri, 04 Dec 2026 21:03:58 +0000
+Message-ID: <597654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603396/commits/3fe86b2e9da117bc6d17cf8b43e5d0f027d9d64b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597654
+X-GitHub-Login: faretek1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261204210358.zAANZ2yWi1vBp-D3eOokbrgpNxh8H1_rqd9uMR77awQ@z>
+
+I have created a derivation for the `kde-thumbnailer-apk` package which currently exists in the archlinux AUR but not yet in nixpkgs. I have never contributed to nixpkgs before, and I am not sure if this package actually works yet (all I know is that it compiles) - i will verify this _later_. So sorry if this is low-quality, but at least it was written by hand.
+
+It is based on [this AUR pkgbuild](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=kde-thumbnailer-apk)
+
+Some things I am not sure about:
+
+- [ ] `meta.license`: In the AUR, it is licensed as gpl2-only, gpl3-only, or LicenseRef-KDE-Accepted-GPL. I am not 100% sure about how this is meant to be translated to nix
+ - [there is a license comment here so maybe I can just refer to that instead. is that valid? gpl2+?](https://github.com/z3ntu/kde-thumbnailer-apk/blob/main/apkcreator.cpp)
+
+TODO:
+
+- [ ] Ensure the cmake flags are actually correct and reflect what the PKGBUILD does
+- [x] actually use the `.so` file in dolphin to check if it works
+
+## Things done
+
+It appears that I will need to come back and complete some of these still:
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+     - The program itself is a `.so` file. I have preliminarily confirmed that it results in correct apk previews in dolphin. As for some of the outputs, I am not sure what they actually do, but the code works.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/te/tempo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/te/tempo/package.nix b/pkgs/by-name/te/tempo/package.nix
-index 75916efbd3ec..f5c4fe4e9a98 100644
---- a/pkgs/by-name/te/tempo/package.nix
-+++ b/pkgs/by-name/te/tempo/package.nix
-@@ -7,14 +7,14 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "tempo";
--  version = "3.1.1";
-+  version = "3.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "tempo";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-p6EtNjQHM0U+fkyIL4OC5ZYrn5Md9SvQV9gPQWq4+ik=";
-+    hash = "sha256-5GoV4d8pIVm2EVDJ74vGPWhL4QCFLXwFpiXbQ1Osb/c=";
-   };
- 
-   vendorHash = null;
+GitHub: https://github.com/NixOS/nixpkgs/pull/597654
+base-commit: 8dd72110d50cb513fad86f063690c2e6e0dd399b
