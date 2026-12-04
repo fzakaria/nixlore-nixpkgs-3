@@ -1,55 +1,56 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] ragel*: enable strictDeps, structuredAttrs, fix manual builds, convert to sri hash
-Date: Fri, 04 Dec 2026 18:33:16 +0000
-Message-ID: <597600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] ragel*: use sri hashes
+Date: Fri, 04 Dec 2026 18:33:17 +0000
+Message-ID: <597600.patch.dde7a94815a0@nixpkgs.nixlore.dev>
+In-Reply-To: <597600@nixpkgs.nixlore.dev>
+References: <597600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597600/commits/dde7a94815a0632a9040a7d847c6cb569614d3eb
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204183316.fjMvZU157dTVYRb_N6kZ3vLVcW3_Nd0_GnxbKxTMLmU@z>
-
-Built on top of master, both `ragelDev` and `ragelStable` with and without the manual.
-
-No change in CA hash of the output for `ragelStable` (without manual).
-For `ragelDev` there are some changes that may need to be looked at (path changes and address changes), but the log is functionally identical.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597600
-base-commit: aab949efc042c38542b53e07f5d89c6bd66189bc
+ pkgs/development/tools/parsing/ragel/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/parsing/ragel/default.nix b/pkgs/development/tools/parsing/ragel/default.nix
+index a07a40097b9d..a67b48f93667 100644
+--- a/pkgs/development/tools/parsing/ragel/default.nix
++++ b/pkgs/development/tools/parsing/ragel/default.nix
+@@ -13,7 +13,7 @@ let
+   generic =
+     {
+       version,
+-      sha256,
++      hash,
+       broken ? false,
+       license,
+     }:
+@@ -23,7 +23,7 @@ let
+ 
+       src = fetchurl {
+         url = "https://www.colm.net/files/ragel/${pname}-${version}.tar.gz";
+-        inherit sha256;
++        inherit hash;
+       };
+ 
+       buildInputs = lib.optionals build-manual [
+@@ -59,13 +59,13 @@ in
+ {
+   ragelStable = generic {
+     version = "6.10";
+-    sha256 = "0gvcsl62gh6sg73nwaxav4a5ja23zcnyxncdcdnqa2yjcpdnw5az";
++    hash = "sha256-XxVu22XSC4VtY43Z7i37QyhZFNmqK27HedrAJwzVbD8=";
+     license = lib.licenses.gpl2;
+   };
+ 
+   ragelDev = generic {
+     version = "7.0.0.12";
+-    sha256 = "0x3si355lv6q051lgpg8bpclpiq5brpri5lv3p8kk2qhzfbyz69r";
++    hash = "sha256-OZnvl/sQiznRHZuWmG9eBcdL2V3o3UdDAdhsWsqIenQ=";
+     license = lib.licenses.mit;
+     broken = stdenv.hostPlatform.isDarwin;
+   };
