@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mango: 0.19.4 -> 0.19.18
-Date: Sun, 20 Dec 2026 11:55:26 +0000
-Message-ID: <605043.patch.21a51793caf0@nixpkgs.nixlore.dev>
-In-Reply-To: <605043@nixpkgs.nixlore.dev>
-References: <605043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/lk-jwt-service: migrate to rfc42-style options
+Date: Fri, 04 Dec 2026 00:13:48 +0000
+Message-ID: <597271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605043/commits/21a51793caf073036b097100811be4e7d71d4664
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597271
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261204001348.HmHdgg-r4p3Svwpv36g7iJcKiNjivWXN-mNZnHmYAJY@z>
+
+Reworks the lk-jwt-service module to allow specifying arbitrary config options in the spirit of RFC 42.
+
+Also prepares the test for future package versions that will require appservice mode.
+
+Replacement for https://github.com/NixOS/nixpkgs/pull/548367
+Closes https://github.com/NixOS/nixpkgs/pull/576264
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ma/mango/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ma/mango/package.nix b/pkgs/by-name/ma/mango/package.nix
-index d1f94cdff45f..5e98dd96ce4b 100644
---- a/pkgs/by-name/ma/mango/package.nix
-+++ b/pkgs/by-name/ma/mango/package.nix
-@@ -27,13 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
-   strictDeps = true;
-   pname = "mango";
--  version = "0.19.4";
-+  version = "0.19.18";
- 
-   src = fetchFromGitHub {
-     owner = "mangowm";
-     repo = "mango";
-     tag = finalAttrs.version;
--    hash = "sha256-+5rVqbpXDXBmw7pcgm1+VW01U2RgDcEeewjHPBoO0qQ=";
-+    hash = "sha256-BqTdhyN9axwqMTAuNz+Ko+9FgAqmgYsz3LVyeq9rMwE=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/597271
+base-commit: e4068fd35253feaa46c89ecfa21b88c83ed27dbf
