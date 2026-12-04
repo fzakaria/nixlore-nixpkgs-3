@@ -1,25 +1,31 @@
 From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
-Date: Fri, 04 Dec 2026 18:05:09 +0000
-Message-ID: <579760.rc4803793853@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2026 18:08:44 +0000
+Message-ID: <579760.rc4803853360@nixpkgs.nixlore.dev>
 In-Reply-To: <579760.patch.b893283acb0e@nixpkgs.nixlore.dev>
 References: <579760@nixpkgs.nixlore.dev> <579760.patch.b893283acb0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4803793853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4803853360
 X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204180509.5RzVpv5CBXJhxifvczGEfO9uDv2I8DKj_KiDF9VzwSk@z>
+Message-ID: <20261204180844.eRhRfn-uGIBDdCasN9ZAHxX5vUgRrmMJ-khHsgMEeNM@z>
 
-> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
-> @@ -862,4 +864,8 @@ The following compliance items are not yet automated and must be verified manual
->    A service with `warnings = [ "..." ]` must surface the warning to the user.
->    On NixOS these are `builtins.warn` messages emitted during evaluation.
+> diff --git a/nixos/doc/manual/development/modular-services.md b/nixos/doc/manual/development/modular-services.md
+> @@ -78,6 +78,83 @@ This can be achieved in two ways:
+> [...]
 >  
-> +- **sharedDir is writable by every service user.**
+> +## Identity {#modular-service-identity}
+> +
+> +Modular services have `identity.*` options for running a service as a specific user or group.
+> +The option values are *requests*: on platforms that support users, the service manager resolves them to the real values (the user name, its uid, and groups) when the values are read; on platforms without user support, they resolve to `null`.
+> +
+> +By default, each service gets its own user on platforms that support users.
+> +The user's name is derived from the service's attribute path, and the uid/gid is allocated by the platform (e.g. NixOS picks a free uid at activation).
 
-I'm not 100% sure I understand what `sharedDir` is here, it's only a dir for the testers? or it's something that the new identity submodule uses?
+> The user's name is derived from the service's attribute path
 
-If only for the tests, I think it would be useful to mention that fact here, where the term is first used/defined 🤔
+only looking at this doc, I don't understand what this mean..
+I think it wouldn't hurt to have a small example 🤔
