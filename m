@@ -1,28 +1,28 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] anomaly-hex: 3.4.0 -> 3.8.1
-Date: Wed, 02 Dec 2026 08:14:53 +0000
-Message-ID: <595970.c7339194231@nixpkgs.nixlore.dev>
+Date: Fri, 04 Dec 2026 15:06:59 +0000
+Message-ID: <595970.c7415360697@nixpkgs.nixlore.dev>
 In-Reply-To: <595970@nixpkgs.nixlore.dev>
 References: <595970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#issuecomment-7339194231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#issuecomment-7415360697
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261202081453.k49RG9tepaSgS-cmeeizvmgxe03UDzEbIllf4_kQLW4@z>
+Message-ID: <20261204150659.udxEmtEdm1UNn-nZIOWTswBKrWI6kzH0gTSsxeiGfP4@z>
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
 Command: `nixpkgs-review pr 595970`
-Commit: [`6e6375eff7d3e92fbec2f7ed0dfaf0378fdbafc1`](https://github.com/NixOS/nixpkgs/commit/6e6375eff7d3e92fbec2f7ed0dfaf0378fdbafc1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6e6375eff7d3e92fbec2f7ed0dfaf0378fdbafc1..pull/595970/head))
-Merge: [`f3235e4ee66a588e6e1ece6963a7295e7425ba2a`](https://github.com/NixOS/nixpkgs/commit/f3235e4ee66a588e6e1ece6963a7295e7425ba2a)
+Commit: [`4defa7adc69ae99b8f60286512f6d0bcd7fb383a`](https://github.com/NixOS/nixpkgs/commit/4defa7adc69ae99b8f60286512f6d0bcd7fb383a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4defa7adc69ae99b8f60286512f6d0bcd7fb383a..pull/595970/head))
+Merge: [`fca4c67bba3328539ad391047c12e0ef7ed64492`](https://github.com/NixOS/nixpkgs/commit/fca4c67bba3328539ad391047c12e0ef7ed64492)
 
 Triggered by @kaynetik (48174247)
-Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/46835946572/attempts/1
+Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/47353428118/attempts/1
 
 ---
 ### `x86_64-linux`
