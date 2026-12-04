@@ -1,82 +1,94 @@
 From: "greyxp1" <greyxp999@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vellum: 1.0.0 -> 2.0.1
-Date: Fri, 04 Dec 2026 18:22:01 +0000
-Message-ID: <597599.patch.966e8a067f7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/vellum: add graphics driver selection
+Date: Fri, 04 Dec 2026 18:22:02 +0000
+Message-ID: <597599.patch.4923c28c246c@nixpkgs.nixlore.dev>
 In-Reply-To: <597599@nixpkgs.nixlore.dev>
 References: <597599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597599/commits/966e8a067f7bbcb8543901a1ade5aae1ee091358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597599/commits/4923c28c246c18fa3a39b19826ea78b9041443fc
 X-GitHub-Login: greyxp1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Match the upstream module with optional NVIDIA driver discovery and update the configuration example and reference for 2.0.0.
 ---
- pkgs/by-name/ve/vellum/package.nix | 23 ++++++++++++-----------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+ nixos/modules/services/wayland/vellum.nix | 34 +++++++++++++++++++++--
+ 1 file changed, 31 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ve/vellum/package.nix b/pkgs/by-name/ve/vellum/package.nix
-index 16a59cdad1b2..843b873d40a1 100644
---- a/pkgs/by-name/ve/vellum/package.nix
-+++ b/pkgs/by-name/ve/vellum/package.nix
-@@ -3,6 +3,7 @@
-   fontconfig,
-   installShellFiles,
-   lib,
-+  libgbm,
-   libxkbcommon,
-   pkg-config,
-   rustPlatform,
-@@ -13,19 +14,21 @@
+diff --git a/nixos/modules/services/wayland/vellum.nix b/nixos/modules/services/wayland/vellum.nix
+index f44c9d7f6f63..d0c4aabe1af3 100644
+--- a/nixos/modules/services/wayland/vellum.nix
++++ b/nixos/modules/services/wayland/vellum.nix
+@@ -17,6 +17,7 @@ let
+     ;
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "vellum";
--  version = "1.0.0";
-+  version = "2.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "greyxp1";
-     repo = "vellum";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-S+0z8epsGS9nFVH3vzoZ50fjdnxo4Mb2zgBJ6ryNgdU=";
-+    hash = "sha256-+deKi8mwmWhDJT0ho7oGWT0yzPqNp2tnTqELrzU91q4=";
+   toml = pkgs.formats.toml { };
++  nvidia = config.hardware.nvidia.package;
+ in
+ {
+   imports = [ (lib.mkRenamedOptionModule [ "programs" "vellum" ] [ "services" "vellum" ]) ];
+@@ -30,15 +31,18 @@ in
+       inherit (toml) type;
+       default = { };
+       description = ''
+-        Configuration options for vellum.
+-        See available options at <https://github.com/greyxp1/vellum/blob/master/default-config.toml>.
++        Configuration written to {file}`/etc/xdg/vellum/config.toml`.
++        See <https://github.com/greyxp1/vellum/wiki>.
+       '';
+       example = {
+         default_tool = "arrow";
+         remember_last_tool = false;
+         default_fill_shapes = true;
+         feedback_duration_ms = 250;
+-        tools.pen.opacity = 0.75;
++        tools.pen = {
++          primitive = "pen";
++          opacity = 0.75;
++        };
+         palette = [
+           "#FF6B6B"
+           "#FFD93D"
+@@ -48,9 +52,29 @@ in
+         ];
+       };
+     };
++
++    graphicsDriver = mkOption {
++      type = lib.types.enum [
++        "auto"
++        "nvidia"
++      ];
++      default = "auto";
++      description = ''
++        Driver discovery for the Vellum service. Selecting NVIDIA avoids
++        loading other Vulkan and EGL drivers, reducing memory use. It requires
++        the NixOS NVIDIA driver and disables software rendering fallback for Vellum.
++      '';
++    };
    };
  
--  cargoHash = "sha256-7v4bFe4Kuxph1BxG7tZxps/K6QzreZRLmwWATtgUmx0=";
-+  cargoHash = "sha256-LwNQExvee+ZWNb7AKmBFQQJwckF/Eoc0PFmFc73aUZ8=";
- 
-   __structuredAttrs = true;
- 
-+  env.VELLUM_GEN_DIR = "generated";
+   config = mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = cfg.graphicsDriver == "nvidia" -> config.hardware.nvidia.enabled;
++        message = ''services.vellum.graphicsDriver = "nvidia" requires the NixOS NVIDIA driver.'';
++      }
++    ];
 +
-   nativeBuildInputs = [
-     installShellFiles
-     pkg-config
-@@ -33,20 +36,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     environment = {
+       systemPackages = [ cfg.package ];
  
-   buildInputs = [
-     fontconfig
-+    libgbm
-     libxkbcommon
-     wayland
-   ];
- 
-   postInstall = ''
--    outputDir=$(find target -type d -path '*/build/vellum-*/out' -print -quit | head -n 1)
--
--    installManPage "$outputDir"/man/*.1
--    installShellCompletion "$outputDir"/completions/vellum.{bash,fish,nu} \
--      --zsh "$outputDir"/completions/_vellum
--
--    install -Dm644 "$outputDir"/completions/vellum.elv \
-+    installManPage "$VELLUM_GEN_DIR"/man/*.1 "$VELLUM_GEN_DIR"/man/vellum.5
-+    installShellCompletion "$VELLUM_GEN_DIR"/completions/vellum.{bash,fish,nu} \
-+      --zsh "$VELLUM_GEN_DIR"/completions/_vellum
-+    install -Dm644 "$VELLUM_GEN_DIR"/completions/vellum.elv \
-       $out/share/elvish/lib/vellum.elv
--    install -Dm644 "$outputDir"/completions/_vellum.ps1 \
-+    install -Dm644 "$VELLUM_GEN_DIR"/completions/_vellum.ps1 \
-       $out/share/powershell/vellum.Completion.ps1
-   '';
- 
+@@ -67,6 +91,10 @@ in
+       restartTriggers = lib.optionals (cfg.settings != { }) [
+         config.environment.etc."xdg/vellum/config.toml".source
+       ];
++      environment = mkIf (cfg.graphicsDriver == "nvidia") {
++        VK_DRIVER_FILES = "${nvidia}/share/vulkan/icd.d/nvidia_icd.json";
++        __EGL_VENDOR_LIBRARY_FILENAMES = "${nvidia}/share/glvnd/egl_vendor.d/10_nvidia.json";
++      };
+       serviceConfig = {
+         ExecStart = getExe cfg.package;
+         Type = "exec";
