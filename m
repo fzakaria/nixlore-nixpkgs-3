@@ -1,87 +1,54 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "frahz" <frahz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ms-teams-cli: init at 0.14.0
-Date: Wed, 23 Dec 2026 11:05:48 +0000
-Message-ID: <606352.patch.b934c651b009@nixpkgs.nixlore.dev>
-In-Reply-To: <606352@nixpkgs.nixlore.dev>
-References: <606352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] single-file-cli: 1.1.49 -> 2.39.0
+Date: Fri, 04 Dec 2026 20:30:40 +0000
+Message-ID: <597638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606352/commits/b934c651b009376e1ce5b53445796b292c2126e0
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597638
+X-GitHub-Login: frahz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261204203040.MGAt5RJ_ctw93bDZscgYc5EtfnWgwQM-fk0UXgQZPVw@z>
+
+Updates `single-file-cli` to the latest release and adds an update script.
+
+Changelog: https://github.com/gildas-lormeau/single-file-cli/releases/tag/v2.39.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ms/ms-teams-cli/package.nix | 62 ++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/ms/ms-teams-cli/package.nix
-
-diff --git a/pkgs/by-name/ms/ms-teams-cli/package.nix b/pkgs/by-name/ms/ms-teams-cli/package.nix
-new file mode 100644
-index 000000000000..85b76d92f200
---- /dev/null
-+++ b/pkgs/by-name/ms/ms-teams-cli/package.nix
-@@ -0,0 +1,62 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  aws-lc,
-+  cacert,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "ms-teams-cli";
-+  version = "0.14.0";
-+  __structuredAttrs = true;
-+  __darwinAllowLocalNetworking = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "osodevops";
-+    repo = "ms-teams-cli";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-b61CjzEnUqzTNHqNJH14rQON/vXXoMlkKfDbA9B9cxI=";
-+  };
-+
-+  cargoHash = "sha256-kJWPvyeLXvmykqdIslREByKvTREhATRfIUjG/8JlSE0=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+  ];
-+
-+  nativeCheckInputs = [ cacert ];
-+
-+  # buildRustPackage sets RUST_LOG="" by default, which causes tracing_subscriber
-+  # to suppress warn! logs that the CLI tests assert on.
-+  preCheck = ''
-+    unset RUST_LOG
-+  '';
-+
-+  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # rustls-platform-verifier calls Security.framework (trustd), which is
-+    # blocked in the Darwin Nix sandbox (OSStatus -26276).
-+    "--skip=a_command_holds_presence_through_set_presence_when_asked"
-+    "--skip=a_command_sends_no_presence_write_by_default"
-+    "--skip=a_root_trusted_through_ssl_cert_file_gets_requests_through_an_inspecting_proxy"
-+    "--skip=chat_members_add_keeps_the_location_id_when_the_read_back_fails"
-+    "--skip=chat_members_add_reads_the_member_back_after_an_empty_201"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "A fast, single-binary Microsoft Teams CLI built in Rust — agent-first design, structured JSON output, real-time webhooks, and full Graph API coverage";
-+    homepage = "https://github.com/osodevops/ms-teams-cli";
-+    changelog = "https://github.com/osodevops/ms-teams-cli/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "ms-teams-cli";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/597638
+base-commit: aab97139d42162c4f883fdab1618bb3cb7e2b3c8
