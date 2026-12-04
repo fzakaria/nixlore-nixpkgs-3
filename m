@@ -1,23 +1,19 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "greyxp1" <greyxp1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.cypari: build against PARI 2.17
-Date: Sat, 24 Oct 2026 20:03:20 +0000
-Message-ID: <578481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vellum: 1.0.0 -> 2.0.1, nixos/vellum: add graphics driver selection
+Date: Fri, 04 Dec 2026 18:22:00 +0000
+Message-ID: <597599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578481
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597599
+X-GitHub-Login: greyxp1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261024200320.C0Rz_p0Zgi068QLU-YVAAeMn98WMvoRs0DsmbAwHfKM@z>
+Message-ID: <20261204182200.FHV7fE6tReFex7ik4qYVJWsi6XTogVB9DCyucsgV6iM@z>
 
-Note: Part of the [PARI 2.17 compatibility patch](https://github.com/alejo7797/nixpkgs/blob/f74afa0d001b211c80f543c05f6511ddfd23c746/pkgs/development/python-modules/cypari/pari_2_17.patch) was produced with LLM assistance.
+The package now builds with `libgbm`, uses `VELLUM_GEN_DIR` to install generated assets directly, and installs the new `vellum(5)` config man page. The NixOS module adds `services.vellum.graphicsDriver` to restrict Vulkan/EGL driver discovery to the NixOS NVIDIA driver when requested (lmk if there's a better solution for this pls), and updates the `settings` link and `tools.pen` example for the 2.0 config format.
 
-### Main changes
-- Add a `withStatic` switch to `pari`'s `callPackage` arguments to get `libpari.a` built and installed.
-- Patch `cypari` to be compatible with PARI 2.17 (requested upstream: https://github.com/3-manifolds/CyPari/pull/11).
-
-We can then avoid a call to `overrideAttrs` and use `pari.override { withStatic = true; }` directly when building `cypari`.
+Changelog: https://github.com/greyxp1/vellum/compare/v1.0.0...v2.0.1
 
 ## Things done
 
@@ -29,13 +25,13 @@ We can then avoid a call to `overrideAttrs` and use `pari.override { withStatic 
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
+- [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
+- [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
@@ -50,7 +46,9 @@ We can then avoid a call to `overrideAttrs` and use `pari.override { withStatic 
 [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578481
-base-commit: ba3b9bd858f49111c68c89a428f63f1882a33330
+GitHub: https://github.com/NixOS/nixpkgs/pull/597599
+base-commit: 892ea82249e8ab64d595c0725710288546de93cb
