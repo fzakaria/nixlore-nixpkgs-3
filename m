@@ -1,18 +1,20 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mitos: init at 0.4.0
-Date: Sun, 29 Nov 2026 15:33:38 +0000
-Message-ID: <576743.rc4732008421@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2026 06:28:17 +0000
+Message-ID: <576743.rc4809526652@nixpkgs.nixlore.dev>
 In-Reply-To: <576743.patch.f9bc18d0aec1@nixpkgs.nixlore.dev>
 References: <576743@nixpkgs.nixlore.dev> <576743.patch.f9bc18d0aec1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#discussion_r4732008421
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#discussion_r4809526652
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261129153338.iugHiGw8zJ70wCCO2WAsqC8-gBpzxhuG6LcclUWIzyU@z>
+Message-ID: <20261205062817.zknkj8aD-KZTXlbtiRszXHRPN-_jY5pQY-RdPPAp_kc@z>
 
 > diff --git a/pkgs/by-name/mi/mitos-unwrapped/package.nix b/pkgs/by-name/mi/mitos-unwrapped/package.nix
 
-Nitpick: if you move this to where it's used you can reduce a level of indent.
+```suggestion
+    changelog = "https://github.com/mitos-editor/mitos/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+```
