@@ -1,28 +1,28 @@
 From: "mattchrist" <mattchrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/freshrss: add Apache and OIDC support
-Date: Sat, 05 Dec 2026 15:29:13 +0000
-Message-ID: <595963.rc4811692083@nixpkgs.nixlore.dev>
-In-Reply-To: <595963.patch.8ab29ca6f057@nixpkgs.nixlore.dev>
-References: <595963@nixpkgs.nixlore.dev> <595963.patch.8ab29ca6f057@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2026 15:38:43 +0000
+Message-ID: <595963.rc4811740950@nixpkgs.nixlore.dev>
+In-Reply-To: <595963.patch.be74dc0e4382@nixpkgs.nixlore.dev>
+References: <595963@nixpkgs.nixlore.dev> <595963.patch.be74dc0e4382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963#discussion_r4811692083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963#discussion_r4811740950
 X-GitHub-Login: mattchrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205152913.0GnTzHlnUBba9cbDz0RwWSxzS8jW0VXhuPMZZIXfY-I@z>
+Message-ID: <20261205153843.Ny092hPwXzCeT9uA_fkfSPTN9ZBxgfdLazZIaUdvgA0@z>
 
-> diff --git a/nixos/modules/services/web-apps/freshrss.nix b/nixos/modules/services/web-apps/freshrss.nix
-> @@ -306,6 +339,71 @@ in
+> diff --git a/pkgs/by-name/mo/mod_auth_openidc/package.nix b/pkgs/by-name/mo/mod_auth_openidc/package.nix
+> @@ -0,0 +1,64 @@
 > [...]
-> +            OIDCProviderMetadataURL "${removeSuffix "/" cfg.oidc.issuer}/.well-known/openid-configuration"
-> +            OIDCClientID "${cfg.oidc.clientId}"
-> +            OIDCClientSecret "exec:${pkgs.coreutils}/bin/cat /run/credentials/httpd.service/freshrss-oidc-client-secret"
-> +            OIDCCryptoPassphrase "exec:${pkgs.coreutils}/bin/cat /run/credentials/httpd.service/freshrss-oidc-crypto"
-> +            OIDCRedirectURI /i/oidc/
-> +            OIDCDefaultURL /i/
-> +            OIDCRemoteUserClaim preferred_username
-> +            OIDCScope "openid profile"
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-7OABctSDC3ex7t3m5inMARPZ3TDvYI4Qei3CHQnYez0=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    autoreconfHook
+> +    pkg-config
+> +    libtool
 
-These can vary based on the user's IdP settings, please make them an option defaulting to these values.
+libtool can be dropped here and the arguments. autoreconfHook already provides what the build needs. (Confirmed by building without it.)
