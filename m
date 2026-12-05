@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stinmark" <stinmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] putzen: 3.3.3 -> 3.3.4
-Date: Tue, 15 Dec 2026 16:11:05 +0000
-Message-ID: <602832.patch.09ee6adac103@nixpkgs.nixlore.dev>
-In-Reply-To: <602832@nixpkgs.nixlore.dev>
-References: <602832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linktui: init at 2.0.0
+Date: Sat, 05 Dec 2026 13:45:10 +0000
+Message-ID: <597935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602832/commits/09ee6adac103b7c480fb48cdc224b8365f3ea5f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597935
+X-GitHub-Login: stinmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261205134510.-fEGDrPGdOjeLqrAivgJIl-yWJN6Jhu2Ia-4iCznPg0@z>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/pu/putzen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pu/putzen/package.nix b/pkgs/by-name/pu/putzen/package.nix
-index b6e347e1f644..0f4f373e41d4 100644
---- a/pkgs/by-name/pu/putzen/package.nix
-+++ b/pkgs/by-name/pu/putzen/package.nix
-@@ -9,16 +9,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "putzen";
--  version = "3.3.3";
-+  version = "3.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "sassman";
-     repo = "putzen-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lxMePdG8R8JHI1Rn7RkrSZK2Od/AGjsQNr9DxFbjR6U=";
-+    hash = "sha256-ZtFwBWPn7PrUw0iWhBGUQYB8CwX59mO68zeTftN18pQ=";
-   };
- 
--  cargoHash = "sha256-kp1p2JxcQnLfRA4utiKm7uWjZ1RbbV1uGDf6jO5GCQg=";
-+  cargoHash = "sha256-FFqinh6wIyMI+UukU3BpdX5EL96HSHm0MwQvtlvIOuw=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/597935
+base-commit: 35187df9941a33167740da7dee0cee5e7413b293
