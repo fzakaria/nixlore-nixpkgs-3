@@ -1,36 +1,34 @@
 From: "b-rodrigues" <brodriguesco@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/72] rPackages.sundialr: fix build
-Date: Sat, 05 Dec 2026 20:28:44 +0000
-Message-ID: <598093.patch.b241e991bd26@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/72] rPackages.rapidxlsx: fix build
+Date: Sat, 05 Dec 2026 20:28:45 +0000
+Message-ID: <598093.patch.6d98a36e0947@nixpkgs.nixlore.dev>
 In-Reply-To: <598093@nixpkgs.nixlore.dev>
 References: <598093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/b241e991bd2691693d2eaf04f697c61a4b86821e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/6d98a36e09477476717da6fec213d943f674d22f
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205202844.bdi5uK9Uuy-t9qJTFGoFc39WrV7lRS2NAwqhOhBjy2Y@z>
+Message-ID: <20261205202845.z59wcrxOxBtWvHShIcxkY63Nm2u5Ef29EJyVHCYz5-k@z>
 
 ---
- pkgs/development/r-modules/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/r-modules/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 3d48c1ce5658..596c6aa86416 100644
+index 596c6aa86416..6032915e23ae 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1090,7 +1090,11 @@ let
-     string2path = [ pkgs.cargo ];
-     stringfish = [ pkgs.pkg-config ];
-     stringi = [ pkgs.pkg-config ];
--    sundialr = [ pkgs.cmake ];
-+    sundialr = with pkgs; [
-+      cmake
-+      perl
-+      which
+@@ -968,6 +968,10 @@ let
+     rGEDI = [ pkgs.gsl ]; # for gsl-config
+     rJava = [ pkgs.stripJavaArchivesHook ];
+     ragg = [ pkgs.pkg-config ];
++    rapidxlsx = with pkgs; [
++      cargo
++      rustc
 +    ];
-     survSNP = [ pkgs.gsl ]; # for gsl-config
-     surveyvoi = [ pkgs.pkg-config ];
-     symbolicQspray = [ pkgs.pkg-config ];
+     rapport = [ pkgs.which ];
+     rapportools = [ pkgs.which ];
+     ratioOfQsprays = [ pkgs.pkg-config ];
