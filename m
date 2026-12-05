@@ -1,31 +1,31 @@
 From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/68] rPackages.gesel: add missing sysdep
-Date: Sat, 05 Dec 2026 20:29:12 +0000
-Message-ID: <598093.patch.c0b0333a9059@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/68] rPackages.dicomtk: fix missing sysdep
+Date: Sat, 05 Dec 2026 20:29:13 +0000
+Message-ID: <598093.patch.ec9306f5ad00@nixpkgs.nixlore.dev>
 In-Reply-To: <598093@nixpkgs.nixlore.dev>
 References: <598093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/c0b0333a90596d4be6c5bac4032ee5699030f1a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/ec9306f5ad00d8b255ab047d08fa0f65bb147e37
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205202912.EhvQRP_KetNw-Bz-aJcfNutV9jNAdvu9urpwJgNrcyc@z>
+Message-ID: <20261205202913.qL9kOylFT6BlDYFiC3vAOCEzl9JYmKlT-f5zsdXFwdE@z>
 
 ---
  pkgs/development/r-modules/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index a883678caaf2..404ad8482334 100644
+index 404ad8482334..a05320b5a580 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1614,6 +1614,7 @@ let
-         libxdmcp
-       ];
-     gert = [ pkgs.libgit2 ];
-+    gesel = [ pkgs.zlib ];
-     gfilogisreg = [ pkgs.gmp ];
-     ggiraph = [ pkgs.libpng ];
-     git2r = [ pkgs.libgit2 ];
+@@ -1561,6 +1561,7 @@ let
+       libjpeg
+       zlib
+     ];
++    dicomtk = [ pkgs.zlib ];
+     diffHic = with pkgs; [
+       xz
+       bzip2
