@@ -1,34 +1,31 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/72] rPackages.tera: fix build
-Date: Sat, 05 Dec 2026 20:29:06 +0000
-Message-ID: <598093.patch.b6551b899a02@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/72] rPackages.opentimsr: fix build
+Date: Sat, 05 Dec 2026 20:29:07 +0000
+Message-ID: <598093.patch.7693bd3a8cd5@nixpkgs.nixlore.dev>
 In-Reply-To: <598093@nixpkgs.nixlore.dev>
 References: <598093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/b6551b899a02eb09b5e7d1387f7b51663173b7ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/7693bd3a8cd5345ec7fce08a3af61fc1037f995d
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205202906.iZbPAZWii6yELKx9SrVbYS099BLyzXq-luEe-JytAQ8@z>
+Message-ID: <20261205202907.TJp86jEuWCemIZJ2j50vquQKp1rBfKvORrwYdl643nA@z>
 
 ---
- pkgs/development/r-modules/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/r-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 3d4dffddea6d..5cf2288b211b 100644
+index 5cf2288b211b..7c187642364b 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1127,6 +1127,10 @@ let
-       rustc
-     ];
-     telegramR = [ pkgs.pkg-config ];
-+    tera = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     tergo = with pkgs; [
-       cargo
-       rustc
+@@ -1763,6 +1763,7 @@ let
+     odbc = [ pkgs.unixodbc ];
+     oligo = [ pkgs.zlib ];
+     openssl = [ pkgs.openssl ];
++    opentimsr = [ pkgs.zstd ];
+     otelsdk = with pkgs; [
+       curl
+       protobuf
