@@ -1,35 +1,28 @@
-From: "Anish Pallati" <i@anish.land>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/26] sequoia-chameleon-gnupg: add anish to maintainers
-Date: Sat, 05 Dec 2026 22:12:56 +0000
-Message-ID: <598119.patch.ab56815c1cac@nixpkgs.nixlore.dev>
-In-Reply-To: <598119@nixpkgs.nixlore.dev>
-References: <598119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] sequoia-*: use OpenSSL backend for PQC support; sequoia-{wot,git,chameleon-gnupg}: update
+Date: Sat, 05 Dec 2026 22:36:24 +0000
+Message-ID: <598119.rc4813763338@nixpkgs.nixlore.dev>
+In-Reply-To: <598119.patch.1e574aac436c@nixpkgs.nixlore.dev>
+References: <598119@nixpkgs.nixlore.dev> <598119.patch.1e574aac436c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119/commits/ab56815c1cac0fbadd38657aedf1873e0494ecc0
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#discussion_r4813763338
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261205223624.M5Xt9BggVYCCXHuv1rQ7r9B9vzWTANSgsj4qTR7WjQ8@z>
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
+> @@ -40,7 +40,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +  # dev-dependencies force crypto-nettle for tests
+> +  checkInputs = [ nettle ];
+> +
+> +  # OpenSSL backend for PQC support
+> +  buildNoDefaultFeatures = true;
+> +  buildFeatures = [
+> +    "crypto-openssl"
+> +    "dane-client"
 
-diff --git a/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix b/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
-index d9118791ac06..49499d85fe52 100644
---- a/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
-+++ b/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
-@@ -93,7 +93,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg";
-     changelog = "https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg/-/blob/${finalAttrs.src.tag}/NEWS";
-     license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ nickcao ];
-+    maintainers = with lib.maintainers; [
-+      nickcao
-+      anish
-+    ];
-     mainProgram = "gpg-sq";
-   };
- })
+This also enables the `sq network search dane` feature which may be worth mentioning.
