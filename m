@@ -1,187 +1,62 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.anthropic_1: init at 1.17.0
-Date: Sat, 05 Dec 2026 20:42:41 +0000
-Message-ID: <598095.patch.4bb2d26cb155@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] freehand: init at 0.2.1
+Date: Sat, 05 Dec 2026 20:42:42 +0000
+Message-ID: <598095.patch.90d9183cbbca@nixpkgs.nixlore.dev>
 In-Reply-To: <598095@nixpkgs.nixlore.dev>
 References: <598095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598095/commits/4bb2d26cb15562e1d8ca858101c519d0631cbb94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598095/commits/90d9183cbbca77f71cd26fc1cb338adecc3b72d8
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/anthropic_1/default.nix    | 148 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 150 insertions(+)
- create mode 100644 pkgs/development/python-modules/anthropic_1/default.nix
+ pkgs/by-name/fr/freehand/package.nix | 37 ++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/fr/freehand/package.nix
 
-diff --git a/pkgs/development/python-modules/anthropic_1/default.nix b/pkgs/development/python-modules/anthropic_1/default.nix
+diff --git a/pkgs/by-name/fr/freehand/package.nix b/pkgs/by-name/fr/freehand/package.nix
 new file mode 100644
-index 000000000000..bdd7ceac3905
+index 000000000000..9b72f28146b7
 --- /dev/null
-+++ b/pkgs/development/python-modules/anthropic_1/default.nix
-@@ -0,0 +1,148 @@
++++ b/pkgs/by-name/fr/freehand/package.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
-+  buildPythonPackage,
 +  fetchFromGitHub,
-+  stdenv,
-+
-+  # build-system
-+  hatch-fancy-pypi-readme,
-+  hatchling,
-+
-+  # dependencies
-+  anyio,
-+  docstring-parser,
-+  httpx2,
-+  jiter,
-+  opentelemetry-api,
-+  pydantic,
-+  sniffio,
-+  typing-extensions,
-+
-+  # optional dependencies
-+  google-auth,
-+  boto3,
-+  botocore,
-+  aiohttp,
-+  httpx-aiohttp,
-+
-+  # tests
-+  dirty-equals,
-+  http-snapshot,
-+  inline-snapshot,
-+  nest-asyncio,
-+  opentelemetry-sdk,
-+  pytest-asyncio,
-+  pytest-xdist,
-+  pytestCheckHook,
-+  respx,
-+  writableTmpDirAsHomeHook,
++  python3Packages,
++  versionCheckHook,
 +}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "anthropic";
-+  version = "1.17.0";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "freehand";
++  version = "0.2.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "anthropics";
-+    repo = "anthropic-sdk-python";
++    owner = "microsoft";
++    repo = "FreeHand";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-A4MOxZKCsc9LFiVDH1pL6ejDchOopJ4jHQiZQAwfbVU=";
++    hash = "sha256-n+oRhY0WNkGKYyriPGnq0i6Kh4jJxECVYbnAVgxsaRc=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'hatchling==' 'hatchling>='
-+  '';
++  build-system = with python3Packages; [ setuptools ];
 +
-+  build-system = [
-+    hatchling
-+    hatch-fancy-pypi-readme
-+  ];
-+
-+  dependencies = [
-+    anyio
-+    docstring-parser
-+    httpx2
-+    jiter
-+    opentelemetry-api
-+    pydantic
-+    sniffio
-+    typing-extensions
-+  ];
-+
-+  optional-dependencies = {
-+    aiohttp = [
-+      aiohttp
-+      httpx-aiohttp
-+    ];
-+    bedrock = [
-+      boto3
-+      botocore
-+    ];
-+    vertex = [ google-auth ] ++ google-auth.optional-dependencies.requests;
-+  };
-+
-+  nativeCheckInputs = [
-+    dirty-equals
-+    http-snapshot
-+    inline-snapshot
-+    nest-asyncio
-+    opentelemetry-sdk
-+    pytest-asyncio
-+    pytest-xdist
-+    pytestCheckHook
-+    respx
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    writableTmpDirAsHomeHook
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
-+
-+  pythonImportsCheck = [ "anthropic" ];
-+
-+  disabledTests = [
-+    # Test require network access
-+    "test_copy_build_request"
-+    # Tests try to launch bash and fail
-+    "test_bash_session_persistence"
-+    "test_bash_timeout"
-+    "test_bash_sentinel_not_spoofable"
-+    "test_bash_stdin_redirect"
-+    "test_bash_session_closed_property"
-+    "test_bash_outer_cancel_closes_subprocess_no_stale_state"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Hangs
-+    # https://github.com/anthropics/anthropic-sdk-python/issues/1008
-+    "test_get_platform"
-+
-+    # Fail in the sandbox:
-+    #   AssertionError: Regex pattern did not match.
-+    #     Expected regex: "outside the session's working directory and its other permitted directories"
-+    #     Actual message: "path '/nix/var/nix/builds/nix-53257-3010075771/pytest-of-_nixbld1/pytest-0/popen-gw2/test_resolve_path_symlink_out_0/mount/leak': permission denied"
-+    "test_resolve_path_absolute_inside_workdir"
-+    "test_resolve_path_symlink_out_of_allowed_root_is_rejected"
-+
-+    # error while attempting to bind on address ('127.0.0.1', 0): [errno 1] operation not permitted
-+    "test_async_dropped_stream"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Test require network access
-+    "tests/api_resources"
-+    "tests/lib/test_bedrock.py"
-+  ];
-+
-+  pytestFlags = [
-+    "-Wignore::DeprecationWarning"
++  dependencies = with python3Packages; [
++    anthropic_1
++    pillow
++    prompt-toolkit
++    rich
 +  ];
 +
 +  meta = {
-+    description = "Anthropic's safety-first language model APIs";
-+    homepage = "https://github.com/anthropics/anthropic-sdk-python";
-+    changelog = "https://github.com/anthropics/anthropic-sdk-python/releases/tag/${finalAttrs.src.tag}";
++    description = "Agent harness that leaves the decisions to the model";
++    mainProgram = "freehand";
++    homepage = "https://microsoft.github.io/FreeHand/";
++    changelog = "https://github.com/microsoft/FreeHand/blob/${finalAttrs.src.tag}/CHANGELOG.md";
 +    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.EpicEric ];
++    maintainers = with lib.maintainers; [ EpicEric ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0b1c21a9dd1e..71647b7d2cd0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1203,6 +1203,8 @@ self: super: with self; {
- 
-   anthropic = callPackage ../development/python-modules/anthropic { };
- 
-+  anthropic_1 = callPackage ../development/python-modules/anthropic_1 { };
-+
-   antlr4-python3-runtime = callPackage ../development/python-modules/antlr4-python3-runtime {
-     inherit (pkgs) antlr4;
-   };
