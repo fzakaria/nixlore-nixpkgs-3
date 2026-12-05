@@ -1,36 +1,33 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/_1password-gui: add 1Password Environments MCP server support
-Date: Mon, 21 Sep 2026 18:10:13 +0000
-Message-ID: <565408.rc4065029771@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2026 04:17:21 +0000
+Message-ID: <565408.rc4809005371@nixpkgs.nixlore.dev>
 In-Reply-To: <565408.patch.c8411f0948a7@nixpkgs.nixlore.dev>
 References: <565408@nixpkgs.nixlore.dev> <565408.patch.c8411f0948a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565408#discussion_r4065029771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565408#discussion_r4809005371
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260921181013.8cYMso6UmUSYEM88ODk1vVs_278rMVXU8F9IV5RQscw@z>
+Message-ID: <20261205041721.hS7Fbi1oDIw853dB_HMbxvG92Fok_E551W_rdgHw2P0@z>
 
 > diff --git a/nixos/modules/programs/_1password-gui.nix b/nixos/modules/programs/_1password-gui.nix
-> @@ -54,6 +64,14 @@ in
->          setuid = false;
->          setgid = true;
->        };
-> +      "1password-mcp" = {
-> +        source = "${cfg.package}/share/1password/1password-mcp";
+> @@ -45,6 +49,19 @@ in
+> [...]
+> +    # SO_PEERCRED: the peer's effective GID must be the `onepassword-mcp`
+> +    # group, which must be in the user range (GID >= 1000). Upstream's
+> +    # install script creates this group and installs the binary as
+> +    # root:onepassword-mcp mode 2755; neither happens in the Nix store, so
+> +    # expose the binary through a setgid wrapper instead. The wrapper is
+> +    # world-executable, mirroring upstream's mode 2755, so users do not need
+> +    # to be group members. Disabling mcpServer.enable drops both the group and
+> +    # the wrapper again.
 
-issue (blocking): This binary still has its upstream ELF interpreter and no RPATH, so the wrapper cannot start it on NixOS without loader compatibility support.
+suggestion: Could we trim this comment down to the constraint a reader can't get from the code? Most of it restates the PR description, and the GID >= 1000 requirement is already noted next to the ID in `ids.nix`.
 
-```diff
---- a/pkgs/by-name/_1/_1password-gui/linux.nix
-+++ b/pkgs/by-name/_1/_1password-gui/linux.nix
-@@ -128,2 +128,2 @@
--      patchelf --set-interpreter $interp $out/share/1password/{1password,1Password-BrowserSupport,1Password-LastPass-Exporter,op-ssh-sign}
--      patchelf --set-rpath ${rpath}:$out/share/1password $out/share/1password/{1password,1Password-BrowserSupport,1Password-LastPass-Exporter,op-ssh-sign}
-+      patchelf --set-interpreter $interp $out/share/1password/{1password,1Password-BrowserSupport,1Password-LastPass-Exporter,op-ssh-sign,1password-mcp}
-+      patchelf --set-rpath ${rpath}:$out/share/1password $out/share/1password/{1password,1Password-BrowserSupport,1Password-LastPass-Exporter,op-ssh-sign,1password-mcp}
+```suggestion
+    # 1password-mcp only accepts peers whose effective GID is the
+    # onepassword-mcp group, so mirror upstream's setgid install with a wrapper.
 ```
-
-Checked on x86_64-linux, the original fails to execute but patching the interpreter and RPATH lets MCP initialization and `tools/list` succeed, then exit 0.
