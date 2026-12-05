@@ -1,31 +1,36 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/68] rPackages.panpathAudit: fix build
-Date: Sat, 05 Dec 2026 20:29:02 +0000
-Message-ID: <598093.patch.7fc7575b3f3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/68] rPackages.hipecR: fix build
+Date: Sat, 05 Dec 2026 20:29:03 +0000
+Message-ID: <598093.patch.47b76ae35450@nixpkgs.nixlore.dev>
 In-Reply-To: <598093@nixpkgs.nixlore.dev>
 References: <598093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/7fc7575b3f3b4c47c0697340b6f3141639d8570f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/47b76ae35450db9ccd099f7f6e546dbc7bdd7589
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205202902.PSuAuVrBGKAifLSFed4X_NfZgkgvuPZ85AHtcV-k9QM@z>
+Message-ID: <20261205202903.UmecqoLQjO0uaLpNRLrqV9N-x5G0R1B669lbfQEuIzc@z>
 
 ---
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/r-modules/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 989b20761e09..d51a056362ba 100644
+index d51a056362ba..441d8beaa1f0 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1765,6 +1765,7 @@ let
-       zlib
-     ];
-     pak = [ pkgs.curl ];
-+    panpathAudit = [ pkgs.zlib ];
-     parseLatex = [ pkgs.icu ];
-     pbdZMQ = [ pkgs.zeromq ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ pkgs.darwin.binutils ];
-     pcaL1 = [ pkgs.clp ];
+@@ -2875,6 +2875,12 @@ let
+       buildInputs = (attrs.buildInputs or [ ]) ++ [ new.Rhdf5lib.hdf5 ];
+     });
+ 
++    hipecR = old.hipecR.overrideAttrs (attrs: {
++      env = attrs.env or { } // {
++        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
++      };
++    });
++
+     immunotation =
+       let
+         MHC41alleleList = fetchurl {
