@@ -1,33 +1,31 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/68] rPackages.rvisual: mark broken
-Date: Sat, 05 Dec 2026 20:28:30 +0000
-Message-ID: <598093.patch.99d3a3e330cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/68] rPackages.SeqArray: fix build
+Date: Sat, 05 Dec 2026 20:28:31 +0000
+Message-ID: <598093.patch.96367f239035@nixpkgs.nixlore.dev>
 In-Reply-To: <598093@nixpkgs.nixlore.dev>
 References: <598093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/99d3a3e330cda4bef566b89c335e884bb094c195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/96367f2390354323e16af6b62edfe7b29d05dccb
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205202830.hN8S9HlaFcxdIxnD0Ge5RlIt9c6NzO-qM7yWPI7u6wU@z>
+Message-ID: <20261205202831.w-7XyL2nul62J1W1DOI-DGYq4q0NdUQJvcTxCHjTIFM@z>
 
 ---
- pkgs/development/r-modules/cran-packages.json | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/r-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
-index 679768c6b339..4fdc609b6b9f 100644
---- a/pkgs/development/r-modules/cran-packages.json
-+++ b/pkgs/development/r-modules/cran-packages.json
-@@ -152067,7 +152067,8 @@
-       "version": "0.3.0",
-       "spdx": ["MIT"],
-       "sha256": "1jb1lpj7l6m70zj7dyp8n53sqimlbfdnfwadwlln0di0hf10r8fn",
--      "depends": ["DBI", "DT", "bslib", "dplyr", "glue", "htmltools", "httr2", "jsonlite", "readxl", "rlang", "rstudioapi", "shiny"]
-+      "depends": ["DBI", "DT", "bslib", "dplyr", "glue", "htmltools", "httr2", "jsonlite", "readxl", "rlang", "rstudioapi", "shiny"],
-+      "broken": true
-     },
-     "rvkstat": {
-       "name": "rvkstat",
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 2c203ee4411e..349d969ec5ad 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -1368,6 +1368,7 @@ let
+     SLmetrics = [ pkgs.zlib ];
+     SPARSEMODr = [ pkgs.gsl ];
+     SemiCompRisks = [ pkgs.gsl ];
++    SeqArray = [ pkgs.zlib ];
+     ShortRead = [ pkgs.zlib ];
+     Signac = [ pkgs.zlib ];
+     SuperGauss = [ pkgs.fftw ];
