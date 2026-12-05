@@ -1,31 +1,37 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/72] rPackages.cppRouting: fix build
-Date: Sat, 05 Dec 2026 20:28:20 +0000
-Message-ID: <598093.patch.ef79810117f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/72] rPackages.BigDataStatMeth: reduce log spam
+Date: Sat, 05 Dec 2026 20:28:21 +0000
+Message-ID: <598093.patch.e1f4e46f501f@nixpkgs.nixlore.dev>
 In-Reply-To: <598093@nixpkgs.nixlore.dev>
 References: <598093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/ef79810117f9d2110fb7d4d0bd9d92a3c2644d79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/e1f4e46f501f1759a3e96f022e14b3c3b0719586
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205202820.ZuCz3BLqBriFiYpvc2jGFTLZjXfuEAX6kB4eXDeQLRM@z>
+Message-ID: <20261205202821.1o-cwOpiCYPaL_rEZ6-QJUIViR-LgMBCvg53ic92aJU@z>
 
 ---
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/r-modules/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index beef94b4b87c..6e57ad0fdf70 100644
+index 6e57ad0fdf70..c4d8e4faa49c 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1463,6 +1463,7 @@ let
-       libjpeg
-       zlib
-     ];
-+    cppRouting = [ pkgs.zlib ];
-     crandep = [ pkgs.gsl ];
-     csaw = with pkgs; [
-       zlib
+@@ -2222,6 +2222,13 @@ let
+       '';
+     });
+ 
++    BigDataStatMeth = old.BigDataStatMeth.overrideAttrs (attrs: {
++      env = (attrs.env or { }) // {
++        # needed to avoid "log limit exceeded" on Hydra
++        NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE or "" + " -Wno-ignored-attributes";
++      };
++    });
++
+     BiocParallel = old.BiocParallel.overrideAttrs (attrs: {
+       env = (attrs.env or { }) // {
+         NIX_CFLAGS_COMPILE =
