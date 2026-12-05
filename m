@@ -1,36 +1,36 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/68] rPackages.hipecR: fix build
-Date: Sat, 05 Dec 2026 20:29:03 +0000
-Message-ID: <598093.patch.47b76ae35450@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/68] rPackages.lisat: fix build
+Date: Sat, 05 Dec 2026 20:29:04 +0000
+Message-ID: <598093.patch.ceafa1545220@nixpkgs.nixlore.dev>
 In-Reply-To: <598093@nixpkgs.nixlore.dev>
 References: <598093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/47b76ae35450db9ccd099f7f6e546dbc7bdd7589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/ceafa1545220c3b79f99648b51f4d44d7beff28b
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205202903.UmecqoLQjO0uaLpNRLrqV9N-x5G0R1B669lbfQEuIzc@z>
+Message-ID: <20261205202904.LuGUQ5ZpHW688BXHtYz3JUPxth_Iu_6Pn5_y6MPKAok@z>
 
 ---
  pkgs/development/r-modules/default.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index d51a056362ba..441d8beaa1f0 100644
+index 441d8beaa1f0..28c30ae28adc 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -2875,6 +2875,12 @@ let
-       buildInputs = (attrs.buildInputs or [ ]) ++ [ new.Rhdf5lib.hdf5 ];
+@@ -2928,6 +2928,12 @@ let
+       '';
      });
  
-+    hipecR = old.hipecR.overrideAttrs (attrs: {
++    lisat = old.lisat.overrideAttrs (attrs: {
 +      env = attrs.env or { } // {
 +        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
 +      };
 +    });
 +
-     immunotation =
-       let
-         MHC41alleleList = fetchurl {
+     littler = old.littler.overrideAttrs (attrs: {
+       postInstall = ''
+         install -d $out/bin $out/share/man/man1
