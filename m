@@ -1,36 +1,34 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/72] rPackages.optedr: fix build
-Date: Sat, 05 Dec 2026 20:29:05 +0000
-Message-ID: <598093.patch.fc037852e426@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/72] rPackages.tera: fix build
+Date: Sat, 05 Dec 2026 20:29:06 +0000
+Message-ID: <598093.patch.b6551b899a02@nixpkgs.nixlore.dev>
 In-Reply-To: <598093@nixpkgs.nixlore.dev>
 References: <598093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/fc037852e426c3b65e141a25b0cbbd5a33953281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/b6551b899a02eb09b5e7d1387f7b51663173b7ec
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205202905.SthcCrZUe59WGdiATelk-J7lOQCeHuF0VCVolq27JaA@z>
+Message-ID: <20261205202906.iZbPAZWii6yELKx9SrVbYS099BLyzXq-luEe-JytAQ8@z>
 
 ---
- pkgs/development/r-modules/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/r-modules/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 28c30ae28adc..3d4dffddea6d 100644
+index 3d4dffddea6d..5cf2288b211b 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -3030,6 +3030,12 @@ let
-       '';
-     });
- 
-+    optedr = old.optedr.overrideAttrs (attrs: {
-+      env = attrs.env or { } // {
-+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
-+      };
-+    });
-+
-     pak = old.pak.overrideAttrs (attrs: {
-       preConfigure = ''
-         patchShebangs src/library/*/configure
+@@ -1127,6 +1127,10 @@ let
+       rustc
+     ];
+     telegramR = [ pkgs.pkg-config ];
++    tera = with pkgs; [
++      cargo
++      rustc
++    ];
+     tergo = with pkgs; [
+       cargo
+       rustc
