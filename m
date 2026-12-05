@@ -1,17 +1,17 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] sequoia-*: use OpenSSL backend for PQC support; sequoia-{wot,git}: update
-Date: Sat, 05 Dec 2026 22:36:24 +0000
-Message-ID: <598119.rc4813763338@nixpkgs.nixlore.dev>
-In-Reply-To: <598119.patch.1e574aac436c@nixpkgs.nixlore.dev>
-References: <598119@nixpkgs.nixlore.dev> <598119.patch.1e574aac436c@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2026 22:40:00 +0000
+Message-ID: <598119.rc4813776295@nixpkgs.nixlore.dev>
+In-Reply-To: <598119.rc4813763338@nixpkgs.nixlore.dev>
+References: <598119@nixpkgs.nixlore.dev> <598119.rc4813763338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#discussion_r4813763338
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#discussion_r4813776295
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205223624.uQgaYEjdcgTxKnZkPc4EPxk5150AlirP1iaJlwZc5hE@z>
+Message-ID: <20261205224000.LZaDX2QyWnDMaTeMhk3gCi-podPrc1tlSWW_sJ8joJ8@z>
 
 > diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
 > @@ -40,7 +40,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
@@ -25,4 +25,4 @@ Message-ID: <20261205223624.uQgaYEjdcgTxKnZkPc4EPxk5150AlirP1iaJlwZc5hE@z>
 > +    "crypto-openssl"
 > +    "dane-client"
 
-This also enables the `sq network search dane` feature which may be worth mentioning.
+I think it was already there, master is using upstream's `default = [ "sqz/default", "sqz/dane-client" ]` right now if I'm not mistaken
