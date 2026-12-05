@@ -1,18 +1,18 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librdf_raptor2: enable strictDeps, __structuredAttrs, modernize
-Date: Sat, 05 Dec 2026 11:24:19 +0000
-Message-ID: <595732.rc4810706414@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2026 11:25:14 +0000
+Message-ID: <595732.rc4810710253@nixpkgs.nixlore.dev>
 In-Reply-To: <595732@nixpkgs.nixlore.dev>
 References: <595732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595732#discussion_r4810706414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595732#discussion_r4810710253
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205112419.StrfsNafQgkqjSYvChRzRNlbpZpHMxP8voC6nK8H_tY@z>
+Message-ID: <20261205112514.fd6gddDLePSFFXL3SeuFM2zPntF_3QajMCF--4zu_MM@z>
 
 > diff --git a/pkgs/by-name/li/librdf_raptor2/package.nix b/pkgs/by-name/li/librdf_raptor2/package.nix
 
-Maybe use `lib.cmakeBool` here?
+This issue has been resolved on master upstream - maybe add the commit linked in the issue as a patch instead?
