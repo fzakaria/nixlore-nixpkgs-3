@@ -1,41 +1,30 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/72] R: 4.6.1 -> 4.6.2
-Date: Sat, 05 Dec 2026 20:28:17 +0000
-Message-ID: <598093.patch.0554ff32246a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/72] rPackages: update CRAN and BioC
+Date: Sat, 05 Dec 2026 20:28:18 +0000
+Message-ID: <598093.patch.f05bd02ec7d4@nixpkgs.nixlore.dev>
 In-Reply-To: <598093@nixpkgs.nixlore.dev>
 References: <598093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/0554ff32246a513bf796c84dc7758887dbe66904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/f05bd02ec7d451397859763a68aae26dd846dd67
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205202817.IGbNWiEu8PrgUqFmmroerW-qtF1E2lzAQwfZkeOxQ4o@z>
+Message-ID: <20261205202818.tlXleFVYj4whfqktZX_K_9g6TOonrJ9C_VnxMjR8Qzk@z>
 
 ---
- pkgs/by-name/r/R/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../r-modules/bioc-annotation-packages.json   |   193 +-
+ .../r-modules/bioc-experiment-packages.json   |  1904 +-
+ pkgs/development/r-modules/bioc-packages.json | 11517 ++++++-----
+ pkgs/development/r-modules/cran-packages.json | 17248 ++++++++++------
+ 4 files changed, 18224 insertions(+), 12638 deletions(-)
 
-diff --git a/pkgs/by-name/r/R/package.nix b/pkgs/by-name/r/R/package.nix
-index 73691c55d415..5d3a8d4803be 100644
---- a/pkgs/by-name/r/R/package.nix
-+++ b/pkgs/by-name/r/R/package.nix
-@@ -45,7 +45,7 @@ assert (!blas.isILP64) && (!lapack.isILP64);
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "R";
--  version = "4.6.1";
-+  version = "4.6.2";
- 
-   src =
-     let
-@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     in
-     fetchurl {
-       url = "https://cran.r-project.org/src/base/R-${lib.versions.major version}/${pname}-${version}.tar.gz";
--      hash = "sha256-TabmHSwKrF8UoufkMstfzCae/oPaQpMFC6fwPf9OLPQ=";
-+      hash = "sha256-wpcED2OSsdrG5cDrOYQiz9rt9UCuIgXtua0NEMsQ7gA=";
-     };
- 
-   outputs = [
+[nixlore: this patch is 2829721 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/r-modules/bioc-annotation-packages.json b/pkgs/development/r-modules/bioc-annotation-packages.json
+diff --git a/pkgs/development/r-modules/bioc-experiment-packages.json b/pkgs/development/r-modules/bioc-experiment-packages.json
+diff --git a/pkgs/development/r-modules/bioc-packages.json b/pkgs/development/r-modules/bioc-packages.json
+diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/f05bd02ec7d451397859763a68aae26dd846dd67.patch
