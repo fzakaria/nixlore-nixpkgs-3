@@ -1,31 +1,31 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/72] rPackages.bayeslist: reduce log spam
-Date: Sat, 05 Dec 2026 20:28:26 +0000
-Message-ID: <598093.patch.d46ae6eb02bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/72] rPackages.cbq: reduce log spam
+Date: Sat, 05 Dec 2026 20:28:27 +0000
+Message-ID: <598093.patch.cede2274395e@nixpkgs.nixlore.dev>
 In-Reply-To: <598093@nixpkgs.nixlore.dev>
 References: <598093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/d46ae6eb02bb9946949b28f2de2654eca44c448f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/cede2274395ea4118046eac98ead94058c1ef52a
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205202826.qGW5kjkiBjPsfnR3wl1a0Km6tx-c60oAXWpXIGnTDsY@z>
+Message-ID: <20261205202827.mQeBm1o4k6SzaFHH5qjs-g2wZMCNRDcihg-AqDdlrTI@z>
 
 ---
  pkgs/development/r-modules/default.nix | 12 ++++++++++++
  1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 53213965ff6e..a871d0ab0e00 100644
+index a871d0ab0e00..08458a0163c2 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -2617,6 +2617,18 @@ let
-       ];
+@@ -2629,6 +2629,18 @@ let
+       enableParallelBuilding = false;
      });
  
-+    bayeslist = old.bayeslist.overrideAttrs (attrs: {
++    cbq = old.cbq.overrideAttrs (attrs: {
 +      env = (attrs.env or { }) // {
 +        # needed to avoid "log limit exceeded" on Hydra
 +        NIX_CFLAGS_COMPILE =
