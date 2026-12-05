@@ -1,52 +1,187 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] freehand: init at 0.2.1
-Date: Sat, 05 Dec 2026 20:42:40 +0000
-Message-ID: <598095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.anthropic_1: init at 1.17.0
+Date: Sat, 05 Dec 2026 20:42:41 +0000
+Message-ID: <598095.patch.4bb2d26cb155@nixpkgs.nixlore.dev>
+In-Reply-To: <598095@nixpkgs.nixlore.dev>
+References: <598095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598095/commits/4bb2d26cb15562e1d8ca858101c519d0631cbb94
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205204240.wTGLRhfFM-6LCbDsRp3zG0y23cgG3hTu_4ua_pttcy4@z>
-
-[FreeHand](https://microsoft.github.io/FreeHand/) is a new minimal agent harness by Microsoft that leaves decisions to the model. ~~Despite being 3 weeks old as of today,~~ it has already amassed [~~2.4k~~ 15k stars on GitHub](https://github.com/microsoft/FreeHand), so it seems relevant enough to include in nixpkgs.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598095
-base-commit: 310953000f22b59b61974296ee4ebd4d0236a7e0
+ .../python-modules/anthropic_1/default.nix    | 148 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 150 insertions(+)
+ create mode 100644 pkgs/development/python-modules/anthropic_1/default.nix
+
+diff --git a/pkgs/development/python-modules/anthropic_1/default.nix b/pkgs/development/python-modules/anthropic_1/default.nix
+new file mode 100644
+index 000000000000..bdd7ceac3905
+--- /dev/null
++++ b/pkgs/development/python-modules/anthropic_1/default.nix
+@@ -0,0 +1,148 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  stdenv,
++
++  # build-system
++  hatch-fancy-pypi-readme,
++  hatchling,
++
++  # dependencies
++  anyio,
++  docstring-parser,
++  httpx2,
++  jiter,
++  opentelemetry-api,
++  pydantic,
++  sniffio,
++  typing-extensions,
++
++  # optional dependencies
++  google-auth,
++  boto3,
++  botocore,
++  aiohttp,
++  httpx-aiohttp,
++
++  # tests
++  dirty-equals,
++  http-snapshot,
++  inline-snapshot,
++  nest-asyncio,
++  opentelemetry-sdk,
++  pytest-asyncio,
++  pytest-xdist,
++  pytestCheckHook,
++  respx,
++  writableTmpDirAsHomeHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "anthropic";
++  version = "1.17.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "anthropics";
++    repo = "anthropic-sdk-python";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-A4MOxZKCsc9LFiVDH1pL6ejDchOopJ4jHQiZQAwfbVU=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'hatchling==' 'hatchling>='
++  '';
++
++  build-system = [
++    hatchling
++    hatch-fancy-pypi-readme
++  ];
++
++  dependencies = [
++    anyio
++    docstring-parser
++    httpx2
++    jiter
++    opentelemetry-api
++    pydantic
++    sniffio
++    typing-extensions
++  ];
++
++  optional-dependencies = {
++    aiohttp = [
++      aiohttp
++      httpx-aiohttp
++    ];
++    bedrock = [
++      boto3
++      botocore
++    ];
++    vertex = [ google-auth ] ++ google-auth.optional-dependencies.requests;
++  };
++
++  nativeCheckInputs = [
++    dirty-equals
++    http-snapshot
++    inline-snapshot
++    nest-asyncio
++    opentelemetry-sdk
++    pytest-asyncio
++    pytest-xdist
++    pytestCheckHook
++    respx
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    writableTmpDirAsHomeHook
++  ]
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
++
++  pythonImportsCheck = [ "anthropic" ];
++
++  disabledTests = [
++    # Test require network access
++    "test_copy_build_request"
++    # Tests try to launch bash and fail
++    "test_bash_session_persistence"
++    "test_bash_timeout"
++    "test_bash_sentinel_not_spoofable"
++    "test_bash_stdin_redirect"
++    "test_bash_session_closed_property"
++    "test_bash_outer_cancel_closes_subprocess_no_stale_state"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Hangs
++    # https://github.com/anthropics/anthropic-sdk-python/issues/1008
++    "test_get_platform"
++
++    # Fail in the sandbox:
++    #   AssertionError: Regex pattern did not match.
++    #     Expected regex: "outside the session's working directory and its other permitted directories"
++    #     Actual message: "path '/nix/var/nix/builds/nix-53257-3010075771/pytest-of-_nixbld1/pytest-0/popen-gw2/test_resolve_path_symlink_out_0/mount/leak': permission denied"
++    "test_resolve_path_absolute_inside_workdir"
++    "test_resolve_path_symlink_out_of_allowed_root_is_rejected"
++
++    # error while attempting to bind on address ('127.0.0.1', 0): [errno 1] operation not permitted
++    "test_async_dropped_stream"
++  ];
++
++  disabledTestPaths = [
++    # Test require network access
++    "tests/api_resources"
++    "tests/lib/test_bedrock.py"
++  ];
++
++  pytestFlags = [
++    "-Wignore::DeprecationWarning"
++  ];
++
++  meta = {
++    description = "Anthropic's safety-first language model APIs";
++    homepage = "https://github.com/anthropics/anthropic-sdk-python";
++    changelog = "https://github.com/anthropics/anthropic-sdk-python/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.EpicEric ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0b1c21a9dd1e..71647b7d2cd0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1203,6 +1203,8 @@ self: super: with self; {
+ 
+   anthropic = callPackage ../development/python-modules/anthropic { };
+ 
++  anthropic_1 = callPackage ../development/python-modules/anthropic_1 { };
++
+   antlr4-python3-runtime = callPackage ../development/python-modules/antlr4-python3-runtime {
+     inherit (pkgs) antlr4;
+   };
