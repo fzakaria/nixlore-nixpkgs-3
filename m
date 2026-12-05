@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] powermanga: fix the config directory name
-Date: Sat, 05 Dec 2026 12:19:03 +0000
-Message-ID: <597910.patch.9f66b9849abe@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] powermanga: store high scores in the data directory, fix saving settings
+Date: Sat, 05 Dec 2026 12:19:04 +0000
+Message-ID: <597910.patch.7645a71d204a@nixpkgs.nixlore.dev>
 In-Reply-To: <597910@nixpkgs.nixlore.dev>
 References: <597910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597910/commits/9f66b9849abe1045db824f550e96c5ea135714ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597910/commits/7645a71d204a9d2c7122286cfcc29de747c5196f
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,85 +14,275 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../po/powermanga/config-dir-size.patch       | 55 +++++++++++++++++++
- pkgs/by-name/po/powermanga/package.nix        |  5 ++
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/po/powermanga/config-dir-size.patch
+ pkgs/by-name/po/powermanga/package.nix      |   2 +
+ pkgs/by-name/po/powermanga/xdg-scores.patch | 248 ++++++++++++++++++++
+ 2 files changed, 250 insertions(+)
+ create mode 100644 pkgs/by-name/po/powermanga/xdg-scores.patch
 
-diff --git a/pkgs/by-name/po/powermanga/config-dir-size.patch b/pkgs/by-name/po/powermanga/config-dir-size.patch
+diff --git a/pkgs/by-name/po/powermanga/package.nix b/pkgs/by-name/po/powermanga/package.nix
+index 109d1a37acb2..5cf2e06e532e 100644
+--- a/pkgs/by-name/po/powermanga/package.nix
++++ b/pkgs/by-name/po/powermanga/package.nix
+@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     # https://github.com/brunonymous/Powermanga/pull/5
+     ./config-dir-size.patch
++    # https://github.com/brunonymous/Powermanga/pull/6
++    ./xdg-scores.patch
+   ];
+ 
+   # upstream's FindSDL2 splits "-framework Cocoa", so CMake links -lCocoa
+diff --git a/pkgs/by-name/po/powermanga/xdg-scores.patch b/pkgs/by-name/po/powermanga/xdg-scores.patch
 new file mode 100644
-index 000000000000..e6b2f2e1dd18
+index 000000000000..1b9b9f95e2fa
 --- /dev/null
-+++ b/pkgs/by-name/po/powermanga/config-dir-size.patch
-@@ -0,0 +1,55 @@
-+From c91948ce80b5e3e875f33200d2ebdef0645e35bf Mon Sep 17 00:00:00 2001
++++ b/pkgs/by-name/po/powermanga/xdg-scores.patch
+@@ -0,0 +1,248 @@
++From ef9f26adfa92a3a2189626396875f9d6633ba9ee Mon Sep 17 00:00:00 2001
 +From: Rafael Ieda <git@ieda.me>
-+Date: Mon, 21 Dec 2026 09:36:17 -0300
-+Subject: [PATCH] fix the config directory name
++Date: Mon, 21 Dec 2026 09:36:54 -0300
++Subject: [PATCH] store high scores in the XDG data directory when the shared
++ file is unavailable
 +
 +Assisted-by: Claude Code (claude-opus-5-5)
 +---
-+ src/config_file.c | 8 +++++---
-+ 1 file changed, 5 insertions(+), 3 deletions(-)
++ src/Makefile.am     |  2 +-
++ src/config_file.c   | 51 ++++++++++++++++++++++++++++++++++++++++++++-
++ src/config_file.h   |  3 +++
++ src/menu_sections.c | 44 ++++++++++++++++++++++++++++++++++++--
++ src/tools.c         | 30 ++++++++++++++++++++++++++
++ src/tools.h         |  1 +
++ 6 files changed, 127 insertions(+), 4 deletions(-)
 +
++diff --git a/src/Makefile.am b/src/Makefile.am
++index 0327a54..e3f6995 100644
++--- a/src/Makefile.am
+++++ b/src/Makefile.am
++@@ -19,7 +19,7 @@ install-data-hook:
++ 	-for suffix in "-easy" "" "-hard"; do \
++ 	  touch "$(DESTDIR)/$(scoredir)/$(score)$$suffix"; \
++ 	  chown root:games "$(DESTDIR)/$(scoredir)/$(score)$$suffix"; \
++-	  chmod 644 "$(DESTDIR)/$(scoredir)/$(score)$$suffix"; \
+++	  chmod 664 "$(DESTDIR)/$(scoredir)/$(score)$$suffix"; \
++ 	done
++ 
++ if ASSEMBLY
 +diff --git a/src/config_file.c b/src/config_file.c
-+index a099f7a..97b9197 100644
++index a099f7a..9a3b13f 100644
 +--- a/src/config_file.c
 ++++ b/src/config_file.c
-+@@ -38,6 +38,7 @@ config_file *power_conf = NULL;
-+ static const char *lang_to_text[MAX_OF_LANGUAGES] = { "en", "fr", "it" };
-+ 
-+ static char *config_dir = NULL;
-++static Uint32 config_dir_size = 0;
-+ static char config_filename[] = CONFIG_DIR_NAME;
-+ static char config_file_name[] = CONFIG_FILE_NAME;
++@@ -43,6 +43,9 @@ static char config_file_name[] = CONFIG_FILE_NAME;
 + static char *configname = NULL;
-+@@ -142,6 +143,7 @@ configfile_check_dir (void)
-+         }
-+ #endif
-+       config_dir = memory_allocation (length);
-++      config_dir_size = length;
-+       if (config_dir == NULL)
++ static bool configfile_check_dir ();
++ static void configfile_reset_values ();
+++#ifndef _WIN32
+++static char *data_dir = NULL;
+++#endif
++ 
++ /** 
++  * Reset all configuration values
++@@ -169,7 +172,7 @@ configfile_check_dir (void)
++     {
++       LOG_WARN ("couldn't find/open config directory '%s'", config_dir);
++       LOG_WARN ("attempting to create it...");
++-      create_dir (config_dir);
+++      create_dirs (config_dir);
++       if (!opendir (config_dir))
 +         {
-+           LOG_ERR ("not enough memory to allocate %i bytes!", length);
-+@@ -149,18 +151,18 @@ configfile_check_dir (void)
-+         }
++           LOG_ERR ("opendir(%s) fail", config_dir);
++@@ -410,6 +413,13 @@ configfile_free (void)
++       free_memory (config_dir);
++       config_dir = NULL;
 +     }
-+ #ifdef _WIN32
-+-  _snprintf (config_dir, strlen (config_dir) - 1, "./%s", config_filename);
-++  _snprintf (config_dir, config_dir_size, "./%s", config_filename);
-+   /* create directory if not exist */
-+   create_dir (config_dir);
-+ #else
-+   if (getenv ("XDG_CONFIG_HOME") != NULL)
+++#ifndef _WIN32
+++  if (data_dir != NULL)
+++    {
+++      free_memory (data_dir);
+++      data_dir = NULL;
+++    }
+++#endif
++   if (configname != NULL)
 +     {
-+-      snprintf (config_dir, strlen (config_dir) - 1, "%s/%s",
-++      snprintf (config_dir, config_dir_size, "%s/%s",
-+                 getenv ("XDG_CONFIG_HOME"), config_filename);
-+     }
-+   else
-+     {
-+-      snprintf (config_dir, strlen (config_dir) - 1, "%s/.config/%s",
-++      snprintf (config_dir, config_dir_size, "%s/.config/%s",
-+                 (getenv ("HOME") ? getenv ("HOME") : "."), config_filename);
-+     }
-+   /* test and create .tlkgames */
++       free_memory (configname);
++@@ -623,3 +633,42 @@ configfile_get_lang (void)
++ {
++   return lang_to_text[power_conf->lang];
++ }
+++
+++#ifndef _WIN32
+++/**
+++ * Return the user's data directory "$XDG_DATA_HOME/tlk-games" and create it
+++ * if needed
+++ * @return Pathname of the directory, or NULL if it can't be created
+++ */
+++const char *
+++configfile_get_data_dir (void)
+++{
+++  Uint32 length;
+++  const char *home = getenv ("XDG_DATA_HOME");
+++  const char *subdir = "";
+++  if (data_dir != NULL)
+++    {
+++      return data_dir;
+++    }
+++  if (home == NULL || home[0] != '/')
+++    {
+++      home = getenv ("HOME") ? getenv ("HOME") : ".";
+++      subdir = "/.local/share";
+++    }
+++  length = strlen (home) + strlen (subdir) + strlen (config_filename) + 2;
+++  data_dir = memory_allocation (length);
+++  if (data_dir == NULL)
+++    {
+++      LOG_ERR ("not enough memory to allocate %i bytes!", length);
+++      return NULL;
+++    }
+++  snprintf (data_dir, length, "%s%s/%s", home, subdir, config_filename);
+++  if (!create_dirs (data_dir))
+++    {
+++      free_memory (data_dir);
+++      data_dir = NULL;
+++      return NULL;
+++    }
+++  return data_dir;
+++}
+++#endif
++diff --git a/src/config_file.h b/src/config_file.h
++index c7765f9..7369be2 100644
++--- a/src/config_file.h
+++++ b/src/config_file.h
++@@ -74,6 +74,9 @@ extern "C"
++   void configfile_free (void);
++   bool configfile_scan_arguments (Sint32 arg_count, char **arg_values);
++   const char *configfile_get_lang (void);
+++#ifndef _WIN32
+++  const char *configfile_get_data_dir (void);
+++#endif
++ 
++ #ifdef __cplusplus
++ }
++diff --git a/src/menu_sections.c b/src/menu_sections.c
++index 2bf83ac..4a41001 100644
++--- a/src/menu_sections.c
+++++ b/src/menu_sections.c
++@@ -40,6 +40,46 @@
++ /** Names of the score filenames follow the difficulty level */
++ static const char *score_filenames[] =
++   { SCOREFILE "-easy", SCOREFILE, SCOREFILE "-hard" };
+++
+++/**
+++ * Return the high scores file of the current difficulty: the shared file if
+++ * its pathname is absolute and it can be opened for reading and writing,
+++ * otherwise a file in the user's data directory
+++ * @return Pathname of the high scores file
+++ */
+++static const char *
+++high_scores_pathname (void)
+++{
+++  const char *filename = score_filenames[power_conf->difficulty];
+++#ifndef _WIN32
+++  static char pathname[512];
+++  const char *data_dir;
+++  const char *name;
+++  Sint32 fhand;
+++  if (filename[0] == '/')
+++    {
+++      /* open() rather than access(), so that a setgid binary is checked
+++       * with its effective group */
+++      fhand = open (filename, O_RDWR);
+++      if (fhand != -1)
+++        {
+++          close (fhand);
+++          return filename;
+++        }
+++    }
+++  data_dir = configfile_get_data_dir ();
+++  if (data_dir == NULL)
+++    {
+++      return filename;
+++    }
+++  name = strrchr (filename, '/');
+++  snprintf (pathname, sizeof (pathname), "%s/%s", data_dir,
+++            name == NULL ? filename : name + 1);
+++  return pathname;
+++#else
+++  return filename;
+++#endif
+++}
++ /** Code of the current menu section */
++ Uint32 menu_section = NO_SECTION_SELECTED;
++ 
++@@ -768,7 +808,7 @@ high_scores_load_file (void)
++   size_t fsize;
++   FILE *fstream;
++   char *filedata;
++-  const char *filename = score_filenames[power_conf->difficulty];
+++  const char *filename = high_scores_pathname ();
++ #if defined(_WIN32_WCE)
++   char *pathname = locate_data_file (filename);
++   if (pathname == NULL)
++@@ -915,7 +955,7 @@ high_score_save (void)
++ #if defined(_WIN32_WCE)
++   char *pathname;
++ #endif
++-  const char *filename = score_filenames[power_conf->difficulty];
+++  const char *filename = high_scores_pathname ();
++ 
++   /* allocate a temporary buffer */
++   filedata = memory_allocation (SIZE_OF_SCORES_FILE);
++diff --git a/src/tools.c b/src/tools.c
++index 3354d5c..f4f1a99 100644
++--- a/src/tools.c
+++++ b/src/tools.c
++@@ -1485,6 +1485,36 @@ create_dir (const char *dirname)
++ #endif
++ }
++ 
+++/**
+++ * Create a directory and each of its missing parent directories
+++ * @param dirname Pathname of the directory
+++ * @return TRUE if it completed successfully or FALSE otherwise
+++ */
+++bool
+++create_dirs (const char *dirname)
+++{
+++  bool result;
+++  char *slash;
+++  Uint32 length = strlen (dirname) + 1;
+++  char *pathname = memory_allocation (length);
+++  if (pathname == NULL)
+++    {
+++      LOG_ERR ("not enough memory to allocate %i bytes!", length);
+++      return FALSE;
+++    }
+++  strcpy (pathname, dirname);
+++  for (slash = strchr (pathname + 1, '/'); slash != NULL;
+++       slash = strchr (slash + 1, '/'))
+++    {
+++      *slash = 0;
+++      create_dir (pathname);
+++      *slash = '/';
+++    }
+++  result = create_dir (pathname);
+++  free_memory (pathname);
+++  return result;
+++}
+++
++ #if defined(_WIN32_WCE)
++ #define PARAMAX_LEN 256
++ #ifndef SPI_GETPLATFORMMANUFACTURER
++diff --git a/src/tools.h b/src/tools.h
++index c84c278..5abf539 100644
++--- a/src/tools.h
+++++ b/src/tools.h
++@@ -86,6 +86,7 @@ extern "C"
++   float calc_target_angle (Sint16 pxs, Sint16 pys, Sint16 pxd, Sint16 pyd);
++   float get_new_angle (float old_angle, float new_angle, float agilite);
++   bool create_dir (const char *dirname);
+++  bool create_dirs (const char *dirname);
++ #if defined(_WIN32_WCE)
++   void display_windows_ce_infos (void);
++ #endif
 +-- 
 +2.56.1
 +
-diff --git a/pkgs/by-name/po/powermanga/package.nix b/pkgs/by-name/po/powermanga/package.nix
-index 547a570d6c48..109d1a37acb2 100644
---- a/pkgs/by-name/po/powermanga/package.nix
-+++ b/pkgs/by-name/po/powermanga/package.nix
-@@ -19,6 +19,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-MKm+vzoZHS8Iu2bFxBHFUtRlFlXJJQli4gFI3ugpJh0=";
-   };
- 
-+  patches = [
-+    # https://github.com/brunonymous/Powermanga/pull/5
-+    ./config-dir-size.patch
-+  ];
-+
-   # upstream's FindSDL2 splits "-framework Cocoa", so CMake links -lCocoa
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     substituteInPlace cmake/sdl2/FindSDL2.cmake \
