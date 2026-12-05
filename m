@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/28] sequoia-wot: add updateScript
-Date: Sat, 05 Dec 2026 22:12:45 +0000
-Message-ID: <598119.patch.613266ce4680@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/28] sequoia-wot: add meta.changelog
+Date: Sat, 05 Dec 2026 22:12:46 +0000
+Message-ID: <598119.patch.352c91cdc11f@nixpkgs.nixlore.dev>
 In-Reply-To: <598119@nixpkgs.nixlore.dev>
 References: <598119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119/commits/613266ce4680500a80db1faa605cd2c9701aee2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119/commits/352c91cdc11f643d374465fcd34b7b379f9b39f3
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/se/sequoia-wot/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/by-name/se/sequoia-wot/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/se/sequoia-wot/package.nix b/pkgs/by-name/se/sequoia-wot/package.nix
-index 891007d557a1..90cb38dd9a0b 100644
+index 90cb38dd9a0b..8e4ac9a33242 100644
 --- a/pkgs/by-name/se/sequoia-wot/package.nix
 +++ b/pkgs/by-name/se/sequoia-wot/package.nix
-@@ -6,6 +6,7 @@
-   fetchpatch,
-   aws-lc,
-   installShellFiles,
-+  nix-update-script,
-   pkg-config,
-   nettle_3,
-   openssl,
-@@ -101,6 +102,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       target/*/release/build/sequoia-wot-tools/*/out/sq-wot-path.1
-   '';
- 
-+  passthru.updateScript = nix-update-script {
-+    # Skip "post quantum releases", see:
-+    # - https://github.com/NixOS/nixpkgs/pull/589823
-+    # - https://gitlab.com/sequoia-pgp/sequoia-sq/-/work_items/605
-+    # - https://sequoia-pgp.org/blog/2025/11/15/202511-post-quantum-cryptography/
-+    extraArgs = [
-+      "--version-regex"
-+      "^v([0-9.]+)$"
-+    ];
-+  };
-+
+@@ -116,6 +116,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
    meta = {
      description = "Rust CLI tool for authenticating bindings and exploring a web of trust";
      homepage = "https://gitlab.com/sequoia-pgp/sequoia-wot";
++    changelog = "https://gitlab.com/sequoia-pgp/sequoia-wot/-/blob/${finalAttrs.src.tag}/lib/NEWS";
+     license = lib.licenses.gpl2Only;
+     maintainers = with lib.maintainers; [
+       doronbehar
