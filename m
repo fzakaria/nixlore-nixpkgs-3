@@ -1,23 +1,23 @@
 From: "mattchrist" <mattchrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/freshrss: add Apache and OIDC support
-Date: Sat, 05 Dec 2026 15:16:11 +0000
-Message-ID: <595963.rc4811623490@nixpkgs.nixlore.dev>
-In-Reply-To: <595963.patch.e8f43051ad95@nixpkgs.nixlore.dev>
-References: <595963@nixpkgs.nixlore.dev> <595963.patch.e8f43051ad95@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2026 15:21:25 +0000
+Message-ID: <595963.rc4811649499@nixpkgs.nixlore.dev>
+In-Reply-To: <595963.patch.d3b6731dcc93@nixpkgs.nixlore.dev>
+References: <595963@nixpkgs.nixlore.dev> <595963.patch.d3b6731dcc93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963#discussion_r4811623490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595963#discussion_r4811649499
 X-GitHub-Login: mattchrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205151611.j4P8JCzKb1CPhen_KeCxDRcNXWK3DV6d2sUEsMwe6zQ@z>
+Message-ID: <20261205152125.fYucDqoWOhJnf8lRqfXy9NrFMZjvMSmIhln2xnG0Zh8@z>
 
-> diff --git a/pkgs/servers/http/apache-modules/mod_auth_openidc/default.nix b/pkgs/servers/http/apache-modules/mod_auth_openidc/default.nix
+> diff --git a/nixos/modules/services/web-apps/freshrss.nix b/nixos/modules/services/web-apps/freshrss.nix
+> @@ -169,19 +171,22 @@ in
+>        type = types.enum [
+>          "nginx"
+>          "caddy"
+> +        "httpd"
 
-I don't expect the auto-update bot to be able to update this as-is.
-
-I think it would get auto-updated if put in the apacheHttpdPackages (pkgs/servers/http/apache-modules/) though.  
-Repology matches nixpkgs Apache modules under that attribute set, in by-name it won't be linked to apmod:auth-openidc and the update bot won't pick up updates. It also builds the module against the matching httpd if placed there instead.
-
-Please move this to apacheHttpdPackages.
+Please add a NixOS test for httpd, and for the OIDC auth (a similar httpd oidc test exists here: nixos/tests/filesender/auth-oidc.nix).
