@@ -1,52 +1,38 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/68] R,rPackages: R 4.6.1 -> 4.6.2 and bump CRAN/BioC
-Date: Sat, 05 Dec 2026 20:28:15 +0000
-Message-ID: <598093@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/68] R: use environment variables for compiler location
+Date: Sat, 05 Dec 2026 20:28:16 +0000
+Message-ID: <598093.patch.058058d5aabf@nixpkgs.nixlore.dev>
+In-Reply-To: <598093@nixpkgs.nixlore.dev>
+References: <598093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/058058d5aabf1793685b39a27d0deb68bbe59797
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205202815.X9G3de2RmF6YpgxeqUMiC9zsXyauhv9McCbbRmFAuDA@z>
-
-Post release we are due for a bump to the rPackages tree.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261205202816.ajp022SG3rC2fnQgyeabbWsjHq5-pqUYVthXJozzj9o@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598093
-base-commit: 4f4d46306a2490cecb12e31dc1b30542fe9b8350
+ pkgs/by-name/r/R/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/r/R/package.nix b/pkgs/by-name/r/R/package.nix
+index c604331346bf..73691c55d415 100644
+--- a/pkgs/by-name/r/R/package.nix
++++ b/pkgs/by-name/r/R/package.nix
+@@ -165,10 +165,10 @@ stdenv.mkDerivation (finalAttrs: {
+   # Absolute paths, so that R CMD INSTALL finds these tools in R's closure at run time.
+   preConfigure = ''
+     configureFlags+=(
+-      AR=$(type -p ar)
+-      CC=$(type -p cc)
+-      CXX=$(type -p c++)
+-      RANLIB=$(type -p ranlib)
++      AR=$(type -p $AR)
++      CC=$(type -p $CC)
++      CXX=$(type -p $CXX)
++      RANLIB=$(type -p $RANLIB)
+     )
+     echo >>etc/Renviron.in 'TCLLIBPATH="${tk}/lib ''${TCLLIBPATH}"'
+     echo >>etc/Renviron.in 'TZDIR=${tzdata}/share/zoneinfo'
