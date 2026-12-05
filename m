@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/28] sequoia-git: add updateScript
-Date: Sat, 05 Dec 2026 22:12:51 +0000
-Message-ID: <598119.patch.1e18482119a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/28] sequoia-chameleon-gnupg: use OpenSSL crypto backend
+Date: Sat, 05 Dec 2026 22:12:52 +0000
+Message-ID: <598119.patch.41ba14fdd990@nixpkgs.nixlore.dev>
 In-Reply-To: <598119@nixpkgs.nixlore.dev>
 References: <598119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119/commits/1e18482119a9bb5fae6de251d392320af8eac9d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119/commits/41ba14fdd990d844c20efa83b3ecfb4fa399a701
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/se/sequoia-git/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/se/sequoia-git/package.nix b/pkgs/by-name/se/sequoia-git/package.nix
-index e54d4a338866..2946cb5c8fb0 100644
---- a/pkgs/by-name/se/sequoia-git/package.nix
-+++ b/pkgs/by-name/se/sequoia-git/package.nix
-@@ -9,6 +9,7 @@
-   sqlite,
+diff --git a/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix b/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
+index d8ed0c5cae38..c5c7fa8326f9 100644
+--- a/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
++++ b/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
+@@ -5,7 +5,7 @@
    pkg-config,
-   installShellFiles,
-+  nix-update-script,
-   versionCheckHook,
-   cacert,
+   capnproto,
+   makeWrapper,
+-  nettle_3,
++  openssl,
+   aws-lc,
+   sqlite,
    gnupg,
-@@ -77,6 +78,8 @@ rustPlatform.buildRustPackage (final: {
-   doInstallCheck = true;
-   versionCheckProgramArg = "version";
+@@ -36,11 +36,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
  
-+  passthru.updateScript = nix-update-script { };
+   buildInputs = [
+-    nettle_3
++    openssl
+     aws-lc
+     sqlite
+   ];
+ 
++  # Disable Nettle in favor of OpenSSL's PQC support
++  buildNoDefaultFeatures = true;
++  buildFeatures = [
++    "crypto-openssl"
++    "dane"
++  ];
 +
-   meta = {
-     homepage = "https://sequoia-pgp.gitlab.io/sequoia-git";
-     license = lib.licenses.lgpl2Plus;
+   env.ASSET_OUT_DIR = "target";
+ 
+   postInstall = ''
