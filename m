@@ -1,52 +1,32 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/28] sequoia-*: use OpenSSL backend for PQC support; sequoia-{wot,git}: update
-Date: Sat, 05 Dec 2026 22:12:30 +0000
-Message-ID: <598119@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/28] sequoia-sq: enable dane-client
+Date: Sat, 05 Dec 2026 22:12:31 +0000
+Message-ID: <598119.patch.1134e26a02c0@nixpkgs.nixlore.dev>
+In-Reply-To: <598119@nixpkgs.nixlore.dev>
+References: <598119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119/commits/1134e26a02c0d0e9749025ae890dc3966fd8f728
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205221230.aoYSFDLnXOVxb2vUppoUv-JOBRTUAbZZM43k1DBWNdk@z>
 
-Tracking: https://github.com/NixOS/nixpkgs/issues/598096
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Anish Pallati <i@anish.land>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598119
-base-commit: c844c734907996d0ba3628f9b4815934b41e6248
+ pkgs/by-name/se/sequoia-sq/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
+index d000dd52021b..edc6fb5b6407 100644
+--- a/pkgs/by-name/se/sequoia-sq/package.nix
++++ b/pkgs/by-name/se/sequoia-sq/package.nix
+@@ -43,6 +43,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     nettle_3
+   ];
+ 
++  buildFeatures = [ "dane-client" ];
++
+   # Needed for tests to be able to create a ~/.local/share/sequoia directory
+   # Needed for avoiding "OpenSSL error" since 1.2.0
+   preCheck = ''
