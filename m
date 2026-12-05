@@ -1,17 +1,17 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] sequoia-*: use OpenSSL backend for PQC support; sequoia-{wot,git}: update
-Date: Sat, 05 Dec 2026 22:40:00 +0000
-Message-ID: <598119.rc4813776295@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2026 22:45:50 +0000
+Message-ID: <598119.rc4813797469@nixpkgs.nixlore.dev>
 In-Reply-To: <598119.rc4813763338@nixpkgs.nixlore.dev>
 References: <598119@nixpkgs.nixlore.dev> <598119.rc4813763338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#discussion_r4813776295
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#discussion_r4813797469
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205224000.sV5MX6qdYv_SOjNcHZKOuMIkEFYsxnsiloYx-6cx66Y@z>
+Message-ID: <20261205224550.DFG_ODILQQs-EVcQLtncp9h5chrDEG2ZgRDC8hffO8I@z>
 
 > diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
 > @@ -40,7 +40,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
@@ -25,4 +25,11 @@ Message-ID: <20261205224000.sV5MX6qdYv_SOjNcHZKOuMIkEFYsxnsiloYx-6cx66Y@z>
 > +    "crypto-openssl"
 > +    "dane-client"
 
-I think it was already there, master is using upstream's `default = [ "sqz/default", "sqz/dane-client" ]` right now if I'm not mistaken
+It doesn't work for me on `master`:
+
+```console
+$ ./result/bin/sq network dane search johannes@weberdns.de
+
+
+  Error: Support for DANE is disabled.
+```
