@@ -1,63 +1,28 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ijs: enable strictDeps, __structuredAttrs, modernize
-Date: Mon, 30 Nov 2026 18:53:46 +0000
-Message-ID: <595715.patch.34964d71e442@nixpkgs.nixlore.dev>
-In-Reply-To: <595715@nixpkgs.nixlore.dev>
-References: <595715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ijs: enable strictDeps, __structuredAttrs, modernize
+Date: Sat, 05 Dec 2026 11:53:26 +0000
+Message-ID: <595715.rc4810816378@nixpkgs.nixlore.dev>
+In-Reply-To: <595715.patch.34964d71e442@nixpkgs.nixlore.dev>
+References: <595715@nixpkgs.nixlore.dev> <595715.patch.34964d71e442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595715/commits/34964d71e442a78718aa99da0caa50c250125e7d
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595715#discussion_r4810816378
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261205115326.-3NpUXCqw33zUpljO0wkgBopmwzRCEBHt29DMhBcf2s@z>
 
-No change in CA hash of the output (when cherry-picked onto master).
+> diff --git a/pkgs/by-name/ij/ijs/package.nix b/pkgs/by-name/ij/ijs/package.nix
+> @@ -3,9 +3,10 @@
+> [...]
+>    ghostscript,
+> +  testers,
+>  }:
+>  
+> -stdenv.mkDerivation {
+> +stdenv.mkDerivation (finalAttrs: {
+>    pname = "ijs";
+>    inherit (ghostscript) version src;
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/ij/ijs/package.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ij/ijs/package.nix b/pkgs/by-name/ij/ijs/package.nix
-index 9cdd6324c3d4..1427fca36dcd 100644
---- a/pkgs/by-name/ij/ijs/package.nix
-+++ b/pkgs/by-name/ij/ijs/package.nix
-@@ -3,11 +3,15 @@
-   stdenv,
-   autoreconfHook,
-   ghostscript,
-+  testers,
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ijs";
--  inherit (ghostscript) version src;
-+  version = "0.35";
-+
-+  # ijs is distributed inside the ghostscript source tree, but has its own version.
-+  inherit (ghostscript) src;
- 
-   postPatch = "cd ijs";
- 
-@@ -17,6 +21,11 @@ stdenv.mkDerivation {
- 
-   configureFlags = [ "--enable-shared" ];
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-   meta = {
-     homepage = "https://www.openprinting.org/download/ijs/";
-     description = "Raster printer driver architecture";
-@@ -25,5 +34,6 @@ stdenv.mkDerivation {
- 
-     platforms = lib.platforms.all;
-     maintainers = [ ];
-+    pkgConfigModules = [ "ijs" ];
-   };
--}
-+})
+Do you think inheriting version here makes sense? It looks like while `ijs` is included in the ghostscript source, it's its own thing with its own version (0.35, as reflected in the `.pc` file, which is why I noticed). Cf. https://github.com/ArtifexSoftware/ghostpdl/tree/master/ijs
