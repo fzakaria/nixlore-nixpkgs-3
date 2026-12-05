@@ -1,42 +1,52 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: keep desktop integration working across updates
-Date: Mon, 21 Dec 2026 20:58:30 +0000
-Message-ID: <605568.c7926354818@nixpkgs.nixlore.dev>
-In-Reply-To: <605568@nixpkgs.nixlore.dev>
-References: <605568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freehand: init at 0.1.6
+Date: Sat, 05 Dec 2026 20:42:40 +0000
+Message-ID: <598095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605568#issuecomment-7926354818
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598095
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261205204240.D--5YWQpEZhiUHfG2SRs4s-ub7Ny0_9R1Ti4x0byN9k@z>
 
-## :white_check_mark: `nixpkgs-review` result
+[FreeHand](https://microsoft.github.io/FreeHand/) is a new minimal agent harness by Microsoft that leaves decisions to the model. Despite being ~~3 weeks old~~ one month old as of today, it has already amassed [~~2.4k~~ 14k stars on GitHub](https://github.com/microsoft/FreeHand), so it seems relevant enough to include in nixpkgs.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+## Things done
 
-Command: `nixpkgs-review pr 605568`
-Commit: [`3584a093ae80e5e7fa4335bfcfad6d431b7ca429`](https://github.com/NixOS/nixpkgs/commit/3584a093ae80e5e7fa4335bfcfad6d431b7ca429) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3584a093ae80e5e7fa4335bfcfad6d431b7ca429..pull/605568/head))
-Merge: [`3536b9f4d31fad4baaa951c286509f3647f80935`](https://github.com/NixOS/nixpkgs/commit/3536b9f4d31fad4baaa951c286509f3647f80935)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/50869669430/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tutanota-desktop
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/598095
+base-commit: 519a4e3f69a2c3a0aae9f4a189851d4502aa7cc2
