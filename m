@@ -1,34 +1,31 @@
 From: "b-rodrigues" <brodriguesco@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/72] rPackages.ceres: fix build
-Date: Sat, 05 Dec 2026 20:28:38 +0000
-Message-ID: <598093.patch.ac8d9e8c5edf@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/72] rPackages.variplex: fix build
+Date: Sat, 05 Dec 2026 20:28:39 +0000
+Message-ID: <598093.patch.b2422609abb4@nixpkgs.nixlore.dev>
 In-Reply-To: <598093@nixpkgs.nixlore.dev>
 References: <598093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/ac8d9e8c5edfd4a5f8d57d6d6464cd002f8e104c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/b2422609abb4302fbee11776c6c5212542e07434
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205202838.mzWj9uYR9l5mK9WNODiq5wLHIKdT_Nn0mZbLd4LxQU0@z>
+Message-ID: <20261205202839.7suej2OOqnBe9qNnjIoRk5RWI3LEILqUG9rbpJohTTc@z>
 
 ---
- pkgs/development/r-modules/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/r-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 1845deb76ccc..0f6ecb7286a4 100644
+index 0f6ecb7286a4..2ff63f9c7534 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -662,6 +662,10 @@ let
-       cargo
-       rustc
+@@ -1983,6 +1983,7 @@ let
      ];
-+    ceres = with pkgs; [
-+      cmake
-+      which
-+    ];
-     chebpol = [ pkgs.pkg-config ];
-     churon = with pkgs; [
-       cargo
+     uqsa = [ pkgs.gsl ];
+     vapour = [ pkgs.proj ];
++    variplex = [ pkgs.zlib ];
+     vcfR = with pkgs; [ zlib ];
+     vcfppR = with pkgs; [
+       bzip2
