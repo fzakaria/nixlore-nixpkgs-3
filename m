@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/28] sequoia-sqv: add meta.changelog
-Date: Sat, 05 Dec 2026 22:12:39 +0000
-Message-ID: <598119.patch.76c9fd2a56c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/28] sequoia-wot: fix missing man pages and shell completions
+Date: Sat, 05 Dec 2026 22:12:40 +0000
+Message-ID: <598119.patch.e6f14f8124d1@nixpkgs.nixlore.dev>
 In-Reply-To: <598119@nixpkgs.nixlore.dev>
 References: <598119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119/commits/76c9fd2a56c61cbc6e2a2f81f605ee8d0069e303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119/commits/e6f14f8124d1e5660e382b3092968b9b1bca2503
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/se/sequoia-sqv/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/se/sequoia-wot/package.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/se/sequoia-sqv/package.nix b/pkgs/by-name/se/sequoia-sqv/package.nix
-index 451d2e76ea22..d8e13330a71f 100644
---- a/pkgs/by-name/se/sequoia-sqv/package.nix
-+++ b/pkgs/by-name/se/sequoia-sqv/package.nix
-@@ -57,6 +57,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/se/sequoia-wot/package.nix b/pkgs/by-name/se/sequoia-wot/package.nix
+index 5254931f5c1a..a27048a553ab 100644
+--- a/pkgs/by-name/se/sequoia-wot/package.nix
++++ b/pkgs/by-name/se/sequoia-wot/package.nix
+@@ -65,17 +65,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # https://gitlab.com/sequoia-pgp/sequoia-wot/-/issues/56
+   postInstall = ''
+     installShellCompletion --cmd sq-wot \
+-      --bash target/*/release/build/sequoia-wot-*/out/sq-wot.bash \
+-      --fish target/*/release/build/sequoia-wot-*/out/sq-wot.fish \
+-      --zsh  target/*/release/build/sequoia-wot-*/out/_sq-wot
++      --bash target/*/release/build/sequoia-wot-tools/*/out/sq-wot.bash \
++      --fish target/*/release/build/sequoia-wot-tools/*/out/sq-wot.fish \
++      --zsh  target/*/release/build/sequoia-wot-tools/*/out/_sq-wot
+     # Also elv and powershell are generated there
+     installManPage \
+-      target/*/release/build/sequoia-wot-*/out/sq-wot.1 \
+-      target/*/release/build/sequoia-wot-*/out/sq-wot-authenticate.1 \
+-      target/*/release/build/sequoia-wot-*/out/sq-wot-lookup.1 \
+-      target/*/release/build/sequoia-wot-*/out/sq-wot-identify.1 \
+-      target/*/release/build/sequoia-wot-*/out/sq-wot-list.1 \
+-      target/*/release/build/sequoia-wot-*/out/sq-wot-path.1
++      target/*/release/build/sequoia-wot-tools/*/out/sq-wot.1 \
++      target/*/release/build/sequoia-wot-tools/*/out/sq-wot-authenticate.1 \
++      target/*/release/build/sequoia-wot-tools/*/out/sq-wot-lookup.1 \
++      target/*/release/build/sequoia-wot-tools/*/out/sq-wot-identify.1 \
++      target/*/release/build/sequoia-wot-tools/*/out/sq-wot-list.1 \
++      target/*/release/build/sequoia-wot-tools/*/out/sq-wot-path.1
+   '';
+ 
    meta = {
-     description = "Command-line OpenPGP signature verification tool";
-     homepage = "https://docs.sequoia-pgp.org/sqv/";
-+    changelog = "https://gitlab.com/sequoia-pgp/sequoia-sqv/-/blob/${finalAttrs.src.tag}/NEWS";
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [ doronbehar ];
-     mainProgram = "sqv";
