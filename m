@@ -1,34 +1,36 @@
 From: "b-rodrigues" <brodriguesco@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/72] rPackages.connectivity: fix build
-Date: Sat, 05 Dec 2026 20:28:43 +0000
-Message-ID: <598093.patch.1e1344c39b2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/72] rPackages.sundialr: fix build
+Date: Sat, 05 Dec 2026 20:28:44 +0000
+Message-ID: <598093.patch.b241e991bd26@nixpkgs.nixlore.dev>
 In-Reply-To: <598093@nixpkgs.nixlore.dev>
 References: <598093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/1e1344c39b2c2a854ffdf630e7b49a05ec2c1542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/b241e991bd2691693d2eaf04f697c61a4b86821e
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205202843.fGverTl-S6kpQKxulfSyfesg5njTsZF6E5dnd5DP9B0@z>
+Message-ID: <20261205202844.bdi5uK9Uuy-t9qJTFGoFc39WrV7lRS2NAwqhOhBjy2Y@z>
 
 ---
- pkgs/development/r-modules/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/r-modules/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 1bd752456de5..3d48c1ce5658 100644
+index 3d48c1ce5658..596c6aa86416 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -685,6 +685,10 @@ let
-     clustermq = [ pkgs.pkg-config ];
-     coga = [ pkgs.gsl ]; # for gsl-config
-     coinclp = [ pkgs.pkg-config ];
-+    connectivity = with pkgs; [
-+      cargo
-+      rustc
+@@ -1090,7 +1090,11 @@ let
+     string2path = [ pkgs.cargo ];
+     stringfish = [ pkgs.pkg-config ];
+     stringi = [ pkgs.pkg-config ];
+-    sundialr = [ pkgs.cmake ];
++    sundialr = with pkgs; [
++      cmake
++      perl
++      which
 +    ];
-     cpp11bigwig = [ pkgs.curl ]; # for curl-config
-     crc32c = [
-       pkgs.which
+     survSNP = [ pkgs.gsl ]; # for gsl-config
+     surveyvoi = [ pkgs.pkg-config ];
+     symbolicQspray = [ pkgs.pkg-config ];
