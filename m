@@ -1,28 +1,24 @@
 From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: 262.2 -> 263
-Date: Sun, 29 Nov 2026 01:22:29 +0000
-Message-ID: <594575.rc4729553797@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2026 21:54:02 +0000
+Message-ID: <594575.rc4813539225@nixpkgs.nixlore.dev>
 In-Reply-To: <594575@nixpkgs.nixlore.dev>
 References: <594575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594575#discussion_r4729553797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594575#discussion_r4813539225
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261129012229.UJ7RS7-hzKqmms7dKIh_Co8ClqgilL0Kk9mPhBabt_w@z>
+Message-ID: <20261205215402.y_HHQOxFK6uKcoz4-hgcJg--lYdiiQ3bBQNKLvgXAOM@z>
 
 > diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -144,8 +152,13 @@
-> [...]
->    withRemote ? true,
-> +  withReport ? true,
->    withResolved ? true,
-> +  # Enable Rust components (currently systemd-keyring-setup). Upstream does not
-> +  # support Rust when cross-compiling yet.
-> +  withRust ? lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform,
->    withShellCompletions ? true,
-> +  withSleep ? true,
+> @@ -214,13 +235,13 @@ let
+>  in
+>  stdenv.mkDerivation (finalAttrs: {
+>    inherit pname;
+> -  version = "262.2";
+> +  version = "263-rc1";
 
-The 'hibernate' option now depends on 'sleep', so you might also want to add `withHibernate` with a `withHibernate -> withSleep` assertion. https://github.com/systemd/systemd/blob/v263-rc1/meson.build#L1832
+[`263-rc2`](https://github.com/systemd/systemd/releases/tag/v263-rc2) is out
