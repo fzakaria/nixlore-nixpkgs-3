@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qpdf: 12.4.2 -> 12.4.3
-Date: Sat, 05 Dec 2026 20:30:11 +0000
-Message-ID: <598094.patch.d3d6978ee32d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pikepdf: fix tests with qpdf 12.4.3
+Date: Sat, 05 Dec 2026 20:30:12 +0000
+Message-ID: <598094.patch.11f5abee5ee1@nixpkgs.nixlore.dev>
 In-Reply-To: <598094@nixpkgs.nixlore.dev>
 References: <598094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598094/commits/d3d6978ee32d26c65fb157b3f14f89d7f421c5d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598094/commits/11f5abee5ee11211757f12d8b911c2ae8361af12
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qp/qpdf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pikepdf/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/qp/qpdf/package.nix b/pkgs/by-name/qp/qpdf/package.nix
-index 5e952ce9a83f..d4a374747399 100644
---- a/pkgs/by-name/qp/qpdf/package.nix
-+++ b/pkgs/by-name/qp/qpdf/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qpdf";
--  version = "12.4.2";
-+  version = "12.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "qpdf";
-     repo = "qpdf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-57zplmLTWz+SRgIrE/rowQF+QppPyCYRTvLsXimpdWc=";
-+    hash = "sha256-tbuJFs6vcWAK7bT4j0t5jlPf/sylWgC/WLRJHaIpKjs=";
+diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
+index 3bddc6eb011b..481427db7346 100644
+--- a/pkgs/development/python-modules/pikepdf/default.nix
++++ b/pkgs/development/python-modules/pikepdf/default.nix
+@@ -5,6 +5,7 @@
+   clang-tools,
+   cmake,
+   fetchFromGitHub,
++  fetchpatch,
+   fonttools,
+   hypothesis,
+   jbig2dec,
+@@ -43,6 +44,13 @@ buildPythonPackage (finalAttrs: {
    };
  
-   outputs = [
+   patches = [
++    # https://github.com/pikepdf/pikepdf/issues/773
++    (fetchpatch {
++      name = "qpdf-12.4.3-compat.patch";
++      url = "https://github.com/pikepdf/pikepdf/commit/e4424cf7975fc407f4c5baaae6e55d62d11cc3d2.patch";
++      excludes = [ "docs/releasenotes/version10.md" ];
++      hash = "sha256-r4v2FF/BDgigpV947hYXky0LIn7HaHKghObux/mdpLA=";
++    })
+     (replaceVars ./paths.patch {
+       jbig2dec = lib.getExe' jbig2dec "jbig2dec";
+       mutool =
