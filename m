@@ -1,131 +1,48 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] wine: add LLVM as an option for MinGW support
-Date: Sun, 06 Dec 2026 13:55:26 +0000
-Message-ID: <598316.patch.ca45a04c2aa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] wine: drop Darwin from MinGW conditional
+Date: Sun, 06 Dec 2026 13:55:27 +0000
+Message-ID: <598316.patch.b4b50556fa8e@nixpkgs.nixlore.dev>
 In-Reply-To: <598316@nixpkgs.nixlore.dev>
 References: <598316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598316/commits/ca45a04c2aa9c15ab0c745e9113815439d05c3e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598316/commits/b4b50556fa8eec57a5e6d094676e6b60b2b35ec8
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206135526.H_IdI28iMhNiHPBOCF49kCoRLCjWwCCuRqUDnU3NeD8@z>
+Message-ID: <20261206135527.9SJqCjgHmmvrcPaeTrSdZ8Bjw-Qd468fBoO31WMeqlM@z>
 
 ---
- pkgs/applications/emulators/wine/base.nix     |  9 ++++++--
- pkgs/applications/emulators/wine/default.nix  |  1 +
- pkgs/applications/emulators/wine/packages.nix | 23 ++++++++-----------
- 3 files changed, 17 insertions(+), 16 deletions(-)
+ pkgs/applications/emulators/wine/base.nix    | 2 +-
+ pkgs/applications/emulators/wine/default.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
-index e02bb8a788b7..0c4ae87e9a06 100644
+index 0c4ae87e9a06..9b586f484145 100644
 --- a/pkgs/applications/emulators/wine/base.nix
 +++ b/pkgs/applications/emulators/wine/base.nix
-@@ -14,6 +14,7 @@
-   flex,
-   fontforge,
-   gettext,
-+  llvm-mingw,
-   makeBinaryWrapper,
-   pkg-config,
-   nixosTests,
-@@ -60,6 +61,7 @@
+@@ -60,8 +60,8 @@
+   vulkanSupport ? false,
    sdlSupport ? false,
    usbSupport ? false,
-   mingwSupport ? stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isAarch64,
-+  llvmSupport ? stdenv.hostPlatform.isAarch64,
+-  mingwSupport ? stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isAarch64,
+   llvmSupport ? stdenv.hostPlatform.isAarch64,
++  mingwSupport ? stdenv.hostPlatform.isAarch64,
    waylandSupport ? false,
    x11Support ? false,
    ffmpegSupport ? false,
-@@ -149,7 +151,10 @@ stdenv.mkDerivation (
-       ]
-       ++ lib.optional gettextSupport gettext
-       ++ lib.optionals mingwSupport (
--        mingwGccs ++ lib.optional stdenv.hostPlatform.isDarwin setupHookDarwin
-+        if llvmSupport then
-+          [ llvm-mingw ]
-+        else
-+          mingwGccs ++ lib.optional stdenv.hostPlatform.isDarwin setupHookDarwin
-       );
- 
-     buildInputs =
-@@ -303,7 +308,7 @@ stdenv.mkDerivation (
-     env.NIX_CFLAGS_COMPILE = "";
- 
-     # Wine uses, e.g., `arm64ec-windows` instead of `arm64ec-w64-mingw32`, which causes tons of wrapper warnings.
--    env.NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING = stdenv.hostPlatform.isAarch64;
-+    env.NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING = llvmSupport;
- 
-     # Don't shrink the ELF RPATHs in order to keep the extra RPATH
-     # elements specified above.
 diff --git a/pkgs/applications/emulators/wine/default.nix b/pkgs/applications/emulators/wine/default.nix
-index 07ee1ec83771..b37aadcdcefe 100644
+index b37aadcdcefe..9dc379a7a06a 100644
 --- a/pkgs/applications/emulators/wine/default.nix
 +++ b/pkgs/applications/emulators/wine/default.nix
-@@ -46,6 +46,7 @@ args@{
+@@ -45,8 +45,8 @@ args@{
+   vulkanSupport ? false,
    sdlSupport ? false,
    usbSupport ? false,
-   mingwSupport ? stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isAarch64,
-+  llvmSupport ? stdenv.hostPlatform.isAarch64,
+-  mingwSupport ? stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isAarch64,
+   llvmSupport ? stdenv.hostPlatform.isAarch64,
++  mingwSupport ? stdenv.hostPlatform.isAarch64,
    waylandSupport ? false,
    x11Support ? false,
    ffmpegSupport ? false,
-diff --git a/pkgs/applications/emulators/wine/packages.nix b/pkgs/applications/emulators/wine/packages.nix
-index 160bf7e8536e..a8ffa008231a 100644
---- a/pkgs/applications/emulators/wine/packages.nix
-+++ b/pkgs/applications/emulators/wine/packages.nix
-@@ -59,6 +59,7 @@ in
-         ;
-       pkgArches = [ pkgsi686Linux ];
-       geckos = [ gecko32 ];
-+      inherit llvm-mingw;
-       mingwGccs = with pkgsCross; [ mingw-msvcrt-i686.buildPackages.gcc ];
-       monos = [ mono ];
-       platforms = [
-@@ -73,12 +74,9 @@ in
-       pname = "wine64";
-       inherit version patches;
-       pkgArches = [ pkgs ];
--      mingwGccs =
--        if pkgs.stdenv.hostPlatform.isAarch64 then
--          [ llvm-mingw ]
--        else
--          with pkgsCross; [ mingw-msvcrt-x86_64.buildPackages.gcc ];
-       geckos = [ gecko64 ];
-+      inherit llvm-mingw;
-+      mingwGccs = with pkgsCross; [ mingw-msvcrt-x86_64.buildPackages.gcc ];
-       monos = [ mono ];
-       configureFlags =
-         if pkgs.stdenv.hostPlatform.isAarch64 then [ "--enable-archs=aarch64" ] else [ "--enable-win64" ];
-@@ -103,6 +101,7 @@ in
-         gecko32
-         gecko64
-       ];
-+      inherit llvm-mingw;
-       mingwGccs = with pkgsCross; [
-         mingw-msvcrt-i686.buildPackages.gcc
-         mingw-msvcrt-x86_64.buildPackages.gcc
-@@ -126,16 +125,12 @@ in
-       inherit version patches;
-       mingwSupport = true; # Required because we request "--enable-archs=x86_64"
-       pkgArches = [ pkgs ];
--      mingwGccs =
--        if pkgs.stdenv.hostPlatform.isAarch64 then
--          [ llvm-mingw ]
--        else
--          with pkgsCross;
--          [
--            mingw-msvcrt-i686.buildPackages.gcc
--            mingw-msvcrt-x86_64.buildPackages.gcc
--          ];
-       geckos = [ gecko64 ];
-+      inherit llvm-mingw;
-+      mingwGccs = with pkgsCross; [
-+        mingw-msvcrt-i686.buildPackages.gcc
-+        mingw-msvcrt-x86_64.buildPackages.gcc
-+      ];
-       monos = [ mono ];
-       configureFlags =
-         if pkgs.stdenv.hostPlatform.isAarch64 then
