@@ -1,40 +1,56 @@
 From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] renovate: use versionCheckHook
-Date: Sun, 06 Dec 2026 11:24:29 +0000
-Message-ID: <598285.patch.4cd84fd7685b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] renovate: cleanup
+Date: Sun, 06 Dec 2026 11:24:30 +0000
+Message-ID: <598285.patch.d2bdb4db743f@nixpkgs.nixlore.dev>
 In-Reply-To: <598285@nixpkgs.nixlore.dev>
 References: <598285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598285/commits/4cd84fd7685bdc9160a5ae58a81c2128f3d1b093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598285/commits/d2bdb4db743fa987f4461a7f806ffe28ceb282d5
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+COREPACK_ENABLE_STRICT is no longer needed.
+Move nodejs version relaxing to postPatch, where it belongs.
 ---
- pkgs/by-name/re/renovate/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/re/renovate/package.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/re/renovate/package.nix b/pkgs/by-name/re/renovate/package.nix
-index 8b401438790f..52e7d336f446 100644
+index 52e7d336f446..2ac41eba5cd5 100644
 --- a/pkgs/by-name/re/renovate/package.nix
 +++ b/pkgs/by-name/re/renovate/package.nix
-@@ -14,6 +14,7 @@
-   nix-update-script,
-   yq-go,
-   cctools,
-+  versionCheckHook,
- }:
- 
- let
-@@ -52,6 +53,9 @@ stdenv.mkDerivation (finalAttrs: {
-     cctools # contains libtool, required by better-sqlite3
-   ];
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
+@@ -38,6 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+     substituteInPlace package.json \
+       --replace-fail "0.0.0-semantic-release" "${finalAttrs.version}"
 +
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
++    # relax nodejs version
++    yq '.engines.node = "${nodejs.version}"' -i package.json
+   '';
+ 
+   nativeBuildInputs = [
+@@ -63,18 +66,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-OPFBZau9827ys8GBZf2yjF9yupZiqvaou+75b6ewsRM=";
+   };
+ 
+-  env.COREPACK_ENABLE_STRICT = 0;
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    # relax nodejs version
+-    yq '.engines.node = "${nodejs.version}"' -i package.json
+-  ''
+   # pnpm install gets run with --ignore-scripts so we need to manually build native dependencies (e.g. re2)
+   # Keep https://github.com/renovatebot/renovate/blob/main/pnpm-workspace.yaml#L9 in mind when updating,
+   # new native dependencies could bloat up binary size.
+-  + ''
++  buildPhase = ''
++    runHook preBuild
++
+     pnpm rebuild
+     pnpm build
+     pnpm prune --prod --ignore-scripts
