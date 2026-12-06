@@ -1,29 +1,43 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] t3code: 0.1.8 -> 0.1.17
-Date: Sun, 06 Dec 2026 12:41:10 +0000
-Message-ID: <589125.c7457562225@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 16:12:28 +0000
+Message-ID: <589125.c7460524202@nixpkgs.nixlore.dev>
 In-Reply-To: <589125@nixpkgs.nixlore.dev>
 References: <589125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589125#issuecomment-7457562225
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589125#issuecomment-7460524202
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206124110.I6D7_vkscV-wFhgyuvV6bR8xBjRCoIDXa5qmmQKstm8@z>
+Message-ID: <20261206161228.r2osS_7p9bKPjKjUqGOJu8Dx1EtDENpzwWOefVAlIuM@z>
 
-> Merge this then proceed to 0.1.14 as yours
+## :white_check_mark: `nixpkgs-review` result
 
-sure we can do that, but I believe we should have each merge be fully working. If we merge this PR first, #582297 still persists.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
 
-Also superseding PRs is a common ritual here, especially when a PR didn't merge while a new version is out. I did that with `voxtype` package previously.
+Command: `nixpkgs-review pr 589125`
+Commit: [`42f4ded801ecccc9875e776d4c8acdd92b6b73df`](https://github.com/NixOS/nixpkgs/commit/42f4ded801ecccc9875e776d4c8acdd92b6b73df) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/42f4ded801ecccc9875e776d4c8acdd92b6b73df..pull/589125/head))
+Merge: [`4732396f2db509204e92d73a891dee623f6bf9fa`](https://github.com/NixOS/nixpkgs/commit/4732396f2db509204e92d73a891dee623f6bf9fa)
 
-> otherwise have tl undergo same eeview that this has?
-> "otherwise it'll have to go the same review that this has?"
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/47668083848/attempts/1
 
-I cherry picked your change as it is with you as the co-author on the commit, the reviewers can see that it's the same change and only review the new changes.
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-Also feel free to takeover my PR's changes into this PR and update it to 0.1.14. I would close my PR if you feel like doing that. : )
+- t3code
 
-Edit: I replied assuming @jakob1379 as the author of the PR, my bad. I meant "Also feel free to takeover my PR's changes into this PR and update it to 0.1.14" this for @iamanaws
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- t3code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- t3code
