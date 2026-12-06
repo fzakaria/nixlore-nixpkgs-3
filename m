@@ -1,46 +1,25 @@
-From: "SJ-Fang23" <144699379+SJ-Fang23@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] wechat-uos: wrap WeChatAppEx unconditionally
-Date: Mon, 09 Nov 2026 14:18:12 +0000
-Message-ID: <585494.patch.25e4d127c6b3@nixpkgs.nixlore.dev>
-In-Reply-To: <585494@nixpkgs.nixlore.dev>
-References: <585494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wechat-uos: 4.1.1.7 -> 4.1.13.23
+Date: Sun, 06 Dec 2026 22:58:58 +0000
+Message-ID: <585494.rc4819317953@nixpkgs.nixlore.dev>
+In-Reply-To: <585494.patch.25e4d127c6b3@nixpkgs.nixlore.dev>
+References: <585494@nixpkgs.nixlore.dev> <585494.patch.25e4d127c6b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585494/commits/25e4d127c6b346de9b514a00a7b6f93c661bd86b
-X-GitHub-Login: SJ-Fang23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585494#discussion_r4819317953
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261206225858.xU93GsD1PkYgT8_2qNpU7YMIcdHcezKk93zJ0qTWrP0@z>
 
-Assisted-by: omp deepseek/deepseek-flash
----
- pkgs/by-name/we/wechat-uos/package.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/by-name/we/wechat-uos/package.nix b/pkgs/by-name/we/wechat-uos/package.nix
+> @@ -182,6 +192,19 @@ let
+>          runHook postInstall
+>        '';
+>  
+> +      postInstall = ''
+> +        appEx="$out/opt/apps/com.tencent.wechat/files/RadiumWMPF/runtime/WeChatAppEx"
+> +        if [ -e "$appEx" ]; then
 
-diff --git a/pkgs/by-name/we/wechat-uos/package.nix b/pkgs/by-name/we/wechat-uos/package.nix
-index d408657efa86..cb460c7fead8 100644
---- a/pkgs/by-name/we/wechat-uos/package.nix
-+++ b/pkgs/by-name/we/wechat-uos/package.nix
-@@ -194,15 +194,13 @@ let
- 
-       postInstall = ''
-         appEx="$out/opt/apps/com.tencent.wechat/files/RadiumWMPF/runtime/WeChatAppEx"
--        if [ -e "$appEx" ]; then
--          wrapProgramShell "$appEx" \
--            --run '
--              if [ -n "''${NIXOS_OZONE_WL:-}" ] && [ -n "''${WAYLAND_DISPLAY:-}" ]; then
--                export GDK_BACKEND=wayland
--                set -- --ozone-platform=wayland "$@"
--              fi
--            '
--        fi
-+        wrapProgramShell "$appEx" \
-+          --run '
-+            if [ -n "''${NIXOS_OZONE_WL:-}" ] && [ -n "''${WAYLAND_DISPLAY:-}" ]; then
-+              export GDK_BACKEND=wayland
-+              set -- --ozone-platform=wayland "$@"
-+            fi
-+          '
-       '';
- 
-       meta = {
+Please use native nix conditions when that file should exist, probably linux only?
