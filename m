@@ -1,66 +1,46 @@
-From: "Eric Rodrigues Pires" <eric@eric.dev.br>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] freehand: init at 0.2.1
-Date: Sat, 05 Dec 2026 20:42:42 +0000
-Message-ID: <598095.patch.31a8f5e7c831@nixpkgs.nixlore.dev>
-In-Reply-To: <598095@nixpkgs.nixlore.dev>
-References: <598095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fido2-manage: 0-unstable-2025-06-06 -> 0.2.3
+Date: Sun, 06 Dec 2026 09:44:15 +0000
+Message-ID: <598263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598095/commits/31a8f5e7c831bb3f50bba2b5609cbdfc1499cac6
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598263
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261206094415.10rjHu1MApyDYkgKLMrNN9OzeX9TY6ltJvA5PrISobk@z>
+
+Cool Project to manage your Yubikey and OpenSource Token alternatives:
+This commit will:
+- update 0-unstable-2025-06-06 into the current/latest 0.2.3 
+- migrates the abandoned  python project into rust
+- nice native cli and gui app
+- supports beside of yubikeys a wide range of (open source) hardware token
+- prepares nixos for the next steps into new post P256/ECC world :)  
+
+https://github.com/token2/fido2-manage
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 ---
- pkgs/by-name/fr/freehand/package.nix | 41 ++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/fr/freehand/package.nix
-
-diff --git a/pkgs/by-name/fr/freehand/package.nix b/pkgs/by-name/fr/freehand/package.nix
-new file mode 100644
-index 000000000000..4af9d9900031
---- /dev/null
-+++ b/pkgs/by-name/fr/freehand/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3Packages,
-+  versionCheckHook,
-+}:
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "freehand";
-+  version = "0.2.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "microsoft";
-+    repo = "FreeHand";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-n+oRhY0WNkGKYyriPGnq0i6Kh4jJxECVYbnAVgxsaRc=";
-+  };
-+
-+  build-system = with python3Packages; [ setuptools ];
-+
-+  dependencies = with python3Packages; [
-+    anthropic_1
-+    pillow
-+    prompt-toolkit
-+    rich
-+  ];
-+
-+  optional-dependencies = with python3Packages; {
-+    vertex = [ google-auth ] ++ google-auth.optional-dependencies.requests;
-+  };
-+
-+  meta = {
-+    description = "Agent harness that leaves the decisions to the model";
-+    mainProgram = "freehand";
-+    homepage = "https://microsoft.github.io/FreeHand/";
-+    changelog = "https://github.com/microsoft/FreeHand/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ EpicEric ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/598263
+base-commit: 310953000f22b59b61974296ee4ebd4d0236a7e0
