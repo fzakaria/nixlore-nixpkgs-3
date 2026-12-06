@@ -1,29 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chromium: remove unused libgcrypt dependency
-Date: Sun, 06 Dec 2026 16:25:14 +0000
-Message-ID: <573710.c7460710582@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 20:03:06 +0000
+Message-ID: <573710.c7463939641@nixpkgs.nixlore.dev>
 In-Reply-To: <573710@nixpkgs.nixlore.dev>
 References: <573710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573710#issuecomment-7460710582
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573710#issuecomment-7463939641
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206162514.Zm-SCxKy0FDyCz07xhqjTWGI4oGsMbVZpF3IkkTYQVI@z>
+Message-ID: <20261206200306.pAWbhmKBoxs4dzxhT0kpvo8gcwvyOkA_4MIeHqAJbGs@z>
 
-Sorry for letting you wait so long once again.
-
-We had to switch back to the vendored version of `libxslt` in 27bbdf453d73770f3739cd1e4951bdf9bc66546f (#585754) in the meantime, because our `libxslt` lacked a bunch of security patches and #588273 would have taken to long to reach `master`.
-
-`libxslt` is opt-in via enterprise policies (at runtime) in Chromium since M158 and will be removed for good in M176 (Aug 17, 2027) according to https://developer.chrome.com/docs/web-platform/deprecating-xslt.
-
-Since you are the one spearheading #573961, what the timeline on this?
-
-I can think of two ways to go about this:
-
-- We switch back to our `libxslt` and drop `libgcrypt` from the Chromium closure, now that our `libxslt` is reasonably patched.
-- We wait until `libxslt` is removed entirely from the Chromium source August next year.
-
-What do you think?
+Hey there, I would generally prefer to devendor libxslt again, but I guess it doesn't even matter in the context on libgcrypt, as libxslt does not include libgcrypt by default.
+This would only be the case if `cryptoSupport = true` which was never set for chromium
