@@ -1,22 +1,28 @@
-From: "c2fc2f" <c2fc2f@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fido2-manage: 0-unstable-2025-06-06 -> 0.2.3
-Date: Sun, 06 Dec 2026 14:16:33 +0000
-Message-ID: <598263.r6211158819@nixpkgs.nixlore.dev>
-In-Reply-To: <598263@nixpkgs.nixlore.dev>
-References: <598263@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 21:43:32 +0000
+Message-ID: <598263.rc4819006064@nixpkgs.nixlore.dev>
+In-Reply-To: <598263.patch.aef45fe0a19a@nixpkgs.nixlore.dev>
+References: <598263@nixpkgs.nixlore.dev> <598263.patch.aef45fe0a19a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598263#pullrequestreview-6211158819
-X-GitHub-Login: c2fc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598263#discussion_r4819006064
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206141633.-7YYpZNPhEEptMgrNoxfXD6jT-yl3FISfT0aIwC-s5I@z>
+Message-ID: <20261206214332.6JQmtMLYS9JahDdfPNRNiWn0WcQdk9HQMCXXQdl6Re0@z>
 
-Approved.
+> diff --git a/pkgs/by-name/fi/fido2-manage/package.nix b/pkgs/by-name/fi/fido2-manage/package.nix
+> @@ -2,137 +2,277 @@
+> [...]
+> -
+> -    sed -i '1i #!${pythonEnv.interpreter}' $out/bin/fido2-manage-gui
+> -  ''
+> -  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+> -    substituteInPlace $out/bin/fido2-manage \
+> -      --replace-fail "ggrep" "${gnugrep}/bin/grep"
+> +  postInstall = ''
+> +    install -Dm644 ${finalAttrs.src}/token2-piv-gui/src-tauri/icons/icon.png \
 
-It seems to be working fine on my Token2 Dual Octo. Thank you very much! 
-
-Goodbye, P256
-
-Reviewed-by: c2fc2f <c2fc2f@users.noreply.github.com>
+This would ignore changes done by other phases, please copy from a relative directory
