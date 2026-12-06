@@ -1,48 +1,147 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "kilyanni" <github@nkilian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mbx: init at 2.0.1
-Date: Sun, 06 Dec 2026 21:32:45 +0000
-Message-ID: <598471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mbx: init at 2.0.1
+Date: Sun, 06 Dec 2026 21:32:46 +0000
+Message-ID: <598471.patch.f429b745f767@nixpkgs.nixlore.dev>
+In-Reply-To: <598471@nixpkgs.nixlore.dev>
+References: <598471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598471/commits/f429b745f7674662d910cf011703060d730a7fe5
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206213245.w_DgV2nsQ3M21ZBX3VEELZNj5a56wEp2pzZmGv7nsh0@z>
-
-Adds [`mbx`](https://github.com/jdx/mr-boxington), a tool for better build caching for rust (essentially one globally shared `target/` dir but nicer).
-
-`mbx` can be ran as a cargo wrapper, shadowing cargo. For this I put its cargo shim into `libexec`. I'm not 100% confident this is the right place for it, but it matches upstreams flake. Intended usage would be e.g. `home.sessionPath = [ pkgs.mbx.cargoShimDir ];`
-
-Some trickery was required to get the tests to work, because nix injects some flags into cargo that mbx's tests don't expect, so I wrap cargo to actively unset those before the tests. If you know of a more elegant way to do this, please do tell, but for now I think the workarounds are fine.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598471
-base-commit: 34fa3d5f9f53a4d2293b8ab756dfb4800c3ddccb
+ pkgs/by-name/mb/mbx/package.nix | 122 ++++++++++++++++++++++++++++++++
+ 1 file changed, 122 insertions(+)
+ create mode 100644 pkgs/by-name/mb/mbx/package.nix
+
+diff --git a/pkgs/by-name/mb/mbx/package.nix b/pkgs/by-name/mb/mbx/package.nix
+new file mode 100644
+index 000000000000..2da80c31b321
+--- /dev/null
++++ b/pkgs/by-name/mb/mbx/package.nix
+@@ -0,0 +1,122 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  aws-lc,
++  coreutils,
++  installShellFiles,
++  makeWrapper,
++  pkg-config,
++  zstd,
++  cacert,
++  clippy,
++  git,
++  writableTmpDirAsHomeHook,
++  writeShellScriptBin,
++  versionCheckHook,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "mbx";
++  version = "2.0.1";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "jdx";
++    repo = "mr-boxington";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-jFmQPFu2IfoKdbLC5dVECR91ugOwdjT8paHVP25OC9I=";
++  };
++
++  cargoHash = "sha256-ApV3RAOpWsVow3zbEgwZwrp1l0A/yio9NB8ciuri6CE=";
++
++  postPatch = ''
++    substituteInPlace crates/mbx/src/target_lease_tests.rs \
++      --replace-fail '["/bin/sleep", "/usr/bin/sleep"]' '["${lib.getExe' coreutils "sleep"}"]'
++  '';
++
++  nativeBuildInputs = [
++    installShellFiles
++    makeWrapper
++    pkg-config
++  ];
++
++  buildInputs = [
++    aws-lc
++    zstd
++  ];
++
++  cargoBuildFlags = [
++    "--package"
++    "mbx"
++  ];
++
++  nativeCheckInputs = [
++    cacert
++    clippy
++    git
++    writableTmpDirAsHomeHook
++  ];
++
++  # The integration tests build small test crates with cargo and check the results. Those
++  # builds inherit settings from the Nix rust hooks that end up breaking the tests' expectations:
++  # - CARGO_BUILD_TARGET puts output in target/<triple>/, but the tests look in target/debug/.
++  # - With a custom linker, mbx does not cache the link step, but the tests expect it cached.
++  #   The linker is set both in the .cargo/config.toml written by cargoSetupHook and by
++  #   CARGO_TARGET_<host>_LINKER.
++  # To work around this, we wrap cargo so as to have it ignore these.
++  preCheck = ''
++    sed -i '/"linker" = /d' "$NIX_BUILD_TOP/.cargo/config.toml"
++    export PATH=${writeShellScriptBin "cargo" ''
++      unset CARGO_BUILD_TARGET CARGO_TARGET_${stdenv.hostPlatform.rust.cargoEnvVarTarget}_LINKER
++      exec ${lib.getExe' rustPlatform.rust.cargo "cargo"} "$@"
++    ''}/bin:$PATH
++  '';
++
++  cargoTestFlags = [
++    "--package"
++    "mbx"
++  ];
++
++  checkFlags = [
++    # Require rust-lld; rustup ships this, but nixpkgs intentionally does not,
++    # using plain lld instead
++    "--skip=managed_linker::tests::rust_lld_repairs_a_dangling_cached_shim"
++    "--skip=rejects_nested_managed_linker_storage"
++    # Requires CA certs, but also clears the environment, meaning NIX_SSL_CERT_FILE is ignored.
++    # As that is how the cert is passed instead of the regular /etc/ssl,
++    # the test can't find the certs it needs.
++    "--skip=doctor_json_distinguishes_s3_throttling_from_other_failures"
++  ];
++
++  # A `cargo` shim that runs every cargo command through mbx.
++  # This is in libexec, such as to not shadow cargo by default.
++  # If a user wants to shadow cargo, they can add `${pkgs.mbx.cargoShimDir}`
++  # to their `$PATH`.
++  postInstall = ''
++    makeWrapper "$out/bin/mbx" "$out/libexec/mbx/cargo" \
++      --set MBX_CARGO_SHIM_MODE 1 \
++      --set MBX_CARGO_SHIM_PATH "$out/libexec/mbx/cargo"
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd mbx \
++      --bash <("$out/bin/mbx" completion bash) \
++      --fish <("$out/bin/mbx" completion fish) \
++      --zsh <("$out/bin/mbx" completion zsh)
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.cargoShimDir = "${finalAttrs.finalPackage}/libexec/mbx";
++
++  meta = {
++    description = "Build cache for Rust projects";
++    homepage = "https://mr-boxington.jdx.dev";
++    changelog = "https://github.com/jdx/mr-boxington/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kilyanni ];
++    mainProgram = "mbx";
++  };
++})
