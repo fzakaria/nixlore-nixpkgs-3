@@ -1,18 +1,29 @@
-From: "jakob1379" <jakob1379@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] t3code: 0.1.8 -> 0.1.17
-Date: Sun, 06 Dec 2026 11:39:57 +0000
-Message-ID: <589125.c7456767520@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 12:41:10 +0000
+Message-ID: <589125.c7457562225@nixpkgs.nixlore.dev>
 In-Reply-To: <589125@nixpkgs.nixlore.dev>
 References: <589125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589125#issuecomment-7456767520
-X-GitHub-Login: jakob1379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589125#issuecomment-7457562225
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206113957.UjEnmSzajjY4mDW3hZZl8micGOdRHxWTSjTQdSsy8r0@z>
+Message-ID: <20261206124110.I6D7_vkscV-wFhgyuvV6bR8xBjRCoIDXa5qmmQKstm8@z>
 
-> Superseded by #598204 (t3code 0.1.14 update, your change carried over with Co-authored-by credit)
+> Merge this then proceed to 0.1.14 as yours
 
-Isn't smaller PRs beneficial for faster merges? Merge this then proceed to 0.1.14 as yours would otherwise have tl undergo same eeview that this has? Smaller PRs merge faster, so making yours 0.1.14->0.1.15 instead blocked or pointing to this branch?
+sure we can do that, but I believe we should have each merge be fully working. If we merge this PR first, #582297 still persists.
+
+Also superseding PRs is a common ritual here, especially when a PR didn't merge while a new version is out. I did that with `voxtype` package previously.
+
+> otherwise have tl undergo same eeview that this has?
+> "otherwise it'll have to go the same review that this has?"
+
+I cherry picked your change as it is with you as the co-author on the commit, the reviewers can see that it's the same change and only review the new changes.
+
+Also feel free to takeover my PR's changes into this PR and update it to 0.1.14. I would close my PR if you feel like doing that. : )
+
+Edit: I replied assuming @jakob1379 as the author of the PR, my bad. I meant "Also feel free to takeover my PR's changes into this PR and update it to 0.1.14" this for @iamanaws
