@@ -1,16 +1,31 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shurectl: init at 2.21.2
-Date: Sun, 06 Dec 2026 22:23:53 +0000
-Message-ID: <594048.c7466098615@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 22:31:33 +0000
+Message-ID: <594048.c7466207920@nixpkgs.nixlore.dev>
 In-Reply-To: <594048@nixpkgs.nixlore.dev>
 References: <594048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594048#issuecomment-7466098615
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594048#issuecomment-7466207920
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206222353.6s_OxFYYkctpURXdKyAwSVxyWstgrRB6Vt7CPDWRa54@z>
+Message-ID: <20261206223133.KArqn21PqNLh-khDfeN9OdOliOPX168QZ8FITSQPi90@z>
 
-@NixOS/nixpkgs-merge-bot merge
+@jaredmontoya wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jaredmontoya is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :x: jaredmontoya is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
