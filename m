@@ -1,24 +1,22 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] wine64: build with LLVM from Nixpkgs instead of a binary distribution
-Date: Sun, 06 Dec 2026 15:15:51 +0000
-Message-ID: <598316.rc4817382820@nixpkgs.nixlore.dev>
-In-Reply-To: <598316.patch.c5aa590649ea@nixpkgs.nixlore.dev>
-References: <598316@nixpkgs.nixlore.dev> <598316.patch.c5aa590649ea@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 18:41:47 +0000
+Message-ID: <598316.c7462711758@nixpkgs.nixlore.dev>
+In-Reply-To: <598316@nixpkgs.nixlore.dev>
+References: <598316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598316#discussion_r4817382820
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598316#issuecomment-7462711758
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206151551.zyJqh0ndAkxB6vnNcLlc0ZEZwf2voUOccOyfJoB7R8c@z>
+Message-ID: <20261206184147.68wJNPgesS0ct6Ggfc9yxNvK5MqVaW36eIXmWzN75eA@z>
 
-> diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
-> @@ -302,6 +302,9 @@ stdenv.mkDerivation (
->      # Just here to avoid rebuilds for now.
->      env.NIX_CFLAGS_COMPILE = "";
->  
-> +    # Wine uses, e.g., `arm64ec-windows` instead of `arm64ec-w64-mingw32`, which causes tons of wrapper warnings.
-> +    NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING = stdenv.hostPlatform.isAarch64;
+Note that none of this is blocking, and am mostly just letting my thoughts be released to the wild. I think this PR is an improvement over what is done currently. 
 
-Could this live in `env` for consistency?
+I have been slowly working on reducing the usage of other instances of Nixpkgs within the package set: pkgsStatic & pkgsCross. Reasons being: Nixpkgs is single-target so using them can often have strange side-effects, slow down of eval due to needing to instance a new Nixpkgs, and in some cases it is just wrong. 
+
+The main weird package is this one, Wine. Wine is Linux package, but requires a Windows toolchain. In my view having a top-level mingw package isn't great, and would prefer to see it under `pkgsCross.mingw-msvcrt-x86_64.llvm` so that people are not encouraged to use it. 
+
+The ideal scenario (in my mind) would be we build the Windows packages needed for wine with `release-cross`, the native components with the base package set, then have a package that isn't built with Hydra that combines them. That makes sure that all the package sets are separated. This is what is done with the wasm tree-sitter packages for nvim & with Navidrome plugins.
