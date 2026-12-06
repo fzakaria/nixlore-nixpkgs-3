@@ -1,30 +1,16 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] sequoia-*: use OpenSSL backend for PQC support; sequoia-{wot,git}: update
-Date: Sun, 06 Dec 2026 13:47:54 +0000
-Message-ID: <598119.rc4817044036@nixpkgs.nixlore.dev>
-In-Reply-To: <598119.rc4813763338@nixpkgs.nixlore.dev>
-References: <598119@nixpkgs.nixlore.dev> <598119.rc4813763338@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 20:00:33 +0000
+Message-ID: <598119.c7463902685@nixpkgs.nixlore.dev>
+In-Reply-To: <598119@nixpkgs.nixlore.dev>
+References: <598119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#discussion_r4817044036
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598119#issuecomment-7463902685
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206134754.9hE7layH6rR4K1L1J35OdRtTTIoMc8Yhe4m8zGiDe_0@z>
+Message-ID: <20261206200033.4fn5VeaRJknrn4FyupJ90fl9zc5BSd2Dyf8MvM7VWdk@z>
 
-> diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
-> @@ -40,7 +40,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +  # dev-dependencies force crypto-nettle for tests
-> +  checkInputs = [ nettle ];
-> +
-> +  # OpenSSL backend for PQC support
-> +  buildNoDefaultFeatures = true;
-> +  buildFeatures = [
-> +    "crypto-openssl"
-> +    "dane-client"
-
-Maybe, I'm not sure what the semantics should be for that. I would've thought `--use-dane true` just meant "you are allowed to use dane to search for the cert", but `--use-wkd false` doesn't seem to disable wkd...
-
-Edit: reported [upstream](https://gitlab.com/sequoia-pgp/sequoia-sq/-/work_items/683)
+@doronbehar Thank you for the detailed review comments! I'll get to these soon
