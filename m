@@ -1,28 +1,45 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shurectl: init at 2.21.2
-Date: Sun, 06 Dec 2026 15:32:43 +0000
-Message-ID: <594048.rc4817446896@nixpkgs.nixlore.dev>
-In-Reply-To: <594048.rc4816991670@nixpkgs.nixlore.dev>
-References: <594048@nixpkgs.nixlore.dev> <594048.rc4816991670@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 15:56:28 +0000
+Message-ID: <594048.c7460291107@nixpkgs.nixlore.dev>
+In-Reply-To: <594048@nixpkgs.nixlore.dev>
+References: <594048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594048#discussion_r4817446896
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594048#issuecomment-7460291107
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206153243.QhSrg96d_XWUWtfqcHZlYncodiMmIJAPYWmbeZUQ4zU@z>
+Message-ID: <20261206155628.1sGdHGWKGjodle-k6mdE97yFR-YvjT6834Y3ZsIwfQw@z>
 
-> diff --git a/pkgs/by-name/sh/shurectl/package.nix b/pkgs/by-name/sh/shurectl/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +  ];
-> +
-> +  # The mock-device integration tests need a feature not enabled in release builds.
-> +  checkFeatures = [ "qa" ];
-> +
-> +  # The PTY smoke test uses HOME as the child process's working directory.
-> +  preCheck = ''
-> +    export HOME="$(mktemp -d)"
+## :x: `nixpkgs-review` result
 
-Fixed
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 594048`
+Commit: [`98d14dc59ecaf2d59be6d211727e1f05345f6038`](https://github.com/NixOS/nixpkgs/commit/98d14dc59ecaf2d59be6d211727e1f05345f6038) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/98d14dc59ecaf2d59be6d211727e1f05345f6038..pull/594048/head))
+Merge: [`d3d073767880e42f9bb88cd69c944e982b528cb5`](https://github.com/NixOS/nixpkgs/commit/d3d073767880e42f9bb88cd69c944e982b528cb5)
+
+Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/47668896382/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shurectl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shurectl
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- shurectl
