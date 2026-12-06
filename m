@@ -1,31 +1,39 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nezha-theme-admin: 2.7.1 -> 2.14.0
-Date: Sun, 06 Dec 2026 06:03:05 +0000
-Message-ID: <598215.patch.58f002710a2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nezha-theme-user: 2.7.0 -> 2.8.0
+Date: Sun, 06 Dec 2026 06:03:06 +0000
+Message-ID: <598215.patch.d405f2798050@nixpkgs.nixlore.dev>
 In-Reply-To: <598215@nixpkgs.nixlore.dev>
 References: <598215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598215/commits/58f002710a2d398bcc65b06d62b839f0d47c15d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598215/commits/d405f27980506c0a62c2a1805858e15911577a65
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Assisted-by: Gemini 4 Helium
-Assisted-by: pi (GPT-6.3 Astra)
 ---
- .../ne/nezha-theme-admin/package-lock.json    | 6442 -----------------
- pkgs/by-name/ne/nezha-theme-admin/package.nix |   14 +-
- pkgs/by-name/ne/nezha-theme-admin/update.sh   |   25 -
- 3 files changed, 5 insertions(+), 6476 deletions(-)
- delete mode 100644 pkgs/by-name/ne/nezha-theme-admin/package-lock.json
- delete mode 100755 pkgs/by-name/ne/nezha-theme-admin/update.sh
+ pkgs/by-name/ne/nezha-theme-user/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-[nixlore: this patch is 274719 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/by-name/ne/nezha-theme-admin/package-lock.json b/pkgs/by-name/ne/nezha-theme-admin/package-lock.json
-diff --git a/pkgs/by-name/ne/nezha-theme-admin/package.nix b/pkgs/by-name/ne/nezha-theme-admin/package.nix
-diff --git a/pkgs/by-name/ne/nezha-theme-admin/update.sh b/pkgs/by-name/ne/nezha-theme-admin/update.sh
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/58f002710a2d398bcc65b06d62b839f0d47c15d2.patch
+diff --git a/pkgs/by-name/ne/nezha-theme-user/package.nix b/pkgs/by-name/ne/nezha-theme-user/package.nix
+index 6b0bf5d8f9d5..8585ec4a0f3a 100644
+--- a/pkgs/by-name/ne/nezha-theme-user/package.nix
++++ b/pkgs/by-name/ne/nezha-theme-user/package.nix
+@@ -13,13 +13,13 @@ let
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "nezha-theme-user";
+-  version = "2.7.0";
++  version = "2.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hamster1963";
+     repo = "nezha-dash-v2";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ECunE/tW83Ndp953SPiuZ5o8CozcI1GccgF8bhS1xtY=";
++    hash = "sha256-isBzLGqZxBkyY/tynQWevMGt+zZroBdvLCDG+DHV1hs=";
+   };
+ 
+   postPatch = ''
