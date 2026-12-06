@@ -1,28 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] purple-ssh: init at 3.35.0
-Date: Sun, 06 Dec 2026 22:39:40 +0000
-Message-ID: <587566.rc4819237763@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 22:40:04 +0000
+Message-ID: <587566.rc4819239409@nixpkgs.nixlore.dev>
 In-Reply-To: <587566.patch.3828ec17f1f7@nixpkgs.nixlore.dev>
 References: <587566@nixpkgs.nixlore.dev> <587566.patch.3828ec17f1f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#discussion_r4819237763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#discussion_r4819239409
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206223940.Wb80T0WRZFuunZywSZhxdLEc1eb7955aYVjqLYsW2Lg@z>
+Message-ID: <20261206224004.TF6tIutyB5U1dyhpOCZPtUzSJroALs8DKXU0-cxa_ME@z>
 
 > diff --git a/pkgs/by-name/pu/purple-ssh/package.nix b/pkgs/by-name/pu/purple-ssh/package.nix
 > @@ -0,0 +1,84 @@
 > [...]
-> +    makeWrapper
-> +    pkg-config
-> +  ];
+> +      --zsh <($out/bin/purple --completions zsh)
+> +  '';
 > +
-> +  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
-> +
-> +  # Only musl builds vendor OpenSSL upstream; use the system one here.
-> +  env.OPENSSL_NO_VENDOR = 1;
+> +  # ssh, scp, ssh-keygen and ssh-add are used for every core action and are a
+> +  # declared runtime dependency upstream. tmux, lsof, container runtimes,
+> +  # vault and cloud CLIs stay user-provided.
+> +  postFixup = ''
+> +    wrapProgram $out/bin/purple --prefix PATH : ${lib.makeBinPath [ openssh ]}
 
-That is the default by now and can be dropped.
+We should use suffix here, the user might have an ssh already.
