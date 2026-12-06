@@ -1,107 +1,245 @@
-From: "knightfemale" <knightfemale@users.noreply.github.com>
+From: =?utf-8?q?=E9=AA=91=E5=A3=AB=E5=A7=AC?= <2067834160@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/rustdesk: init module
-Date: Sun, 06 Dec 2026 11:43:39 +0000
-Message-ID: <598289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/rustdesk: init module
+Date: Sun, 06 Dec 2026 11:43:40 +0000
+Message-ID: <598289.patch.dbb68ff83e2d@nixpkgs.nixlore.dev>
+In-Reply-To: <598289@nixpkgs.nixlore.dev>
+References: <598289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598289/commits/dbb68ff83e2dd43ce6c5b6fe29500566b43aa1fe
 X-GitHub-Login: knightfemale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206114339.41TdU1SVkzlrsqF3ZVqP9iuFF-OwJNV2NDfTe_JK6pM@z>
-
-Adds `programs.rustdesk` for running the RustDesk host — the side that gets
-controlled — including unattended access.
-
-The package has existed for a while, but enabling unattended access by hand
-means writing a systemd unit for `rustdesk --service` with a specific set of
-sandbox exceptions: the helper has to spawn the per-user server through sudo,
-reach that user's X11/Wayland session, share `/tmp` for its IPC sockets, and be
-able to create uinput devices and read KMS. Getting that wrong fails silently:
-the service starts, and remote input or capture just does not work.
-
-The module provides:
-
-- `systemd.services.rustdesk`, running `rustdesk --service` as root with
-  `PrivateTmp = false`, `KillMode = mixed`, `LimitNOFILE = 100000`, restart on
-  failure, and the tools the helper shells out to (`loginctl`, `ps`, `pkill`,
-  `getent`, `awk`, and `sudo` from `/run/wrappers`) in `$PATH`.
-- `hardware.uinput`, so the virtual input devices can be created. The device
-  itself is opened by the root service, so users do not need to join the
-  `uinput` group.
-- `GST_PLUGIN_SYSTEM_PATH_1_0` in the session environment: `--service` starts
-  the user server by re-executing the real binary, which bypasses the package
-  wrapper, so the GStreamer plugin path the wrapper sets would be lost and
-  screen capture would fail.
-- PulseAudio/PipeWire latency settings matching the upstream `.deb` service.
-
-The package now exposes the test as `rustdesk-flutter.passthru.tests.rustdesk`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-### Automation disclosure
-
-This PR description was machine-translated from Chinese to English using
-Google Translate. I reviewed the translation and take responsibility for its
-content.
-
-Original Chinese
-新增 `programs.rustdesk`，用于运行 RustDesk 的被控端，包括无人值守访问。
-
-这个包已经存在一段时间了，但要手动开启无人值守访问，就得为 `rustdesk --service`
-写一个 systemd unit，并精确放开一组沙箱限制：这个 helper 需要通过 sudo 拉起每个
-用户的 server 进程、访问该用户的 X11/Wayland 会话、在 `/tmp` 里共享 IPC socket，
-还要能创建 uinput 设备并读取 KMS。配错时的表现是静默的：服务能起来，但远程输入
-或画面采集就是不工作。
-
-模块提供：
-
-- `systemd.services.rustdesk`：以 root 运行 `rustdesk --service`，设置
-  `PrivateTmp = false`、`KillMode = mixed`、`LimitNOFILE = 100000`、失败重启，
-  并在 `$PATH` 中提供 helper 会调用的工具（`loginctl`、`ps`、`pkill`、`getent`、
-  `awk`，以及 `/run/wrappers` 里的 `sudo`）。
-- `hardware.uinput`，以便创建虚拟输入设备。设备本身由 root service 打开，所以
-  用户不需要加入 `uinput` 组。
-- 在会话环境里设置 `GST_PLUGIN_SYSTEM_PATH_1_0`：`--service` 是通过重新执行真实
-  二进制来启动用户 server 的，绕过了包的 wrapper，所以 wrapper 设置的 GStreamer
-  插件路径会丢失，画面采集随之失败。
-- PulseAudio/PipeWire 延迟参数，与上游 `.deb` 的服务保持一致。
-
-包现在把测试暴露为 `rustdesk-flutter.passthru.tests.rustdesk`。
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598289
-base-commit: ab099c96daef4e8da02084d45a13f89c5cd65d4b
+ .../manual/release-notes/rl-2705.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/programs/rustdesk.nix           | 117 ++++++++++++++++++
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/rustdesk.nix                      |  28 +++++
+ pkgs/by-name/ru/rustdesk-flutter/package.nix  |   8 +-
+ 6 files changed, 156 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/programs/rustdesk.nix
+ create mode 100644 nixos/tests/rustdesk.nix
+
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index f32619527df7..9f9092a3c79f 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -10,6 +10,8 @@
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
++- [RustDesk](https://rustdesk.com), a remote desktop host, including the root service needed for unattended access. Available as [programs.rustdesk](#opt-programs.rustdesk.enable).
++
+ - [playit.gg](https://playit.gg), a tunnel service that exposes local game servers on the internet without port forwarding. Available as [services.playit](#opt-services.playit.enable).
+ 
+ - [Cloud Foundry CLI](https://github.com/cloudfoundry/cli), the command line client for Cloud Foundry, with declarative plugin management. Available as [programs.cloudfoundry-cli](#opt-programs.cloudfoundry-cli.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 149e80a60f7a..6f7943824917 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -328,6 +328,7 @@
+   ./programs/rpcs3.nix
+   ./programs/rush.nix
+   ./programs/rust-motd.nix
++  ./programs/rustdesk.nix
+   ./programs/ryzen-monitor-ng.nix
+   ./programs/schroot.nix
+   ./programs/screen.nix
+diff --git a/nixos/modules/programs/rustdesk.nix b/nixos/modules/programs/rustdesk.nix
+new file mode 100644
+index 000000000000..c04c99262a01
+--- /dev/null
++++ b/nixos/modules/programs/rustdesk.nix
+@@ -0,0 +1,117 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.programs.rustdesk;
++
++  # The root `--service` starts the user server through `run_as_user`, i.e.
++  # by executing the real binary again instead of going through the package
++  # wrapper, so the GStreamer plugin paths have to reach that process via the
++  # PAM session environment. `GST_PLUGIN_PATH` is additive, so plugins that
++  # other packages install keep loading.
++  gstreamerPluginPath = lib.makeSearchPath "lib/gstreamer-1.0" [
++    pkgs.pipewire
++    pkgs.gst_all_1.gst-plugins-base
++    pkgs.gst_all_1.gstreamer.out
++  ];
++in
++{
++  options.programs.rustdesk = {
++    enable = lib.mkEnableOption "the RustDesk remote desktop host";
++
++    package = lib.mkPackageOption pkgs "rustdesk-flutter" {
++      example = "pkgs.rustdesk";
++      extraDescription = ''
++        `pkgs.rustdesk-flutter` is the Flutter client and the recommended one.
++        `pkgs.rustdesk` is the older Sciter build.
++      '';
++    };
++
++    uinput.enable = lib.mkOption {
++      type = lib.types.bool;
++      default = true;
++      description = ''
++        Whether to enable uinput for remote keyboard and mouse input.
++
++        The root service creates the virtual input devices, so this only loads
++        the kernel module and creates the device node.
++      '';
++    };
++
++    gstreamer.enable = lib.mkOption {
++      type = lib.types.bool;
++      default = true;
++      description = ''
++        Whether to add the GStreamer plugin paths to the PAM session
++        environment, which is required for screen capture.
++      '';
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++
++    hardware.uinput.enable = lib.mkIf cfg.uinput.enable true;
++
++    environment.sessionVariables = lib.mkIf cfg.gstreamer.enable {
++      GST_PLUGIN_PATH = lib.mkDefault gstreamerPluginPath;
++    };
++
++    systemd.services.rustdesk = {
++      description = "RustDesk host service";
++
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++
++      # `--service` shells out to loginctl, ps, pkill, getent, awk and sudo.
++      # `/run/wrappers` provides the setuid sudo binary.
++      path = [
++        "/run/wrappers"
++      ]
++      ++ (with pkgs; [
++        bash
++        config.systemd.package
++        coreutils
++        findutils
++        gawk
++        glibc.getent
++        gnugrep
++        procps
++        which
++        xauth
++        xrandr
++      ]);
++
++      environment = {
++        # Lower audio latency for remote sessions, matching the values the
++        # upstream .deb service ships with.
++        PULSE_LATENCY_MSEC = "60";
++        PIPEWIRE_LATENCY = "1024/48000";
++      };
++
++      serviceConfig = {
++        Type = "simple";
++        ExecStart = "${lib.getExe cfg.package} --service";
++        Restart = "on-failure";
++        RestartSec = 5;
++        KillMode = "mixed";
++        TimeoutStopSec = 30;
++        User = "root";
++        LimitNOFILE = 100000;
++
++        # The service and the per-user IPC sockets live in /tmp/rustdesk-*.
++        PrivateTmp = false;
++
++        # Hardening is deliberately limited: the service has to spawn the user
++        # server via sudo, reach that user's X/Wayland session and use the IPC
++        # sockets in /tmp.
++      };
++    };
++  };
++
++  meta.maintainers = with lib.maintainers; [ knightfemale ];
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 20e00e396f2c..f7a3d77f0116 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1678,6 +1678,7 @@ in
+   rtorrent = runTest ./rtorrent.nix;
+   rundeck = runTest ./rundeck.nix;
+   rush = runTest ./rush.nix;
++  rustdesk = runTest ./rustdesk.nix;
+   rustfs = runTest ./rustfs.nix;
+   rustical = runTest ./web-apps/rustical.nix;
+   rustls-libssl = runTest ./rustls-libssl.nix;
+diff --git a/nixos/tests/rustdesk.nix b/nixos/tests/rustdesk.nix
+new file mode 100644
+index 000000000000..5a4d9249ad0e
+--- /dev/null
++++ b/nixos/tests/rustdesk.nix
+@@ -0,0 +1,28 @@
++{
++  pkgs,
++  ...
++}:
++
++{
++  name = "rustdesk";
++
++  meta.maintainers = with pkgs.lib.maintainers; [ knightfemale ];
++
++  nodes.machine =
++    { ... }:
++    {
++      programs.rustdesk.enable = true;
++    };
++
++  testScript = ''
++    machine.wait_for_unit("multi-user.target")
++    machine.wait_for_unit("rustdesk.service")
++
++    # The service must stay up, not just start.
++    machine.sleep(5)
++    machine.succeed("systemctl is-active --quiet rustdesk.service")
++
++    machine.succeed("${pkgs.rustdesk-flutter}/bin/rustdesk --version")
++    machine.succeed("test -e /dev/uinput")
++  '';
++}
+diff --git a/pkgs/by-name/ru/rustdesk-flutter/package.nix b/pkgs/by-name/ru/rustdesk-flutter/package.nix
+index d68075ddf549..ee965a8b2c11 100644
+--- a/pkgs/by-name/ru/rustdesk-flutter/package.nix
++++ b/pkgs/by-name/ru/rustdesk-flutter/package.nix
+@@ -21,6 +21,7 @@
+   pam,
+   makeDesktopItem,
+   nix-update-script,
++  nixosTests,
+   rustPlatform,
+   libayatana-appindicator,
+   rustc,
+@@ -267,7 +268,12 @@ flutter329.buildFlutterApplication (finalAttrs: {
+     })
+   ];
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    tests = {
++      inherit (nixosTests) rustdesk;
++    };
++    updateScript = nix-update-script { };
++  };
+ 
+   meta = {
+     description = "Virtual / remote desktop infrastructure for everyone! Open source TeamViewer / Citrix alternative";
