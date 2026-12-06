@@ -1,16 +1,28 @@
-From: "CoderDayton" <CoderDayton@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nightcap: init at 0.7.0
-Date: Sat, 05 Dec 2026 09:54:55 +0000
-Message-ID: <595036.c7436044283@nixpkgs.nixlore.dev>
-In-Reply-To: <595036@nixpkgs.nixlore.dev>
-References: <595036@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 13:07:53 +0000
+Message-ID: <595036.rc4816887945@nixpkgs.nixlore.dev>
+In-Reply-To: <595036.patch.8ed006ee702e@nixpkgs.nixlore.dev>
+References: <595036@nixpkgs.nixlore.dev> <595036.patch.8ed006ee702e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595036#issuecomment-7436044283
-X-GitHub-Login: CoderDayton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595036#discussion_r4816887945
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205095455.07xWhacVXG9J9OWqlXgeYfG5SMVl-Ss9N6b_J8PhXt4@z>
+Message-ID: <20261206130753.Cf5jgWAxSVmLM5HZ_cINSwJKkqTk8l2LjfDsts47KW0@z>
 
-The mocktail subdirectory is hardcoded (MOCKTAIL_INSTALL_RUNTIME_DIR in CMakeLists.txt, and the RPATH points at it), so $out/libexec/mocktail is expected. Both relicensing consents are in now, so it should be fine to take it out of draft.
+> diff --git a/pkgs/by-name/ni/nightcap/package.nix b/pkgs/by-name/ni/nightcap/package.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +
+> +    ln -s $out/bin/mocktail $out/bin/nightcap
+> +  '';
+> +
+> +  meta = {
+> +    description = "Android x86-64 Roblox compatibility runtime for Linux";
+> +    homepage = "https://github.com/CoderDayton/nightcap";
+> +    changelog = "https://github.com/CoderDayton/nightcap/releases/tag/v${finalAttrs.version}";
+
+`changelog = "https://github.com/CoderDayton/nightcap/releases/tag/${finalAttrs.src.tag}";`
