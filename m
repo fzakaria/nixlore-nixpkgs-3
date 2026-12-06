@@ -1,17 +1,17 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shurectl: init at 2.21.2
-Date: Sun, 06 Dec 2026 15:56:28 +0000
-Message-ID: <594048.c7460291107@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 18:48:42 +0000
+Message-ID: <594048.c7462812645@nixpkgs.nixlore.dev>
 In-Reply-To: <594048@nixpkgs.nixlore.dev>
 References: <594048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594048#issuecomment-7460291107
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594048#issuecomment-7462812645
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206155628.1sGdHGWKGjodle-k6mdE97yFR-YvjT6834Y3ZsIwfQw@z>
+Message-ID: <20261206184842.2srlK-evs8goobyaMkQCbBEo_Qpnfp2f9qmc_n_i5uA@z>
 
 ## :x: `nixpkgs-review` result
 
@@ -21,25 +21,23 @@ Command: `nixpkgs-review pr 594048`
 Commit: [`98d14dc59ecaf2d59be6d211727e1f05345f6038`](https://github.com/NixOS/nixpkgs/commit/98d14dc59ecaf2d59be6d211727e1f05345f6038) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/98d14dc59ecaf2d59be6d211727e1f05345f6038..pull/594048/head))
 Merge: [`d3d073767880e42f9bb88cd69c944e982b528cb5`](https://github.com/NixOS/nixpkgs/commit/d3d073767880e42f9bb88cd69c944e982b528cb5)
 
-Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/47668896382/attempts/1
+Triggered by @jaredmontoya (49511278)
+Logs: https://github.com/jaredmontoya/nixpkgs-review-gha/actions/runs/47676326929/attempts/2
 
 ---
 ### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
+:white_check_mark: 1 package built:
 
 - shurectl
 
 ---
 ### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
+:white_check_mark: 1 package built:
 
 - shurectl
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
+:x: 1 package failed to build:
 
 - shurectl
