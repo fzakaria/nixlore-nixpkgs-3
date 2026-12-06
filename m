@@ -1,40 +1,46 @@
-From: "MarlinMr" <51798819+MarlinMr@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim: 9.2.1252 -> 9.2.1611
-Date: Mon, 28 Dec 2026 11:39:36 +0000
-Message-ID: <608429.patch.671072930613@nixpkgs.nixlore.dev>
-In-Reply-To: <608429@nixpkgs.nixlore.dev>
-References: <608429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] fido2-manage: 0-unstable-2025-06-06 -> 0.2.3
+Date: Sun, 06 Dec 2026 09:44:15 +0000
+Message-ID: <598263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608429/commits/67107293061312326e60d44bbb12c6ae6aca4d23
-X-GitHub-Login: MarlinMr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598263
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261206094415.boNVqSPoyLejCNk4WHMY8z2OGa49zn9LSPxDHkQI7nE@z>
+
+Cool Project to manage your Yubikey and OpenSource Token alternatives:
+This commit will:
+- update 0-unstable-2025-06-06 into the current/latest 0.2.3 
+- migrates the abandoned  python project into rust
+- nice native cli and gui app
+- supports beside of yubikeys a wide range of (open source) hardware token
+- prepares nixos for the next steps into new post P256/ECC world :)  
+
+https://github.com/token2/fido2-manage
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 ---
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index fcf1ebcab064..ed209502611d 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -4,7 +4,7 @@
-   stdenv,
- }:
- rec {
--  version = "9.2.1252";
-+  version = "9.2.1611";
- 
-   outputs = [
-     "out"
-@@ -15,7 +15,7 @@ rec {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    hash = "sha256-k5Na69KYXb7kxajpJFv9+vBymApaio7TwHrETudAGrk=";
-+    hash = "sha256-tQCYrjRXctailxTlWv6udPcjF8iYyqFEYxY7DC8E148=";
-   };
- 
-   enableParallelBuilding = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/598263
+base-commit: 2910898284a214eb61f1ac6ed9b3784ee26434d1
