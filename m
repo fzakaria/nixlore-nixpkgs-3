@@ -1,16 +1,16 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "rcieri" <rcieri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] glab-tui: 0.9.1 -> 0.10.0
-Date: Sun, 06 Dec 2026 08:39:24 +0000
-Message-ID: <598174.c7454536453@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 14:20:39 +0000
+Message-ID: <598174.c7458910637@nixpkgs.nixlore.dev>
 In-Reply-To: <598174@nixpkgs.nixlore.dev>
 References: <598174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598174#issuecomment-7454536453
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598174#issuecomment-7458910637
+X-GitHub-Login: rcieri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206083924.HQg_eCruwtV3gQcyZymO9b5K5_2dyOqQCG34lxu0rYI@z>
+Message-ID: <20261206142039.hAf2Tczum1rnxhOhpa0Mwt-eoqzz-dXwYv4DquKQyvA@z>
 
-Please keep the checkboxes that come with every PR
+Restored the full PR template checkboxes — thanks for the heads-up!
