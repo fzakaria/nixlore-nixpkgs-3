@@ -1,15 +1,19 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC]: nixos/opendkim: umask, extraConfig options
-Date: Mon, 10 Aug 2026 13:36:01 +0000
-Message-ID: <78126.closed.1786368961@nixpkgs.nixlore.dev>
-In-Reply-To: <78126@nixpkgs.nixlore.dev>
-References: <78126@nixpkgs.nixlore.dev>
+Subject: Re: kubectl autocompletion does not work with ohMyZsh
+Date: Mon, 07 Dec 2026 17:45:21 +0000
+Message-ID: <78424.c7490858791@nixpkgs.nixlore.dev>
+In-Reply-To: <78424@nixpkgs.nixlore.dev>
+References: <78424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78126
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78424#issuecomment-7490858791
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Checked on current master: with programs.zsh.ohMyZsh.enable and kubectl in systemPackages, sourcing the generated /etc/zshenv and /etc/zshrc registers the kubectl completion (_comps[kubectl]=_kubectl) after oh-my-zsh init. It could not be reproduced in 2020 either.
+
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
