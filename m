@@ -1,67 +1,52 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pflogsumm: 1.1.3 -> 1.3.0
-Date: Fri, 25 Dec 2026 19:47:27 +0000
-Message-ID: <607355.patch.d81ebbb194f4@nixpkgs.nixlore.dev>
-In-Reply-To: <607355@nixpkgs.nixlore.dev>
-References: <607355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pies: 1.8 -> 1.9
+Date: Mon, 07 Dec 2026 21:50:53 +0000
+Message-ID: <598960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607355/commits/d81ebbb194f4e1e219be376344bb32329d2fc475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598960
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261207215053.ePG_1MICJhamtT8w5Q_pB5Dc7xlghoJqT3v6BXTPQ-4@z>
 
 Assisted-by: Claude Code (claude-sonnet-5-6)
----
- pkgs/by-name/pf/pflogsumm/package.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/pf/pflogsumm/package.nix b/pkgs/by-name/pf/pflogsumm/package.nix
-index 96168fc3baa1..1cba6ecc1271 100644
---- a/pkgs/by-name/pf/pflogsumm/package.nix
-+++ b/pkgs/by-name/pf/pflogsumm/package.nix
-@@ -6,18 +6,21 @@
- 
- perlPackages.buildPerlPackage rec {
-   pname = "pflogsumm";
--  version = "1.1.3";
-+  version = "1.3.0";
- 
-   src = fetchurl {
--    url = "https://jimsun.linxnet.com/downloads/pflogsumm-${version}.tar.gz";
--    sha256 = "0hkim9s5f1yg5sfs5048jydhy3sbxafls496wcjk0cggxb113py4";
-+    url = "https://athena.linxnet.com/downloads/pflogsumm-${version}.tar.gz";
-+    hash = "sha256-7fVcBNXwnb2qYsz8FaOa7IVrD76LCHEAddbFMMqbQbo=";
-   };
- 
-   outputs = [
-     "out"
-     "man"
-   ];
--  buildInputs = [ perlPackages.DateCalc ];
-+  buildInputs = with perlPackages; [
-+    ConfigSimple
-+    DateCalc
-+  ];
- 
-   preConfigure = ''
-     touch Makefile.PL
-@@ -26,14 +29,15 @@ perlPackages.buildPerlPackage rec {
- 
-   installPhase = ''
-     mkdir -p "$out/bin"
--    mv "pflogsumm.pl" "$out/bin/pflogsumm"
-+    mv "pflogsumm" "$out/bin/pflogsumm"
- 
-     mkdir -p "$out/share/man/man1"
-     mv "pflogsumm.1" "$out/share/man/man1"
-   '';
- 
-   meta = {
--    homepage = "http://jimsun.linxnet.com/postfix_contrib.html";
-+    homepage = "https://athena.linxnet.com/postfix_contrib.html";
-+    changelog = "https://athena.linxnet.com/downloads/ChangeLog-${version}";
-     maintainers = [ lib.maintainers.kamadorueda ];
-     description = "Postfix activity overview";
-     mainProgram = "pflogsumm";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598960
+base-commit: 5a58e4223f2b67e5e227577aa1f10e51b9e71104
