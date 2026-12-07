@@ -1,26 +1,23 @@
 From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/67] `rocmPackages_10`: package set init for 10.0
-Date: Mon, 07 Dec 2026 13:56:33 +0000
-Message-ID: <598757.rc4826344898@nixpkgs.nixlore.dev>
-In-Reply-To: <598757.patch.f4a98762b06a@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev> <598757.patch.f4a98762b06a@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 13:58:20 +0000
+Message-ID: <598757.rc4826366859@nixpkgs.nixlore.dev>
+In-Reply-To: <598757.patch.7f0ca228b018@nixpkgs.nixlore.dev>
+References: <598757@nixpkgs.nixlore.dev> <598757.patch.7f0ca228b018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4826344898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4826366859
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207135633.ItcW75wK5HopBWIoc8HtwNqrrh4sfsCzfabtMSuJ908@z>
+Message-ID: <20261207135820.iYy6FE6VzFO5ROaxIZyvHtsZqpf7nrUHyousDj1Tz2I@z>
 
-> diff --git a/pkgs/development/rocm-modules/10/rocprofiler-register/default.nix b/pkgs/development/rocm-modules/10/rocprofiler-register/default.nix
-> @@ -12,48 +12,24 @@
->    cmake,
->    clang,
->    python3Packages,
-> -  fetchpatch,
->  }:
->  
->  stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/rocm-modules/10/rocsolver/default.nix b/pkgs/development/rocm-modules/10/rocsolver/default.nix
+> @@ -15,29 +15,14 @@
+>    lapack-reference,
+>    buildTests ? false,
+>    buildBenchmarks ? false,
+> -  gpuTargets ? (
 
-Package continues to require surgery. This time largely in the testing code I overlooked during the 7.2.4 upgrade.
+Dropped to let configure step do the testing and avoid needing to update this list each update.
