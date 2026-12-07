@@ -1,52 +1,32 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] epson-escpr: 1.8.6-1 -> 1.8.10
-Date: Mon, 07 Dec 2026 21:50:08 +0000
-Message-ID: <598952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] epson-escpr: add kamadorueda to maintainers
+Date: Mon, 07 Dec 2026 21:50:09 +0000
+Message-ID: <598952.patch.a55ec2b0ef2b@nixpkgs.nixlore.dev>
+In-Reply-To: <598952@nixpkgs.nixlore.dev>
+References: <598952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598952/commits/a55ec2b0ef2bb652413b926a9bd8ae70f7f15df8
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207215008.qUm4HOlzdHUn2e8j8Ml0hXmRrUwLtuALQfVS7Jmn1zM@z>
 
 Assisted-by: Claude Code (claude-sonnet-5-6)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598952
-base-commit: 2df9f8ae8e155fe62261fb0134d4fb440530d5e8
+ pkgs/by-name/ep/epson-escpr/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ep/epson-escpr/package.nix b/pkgs/by-name/ep/epson-escpr/package.nix
+index a4b0696ee40a..e087f4a80e3d 100644
+--- a/pkgs/by-name/ep/epson-escpr/package.nix
++++ b/pkgs/by-name/ep/epson-escpr/package.nix
+@@ -73,7 +73,7 @@ stdenv.mkDerivation {
+           nssmdns4 = true;
+         };'';
+     license = lib.licenses.gpl3Plus;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ kamadorueda ];
+     platforms = lib.platforms.linux;
+   };
+ }
