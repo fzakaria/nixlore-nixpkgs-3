@@ -1,31 +1,38 @@
-From: "Jonas de Faria Alves" <jonasfa@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/77] android-cli: improve passthru.updateScript
-Date: Mon, 07 Dec 2026 12:51:30 +0000
-Message-ID: <598753.patch.a73821b1a9ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/77] postgresqlPackages.pgvector: 0.8.7 -> 1.0.0
+Date: Mon, 07 Dec 2026 12:51:31 +0000
+Message-ID: <598753.patch.f2a164fb0390@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/a73821b1a9ecf910f8d04ad178f7d4fca173f75d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/f2a164fb0390c67a1a13e98480ba4334ce226df5
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/android-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/sql/postgresql/ext/pgvector.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/an/android-cli/package.nix b/pkgs/by-name/an/android-cli/package.nix
-index c69c9b8e5618..a398a8af4d21 100644
---- a/pkgs/by-name/an/android-cli/package.nix
-+++ b/pkgs/by-name/an/android-cli/package.nix
-@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
-       #!/usr/bin/env nix-shell
-       #!nix-shell -i bash -p curl gnugrep coreutils common-updater-scripts
-       set -eu -o pipefail
--      latestVersion="$(curl -sS https://developer.android.com/tools/agents/android-cli/release-notes.md.txt | grep -E "^## Version" | head -n1 | cut -d' ' -f3 | cut -d- -f3-)"
-+      latestVersion="$(curl -sS https://dl.google.com/android/cli/latest/linux_x86_64/METADATA | grep "^version=" | cut -d'=' -f2)"
-       for platform in ${toString finalAttrs.meta.platforms}; do
-         update-source-version android-cli "$latestVersion" --ignore-same-version --source-key=passthru.platformData.$platform
-       done
+diff --git a/pkgs/servers/sql/postgresql/ext/pgvector.nix b/pkgs/servers/sql/postgresql/ext/pgvector.nix
+index 5d85d90fab2f..0d9ae1f3c70a 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgvector.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgvector.nix
+@@ -7,13 +7,13 @@
+ 
+ postgresqlBuildExtension (finalAttrs: {
+   pname = "pgvector";
+-  version = "0.8.7";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pgvector";
+     repo = "pgvector";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-YYXz8zqiuqYWpJwImAhMry/QTLHKOP5MzuY0Of+aflc=";
++    hash = "sha256-2Sg2nO76JnVFho3TVLmmLsHKCB4uZh7+FlL1Otw+kyw=";
+   };
+ 
+   meta = {
