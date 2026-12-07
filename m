@@ -1,28 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fido2-manage: 0-unstable-2025-06-06 -> 0.2.3
-Date: Sun, 06 Dec 2026 21:45:39 +0000
-Message-ID: <598263.rc4819017068@nixpkgs.nixlore.dev>
-In-Reply-To: <598263.patch.167cf602fc76@nixpkgs.nixlore.dev>
-References: <598263@nixpkgs.nixlore.dev> <598263.patch.167cf602fc76@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 10:56:54 +0000
+Message-ID: <598263.c7479814311@nixpkgs.nixlore.dev>
+In-Reply-To: <598263@nixpkgs.nixlore.dev>
+References: <598263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598263#discussion_r4819017068
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598263#issuecomment-7479814311
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206214539.QsUDQ9jOuQzMj-q9DxtOi9e4CAX7RYIage_32yI91i8@z>
+Message-ID: <20261207105654.1pQ9jAc7Z9K3yw1KqnO4QheMy_XyrMyiABzR4AzMVho@z>
 
-> diff --git a/pkgs/by-name/fi/fido2-manage/package.nix b/pkgs/by-name/fi/fido2-manage/package.nix
-> @@ -2,137 +2,277 @@
-> [...]
-> +      hash = "sha256-NluGnAYCvRUWDoD7NUIxuLjK11rHEydUh00DSYSAFzY=";
-> +    };
-> +
-> +    # Upstream applies this with `git apply --ignore-whitespace`; keep the
-> +    # same leniency since some hunks were authored against a worktree.
-> +    postPatch = ''
-> +      patch -p1 --batch --ignore-whitespace < ${./libfido2-token2.patch}
-> +    '';
-
-if this is an upstream patch, why do we vendor it then?
+@SuperSandro2000 thank you for the input (fixed now)
