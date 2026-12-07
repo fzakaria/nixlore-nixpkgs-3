@@ -1,59 +1,58 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] buildtorrent: 0.8 -> 0.9.1
-Date: Mon, 07 Dec 2026 21:50:01 +0000
-Message-ID: <598949.patch.bbfecf2b57fa@nixpkgs.nixlore.dev>
-In-Reply-To: <598949@nixpkgs.nixlore.dev>
-References: <598949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] epson-escpr: 1.8.6-1 -> 1.8.10
+Date: Mon, 07 Dec 2026 21:50:08 +0000
+Message-ID: <598952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598949/commits/bbfecf2b57fa78d7b5fb4fa6b1e51099c747f9f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598952
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261207215008.VPRHzqFMfw-x_LdOKtJ2j_vAoTm3QbhccBWliGyZSu0@z>
 
-Assisted-by: Claude Code
+Update epson-escpr from 1.8.6-1 to 1.8.10, and add myself as maintainer.
+
+- Upstream now only publishes the source as a src.rpm that contains the tarball, so unpack it.
+
+`nixpkgs-review rev` on master eb3093525: 1 package built, 0 failed (x86_64-linux).
+
+This change was prepared with help from an AI assistant (Claude Code); I reviewed and tested it.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/bu/buildtorrent/package.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/bu/buildtorrent/package.nix b/pkgs/by-name/bu/buildtorrent/package.nix
-index abf7388fb90c..ba792a66ccab 100644
---- a/pkgs/by-name/bu/buildtorrent/package.nix
-+++ b/pkgs/by-name/bu/buildtorrent/package.nix
-@@ -2,21 +2,30 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  versionCheckHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "buildtorrent";
--  version = "0.8";
-+  version = "0.9.1";
- 
-   src = fetchurl {
--    url = "https://mathr.co.uk/blog/code/buildtorrent-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-6OJ2R72ziHOsVw1GwalompKwG7Z/WQidHN0IeE9wUtA=";
-+    url = "https://mathr.co.uk/web/buildtorrent/buildtorrent-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-ynsjFdv9sJj2CK9VbrgN6I+YmurhjknxBa21sPa3KTc=";
-   };
- 
-+  # versionsort is GNU-only; without _GNU_SOURCE upstream falls back to alpha sort
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace buildtorrent.c --replace-fail "#define _GNU_SOURCE" ""
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   meta = {
-     description = "Simple commandline torrent creator";
--    homepage = "https://mathr.co.uk/blog/torrent.html";
--    license = lib.licenses.gpl3Plus;
-+    homepage = "https://mathr.co.uk/web/buildtorrent.html";
-+    license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [ kamadorueda ];
-     platforms = lib.platforms.all;
-     mainProgram = "buildtorrent";
+GitHub: https://github.com/NixOS/nixpkgs/pull/598952
+base-commit: cdaea047fcab9e534ffff5011e32872ec500665d
