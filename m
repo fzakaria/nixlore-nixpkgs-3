@@ -1,43 +1,52 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/77] python3Packages.pypdf: 7.3.1 -> 7.4.0
-Date: Mon, 07 Dec 2026 12:51:06 +0000
-Message-ID: <598753.patch.fa209fd1b2d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/77] ktailctl: migrate to fetchGoModules
+Date: Mon, 07 Dec 2026 12:51:07 +0000
+Message-ID: <598753.patch.c9422a0c9c4d@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/fa209fd1b2d05e92ced9e489a8062931b17e9823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/c9422a0c9c4d1a6143e59126a7e00a5200a97826
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/py-pdf/pypdf/compare/7.3.1...7.4.0
-
-Changelog: https://github.com/py-pdf/pypdf/blob/7.4.0/CHANGELOG.md
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/development/python-modules/pypdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/kt/ktailctl/package.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index b940bcca2cc1..b3be6960a98a 100644
---- a/pkgs/development/python-modules/pypdf/default.nix
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -26,7 +26,7 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "pypdf";
--  version = "7.3.1";
-+  version = "7.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
-     tag = finalAttrs.version;
-     # fetch sample files used in tests
-     fetchSubmodules = true;
--    hash = "sha256-vOxOAF+U5I0xUosaOom9nQxO4qqjVLy4uyzRH9trh08=";
-+    hash = "sha256-Ps+dbIDkloQbt84XnCN77AvBz0G8164stRE8lociELE=";
+diff --git a/pkgs/by-name/kt/ktailctl/package.nix b/pkgs/by-name/kt/ktailctl/package.nix
+index aa88c8d1218b..3d4ad6a99135 100644
+--- a/pkgs/by-name/kt/ktailctl/package.nix
++++ b/pkgs/by-name/kt/ktailctl/package.nix
+@@ -1,7 +1,7 @@
+ {
+-  buildGo127Module,
+   cmake,
+   fetchFromGitHub,
++  fetchGoModules,
+   git,
+   go_1_27,
+   lib,
+@@ -22,13 +22,12 @@ let
+     hash = "sha256-MZlzzMy1unm3xWtkJhMBy3rE7g1dAUEBPk4CA/VpchM=";
    };
  
-   outputs = [
+-  goModules =
+-    (buildGo127Module {
+-      pname = "ktailctl-go-wrapper";
+-      inherit src version;
+-      modRoot = "src/tailscale/wrapper";
+-      vendorHash = "sha256-MnaVaQ2rJDH2EwiuAJms+KdMde4T/js2Q8ktvDNYExg=";
+-    }).goModules;
++  goModules = fetchGoModules {
++    pname = "ktailctl-go-wrapper";
++    inherit src version;
++    modRoot = "src/tailscale/wrapper";
++    hash = "sha256-MnaVaQ2rJDH2EwiuAJms+KdMde4T/js2Q8ktvDNYExg=";
++  };
+ in
+ stdenv.mkDerivation {
+   pname = "ktailctl";
