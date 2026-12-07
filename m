@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/48] mani: 0.33.0 -> 0.35.1
-Date: Mon, 07 Dec 2026 12:51:34 +0000
-Message-ID: <598753.patch.be8e2b1dc504@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/48] sideband: use default python3
+Date: Mon, 07 Dec 2026 12:51:35 +0000
+Message-ID: <598753.patch.ccc7844de7de@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/be8e2b1dc5049098748292d94ea3a11fb40e8aed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/ccc7844de7ded9edb60a8650ae90b6767427ecdc
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mani/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/si/sideband/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mani/package.nix b/pkgs/by-name/ma/mani/package.nix
-index e862581b3a45..a96929e6983f 100644
---- a/pkgs/by-name/ma/mani/package.nix
-+++ b/pkgs/by-name/ma/mani/package.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/by-name/si/sideband/package.nix b/pkgs/by-name/si/sideband/package.nix
+index 0022730677d5..a6641a08e2e7 100644
+--- a/pkgs/by-name/si/sideband/package.nix
++++ b/pkgs/by-name/si/sideband/package.nix
+@@ -1,11 +1,11 @@
+ {
+   lib,
+-  python313Packages, # Require a working version of Kivy, which is not yet working with Python 3.14
++  python3Packages,
+   fetchFromGitHub,
+   versionCheckHook,
+ }:
  
- buildGoModule (finalAttrs: {
-   pname = "mani";
--  version = "0.33.0";
-+  version = "0.35.1";
+-python313Packages.buildPythonApplication (finalAttrs: {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "sideband";
+   version = "2.3.2";
+   pyproject = true;
+@@ -31,12 +31,12 @@ python313Packages.buildPythonApplication (finalAttrs: {
+         ${finalAttrs.version}
+   '';
  
-   src = fetchFromGitHub {
-     owner = "alajmo";
-     repo = "mani";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-VZvkgqqPfSxTDDFm/JmWMFBXXitHRRZ4h9833MdLxGY=";
-+    sha256 = "sha256-CnnhaielLlDU0yg7WH4/9nu+aM2/W3rqVi9J17pNCBk=";
-   };
+-  build-system = with python313Packages; [
++  build-system = with python3Packages; [
+     setuptools
+   ];
  
--  vendorHash = "sha256-pOqnNT6ON08WvJcBb0AL6vVCPjUKII2fEi/cSILmdKg=";
-+  vendorHash = "sha256-Cq24FnP59COpBZQZwsSNZvLJZv7u68Cmaj/hhpKiYp4=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+   dependencies =
+-    with python313Packages;
++    with python3Packages;
+     [
+       audioop-lts
+       beautifulsoup4
