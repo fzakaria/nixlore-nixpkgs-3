@@ -1,235 +1,78 @@
 From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/67] rocmPackages_10: remove extra string interpolations, use cmakeBool
-Date: Mon, 07 Dec 2026 13:05:48 +0000
-Message-ID: <598757.patch.3ae6b4a55f48@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/67] rocmPackages_10: add back several architectures
+Date: Mon, 07 Dec 2026 13:05:49 +0000
+Message-ID: <598757.patch.4b6c3e5ae49f@nixpkgs.nixlore.dev>
 In-Reply-To: <598757@nixpkgs.nixlore.dev>
 References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/3ae6b4a55f487498229cc1c8a397e0bf8c283165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/4b6c3e5ae49feee1c2147c72bc150f1e409d250f
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207130548.QqJpcwpBf1WbMpqSgyWFqofhheV2Yx6W4294da-I6XA@z>
+Message-ID: <20261207130549.CebrIheiZFf6FHxrEk9psnYW4ekDYCe-aZXu6Z1toio@z>
 
 Notes:
-- limited changes to flags already being updated, this is not a full
-  modernizing cmake flags change.
----
- .../rocm-modules/10/aotriton/default.nix       |  2 +-
- .../rocm-modules/10/composable_kernel/base.nix | 18 +++++++++---------
- .../rocm-modules/10/hipblaslt/default.nix      |  2 +-
- .../rocm-modules/10/hipfile/default.nix        |  2 +-
- .../rocm-modules/10/hipsolver/default.nix      | 12 ++++++------
- .../rocm-modules/10/hipsparselt/default.nix    |  2 +-
- .../rocm-modules/10/miopen/default.nix         |  8 +++-----
- .../rocm-modules/10/rocmlir/default.nix        |  2 +-
- .../rocm-modules/10/rocshmem/default.nix       |  2 +-
- .../rocm-modules/10/tensile/default.nix        |  2 +-
- 10 files changed, 25 insertions(+), 27 deletions(-)
+- therock builds these targets while they are outside the official
+  compatability matrix
+- missed removing 1010 completely (still in the generic list) that was
+  a bug
 
-diff --git a/pkgs/development/rocm-modules/10/aotriton/default.nix b/pkgs/development/rocm-modules/10/aotriton/default.nix
-index 9576d8d2cbfa..9b5c5cb23186 100644
---- a/pkgs/development/rocm-modules/10/aotriton/default.nix
-+++ b/pkgs/development/rocm-modules/10/aotriton/default.nix
-@@ -95,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   env = {
-     AOTRITON_CI_SUPPLIED_SHA1 = finalAttrs.version;
--    ROCM_PATH = "${clr}";
-+    ROCM_PATH = clr.outPath;
-     CFLAGS = "-w -g1 -gz -Wno-c++11-narrowing";
-     CXXFLAGS = finalAttrs.env.CFLAGS;
-     TRITON_STORE_BINARY_ONLY = 1; # reduce triton disk space usage
+See:
+https://github.com/ROCm/TheRock/blob/therock-10.0/SUPPORTED_GPUS.md
+https://rocm.docs.amd.com/en/docs-10.0.0/compatibility/compatibility-matrix.html
+---
+ pkgs/development/rocm-modules/10/clr/default.nix     | 12 ++++++------
+ .../rocm-modules/10/composable_kernel/base.nix       |  3 +++
+ 2 files changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/rocm-modules/10/clr/default.nix b/pkgs/development/rocm-modules/10/clr/default.nix
+index bf3f634303ce..7da3c7b98fd4 100644
+--- a/pkgs/development/rocm-modules/10/clr/default.nix
++++ b/pkgs/development/rocm-modules/10/clr/default.nix
+@@ -244,24 +244,24 @@ stdenv.mkDerivation (finalAttrs: {
+     # All known and valid general GPU targets
+     # We cannot use this for each ROCm library, as each defines their own supported targets
+     # See:
+-    # https://rocm.docs.amd.com/en/docs-10.0.0/compatibility/compatibility-matrix.html?fam=instinct&gpu=amd-instinct-mi355x&os=ubuntu&gfx=gfx950
+-    # https://github.com/ROCm/rocm-docs/blob/docs/10.0.0/docs/data/gpus.yaml
++    # https://github.com/ROCm/TheRock/blob/therock-10.0/SUPPORTED_GPUS.md (reference list used)
++    # https://rocm.docs.amd.com/en/docs-10.0.0/compatibility/compatibility-matrix.html (official support)
+     gpuTargets = lib.forEach [
+       # "9-generic" # can handle all Vega variants
+-      # "900" # MI25, Vega 56/64
++      "900" # MI25, Vega 56/64
+       # "902" # Vega 8
+       # "909" # Renoir Vega APU
+       # "90c" # Renoir Vega APU
+       # Past this point cards need their own kernels for perf despite gfx9-generic compat
+-      #"906" # MI50/60, Radeon VII - adds dot product & mixed precision FMA ops
+-      #"908" # MI100 - adds MFMA (matrix fused multiply-add) ops
++      "906" # MI50/60, Radeon VII - adds dot product & mixed precision FMA ops
++      "908" # MI100 - adds MFMA (matrix fused multiply-add) ops
+       "90a" # MI210/MI250 - additional MFMA variants
+       # "9-4-generic" - since only 942 is valid for 6.4 target it directly
+       # 940/1 - never released publicly, maybe HPE cray specific MI3xx?
+       "942" # MI300A/X, MI325X
+       "950" # MI350X, MI355X
+       # "10-1-generic" # fine for all RDNA1 cards
+-      #"1010"
++      "1010"
+       # "10-3-generic"
+       "1030" # W6800, various Radeon cards
+       # 1100 through 1103 = RDNA3
 diff --git a/pkgs/development/rocm-modules/10/composable_kernel/base.nix b/pkgs/development/rocm-modules/10/composable_kernel/base.nix
-index d5ac32e5185a..4655df123496 100644
+index 4655df123496..3c7c34fb0a21 100644
 --- a/pkgs/development/rocm-modules/10/composable_kernel/base.nix
 +++ b/pkgs/development/rocm-modules/10/composable_kernel/base.nix
-@@ -111,11 +111,11 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
-     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
-     (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
--    (lib.cmakeFeature "BUILD_DEV" "OFF")
--    (lib.cmakeFeature "BUILD_MHA_LIB" "ON")
--    (lib.cmakeFeature "ROCM_PATH" "${clr}")
--    (lib.cmakeFeature "ENABLE_CLANG_CPP_CHECKS" "OFF")
--    (lib.cmakeFeature "CMAKE_HIP_COMPILER_ROCM_ROOT" "${clr}")
-+    (lib.cmakeBool "BUILD_DEV" false)
-+    (lib.cmakeBool "BUILD_MHA_LIB" true)
-+    (lib.cmakeFeature "ROCM_PATH" clr.outPath)
-+    (lib.cmakeBool "ENABLE_CLANG_CPP_CHECKS" false)
-+    (lib.cmakeFeature "CMAKE_HIP_COMPILER_ROCM_ROOT" clr.outPath)
- 
-     # FP8 can build for 908/90a but very slow build
-     # and produces unusably slow kernels that are huge
-@@ -132,12 +132,12 @@ stdenv.mkDerivation (finalAttrs: {
-     # per readme this is required if archs are dissimilar
-     # In rocm-6.3.x not setting any arch flag worked
-     # but setting dissimilar arches always failed
--    (lib.cmakeFeature "GPU_ARCHS" "${lib.concatStringsSep ";" gpuTargets}")
-+    (lib.cmakeFeature "GPU_ARCHS" (lib.concatStringsSep ";" gpuTargets))
-   ]
-   ++ lib.optionals (buildTests || buildExamples) [
-     # Flags required for tests to build
--    (lib.cmakeFeature "GPU_TARGETS" "${lib.concatStringsSep ";" gpuTargets}")
--    (lib.cmakeFeature "MIOPEN_REQ_LIBS_ONLY" "OFF")
-+    (lib.cmakeFeature "GPU_TARGETS" (lib.concatStringsSep ";" gpuTargets))
-+    (lib.cmakeBool "MIOPEN_REQ_LIBS_ONLY" false)
- 
-     # make sure not to build the expensive target
-     (lib.cmakeBool "BUILD_MHA_LIB" false)
-@@ -146,7 +146,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "BUILD_CK_TILE_ENGINE_TESTS" true)
-   ]
-   ++ lib.optionals buildTests [
--    (lib.cmakeFeature "BUILD_TESTING" "ON")
-+    (lib.cmakeBool "BUILD_TESTING" true)
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_GTEST" "googletest-src")
-   ];
- 
-diff --git a/pkgs/development/rocm-modules/10/hipblaslt/default.nix b/pkgs/development/rocm-modules/10/hipblaslt/default.nix
-index 38b5817e9879..799cde12f10d 100644
---- a/pkgs/development/rocm-modules/10/hipblaslt/default.nix
-+++ b/pkgs/development/rocm-modules/10/hipblaslt/default.nix
-@@ -111,7 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
-   env.CXX = compiler;
-   env.CFLAGS = cFlags;
-   env.CXXFLAGS = cFlags;
--  env.ROCM_PATH = "${clr}";
-+  env.ROCM_PATH = clr.outPath;
-   env.TENSILE_ROCM_ASSEMBLER_PATH = lib.getExe' clr "amdclang++";
-   env.TENSILE_GEN_ASSEMBLY_TOOLCHAIN = lib.getExe' clr "amdclang++";
-   env.LD_PRELOAD = "${jemalloc}/lib/libjemalloc.so";
-diff --git a/pkgs/development/rocm-modules/10/hipfile/default.nix b/pkgs/development/rocm-modules/10/hipfile/default.nix
-index e238759a181e..c6303e58a573 100644
---- a/pkgs/development/rocm-modules/10/hipfile/default.nix
-+++ b/pkgs/development/rocm-modules/10/hipfile/default.nix
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   env.CXXFLAGS = "-I${util-linuxMinimal.dev}/include";
-   cmakeFlags = [
--    (lib.cmakeFeature "ROCM_PATH" "${clr}")
-+    (lib.cmakeFeature "ROCM_PATH" clr.outPath)
-   ];
- 
-   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-diff --git a/pkgs/development/rocm-modules/10/hipsolver/default.nix b/pkgs/development/rocm-modules/10/hipsolver/default.nix
-index 4c2e40668a11..05a883a51679 100644
---- a/pkgs/development/rocm-modules/10/hipsolver/default.nix
-+++ b/pkgs/development/rocm-modules/10/hipsolver/default.nix
-@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   env = lib.optionalAttrs buildTests {
-     # fix missing includes in tests
--    ROCM_PATH = "${clr}";
-+    ROCM_PATH = clr.outPath;
-     CFLAGS = "-isystem ${clr}/include";
-     CXXFLAGS = "-isystem ${clr}/include";
-   };
-@@ -88,17 +88,17 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
-     (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
-     # use system lapack
--    (lib.cmakeFeature "HIPSOLVER_INTERNAL_LAPACK_BUILD" "OFF")
--    (lib.cmakeFeature "HIPSOLVER_FIND_PACKAGE_LAPACK_CONFIG" "OFF")
-+    (lib.cmakeBool "HIPSOLVER_INTERNAL_LAPACK_BUILD" false)
-+    (lib.cmakeBool "HIPSOLVER_FIND_PACKAGE_LAPACK_CONFIG" false)
-   ]
-   ++ lib.optionals buildTests [
--    (lib.cmakeFeature "BUILD_CLIENTS_TESTS" "ON")
-+    (lib.cmakeBool "BUILD_CLIENTS_TESTS" true)
-   ]
-   ++ lib.optionals buildBenchmarks [
--    (lib.cmakeFeature "BUILD_CLIENTS_BENCHMARKS" "ON")
-+    (lib.cmakeBool "BUILD_CLIENTS_BENCHMARKS" true)
-   ]
-   ++ lib.optionals buildSamples [
--    (lib.cmakeFeature "BUILD_CLIENTS_SAMPLES" "ON")
-+    (lib.cmakeBool "BUILD_CLIENTS_SAMPLES" true)
-   ];
- 
-   postInstall =
-diff --git a/pkgs/development/rocm-modules/10/hipsparselt/default.nix b/pkgs/development/rocm-modules/10/hipsparselt/default.nix
-index 2480d9ce39b8..9c1ac851d204 100644
---- a/pkgs/development/rocm-modules/10/hipsparselt/default.nix
-+++ b/pkgs/development/rocm-modules/10/hipsparselt/default.nix
-@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   env.CXX = compiler;
--  env.ROCM_PATH = "${clr}";
-+  env.ROCM_PATH = clr.outPath;
-   env.TENSILE_ROCM_ASSEMBLER_PATH = lib.getExe' clr "amdclang++";
-   env.TENSILE_GEN_ASSEMBLY_TOOLCHAIN = lib.getExe' clr "amdclang++";
-   requiredSystemFeatures = [ "big-parallel" ];
-diff --git a/pkgs/development/rocm-modules/10/miopen/default.nix b/pkgs/development/rocm-modules/10/miopen/default.nix
-index 3dc7e06c8b58..ca6454a4a1ed 100644
---- a/pkgs/development/rocm-modules/10/miopen/default.nix
-+++ b/pkgs/development/rocm-modules/10/miopen/default.nix
-@@ -204,8 +204,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   cmakeFlags = [
--    (lib.cmakeFeature "GPU_TARGETS" "${lib.concatStringsSep ";" supportedTargets}")
--    (lib.cmakeFeature "GPU_ARCHS" "${lib.concatStringsSep ";" supportedTargets}")
-+    (lib.cmakeFeature "GPU_TARGETS" (lib.concatStringsSep ";" supportedTargets))
-+    (lib.cmakeFeature "GPU_ARCHS" (lib.concatStringsSep ";" supportedTargets))
-     (lib.cmakeFeature "CMAKE_VERBOSE_MAKEFILE" "ON")
-     (lib.cmakeFeature "CMAKE_MODULE_PATH" "${clr}/hip/cmake")
- 
-@@ -214,14 +214,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     (lib.cmakeFeature "CMAKE_C_COMPILER" "amdclang")
-     (lib.cmakeFeature "CMAKE_CXX_COMPILER" "amdclang++")
--    (lib.cmakeFeature "ROCM_PATH" "${clr}")
--    (lib.cmakeFeature "HIP_ROOT_DIR" "${clr}")
-+    (lib.cmakeFeature "ROCM_PATH" clr.outPath)
-     (lib.cmakeBool "MIOPEN_USE_ROCBLAS" true)
-     (lib.cmakeBool "MIOPEN_USE_HIPBLASLT" true)
-     (lib.cmakeBool "MIOPEN_USE_COMPOSABLEKERNEL" withComposableKernel)
-     (lib.cmakeBool "MIOPEN_USE_HIPRTC" true)
-     (lib.cmakeBool "MIOPEN_USE_COMGR" true)
--    (lib.cmakeFeature "CMAKE_HIP_COMPILER_ROCM_ROOT" "${clr}")
-     # Manually define CMAKE_INSTALL_<DIR>
-     # See: https://github.com/NixOS/nixpkgs/pull/197838
-     (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
-diff --git a/pkgs/development/rocm-modules/10/rocmlir/default.nix b/pkgs/development/rocm-modules/10/rocmlir/default.nix
-index cc3218a79848..e1d333e8bbc2 100644
---- a/pkgs/development/rocm-modules/10/rocmlir/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocmlir/default.nix
-@@ -91,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "LLVM_ENABLE_ZLIB" "FORCE_ON")
-     (lib.cmakeBool "LLVM_ENABLE_LIBCXX" true)
-     (lib.cmakeBool "LLVM_ENABLE_TERMINFO" true)
--    (lib.cmakeFeature "ROCM_PATH" "${clr}")
-+    (lib.cmakeFeature "ROCM_PATH" clr.outPath)
-     # Manually define CMAKE_INSTALL_<DIR>
-     # See: https://github.com/NixOS/nixpkgs/pull/197838
-     (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
-diff --git a/pkgs/development/rocm-modules/10/rocshmem/default.nix b/pkgs/development/rocm-modules/10/rocshmem/default.nix
-index fbe51b12a7a6..b37826d6ee7d 100644
---- a/pkgs/development/rocm-modules/10/rocshmem/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocshmem/default.nix
-@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "CMAKE_POSITION_INDEPENDENT_CODE" true)
-     (lib.cmakeFeature "CMAKE_CXX_COMPILER" "hipcc")
-     (lib.cmakeFeature "ROCM_VERSION" rocm-core.ROCM_LIBPATCH_VERSION)
--    (lib.cmakeFeature "ROCM_PATH" "${rocm-path}")
-+    (lib.cmakeFeature "ROCM_PATH" rocm-path.outPath)
-     (lib.cmakeBool "USE_IPC" true)
-     (lib.cmakeBool "USE_RO" useReverseOffload)
-     (lib.cmakeBool "USE_SINGLE_NODE" (!useMpi))
-diff --git a/pkgs/development/rocm-modules/10/tensile/default.nix b/pkgs/development/rocm-modules/10/tensile/default.nix
-index 99e8e2d33342..915d1ea8f601 100644
---- a/pkgs/development/rocm-modules/10/tensile/default.nix
-+++ b/pkgs/development/rocm-modules/10/tensile/default.nix
-@@ -79,7 +79,7 @@ buildPythonPackage (finalAttrs: {
- 
-   env = {
-     dontCheckPythonMetadata = true;
--    ROCM_PATH = "${clr}";
-+    ROCM_PATH = clr.outPath;
-   };
- 
-   pythonImportsCheck = [ "Tensile" ];
+@@ -23,6 +23,9 @@
+   dlKernels ? false,
+   gpuTargets ? (
+     clr.localGpuTargets or [
++      "gfx900"
++      "gfx906"
++      "gfx908"
+       "gfx90a"
+       "gfx942"
+       "gfx950"
