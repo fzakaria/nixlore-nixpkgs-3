@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation request: FHS
-Date: Sun, 02 Aug 2026 00:08:09 +0000
-Message-ID: <83791.c5154116390@nixpkgs.nixlore.dev>
-In-Reply-To: <83791@nixpkgs.nixlore.dev>
-References: <83791@nixpkgs.nixlore.dev>
+Subject: Re: starting multiple x sessions
+Date: Mon, 07 Dec 2026 22:17:19 +0000
+Message-ID: <83646.c7497879915@nixpkgs.nixlore.dev>
+In-Reply-To: <83646@nixpkgs.nixlore.dev>
+References: <83646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83791#issuecomment-5154116390
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83646#issuecomment-7497879915
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+The reporter struck through the description and found a solution, see this [comment](https://github.com/NixOS/nixpkgs/issues/83646#issuecomment-618907517): SDDM handles several sessions through user switching. A maintainer asked what was left in 2021 ([comment](https://github.com/NixOS/nixpkgs/issues/83646#issuecomment-824338220)) and got no reply.
 
-https://discourse.nixos.org/t/gitconfig-not-used-in-vscodium-fhs/77340/4
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
