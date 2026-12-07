@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "imikado" <imikado@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/48] hydra-check: 2.1.0 -> 2.1.1
-Date: Mon, 07 Dec 2026 12:51:40 +0000
-Message-ID: <598753.patch.be5ac867dea3@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/48] godot: use .NET 10 SDK for 4.8+
+Date: Mon, 07 Dec 2026 12:51:41 +0000
+Message-ID: <598753.patch.70e27ac2394e@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/be5ac867dea327a0d5e9db6fa764516e0114d110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/70e27ac2394ed9b8670c2c2dbafb396b1eca2edb
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/hy/hydra-check/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/godot/common.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/hy/hydra-check/package.nix b/pkgs/by-name/hy/hydra-check/package.nix
-index 6c0b31227fc2..1f87062b5081 100644
---- a/pkgs/by-name/hy/hydra-check/package.nix
-+++ b/pkgs/by-name/hy/hydra-check/package.nix
-@@ -14,16 +14,16 @@
+diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
+index 60247f87622f..d2dffb51ce67 100644
+--- a/pkgs/development/tools/godot/common.nix
++++ b/pkgs/development/tools/godot/common.nix
+@@ -95,8 +95,20 @@ let
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hydra-check";
--  version = "2.1.0";
-+  version = "2.1.1";
+   arch = stdenv.hostPlatform.linuxArch;
  
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "hydra-check";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5nZnY/EA5SF3KNZbsvNGn77cOgEZsBpxBJwiREyF/fE=";
-+    hash = "sha256-SYpr7uEAw1qMS/1EbVUIk42qYEmfGns76Exu4WC3y2U=";
-   };
+-  dotnet-sdk = if withMono then dotnetCorePackages.sdk_8_0-source else null;
+-  dotnet-sdk_alt = if withMono then dotnetCorePackages.sdk_9_0-source else null;
++  dotnet-sdk =
++    if !withMono then
++      null
++    else if lib.versionAtLeast version "4.8" then
++      dotnetCorePackages.sdk_10_0-source
++    else
++      dotnetCorePackages.sdk_8_0-source;
++  dotnet-sdk_alt =
++    if !withMono then
++      null
++    else if lib.versionAtLeast version "4.8" then
++      dotnetCorePackages.sdk_11_0-source
++    else
++      dotnetCorePackages.sdk_9_0-source;
  
--  cargoHash = "sha256-DN2LSYCR9QL1090C6dt21EOq9aUtZkAvxh4B6KYXPAU=";
-+  cargoHash = "sha256-VcENwqKwE5+CmvfoUZoLhH8y5v5/nNiar7vEsYwH7N8=";
+   dottedVersion = lib.replaceStrings [ "-" ] [ "." ] version + lib.optionalString withMono ".mono";
  
-   nativeBuildInputs = [
-     pkg-config
