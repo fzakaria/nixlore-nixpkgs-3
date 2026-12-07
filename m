@@ -1,46 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.atomic-calendar-revive: 10.3.1 -> 11.0.0
-Date: Fri, 01 Jan 2027 05:20:18 +0000
-Message-ID: <610057.patch.bfd151bb7698@nixpkgs.nixlore.dev>
-In-Reply-To: <610057@nixpkgs.nixlore.dev>
-References: <610057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ultrastar-manager: 2019-04-23 -> 2.4.0; add ulysseszhan to maintainers
+Date: Mon, 07 Dec 2026 12:42:11 +0000
+Message-ID: <598748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610057/commits/bfd151bb7698bf72769b619442c822441c69738d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598748
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261207124211.TnQR4-u72bijHp7q7nCib6DycRxipURbBzd8crxxSuw@z>
+
+Assisted-By: codex / gpt-6.1-sol
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../atomic-calendar-revive/package.nix                      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/atomic-calendar-revive/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/atomic-calendar-revive/package.nix
-index 13d8fc21e5e8..20ab28b7dfbf 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/atomic-calendar-revive/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/atomic-calendar-revive/package.nix
-@@ -15,20 +15,20 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "atomic-calendar-revive";
--  version = "10.3.1";
-+  version = "11.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "totaldebug";
-     repo = "atomic-calendar-revive";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qqEQrbLQU5zhMcDDtg5f9Py4raOSYKCy4uv2omK6eO8=";
-+    hash = "sha256-6Nd0/60fN9fVPTeHS3h7i7/A+N2seVXNdBxAvrwPZcQ=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-RR+QxRJvxd8YXE4Siw4CmUGUC4mrPfstSIkHqoHvldE=";
-+    hash = "sha256-WCiPLr/8L04pbvd160n8u8ZVyDIkgQ8YHIcgrsslwPw=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/598748
+base-commit: d792d517e30db5bbddac0d3bff6ea03db1ab7799
