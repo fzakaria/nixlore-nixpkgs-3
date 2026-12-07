@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "imikado" <imikado@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/77] hydra-check: 2.1.0 -> 2.1.1
-Date: Mon, 07 Dec 2026 12:51:24 +0000
-Message-ID: <598753.patch.5688128b701a@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/77] godot: add dlopen-noted libs to export-bin test
+Date: Mon, 07 Dec 2026 12:51:25 +0000
+Message-ID: <598753.patch.7f22e596d28f@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/5688128b701a94ca67f2ca42351aee1964f4dd41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/7f22e596d28f537c571300e102579ef44b4e9947
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/hy/hydra-check/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/godot/common.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/hy/hydra-check/package.nix b/pkgs/by-name/hy/hydra-check/package.nix
-index 6c0b31227fc2..1f87062b5081 100644
---- a/pkgs/by-name/hy/hydra-check/package.nix
-+++ b/pkgs/by-name/hy/hydra-check/package.nix
-@@ -14,16 +14,16 @@
+diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
+index d2dffb51ce67..b141c8d37956 100644
+--- a/pkgs/development/tools/godot/common.nix
++++ b/pkgs/development/tools/godot/common.nix
+@@ -337,6 +337,14 @@ let
+                     nativeBuildInputs =
+                       prev.nativeBuildInputs or [ ] ++ lib.optional stdenv.hostPlatform.isElf autoPatchelfHook;
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hydra-check";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "hydra-check";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5nZnY/EA5SF3KNZbsvNGn77cOgEZsBpxBJwiREyF/fE=";
-+    hash = "sha256-SYpr7uEAw1qMS/1EbVUIk42qYEmfGns76Exu4WC3y2U=";
-   };
- 
--  cargoHash = "sha256-DN2LSYCR9QL1090C6dt21EOq9aUtZkAvxh4B6KYXPAU=";
-+  cargoHash = "sha256-VcENwqKwE5+CmvfoUZoLhH8y5v5/nNiar7vEsYwH7N8=";
- 
-   nativeBuildInputs = [
-     pkg-config
++                    # libraries listed in the 4.8+ templates' .note.dlopen section
++                    buildInputs =
++                      prev.buildInputs or [ ]
++                      ++ lib.optionals (stdenv.hostPlatform.isLinux && lib.versionAtLeast version "4.8") [
++                        dbus
++                        udev
++                      ];
++
+                     # stripping dlls results in:
+                     # Failed to load System.Private.CoreLib.dll (error code 0x8007000B)
+                     stripExclude = lib.optionals withMono [ "*.dll" ];
