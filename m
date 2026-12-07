@@ -1,73 +1,109 @@
 From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/67] rocmPackages_10.miopen: remove gpuTarget filtering
-Date: Mon, 07 Dec 2026 13:05:52 +0000
-Message-ID: <598757.patch.10a6c1a45181@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/67] rocmPackages_10: fix nix expression issues raised in PR
+Date: Mon, 07 Dec 2026 13:05:53 +0000
+Message-ID: <598757.patch.c0c917467a5f@nixpkgs.nixlore.dev>
 In-Reply-To: <598757@nixpkgs.nixlore.dev>
 References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/10a6c1a45181310dcd3971fdfb6bd29283b9c072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/c0c917467a5f8f946286a6b3e6dcbb8bc427e9bb
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207130552.MK3ralAKR7f49PXJnTTKbR2k1HGIY43krrjcHNfcDKM@z>
 
 ---
- .../rocm-modules/10/miopen/default.nix        | 22 +++----------------
- 1 file changed, 3 insertions(+), 19 deletions(-)
+ .../rocm-modules/10/llvm/default.nix          | 37 ++++++++-----------
+ .../rocm-modules/10/miopen/default.nix        |  1 -
+ .../10/rocprof-compute-viewer/default.nix     |  4 +-
+ 3 files changed, 17 insertions(+), 25 deletions(-)
 
+diff --git a/pkgs/development/rocm-modules/10/llvm/default.nix b/pkgs/development/rocm-modules/10/llvm/default.nix
+index 272d60cd4c3e..ac0b31e96bac 100644
+--- a/pkgs/development/rocm-modules/10/llvm/default.nix
++++ b/pkgs/development/rocm-modules/10/llvm/default.nix
+@@ -292,15 +292,12 @@ let
+ in
+ overrideLlvmPackagesRocm (s: {
+   libllvm = (s.prev.libllvm.override { }).overrideAttrs (old: {
+-    patches =
+-      [ ]
+-      ++ old.patches
+-      ++ [
+-        ./perf-increase-namestring-size.patch
+-        # TODO: consider reapplying "Don't include aliases in RegisterClassInfo::IgnoreCSRForAllocOrder"
+-        # it was reverted as it's a pessimization for non-GPU archs, but this compiler
+-        # is used mostly for amdgpu
+-      ];
++    patches = old.patches ++ [
++      ./perf-increase-namestring-size.patch
++      # TODO: consider reapplying "Don't include aliases in RegisterClassInfo::IgnoreCSRForAllocOrder"
++      # it was reverted as it's a pessimization for non-GPU archs, but this compiler
++      # is used mostly for amdgpu
++    ];
+     dontStrip = profilableStdenv;
+     hardeningDisable = [ "all" ];
+     nativeBuildInputs = old.nativeBuildInputs ++ [ removeReferencesTo ];
+@@ -358,18 +355,15 @@ overrideLlvmPackagesRocm (s: {
+         passthru = old.passthru // {
+           inherit gcc-prefix;
+         };
+-        patches =
+-          [ ]
+-          ++ old.patches
+-          ++ [
+-            # Never add FHS include paths
+-            ./clang-bodge-ignore-systemwide-incls.diff
+-            # Prevents builds timing out if a single compiler invocation is very slow but
+-            # per-arch jobs are completing by ensuring there's terminal output
+-            ./clang-log-jobs.diff
+-            ./opt-offload-compress-on-by-default.patch
+-            ./perf-shorten-gcclib-include-paths.patch
+-          ];
++        patches = old.patches ++ [
++          # Never add FHS include paths
++          ./clang-bodge-ignore-systemwide-incls.diff
++          # Prevents builds timing out if a single compiler invocation is very slow but
++          # per-arch jobs are completing by ensuring there's terminal output
++          ./clang-log-jobs.diff
++          ./opt-offload-compress-on-by-default.patch
++          ./perf-shorten-gcclib-include-paths.patch
++        ];
+         # ROCm 7.2 commits 4dda51261a6 "Replace hostexec with upstream rpc"
+         # and 2ca1509d6d2 "Put the RTL, Back!", added CGEmitEmissaryExec.cpp which
+         # includes ../../openmp/device/include/EmissaryIds.h, breaking
+@@ -455,7 +449,6 @@ overrideLlvmPackagesRocm (s: {
+       isGNU = false;
+     };
+   compiler-rt-libc = s.prev.compiler-rt-libc.overrideAttrs (old: {
+-    patches = [ ] ++ old.patches;
+     meta = old.meta // llvmMeta;
+   });
+   compiler-rt = s.final.compiler-rt-libc;
 diff --git a/pkgs/development/rocm-modules/10/miopen/default.nix b/pkgs/development/rocm-modules/10/miopen/default.nix
-index ca6454a4a1ed..f32d35968fc5 100644
+index f32d35968fc5..3593517470bd 100644
 --- a/pkgs/development/rocm-modules/10/miopen/default.nix
 +++ b/pkgs/development/rocm-modules/10/miopen/default.nix
-@@ -58,21 +58,6 @@ let
-   ];
-   version = "10.0";
+@@ -128,7 +128,6 @@ stdenv.mkDerivation (finalAttrs: {
  
--  # https://github.com/ROCm/rocm-libraries/blob/therock-10.0/projects/miopen/CMakeLists.txt#L729
--  supportedTargets = lib.intersectLists [
--    "gfx803"
--    "gfx900"
--    "gfx906"
--    "gfx908"
--    "gfx90a"
--    "gfx942"
--    "gfx950"
--    "gfx1030"
--    "gfx1100"
--    "gfx1102"
--    "gfx1201"
--  ] gpuTargets;
--
-   latex = lib.optionalAttrs buildDocs (
-     texliveSmall.withPackages (
-       ps: with ps; [
-@@ -113,7 +98,7 @@ let
-     '';
- 
-   kdbs = lib.mapAttrs fetchKdb (
--    lib.filterAttrs (name: _: lib.elem name supportedTargets) (import ./kdbs.nix)
-+    lib.filterAttrs (name: _: lib.elem name gpuTargets) (import ./kdbs.nix)
-   );
- 
-   linkKDBsTo =
-@@ -204,8 +189,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   cmakeFlags = [
--    (lib.cmakeFeature "GPU_TARGETS" (lib.concatStringsSep ";" supportedTargets))
--    (lib.cmakeFeature "GPU_ARCHS" (lib.concatStringsSep ";" supportedTargets))
-+    (lib.cmakeFeature "GPU_TARGETS" (lib.concatStringsSep ";" gpuTargets))
-+    (lib.cmakeFeature "GPU_ARCHS" (lib.concatStringsSep ";" gpuTargets))
-     (lib.cmakeFeature "CMAKE_VERBOSE_MAKEFILE" "ON")
-     (lib.cmakeFeature "CMAKE_MODULE_PATH" "${clr}/hip/cmake")
- 
-@@ -330,7 +315,6 @@ stdenv.mkDerivation (finalAttrs: {
-     miopenTested = miopen.override { buildTests = true; };
+   env = {
+     CFLAGS = cFlags;
+-    ROCM_PATH = clr;
+     CXXFLAGS = cFlags;
+     LD_LIBRARY_PATH = lib.makeLibraryPath [ rocm-runtime ];
    };
-   passthru.updateScript = ./update.sh;
--  passthru.supportedTargets = supportedTargets;
+diff --git a/pkgs/development/rocm-modules/10/rocprof-compute-viewer/default.nix b/pkgs/development/rocm-modules/10/rocprof-compute-viewer/default.nix
+index aae4778d27bb..a5c6c55b5182 100644
+--- a/pkgs/development/rocm-modules/10/rocprof-compute-viewer/default.nix
++++ b/pkgs/development/rocm-modules/10/rocprof-compute-viewer/default.nix
+@@ -50,8 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeFlags = [
+     (lib.cmakeFeature "QT_VERSION_MAJOR" "6")
+     (lib.cmakeBool "RCV_DISABLE_OPENGL" true)
+-    (lib.cmakeFeature "ROCM_PATH" "${rocprof-trace-decoder}")
+-    (lib.cmakeFeature "TRACE_DECODER_ROOT" "${rocprof-trace-decoder}")
++    (lib.cmakeFeature "ROCM_PATH" rocprof-trace-decoder.outPath)
++    (lib.cmakeFeature "TRACE_DECODER_ROOT" rocprof-trace-decoder.outPath)
+   ];
  
-   meta = {
-     description = "Machine intelligence library for ROCm";
+   passthru.updateScript = nix-update-script { };
