@@ -1,42 +1,170 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/48] python3Packages.icalendar-searcher: 1.3.0 -> 1.4.0
-Date: Mon, 07 Dec 2026 12:51:44 +0000
-Message-ID: <598753.patch.d25cd0b636e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/48] Nixos/system: made tmpfiles generator backend switchable
+Date: Mon, 07 Dec 2026 12:51:45 +0000
+Message-ID: <598753.patch.182e45aae91c@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/d25cd0b636e639827e8818a6d9841c479603cf49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/182e45aae91c45b0e42ad9e107681c2585cb211b
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PyCalendar/icalendar-searcher/compare/v1.3.0...v1.4.0
-
-Changelog: https://github.com/PyCalendar/icalendar-searcher/blob/v1.4.0/CHANGELOG.md
 ---
- .../development/python-modules/icalendar-searcher/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../modules/system/boot/systemd/tmpfiles.nix  | 120 +++++++++---------
+ 1 file changed, 62 insertions(+), 58 deletions(-)
 
-diff --git a/pkgs/development/python-modules/icalendar-searcher/default.nix b/pkgs/development/python-modules/icalendar-searcher/default.nix
-index 459ac31a3106..a12552f6bfd3 100644
---- a/pkgs/development/python-modules/icalendar-searcher/default.nix
-+++ b/pkgs/development/python-modules/icalendar-searcher/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "icalendar-searcher";
--  version = "1.3.0";
-+  version = "1.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "PyCalendar";
-     repo = "icalendar-searcher";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FNrc+SQar8vftn2zGtMtQW5Tb9KwELSozt8oO4ogxn0=";
-+    hash = "sha256-p43szMDlLYrfg61yIfor3bAKubNj6HPHIlqoF1v2lM8=";
+diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
+index 69d1628c85f0..21f88e8a0743 100644
+--- a/nixos/modules/system/boot/systemd/tmpfiles.nix
++++ b/nixos/modules/system/boot/systemd/tmpfiles.nix
+@@ -148,6 +148,10 @@ let
+ in
+ {
+   options = {
++    system.tmpfiles.systemd.enable = lib.mkEnableOption "systemd tmpfiles" // {
++      default = true;
++    };
++
+     systemd.tmpfiles.rules = mkOption {
+       type = types.listOf types.str;
+       default = [ ];
+@@ -194,7 +198,7 @@ in
+     };
    };
  
-   build-system = [
+-  config = {
++  config = mkIf config.system.tmpfiles.systemd.enable {
+     warnings =
+       let
+         paths = lib.filter (path: path != null && lib.hasPrefix "/etc/tmpfiles.d/" path) (
+@@ -229,63 +233,6 @@ in
+         ) cfg.settings
+       ));
+ 
+-    systemd.additionalUpstreamSystemUnits = [
+-      "systemd-tmpfiles-clean.service"
+-      "systemd-tmpfiles-clean.timer"
+-      "systemd-tmpfiles-setup-dev-early.service"
+-      "systemd-tmpfiles-setup-dev.service"
+-      "systemd-tmpfiles-setup.service"
+-    ];
+-
+-    systemd.additionalUpstreamUserUnits = [
+-      "systemd-tmpfiles-clean.service"
+-      "systemd-tmpfiles-clean.timer"
+-      "systemd-tmpfiles-setup.service"
+-    ];
+-
+-    # Allow systemd-tmpfiles to be restarted by switch-to-configuration. This
+-    # service is not pulled into the normal boot process. It only exists for
+-    # switch-to-configuration.
+-    #
+-    # This needs to be a separate unit because it does not execute
+-    # systemd-tmpfiles with `--boot` as that is supposed to only be executed
+-    # once at boot time.
+-    #
+-    # Keep this aligned with the upstream `systemd-tmpfiles-setup.service` unit.
+-    systemd.services."systemd-tmpfiles-resetup" = {
+-      description = "Re-setup tmpfiles on a system that is already running.";
+-
+-      requiredBy = [ "sysinit-reactivation.target" ];
+-      after = [
+-        "local-fs.target"
+-        "systemd-sysusers.service"
+-        "systemd-journald.service"
+-      ];
+-      before = [
+-        "sysinit-reactivation.target"
+-        "shutdown.target"
+-      ];
+-      conflicts = [ "shutdown.target" ];
+-      restartTriggers = [ config.environment.etc."tmpfiles.d".source ];
+-
+-      unitConfig.DefaultDependencies = false;
+-
+-      serviceConfig = {
+-        Type = "oneshot";
+-        RemainAfterExit = true;
+-        ExecStart = "systemd-tmpfiles --create --remove --exclude-prefix=/dev";
+-        SuccessExitStatus = "DATAERR CANTCREAT";
+-        ImportCredential = [
+-          "tmpfiles.*"
+-          "loging.motd"
+-          "login.issue"
+-          "network.hosts"
+-          "ssh.authorized_keys.root"
+-        ];
+-        RestrictSUIDSGID = false;
+-      };
+-    };
+-
+     environment.etc = {
+       "tmpfiles.d".source =
+         (pkgs.symlinkJoin {
+@@ -360,6 +307,63 @@ in
+       "R! /etc/shadow.lock                   -    -    -    - -"
+     ];
+ 
++    systemd.additionalUpstreamSystemUnits = [
++      "systemd-tmpfiles-clean.service"
++      "systemd-tmpfiles-clean.timer"
++      "systemd-tmpfiles-setup-dev-early.service"
++      "systemd-tmpfiles-setup-dev.service"
++      "systemd-tmpfiles-setup.service"
++    ];
++
++    systemd.additionalUpstreamUserUnits = [
++      "systemd-tmpfiles-clean.service"
++      "systemd-tmpfiles-clean.timer"
++      "systemd-tmpfiles-setup.service"
++    ];
++
++    # Allow systemd-tmpfiles to be restarted by switch-to-configuration. This
++    # service is not pulled into the normal boot process. It only exists for
++    # switch-to-configuration.
++    #
++    # This needs to be a separate unit because it does not execute
++    # systemd-tmpfiles with `--boot` as that is supposed to only be executed
++    # once at boot time.
++    #
++    # Keep this aligned with the upstream `systemd-tmpfiles-setup.service` unit.
++    systemd.services."systemd-tmpfiles-resetup" = {
++      description = "Re-setup tmpfiles on a system that is already running.";
++
++      requiredBy = [ "sysinit-reactivation.target" ];
++      after = [
++        "local-fs.target"
++        "systemd-sysusers.service"
++        "systemd-journald.service"
++      ];
++      before = [
++        "sysinit-reactivation.target"
++        "shutdown.target"
++      ];
++      conflicts = [ "shutdown.target" ];
++      restartTriggers = [ config.environment.etc."tmpfiles.d".source ];
++
++      unitConfig.DefaultDependencies = false;
++
++      serviceConfig = {
++        Type = "oneshot";
++        RemainAfterExit = true;
++        ExecStart = "systemd-tmpfiles --create --remove --exclude-prefix=/dev";
++        SuccessExitStatus = "DATAERR CANTCREAT";
++        ImportCredential = [
++          "tmpfiles.*"
++          "loging.motd"
++          "login.issue"
++          "network.hosts"
++          "ssh.authorized_keys.root"
++        ];
++        RestrictSUIDSGID = false;
++      };
++    };
++
+     boot.initrd.systemd = {
+       additionalUpstreamUnits = [
+         "systemd-tmpfiles-setup-dev-early.service"
