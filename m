@@ -1,47 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/77] thin-provisioning-tools: 1.3.2 -> 1.3.4
-Date: Mon, 07 Dec 2026 12:51:03 +0000
-Message-ID: <598753.patch.c093a589e164@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/77] gat: 0.31.0 -> 0.32.0
+Date: Mon, 07 Dec 2026 12:51:04 +0000
+Message-ID: <598753.patch.6acda0e30f79@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/c093a589e16444b2e255ecec2a35c525a9b6ac53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/6acda0e30f7915476bc64b9a01687f019255c3a2
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/th/thin-provisioning-tools/package.nix | 6 +++---
+ pkgs/by-name/ga/gat/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/th/thin-provisioning-tools/package.nix b/pkgs/by-name/th/thin-provisioning-tools/package.nix
-index 101d7bbb6b86..428e77501ce9 100644
---- a/pkgs/by-name/th/thin-provisioning-tools/package.nix
-+++ b/pkgs/by-name/th/thin-provisioning-tools/package.nix
-@@ -9,13 +9,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "thin-provisioning-tools";
--  version = "1.3.2";
-+  version = "1.3.4";
+diff --git a/pkgs/by-name/ga/gat/package.nix b/pkgs/by-name/ga/gat/package.nix
+index f364d1b96be9..0050852664ff 100644
+--- a/pkgs/by-name/ga/gat/package.nix
++++ b/pkgs/by-name/ga/gat/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "gat";
+-  version = "0.31.0";
++  version = "0.32.0";
  
    src = fetchFromGitHub {
-     owner = "jthornber";
-     repo = "thin-provisioning-tools";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-hRGelBHFbyWHwV3fRecGXIEhoDzVQ+Rdj/VHGxcDH1k=";
-+    hash = "sha256-eSiPm444SnV4gGRmB084RYettGw4meKRElebMuE+IFo=";
+     owner = "koki-develop";
+     repo = "gat";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-EiBaoa4qQeqaFVpRg2kvshQqKoIXjm+4NQlsBqgtAuM=";
++    hash = "sha256-yxvM1mIIWKxvvgcB/9fsh03E1aos9hLCBdwrG/6p+6Q=";
    };
  
-   strictDeps = true;
-@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     udev
-   ];
+-  vendorHash = "sha256-DCG2QWuqt5VJjr2aaqZBSKqD2w6+PWB1JagKPls0OZo=";
++  vendorHash = "sha256-8OyG6uP8DC13sdKy3MxozBoW1oH+ol9It1d8iyQHHkY=";
  
--  cargoHash = "sha256-y3uvPwLps8edzO9GtJ1CpB55kieclk06PjOYsYs64go=";
-+  cargoHash = "sha256-2Nv9CxtXbG4QoxXgdKmPTFz0H+5kkWhYFw6+yr8RMLY=";
+   env.CGO_ENABLED = 0;
  
-   passthru.tests = {
-     inherit (nixosTests.lvm2) lvm-thinpool-linux-latest;
