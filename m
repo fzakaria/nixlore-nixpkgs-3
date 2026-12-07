@@ -1,12 +1,12 @@
 From: "Etienne Robert" <etiennerobert33@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/networkmanager: write ensureProfiles before NetworkManager starts
-Date: Mon, 07 Dec 2026 13:05:33 +0000
-Message-ID: <598758.patch.7823b26893ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/tests/networkmanager: test network-online with a late device
+Date: Mon, 07 Dec 2026 13:05:34 +0000
+Message-ID: <598758.patch.a3508a657e0c@nixpkgs.nixlore.dev>
 In-Reply-To: <598758@nixpkgs.nixlore.dev>
 References: <598758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598758/commits/7823b26893acd01c3033a6765f3988d57185ee49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598758/commits/a3508a657e0cfa3191943625a0a140d132ade47f
 X-GitHub-Login: etrobert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,49 +14,57 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- nixos/doc/manual/release-notes/rl-2705.section.md    |  2 ++
- nixos/modules/services/networking/networkmanager.nix | 11 ++++++++---
- 2 files changed, 10 insertions(+), 3 deletions(-)
+ nixos/tests/networking/networkmanager.nix | 40 +++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index c0771dd18501..1385c8ef64dc 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -34,6 +34,8 @@
-   - Rebuild existing containers with `--ssh` to authorize the new key, and update scripts that read the key from the old path `/tmp/extra-container-ssh`.
-   - Before rebuilding a container that set `extra.enableSSH = true` and was built without `--ssh`, check it for unknown keys as described in the [changelog](https://github.com/extra-container/extra-container/blob/v1.1.0/CHANGELOG.md).
- 
-+- `NetworkManager-ensure-profiles.service`, which writes [](#opt-networking.networkmanager.ensureProfiles.profiles), now runs before `NetworkManager.service` instead of after it, so `network-online.target` waits for declarative profiles as it does for profiles in `/etc`. Customizations of this unit that need NetworkManager to be running, such as `nmcli` calls in its `postStart` or `after = [ "NetworkManager.service" ]` (which now forms an ordering cycle), should move to a separate unit ordered after `NetworkManager.service`.
+diff --git a/nixos/tests/networking/networkmanager.nix b/nixos/tests/networking/networkmanager.nix
+index b6581f244841..510c4b92b779 100644
+--- a/nixos/tests/networking/networkmanager.nix
++++ b/nixos/tests/networking/networkmanager.nix
+@@ -207,6 +207,46 @@ let
+         client.wait_until_succeeds("ping -c 1 fd00:1234:5678:1::23")
+       '';
+     };
++    lateDevice = {
++      name = "lateDevice";
++      nodes.client = clientConfig {
++        # Like a NIC whose driver loads late: keep virtio_net from autoloading, load it 5s into boot.
++        boot.kernelParams = [ "modprobe.blacklist=virtio_net" ];
++        systemd.services.load-nic = {
++          wantedBy = [ "multi-user.target" ];
++          serviceConfig.Type = "oneshot";
++          script = "sleep 5; ${pkgs.kmod}/bin/modprobe virtio_net";
++        };
++        networking.networkmanager.ensureProfiles.profiles.default = {
++          connection.wait-device-timeout = 30000;
++          ipv4.method = "manual";
++          ipv4.addresses = "192.168.1.42/24";
++        };
++        systemd.services.after-network-online = {
++          wantedBy = [ "multi-user.target" ];
++          wants = [ "network-online.target" ];
++          after = [ "network-online.target" ];
++          serviceConfig = {
++            Type = "oneshot";
++            RemainAfterExit = true;
++          };
++          script = "${pkgs.iproute2}/bin/ip addr show dev eth1 | grep -q 192.168.1.42";
++        };
++      };
++      testScript = ''
++        client.wait_for_unit("multi-user.target")
 +
- - `runc` was removed from the default runtime list of `podman`. To keep the previous behavior, set `virtualisation.podman.extraRuntimes = [ pkgs.runc ]`.
- 
- - `services.prosody.muc.*.roomDefaultPublic` now defaults to `false` instead of `true` to match the upstream Prosody default (`muc_room_default_public`).
-diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-index 0808a79cf445..b83c4f1ce550 100644
---- a/nixos/modules/services/networking/networkmanager.nix
-+++ b/nixos/modules/services/networking/networkmanager.nix
-@@ -654,8 +654,11 @@ in
-     systemd.services.NetworkManager-ensure-profiles = mkIf (cfg.ensureProfiles.profiles != { }) {
-       description = "Ensure that NetworkManager declarative profiles are created";
-       wantedBy = [ "multi-user.target" ];
--      before = [ "network-online.target" ];
--      after = [ "NetworkManager.service" ];
-+      # NetworkManager-wait-online only waits for profiles that NetworkManager knows at startup.
-+      before = [
-+        "network-online.target"
-+        "NetworkManager.service"
-+      ];
-       path = pluginRuntimeDeps;
-       script =
-         let
-@@ -668,7 +671,9 @@ in
-           ${pkgs.envsubst}/bin/envsubst -i ${ini.generate (lib.escapeShellArg profile.n) profile.v} > ${path (lib.escapeShellArg profile.n)}
-         '') (lib.mapAttrsToList (n: v: { inherit n v; }) cfg.ensureProfiles.profiles)
-         + ''
--          ${cfg.package}/bin/nmcli connection reload
-+          if systemctl is-active --quiet NetworkManager; then
-+            ${cfg.package}/bin/nmcli connection reload
-+          fi
-         '';
-       serviceConfig = {
-         EnvironmentFile = cfg.ensureProfiles.environmentFiles;
++        with subtest("network-online.target waits for the late device of a declarative profile"):
++            client.succeed("systemctl is-active after-network-online.service")
++
++        with subtest("Profiles are reloaded when NetworkManager is already running"):
++            client.succeed("rm /run/NetworkManager/system-connections/default.nmconnection")
++            client.succeed("nmcli connection reload")
++            client.fail("nmcli connection show default")
++            client.succeed("systemctl restart NetworkManager-ensure-profiles.service")
++            client.succeed("nmcli connection show default")
++      '';
++    };
+     eap =
+       let
+         toBase64Blob =
