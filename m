@@ -1,64 +1,129 @@
 From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/67] rocmPackages_10.rocmlir: enable for 10.0
-Date: Mon, 07 Dec 2026 13:05:30 +0000
-Message-ID: <598757.patch.f6c6409f8582@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/67] rocmPackages_10.rocblas: 7.2.4 -> 10.0
+Date: Mon, 07 Dec 2026 13:05:31 +0000
+Message-ID: <598757.patch.0ac5ee5cf7ca@nixpkgs.nixlore.dev>
 In-Reply-To: <598757@nixpkgs.nixlore.dev>
 References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/f6c6409f8582bf67517c7f2865f915b12bf3cbfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/0ac5ee5cf7ca719f9cc020698eaead5fc9799f38
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207130530.P4FsnuToy4qgQe4P3p0uWt4XPqR2wCubCUgdtBjQQ0E@z>
+Message-ID: <20261207130531.UM5U0GYI8HjSrDqMSuQmoJ-l7Tgk0yAmEhY5STXyhDk@z>
 
 ---
- pkgs/development/rocm-modules/10/default.nix         | 9 +++++----
- pkgs/development/rocm-modules/10/rocmlir/default.nix | 6 ++++++
- 2 files changed, 11 insertions(+), 4 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix  |  2 +-
+ .../rocm-modules/10/rocblas/default.nix       | 28 ++++++++-----------
+ 2 files changed, 12 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 27c107909372..a2f26b1bd4b8 100644
+index a2f26b1bd4b8..7786d38edf5c 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -153,10 +153,11 @@ let
+@@ -145,7 +145,7 @@ let
+           ;
+       };
  
-       #rocalution = self.callPackage ./rocalution { };
+-      #rocblas = self.callPackage ./rocblas { };
++      rocblas = self.callPackage ./rocblas { };
  
--      #rocmlir-rock = self.callPackage ./rocmlir {
--      #  buildRockCompiler = true;
--      #};
--      #rocmlir = self.rocmlir-rock;
-+      rocmlir = self.rocmlir-rock;
-+      # 2026-10-20: no 10.0 update available
-+      rocmlir-rock = self.callPackage ./rocmlir {
-+        buildRockCompiler = true;
-+      };
+       #rocsolver = self.callPackage ./rocsolver { };
  
-       #hipsolver = self.callPackage ./hipsolver { };
- 
-diff --git a/pkgs/development/rocm-modules/10/rocmlir/default.nix b/pkgs/development/rocm-modules/10/rocmlir/default.nix
-index 5881ec120eaf..cc3218a79848 100644
---- a/pkgs/development/rocm-modules/10/rocmlir/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocmlir/default.nix
-@@ -17,6 +17,8 @@
+diff --git a/pkgs/development/rocm-modules/10/rocblas/default.nix b/pkgs/development/rocm-modules/10/rocblas/default.nix
+index 0e9d0485a2c6..b85a562f3b52 100644
+--- a/pkgs/development/rocm-modules/10/rocblas/default.nix
++++ b/pkgs/development/rocm-modules/10/rocblas/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   rocmUpdateScript,
+   cmake,
+   rocm-cmake,
+@@ -23,16 +22,18 @@
+   hipblas-common,
+   hipblaslt,
    python3Packages,
-   buildRockCompiler ? false,
-   buildTests ? false, # `argument of type 'NoneType' is not iterable`
+-  rocm-smi,
++  amdsmi,
+   pkg-config,
+   removeReferencesTo,
+   buildTensile ? true,
+-  buildTests ? true,
+-  buildBenchmarks ? true,
++  buildTests ? false,
++  buildBenchmarks ? false,
+   tensileSepArch ? true,
+   tensileLazyLib ? true,
+   withHipBlasLt ? true,
+   gpuTargets ? (clr.localGpuTargets or clr.gpuTargets),
 +  # for tests
-+  rocmlir,
++  rocblas
  }:
  
- # FIXME: rocmlir has an entire separate LLVM build in a subdirectory this is silly
-@@ -150,6 +152,10 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit finalAttrs;
-     page = "tags";
-   };
-+  passthru.tests.rocmlirTested = rocmlir.override {
-+    buildRockCompiler = false;
-+    buildTests = true;
-+  };
+ let
+@@ -40,17 +41,17 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rocblas${clr.gpuArchSuffix}";
+-  version = "7.2.4";
++  version = "10.0";
  
-   meta = {
-     description = "MLIR-based convolution and GEMM kernel generator";
+   src = fetchFromGitHub {
+     owner = "ROCm";
+     repo = "rocm-libraries";
+-    tag = "rocm-${finalAttrs.version}";
++    tag = "therock-${finalAttrs.version}";
+     sparseCheckout = [
+       "projects/rocblas"
+       "shared"
+     ];
+-    hash = "sha256-wrjcr2ASSF+bk5atjvKfIYSbg+vevo/a2W2ca9Nft/4=";
++    hash = "sha256-8LdII9gSFxuBeJwfQgOW+1/M33nbuR6TwcrD4k6W0Oo=";
+   };
+   sourceRoot = "${finalAttrs.src.name}/projects/rocblas";
+ 
+@@ -89,7 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals (buildTests || buildBenchmarks) [
+     gtest
+     gfortran
+-    rocm-smi
++    amdsmi
+   ]
+   ++ lib.optionals (buildTensile || buildTests || buildBenchmarks) [
+     python3Packages.pyyaml
+@@ -139,15 +140,6 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "Tensile_LAZY_LIBRARY_LOADING" tensileLazyLib)
+   ];
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "Extend-rocBLAS-HIP-ISA-compatibility.patch";
+-      url = "https://github.com/GZGavinZhao/rocm-libraries/commit/49f21f3cfe7eb4b8ac724eef81fa2cae97a3c22e.patch";
+-      hash = "sha256-vAVVpTwt49lGHu2YopR1X68v5LwFOjUYuSC4ucBpFGg=";
+-      relative = "projects/rocblas";
+-    })
+-  ];
+-
+   # Pass $NIX_BUILD_CORES to Tensile
+   postPatch = ''
+     substituteInPlace cmake/build-options.cmake \
+@@ -181,6 +173,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ''
+     + lib.optionalString buildTests ''
+       moveToOutput "bin/*test*" "$test"
++      moveToOutput "bin/rocblas" "$test"
+       cp "$out/bin/"*.{yaml,txt} "$test/bin"
+     ''
+     + ''
+@@ -193,6 +186,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     amdgpu_targets = gpuTargets';
+     updateScript = rocmUpdateScript { inherit finalAttrs; };
++    tests.roblasTested = rocblas.override{ buildTests = true; buildBenchmarks = true; };
+   };
+ 
+   enableParallelBuilding = true;
