@@ -1,114 +1,145 @@
 From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/67] rocmPackages_10.rocsparse: 7.2.4 -> 10.0
-Date: Mon, 07 Dec 2026 13:05:32 +0000
-Message-ID: <598757.patch.3a81a249371c@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/67] rocmPackages_10.hipsparse: 7.2.4 -> 10.0
+Date: Mon, 07 Dec 2026 13:05:33 +0000
+Message-ID: <598757.patch.8f9881f02095@nixpkgs.nixlore.dev>
 In-Reply-To: <598757@nixpkgs.nixlore.dev>
 References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/3a81a249371c80c322bc326b72dfd4d87495f531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/8f9881f020950bc6eefa12be01392577d246b55b
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207130532.WIvdG2VdyhCfuJn2X3Vl7rlWXhpkWsZnYfRdhPyuIlo@z>
+Message-ID: <20261207130533.2AhIjs1dMpyKszkJpj6Nd_66OQOotP8_KwGTi8mEaIw@z>
 
 ---
- pkgs/development/rocm-modules/10/default.nix    |  2 +-
- .../rocm-modules/10/rocsparse/default.nix       | 17 +++++++++++------
- 2 files changed, 12 insertions(+), 7 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix  |  2 +-
+ .../rocm-modules/10/hipsparse/default.nix     | 35 ++++++++++++++-----
+ 2 files changed, 27 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 7786d38edf5c..b7bb0c8da2cc 100644
+index b7bb0c8da2cc..4d74bfa4a899 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -112,7 +112,7 @@ let
+@@ -130,7 +130,7 @@ let
  
-       rocprim = self.callPackage ./rocprim { };
+       hipcub = self.callPackage ./hipcub { };
  
--      #rocsparse = self.callPackage ./rocsparse { };
-+      rocsparse = self.callPackage ./rocsparse { };
+-      #hipsparse = self.callPackage ./hipsparse { };
++      hipsparse = self.callPackage ./hipsparse { };
  
-       rocthrust = self.callPackage ./rocthrust { };
+       hipfort = self.callPackage ./hipfort { };
  
-diff --git a/pkgs/development/rocm-modules/10/rocsparse/default.nix b/pkgs/development/rocm-modules/10/rocsparse/default.nix
-index db7b0b156850..ceaca95d61ad 100644
---- a/pkgs/development/rocm-modules/10/rocsparse/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocsparse/default.nix
-@@ -9,6 +9,7 @@
-   rocprim,
-   rocblas,
-   clr,
-+  roctracer,
+diff --git a/pkgs/development/rocm-modules/10/hipsparse/default.nix b/pkgs/development/rocm-modules/10/hipsparse/default.nix
+index 7057fb8ceb5b..671d606069aa 100644
+--- a/pkgs/development/rocm-modules/10/hipsparse/default.nix
++++ b/pkgs/development/rocm-modules/10/hipsparse/default.nix
+@@ -10,16 +10,19 @@
    gfortran,
    gtest,
-   boost,
-@@ -16,11 +17,13 @@
+   openmp,
++  python3,
    buildTests ? false,
-   buildBenchmarks ? false, # Seems to depend on tests
-   gpuTargets ? clr.localGpuTargets or clr.gpuTargets,
+   buildBenchmarks ? false,
+   buildSamples ? false,
+   gpuTargets ? clr.localGpuTargets or [ ],
 +  # for tests
-+  rocsparse,
++  hipsparse,
  }:
  
+ # This can also use cuSPARSE as a backend instead of rocSPARSE
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rocsparse${clr.gpuArchSuffix}";
+-  pname = "hipsparse";
 -  version = "7.2.4";
++  pname = "hipsparse${clr.gpuArchSuffix}";
 +  version = "10.0";
  
    outputs = [
      "out"
-@@ -35,12 +38,12 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -27,6 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals buildTests [
+     "test"
+   ]
++  ++ lib.optionals buildBenchmarks [
++    "benchmark"
++  ]
+   ++ lib.optionals buildSamples [
+     "sample"
+   ];
+@@ -34,12 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "ROCm";
      repo = "rocm-libraries";
 -    tag = "rocm-${finalAttrs.version}";
 +    tag = "therock-${finalAttrs.version}";
      sparseCheckout = [
-       "projects/rocsparse"
+       "projects/hipsparse"
        "shared"
      ];
--    hash = "sha256-hkfBTcLig39al2w8zFTSQQnouaou9wlD6VlvIyFTNMg=";
-+    hash = "sha256-EJMDypjRu/+v5aj21TAKWpCUsdL80mnEYHCZCf7LpVw=";
+-    hash = "sha256-E1chG+giFtf02fjutoV4yM2XvrQKjgXRSvxs0NBBkvI=";
++    hash = "sha256-dipHvxi2urrTAAGYI+V8ueLJ81Lsg9Y1iqi8NQ6+6dI=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/rocsparse";
+   sourceRoot = "${finalAttrs.src.name}/projects/hipsparse";
  
-@@ -55,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -52,9 +58,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    buildInputs = [
-     rocprim
-     rocblas
-+    roctracer
+     rocsparse
++    python3
    ]
    ++ lib.optionals (buildTests || buildBenchmarks) [
      gtest
-@@ -72,11 +76,11 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DCMAKE_INSTALL_INCLUDEDIR=include"
++    python3.pkgs.pyyaml
+   ]
+   ++ lib.optionals (buildTests || buildSamples) [
+     openmp
+@@ -72,6 +80,9 @@ stdenv.mkDerivation (finalAttrs: {
    ]
    ++ lib.optionals (gpuTargets != [ ]) [
--    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-+    "-DGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-   ]
-   ++ lib.optionals (buildTests || buildBenchmarks) [
-     "-DBUILD_CLIENTS_TESTS=ON"
--    "-DCMAKE_MATRICES_DIR=/build/source/matrices"
-+    "-DCMAKE_MATRICES_DIR=matrices"
-     "-Dpython=python3"
-   ]
-   ++ lib.optionals buildBenchmarks [
-@@ -135,7 +139,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
++  ]
++  ++ lib.optionals buildTests [
++     "-DCMAKE_MATRICES_DIR=matrices"
+   ];
+ 
+   # We have to manually generate the matrices
+@@ -110,17 +121,19 @@ stdenv.mkDerivation (finalAttrs: {
+       deps/mtx2csr matrices/$mat.mtx matrices/$mat.bin
+       unlink matrices/$mat.mtx
+     done
+-
+-    substituteInPlace clients/tests/CMakeLists.txt \
+-      --replace "\''${PROJECT_BINARY_DIR}/matrices" "/build/source/matrices"
+   '';
+ 
+   postInstall =
+     lib.optionalString buildTests ''
        mkdir -p $test/bin
-       mv $out/bin/* $test/bin
-       rm $test/bin/rocsparse-bench || true
++      mv $out/bin/hipsparse $test/bin
+       mv $out/bin/hipsparse-test $test/bin
 -      mv /build/source/matrices $test
-+      mv /build/source/projects/rocsparse/matrices $test
-       rmdir $out/bin
+-      rmdir $out/bin
++      mv $out/bin/hipsparse_mtx2csr $test/bin
++      mv /build/source/projects/hipsparse/matrices $test
++    ''
++    + lib.optionalString buildBenchmarks ''
++      mkdir -p $benchmark/bin
++      mv $out/bin/hipsparse-bench $test/bin
+     ''
+     + lib.optionalString buildSamples ''
+       mkdir -p $sample/bin
+@@ -134,9 +147,13 @@ stdenv.mkDerivation (finalAttrs: {
+           ]
+         )
+       } $sample/bin/example_*
++    ''
++    + lib.optionalString (buildTests || buildBenchmarks) ''
++      rmdir $out/bin
      '';
  
-@@ -147,6 +151,7 @@ stdenv.mkDerivation (finalAttrs: {
-     };
- 
-     updateScript = rocmUpdateScript { inherit finalAttrs; };
-+    tests.rocsparseTested = rocsparse.override{ buildTests = true; buildBenchmarks = true; };
-   };
+   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
++  passthru.tests.hipsparseTested = hipsparse.override{ buildTests = true; buildBenchmarks = true; buildSamples = true; };
  
    meta = {
+     description = "ROCm SPARSE marshalling library";
