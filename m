@@ -1,72 +1,170 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Nixos/system: make tmpfiles generation backend switchable; Nixos/system: added tmpfiles generator seedfiles; nixos/tests: tmpfiles switchable behaviour test; seedfiles: added passthru tests to verify tmpfiles generation behaviour
-Date: Mon, 07 Dec 2026 12:51:02 +0000
-Message-ID: <598753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] Nixos/system: made tmpfiles generator backend switchable
+Date: Mon, 07 Dec 2026 12:51:03 +0000
+Message-ID: <598753.patch.381f4a23159e@nixpkgs.nixlore.dev>
+In-Reply-To: <598753@nixpkgs.nixlore.dev>
+References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/381f4a23159ec696891c285800fcd21190ece337
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207125102.LtJxSCKd4Y5MHnZCSd7690O-h46CcmPx5t0VUld6Uj4@z>
-
-## Things done
-### I've added optional behavior the tempfiles generation unit through:
-```nix
-system.tmpfiles.<name>.enable = true;
-```
-The default is `system.tmpfiles.systemd.enable=true`.
-
-### added new tempfiles generation backend through
-`/nixos/modules/system/boot/tmpfiles/seedfiles.nix`
-this tempfiles generation backend also inclues the new option
-```nix
-system.tmpfiles.seedfiles.enable = true;
-```
-### added NixosTests
-to
-```sh
-/nixos/tests/all-tests.nix
-/nixos/tests/tmpfiles.nix
-```
-### Added notes to `rl-2705.section.md
-
-## Additional Notes **Vision Statement**
-I noticed that in other Nix-based operating systems—such as `finix`, for example—the generation of temporary files can only be handled via the `systemd-tmpfiles` generator. I wanted to change that. Essentially, this new option allows anyone to plug in their own backend for generating temporary files.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598753
-base-commit: ffa100009db302ee9e60a2e2ae82e1816af9f976
+ .../modules/system/boot/systemd/tmpfiles.nix  | 120 +++++++++---------
+ 1 file changed, 62 insertions(+), 58 deletions(-)
+
+diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
+index 69d1628c85f0..21f88e8a0743 100644
+--- a/nixos/modules/system/boot/systemd/tmpfiles.nix
++++ b/nixos/modules/system/boot/systemd/tmpfiles.nix
+@@ -148,6 +148,10 @@ let
+ in
+ {
+   options = {
++    system.tmpfiles.systemd.enable = lib.mkEnableOption "systemd tmpfiles" // {
++      default = true;
++    };
++
+     systemd.tmpfiles.rules = mkOption {
+       type = types.listOf types.str;
+       default = [ ];
+@@ -194,7 +198,7 @@ in
+     };
+   };
+ 
+-  config = {
++  config = mkIf config.system.tmpfiles.systemd.enable {
+     warnings =
+       let
+         paths = lib.filter (path: path != null && lib.hasPrefix "/etc/tmpfiles.d/" path) (
+@@ -229,63 +233,6 @@ in
+         ) cfg.settings
+       ));
+ 
+-    systemd.additionalUpstreamSystemUnits = [
+-      "systemd-tmpfiles-clean.service"
+-      "systemd-tmpfiles-clean.timer"
+-      "systemd-tmpfiles-setup-dev-early.service"
+-      "systemd-tmpfiles-setup-dev.service"
+-      "systemd-tmpfiles-setup.service"
+-    ];
+-
+-    systemd.additionalUpstreamUserUnits = [
+-      "systemd-tmpfiles-clean.service"
+-      "systemd-tmpfiles-clean.timer"
+-      "systemd-tmpfiles-setup.service"
+-    ];
+-
+-    # Allow systemd-tmpfiles to be restarted by switch-to-configuration. This
+-    # service is not pulled into the normal boot process. It only exists for
+-    # switch-to-configuration.
+-    #
+-    # This needs to be a separate unit because it does not execute
+-    # systemd-tmpfiles with `--boot` as that is supposed to only be executed
+-    # once at boot time.
+-    #
+-    # Keep this aligned with the upstream `systemd-tmpfiles-setup.service` unit.
+-    systemd.services."systemd-tmpfiles-resetup" = {
+-      description = "Re-setup tmpfiles on a system that is already running.";
+-
+-      requiredBy = [ "sysinit-reactivation.target" ];
+-      after = [
+-        "local-fs.target"
+-        "systemd-sysusers.service"
+-        "systemd-journald.service"
+-      ];
+-      before = [
+-        "sysinit-reactivation.target"
+-        "shutdown.target"
+-      ];
+-      conflicts = [ "shutdown.target" ];
+-      restartTriggers = [ config.environment.etc."tmpfiles.d".source ];
+-
+-      unitConfig.DefaultDependencies = false;
+-
+-      serviceConfig = {
+-        Type = "oneshot";
+-        RemainAfterExit = true;
+-        ExecStart = "systemd-tmpfiles --create --remove --exclude-prefix=/dev";
+-        SuccessExitStatus = "DATAERR CANTCREAT";
+-        ImportCredential = [
+-          "tmpfiles.*"
+-          "loging.motd"
+-          "login.issue"
+-          "network.hosts"
+-          "ssh.authorized_keys.root"
+-        ];
+-        RestrictSUIDSGID = false;
+-      };
+-    };
+-
+     environment.etc = {
+       "tmpfiles.d".source =
+         (pkgs.symlinkJoin {
+@@ -360,6 +307,63 @@ in
+       "R! /etc/shadow.lock                   -    -    -    - -"
+     ];
+ 
++    systemd.additionalUpstreamSystemUnits = [
++      "systemd-tmpfiles-clean.service"
++      "systemd-tmpfiles-clean.timer"
++      "systemd-tmpfiles-setup-dev-early.service"
++      "systemd-tmpfiles-setup-dev.service"
++      "systemd-tmpfiles-setup.service"
++    ];
++
++    systemd.additionalUpstreamUserUnits = [
++      "systemd-tmpfiles-clean.service"
++      "systemd-tmpfiles-clean.timer"
++      "systemd-tmpfiles-setup.service"
++    ];
++
++    # Allow systemd-tmpfiles to be restarted by switch-to-configuration. This
++    # service is not pulled into the normal boot process. It only exists for
++    # switch-to-configuration.
++    #
++    # This needs to be a separate unit because it does not execute
++    # systemd-tmpfiles with `--boot` as that is supposed to only be executed
++    # once at boot time.
++    #
++    # Keep this aligned with the upstream `systemd-tmpfiles-setup.service` unit.
++    systemd.services."systemd-tmpfiles-resetup" = {
++      description = "Re-setup tmpfiles on a system that is already running.";
++
++      requiredBy = [ "sysinit-reactivation.target" ];
++      after = [
++        "local-fs.target"
++        "systemd-sysusers.service"
++        "systemd-journald.service"
++      ];
++      before = [
++        "sysinit-reactivation.target"
++        "shutdown.target"
++      ];
++      conflicts = [ "shutdown.target" ];
++      restartTriggers = [ config.environment.etc."tmpfiles.d".source ];
++
++      unitConfig.DefaultDependencies = false;
++
++      serviceConfig = {
++        Type = "oneshot";
++        RemainAfterExit = true;
++        ExecStart = "systemd-tmpfiles --create --remove --exclude-prefix=/dev";
++        SuccessExitStatus = "DATAERR CANTCREAT";
++        ImportCredential = [
++          "tmpfiles.*"
++          "loging.motd"
++          "login.issue"
++          "network.hosts"
++          "ssh.authorized_keys.root"
++        ];
++        RestrictSUIDSGID = false;
++      };
++    };
++
+     boot.initrd.systemd = {
+       additionalUpstreamUnits = [
+         "systemd-tmpfiles-setup-dev-early.service"
