@@ -1,102 +1,66 @@
-From: "sochotnicky" <sochotnicky@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: intune-portal: latest version bump missing libfido2 dependency
-Date: Mon, 14 Dec 2026 15:24:37 +0000
-Message-ID: <602363@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] treewide: migrate `fetchgit`-constructed FODs using `fetchTags` or `deepClone` from `postFetch` to `postCheckout` and don't leave `.git`
+Date: Mon, 07 Dec 2026 02:00:03 +0000
+Message-ID: <598551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602363
-X-GitHub-Login: sochotnicky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598551
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261207020003.wivbgvXizyqI854Vwv1NRMnNAKBnjUa-rArseDCE2NQ@z>
 
-### Nixpkgs version
+This PR transforms all `fetchgit`-constructed packages in Nixpkgs (package tests excluded) that set `fetchTags = true` or `deepClone = true` to achieve `leaveDitGit == false` and to run Git xommands inside `postCheckout`.
 
-- Stable (26.11)
+`fetchTags` and `deepClone` are chosen because they change the implicit default of `leaveDotGit` to `true`.
 
-### Describe the bug
+Such tree-wide transition helps enhance FOD stability and leaves room for `fetchgit` default behavoiur changes toward opting out `leaveDotGit`.
 
-Since the update to `1.2610.8-resolute` (4f5a2ab2d6c51), `intune-portal` fails to start:
+Maintainer pings and approval status:
+- [x] openttd: @jcumming @fpletz @magicquark @iedame
+- [x] trailbase: @lucasew @eljamm @ethancedwards8 @phanirithvij @Prince213
+- [x] nvibrant: @mikaeladev
+- [x] eduke32: @qubitnano
+- [x] gn: @marcin-serwin @emilylange
+- [ ] styluslabs-write: @lukts30 @Atemu
+- [x] ultimate-doom-builder: @sophronesis
+- [x] vdk3d-proton: (no maintainers) (vdk3d maintainer: @Borgvall)
 
-    $ intune-portal
-    intune-portal: error while loading shared libraries: libfido2.so.1: cannot open shared object file: No such file or directory
+## Things done
 
-The new upstream binary links against `libfido2.so.1`. The version bump only changed `version` and `hash`, so `libfido2` is not in the rpath set via `patchelf --set-rpath` in `buildPhase`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-    $ ldd $(readlink -f $(which intune-portal)) | grep 'not found'
-        libfido2.so.1 => not found
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-
-
-### Steps to reproduce
-
-1. Enable `services.intune.enable = true;` on a nixpkgs revision that includes 4f5a2ab2d6c51 (seen on b1b875982b17dabde9b4a37f3e229e74913e6db3).
-2. Run `intune-portal`.
-
-### Minimal reproducer
-
-```nix
-
-```
-
-### Expected behaviour
-
-Intune Portal starts.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.3.8, NixOS, 26.11 (Zokor), 26.11.20261206.55d7392`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.95.4
-System type: x86_64-linux
-Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/w0rm/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/w0rm/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/w0rm/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/w0rm/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/w0rm/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/h705jky1ajy068vnv71wp7dnc30dgkxz-lix-2.95.4/share`
- - channels(root): `""`
- - nixpkgs: `/home/w0rm/.nix-defexpr/50-home-manager/nixpkgs`
-
-### Notify maintainers
-
-@rhysmdnz
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/602363
+GitHub: https://github.com/NixOS/nixpkgs/pull/598551
+base-commit: 5d110ab7ab576c273879ff25f7a6c0980cd1f504
