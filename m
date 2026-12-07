@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/48] rssguard: migrate to fetchGoModules
-Date: Mon, 07 Dec 2026 12:51:08 +0000
-Message-ID: <598753.patch.92f6e520efa4@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/48] qtcreator: migrate to fetchGoModules
+Date: Mon, 07 Dec 2026 12:51:09 +0000
+Message-ID: <598753.patch.936e9b229d97@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/92f6e520efa4e8fc495f2a1705de0ef9508dcc74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/936e9b229d974037f199b9a3fe398c703f4db021
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,39 +14,45 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/rs/rssguard/package.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/by-name/qt/qtcreator/package.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/rs/rssguard/package.nix b/pkgs/by-name/rs/rssguard/package.nix
-index 23fe023a86b1..0115b3bc7c9b 100644
---- a/pkgs/by-name/rs/rssguard/package.nix
-+++ b/pkgs/by-name/rs/rssguard/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/qt/qtcreator/package.nix b/pkgs/by-name/qt/qtcreator/package.nix
+index 45a4fd55fc87..3d12863a4d26 100644
+--- a/pkgs/by-name/qt/qtcreator/package.nix
++++ b/pkgs/by-name/qt/qtcreator/package.nix
+@@ -17,7 +17,7 @@
+   elfutils,
+   perf,
+   callPackage,
 -  buildGoModule,
 +  fetchGoModules,
-   cmake,
-   go,
-   icu,
-@@ -103,13 +103,12 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   passthru = {
--    goModules =
--      (buildGoModule {
--        pname = "rssguard-article-extractor";
--        inherit (finalAttrs) version src;
--        modRoot = "resources/scripts/standalone/article-extractor";
--        vendorHash = "sha256-ZIiz6iOQ8twqMCLGTXB02mnraJ9ub1bn3otg5h6yQQM=";
--      }).goModules;
-+    goModules = fetchGoModules {
-+      pname = "rssguard-article-extractor";
-+      inherit (finalAttrs) version src;
-+      modRoot = "resources/scripts/standalone/article-extractor";
-+      hash = "sha256-ZIiz6iOQ8twqMCLGTXB02mnraJ9ub1bn3otg5h6yQQM=";
-+    };
-     updateScript = nix-update-script { };
+ }:
+ let
+   pname = "qtcreator";
+@@ -26,16 +26,15 @@ let
+     url = "mirror://qt/official_releases/${pname}/${lib.versions.majorMinor version}/${version}/qt-creator-opensource-src-${version}.tar.xz";
+     hash = "sha256-XsO8zwbumhkFqHYKyfunoShWcvFAqX4MUsniSNkFGrg=";
    };
- 
+-  goModules =
+-    (buildGoModule {
+-      pname = "gocmdbridge";
+-      version = "1.0.0";
+-      inherit src;
+-      vendorHash = "sha256-PUMQdVlf6evLjzs263SAecIA3aMuMbjIr1xEztiwmro=";
+-      setSourceRoot = ''
+-        sourceRoot=$(echo */src/libs/gocmdbridge/server)
+-      '';
+-    }).goModules;
++  goModules = fetchGoModules {
++    pname = "gocmdbridge";
++    version = "1.0.0";
++    inherit src;
++    hash = "sha256-PUMQdVlf6evLjzs263SAecIA3aMuMbjIr1xEztiwmro=";
++    setSourceRoot = ''
++      sourceRoot=$(echo */src/libs/gocmdbridge/server)
++    '';
++  };
+ in
+ stdenv'.mkDerivation {
+   inherit pname version src;
