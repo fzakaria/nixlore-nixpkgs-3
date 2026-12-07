@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/48] qtcreator: migrate to fetchGoModules
-Date: Mon, 07 Dec 2026 12:51:09 +0000
-Message-ID: <598753.patch.936e9b229d97@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/48] protonmail-export: migrate to fetchGoModules
+Date: Mon, 07 Dec 2026 12:51:10 +0000
+Message-ID: <598753.patch.8cfdb085a4f4@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/936e9b229d974037f199b9a3fe398c703f4db021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/8cfdb085a4f4419aded6e1e2ef1bd1bd7829f0e5
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/qt/qtcreator/package.nix | 21 ++++++++++-----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+ pkgs/by-name/pr/protonmail-export/package.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/qt/qtcreator/package.nix b/pkgs/by-name/qt/qtcreator/package.nix
-index 45a4fd55fc87..3d12863a4d26 100644
---- a/pkgs/by-name/qt/qtcreator/package.nix
-+++ b/pkgs/by-name/qt/qtcreator/package.nix
-@@ -17,7 +17,7 @@
-   elfutils,
-   perf,
-   callPackage,
+diff --git a/pkgs/by-name/pr/protonmail-export/package.nix b/pkgs/by-name/pr/protonmail-export/package.nix
+index 918c17a023d1..0367a554208f 100644
+--- a/pkgs/by-name/pr/protonmail-export/package.nix
++++ b/pkgs/by-name/pr/protonmail-export/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
 -  buildGoModule,
 +  fetchGoModules,
- }:
- let
-   pname = "qtcreator";
-@@ -26,16 +26,15 @@ let
-     url = "mirror://qt/official_releases/${pname}/${lib.versions.majorMinor version}/${version}/qt-creator-opensource-src-${version}.tar.xz";
-     hash = "sha256-XsO8zwbumhkFqHYKyfunoShWcvFAqX4MUsniSNkFGrg=";
+ 
+   cmake,
+   curl,
+@@ -28,16 +28,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-ZYUqbxT9Aq3iaXdaCag4xstbrm9z9X435zm/Qz8OOyM=";
    };
+ 
 -  goModules =
 -    (buildGoModule {
--      pname = "gocmdbridge";
--      version = "1.0.0";
--      inherit src;
--      vendorHash = "sha256-PUMQdVlf6evLjzs263SAecIA3aMuMbjIr1xEztiwmro=";
--      setSourceRoot = ''
--        sourceRoot=$(echo */src/libs/gocmdbridge/server)
--      '';
--    }).goModules;
+-      inherit (finalAttrs) pname src version;
+-      sourceRoot = "${finalAttrs.src.name}/go-lib";
+-      vendorHash = "sha256-jtrfxKPFTiowllHDR7fo8GaeyhcPxAAXehBTk4bXKn8=";
 +  goModules = fetchGoModules {
-+    pname = "gocmdbridge";
-+    version = "1.0.0";
-+    inherit src;
-+    hash = "sha256-PUMQdVlf6evLjzs263SAecIA3aMuMbjIr1xEztiwmro=";
-+    setSourceRoot = ''
-+      sourceRoot=$(echo */src/libs/gocmdbridge/server)
-+    '';
++    inherit (finalAttrs) pname src version;
++    sourceRoot = "${finalAttrs.src.name}/go-lib";
++    hash = "sha256-jtrfxKPFTiowllHDR7fo8GaeyhcPxAAXehBTk4bXKn8=";
+ 
+-      nativeBuildInputs = [ unzip ];
++    nativeBuildInputs = [ unzip ];
+ 
+-      proxyVendor = true;
+-    }).goModules;
++    proxyVendor = true;
 +  };
- in
- stdenv'.mkDerivation {
-   inherit pname version src;
+ 
+   postPatch = ''
+     echo "" > vcpkg/scripts/buildsystems/vcpkg.cmake
