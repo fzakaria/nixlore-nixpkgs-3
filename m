@@ -1,15 +1,19 @@
-From: "aaravrav" <aaravrav@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] win-dll-link: Fix to look for DLLs in lib/
-Date: Mon, 28 Sep 2026 09:49:23 +0000
-Message-ID: <38632.closed.1790588963@nixpkgs.nixlore.dev>
-In-Reply-To: <38632@nixpkgs.nixlore.dev>
-References: <38632@nixpkgs.nixlore.dev>
+Subject: Re: platformio needs some cleanup
+Date: Mon, 07 Dec 2026 23:47:27 +0000
+Message-ID: <38571.c7499866668@nixpkgs.nixlore.dev>
+In-Reply-To: <38571@nixpkgs.nixlore.dev>
+References: <38571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38632
-X-GitHub-Login: aaravrav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38571#issuecomment-7499866668
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+platformio-core is now a buildPythonApplication using python3.withPackages, and platformio-chrootenv takes its version from platformio-core, which covers the cleanup listed here.
+
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
