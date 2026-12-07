@@ -1,27 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How can I undefine a systemd option
-Date: Thu, 25 Jun 2026 01:18:03 +0000
-Message-ID: <84955.c4794986755@nixpkgs.nixlore.dev>
-In-Reply-To: <84955@nixpkgs.nixlore.dev>
-References: <84955@nixpkgs.nixlore.dev>
+Subject: Re: xsane fails to start with segmentation fault
+Date: Mon, 07 Dec 2026 11:07:07 +0000
+Message-ID: <84753.c7480057403@nixpkgs.nixlore.dev>
+In-Reply-To: <84753@nixpkgs.nixlore.dev>
+References: <84753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84955#issuecomment-4794986755
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84753#issuecomment-7480057403
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone else digging this issue up via their search engine:
+Could not be reproduced (likely an impure `LD_LIBRARY_PATH` SANE backend), no follow-up since 2020.
 
-Drop-in overrides work by declaring the relevant setting with an empty value:
+Closing; feel free to reopen if this still happens on a current release.
 
-```
-[section]
-Foo=
-Foo=Bar
-```
-
-In NixOS, this can be achieved using `section.Foo = [ "" "Bar" ]`. 
-
-The empty String *is* allowed despite what the option type might suggest. `null` is not allowed however! This was a bit counter-intuitive for me; I tried `null` first.
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
