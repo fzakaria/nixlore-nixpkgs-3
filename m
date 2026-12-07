@@ -1,40 +1,15 @@
-From: "Nathan Gill" <n@ngill.net>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/77] unnethack: 6.0.16 -> 6.0.17
-Date: Mon, 07 Dec 2026 12:51:44 +0000
-Message-ID: <598753.patch.e9ae849ecd78@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/77] libdeltachat: 2.70.0 -> 2.71.0 (#603285)
+Date: Mon, 07 Dec 2026 12:51:45 +0000
+Message-ID: <598753.patch.de3058461516@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/e9ae849ecd78deaee251df5ead584237b5bac5a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/de3058461516330e4e7248302be8f354dfcce4e3
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unnethack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/un/unnethack/package.nix b/pkgs/by-name/un/unnethack/package.nix
-index 0e1596765400..53c6c2708475 100644
---- a/pkgs/by-name/un/unnethack/package.nix
-+++ b/pkgs/by-name/un/unnethack/package.nix
-@@ -11,14 +11,14 @@
- 
- stdenv.mkDerivation {
-   pname = "unnethack";
--  version = "6.0.16";
-+  version = "6.0.17";
- 
-   src = fetchFromGitHub {
-     owner = "UnNetHack";
-     repo = "UnNetHack";
-     # releases are not tagged
--    rev = "7618459ee32b62004efb492ab7ac1b47c6852a80";
--    hash = "sha256-MZdwdjP9J+ZGz44eiMdAdMcBW9RW1HWiiZQ1x4dGyPE=";
-+    rev = "ab5f063956edb23056fc4778b70f624cdd321163";
-+    hash = "sha256-JEpSoxT5h+4xh9W745KSS4oxI18X5A0SShw2HyfeDMk=";
-   };
- 
-   patches = [
+[nixlore: commit de3058461516330e4e7248302be8f354dfcce4e3 is a merge and has no patch of its own.]
