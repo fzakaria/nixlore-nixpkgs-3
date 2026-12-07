@@ -1,15 +1,15 @@
 From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildtorrent: 0.8 -> 0.9.1
-Date: Mon, 07 Dec 2026 21:49:59 +0000
-Message-ID: <598949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] chawan: 0.4.4 -> 0.5.4
+Date: Mon, 07 Dec 2026 21:50:03 +0000
+Message-ID: <598950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598950
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207214959.h81oC7c4gP2sOmPcglC_H33oMqx1lxROJnQ-NQBaknE@z>
+Message-ID: <20261207215003.2-9IwEJ3NHQf8fJ6pL-CNclrdSeI-YEWYZYOhDUypOA@z>
 
 Assisted-by: Claude Code (claude-sonnet-5-6)
 
@@ -48,5 +48,5 @@ Assisted-by: Claude Code (claude-sonnet-5-6)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598949
-base-commit: 8c262db27d75405fa35f344d7142d1cd13a4a7cd
+GitHub: https://github.com/NixOS/nixpkgs/pull/598950
+base-commit: 2df9f8ae8e155fe62261fb0134d4fb440530d5e8
