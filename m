@@ -1,22 +1,19 @@
 From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tgrep: 1.3.2 -> 1.3.3
-Date: Wed, 23 Dec 2026 23:34:49 +0000
-Message-ID: <606701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildtorrent: 0.8 -> 0.9.1
+Date: Mon, 07 Dec 2026 21:49:59 +0000
+Message-ID: <598949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598949
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261223233449.X1n2eYd4YtNkZEEx4x21UEUQysm_7G06wkRgVPGApHQ@z>
-
-Changelog: https://github.com/microsoft/tgrep/releases/tag/v1.3.3
+Message-ID: <20261207214959.oE3z1nG34w-_Fo3HkRiSbGwwlIoMFejwxYLfd4IMi04@z>
 
 Assisted-by: Claude Code
 
 ## Things done
-
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [ ] Follows the [automation/AI policy].
@@ -51,5 +48,5 @@ Assisted-by: Claude Code
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/606701
-base-commit: 4365aeb21ac258ef204a20bb47ad3c797ffdca85
+GitHub: https://github.com/NixOS/nixpkgs/pull/598949
+base-commit: cdaea047fcab9e534ffff5011e32872ec500665d
