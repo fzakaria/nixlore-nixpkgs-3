@@ -1,53 +1,42 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/48] python3Packages.coffea: 2026.11.0 -> 2026.12.0
-Date: Mon, 07 Dec 2026 12:51:33 +0000
-Message-ID: <598753.patch.3eedba2c2752@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/48] mani: 0.33.0 -> 0.35.1
+Date: Mon, 07 Dec 2026 12:51:34 +0000
+Message-ID: <598753.patch.be8e2b1dc504@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/3eedba2c2752c1fc7f27cc70291d3fd9e8ea1e90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/be8e2b1dc5049098748292d94ea3a11fb40e8aed
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scikit-hep/coffea/compare/v2026.11.0...v2026.12.0
-
-Changelog: https://github.com/scikit-hep/coffea/releases/tag/v2026.12.0
 ---
- pkgs/development/python-modules/coffea/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/by-name/ma/mani/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/coffea/default.nix b/pkgs/development/python-modules/coffea/default.nix
-index b7fabb29bc96..3d365e7fbaf5 100644
---- a/pkgs/development/python-modules/coffea/default.nix
-+++ b/pkgs/development/python-modules/coffea/default.nix
-@@ -44,14 +44,14 @@
+diff --git a/pkgs/by-name/ma/mani/package.nix b/pkgs/by-name/ma/mani/package.nix
+index e862581b3a45..a96929e6983f 100644
+--- a/pkgs/by-name/ma/mani/package.nix
++++ b/pkgs/by-name/ma/mani/package.nix
+@@ -9,16 +9,16 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "coffea";
--  version = "2026.11.0";
-+  version = "2026.12.0";
-   pyproject = true;
+ buildGoModule (finalAttrs: {
+   pname = "mani";
+-  version = "0.33.0";
++  version = "0.35.1";
  
    src = fetchFromGitHub {
-     owner = "scikit-hep";
-     repo = "coffea";
+     owner = "alajmo";
+     repo = "mani";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-LYfZR36HEmNrv4iB0CDdrFz5d5tlVAT5OvcyXPxLsxI=";
-+    hash = "sha256-UseZ9Ek3NuIQquZJYfHdyMuMxDIW3TBSPfxjR7bXNkI=";
+-    sha256 = "sha256-VZvkgqqPfSxTDDFm/JmWMFBXXitHRRZ4h9833MdLxGY=";
++    sha256 = "sha256-CnnhaielLlDU0yg7WH4/9nu+aM2/W3rqVi9J17pNCBk=";
    };
  
-   build-system = [
-@@ -106,10 +106,6 @@ buildPythonPackage (finalAttrs: {
-     # https://github.com/scikit-hep/coffea/issues/1246
-     "test_packed_selection_cutflow_dak" # cutflow.npz
-     "test_packed_selection_nminusone_dak" # nminusone.npz
--
--    # vector>=1.9.1 no longer "overtouches" phi columns (scikit-hep/vector#773),
--    # but the expected column list still includes Electron_phi and Muon_phi
--    "test_tracing_nanoevents"
-   ];
+-  vendorHash = "sha256-pOqnNT6ON08WvJcBb0AL6vVCPjUKII2fEi/cSILmdKg=";
++  vendorHash = "sha256-Cq24FnP59COpBZQZwsSNZvLJZv7u68Cmaj/hhpKiYp4=";
  
-   __darwinAllowLocalNetworking = true;
+   nativeBuildInputs = [
+     installShellFiles
