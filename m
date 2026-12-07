@@ -1,15 +1,19 @@
-From: "aaravrav" <aaravrav@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/airsonic: Fix user configuration
-Date: Mon, 28 Sep 2026 09:56:26 +0000
-Message-ID: <68219.closed.1790589386@nixpkgs.nixlore.dev>
-In-Reply-To: <68219@nixpkgs.nixlore.dev>
-References: <68219@nixpkgs.nixlore.dev>
+Subject: Re: locatingRules for DocBook on emacs
+Date: Mon, 07 Dec 2026 13:49:48 +0000
+Message-ID: <68236.c7484087185@nixpkgs.nixlore.dev>
+In-Reply-To: <68236@nixpkgs.nixlore.dev>
+References: <68236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68219
-X-GitHub-Login: aaravrav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68236#issuecomment-7484087185
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The emacs DocBook section was removed from the NixOS manual when it moved to Markdown (1f3d513839a5, a63b9c15c9d8); the Nix Pills and wiki configs live outside nixpkgs.
+
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
