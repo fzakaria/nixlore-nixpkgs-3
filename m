@@ -1,28 +1,28 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] theme-forge-stellar-burst, theme-forge-stellar-loom, theme-forge-solar-sail, theme-forge-nebular-fusion: init
-Date: Mon, 07 Dec 2026 10:13:41 +0000
-Message-ID: <564975.rc4823757862@nixpkgs.nixlore.dev>
-In-Reply-To: <564975.patch.a47aca0f863b@nixpkgs.nixlore.dev>
-References: <564975@nixpkgs.nixlore.dev> <564975.patch.a47aca0f863b@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 10:14:44 +0000
+Message-ID: <564975.rc4823769199@nixpkgs.nixlore.dev>
+In-Reply-To: <564975.patch.d0b40ec8e300@nixpkgs.nixlore.dev>
+References: <564975@nixpkgs.nixlore.dev> <564975.patch.d0b40ec8e300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564975#discussion_r4823757862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564975#discussion_r4823769199
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207101341.fMscV0YxTSdYL92GKOjZaorOM_w4kVSsg5_4NjLpA2o@z>
+Message-ID: <20261207101444.nr7guWpTfIyt0NntijjQF-vMmS7sHVFK8Asytgi8Y_o@z>
 
-> diff --git a/pkgs/by-name/th/theme-forge-stellar-burst/package.nix b/pkgs/by-name/th/theme-forge-stellar-burst/package.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/by-name/th/theme-forge-stellar-loom/package.nix b/pkgs/by-name/th/theme-forge-stellar-loom/package.nix
+> @@ -0,0 +1,61 @@
 > [...]
-> +  npmFlags = [ "--ignore-scripts" ];
-> +  npmBuildScript = "build";
+> +  fetchurl,
+> +  makeWrapper,
+> +  nodejs_22,
+> +  python3,
+> +  runCommand,
+> +}:
 > +
-> +  passthru.tests.smoke =
-> +    runCommand "${finalAttrs.pname}-smoke"
-> +      {
-> +        __structuredAttrs = true;
-> +        strictDeps = true;
+> +stdenvNoCC.mkDerivation (finalAttrs: {
 
-not needed
+I think, this is a [nodejs package](https://nixos.wiki/wiki/Node.js)
