@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/77] mani: 0.33.0 -> 0.35.1
-Date: Mon, 07 Dec 2026 12:51:38 +0000
-Message-ID: <598753.patch.7ac8539f6b5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/77] wxmaxima: 26.12.0 -> 26.12.1
+Date: Mon, 07 Dec 2026 12:51:39 +0000
+Message-ID: <598753.patch.bf09b5ed9892@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/7ac8539f6b5b1157bc1782d1f163805d3b92ea93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/bf09b5ed9892a835e4e504d0145a0aa386c8ec91
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mani/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/wx/wxmaxima/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mani/package.nix b/pkgs/by-name/ma/mani/package.nix
-index e862581b3a45..a96929e6983f 100644
---- a/pkgs/by-name/ma/mani/package.nix
-+++ b/pkgs/by-name/ma/mani/package.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/by-name/wx/wxmaxima/package.nix b/pkgs/by-name/wx/wxmaxima/package.nix
+index 78e95d6aabf8..d4f85c7911a2 100644
+--- a/pkgs/by-name/wx/wxmaxima/package.nix
++++ b/pkgs/by-name/wx/wxmaxima/package.nix
+@@ -14,13 +14,13 @@
  
- buildGoModule (finalAttrs: {
-   pname = "mani";
--  version = "0.33.0";
-+  version = "0.35.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wxmaxima";
+-  version = "26.12.0";
++  version = "26.12.1";
  
    src = fetchFromGitHub {
-     owner = "alajmo";
-     repo = "mani";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-VZvkgqqPfSxTDDFm/JmWMFBXXitHRRZ4h9833MdLxGY=";
-+    sha256 = "sha256-CnnhaielLlDU0yg7WH4/9nu+aM2/W3rqVi9J17pNCBk=";
+     owner = "wxMaxima-developers";
+     repo = "wxmaxima";
+     rev = "Version-${finalAttrs.version}";
+-    hash = "sha256-jO4ibjcYOT4D1NigZ0PJiEpkxeevXUrczdo8vxT+Jl4=";
++    hash = "sha256-0XHCUWehAOeh9GKGKJXTzBb2mmZQuJurZMtimsnRSG0=";
    };
  
--  vendorHash = "sha256-pOqnNT6ON08WvJcBb0AL6vVCPjUKII2fEi/cSILmdKg=";
-+  vendorHash = "sha256-Cq24FnP59COpBZQZwsSNZvLJZv7u68Cmaj/hhpKiYp4=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+   buildInputs = [
