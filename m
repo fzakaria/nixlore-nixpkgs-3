@@ -1,15 +1,19 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cuneiform broken on aarch64-linux due to incomplete RUNPATH
-Date: Wed, 15 Oct 2025 03:37:48 +0000
-Message-ID: <54793.closed.1760499468@nixpkgs.nixlore.dev>
-In-Reply-To: <54793@nixpkgs.nixlore.dev>
-References: <54793@nixpkgs.nixlore.dev>
+Subject: Re: vpnc does not work with systemd-resolved
+Date: Mon, 07 Dec 2026 11:06:19 +0000
+Message-ID: <54620.c7480038477@nixpkgs.nixlore.dev>
+In-Reply-To: <54620@nixpkgs.nixlore.dev>
+References: <54620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54793
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54620#issuecomment-7480038477
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+`vpnc-script` now detects systemd-resolved and configures DNS through `resolvectl` instead of resolvconf.
+
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
