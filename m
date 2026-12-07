@@ -1,37 +1,61 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/48] vips: fix meta.changelog and meta.license
-Date: Mon, 07 Dec 2026 12:51:28 +0000
-Message-ID: <598753.patch.07909d8dec22@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/48] vips: build devdoc on darwin
+Date: Mon, 07 Dec 2026 12:51:29 +0000
+Message-ID: <598753.patch.807ead26ecab@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/07909d8dec22f3d9098298fa77b4ace4e3cd7f9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/807ead26ecab3ac1ae0270f7fa9887d5ef07fd42
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use src.tag in the changelog URL. The license is LGPL-2.1-or-later
-according to README.md.
+gtk-doc used to hang on darwin, but vips has used gi-docgen since 8.17.
+
+The API reference is generated from the GIR data, meson fails with
+"API reference requires introspection" when introspection is disabled.
+Only build docs and add gobject-introspection when introspection is
+enabled. docbook-xsl-nons is no longer used.
 ---
- pkgs/by-name/vi/vips/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/vi/vips/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/vi/vips/package.nix b/pkgs/by-name/vi/vips/package.nix
-index a13544de63d2..7253e8b508ef 100644
+index 7253e8b508ef..848766066dfb 100644
 --- a/pkgs/by-name/vi/vips/package.nix
 +++ b/pkgs/by-name/vi/vips/package.nix
-@@ -174,10 +174,10 @@ stdenv.mkDerivation (finalAttrs: {
-   };
+@@ -4,7 +4,6 @@
+   fetchFromGitHub,
  
-   meta = {
--    changelog = "https://github.com/libvips/libvips/blob/${finalAttrs.src.rev}/ChangeLog";
-+    changelog = "https://github.com/libvips/libvips/blob/${finalAttrs.src.tag}/ChangeLog";
-     homepage = "https://www.libvips.org/";
-     description = "Image processing system for large images";
--    license = lib.licenses.lgpl2Plus;
-+    license = lib.licenses.lgpl21Plus;
-     maintainers = with lib.maintainers; [
-       kovirobi
-       anthonyroussel
+   # Native build inputs
+-  docbook-xsl-nons,
+   gi-docgen,
+   gobject-introspection,
+   meson,
+@@ -47,7 +46,7 @@
+     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
+     && stdenv.hostPlatform.emulatorAvailable buildPackages,
+   withDevDoc ?
+-    !stdenv.hostPlatform.isDarwin
++    withIntrospection
+     && !stdenv.hostPlatform.isFreeBSD
+     && !(stdenv.hostPlatform.isRiscV && stdenv.hostPlatform.isLinux),
+ 
+@@ -91,12 +90,13 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
+-    docbook-xsl-nons
+-    gobject-introspection
+     meson
+     ninja
+     pkg-config
+   ]
++  ++ lib.optionals withIntrospection [
++    gobject-introspection
++  ]
+   ++ lib.optionals withDevDoc [
+     gi-docgen
+     python3
