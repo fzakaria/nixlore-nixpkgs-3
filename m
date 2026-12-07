@@ -1,36 +1,84 @@
 From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/67] rocmPackages_10.rocm-tests: enable for 10.0
-Date: Mon, 07 Dec 2026 13:04:56 +0000
-Message-ID: <598757.patch.0d7d9563b2e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/67] rocmPackages_10.openmpi: 7.2.4 -> 10.0
+Date: Mon, 07 Dec 2026 13:04:57 +0000
+Message-ID: <598757.patch.5160047c3d08@nixpkgs.nixlore.dev>
 In-Reply-To: <598757@nixpkgs.nixlore.dev>
 References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/0d7d9563b2e982f1a16c24d8084567a2302ed770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/5160047c3d0870e88efbdd4a97867869b4a0a9c4
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207130456.lVXOlkKEna2z-vIKQ8bVhw0W--m6Ur5_vzwZ7spc6fA@z>
+Message-ID: <20261207130457.WqjM4rtSByNoQMmIUltZfaQ2yyToz4dYgci2bXG5Sj8@z>
 
 ---
- pkgs/development/rocm-modules/10/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix | 40 ++++++++++----------
+ 1 file changed, 20 insertions(+), 20 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 9e7cff60d417..8f69299e7762 100644
+index 8f69299e7762..046b8d1b7f76 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -250,9 +250,9 @@ let
-       #  rocmPackages = self;
-       #};
+@@ -6,7 +6,7 @@
+   #boost179,
+   #opencv,
+   python3Packages,
+-  #openmpi,
++  openmpi,
+   stdenv,
+   pkgs,
+ }:
+@@ -18,7 +18,7 @@ let
+       inherit (self) llvm;
+       origStdenv = stdenv;
+       pyPackages = python3Packages;
+-      #openmpi-orig = openmpi;
++      openmpi-orig = openmpi;
+       rocmClangStdenv = llvm.rocmClangStdenv;
+     in
+     ## update script ##
+@@ -208,24 +208,24 @@ let
  
--      #rocm-tests = self.callPackage ./rocm-tests {
--      #  rocmPackages = self;
--      #};
-+      rocm-tests = self.callPackage ./rocm-tests {
-+        rocmPackages = self;
-+      };
-     }
-     ## legacy aliases ##
-     // lib.optionalAttrs config.allowAliases {
+       ## Even if config.rocmSupport is false we need rocmSupport true
+       ## version of ucc/ucx in openmpi in this package set
+-      #openmpi = openmpi-orig.override (
+-      #  prev:
+-      #  let
+-      #    ucx = prev.ucx.override {
+-      #      enableCuda = false;
+-      #      enableRocm = true;
+-      #      rocmPackages = self;
+-      #    };
+-      #  in
+-      #  {
+-      #    inherit ucx;
+-      #    ucc = prev.ucc.override {
+-      #      enableCuda = false;
+-      #      inherit ucx;
+-      #    };
+-      #  }
+-      #);
+-      #mpi = self.openmpi;
++      openmpi = openmpi-orig.override (
++        prev:
++        let
++          ucx = prev.ucx.override {
++            enableCuda = false;
++            enableRocm = true;
++            rocmPackages = self;
++          };
++        in
++        {
++          inherit ucx;
++          ucc = prev.ucc.override {
++            enableCuda = false;
++            inherit ucx;
++          };
++        }
++      );
++      mpi = self.openmpi;
+ 
+       meta = {
+         # eval all pkgsRocm release attrs with
