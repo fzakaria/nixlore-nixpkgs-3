@@ -1,45 +1,18 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/doc/manual: added entry to rl-2705
-Date: Mon, 07 Dec 2026 12:51:08 +0000
-Message-ID: <598753.patch.b71061a5346b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Nixos/system: make tmpfiles generation backend switchable; Nixos/system: added tmpfiles generator seedfiles; nixos/tests: tmpfiles switchable behaviour test; seedfiles: added passthru tests to verify tmpfiles generation behaviour
+Date: Mon, 07 Dec 2026 12:57:35 +0000
+Message-ID: <598753.r6221627966@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/b71061a5346bf417ec0a0dab4de0fdfb2e14211e
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753#pullrequestreview-6221627966
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261207125735.i1anvBn6IMs2nh1_B9iTuEBKp_TCsYgyZ2GGv7CBpx8@z>
 
----
- nixos/doc/manual/redirects.json                   | 6 ++++++
- nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
- 2 files changed, 8 insertions(+)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
-index de92e9508fc2..568a9137bc3f 100644
---- a/nixos/doc/manual/redirects.json
-+++ b/nixos/doc/manual/redirects.json
-@@ -3112,5 +3112,11 @@
-   ],
-   "module-services-falco-best-practices": [
-     "index.html#module-services-falco-best-practices"
-+  ],
-+  "module-system-tmpfiles-backends": [
-+    "index.html#module-system-tmpfiles-backends"
-+  ],
-+  "module-system-tmpfiles-backends-examples": [
-+    "index.html#module-system-tmpfiles-backends-examples"
-   ]
- }
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index c0771dd18501..9bcef14a6c30 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -92,3 +92,5 @@
- - GARM can be configured declaratively with [services.garm.provision](#opt-services.garm.provision.enable), which applies its admin user, credentials, repositories, pools and scale sets with [garm-reconcile](https://github.com/katexochen/garm-reconcile).
- 
- - The new option {option}`boot.loader.limine.installDeviceTree` passes the devicetree blob set by {option}`hardware.deviceTree.name` to Linux, like {option}`boot.loader.systemd-boot.installDeviceTree`.
-+
-+- `system.tmpfiles.<name>.enable` has been added to enable tmpfile generation backend switchability.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
