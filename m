@@ -1,208 +1,285 @@
 From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/67] rocmPackages_10.rocprof-trace-decoder: 7.2.4 -> 10.0
-Date: Mon, 07 Dec 2026 13:05:17 +0000
-Message-ID: <598757.patch.f7984570b91e@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/67] rocmPackages_10.rccl: 7.2.4 -> 10.0
+Date: Mon, 07 Dec 2026 13:05:18 +0000
+Message-ID: <598757.patch.9c08d43a7b87@nixpkgs.nixlore.dev>
 In-Reply-To: <598757@nixpkgs.nixlore.dev>
 References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/f7984570b91ea1318ac39e302f8075b52fd3b7a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/9c08d43a7b87630628c7d8ae47c855b700c77848
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207130517.9wJbR5hQAHRdj3pt6ulkN9rQ5m7ONp4b2PFytGEDs4I@z>
+Message-ID: <20261207130518.LbGhC1ng95XpvZSEWM3x18oOs_DmMN7oUthXe7Hj9N0@z>
 
+rocmPackages_10.mscclpp: removed for being ~2 years old and unused and
+deprecated upstream as of 7.11
+
+rccl test compiles drops ubsan flags. Compilation fails when they are
+enabled with errors caused by missing includes. All the needed includes
+are present in cmake they just get dropped when the ubsan flags were
+set.
 ---
- pkgs/development/rocm-modules/10/default.nix  |  2 +-
- .../10/rocprof-trace-decoder/default.nix      | 24 +++---
- .../fix-test-dependency.patch                 | 15 ----
- .../use-system-dependencies.patch             | 81 -------------------
- 4 files changed, 11 insertions(+), 111 deletions(-)
- delete mode 100644 pkgs/development/rocm-modules/10/rocprof-trace-decoder/fix-test-dependency.patch
- delete mode 100644 pkgs/development/rocm-modules/10/rocprof-trace-decoder/use-system-dependencies.patch
+ pkgs/development/rocm-modules/10/default.nix  | 10 +++-
+ .../rocm-modules/10/mscclpp/default.nix       | 60 -------------------
+ .../rocm-modules/10/rccl/default.nix          | 46 +++++++-------
+ .../10/rccl/fix_hw_reg_hw_id_gt_gfx10.patch   | 33 ----------
+ 4 files changed, 28 insertions(+), 121 deletions(-)
+ delete mode 100644 pkgs/development/rocm-modules/10/mscclpp/default.nix
+ delete mode 100644 pkgs/development/rocm-modules/10/rccl/fix_hw_reg_hw_id_gt_gfx10.patch
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index b3e0bf266ef5..ed941dca162e 100644
+index ed941dca162e..ae6045209e95 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -101,7 +101,7 @@ let
+@@ -121,9 +121,7 @@ let
  
-       #rocprof-compute-viewer = self.callPackage ./rocprof-compute-viewer { };
+       #rocfft = self.callPackage ./rocfft { };
  
--      #rocprof-trace-decoder = self.callPackage ./rocprof-trace-decoder { };
-+      rocprof-trace-decoder = self.callPackage ./rocprof-trace-decoder { };
+-      #mscclpp = self.callPackage ./mscclpp { };
+-
+-      #rccl = self.callPackage ./rccl { };
++      rccl = self.callPackage ./rccl { };
  
-       rocgdb = self.callPackage ./rocgdb { };
+       rocshmem = self.callPackage ./rocshmem { };
  
-diff --git a/pkgs/development/rocm-modules/10/rocprof-trace-decoder/default.nix b/pkgs/development/rocm-modules/10/rocprof-trace-decoder/default.nix
-index 3ab1bb644688..1ffbf3cfd099 100644
---- a/pkgs/development/rocm-modules/10/rocprof-trace-decoder/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocprof-trace-decoder/default.nix
-@@ -2,7 +2,8 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  rocmPackages,
-+  rocm-comgr,
-+  rocm-runtime,
-   cmake,
+@@ -254,6 +252,12 @@ let
+     ## legacy aliases ##
+     // lib.optionalAttrs config.allowAliases {
+ 
++      mscclpp = throw ''
++        'mscclpp' has been removed as it was unused and last updated in 2024. The only consumer of this package 'rccl' default
++        disabled it's use during the rocm 7 release. The package is still actively developed and could be repackaged outside
++        rocmPackages.
++      ''; # Added 2026-10-22
++
+       rocm-bandwidth-test = throw ''
+         'rocm-bandwidth-test' has been removed as it is no longer maintained upstream. It is
+         replaced by ROCm TransferBench or ROCm Validation Suite which bundles TransferBench.
+diff --git a/pkgs/development/rocm-modules/10/mscclpp/default.nix b/pkgs/development/rocm-modules/10/mscclpp/default.nix
+deleted file mode 100644
+index b3d5bfa24c42..000000000000
+--- a/pkgs/development/rocm-modules/10/mscclpp/default.nix
++++ /dev/null
+@@ -1,60 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  stdenv,
+-  cmake,
+-  clr,
+-  numactl,
+-  nlohmann_json,
+-}:
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "mscclpp";
+-  version = "0.5.2-unstable-2024-12-13";
+-
+-  src = fetchFromGitHub {
+-    owner = "microsoft";
+-    repo = "mscclpp";
+-    rev = "ee75caf365a27b9ab7521cfdda220b55429e5c37";
+-    hash = "sha256-/mi9T9T6OIVtJWN3YoEe9az/86rz7BrX537lqaEh3ig=";
+-  };
+-
+-  __structuredAttrs = true;
+-  strictDeps = true;
+-
+-  nativeBuildInputs = [
+-    cmake
+-  ];
+-
+-  buildInputs = [
+-    clr
+-    numactl
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail "gfx90a gfx941 gfx942" "gfx908 gfx90a gfx942 gfx1030 gfx1100"
+-  '';
+-
+-  cmakeFlags = [
+-    (lib.cmakeBool "MSCCLPP_BYPASS_GPU_CHECK" true)
+-    (lib.cmakeBool "MSCCLPP_USE_ROCM" true)
+-    (lib.cmakeBool "MSCCLPP_BUILD_TESTS" false)
+-    (lib.cmakeFeature "GPU_TARGETS" "gfx908;gfx90a;gfx942;gfx1030;gfx1100")
+-    (lib.cmakeFeature "AMDGPU_TARGETS" "gfx908;gfx90a;gfx942;gfx1030;gfx1100")
+-    (lib.cmakeBool "MSCCLPP_BUILD_APPS_NCCL" true)
+-    (lib.cmakeBool "MSCCLPP_BUILD_PYTHON_BINDINGS" false)
+-    (lib.cmakeBool "FETCHCONTENT_QUIET" false)
+-    (lib.cmakeFeature "FETCHCONTENT_TRY_FIND_PACKAGE_MODE" "ALWAYS")
+-    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_JSON" "${nlohmann_json.src}")
+-  ];
+-
+-  env.ROCM_PATH = clr;
+-
+-  meta = {
+-    description = "GPU-driven communication stack for scalable AI applications";
+-    homepage = "https://github.com/microsoft/mscclpp";
+-    license = lib.licenses.mit;
+-    teams = [ lib.teams.rocm ];
+-    platforms = lib.platforms.linux;
+-  };
+-})
+diff --git a/pkgs/development/rocm-modules/10/rccl/default.nix b/pkgs/development/rocm-modules/10/rccl/default.nix
+index 1dbcd0c84945..46019b1f2b3d 100644
+--- a/pkgs/development/rocm-modules/10/rccl/default.nix
++++ b/pkgs/development/rocm-modules/10/rccl/default.nix
+@@ -9,7 +9,6 @@
+   rocm-core,
+   pkg-config,
+   clr,
+-  mscclpp,
+   perl,
+   hipify,
    python3,
-   nlohmann_json,
-@@ -10,40 +11,35 @@
- }:
+@@ -28,10 +27,11 @@
  
+ let
+   useAsan = buildTests;
+-  useUbsan = buildTests;
+-  san = lib.optionalString (useAsan || useUbsan) (
+-    "-fno-gpu-sanitize -fsanitize=undefined "
+-    + (lib.optionalString useAsan "-fsanitize=address -shared-libsan ")
++  san = toString (
++    lib.optionals useAsan [
++      "-fsanitize=address"
++      "-shared-libsan"
++    ]
+   );
+ in
+ # Note: we can't properly test or make use of multi-node collective ops
+@@ -40,7 +40,7 @@ in
+ # infiniband ib_peer_mem support isn't in the mainline kernel but is carried by some distros
  stdenv.mkDerivation (finalAttrs: {
--  pname = "rocprof-trace-decoder";
--  version = "0.1.7";
-+  name = "rocprof-trace-decoder";
+   pname = "rccl${clr.gpuArchSuffix}";
+-  version = "7.2.4";
 +  version = "10.0";
+ 
+   outputs = [
+     "out"
+@@ -51,15 +51,19 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     ./rccl-test-missing-iomanip.diff
+-    ./fix_hw_reg_hw_id_gt_gfx10.patch
+   ];
  
    src = fetchFromGitHub {
      owner = "ROCm";
-     repo = "rocm-systems";
--    # No tags (yet?)
--    rev = "feeca99950c590e0b8228733405c4a1a10fa4773";
+-    repo = "rccl";
+-    tag = "rocm-${finalAttrs.version}";
+-    hash = "sha256-A1IQYIDWqu3JLiPQ70G52s1/0ZweQxFlgMUH81qJWmU=";
++    repo = "rocm-systems";
 +    tag = "therock-${finalAttrs.version}";
-     sparseCheckout = [
-       "projects/rocprof-trace-decoder"
-       "shared"
-     ];
--    hash = "sha256-aJhPiZf5380jj2IeCipgcTEQYogr5R19UnVwKRGnkxo=";
-+    hash = "sha256-DycEdzXKcEjEybZ/IwTelbTgyaRPqVvoUDUtqhfdhQA=";
++    sparseCheckout = [
++      "projects/rccl"
++      "shared"
++    ];
++    hash = "sha256-jiOLmJC+WeJnnxOVlTfEHvV8+ApygUW5Crtx4lBX6Xg=";
+   };
++  sourceRoot = "${finalAttrs.src.name}/projects/rccl";
+ 
+   requiredSystemFeatures = [ "big-parallel" ]; # Very resource intensive LTO
+ 
+@@ -81,7 +85,6 @@ stdenv.mkDerivation (finalAttrs: {
+     roctracer
+     rocprofiler
+     rocprofiler-register
+-    mscclpp
+   ]
+   ++ lib.optionals buildTests [
+     chrpath
+@@ -94,11 +97,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DCMAKE_CXX_COMPILER=${clr}/bin/amdclang++"
+     "-DROCM_PATCH_VERSION=${rocm-core.ROCM_LIBPATCH_VERSION}"
+     "-DROCM_VERSION=${rocm-core.ROCM_LIBPATCH_VERSION}"
+-    "-DBUILD_BFD=OFF" # Can't get it to detect bfd.h
+-    "-DENABLE_MSCCL_KERNEL=ON"
+-    # FIXME: this is still running a download because if(NOT mscclpp_nccl_FOUND) is commented out T_T
+-    "-DENABLE_MSCCLPP=OFF"
+-    #"-DMSCCLPP_ROOT=${mscclpp}"
+     # Manually define CMAKE_INSTALL_<DIR>
+     # See: https://github.com/NixOS/nixpkgs/pull/197838
+     "-DCMAKE_INSTALL_BINDIR=bin"
+@@ -106,8 +104,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DCMAKE_INSTALL_INCLUDEDIR=include"
+   ]
+   ++ lib.optionals (gpuTargets != [ ]) [
+-    # AMD can't make up their minds and keep changing which one is used in different projects.
+-    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
+     "-DGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
+   ]
+   ++ lib.optionals buildTests [
+@@ -116,15 +112,15 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   # -O2 and -fno-strict-aliasing due to UB issues in RCCL :c
+   # Reported upstream
+-  env.CFLAGS = "-I${clr}/include -I${roctracer}/include -O2 -fno-strict-aliasing ${san}-fno-omit-frame-pointer -momit-leaf-frame-pointer";
+-  env.CXXFLAGS = "-I${clr}/include -I${roctracer}/include -O2 -fno-strict-aliasing ${san}-fno-omit-frame-pointer -momit-leaf-frame-pointer";
++  env.CFLAGS = "-I${clr}/include -I${roctracer}/include -O2 -fno-strict-aliasing -fno-omit-frame-pointer -momit-leaf-frame-pointer ${san}";
++  env.CXXFLAGS = "-I${clr}/include -I${roctracer}/include -O2 -fno-strict-aliasing -fno-omit-frame-pointer -momit-leaf-frame-pointer ${san}";
+   env.LDFLAGS = "${san}";
+   postPatch = ''
+     patchShebangs src tools
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail '${"\${HOST_OS_ID}"}' '"ubuntu"' \
+-      --replace-fail 'target_include_directories(rccl PRIVATE ''${ROCM_SMI_INCLUDE_DIR})' \
+-      'target_include_directories(rccl PRIVATE ''${ROCM_SMI_INCLUDE_DIRS})'
++    ${lib.optionalString buildTests ''
++      substituteInPlace test/CMakeLists.txt \
++        --replace-fail '${"\${HOST_OS_ID}"}' '"ubuntu"'
++    ''}
+   '';
+ 
+   postInstall =
+@@ -141,7 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   # This package with sanitizers + manual integration test binaries built
+   # must be ran manually
+-  passthru.tests.rccl = rccl.override {
++  passthru.tests.rcclTested = rccl.override {
+     buildTests = true;
    };
  
-   sourceRoot = "${finalAttrs.src.name}/projects/rocprof-trace-decoder";
- 
--  patches = [
--    ./use-system-dependencies.patch
--    # https://github.com/ROCm/rocm-systems/pull/3800
--    ./fix-test-dependency.patch
--  ];
--
-   strictDeps = true;
- 
-   nativeBuildInputs = [ cmake ];
- 
-   buildInputs = [
--    rocmPackages.rocm-comgr
--    rocmPackages.rocm-runtime
-+    rocm-comgr
-+    rocm-runtime
-   ];
- 
-   cmakeFlags = [
-     (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-+    # requires pyelftools
-+    (lib.cmakeBool "BUILD_INTEGRATION_TESTS" false)
-   ];
- 
-   nativeCheckInputs = [
-diff --git a/pkgs/development/rocm-modules/10/rocprof-trace-decoder/fix-test-dependency.patch b/pkgs/development/rocm-modules/10/rocprof-trace-decoder/fix-test-dependency.patch
+diff --git a/pkgs/development/rocm-modules/10/rccl/fix_hw_reg_hw_id_gt_gfx10.patch b/pkgs/development/rocm-modules/10/rccl/fix_hw_reg_hw_id_gt_gfx10.patch
 deleted file mode 100644
-index 7278ec688094..000000000000
---- a/pkgs/development/rocm-modules/10/rocprof-trace-decoder/fix-test-dependency.patch
+index c69000814a8a..000000000000
+--- a/pkgs/development/rocm-modules/10/rccl/fix_hw_reg_hw_id_gt_gfx10.patch
 +++ /dev/null
-@@ -1,15 +0,0 @@
--diff --git a/test/CMakeLists.txt b/test/CMakeLists.txt
--index a923cadce53..95a4d3a807f 100644
----- a/test/CMakeLists.txt
--+++ b/test/CMakeLists.txt
--@@ -186,7 +186,9 @@ if(BUILD_INTEGRATION_TESTS)
--                            WORKING_DIRECTORY
--                            ${TEST_BIN_DIR}
--                            FIXTURES_REQUIRED
---                           unpack_data)
--+                           unpack_data
--+                           DEPENDS
--+                           ${DATA}_execute)
--         endif()
--     endforeach(DATA)
-- endif()
-diff --git a/pkgs/development/rocm-modules/10/rocprof-trace-decoder/use-system-dependencies.patch b/pkgs/development/rocm-modules/10/rocprof-trace-decoder/use-system-dependencies.patch
-deleted file mode 100644
-index 1f821a111088..000000000000
---- a/pkgs/development/rocm-modules/10/rocprof-trace-decoder/use-system-dependencies.patch
-+++ /dev/null
-@@ -1,81 +0,0 @@
--diff --git a/test/CMakeLists.txt b/test/CMakeLists.txt
--index a923cad..53b0f49 100644
----- a/test/CMakeLists.txt
--+++ b/test/CMakeLists.txt
--@@ -34,13 +34,7 @@ if(DISABLE_COMGR)
-- endif()
+@@ -1,33 +0,0 @@
+-fix: __trace_hwreg should use HW_REG_HW_ID1 for all gfx10/11/12
+-diff --git a/src/device/common.h b/src/device/common.h
+-index c6c61021..742885f4 100644
+---- a/src/device/common.h
+-+++ b/src/device/common.h
+-@@ -26,8 +26,9 @@
+-   { __atomic_store_n((DST), (SRC), __ATOMIC_SEQ_CST); }
+- #endif
 - 
-- if(NOT APPLE AND BUILD_INTEGRATION_TESTS)
---    # Add nlohmann JSON as an external dependency
---    include(FetchContent)
---    FetchContent_Declare(
---        json
---        GIT_REPOSITORY https://github.com/nlohmann/json.git
---        GIT_TAG v3.11.3)
---    FetchContent_MakeAvailable(json)
--+    find_package(nlohmann_json REQUIRED)
+--#if defined(__gfx1100__) || defined(__gfx1101__) || defined(__gfx1102__) || defined(__gfx1200__) || defined(__gfx1201__)
+--#define __trace_hwreg()
+-+#if defined(__GFX10__) || defined(__GFX11__) || defined(__GFX12__)
+-+#define __trace_hwreg() \
+-+  asm volatile ("s_getreg_b32 %0, hwreg(HW_REG_HW_ID1)" : "=s" (collTrace->data_0));
+- #else
+- #define __trace_hwreg() \
+-   asm volatile ("s_getreg_b32 %0, hwreg(HW_REG_HW_ID)" : "=s" (collTrace->data_0));
+-diff --git a/tools/JitterBench/Common.hpp b/tools/JitterBench/Common.hpp
+-index bad12a1b..b59856a8 100644
+---- a/tools/JitterBench/Common.hpp
+-+++ b/tools/JitterBench/Common.hpp
+-@@ -43,9 +43,9 @@ THE SOFTWARE.
+- #endif
 - 
--     add_subdirectory(att-tool)
-- endif()
--diff --git a/test/att-tool/CMakeLists.txt b/test/att-tool/CMakeLists.txt
--index 208af16..acd161f 100644
----- a/test/att-tool/CMakeLists.txt
--+++ b/test/att-tool/CMakeLists.txt
--@@ -1,7 +1,7 @@
-- #
-- # ATT decoder wrapper library for use by the rocprofv3 tool
-- #
---find_library(COMGR REQUIRED NAMES amd_comgr HINTS /opt/rocm/lib)
--+find_library(COMGR REQUIRED NAMES amd_comgr)
-- 
-- set(ATT_TOOL_SOURCE_FILES
--     waitcnt/analysis.cpp
--@@ -19,8 +19,11 @@ set(ATT_TOOL_SOURCE_FILES
-- 
-- set(DECODER_SRC ${CMAKE_CURRENT_SOURCE_DIR}/../../source/)
-- 
---set(INCLUDE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/../../include/ ${DECODER_SRC} ${CMAKE_CURRENT_SOURCE_DIR} ${json_SOURCE_DIR}/include /opt/rocm/include)
---set(LINK_LIBS ${COMGR} pthread)
--+set(INCLUDE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/../../include/ ${DECODER_SRC} ${CMAKE_CURRENT_SOURCE_DIR})
--+find_path(COMGR_INCLUDE_DIR REQUIRED NAMES amd_comgr.h PATH_SUFFIXES amd_comgr)
--+find_path(HSA_INCLUDE_DIR REQUIRED NAMES hsa/amd_hsa_elf.h)
--+set(LINK_LIBS ${COMGR} pthread nlohmann_json::nlohmann_json)
--+list(APPEND INCLUDE_DIRS ${COMGR_INCLUDE_DIR} ${HSA_INCLUDE_DIR})
-- 
-- # Sources re-globbed only for sanitizer builds
-- file(GLOB ATT_DECODER_V3_FILES
--diff --git a/test/att-tool/sdk/disassembly.hpp b/test/att-tool/sdk/disassembly.hpp
--index c054143..ec3d6d2 100644
----- a/test/att-tool/sdk/disassembly.hpp
--+++ b/test/att-tool/sdk/disassembly.hpp
--@@ -22,7 +22,7 @@
-- 
-- #pragma once
-- 
---#include <amd_comgr/amd_comgr.h>
--+#include <amd_comgr.h>
-- #include <hsa/amd_hsa_elf.h>
-- 
-- #include <fcntl.h>
--diff --git a/test/unit/CMakeLists.txt b/test/unit/CMakeLists.txt
--index 8adafc0..9501efe 100644
----- a/test/unit/CMakeLists.txt
--+++ b/test/unit/CMakeLists.txt
--@@ -9,16 +9,7 @@ project(att-decoder-unit-tests LANGUAGES CXX)
-- set(CMAKE_CXX_STANDARD 17)
-- set(CMAKE_CXX_STANDARD_REQUIRED ON)
-- 
---# Fetch GoogleTest
---include(FetchContent)
---FetchContent_Declare(
---    googletest
---    GIT_REPOSITORY https://github.com/google/googletest.git
---    GIT_TAG v1.14.0)
---set(INSTALL_GTEST
---    OFF
---    CACHE BOOL "" FORCE)
---FetchContent_MakeAvailable(googletest)
--+find_package(GTest REQUIRED)
-- 
-- enable_testing()
-- 
+- // Macro for collecting HW_REG_HW_ID
+--#if defined(__gfx1100__) || defined(__gfx1101__) || defined(__gfx1102__) || defined(__NVCC__)
+-+#if defined(__GFX10__) || defined(__GFX11__) || defined(__GFX12__)
+- #define GetHwId(val) \
+--  val = 0
+-+  asm volatile ("s_getreg_b32 %0, hwreg(HW_REG_HW_ID1)" : "=s" (val));
+- #else
+- #define GetHwId(val) \
+-   asm volatile ("s_getreg_b32 %0, hwreg(HW_REG_HW_ID)" : "=s" (val));
