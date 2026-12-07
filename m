@@ -1,129 +1,114 @@
 From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/67] rocmPackages_10.rocblas: 7.2.4 -> 10.0
-Date: Mon, 07 Dec 2026 13:05:31 +0000
-Message-ID: <598757.patch.0ac5ee5cf7ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/67] rocmPackages_10.rocsparse: 7.2.4 -> 10.0
+Date: Mon, 07 Dec 2026 13:05:32 +0000
+Message-ID: <598757.patch.3a81a249371c@nixpkgs.nixlore.dev>
 In-Reply-To: <598757@nixpkgs.nixlore.dev>
 References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/0ac5ee5cf7ca719f9cc020698eaead5fc9799f38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/3a81a249371c80c322bc326b72dfd4d87495f531
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207130531.UM5U0GYI8HjSrDqMSuQmoJ-l7Tgk0yAmEhY5STXyhDk@z>
+Message-ID: <20261207130532.WIvdG2VdyhCfuJn2X3Vl7rlWXhpkWsZnYfRdhPyuIlo@z>
 
 ---
- pkgs/development/rocm-modules/10/default.nix  |  2 +-
- .../rocm-modules/10/rocblas/default.nix       | 28 ++++++++-----------
- 2 files changed, 12 insertions(+), 18 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix    |  2 +-
+ .../rocm-modules/10/rocsparse/default.nix       | 17 +++++++++++------
+ 2 files changed, 12 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index a2f26b1bd4b8..7786d38edf5c 100644
+index 7786d38edf5c..b7bb0c8da2cc 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -145,7 +145,7 @@ let
-           ;
-       };
+@@ -112,7 +112,7 @@ let
  
--      #rocblas = self.callPackage ./rocblas { };
-+      rocblas = self.callPackage ./rocblas { };
+       rocprim = self.callPackage ./rocprim { };
  
-       #rocsolver = self.callPackage ./rocsolver { };
+-      #rocsparse = self.callPackage ./rocsparse { };
++      rocsparse = self.callPackage ./rocsparse { };
  
-diff --git a/pkgs/development/rocm-modules/10/rocblas/default.nix b/pkgs/development/rocm-modules/10/rocblas/default.nix
-index 0e9d0485a2c6..b85a562f3b52 100644
---- a/pkgs/development/rocm-modules/10/rocblas/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocblas/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   rocmUpdateScript,
-   cmake,
-   rocm-cmake,
-@@ -23,16 +22,18 @@
-   hipblas-common,
-   hipblaslt,
-   python3Packages,
--  rocm-smi,
-+  amdsmi,
-   pkg-config,
-   removeReferencesTo,
-   buildTensile ? true,
--  buildTests ? true,
--  buildBenchmarks ? true,
-+  buildTests ? false,
-+  buildBenchmarks ? false,
-   tensileSepArch ? true,
-   tensileLazyLib ? true,
-   withHipBlasLt ? true,
-   gpuTargets ? (clr.localGpuTargets or clr.gpuTargets),
+       rocthrust = self.callPackage ./rocthrust { };
+ 
+diff --git a/pkgs/development/rocm-modules/10/rocsparse/default.nix b/pkgs/development/rocm-modules/10/rocsparse/default.nix
+index db7b0b156850..ceaca95d61ad 100644
+--- a/pkgs/development/rocm-modules/10/rocsparse/default.nix
++++ b/pkgs/development/rocm-modules/10/rocsparse/default.nix
+@@ -9,6 +9,7 @@
+   rocprim,
+   rocblas,
+   clr,
++  roctracer,
+   gfortran,
+   gtest,
+   boost,
+@@ -16,11 +17,13 @@
+   buildTests ? false,
+   buildBenchmarks ? false, # Seems to depend on tests
+   gpuTargets ? clr.localGpuTargets or clr.gpuTargets,
 +  # for tests
-+  rocblas
++  rocsparse,
  }:
  
- let
-@@ -40,17 +41,17 @@ let
- in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rocblas${clr.gpuArchSuffix}";
+   pname = "rocsparse${clr.gpuArchSuffix}";
 -  version = "7.2.4";
 +  version = "10.0";
  
+   outputs = [
+     "out"
+@@ -35,12 +38,12 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "ROCm";
      repo = "rocm-libraries";
 -    tag = "rocm-${finalAttrs.version}";
 +    tag = "therock-${finalAttrs.version}";
      sparseCheckout = [
-       "projects/rocblas"
+       "projects/rocsparse"
        "shared"
      ];
--    hash = "sha256-wrjcr2ASSF+bk5atjvKfIYSbg+vevo/a2W2ca9Nft/4=";
-+    hash = "sha256-8LdII9gSFxuBeJwfQgOW+1/M33nbuR6TwcrD4k6W0Oo=";
+-    hash = "sha256-hkfBTcLig39al2w8zFTSQQnouaou9wlD6VlvIyFTNMg=";
++    hash = "sha256-EJMDypjRu/+v5aj21TAKWpCUsdL80mnEYHCZCf7LpVw=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/rocblas";
+   sourceRoot = "${finalAttrs.src.name}/projects/rocsparse";
  
-@@ -89,7 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -55,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     rocprim
+     rocblas
++    roctracer
+   ]
    ++ lib.optionals (buildTests || buildBenchmarks) [
      gtest
-     gfortran
--    rocm-smi
-+    amdsmi
+@@ -72,11 +76,11 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DCMAKE_INSTALL_INCLUDEDIR=include"
    ]
-   ++ lib.optionals (buildTensile || buildTests || buildBenchmarks) [
-     python3Packages.pyyaml
-@@ -139,15 +140,6 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "Tensile_LAZY_LIBRARY_LOADING" tensileLazyLib)
-   ];
+   ++ lib.optionals (gpuTargets != [ ]) [
+-    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
++    "-DGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
+   ]
+   ++ lib.optionals (buildTests || buildBenchmarks) [
+     "-DBUILD_CLIENTS_TESTS=ON"
+-    "-DCMAKE_MATRICES_DIR=/build/source/matrices"
++    "-DCMAKE_MATRICES_DIR=matrices"
+     "-Dpython=python3"
+   ]
+   ++ lib.optionals buildBenchmarks [
+@@ -135,7 +139,7 @@ stdenv.mkDerivation (finalAttrs: {
+       mkdir -p $test/bin
+       mv $out/bin/* $test/bin
+       rm $test/bin/rocsparse-bench || true
+-      mv /build/source/matrices $test
++      mv /build/source/projects/rocsparse/matrices $test
+       rmdir $out/bin
+     '';
  
--  patches = [
--    (fetchpatch {
--      name = "Extend-rocBLAS-HIP-ISA-compatibility.patch";
--      url = "https://github.com/GZGavinZhao/rocm-libraries/commit/49f21f3cfe7eb4b8ac724eef81fa2cae97a3c22e.patch";
--      hash = "sha256-vAVVpTwt49lGHu2YopR1X68v5LwFOjUYuSC4ucBpFGg=";
--      relative = "projects/rocblas";
--    })
--  ];
--
-   # Pass $NIX_BUILD_CORES to Tensile
-   postPatch = ''
-     substituteInPlace cmake/build-options.cmake \
-@@ -181,6 +173,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ''
-     + lib.optionalString buildTests ''
-       moveToOutput "bin/*test*" "$test"
-+      moveToOutput "bin/rocblas" "$test"
-       cp "$out/bin/"*.{yaml,txt} "$test/bin"
-     ''
-     + ''
-@@ -193,6 +186,7 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru = {
-     amdgpu_targets = gpuTargets';
+@@ -147,6 +151,7 @@ stdenv.mkDerivation (finalAttrs: {
+     };
+ 
      updateScript = rocmUpdateScript { inherit finalAttrs; };
-+    tests.roblasTested = rocblas.override{ buildTests = true; buildBenchmarks = true; };
++    tests.rocsparseTested = rocsparse.override{ buildTests = true; buildBenchmarks = true; };
    };
  
-   enableParallelBuilding = true;
+   meta = {
