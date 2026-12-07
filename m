@@ -1,56 +1,62 @@
-From: "etrobert" <etrobert@users.noreply.github.com>
+From: "Etienne Robert" <etiennerobert33@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/networkmanager: write ensureProfiles before NetworkManager starts
-Date: Mon, 07 Dec 2026 13:05:32 +0000
-Message-ID: <598758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/networkmanager: write ensureProfiles before NetworkManager starts
+Date: Mon, 07 Dec 2026 13:05:33 +0000
+Message-ID: <598758.patch.7823b26893ac@nixpkgs.nixlore.dev>
+In-Reply-To: <598758@nixpkgs.nixlore.dev>
+References: <598758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598758/commits/7823b26893acd01c3033a6765f3988d57185ee49
 X-GitHub-Login: etrobert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207130532.ZSH8JlduCj99eODPH_wVXxnG0TDGcndsgkciqWKydj8@z>
 
-NetworkManager-ensure-profiles is ordered after NetworkManager.service (since 847a53742c, the fix for #296450). /run/NetworkManager/system-connections is empty at boot, so NetworkManager starts with no declarative profiles, reports startup complete, and NetworkManager-wait-online returns. The profiles only arrive afterwards, through nmcli connection reload. As a result network-online.target doesn't wait for declarative profiles, and connection.wait-device-timeout has no effect on them. I hit this on my machine whose NIC appears about 5s after NetworkManager starts: every unit after network-online.target started without a network.
-
-This PR orders the unit before NetworkManager.service, so the profiles are there when NetworkManager starts. It only reloads when NetworkManager is already running, as before 847a53742c. The ordering avoids the startup race from #296450. The new lateDevice test loads the NIC driver 5s into boot and checks that a unit after network-online.target sees the configured address. It fails on master and passes with this change.
-
-Units that customize ensure-profiles and need NetworkManager running (nmcli in postStart, or an explicit after = [ "NetworkManager.service" ], which now forms a cycle) break, so there's a release note.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598758
-base-commit: 9d5325a9e137ccc90cba01313b13a69d2f153acf
+ nixos/doc/manual/release-notes/rl-2705.section.md    |  2 ++
+ nixos/modules/services/networking/networkmanager.nix | 11 ++++++++---
+ 2 files changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index c0771dd18501..1385c8ef64dc 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -34,6 +34,8 @@
+   - Rebuild existing containers with `--ssh` to authorize the new key, and update scripts that read the key from the old path `/tmp/extra-container-ssh`.
+   - Before rebuilding a container that set `extra.enableSSH = true` and was built without `--ssh`, check it for unknown keys as described in the [changelog](https://github.com/extra-container/extra-container/blob/v1.1.0/CHANGELOG.md).
+ 
++- `NetworkManager-ensure-profiles.service`, which writes [](#opt-networking.networkmanager.ensureProfiles.profiles), now runs before `NetworkManager.service` instead of after it, so `network-online.target` waits for declarative profiles as it does for profiles in `/etc`. Customizations of this unit that need NetworkManager to be running, such as `nmcli` calls in its `postStart` or `after = [ "NetworkManager.service" ]` (which now forms an ordering cycle), should move to a separate unit ordered after `NetworkManager.service`.
++
+ - `runc` was removed from the default runtime list of `podman`. To keep the previous behavior, set `virtualisation.podman.extraRuntimes = [ pkgs.runc ]`.
+ 
+ - `services.prosody.muc.*.roomDefaultPublic` now defaults to `false` instead of `true` to match the upstream Prosody default (`muc_room_default_public`).
+diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+index 0808a79cf445..b83c4f1ce550 100644
+--- a/nixos/modules/services/networking/networkmanager.nix
++++ b/nixos/modules/services/networking/networkmanager.nix
+@@ -654,8 +654,11 @@ in
+     systemd.services.NetworkManager-ensure-profiles = mkIf (cfg.ensureProfiles.profiles != { }) {
+       description = "Ensure that NetworkManager declarative profiles are created";
+       wantedBy = [ "multi-user.target" ];
+-      before = [ "network-online.target" ];
+-      after = [ "NetworkManager.service" ];
++      # NetworkManager-wait-online only waits for profiles that NetworkManager knows at startup.
++      before = [
++        "network-online.target"
++        "NetworkManager.service"
++      ];
+       path = pluginRuntimeDeps;
+       script =
+         let
+@@ -668,7 +671,9 @@ in
+           ${pkgs.envsubst}/bin/envsubst -i ${ini.generate (lib.escapeShellArg profile.n) profile.v} > ${path (lib.escapeShellArg profile.n)}
+         '') (lib.mapAttrsToList (n: v: { inherit n v; }) cfg.ensureProfiles.profiles)
+         + ''
+-          ${cfg.package}/bin/nmcli connection reload
++          if systemctl is-active --quiet NetworkManager; then
++            ${cfg.package}/bin/nmcli connection reload
++          fi
+         '';
+       serviceConfig = {
+         EnvironmentFile = cfg.ensureProfiles.environmentFiles;
