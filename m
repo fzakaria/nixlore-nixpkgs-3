@@ -1,16 +1,17 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/67] `rocmPackages_10`: package set init for 10.0
-Date: Mon, 07 Dec 2026 14:05:40 +0000
-Message-ID: <598757.c7484507254@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 17:12:17 +0000
+Message-ID: <598757.r6222153018@nixpkgs.nixlore.dev>
 In-Reply-To: <598757@nixpkgs.nixlore.dev>
 References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#issuecomment-7484507254
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#pullrequestreview-6222153018
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207140540.tfxG4tx6BUMtr2P9GEp_1k9Eg1-R0wcAJXqSLKakaHg@z>
+Message-ID: <20261207171217.HhD91NVqyRAp6VERKBVTsLBpm8GdfvrO5MyB_JFrcV4@z>
 
-Initial work in https://github.com/NixOS/nixpkgs/compare/master...anund:nixpkgs:rocm10-init was significantly faster with https://github.com/NixOS/nixpkgs/pull/573885 as a reference. Clean up, testing, patching and general house cleaning took longer.
+Thanks for working on this!
+I went through the first couple of files, largely looks as expected. Some comments on some of them.
