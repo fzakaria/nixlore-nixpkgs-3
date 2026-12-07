@@ -1,85 +1,52 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] txr: 302 -> 304
-Date: Mon, 07 Dec 2026 21:51:01 +0000
-Message-ID: <598962.patch.97ac0541a3d6@nixpkgs.nixlore.dev>
-In-Reply-To: <598962@nixpkgs.nixlore.dev>
-References: <598962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xcalib: 0.11 -> 0.12
+Date: Mon, 07 Dec 2026 21:51:11 +0000
+Message-ID: <598964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598962/commits/97ac0541a3d6c3f2865243897b1f465f4d19a262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598964
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261207215111.bAJ6DK06REsfLzew4ADGsGdSuURYnT0OZkIXX5trx8E@z>
 
 Assisted-by: Claude Code (claude-sonnet-5-6)
----
- pkgs/by-name/tx/txr/package.nix | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/tx/txr/package.nix b/pkgs/by-name/tx/txr/package.nix
-index 448a3cafdf62..312f91ff7281 100644
---- a/pkgs/by-name/tx/txr/package.nix
-+++ b/pkgs/by-name/tx/txr/package.nix
-@@ -4,15 +4,17 @@
-   fetchurl,
-   coreutils,
-   libffi,
-+  versionCheckHook,
-+  gitUpdater,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "txr";
--  version = "302";
-+  version = "304";
- 
-   src = fetchurl {
-     url = "https://www.kylheku.com/cgit/txr/snapshot/txr-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-8N4BLtYiGOBJ0Jo5rmqTh1mNjqwSp8LX2dkGwnw271Q=";
-+    hash = "sha256-OfrcdwUF6DFHAE+HfiSU0QgsuyyrwvZt6/gDeeT9g5o=";
-   };
- 
-   buildInputs = [ libffi ];
-@@ -21,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doCheck = true;
-   checkTarget = "tests";
-+  # the socket tests bind to loopback
-+  __darwinAllowLocalNetworking = true;
- 
-   postPatch = ''
-     substituteInPlace tests/017/realpath.tl --replace /usr/bin /bin
-@@ -36,6 +40,9 @@ stdenv.mkDerivation (finalAttrs: {
-         "tests/018/chmod.tl"
-         # - warning: unbound function crypt
-         "tests/018/crypt.tl"
-+        # - open-socket failed: 97/"Address family not supported by protocol"
-+        #   (the test unconditionally uses AF_INET6 on Linux)
-+        "tests/014/dgram-stream.tl"
-       ];
-     in
-     ''
-@@ -55,6 +62,14 @@ stdenv.mkDerivation (finalAttrs: {
-     ln -s $out/share/vim-plugins/txr $out/share/nvim/site
-   '';
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = gitUpdater {
-+    url = "https://www.kylheku.com/git/txr";
-+    rev-prefix = "txr-";
-+  };
-+
-   meta = {
-     homepage = "https://nongnu.org/txr";
-     description = "Original, New Programming Language for Convenient Data Munging";
-@@ -70,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     changelog = "https://www.kylheku.com/cgit/txr/tree/RELNOTES?h=txr-${finalAttrs.version}";
-     license = lib.licenses.bsd2;
-+    mainProgram = "txr";
-     maintainers = with lib.maintainers; [ kamadorueda ];
-     platforms = lib.platforms.all;
-   };
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/598964
+base-commit: 5a58e4223f2b67e5e227577aa1f10e51b9e71104
