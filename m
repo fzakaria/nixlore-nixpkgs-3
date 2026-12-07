@@ -1,32 +1,38 @@
-From: "Ray" <30580339+uigleki@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/48] kdePackages.qtutilities: fix patch hash
-Date: Mon, 07 Dec 2026 12:51:37 +0000
-Message-ID: <598753.patch.f9f17c014632@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/48] postgresqlPackages.pgvector: 0.8.7 -> 1.0.0
+Date: Mon, 07 Dec 2026 12:51:38 +0000
+Message-ID: <598753.patch.e9fe86c7c407@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/f9f17c014632355a85022791a4e3c04fd3421cda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/e9fe86c7c4071f842284ae7e04b8beb85550b083
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/libraries/qtutilities/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/sql/postgresql/ext/pgvector.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qtutilities/default.nix b/pkgs/development/libraries/qtutilities/default.nix
-index 59811d7e20b0..24f7a1832bc0 100644
---- a/pkgs/development/libraries/qtutilities/default.nix
-+++ b/pkgs/development/libraries/qtutilities/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (fetchpatch {
-       name = "fix-quick-controls-style-module-name.patch";
-       url = "https://github.com/Martchus/qtutilities/commit/4ab34adf6d8ab95cce2c49bf4ee3478eb9981fae.diff";
--      hash = "sha256-w4fD73eiDZMy2iZtDykAAdI0GT4/9PptCxbiQPX5ZP4=";
-+      hash = "sha256-Sk1ecwlQ69jtEO1rU3oUD9qK2YQ/rPCKzpUg7iROrsk=";
-     })
-   ];
+diff --git a/pkgs/servers/sql/postgresql/ext/pgvector.nix b/pkgs/servers/sql/postgresql/ext/pgvector.nix
+index 5d85d90fab2f..0d9ae1f3c70a 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgvector.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgvector.nix
+@@ -7,13 +7,13 @@
  
+ postgresqlBuildExtension (finalAttrs: {
+   pname = "pgvector";
+-  version = "0.8.7";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pgvector";
+     repo = "pgvector";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-YYXz8zqiuqYWpJwImAhMry/QTLHKOP5MzuY0Of+aflc=";
++    hash = "sha256-2Sg2nO76JnVFho3TVLmmLsHKCB4uZh7+FlL1Otw+kyw=";
+   };
+ 
+   meta = {
