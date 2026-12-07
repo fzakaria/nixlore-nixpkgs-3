@@ -1,12 +1,12 @@
 From: "imikado" <imikado@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/48] godot: use .NET 10 SDK for 4.8+
-Date: Mon, 07 Dec 2026 12:51:41 +0000
-Message-ID: <598753.patch.70e27ac2394e@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/48] godot: add dlopen-noted libs to export-bin test
+Date: Mon, 07 Dec 2026 12:51:42 +0000
+Message-ID: <598753.patch.94aeea7b952b@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/70e27ac2394ed9b8670c2c2dbafb396b1eca2edb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/94aeea7b952b2c4d821d8bf6eb8c656821e266ba
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/tools/godot/common.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ pkgs/development/tools/godot/common.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
-index 60247f87622f..d2dffb51ce67 100644
+index d2dffb51ce67..b141c8d37956 100644
 --- a/pkgs/development/tools/godot/common.nix
 +++ b/pkgs/development/tools/godot/common.nix
-@@ -95,8 +95,20 @@ let
+@@ -337,6 +337,14 @@ let
+                     nativeBuildInputs =
+                       prev.nativeBuildInputs or [ ] ++ lib.optional stdenv.hostPlatform.isElf autoPatchelfHook;
  
-   arch = stdenv.hostPlatform.linuxArch;
- 
--  dotnet-sdk = if withMono then dotnetCorePackages.sdk_8_0-source else null;
--  dotnet-sdk_alt = if withMono then dotnetCorePackages.sdk_9_0-source else null;
-+  dotnet-sdk =
-+    if !withMono then
-+      null
-+    else if lib.versionAtLeast version "4.8" then
-+      dotnetCorePackages.sdk_10_0-source
-+    else
-+      dotnetCorePackages.sdk_8_0-source;
-+  dotnet-sdk_alt =
-+    if !withMono then
-+      null
-+    else if lib.versionAtLeast version "4.8" then
-+      dotnetCorePackages.sdk_11_0-source
-+    else
-+      dotnetCorePackages.sdk_9_0-source;
- 
-   dottedVersion = lib.replaceStrings [ "-" ] [ "." ] version + lib.optionalString withMono ".mono";
- 
++                    # libraries listed in the 4.8+ templates' .note.dlopen section
++                    buildInputs =
++                      prev.buildInputs or [ ]
++                      ++ lib.optionals (stdenv.hostPlatform.isLinux && lib.versionAtLeast version "4.8") [
++                        dbus
++                        udev
++                      ];
++
+                     # stripping dlls results in:
+                     # Failed to load System.Private.CoreLib.dll (error code 0x8007000B)
+                     stripExclude = lib.optionals withMono [ "*.dll" ];
