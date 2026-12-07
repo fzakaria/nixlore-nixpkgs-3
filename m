@@ -1,56 +1,32 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] txr: 302 -> 304
-Date: Mon, 07 Dec 2026 21:50:59 +0000
-Message-ID: <598962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] txr: add kamadorueda to maintainers
+Date: Mon, 07 Dec 2026 21:51:00 +0000
+Message-ID: <598962.patch.61b9a9f09446@nixpkgs.nixlore.dev>
+In-Reply-To: <598962@nixpkgs.nixlore.dev>
+References: <598962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598962/commits/61b9a9f094465223bbdbe51977530f8953faffca
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207215059.oH-L5as75o_bDq6UyGcTbgbn5UtVKWBmCgi05OWbH2Q@z>
 
-Update txr from 302 to 304, and add myself as maintainer.
-
-`nixpkgs-review rev` on master eb3093525: 1 package built, 0 failed (x86_64-linux).
-
-This change was prepared with help from an AI assistant (Claude Code); I reviewed and tested it.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598962
-base-commit: cdaea047fcab9e534ffff5011e32872ec500665d
+ pkgs/by-name/tx/txr/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/tx/txr/package.nix b/pkgs/by-name/tx/txr/package.nix
+index 8951b5160e78..448a3cafdf62 100644
+--- a/pkgs/by-name/tx/txr/package.nix
++++ b/pkgs/by-name/tx/txr/package.nix
+@@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     changelog = "https://www.kylheku.com/cgit/txr/tree/RELNOTES?h=txr-${finalAttrs.version}";
+     license = lib.licenses.bsd2;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ kamadorueda ];
+     platforms = lib.platforms.all;
+   };
+ })
