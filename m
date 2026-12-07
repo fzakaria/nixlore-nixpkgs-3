@@ -1,58 +1,52 @@
 From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/67] rocmPackages_10.aqlprofile: 7.2.4 -> 10.0
-Date: Mon, 07 Dec 2026 13:04:58 +0000
-Message-ID: <598757.patch.d932714568f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/67] rocmPackages_10.half: 7.2.4 -> 10.0
+Date: Mon, 07 Dec 2026 13:04:59 +0000
+Message-ID: <598757.patch.18597458de45@nixpkgs.nixlore.dev>
 In-Reply-To: <598757@nixpkgs.nixlore.dev>
 References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/d932714568f953c2e5fe37efd5273aba4b9d8b11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/18597458de45559ae241a4ff7cd7485097471acf
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207130458.yWWpOiG-S5jSxNy24AEwEuFA1a7D5Y_JjdXwmJ0Mz7Q@z>
+Message-ID: <20261207130459.sf5bmdptS03Zz70BYKGSzDPAh5xyYgMvADZxVAcuuTw@z>
 
 ---
- pkgs/development/rocm-modules/10/aqlprofile/default.nix | 6 +++---
- pkgs/development/rocm-modules/10/default.nix            | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix      | 2 +-
+ pkgs/development/rocm-modules/10/half/default.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/10/aqlprofile/default.nix b/pkgs/development/rocm-modules/10/aqlprofile/default.nix
-index 85e2e1f93166..09e8eaccbe7d 100644
---- a/pkgs/development/rocm-modules/10/aqlprofile/default.nix
-+++ b/pkgs/development/rocm-modules/10/aqlprofile/default.nix
-@@ -9,17 +9,17 @@
+diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
+index f8d118886fe1..c1b8b72f997f 100644
+--- a/pkgs/development/rocm-modules/10/default.nix
++++ b/pkgs/development/rocm-modules/10/default.nix
+@@ -173,7 +173,7 @@ let
+       #  inherit (self) composable_kernel rocm-toolchain;
+       #};
+ 
+-      #half = self.callPackage ./half { };
++      half = self.callPackage ./half { };
+ 
+       #miopen = self.callPackage ./miopen {
+       #  boost = boost179.override { enableStatic = true; };
+diff --git a/pkgs/development/rocm-modules/10/half/default.nix b/pkgs/development/rocm-modules/10/half/default.nix
+index 8541b82d596f..3e0c6b6566dd 100644
+--- a/pkgs/development/rocm-modules/10/half/default.nix
++++ b/pkgs/development/rocm-modules/10/half/default.nix
+@@ -9,12 +9,12 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "aqlprofile";
+   pname = "half";
 -  version = "7.2.4";
 +  version = "10.0";
  
    src = fetchFromGitHub {
      owner = "ROCm";
-     repo = "rocm-systems";
+     repo = "half";
 -    tag = "rocm-${finalAttrs.version}";
 +    tag = "therock-${finalAttrs.version}";
-     sparseCheckout = [
-       "projects/aqlprofile"
-       "shared"
-     ];
--    hash = "sha256-74HjB5Ughu17rSRx9mfCCsPJI4TVyXnT4aU7vIbm7ak=";
-+    hash = "sha256-zSEuoab8CAzRe5BW4kE6Fgn+TgfSpSBtGjcDCI6w5fY=";
+     hash = "sha256-If9O5BEeymsLN+C0drZsPSxEWXpJTxeDBGNHNXSumm4=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/aqlprofile";
- 
-diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 046b8d1b7f76..f8d118886fe1 100644
---- a/pkgs/development/rocm-modules/10/default.nix
-+++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -78,7 +78,7 @@ let
-       #  inherit (self) rocmUpdateScript;
-       #};
- 
--      #aqlprofile = self.callPackage ./aqlprofile { };
-+      aqlprofile = self.callPackage ./aqlprofile { };
- 
-       #rdc = self.callPackage ./rdc { };
  
