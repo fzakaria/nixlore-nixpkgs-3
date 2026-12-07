@@ -1,83 +1,58 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pies: 1.8 -> 1.9
-Date: Mon, 07 Dec 2026 21:50:55 +0000
-Message-ID: <598960.patch.e6e9ba60445c@nixpkgs.nixlore.dev>
-In-Reply-To: <598960@nixpkgs.nixlore.dev>
-References: <598960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sipp: 3.7.7 -> 3.8.0
+Date: Mon, 07 Dec 2026 21:50:56 +0000
+Message-ID: <598961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598960/commits/e6e9ba60445c6c33a62c671a1cfe502d2c7c7709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598961
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261207215056.AsuRbFhp1h509612EboaQDes5cgrW2cqnGgZ0wCn8gk@z>
 
-Assisted-by: Claude Code
+Update sipp from 3.7.7 to 3.8.0, and add myself as maintainer.
+
+- Drop the three fetchpatch security patches (the affected code was rewritten upstream), add the new pugixml and pkg-config dependencies, versionCheckHook and passthru.updateScript.
+
+`nixpkgs-review rev` on master eb3093525: 1 package built, 0 failed (x86_64-linux).
+
+This change was prepared with help from an AI assistant (Claude Code); I reviewed and tested it.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/pi/pies/package.nix  |  7 +++----
- pkgs/by-name/pi/pies/stdlib.patch | 24 ------------------------
- 2 files changed, 3 insertions(+), 28 deletions(-)
- delete mode 100644 pkgs/by-name/pi/pies/stdlib.patch
-
-diff --git a/pkgs/by-name/pi/pies/package.nix b/pkgs/by-name/pi/pies/package.nix
-index 6814af2fbfb0..2e598cd3a2f0 100644
---- a/pkgs/by-name/pi/pies/package.nix
-+++ b/pkgs/by-name/pi/pies/package.nix
-@@ -8,17 +8,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pies";
--  version = "1.8";
-+  version = "1.9";
- 
-   src = fetchurl {
-     url = "mirror://gnu/pies/pies-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-ZSi00WmC6il4+aSohqFKrKjtp6xFXYE7IIRGVwFmHWw=";
-+    hash = "sha256-O9mTdS+kefqvGaLgP2E6Z+mJybKkCYDs7WGiW7MdDPM=";
-   };
- 
-   buildInputs = [ libxcrypt ];
- 
--  patches = [ ./stdlib.patch ];
--
-   postPatch = ''
-     substituteInPlace configure \
-       --replace-fail "gl_cv_func_memchr_works=\"guessing no\"" "gl_cv_func_memchr_works=yes"
-@@ -57,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     homepage = "https://www.gnu.org/software/pies/";
-     license = lib.licenses.gpl3Plus;
-+    mainProgram = "pies";
-     platforms = lib.platforms.gnu ++ lib.platforms.linux;
-     broken = stdenv.hostPlatform.system == "aarch64-linux";
-     maintainers = with lib.maintainers; [ kamadorueda ];
-diff --git a/pkgs/by-name/pi/pies/stdlib.patch b/pkgs/by-name/pi/pies/stdlib.patch
-deleted file mode 100644
-index 13af5cdc8522..000000000000
---- a/pkgs/by-name/pi/pies/stdlib.patch
-+++ /dev/null
-@@ -1,24 +0,0 @@
--diff --git a/src/pies.c b/src/pies.c
--index 9355d50..9fe6109 100644
----- a/src/pies.c
--+++ b/src/pies.c
--@@ -19,6 +19,7 @@
-- #include <configmake.h>
-- #include "meta1parse.h"
-- #include "grecsasrt.h"
--+#include <stdlib.h>
--
-- int preprocess_only;		/* Preprocess config, do nothing more */
-- int lint_mode;			/* Test configuration syntax and exit */
--diff --git a/src/piesctl.c b/src/piesctl.c
--index a0ac967..fd6c3e2 100644
----- a/src/piesctl.c
--+++ b/src/piesctl.c
--@@ -14,6 +14,7 @@
--    You should have received a copy of the GNU General Public License
--    along with GNU Pies.  If not, see <http://www.gnu.org/licenses/>. */
--
--+#include <stdlib.h>
-- #include <config.h>
-- #include <sys/types.h>
-- #include <sys/socket.h>
+GitHub: https://github.com/NixOS/nixpkgs/pull/598961
+base-commit: cdaea047fcab9e534ffff5011e32872ec500665d
