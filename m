@@ -1,58 +1,31 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pies: 1.8 -> 1.9
-Date: Mon, 07 Dec 2026 21:50:53 +0000
-Message-ID: <598960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pies: add kamadorueda to maintainers
+Date: Mon, 07 Dec 2026 21:50:54 +0000
+Message-ID: <598960.patch.66dc57273e72@nixpkgs.nixlore.dev>
+In-Reply-To: <598960@nixpkgs.nixlore.dev>
+References: <598960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598960/commits/66dc57273e727b3e5f83c6e21f3036eeeee4ec93
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207215053.E3AilcY9V-SYZVMN6BGIySoYeaxd-q6cpW7Ex-LacGk@z>
 
-Update pies from 1.8 to 1.9, and add myself as maintainer.
-
-- The stdlib.patch no longer applies and is not needed anymore.
-
-`nixpkgs-review rev` on master eb3093525: 1 package built, 0 failed (x86_64-linux).
-
-This change was prepared with help from an AI assistant (Claude Code); I reviewed and tested it.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598960
-base-commit: cdaea047fcab9e534ffff5011e32872ec500665d
+ pkgs/by-name/pi/pies/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pi/pies/package.nix b/pkgs/by-name/pi/pies/package.nix
+index ad51f340a3e6..6814af2fbfb0 100644
+--- a/pkgs/by-name/pi/pies/package.nix
++++ b/pkgs/by-name/pi/pies/package.nix
+@@ -59,6 +59,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.gnu ++ lib.platforms.linux;
+     broken = stdenv.hostPlatform.system == "aarch64-linux";
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ kamadorueda ];
+   };
+ })
