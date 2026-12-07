@@ -1,148 +1,141 @@
 From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/67] rocmPackages_10.hipsolver: 7.2.4 -> 10.0
-Date: Mon, 07 Dec 2026 13:05:37 +0000
-Message-ID: <598757.patch.b6425f3bb9b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/67] rocmPackages_10.hipsparselt: 7.2.4 -> 10.0
+Date: Mon, 07 Dec 2026 13:05:38 +0000
+Message-ID: <598757.patch.decfd1711a1c@nixpkgs.nixlore.dev>
 In-Reply-To: <598757@nixpkgs.nixlore.dev>
 References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/b6425f3bb9b84883218861893bf0a074782d3c90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/decfd1711a1c8464c7a68724f3159df432ad7cde
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207130537.7Vv3fN8VwccSmxnmTSQzhdjbx0kYq5y8GsnCk-95yO0@z>
+Message-ID: <20261207130538.Wy562g20LF1y_jUNjIjOPmpl5RFFvFOmpsJP5Bz0agc@z>
 
+Note: packages supports gfx1250 which is outside the compatibility matrix for 10.0
 ---
  pkgs/development/rocm-modules/10/default.nix  |  2 +-
- .../rocm-modules/10/hipsolver/default.nix     | 46 +++++++++++++------
- 2 files changed, 32 insertions(+), 16 deletions(-)
+ .../rocm-modules/10/hipsparselt/default.nix   | 41 ++++++++++++-------
+ 2 files changed, 28 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index bce9a004f87c..f99c33374c09 100644
+index f99c33374c09..dd2b67a86697 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -159,7 +159,7 @@ let
-         buildRockCompiler = true;
-       };
+@@ -167,7 +167,7 @@ let
  
--      #hipsolver = self.callPackage ./hipsolver { };
-+      hipsolver = self.callPackage ./hipsolver { };
+       hipblaslt = self.callPackage ./hipblaslt { };
  
-       hipblas-common = self.callPackage ./hipblas-common { };
+-      #hipsparselt = self.callPackage ./hipsparselt { };
++      hipsparselt = self.callPackage ./hipsparselt { };
  
-diff --git a/pkgs/development/rocm-modules/10/hipsolver/default.nix b/pkgs/development/rocm-modules/10/hipsolver/default.nix
-index c0f548bf7d1e..f4e2bf10480c 100644
---- a/pkgs/development/rocm-modules/10/hipsolver/default.nix
-+++ b/pkgs/development/rocm-modules/10/hipsolver/default.nix
-@@ -10,18 +10,22 @@
-   rocblas,
-   rocsolver,
-   rocsparse,
-+  hipsparse,
-   suitesparse,
-   gtest,
--  lapack-reference,
-+  blas,
-+  lapack,
-   buildTests ? false,
-   buildBenchmarks ? false,
-   buildSamples ? false,
-+  # for tests
-+  hipsolver,
+       composable_kernel_base = self.callPackage ./composable_kernel/base.nix { };
+       composable_kernel = self.callPackage ./composable_kernel { };
+diff --git a/pkgs/development/rocm-modules/10/hipsparselt/default.nix b/pkgs/development/rocm-modules/10/hipsparselt/default.nix
+index 9cd7c710a6d6..ed43d255b2d1 100644
+--- a/pkgs/development/rocm-modules/10/hipsparselt/default.nix
++++ b/pkgs/development/rocm-modules/10/hipsparselt/default.nix
+@@ -8,7 +8,7 @@
+   git,
+   pkg-config,
+   rocm-cmake,
+-  rocm-smi,
++  amdsmi,
+   clr,
+   hipsparse,
+   openmp,
+@@ -19,17 +19,20 @@
+   zstd,
+   python3,
+   python3Packages,
+-  # hipsparselt only supports gfx942/gfx950
+-  gpuTargets ? (clr.localGpuTargets or clr.gpuTargets),
++  writableTmpDirAsHomeHook,
++  # hipsparselt only supports gfx942/gfx950/gfx1250
++  gpuTargets ? (clr.localGpuTargets or [ ]),
  }:
  
- # Can also use cuSOLVER
+ let
+-  supportedTargets = (
+-    lib.lists.intersectLists gpuTargets [
++  # https://github.com/ROCm/rocm-libraries/blob/therock-10.0/projects/hipsparselt/cmake/hipsparselt_supported_architectures.cmake#L10-L21
++  librarySupportedTargets = [
+       "gfx942"
+       "gfx950"
+-    ]
+-  );
++      "gfx1250" # not in 10.0 compatibility matrix, only in library
++    ];
++  supportedTargets =
++    lib.lists.filter (x: gpuTargets == [ ] || lib.elem x gpuTargets) librarySupportedTargets;
+   supportsTargetArches = supportedTargets != [ ];
+   py = python3.withPackages (ps: [
+     ps.pyyaml
+@@ -43,23 +46,33 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "hipsolver";
+   pname = "hipsparselt${clr.gpuArchSuffix}";
 -  version = "7.2.4";
 +  version = "10.0";
  
-   outputs = [
-     "out"
-@@ -39,12 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "ROCm";
      repo = "rocm-libraries";
 -    tag = "rocm-${finalAttrs.version}";
+-    hash = "sha256-Al/0yZPn/wqtBFQU1FcGoSquDMObk6HQ3D5sSh5biHg=";
 +    tag = "therock-${finalAttrs.version}";
++    hash = "sha256-J4yhAACW7Iha62DLayhVLMbxuncsq36B81eDALw8P6E=";
      sparseCheckout = [
-       "projects/hipsolver"
-       "shared"
+       "projects/hipsparselt"
++      # TODO: stop building hipblaslt from source, needs a 10.1+ release
++      # https://github.com/ROCm/rocm-libraries/pull/11726
+       "projects/hipblaslt/tensilelite"
+       "projects/hipblaslt/cmake"
+       "projects/hipblaslt/device-library"
+-      "shared/origami"
++      "projects/hipblaslt/library/include"
++      "shared"
      ];
--    hash = "sha256-ts5wuXHoBFZ1WMAk8Ir5cucP75G0SMOWmn3FEH04ZEQ=";
-+    hash = "sha256-E9WxBfJ5CUCgDdIF05Uy80HfId+ZJSxG5k51jaWNyEw=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/hipsolver";
+   sourceRoot = "${finalAttrs.src.name}/projects/hipsparselt";
  
-@@ -56,6 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
++  postPatch = ''
++    # linting tool that lives in <root>/cmake/modules/ so isn't present in sparse checkout
++    substituteInPlace ../../shared/stinkytofu/CMakeLists.txt \
++      --replace-fail 'include(ClangTidy)' "" \
++      --replace-fail 'add_clang_tidy_custom_target()' ""
++  '';
++
+   env.CXX = compiler;
+   env.ROCM_PATH = "${clr}";
+   env.TENSILE_ROCM_ASSEMBLER_PATH = lib.getExe' clr "amdclang++";
+@@ -75,9 +88,10 @@ stdenv.mkDerivation (finalAttrs: {
+     git
+     pkg-config
+     rocm-cmake
+-    rocm-smi
++    amdsmi
+     py
+     clr
++    writableTmpDirAsHomeHook
    ];
  
    buildInputs = [
-+    blas
-+    lapack
-     rocblas
-     rocsolver
-     rocsparse
-@@ -63,33 +69,42 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals buildTests [
-     gtest
--  ]
--  ++ lib.optionals (buildTests || buildBenchmarks) [
--    lapack-reference
-+    hipsparse
-+    clr
+@@ -99,8 +113,6 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "HIPSPARSELT_ENABLE_CLIENT" false)
+     (lib.cmakeBool "HIPSPARSELT_BUILD_TESTING" false)
+     (lib.cmakeBool "HIPSPARSELT_ENABLE_MARKER" false)
+-    (lib.cmakeBool "HIPBLASLT_ENABLE_ROCROLLER" false)
+-    (lib.cmakeBool "HIPBLASLT_ENABLE_MARKER" false)
+     (lib.cmakeFeature "CMAKE_C_COMPILER" "amdclang")
+     (lib.cmakeFeature "CMAKE_HIP_COMPILER" compiler)
+     (lib.cmakeFeature "CMAKE_CXX_COMPILER" compiler)
+@@ -111,6 +123,7 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
-+  env = lib.optionalAttrs buildTests {
-+    # fix missing includes in tests
-+    ROCM_PATH = "${clr}";
-+    CFLAGS = "-isystem ${clr}/include";
-+    CXXFLAGS = "-isystem ${clr}/include";
-+  };
-+
-   cmakeFlags = [
--    "-DCMAKE_CXX_COMPILER=hipcc"
-+    (lib.cmakeFeature "CMAKE_CXX_COMPILER" "hipcc")
-     # Manually define CMAKE_INSTALL_<DIR>
-     # See: https://github.com/NixOS/nixpkgs/pull/197838
--    "-DCMAKE_INSTALL_BINDIR=bin"
--    "-DCMAKE_INSTALL_LIBDIR=lib"
--    "-DCMAKE_INSTALL_INCLUDEDIR=include"
--    "-DBUILD_WITH_SPARSE=OFF" # FIXME: broken - can't find suitesparse/cholmod, looks fixed in master
-+    (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
-+    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
-+    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
-+    # use system lapack
-+    (lib.cmakeFeature "HIPSOLVER_INTERNAL_LAPACK_BUILD" "OFF")
-+    (lib.cmakeFeature "HIPSOLVER_FIND_PACKAGE_LAPACK_CONFIG" "OFF")
-   ]
-   ++ lib.optionals buildTests [
--    "-DBUILD_CLIENTS_TESTS=ON"
-+    (lib.cmakeFeature "BUILD_CLIENTS_TESTS" "ON")
-   ]
-   ++ lib.optionals buildBenchmarks [
--    "-DBUILD_CLIENTS_BENCHMARKS=ON"
-+    (lib.cmakeFeature "BUILD_CLIENTS_BENCHMARKS" "ON")
-   ]
-   ++ lib.optionals buildSamples [
--    "-DBUILD_CLIENTS_SAMPLES=ON"
-+    (lib.cmakeFeature "BUILD_CLIENTS_SAMPLES" "ON")
-   ];
- 
-   postInstall =
-     lib.optionalString buildTests ''
-       mkdir -p $test/bin
-+      mv $out/bin/hipsolver $test/bin
-       mv $out/bin/hipsolver-test $test/bin
-     ''
-     + lib.optionalString buildBenchmarks ''
-@@ -106,6 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
- 
+   passthru.supportsTargetArches = supportsTargetArches;
++  passthru.supportedTargets = supportedTargets;
    passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+  passthru.tests.hipsolverTested = hipsolver.override{ buildTests = true; buildBenchmarks = true; buildSamples = true; };
  
    meta = {
-     description = "ROCm SOLVER marshalling library";
