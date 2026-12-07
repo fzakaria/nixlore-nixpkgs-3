@@ -1,97 +1,56 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sipp: 3.7.7 -> 3.8.0
-Date: Mon, 07 Dec 2026 21:50:58 +0000
-Message-ID: <598961.patch.d9541e3e5e63@nixpkgs.nixlore.dev>
-In-Reply-To: <598961@nixpkgs.nixlore.dev>
-References: <598961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] txr: 302 -> 304
+Date: Mon, 07 Dec 2026 21:50:59 +0000
+Message-ID: <598962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598961/commits/d9541e3e5e637b2b1adac079710adf89e51d4772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598962
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261207215059.oH-L5as75o_bDq6UyGcTbgbn5UtVKWBmCgi05OWbH2Q@z>
 
-Assisted-by: Claude Code
+Update txr from 302 to 304, and add myself as maintainer.
+
+`nixpkgs-review rev` on master eb3093525: 1 package built, 0 failed (x86_64-linux).
+
+This change was prepared with help from an AI assistant (Claude Code); I reviewed and tested it.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/si/sipp/package.nix | 37 +++++++++++++-------------------
- 1 file changed, 15 insertions(+), 22 deletions(-)
-
-diff --git a/pkgs/by-name/si/sipp/package.nix b/pkgs/by-name/si/sipp/package.nix
-index df20d58b44fb..b99ca056c324 100644
---- a/pkgs/by-name/si/sipp/package.nix
-+++ b/pkgs/by-name/si/sipp/package.nix
-@@ -7,39 +7,23 @@
-   cmake,
-   openssl,
-   lksctp-tools,
--  fetchpatch,
-+  pkg-config,
-+  pugixml,
-+  versionCheckHook,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sipp";
--  version = "3.7.7";
-+  version = "3.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "SIPp";
-     repo = "sipp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1JKKD3rEddCzXrbNpbzvhFXlTlkTXlP7vmRXvlGzkgI=";
-+    hash = "sha256-yxNoGAJnhDR1GvT941T/Z6xdbg2/cusHEpM2F9O6be0=";
-   };
- 
--  # TODO: Remove this patches once SIPP releases a version newer than 3.7.7.
--  patches = [
--    (fetchpatch {
--      name = "CVE-2026-90780.patch";
--      url = "https://github.com/SIPp/sipp/commit/8ddfb43359703e665041a955543e07f504f80232.patch";
--      hash = "sha256-MYzy6C5yOwEJ7lo+GDdfTRlJ1t4ABtnm7ha+gAwoARo=";
--    })
--    (fetchpatch {
--      name = "CVE-2026-90779.patch";
--      url = "https://github.com/SIPp/sipp/commit/09916a92de768ab08056a78e4731f9edc3853e1c.patch";
--      hash = "sha256-MJe6SMT3yNzbep9/eC4ELCqxMKwe/v9ZkB4q/R0dpUg=";
--    })
--    (fetchpatch {
--      name = "CVE-2026-90778.patch";
--      url = "https://github.com/SIPp/sipp/commit/d913c75c4ac55fe6d2b79c6dc23d8aa36dbc5283.patch";
--      hash = "sha256-SEufhy4qB8PTWVwr5TE783P0yWjZk2/jcBGlqtJIbXc=";
--    })
--  ];
--
-   postPatch = ''
-     echo '#define SIPP_VERSION VERSION' > include/version.h
-     echo '#define VERSION "v${finalAttrs.version}"' >> include/version.h
-@@ -58,18 +42,27 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     cmake
-+    pkg-config
-   ];
- 
-   buildInputs = [
-     ncurses
-     libpcap
-     openssl
-+    pugixml
-   ]
-   ++ lib.optional (stdenv.hostPlatform.isLinux) lksctp-tools;
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "-v";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     homepage = "http://sipp.sf.net";
-     description = "SIPp testing tool";
-+    changelog = "https://github.com/SIPp/sipp/blob/v${finalAttrs.version}/CHANGES.md";
-     mainProgram = "sipp";
-     license = lib.licenses.gpl3;
-     maintainers = with lib.maintainers; [ kamadorueda ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/598962
+base-commit: cdaea047fcab9e534ffff5011e32872ec500665d
