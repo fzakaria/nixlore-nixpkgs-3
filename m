@@ -1,32 +1,41 @@
-From: "Ray" <30580339+uigleki@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/77] kdePackages.qtutilities: fix patch hash
-Date: Mon, 07 Dec 2026 12:51:32 +0000
-Message-ID: <598753.patch.2b3ceb1f1171@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/77] zls_0_17: 0.17.0 -> 0.17.1
+Date: Mon, 07 Dec 2026 12:51:33 +0000
+Message-ID: <598753.patch.33a79d9bf48c@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/2b3ceb1f11712488753f8266989e273b0cf7fb44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/33a79d9bf48ccc82040deeb621f9cd81657db8ca
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
+Changelog: https://github.com/zigtools/zls/releases/tag/0.17.1
+Diff: https://github.com/zigtools/zls/compare/0.17.0...0.17.1
 ---
- pkgs/development/libraries/qtutilities/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/zls/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qtutilities/default.nix b/pkgs/development/libraries/qtutilities/default.nix
-index 59811d7e20b0..24f7a1832bc0 100644
---- a/pkgs/development/libraries/qtutilities/default.nix
-+++ b/pkgs/development/libraries/qtutilities/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (fetchpatch {
-       name = "fix-quick-controls-style-module-name.patch";
-       url = "https://github.com/Martchus/qtutilities/commit/4ab34adf6d8ab95cce2c49bf4ee3478eb9981fae.diff";
--      hash = "sha256-w4fD73eiDZMy2iZtDykAAdI0GT4/9PptCxbiQPX5ZP4=";
-+      hash = "sha256-Sk1ecwlQ69jtEO1rU3oUD9qK2YQ/rPCKzpUg7iROrsk=";
-     })
-   ];
+diff --git a/pkgs/development/tools/zls/default.nix b/pkgs/development/tools/zls/default.nix
+index 80030f552b32..fcfbaee6b6d1 100644
+--- a/pkgs/development/tools/zls/default.nix
++++ b/pkgs/development/tools/zls/default.nix
+@@ -96,14 +96,14 @@ lib.mapAttrs (_: extension: stdenv.mkDerivation (lib.extends common extension))
+   };
  
+   zls_0_17 = finalAttrs: {
+-    version = "0.17.0";
++    version = "0.17.1";
+ 
+     src = fetchFromGitHub {
+       owner = "zigtools";
+       repo = "zls";
+       tag = finalAttrs.version;
+       fetchSubmodules = true;
+-      hash = "sha256-T9M+HveJagHY6EMvwpwlF9TrxmliefkuZ0NZ5Z1Ar90=";
++      hash = "sha256-Uumcr1z2C6Z+NJUAuVzZscqvLetJSffNiHIvJnoHUK0=";
+     };
+ 
+     zigDeps = zig_0_17.fetchDeps {
