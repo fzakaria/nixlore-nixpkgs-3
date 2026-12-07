@@ -1,153 +1,145 @@
 From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/67] rocmPackages_10.amdsmi: 7.2.4 -> 10.0
-Date: Mon, 07 Dec 2026 13:05:12 +0000
-Message-ID: <598757.patch.986dca603fce@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/67] rocmPackages_10.rdc: 7.2.4 -> 10.0
+Date: Mon, 07 Dec 2026 13:05:13 +0000
+Message-ID: <598757.patch.7568069383eb@nixpkgs.nixlore.dev>
 In-Reply-To: <598757@nixpkgs.nixlore.dev>
 References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/986dca603fce6fd4663de3ebfbbdac0c1d3640cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/7568069383ebae8b4b9148fe5debc8ad1ba66b91
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207130512.YkwVcu4TH6i_2IAVjy76uTVOfPHn-bWWyHeXoiuG1UU@z>
+Message-ID: <20261207130513.ReE17nE0TorxYjqxtZ5Cdqwi5YTsxodszBV6akbHUC8@z>
 
 ---
- .../rocm-modules/10/amdsmi/default.nix        | 27 ++++++--------
- .../amdsmi/drm-struct-redefinition-fix.patch  | 35 -------------------
- pkgs/development/rocm-modules/10/default.nix  |  6 ++--
- 3 files changed, 13 insertions(+), 55 deletions(-)
- delete mode 100644 pkgs/development/rocm-modules/10/amdsmi/drm-struct-redefinition-fix.patch
+ pkgs/development/rocm-modules/10/default.nix  |  3 ++-
+ .../10/rdc/0001-fix-cpp-imports.patch         | 26 +++++++++++++++++++
+ .../rocm-modules/10/rdc/default.nix           | 19 +++++++++++---
+ 3 files changed, 43 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/development/rocm-modules/10/rdc/0001-fix-cpp-imports.patch
 
-diff --git a/pkgs/development/rocm-modules/10/amdsmi/default.nix b/pkgs/development/rocm-modules/10/amdsmi/default.nix
-index d483dde8b6e8..a0b4b91f31bf 100644
---- a/pkgs/development/rocm-modules/10/amdsmi/default.nix
-+++ b/pkgs/development/rocm-modules/10/amdsmi/default.nix
-@@ -6,6 +6,8 @@
-   cmake,
-   pkg-config,
-   libdrm,
-+  libmnl,
-+  libnl,
-   python,
-   wrapPython,
-   autoPatchelfHook,
-@@ -15,44 +17,33 @@ let
-   esmi_ib_src = fetchFromGitHub {
-     owner = "amd";
-     repo = "esmi_ib_library";
--    tag = "esmi_pkg_ver-4.2";
--    hash = "sha256-czF9ezkAO0PuDkXh8y639AcOZH+KVcWiXPX74H5W/nw=";
-+    # https://github.com/ROCm/rocm-systems/blob/therock-10.0/projects/amdsmi/CMakeLists.txt#L263
-+    rev = "d494a3194ceb4cc4dbb2debf9fcbe8773c6d3bef";
-+    hash = "sha256-StSYzyIujaH8UJIRpfJC0lf+oVT9fWflJgQONvRqu70=";
-   };
+diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
+index 69e30357cdfc..bac69c6b9d08 100644
+--- a/pkgs/development/rocm-modules/10/default.nix
++++ b/pkgs/development/rocm-modules/10/default.nix
+@@ -80,7 +80,8 @@ let
+ 
+       aqlprofile = self.callPackage ./aqlprofile { };
+ 
+-      #rdc = self.callPackage ./rdc { };
++      # TODO: init ROCmValidationSuite
++      rdc = self.callPackage ./rdc { };
+ 
+       #rocm-docs-core = python3Packages.callPackage ./rocm-docs-core { };
+ 
+diff --git a/pkgs/development/rocm-modules/10/rdc/0001-fix-cpp-imports.patch b/pkgs/development/rocm-modules/10/rdc/0001-fix-cpp-imports.patch
+new file mode 100644
+index 000000000000..3915afba10ba
+--- /dev/null
++++ b/pkgs/development/rocm-modules/10/rdc/0001-fix-cpp-imports.patch
+@@ -0,0 +1,26 @@
++From f51da9a40ddcdd0d3c2595e44e53f3a13517e96c Mon Sep 17 00:00:00 2001
++From: Anund <anundm@gmail.com>
++Date: Tue, 1 Dec 2026 11:50:18 +1100
++Subject: [PATCH] fix cpp imports
++
++---
++ tests/rdc_tests/test_base.cc | 3 +++
++ 1 file changed, 3 insertions(+)
++
++diff --git a/tests/rdc_tests/test_base.cc b/tests/rdc_tests/test_base.cc
++index cfa34f56b28..f9e4485cc52 100644
++--- a/tests/rdc_tests/test_base.cc
+++++ b/tests/rdc_tests/test_base.cc
++@@ -27,6 +27,9 @@ THE SOFTWARE.
++ #include "amd_smi/amdsmi.h"
++ #include "rdc_tests/test_common.h"
++ 
+++#include <iomanip>
+++#include <iostream>
+++
++ static const int kOutputLineLength = 80;
++ static const char kLabelDelimiter[] = "####";
++ static const char kDescriptionLabel[] = "TEST DESCRIPTION";
++-- 
++2.56.1
++
+diff --git a/pkgs/development/rocm-modules/10/rdc/default.nix b/pkgs/development/rocm-modules/10/rdc/default.nix
+index 6825df228c58..7079e90e1eea 100644
+--- a/pkgs/development/rocm-modules/10/rdc/default.nix
++++ b/pkgs/development/rocm-modules/10/rdc/default.nix
+@@ -19,6 +19,8 @@
+   gtest,
+   buildDocs ? true,
+   buildTests ? false,
++  # for tests
++  rdc
+ }:
+ 
+ let
+@@ -49,7 +51,7 @@ let
  in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "amdsmi";
+   pname = "rdc";
 -  version = "7.2.4";
 +  version = "10.0";
+ 
+   outputs = [
+     "out"
+@@ -59,17 +61,18 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals buildTests [
+     "test"
++    "examples"
+   ];
+ 
    src = fetchFromGitHub {
      owner = "ROCm";
      repo = "rocm-systems";
 -    tag = "rocm-${finalAttrs.version}";
 +    tag = "therock-${finalAttrs.version}";
      sparseCheckout = [
-       "projects/amdsmi"
+       "projects/rdc"
        "shared"
      ];
--    hash = "sha256-TFi+3txemvV6K827e8S3hZOd9jcj4Qzop6V9CdKrpLg=";
-+    hash = "sha256-yhgSwRk9vL40bmnAE3im7DOXy6uMA7NTZxPp5fQC7Qo=";
+-    hash = "sha256-SmySauRxFnEQJVTjGYf4TpmQclTwZG2RZrk3u6ko5Qo=";
++    hash = "sha256-k6frKHntRIBitM9KK5SJjk0k/+FSHH/846d615w9LB4=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/amdsmi";
+   sourceRoot = "${finalAttrs.src.name}/projects/rdc";
  
-   postPatch = ''
--    substituteInPlace goamdsmi_shim/CMakeLists.txt \
--      --replace-fail "amd_smi)" ${"'"}''${AMD_SMI_TARGET})' \
--      --replace-fail 'target_link_libraries(''${GOAMDSMI_SHIM_TARGET} -L' '#'
--    substituteInPlace CMakeLists.txt \
--      --replace-fail "if(NOT latest_esmi_tag STREQUAL current_esmi_tag)" "if(OFF)"
--
-     # Manually unpack esmi_ib_src and add amd_hsmp.h so execute-process git clone doesn't run
-     cp -rf --no-preserve=mode ${esmi_ib_src} ./esmi_ib_library
-     mkdir -p ./esmi_ib_library/include/asm
-     cp ./include/amd_smi/impl/amd_hsmp.h ./esmi_ib_library/include/asm/amd_hsmp.h
-   '';
- 
--  patches = [
--    # Fix error: redefinition of 'struct drm_color_ctm_3x4'
--    # https://github.com/ROCm/amdsmi/pull/165
--    ./drm-struct-redefinition-fix.patch
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -62,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     libdrm
-+    libmnl
-+    libnl
+@@ -78,6 +81,9 @@ stdenv.mkDerivation (finalAttrs: {
+     ./fix-cmake-cxxflags.patch
+     # https://github.com/ROCm/rocm-systems/pull/2424
+     ./fix-libcap-pkgconfig.patch
++  ]
++  ++ lib.optionals buildTests [
++    ./0001-fix-cpp-imports.patch
    ];
  
-   cmakeFlags = [
-diff --git a/pkgs/development/rocm-modules/10/amdsmi/drm-struct-redefinition-fix.patch b/pkgs/development/rocm-modules/10/amdsmi/drm-struct-redefinition-fix.patch
-deleted file mode 100644
-index caf23edcef57..000000000000
---- a/pkgs/development/rocm-modules/10/amdsmi/drm-struct-redefinition-fix.patch
-+++ /dev/null
-@@ -1,35 +0,0 @@
--From b8b4a6bcfe35ba9539a120cfd16573123ddd9241 Mon Sep 17 00:00:00 2001
--From: "Sv. Lockal" <lockalsash@gmail.com>
--Date: Mon, 15 Dec 2025 03:46:35 +0800
--Subject: [PATCH] Fix compilation with libdrm-2.4.130
--
--Fix error: redefinition of 'struct drm_color_ctm_3x4'.
--
--drm_color_ctm_3x4 structure is now defined in https://github.com/torvalds/linux/commit/e5719e7f19009d4fbedf685fc22eec9cd8de154f#diff-4c51fb416ec7cc69566cd7b795ee57eb070aa1006ad65d6962081f039ffb2718
--
--As this structure is unused and not a part of amdsmi public interface,
--it is safe to remove it.
-----
-- include/amd_smi/impl/amdgpu_drm.h | 9 ---------
-- 1 file changed, 9 deletions(-)
--
--diff --git a/include/amd_smi/impl/amdgpu_drm.h b/include/amd_smi/impl/amdgpu_drm.h
--index b56a5ac4b..0e483d13b 100644
----- a/include/amd_smi/impl/amdgpu_drm.h
--+++ b/include/amd_smi/impl/amdgpu_drm.h
--@@ -1625,15 +1625,6 @@ struct drm_amdgpu_info_uq_metadata {
-- #define AMDGPU_FAMILY_GC_11_5_0			150 /* GC 11.5.0 */
-- #define AMDGPU_FAMILY_GC_12_0_0			152 /* GC 12.0.0 */
-- 
---/* FIXME wrong namespace! */
---struct drm_color_ctm_3x4 {
---	/*
---	 * Conversion matrix with 3x4 dimensions in S31.32 sign-magnitude
---	 * (not two's complement!) format.
---	 */
---	__u64 matrix[12];
---};
---
-- #if defined(__cplusplus)
-- }
-- #endif
-diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 103f28ede75e..69e30357cdfc 100644
---- a/pkgs/development/rocm-modules/10/default.nix
-+++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -74,9 +74,9 @@ let
-     ## packages ##
-     // {
+   nativeBuildInputs = [
+@@ -122,6 +128,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals buildTests [
+     "-DBUILD_TESTS=ON"
++    "-DBUILD_SHARED_LIBS=OFF"
++    "-DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=${gtest.src}"
+   ];
  
--      #amdsmi = pyPackages.callPackage ./amdsmi {
--      #  inherit (self) rocmUpdateScript;
--      #};
-+      amdsmi = pyPackages.callPackage ./amdsmi {
-+        inherit (self) rocmUpdateScript;
-+      };
+   postPatch = ''
+@@ -135,10 +143,13 @@ stdenv.mkDerivation (finalAttrs: {
+   ''
+   + lib.optionalString buildTests ''
+     mkdir -p $test
+-    mv $out/bin/rdctst_tests $test/bin
++    mv $out/share/rdc/rdctst_tests $test/bin
++    mkdir -p $examples
++    mv $out/share/rdc/example $examples/bin
+   '';
  
-       aqlprofile = self.callPackage ./aqlprofile { };
+   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
++  passthru.tests.rdcTested = rdc.override{ buildTests = true; };
  
+   meta = {
+     description = "Simplifies administration and addresses infrastructure challenges in cluster and datacenter environments";
