@@ -1,28 +1,28 @@
 From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] doc/release-notes: mentions the changes in the release notes
-Date: Mon, 07 Dec 2026 12:51:07 +0000
-Message-ID: <598753.patch.113a0722328c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/doc/manual: added entry to rl-2705
+Date: Mon, 07 Dec 2026 12:51:08 +0000
+Message-ID: <598753.patch.1e7eef6fea7b@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/113a0722328c645d29453f1edc7436f349d7a086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/1e7eef6fea7b84fe8e613d9295048bedd23ebf2c
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/release-notes/rl-2705.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index 9638d0ec3e0a..a669175e04ec 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -107,4 +107,4 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 827c6945e3ca..8e11c1e3bfa8 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -116,3 +116,5 @@
+ - GARM can be configured declaratively with [services.garm.provision](#opt-services.garm.provision.enable), which applies its admin user, credentials, repositories, pools and scale sets with [garm-reconcile](https://github.com/katexochen/garm-reconcile).
  
- ### Additions and Improvements {#sec-nixpkgs-release-27.05-lib-additions-improvements}
- 
--- Create the first release note entry in this section!
-+- tmpfile generatioon backend can now be changed through the option `system.tmpfiles.<name>.enable`. `systemd` and `seedfiles` are included options.
+ - The new option {option}`boot.loader.limine.installDeviceTree` passes the devicetree blob set by {option}`hardware.deviceTree.name` to Linux, like {option}`boot.loader.systemd-boot.installDeviceTree`.
++
++- `system.tmpfiles.<name>.enable` has been added to enable tmpfile generation backend switchability.
