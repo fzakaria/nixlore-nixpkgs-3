@@ -1,17 +1,19 @@
-From: "marienz" <marienz@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cifs-utils mount.cifs fails if using kerberos auth
-Date: Thu, 04 Jun 2026 10:50:17 +0000
-Message-ID: <34638.c4621441502@nixpkgs.nixlore.dev>
-In-Reply-To: <34638@nixpkgs.nixlore.dev>
-References: <34638@nixpkgs.nixlore.dev>
+Subject: Re: Wrong `self` and `pkgs` names in `all-packages.nix`
+Date: Mon, 07 Dec 2026 23:47:04 +0000
+Message-ID: <34881.c7499857690@nixpkgs.nixlore.dev>
+In-Reply-To: <34881@nixpkgs.nixlore.dev>
+References: <34881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34638#issuecomment-4621441502
-X-GitHub-Login: marienz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34881#issuecomment-7499857690
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't yet understand why another directory for cifs-utils is created...
+As roberth noted in 2022, the old `self` is long gone; all-packages.nix now simply takes `pkgs`.
 
-Looks like https://github.com/nixos/nixpkgs/commit/377c92a9acf7762806aafe7d7be1386713f7d605. `"${lib.getBin pkgs.cifs-utils}/bin/cifs.upcall"` or `lib.getExe' pkgs.cifs-utils "cifs.upcall"` should work (and fall back to ".out" if cifs-utils was not split, so it works both before and after that change).
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
