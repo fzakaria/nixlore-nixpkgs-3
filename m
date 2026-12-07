@@ -1,217 +1,40 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Nathan Gill" <n@ngill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/48] rusty-teams: init at 0.10.1
-Date: Mon, 07 Dec 2026 12:51:15 +0000
-Message-ID: <598753.patch.5749f1e8363d@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/48] unnethack: 6.0.16 -> 6.0.17
+Date: Mon, 07 Dec 2026 12:51:16 +0000
+Message-ID: <598753.patch.f586c34b38c9@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/5749f1e8363daaa6db7e496bf8f070ff7e29a372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/f586c34b38c96764bda08f09c3fd9278d0bf3e0c
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ru/rusty-teams/package.nix | 192 ++++++++++++++++++++++++
- 1 file changed, 192 insertions(+)
- create mode 100644 pkgs/by-name/ru/rusty-teams/package.nix
+ pkgs/by-name/un/unnethack/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ru/rusty-teams/package.nix b/pkgs/by-name/ru/rusty-teams/package.nix
-new file mode 100644
-index 000000000000..8602baa50c6c
---- /dev/null
-+++ b/pkgs/by-name/ru/rusty-teams/package.nix
-@@ -0,0 +1,192 @@
-+{
-+  lib,
-+  clangStdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  fetchzip,
-+  makeBinaryWrapper,
-+  pkg-config,
-+  alsa-lib,
-+  aws-lc,
-+  fontconfig,
-+  freetype,
-+  glib,
-+  libGL,
-+  libdrm,
-+  libgbm,
-+  libpulseaudio,
-+  libva,
-+  libx11,
-+  libxcb,
-+  libxcomposite,
-+  libxdamage,
-+  libxext,
-+  libxfixes,
-+  libxkbcommon,
-+  libxrandr,
-+  mpv-unwrapped,
-+  pipewire,
-+  sqlite,
-+  vulkan-loader,
-+  wayland,
-+  nix-update-script,
-+}:
-+
-+let
-+  # TODO: Switch back to nixpkgs' `livekit-libwebrtc` once
-+  # it is updated to WebRTC >= M144. That will
-+  # allow dropping these prebuilt archives, `sourceTypes.binaryNativeCode`, and the
-+  # `clangStdenv` / `CC_<target>` / `CXX_<target>` override.
-+  webrtcTag = "webrtc-89d790b";
-+
-+  libwebrtcSources = {
-+    x86_64-linux = {
-+      arch = "x64";
-+      hash = "sha256-qsjhLygyCqIJrk0PMxoP2aoUdd3DPvtFtYrlIOBLpx0=";
-+    };
-+    aarch64-linux = {
-+      arch = "arm64";
-+      hash = "sha256-NhYjT6W7Ae1VbrX3il2skUwr4u0MfXzJFf5CKloSI0M=";
-+    };
-+  };
-+
-+  libwebrtcSource =
-+    libwebrtcSources.${clangStdenv.hostPlatform.system}
-+      or (throw "Unsupported system: ${clangStdenv.hostPlatform.system}");
-+
-+  libwebrtc = fetchzip {
-+    url = "https://github.com/livekit/rust-sdks/releases/download/${webrtcTag}/webrtc-linux-${libwebrtcSource.arch}-release.zip";
-+    inherit (libwebrtcSource) hash;
-+  };
-+
-+  # Loaded via dlopen at runtime (windowing, WebRTC capture/audio/VA-API, libmpv video playback)
-+  runtimeLibraries = [
-+    alsa-lib
-+    fontconfig
-+    glib
-+    libGL
-+    libdrm
-+    libgbm
-+    libpulseaudio
-+    libva
-+    libx11
-+    libxcb
-+    libxcomposite
-+    libxdamage
-+    libxext
-+    libxfixes
-+    libxkbcommon
-+    libxrandr
-+    mpv-unwrapped
-+    pipewire
-+    vulkan-loader
-+    wayland
-+  ];
-+in
-+(rustPlatform.buildRustPackage.override { stdenv = clangStdenv; }) (finalAttrs: {
-+  pname = "rusty-teams";
-+  version = "0.10.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "danieldaeschle";
-+    repo = "rusty-teams";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Nfy9tb+8yzwCZyprZpNFsQfrTj8WcsFVnr/iH/1wg2I=";
-+  };
-+
-+  cargoHash = "sha256-Z7Q/ROrZ7ngZ2Ljp0y11jnTEOB7HG2prm38XHoHnLLw=";
-+
-+  postPatch = ''
-+    # Upstream hardcodes clang + mold in .cargo/config.toml, conflicting with nixpkgs' stdenv
-+    rm .cargo/config.toml
-+  '';
-+
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+    pkg-config
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+    freetype
-+    sqlite
-+  ]
-+  ++ runtimeLibraries;
-+
-+  cargoBuildFlags = [
-+    "-p"
-+    "app"
-+  ];
-+
-+  cargoTestFlags = [
-+    "-p"
-+    "app"
-+  ];
-+
-+  # GPUI debug_bounds selectors are disabled in release builds (cfg!(debug_assertions)),
-+  # so UI layout tests that query debug_bounds fail when checkType = "release".
-+  checkFlags = [
-+    "--skip=agents::agents_panel::tests::the_empty_state_wraps_in_a_narrow_panel"
-+    "--skip=layout_guard::frames::"
-+    "--skip=views::activity_panel::tests::row_sliding_under_a_resting_mouse_draws"
-+    "--skip=views::adaptive_card::picture_layout_tests::"
-+    "--skip=views::composer::tests::keys::ctrl_a_highlights_a_table_like_selected_text"
-+    "--skip=views::composer::tests::keys::the_language_picker_in_the_header_sets_the_whole_code_block"
-+    "--skip=views::popup_tooltip_tests::"
-+    "--skip=views::shortcuts_dialog::tests::the_dialog_card_has_room_for_the_shortcut_rows"
-+    "--skip=views::title_bar::tests::title_bar_controls_stay_out_of_the_caption"
-+  ];
-+
-+  env =
-+    let
-+      ccTarget = builtins.replaceStrings [ "-" ] [ "_" ] clangStdenv.hostPlatform.rust.rustcTarget;
-+    in
-+    {
-+      LK_CUSTOM_WEBRTC = libwebrtc;
-+      # The prebuilt libwebrtc archive uses Chromium's hermetic libc++, which requires clang >= 21.
-+      # cargoBuildHook exports HOST_CXX/CXX_<UPPER_TARGET> from the default gcc stdenv; cc-rs
-+      # gives higher precedence to lowercase target-qualified CC_<target>/CXX_<target>.
-+      "CC_${ccTarget}" = "${clangStdenv.cc}/bin/clang";
-+      "CXX_${ccTarget}" = "${clangStdenv.cc}/bin/clang++";
-+    };
-+
-+  postInstall = ''
-+    install -Dm644 packaging/linux/rusty-teams.desktop -t $out/share/applications
-+    mkdir -p $out/share/icons $out/share/metainfo
-+    cp -r packaging/linux/hicolor $out/share/icons/
-+    substitute packaging/linux/rusty-teams.metainfo.xml.in \
-+      $out/share/metainfo/io.github.danieldaeschle.RustyTeams.metainfo.xml \
-+      --replace-fail '@VERSION@' "${finalAttrs.version}" \
-+      --replace-fail ' date="@DATE@"' ""
-+  '';
-+
-+  postFixup = ''
-+    patchelf --add-rpath ${lib.makeLibraryPath runtimeLibraries} $out/bin/teams
-+    # Work around upstream's hide_system_color_emoji() replacing FONTCONFIG_FILE with a
-+    # dirs-only config scanned from XDG_DATA_DIRS/HOME, which drops NixOS's /etc/fonts/conf.d
-+    # system font directories and causes GPUI to panic when resolving fonts.
-+    wrapProgram $out/bin/teams \
-+      --set-default FONTCONFIG_FILE "${fontconfig.out}/etc/fonts/fonts.conf"
-+  '';
-+
-+  passthru = {
-+    inherit libwebrtc;
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Fast, native Microsoft Teams chat client";
-+    homepage = "https://github.com/danieldaeschle/rusty-teams";
-+    changelog = "https://github.com/danieldaeschle/rusty-teams/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "teams";
-+    platforms = builtins.attrNames libwebrtcSources;
-+    sourceProvenance = with lib.sourceTypes; [
-+      fromSource
-+      binaryNativeCode
-+    ];
-+  };
-+})
+diff --git a/pkgs/by-name/un/unnethack/package.nix b/pkgs/by-name/un/unnethack/package.nix
+index 0e1596765400..53c6c2708475 100644
+--- a/pkgs/by-name/un/unnethack/package.nix
++++ b/pkgs/by-name/un/unnethack/package.nix
+@@ -11,14 +11,14 @@
+ 
+ stdenv.mkDerivation {
+   pname = "unnethack";
+-  version = "6.0.16";
++  version = "6.0.17";
+ 
+   src = fetchFromGitHub {
+     owner = "UnNetHack";
+     repo = "UnNetHack";
+     # releases are not tagged
+-    rev = "7618459ee32b62004efb492ab7ac1b47c6852a80";
+-    hash = "sha256-MZdwdjP9J+ZGz44eiMdAdMcBW9RW1HWiiZQ1x4dGyPE=";
++    rev = "ab5f063956edb23056fc4778b70f624cdd321163";
++    hash = "sha256-JEpSoxT5h+4xh9W745KSS4oxI18X5A0SShw2HyfeDMk=";
+   };
+ 
+   patches = [
