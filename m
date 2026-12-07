@@ -1,51 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/48] sideband: use default python3
-Date: Mon, 07 Dec 2026 12:51:35 +0000
-Message-ID: <598753.patch.ccc7844de7de@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/48] python3Packages.pypdf: 7.3.1 -> 7.4.0
+Date: Mon, 07 Dec 2026 12:51:36 +0000
+Message-ID: <598753.patch.d5a67cead0b4@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/ccc7844de7ded9edb60a8650ae90b6767427ecdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/d5a67cead0b481f277adbc1adfa75a4df9114e4d
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sideband/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/py-pdf/pypdf/compare/7.3.1...7.4.0
 
-diff --git a/pkgs/by-name/si/sideband/package.nix b/pkgs/by-name/si/sideband/package.nix
-index 0022730677d5..a6641a08e2e7 100644
---- a/pkgs/by-name/si/sideband/package.nix
-+++ b/pkgs/by-name/si/sideband/package.nix
-@@ -1,11 +1,11 @@
- {
-   lib,
--  python313Packages, # Require a working version of Kivy, which is not yet working with Python 3.14
-+  python3Packages,
-   fetchFromGitHub,
-   versionCheckHook,
+Changelog: https://github.com/py-pdf/pypdf/blob/7.4.0/CHANGELOG.md
+---
+ pkgs/development/python-modules/pypdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
+index b940bcca2cc1..b3be6960a98a 100644
+--- a/pkgs/development/python-modules/pypdf/default.nix
++++ b/pkgs/development/python-modules/pypdf/default.nix
+@@ -26,7 +26,7 @@
  }:
- 
--python313Packages.buildPythonApplication (finalAttrs: {
-+python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "sideband";
-   version = "2.3.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "pypdf";
+-  version = "7.3.1";
++  version = "7.4.0";
    pyproject = true;
-@@ -31,12 +31,12 @@ python313Packages.buildPythonApplication (finalAttrs: {
-         ${finalAttrs.version}
-   '';
  
--  build-system = with python313Packages; [
-+  build-system = with python3Packages; [
-     setuptools
-   ];
+   src = fetchFromGitHub {
+@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
+     tag = finalAttrs.version;
+     # fetch sample files used in tests
+     fetchSubmodules = true;
+-    hash = "sha256-vOxOAF+U5I0xUosaOom9nQxO4qqjVLy4uyzRH9trh08=";
++    hash = "sha256-Ps+dbIDkloQbt84XnCN77AvBz0G8164stRE8lociELE=";
+   };
  
-   dependencies =
--    with python313Packages;
-+    with python3Packages;
-     [
-       audioop-lts
-       beautifulsoup4
+   outputs = [
