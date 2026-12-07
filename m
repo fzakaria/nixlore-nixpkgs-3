@@ -1,17 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support non-Linux kernels in NixOS
-Date: Tue, 18 Aug 2026 02:42:03 +0000
-Message-ID: <26850.c5322830305@nixpkgs.nixlore.dev>
-In-Reply-To: <26850@nixpkgs.nixlore.dev>
-References: <26850@nixpkgs.nixlore.dev>
+Subject: Re: zram-reloader.service broken by security.lockKernelModules
+Date: Mon, 07 Dec 2026 22:17:03 +0000
+Message-ID: <26686.c7497873425@nixpkgs.nixlore.dev>
+In-Reply-To: <26686@nixpkgs.nixlore.dev>
+References: <26686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26850#issuecomment-5322830305
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26686#issuecomment-7497873425
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixBSD is getting quite mature. For example, I've recently had some fun adding support for illumos to it in a fork, which was shockingly frictionless!
+The zram module now uses zram-generator, since PR #248855 ("nixos/zram: use nixos/zram-generator as backing implementation"). The old reloader service is gone.
 
-This to me is yet further that @rhelmot and @artemist (the latter of whom, full disclosure, works with me) have done a fantastic job of making the correct abstractions. I think the time has come to start discussing upstreaming it.
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
