@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/48] netdata: migrate to fetchGoModules
-Date: Mon, 07 Dec 2026 12:51:12 +0000
-Message-ID: <598753.patch.e3060d1b6d5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/48] mozillavpn: migrate to fetchGoModules
+Date: Mon, 07 Dec 2026 12:51:13 +0000
+Message-ID: <598753.patch.0c06bdf46dbc@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/e3060d1b6d5f78837f4fd5e9b9fe27f5d9a91f3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/0c06bdf46dbc7a701cd870cd4c6e3c071daf50e0
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,108 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/tools/system/netdata/default.nix | 64 +++++++--------------------
- pkgs/top-level/all-packages.nix       |  1 -
- 2 files changed, 16 insertions(+), 49 deletions(-)
+ pkgs/by-name/mo/mozillavpn/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index d616e84ae1c2..d5333eab5496 100644
---- a/pkgs/tools/system/netdata/default.nix
-+++ b/pkgs/tools/system/netdata/default.nix
-@@ -1,7 +1,6 @@
+diff --git a/pkgs/by-name/mo/mozillavpn/package.nix b/pkgs/by-name/mo/mozillavpn/package.nix
+index 196e2c3556ce..ac047f437ae7 100644
+--- a/pkgs/by-name/mo/mozillavpn/package.nix
++++ b/pkgs/by-name/mo/mozillavpn/package.nix
+@@ -1,9 +1,9 @@
  {
-   bash,
-   bison,
+   _experimental-update-script-combinators,
 -  buildGoModule,
    cargo,
    cmake,
-   corrosion,
-@@ -9,6 +8,7 @@
-   curl,
-   dlib,
    fetchFromGitHub,
 +  fetchGoModules,
-   fetchzip,
-   flex,
-   freeipmi,
-@@ -291,53 +291,21 @@ stdenv.mkDerivation (
-     enableParallelBuilding = true;
+   fetchpatch,
+   go,
+   lib,
+@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+   ];
  
-     passthru = {
--      nd-mcp =
--        (buildGoModule {
--          pname = "${finalAttrs.pname}-nd-mcp";
--          inherit (finalAttrs) version src;
--
--          sourceRoot = "${finalAttrs.src.name}/src/web/mcp/bridges/stdio-golang";
--
--          vendorHash = "sha256-jyCTp52Dc2IuRwzGT+sHFljO30oqAMfe3xVdEpV+R2c=";
--          proxyVendor = true;
--          doCheck = false;
--
--          subPackages = [ "." ];
--
--          ldflags = [
--            "-s"
--            "-w"
--          ];
--
--          meta = finalAttrs.meta // {
--            description = "Netdata Model Context Protocol (MCP) Integration";
--            license = lib.licenses.gpl3Only;
--          };
--        }).goModules;
--
--      netdata-go-modules =
--        (buildGoModule {
--          pname = "${finalAttrs.pname}-go-plugins";
--          inherit (finalAttrs) version src;
--
--          sourceRoot = "${finalAttrs.src.name}/src/go/plugin/go.d";
--
--          vendorHash = "sha256-TnPESR5++21k6cUsBTmDkUj069/phwoLDvPI7fbgJR4=";
--          proxyVendor = true;
--          doCheck = false;
--
--          ldflags = [
--            "-s"
--            "-w"
--            "-X main.version=${finalAttrs.version}"
--          ];
--
--          meta = finalAttrs.meta // {
--            description = "Netdata orchestrator for data collection modules written in Go";
--            mainProgram = "godplugin";
--            license = lib.licenses.gpl3Only;
--          };
--        }).goModules;
-+      nd-mcp = fetchGoModules {
-+        pname = "${finalAttrs.pname}-nd-mcp";
-+        inherit (finalAttrs) version src;
-+        sourceRoot = "${finalAttrs.src.name}/src/web/mcp/bridges/stdio-golang";
-+        hash = "sha256-jyCTp52Dc2IuRwzGT+sHFljO30oqAMfe3xVdEpV+R2c=";
-+        proxyVendor = true;
-+      };
-+
-+      netdata-go-modules = fetchGoModules {
-+        pname = "${finalAttrs.pname}-go-plugins";
-+        inherit (finalAttrs) version src;
-+        sourceRoot = "${finalAttrs.src.name}/src/go/plugin/go.d";
-+        hash = "sha256-TnPESR5++21k6cUsBTmDkUj069/phwoLDvPI7fbgJR4=";
-+        proxyVendor = true;
-+      };
- 
-       inherit
-         withIpmi
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8cfafd082cf0..98e63021df2a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2104,7 +2104,6 @@ with pkgs;
- 
-   netdata = callPackage ../tools/system/netdata {
-     go = go_1_27;
--    buildGoModule = buildGo127Module;
+-  netfilter = buildGoModule {
++  netfilter = fetchGoModules {
+     pname = "${finalAttrs.pname}-netfilter";
+     inherit (finalAttrs)
+       version
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+       patches
+       ;
+     modRoot = "linux/netfilter";
+-    vendorHash = "sha256-RDSZdmQ31RW4PjZsula9V/asT36GJRdxlAHV/wX2DS8=";
++    hash = "sha256-RDSZdmQ31RW4PjZsula9V/asT36GJRdxlAHV/wX2DS8=";
    };
-   netdataCloud = netdata.override {
-     withCloudUi = true;
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+@@ -94,7 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace extension/socks5proxy/bin/CMakeLists.txt \
+       --replace-fail '${"$"}{SYSTEMD_UNIT_DIR}' '${"$"}{CMAKE_INSTALL_LIBDIR}/systemd/system'
+ 
+-    ln -s '${finalAttrs.netfilter.goModules}' linux/netfilter/vendor
++    ln -s '${finalAttrs.netfilter}' linux/netfilter/vendor
+ 
+     patchShebangs scripts/utils/xlifftool.py
+   '';
