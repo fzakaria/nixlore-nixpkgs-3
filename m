@@ -1,61 +1,58 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/48] vips: build devdoc on darwin
-Date: Mon, 07 Dec 2026 12:51:29 +0000
-Message-ID: <598753.patch.807ead26ecab@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/48] vips: enable tests
+Date: Mon, 07 Dec 2026 12:51:30 +0000
+Message-ID: <598753.patch.bdcdbcd82d70@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/807ead26ecab3ac1ae0270f7fa9887d5ef07fd42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/bdcdbcd82d70ee86b56f222ec510719e334281ac
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gtk-doc used to hang on darwin, but vips has used gi-docgen since 8.17.
-
-The API reference is generated from the GIR data, meson fails with
-"API reference requires introspection" when introspection is disabled.
-Only build docs and add gobject-introspection when introspection is
-enabled. docbook-xsl-nons is no longer used.
+The file with a unicode name that made the hash differ on Darwin was
+removed upstream in 8.10.
 ---
- pkgs/by-name/vi/vips/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/vi/vips/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/vi/vips/package.nix b/pkgs/by-name/vi/vips/package.nix
-index 7253e8b508ef..848766066dfb 100644
+index 848766066dfb..6c56059b1fe7 100644
 --- a/pkgs/by-name/vi/vips/package.nix
 +++ b/pkgs/by-name/vi/vips/package.nix
-@@ -4,7 +4,6 @@
-   fetchFromGitHub,
- 
-   # Native build inputs
--  docbook-xsl-nons,
-   gi-docgen,
-   gobject-introspection,
-   meson,
-@@ -47,7 +46,7 @@
-     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
-     && stdenv.hostPlatform.emulatorAvailable buildPackages,
-   withDevDoc ?
--    !stdenv.hostPlatform.isDarwin
-+    withIntrospection
+@@ -50,6 +50,9 @@
      && !stdenv.hostPlatform.isFreeBSD
      && !(stdenv.hostPlatform.isRiscV && stdenv.hostPlatform.isLinux),
  
-@@ -91,12 +90,13 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
++  # Check inputs
++  bc,
++
+   # passthru
+   testers,
+   nix-update-script,
+@@ -75,12 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libvips";
+     repo = "libvips";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GyaJIJbl7QZZhrl90hsiBJEjNdJtvHLNJO50mEo+tMo=";
+-    # Remove unicode file names which leads to different checksums on HFS+
+-    # vs. other filesystems because of unicode normalisation.
+-    postFetch = ''
+-      rm -r $out/test/test-suite/images/
+-    '';
++    hash = "sha256-MewSnGtSq1WLfosLmZuaPaVgxe3cvpbLbj5ULmP1K9M=";
+   };
  
-   nativeBuildInputs = [
--    docbook-xsl-nons
--    gobject-introspection
-     meson
-     ninja
-     pkg-config
-   ]
-+  ++ lib.optionals withIntrospection [
-+    gobject-introspection
-+  ]
-   ++ lib.optionals withDevDoc [
-     gi-docgen
-     python3
+   postPatch = ''
+@@ -151,6 +149,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional withDevDoc (lib.mesonBool "docs" true)
+   ++ lib.optional (imagemagick == null) (lib.mesonEnable "magick" false);
+ 
++  doCheck = true;
++  nativeCheckInputs = [ bc ];
++
+   postFixup = ''
+     moveToOutput "share/doc" "$devdoc"
+   '';
