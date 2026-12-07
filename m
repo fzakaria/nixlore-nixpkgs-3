@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/77] perlPackages.PerconaToolkit: migrate to fetchGoModules
-Date: Mon, 07 Dec 2026 12:51:09 +0000
-Message-ID: <598753.patch.1c6f6ec70530@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/77] rssguard: migrate to fetchGoModules
+Date: Mon, 07 Dec 2026 12:51:10 +0000
+Message-ID: <598753.patch.5f34bae8c083@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/1c6f6ec7053050b4a93550d9240e7906a8587a79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/5f34bae8c083dd4a1f6d356da10f2846e1b7c369
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- .../perl-modules/Percona-Toolkit/default.nix       | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ pkgs/by-name/rs/rssguard/package.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/perl-modules/Percona-Toolkit/default.nix b/pkgs/development/perl-modules/Percona-Toolkit/default.nix
-index d90662bab8f3..605e99fc9c78 100644
---- a/pkgs/development/perl-modules/Percona-Toolkit/default.nix
-+++ b/pkgs/development/perl-modules/Percona-Toolkit/default.nix
-@@ -7,7 +7,7 @@
-   IOSocketSSL,
-   TermReadKey,
-   go,
+diff --git a/pkgs/by-name/rs/rssguard/package.nix b/pkgs/by-name/rs/rssguard/package.nix
+index 23fe023a86b1..0115b3bc7c9b 100644
+--- a/pkgs/by-name/rs/rssguard/package.nix
++++ b/pkgs/by-name/rs/rssguard/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
 -  buildGoModule,
 +  fetchGoModules,
-   git,
- }:
+   cmake,
+   go,
+   icu,
+@@ -103,13 +103,12 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
  
-@@ -24,13 +24,11 @@ let
-     leaveDotGit = true;
+   passthru = {
+-    goModules =
+-      (buildGoModule {
+-        pname = "rssguard-article-extractor";
+-        inherit (finalAttrs) version src;
+-        modRoot = "resources/scripts/standalone/article-extractor";
+-        vendorHash = "sha256-ZIiz6iOQ8twqMCLGTXB02mnraJ9ub1bn3otg5h6yQQM=";
+-      }).goModules;
++    goModules = fetchGoModules {
++      pname = "rssguard-article-extractor";
++      inherit (finalAttrs) version src;
++      modRoot = "resources/scripts/standalone/article-extractor";
++      hash = "sha256-ZIiz6iOQ8twqMCLGTXB02mnraJ9ub1bn3otg5h6yQQM=";
++    };
+     updateScript = nix-update-script { };
    };
  
--  goDeps =
--    (buildGoModule {
--      pname = "Percona-Toolkit go-bindings";
--      inherit src version;
--
--      vendorHash = "sha256-LdUWZdoKVsYcL6DO0U18pHMmF4D+5PwMdlJf416H4hA=";
--    }).goModules;
-+  goDeps = fetchGoModules {
-+    pname = "Percona-Toolkit go-bindings";
-+    inherit src version;
-+    hash = "sha256-LdUWZdoKVsYcL6DO0U18pHMmF4D+5PwMdlJf416H4hA=";
-+  };
- in
- buildPerlPackage {
-   pname = "Percona-Toolkit";
