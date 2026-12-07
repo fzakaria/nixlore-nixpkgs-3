@@ -1,52 +1,126 @@
-From: "locnide" <locnide@users.noreply.github.com>
+From: "locnide" <locnide@alpaga.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.panel: 1.10.0 -> 1.11.2, python3Packages.panel-material-ui: 0.16.7 -> 0.17.0
-Date: Mon, 07 Dec 2026 23:34:48 +0000
-Message-ID: <599003@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.panel: 1.10.0 -> 1.11.2
+Date: Mon, 07 Dec 2026 23:34:50 +0000
+Message-ID: <599003.patch.cb268f5a7484@nixpkgs.nixlore.dev>
+In-Reply-To: <599003@nixpkgs.nixlore.dev>
+References: <599003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599003/commits/cb268f5a7484e721fcbeaa8a3fcfb6dba9fe4f68
 X-GitHub-Login: locnide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207233448.sHfy57EdWeQcnA7r236TjLKbE7YpwyRTJLwfv6wBgvo@z>
-
-Updates panel and panel-material-ui packages.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599003
-base-commit: a72d333baf3f2a2165b118a0dda3d96b8fd82ce7
+ .../python-modules/panel/default.nix          | 57 +++++++++++++++++--
+ 1 file changed, 53 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/panel/default.nix b/pkgs/development/python-modules/panel/default.nix
+index f5c53cf3b6d6..1eebd130959c 100644
+--- a/pkgs/development/python-modules/panel/default.nix
++++ b/pkgs/development/python-modules/panel/default.nix
+@@ -5,27 +5,43 @@
+ 
+   # dependencies
+   bokeh,
++  django,
++  fastapi,
++  holoviews,
++  jupyterlab,
++  libcst,
+   linkify-it-py,
+-  markdown-it-py,
+   markdown,
++  markdown-it-py,
++  matplotlib,
+   mdit-py-plugins,
++  mypy,
+   narwhals,
+   nh3,
+   packaging,
+   pandas,
++  pandas-stubs,
+   panel-material-ui,
+   param,
++  pillow,
++  plotly,
+   pyviz-comms,
+   requests,
+   tqdm,
++  types-markdown,
++  types-psutil,
++  types-requests,
++  types-tqdm,
+   typing-extensions,
++  uvicorn,
++  watchfiles,
+ 
+   withMaterialUi ? true,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "panel";
+-  version = "1.10.0";
++  version = "1.11.2";
+   format = "wheel";
+ 
+   # We fetch a wheel because it contains ~75 pre-built javascript dependencies
+@@ -33,7 +49,7 @@ buildPythonPackage (finalAttrs: {
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+     format = "wheel";
+-    hash = "sha256-Fcnyu1hWep42oiOWyzh3bfd+sMxSzZqZzrt4QksDY8A=";
++    hash = "sha256-cPhdh6mZJ76reoRJR0Ys4C2+ZBzA6vrO1o5Qbla0K/U=";
+     dist = "py3";
+     python = "py3";
+   };
+@@ -51,7 +67,6 @@ buildPythonPackage (finalAttrs: {
+     narwhals
+     nh3
+     packaging
+-    pandas
+     param
+     pyviz-comms
+     requests
+@@ -60,6 +75,40 @@ buildPythonPackage (finalAttrs: {
+   ]
+   ++ lib.optionals withMaterialUi [ panel-material-ui ];
+ 
++  optional-dependencies = {
++    dev = [
++      libcst
++      watchfiles
++    ];
++    django = [
++      django
++      uvicorn
++    ];
++    fastapi = [
++      fastapi
++    ];
++    migrate = [
++      libcst
++    ];
++    mypy = [
++      mypy
++      pandas-stubs
++      types-markdown
++      types-psutil
++      types-requests
++      types-tqdm
++      typing-extensions
++    ];
++    recommended = [
++      holoviews
++      jupyterlab
++      matplotlib
++      pandas
++      pillow
++      plotly
++    ];
++  };
++
+   pythonImportsCheck = [ "panel" ];
+ 
+   # No tests in wheel
