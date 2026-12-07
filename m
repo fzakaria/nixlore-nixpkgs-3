@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/48] wxmaxima: 26.12.0 -> 26.12.1
-Date: Mon, 07 Dec 2026 12:51:39 +0000
-Message-ID: <598753.patch.12998e763dd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/48] hydra-check: 2.1.0 -> 2.1.1
+Date: Mon, 07 Dec 2026 12:51:40 +0000
+Message-ID: <598753.patch.be5ac867dea3@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/12998e763dd15cc5dec975bf71fcc126b75cc831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/be5ac867dea327a0d5e9db6fa764516e0114d110
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wx/wxmaxima/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/hy/hydra-check/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/wx/wxmaxima/package.nix b/pkgs/by-name/wx/wxmaxima/package.nix
-index 78e95d6aabf8..d4f85c7911a2 100644
---- a/pkgs/by-name/wx/wxmaxima/package.nix
-+++ b/pkgs/by-name/wx/wxmaxima/package.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/by-name/hy/hydra-check/package.nix b/pkgs/by-name/hy/hydra-check/package.nix
+index 6c0b31227fc2..1f87062b5081 100644
+--- a/pkgs/by-name/hy/hydra-check/package.nix
++++ b/pkgs/by-name/hy/hydra-check/package.nix
+@@ -14,16 +14,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wxmaxima";
--  version = "26.12.0";
-+  version = "26.12.1";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "hydra-check";
+-  version = "2.1.0";
++  version = "2.1.1";
  
    src = fetchFromGitHub {
-     owner = "wxMaxima-developers";
-     repo = "wxmaxima";
-     rev = "Version-${finalAttrs.version}";
--    hash = "sha256-jO4ibjcYOT4D1NigZ0PJiEpkxeevXUrczdo8vxT+Jl4=";
-+    hash = "sha256-0XHCUWehAOeh9GKGKJXTzBb2mmZQuJurZMtimsnRSG0=";
+     owner = "nix-community";
+     repo = "hydra-check";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5nZnY/EA5SF3KNZbsvNGn77cOgEZsBpxBJwiREyF/fE=";
++    hash = "sha256-SYpr7uEAw1qMS/1EbVUIk42qYEmfGns76Exu4WC3y2U=";
    };
  
-   buildInputs = [
+-  cargoHash = "sha256-DN2LSYCR9QL1090C6dt21EOq9aUtZkAvxh4B6KYXPAU=";
++  cargoHash = "sha256-VcENwqKwE5+CmvfoUZoLhH8y5v5/nNiar7vEsYwH7N8=";
+ 
+   nativeBuildInputs = [
+     pkg-config
