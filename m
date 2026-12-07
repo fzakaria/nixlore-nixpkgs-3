@@ -1,76 +1,65 @@
 From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/67] rocmPackages_10.hiprand: 7.2.4 -> 10.0
-Date: Mon, 07 Dec 2026 13:05:05 +0000
-Message-ID: <598757.patch.6e551e13abba@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/67] rocmPackages_10.rocdbgapi: 7.2.4 -> 10.0
+Date: Mon, 07 Dec 2026 13:05:06 +0000
+Message-ID: <598757.patch.11324e340c2f@nixpkgs.nixlore.dev>
 In-Reply-To: <598757@nixpkgs.nixlore.dev>
 References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/6e551e13abba0dc0a87cce65f074fb07f3f3ddb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/11324e340c2f6dea03cd2dc41c138f8d540c45a4
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207130505.OGgvNxuZzvrIfC1XTlRfQwol4lX_P5GQCNZA0sr3fMU@z>
+Message-ID: <20261207130506.DZomI-AI8GCddn0q_76UztCkc8bBYrFrby3jSK_UhEE@z>
 
 ---
- pkgs/development/rocm-modules/10/default.nix         |  2 +-
- pkgs/development/rocm-modules/10/hiprand/default.nix | 11 +++++++----
- 2 files changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix        |  2 +-
+ .../rocm-modules/10/rocdbgapi/default.nix           | 13 +++++++++----
+ 2 files changed, 10 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 50772e18b3ff..2658e7a88160 100644
+index 2658e7a88160..21250debbd9d 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -116,7 +116,7 @@ let
+@@ -104,7 +104,7 @@ let
  
-       rocrand = self.callPackage ./rocrand { };
+       #rocgdb = self.callPackage ./rocgdb { };
  
--      #hiprand = self.callPackage ./hiprand { };
-+      hiprand = self.callPackage ./hiprand { };
+-      #rocdbgapi = self.callPackage ./rocdbgapi { };
++      rocdbgapi = self.callPackage ./rocdbgapi { };
  
-       #rocfft = self.callPackage ./rocfft { };
+       #rocr-debug-agent = self.callPackage ./rocr-debug-agent { };
  
-diff --git a/pkgs/development/rocm-modules/10/hiprand/default.nix b/pkgs/development/rocm-modules/10/hiprand/default.nix
-index 5e0fd0812ada..47ae5a2dfafa 100644
---- a/pkgs/development/rocm-modules/10/hiprand/default.nix
-+++ b/pkgs/development/rocm-modules/10/hiprand/default.nix
-@@ -10,11 +10,13 @@
-   gtest,
-   buildTests ? false,
-   gpuTargets ? clr.localGpuTargets or [ ],
-+  # for test
-+  hiprand
- }:
- 
+diff --git a/pkgs/development/rocm-modules/10/rocdbgapi/default.nix b/pkgs/development/rocm-modules/10/rocdbgapi/default.nix
+index 8cceaa35137b..f5c7cbfccb25 100644
+--- a/pkgs/development/rocm-modules/10/rocdbgapi/default.nix
++++ b/pkgs/development/rocm-modules/10/rocdbgapi/default.nix
+@@ -47,7 +47,7 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
--  pname = "hiprand";
+   pname = "rocdbgapi";
 -  version = "7.2.4";
-+  pname = "hiprand${clr.gpuArchSuffix}";
 +  version = "10.0";
  
    outputs = [
      "out"
-@@ -26,12 +28,12 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -60,10 +60,15 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    src = fetchFromGitHub {
      owner = "ROCm";
-     repo = "rocm-libraries";
+-    repo = "ROCdbgapi";
 -    tag = "rocm-${finalAttrs.version}";
+-    hash = "sha256-KqvhwfIv8pbr8WbnfAKl71fg5yxbwYcpzZcGU9Htdkc=";
++    repo = "rocm-systems";
 +    tag = "therock-${finalAttrs.version}";
-     sparseCheckout = [
-       "projects/hiprand"
-       "shared"
-     ];
--    hash = "sha256-bjcwjN1dNukhoDAbiSpATlK6dtAwM8bOJTe3IjhdwwY=";
-+    hash = "sha256-Cl2UP6n3Rd1gJmRbTvJjU+NjkF1dS3zzikoAIgmXw5U=";
++    sparseCheckout = [
++      "projects/rocdbgapi"
++      "shared"
++    ];
++    hash = "sha256-DUGIhEmGzYt5Rx324z8jkVXZ3LsyLCWek7Z0KVxCNTM=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/hiprand";
++  sourceRoot = "${finalAttrs.src.name}/projects/rocdbgapi";
  
-@@ -67,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
-+  passthru.tests.hiprandTested = hiprand.override{ buildTests = true; };
- 
-   meta = {
-     description = "HIP wrapper for rocRAND and cuRAND";
+   nativeBuildInputs = [
+     cmake
