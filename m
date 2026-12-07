@@ -1,32 +1,54 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cronie: 1.7.2 -> 1.8.0
-Date: Tue, 22 Dec 2026 18:07:08 +0000
-Message-ID: <606024.r6465727152@nixpkgs.nixlore.dev>
-In-Reply-To: <606024@nixpkgs.nixlore.dev>
-References: <606024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git{Minimal,,SVN,Full}{2,3}: init at 2.56.1
+Date: Mon, 07 Dec 2026 17:40:12 +0000
+Message-ID: <598842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606024#pullrequestreview-6465727152
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598842
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261207174012.-474f4ZfUXbEjvbJVhhuY2SQRnUqdiPo7lxcwbOJCLU@z>
 
-Approved.
+As suggested in #570457, this PR creates new Git packages that are pinned to Git v2 and therefore won't be updated to Git v3 once it's released.
 
-Builds on my machine.
-## `nixpkgs-review` result
+As an extension to that issue, I've created Git v3 packages now.  These are a bit misleading, as they're still packaging Git v2, but they explicitly have the Git v3 breaking changes enabled, to provide an easy route for anyone who wants to try running with those changes early.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 606024`
-Commit: `9f56f20886c88626f0addf2eb3398675e1268686`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran ~`nixpkgs-review`~ [`npb`](https://github.com/samestep/npb) on this PR.
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- cronie
-
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/598842
+base-commit: 954e7961edd8a1e96f63e3cb311a711639decaa9
