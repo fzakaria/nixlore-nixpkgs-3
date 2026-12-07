@@ -1,19 +1,19 @@
-From: "isti115" <isti115@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] leap-motion: init at 2.3.1
-Date: Mon, 16 Nov 2026 15:41:55 +0000
-Message-ID: <70522.c6921131406@nixpkgs.nixlore.dev>
-In-Reply-To: <70522@nixpkgs.nixlore.dev>
-References: <70522@nixpkgs.nixlore.dev>
+Subject: Re: 19.09 + lightdm + home-manager cannot log in
+Date: Mon, 07 Dec 2026 13:49:01 +0000
+Message-ID: <70142.c7484066698@nixpkgs.nixlore.dev>
+In-Reply-To: <70142@nixpkgs.nixlore.dev>
+References: <70142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70522#issuecomment-6921131406
-X-GitHub-Login: isti115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70142#issuecomment-7484066698
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone stumbling into this issue, you might find the following repo useful:
-https://github.com/SimulaVR/Leap
+The login failure was fixed by configuration (`services.xserver.desktopManager.xterm.enable = true`), and the remaining part was tracked as a home-manager documentation issue (home-manager#1116).
 
-I managed to get my original Leap Motion tracker device up and running with a few modifications:
-https://github.com/isti115/leap-motion.nix/commit/0c080ea2d1e3a4a6352ea591a5cbe7b184e9e2f9
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
