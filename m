@@ -1,15 +1,15 @@
 From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pgagroal: 1.6.0 -> 2.1.0
-Date: Mon, 07 Dec 2026 21:50:51 +0000
-Message-ID: <598959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pies: 1.8 -> 1.9
+Date: Mon, 07 Dec 2026 21:50:53 +0000
+Message-ID: <598960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598960
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207215051.uLp_B089L3yZjID7Y3Fv4UUzeV94p2rRA3rGhbhve_E@z>
+Message-ID: <20261207215053.J9giNurWsjSCY27teltgx77Gl-7ruXo0iYiZDeQvino@z>
 
 Assisted-by: Claude Code
 
@@ -48,5 +48,5 @@ Assisted-by: Claude Code
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598959
+GitHub: https://github.com/NixOS/nixpkgs/pull/598960
 base-commit: cdaea047fcab9e534ffff5011e32872ec500665d
