@@ -1,15 +1,19 @@
-From: "cybervulture" <cybervulture@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Declare Syncthing GUI password option
-Date: Thu, 20 Aug 2026 04:25:13 +0000
-Message-ID: <85336.c5351343440@nixpkgs.nixlore.dev>
-In-Reply-To: <85336@nixpkgs.nixlore.dev>
-References: <85336@nixpkgs.nixlore.dev>
+Subject: Re: Segmentation fault when node script run in nixos test
+Date: Mon, 07 Dec 2026 11:07:17 +0000
+Message-ID: <85231.c7480061344@nixpkgs.nixlore.dev>
+In-Reply-To: <85231@nixpkgs.nixlore.dev>
+References: <85231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85336#issuecomment-5351343440
-X-GitHub-Login: cybervulture
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85231#issuecomment-7480061344
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been reading through this issue, the associated PR [#446197](https://github.com/NixOS/nixpkgs/pull/446197) and the preceding PR's that led to it and I just wanted to confirm that current functionality requires a plaintext password be passed by a secret manager like SOPS. I've been trying to get a pre-hashed password from SOPS to work and have had no luck so far.
+The reproducer depends on an external repository and the report never got a follow-up; node and the NixOS test driver changed a lot since 2020.
+
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
