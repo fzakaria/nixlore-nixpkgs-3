@@ -1,40 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/77] gotosocial: 0.22.3 -> 0.22.6
-Date: Mon, 07 Dec 2026 12:51:23 +0000
-Message-ID: <598753.patch.8913291c35fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/77] hydra-check: 2.1.0 -> 2.1.1
+Date: Mon, 07 Dec 2026 12:51:24 +0000
+Message-ID: <598753.patch.5688128b701a@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/8913291c35fc5849d981418f8af01273b0fdc69c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/5688128b701a94ca67f2ca42351aee1964f4dd41
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/gotosocial/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/hy/hydra-check/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/go/gotosocial/package.nix b/pkgs/by-name/go/gotosocial/package.nix
-index 99b38948f923..4575970520a0 100644
---- a/pkgs/by-name/go/gotosocial/package.nix
-+++ b/pkgs/by-name/go/gotosocial/package.nix
-@@ -23,7 +23,7 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "gotosocial";
--  version = "0.22.3";
-+  version = "0.22.6";
+diff --git a/pkgs/by-name/hy/hydra-check/package.nix b/pkgs/by-name/hy/hydra-check/package.nix
+index 6c0b31227fc2..1f87062b5081 100644
+--- a/pkgs/by-name/hy/hydra-check/package.nix
++++ b/pkgs/by-name/hy/hydra-check/package.nix
+@@ -14,16 +14,16 @@
  
-   __structuredAttrs = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "hydra-check";
+-  version = "2.1.0";
++  version = "2.1.1";
  
-@@ -31,7 +31,7 @@ buildGoModule (finalAttrs: {
-     owner = "superseriousbusiness";
-     repo = "gotosocial";
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "hydra-check";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-kDFfM47FQzZzkMUEPnYFi0Frm2DNL240O3T4qggYn8I=";
-+    hash = "sha256-8LXkIzCu4HRFo5JhmiajuBKoGhEXae4l21xOaHIRT+c=";
+-    hash = "sha256-5nZnY/EA5SF3KNZbsvNGn77cOgEZsBpxBJwiREyF/fE=";
++    hash = "sha256-SYpr7uEAw1qMS/1EbVUIk42qYEmfGns76Exu4WC3y2U=";
    };
  
-   vendorHash = null;
+-  cargoHash = "sha256-DN2LSYCR9QL1090C6dt21EOq9aUtZkAvxh4B6KYXPAU=";
++  cargoHash = "sha256-VcENwqKwE5+CmvfoUZoLhH8y5v5/nNiar7vEsYwH7N8=";
+ 
+   nativeBuildInputs = [
+     pkg-config
