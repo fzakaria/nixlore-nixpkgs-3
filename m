@@ -1,15 +1,15 @@
 From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] epson-escpr: 1.8.6-1 -> 1.8.10
-Date: Mon, 07 Dec 2026 21:50:08 +0000
-Message-ID: <598952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jcal: 0.5.1 -> 0.6.0
+Date: Mon, 07 Dec 2026 21:50:36 +0000
+Message-ID: <598956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598956
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207215008.Yd1vd1STlMDyYNa-7oe0pn0bkqlox1JFYrJZT9gkFCw@z>
+Message-ID: <20261207215036.hG9LZXAHkaId_AeQgd9u58GDzHmt_4pANMsg3OFeYt8@z>
 
 Assisted-by: Claude Code (claude-sonnet-5-6)
 
@@ -48,5 +48,5 @@ Assisted-by: Claude Code (claude-sonnet-5-6)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598952
-base-commit: 2df9f8ae8e155fe62261fb0134d4fb440530d5e8
+GitHub: https://github.com/NixOS/nixpkgs/pull/598956
+base-commit: 5a58e4223f2b67e5e227577aa1f10e51b9e71104
