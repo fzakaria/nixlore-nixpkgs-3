@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pyplot not working in ipython
-Date: Mon, 13 Oct 2025 08:08:29 +0000
-Message-ID: <80147.c3396337860@nixpkgs.nixlore.dev>
-In-Reply-To: <80147@nixpkgs.nixlore.dev>
-References: <80147@nixpkgs.nixlore.dev>
+Subject: Re: rxvt-unicode on kernel 5.x garbles the screen after short time working
+Date: Mon, 07 Dec 2026 11:06:36 +0000
+Message-ID: <80439.c7480044894@nixpkgs.nixlore.dev>
+In-Reply-To: <80439@nixpkgs.nixlore.dev>
+References: <80439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80147#issuecomment-3396337860
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80439#issuecomment-7480044894
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Not reproduced by others, no follow-up since 2020, and kernel 5.4 has been removed from nixpkgs.
 
-https://discourse.nixos.org/t/yet-another-uv-matplotlib-issue/70822/2
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
