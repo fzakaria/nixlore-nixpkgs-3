@@ -1,41 +1,30 @@
 From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/48] rust-analyzer-unwrapped: 2026-12-07 -> 2026-12-14
-Date: Mon, 07 Dec 2026 12:51:21 +0000
-Message-ID: <598753.patch.e3031fbaaf50@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/48] rust-analyzer: disable auto update on wrapped package
+Date: Mon, 07 Dec 2026 12:51:22 +0000
+Message-ID: <598753.patch.9770d44828b7@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/e3031fbaaf50d0657a409eb8366463c9070d0197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/9770d44828b7b3a394a8651f49b49db715ca1cb5
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ru/rust-analyzer/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-index 66e4f33c4b65..dcc0d37af583 100644
---- a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-+++ b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-@@ -15,15 +15,15 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rust-analyzer-unwrapped";
--  version = "2026-12-07";
-+  version = "2026-12-14";
- 
--  cargoHash = "sha256-fNsGx1llOkvN7ojjNwoCSpCTDGt0zr3JGYUZEETQrZk=";
-+  cargoHash = "sha256-dlKrCvX0BVwY0LonYoKQVJf7p0BCHLdQdOsmIpdeahU=";
- 
-   src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "rust-analyzer";
-     rev = finalAttrs.version;
--    hash = "sha256-fNGYi66o5X8i9zzaIiTPjlUW5mekpgVaQsP/JjhEMxU=";
-+    hash = "sha256-qQ9AgsSQTbAjZoMswLVI6NJkX8BhGL7+cxvUCBKeKvg=";
-   };
- 
-   cargoBuildFlags = [
+diff --git a/pkgs/by-name/ru/rust-analyzer/package.nix b/pkgs/by-name/ru/rust-analyzer/package.nix
+index cfd03a62a601..8077efd6c8b9 100644
+--- a/pkgs/by-name/ru/rust-analyzer/package.nix
++++ b/pkgs/by-name/ru/rust-analyzer/package.nix
+@@ -11,6 +11,7 @@
+ runCommand "${pname}-${version}"
+   {
+     inherit pname version;
++    # nixpkgs-update: no auto update
+     inherit (rust-analyzer-unwrapped) src meta;
+     nativeBuildInputs = [ makeWrapper ];
+   }
