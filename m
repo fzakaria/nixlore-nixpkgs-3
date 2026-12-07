@@ -1,50 +1,52 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/48] libdeltachat: 2.70.0 -> 2.71.0
-Date: Mon, 07 Dec 2026 12:51:04 +0000
-Message-ID: <598753.patch.b6eec11a8074@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/48] ktailctl: migrate to fetchGoModules
+Date: Mon, 07 Dec 2026 12:51:05 +0000
+Message-ID: <598753.patch.136578d504d0@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/b6eec11a8074bd9b796861882f6dcf7cb050c9da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/136578d504d08ab0778440779ad4b00f1fe83c55
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chatmail/core/compare/v2.70.0...v2.71.0
-
-Changelog: https://github.com/chatmail/core/blob/v2.71.0/CHANGELOG.md
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/li/libdeltachat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/kt/ktailctl/package.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/li/libdeltachat/package.nix b/pkgs/by-name/li/libdeltachat/package.nix
-index 3b517bb06a2c..2d0c30e0955e 100644
---- a/pkgs/by-name/li/libdeltachat/package.nix
-+++ b/pkgs/by-name/li/libdeltachat/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libdeltachat";
--  version = "2.70.0";
-+  version = "2.71.0";
- 
-   src = fetchFromGitHub {
-     owner = "chatmail";
-     repo = "core";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ELtmq/i02DTt/0W3fE/nxUnKnjgwu6KLJWG9fFqKNk8=";
-+    hash = "sha256-nlLRTj8kIvj9C6D6MYhdOOM3/J9OHLfk+ZaBUaj9YBQ=";
+diff --git a/pkgs/by-name/kt/ktailctl/package.nix b/pkgs/by-name/kt/ktailctl/package.nix
+index aa88c8d1218b..3d4ad6a99135 100644
+--- a/pkgs/by-name/kt/ktailctl/package.nix
++++ b/pkgs/by-name/kt/ktailctl/package.nix
+@@ -1,7 +1,7 @@
+ {
+-  buildGo127Module,
+   cmake,
+   fetchFromGitHub,
++  fetchGoModules,
+   git,
+   go_1_27,
+   lib,
+@@ -22,13 +22,12 @@ let
+     hash = "sha256-MZlzzMy1unm3xWtkJhMBy3rE7g1dAUEBPk4CA/VpchM=";
    };
  
-   patches = [
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     pname = "chatmail-core";
-     inherit (finalAttrs) version src;
--    hash = "sha256-5ECm6y1wHNXaLiwUVoBqISbvNK6+rJ5duAp6aLDl8C4=";
-+    hash = "sha256-L9QxUYsASz06hfhU0UxAuaLMl6+jPn59DXCf7iMktUA=";
-   };
- 
-   nativeBuildInputs = [
+-  goModules =
+-    (buildGo127Module {
+-      pname = "ktailctl-go-wrapper";
+-      inherit src version;
+-      modRoot = "src/tailscale/wrapper";
+-      vendorHash = "sha256-MnaVaQ2rJDH2EwiuAJms+KdMde4T/js2Q8ktvDNYExg=";
+-    }).goModules;
++  goModules = fetchGoModules {
++    pname = "ktailctl-go-wrapper";
++    inherit src version;
++    modRoot = "src/tailscale/wrapper";
++    hash = "sha256-MnaVaQ2rJDH2EwiuAJms+KdMde4T/js2Q8ktvDNYExg=";
++  };
+ in
+ stdenv.mkDerivation {
+   pname = "ktailctl";
