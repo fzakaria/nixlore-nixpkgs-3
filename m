@@ -1,15 +1,15 @@
 From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sipp: 3.7.7 -> 3.8.0
-Date: Mon, 07 Dec 2026 21:50:56 +0000
-Message-ID: <598961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] txr: 302 -> 304
+Date: Mon, 07 Dec 2026 21:50:59 +0000
+Message-ID: <598962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598962
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207215056.rLNAcH-mF8P_NFfB1ButOdQutTBEfXGlXXywpCNres4@z>
+Message-ID: <20261207215059.BIFxG27aqwdIYMIl-P6fSD1SltDIuqRZqRvVeGNUDCk@z>
 
 Assisted-by: Claude Code
 
@@ -48,5 +48,5 @@ Assisted-by: Claude Code
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598961
+GitHub: https://github.com/NixOS/nixpkgs/pull/598962
 base-commit: cdaea047fcab9e534ffff5011e32872ec500665d
