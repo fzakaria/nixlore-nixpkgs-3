@@ -1,40 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yarrick" <yarrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnvme: 1.16.2 -> 1.17
-Date: Fri, 18 Dec 2026 17:56:27 +0000
-Message-ID: <604329.patch.8b7e470ea551@nixpkgs.nixlore.dev>
-In-Reply-To: <604329@nixpkgs.nixlore.dev>
-References: <604329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iodine: 0.8.0 -> 0.9.1
+Date: Mon, 07 Dec 2026 12:42:25 +0000
+Message-ID: <598749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604329/commits/8b7e470ea55132c7875cd8be538dab345f8da0d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598749
+X-GitHub-Login: yarrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261207124225.EWhPo19ypFNVYH9xYL_zsubo-HaFz-aby0aMep4Dqh8@z>
+
+
+New release, now using meson to build.
+
+Changelog: https://code.kryo.se/iodine/CHANGELOG.html
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/li/libnvme/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libnvme/package.nix b/pkgs/by-name/li/libnvme/package.nix
-index 1eace8c42bc7..e5541b1820ea 100644
---- a/pkgs/by-name/li/libnvme/package.nix
-+++ b/pkgs/by-name/li/libnvme/package.nix
-@@ -19,7 +19,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libnvme";
--  version = "1.16.2";
-+  version = "1.17";
- 
-   outputs = [ "out" ] ++ lib.optionals withDocs [ "man" ];
- 
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "linux-nvme";
-     repo = "libnvme";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-M+SkxzNrRSBu5EmdK82Qh8MPDqGO7fKbdrU9irScARY=";
-+    hash = "sha256-jVQpJ6Tv0XL4evJlmTFgdKsRGDkvju4X2lhHwWRaivs=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/598749
+base-commit: c5ba9ffde0700afc4c13fe9f99b47f6fa551a299
