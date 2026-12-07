@@ -1,66 +1,37 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/48] vips: enable __structuredAttrs, migrate to versionCheckHook
-Date: Mon, 07 Dec 2026 12:51:27 +0000
-Message-ID: <598753.patch.1a46f09d9756@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/48] vips: fix meta.changelog and meta.license
+Date: Mon, 07 Dec 2026 12:51:28 +0000
+Message-ID: <598753.patch.07909d8dec22@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/1a46f09d9756bb311cb2b2b47184eb4ee41aa475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/07909d8dec22f3d9098298fa77b4ace4e3cd7f9d
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also don't build the examples.
+Use src.tag in the changelog URL. The license is LGPL-2.1-or-later
+according to README.md.
 ---
- pkgs/by-name/vi/vips/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/by-name/vi/vips/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/vi/vips/package.nix b/pkgs/by-name/vi/vips/package.nix
-index 68d7d659b080..a13544de63d2 100644
+index a13544de63d2..7253e8b508ef 100644
 --- a/pkgs/by-name/vi/vips/package.nix
 +++ b/pkgs/by-name/vi/vips/package.nix
-@@ -55,12 +55,15 @@
-   testers,
-   nix-update-script,
-   imaginary,
-+  versionCheckHook,
- }:
+@@ -174,10 +174,10 @@ stdenv.mkDerivation (finalAttrs: {
+   };
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vips";
-   version = "8.19.0";
- 
-+  __structuredAttrs = true;
-+
-   outputs = [
-     "bin"
-     "out"
-@@ -142,6 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.mesonEnable "pdfium" false)
-     (lib.mesonEnable "nifti" false)
-     (lib.mesonEnable "spng" false) # we want to use libpng
-+    (lib.mesonBool "examples" false)
-     (lib.mesonEnable "introspection" withIntrospection)
-   ]
-   ++ lib.optional withDevDoc (lib.mesonBool "docs" true)
-@@ -151,15 +155,14 @@ stdenv.mkDerivation (finalAttrs: {
-     moveToOutput "share/doc" "$devdoc"
-   '';
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   passthru = {
-     tests = {
-       pkg-config = testers.hasPkgConfigModules {
-         package = finalAttrs.finalPackage;
-       };
--      version = testers.testVersion {
--        package = finalAttrs.finalPackage;
--        command = "vips --version";
--      };
-       inherit imaginary;
-     };
-     updateScript = nix-update-script {
+   meta = {
+-    changelog = "https://github.com/libvips/libvips/blob/${finalAttrs.src.rev}/ChangeLog";
++    changelog = "https://github.com/libvips/libvips/blob/${finalAttrs.src.tag}/ChangeLog";
+     homepage = "https://www.libvips.org/";
+     description = "Image processing system for large images";
+-    license = lib.licenses.lgpl2Plus;
++    license = lib.licenses.lgpl21Plus;
+     maintainers = with lib.maintainers; [
+       kovirobi
+       anthonyroussel
