@@ -1,15 +1,15 @@
 From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] txr: 302 -> 304
-Date: Mon, 07 Dec 2026 21:50:59 +0000
-Message-ID: <598962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xcalib: 0.11 -> 0.12
+Date: Mon, 07 Dec 2026 21:51:11 +0000
+Message-ID: <598964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598964
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207215059.klEoQ9gYbKHbwrTverUxyCU99e7q7mrfDUVqNbG1Ozs@z>
+Message-ID: <20261207215111.vDeeQVfTr-97_YQ49cwvtC_DZTAuMu-ul936hXQwFQo@z>
 
 Assisted-by: Claude Code (claude-sonnet-5-6)
 
@@ -48,5 +48,5 @@ Assisted-by: Claude Code (claude-sonnet-5-6)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598962
+GitHub: https://github.com/NixOS/nixpkgs/pull/598964
 base-commit: 5a58e4223f2b67e5e227577aa1f10e51b9e71104
