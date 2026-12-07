@@ -1,34 +1,34 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rust: refactor replace-workspace-values to reduce code duplication
-Date: Tue, 01 Dec 2026 12:40:42 +0000
-Message-ID: <596092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snowflake-cli: 3.33.0 -> 3.35.0
+Date: Mon, 07 Dec 2026 18:24:37 +0000
+Message-ID: <598869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596092
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598869
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201124042.XRI_b8JjNTi74Rk13RSY_PJ4UxJXECG-zkZmUHIC7MM@z>
+Message-ID: <20261207182437.ovYqT_mEEUk87Lgmfnq-6fHKMRD3conAWdu_R-I_KWs@z>
 
-DRY out this part of the code.
+Version bump. Disables a broken test on Darwin (ironically, it tests git metadata handling on case-sensitive filesystems and fails on Darwin's case-insensitive filesystem).
 
-This now consistently uses `writePython3Bin` (not mixed with `writePython3`), so we need to add `lib.getExe` in some places.
+Supersedes #593471
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
@@ -50,5 +50,5 @@ This now consistently uses `writePython3Bin` (not mixed with `writePython3`), so
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596092
-base-commit: 22d3ebc2214055cfaaca2609229b88162ca13580
+GitHub: https://github.com/NixOS/nixpkgs/pull/598869
+base-commit: 94abcd90f2138162ea70f959fcea13169cdfabc1
