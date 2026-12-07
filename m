@@ -1,15 +1,19 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] generic-extlinux-compatible: generate build-time and host-time extlinux builders
-Date: Wed, 12 Aug 2026 14:20:05 +0000
-Message-ID: <69548.closed.1786544405@nixpkgs.nixlore.dev>
-In-Reply-To: <69548@nixpkgs.nixlore.dev>
-References: <69548@nixpkgs.nixlore.dev>
+Subject: Re: Spurious "bash: hash: hashing disabled" when activating virtualenv
+Date: Mon, 07 Dec 2026 22:14:22 +0000
+Message-ID: <69396.c7497807981@nixpkgs.nixlore.dev>
+In-Reply-To: <69396@nixpkgs.nixlore.dev>
+References: <69396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69548
-X-GitHub-Login: illegalprime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/69396#issuecomment-7497807981
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+On master, with `set +h`, sourcing a venv `activate` and running `deactivate` both return 0 with no "hashing disabled" warning (checked with Python 3.14).
+
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
