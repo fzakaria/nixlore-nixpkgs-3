@@ -1,103 +1,32 @@
 From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/67] rocmPackages_10.mivisionx: init at 3.6.0
-Date: Mon, 07 Dec 2026 13:05:42 +0000
-Message-ID: <598757.patch.3e142a4a5a59@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/67] rocmPackages_10.aotriton: enable for package set
+Date: Mon, 07 Dec 2026 13:05:43 +0000
+Message-ID: <598757.patch.377a32258136@nixpkgs.nixlore.dev>
 In-Reply-To: <598757@nixpkgs.nixlore.dev>
 References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/3e142a4a5a59f0d3a13ad187b2ccf4a85b632b54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/377a322581361d1f326d533a56e9cda470a3d773
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207130542.sdf1MrlRkukJUEozmR20kEY78jllUeJCzO52BbkizBM@z>
+Message-ID: <20261207130543.NoIQhNHWg_9NY-d1zRuVIMKpCUCRTc4T88Vh47Nw2hw@z>
 
-Note: mivisionx did not get included in therock 10.0 work. At time of
-commit there is coordination to get the vision libraries integrated in
-therock.
-See: https://github.com/ROCm/TheRock/pull/8079
 ---
- pkgs/development/rocm-modules/10/default.nix  | 36 ++++++++++---------
- .../rocm-modules/10/mivisionx/default.nix     |  9 ++---
- 2 files changed, 24 insertions(+), 21 deletions(-)
+ pkgs/development/rocm-modules/10/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index 1bee0f7ca395..c82e502b37fd 100644
+index c82e502b37fd..1eaacb4c082f 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -4,7 +4,7 @@
-   callPackage,
-   newScope,
-   boost179,
--  #opencv,
-+  opencv,
-   python3Packages,
-   openmpi,
-   stdenv,
-@@ -202,22 +202,24 @@ let
+@@ -85,7 +85,7 @@ let
  
-       rpp-cpu = self.rpp.override { useCPU = true; };
+       rocm-docs-core = python3Packages.callPackage ./rocm-docs-core { };
  
--      #mivisionx = self.callPackage ./mivisionx {
--      #  stdenv = origStdenv;
--      #  opencv = opencv.override { enablePython = true; };
--      #};
--
--      #mivisionx-hip = self.mivisionx.override {
--      #  rpp = self.rpp-hip;
--      #  useOpenCL = false;
--      #  useCPU = false;
--      #};
--
--      #mivisionx-cpu = self.mivisionx.override {
--      #  rpp = self.rpp-cpu;
--      #  useOpenCL = false;
--      #  useCPU = true;
--      #};
-+      # No therock release available as of 10.0
-+      # see: https://github.com/ROCm/TheRock/pull/8079
-+      mivisionx = self.callPackage ./mivisionx {
-+        stdenv = origStdenv;
-+        opencv = opencv.override { enablePython = true; };
-+      };
-+
-+      mivisionx-hip = self.mivisionx.override {
-+        rpp = self.rpp-hip;
-+        useOpenCL = false;
-+        useCPU = false;
-+      };
-+
-+      mivisionx-cpu = self.mivisionx.override {
-+        rpp = self.rpp-cpu;
-+        useOpenCL = false;
-+        useCPU = true;
-+      };
+-      #aotriton = self.callPackage ./aotriton { stdenv = origStdenv; };
++      aotriton = self.callPackage ./aotriton { stdenv = origStdenv; };
  
-       ## Even if config.rocmSupport is false we need rocmSupport true
-       ## version of ucc/ucx in openmpi in this package set
-diff --git a/pkgs/development/rocm-modules/10/mivisionx/default.nix b/pkgs/development/rocm-modules/10/mivisionx/default.nix
-index a7eb4e647e44..cbadcf16e3cb 100644
---- a/pkgs/development/rocm-modules/10/mivisionx/default.nix
-+++ b/pkgs/development/rocm-modules/10/mivisionx/default.nix
-@@ -38,15 +38,16 @@ stdenv.mkDerivation (finalAttrs: {
-         "opencl"
-       else
-         "cpu"
--    );
-+    )
-+    + "${clr.gpuArchSuffix}";
- 
--  version = "7.2.4";
-+  version = "3.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "ROCm";
-     repo = "MIVisionX";
--    tag = "rocm-${finalAttrs.version}";
--    hash = "sha256-LyiPcZi4vU0R+eI/AbYk8ioewuqET5lCtArtPltJ+Gw=";
-+    tag = "mivisionx-${finalAttrs.version}";
-+    hash = "sha256-Y4rMvM2aQV8beeb1W7XxRUfuStYKCbhtLiEwwra5yV8=";
-   };
- 
-   patches = [
+       hipify = self.callPackage ./hipify {
+         stdenv = origStdenv;
