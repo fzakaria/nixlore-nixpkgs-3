@@ -1,52 +1,187 @@
-From: "RealHypnoticOcelot" <RealHypnoticOcelot@users.noreply.github.com>
+From: "HypnoticOcelot" <57046530+RealHypnoticOcelot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cc3dsfs: init at 1.3.0.1
-Date: Mon, 07 Dec 2026 06:15:06 +0000
-Message-ID: <598623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cc3dsfs: init at 1.3.0.1
+Date: Mon, 07 Dec 2026 06:15:07 +0000
+Message-ID: <598623.patch.1734a2a44a32@nixpkgs.nixlore.dev>
+In-Reply-To: <598623@nixpkgs.nixlore.dev>
+References: <598623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598623/commits/1734a2a44a3232ff897e431a2d336992097cb173
 X-GitHub-Login: RealHypnoticOcelot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207061506.hrEoxs8R2Y5aZcGp1eGcZOIdp_3KgaXJSjcK9nbp690@z>
-
-Adds [cc3dsfs](https://github.com/Lorenzooone/cc3dsfs), an application to display capture card input for 3DS capture cards.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598623
-base-commit: ff195aa3a0b5ec9061d93a3ee04377fdaf16dd20
+ pkgs/by-name/cc/cc3dsfs/package.nix | 162 ++++++++++++++++++++++++++++
+ 1 file changed, 162 insertions(+)
+ create mode 100644 pkgs/by-name/cc/cc3dsfs/package.nix
+
+diff --git a/pkgs/by-name/cc/cc3dsfs/package.nix b/pkgs/by-name/cc/cc3dsfs/package.nix
+new file mode 100644
+index 000000000000..e5c955495eba
+--- /dev/null
++++ b/pkgs/by-name/cc/cc3dsfs/package.nix
+@@ -0,0 +1,162 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  makeDesktopItem,
++  copyDesktopItems,
++  makeWrapper,
++  libpulseaudio,
++  cmake,
++  libgcc,
++  git,
++  libxrandr,
++  libxcursor,
++  libgudev,
++  flac,
++  libvorbis,
++  mesa-gl-headers,
++  libdrm,
++  libgbm,
++  libxft,
++  harfbuzz,
++  xorg-server,
++  libxi,
++  writeScript,
++  udevCheckHook,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "cc3dsfs";
++  version = "1.3.0.1";
++  sfmlVersion = "3.1.0";
++  libusb-cmakeVersion = "v1.0.30-0";
++  sheenbidiVersion = "v3.1.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "Lorenzooone";
++    repo = "cc3dsfs";
++    tag = finalAttrs.version;
++    hash = "sha256-9oSliq5QORrFR+OC082yAUOHUadUZIwDqHMGygaHQKQ=";
++  };
++
++  sfml-src = fetchFromGitHub {
++    owner = "SFML";
++    repo = "SFML";
++    tag = finalAttrs.sfmlVersion;
++    sha256 = "sha256-DNtOFeabU3yY1AoNS2kKZZAKdYNgPNkqG32PhY6YBDY=";
++  };
++
++  libusb-cmake-src = fetchFromGitHub {
++    owner = "libusb";
++    repo = "libusb-cmake";
++    tag = finalAttrs.libusb-cmakeVersion;
++    sha256 = "sha256-okywuaQGmVbMu1u/9fwX1UrhiT/6maPYOB/1HypjimY=";
++  };
++
++  sheenbidi-src = fetchFromGitHub {
++    # Required for SFML
++    owner = "Tehreer";
++    repo = "SheenBidi";
++    tag = finalAttrs.sheenbidiVersion;
++    sha256 = "sha256-5f4T7e37TJkedm5+y3xPHAymbVXcEsWa7Me34AE1o7E=";
++  };
++
++  nativeBuildInputs = [
++    makeWrapper
++    cmake
++    libgcc
++    git
++    copyDesktopItems
++  ];
++
++  buildInputs = [
++    libxrandr.dev
++    libxcursor.dev
++    libgudev.dev
++    flac.dev
++    libvorbis.dev
++    mesa-gl-headers
++    libdrm.dev
++    libgbm
++    libxft.dev
++    harfbuzz.dev
++    xorg-server.dev
++    libxi.dev
++  ];
++
++  cmakeFlags = [
++    "-DCMAKE_BUILD_TYPE=Release"
++    "-DFETCHCONTENT_SOURCE_DIR_SFML=${finalAttrs.sfml-src}"
++    "-DFETCHCONTENT_SOURCE_DIR_LIBUSB=${finalAttrs.libusb-cmake-src}"
++    "-DFETCHCONTENT_SOURCE_DIR_SHEENBIDI=${finalAttrs.sheenbidi-src}"
++  ];
++
++  passthru.updateScript = writeScript "update-${finalAttrs.pname}" ''
++    #!/usr/bin/env nix-shell
++    #!nix-shell -i bash -p common-updater-scripts curl jq
++    version="$(curl -fsSL 'https://api.github.com/repos/Lorenzooone/cc3dsfs/releases/latest' | jq -r '.tag_name')"
++    sfmlversion="$(curl -fsSL 'https://api.github.com/repos/SFML/SFML/releases/latest' | jq -r '.tag_name')"
++    libusbversion="$(curl -fsSL 'https://api.github.com/repos/libusb/libusb-cmake/tags' | jq -r '.[0].name')"
++    sheenbidiversion="$(curl -fsSL 'https://api.github.com/repos/Tehreer/SheenBidi/releases/latest' | jq -r '.tag_name')"
++
++    update-source-version ${finalAttrs.pname} "$version"
++    update-source-version ${finalAttrs.pname} "$sfmlversion" --version-key=sfmlVersion --source-key=sfml-src
++    update-source-version ${finalAttrs.pname} "$libusbversion" --version-key=libusb-cmakeVersion --source-key=libusb-cmake-src
++    update-source-version ${finalAttrs.pname} "$sheenbidiversion" --version-key=sheenbidiVersion --source-key=sheenbidi-src
++  '';
++
++  configPhase = ''
++    cmake -B build
++  '';
++
++  buildPhase = ''
++    cmake --build . --config Release
++  '';
++
++  # Package with libpulseaudio, because SFML uses miniaudio (https://www.sfml-dev.org/license/#external-libraries-used-by-sfml),
++  # which has no PipeWire backend (https://miniaud.io/docs/manual/index.html#Backends), and so PipeWire environments will encounter
++  # a null audio error "Using NULL audio playback device, even though it wasn't requested"
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    ls
++    cp bin/cc3dsfs $out/bin/cc3dsfs-unwrapped
++    makeWrapper $out/bin/cc3dsfs-unwrapped $out/bin/${finalAttrs.pname} \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpulseaudio ]}
++
++    mkdir -p $out/lib/udev/rules.d
++    cp ../usb_rules/*.rules $out/lib/udev/rules.d/
++
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ udevCheckHook ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "cc3dsfs";
++      exec = "cc3dsfs";
++      desktopName = "cc3dsfs";
++      comment = "Video capture software for (3)DS(i) capture cards";
++      categories = [ "Utility" ];
++    })
++  ];
++
++  meta = {
++    description = "Video capture software for (3)DS(i) capture cards";
++    homepage = "https://github.com/Lorenzooone/cc3dsfs/";
++    changelog = "https://github.com/Lorenzooone/cc3dsfs/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ hypnoticocelot ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++    mainProgram = finalAttrs.pname;
++  };
++})
