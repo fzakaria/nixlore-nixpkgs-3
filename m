@@ -1,189 +1,150 @@
 From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/67] rocmPackages_10.rocfft: 7.2.4 -> 10.0
-Date: Mon, 07 Dec 2026 13:05:21 +0000
-Message-ID: <598757.patch.2099abc71bf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/67] rocmPackages_10.rpp: 7.2.4 -> 10.0
+Date: Mon, 07 Dec 2026 13:05:22 +0000
+Message-ID: <598757.patch.e999ac0d1aa7@nixpkgs.nixlore.dev>
 In-Reply-To: <598757@nixpkgs.nixlore.dev>
 References: <598757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/2099abc71bf574e6272a28067c1db1673e5b66ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757/commits/e999ac0d1aa72bf6d41184375d6d3ed1a15af22e
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207130521.4W0X_QvIEeLmHepYgPV6Vwu6bQ_aR9MSLlyH-fZEDdA@z>
+Message-ID: <20261207130522.P0Qs1WgZo1vlXsNDZkvWdIbfAWfesqRS01VcYq32-KI@z>
 
 ---
- pkgs/development/rocm-modules/10/default.nix  |  2 +-
- .../0001-include-c-as-a-compile-target.patch  | 25 +++++++++++++++++
- .../rocm-modules/10/rocfft/default.nix        | 27 ++++++++++++-------
- .../10/rocfft/log-every-n-aot-jobs.patch      | 22 +++++++++------
- 4 files changed, 57 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/rocm-modules/10/rocfft/0001-include-c-as-a-compile-target.patch
+ pkgs/development/rocm-modules/10/default.nix  |  6 ++--
+ .../rocm-modules/10/rpp/default.nix           | 35 +++++++++++++------
+ .../rocm-modules/10/rpp/fix-imports-cpu.patch | 31 ++++++++++++++++
+ 3 files changed, 58 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/development/rocm-modules/10/rpp/fix-imports-cpu.patch
 
 diff --git a/pkgs/development/rocm-modules/10/default.nix b/pkgs/development/rocm-modules/10/default.nix
-index f1562d0129a7..03244553babb 100644
+index 03244553babb..2e5e7bc6c399 100644
 --- a/pkgs/development/rocm-modules/10/default.nix
 +++ b/pkgs/development/rocm-modules/10/default.nix
-@@ -119,7 +119,7 @@ let
+@@ -182,11 +182,11 @@ let
  
-       hiprand = self.callPackage ./hiprand { };
+       #migraphx = self.callPackage ./migraphx { stdenv = origStdenv; };
  
--      #rocfft = self.callPackage ./rocfft { };
-+      rocfft = self.callPackage ./rocfft { };
+-      #rpp = self.callPackage ./rpp { };
++      rpp = self.callPackage ./rpp { };
  
-       rccl = self.callPackage ./rccl { };
+-      #rpp-hip = self.rpp.override { useCPU = false; };
++      rpp-hip = self.rpp.override{ useCPU = false; };
  
-diff --git a/pkgs/development/rocm-modules/10/rocfft/0001-include-c-as-a-compile-target.patch b/pkgs/development/rocm-modules/10/rocfft/0001-include-c-as-a-compile-target.patch
-new file mode 100644
-index 000000000000..9603e104869b
---- /dev/null
-+++ b/pkgs/development/rocm-modules/10/rocfft/0001-include-c-as-a-compile-target.patch
-@@ -0,0 +1,25 @@
-+From 02bf082679f83f09f15c8fee62dc119a8b53c933 Mon Sep 17 00:00:00 2001
-+From: Anund <anundm@gmail.com>
-+Date: Sun, 29 Nov 2026 01:23:22 +1100
-+Subject: [PATCH] include c as a compile target
-+
-+---
-+ CMakeLists.txt | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 63a59fd633a..2250136acdd 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -40,7 +40,7 @@ if( NOT DEFINED CMAKE_CONFIGURATION_TYPES AND NOT DEFINED CMAKE_BUILD_TYPE )
-+     "Choose the type of build, options are: None Debug Release RelWithDebInfo MinSizeRel." )
-+ endif()
-+ 
-+-project( rocfft-clients-tests LANGUAGES CXX )
-++project( rocfft-clients-tests LANGUAGES C CXX )
-+ 
-+ set(CMAKE_CXX_STANDARD 20)
-+ 
-+-- 
-+2.56.0
-+
-diff --git a/pkgs/development/rocm-modules/10/rocfft/default.nix b/pkgs/development/rocm-modules/10/rocfft/default.nix
-index c48529ac5a83..f4ab184b8711 100644
---- a/pkgs/development/rocm-modules/10/rocfft/default.nix
-+++ b/pkgs/development/rocm-modules/10/rocfft/default.nix
-@@ -20,17 +20,17 @@
+-      #rpp-cpu = self.rpp.override { useCPU = true; };
++      rpp-cpu = self.rpp.override { useCPU = true; };
+ 
+       #mivisionx = self.callPackage ./mivisionx {
+       #  stdenv = origStdenv;
+diff --git a/pkgs/development/rocm-modules/10/rpp/default.nix b/pkgs/development/rocm-modules/10/rpp/default.nix
+index f43c630e470e..b894ccdb1d1e 100644
+--- a/pkgs/development/rocm-modules/10/rpp/default.nix
++++ b/pkgs/development/rocm-modules/10/rpp/default.nix
+@@ -10,6 +10,7 @@
+   clr,
+   openmp,
+   boost,
++  gfortran,
+   python3Packages,
+   buildDocs ? false, # Needs internet
+   useCPU ? false,
+@@ -17,21 +18,33 @@
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rocfft${clr.gpuArchSuffix}";
+-  pname = "rpp-${if useCPU then "cpu" else "hip"}";
++  pname = "rpp-${if useCPU then "cpu" else "hip"}${clr.gpuArchSuffix}";
+ 
 -  version = "7.2.4";
 +  version = "10.0";
  
    src = fetchFromGitHub {
      owner = "ROCm";
-     repo = "rocm-libraries";
+-    repo = "rpp";
 -    tag = "rocm-${finalAttrs.version}";
+-    hash = "sha256-6e4JHKFC2dvtSGo9xbQKzIdUwlHB09pr5C/5xHwP3l4=";
++    repo = "rocm-libraries";
 +    tag = "therock-${finalAttrs.version}";
-     sparseCheckout = [
-       "projects/rocfft"
-       "shared"
-     ];
--    hash = "sha256-RjWMzLX0nBA8ClweJ8YgRTn+Nzt/VUkOoSw3jMQ3IWg=";
-+    hash = "sha256-k3sD3a9zO6FDKbSY953wDvRI2925n0+fTWJqCPd5zSI=";
++    sparseCheckout = [
++      "projects/rpp"
++      "shared"
++    ];
++    hash = "sha256-IMZs/Llv2WBTP4CbWMhJTgTdTAG8orzjg5TjRDJNh4s=";
    };
-   sourceRoot = "${finalAttrs.src.name}/projects/rocfft";
++  sourceRoot = "${finalAttrs.src.name}/projects/rpp";
++
++  patches = lib.optionals useCPU [
++    # can be removed when upgrading past this PR
++    # https://github.com/ROCm/rocm-libraries/pull/10042
++    ./fix-imports-cpu.patch
++  ];
  
-@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     cmake
+     rocm-cmake
+     clr
++    gfortran
+   ]
+   ++ lib.optionals buildDocs [
+     rocm-docs-core
+@@ -52,14 +65,14 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DBACKEND=${if useCPU then "CPU" else "HIP"}"
+   ]
+   ++ lib.optionals (gpuTargets != [ ]) [
+-    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
++    "-DGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
    ];
  
-   passthru = {
--    test = stdenv.mkDerivation {
-+    tests.clientsTest = stdenv.mkDerivation {
-       pname = "${finalAttrs.pname}-test";
-       inherit (finalAttrs) version src;
+-  postPatch = lib.optionalString (!useCPU) ''
+-    # Bad path
+-    substituteInPlace CMakeLists.txt \
+-      --replace "COMPILER_FOR_HIP \''${ROCM_PATH}/llvm/bin/clang++" "COMPILER_FOR_HIP ${clr}/bin/hipcc"
+-  '';
++  # fixes error: 'posix_memalign' is missing exception specification 'noexcept(true)'
++  # during the CPU build. Likely due to rpp adding `-fopenmp` when building without HIP
++  env = lib.optionalAttrs useCPU {
++    CXXFLAGS = "-isystem ${stdenv.cc}/include";
++  };
  
-@@ -81,6 +81,16 @@ stdenv.mkDerivation (finalAttrs: {
-         rocm-cmake
-       ];
- 
-+      patches = [
-+        # rocfft_c cannot be found likely goes away with theroc-10.1
-+        # See: https://github.com/ROCm/rocm-libraries/commit/62657e82b4d51af4f04ec7f0c1e8aeeaf0923e0b#diff-cbd2382f8172870b14798d0e04898eb3c9ccd7f05ac54609f952e90c92bfc8ec
-+        ./0001-include-c-as-a-compile-target.patch
-+      ];
-+
-+      cmakeFlags = [
-+        (lib.cmakeFeature "SQLITE_USE_SYSTEM_PACKAGE" "ON")
-+      ];
-+
-       buildInputs = [
-         boost
-         fftw
-@@ -88,21 +98,18 @@ stdenv.mkDerivation (finalAttrs: {
-         finalAttrs.finalPackage
-         gtest
-         openmp
-+        python3
-         rocrand
-         hiprand
-+        sqlite
-       ];
--
--      postInstall = ''
--        rm -r "$out/lib/fftw"
--        rmdir "$out/lib"
--      '';
-     };
- 
-     benchmark = stdenv.mkDerivation {
-       pname = "${finalAttrs.pname}-benchmark";
-       inherit (finalAttrs) version src;
- 
--      sourceRoot = "${finalAttrs.src.name}/projects/rocfft/clients/rider";
-+      sourceRoot = "${finalAttrs.src.name}/projects/rocfft/clients/bench";
- 
-       nativeBuildInputs = [
-         cmake
-diff --git a/pkgs/development/rocm-modules/10/rocfft/log-every-n-aot-jobs.patch b/pkgs/development/rocm-modules/10/rocfft/log-every-n-aot-jobs.patch
-index 266f495d3e7c..7f939f4372d8 100644
---- a/pkgs/development/rocm-modules/10/rocfft/log-every-n-aot-jobs.patch
-+++ b/pkgs/development/rocm-modules/10/rocfft/log-every-n-aot-jobs.patch
-@@ -1,11 +1,11 @@
--diff --git a/library/src/rocfft_aot_helper.cpp b/library/src/rocfft_aot_helper.cpp
--index f0a889f4..452eb37f 100644
-+diff --git a/projects/rocfft/library/src/rocfft_aot_helper.cpp b/projects/rocfft/library/src/rocfft_aot_helper.cpp
-+index 2805efb2d0c..b052cf7b6a7 100644
- --- a/library/src/rocfft_aot_helper.cpp
- +++ b/library/src/rocfft_aot_helper.cpp
--@@ -771,26 +771,22 @@ int main(int argc, char** argv)
-+@@ -786,15 +786,18 @@ int main(int argc, char** argv)
-      for(size_t i = 0; i < NUM_THREADS; ++i)
-      {
--         threads.emplace_back([&queue, &gpu_archs]() {
-+         threads.emplace_back([&queue, &gpu_archs, &rtc_helper]() {
- +            int compile_count = 0;
-              while(true)
-              {
-@@ -20,15 +20,21 @@ index f0a889f4..452eb37f 100644
- -                    if(item.sol_arch_name.empty())
- +                    if(item.sol_arch_name.empty() || gpu_arch.find(item.sol_arch_name) != std::string::npos)
-                      {
--                         RTCCache::cached_compile(
--                             item.kernel_name, gpu_arch, item.generate_src, generator_sum());
-+                         RTCCache::cached_compile(item.kernel_name,
-+                                                  gpu_arch,
-+@@ -802,16 +805,6 @@ int main(int argc, char** argv)
-+                                                  generator_sum(),
-+                                                  rtc_helper);
-                      }
- -                    else if(gpu_arch.find(item.sol_arch_name) != std::string::npos)
- -                    {
- -                        // std::cout << "arch: " << gpu_arch
- -                        //           << ", solution-kernel: " << item.kernel_name << std::endl;
---                        RTCCache::cached_compile(
---                            item.kernel_name, gpu_arch, item.generate_src, generator_sum());
-+-                        RTCCache::cached_compile(item.kernel_name,
-+-                                                 gpu_arch,
-+-                                                 item.generate_src,
-+-                                                 generator_sum(),
-+-                                                 rtc_helper);
- -                    }
-                  }
-              }
+   postBuild = lib.optionalString buildDocs ''
+     python3 -m sphinx -T -E -b html -d _build/doctrees -D language=en ../docs _build/html
+diff --git a/pkgs/development/rocm-modules/10/rpp/fix-imports-cpu.patch b/pkgs/development/rocm-modules/10/rpp/fix-imports-cpu.patch
+new file mode 100644
+index 000000000000..5f1e22d395af
+--- /dev/null
++++ b/pkgs/development/rocm-modules/10/rpp/fix-imports-cpu.patch
+@@ -0,0 +1,31 @@
++diff --git a/api/rppdefs.h b/api/rppdefs.h
++index 3927ef37613..7a90a498beb 100644
++--- a/api/rppdefs.h
+++++ b/api/rppdefs.h
++@@ -34,7 +34,7 @@ SOFTWARE.
++ #include <stddef.h>
++ 
++ #include <cmath>
++-#ifdef RPP_BACKEND_HIP
+++#if RPP_BACKEND_HIP
++ #include <hip/hip_fp16.h>
++ #endif  // RPP_BACKEND_HIP
++ #if __has_include(<half/half.hpp>)
++@@ -66,7 +66,7 @@ typedef halfhpp Rpp16f;
++ /*! \brief RPP maximum channels in audio tensor \ingroup group_rppdefs \page subpage_rppt */
++ #define RPPT_MAX_AUDIO_CHANNELS (16)
++ 
++-#ifdef RPP_BACKEND_HIP
+++#if RPP_BACKEND_HIP
++ #include <hip/hip_runtime.h>
++ #define RPP_HOST_DEVICE __host__ __device__
++ 
++@@ -766,7 +766,7 @@ typedef struct {
++     Rpp32f* scratchBufferHost;
++ } memCPU;
++ 
++-#ifdef RPP_BACKEND_HIP
+++#if RPP_BACKEND_HIP
++ 
++ /******************** HIP memory typedefs ********************/
++ 
