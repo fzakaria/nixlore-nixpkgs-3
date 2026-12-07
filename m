@@ -1,43 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Ray" <30580339+uigleki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/48] python3Packages.pypdf: 7.3.1 -> 7.4.0
-Date: Mon, 07 Dec 2026 12:51:36 +0000
-Message-ID: <598753.patch.d5a67cead0b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/48] kdePackages.qtutilities: fix patch hash
+Date: Mon, 07 Dec 2026 12:51:37 +0000
+Message-ID: <598753.patch.f9f17c014632@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/d5a67cead0b481f277adbc1adfa75a4df9114e4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/f9f17c014632355a85022791a4e3c04fd3421cda
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/py-pdf/pypdf/compare/7.3.1...7.4.0
-
-Changelog: https://github.com/py-pdf/pypdf/blob/7.4.0/CHANGELOG.md
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/python-modules/pypdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/qtutilities/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index b940bcca2cc1..b3be6960a98a 100644
---- a/pkgs/development/python-modules/pypdf/default.nix
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -26,7 +26,7 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "pypdf";
--  version = "7.3.1";
-+  version = "7.4.0";
-   pyproject = true;
+diff --git a/pkgs/development/libraries/qtutilities/default.nix b/pkgs/development/libraries/qtutilities/default.nix
+index 59811d7e20b0..24f7a1832bc0 100644
+--- a/pkgs/development/libraries/qtutilities/default.nix
++++ b/pkgs/development/libraries/qtutilities/default.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (fetchpatch {
+       name = "fix-quick-controls-style-module-name.patch";
+       url = "https://github.com/Martchus/qtutilities/commit/4ab34adf6d8ab95cce2c49bf4ee3478eb9981fae.diff";
+-      hash = "sha256-w4fD73eiDZMy2iZtDykAAdI0GT4/9PptCxbiQPX5ZP4=";
++      hash = "sha256-Sk1ecwlQ69jtEO1rU3oUD9qK2YQ/rPCKzpUg7iROrsk=";
+     })
+   ];
  
-   src = fetchFromGitHub {
-@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
-     tag = finalAttrs.version;
-     # fetch sample files used in tests
-     fetchSubmodules = true;
--    hash = "sha256-vOxOAF+U5I0xUosaOom9nQxO4qqjVLy4uyzRH9trh08=";
-+    hash = "sha256-Ps+dbIDkloQbt84XnCN77AvBz0G8164stRE8lociELE=";
-   };
- 
-   outputs = [
