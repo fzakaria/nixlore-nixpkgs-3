@@ -1,15 +1,19 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Many i686 packages are not build with large file support
-Date: Sun, 25 Oct 2026 01:31:22 +0000
-Message-ID: <24016.c6391975713@nixpkgs.nixlore.dev>
-In-Reply-To: <24016@nixpkgs.nixlore.dev>
-References: <24016@nixpkgs.nixlore.dev>
+Subject: Re: tinc service: host names from /etc/hosts don't work when chroot is used
+Date: Mon, 07 Dec 2026 15:46:48 +0000
+Message-ID: <23853.c7487497594@nixpkgs.nixlore.dev>
+In-Reply-To: <23853@nixpkgs.nixlore.dev>
+References: <23853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24016#issuecomment-6391975713
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23853#issuecomment-7487497594
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see also https://github.com/NixOS/nixpkgs/pull/420063 which proposes to put these flags into the cc-wrapper
+The tinc module no longer enables chroot by default since c819ee9b672f (2021), and the option description now warns that chroot breaks DNS and /etc/hosts resolution.
+
+Closing; feel free to reopen if this still happens on a current release.
+
+Triage drafted with Claude Code (Claude Opus 5.5), reviewed by me.
