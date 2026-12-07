@@ -1,41 +1,41 @@
-From: "Defelo" <mail@defelo.de>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/77] zls_0_17: 0.17.0 -> 0.17.1
-Date: Mon, 07 Dec 2026 12:51:33 +0000
-Message-ID: <598753.patch.33a79d9bf48c@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/77] rust-analyzer-unwrapped: 2026-12-07 -> 2026-12-14
+Date: Mon, 07 Dec 2026 12:51:34 +0000
+Message-ID: <598753.patch.41a24903a6ad@nixpkgs.nixlore.dev>
 In-Reply-To: <598753@nixpkgs.nixlore.dev>
 References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/33a79d9bf48ccc82040deeb621f9cd81657db8ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753/commits/41a24903a6add05e73847f41c410a9573c939f77
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zigtools/zls/releases/tag/0.17.1
-Diff: https://github.com/zigtools/zls/compare/0.17.0...0.17.1
 ---
- pkgs/development/tools/zls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/zls/default.nix b/pkgs/development/tools/zls/default.nix
-index 80030f552b32..fcfbaee6b6d1 100644
---- a/pkgs/development/tools/zls/default.nix
-+++ b/pkgs/development/tools/zls/default.nix
-@@ -96,14 +96,14 @@ lib.mapAttrs (_: extension: stdenv.mkDerivation (lib.extends common extension))
+diff --git a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
+index 66e4f33c4b65..dcc0d37af583 100644
+--- a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
++++ b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
+@@ -15,15 +15,15 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rust-analyzer-unwrapped";
+-  version = "2026-12-07";
++  version = "2026-12-14";
+ 
+-  cargoHash = "sha256-fNsGx1llOkvN7ojjNwoCSpCTDGt0zr3JGYUZEETQrZk=";
++  cargoHash = "sha256-dlKrCvX0BVwY0LonYoKQVJf7p0BCHLdQdOsmIpdeahU=";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-lang";
+     repo = "rust-analyzer";
+     rev = finalAttrs.version;
+-    hash = "sha256-fNGYi66o5X8i9zzaIiTPjlUW5mekpgVaQsP/JjhEMxU=";
++    hash = "sha256-qQ9AgsSQTbAjZoMswLVI6NJkX8BhGL7+cxvUCBKeKvg=";
    };
  
-   zls_0_17 = finalAttrs: {
--    version = "0.17.0";
-+    version = "0.17.1";
- 
-     src = fetchFromGitHub {
-       owner = "zigtools";
-       repo = "zls";
-       tag = finalAttrs.version;
-       fetchSubmodules = true;
--      hash = "sha256-T9M+HveJagHY6EMvwpwlF9TrxmliefkuZ0NZ5Z1Ar90=";
-+      hash = "sha256-Uumcr1z2C6Z+NJUAuVzZscqvLetJSffNiHIvJnoHUK0=";
-     };
- 
-     zigDeps = zig_0_17.fetchDeps {
+   cargoBuildFlags = [
