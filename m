@@ -1,15 +1,15 @@
 From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mbpoll: 1.5.2 -> 1.5.4
-Date: Mon, 07 Dec 2026 21:50:39 +0000
-Message-ID: <598957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pgagroal: 1.6.0 -> 2.1.0
+Date: Mon, 07 Dec 2026 21:50:51 +0000
+Message-ID: <598959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598959
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207215039.xXH_ze67wjygZlmGvL7vcYZrc1MrC-g5BoLVn3JZ0qI@z>
+Message-ID: <20261207215051.MPRoAmR-LknfQklvMy1dx_vMe_yHQZZFP4XCzTnVzZM@z>
 
 Assisted-by: Claude Code (claude-sonnet-5-6)
 
@@ -48,5 +48,5 @@ Assisted-by: Claude Code (claude-sonnet-5-6)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598957
+GitHub: https://github.com/NixOS/nixpkgs/pull/598959
 base-commit: 5a58e4223f2b67e5e227577aa1f10e51b9e71104
