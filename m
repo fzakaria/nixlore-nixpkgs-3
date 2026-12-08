@@ -1,54 +1,67 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cc-switch-cli: 5.11.3 -> 5.13.0 and fix darwin tests
-Date: Mon, 07 Dec 2026 18:46:13 +0000
-Message-ID: <598884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-switch-cli: 5.11.3 -> 5.13.0 and fix darwin tests
+Date: Tue, 08 Dec 2026 00:06:06 +0000
+Message-ID: <598884.c7500252936@nixpkgs.nixlore.dev>
+In-Reply-To: <598884@nixpkgs.nixlore.dev>
+References: <598884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598884
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598884#issuecomment-7500252936
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207184613.41f8GRSMrt3cuO_oG2swaTNFPJkiBhooN9sZBU0SvjU@z>
+Message-ID: <20261208000606.35O2Dk5XLkKO-QsU4TITEOCmgHWAU70uyRtIpDLIt2U@z>
 
-Closes #592546.
+## :x: `nixpkgs-review` result
 
-cc @yzhou216
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
 
-## Things done
+Command: `nixpkgs-review pr 598884`
+Commit: [`9b8f11659b2ee45f353f8bc9036f9c128fd914f1`](https://github.com/NixOS/nixpkgs/commit/9b8f11659b2ee45f353f8bc9036f9c128fd914f1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9b8f11659b2ee45f353f8bc9036f9c128fd914f1..pull/598884/head))
+Merge: [`2caa7652befc179d73a5cd9a9c70ac258f5c5dcd`](https://github.com/NixOS/nixpkgs/commit/2caa7652befc179d73a5cd9a9c70ac258f5c5dcd)
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47943596612/attempts/1
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Download packages from cache:
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/y5svi795kl4cc21s0vrcdp6v3g78w0l0-cc-switch-cli-5.11.4
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/3j22w6j7x94ij0s7kmz2lajn5nw0m7lj-cc-switch-cli-5.11.4
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cc-switch-cli
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598884
-base-commit: 3ca2cd0c7080d88965aa0b91a945b3f9a2cd81e8
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cc-switch-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- cc-switch-cli
