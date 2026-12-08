@@ -1,35 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.cvxpy: move cvxopt to optional-dependencies
-Date: Sat, 24 Oct 2026 10:31:16 +0000
-Message-ID: <578271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/auto-upgrade: add live-switch automatic rollback
+Date: Tue, 08 Dec 2026 20:18:53 +0000
+Message-ID: <599560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578271
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599560
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261024103116.QP7kr0ECKPtlNhG1ogW2iQYymCgQ6GVrMF9pcRizTW0@z>
+Message-ID: <20261208201853.Yxpjbchwqbn9bygPlzxdyd1rJtV_rv4WHuR1aYWK5NE@z>
 
-**python3Packages.cvxpy: move cvxopt to optional-dependencies**
+Inspired by [Magic Rollback from deploy-rs](https://github.com/serokell/deploy-rs#magic-rollback).
+
+`system.autoUpgrade.rollback.enable = true;`
+
+`nixos-rebuild build` → `switch-to-configuration test` → optional `healthCheck` → system profile update → `switch-to-configuration boot`
+
+If checks fail, it rolls back. Separate timer for hangs.
+
+Reboot recovery is outside scope.
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [NixOS tests] in [nixos/tests]. `nix-build -A nixosTests.auto-upgrade-rollback --no-out-link`
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
+- [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
+- [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
@@ -44,7 +52,11 @@ Message-ID: <20261024103116.QP7kr0ECKPtlNhG1ogW2iQYymCgQ6GVrMF9pcRizTW0@z>
 [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+**Previous PR descriptions (AI-generated)** · OpenCode (Muse Ember 1.1), Antigravity (Gemini 4 Neon)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/578271
-base-commit: ca361e913b03f6799c27c7a05ad5959a69c6c076
+GitHub: https://github.com/NixOS/nixpkgs/pull/599560
+base-commit: 3ddf41a65d99f43e62601d69ff5b4fccec65e1b8
