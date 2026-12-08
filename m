@@ -1,66 +1,106 @@
-From: "giggio" <giggio@users.noreply.github.com>
+From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lnxlink: init at 2026.10.0
-Date: Tue, 06 Oct 2026 03:41:23 +0000
-Message-ID: <570735@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] calibre-bin: init at 9.21.0
+Date: Tue, 08 Dec 2026 09:32:07 +0000
+Message-ID: <599133.patch.ed18a6c22fb6@nixpkgs.nixlore.dev>
+In-Reply-To: <599133@nixpkgs.nixlore.dev>
+References: <599133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570735
-X-GitHub-Login: giggio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599133/commits/ed18a6c22fb6c92d96161e67d7536a3263d4f53e
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261006034123.CI6rDUYJrIoPW9G4rVfjk2W9vK7OIrh9XoWhzHE3dog@z>
 
-Adds [lnxlink](https://github.com/bkbilly/lnxlink), which exposes a Linux machine to Home Assistant over MQTT: sensors for CPU, memory, disk, network, battery and media, and controls like suspend, screenshots and notifications. Each capability is a module, and the optional ones import their python dependencies lazily. So the package needs those in its environment, and `passthru.optional-dependencies` groups them by the lnxlink module that uses them.
+* init separate prebuilt binary package for darwin at request of calibre
+  maintainer
+* changelog: https://github.com/kovidgoyal/calibre/releases/tag/v9.21.0
+  https://calibre-ebook.com/whats-new
 
-I'm using it on NixOS to report this PC to Home Assistant, and I plan to follow with a home-manager module. The upstream author is @bkbilly, who agreed to be listed as a maintainer here. This is the nixpkgs side of https://github.com/bkbilly/lnxlink/issues/257.
-
-This PR is a draft until its dependencies are merged. It was split into smaller PRs, as asked in review, and now holds only `lnxlink: init at 2026.10.0`:
-
-- #606550, `nvitop: move to python3Packages` (merged);
-- #606554, `python3Packages.nvsmi`;
-- #606555, `python3Packages.pyamdgpuinfo`;
-- #606557, `python3Packages.dbus-idle`, `dbus-mediaplayer`, `dbus-networkdevices`, `dbus-notification` and `xlib-hotkeys`, plus `maintainers: add bkbilly`.
-
-It does not evaluate on `master` until the last three are in. I'll rebase as they merge and mark it ready then.
-
-Notes for review:
-
-- the `fingerprint` module is not supported, because `adafruit-circuitpython-fingerprint` is not in nixpkgs yet;
-- there is no NixOS module here. lnxlink runs per user, so it will come as a home-manager module.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Related to:
+  https://github.com/NixOS/nixpkgs/pull/599133#issuecomment-7542457236
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570735
-base-commit: a2bc81dfa2ad8a28beb277984ff7902f7d24755c
+ pkgs/by-name/ca/calibre-bin/package.nix | 74 +++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/ca/calibre-bin/package.nix
+
+diff --git a/pkgs/by-name/ca/calibre-bin/package.nix b/pkgs/by-name/ca/calibre-bin/package.nix
+new file mode 100644
+index 000000000000..fce8c09be16d
+--- /dev/null
++++ b/pkgs/by-name/ca/calibre-bin/package.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  makeWrapper,
++
++  _7zz,
++  calibre,
++
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "calibre-bin";
++  version = "9.21.0";
++
++  src = fetchurl {
++    url = "https://download.calibre-ebook.com/${finalAttrs.version}/calibre-${finalAttrs.version}.dmg";
++    hash = "sha256-Q+XzmRqIAK05BGO0ecMWIzTRzLiVrpJ2/pLS8rcVxZ4=";
++  };
++
++  sourceRoot = ".";
++
++  nativeBuildInputs = [
++    _7zz
++    makeWrapper
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/Applications
++    cp -r calibre.app $out/Applications
++
++    makeWrapper "$out/Applications/calibre.app/Contents/MacOS/calibre" $out/bin/calibre
++    makeWrapper "$out/Applications/calibre.app/Contents/MacOS/ebook-convert" $out/bin/ebook-convert
++
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++    writableTmpDirAsHomeHook
++  ];
++
++  preVersionCheck = ''
++    export CALIBRE_CONFIG_DIRECTORY=$HOME/calibre
++    mkdir -p $CALIBRE_CONFIG_DIRECTORY
++  '';
++
++  versionCheckKeepEnvironment = [
++    "HOME"
++    "CALIBRE_CONFIG_DIRECTORY"
++  ];
++
++  versionCheckProgram = "${placeholder "out"}/bin/ebook-convert";
++
++  meta = {
++    inherit (calibre.meta)
++      homepage
++      description
++      mainProgram
++      longDescription
++      changelog
++      ;
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      debtquity
++    ];
++    sourceProvenance = lib.sourceTypes.binaryNativeCode;
++    platforms = lib.platforms.darwin;
++  };
++})
