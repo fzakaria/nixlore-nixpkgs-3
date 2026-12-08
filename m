@@ -1,145 +1,31 @@
-From: "fractuscontext" <106440141+fractuscontext@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fex-dlls: init at 2612
-Date: Wed, 02 Dec 2026 08:35:37 +0000
-Message-ID: <596488.patch.6bd6a5a3e04d@nixpkgs.nixlore.dev>
-In-Reply-To: <596488@nixpkgs.nixlore.dev>
-References: <596488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex-dlls: init at 2612
+Date: Tue, 08 Dec 2026 14:42:08 +0000
+Message-ID: <596488.rc4842470058@nixpkgs.nixlore.dev>
+In-Reply-To: <596488.patch.6bd6a5a3e04d@nixpkgs.nixlore.dev>
+References: <596488@nixpkgs.nixlore.dev> <596488.patch.6bd6a5a3e04d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488/commits/6bd6a5a3e04d56c3227e51554550e899787dd4be
-X-GitHub-Login: fractuscontext
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#discussion_r4842470058
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208144208.AfxnHlqSLWI0cGS3Rc_I4k8cm0nrtOkBGmach8-9oC8@z>
 
----
- pkgs/by-name/fe/fex-dlls/package.nix | 120 +++++++++++++++++++++++++++
- 1 file changed, 120 insertions(+)
- create mode 100644 pkgs/by-name/fe/fex-dlls/package.nix
+> diff --git a/pkgs/by-name/fe/fex-dlls/package.nix b/pkgs/by-name/fe/fex-dlls/package.nix
+> @@ -0,0 +1,154 @@
+> [...]
+> +      DLLEXPORT_FUNC(int, _isdigit_l, (int C, _locale_t)) {
+> +        return C >= '0' && C <= '9';
+> +      }
+> +
+> +      DLLEXPORT_FUNC(int, _isxdigit_l, (int C, _locale_t)) {
+> +        return (C >= '0' && C <= '9') || (C >= 'a' && C <= 'f') || (C >= 'A' && C <= 'F');
+> +      }
+> +      EOF
 
-diff --git a/pkgs/by-name/fe/fex-dlls/package.nix b/pkgs/by-name/fe/fex-dlls/package.nix
-new file mode 100644
-index 000000000000..6338fd25705d
---- /dev/null
-+++ b/pkgs/by-name/fe/fex-dlls/package.nix
-@@ -0,0 +1,120 @@
-+{
-+  lib,
-+  stdenv,
-+  llvmPackages_23,
-+  fetchFromGitHub,
-+  windows,
-+  cmake,
-+  ninja,
-+  python3,
-+  nix-update-script,
-+}:
-+
-+let
-+  # The CMake target that builds the DLL for each Windows architecture
-+  dll =
-+    {
-+      aarch64 = "wow64fex";
-+      arm64ec = "arm64ecfex";
-+    }
-+    .${stdenv.hostPlatform.parsed.cpu.name}
-+      or (throw "fex-dlls: unsupported platform ${stdenv.hostPlatform.system}");
-+in
-+# libc++ before LLVM 23 imports _isdigit_l and _isxdigit_l
-+# which FEX's CRT lacks
-+llvmPackages_23.stdenv.mkDerivation (finalAttrs: {
-+  pname = "fex-dlls";
-+  version = "2612";
-+
-+  src = fetchFromGitHub {
-+    owner = "FEX-Emu";
-+    repo = "FEX";
-+    tag = "FEX-${finalAttrs.version}";
-+    hash = "sha256-Qd4CPEhiAU6OQkAxVpc0/tcEn+C+9/RjCiXufiFWKtI=";
-+
-+    # Only the submodules this build uses, as in nixpkgs' fex package; the test
-+    # binary repositories alone are hundreds of MB
-+    leaveDotGit = true;
-+    postFetch = ''
-+      cd $out
-+      git reset
-+      git submodule update --init --depth 1 \
-+        External/Vulkan-Headers \
-+        External/drm-headers \
-+        External/fmt \
-+        External/range-v3 \
-+        External/rpmalloc \
-+        External/unordered_dense \
-+        External/vixl \
-+        External/xxhash \
-+        Source/Common/cpp-optparse
-+      find . -name .git -print0 | xargs -0 rm -rf
-+      rm -r External/vixl/src/aarch32 External/vixl/test
-+    '';
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace FEXCore/include/git_version.h.in \
-+      --replace-fail "@GIT_HASH_ARRAY@" "" \
-+      --replace-fail "@GIT_DESCRIBE_STRING@" "FEX-${finalAttrs.version}"
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    python3
-+  ];
-+
-+  buildInputs = [ windows.pthreads ];
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  cmakeFlags = [
-+    (lib.cmakeFeature "CMAKE_DLLTOOL" "${llvmPackages_23.stdenv.cc.targetPrefix}dlltool")
-+    (lib.cmakeFeature "CMAKE_SHARED_LINKER_FLAGS_INIT" "-static -Wl,--file-alignment=4096,/mllvm:-align-loops=1")
-+    (lib.cmakeFeature "CMAKE_C_STANDARD_LIBRARIES" "")
-+    (lib.cmakeFeature "CMAKE_CXX_STANDARD_LIBRARIES" "")
-+    # CMake's C++20 module scan runs clang-scan-deps without cc-wrapper's include
-+    # paths, and FEX uses no modules
-+    (lib.cmakeBool "CMAKE_CXX_SCAN_FOR_MODULES" false)
-+    (lib.cmakeBool "FMT_MODULE" false)
-+    # Flags from FEX's .github/workflows/wine_build
-+    (lib.cmakeFeature "OVERRIDE_VERSION" "FEX-${finalAttrs.version}")
-+    (lib.cmakeBool "BUILD_TESTING" false)
-+    (lib.cmakeBool "ENABLE_LTO" false)
-+    (lib.cmakeBool "ENABLE_ASSERTIONS" false)
-+    (lib.cmakeBool "ENABLE_JEMALLOC_GLIBC_ALLOC" false)
-+    (lib.cmakeFeature "TUNE_ARCH" "generic")
-+    (lib.cmakeFeature "TUNE_CPU" "none")
-+    (lib.cmakeBool "RANGES_NATIVE" false)
-+  ];
-+
-+  ninjaFlags = [ dll ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm644 -t $out/lib/wine/aarch64-windows Bin/lib${dll}.dll
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "^FEX-(\\d+(?:\\.\\d+)?)$"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "FEX x86 emulator DLLs for ARM64 Wine (libarm64ecfex.dll or libwow64fex.dll)";
-+    homepage = "https://fex-emu.com/";
-+    changelog = "https://github.com/FEX-Emu/FEX/releases/tag/FEX-${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    sourceProvenance = [ lib.sourceTypes.fromSource ];
-+    maintainers = with lib.maintainers; [ fractuscontext ];
-+    platforms = [
-+      "aarch64-windows"
-+      "arm64ec-windows"
-+    ];
-+  };
-+})
+```suggestion
+```
+
+I think this can be dropped. I’m able to build `fex-dlls` without this (just keeping the version stuff).
