@@ -1,47 +1,41 @@
-From: "Dan Xin" <davinci42.cn@gmail.com>
+From: "Ninja3047" <1284324+Ninja3047@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] ragelDev: unbreak on darwin
-Date: Wed, 02 Dec 2026 06:49:22 +0000
-Message-ID: <596451.patch.e7f1e33ae672@nixpkgs.nixlore.dev>
-In-Reply-To: <596451@nixpkgs.nixlore.dev>
-References: <596451@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ida-pro: fix desktop icon on Linux
+Date: Tue, 08 Dec 2026 22:40:49 +0000
+Message-ID: <599610.patch.f281f503df01@nixpkgs.nixlore.dev>
+In-Reply-To: <599610@nixpkgs.nixlore.dev>
+References: <599610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596451/commits/e7f1e33ae672423f9f4614d5b9ab0f2e86188cc9
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599610/commits/f281f503df01bb5b01b81db24c4add4b52590ffc
+X-GitHub-Login: Ninja3047
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208224049.TsRKD6Ika1Zdh0EGS4vHyHOVg17d4E9WY1TXf7URb28@z>
 
-Assisted-by: Crush:copilot/gemini-4-neon
+Assisted-by: OpenAI Codex (GPT-6)
 ---
- pkgs/development/tools/parsing/ragel/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/by-name/id/ida-pro/linux.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/tools/parsing/ragel/default.nix b/pkgs/development/tools/parsing/ragel/default.nix
-index a07a40097b9d..d3760761fe72 100644
---- a/pkgs/development/tools/parsing/ragel/default.nix
-+++ b/pkgs/development/tools/parsing/ragel/default.nix
-@@ -14,7 +14,6 @@ let
-     {
-       version,
-       sha256,
--      broken ? false,
-       license,
-     }:
-     stdenv.mkDerivation rec {
-@@ -48,7 +47,7 @@ let
-         homepage = "https://www.colm.net/open-source/ragel/";
-         description = "State machine compiler";
-         mainProgram = "ragel";
--        inherit broken license;
-+        inherit license;
-         platforms = lib.platforms.unix;
-         maintainers = with lib.maintainers; [ pSub ];
-       };
-@@ -67,6 +66,5 @@ in
-     version = "7.0.0.12";
-     sha256 = "0x3si355lv6q051lgpg8bpclpiq5brpri5lv3p8kk2qhzfbyz69r";
-     license = lib.licenses.mit;
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- }
+diff --git a/pkgs/by-name/id/ida-pro/linux.nix b/pkgs/by-name/id/ida-pro/linux.nix
+index d0f476c1e3d8..87a2bdbd2446 100644
+--- a/pkgs/by-name/id/ida-pro/linux.nix
++++ b/pkgs/by-name/id/ida-pro/linux.nix
+@@ -49,6 +49,7 @@ pkgs.stdenv.mkDerivation rec {
+   desktopItem = pkgs.makeDesktopItem {
+     name = "ida-pro";
+     exec = "ida";
++    icon = pname;
+     comment = meta.description;
+     desktopName = "IDA Pro";
+     genericName = "Interactive Disassembler";
+@@ -153,6 +154,8 @@ pkgs.stdenv.mkDerivation rec {
+ 
+     ${patchScript}
+ 
++    install -Dm644 "$IDADIR/appico.png" "$out/share/icons/hicolor/128x128/apps/${pname}.png"
++
+     # Link the exported libraries to the output.
+     for lib in $IDADIR/*.so $IDADIR/*.so.6; do
+       ln -s $lib $out/lib/$(basename $lib)
