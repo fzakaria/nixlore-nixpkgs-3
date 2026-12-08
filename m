@@ -1,24 +1,21 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Keyruu" <Keyruu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] allegro5: fix build with clang 23, fix useSDL option
-Date: Sat, 26 Dec 2026 11:17:35 +0000
-Message-ID: <607602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mcp-proxy: 0.13.0 -> 0.13.3
+Date: Tue, 08 Dec 2026 15:03:11 +0000
+Message-ID: <599374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607602
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599374
+X-GitHub-Login: Keyruu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261226111735.IzEDIjJaexSsFUQmywexpwCTaGrauiDaEdAVwhaZoXE@z>
+Message-ID: <20261208150311.oBIz0equeeKg0ZF_9TVMRRPobn70GWdK98YQnyQjLG4@z>
 
-Hydra log: https://hydra.nixos.org/build/358183416
+Update mcp-proxy to 0.13.3 as there has been a needed security fix. Fixes #599354.
 
-`allegro5` has failed on Hydra since 24 December. `osx_dialog.m` casts an `ALLEGScrollView` to its parent class `NSScrollView`, and clang 23 makes that an error. The fix corrects the cast.
+0.13.3 requires `mcp>=1.30.0`, which is already on master via `python3Packages.mcp_1: 1.29.0 -> 1.30.0` (20240334386d). Backporting to release-26.11 needs that commit as well, since `mcp_1` is still at 1.29.0 there.
 
-useSDL: the option passed `ALLEGRO_SDL=ON` without `-D`, so CMake ignored it and built the normal version. It's off by default, so the default package doesn't change.
-
-> Ignoring extra path from command line:
->  "ALLEGRO_SDL=ON"
+The bump to 0.15.x will follow in a separate, master-only PR so that this one stays backportable.
 
 ## Things done
 
@@ -26,11 +23,11 @@ useSDL: the option passed `ALLEGRO_SDL=ON` without `-D`, so CMake ignored it and
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`. (`mcp-proxy` works. `mcp-reverse-proxy` fails to import on 0.13.0 and 0.13.3, which is an upstream bug.)
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -43,7 +40,6 @@ useSDL: the option passed `ALLEGRO_SDL=ON` without `-D`, so CMake ignored it and
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
 [automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
 [lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
@@ -55,5 +51,9 @@ useSDL: the option passed `ALLEGRO_SDL=ON` without `-D`, so CMake ignored it and
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/607602
-base-commit: aaeb0082723400fe86753c43f30bd26b4cbde9a2
+
+AI disclosure: prepared with AI assistance (`Assisted-by: Pi (deepseek-v4.1-flash)` and `Assisted-by: Claude Code (claude-opus-5-5)` in the commit), reviewed by the package maintainer before marking ready.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599374
+base-commit: ff1c026d7ddf3edc9bbff6a5c40106dcd28d130f
