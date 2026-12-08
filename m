@@ -1,44 +1,35 @@
-From: "Maxim" <palshin.maxim.alekseevich@yandex.ru>
+From: "maxim-palshin" <maxim-palshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nyaterm: 2.1.1 -> 2.1.5
-Date: Tue, 08 Dec 2026 03:55:09 +0000
-Message-ID: <599059.patch.c0bc28ed525a@nixpkgs.nixlore.dev>
-In-Reply-To: <599059@nixpkgs.nixlore.dev>
-References: <599059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nyaterm: init at 2.1.5
+Date: Tue, 08 Dec 2026 03:55:04 +0000
+Message-ID: <599059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599059/commits/c0bc28ed525ad3fbb53320f1838c7cde09205527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599059
 X-GitHub-Login: maxim-palshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208035504.yG7G0BT_9lzzEZo09NPWKXjKS1lAoYoKJAn2wCwYxCE@z>
 
-Assisted-by: OpenAI Codex (GPT-6)
+This PR adds NyaTerm 2.1.5. NyaTerm is a desktop client for SSH, SFTP, RDP, VNC, and more.
+
+*Machine-translated from Russian.*
+
+[Upstream release](https://github.com/nyakang/nyaterm/releases/tag/v2.1.5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), and [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md).
+- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- Tested:
+  - [x] `nix-build lib/tests/maintainers.nix`
+  - [x] NyaTerm window on Xvfb
+  - [x] `nyaterm-mcp --transport stdio` (MCP initialize)
+  - [x] `desktop-file-validate` and installed icons
+
 ---
- pkgs/by-name/ny/nyaterm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ny/nyaterm/package.nix b/pkgs/by-name/ny/nyaterm/package.nix
-index 17432af094cf..85495317e562 100644
---- a/pkgs/by-name/ny/nyaterm/package.nix
-+++ b/pkgs/by-name/ny/nyaterm/package.nix
-@@ -27,17 +27,17 @@
- # GPUI uses std::mem::DropGuard, stabilized in Rust 1.100.
- rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nyaterm";
--  version = "2.1.1";
-+  version = "2.1.5";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "nyakang";
-     repo = "nyaterm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dc3kowDZohYZU/50TMtD4R/afzyxXSuxsgt9SWnfTkI=";
-+    hash = "sha256-uHxK23KrYYWs6CgdkSxdIIYJlngU1uFIT3zycN3I93g=";
-   };
- 
--  cargoHash = "sha256-z6zRiS8+2Ye8OpqcXGnTZwrEJ6FJ0KIKroGf9AYG1mo=";
-+  cargoHash = "sha256-4mnaaYQ3EfPxg4tGE7IoJuaH9hpK6YiMUSUoP518a7w=";
- 
-   nativeBuildInputs = [
-     cmake
+GitHub: https://github.com/NixOS/nixpkgs/pull/599059
+base-commit: d16bac8cb52058cd5a263695977399a1f0554488
