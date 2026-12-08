@@ -1,191 +1,28 @@
-From: "Andrew Field" <27866671+andrew-field@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iw4x-launcher: 1.1.6 -> 1.1.8
-Date: Tue, 08 Dec 2026 12:45:17 +0000
-Message-ID: <599227.patch.4e014ea69ddb@nixpkgs.nixlore.dev>
-In-Reply-To: <599227@nixpkgs.nixlore.dev>
-References: <599227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iw4x-launcher: 1.1.6 -> 1.1.8
+Date: Tue, 08 Dec 2026 14:28:08 +0000
+Message-ID: <599227.rc4842270166@nixpkgs.nixlore.dev>
+In-Reply-To: <599227.patch.4e014ea69ddb@nixpkgs.nixlore.dev>
+References: <599227@nixpkgs.nixlore.dev> <599227.patch.4e014ea69ddb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599227/commits/4e014ea69ddb193bf965aec552ddac218c47a4df
-X-GitHub-Login: andrew-field
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599227#discussion_r4842270166
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208142808.zTOZc0TYdFESArnJ9HjQZlcV0igvYNq9ZwB15soC6po@z>
 
----
- pkgs/by-name/iw/iw4x-launcher/package.nix | 140 ++++++++++++++++++++--
- 1 file changed, 127 insertions(+), 13 deletions(-)
+> diff --git a/pkgs/by-name/iw/iw4x-launcher/package.nix b/pkgs/by-name/iw/iw4x-launcher/package.nix
+> @@ -1,32 +1,276 @@
+> [...]
+> +    runHook preConfigure
+> +
+> +    bpkg create -d build-dir cc config.cxx="$CXX" config.install.root="$out"
+> +
+> +    runHook postConfigure
+> +  '';
+> +
+> +  # Build phase, where the dependencies need to be injected.
 
-diff --git a/pkgs/by-name/iw/iw4x-launcher/package.nix b/pkgs/by-name/iw/iw4x-launcher/package.nix
-index 871722c1ffc5..4720df1e0e8e 100644
---- a/pkgs/by-name/iw/iw4x-launcher/package.nix
-+++ b/pkgs/by-name/iw/iw4x-launcher/package.nix
-@@ -1,41 +1,155 @@
- {
-   lib,
-+  stdenv,
-   fetchFromGitHub,
--  rustPlatform,
-+  fetchurl,
-+  boost,
-+  build2,
-+  ftxui,
-+  libblake3,
-+  libodb,
-+  libodb-sqlite,
-+  makeBinaryWrapper,
-+  miniz,
-+  nix-update-script,
-   openssl,
--  pkg-config,
--  zstd,
-+  quill-log,
-+  steam,
-+  versionCheckHook,
-+  writeShellScript,
- }:
- 
--rustPlatform.buildRustPackage (finalAttrs: {
-+let
-+  # The pregenerated database code only works with ODB 2.6, bpkg and bdep still need 2.5
-+  libodb_2_6 = libodb.overrideAttrs (
-+    finalAttrs: _: {
-+      version = "2.6.0";
-+      src = fetchurl {
-+        url = "https://pkg.cppget.org/1/stable/odb/libodb-${finalAttrs.version}.tar.gz";
-+        hash = "sha256-2+v3LVCzvCO22vt7JEIlLZ939Lq1Tic91JIgeASOfBo=";
-+      };
-+    }
-+  );
-+  libodb-sqlite_2_6 = (libodb-sqlite.override { libodb = libodb_2_6; }).overrideAttrs (
-+    finalAttrs: _: {
-+      version = "2.6.0";
-+      src = fetchurl {
-+        url = "https://pkg.cppget.org/1/stable/odb/libodb-sqlite-${finalAttrs.version}.tar.gz";
-+        hash = "sha256-0VPZ8KTXhqktH/gLQ3OHqmhvSpnqo+eZoYfnK600CF4=";
-+      };
-+    }
-+  );
-+
-+  # Proton and the Companion helper from the game files need a FHS environment
-+  fhsEnv = steam.buildRuntimeEnv {
-+    name = "iw4x-launcher-env";
-+    runScript = writeShellScript "iw4x-launcher-env" ''
-+      exec "$@"
-+    '';
-+    # Used by Wine, Proton does not run in the Steam Linux Runtime here
-+    extraLibraries = pkgs: [
-+      pkgs.SDL2
-+      pkgs.libgcrypt
-+      pkgs.libxcomposite
-+      pkgs.libxxf86vm
-+    ];
-+    # The launcher exits after starting the game
-+    dieWithParent = false;
-+  };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "iw4x-launcher";
--  version = "1.1.6";
-+  version = "1.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "iw4x";
-     repo = "launcher";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-k1/7E4XKmynHkDWl1LibmaZ2CwXzR4YR3sgCyT+C/ug=";
-+    hash = "sha256-uXYiS0+ZquVxlF53EGDvVQl8EK92q+DHKnQ9X1fAtNw=";
-   };
- 
--  cargoHash = "sha256-2czLiNj/GeD8M0hAlAVeoWh4m7vDG9GoLqber9hvwfE=";
-+  sourceRoot = "${finalAttrs.src.name}/launcher";
-+
-+  postPatch = ''
-+    # Header-only libraries have nothing to link against.
-+    sed -i -E '/^import .*%lib\{(boost_asio|boost_beast|quill)\}/d' launcher/buildfile
-+    substituteInPlace launcher/buildfile \
-+      --replace-fail "libboost-system%lib{boost_system}" "libboost-filesystem%lib{boost_filesystem}"
-+
-+    # Do not bind to old glibc symbol versions.
-+    substituteInPlace launcher/buildfile \
-+      --replace-fail "glibc = (\$tsys == 'linux-gnu' && \$tcpu == 'x86_64')" "glibc = false"
-+
-+    # Patch to make the launcher build with quill 14.1.0. Can be removed for the next release as https://github.com/iw4x/launcher/pull/84 has been merged.
-+    substituteInPlace launcher/launcher-log.cxx \
-+      --replace-fail "quill::ClockSourceType::System" "quill::ClockSource::system ()"
-+
-+    # Patch to make the launcher build with quill 14.1.0. Can be removed for the next release as https://github.com/iw4x/launcher/pull/84 has been merged.
-+    substituteInPlace launcher/launcher-log.hxx \
-+      --replace-fail "quill::log (q, \"\", L, f, l, static_cast<A&&> (a)...);" "quill::log<quill::Logger, A...> (q, L, f, static_cast<A&&> (a)..., l);"
-+
-+    # The game is in the working directory, not next to the launcher. Can be removed after https://github.com/iw4x/launcher/issues/83 is resolved.
-+    substituteInPlace launcher/launcher.cxx \
-+      --replace-fail "  reanchor_cwd ();" "" \
-+      --replace-fail "launcher must be in Modern Warfare 2 directory, " "launcher must be run from the Modern Warfare 2 directory, " \
-+      --replace-fail "next to iw4mp.exe" "which contains iw4mp.exe"
-+  '';
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    build2
-+    makeBinaryWrapper
-+  ];
- 
-   buildInputs = [
-+    boost
-+    ftxui
-+    libblake3
-+    libodb_2_6
-+    libodb-sqlite_2_6
-+    miniz
-     openssl
--    zstd
-+    quill-log
-+  ];
-+
-+  shareDocName = "iw4x-launcher";
-+
-+  build2ConfigureFlags = [
-+    "config.cc.libs+=-lsqlite3"
-   ];
--  nativeBuildInputs = [ pkg-config ];
- 
--  env.OPENSSL_NO_VENDOR = true;
-+  postInstall = ''
-+    mkdir -p $out/libexec
-+    mv $out/bin/iw4x-launcher $out/libexec/iw4x-launcher
-+    makeWrapper ${lib.getExe fhsEnv} $out/bin/iw4x-launcher \
-+      --add-flags "$out/libexec/iw4x-launcher --no-self-update --no-shortcuts"
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+  # The wrapper cannot run in the sandbox
-+  versionCheckProgram = "${placeholder "out"}/libexec/iw4x-launcher";
-+
-+  passthru.updateScript = nix-update-script {
-+    # Skip the alpha and beta releases, they are not marked as prereleases
-+    extraArgs = [
-+      "--use-github-releases"
-+      "--version-regex=^v([0-9.]+)$"
-+    ];
-+  };
- 
-   meta = {
-     description = "Official launcher for the IW4x mod";
--    longDescription = "IW4x allows you to relive Call of Duty: Modern Warfare 2 (2009) in a secure environment with expanded modding capabilities";
-     homepage = "https://iw4x.io";
-     downloadPage = "https://github.com/iw4x/launcher";
-     changelog = "https://github.com/iw4x/launcher/releases/tag/v${finalAttrs.version}";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ andrewfield ];
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [
-+      andrewfield
-+      iedame
-+    ];
-     mainProgram = "iw4x-launcher";
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
+Why are you commenting describing the build phase?
