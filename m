@@ -1,65 +1,194 @@
-From: "rezadoz" <rezadoz@users.noreply.github.com>
+From: "Bryan Bakonyi" <rezadoz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tagstudio: init at 9.6.4
-Date: Tue, 08 Dec 2026 21:17:10 +0000
-Message-ID: <599571@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tagstudio: init at 9.6.4
+Date: Tue, 08 Dec 2026 21:17:12 +0000
+Message-ID: <599571.patch.2130cd568afd@nixpkgs.nixlore.dev>
+In-Reply-To: <599571@nixpkgs.nixlore.dev>
+References: <599571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599571/commits/2130cd568afd5729fae78813149957d51807cc06
 X-GitHub-Login: rezadoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208211710.1jm_zPK9VUz3uqNZ5J0cJqNBPL-MglWcQ-KqDd-E-y0@z>
 
-- **maintainers: add rezadoz**
-- **tagstudio: init at 9.6.4**
-
-"TagStudio is a photo & file organization application with an underlying tag-based system that focuses on giving freedom and flexibility to the user"
-
-Homepage: https://docs.tagstud.io/ · Source: https://github.com/TagStudioDev/TagStudio
-
-I'm packaging this because there was a request on GH #336390
-
-### Packaging notes
-- Based on upstream's own `nix/package/default.nix` (maintained by xarvex) 
-- Tests: enabled vs upstream's doCheck = false; 233 pass; `test_generate_preview_data` is skipped because its stored snapshot was written in syrupy 5's format and nixpkgs has syrupy 6
-- Runtime tools: ffmpeg + ripgrep on PATH via the wrapper
-- Relaxed deps: Pillow / pillow-heif — upstream bumped the pins in 873de7e with no code changes
-
-### AI disclosure
-Used Claude (Claude Opus 5.5) to help write the package expression and a template for this PR. I built and tested it myself
-
-cc @xarvex, the package is based on their recipe, and any feedback is welcome
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux ("aarch64-linux: builds, 233 tests pass, runs under QEMU binfmt")
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - ~~[ ] [NixOS tests] in [nixos/tests].~~ n/a`
-  - ~~[ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.~~ n/a
-
-  
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599571
-base-commit: 1455adddf67584694e26692fd7a87e4c5d779219
+ pkgs/by-name/ta/tagstudio/package.nix | 168 ++++++++++++++++++++++++++
+ 1 file changed, 168 insertions(+)
+ create mode 100644 pkgs/by-name/ta/tagstudio/package.nix
+
+diff --git a/pkgs/by-name/ta/tagstudio/package.nix b/pkgs/by-name/ta/tagstudio/package.nix
+new file mode 100644
+index 000000000000..84aa209ff546
+--- /dev/null
++++ b/pkgs/by-name/ta/tagstudio/package.nix
+@@ -0,0 +1,168 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  python3Packages,
++  qt6,
++  wrapGAppsHook3,
++  writableTmpDirAsHomeHook,
++  ffmpeg-headless,
++  pipewire,
++  ripgrep,
++  nix-update-script,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "tagstudio";
++  version = "9.6.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "TagStudioDev";
++    repo = "TagStudio";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-LwnyxT3EJiBYxK+Tc+43WWFu5TxwcY7UIcGIDvdGsM0=";
++  };
++
++  nativeBuildInputs = [
++    qt6.wrapQtAppsHook
++    # Qt file dialogs still go through GTK/GIO on some desktops.
++    # https://github.com/NixOS/nixpkgs/issues/149812
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++    qt6.qtmultimedia
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ qt6.qtwayland ];
++
++  build-system = with python3Packages; [ hatchling ];
++
++  dependencies = with python3Packages; [
++    audioop-lts
++    chardet_5
++    ffmpeg-python
++    humanfriendly
++    mutagen
++    numpy
++    opencv-python
++    pillow
++    pillow-heif
++    pillow-jxl-plugin
++    py7zr
++    pydantic
++    pydub
++    pygments
++    pyside6
++    rarfile
++    rawpy
++    requests
++    semver
++    send2trash
++    sqlalchemy
++    srctools
++    structlog
++    toml
++    typing-extensions
++    ujson
++    wcmatch
++  ];
++
++  # Upstream pins exact/compatible versions for its PyInstaller builds.
++  # Pillow 13 / pillow-heif 1.8: upstream bumped these pins after 9.6.4
++  # (873de7e) without any code changes.
++  pythonRelaxDeps = [
++    "numpy"
++    "pillow"
++    "pillow-heif"
++    "py7zr"
++    "pyside6"
++    "rarfile"
++    "rawpy"
++    "requests"
++    "semver"
++    "structlog"
++    "typing-extensions"
++  ];
++
++  postInstall = ''
++    install -Dm644 src/tagstudio/resources/tagstudio.desktop -t $out/share/applications
++    install -Dm644 src/tagstudio/resources/icon.png $out/share/icons/hicolor/512x512/apps/tagstudio.png
++  '';
++
++  # Wrap once, with both the GApps and Qt environments.
++  dontWrapGApps = true;
++  dontWrapQtApps = true;
++  makeWrapperArgs = [
++    # ffmpeg/ffprobe: audio & video previews; rg: fast library refresh.
++    # Suffixed so a user's own builds on PATH take precedence.
++    "--suffix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [
++      ffmpeg-headless
++      ripgrep
++    ])
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    "--suffix"
++    "LD_LIBRARY_PATH"
++    ":"
++    (lib.makeLibraryPath [ pipewire ])
++  ];
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++  '';
++
++  nativeCheckInputs = with python3Packages; [
++    pytest-mock
++    pytest-qt
++    pytest-xdist
++    pytestCheckHook
++    syrupy
++    writableTmpDirAsHomeHook
++  ];
++
++  preCheck = ''
++    export QT_QPA_PLATFORM=offscreen
++  '';
++
++  # These need a writable library fixture or network access
++  # (list taken from upstream's own nix/package/default.nix).
++  disabledTests = [
++    "test_badge_visual_state"
++    "test_browsing_state_update"
++    "test_close_library"
++    "test_flow_layout_happy_path"
++    "test_get"
++    "test_github_api_unavailable"
++    "test_json_migration"
++    "test_library_migrations"
++    "test_update_tags"
++    # Snapshot was written by syrupy 5 (one-line repr); syrupy 6 serializes
++    # dataclasses field-by-field, so the identical value no longer matches.
++    "test_generate_preview_data"
++  ];
++  disabledTestPaths = [
++    "tests/qt/test_field_containers.py"
++    "tests/qt/test_file_path_options.py"
++    "tests/qt/test_tag_search_panel.py"
++  ];
++
++  pythonImportsCheck = [ "tagstudio" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "User-focused photo and file management system built around tags";
++    homepage = "https://docs.tagstud.io/";
++    changelog = "https://github.com/TagStudioDev/TagStudio/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ rezadoz ];
++    mainProgram = "tagstudio";
++    platforms = lib.platforms.linux;
++  };
++})
