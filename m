@@ -1,33 +1,29 @@
 From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] calibre-bin: init at 9.21.0; calibre: update meta attrs
-Date: Tue, 08 Dec 2026 10:41:54 +0000
-Message-ID: <599133.c7514354226@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 10:42:20 +0000
+Message-ID: <599133.c7514364246@nixpkgs.nixlore.dev>
 In-Reply-To: <599133@nixpkgs.nixlore.dev>
 References: <599133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599133#issuecomment-7514354226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599133#issuecomment-7514364246
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208104154.Vl5vrxK6_mBSHurs7-QN2omaw0AOIgYbB59fZMEDaDs@z>
+Message-ID: <20261208104220.STUFvtRjWwLQVR8qnToW5_MQrcAk5YSdquQQo-xeDj4@z>
 
-## :white_check_mark: `nixpkgs-review` result for [#599133](https://github.com/NixOS/nixpkgs/pull/599133)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 599133`
-Commit: [`4b02b0be998e28da29a60fea96daec4b0756ad02`](https://github.com/NixOS/nixpkgs/commit/4b02b0be998e28da29a60fea96daec4b0756ad02) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4b02b0be998e28da29a60fea96daec4b0756ad02..pull/599133/head))
-Merge: [`3b65c6f2dcd7385f510affae8505c8bf70708cec`](https://github.com/NixOS/nixpkgs/commit/3b65c6f2dcd7385f510affae8505c8bf70708cec)
-
-Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/48041948990/attempts/1
-
+Commit: `4b02b0be998e28da29a60fea96daec4b0756ad02`
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin`
 
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+  ✅ 2 packages built:
+
+- calibre (calibre-no-speech)
+- unbook
