@@ -1,32 +1,108 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/68] rPackages.rstanarm: disable parallel building
-Date: Sat, 05 Dec 2026 20:29:23 +0000
-Message-ID: <598093.patch.a482c6b51d28@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] R,rPackages: R 4.6.1 -> 4.6.2 and bump CRAN/BioC
+Date: Tue, 08 Dec 2026 01:07:11 +0000
+Message-ID: <598093.c7501478741@nixpkgs.nixlore.dev>
 In-Reply-To: <598093@nixpkgs.nixlore.dev>
 References: <598093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093/commits/a482c6b51d28a534f29365c379ab1520ddba68ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093#issuecomment-7501478741
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208010711.AIqHDfcKLfxM3w0LZRYyMXyXAj_doa3ne--KhK-xYJU@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598093`
+Commit: `aacfaf30a07e458e769040f25e62594c19cad9e2`
 
 ---
- pkgs/development/r-modules/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 5ee6ab90e111..05f9eb0d1423 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -3270,6 +3270,9 @@ let
-         # needed to avoid "log limit exceeded" on Hydra
-         NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE or "" + " -Wno-ignored-attributes";
-       };
-+
-+      # consumes a lot of resources in parallel
-+      enableParallelBuilding = false;
-     });
- 
-     rvisidata = old.rvisidata.overrideAttrs (attrs: {
+  ⏩ 3 packages blacklisted:
+
+- tests.writers.bin.rscript
+- tests.writers.simple.rscript
+- tests.pkg-config.defaultPkgConfigPackages.tests-combined
+
+  ❌ 1 package failed to build:
+
+- yap
+
+  ✅ 47 packages built:
+
+- jags
+- R
+- ark
+- breseq
+- git-unroll
+- arf
+- postgresql15Packages.plr
+- postgresql17Packages.plr
+- postgresql16Packages.plr
+- postgresql19Packages.plr
+- ocamlPackages.ocaml-r (ocamlPackages_latest.ocaml-r)
+- postgresqlPackages.plr (postgresql18Packages.plr)
+- dataspell
+- golden-cheetah-bin
+- macaulay2
+- python313Packages.rpy2-rinterface
+- python313Packages.rchitect
+- python313Packages.rpy2-robjects
+- python313Packages.rpy2
+- python314Packages.rchitect
+- python314Packages.rpy2-rinterface
+- python314Packages.rpy2-robjects
+- python314Packages.rpy2
+- radian
+- resorter
+- quarto
+- python314Packages.otter-grader
+- jupyter-all
+- jasp-desktop
+- diffoscope
+- rstudio-server
+- rstudioServerWrapper
+- spark (spark4, spark_4_0)
+- spark_3_4
+- spark3 (spark_3_5)
+- spip
+- tests.pkg-config.defaultPkgConfigPackages.libR
+- rstudio
+- rstudioWrapper
+- vscode-extensions.reditorsupport.r
+- sage
+- sageWithDoc
+- vimPlugins.macaulay2
+- python313Packages.cnvkit
+- python314Packages.cnvkit
+- python313Packages.otter-grader
+- pyspread
+
+---
+
+yap
+<pre>                 from /build/source/H/Yap.h:358,
+                 from /build/source/os/sysbits.h:25,
+                 from /build/source/os/sysbits.c:33:
+/build/source/H/TermExt.h: In function &#x27;__MkStringTerm&#x27;:
+/build/source/H/TermExt.h:261:52: error: expected expression before &#x27;;&#x27; token
+  261 |     size_t request = (sz + CELLSIZE - 1) / CELLSIZE; // request is in cells &gt;= 1
+      |                                                    ^
+make[2]: *** [os/CMakeFiles/libYAPOs.dir/build.make:152: os/CMakeFiles/libYAPOs.dir/console.c.o] Error 1
+make[2]: *** [os/CMakeFiles/libYAPOs.dir/build.make:320: os/CMakeFiles/libYAPOs.dir/streams.c.o] Error 1
+make[2]: *** [os/CMakeFiles/libYAPOs.dir/build.make:208: os/CMakeFiles/libYAPOs.dir/iopreds.c.o] Error 1
+In file included from /build/source/H/YapText.h:143,
+                 from /build/source/H/Yap.h:833:
+/build/source/include/YapUTF8.h: At top level:
+/build/source/include/YapUTF8.h:27:20: error: operator &#x27;==&#x27; has no left operand
+   27 | #if SIZEOF_WCHAR_T == 2
+      |                    ^~
+make[2]: *** [os/CMakeFiles/libYAPOs.dir/build.make:334: os/CMakeFiles/libYAPOs.dir/sysbits.c.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:1056: os/CMakeFiles/libYAPOs.dir/all] Error 2
+[ 22%] Built target utf8proc
+make: *** [Makefile:159: all] Error 2</pre>
