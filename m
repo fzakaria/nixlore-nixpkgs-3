@@ -1,35 +1,35 @@
-From: "maxim-palshin" <maxim-palshin@users.noreply.github.com>
+From: "Maxim" <palshin.maxim.alekseevich@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nyaterm: init at 2.1.1
-Date: Tue, 08 Dec 2026 03:55:04 +0000
-Message-ID: <599059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: add maxim-palshin
+Date: Tue, 08 Dec 2026 03:55:05 +0000
+Message-ID: <599059.patch.bfffe9281edc@nixpkgs.nixlore.dev>
+In-Reply-To: <599059@nixpkgs.nixlore.dev>
+References: <599059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599059/commits/bfffe9281edca721d058e461e85b4f17d1354a41
 X-GitHub-Login: maxim-palshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208035504.wTlW61SXCV2Qe5u79ZI7UAHX-35OjOQoNm8RJ-wFGcU@z>
-
-This PR adds NyaTerm 2.1.1. NyaTerm is a desktop client for SSH, SFTP, RDP, VNC, and more.
-
-*Machine-translated from Russian.*
-
-[Upstream release](https://github.com/nyakang/nyaterm/releases/tag/v2.1.1)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), and [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md).
-- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- Tested:
-  - [x] `nix-build lib/tests/maintainers.nix`
-  - [x] NyaTerm window on Xvfb
-  - [x] `nyaterm-mcp --help`
-  - [x] `desktop-file-validate` and installed icons
+Message-ID: <20261208035505.ZkijGOBwQDXDqlkbkpTp0eUYOvxzhTRC8MHVx5oIwXA@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599059
-base-commit: d16bac8cb52058cd5a263695977399a1f0554488
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e25d378130a6..ac8f4bda59fc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19023,6 +19023,11 @@
+     githubId = 65052855;
+     name = "maxicode";
+   };
++  maxim-palshin = {
++    github = "maxim-palshin";
++    githubId = 22336595;
++    name = "Максим";
++  };
+   maximiliancf = {
+     email = "maximiliancf.dev@icloud.com";
+     github = "MaximilianCF";
