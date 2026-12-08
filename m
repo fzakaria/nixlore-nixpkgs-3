@@ -1,20 +1,27 @@
-From: "silicalet" <silicalet@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clash-verge-rev: remove
-Date: Tue, 01 Dec 2026 06:52:47 +0000
-Message-ID: <595497.c7303387295@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 08:45:17 +0000
+Message-ID: <595497.r6236957718@nixpkgs.nixlore.dev>
 In-Reply-To: <595497@nixpkgs.nixlore.dev>
 References: <595497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595497#issuecomment-7303387295
-X-GitHub-Login: silicalet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595497#pullrequestreview-6236957718
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201065247.-TKG2ljR8SggbsO24YmHVi9EDs7nH8axdZAtEEjEUBY@z>
+Message-ID: <20261208084517.UqqTUhJByd8TJPF3zNl8mR4Sk5Et0oVQCGtRpMXioNI@z>
 
-I don't use Clash Verge Rev anymore either, so I won't be taking over the nixpkgs package or the NixOS module.
+Thanks for contributing to the documentation.
 
-On Linux, I think Clash Verge Rev's TUN design is needlessly complicated compared to v2rayN's. v2rayN starts the proxy core with `sudo` on demand, while Clash Verge Rev expects a separate privileged service when the GUI runs as a normal user. The upstream install and repair workflow for that service is a poor fit for declarative NixOS packaging.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-That said, repackaging the official `.deb` for the GUI and unprivileged Sidecar mode still looks feasible. I might do that in my NUR, without trying to replace the existing Service Mode or TUN integration.
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
