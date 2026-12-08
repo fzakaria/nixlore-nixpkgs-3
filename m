@@ -1,42 +1,52 @@
-From: "lucasbclarke" <lucasbclarke@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mousam: package broken
-Date: Wed, 23 Dec 2026 19:47:13 +0000
-Message-ID: <606118.c8006480040@nixpkgs.nixlore.dev>
-In-Reply-To: <606118@nixpkgs.nixlore.dev>
-References: <606118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/auto-upgrade: add live-switch automatic rollback
+Date: Tue, 08 Dec 2026 20:18:53 +0000
+Message-ID: <599560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/606118#issuecomment-8006480040
-X-GitHub-Login: lucasbclarke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599560
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208201853.NgP88A2aYh5epo63Ea3HJCB88E147VpzNSqGjkpNaY8@z>
 
-I'm glad that resetting the preferences resolved the original JSON decoding error.
+## Things done
 
-I think the other issues you're having may be separate from the original problem.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests]. `nix-build -A nixosTests.auto-upgrade-rollback --no-out-link`
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Could you please let me know:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- Which Linux distribution and version are you using?
-- How did you install Mousam (Flatpak, Snap, distribution package, etc.)?
-- Which desktop environment are you using, and are you running Wayland or X11?
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-Could you also try launching Mousam from a terminal and check whether any errors appear when clicking the buttons that aren't working?
+**Previous PR descriptions (AI-generated)** · OpenCode (Muse Ember 1.1), Antigravity (Gemini 4 Neon)
 
-Regarding the `gsettings` command returning "No such schema", I encountered the same issue on my NixOS system. 
-The schema wasn't in the standard GSettings search path, so I had to locate it manually and set `GSETTINGS_SCHEMA_DIR` to its directory, where the full path ended up being /nix/store/2v3bshyqz4b2l4wmdhr41cv2nzan7nfr-mousam-2.0.2/share/gsettings-schemas/mousam-2.0.2/glib-2.0/schemas/io.github.amit9838.mousam.gschema.xml.
-
-Once you've found it, you can run the following command, replacing the path with the directory containing the schema:
-
-```bash
-GSETTINGS_SCHEMA_DIR="/path/to/schema/directory" gsettings get io.github.amit9838.mousam added-cities
-```
-
-Please also run:
-
-```bash
-GSETTINGS_SCHEMA_DIR="/path/to/schema/directory" dconf dump /io/github/amit9838/mousam/
-```
-
-This should allow us to inspect the settings in the same way I did on my installation.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599560
+base-commit: c0d74c66ba0d9b6056f8c2f7e27ecead921c47e0
