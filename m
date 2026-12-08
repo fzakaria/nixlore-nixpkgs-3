@@ -1,32 +1,28 @@
 From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/67] `rocmPackages_10`: package set init for 10.0
-Date: Tue, 08 Dec 2026 01:10:19 +0000
-Message-ID: <598757.rc4834463243@nixpkgs.nixlore.dev>
-In-Reply-To: <598757.rc4826086100@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev> <598757.rc4826086100@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 01:15:11 +0000
+Message-ID: <598757.rc4834500023@nixpkgs.nixlore.dev>
+In-Reply-To: <598757.rc4826048998@nixpkgs.nixlore.dev>
+References: <598757@nixpkgs.nixlore.dev> <598757.rc4826048998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4834463243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4834500023
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208011019.KEukGPmFgyjYQc1y9fIX21ytC-EW6MMS1VAXGWxqnLs@z>
+Message-ID: <20261208011511.F_F54Ph2kfTkd1HOrlALzj6JazWG_vy8KNhw92Lb4B4@z>
 
 > diff --git a/pkgs/development/rocm-modules/10/clr/default.nix b/pkgs/development/rocm-modules/10/clr/default.nix
-> @@ -238,33 +243,37 @@ stdenv.mkDerivation (finalAttrs: {
+> @@ -212,6 +212,11 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
->        "90a" # MI210/MI250 - additional MFMA variants
->        # "9-4-generic" - since only 942 is valid for 6.4 target it directly
->        # 940/1 - never released publicly, maybe HPE cray specific MI3xx?
->        "942" # MI300A/X, MI325X
->        "950" # MI350X, MI355X
->        # "10-1-generic" # fine for all RDNA1 cards
-> -      "1010"
-> +      #"1010"
+> +    # Upstream installs opencl in /etc to support their CI, remove it from $out
+> +    # https://github.com/ROCm/rocm-systems/blob/therock-10.1/projects/clr/opencl/CMakeLists.txt#L124-L143
+> +    rm -r $out/etc/OpenCL  $out/etc/ld.so.conf.d
+> +    rmdir $out/etc
+> +
+>      # Replace rocm-opencl-icd functionality
+>      mkdir -p $icd/etc/OpenCL/vendors
+>      echo "$out/lib/libamdocl64.so" > $icd/etc/OpenCL/vendors/amdocl64.icd
 
-I don't have access to any of the removed architectures and don't trust 'it builds' to be 'it actually works' given the sprawling nature of the set and potential dependencies. There's very little coherence in how all of the packages handle `gfx` versions.
-
-If anyone has access to one of these architectures and can build/test the set we can add them back. (use https://lunnova.dev/articles/nixos-nixpkgs-rocm-usage/ to not build the universe).
-
-For resource usage it's a double edged sword. Every arch added increases the build time of already expensive packages. (ie `composable_kernel`, `hipblaslt`, anything referencing tensile)
+Sorry, I don't follow. Which part do you think should change given this particular line isn't changing from the /7 version?
