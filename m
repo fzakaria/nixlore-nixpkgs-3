@@ -1,28 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/fail2ban: Add `actions` and `filters` options
-Date: Tue, 08 Dec 2026 19:42:28 +0000
-Message-ID: <565770.rc4846650467@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 19:42:52 +0000
+Message-ID: <565770.rc4846655342@nixpkgs.nixlore.dev>
 In-Reply-To: <565770.patch.8f9f3d57c453@nixpkgs.nixlore.dev>
 References: <565770@nixpkgs.nixlore.dev> <565770.patch.8f9f3d57c453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565770#discussion_r4846650467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565770#discussion_r4846655342
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208194228.7PC4MKkO77_d84tDemEqeDFKgWJxAEO2GW3DMLYFXzE@z>
+Message-ID: <20261208194252.2VtOUfJZ5Q88at5N6arKXgHg0zUAZNXaCP7HDybzimE@z>
 
 > diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
 > @@ -320,18 +331,81 @@ in
 > [...]
-> +          The configurations of additional Fail2ban "actions", which
-> +          contain commands to be executed upon certain events.
-> +
-> +          The resulting configuration files have a `.local` suffix, which
-> +          results in actions distributed alongside Fail2ban being
-> +          overridden (but not replaced) should they carry the same name.
-> +
-> +          IMPORTANT: When specifying multiline values make sure all lines
+> +                _groupsre = '''(?:(?:,?\s*"\w+":(?:"[^"]+"|\w+))*)''';
+> +                failregex = '''
+> +                  ^%(__prefix_line)s\{%(_groupsre)s,?\s*"remoteAddr":"<HOST>"%(_groupsre)s,?\s*"message":"Login failed:
+> +                    ^%(__prefix_line)s\{%(_groupsre)s,?\s*"remoteAddr":"<HOST>"%(_groupsre)s,?\s*"message":"Two-factor challenge failed:
+> +                    ^%(__prefix_line)s\{%(_groupsre)s,?\s*"remoteAddr":"<HOST>"%(_groupsre)s,?\s*"message":"Trusted domain error.
+> +                ''';
+> +                datepattern = ''',?\s*"time"\s*:\s*"%%Y-%%m-%%d[T ]%%H:%%M:%%S(%%z)?"''';
+> +                journalmatch = "_SYSTEMD_UNIT=phpfpm-nextcloud.service";
 
-Please also use ::: {.important} here
+I would not add a copy-able example here, otherwise we need to maintain it.
