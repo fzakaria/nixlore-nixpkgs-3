@@ -1,22 +1,28 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/67] `rocmPackages_10`: package set init for 10.0
-Date: Tue, 08 Dec 2026 04:11:02 +0000
-Message-ID: <598757.c7505599781@nixpkgs.nixlore.dev>
-In-Reply-To: <598757@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 04:16:47 +0000
+Message-ID: <598757.rc4835867503@nixpkgs.nixlore.dev>
+In-Reply-To: <598757.rc4833377280@nixpkgs.nixlore.dev>
+References: <598757@nixpkgs.nixlore.dev> <598757.rc4833377280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#issuecomment-7505599781
-X-GitHub-Login: randomizedcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4835867503
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208041102.qLHijTs7KVqaA1oQ2Qmd06_MvkF4RisKM4chgCTNJ20@z>
+Message-ID: <20261208041647.1x6qoZBvcnthDCUA7peC5gAwcO1yobNeiTOFclPvBBk@z>
 
-Awesome @anund !  Thanks for creating this.
+> diff --git a/pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix b/pkgs/development/rocm-modules/10/clr/test-opencl-cts.nix
+> @@ -15,7 +16,19 @@ makeImpureTest {
+> [...]
+> +    opencl-cts.overrideAttrs
+> +    (old: rec {
+> +      version = "2026-10-21-00";
+> +
+> +      src = fetchFromGitHub {
+> +        owner = "KhronosGroup";
+> +        repo = "OpenCL-CTS";
+> +        rev = "v${version}";
 
-I'm building this now on a dedicated machine with 20 cores, 80GB ram, but I expect it to take several days.
-
-The machine also has MI50 (gfx906), so I can test it on that, and I also have W7500.
-
-I'll update as soon as I have the build + test results.
+Or not, the package on master does not build :|
