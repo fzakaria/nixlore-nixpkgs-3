@@ -1,32 +1,18 @@
-From: "Michael Paepcke" <git@paepcke.de>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Update pkgs/by-name/ru/rustpbx/package.nix
-Date: Tue, 08 Dec 2026 08:42:19 +0000
-Message-ID: <599123.patch.f58a93ef2233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rustpbx: init at 0.5.2-rc
+Date: Tue, 08 Dec 2026 15:59:35 +0000
+Message-ID: <599123.c7522688378@nixpkgs.nixlore.dev>
 In-Reply-To: <599123@nixpkgs.nixlore.dev>
 References: <599123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599123/commits/f58a93ef22332acfe9a96e561931a5a404861160
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599123#issuecomment-7522688378
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208155935.55C1oOyC8izb-lSbWMm1JUs218ZJilpjvyX1g2uHYlI@z>
 
-Co-authored-by: Leonard Sheng Sheng Lee <leonard.sheng.sheng.lee@gmail.com>
----
- pkgs/by-name/ru/rustpbx/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/ru/rustpbx/package.nix b/pkgs/by-name/ru/rustpbx/package.nix
-index a274657ee6f5..bb15a4b32152 100644
---- a/pkgs/by-name/ru/rustpbx/package.nix
-+++ b/pkgs/by-name/ru/rustpbx/package.nix
-@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   meta = {
-     description = "A PBX written by rust";
-     homepage = "https://github.com/restsend/rustpbx";
--    changelog = "https://github.com/restsend/rustpbx/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/restsend/rustpbx/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ paepcke ];
-     mainProgram = "rustpbx";
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8146
