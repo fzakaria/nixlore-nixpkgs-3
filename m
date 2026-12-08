@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgit2: 1.9.7 -> 1.9.8
-Date: Tue, 15 Dec 2026 17:29:40 +0000
-Message-ID: <602870.patch.55788ad19425@nixpkgs.nixlore.dev>
-In-Reply-To: <602870@nixpkgs.nixlore.dev>
-References: <602870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] chiaki, chiaki-ng: run the wrapped nanopb generator directly
+Date: Tue, 08 Dec 2026 19:18:58 +0000
+Message-ID: <599542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602870/commits/55788ad19425405caf071aad277cb06d81485aa8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599542
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208191858.b7aj6BIDNtOPuHDR3tgR0hfmpIwXF7ABdzvhxIQIcVk@z>
+
+closes #602281
+
+As suggested by @kalbasit, this keeps the wrapper and has both packages run it as an executable instead. nanopb is unchanged, so `nanopb.tests.generator-py-without-protoc` and `nanopb.tests.generator-py-ignores-user-site` (#601544) still pass.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/li/libgit2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libgit2/package.nix b/pkgs/by-name/li/libgit2/package.nix
-index 45f9c529e4bf..3b60095d45d0 100644
---- a/pkgs/by-name/li/libgit2/package.nix
-+++ b/pkgs/by-name/li/libgit2/package.nix
-@@ -23,7 +23,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libgit2";
--  version = "1.9.7";
-+  version = "1.9.8";
-   # also check the following packages for updates: python3Packages.pygit2 and libgit2-glib
- 
-   strictDeps = true;
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "libgit2";
-     repo = "libgit2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kBQqTxMIWMCZJA1SuxVb29Y7k+V1Y2qVR2EntoY4FUo=";
-+    hash = "sha256-pDXdd2raiwBAxtG78WiuYn5nYw9FVkzjRLvZE5RtJCw=";
-   };
- 
-   cmakeFlags = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/599542
+base-commit: 07abb17d9114847c449ff761dabdbafc8623059a
