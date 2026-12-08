@@ -1,54 +1,67 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg_4: drop
-Date: Fri, 01 Jan 2027 21:17:20 +0000
-Message-ID: <604795.c8291144144@nixpkgs.nixlore.dev>
-In-Reply-To: <604795@nixpkgs.nixlore.dev>
-References: <604795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] calibre-bin: init at 9.21.0; calibre: update meta attrs
+Date: Tue, 08 Dec 2026 09:32:05 +0000
+Message-ID: <599133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604795#issuecomment-8291144144
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599133
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208093205.mQ4MJ-b0LMhxKqzrFEHrGLf_7E0G19sd3H7hbdoMWKg@z>
 
-## :white_check_mark: `nixpkgs-review` result
+* source builds on non-linux platforms not directly supported in
+  upstream [1]. So the next best alternative is to leverage packaged
+  .dmg which can be used with both `nix run ...` and `nix-darwin`
+* init separate prebuilt binary package for darwin at request of calibre
+  maintainer
+* changelog: https://github.com/kovidgoyal/calibre/releases/tag/v9.21.0
+  https://calibre-ebook.com/whats-new
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ec410f9`](https://github.com/Defelo/nixpkgs-review-gha/commit/ec410f96b9d80040ed7a587000a7d8f76731cc23))
-
-Command: `nixpkgs-review pr 604795 --tests`
-Commit: [`43c2995dc03f7399c5e50017b3bd9945ba0610b1`](https://github.com/NixOS/nixpkgs/commit/43c2995dc03f7399c5e50017b3bd9945ba0610b1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43c2995dc03f7399c5e50017b3bd9945ba0610b1..pull/604795/head))
-Merge: [`a529baa49e01c2986ed9d3febb3351902cb23e42`](https://github.com/NixOS/nixpkgs/commit/a529baa49e01c2986ed9d3febb3351902cb23e42)
-
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/53199186055/attempts/1
-
----
-### `x86_64-linux`
-:fast_forward: 3 packages present in ofBorgs evaluation, but not found in the checkout:
-
-- ffmpeg_4
-- ffmpeg_4-full
-- ffmpeg_4-headless
-:white_check_mark: 1 package built:
-
-- friction-graphics
+Related to:
+  [1] https://github.com/kovidgoyal/calibre/blob/639952c2f04404d03fed9fcaa98a34a44c1ef09c/setup/install.py#L138-L140
 
 ---
-### `aarch64-linux`
-:fast_forward: 3 packages present in ofBorgs evaluation, but not found in the checkout:
 
-- ffmpeg_4
-- ffmpeg_4-full
-- ffmpeg_4-headless
-:white_check_mark: 1 package built:
+calibre: update meta attrs
 
-- friction-graphics
+* include `meta.problems."...".message` to guide darwin users to `calibre-bin`
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:fast_forward: 3 packages present in ofBorgs evaluation, but not found in the checkout:
-
-- ffmpeg_4
-- ffmpeg_4-full
-- ffmpeg_4-headless
+GitHub: https://github.com/NixOS/nixpkgs/pull/599133
+base-commit: 180970568924e6459044167de2f0cc85a34a3d62
