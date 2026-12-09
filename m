@@ -1,31 +1,101 @@
 From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/doc: added wezterm release notes
-Date: Wed, 09 Dec 2026 10:45:51 +0000
-Message-ID: <599780.patch.9fa82416600e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/wezterm: init
+Date: Wed, 09 Dec 2026 10:45:52 +0000
+Message-ID: <599780.patch.3b6e229d9322@nixpkgs.nixlore.dev>
 In-Reply-To: <599780@nixpkgs.nixlore.dev>
 References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780/commits/9fa82416600ed777a727f274b011a83788043ba2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780/commits/3b6e229d9322ebce5a225e09d2696279f20a73e6
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/programs/wezterm.nix | 45 ++++++++++++++++++++----------
+ 1 file changed, 30 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 2a3ad5109485..021251ee17fa 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -20,6 +20,8 @@
+diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
+index f17f3328dfff..0694a2c68399 100644
+--- a/nixos/modules/programs/wezterm.nix
++++ b/nixos/modules/programs/wezterm.nix
+@@ -9,13 +9,6 @@ let
+   cfg = config.programs.wezterm;
+   toLua = lib.generators.toLua { };
  
- - [RPCS3](https://rpcs3.net), a PlayStation 3 emulator and debugger. Available as [programs.rpcs3](#opt-programs.rpcs3.enable). It also raises the hard `memlock` limit so RPCS3 can lock the 2 GiB it requests on startup.
+-  mkIntOption =
+-    description: default:
+-    lib.mkOption {
+-      inherit default description;
+-      type = lib.types.int;
+-    };
+-
+   mkFullScreen = ''
+     wezterm.on("gui-startup", function(cmd)
+       -- Spawn the initial window/tab/pane
+@@ -25,12 +18,21 @@ let
+   '';
  
-+- [Wezterm](https://wezterm.org/) is a powerful cross-platform terminal emulator and multiplexer written by @wez and implemented in Rust. Available as [programs.wezterm](#opt-programs.wezterm.enable).
-+
- ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
+   mkStringOption =
+-    description: default:
+-    lib.mkOption {
+-      default = default;
+-      example = "udo";
+-      description = description;
++    {
++      description,
++      default,
++      example ? null,
++    }:
++    let
+       type = lib.types.str;
++    in
++    lib.mkOption {
++      inherit
++        description
++        default
++        type
++        example
++        ;
+     };
  
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+   settings = {
+@@ -49,13 +51,24 @@ in
+     type = lib.types.submodule {
+       options = {
+ 
+-        colorScheme = mkStringOption "the used color_scheme" "FunForrest";
++        colorScheme =
++          let
++            description = "the used color_scheme";
++            default = "FunForrest";
++          in
++          lib.mkOption { inherit description default; };
+ 
+         enable = lib.mkEnableOption "wezterm, a GPU-accelerated cross-platform terminal emulator";
+ 
+         package = lib.mkPackageOption pkgs "wezterm" { };
+ 
+-        fontSize = mkIntOption "wezterms font_size" 10;
++        fontSize =
++          let
++            description = "wezterms font_size";
++            default = 10;
++            type = lib.types.number;
++          in
++          lib.mkOption { inherit type default description; };
+ 
+         fullScreen = lib.mkEnableOption "fullscreen on startup";
+ 
+@@ -66,7 +79,9 @@ in
+             options = {
+               enable = lib.mkEnableOption "Whether to enable the scroll bar.";
+ 
+-              minHeight = mkStringOption ''Controls the minimum size of the scroll bar "thumb".'' "2cell" // {
++              minHeight = mkStringOption {
++                description = ''Controls the minimum size of the scroll bar "thumb".'';
++                default = "2cell";
+                 example = "2cell";
+               };
+             };
