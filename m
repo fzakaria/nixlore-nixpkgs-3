@@ -1,50 +1,34 @@
-From: "poli0iq" <poli0iq@users.noreply.github.com>
+From: "Polina Vishneva" <poli@0iq.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linearmouse: fix code signature and upgrade to 0.13.0
-Date: Wed, 09 Dec 2026 15:27:01 +0000
-Message-ID: <599877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linearmouse: fix broken code signature
+Date: Wed, 09 Dec 2026 15:27:02 +0000
+Message-ID: <599877.patch.970caff26663@nixpkgs.nixlore.dev>
+In-Reply-To: <599877@nixpkgs.nixlore.dev>
+References: <599877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599877/commits/970caff266634741f8cba640481efe61b9f679e0
 X-GitHub-Login: poli0iq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209152701.Z_iYQwtY3-54q2BOtg44kswX-ksT9LUZqYV2nqbmdC0@z>
 
-## Things done
+There's now a default _7zz unpack hook that passes -sns- -snld.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Using it fixes the bundle signature invalidation by caused by 7zz
+extracting xattrs as regular "file:xattr" files.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599877
-base-commit: da7a4d3b2a32465ec6f76b61a6a2f6df30fcd616
+ pkgs/by-name/li/linearmouse/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/linearmouse/package.nix b/pkgs/by-name/li/linearmouse/package.nix
+index 6def39908c86..4062ca9bb7eb 100644
+--- a/pkgs/by-name/li/linearmouse/package.nix
++++ b/pkgs/by-name/li/linearmouse/package.nix
+@@ -19,7 +19,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   # linearmouse is apfs for some reason and undmg doesnt support that lol
+   nativeBuildInputs = [ _7zz ];
+-  unpackCmd = "7zz x $curSrc";
+   sourceRoot = "LinearMouse.app";
+ 
+   dontPatch = true;
