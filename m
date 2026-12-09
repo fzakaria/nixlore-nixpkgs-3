@@ -1,16 +1,25 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell.compiler.ghc1001: init at 10.0.1-rc1
-Date: Sat, 21 Nov 2026 15:34:22 +0000
-Message-ID: <589534.c7064980488@nixpkgs.nixlore.dev>
-In-Reply-To: <589534@nixpkgs.nixlore.dev>
-References: <589534@nixpkgs.nixlore.dev>
+Date: Wed, 09 Dec 2026 05:53:18 +0000
+Message-ID: <589534.rc4852207795@nixpkgs.nixlore.dev>
+In-Reply-To: <589534.patch.c4eb52ccc114@nixpkgs.nixlore.dev>
+References: <589534@nixpkgs.nixlore.dev> <589534.patch.c4eb52ccc114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589534#issuecomment-7064980488
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589534#discussion_r4852207795
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261121153422.YvtbsTcRjah7vgm4Y0as77fhlJtyxihRXfSaSn9XRv8@z>
+Message-ID: <20261209055318.I1YgxrYaVqaErQTM2_kbON6f2Enw6afe9eaNkpfcZwI@z>
 
-Instead of copying an existing file, can you just add a minimal one, i.e. just the core packages set to `null`. You can find that list using `ghc-pkg list`. The list changes a bit between versions.
+> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+> @@ -327,6 +335,11 @@ in
+>          ghc = bh.compiler.ghc9142;
+>          compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.14.x.nix { };
+>        };
+> +      ghc1001 = callPackage ../development/haskell-modules {
+> +        buildHaskellPackages = bh.packages.ghc1001;
+> +        ghc = bh.compiler.ghc1000;
+
+This should be bh.compiler.ghc1001
