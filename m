@@ -1,51 +1,28 @@
-From: "kinnrai" <me@kinnrai.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] blender: refresh Darwin linker patch for 5.3
-Date: Sun, 20 Dec 2026 20:34:36 +0000
-Message-ID: <605195.patch.f4ce7e6f9a74@nixpkgs.nixlore.dev>
-In-Reply-To: <605195@nixpkgs.nixlore.dev>
-References: <605195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: 1.1.4 -> 26.3
+Date: Wed, 09 Dec 2026 23:29:26 +0000
+Message-ID: <597281.rc4865251200@nixpkgs.nixlore.dev>
+In-Reply-To: <597281.rc4864040313@nixpkgs.nixlore.dev>
+References: <597281@nixpkgs.nixlore.dev> <597281.rc4864040313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605195/commits/f4ce7e6f9a7498a284a7e12cae95c2b8c3d4de57
-X-GitHub-Login: kinnrai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597281#discussion_r4865251200
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209232926.ER4gab9obXu-SCHHYmx1WsnGvl7HXcKn91VbeUhOovA@z>
 
----
- pkgs/by-name/bl/blender/darwin.patch | 20 +++++++-------------
- 1 file changed, 7 insertions(+), 13 deletions(-)
+> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
+> @@ -125,6 +119,7 @@ freecad-utils.makeCustomizable (
+>        "-Wno-dev" # turns off warnings which otherwise makes it hard to see what is going on
+>        (lib.cmakeBool "BUILD_DRAWING" true)
+>        (lib.cmakeBool "BUILD_FLAT_MESH" true)
+> +      (lib.cmakeBool "ENABLE_DEVELOPER_TESTS" false)
+>        (lib.cmakeBool "INSTALL_TO_SITEPACKAGES" false)
+>        (lib.cmakeBool "FREECAD_USE_PYBIND11" true)
+>        (lib.cmakeBool "BUILD_QT5" false)
 
-diff --git a/pkgs/by-name/bl/blender/darwin.patch b/pkgs/by-name/bl/blender/darwin.patch
-index dfc1b40fdb9c..27cc4d23a1e7 100644
---- a/pkgs/by-name/bl/blender/darwin.patch
-+++ b/pkgs/by-name/bl/blender/darwin.patch
-@@ -51,21 +51,15 @@ diff --git a/build_files/cmake/platform/platform_apple.cmake b/build_files/cmake
-  endif()
-  
-  if(WITH_PUGIXML)
--@@ -411,12 +403,12 @@
--   " -Wl,-unexported_symbols_list,'${PLATFORM_SYMBOLS_MAP}'"
-- )
-- 
---if(${XCODE_VERSION} VERSION_EQUAL 15.0)
--+if(FALSE)
--   # V4.5 specific workaround: Enforce the legacy Xcode linker to avoid incorrect
--   # assembly generation caused by known bugs in the modern linker shipped with
--   # Xcode 15.0. See issue #148792 for details.
-+@@ -431,7 +423,7 @@
-+   #
-+   # NOTE: Using ld_classic costs minutes of extra linking time.
-    string(APPEND PLATFORM_LINKFLAGS " -Wl,-ld_classic")
---elseif(${XCODE_VERSION} VERSION_GREATER_EQUAL 15.0)
-+-else()
- +elseif(FALSE)
--   if("${CMAKE_OSX_ARCHITECTURES}" STREQUAL "x86_64" AND WITH_LEGACY_MACOS_X64_LINKER)
--     # Silence "no platform load command found in <static library>, assuming: macOS".
--     #
-+   # Silence "ld: warning: ignoring duplicate libraries".
-+   #
-+   # The warning is introduced with Xcode 15 and is triggered when the same library
- diff --git a/source/blender/blendthumb/CMakeLists.txt b/source/blender/blendthumb/CMakeLists.txt
- --- a/source/blender/blendthumb/CMakeLists.txt
- +++ b/source/blender/blendthumb/CMakeLists.txt
+Looking through the coin commits on the freecad fork, we do have most of these in our coin, either by newer version or by other workarounds (or don't need them, like changes to build system, lints and ci). It is generally our practice in nixpkgs to unvendor what we can. If freecad has relevant patches to coin, I am happy to pick those up and apply them to our coin, but using pinned and vendored sources isn't really desirable.
+
+Either way, this is a change in the build recipe as compared to 1.1.4 (which afaict didn't vendor coin/pivy), so either this choice should be documented as deliberate, or coin/pivy should be unvendored again. As it stands, I can not approve this PR.
