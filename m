@@ -1,55 +1,40 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.datalab-platform: 1.4.1 -> 1.4.3
-Date: Wed, 09 Dec 2026 05:18:26 +0000
-Message-ID: <599695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.sigimax: 1.1.1 -> 1.1.3
+Date: Wed, 09 Dec 2026 05:18:27 +0000
+Message-ID: <599695.patch.7a19b32fb067@nixpkgs.nixlore.dev>
+In-Reply-To: <599695@nixpkgs.nixlore.dev>
+References: <599695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599695/commits/7a19b32fb0679bfce3f1e04a1cdf323697a36ad1
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209051826.r79F_1fGt8CWSg6F7WIDzbbhcnW1r5oE1T-g0UonCQ4@z>
 
-Changelog: https://github.com/DataLab-Platform/DataLab/releases/tag/v1.4.3
-Diff: https://github.com/DataLab-Platform/DataLab/compare/v1.4.1...v1.4.3
-
-Closes https://github.com/NixOS/nixpkgs/pull/599737
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599695
-base-commit: 09f44d8113cc41e3a9abad8ab0d9724b766cf3d9
+ pkgs/development/python-modules/sigimax/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sigimax/default.nix b/pkgs/development/python-modules/sigimax/default.nix
+index 74ac36b8b0ba..1413f0401008 100644
+--- a/pkgs/development/python-modules/sigimax/default.nix
++++ b/pkgs/development/python-modules/sigimax/default.nix
+@@ -24,14 +24,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "sigimax";
+-  version = "1.1.1";
++  version = "1.1.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "DataLab-Platform";
+     repo = "SigimaX";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OrbAjw4wS9Fcg34ViO1bwWtZinipPIC50L9QYDr0iNs=";
++    hash = "sha256-TZs1fPYYqdATPrlwQq0FHhXLIh5Kw2zTplm04F8+BaI=";
+   };
+ 
+   build-system = [
