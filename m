@@ -1,52 +1,95 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos/wezterm: init
-Date: Wed, 09 Dec 2026 10:45:46 +0000
-Message-ID: <599780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] wezterm: added plugin support
+Date: Wed, 09 Dec 2026 10:45:47 +0000
+Message-ID: <599780.patch.a54a2cb8b31b@nixpkgs.nixlore.dev>
+In-Reply-To: <599780@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780/commits/a54a2cb8b31bb51fa395ecf24863d4c773ffee40
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209104546.14D8L2335XN7hb4BD7hVY0Nj0HYbaZbln8TCDist0pM@z>
-
-## Things done
-- added `/nixos/modules/programs/wezterm.nix` program module
-- added `/nixos/tests/wezterm.nix` tests
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599780
-base-commit: a8b3a7474c2da9e8290f2cfc73fe33dd44c96e1e
+ pkgs/by-name/we/wezterm/package.nix      |  2 ++
+ pkgs/by-name/we/wezterm/with-plugins.nix | 42 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 3 files changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/we/wezterm/with-plugins.nix
+
+diff --git a/pkgs/by-name/we/wezterm/package.nix b/pkgs/by-name/we/wezterm/package.nix
+index c59ebf3c1d42..f303915ebd81 100644
+--- a/pkgs/by-name/we/wezterm/package.nix
++++ b/pkgs/by-name/we/wezterm/package.nix
+@@ -162,6 +162,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     };
+ 
+     updateScript = ./update.sh;
++
++    withPlugins = plugins: callPackage ./with-plugins.nix { inherit plugins; };
+   };
+ 
+   meta = {
+diff --git a/pkgs/by-name/we/wezterm/with-plugins.nix b/pkgs/by-name/we/wezterm/with-plugins.nix
+new file mode 100644
+index 000000000000..d0658ed55811
+--- /dev/null
++++ b/pkgs/by-name/we/wezterm/with-plugins.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  symlinkJoin,
++  wezterm,
++  plugins ? [ ],
++}:
++/*
++  `plugins`
++   :  A list of wezterm plugins to install alongside wezterm. For example:
++
++      ~~~
++      pkgs.wezterm.withPlugins [
++        pkgs.weztermPlugins.chord
++      ]
++      ~~~
++
++      Plugins are symlinked into `$out/share/wezterm/plugins/` and are also
++      available via `passthru.plugins`. Use `programs.wezterm.plugins` to load
++      them declaratively in the generated wezterm configuration.
++*/
++symlinkJoin {
++  name = "${wezterm.pname}-with-plugins-${wezterm.version}";
++
++  paths = [ wezterm ];
++
++  postBuild = ''
++    mkdir -p $out/share/wezterm/plugins
++    ${lib.concatMapStringsSep "\n" (p: ''
++      ln -s ${p} $out/share/wezterm/plugins/${lib.getName p}
++    '') plugins}
++  '';
++
++  passthru = {
++    inherit plugins wezterm;
++  };
++
++  meta = removeAttrs wezterm.meta [
++    "name"
++    "outputsToInstall"
++    "position"
++  ];
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 56cc3d0ee3fb..2dfef001cdfb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7117,6 +7117,8 @@ with pkgs;
+ 
+   nushellPlugins = recurseIntoAttrs (callPackage ../by-name/nu/nushell/plugins { });
+ 
++  weztermPlugins = recurseIntoAttrs (callPackage ../by-name/we/wezterm/plugins { });
++
+   net-tools =
+     # some platforms refer back to this from unixtools, so this is needed to
+     # break the cycle
