@@ -1,43 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Xitonight" <Xitonight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-vault: 7.19.3 -> 7.19.6
-Date: Thu, 17 Dec 2026 19:34:59 +0000
-Message-ID: <603897.patch.439b376f8d32@nixpkgs.nixlore.dev>
-In-Reply-To: <603897@nixpkgs.nixlore.dev>
-References: <603897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sesh: 2.34.0 -> 2.38.0
+Date: Wed, 09 Dec 2026 23:23:23 +0000
+Message-ID: <600090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603897/commits/439b376f8d3223c8dc6d06015213fa5e59f175be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600090
+X-GitHub-Login: Xitonight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209232323.pg4JNFE3oyHymcaTEKnq3m0tQC65tc7790GVuYsg-9o@z>
+
+Bump `sesh` from 2.34.0 to 2.37.0 and add myself (`xitonight`) to `meta.maintainers`.
+
+- Changelogs:
+  - [v2.37.0](https://github.com/joshmedeski/sesh/releases/tag/v2.37.0)
+  - [v2.36.0](https://github.com/joshmedeski/sesh/releases/tag/v2.36.0)
+  - [v2.35.0](https://github.com/joshmedeski/sesh/releases/tag/v2.35.0)
+- Diff: https://github.com/joshmedeski/sesh/compare/v2.34.0...v2.37.0
+
+### Key changes between 2.34.0 and 2.37.0:
+- **v2.37.0**:
+  - Custom session sources via `[[source]]` blocks in `sesh.toml`
+  - Update notices in picker/version (automatically disabled on Nix installations)
+  - `tmuxinator` converted into a built-in source
+  - Validation for `default_sources` and config error improvements
+  - Fix for quoted links in `sesh url`
+- **v2.36.0**:
+  - `--kill-current` (`-k`) to kill and replace session on switch
+  - `sesh kill <name>` to kill active multiplexer sessions
+  - Multi-host and window support for Rex
+  - Quick number jumps (`1`-`9`) and bare domain detection in `sesh url`
+  - Preserved dots in tmux 3.7+ session names
+- **v2.35.0**:
+  - Multiplexer abstraction with support for Herdr and Rex backends alongside tmux
+  - `sesh url` command to open links found in the current pane
+  - Jujutsu (`.jj`) workspace support
+  - Worktree enhancements (GitLab/forge support, clipboard connection, run commands in new window)
+  - `--background` creation flag for headless/scripted usage
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 ---
- pkgs/by-name/aw/aws-vault/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/aw/aws-vault/package.nix b/pkgs/by-name/aw/aws-vault/package.nix
-index e8be965de18b..8b62a4647115 100644
---- a/pkgs/by-name/aw/aws-vault/package.nix
-+++ b/pkgs/by-name/aw/aws-vault/package.nix
-@@ -10,17 +10,17 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "aws-vault";
--  version = "7.19.3";
-+  version = "7.19.6";
- 
-   src = fetchFromGitHub {
-     owner = "ByteNess";
-     repo = "aws-vault";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-3zhXkXP4W9oWdqaS8KW+QciYarzR3zLiePKZvP/7Dfg=";
-+    hash = "sha256-fa7A6DumXu9yx6fqS8QNzHVybhzcHzqFvywzVdTd8Ug=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-zdTMrnOuQ5kbaaKAzAA1SU8d/MzOIeqfXZqjA0m3Erc=";
-+  vendorHash = "sha256-G9LJ+SYGnl9z+wz2X422o00W6d47+7iRmu5fWqOH694=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+GitHub: https://github.com/NixOS/nixpkgs/pull/600090
+base-commit: b110632d8bb77c51adb0b78d317ce5c23e9a991a
