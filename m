@@ -1,77 +1,89 @@
 From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/wezterm: init
-Date: Wed, 09 Dec 2026 10:45:48 +0000
-Message-ID: <599780.patch.bb23eff096fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tests: added tests for the wezterm module
+Date: Wed, 09 Dec 2026 10:45:49 +0000
+Message-ID: <599780.patch.42edcc2ed98d@nixpkgs.nixlore.dev>
 In-Reply-To: <599780@nixpkgs.nixlore.dev>
 References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780/commits/bb23eff096fb9cd661cf681b85b61671c6723d1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780/commits/42edcc2ed98d04ff865ddd6267858897d83ba9cf
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix      |  1 +
- nixos/modules/programs/wezterm.nix | 39 ++++++++++++++++++++++++++++++
- 2 files changed, 40 insertions(+)
- create mode 100644 nixos/modules/programs/wezterm.nix
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/wezterm.nix   | 51 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 nixos/tests/wezterm.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 34952319ab8b..4a2fc866086f 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -391,6 +391,7 @@
-   ./programs/wayland/wayfire.nix
-   ./programs/wayland/wayvnc.nix
-   ./programs/weylus.nix
-+  ./programs/wezterm.nix
-   ./programs/whois.nix
-   ./programs/winbox.nix
-   ./programs/wireshark.nix
-diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 945eb45b44ae..3c8dddcc7c18 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -2050,6 +2050,7 @@ in
+   watt = runTest ./watt.nix;
+   webhook = runTest ./webhook.nix;
+   weblate = runTest ./web-apps/weblate.nix;
++  wezterm = runTest ./wezterm.nix;
+   whisparr_2 = runTest {
+     imports = [ ./whisparr.nix ];
+     _module.args.getPackage = pkgs: pkgs.whisparr_2;
+diff --git a/nixos/tests/wezterm.nix b/nixos/tests/wezterm.nix
 new file mode 100644
-index 000000000000..1594645b68e1
+index 000000000000..30cad567d30c
 --- /dev/null
-+++ b/nixos/modules/programs/wezterm.nix
-@@ -0,0 +1,39 @@
++++ b/nixos/tests/wezterm.nix
+@@ -0,0 +1,51 @@
++{ ... }:
 +{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  cfg = config.programs.wezterm;
-+  weztermLib = pkgs.wezterm.lib;
-+in
-+{
-+  options.programs.wezterm = lib.mkOption {
-+    default = { };
-+    description = "wezterm, a GPU-accelerated cross-platform terminal emulator";
-+    type = weztermLib.weztermOptions;
++  name = "wezterm";
++  meta.maintainers = [ ];
++
++  nodes.machine = {
++    programs.wezterm = {
++      enable = true;
++      fullScreen = true;
++      scrollBar.enable = true;
++      settings = {
++        font_size = 10;
++        color_scheme = "FunForrest";
++        wayland_window_background_blur = false;
++        window_background_image = "/home/ulysses/Pictures/yogul.jpg";
++        window_background_image_hsb = {
++          brightness = 0.1;
++          hue = 1.0;
++          saturation = 1.0;
++        };
++      };
++    };
 +  };
 +
-+  config = lib.mkMerge [
-+    {
-+      programs.wezterm.package = lib.mkDefault pkgs.wezterm;
-+    }
-+    (lib.mkIf cfg.enable {
-+      environment.systemPackages = [ cfg.package ];
++  testScript = ''
++    start_all()
++    machine.wait_for_unit("multi-user.target")
 +
-+      environment.etc."xdg/wezterm/wezterm.lua".text = weztermLib.mkWeztermConfig {
-+        settings = weztermLib.mkSettings cfg;
-+        fullScreen = cfg.fullScreen;
-+        extraConfig = cfg.extraConfig;
-+      };
++    config = machine.succeed("cat /etc/xdg/wezterm/wezterm.lua")
++    print(config)
 +
-+      system.services.wezterm-mux-server = lib.mkIf cfg.enableMuxServer {
-+        imports = [ pkgs.wezterm.services.default ];
-+        wezterm.package = cfg.package;
-+      };
-+    })
-+  ];
++    assert 'local wezterm = require("wezterm")' in config
++    assert "local config = wezterm.config_builder()" in config
++    assert 'config["font_size"] = 10' in config
++    assert 'config["color_scheme"] = "FunForrest"' in config
++    assert 'config["wayland_window_background_blur"] = false' in config
++    assert 'config["enable_scroll_bar"] = true' in config
++    assert 'config["window_background_image"] = "/home/ulysses/Pictures/yogul.jpg"' in config
++    assert 'config["window_background_image_hsb"] =' in config
++    assert '["brightness"] = 0.1' in config
++    assert '["hue"] = 1' in config
++    assert '["saturation"] = 1' in config
++    assert 'wezterm.on("gui-startup", function(cmd)' in config
++    assert "window:gui_window():perform_action(wezterm.action.ToggleFullScreen, pane)" in config
++    assert config.rstrip().endswith("return config")
 +
-+  meta.maintainers = [ lib.maintainers.guelakais ];
++    # Verify wezterm is installed.
++    machine.succeed("command -v wezterm")
++    machine.succeed("wezterm --version")
++  '';
 +}
