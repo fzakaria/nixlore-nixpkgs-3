@@ -1,95 +1,77 @@
 From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] wezterm: added plugin support
-Date: Wed, 09 Dec 2026 10:45:47 +0000
-Message-ID: <599780.patch.a54a2cb8b31b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] weztermPlugins.chord: init at 1.3.2
+Date: Wed, 09 Dec 2026 10:45:48 +0000
+Message-ID: <599780.patch.4d8e311d8cd4@nixpkgs.nixlore.dev>
 In-Reply-To: <599780@nixpkgs.nixlore.dev>
 References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780/commits/a54a2cb8b31bb51fa395ecf24863d4c773ffee40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780/commits/4d8e311d8cd4d20649c0c88bc0fab73e3cead546
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/we/wezterm/package.nix      |  2 ++
- pkgs/by-name/we/wezterm/with-plugins.nix | 42 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 3 files changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/we/wezterm/with-plugins.nix
+ .../we/wezterm/plugins/chord/package.nix      | 36 +++++++++++++++++++
+ pkgs/by-name/we/wezterm/plugins/default.nix   |  8 +++++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/we/wezterm/plugins/chord/package.nix
+ create mode 100644 pkgs/by-name/we/wezterm/plugins/default.nix
 
-diff --git a/pkgs/by-name/we/wezterm/package.nix b/pkgs/by-name/we/wezterm/package.nix
-index c59ebf3c1d42..f303915ebd81 100644
---- a/pkgs/by-name/we/wezterm/package.nix
-+++ b/pkgs/by-name/we/wezterm/package.nix
-@@ -162,6 +162,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     };
- 
-     updateScript = ./update.sh;
-+
-+    withPlugins = plugins: callPackage ./with-plugins.nix { inherit plugins; };
-   };
- 
-   meta = {
-diff --git a/pkgs/by-name/we/wezterm/with-plugins.nix b/pkgs/by-name/we/wezterm/with-plugins.nix
+diff --git a/pkgs/by-name/we/wezterm/plugins/chord/package.nix b/pkgs/by-name/we/wezterm/plugins/chord/package.nix
 new file mode 100644
-index 000000000000..d0658ed55811
+index 000000000000..86a38295f216
 --- /dev/null
-+++ b/pkgs/by-name/we/wezterm/with-plugins.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/we/wezterm/plugins/chord/package.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
-+  symlinkJoin,
-+  wezterm,
-+  plugins ? [ ],
++  fetchFromGitHub,
++  stdenvNoCC,
 +}:
-+/*
-+  `plugins`
-+   :  A list of wezterm plugins to install alongside wezterm. For example:
 +
-+      ~~~
-+      pkgs.wezterm.withPlugins [
-+        pkgs.weztermPlugins.chord
-+      ]
-+      ~~~
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "chord";
++  version = "1.3.2";
 +
-+      Plugins are symlinked into `$out/share/wezterm/plugins/` and are also
-+      available via `passthru.plugins`. Use `programs.wezterm.plugins` to load
-+      them declaratively in the generated wezterm configuration.
-+*/
-+symlinkJoin {
-+  name = "${wezterm.pname}-with-plugins-${wezterm.version}";
-+
-+  paths = [ wezterm ];
-+
-+  postBuild = ''
-+    mkdir -p $out/share/wezterm/plugins
-+    ${lib.concatMapStringsSep "\n" (p: ''
-+      ln -s ${p} $out/share/wezterm/plugins/${lib.getName p}
-+    '') plugins}
-+  '';
-+
-+  passthru = {
-+    inherit plugins wezterm;
++  src = fetchFromGitHub {
++    owner = "sravioli";
++    repo = "chord.wz";
++    tag = "${finalAttrs.version}";
++    hash = "sha256-tdZp9n7hRmbYF0gsfqJHA91motH+VVjIwQNwgWuwJXI=";
 +  };
 +
-+  meta = removeAttrs wezterm.meta [
-+    "name"
-+    "outputsToInstall"
-+    "position"
-+  ];
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 56cc3d0ee3fb..2dfef001cdfb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7117,6 +7117,8 @@ with pkgs;
- 
-   nushellPlugins = recurseIntoAttrs (callPackage ../by-name/nu/nushell/plugins { });
- 
-+  weztermPlugins = recurseIntoAttrs (callPackage ../by-name/we/wezterm/plugins { });
++  installPhase = ''
++    runHook preInstall
++    cp -R . $out
++    runHook postInstall
++  '';
 +
-   net-tools =
-     # some platforms refer back to this from unixtools, so this is needed to
-     # break the cycle
++  doCheck = true;
++
++  passthru.weztermPlugin = true;
++
++  meta = {
++    description = "Vim-style key mapping and hints for WezTerm";
++    homepage = "https://github.com/sravioli/chord.wz";
++    downloadPage = "https://github.com/sravioli/chord.wz";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ guelakais ];
++    platforms = lib.platforms.all;
++  };
++})
+diff --git a/pkgs/by-name/we/wezterm/plugins/default.nix b/pkgs/by-name/we/wezterm/plugins/default.nix
+new file mode 100644
+index 000000000000..ac24c80535c8
+--- /dev/null
++++ b/pkgs/by-name/we/wezterm/plugins/default.nix
+@@ -0,0 +1,8 @@
++{
++  lib,
++  config,
++  callPackage,
++}:
++{
++  chord = callPackage ./chord/package.nix { };
++}
