@@ -1,101 +1,27 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/wezterm: init
-Date: Wed, 09 Dec 2026 10:45:52 +0000
-Message-ID: <599780.patch.3b6e229d9322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/wezterm: init
+Date: Wed, 09 Dec 2026 10:54:33 +0000
+Message-ID: <599780.r6258792634@nixpkgs.nixlore.dev>
 In-Reply-To: <599780@nixpkgs.nixlore.dev>
 References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780/commits/3b6e229d9322ebce5a225e09d2696279f20a73e6
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#pullrequestreview-6258792634
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209105433.Nzasa908JTtW4W4quZOTzt3MDJihV4D1m-fVk7ldZ8o@z>
 
----
- nixos/modules/programs/wezterm.nix | 45 ++++++++++++++++++++----------
- 1 file changed, 30 insertions(+), 15 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
-index f17f3328dfff..0694a2c68399 100644
---- a/nixos/modules/programs/wezterm.nix
-+++ b/nixos/modules/programs/wezterm.nix
-@@ -9,13 +9,6 @@ let
-   cfg = config.programs.wezterm;
-   toLua = lib.generators.toLua { };
- 
--  mkIntOption =
--    description: default:
--    lib.mkOption {
--      inherit default description;
--      type = lib.types.int;
--    };
--
-   mkFullScreen = ''
-     wezterm.on("gui-startup", function(cmd)
-       -- Spawn the initial window/tab/pane
-@@ -25,12 +18,21 @@ let
-   '';
- 
-   mkStringOption =
--    description: default:
--    lib.mkOption {
--      default = default;
--      example = "udo";
--      description = description;
-+    {
-+      description,
-+      default,
-+      example ? null,
-+    }:
-+    let
-       type = lib.types.str;
-+    in
-+    lib.mkOption {
-+      inherit
-+        description
-+        default
-+        type
-+        example
-+        ;
-     };
- 
-   settings = {
-@@ -49,13 +51,24 @@ in
-     type = lib.types.submodule {
-       options = {
- 
--        colorScheme = mkStringOption "the used color_scheme" "FunForrest";
-+        colorScheme =
-+          let
-+            description = "the used color_scheme";
-+            default = "FunForrest";
-+          in
-+          lib.mkOption { inherit description default; };
- 
-         enable = lib.mkEnableOption "wezterm, a GPU-accelerated cross-platform terminal emulator";
- 
-         package = lib.mkPackageOption pkgs "wezterm" { };
- 
--        fontSize = mkIntOption "wezterms font_size" 10;
-+        fontSize =
-+          let
-+            description = "wezterms font_size";
-+            default = 10;
-+            type = lib.types.number;
-+          in
-+          lib.mkOption { inherit type default description; };
- 
-         fullScreen = lib.mkEnableOption "fullscreen on startup";
- 
-@@ -66,7 +79,9 @@ in
-             options = {
-               enable = lib.mkEnableOption "Whether to enable the scroll bar.";
- 
--              minHeight = mkStringOption ''Controls the minimum size of the scroll bar "thumb".'' "2cell" // {
-+              minHeight = mkStringOption {
-+                description = ''Controls the minimum size of the scroll bar "thumb".'';
-+                default = "2cell";
-                 example = "2cell";
-               };
-             };
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
