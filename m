@@ -1,54 +1,53 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] liblo: 0.35 -> 0.36
-Date: Wed, 09 Dec 2026 03:06:26 +0000
-Message-ID: <599679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] liblo: 0.35 -> 0.36
+Date: Wed, 09 Dec 2026 03:06:27 +0000
+Message-ID: <599679.patch.a8a9e6802b34@nixpkgs.nixlore.dev>
+In-Reply-To: <599679@nixpkgs.nixlore.dev>
+References: <599679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599679/commits/a8a9e6802b34d46de6ee6139f0150b8ddd07bf83
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209030626.V_x4yus0_ZWiiOtpXPqOlpx71yWq25J3oNgWui81mks@z>
 
-Bump, clean up, and adopt
-
-Changelog: https://github.com/radarsat1/liblo/releases/tag/0.36
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.2-Sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599679
-base-commit: 6665c30975373451e0ef0766ec0627c76a220e1f
+ pkgs/by-name/li/liblo/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/li/liblo/package.nix b/pkgs/by-name/li/liblo/package.nix
+index 341c1036f914..cfe4ba4f5147 100644
+--- a/pkgs/by-name/li/liblo/package.nix
++++ b/pkgs/by-name/li/liblo/package.nix
+@@ -1,20 +1,24 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
++  autoreconfHook,
+   doxygen,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "liblo";
+-  version = "0.35";
++  version = "0.36";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/liblo/liblo/${finalAttrs.version}/liblo-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-msxPflok8zRy6azX5Am3vWgQpG8KHzz+7Ooi1g86rhM=";
++  src = fetchFromGitHub {
++    owner = "radarsat1";
++    repo = "liblo";
++    tag = finalAttrs.version;
++    hash = "sha256-qT8DOkSLXWQkTUGmtPRYa/9mOhfQtm/C+5WCouh+i9E=";
+   };
+ 
+   nativeBuildInputs = [
++    autoreconfHook
+     doxygen
+   ];
+ 
