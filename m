@@ -1,46 +1,49 @@
 From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] wezterm.services.default: init
-Date: Wed, 09 Dec 2026 10:45:49 +0000
-Message-ID: <599780.patch.a8e36dde472c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/wezterm: init
+Date: Wed, 09 Dec 2026 10:45:50 +0000
+Message-ID: <599780.patch.93164d150ff4@nixpkgs.nixlore.dev>
 In-Reply-To: <599780@nixpkgs.nixlore.dev>
 References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780/commits/a8e36dde472c38e1921d356b17fe09b03d01e772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780/commits/93164d150ff43776eb23c317458e5723642df1ff
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/documentation/modular-services.nix   |   1 +
- pkgs/by-name/we/wezterm/lib.nix               | 376 ++++++++++++++++++
- pkgs/by-name/we/wezterm/package.nix           |  27 +-
- pkgs/by-name/we/wezterm/service.nix           |  45 +++
- 4 files changed, 443 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/we/wezterm/lib.nix
- create mode 100644 pkgs/by-name/we/wezterm/service.nix
+ nixos/modules/module-list.nix      |   1 +
+ nixos/modules/programs/wezterm.nix | 409 +++++++++++++++++++++++++++++
+ 2 files changed, 410 insertions(+)
+ create mode 100644 nixos/modules/programs/wezterm.nix
 
-diff --git a/nixos/modules/misc/documentation/modular-services.nix b/nixos/modules/misc/documentation/modular-services.nix
-index 639e11ab6292..1d6c3ab89b48 100644
---- a/nixos/modules/misc/documentation/modular-services.nix
-+++ b/nixos/modules/misc/documentation/modular-services.nix
-@@ -29,6 +29,7 @@ let
-       "<imports = [ pkgs.php.services.default ]>" = fakeSubmodule pkgs.php.services.default;
-       "<imports = [ pkgs.snid.services.default ]>" = fakeSubmodule pkgs.snid.services.default;
-       "<imports = [ pkgs.trailbase.services.default ]>" = fakeSubmodule pkgs.trailbase.services.default;
-+      "<imports = [ pkgs.wezterm.services.default ]>" = fakeSubmodule pkgs.wezterm.services.default;
-     };
-   };
- in
-diff --git a/pkgs/by-name/we/wezterm/lib.nix b/pkgs/by-name/we/wezterm/lib.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 9aa75d68218f..59c52b759c2c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -390,6 +390,7 @@
+   ./programs/wayland/wayfire.nix
+   ./programs/wayland/wayvnc.nix
+   ./programs/weylus.nix
++  ./programs/wezterm.nix
+   ./programs/whois.nix
+   ./programs/winbox.nix
+   ./programs/wireshark.nix
+diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
 new file mode 100644
-index 000000000000..6da0cbf2513e
+index 000000000000..be7b39ac3efc
 --- /dev/null
-+++ b/pkgs/by-name/we/wezterm/lib.nix
-@@ -0,0 +1,376 @@
-+{ lib }:
++++ b/nixos/modules/programs/wezterm.nix
+@@ -0,0 +1,409 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
 +let
++  cfg = config.programs.wezterm;
 +  inherit (lib) mkEnableOption mkOption types;
 +  toLua = lib.generators.toLua { };
 +
@@ -61,24 +64,6 @@ index 000000000000..6da0cbf2513e
 +      font_size = cfg.fontSize;
 +    }
 +    // cfg.settings;
-+
-+  mkWeztermSettings =
-+    {
-+      example ? null,
-+      description,
-+    }:
-+    let
-+      type = types.attrsOf types.anything;
-+      default = { };
-+    in
-+    mkOption {
-+      inherit
-+        default
-+        description
-+        example
-+        type
-+        ;
-+    };
 +
 +  mkPluginUrl =
 +    p:
@@ -198,335 +183,265 @@ index 000000000000..6da0cbf2513e
 +    else
 +      cfg.package;
 +
-+  pluginAttributes = types.submodule {
-+    options = {
-+      enable = lib.mkEnableOption "plugin";
-+      settings = mkWeztermSettings {
-+        description = "Optional settings passed to the plugin's `apply_to_config`.";
-+      };
-+    };
-+  };
++  weztermOptions =
++    let
++      mkWeztermSettings =
++        {
++          example ? null,
++          description,
++        }:
++        let
++          type = types.attrsOf types.anything;
++          default = { };
++        in
++        mkOption {
++          inherit
++            default
++            description
++            example
++            type
++            ;
++        };
 +
-+  weztermOptions = types.submodule {
-+    options = {
-+      colorScheme = mkOption {
-+        description = "the used color_scheme";
-+        default = "FunForrest";
-+        type = types.str;
-+      };
-+
-+      enable = mkEnableOption "wezterm";
-+
-+      enableMuxServer = mkEnableOption "the wezterm multiplexer server (`wezterm-mux-server`) as a service, useful on headless systems";
-+
-+      package = mkOption {
-+        description = "The wezterm package to use.";
-+        type = types.package;
-+        defaultText = lib.literalMD "The wezterm package that provided this module.";
-+      };
-+
-+      fontSize = mkOption {
-+        description = "wezterms font_size";
-+        default = 10;
-+        type = types.number;
-+      };
-+
-+      fullScreen = mkEnableOption "fullscreen on startup";
-+
-+      scrollBar = mkOption {
-+        default = { };
-+        description = "Scroll bar specific options.";
-+        type = types.submodule {
-+          options = {
-+            enable = mkEnableOption "scroll bar.";
-+
-+            minHeight = mkOption {
-+              type = types.str;
-+              description = ''Controls the minimum size of the scroll bar "thumb".'';
-+              default = "2cell";
-+              example = "2cell";
-+            };
++      pluginAttributes = types.submodule {
++        options = {
++          enable = lib.mkEnableOption "plugin";
++          settings = mkWeztermSettings {
++            description = "Optional settings passed to the plugin's `apply_to_config`.";
 +          };
 +        };
 +      };
-+
-+      settings = mkWeztermSettings {
-+        example = {
-+          font_size = 10;
-+          color_scheme = "FunForrest";
-+          window_background_image_hsb = {
-+            brightness = 0.1;
-+            hue = 1.0;
-+            saturation = 1.0;
-+          };
++    in
++    types.submodule {
++      options = {
++        colorScheme = mkOption {
++          description = "the used color_scheme";
++          default = "FunForrest";
++          type = types.str;
 +        };
-+        description = ''
-+          Configuration options written to the system-wide wezterm configuration.
-+          Each attribute is assigned to the wezterm config builder.
-+          See <https://wezterm.org/config/lua/config/index.html> for available options.
-+        '';
-+      };
 +
-+      keymaps = mkOption {
-+        type = types.listOf (
-+          types.submodule {
++        enable = mkEnableOption "wezterm";
++
++        enableMuxServer = mkEnableOption "the wezterm multiplexer server (`wezterm-mux-server`) as a service, useful on headless systems";
++
++        package = mkOption {
++          description = "The wezterm package to use.";
++          type = types.package;
++          defaultText = lib.literalMD "The wezterm package that provided this module.";
++        };
++
++        fontSize = mkOption {
++          description = "wezterms font_size";
++          default = 10;
++          type = types.number;
++        };
++
++        fullScreen = mkEnableOption "fullscreen on startup";
++
++        scrollBar = mkOption {
++          default = { };
++          description = "Scroll bar specific options.";
++          type = types.submodule {
 +            options = {
-+              key = mkOption {
++              enable = mkEnableOption "scroll bar.";
++
++              minHeight = mkOption {
 +                type = types.str;
-+                description = "The key to bind. See <https://wezterm.org/config/keys.html>.";
-+                example = "l";
-+              };
-+
-+              mods = mkOption {
-+                type = types.nullOr (types.either types.str (types.listOf types.str));
-+                default = null;
-+                description = ''
-+                  Modifier keys for the binding. Accepts a string like `"CTRL|SHIFT"`
-+                  or a list like `[ "CTRL" "SHIFT" ]`.
-+                  See <https://wezterm.org/config/keys.html> for available modifiers.
-+                '';
-+                example = "CTRL|SHIFT";
-+              };
-+
-+              action = mkOption {
-+                type = types.oneOf [
-+                  types.str
-+                  (types.attrsOf types.anything)
-+                ];
-+                description = ''
-+                  Action to perform. A string is treated as a no-argument action name
-+                  (for example, `"DisableDefaultAssignment"` becomes
-+                  `wezterm.action.DisableDefaultAssignment`).
-+
-+                  An attribute set with a single key is treated as an action constructor:
-+                  `{ ActivateTab = 1; }` becomes `wezterm.action.ActivateTab(1)`.
-+
-+                  For full control, pass a Lua inline value via
-+                  `lib.generators.mkLuaInline`, for example
-+                  `lib.generators.mkLuaInline "wezterm.action.SendKey({ key = 'a', mods = 'CTRL' })"`.
-+                '';
-+                example = "ShowDebugOverlay";
++                description = ''Controls the minimum size of the scroll bar "thumb".'';
++                default = "2cell";
++                example = "2cell";
 +              };
 +            };
-+          }
-+        );
-+        default = [ ];
-+        example = lib.literalExpression ''
-+          [
-+            {
-+              key = "l";
-+              mods = "CTRL|SHIFT";
-+              action = "ShowDebugOverlay";
-+            }
-+            {
-+              key = "t";
-+              mods = [ "CTRL" "SHIFT" ];
-+              action.ActivateTab = 1;
-+            }
-+            {
-+              key = "a";
-+              mods = "LEADER|CTRL";
-+              action.SendKey = {
-+                key = "a";
-+                mods = "CTRL";
-+              };
-+            }
-+          ]
-+        '';
-+        description = ''
-+          Key bindings written to `config.keys`.
-+          See <https://wezterm.org/config/keys.html>.
-+        '';
-+      };
-+
-+      plugins = mkOption {
-+        type = types.listOf (
-+          types.oneOf [
-+            types.package
-+            pluginAttributes
-+          ]
-+        );
-+        default = [ ];
-+        example = lib.literalExpression ''
-+          [
-+            pkgs.weztermPlugins.chord
-+            {
-+              enable = true;
-+              settings = {  };
-+            }
-+          ]
-+        '';
-+        description = ''
-+          List of WezTerm plugins to load. Each entry can be a plugin package,
-+          a URL/path, or an attribute set with `source` and optional `settings`
-+          (passed as the second argument to `apply_to_config`). Local/store paths
-+          are loaded via the `file://` protocol.
-+        '';
-+      };
-+
-+      # Set to null to build without shell completions.
-+      shellCompletion = mkOption {
-+        description = "Shell completions to install. Set to null to build without shell completions.";
-+        default = null;
-+        example = {
-+          bash = true;
-+          fish = false;
-+          zsh = true;
++          };
 +        };
-+        type = types.nullOr (
-+          types.submodule {
-+            options = {
-+              bash = mkEnableOption "bash shell completion for wezterm";
-+              fish = mkEnableOption "fish shell completion for wezterm";
-+              zsh = mkEnableOption "zsh shell completion for wezterm";
++
++        settings = mkWeztermSettings {
++          example = {
++            font_size = 10;
++            color_scheme = "FunForrest";
++            window_background_image_hsb = {
++              brightness = 0.1;
++              hue = 1.0;
++              saturation = 1.0;
 +            };
-+          }
-+        );
-+      };
++          };
++          description = ''
++            Configuration options written to the system-wide wezterm configuration.
++            Each attribute is assigned to the wezterm config builder.
++            See <https://wezterm.org/config/lua/config/index.html> for available options.
++          '';
++        };
 +
-+      extraConfig = mkOption {
-+        type = types.lines;
-+        default = "";
-+        example = ''
-+          wezterm.on("gui-startup", function(cmd)
-+            local tab, pane, window = wezterm.mux.spawn_window(cmd or {})
-+            window:gui_window():maximize()
-+          end)
-+        '';
-+        description = ''
-+          Extra Lua code appended to the system-wide wezterm configuration before
-+          `return config`.
-+        '';
++        keymaps = mkOption {
++          type = types.listOf (
++            types.submodule {
++              options = {
++                key = mkOption {
++                  type = types.str;
++                  description = "The key to bind. See <https://wezterm.org/config/keys.html>.";
++                  example = "l";
++                };
++
++                mods = mkOption {
++                  type = types.nullOr (types.either types.str (types.listOf types.str));
++                  default = null;
++                  description = ''
++                    Modifier keys for the binding. Accepts a string like `"CTRL|SHIFT"`
++                    or a list like `[ "CTRL" "SHIFT" ]`.
++                    See <https://wezterm.org/config/keys.html> for available modifiers.
++                  '';
++                  example = "CTRL|SHIFT";
++                };
++
++                action = mkOption {
++                  type = types.oneOf [
++                    types.str
++                    (types.attrsOf types.anything)
++                  ];
++                  description = ''
++                    Action to perform. A string is treated as a no-argument action name
++                    (for example, `"DisableDefaultAssignment"` becomes
++                    `wezterm.action.DisableDefaultAssignment`).
++
++                    An attribute set with a single key is treated as an action constructor:
++                    `{ ActivateTab = 1; }` becomes `wezterm.action.ActivateTab(1)`.
++
++                    For full control, pass a Lua inline value via
++                    `lib.generators.mkLuaInline`, for example
++                    `lib.generators.mkLuaInline "wezterm.action.SendKey({ key = 'a', mods = 'CTRL' })"`.
++                  '';
++                  example = "ShowDebugOverlay";
++                };
++              };
++            }
++          );
++          default = [ ];
++          example = lib.literalExpression ''
++            [
++              {
++                key = "l";
++                mods = "CTRL|SHIFT";
++                action = "ShowDebugOverlay";
++              }
++              {
++                key = "t";
++                mods = [ "CTRL" "SHIFT" ];
++                action.ActivateTab = 1;
++              }
++              {
++                key = "a";
++                mods = "LEADER|CTRL";
++                action.SendKey = {
++                  key = "a";
++                  mods = "CTRL";
++                };
++              }
++            ]
++          '';
++          description = ''
++            Key bindings written to `config.keys`.
++            See <https://wezterm.org/config/keys.html>.
++          '';
++        };
++
++        plugins = mkOption {
++          type = types.listOf (
++            types.oneOf [
++              types.package
++              pluginAttributes
++            ]
++          );
++          default = [ ];
++          example = lib.literalExpression ''
++            [
++              pkgs.weztermPlugins.chord
++              {
++                enable = true;
++                settings = {  };
++              }
++            ]
++          '';
++          description = ''
++            List of WezTerm plugins to load. Each entry can be a plugin package,
++            a URL/path, or an attribute set with `source` and optional `settings`
++            (passed as the second argument to `apply_to_config`). Local/store paths
++            are loaded via the `file://` protocol.
++          '';
++        };
++
++        # Set to null to build without shell completions.
++        shellCompletion = mkOption {
++          description = "Shell completions to install. Set to null to build without shell completions.";
++          default = null;
++          example = {
++            bash = true;
++            fish = false;
++            zsh = true;
++          };
++          type = types.nullOr (
++            types.submodule {
++              options = {
++                bash = mkEnableOption "bash shell completion for wezterm";
++                fish = mkEnableOption "fish shell completion for wezterm";
++                zsh = mkEnableOption "zsh shell completion for wezterm";
++              };
++            }
++          );
++        };
++
++        extraConfig = mkOption {
++          type = types.lines;
++          default = "";
++          example = ''
++            wezterm.on("gui-startup", function(cmd)
++              local tab, pane, window = wezterm.mux.spawn_window(cmd or {})
++              window:gui_window():maximize()
++            end)
++          '';
++          description = ''
++            Extra Lua code appended to the system-wide wezterm configuration before
++            `return config`.
++          '';
++        };
 +      };
 +    };
-+  };
 +in
 +{
-+  inherit
-+    mkAction
-+    mkFullScreen
-+    mkKeymap
-+    mkMods
-+    mkPackage
-+    mkPluginRequires
-+    mkPluginUrl
-+    mkSettings
-+    mkWeztermConfig
-+    weztermOptions
-+    ;
-+}
-diff --git a/pkgs/by-name/we/wezterm/package.nix b/pkgs/by-name/we/wezterm/package.nix
-index f303915ebd81..6bc64fc53ea5 100644
---- a/pkgs/by-name/we/wezterm/package.nix
-+++ b/pkgs/by-name/we/wezterm/package.nix
-@@ -29,6 +29,9 @@
-   zlib,
-   zstd,
-   rcodesign,
-+  withBash ? true,
-+  withFish ? true,
-+  withZsh ? true,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -66,11 +69,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoHash = "sha256-OGJWS4itQIS4zVte7He4LavcveDu1Iig6XMtNUkoN2w=";
- 
-   nativeBuildInputs = [
--    installShellFiles
-     ncurses # tic for terminfo
-     pkg-config
-     python3
-   ]
-+  ++ lib.optionals (withBash || withFish || withZsh) [
-+    installShellFiles
-+  ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     perl
-     rcodesign
-@@ -106,12 +111,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     install -Dm644 assets/wezterm.appdata.xml $out/share/metainfo/org.wezfurlong.wezterm.appdata.xml
- 
-     install -Dm644 assets/shell-integration/wezterm.sh -t $out/etc/profile.d
--    installShellCompletion --cmd wezterm \
--      --bash assets/shell-completion/bash \
--      --fish assets/shell-completion/fish \
--      --zsh assets/shell-completion/zsh
--
-     install -Dm644 assets/wezterm-nautilus.py -t $out/share/nautilus-python/extensions
-+  ''
-+  + lib.optionalString (withBash || withFish || withZsh) ''
-+    installShellCompletion --cmd wezterm \
-+      ${lib.optionalString withBash "--bash assets/shell-completion/bash"} \
-+      ${lib.optionalString withFish "--fish assets/shell-completion/fish"} \
-+      ${lib.optionalString withZsh "--zsh assets/shell-completion/zsh"}
-   '';
- 
-   preFixup =
-@@ -145,6 +151,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # the headless variant is useful when deploying wezterm's mux server on remote severs
-     headless = callPackage ./headless.nix { };
- 
-+    lib = import ./lib.nix { inherit lib; };
-+
-+    services.default = {
-+      imports = [
-+        (lib.modules.importApply ./service.nix { })
-+      ];
-+      wezterm.package = lib.mkDefault finalAttrs.finalPackage;
-+    };
-+
-     terminfo =
-       runCommand "wezterm-terminfo"
-         {
-diff --git a/pkgs/by-name/we/wezterm/service.nix b/pkgs/by-name/we/wezterm/service.nix
-new file mode 100644
-index 000000000000..45f66853793f
---- /dev/null
-+++ b/pkgs/by-name/we/wezterm/service.nix
-@@ -0,0 +1,45 @@
-+# Non-module dependencies (`importApply`)
-+{ }:
-+
-+# Service module
-+{
-+  lib,
-+  config,
-+  options,
-+  ...
-+}:
-+let
-+  inherit (lib) getExe';
-+  weztermLib = import ./lib.nix { inherit lib; };
-+  cfg = config.wezterm;
-+  package = weztermLib.mkPackage cfg;
-+in
-+{
-+  # https://nixos.org/manual/nixos/unstable/#modular-services
-+  _class = "service";
-+
-+  options.wezterm = lib.mkOption {
++  options.programs.wezterm = lib.mkOption {
 +    default = { };
-+    description = "A GPU-accelerated cross-platform terminal emulator and multiplexer written by @wez and implemented in Rust";
-+    type = weztermLib.weztermOptions;
++    description = "wezterm, a GPU-accelerated cross-platform terminal emulator";
++    type = weztermOptions;
 +  };
 +
-+  config = {
-+    process.argv = [
-+      (getExe' package "wezterm-mux-server")
-+    ];
-+  }
-+  // lib.optionalAttrs (options ? systemd) {
-+    systemd.service = {
-+      description = "WezTerm mux server";
-+      after = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      unitConfig.Documentation = "https://wezterm.org/multiplexing.html";
-+      serviceConfig = {
-+        DynamicUser = true;
-+        Restart = "on-failure";
-+        RestartSec = 5;
-+      };
-+    };
++  config = lib.mkMerge [
++    {
++      programs.wezterm.package = lib.mkDefault pkgs.wezterm;
++    }
++    (lib.mkIf cfg.enable (
++      let
++        package = mkPackage cfg;
++      in
++      {
++        environment.systemPackages = [ package ];
++
++        environment.etc."xdg/wezterm/wezterm.lua".text = mkWeztermConfig {
++          settings = mkSettings cfg;
++          fullScreen = cfg.fullScreen;
++          extraConfig = cfg.extraConfig;
++          plugins = cfg.plugins;
++          keymaps = cfg.keymaps;
++        };
++
++        system.services.wezterm-mux-server = lib.mkIf cfg.enableMuxServer {
++          imports = [ pkgs.wezterm.services.default ];
++          wezterm.package = cfg.package;
++          wezterm.shellCompletion = cfg.shellCompletion;
++        };
++      }
++    ))
++  ];
++
++  meta = {
++    maintainers = [ lib.maintainers.guelakais ];
 +  };
 +}
