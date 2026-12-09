@@ -1,52 +1,305 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/wezterm: init
-Date: Wed, 09 Dec 2026 10:45:46 +0000
-Message-ID: <599780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] wezterm.services.default: init
+Date: Wed, 09 Dec 2026 10:45:47 +0000
+Message-ID: <599780.patch.f6dd919ab61f@nixpkgs.nixlore.dev>
+In-Reply-To: <599780@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780/commits/f6dd919ab61fb41cc56feda0fae459869cecb2e0
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209104546.Yb50VKY8rrLqWBwORGjxAD4iJdjOpalRgV50xZffDuY@z>
-
-## Things done
-- added `/nixos/modules/programs/wezterm.nix` program module
-- added `/nixos/tests/wezterm.nix` tests
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599780
-base-commit: 41f3c7352567c9ff7b2a8129db09d7572216e0ad
+ .../misc/documentation/modular-services.nix   |   1 +
+ pkgs/by-name/we/wezterm/lib.nix               | 149 ++++++++++++++++++
+ pkgs/by-name/we/wezterm/package.nix           |  26 ++-
+ pkgs/by-name/we/wezterm/service.nix           |  46 ++++++
+ 4 files changed, 218 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/we/wezterm/lib.nix
+ create mode 100644 pkgs/by-name/we/wezterm/service.nix
+
+diff --git a/nixos/modules/misc/documentation/modular-services.nix b/nixos/modules/misc/documentation/modular-services.nix
+index 639e11ab6292..1d6c3ab89b48 100644
+--- a/nixos/modules/misc/documentation/modular-services.nix
++++ b/nixos/modules/misc/documentation/modular-services.nix
+@@ -29,6 +29,7 @@ let
+       "<imports = [ pkgs.php.services.default ]>" = fakeSubmodule pkgs.php.services.default;
+       "<imports = [ pkgs.snid.services.default ]>" = fakeSubmodule pkgs.snid.services.default;
+       "<imports = [ pkgs.trailbase.services.default ]>" = fakeSubmodule pkgs.trailbase.services.default;
++      "<imports = [ pkgs.wezterm.services.default ]>" = fakeSubmodule pkgs.wezterm.services.default;
+     };
+   };
+ in
+diff --git a/pkgs/by-name/we/wezterm/lib.nix b/pkgs/by-name/we/wezterm/lib.nix
+new file mode 100644
+index 000000000000..d442a8b66dcc
+--- /dev/null
++++ b/pkgs/by-name/we/wezterm/lib.nix
+@@ -0,0 +1,149 @@
++{ lib }:
++let
++  inherit (lib) mkEnableOption mkOption types;
++  toLua = lib.generators.toLua { };
++
++  mkFullScreen = ''
++    wezterm.on("gui-startup", function(cmd)
++      -- Spawn the initial window/tab/pane
++      local tab, pane, window = wezterm.mux.spawn_window(cmd or {})
++      window:gui_window():perform_action(wezterm.action.ToggleFullScreen, pane)
++    end)
++  '';
++
++  mkSettings =
++    cfg:
++    {
++      enable_scroll_bar = cfg.scrollBar.enable;
++      min_scroll_bar_height = cfg.scrollBar.minHeight;
++      color_scheme = cfg.colorScheme;
++      font_size = cfg.fontSize;
++    }
++    // cfg.settings;
++
++  mkWeztermConfig =
++    {
++      settings,
++      extraConfig,
++      fullScreen,
++    }:
++    ''
++      -- Generated by NixOS
++      local wezterm = require("wezterm")
++      local config = wezterm.config_builder()
++
++      ${lib.concatStringsSep "\n" (
++        lib.mapAttrsToList (name: value: "config[${builtins.toJSON name}] = ${toLua value}") settings
++      )}
++      ${lib.optionalString fullScreen mkFullScreen}
++      ${extraConfig}
++      return config
++    '';
++
++  weztermOptions = types.submodule {
++    options = {
++      colorScheme = mkOption {
++        description = "the used color_scheme";
++        default = "FunForrest";
++        type = types.str;
++      };
++
++      enable = mkEnableOption "wezterm";
++
++      enableMuxServer = mkEnableOption "the wezterm multiplexer server (`wezterm-mux-server`) as a service, useful on headless systems";
++
++      package = mkOption {
++        description = "The wezterm package to use.";
++        type = types.package;
++        defaultText = lib.literalMD "The wezterm package that provided this module.";
++      };
++
++      fontSize = mkOption {
++        description = "wezterms font_size";
++        default = 10;
++        type = types.number;
++      };
++
++      fullScreen = mkEnableOption "fullscreen on startup";
++
++      scrollBar = mkOption {
++        default = { };
++        description = "Scroll bar specific options.";
++        type = types.submodule {
++          options = {
++            enable = mkEnableOption "scroll bar.";
++
++            minHeight = mkOption {
++              type = types.str;
++              description = ''Controls the minimum size of the scroll bar "thumb".'';
++              default = "2cell";
++              example = "2cell";
++            };
++          };
++        };
++      };
++
++      settings = mkOption {
++        type = types.attrsOf types.anything;
++        default = { };
++        example = {
++          font_size = 10;
++          color_scheme = "FunForrest";
++          window_background_image_hsb = {
++            brightness = 0.1;
++            hue = 1.0;
++            saturation = 1.0;
++          };
++        };
++        description = ''
++          Configuration options written to the system-wide wezterm configuration.
++          Each attribute is assigned to the wezterm config builder.
++          See <https://wezterm.org/config/lua/config/index.html> for available options.
++        '';
++      };
++
++      # Set to null to build without shell completions.
++      shellCompletion = mkOption {
++        description = "Shell completions to install. Set to null to build without shell completions.";
++        default = null;
++        example = {
++          bash = true;
++          fish = false;
++          zsh = true;
++        };
++        type = types.nullOr (
++          types.submodule {
++            options = {
++              bash = mkEnableOption "bash shell completion for wezterm";
++              fish = mkEnableOption "fish shell completion for wezterm";
++              zsh = mkEnableOption "zsh shell completion for wezterm";
++            };
++          }
++        );
++      };
++
++      extraConfig = mkOption {
++        type = types.lines;
++        default = "";
++        example = ''
++          wezterm.on("gui-startup", function(cmd)
++            local tab, pane, window = wezterm.mux.spawn_window(cmd or {})
++            window:gui_window():maximize()
++          end)
++        '';
++        description = ''
++          Extra Lua code appended to the system-wide wezterm configuration before
++          `return config`.
++        '';
++      };
++    };
++  };
++in
++{
++  inherit
++    mkFullScreen
++    mkSettings
++    mkWeztermConfig
++    weztermOptions
++    ;
++}
+diff --git a/pkgs/by-name/we/wezterm/package.nix b/pkgs/by-name/we/wezterm/package.nix
+index c59ebf3c1d42..3aab53bc80ff 100644
+--- a/pkgs/by-name/we/wezterm/package.nix
++++ b/pkgs/by-name/we/wezterm/package.nix
+@@ -29,6 +29,9 @@
+   zlib,
+   zstd,
+   rcodesign,
++  withBash ? true,
++  withFish ? true,
++  withZsh ? true,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -66,11 +69,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoHash = "sha256-OGJWS4itQIS4zVte7He4LavcveDu1Iig6XMtNUkoN2w=";
+ 
+   nativeBuildInputs = [
+-    installShellFiles
+     ncurses # tic for terminfo
+     pkg-config
+     python3
+   ]
++  ++ lib.optionals (withBash || withFish || withZsh) [
++    installShellFiles
++  ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     perl
+     rcodesign
+@@ -106,10 +111,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     install -Dm644 assets/wezterm.appdata.xml $out/share/metainfo/org.wezfurlong.wezterm.appdata.xml
+ 
+     install -Dm644 assets/shell-integration/wezterm.sh -t $out/etc/profile.d
++  ''
++  + lib.optionalString (withBash || withFish || withZsh) ''
+     installShellCompletion --cmd wezterm \
+-      --bash assets/shell-completion/bash \
+-      --fish assets/shell-completion/fish \
+-      --zsh assets/shell-completion/zsh
++      ${lib.optionalString withBash "--bash assets/shell-completion/bash"} \
++      ${lib.optionalString withFish "--fish assets/shell-completion/fish"} \
++      ${lib.optionalString withZsh "--zsh assets/shell-completion/zsh"}
++  ''
++  + ''
+ 
+     install -Dm644 assets/wezterm-nautilus.py -t $out/share/nautilus-python/extensions
+   '';
+@@ -145,6 +154,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # the headless variant is useful when deploying wezterm's mux server on remote severs
+     headless = callPackage ./headless.nix { };
+ 
++    lib = import ./lib.nix { inherit lib; };
++
++    services.default = {
++      imports = [
++        (lib.modules.importApply ./service.nix { })
++      ];
++      wezterm.package = finalAttrs.finalPackage;
++    };
++
+     terminfo =
+       runCommand "wezterm-terminfo"
+         {
+diff --git a/pkgs/by-name/we/wezterm/service.nix b/pkgs/by-name/we/wezterm/service.nix
+new file mode 100644
+index 000000000000..7360fba86ccd
+--- /dev/null
++++ b/pkgs/by-name/we/wezterm/service.nix
+@@ -0,0 +1,46 @@
++# Non-module dependencies (`importApply`)
++{ }:
++
++# Service module
++{
++  lib,
++  config,
++  options,
++  ...
++}:
++let
++  inherit (lib) getExe';
++  weztermLib = import ./lib.nix { inherit lib; };
++  cfg = config.wezterm;
++in
++{
++  # https://nixos.org/manual/nixos/unstable/#modular-services
++  _class = "service";
++
++  options.wezterm = lib.mkOption {
++    default = { };
++    description = "A GPU-accelerated cross-platform terminal emulator and multiplexer written by @wez and implemented in Rust";
++    type = weztermLib.weztermOptions;
++  };
++
++  config = {
++    process.argv = [
++      (getExe' cfg.package "wezterm-mux-server")
++      "--foreground"
++    ];
++  }
++  // lib.optionalAttrs (options ? systemd) {
++    systemd.service = {
++      description = "WezTerm mux server";
++      after = [ "network.target" ];
++      wantedBy = [ "default.target" ];
++      unitConfig.Documentation = "https://wezterm.org/multiplexing.html";
++      serviceConfig = {
++        DynamicUser = true;
++        ExecStart = "${getExe' cfg.package "wezterm-mux-server"} --foreground";
++        Restart = "on-failure";
++        RestartSec = 5;
++      };
++    };
++  };
++}
