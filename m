@@ -1,12 +1,12 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] liblo: 0.35 -> 0.36
-Date: Wed, 09 Dec 2026 03:06:27 +0000
-Message-ID: <599679.patch.a8a9e6802b34@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] liblo: clean up packaging and adopt
+Date: Wed, 09 Dec 2026 03:06:28 +0000
+Message-ID: <599679.patch.cc53d7b38d35@nixpkgs.nixlore.dev>
 In-Reply-To: <599679@nixpkgs.nixlore.dev>
 References: <599679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599679/commits/a8a9e6802b34d46de6ee6139f0150b8ddd07bf83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599679/commits/cc53d7b38d35362acc2c60de638f587cd7800947
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,40 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (GPT-6.2-Sol)
 ---
- pkgs/by-name/li/liblo/package.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/by-name/li/liblo/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/li/liblo/package.nix b/pkgs/by-name/li/liblo/package.nix
-index 341c1036f914..cfe4ba4f5147 100644
+index cfe4ba4f5147..28d999b7d966 100644
 --- a/pkgs/by-name/li/liblo/package.nix
 +++ b/pkgs/by-name/li/liblo/package.nix
-@@ -1,20 +1,24 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-+  autoreconfHook,
-   doxygen,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
+@@ -10,6 +10,9 @@ stdenv.mkDerivation (finalAttrs: {
    pname = "liblo";
--  version = "0.35";
-+  version = "0.36";
+   version = "0.36";
  
--  src = fetchurl {
--    url = "mirror://sourceforge/liblo/liblo/${finalAttrs.version}/liblo-${finalAttrs.version}.tar.gz";
--    hash = "sha256-msxPflok8zRy6azX5Am3vWgQpG8KHzz+7Ooi1g86rhM=";
-+  src = fetchFromGitHub {
-+    owner = "radarsat1";
-+    repo = "liblo";
-+    tag = finalAttrs.version;
-+    hash = "sha256-qT8DOkSLXWQkTUGmtPRYa/9mOhfQtm/C+5WCouh+i9E=";
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   src = fetchFromGitHub {
+     owner = "radarsat1";
+     repo = "liblo";
+@@ -25,11 +28,11 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = false; # fails 1 out of 3 tests
+ 
+   meta = {
+-    changelog = "https://liblo.sourceforge.net/NEWS.html";
+-    description = "Lightweight library to handle the sending and receiving of messages according to the Open Sound Control (OSC) protocol";
+-    homepage = "https://sourceforge.net/projects/liblo";
+-    license = lib.licenses.gpl2;
+-    maintainers = [ ];
+-    platforms = with lib.platforms; linux ++ darwin;
++    description = "Lightweight library for Open Sound Control (OSC)";
++    homepage = "https://liblo.sourceforge.net/";
++    changelog = "https://github.com/radarsat1/liblo/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.lgpl21Plus;
++    maintainers = with lib.maintainers; [ iamanaws ];
++    platforms = with lib.platforms; unix ++ windows;
    };
- 
-   nativeBuildInputs = [
-+    autoreconfHook
-     doxygen
-   ];
- 
+ })
