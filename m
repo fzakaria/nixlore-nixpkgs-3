@@ -1,41 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rayfish: 0.5.21 -> 0.5.23
-Date: Sat, 19 Dec 2026 09:53:45 +0000
-Message-ID: <604587.patch.d6dabcc1e523@nixpkgs.nixlore.dev>
-In-Reply-To: <604587@nixpkgs.nixlore.dev>
-References: <604587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] nixos/wezterm: init
+Date: Wed, 09 Dec 2026 10:45:46 +0000
+Message-ID: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604587/commits/d6dabcc1e5237db10e13b382d39cc9b2e16eb443
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209104546.14D8L2335XN7hb4BD7hVY0Nj0HYbaZbln8TCDist0pM@z>
+
+## Things done
+- added `/nixos/modules/programs/wezterm.nix` program module
+- added `/nixos/tests/wezterm.nix` tests
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ra/rayfish/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ra/rayfish/package.nix b/pkgs/by-name/ra/rayfish/package.nix
-index b60a1187740e..671ed3fb40b7 100644
---- a/pkgs/by-name/ra/rayfish/package.nix
-+++ b/pkgs/by-name/ra/rayfish/package.nix
-@@ -9,15 +9,15 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rayfish";
--  version = "0.5.21";
-+  version = "0.5.23";
- 
-   src = fetchFromGitHub {
-     owner = "rayfish";
-     repo = "rayfish";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1RjZV8+xTAJQtzdULvx5mD6EwfBgtv/q4beWVVQVfjY=";
-+    hash = "sha256-3/Uzwhvv2gHMepiWRY4cilvOj02d+XDkfUvSutCCaT0=";
-   };
--  cargoHash = "sha256-Vj1ofUVQCPtBFnEGCdU696ASDv7eZihEuvQdEJ9aMD4=";
-+  cargoHash = "sha256-cp0x/byiBrcXvIabZ86Ufa+LThkSLJtSQ0Fk5r62qkA=";
- 
-   __structuredAttrs = true;
-   __darwinAllowLocalNetworking = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/599780
+base-commit: a8b3a7474c2da9e8290f2cfc73fe33dd44c96e1e
