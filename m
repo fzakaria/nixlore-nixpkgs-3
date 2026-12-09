@@ -1,54 +1,101 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt.lxqt-clip: init at 2.5.0
-Date: Wed, 09 Dec 2026 18:05:19 +0000
-Message-ID: <599953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt.lxqt-clip: init at 2.5.0
+Date: Wed, 09 Dec 2026 18:05:20 +0000
+Message-ID: <599953.patch.fa72b3f20552@nixpkgs.nixlore.dev>
+In-Reply-To: <599953@nixpkgs.nixlore.dev>
+References: <599953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599953/commits/fa72b3f20552cae21d7cc95bd985aa9de9a489b9
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209180519.jfTy12eGast6nN2H8SsRCMMZ4irDuwWFxL2MV5SmbwY@z>
-
-https://github.com/lxqt/lxqt-clip
-
-> Lightweight clipboard history applet by LXQt for X11 and Wayland.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599953
-base-commit: ca8e4358f204a2ef189284352d7a8cc7d6692183
+ pkgs/desktops/lxqt/default.nix           |  2 +
+ pkgs/desktops/lxqt/lxqt-clip/default.nix | 55 ++++++++++++++++++++++++
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/desktops/lxqt/lxqt-clip/default.nix
+
+diff --git a/pkgs/desktops/lxqt/default.nix b/pkgs/desktops/lxqt/default.nix
+index f55995fe7307..a89098d7bb4a 100644
+--- a/pkgs/desktops/lxqt/default.nix
++++ b/pkgs/desktops/lxqt/default.nix
+@@ -54,6 +54,7 @@ let
+       qps = callPackage ./qps { };
+       screengrab = callPackage ./screengrab { };
+       qlipper = callPackage ./qlipper { };
++      lxqt-clip = callPackage ./lxqt-clip { };
+       lxqt-archiver = callPackage ./lxqt-archiver { };
+       xdg-desktop-portal-lxqt = callPackage ./xdg-desktop-portal-lxqt { };
+ 
+@@ -107,6 +108,7 @@ let
+         qterminal
+         obconf-qt
+         lximage-qt
++        lxqt-clip
+         lxqt-archiver
+ 
+         ### QtDesktop project
+diff --git a/pkgs/desktops/lxqt/lxqt-clip/default.nix b/pkgs/desktops/lxqt/lxqt-clip/default.nix
+new file mode 100644
+index 000000000000..c92fa9824a24
+--- /dev/null
++++ b/pkgs/desktops/lxqt/lxqt-clip/default.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  kwindowsystem,
++  kguiaddons,
++  liblxqt,
++  libqtxdg,
++  lxqt-build-tools,
++  qtsvg,
++  qttools,
++  qtwayland,
++  wrapQtAppsHook,
++  gitUpdater,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "lxqt-clip";
++  version = "2.5.0";
++
++  src = fetchFromGitHub {
++    owner = "lxqt";
++    repo = "lxqt-clip";
++    tag = finalAttrs.version;
++    hash = "sha256-g+gv4OJhqyUvPcpD7tXR6DovwROCUPB7k7M6HAaRI80=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    lxqt-build-tools
++    qttools
++    wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    kwindowsystem
++    kguiaddons
++    liblxqt
++    libqtxdg
++    qtsvg
++    qtwayland
++  ];
++
++  passthru.updateScript = gitUpdater { };
++
++  meta = {
++    homepage = "https://github.com/lxqt/lxqt-clip";
++    description = "LXQt clipboard history applet";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    mainProgram = "lxqt-clip";
++    teams = [ lib.teams.lxqt ];
++  };
++})
