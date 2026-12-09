@@ -1,31 +1,27 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/doc: added wezterm release notes
-Date: Wed, 09 Dec 2026 10:45:51 +0000
-Message-ID: <599780.patch.04c0dc4a0ab6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/wezterm: init
+Date: Wed, 09 Dec 2026 10:54:33 +0000
+Message-ID: <599780.r6258792634@nixpkgs.nixlore.dev>
 In-Reply-To: <599780@nixpkgs.nixlore.dev>
 References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780/commits/04c0dc4a0ab66148b6cdda976cabf1823e86f457
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#pullrequestreview-6258792634
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209105433.kJdWB5GiXV3epqV66fVR_rdjzua10YDLnRKaskUFl6c@z>
 
----
- nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 2a3ad5109485..021251ee17fa 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -20,6 +20,8 @@
- 
- - [RPCS3](https://rpcs3.net), a PlayStation 3 emulator and debugger. Available as [programs.rpcs3](#opt-programs.rpcs3.enable). It also raises the hard `memlock` limit so RPCS3 can lock the 2 GiB it requests on startup.
- 
-+- [Wezterm](https://wezterm.org/) is a powerful cross-platform terminal emulator and multiplexer written by @wez and implemented in Rust. Available as [programs.wezterm](#opt-programs.wezterm.enable).
-+
- ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
