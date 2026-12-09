@@ -1,15 +1,170 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/24] Merge master into staging-nixos
-Date: Wed, 09 Dec 2026 10:46:06 +0000
-Message-ID: <599780.patch.7647e668f163@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/24] nixos/wezterm: init
+Date: Wed, 09 Dec 2026 10:46:07 +0000
+Message-ID: <599780.patch.5678794501c3@nixpkgs.nixlore.dev>
 In-Reply-To: <599780@nixpkgs.nixlore.dev>
 References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780/commits/7647e668f16324552a57e5a9591baaf086a4c42f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780/commits/5678794501c34e3142a82d608acb63ed2cc136af
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7647e668f16324552a57e5a9591baaf086a4c42f is a merge and has no patch of its own.]
+---
+ nixos/modules/module-list.nix      |   1 +
+ nixos/modules/programs/wezterm.nix | 132 +++++++++++++++++++++++++++++
+ 2 files changed, 133 insertions(+)
+ create mode 100644 nixos/modules/programs/wezterm.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 149e80a60f7a..e4e7728cfa1c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -391,6 +391,7 @@
+   ./programs/wayland/wayfire.nix
+   ./programs/wayland/wayvnc.nix
+   ./programs/weylus.nix
++  ./programs/wezterm.nix
+   ./programs/whois.nix
+   ./programs/winbox.nix
+   ./programs/wireshark.nix
+diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
+new file mode 100644
+index 000000000000..f17f3328dfff
+--- /dev/null
++++ b/nixos/modules/programs/wezterm.nix
+@@ -0,0 +1,132 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.programs.wezterm;
++  toLua = lib.generators.toLua { };
++
++  mkIntOption =
++    description: default:
++    lib.mkOption {
++      inherit default description;
++      type = lib.types.int;
++    };
++
++  mkFullScreen = ''
++    wezterm.on("gui-startup", function(cmd)
++      -- Spawn the initial window/tab/pane
++      local tab, pane, window = wezterm.mux.spawn_window(cmd or {})
++      window:gui_window():perform_action(wezterm.action.ToggleFullScreen, pane)
++    end)
++  '';
++
++  mkStringOption =
++    description: default:
++    lib.mkOption {
++      default = default;
++      example = "udo";
++      description = description;
++      type = lib.types.str;
++    };
++
++  settings = {
++    enable_scroll_bar = cfg.scrollBar.enable;
++    min_scroll_bar_height = cfg.scrollBar.minHeight;
++    color_scheme = cfg.colorScheme;
++    font_size = cfg.fontSize;
++  }
++  // cfg.settings;
++in
++{
++
++  options.programs.wezterm = lib.mkOption {
++    default = { };
++    description = "wezterm, a GPU-accelerated cross-platform terminal emulator";
++    type = lib.types.submodule {
++      options = {
++
++        colorScheme = mkStringOption "the used color_scheme" "FunForrest";
++
++        enable = lib.mkEnableOption "wezterm, a GPU-accelerated cross-platform terminal emulator";
++
++        package = lib.mkPackageOption pkgs "wezterm" { };
++
++        fontSize = mkIntOption "wezterms font_size" 10;
++
++        fullScreen = lib.mkEnableOption "fullscreen on startup";
++
++        scrollBar = lib.mkOption {
++          default = { };
++          description = "Scroll bar specific options.";
++          type = lib.types.submodule {
++            options = {
++              enable = lib.mkEnableOption "Whether to enable the scroll bar.";
++
++              minHeight = mkStringOption ''Controls the minimum size of the scroll bar "thumb".'' "2cell" // {
++                example = "2cell";
++              };
++            };
++          };
++        };
++
++        settings = lib.mkOption {
++          type = lib.types.attrsOf lib.types.anything;
++          default = { };
++          example = {
++            font_size = 10;
++            color_scheme = "FunForrest";
++            window_background_image_hsb = {
++              brightness = 0.1;
++              hue = 1.0;
++              saturation = 1.0;
++            };
++          };
++          description = ''
++            Configuration options written to the system-wide wezterm configuration.
++            Each attribute is assigned to the wezterm config builder.
++            See <https://wezterm.org/config/lua/config/index.html> for available options.
++          '';
++        };
++
++        extraConfig = lib.mkOption {
++          type = lib.types.lines;
++          default = "";
++          example = ''
++            wezterm.on("gui-startup", function(cmd)
++              local tab, pane, window = wezterm.mux.spawn_window(cmd or {})
++              window:gui_window():maximize()
++            end)
++          '';
++          description = ''
++            Extra Lua code appended to the system-wide wezterm configuration before
++            `return config`.
++          '';
++        };
++
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++
++    environment.etc."xdg/wezterm/wezterm.lua".text = ''
++      -- Generated by NixOS
++      local wezterm = require("wezterm")
++      local config = wezterm.config_builder()
++
++      ${lib.concatStringsSep "\n" (
++        lib.mapAttrsToList (name: value: "config[${builtins.toJSON name}] = ${toLua value}") settings
++      )}
++      ${lib.optionalString cfg.fullScreen mkFullScreen}
++      ${cfg.extraConfig}
++      return config
++    '';
++  };
++
++  meta.maintainers = [ lib.maintainers.guelakais ];
++}
