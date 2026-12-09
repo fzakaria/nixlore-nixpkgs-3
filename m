@@ -1,34 +1,50 @@
-From: "Karolis Stasaitis" <contact@karstx.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scopehal-apps: darwin build fix
-Date: Thu, 31 Dec 2026 19:47:07 +0000
-Message-ID: <609931.patch.09b504ec012d@nixpkgs.nixlore.dev>
-In-Reply-To: <609931@nixpkgs.nixlore.dev>
-References: <609931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvm: doesn't depend on psutil
+Date: Wed, 09 Dec 2026 18:42:58 +0000
+Message-ID: <599967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609931/commits/09b504ec012dcec9d7b8a8057a428f8c013dcefd
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599967
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209184258.IpxiAsIZh9ABFDysFVzzvMaEzPxUh9AqvU-pu8paYas@z>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/sc/scopehal-apps/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/sc/scopehal-apps/package.nix b/pkgs/by-name/sc/scopehal-apps/package.nix
-index ecc9c9a8f7ec..b9b5ddcf65b5 100644
---- a/pkgs/by-name/sc/scopehal-apps/package.nix
-+++ b/pkgs/by-name/sc/scopehal-apps/package.nix
-@@ -86,6 +86,11 @@ stdenv.mkDerivation {
-     "-DNGSCOPECLIENT_PACKAGE_VERSION_LONG=v${version}-0"
-   ];
- 
-+  env = lib.optionalAttrs stdenv.cc.isClang {
-+    # vendored imgui reads g_FunctionsLoaded only in asserts, which release builds compile out
-+    NIX_CFLAGS_COMPILE = "-Wno-error=unused-but-set-global";
-+  };
-+
-   patches = [
-     ./remove-required-lsb-release.patch
-   ]
+GitHub: https://github.com/NixOS/nixpkgs/pull/599967
+base-commit: 921dfaf6e42b641df0c46202eabe187006c74390
