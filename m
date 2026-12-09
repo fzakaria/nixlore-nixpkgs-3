@@ -1,51 +1,36 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] liblo: clean up packaging and adopt
-Date: Wed, 09 Dec 2026 03:06:28 +0000
-Message-ID: <599679.patch.cc53d7b38d35@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] liblo: enable checks
+Date: Wed, 09 Dec 2026 03:06:29 +0000
+Message-ID: <599679.patch.e2c0ad685362@nixpkgs.nixlore.dev>
 In-Reply-To: <599679@nixpkgs.nixlore.dev>
 References: <599679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599679/commits/cc53d7b38d35362acc2c60de638f587cd7800947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599679/commits/e2c0ad685362e27b468b7212770672b87c4fea7a
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Disable the multicast test so the suite can run in the build sandbox.
+
 Assisted-by: Codex (GPT-6.2-Sol)
 ---
- pkgs/by-name/li/liblo/package.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/by-name/li/liblo/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/li/liblo/package.nix b/pkgs/by-name/li/liblo/package.nix
-index cfe4ba4f5147..28d999b7d966 100644
+index 28d999b7d966..a74273120c07 100644
 --- a/pkgs/by-name/li/liblo/package.nix
 +++ b/pkgs/by-name/li/liblo/package.nix
-@@ -10,6 +10,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "liblo";
-   version = "0.36";
+@@ -25,7 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
+     doxygen
+   ];
  
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchFromGitHub {
-     owner = "radarsat1";
-     repo = "liblo";
-@@ -25,11 +28,11 @@ stdenv.mkDerivation (finalAttrs: {
-   doCheck = false; # fails 1 out of 3 tests
+-  doCheck = false; # fails 1 out of 3 tests
++  # The multicast test fails in the build sandbox.
++  configureFlags = [ "--disable-network-tests" ];
++  doCheck = true;
  
    meta = {
--    changelog = "https://liblo.sourceforge.net/NEWS.html";
--    description = "Lightweight library to handle the sending and receiving of messages according to the Open Sound Control (OSC) protocol";
--    homepage = "https://sourceforge.net/projects/liblo";
--    license = lib.licenses.gpl2;
--    maintainers = [ ];
--    platforms = with lib.platforms; linux ++ darwin;
-+    description = "Lightweight library for Open Sound Control (OSC)";
-+    homepage = "https://liblo.sourceforge.net/";
-+    changelog = "https://github.com/radarsat1/liblo/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.lgpl21Plus;
-+    maintainers = with lib.maintainers; [ iamanaws ];
-+    platforms = with lib.platforms; unix ++ windows;
-   };
- })
+     description = "Lightweight library for Open Sound Control (OSC)";
