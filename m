@@ -1,132 +1,114 @@
 From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.kovidgoyal-langtool: init at 1.3.0
-Date: Wed, 09 Dec 2026 06:20:43 +0000
-Message-ID: <599705.patch.5c93a8888a79@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] calibre: 9.17.0 -> 9.19.0
+Date: Wed, 09 Dec 2026 06:20:44 +0000
+Message-ID: <599705.patch.6d9d204ea5aa@nixpkgs.nixlore.dev>
 In-Reply-To: <599705@nixpkgs.nixlore.dev>
 References: <599705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599705/commits/5c93a8888a7999d1086f87240a25beb855ab7f80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599705/commits/6d9d204ea5aac24fb2e474eb51b21dcb597e84a4
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A new dependent of calibre
-
-Co-Authored-By: Vegard Bieker Matthey <VegardMatthey@protonmail.com>
+Add new dependency, refactor to use fetchDebianPatch, explicitly note what the
+extra number in the debian tag is, and use python3Packages now that 3.14 is the
+default
 ---
- .../kovidgoyal-langtool/default.nix           | 90 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 92 insertions(+)
- create mode 100644 pkgs/development/python-modules/kovidgoyal-langtool/default.nix
+ pkgs/by-name/ca/calibre/package.nix | 37 +++++++++++++++++------------
+ 1 file changed, 22 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/kovidgoyal-langtool/default.nix b/pkgs/development/python-modules/kovidgoyal-langtool/default.nix
-new file mode 100644
-index 000000000000..ccd0fe519c32
---- /dev/null
-+++ b/pkgs/development/python-modules/kovidgoyal-langtool/default.nix
-@@ -0,0 +1,90 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  fetchMavenArtifact,
-+
-+  setuptools,
-+  writableTmpDirAsHomeHook,
-+  languagetool,
-+  unzip,
-+  lxml,
-+  regex,
-+  pytestCheckHook,
-+  pytest-xdist,
-+}:
-+
-+let
-+  catalan-pos-dict = fetchMavenArtifact {
-+    groupId = "org.softcatala";
-+    artifactId = "catalan-pos-dict";
-+    version = "3.3";
-+    hash = "sha256-5fMqrdGFLo5EKBBhHYmQbAY2mpTSpiwaFC6z6PW9ovE=";
-+  };
-+in
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "kovidgoyal-langtool";
-+  version = "1.3.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "kovidgoyal";
-+    repo = "langtool";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-wtPn0zhXjzNCFkvzztJhyX2Ymhuef+N04aeFrSEM5t0=";
-+  };
-+
-+  # Causes it to actually fail if it doesn't build the static rule tables, which are
-+  # required for calibre, and speeds things up by 2x apparently
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail \
-+        "env=dict(os.environ, PYTHONHASHSEED='0'))" \
-+        "env=dict(os.environ, PYTHONHASHSEED='0'), check=True)"
+diff --git a/pkgs/by-name/ca/calibre/package.nix b/pkgs/by-name/ca/calibre/package.nix
+index 9586d3b82814..4dfc4a6c462c 100644
+--- a/pkgs/by-name/ca/calibre/package.nix
++++ b/pkgs/by-name/ca/calibre/package.nix
+@@ -4,7 +4,7 @@
+   fetchurl,
+   cmake,
+   espeak-ng,
+-  fetchpatch,
++  fetchDebianPatch,
+   ffmpeg,
+   fontconfig,
+   hunspell,
+@@ -28,7 +28,7 @@
+   pkg-config,
+   podofo,
+   poppler-utils,
+-  python314Packages,
++  python3Packages,
+   qt6,
+   speechd-minimal,
+   sqlite,
+@@ -39,36 +39,36 @@
+   speechSupport ? true,
+   unrarSupport ? false,
+ }:
+-let
+-  python3Packages = python314Packages; # Calibre 9.0+ requires python3.14+
+-in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "calibre";
+-  version = "9.17.0";
++  version = "9.19.0";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+   src = fetchurl {
+     url = "https://download.calibre-ebook.com/${finalAttrs.version}/calibre-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-B1B+qKzl+KD3aME6/beZrWhaY2wc29ixEWLdtBl0O+U=";
++    hash = "sha256-FeTk4w4W/tDCquilndU2y5Bkizd4n1ABG6sdGJd5b/8=";
+   };
+ 
+   patches =
+     let
+-      debian-source = "ds+_1.1.2-1";
+-      debian-tag = "${finalAttrs.version}+${debian-source}";
++      version = "${finalAttrs.version}+ds+~${podofo.version}";
++      debianRevision = "3";
+     in
+     [
+       #  allow for plugin update check, but no calibre version check
+-      (fetchpatch {
+-        name = "0001-only-plugin-update-${debian-tag}.patch";
+-        url = "https://github.com/debian-calibre/calibre/raw/refs/tags/debian/${debian-tag}/debian/patches/0001-only-plugin-update.patch";
++      (fetchDebianPatch {
++        inherit (finalAttrs) pname;
++        inherit version debianRevision;
++        patch = "0001-only-plugin-update.patch";
+         hash = "sha256-2QhNf9CBxvoMiK9ZqBWnA/zdcIYpY+HGG0uguUZbinw=";
+       })
+-      (fetchpatch {
+-        name = "0007-Hardening-Qt-code-${debian-tag}.patch";
+-        url = "https://github.com/debian-calibre/calibre/raw/refs/tags/debian/${debian-tag}/debian/patches/hardening/0007-Hardening-Qt-code.patch";
++      (fetchDebianPatch {
++        inherit (finalAttrs) pname;
++        inherit version debianRevision;
++        patch = "hardening/0007-Hardening-Qt-code.patch";
++        name = "0007-Hardening-Qt-code.patch";
+         hash = "sha256-IMrk//WCn3rvriBuivnYrurRdLc7R7XBCpaWgHmMcHY=";
+       })
+     ];
+@@ -170,6 +170,7 @@ stdenv.mkDerivation (finalAttrs: {
+         jeepney
+         pycryptodome
+         xxhash
++        kovidgoyal-langtool
+         # the following are distributed with calibre, but we use upstream instead
+         odfpy
+       ]
+@@ -207,6 +208,12 @@ stdenv.mkDerivation (finalAttrs: {
+     PIPER_TTS_DIR = "${lib.getBin piper-tts}/bin";
+   };
+ 
++  buildPhase = ''
++    runHook preBuild
++    python setup.py build
++    runHook postBuild
 +  '';
 +
-+  # Get catalan and german extra dictionary files needed to build static rule tables
-+  preBuild = ''
-+    mkdir -p $HOME/.cache/langtool/dictionaries-v1/jars
-+    cp -r ${languagetool}/share/org/languagetool/resource/* $HOME/.cache/langtool/dictionaries-v1/
-+    chmod -R +w $HOME/.cache/langtool/dictionaries-v1/ca
-+    unzip -n ${catalan-pos-dict.jar} -d $TMP/catalan-pos-dict
-+    cp -r $TMP/catalan-pos-dict/org/languagetool/resource/* $HOME/.cache/langtool/dictionaries-v1/
-+  '';
-+
-+  build-system = [ setuptools ];
-+  nativeBuildInputs = [
-+    writableTmpDirAsHomeHook
-+    languagetool
-+    unzip
-+  ];
-+
-+  dependencies = [
-+    lxml
-+    regex
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-xdist
-+  ];
-+
-+  disabledTests = [
-+    # Both of these tests look for extra files in the cache. We gather a minimum set of files
-+    # needed for compilation in the cache, but not an entire cache to allow testing of all languages
-+    "test_same_results_with_and_without_cache"
-+    "test_java_rules"
-+  ];
-+
-+  meta = {
-+    homepage = "https://pypi.org/project/kovidgoyal-langtool";
-+    changelog = "https://github.com/kovidgoyal/langtool/releases/tag/v${finalAttrs.version}";
-+    description = "Grammar and style checking based on LanguageTool rules, ported to Python with a C extension";
-+    license = lib.licenses.lgpl21Plus;
-+    maintainers = with lib.maintainers; [
-+      sempiternal-aurora
-+      ar4m1s
-+    ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 02eb2203c948..755946907b5d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9491,6 +9491,8 @@ self: super: with self; {
+   installPhase = ''
+     runHook preInstall
  
-   kotsu = callPackage ../development/python-modules/kotsu { };
- 
-+  kovidgoyal-langtool = callPackage ../development/python-modules/kovidgoyal-langtool { };
-+
-   krakenex = callPackage ../development/python-modules/krakenex { };
- 
-   krb5 = callPackage ../development/python-modules/krb5 { krb5-c = pkgs.krb5; };
