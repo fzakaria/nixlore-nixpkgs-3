@@ -1,64 +1,66 @@
-From: "Xitonight" <Xitonight@users.noreply.github.com>
+From: "Xitonight" <xitonight@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sesh: 2.34.0 -> 2.38.0
-Date: Wed, 09 Dec 2026 23:23:23 +0000
-Message-ID: <600090@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sesh: 2.34.0 -> 2.38.0
+Date: Wed, 09 Dec 2026 23:23:25 +0000
+Message-ID: <600090.patch.864b10b7f1b5@nixpkgs.nixlore.dev>
+In-Reply-To: <600090@nixpkgs.nixlore.dev>
+References: <600090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600090/commits/864b10b7f1b56ed4482563e6d5cfd0a82e6ae5a2
 X-GitHub-Login: Xitonight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209232323.pg4JNFE3oyHymcaTEKnq3m0tQC65tc7790GVuYsg-9o@z>
-
-Bump `sesh` from 2.34.0 to 2.37.0 and add myself (`xitonight`) to `meta.maintainers`.
-
-- Changelogs:
-  - [v2.37.0](https://github.com/joshmedeski/sesh/releases/tag/v2.37.0)
-  - [v2.36.0](https://github.com/joshmedeski/sesh/releases/tag/v2.36.0)
-  - [v2.35.0](https://github.com/joshmedeski/sesh/releases/tag/v2.35.0)
-- Diff: https://github.com/joshmedeski/sesh/compare/v2.34.0...v2.37.0
-
-### Key changes between 2.34.0 and 2.37.0:
-- **v2.37.0**:
-  - Custom session sources via `[[source]]` blocks in `sesh.toml`
-  - Update notices in picker/version (automatically disabled on Nix installations)
-  - `tmuxinator` converted into a built-in source
-  - Validation for `default_sources` and config error improvements
-  - Fix for quoted links in `sesh url`
-- **v2.36.0**:
-  - `--kill-current` (`-k`) to kill and replace session on switch
-  - `sesh kill <name>` to kill active multiplexer sessions
-  - Multi-host and window support for Rex
-  - Quick number jumps (`1`-`9`) and bare domain detection in `sesh url`
-  - Preserved dots in tmux 3.7+ session names
-- **v2.35.0**:
-  - Multiplexer abstraction with support for Herdr and Rex backends alongside tmux
-  - `sesh url` command to open links found in the current pane
-  - Jujutsu (`.jj`) workspace support
-  - Worktree enhancements (GitLab/forge support, clipboard connection, run commands in new window)
-  - `--background` creation flag for headless/scripted usage
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600090
-base-commit: b110632d8bb77c51adb0b78d317ce5c23e9a991a
+ pkgs/by-name/se/sesh/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/se/sesh/package.nix b/pkgs/by-name/se/sesh/package.nix
+index bcf6d35c76ba..2caca641b5d0 100644
+--- a/pkgs/by-name/se/sesh/package.nix
++++ b/pkgs/by-name/se/sesh/package.nix
+@@ -8,7 +8,7 @@
+ }:
+ buildGo127Module (finalAttrs: {
+   pname = "sesh";
+-  version = "2.34.0";
++  version = "2.38.0";
+   __structuredAttrs = true;
+ 
+   nativeBuildInputs = [
+@@ -20,7 +20,7 @@ buildGo127Module (finalAttrs: {
+     owner = "joshmedeski";
+     repo = "sesh";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-wuG+vcHrMXkHqUUBQrQ5F+DcpszfX/1c+0fHzYe8t/w=";
++    hash = "sha256-mcZzY8fTAAZvb7v3Z6Qj5gmK5KLWLZfykTp1tM/KEMg=";
+   };
+ 
+   # NOTE: prevent crash when getting vendor deps/hash
+@@ -32,7 +32,7 @@ buildGo127Module (finalAttrs: {
+     mockery
+   '';
+ 
+-  vendorHash = "sha256-8CMqOlq3rAXPpzABxd2pp2DhMOvKAN+jHVZ2bLZUN0w=";
++  vendorHash = "sha256-l7q2N97OYcb8ycUzyt2R40Tg6DXE1SQwjydUOlOgRZo=";
+ 
+   ldflags = [
+     "-s"
+@@ -45,7 +45,7 @@ buildGo127Module (finalAttrs: {
+   doInstallCheck = true;
+ 
+   meta = {
+-    description = "Smart session manager for the terminal";
++    description = "Smart multiplexer session manager";
+     homepage = "https://github.com/joshmedeski/sesh";
+     changelog = "https://github.com/joshmedeski/sesh/releases/tag/${finalAttrs.src.rev}";
+     license = lib.licenses.mit;
+@@ -53,6 +53,7 @@ buildGo127Module (finalAttrs: {
+       gwg313
+       randomdude
+       t-monaghan
++      xitonight
+     ];
+     mainProgram = "sesh";
+   };
