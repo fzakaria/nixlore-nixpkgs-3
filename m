@@ -1,33 +1,170 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] linux/common-config: allow drm_log
-Date: Wed, 09 Dec 2026 10:45:48 +0000
-Message-ID: <599780.patch.98bc48821083@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos/wezterm: init
+Date: Wed, 09 Dec 2026 10:45:49 +0000
+Message-ID: <599780.patch.f75ea9fc1ec0@nixpkgs.nixlore.dev>
 In-Reply-To: <599780@nixpkgs.nixlore.dev>
 References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780/commits/98bc48821083896ccd7aef19ad3144dfd175bf59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780/commits/f75ea9fc1ec01ca4393adf2b9e4eaf3ee198440b
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added in 6.14 https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id=f7b42442c4ac142ab5e261858cec48eb6c9c1567
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ nixos/modules/module-list.nix      |   1 +
+ nixos/modules/programs/wezterm.nix | 132 +++++++++++++++++++++++++++++
+ 2 files changed, 133 insertions(+)
+ create mode 100644 nixos/modules/programs/wezterm.nix
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 133d4a7c4b50..810e5e1c96f5 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -507,6 +507,9 @@ let
-         AGP = lib.mkIf (with stdenv.hostPlatform; isPower || isx86) yes;
-         DRM = yes;
- 
-+        # Allow usage of DRM_Log
-+        DRM_CLIENT_LOG = whenAtLeast "6.14" yes;
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 34952319ab8b..4a2fc866086f 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -391,6 +391,7 @@
+   ./programs/wayland/wayfire.nix
+   ./programs/wayland/wayvnc.nix
+   ./programs/weylus.nix
++  ./programs/wezterm.nix
+   ./programs/whois.nix
+   ./programs/winbox.nix
+   ./programs/wireshark.nix
+diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
+new file mode 100644
+index 000000000000..f17f3328dfff
+--- /dev/null
++++ b/nixos/modules/programs/wezterm.nix
+@@ -0,0 +1,132 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
 +
-         DRM_LEGACY = whenOlder "6.8" no;
- 
-         # Must be the same as CONFIG_DRM
++let
++  cfg = config.programs.wezterm;
++  toLua = lib.generators.toLua { };
++
++  mkIntOption =
++    description: default:
++    lib.mkOption {
++      inherit default description;
++      type = lib.types.int;
++    };
++
++  mkFullScreen = ''
++    wezterm.on("gui-startup", function(cmd)
++      -- Spawn the initial window/tab/pane
++      local tab, pane, window = wezterm.mux.spawn_window(cmd or {})
++      window:gui_window():perform_action(wezterm.action.ToggleFullScreen, pane)
++    end)
++  '';
++
++  mkStringOption =
++    description: default:
++    lib.mkOption {
++      default = default;
++      example = "udo";
++      description = description;
++      type = lib.types.str;
++    };
++
++  settings = {
++    enable_scroll_bar = cfg.scrollBar.enable;
++    min_scroll_bar_height = cfg.scrollBar.minHeight;
++    color_scheme = cfg.colorScheme;
++    font_size = cfg.fontSize;
++  }
++  // cfg.settings;
++in
++{
++
++  options.programs.wezterm = lib.mkOption {
++    default = { };
++    description = "wezterm, a GPU-accelerated cross-platform terminal emulator";
++    type = lib.types.submodule {
++      options = {
++
++        colorScheme = mkStringOption "the used color_scheme" "FunForrest";
++
++        enable = lib.mkEnableOption "wezterm, a GPU-accelerated cross-platform terminal emulator";
++
++        package = lib.mkPackageOption pkgs "wezterm" { };
++
++        fontSize = mkIntOption "wezterms font_size" 10;
++
++        fullScreen = lib.mkEnableOption "fullscreen on startup";
++
++        scrollBar = lib.mkOption {
++          default = { };
++          description = "Scroll bar specific options.";
++          type = lib.types.submodule {
++            options = {
++              enable = lib.mkEnableOption "Whether to enable the scroll bar.";
++
++              minHeight = mkStringOption ''Controls the minimum size of the scroll bar "thumb".'' "2cell" // {
++                example = "2cell";
++              };
++            };
++          };
++        };
++
++        settings = lib.mkOption {
++          type = lib.types.attrsOf lib.types.anything;
++          default = { };
++          example = {
++            font_size = 10;
++            color_scheme = "FunForrest";
++            window_background_image_hsb = {
++              brightness = 0.1;
++              hue = 1.0;
++              saturation = 1.0;
++            };
++          };
++          description = ''
++            Configuration options written to the system-wide wezterm configuration.
++            Each attribute is assigned to the wezterm config builder.
++            See <https://wezterm.org/config/lua/config/index.html> for available options.
++          '';
++        };
++
++        extraConfig = lib.mkOption {
++          type = lib.types.lines;
++          default = "";
++          example = ''
++            wezterm.on("gui-startup", function(cmd)
++              local tab, pane, window = wezterm.mux.spawn_window(cmd or {})
++              window:gui_window():maximize()
++            end)
++          '';
++          description = ''
++            Extra Lua code appended to the system-wide wezterm configuration before
++            `return config`.
++          '';
++        };
++
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++
++    environment.etc."xdg/wezterm/wezterm.lua".text = ''
++      -- Generated by NixOS
++      local wezterm = require("wezterm")
++      local config = wezterm.config_builder()
++
++      ${lib.concatStringsSep "\n" (
++        lib.mapAttrsToList (name: value: "config[${builtins.toJSON name}] = ${toLua value}") settings
++      )}
++      ${lib.optionalString cfg.fullScreen mkFullScreen}
++      ${cfg.extraConfig}
++      return config
++    '';
++  };
++
++  meta.maintainers = [ lib.maintainers.guelakais ];
++}
