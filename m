@@ -1,52 +1,44 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/wezterm: init
-Date: Wed, 09 Dec 2026 10:45:46 +0000
-Message-ID: <599780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/plymouth: don't create empty emergency.service unit
+Date: Wed, 09 Dec 2026 10:45:47 +0000
+Message-ID: <599780.patch.8af1aa97d811@nixpkgs.nixlore.dev>
+In-Reply-To: <599780@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780/commits/8af1aa97d811b4e8fc77861c61760a22039290c0
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209104546.sFWbpc21pwRky4mGjlbwk4g_0tx2U4ul1YFbffyp29o@z>
 
-## Things done
-- added `/nixos/modules/programs/wezterm.nix` program module
-- added `/nixos/tests/wezterm.nix` tests
+emergency.service: Service has no ExecStart=, ExecStop=, or SuccessAction=. Refusing.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Failed to verify systemd configuration.
+You can disable this check using `systemd.verifyDefaultTarget`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599780
-base-commit: 6d9d4a7c04d502a9c4ca6432f335b5f7bacbde90
+ nixos/modules/system/boot/plymouth.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
+index 6a7772b64404..79ae53c49c9a 100644
+--- a/nixos/modules/system/boot/plymouth.nix
++++ b/nixos/modules/system/boot/plymouth.nix
+@@ -81,7 +81,7 @@ let
+     fi
+   '';
+ 
+-  # 'emergency.serivce' and 'rescue.service' have
++  # 'emergency.service' and 'rescue.service' have
+   # 'ExecStartPre=-plymouth quit --wait', but 'plymouth' is not on
+   # their 'ExecSearchPath'. We could set 'ExecSearchPath', but it
+   # overrides 'DefaultEnvironment=PATH=...', which is trouble for the
+@@ -224,7 +224,7 @@ in
+     systemd.services.plymouth-start.restartIfChanged = false;
+ 
+     systemd.services.rescue = preStartQuitFixup;
+-    systemd.services.emergency = preStartQuitFixup;
++    systemd.services.emergency = lib.mkIf config.systemd.enableEmergencyMode preStartQuitFixup;
+ 
+     boot.initrd.systemd = {
+       extraBin.plymouth = getExe' cfg.package "plymouth"; # for the recovery shell
