@@ -1,52 +1,80 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/wezterm: init
-Date: Wed, 09 Dec 2026 10:45:46 +0000
-Message-ID: <599780@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/wezterm: init
+Date: Wed, 09 Dec 2026 10:45:48 +0000
+Message-ID: <599780.patch.19758ac500bc@nixpkgs.nixlore.dev>
+In-Reply-To: <599780@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780/commits/19758ac500bc9c0d1e3e18012781790c2e4aa790
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209104546.mCRV3MG_3KIyburHHTGruGFnMopkmJFLGR5AUwmXJsA@z>
-
-## Things done
-- added `/nixos/modules/programs/wezterm.nix` program module
-- added `/nixos/tests/wezterm.nix` tests
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599780
-base-commit: c07e0e3f01bc17f8be24dc6bb4a783472827aa70
+ nixos/modules/module-list.nix      |  1 +
+ nixos/modules/programs/wezterm.nix | 42 ++++++++++++++++++++++++++++++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 nixos/modules/programs/wezterm.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 34952319ab8b..4a2fc866086f 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -391,6 +391,7 @@
+   ./programs/wayland/wayfire.nix
+   ./programs/wayland/wayvnc.nix
+   ./programs/weylus.nix
++  ./programs/wezterm.nix
+   ./programs/whois.nix
+   ./programs/winbox.nix
+   ./programs/wireshark.nix
+diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
+new file mode 100644
+index 000000000000..ee57675deed9
+--- /dev/null
++++ b/nixos/modules/programs/wezterm.nix
+@@ -0,0 +1,42 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++let
++  cfg = config.programs.wezterm;
++  weztermLib = import ../../../pkgs/by-name/we/wezterm/lib.nix { inherit lib; };
++in
++{
++  options.programs.wezterm = lib.mkOption {
++    default = { };
++    description = "wezterm, a GPU-accelerated cross-platform terminal emulator";
++    type = weztermLib.weztermOptions;
++  };
++
++  config = lib.mkMerge [
++    {
++      programs.wezterm.package = lib.mkDefault pkgs.wezterm;
++    }
++    (lib.mkIf cfg.enable {
++      environment.systemPackages = [ cfg.package ];
++
++      environment.etc."xdg/wezterm/wezterm.lua".text = weztermLib.mkWeztermConfig {
++        settings = weztermLib.mkSettings cfg;
++        fullScreen = cfg.fullScreen;
++        extraConfig = cfg.extraConfig;
++      };
++
++      system.services.wezterm-mux-server = lib.mkIf cfg.enableMuxServer {
++        imports = [ pkgs.wezterm.services.default ];
++        wezterm.package = cfg.package;
++      };
++    })
++  ];
++
++  meta = {
++    maintainers = [ lib.maintainers.guelakais ];
++    buildDocsInSandbox = false;
++  };
++}
