@@ -1,33 +1,20 @@
 From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] mkMautrixBridge: init
-Date: Thu, 10 Dec 2026 03:41:48 +0000
-Message-ID: <600133.c7574193586@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 03:41:50 +0000
+Message-ID: <600133.r6273330772@nixpkgs.nixlore.dev>
 In-Reply-To: <600133@nixpkgs.nixlore.dev>
 References: <600133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#issuecomment-7574193586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#pullrequestreview-6273330772
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210034148.8OOluEAwWjtSYNaCFxRS1N-0STfIZh6mYpi80ivvzDE@z>
+Message-ID: <20261210034150.EGFRIJ93Ypkcp-3Urrf9GC7YcvHXQ0b6QRx2w_JRsxA@z>
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM besides the docs note. Probably best to hear more from someone with more expertise with extendMkDerivation.
 
-Command: `nixpkgs-review pr 600133`
-Commit: `305940fe8785123084dfbb947b896fd975f48cdf`
-
----
-### `aarch64-darwin`
-
-  ✅ 6 packages built:
-
-- mautrix-gmessages
-- mautrix-meta
-- mautrix-slack
-- mautrix-whatsapp
-- mautrix-signal
-- nixpkgs-manual
+Reviewed-by: thetayloredman <thetayloredman@users.noreply.github.com>
