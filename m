@@ -1,54 +1,86 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] mkMautrixBridge: init
-Date: Thu, 10 Dec 2026 02:55:46 +0000
-Message-ID: <600133@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] mautrix-signal: use mkMautrixBridge
+Date: Thu, 10 Dec 2026 02:55:50 +0000
+Message-ID: <600133.patch.21536a1b2407@nixpkgs.nixlore.dev>
+In-Reply-To: <600133@nixpkgs.nixlore.dev>
+References: <600133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133/commits/21536a1b2407126e26d1362c4fb525e8b611405f
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210025546.Ox9zDnOskgaEg7LwBUhyYu-p0e19gqj0H2h4_4RHkSg@z>
 
-Add a build helper for Go mautrix bridges built on bridgev2. It fetches the source from github.com/mautrix, choosing libolm or goolm, embedding the release tag, a version check, the update script and common meta attributes.
-
-adds the helper to all current bridgev2 bridges
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+The binary is now linked with -s -w like the other bridges, and the package gains an update script.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600133
-base-commit: 2ea320707c4a14a7b49c01a6a77c77ff9f2af1a9
+ pkgs/by-name/ma/mautrix-signal/package.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mautrix-signal/package.nix b/pkgs/by-name/ma/mautrix-signal/package.nix
+index 6d477e26dc1f..eea2be7ff9e1 100644
+--- a/pkgs/by-name/ma/mautrix-signal/package.nix
++++ b/pkgs/by-name/ma/mautrix-signal/package.nix
+@@ -1,17 +1,20 @@
+ {
+   lib,
+   stdenv,
+-  buildGoModule,
+   fetchFromGitHub,
++  mkMautrixBridge,
+   libsignal-ffi,
+   zlib,
+-  versionCheckHook,
++  # Use goolm, the pure-Go implementation of the Olm protocol, for end-to-end
++  # encryption. goolm is the default upstream since December 2026; set this to
++  # false to use libolm instead.
++  withGoolm ? true,
+ }:
+ 
+ let
+   cppStdLib = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
+ in
+-buildGoModule (finalAttrs: {
++mkMautrixBridge (finalAttrs: {
+   pname = "mautrix-signal";
+   version = "26.12";
+   tag = "v0.2612.0";
+@@ -23,15 +26,16 @@ buildGoModule (finalAttrs: {
+     hash = "sha256-aJYdf83/r3vX4Nmc5U6LfeZtggXzq0ohBhLOkQDTVnc=";
+   };
+ 
+-  buildInputs = [
+-    stdenv.cc.cc.lib
++  buildInputs = (lib.optional withGoolm stdenv.cc.cc.lib) ++ [
+     # must match the version used in https://github.com/mautrix/signal/tree/main/pkg/libsignalgo
+     # see https://github.com/mautrix/signal/issues/401
+     libsignal-ffi
+     zlib
+   ];
+ 
+-  env.CGO_LDFLAGS = toString [ cppStdLib ];
++  env = lib.optionalAttrs withGoolm {
++    CGO_LDFLAGS = toString [ cppStdLib ];
++  };
+ 
+   vendorHash = "sha256-/mpB28RxsxtQqOB+5PlPV4/6QLLVdIGaTIows5RL2OM=";
+ 
+@@ -50,11 +54,7 @@ buildGoModule (finalAttrs: {
+     unset LD_LIBRARY_PATH
+   '';
+ 
+-  doInstallCheck = true;
+-  nativeInstallCheckInputs = [ versionCheckHook ];
+-
+   meta = {
+-    homepage = "https://github.com/mautrix/signal";
+     description = "Matrix-Signal puppeting bridge";
+     license = lib.licenses.agpl3Plus;
+     maintainers = with lib.maintainers; [
+@@ -63,6 +63,5 @@ buildGoModule (finalAttrs: {
+       SchweGELBin
+       logn
+     ];
+-    mainProgram = "mautrix-signal";
+   };
+ })
