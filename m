@@ -1,69 +1,57 @@
 From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] mautrix-slack: use mkMautrixBridge
-Date: Thu, 10 Dec 2026 02:55:51 +0000
-Message-ID: <600133.patch.e0ca8379525f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] mautrix-whatsapp: use mkMautrixBridge
+Date: Thu, 10 Dec 2026 02:55:52 +0000
+Message-ID: <600133.patch.e1c53e8ca41a@nixpkgs.nixlore.dev>
 In-Reply-To: <600133@nixpkgs.nixlore.dev>
 References: <600133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133/commits/e0ca8379525f7d17890b64ca4c1e024605cadd86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133/commits/e1c53e8ca41aea93a84b2b312e4be5331fcc4e4e
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop passthru.tests.version, which duplicated the existing versionCheckHook.
+The version is now checked with versionCheckHook instead of passthru.tests.version.
 ---
- pkgs/by-name/ma/mautrix-slack/package.nix | 46 +++++------------------
- 1 file changed, 10 insertions(+), 36 deletions(-)
+ pkgs/by-name/ma/mautrix-whatsapp/package.nix | 38 +++++---------------
+ 1 file changed, 8 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mautrix-slack/package.nix b/pkgs/by-name/ma/mautrix-slack/package.nix
-index ceceaa56f900..90c040718264 100644
---- a/pkgs/by-name/ma/mautrix-slack/package.nix
-+++ b/pkgs/by-name/ma/mautrix-slack/package.nix
-@@ -1,61 +1,35 @@
+diff --git a/pkgs/by-name/ma/mautrix-whatsapp/package.nix b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
+index f8e06b3b4c51..634f2e8a4d7b 100644
+--- a/pkgs/by-name/ma/mautrix-whatsapp/package.nix
++++ b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
+@@ -1,43 +1,22 @@
  {
    lib,
+-  nix-update-script,
 -  buildGoModule,
 -  fetchFromGitHub,
--  nix-update-script,
--  versionCheckHook,
 -  testers,
--  mautrix-slack,
+-  mautrix-whatsapp,
 +  mkMautrixBridge,
 +  # Use goolm, the pure-Go implementation of the Olm protocol, for end-to-end
 +  # encryption. goolm is the default upstream since December 2026; set this to
 +  # false to use libolm instead.
 +  withGoolm ? true,
  }:
+ 
 -buildGoModule (finalAttrs: {
-+
 +mkMautrixBridge (finalAttrs: {
-   pname = "mautrix-slack";
+   pname = "mautrix-whatsapp";
    version = "26.12";
    tag = "v0.2612.0";
 -
 -  src = fetchFromGitHub {
 -    owner = "mautrix";
--    repo = "slack";
+-    repo = "whatsapp";
 -    inherit (finalAttrs) tag;
--    hash = "sha256-NCec07xOLcm8CP2N8lHDhskdFWO0hYVrUY+csRZ+uMc=";
+-    hash = "sha256-9876F5g9mVCOjRGOjGDE73aDvyhf3BoPBFOnKpjor5M=";
 -  };
 -
-+  hash = "sha256-NCec07xOLcm8CP2N8lHDhskdFWO0hYVrUY+csRZ+uMc=";
-   vendorHash = "sha256-0zCakzqQUvgGI4WjEz3PcgTJlhbSiQZC/+j3liwRa+s=";
++  hash = "sha256-9876F5g9mVCOjRGOjGDE73aDvyhf3BoPBFOnKpjor5M=";
+   vendorHash = "sha256-wKhwwUMlRWqz2snzlfqp2EwabQuus3ZhHpzIf3g2Mes=";
  
-+  inherit withGoolm;
-+
-   # These tests call slackBlocksToMatrix with a context that has no user login,
-   # but GetMentionedMessageURL unconditionally type-asserts it from the context.
-   # Upstream's CI never runs `go test`, so the test remains broken.
-   # https://github.com/mautrix/slack/blob/v0.2609.1/pkg/msgconv/blocks_test.go#L98
-   checkFlags = [ "-skip=TestSlackBlocksToMatrixMessageMention" ];
- 
--  nativeInstallCheckInputs = [ versionCheckHook ];
--  doInstallCheck = true;
--
 -  ldflags = [
 -    "-s"
 -    "-w"
@@ -74,22 +62,21 @@ index ceceaa56f900..90c040718264 100644
 -  passthru = {
 -    updateScript = nix-update-script { };
 -    tests.version = testers.testVersion {
--      package = mautrix-slack;
+-      package = mautrix-whatsapp;
 -      version = "v${finalAttrs.version}";
 -    };
 -  };
--
-   __darwinAllowLocalNetworking = true;
++  inherit withGoolm;
  
    meta = {
-     description = "Matrix-Slack puppeting bridge";
--    homepage = "https://github.com/mautrix/slack";
--    changelog = "https://github.com/mautrix/slack/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = lib.licenses.agpl3Only;
+-    homepage = "https://github.com/mautrix/whatsapp";
+     description = "Matrix-WhatsApp puppeting bridge";
+     license = lib.licenses.agpl3Plus;
      maintainers = with lib.maintainers; [
-       BonusPlay
+@@ -47,6 +26,5 @@ buildGoModule (finalAttrs: {
+       SchweGELBin
        logn
      ];
--    mainProgram = "mautrix-slack";
+-    mainProgram = "mautrix-whatsapp";
    };
  })
