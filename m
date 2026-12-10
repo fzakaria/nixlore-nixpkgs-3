@@ -1,51 +1,107 @@
-From: "EvilBoi123" <EvilBoi123@users.noreply.github.com>
+From: "EvilBoi123" <muhammadalif3003@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/jay: init modules and add myself as maintainers list
-Date: Thu, 10 Dec 2026 05:23:38 +0000
-Message-ID: <600167@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] modules/jay: init modules
+Date: Thu, 10 Dec 2026 05:23:40 +0000
+Message-ID: <600167.patch.e8dec54fc764@nixpkgs.nixlore.dev>
+In-Reply-To: <600167@nixpkgs.nixlore.dev>
+References: <600167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600167/commits/e8dec54fc7648b067e2ddb8f48c6bd58667a1181
 X-GitHub-Login: EvilBoi123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210052338.bQ16ONesPcYDaDf3GGHCu0J8JdwkkrOD9-RtloOSXoY@z>
-
-## Things done
-i added jay modules and add myself as maintainers
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600167
-base-commit: 46e76fca58a96583d4a8b513a3a22c7f0c7dbe26
+ .../manual/release-notes/rl-2705.section.md   |  9 ++++
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/wayland/jay.nix        | 48 +++++++++++++++++++
+ 3 files changed, 58 insertions(+)
+ create mode 100644 nixos/modules/programs/wayland/jay.nix
+
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index c539522c523e..43271f964e4f 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -12,6 +12,15 @@
+ 
+ - Create the first release note entry in this section!
+ 
++- [Cloud Foundry CLI](https://github.com/cloudfoundry/cli), the command line client for Cloud Foundry, with declarative plugin management. Available as [programs.cloudfoundry-cli](#opt-programs.cloudfoundry-cli.enable).
++
++- [Jay](https://github.com/mahkoh/jay), a tiling Wayland compositor. Available as [programs.jay](#opt-programs.jay.enable).
++
++- [LiberaForms](https://liberaforms.org), a libre software tool for creating online forms. Available as [services.liberaforms](#opt-services.liberaforms.enable).
++
++- [RPCS3](https://rpcs3.net), a PlayStation 3 emulator and debugger. Available as [programs.rpcs3](#opt-programs.rpcs3.enable). It also raises the hard `memlock` limit so RPCS3 can lock the 2 GiB it requests on startup.
++>>>>>>> Stashed changes
++
+ ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 60de0e6262b4..37f50b46e0b2 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -374,6 +374,7 @@
+   ./programs/wayland/hyprland.nix
+   ./programs/wayland/hyprlock.nix
+   ./programs/wayland/ironbar.nix
++  ./programs/wayland/jay.nix
+   ./programs/wayland/kanshi.nix
+   ./programs/wayland/labwc.nix
+   ./programs/wayland/mango.nix
+diff --git a/nixos/modules/programs/wayland/jay.nix b/nixos/modules/programs/wayland/jay.nix
+new file mode 100644
+index 000000000000..7b8bce500247
+--- /dev/null
++++ b/nixos/modules/programs/wayland/jay.nix
+@@ -0,0 +1,48 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++let
++  cfg = config.programs.jay;
++in
++{
++  options.programs.jay = {
++    enable = lib.mkEnableOption "Jay, a Wayland compositor";
++
++    package = lib.mkPackageOption pkgs "jay" { };
++  };
++
++  config = lib.mkIf cfg.enable (
++    lib.mkMerge [
++      {
++        environment.systemPackages = [
++          cfg.package
++        ];
++
++        services.displayManager = {
++          sessionPackages = [ cfg.package ];
++          defaultSession = lib.mkDefault "jay";
++        };
++
++        xdg.portal = {
++          enable = lib.mkDefault true;
++          extraPortals = [ cfg.package ];
++          configPackages = [ cfg.package ];
++        };
++      }
++
++      (import ./wayland-session.nix {
++        inherit lib pkgs;
++        enableWlrPortal = false;
++        enableXWayland = true;
++      })
++    ]
++  );
++
++  meta.maintainers = with lib.maintainers; [
++    evilboi123
++    uku3lig
++  ];
++}
