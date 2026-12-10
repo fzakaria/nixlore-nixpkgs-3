@@ -1,123 +1,79 @@
 From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] fixup! mkMautrixBridge: init
-Date: Thu, 10 Dec 2026 02:55:54 +0000
-Message-ID: <600133.patch.44b347e0ec26@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] mautrix-zulip: use mkMautrixBridge
+Date: Thu, 10 Dec 2026 02:55:55 +0000
+Message-ID: <600133.patch.4f486131859a@nixpkgs.nixlore.dev>
 In-Reply-To: <600133@nixpkgs.nixlore.dev>
 References: <600133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133/commits/44b347e0ec26c12fe3993df527ffed3a49cdb958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133/commits/4f486131859af3b2c4cf0c3c2cfefecc711d6f81
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The binary is now linked with -s -w like the other bridges, and the package gains an update script.
 ---
- .../special/mkmautrixbridge.section.md        |  5 ++--
- pkgs/build-support/mautrix-bridge/default.nix | 29 ++++++++++++-------
- 2 files changed, 22 insertions(+), 12 deletions(-)
+ pkgs/by-name/ma/mautrix-zulip/package.nix | 27 ++++++++++-------------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
-diff --git a/doc/build-helpers/special/mkmautrixbridge.section.md b/doc/build-helpers/special/mkmautrixbridge.section.md
-index 5577e9967547..886a3067abaa 100644
---- a/doc/build-helpers/special/mkmautrixbridge.section.md
-+++ b/doc/build-helpers/special/mkmautrixbridge.section.md
-@@ -9,7 +9,7 @@ It wraps [`buildGoModule`](#ssec-language-go) and sets up what these bridges hav
- - The release tag is embedded in the binary through `-X main.Tag=<tag>`, along with `-s -w`.
- - The binary's `--version` output is checked with [`versionCheckHook`](#versioncheckhook).
- - `passthru.updateScript` is set to `nix-update-script`.
--- `passthru.tests.version` runs [`testers.testVersion`](#tester-testVersion) on the package. Tests set in the package's `passthru.tests` are added to it.
-+- `passthru.tests.version` runs [`testers.testVersion`](#tester-testVersion) on the package. It is omitted when `doInstallCheck` is false. Tests set in the package's `passthru.tests` are added to it.
- - `meta.homepage`, `meta.changelog` and `meta.mainProgram` are filled in from `pname` and `tag`.
+diff --git a/pkgs/by-name/ma/mautrix-zulip/package.nix b/pkgs/by-name/ma/mautrix-zulip/package.nix
+index 390d9a34fda5..b8d3a3af93d2 100644
+--- a/pkgs/by-name/ma/mautrix-zulip/package.nix
++++ b/pkgs/by-name/ma/mautrix-zulip/package.nix
+@@ -1,17 +1,21 @@
+ {
+   lib,
+-  buildGoModule,
+   fetchFromGitHub,
++  mkMautrixBridge,
+   nix-update-script,
++  # Use goolm, the pure-Go implementation of the Olm protocol, for end-to-end
++  # encryption. goolm is the default upstream since December 2026; set this to
++  # false to use libolm instead.
++  withGoolm ? true,
+ }:
  
- `mkMautrixBridge` supports [fixed-point arguments](#chap-build-helpers-finalAttrs), and accepts all the attributes of `buildGoModule`.
-@@ -22,11 +22,12 @@ It wraps [`buildGoModule`](#ssec-language-go) and sets up what these bridges hav
- : The name of the package. It must start with `mautrix-`, and the rest must be the name of the upstream repository.
-   It is also used as `meta.mainProgram`.
+-buildGoModule (finalAttrs: {
++mkMautrixBridge {
+   pname = "mautrix-zulip";
+   # mautrix-zulip hasn't seen releases since 2025, but there are important changes like
+   # bumps to mautrix-go
+   version = "25.11-unstable-2026-11-25";
+-
+-  __structuredAttrs = true;
++  # the latest release, reported by `--version`
++  tag = "v0.2511.0";
  
--`tag` (String; _required_)
-+`tag` (String; _required unless `src` is set_)
+   src = fetchFromGitHub {
+     owner = "mautrix";
+@@ -22,25 +26,18 @@ buildGoModule (finalAttrs: {
  
- : The upstream release tag, for example `"v0.2611.0"`.
-   mautrix bridges use calendar versions, so `version` (`"26.11"`) and `tag` are set separately.
-   Can be changed with `overrideAttrs`, which also changes the source, the embedded tag and `meta.changelog`.
-+  Without a tag, no tag is embedded, `meta.changelog` is unset and `doInstallCheck` defaults to false.
+   vendorHash = "sha256-EFKKYdw6lz1wl1mzkYhCzIssN6gZZeErjSxIb2LArFU=";
  
- `hash` (String; _required unless `src` is set_)
+-  ldflags = [
+-    "-X"
+-    "main.Tag=v0.2511.0"
+-  ];
+-
+-  # will become the default at the next release, other bridges already use it
+-  tags = [ "goolm" ];
++  inherit withGoolm;
  
-diff --git a/pkgs/build-support/mautrix-bridge/default.nix b/pkgs/build-support/mautrix-bridge/default.nix
-index e165a351f7be..691b806ad25b 100644
---- a/pkgs/build-support/mautrix-bridge/default.nix
-+++ b/pkgs/build-support/mautrix-bridge/default.nix
-@@ -20,19 +20,23 @@ lib.extendMkDerivation {
-     finalAttrs:
-     {
-       pname,
--      tag,
-+      tag ? null,
-       hash ? null,
-       withGoolm ? true,
-       ...
-     }@args:
-     let
-       repo = lib.removePrefix "mautrix-" pname;
-+      hasTag = finalAttrs.tag or null != null;
-     in
-     assert lib.assertMsg (lib.hasPrefix "mautrix-" pname)
-       "mkMautrixBridge: `pname` must start with `mautrix-`, got `${pname}`";
-     assert lib.assertMsg (
-       args ? src || hash != null
-     ) "${pname}: `hash` must be set when `src` is not given";
-+    assert lib.assertMsg (
-+      args ? src || tag != null
-+    ) "${pname}: `tag` must be set when `src` is not given";
-     {
-       __structuredAttrs = true;
-       strictDeps = true;
-@@ -54,12 +58,14 @@ lib.extendMkDerivation {
-       ldflags = [
-         "-s"
-         "-w"
-+      ]
-+      ++ lib.optionals hasTag [
-         "-X"
-         "main.Tag=${finalAttrs.tag}"
-       ]
-       ++ args.ldflags or [ ];
+-  doCheck = true;
++  # --version only reports the release, not the unstable version
++  doInstallCheck = false;
  
--      doInstallCheck = args.doInstallCheck or true;
-+      doInstallCheck = args.doInstallCheck or hasTag;
-       nativeInstallCheckInputs = [ versionCheckHook ] ++ args.nativeInstallCheckInputs or [ ];
+   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
  
-       passthru = {
-@@ -67,20 +73,23 @@ lib.extendMkDerivation {
-       }
-       // args.passthru or { }
-       // {
--        tests = {
--          version = testers.testVersion {
--            package = finalAttrs.finalPackage;
--            version = "v${finalAttrs.version}";
--          };
--        }
--        // args.passthru.tests or { };
-+        tests =
-+          lib.optionalAttrs finalAttrs.doInstallCheck {
-+            version = testers.testVersion {
-+              package = finalAttrs.finalPackage;
-+              version = "v${finalAttrs.version}";
-+            };
-+          }
-+          // args.passthru.tests or { };
-       };
- 
-       meta = {
-         homepage = "https://github.com/mautrix/${repo}";
--        changelog = "https://github.com/mautrix/${repo}/blob/${finalAttrs.tag}/CHANGELOG.md";
-         mainProgram = pname;
-       }
-+      // lib.optionalAttrs hasTag {
-+        changelog = "https://github.com/mautrix/${repo}/blob/${finalAttrs.tag}/CHANGELOG.md";
-+      }
-       // args.meta or { };
-     };
- }
+   meta = {
+-    homepage = "https://github.com/mautrix/zulip";
+     description = "Matrix-Zulip DM puppeting bridge";
+     license = lib.licenses.agpl3Plus;
+     maintainers = with lib.maintainers; [
+       logn
+     ];
+-    mainProgram = "mautrix-zulip";
+   };
+-})
++}
