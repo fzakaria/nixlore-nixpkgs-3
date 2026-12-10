@@ -1,40 +1,28 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] llvmPackages.libunwind: build ARM64X on ARM64EC
-Date: Wed, 09 Dec 2026 18:25:00 +0000
-Message-ID: <599956.patch.337361263cc9@nixpkgs.nixlore.dev>
-In-Reply-To: <599956@nixpkgs.nixlore.dev>
-References: <599956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {llvmPackages.{compiler-rt,libcxx,libunwind},windows.mingw_w64}: enable ARM64X
+Date: Thu, 10 Dec 2026 11:07:54 +0000
+Message-ID: <599956.rc4871324804@nixpkgs.nixlore.dev>
+In-Reply-To: <599956.patch.d865cb78d7bf@nixpkgs.nixlore.dev>
+References: <599956@nixpkgs.nixlore.dev> <599956.patch.d865cb78d7bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599956/commits/337361263cc9899dc953ab36c9f9f2b7dc84a8ca
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599956#discussion_r4871324804
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210110754.lnSA5wMCw_GeGudd0cTb9YYdsGMONCD3oxG36338T1c@z>
 
----
- .../compilers/llvm/common/libunwind/default.nix       | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+> diff --git a/pkgs/os-specific/windows/mingw-w64/default.nix b/pkgs/os-specific/windows/mingw-w64/default.nix
+> @@ -11,6 +12,22 @@ stdenv.mkDerivation {
+> [...]
+> +      url = "https://github.com/mingw-w64/mingw-w64/commit/4363da82f4ae53341c19c80deef80f84e7b19d79.patch?full_index=1";
+> +      hash = "sha256-EHh76UN0JNMB2zCpF3b6TZT4kGRcAN+3ThpsVZXEkhs=";
+> +    })
+> +    (fetchpatch2 {
+> +      url = "https://github.com/mingw-w64/mingw-w64/commit/901eef48e306bc69d9687f3aa3c0629da967a788.patch?full_index=1";
+> +      hash = "sha256-/IdqJkM9hKBXqnq8h34AjJuLQSOr8PMl0bO/EBr+CQ4=";
+> +    })
+> +  ];
 
-diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
-index 896c2030abb7..e77fae39345a 100644
---- a/pkgs/development/compilers/llvm/common/libunwind/default.nix
-+++ b/pkgs/development/compilers/llvm/common/libunwind/default.nix
-@@ -68,6 +68,17 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "LIBUNWIND_ENABLE_SHARED" enableShared)
-     (lib.cmakeFeature "LLVM_ENABLE_RUNTIMES" "libunwind")
-   ]
-+  # Build ARM64EC as ARM64X to support applications that want to build for ARM64X. This is supported only by Clang 23+.
-+  ++
-+    lib.optionals
-+      (
-+        stdenv.hostPlatform.isWindows && stdenv.hostPlatform.isEC && lib.versionAtLeast release_version "23"
-+      )
-+      [
-+        (lib.cmakeFeature "CMAKE_ASM_FLAGS_INIT" "-marm64x")
-+        (lib.cmakeFeature "CMAKE_C_FLAGS_INIT" "-marm64x")
-+        (lib.cmakeFeature "CMAKE_CXX_FLAGS_INIT" "-marm64x")
-+      ]
-   ++ devExtraCmakeFlags;
- 
-   postInstall =
+Is there a planned backport or newer release that adds this upstream?
