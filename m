@@ -1,28 +1,28 @@
 From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] {llvmPackages.{compiler-rt,libcxx,libunwind},windows.mingw_w64}: enable ARM64X
-Date: Thu, 10 Dec 2026 11:07:54 +0000
-Message-ID: <599956.rc4871324804@nixpkgs.nixlore.dev>
-In-Reply-To: <599956.patch.d865cb78d7bf@nixpkgs.nixlore.dev>
-References: <599956@nixpkgs.nixlore.dev> <599956.patch.d865cb78d7bf@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 11:49:21 +0000
+Message-ID: <599956.rc4871800891@nixpkgs.nixlore.dev>
+In-Reply-To: <599956.patch.809571000260@nixpkgs.nixlore.dev>
+References: <599956@nixpkgs.nixlore.dev> <599956.patch.809571000260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599956#discussion_r4871324804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599956#discussion_r4871800891
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210110754.lnSA5wMCw_GeGudd0cTb9YYdsGMONCD3oxG36338T1c@z>
+Message-ID: <20261210114921.pVw2bKqFROtSQFdHeKZrFoTB8SZcjGOsPKpJpQIgxR0@z>
 
-> diff --git a/pkgs/os-specific/windows/mingw-w64/default.nix b/pkgs/os-specific/windows/mingw-w64/default.nix
-> @@ -11,6 +12,22 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+> @@ -234,9 +251,15 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +      url = "https://github.com/mingw-w64/mingw-w64/commit/4363da82f4ae53341c19c80deef80f84e7b19d79.patch?full_index=1";
-> +      hash = "sha256-EHh76UN0JNMB2zCpF3b6TZT4kGRcAN+3ThpsVZXEkhs=";
-> +    })
-> +    (fetchpatch2 {
-> +      url = "https://github.com/mingw-w64/mingw-w64/commit/901eef48e306bc69d9687f3aa3c0629da967a788.patch?full_index=1";
-> +      hash = "sha256-/IdqJkM9hKBXqnq8h34AjJuLQSOr8PMl0bO/EBr+CQ4=";
-> +    })
-> +  ];
+> +  ++ lib.optionals (noSanitizers && lib.versionAtLeast release_version "19") [
+>      (lib.cmakeBool "COMPILER_RT_BUILD_CTX_PROFILE" false)
+>    ]
+> +  # Build ARM64EC as ARM64X to support applications that want to build for ARM64X.
+> +  ++ lib.optionals (stdenv.hostPlatform.isWindows && stdenv.hostPlatform.isEC) [
+> +    (lib.cmakeFeature "CMAKE_ASM_FLAGS_INIT" "-marm64x")
+> +    (lib.cmakeFeature "CMAKE_C_FLAGS_INIT" "-marm64x")
+> +    (lib.cmakeFeature "CMAKE_CXX_FLAGS_INIT" "-marm64x")
 
-Is there a planned backport or newer release that adds this upstream?
+Is a general case of these flags needed to be added to all programs or just specific programs? Because I am curious if these flags can just be added to the `setup-hook.sh` in cmake?
