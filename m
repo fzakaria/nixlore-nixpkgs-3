@@ -1,39 +1,31 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] socat: add fedora patch for openssl 4
-Date: Thu, 10 Dec 2026 21:05:58 +0000
-Message-ID: <600497.patch.9f8a80986be8@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] softhsm: enable parallel building
+Date: Thu, 10 Dec 2026 21:05:59 +0000
+Message-ID: <600497.patch.7920e45a4df0@nixpkgs.nixlore.dev>
 In-Reply-To: <600497@nixpkgs.nixlore.dev>
 References: <600497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/9f8a80986be8ab839fa2ff9260ec5500e19afcf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/7920e45a4df0a0b1f61ea643700fdc8abb315fe2
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/socat/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/so/softhsm/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/so/socat/package.nix b/pkgs/by-name/so/socat/package.nix
-index 31b7d228a650..a53931c94b2d 100644
---- a/pkgs/by-name/so/socat/package.nix
-+++ b/pkgs/by-name/so/socat/package.nix
-@@ -19,6 +19,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-JbxkdikrLmFCIJicd7C2/Kh7slJdl0ezGmY5sftgJBg=";
-   };
+diff --git a/pkgs/by-name/so/softhsm/package.nix b/pkgs/by-name/so/softhsm/package.nix
+index 0a8a56c7dc3b..851b9f5544cf 100644
+--- a/pkgs/by-name/so/softhsm/package.nix
++++ b/pkgs/by-name/so/softhsm/package.nix
+@@ -45,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  patches = [
-+    # openssl 4.0 makes the asn1 string types opaque, so use the correct
-+    # accessor functions instead.
-+    (fetchurl {
-+      name = "openssl4-compat.patch";
-+      url = "https://src.fedoraproject.org/rpms/socat/raw/7f8555fcc934f2ed25b05ed40a5d41c8857ab193/f/socat-1.8.1.0-openssl4.patch";
-+      hash = "sha256-ZiWPsbH2UjatjajL+2iUhTVkI+fygNyOUk3AEsEaVoc=";
-+    })
-+  ];
+   __structuredAttrs = true;
+ 
++  enableParallelBuilding = true;
 +
-   postPatch = ''
-     patchShebangs test.sh
-     substituteInPlace test.sh \
+   meta = {
+     homepage = "https://www.softhsm.org/";
+     description = "Cryptographic store accessible through a PKCS #11 interface";
