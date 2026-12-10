@@ -1,83 +1,28 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] nixos/movim: H2O paths use lists
-Date: Sat, 21 Nov 2026 05:45:53 +0000
-Message-ID: <591174.patch.ad5c3d7d9380@nixpkgs.nixlore.dev>
-In-Reply-To: <591174@nixpkgs.nixlore.dev>
-References: <591174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nixos/movim: finalPackage pattern + canonicalScheme + systemd-nspawn + fixups
+Date: Thu, 10 Dec 2026 19:18:47 +0000
+Message-ID: <591174.rc4877828367@nixpkgs.nixlore.dev>
+In-Reply-To: <591174.patch.ad5c3d7d9380@nixpkgs.nixlore.dev>
+References: <591174@nixpkgs.nixlore.dev> <591174.patch.ad5c3d7d9380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174/commits/ad5c3d7d938054ee20dff6ae9eb57945c3eeaa5b
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#discussion_r4877828367
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210191847.VY5g2s6gOIkK3VOACH_J9t0vySc3HusNhRvY0pYjvPk@z>
 
-List allow users to get around Nix orderering keys by name, but H2O the
-order matters
----
- nixos/modules/services/web-apps/movim.nix | 52 +++++++++++++----------
- 1 file changed, 29 insertions(+), 23 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
+> @@ -609,6 +511,105 @@ in
+> [...]
+> +                    rm -rf $out/{.env,cache} ${appDir}/{log,public/cache,public/images}
+> +                    ln -s ${cfg.dataDir}/.env ${appDir}/.env
+> +                    ln -s ${cfg.dataDir}/public/cache ${appDir}/public/cache
+> +                    ln -s ${cfg.dataDir}/public/images ${appDir}/public/images
+> +                    ln -s ${cfg.logDir} ${appDir}/log
+> +                    ln -s ${cfg.runtimeDir}/cache ${appDir}/cache
+> +                    # Expose PHP Composer for scripts
+> +                    mkdir -p $out/bin
 
-diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
-index 454a8a3bbd27..3aff8a4561f8 100644
---- a/nixos/modules/services/web-apps/movim.nix
-+++ b/nixos/modules/services/web-apps/movim.nix
-@@ -687,29 +687,35 @@ in
-           {
-             settings = {
-               paths = {
--                "/ws/" = {
--                  "proxy.preserve-host" = "ON";
--                  "proxy.tunnel" = "ON";
--                  "proxy.reverse.url" = "http://${cfg.settings.DAEMON_INTERFACE}:${toString cfg.port}/";
--                };
--                "/" = {
--                  "file.dir" = "${cfg.finalPackage}/share/php/movim/public";
--                  "file.index" = [
--                    "index.php"
--                    "index.html"
--                  ];
--                  redirect = {
--                    url = "/index.php/";
--                    internal = "YES";
--                    status = 307;
--                  };
--                  "header.set" = [
--                    "Content-Security-Policy: ${movimCSP}"
--                  ];
--                }
--                // lib.optionalAttrs (with cfg.precompressStaticFiles; brotli.enable || gzip.enable) {
--                  "file.send-compressed" = "ON";
--                };
-+                "/ws/" = [
-+                  {
-+                    "proxy.preserve-host" = "ON";
-+                    "proxy.tunnel" = "ON";
-+                    "proxy.reverse.url" = "http://${cfg.settings.DAEMON_INTERFACE}:${toString cfg.port}/";
-+                  }
-+                ];
-+                "/" = [
-+                  {
-+                    "file.dir" = "${cfg.finalPackage}/share/php/movim/public";
-+                    "file.index" = [
-+                      "index.php"
-+                      "index.html"
-+                    ];
-+                    redirect = {
-+                      url = "/index.php/";
-+                      internal = "YES";
-+                      status = 307;
-+                    };
-+                    "header.set" = [
-+                      "Content-Security-Policy: ${movimCSP}"
-+                    ];
-+                  }
-+                ]
-+                ++ lib.optionals (with cfg.precompressStaticFiles; brotli.enable || gzip.enable) [
-+                  {
-+                    "file.send-compressed" = "ON";
-+                  }
-+                ];
-               };
-               "file.custom-handler" = {
-                 extension = [ ".php" ];
+does `$out/bin` not exist already in the `postInstall`?
