@@ -1,41 +1,41 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/23] vte: 0.84.1 -> 0.84.3
-Date: Thu, 10 Dec 2026 21:53:24 +0000
-Message-ID: <600515.patch.04be5f737a83@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/23] evolution: 3.62.0 -> 3.62.2
+Date: Thu, 10 Dec 2026 21:53:25 +0000
+Message-ID: <600515.patch.ef9f232c7bac@nixpkgs.nixlore.dev>
 In-Reply-To: <600515@nixpkgs.nixlore.dev>
 References: <600515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515/commits/04be5f737a831cf2eaaf6d322eb58fa27ff7428f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515/commits/ef9f232c7bac9d51c6f931c717c28b91094d8560
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/vte/-/compare/0.84.1...0.84.3
+https://gitlab.gnome.org/GNOME/evolution/-/compare/3.62.0...3.62.2
 ---
- pkgs/by-name/vt/vte/package.nix | 4 ++--
+ pkgs/by-name/ev/evolution/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vt/vte/package.nix b/pkgs/by-name/vt/vte/package.nix
-index 83d610078ce5..df4c1c9f9c03 100644
---- a/pkgs/by-name/vt/vte/package.nix
-+++ b/pkgs/by-name/vt/vte/package.nix
-@@ -39,7 +39,7 @@
+diff --git a/pkgs/by-name/ev/evolution/package.nix b/pkgs/by-name/ev/evolution/package.nix
+index dc044755a25b..5d236ff352da 100644
+--- a/pkgs/by-name/ev/evolution/package.nix
++++ b/pkgs/by-name/ev/evolution/package.nix
+@@ -49,7 +49,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "vte";
--  version = "0.84.1";
-+  version = "0.84.3";
+   pname = "evolution";
+-  version = "3.62.0";
++  version = "3.62.2";
  
    outputs = [
      "out"
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/vte/${lib.versions.majorMinor finalAttrs.version}/vte-${finalAttrs.version}.tar.xz";
--    hash = "sha256-rKHKqEeK6827HWeJf7NRHrdgHeuuaBDhahW2+iXzGsg=";
-+    hash = "sha256-6zz8zxbTlJVqs/M5EVqiCwxzb/vSedr5gKZg3rcPmF0=";
+     url = "mirror://gnome/sources/evolution/${lib.versions.majorMinor finalAttrs.version}/evolution-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-f8LMQOFpm/cGtc/PAlVlD8RiO5ntvHLFrQJs6iWHo9Y=";
++    hash = "sha256-eUDz5GVXTmXOjjI1op1TwOVJNB4WpqghdPJV4z0Yz6c=";
    };
  
-   patches = [
+   nativeBuildInputs = [
