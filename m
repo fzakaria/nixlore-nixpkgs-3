@@ -1,53 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beszel: 0.21.2 -> 0.22.0
-Date: Tue, 29 Dec 2026 22:47:30 +0000
-Message-ID: <609183.patch.305f32928369@nixpkgs.nixlore.dev>
-In-Reply-To: <609183@nixpkgs.nixlore.dev>
-References: <609183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mobapp-game: init at 0.9.8
+Date: Thu, 10 Dec 2026 22:38:29 +0000
+Message-ID: <600533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609183/commits/305f3292836913378a318abd4cd2c3574ee50a1b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600533
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210223829.B0K_js3xvQesV0EAmWky8cY0TvtMeQWnM9_VTRBYnOE@z>
+
+
+https://github.com/user-attachments/assets/23a1b262-c86c-4ac3-94f6-741f8a90ae92
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/be/beszel/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/be/beszel/package.nix b/pkgs/by-name/be/beszel/package.nix
-index c98f5199b8ca..8575c28fc3de 100644
---- a/pkgs/by-name/be/beszel/package.nix
-+++ b/pkgs/by-name/be/beszel/package.nix
-@@ -9,13 +9,13 @@
- }:
- buildGo127Module (finalAttrs: {
-   pname = "beszel";
--  version = "0.21.2";
-+  version = "0.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "henrygd";
-     repo = "beszel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-O5RtDg6V7RBjV7Pe75YppGz8JSVziwfvLBYDD/l6ZAc=";
-+    hash = "sha256-R6WqqB3ieoW4rwGnsve6WAoxWmzagAcSjqmPmGUkUmc=";
-   };
- 
-   webui = buildNpmPackage {
-@@ -49,12 +49,12 @@ buildGo127Module (finalAttrs: {
- 
-     sourceRoot = "${finalAttrs.src.name}/internal/site";
- 
--    npmDepsHash = "sha256-pL4Qmi17CC4t6G/Mw/AgZUPf6cl0UPm75zfHVfrkoKI=";
-+    npmDepsHash = "sha256-qZy72Tu6ObQy4O+kA4MvKfVirVZjV3Tos5DPopegkk8=";
-   };
- 
-   tags = [ "no_self_update" ];
- 
--  vendorHash = "sha256-VDFdCoVIB1idUo1Buek6Im4uwYMduYY/PEdSJFgLuFo=";
-+  vendorHash = "sha256-OsCkz62U3hxgXSWekjxKSA5RutVpvzFFSuHJ0xHQzuk=";
- 
-   preBuild = ''
-     mkdir -p internal/site/dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/600533
+base-commit: b4ffaea7203c02677e4ef370a9321f7aeb2f27fc
