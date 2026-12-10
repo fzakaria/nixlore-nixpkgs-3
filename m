@@ -1,35 +1,33 @@
 From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] mautrix-whatsapp: use mkMautrixBridge
-Date: Thu, 10 Dec 2026 02:55:52 +0000
-Message-ID: <600133.patch.222a2827f749@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] mautrix-zulip: use mkMautrixBridge
+Date: Thu, 10 Dec 2026 02:55:53 +0000
+Message-ID: <600133.patch.75e2416aeacc@nixpkgs.nixlore.dev>
 In-Reply-To: <600133@nixpkgs.nixlore.dev>
 References: <600133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133/commits/222a2827f749931dc3f61f4ed57b13223b6328d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133/commits/75e2416aeaccfcb3b327cf19aae8945836e62644
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version is now checked with versionCheckHook instead of passthru.tests.version.
+The binary is now linked with -s -w like the other bridges, and the package gains an update script.
 ---
- pkgs/by-name/ma/mautrix-whatsapp/package.nix | 38 +++++---------------
- 1 file changed, 8 insertions(+), 30 deletions(-)
+ pkgs/by-name/ma/mautrix-zulip/package.nix | 27 ++++++++++-------------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mautrix-whatsapp/package.nix b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-index f8e06b3b4c51..634f2e8a4d7b 100644
---- a/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-+++ b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-@@ -1,43 +1,22 @@
+diff --git a/pkgs/by-name/ma/mautrix-zulip/package.nix b/pkgs/by-name/ma/mautrix-zulip/package.nix
+index 390d9a34fda5..b8d3a3af93d2 100644
+--- a/pkgs/by-name/ma/mautrix-zulip/package.nix
++++ b/pkgs/by-name/ma/mautrix-zulip/package.nix
+@@ -1,17 +1,21 @@
  {
    lib,
--  nix-update-script,
 -  buildGoModule,
--  fetchFromGitHub,
--  testers,
--  mautrix-whatsapp,
+   fetchFromGitHub,
 +  mkMautrixBridge,
+   nix-update-script,
 +  # Use goolm, the pure-Go implementation of the Olm protocol, for end-to-end
 +  # encryption. goolm is the default upstream since December 2026; set this to
 +  # false to use libolm instead.
@@ -37,46 +35,45 @@ index f8e06b3b4c51..634f2e8a4d7b 100644
  }:
  
 -buildGoModule (finalAttrs: {
-+mkMautrixBridge (finalAttrs: {
-   pname = "mautrix-whatsapp";
-   version = "26.12";
-   tag = "v0.2612.0";
++mkMautrixBridge {
+   pname = "mautrix-zulip";
+   # mautrix-zulip hasn't seen releases since 2025, but there are important changes like
+   # bumps to mautrix-go
+   version = "25.11-unstable-2026-11-25";
 -
--  src = fetchFromGitHub {
--    owner = "mautrix";
--    repo = "whatsapp";
--    inherit (finalAttrs) tag;
--    hash = "sha256-9876F5g9mVCOjRGOjGDE73aDvyhf3BoPBFOnKpjor5M=";
--  };
--
-+  hash = "sha256-9876F5g9mVCOjRGOjGDE73aDvyhf3BoPBFOnKpjor5M=";
-   vendorHash = "sha256-wKhwwUMlRWqz2snzlfqp2EwabQuus3ZhHpzIf3g2Mes=";
+-  __structuredAttrs = true;
++  # the latest release, reported by `--version`
++  tag = "v0.2511.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mautrix";
+@@ -22,25 +26,18 @@ buildGoModule (finalAttrs: {
+ 
+   vendorHash = "sha256-EFKKYdw6lz1wl1mzkYhCzIssN6gZZeErjSxIb2LArFU=";
  
 -  ldflags = [
--    "-s"
--    "-w"
 -    "-X"
--    "main.Tag=${finalAttrs.tag}"
+-    "main.Tag=v0.2511.0"
 -  ];
 -
--  passthru = {
--    updateScript = nix-update-script { };
--    tests.version = testers.testVersion {
--      package = mautrix-whatsapp;
--      version = "v${finalAttrs.version}";
--    };
--  };
+-  # will become the default at the next release, other bridges already use it
+-  tags = [ "goolm" ];
 +  inherit withGoolm;
  
+-  doCheck = true;
++  # --version only reports the release, not the unstable version
++  doInstallCheck = false;
+ 
+   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+ 
    meta = {
--    homepage = "https://github.com/mautrix/whatsapp";
-     description = "Matrix-WhatsApp puppeting bridge";
+-    homepage = "https://github.com/mautrix/zulip";
+     description = "Matrix-Zulip DM puppeting bridge";
      license = lib.licenses.agpl3Plus;
      maintainers = with lib.maintainers; [
-@@ -47,6 +26,5 @@ buildGoModule (finalAttrs: {
-       SchweGELBin
        logn
      ];
--    mainProgram = "mautrix-whatsapp";
+-    mainProgram = "mautrix-zulip";
    };
- })
+-})
++}
