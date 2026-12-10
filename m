@@ -1,35 +1,16 @@
-From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] adminer: 6.3.1 -> 6.3.4
-Date: Wed, 09 Dec 2026 21:46:13 +0000
-Message-ID: <600033.c7566855739@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 00:26:31 +0000
+Message-ID: <600033.c7570497281@nixpkgs.nixlore.dev>
 In-Reply-To: <600033@nixpkgs.nixlore.dev>
 References: <600033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600033#issuecomment-7566855739
-X-GitHub-Login: JohannesKleine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600033#issuecomment-7570497281
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209214613.dcrNRyD1oz7hJs3jv5GGB3fjzBT0GQNw_Kj5bkAaTzs@z>
+Message-ID: <20261210002631.2omvLIrXCsDBW6atO6jOavgY4lqEv6Xb-WDyT6xtCX0@z>
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600033 --tests`
-Commit: `1f39935486fc4d65d987ddeefbd0a34f490ab9b1`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- adminer
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- adminer
+it looks like those security issues need backports of older versions, not this one. i marked https://github.com/NixOS/nixpkgs/pull/592479 for backport for 26.11, but 26.05 will need manual work
