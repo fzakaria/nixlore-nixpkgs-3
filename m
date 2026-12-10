@@ -1,48 +1,49 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] valkey: add upstream patch for openssl 4
-Date: Thu, 10 Dec 2026 21:06:04 +0000
-Message-ID: <600497.patch.821bc17b35cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] python3Packages.cryptography: 50.0.2 -> 51.0.1
+Date: Thu, 10 Dec 2026 21:06:05 +0000
+Message-ID: <600497.patch.55005c917044@nixpkgs.nixlore.dev>
 In-Reply-To: <600497@nixpkgs.nixlore.dev>
 References: <600497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/821bc17b35cfe7c9983750861daff61e18ce3458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/55005c917044f25834b365b78372ed4c9b5ec906
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/valkey/package.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+Diff: https://github.com/pyca/cryptography/compare/50.0.2...51.0.1
 
-diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
-index 359b57b80d6a..091cbae17d24 100644
---- a/pkgs/by-name/va/valkey/package.nix
-+++ b/pkgs/by-name/va/valkey/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   jemalloc,
-   pkg-config,
-   nixosTests,
-@@ -33,7 +34,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-hGtcm02Ir8xRULg/vBD0p4uqZT3qyOAfSiY8O57uF0I=";
+Changelog: https://cryptography.io/en/latest/changelog/#v51-0-1
+(cherry picked from commit c754edb641d15ef7a0f4aeefe8599f337f3fd869)
+---
+ pkgs/development/python-modules/cryptography/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+index 275e5446b0ed..62e28260880e 100644
+--- a/pkgs/development/python-modules/cryptography/default.nix
++++ b/pkgs/development/python-modules/cryptography/default.nix
+@@ -21,19 +21,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "cryptography";
+-  version = "50.0.2";
++  version = "51.0.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pyca";
+     repo = "cryptography";
+     tag = version;
+-    hash = "sha256-FbJ3dCur3P7tf6Y617KuX0Gp9ptIlxIlZ7C9GYCoCe0=";
++    hash = "sha256-NEh34HBwPTOPZ5mZIS0Z846oeIOuUApioP3GYpr1p3s=";
    };
  
--  patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
-+  patches = [
-+    # valkey builds with -Werror=deprecated-declarations, so grab the
-+    # conditional usage of non-deprecated functions in openssl 4+
-+    (fetchpatch {
-+      name = "openssl4-compat.patch";
-+      url = "https://github.com/valkey-io/valkey/commit/aee49d498e9d3048c79cb708db00f364ce27b89e.patch";
-+      hash = "sha256-tkATxFVKdRRMebjDs1//ylT1KT8NdyKuaPPCTRyVgkM=";
-+    })
-+  ]
-+  ++ lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-OUfcs3MIoEwUx1BQV1ZYnAx9IDEbQUWEaeddwK0LLmQ=";
++    hash = "sha256-+yTF8NYIBZzeQY2DdHeQWKLHNGq3y0ZpZGStXvfzKI4=";
+   };
  
-   nativeBuildInputs = [ pkg-config ];
- 
+   postPatch = ''
