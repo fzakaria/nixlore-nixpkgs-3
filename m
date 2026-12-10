@@ -1,15 +1,15 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libdc1394: enable strictDeps, enable structuredAttrs, modernize
-Date: Thu, 10 Dec 2026 11:34:24 +0000
-Message-ID: <600299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbus_cplusplus: enable strictDeps, enable structuredAttrs, use sri hashes, finalAttrs
+Date: Thu, 10 Dec 2026 11:39:25 +0000
+Message-ID: <600303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600303
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210113424.FtvPYCpEGBnk5H0pMdDTGReCrmx1L92LOYzVIqLp8aQ@z>
+Message-ID: <20261210113925.cgfyIpjdTwlc8UBpcJGHBIPcOO8vHcnQd45MuE6s03Q@z>
 
 No change in CA hash of the output (when cherry-picked onto master).
 
@@ -50,5 +50,5 @@ No change in CA hash of the output (when cherry-picked onto master).
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600299
+GitHub: https://github.com/NixOS/nixpkgs/pull/600303
 base-commit: aef211d9db14aa7edb6a06a55c61148967d78280
