@@ -1,63 +1,57 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig_0_14: fix build on Darwin with Clang 23
-Date: Thu, 31 Dec 2026 15:42:26 +0000
-Message-ID: <608823.c8258523081@nixpkgs.nixlore.dev>
-In-Reply-To: <608823@nixpkgs.nixlore.dev>
-References: <608823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python3Packages.colcon: modernizing, python3Packages.colcon-common-extensions: init at 0.3.0
+Date: Thu, 10 Dec 2026 14:44:39 +0000
+Message-ID: <600364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608823#issuecomment-8258523081
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600364
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210144439.YNJ3Lt7jcW7TExiuRXNFCJqsJr1f7nxOXxpGMkMN2Zg@z>
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
+- python3Packages.colcon: modernizing, enabled now working tests, added changelog
+- python3Packages.colcon-argcomplete: modernizing, enabled now working tests, added changelog
+fixes some new errors from #600330
+- [python3Packages.colcon-ros: init at 0.5.0](https://github.com/NixOS/nixpkgs/pull/600364/changes/59d9e27e84dabbc683ff54c8e88a42bb272a59ab)
+- [python3Packages.colcon-powershell: init at 0.5.0](https://github.com/NixOS/nixpkgs/pull/600364/changes/11edb6a04cfcdbf557af36fbfac2851a74c6e09a)
+- [python3Packages.colcon-cmake: init at 0.2.30](https://github.com/NixOS/nixpkgs/pull/600364/changes/8a2c3d3bc8da50b894e3d92d30c504ea57544116)
+- [python3Packages.colcon-common-extensions: init at 0.3.0](https://github.com/NixOS/nixpkgs/pull/600364/changes/3143287b14afae6287f18c8537a7a0745fb1130c)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f30609a`](https://github.com/Defelo/nixpkgs-review-gha/commit/f30609a21623c2f1c38db22c75e1982bf927f2fd))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 608823 --tests`
-Commit: [`3e2804ef9b66b5afedaa6d4a270f0bc580832eee`](https://github.com/NixOS/nixpkgs/commit/3e2804ef9b66b5afedaa6d4a270f0bc580832eee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3e2804ef9b66b5afedaa6d4a270f0bc580832eee..pull/608823/head))
-Merge: [`75db96ab8cc685784db63518cc93673ece382be8`](https://github.com/NixOS/nixpkgs/commit/75db96ab8cc685784db63518cc93673ece382be8)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/DimitarNestorov/nixpkgs-review-gha/actions/runs/52936214382/attempts/8
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-Download packages from cache:
-
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://dimitar.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    dimitar.cachix.org-1:y+vnGLwTFoGipOScJFDZZxA1F+dvx45Gz6mTx8m1eEk=
-  ' \
-  /nix/store/g0x692yzjq489q4zll8dc6rji79kkh10-outfieldr-1.1.1 \
-  /nix/store/b5vd28pdyl0fn1gcqxr3xa71z6q4mlwp-zls-salted-138r89yaqv2j-0.14.0-zig-deps \
-  /nix/store/5flf5iz8kfn4v5l1x1nx47z2w7r5sba9-zls-0.14.0 \
-  /nix/store/yikwzy67j9m97nkpkhxa38gjjdg4i5bl-zig-0.14.1 \
-  /nix/store/9hnkwsizl4ynhl6cjz9j2ilgz6755rvn-glsl_analyzer-1.7.1 \
-  /nix/store/fk3adchhw2vfxr3r11r590n9hxlxrv1b-dt-1.3.1-unstable-2025-06-20 \
-  /nix/store/a0acibndzdpc5nm4ivd631h5mb3j5mfz-bork-0.4.0-unstable-2025-04-18 \
-  /nix/store/cl1bqi7vky4z3fs5xn49p1qvvdzwkjkl-zig-0.14.1-doc
-```
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 7 packages built:
-
-- bork
-- dt
-- glsl_analyzer
-- outfieldr
-- tests.zig.fetchDeps.zig_0_14
-- zig_0_14
-- zls_0_14
+GitHub: https://github.com/NixOS/nixpkgs/pull/600364
+base-commit: 4acbfe3a56c932a702fdf17276f3279a681faa42
