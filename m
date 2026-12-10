@@ -1,37 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] nano: 9.3 -> 9.4
-Date: Thu, 10 Dec 2026 14:44:40 +0000
-Message-ID: <600364.patch.88f80043f7bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] Merge master into staging-nixos
+Date: Thu, 10 Dec 2026 14:44:41 +0000
+Message-ID: <600364.patch.0c389a828e33@nixpkgs.nixlore.dev>
 In-Reply-To: <600364@nixpkgs.nixlore.dev>
 References: <600364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600364/commits/88f80043f7bbc24784051202efa4b74374c29be0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600364/commits/0c389a828e33a6fce0e9e17537489f73c57714c9
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.nano-editor.org/news.php
----
- pkgs/by-name/na/nano/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/na/nano/package.nix b/pkgs/by-name/na/nano/package.nix
-index 2221057b3b38..bf8522b0e45f 100644
---- a/pkgs/by-name/na/nano/package.nix
-+++ b/pkgs/by-name/na/nano/package.nix
-@@ -31,11 +31,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "nano";
--  version = "9.3";
-+  version = "9.4";
- 
-   src = fetchurl {
-     url = "mirror://gnu/nano/nano-${version}.tar.xz";
--    hash = "sha256-qa/8UslZbuBoK83UzrPAsjXrIh2D1zPf2bDf9FiXyw0=";
-+    hash = "sha256-87aI9Q10WM1s/OoSAKja10Bf6S2nA2IA637PQkgMmb4=";
-   };
- 
-   nativeBuildInputs = [ texinfo ] ++ lib.optional enableNls gettext;
+[nixlore: commit 0c389a828e33a6fce0e9e17537489f73c57714c9 is a merge and has no patch of its own.]
