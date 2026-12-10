@@ -1,52 +1,53 @@
-From: "hello-smile6" <hello-smile6@users.noreply.github.com>
+From: "h" <h@h.wer.ee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nfpm: fix reproducibility
-Date: Thu, 10 Dec 2026 10:14:55 +0000
-Message-ID: <600270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nfpm: fix reproducibility
+Date: Thu, 10 Dec 2026 10:14:56 +0000
+Message-ID: <600270.patch.39b15452163d@nixpkgs.nixlore.dev>
+In-Reply-To: <600270@nixpkgs.nixlore.dev>
+References: <600270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600270/commits/39b15452163d6bddd01176ac6705f2164b8d09ff
 X-GitHub-Login: hello-smile6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210101455.8eItgXAuCpKt4DmKWzYj-JcCXxmn5lH6BUIUfhPIYjg@z>
-
-This PR patches [github:muesli/mango/mango.go#L216](https://github.com/muesli/mango/blob/50407234dce52e233c96b748504890cf11d2706d/mango.go#L216) to, rather than including the current time in generated manual page output, include the static timestamp 1970-01-01, chosen due to it being the Unix epoch. Closes #598068
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600270
-base-commit: 02483ee587e87262bcb3375157bfb1e73d914ab1
+ pkgs/by-name/nf/nfpm/package.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/nf/nfpm/package.nix b/pkgs/by-name/nf/nfpm/package.nix
+index d6b5d118dfe1..b04c9c3a3a47 100644
+--- a/pkgs/by-name/nf/nfpm/package.nix
++++ b/pkgs/by-name/nf/nfpm/package.nix
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+   installShellFiles,
+   buildPackages,
++  fetchpatch2,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+@@ -18,7 +19,21 @@ buildGoModule (finalAttrs: {
+     hash = "sha256-ORRg2adMzLwM+MDu9B25x+dbJNlgo69Ecw+peB8mwWk=";
+   };
+ 
+-  vendorHash = "sha256-Joyrjhg+sldQTl2TkTn5gxaHB8D5pkYnaK9NE5N3pT0=";
++  vendorHash = "sha256-jeFOpYikFpttzgyQOeaKycfXFgKyPJt+WT06J2H5rIA=";
++
++  overrideModAttrs = {
++    postBuild = ''
++      patch -p1 < ${
++        fetchpatch2 {
++          url = "https://github.com/c-tonneslan/mango/commit/ed7b1494e457c0c5e3d99e0630b519b42d6a45dd.patch?full_index=1";
++          name = "mango-use-SOURCE_DATE_EPOCH.patch";
++          hash = "sha256-CwhfwXaw7LYxEPh4VNs+6Qm8CV1JLKKIwbAOdsYo+xI=";
++          extraPrefix = "vendor/github.com/muesli/mango/";
++          stripLen = 1;
++        }
++      }
++    '';
++  };
+ 
+   ldflags = [
+     "-s"
