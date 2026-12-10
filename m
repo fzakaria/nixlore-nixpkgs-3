@@ -1,79 +1,23 @@
-From: "Mistyttm" <contact@mistyttm.dev>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] mautrix-twitter: use mkMautrixBridge
-Date: Thu, 10 Dec 2026 02:55:57 +0000
-Message-ID: <600133.patch.21f902f6e74c@nixpkgs.nixlore.dev>
-In-Reply-To: <600133@nixpkgs.nixlore.dev>
-References: <600133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] mkMautrixBridge: init
+Date: Thu, 10 Dec 2026 03:37:35 +0000
+Message-ID: <600133.rc4867121719@nixpkgs.nixlore.dev>
+In-Reply-To: <600133.patch.f3428654ce63@nixpkgs.nixlore.dev>
+References: <600133@nixpkgs.nixlore.dev> <600133.patch.f3428654ce63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133/commits/21f902f6e74cfff71e228fa88a579f81efaf3dac
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#discussion_r4867121719
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210033735.8FwkNZW6MfAeXazXj25SENaoxJKcPCPytUOmz_jhk-I@z>
 
----
- pkgs/by-name/ma/mautrix-twitter/package.nix | 40 ++++++---------------
- 1 file changed, 10 insertions(+), 30 deletions(-)
+> diff --git a/ci/OWNERS b/ci/OWNERS
+> @@ -86,6 +86,7 @@
+>  # Nixpkgs build-support
+>  /pkgs/build-support/writers @lassulus
+>  /pkgs/build-support/proton @Mistyttm
+> +/pkgs/build-support/mautrix-bridge @Mistyttm
 
-diff --git a/pkgs/by-name/ma/mautrix-twitter/package.nix b/pkgs/by-name/ma/mautrix-twitter/package.nix
-index 65b1fea76793..e1840e2e9a37 100644
---- a/pkgs/by-name/ma/mautrix-twitter/package.nix
-+++ b/pkgs/by-name/ma/mautrix-twitter/package.nix
-@@ -1,46 +1,26 @@
- {
-   lib,
--  buildGoModule,
--  fetchFromGitHub,
--  nix-update-script,
--  versionCheckHook,
-+  mkMautrixBridge,
-+  # Use goolm, the pure-Go implementation of the Olm protocol, for end-to-end
-+  # encryption. goolm is the default upstream since December 2026; set this to
-+  # false to use libolm instead.
-+  withGoolm ? true,
- }:
- 
--buildGoModule (finalAttrs: {
-+mkMautrixBridge {
-   pname = "mautrix-twitter";
--  tag = "v0.2612.0";
-   version = "26.12";
--
--  __structuredAttrs = true;
--
--  src = fetchFromGitHub {
--    owner = "mautrix";
--    repo = "twitter";
--    tag = finalAttrs.tag;
--    hash = "sha256-imHQstzCJxu+QdQoNTz4vzDmzZSGgVj5qijrua5N2OU=";
--  };
--
-+  tag = "v0.2612.0";
-+  hash = "sha256-imHQstzCJxu+QdQoNTz4vzDmzZSGgVj5qijrua5N2OU=";
-   vendorHash = "sha256-dkPsNG0EzEf8eI/jLRvY9AutA0M22KLLgN4MtiOENvE=";
- 
--  ldflags = [
--    "-X"
--    "main.Tag=${finalAttrs.tag}"
--  ];
--
--  doCheck = true;
--
--  nativeInstallCheckInputs = [ versionCheckHook ];
--  doInstallCheck = true;
--
--  passthru.updateScript = nix-update-script { };
-+  inherit withGoolm;
- 
-   meta = {
--    homepage = "https://github.com/mautrix/twitter";
-     description = "Matrix-Twitter DM puppeting bridge";
-     license = lib.licenses.agpl3Plus;
-     maintainers = with lib.maintainers; [
-       logn
-     ];
--    mainProgram = "mautrix-twitter";
-   };
--})
-+}
+Add me as well, please :)
