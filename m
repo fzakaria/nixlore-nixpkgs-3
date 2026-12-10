@@ -1,12 +1,12 @@
 From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] mautrix-zulip: use mkMautrixBridge
-Date: Thu, 10 Dec 2026 02:55:55 +0000
-Message-ID: <600133.patch.4f486131859a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] mautrix-gvoice: use mkMautrixBridge
+Date: Thu, 10 Dec 2026 02:55:56 +0000
+Message-ID: <600133.patch.d9437084273a@nixpkgs.nixlore.dev>
 In-Reply-To: <600133@nixpkgs.nixlore.dev>
 References: <600133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133/commits/4f486131859af3b2c4cf0c3c2cfefecc711d6f81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133/commits/d9437084273ab21f13bb3f80f1684e7abca8fdaa
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 The binary is now linked with -s -w like the other bridges, and the package gains an update script.
 ---
- pkgs/by-name/ma/mautrix-zulip/package.nix | 27 ++++++++++-------------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+ pkgs/by-name/ma/mautrix-gvoice/package.nix | 40 ++++++----------------
+ 1 file changed, 10 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mautrix-zulip/package.nix b/pkgs/by-name/ma/mautrix-zulip/package.nix
-index 390d9a34fda5..b8d3a3af93d2 100644
---- a/pkgs/by-name/ma/mautrix-zulip/package.nix
-+++ b/pkgs/by-name/ma/mautrix-zulip/package.nix
-@@ -1,17 +1,21 @@
+diff --git a/pkgs/by-name/ma/mautrix-gvoice/package.nix b/pkgs/by-name/ma/mautrix-gvoice/package.nix
+index 241bf3917805..45e2088f3b97 100644
+--- a/pkgs/by-name/ma/mautrix-gvoice/package.nix
++++ b/pkgs/by-name/ma/mautrix-gvoice/package.nix
+@@ -1,46 +1,26 @@
  {
    lib,
 -  buildGoModule,
-   fetchFromGitHub,
+-  fetchFromGitHub,
+-  nix-update-script,
+-  versionCheckHook,
 +  mkMautrixBridge,
-   nix-update-script,
 +  # Use goolm, the pure-Go implementation of the Olm protocol, for end-to-end
 +  # encryption. goolm is the default upstream since December 2026; set this to
 +  # false to use libolm instead.
@@ -36,44 +37,44 @@ index 390d9a34fda5..b8d3a3af93d2 100644
  
 -buildGoModule (finalAttrs: {
 +mkMautrixBridge {
-   pname = "mautrix-zulip";
-   # mautrix-zulip hasn't seen releases since 2025, but there are important changes like
-   # bumps to mautrix-go
-   version = "25.11-unstable-2026-11-25";
+   pname = "mautrix-gvoice";
+-  tag = "v0.2612.0";
+   version = "26.12";
 -
 -  __structuredAttrs = true;
-+  # the latest release, reported by `--version`
-+  tag = "v0.2511.0";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-@@ -22,25 +26,18 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-EFKKYdw6lz1wl1mzkYhCzIssN6gZZeErjSxIb2LArFU=";
+-
+-  src = fetchFromGitHub {
+-    owner = "mautrix";
+-    repo = "gvoice";
+-    tag = finalAttrs.tag;
+-    hash = "sha256-ebPtplw438zx+KLCrg7WvU3BDYBoP7YjhJcDRgL8Fwc=";
+-  };
+-
++  tag = "v0.2612.0";
++  hash = "sha256-ebPtplw438zx+KLCrg7WvU3BDYBoP7YjhJcDRgL8Fwc=";
+   vendorHash = "sha256-4xiw/jL6mSablGsqV14CPuLOP6vst/kxhbS80mLdrCU=";
  
 -  ldflags = [
 -    "-X"
--    "main.Tag=v0.2511.0"
+-    "main.Tag=${finalAttrs.tag}"
 -  ];
 -
--  # will become the default at the next release, other bridges already use it
--  tags = [ "goolm" ];
+-  doCheck = true;
+-
+-  nativeInstallCheckInputs = [ versionCheckHook ];
+-  doInstallCheck = true;
+-
+-  passthru.updateScript = nix-update-script { };
 +  inherit withGoolm;
  
--  doCheck = true;
-+  # --version only reports the release, not the unstable version
-+  doInstallCheck = false;
- 
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
- 
    meta = {
--    homepage = "https://github.com/mautrix/zulip";
-     description = "Matrix-Zulip DM puppeting bridge";
+-    homepage = "https://github.com/mautrix/gvoice";
+     description = "Matrix-Google Voice DM puppeting bridge";
      license = lib.licenses.agpl3Plus;
      maintainers = with lib.maintainers; [
        logn
      ];
--    mainProgram = "mautrix-zulip";
+-    mainProgram = "mautrix-gvoice";
    };
 -})
 +}
