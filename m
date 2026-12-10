@@ -1,20 +1,16 @@
-From: "ser" <ser@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] bulwark: 1.14.2 -> 1.25.2, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Thu, 10 Dec 2026 04:08:47 +0000
-Message-ID: <574920.c7574684349@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 07:03:19 +0000
+Message-ID: <574920.c7578122746@nixpkgs.nixlore.dev>
 In-Reply-To: <574920@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-7574684349
-X-GitHub-Login: ser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-7578122746
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210040847.c_fpUsFzjAax9_gWwXarFDpHAtbkAUVNdU3H4xq9jOY@z>
+Message-ID: <20261210070319.JVU3KVWfxeIDBwFbb_NOYt7-Vg_fztR3ApRdlfthQ0k@z>
 
-why this option is mandatory?
-
-```
-ERROR   stderr)        error: The option `services.bulwark.settings.pluginSigningKeyFile' was accessed but has no value defined. Try setting the option.
-```
+Because Bulwark needs it to sign plugins. But I see that it might not always be necessary, e.g. when you have no plugins.
