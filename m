@@ -1,23 +1,31 @@
 From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] mkMautrixBridge: init
-Date: Thu, 10 Dec 2026 03:37:35 +0000
-Message-ID: <600133.rc4867121719@nixpkgs.nixlore.dev>
-In-Reply-To: <600133.patch.568881c61135@nixpkgs.nixlore.dev>
-References: <600133@nixpkgs.nixlore.dev> <600133.patch.568881c61135@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 03:40:22 +0000
+Message-ID: <600133.rc4867139876@nixpkgs.nixlore.dev>
+In-Reply-To: <600133.patch.44b347e0ec26@nixpkgs.nixlore.dev>
+References: <600133@nixpkgs.nixlore.dev> <600133.patch.44b347e0ec26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#discussion_r4867121719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#discussion_r4867139876
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210033735.vBdDPZ81BPQmmVY_invRRNGl7QEyj9qNRsM8mGjloIw@z>
+Message-ID: <20261210034022.O2ZLg1d9uNuqlLQ3YjkfuOyREADKx2r5eQD-L5PuDbY@z>
 
-> diff --git a/ci/OWNERS b/ci/OWNERS
-> @@ -86,6 +86,7 @@
->  # Nixpkgs build-support
->  /pkgs/build-support/writers @lassulus
->  /pkgs/build-support/proton @Mistyttm
-> +/pkgs/build-support/mautrix-bridge @Mistyttm
+> diff --git a/doc/build-helpers/special/mkmautrixbridge.section.md b/doc/build-helpers/special/mkmautrixbridge.section.md
+> @@ -0,0 +1,88 @@
+> [...]
+> +
+> +: The hash of the source fetched from GitHub.
+> +  Not passed on to the derivation, so it can't be changed with `overrideAttrs`; override `src` instead.
+> +
+> +`withGoolm` (Boolean; _optional_)
+> +
+> +: Use goolm, an experimental pure-Go implementation of the Olm protocol, instead of libolm.
+> +  The mautrix developers don't recommend goolm for production yet, but are interested in reports from people trying it.
 
-Add me as well, please :)
+```suggestion
+: Use goolm, a pure-Go implementation of the Olm protocol, instead of the deprecated libolm.
+  goolm will become the default in NixOS 27.05. To remain on libolm, set this to false.
+```
