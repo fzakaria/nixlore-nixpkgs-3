@@ -1,18 +1,31 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/movim: finalPackage pattern + minor fixups
-Date: Thu, 10 Dec 2026 19:56:56 +0000
-Message-ID: <591174.rc4878342234@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 19:59:31 +0000
+Message-ID: <591174.rc4878377848@nixpkgs.nixlore.dev>
 In-Reply-To: <591174.patch.867d7a353ecb@nixpkgs.nixlore.dev>
 References: <591174@nixpkgs.nixlore.dev> <591174.patch.867d7a353ecb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#discussion_r4878342234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#discussion_r4878377848
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210195656.XH0i5xJ2fir97nC8OwYnYlPhV3XJ45epDfR6sPagt3g@z>
+Message-ID: <20261210195931.sUl0-yvsZdcP_62rJ-tzFPF-LiJxYHJtdSNU5Nd3zOU@z>
 
 > diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
+> @@ -875,9 +876,9 @@ in
+> [...]
+> -          MOVIM_VERSION="${package.version}"
+> +          MOVIM_VERSION="${cfg.finalPackage.version}"
+>            if [[ ! -f "${cfg.dataDir}/.migration-version" ]] || [[ "$MOVIM_VERSION" != "$(<${cfg.dataDir}/.migration-version)" ]]; then
+> -            ${package}/bin/movim-composer movim:migrate && echo $MOVIM_VERSION > ${cfg.dataDir}/.migration-version
+> +            ${cfg.finalPackage}/bin/movim-composer movim:migrate && echo $MOVIM_VERSION > ${cfg.dataDir}/.migration-version
+>            fi
+>          ''
+>          + lib.optionalString (podConfigFlags != "") (
 
-kinda weird logic here, it would be better to throw an xor assertion IMO
+```suggestion     
+(
+```
+gating this on `podConfigFlags` means that if the user sets `cfg.debug` or `cfg.verbose`it won't be applied unless they also set other flags...
