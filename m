@@ -1,48 +1,49 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] tpm2-tools: add upstream patch for openssl 4.1
-Date: Thu, 10 Dec 2026 21:06:02 +0000
-Message-ID: <600497.patch.de8624a5b7fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] google-cloud-cpp: add upstream patch for openssl 4 compat (ref 492506)
+Date: Thu, 10 Dec 2026 21:06:03 +0000
+Message-ID: <600497.patch.fc7242feca07@nixpkgs.nixlore.dev>
 In-Reply-To: <600497@nixpkgs.nixlore.dev>
 References: <600497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/de8624a5b7fd4a9aab8734df08c94a51d85b2700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/fc7242feca070339c01ffc36e248d2601645b8e5
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes a missing include for openssl/err.h.
+this is an interim solution until pr 492506 lands. it's been sitting for
+a long time so we're just grabbing this commit so we don't have to think
+about unrelated breakage along the way. we'll try to find time to review
+that one at some point…
 ---
- pkgs/by-name/tp/tpm2-tools/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/go/google-cloud-cpp/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/tp/tpm2-tools/package.nix b/pkgs/by-name/tp/tpm2-tools/package.nix
-index b06e6481914c..b06ff3a1cc8e 100644
---- a/pkgs/by-name/tp/tpm2-tools/package.nix
-+++ b/pkgs/by-name/tp/tpm2-tools/package.nix
-@@ -1,6 +1,7 @@
- {
-   stdenv,
-   fetchurl,
-+  fetchpatch,
+diff --git a/pkgs/by-name/go/google-cloud-cpp/package.nix b/pkgs/by-name/go/google-cloud-cpp/package.nix
+index 632ff4a219f1..505e28ee6339 100644
+--- a/pkgs/by-name/go/google-cloud-cpp/package.nix
++++ b/pkgs/by-name/go/google-cloud-cpp/package.nix
+@@ -2,6 +2,7 @@
    lib,
-   pkg-config,
-   makeWrapper,
-@@ -21,6 +22,16 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-HLcxhcroFLThXHwtCyJkLWQPr0h3X0FWof2S7fhL73M=";
-   };
- 
-+  patches = [
-+    # fixes build with openssl 4.1
-+    # https://github.com/tpm2-software/tpm2-tools/pull/3627
-+    (fetchpatch {
-+      name = "lib-objecth-include-openssl-errh.patch";
-+      url = "https://github.com/tpm2-software/tpm2-tools/commit/c2b2c4e5cdc5bbc61779eb4271d5c317efb8c067.patch";
-+      hash = "sha256-TW6/0avsOGK8aPebm11r3kODgx+NvV8N+IffSeY+/M8=";
-+    })
-+  ];
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   replaceVars,
+   c-ares,
+   cmake,
+@@ -47,6 +48,14 @@ stdenv.mkDerivation (finalAttrs: {
+     (replaceVars ./hardcode-googleapis-path.patch {
+       url = googleapis;
+     })
 +
-   nativeBuildInputs = [
-     pkg-config
-     makeWrapper
++    # this is included in an upstream release, but we're WAY behind on
++    # google-cloud-cpp versions
++    (fetchpatch {
++      name = "openssl4-compat.patch";
++      url = "https://github.com/googleapis/google-cloud-cpp/commit/b67a379263b6fc36fcfcbe779df02b6eec573f2a.patch";
++      hash = "sha256-YVd19JS/25Hx5ZVF6UC08U0h9DhzyHf8Bvm53PTXzQk=";
++    })
+   ];
+ 
+   # After 30acc3c, the configPhase fails with:
