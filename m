@@ -1,56 +1,59 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "rozoandmc" <rozoandmc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tauon: 14.0.0 -> 15.2.0, python3Packages.janome: init at 0.5.2
-Date: Fri, 25 Dec 2026 16:56:11 +0000
-Message-ID: <600440.c8071656420@nixpkgs.nixlore.dev>
-In-Reply-To: <600440@nixpkgs.nixlore.dev>
-References: <600440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Tetrio desktop 11
+Date: Thu, 10 Dec 2026 15:26:52 +0000
+Message-ID: <600374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600440#issuecomment-8071656420
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600374
+X-GitHub-Login: rozoandmc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210152652.M0lp6MnNcJ8co9wA1Mi97aeGPx8a1MmNIuccPDOOfBU@z>
 
-## `nixpkgs-review` result
+## Things done
+closes #595000
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+updates the tetrio desktop from 10 to 11
 
-Command: `nixpkgs-review pr 600440`
-Commit: `76f1691abb84fdc973618af6bc1656cbc99041d4`
+changelog here: https://tetr.io/about/desktop/history/
+
+tested on linux x86_64. game ran fine, some errors for ad serving but didn't effect the actual performance or play of the game. tested single player and multiplayer both ran fine.
+
+didn't test macOS (the hash came from nix store prefetch-file), withTetrioPlus, and nixpkgs-review.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- tauon
-
-  ✅ 2 packages built:
-
-- python315Packages.janome
-- python314Packages.janome
-
----
-
-tauon
-<pre>stripping (with command strip and flags -S -p) in /nix/store/m1l31gkxgca0lqlr0y91viawg0m7jif4-tauon-15.2.0/lib /nix/store/m1l31gkxgca0lqlr0y91viawg0m7jif4-tauon-15.2.0/bin
-Executing pythonRemoveTestsDir
-Finished executing pythonRemoveTestsDir
-Running phase: installCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
-no Makefile or custom installCheckPhase, doing nothing
-Running phase: pythonCatchConflictsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
-Running phase: pythonRemoveBinBytecodePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
-Running phase: pythonImportsCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
-Executing pythonImportsCheckPhase
-Running phase: pythonMetadataCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonMetadataCheckPhase&quot; }
-Executing pythonMetadataCheckPhase
-No package metadata was found for tauon
-This usually means that the derivation&#x27;s pname does not correspond to the project name, as found on PyPI, in pyproject.toml, or in setup.{py,cfg}.
-Use the normalized name for the derivation&#x27;s pname and its attribute name in python3Packages.
-See https://packaging.python.org/en/latest/specifications/name-normalization/.</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/600374
+base-commit: 447f4bb3975b5e0fa2984b432625785fce0af481
