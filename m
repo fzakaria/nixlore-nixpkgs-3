@@ -1,28 +1,20 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.25.1, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Sun, 06 Dec 2026 21:45:20 +0000
-Message-ID: <574920.rc4819015702@nixpkgs.nixlore.dev>
-In-Reply-To: <574920.rc4721977738@nixpkgs.nixlore.dev>
-References: <574920@nixpkgs.nixlore.dev> <574920.rc4721977738@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 04:08:47 +0000
+Message-ID: <574920.c7574684349@nixpkgs.nixlore.dev>
+In-Reply-To: <574920@nixpkgs.nixlore.dev>
+References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#discussion_r4819015702
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-7574684349
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206214520.LrmB0BkXX1yscHF0NEJB42-pEGbE-eL45WzafQ1BQpw@z>
+Message-ID: <20261210040847.ftiRr5t9BnVU3VIw3-rvXkwLQFPtstyOyepVNxmz7IA@z>
 
-> diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
-> @@ -28,23 +39,54 @@ let
-> [...]
-> +
-> +  merge_level =
-> +    parent_name: v:
-> +    mapAttrs' (child_name: child_value: nameValuePair "${parent_name}_${child_name}" child_value) v;
-> +  flatten =
-> +    attrs: concatMapAttrs (n: v: if isAttrs v then flatten (merge_level n v) else { ${n} = v; }) attrs;
-> +
-> +  credentials = filterAttrsRecursive (n: v: isAttrs v || (hasSuffix "File" n && v != null)) {
+why this option is mandatory?
 
-At least for the other file options this is necessary, I’ll need to find out whether Bulwark does anything else than signing the plugins with it.
+```
+ERROR   stderr)        error: The option `services.bulwark.settings.pluginSigningKeyFile' was accessed but has no value defined. Try setting the option.
+```
