@@ -1,29 +1,30 @@
 From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.colcon-powershell: init at 0.5.0
-Date: Thu, 10 Dec 2026 14:44:43 +0000
-Message-ID: <600364.patch.425e9e5edddf@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.colcon-cmake: init at 0.2.30
+Date: Thu, 10 Dec 2026 14:44:44 +0000
+Message-ID: <600364.patch.99c702c1dbbd@nixpkgs.nixlore.dev>
 In-Reply-To: <600364@nixpkgs.nixlore.dev>
 References: <600364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600364/commits/425e9e5edddfc1c6f4f3a5daed3cf4793e8601bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600364/commits/99c702c1dbbdd8a1a264f3c498c13b1c20c5f524
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Aarav Gupta <aarav@spikonado.com>
 ---
- .../colcon-powershell/default.nix             | 58 +++++++++++++++++++
+ .../python-modules/colcon-cmake/default.nix   | 67 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/colcon-powershell/default.nix
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/development/python-modules/colcon-cmake/default.nix
 
-diff --git a/pkgs/development/python-modules/colcon-powershell/default.nix b/pkgs/development/python-modules/colcon-powershell/default.nix
+diff --git a/pkgs/development/python-modules/colcon-cmake/default.nix b/pkgs/development/python-modules/colcon-cmake/default.nix
 new file mode 100644
-index 000000000000..eee32c84d075
+index 000000000000..b659cdf65412
 --- /dev/null
-+++ b/pkgs/development/python-modules/colcon-powershell/default.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/development/python-modules/colcon-cmake/default.nix
+@@ -0,0 +1,67 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -34,6 +35,9 @@ index 000000000000..eee32c84d075
 +
 +  # dependencies
 +  colcon,
++  colcon-library-path,
++  colcon-test-result,
++  packaging,
 +
 +  # tests
 +  pytestCheckHook,
@@ -43,21 +47,24 @@ index 000000000000..eee32c84d075
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "colcon-powershell";
-+  version = "0.5.0";
++  pname = "colcon-cmake";
++  version = "0.2.30";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "colcon";
-+    repo = "colcon-powershell";
++    repo = "colcon-cmake";
 +    tag = finalAttrs.version;
-+    hash = "sha256-QABGwVslQNw89/fxXC3dmo7MJld5Nf24feUOaHZJDF4=";
++    hash = "sha256-yBTXLxIFWFCPAsn9hDeUCNRpCLw3Dj7WzvTx3pjHi0g=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
 +    colcon
++    colcon-library-path
++    colcon-test-result
++    packaging
 +  ];
 +
 +  nativeCheckInputs = [
@@ -71,27 +78,30 @@ index 000000000000..eee32c84d075
 +    "test/test_flake8.py"
 +  ];
 +
-+  pythonImportsCheck = [ "colcon_powershell" ];
++  pythonImportsCheck = [ "colcon_cmake" ];
 +
 +  meta = {
-+    description = "Extension for colcon to provide PowerShell scripts";
++    description = "Extension for colcon to support CMake packages";
 +    homepage = "https://colcon.readthedocs.io";
-+    downloadPage = "https://github.com/colcon/colcon-powershell";
-+    changelog = "https://github.com/colcon/colcon-powershell/releases/tag/${finalAttrs.src.tag}";
++    downloadPage = "https://github.com/colcon/colcon-cmake";
++    changelog = "https://github.com/colcon/colcon-cmake/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ guelakais ];
++    maintainers = with lib.maintainers; [
++      amronos
++      guelakais
++    ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 860d06e5755d..d8fd929dfe30 100644
+index d8fd929dfe30..294d5d70c96b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3517,6 +3517,8 @@ self: super: with self; {
+@@ -3481,6 +3481,8 @@ self: super: with self; {
  
-   colcon-pkg-config = callPackage ../development/python-modules/colcon-pkg-config { };
+   colcon-cd = callPackage ../development/python-modules/colcon-cd { };
  
-+  colcon-powershell = callPackage ../development/python-modules/colcon-powershell { };
++  colcon-cmake = callPackage ../development/python-modules/colcon-cmake { };
 +
-   colcon-python-setup-py = callPackage ../development/python-modules/colcon-python-setup-py { };
+   colcon-coveragepy-result = callPackage ../development/python-modules/colcon-coveragepy-result { };
  
-   colcon-recursive-crawl = callPackage ../development/python-modules/colcon-recursive-crawl { };
+   colcon-defaults = callPackage ../development/python-modules/colcon-defaults { };
