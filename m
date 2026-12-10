@@ -1,43 +1,23 @@
 From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] mkMautrixBridge: init
-Date: Thu, 10 Dec 2026 03:34:38 +0000
-Message-ID: <600133.c7574066603@nixpkgs.nixlore.dev>
-In-Reply-To: <600133@nixpkgs.nixlore.dev>
-References: <600133@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 03:37:35 +0000
+Message-ID: <600133.rc4867121719@nixpkgs.nixlore.dev>
+In-Reply-To: <600133.patch.568881c61135@nixpkgs.nixlore.dev>
+References: <600133@nixpkgs.nixlore.dev> <600133.patch.568881c61135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#issuecomment-7574066603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#discussion_r4867121719
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210033438.7Ei7vNQWJWYqKxeWSM0BBcR2-TzDZjKJywwkJVxHr8Q@z>
+Message-ID: <20261210033735.vBdDPZ81BPQmmVY_invRRNGl7QEyj9qNRsM8mGjloIw@z>
 
-## `nixpkgs-review` result
+> diff --git a/ci/OWNERS b/ci/OWNERS
+> @@ -86,6 +86,7 @@
+>  # Nixpkgs build-support
+>  /pkgs/build-support/writers @lassulus
+>  /pkgs/build-support/proton @Mistyttm
+> +/pkgs/build-support/mautrix-bridge @Mistyttm
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600133 --additional-package mautrix-meta.tests --additional-package mautrix-slack.tests --additional-package mautrix-whatsapp.tests --additional-package mautrix-gmessages.tests --additional-package mautrix-signal.tests`
-Commit: `305940fe8785123084dfbb947b896fd975f48cdf`
-
----
-### `x86_64-linux`
-
-  ✅ 7 tests built:
-
-- mautrix-signal.tests.version
-- mautrix-slack.tests.version
-- mautrix-whatsapp.tests.version
-- mautrix-gmessages.tests.version
-- mautrix-meta.tests.version
-- mautrix-meta.tests.mautrix-meta-sqlite
-- mautrix-meta.tests.mautrix-meta-postgres
-
-  ✅ 6 packages built:
-
-- mautrix-gmessages
-- mautrix-slack
-- mautrix-whatsapp
-- mautrix-meta
-- mautrix-signal
-- nixpkgs-manual
+Add me as well, please :)
