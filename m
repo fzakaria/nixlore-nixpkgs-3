@@ -1,48 +1,51 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "EvilBoi123" <EvilBoi123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chiaki: fix build with the wrapped nanopb generator
-Date: Tue, 08 Dec 2026 19:19:00 +0000
-Message-ID: <599542.patch.9d71eb56ed9a@nixpkgs.nixlore.dev>
-In-Reply-To: <599542@nixpkgs.nixlore.dev>
-References: <599542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/jay: init modules and add myself as maintainers list
+Date: Thu, 10 Dec 2026 05:23:38 +0000
+Message-ID: <600167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599542/commits/9d71eb56ed9ae17fc99553a799b2b7fd0ba8f231
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600167
+X-GitHub-Login: EvilBoi123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208191900.zYy6UHZG7SDGPiI9q6zvy8Idi7RopBxm21yjIsGieX8@z>
+Message-ID: <20261210052338.wgmHU248U6G2ubFx1sQaRHtpVecmyAZ1eymx77-jsuw@z>
 
-Assisted-by: Claude Code (claude-opus-5-5)
+## Things done
+i added jay modules and add myself as maintainers
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ch/chiaki/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/by-name/ch/chiaki/package.nix b/pkgs/by-name/ch/chiaki/package.nix
-index c654d1707bcd..b3096b0a3788 100644
---- a/pkgs/by-name/ch/chiaki/package.nix
-+++ b/pkgs/by-name/ch/chiaki/package.nix
-@@ -24,6 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-GYhbq3QCyykMu5K1ITJ+XqNU593Gn3eBTM9coKmh/Vk=";
-   };
- 
-+  # Run nanopb's wrapped generator directly: it brings its own Python
-+  postPatch = ''
-+    substituteInPlace lib/protobuf/CMakeLists.txt \
-+      --replace-fail '"''${Python_EXECUTABLE}" "''${NANOPB_GENERATOR_PY}"' '"''${NANOPB_GENERATOR_PY}"'
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -47,6 +53,10 @@ stdenv.mkDerivation (finalAttrs: {
-     libsForQt5.qtmacextras
-   ];
- 
-+  cmakeFlags = [
-+    (lib.cmakeBool "CHIAKI_USE_SYSTEM_NANOPB" true)
-+  ];
-+
-   doCheck = true;
- 
-   installCheckPhase = "$out/bin/chiaki --help";
+GitHub: https://github.com/NixOS/nixpkgs/pull/600167
+base-commit: aa994752b26810444f71141fd14eb427c0748824
