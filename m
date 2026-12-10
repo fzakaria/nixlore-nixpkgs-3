@@ -1,49 +1,48 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] google-cloud-cpp: add upstream patch for openssl 4 compat (ref 492506)
-Date: Thu, 10 Dec 2026 21:06:03 +0000
-Message-ID: <600497.patch.fc7242feca07@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] valkey: add upstream patch for openssl 4
+Date: Thu, 10 Dec 2026 21:06:04 +0000
+Message-ID: <600497.patch.0f3f322c33a5@nixpkgs.nixlore.dev>
 In-Reply-To: <600497@nixpkgs.nixlore.dev>
 References: <600497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/fc7242feca070339c01ffc36e248d2601645b8e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/0f3f322c33a5c57427b2c75e2aa0613fc7188c80
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is an interim solution until pr 492506 lands. it's been sitting for
-a long time so we're just grabbing this commit so we don't have to think
-about unrelated breakage along the way. we'll try to find time to review
-that one at some point…
 ---
- pkgs/by-name/go/google-cloud-cpp/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/va/valkey/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/go/google-cloud-cpp/package.nix b/pkgs/by-name/go/google-cloud-cpp/package.nix
-index 632ff4a219f1..505e28ee6339 100644
---- a/pkgs/by-name/go/google-cloud-cpp/package.nix
-+++ b/pkgs/by-name/go/google-cloud-cpp/package.nix
+diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
+index 359b57b80d6a..091cbae17d24 100644
+--- a/pkgs/by-name/va/valkey/package.nix
++++ b/pkgs/by-name/va/valkey/package.nix
 @@ -2,6 +2,7 @@
    lib,
    stdenv,
    fetchFromGitHub,
 +  fetchpatch,
-   replaceVars,
-   c-ares,
-   cmake,
-@@ -47,6 +48,14 @@ stdenv.mkDerivation (finalAttrs: {
-     (replaceVars ./hardcode-googleapis-path.patch {
-       url = googleapis;
-     })
-+
-+    # this is included in an upstream release, but we're WAY behind on
-+    # google-cloud-cpp versions
+   jemalloc,
+   pkg-config,
+   nixosTests,
+@@ -33,7 +34,16 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-hGtcm02Ir8xRULg/vBD0p4uqZT3qyOAfSiY8O57uF0I=";
+   };
+ 
+-  patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
++  patches = [
++    # valkey builds with -Werror=deprecated-declarations, so grab the
++    # conditional usage of non-deprecated functions in openssl 4+
 +    (fetchpatch {
 +      name = "openssl4-compat.patch";
-+      url = "https://github.com/googleapis/google-cloud-cpp/commit/b67a379263b6fc36fcfcbe779df02b6eec573f2a.patch";
-+      hash = "sha256-YVd19JS/25Hx5ZVF6UC08U0h9DhzyHf8Bvm53PTXzQk=";
++      url = "https://github.com/valkey-io/valkey/commit/aee49d498e9d3048c79cb708db00f364ce27b89e.patch";
++      hash = "sha256-tkATxFVKdRRMebjDs1//ylT1KT8NdyKuaPPCTRyVgkM=";
 +    })
-   ];
++  ]
++  ++ lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
  
-   # After 30acc3c, the configPhase fails with:
+   nativeBuildInputs = [ pkg-config ];
+ 
