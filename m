@@ -1,53 +1,98 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.colcon: modernizing, enabled now working tests, added changelog; python3Packages.colcon-argcomplete: modernizing, enabled now working tests, added changelog
-Date: Thu, 10 Dec 2026 14:44:39 +0000
-Message-ID: <600364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] colcon: modernizing, enabled now working tests, added changelog
+Date: Thu, 10 Dec 2026 14:44:40 +0000
+Message-ID: <600364.patch.258a4a46ca56@nixpkgs.nixlore.dev>
+In-Reply-To: <600364@nixpkgs.nixlore.dev>
+References: <600364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600364/commits/258a4a46ca56871b8cabd009e1e6a27dee396867
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210144439.NWqF-E4qU0RbYYEeezSQR5cqpE1oc4bDqxA1ntqkVmk@z>
-
-## Things done
-- python3Packages.colcon: modernizing, enabled now working tests, added changelog
-- python3Packages.colcon-argcomplete: modernizing, enabled now working tests, added changelog
-fixes some new errors from #600330
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600364
-base-commit: bfa16c535bd93bec20d41c97927ef1eac8790a43
+ .../python-modules/colcon/default.nix         | 27 ++++++++++---------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/colcon/default.nix b/pkgs/development/python-modules/colcon/default.nix
+index 7224b67214d4..dea8f3c09c7e 100644
+--- a/pkgs/development/python-modules/colcon/default.nix
++++ b/pkgs/development/python-modules/colcon/default.nix
+@@ -11,6 +11,7 @@
+   python-dateutil,
+   pyyaml,
+   # tests
++  flake8,
+   pytestCheckHook,
+   pytest-cov-stub,
+   pytest-repeat,
+@@ -19,21 +20,21 @@
+   writableTmpDirAsHomeHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "colcon-core";
+-  version = "0.21.3";
++  version = "0.21.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "colcon";
+     repo = "colcon-core";
+-    tag = version;
+-    hash = "sha256-ZjfOgw/fvRe1WhZTX7FdExsN95PNOrKcy46/m3JeerA=";
++    tag = finalAttrs.version;
++    hash = "sha256-dNYsI8ZOfjNdFuxPL/XTXHN70JWVLSZCRQHzICItX9M=";
+   };
+ 
+   # Upstream tracking issue: https://github.com/ros2/ros2/issues/1738
+   # This will break some functionality of building setuptools packages using colcon, other package types should work fine
+-  patches = [ ./0001-update-setuptools.patch ];
++  #patches = [ ./0001-update-setuptools.patch ];
+ 
+   build-system = [ setuptools ];
+ 
+@@ -46,6 +47,7 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
++    flake8
+     pytestCheckHook
+     pytest-cov-stub
+     pytest-repeat
+@@ -54,12 +56,9 @@ buildPythonPackage rec {
+     writableTmpDirAsHomeHook
+   ];
+ 
+-  disabledTestPaths = [
+-    # Skip the linter tests that require additional dependencies
+-    "test/test_flake8.py"
+-    # Skip failing Python build tests
+-    "test/test_build_python.py"
+-  ];
++  enabledTestPaths = [ "test/" ];
++
++  enabledTests = [ "test" ];
+ 
+   pythonImportsCheck = [ "colcon_core" ];
+ 
+@@ -72,7 +71,9 @@ buildPythonPackage rec {
+ 
+   meta = {
+     description = "Command line tool to build sets of software packages";
+-    homepage = "https://github.com/colcon/colcon-core";
++    homepage = "https://colcon.readthedocs.io/en/released/";
++    downloadPage = "https://github.com/colcon/colcon-core";
++    changelog = "https://github.com/colcon/colcon-core/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [
+       amronos
+@@ -80,4 +81,4 @@ buildPythonPackage rec {
+     ];
+     mainProgram = "colcon";
+   };
+-}
++})
