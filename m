@@ -1,16 +1,45 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] mkMautrixBridge: init
-Date: Thu, 10 Dec 2026 02:57:16 +0000
-Message-ID: <600133.c7573371589@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 03:18:08 +0000
+Message-ID: <600133.c7573765282@nixpkgs.nixlore.dev>
 In-Reply-To: <600133@nixpkgs.nixlore.dev>
 References: <600133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#issuecomment-7573371589
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#issuecomment-7573765282
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210025716.8JY6JKWOW_LQqT9GwdqLHvsz20_NHLgvxpduKMGV2Qo@z>
+Message-ID: <20261210031808.ZgY08j9rByv0ty2tvADMGmRED5MzIOZ6FLB3FYK2YAE@z>
 
-@thetayloredman here's the combined helper :)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600133 --additional-package mautrix-gmessages.tests --additional-package mautrix-signal.tests --additional-package mautrix-meta.tests --additional-package mautrix-slack.tests --additional-package mautrix-whatsapp.tests`
+Commit: `441b5f34d56d491cf4753870a2c0752d6e39f73f`
+
+---
+### `x86_64-linux`
+
+  ⏩ 4 packages present in ofBorg's evaluation, but not found in the checkout:
+
+- mautrix-signal.tests
+- mautrix-gmessages.tests
+- mautrix-slack.tests
+- mautrix-whatsapp.tests
+
+  ✅ 2 tests built:
+
+- mautrix-meta.tests.mautrix-meta-postgres
+- mautrix-meta.tests.mautrix-meta-sqlite
+
+  ✅ 6 packages built:
+
+- mautrix-gmessages
+- mautrix-slack
+- mautrix-meta
+- nixpkgs-manual
+- mautrix-whatsapp
+- mautrix-signal
