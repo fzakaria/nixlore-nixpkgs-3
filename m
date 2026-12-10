@@ -1,28 +1,60 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "fractuscontext" <fractuscontext@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fex: build DLLs for ARM64 Wine
-Date: Thu, 10 Dec 2026 15:48:41 +0000
-Message-ID: <596488.c7591685578@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 16:20:27 +0000
+Message-ID: <596488.c7592626869@nixpkgs.nixlore.dev>
 In-Reply-To: <596488@nixpkgs.nixlore.dev>
 References: <596488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-7591685578
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596488#issuecomment-7592626869
+X-GitHub-Login: fractuscontext
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210154841.NMFPh5QkOnIAk-ZEtLcmZzrr3sMgMrypsguHU4JDoIQ@z>
+Message-ID: <20261210162027.IGU2QuW3ydr4PHpZC3nSt4pxLCPjAUtsID0BVaPFbXk@z>
 
-> I'm unable to build the package on my end if the CRT stuff is dropped.
+> ```
+> 0024:err:seh:NtRaiseException Unhandled exception code c000001d flags 0 addr 0x6f45747ecd14
+> ```
+>
+> I’m also able to reproduce this error using TweakPNG from https://entropymine.com/jason/tweakpng/.
 
-Huh. That’s strange. I’m doing my testing on staging. Master is still on LLVM 21 while staging is on LLVM 23. I’m currently testing with LLVM 21, but it’s going to take some time to build.
+@reckenrode bug caused by https://github.com/FEX-Emu/FEX/pull/6189
 
-* * *
-
-I’m running into a different issue. I think my previous test may have been using 2611.1. When I test against 2612, I get the following error, which is the illegal instruction exception code:
-
+can you try this patch?
 ```
-0024:err:seh:NtRaiseException Unhandled exception code c000001d flags 0 addr 0x6f45747ecd14
+diff --git a/Source/Common/HostFeatures.h b/Source/Common/HostFeatures.h
+--- a/Source/Common/HostFeatures.h
++++ b/Source/Common/HostFeatures.h
+@@ -672,6 +672,7 @@ public:
+ 
+   MIDRReg MIDR;
+   SVEVLReg SVEVL;
++  uint64_t CTRReg {};
+ 
+   static_assert(FEXCore::ToUnderlying(Feature::MAX) < 128);
+   static_assert((FEXCore::ToUnderlying(Feature::MAX) / (sizeof(uint64_t) * 8)) == 1);
+@@ -697,8 +698,9 @@ public:
+   }
+ 
+   FEXCore::CPUID::ARMFeatureRegisters GetCPUIDFeatureRegisters() const {
+-    uint64_t CTR = 0;
+-#if defined(ARCHITECTURE_arm64) && !defined(VIXL_SIMULATOR)
++    uint64_t CTR = CTRReg;
++    // On Windows, CTR_EL0 comes from the registry instead: macOS traps EL0 reads of it
++#if defined(ARCHITECTURE_arm64) && !defined(VIXL_SIMULATOR) && !defined(_WIN32)
+     __asm volatile("mrs %[ctr], ctr_el0" : [ctr] "=r"(CTR));
+ #endif
+ 
+diff --git a/Source/Windows/Common/CPUFeatures.cpp b/Source/Windows/Common/CPUFeatures.cpp
+--- a/Source/Windows/Common/CPUFeatures.cpp
++++ b/Source/Windows/Common/CPUFeatures.cpp
+@@ -60,6 +60,7 @@ public:
+     ZFR0.SetReg(ReadRegU64(Key, "CP 4024"));
+     SMFR0.SetReg(ReadRegU64(Key, "CP 4025"));
+     DCZID.SetReg(Get_DCZID_EL0());
++    CTRReg = ReadRegU64(Key, "CP 5801");
+     FillFeatureFlags();
+   }
+ };
 ```
-
-I’m also able to reproduce this error using TweakPNG from https://entropymine.com/jason/tweakpng/.
