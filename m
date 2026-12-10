@@ -1,54 +1,49 @@
-From: "lhecker" <lhecker@users.noreply.github.com>
+From: "Leonard Hecker" <leonard@hecker.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/firewalld: Fix zones not allowing for target=default
-Date: Thu, 10 Dec 2026 15:56:45 +0000
-Message-ID: <600389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/firewalld: Fix zones not allowing for target=default
+Date: Thu, 10 Dec 2026 15:56:46 +0000
+Message-ID: <600389.patch.05b2dffbc043@nixpkgs.nixlore.dev>
+In-Reply-To: <600389@nixpkgs.nixlore.dev>
+References: <600389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600389/commits/05b2dffbc0434f70f025e751062fbcff53fc7304
 X-GitHub-Login: lhecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210155645.AOcNc6OH-oBOvy5BeEHOJ20RQ-j_c1YJtxqiw2okB1A@z>
-
-`services.firewalld.zones.<name>.target` doesn't allow to omit the target. However, with firewalld this is the only way to generate a `meta l4proto { icmp, ipv6-icmp } accept` block while rejecting all other packets. Notably, omitting the target is firewalld's default and matches the public, external, etc., zones: https://firewalld.org/documentation/man-pages/firewalld.zone.html#zone
-
-Typically, firewalld users will not notice this issue, because the builtin `allow-host-ipv6` policy permitts sufficient ICMPv6 from ANY to HOST to get IPv6 working. However, it is often advisable to disable the `allow-host-ipv6` policy, blocking e.g. local Docker from accessing the host's network entirely, and only opening up ICMP for specific zones. (Is this a pro-tip for others? :D) After disabling `allow-host-ipv6`, the most convenient way to open up ICMP then is omitting the target, which this PR will now allow for.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261210155646.ZCfIpBuRXHD9iJVRev7ZQx05ubw4e8Z6_paoRz94fx0@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600389
-base-commit: 6daa259a126b71eadb1ac9d1f6e14e2540c1b46d
+ nixos/modules/services/networking/firewalld/zone.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/networking/firewalld/zone.nix b/nixos/modules/services/networking/firewalld/zone.nix
+index a38c1d934b81..055577085d87 100644
+--- a/nixos/modules/services/networking/firewalld/zone.nix
++++ b/nixos/modules/services/networking/firewalld/zone.nix
+@@ -93,13 +93,13 @@ in
+           default = null;
+         };
+         target = mkOption {
+-          type = enum [
++          type = nullOr (enum [
+             "ACCEPT"
+             "%%REJECT%%"
+             "DROP"
+-          ];
+-          description = "Action for packets that doesn't match any rules.";
+-          default = "%%REJECT%%";
++          ]);
++          description = "Action for packets that doesn't match any rules. If null, ICMP are accepted and all other packets are rejected (default behavior).";
++          default = null;
+         };
+         ingressPriority = mkOption {
+           type = nullOr ints.s16;
+@@ -235,6 +235,7 @@ in
+         forward = true;
+       };
+       block = {
++        target = "%%REJECT%%";
+         forward = true;
+       };
+       trusted = {
