@@ -1,30 +1,29 @@
 From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.colcon-cmake: init at 0.2.30
-Date: Thu, 10 Dec 2026 14:44:44 +0000
-Message-ID: <600364.patch.99c702c1dbbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.colcon-common-extensions: init at 0.3.0
+Date: Thu, 10 Dec 2026 14:44:45 +0000
+Message-ID: <600364.patch.2696c5e396ee@nixpkgs.nixlore.dev>
 In-Reply-To: <600364@nixpkgs.nixlore.dev>
 References: <600364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600364/commits/99c702c1dbbdd8a1a264f3c498c13b1c20c5f524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600364/commits/2696c5e396ee86446180536310520c0281dc6206
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Aarav Gupta <aarav@spikonado.com>
 ---
- .../python-modules/colcon-cmake/default.nix   | 67 +++++++++++++++++++
+ .../colcon-common-extensions/default.nix      | 79 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/development/python-modules/colcon-cmake/default.nix
+ 2 files changed, 81 insertions(+)
+ create mode 100644 pkgs/development/python-modules/colcon-common-extensions/default.nix
 
-diff --git a/pkgs/development/python-modules/colcon-cmake/default.nix b/pkgs/development/python-modules/colcon-cmake/default.nix
+diff --git a/pkgs/development/python-modules/colcon-common-extensions/default.nix b/pkgs/development/python-modules/colcon-common-extensions/default.nix
 new file mode 100644
-index 000000000000..b659cdf65412
+index 000000000000..290e56814363
 --- /dev/null
-+++ b/pkgs/development/python-modules/colcon-cmake/default.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/development/python-modules/colcon-common-extensions/default.nix
+@@ -0,0 +1,79 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -35,72 +34,84 @@ index 000000000000..b659cdf65412
 +
 +  # dependencies
 +  colcon,
++  colcon-argcomplete,
++  colcon-bash,
++  colcon-cd,
++  colcon-cmake,
++  colcon-defaults,
++  colcon-devtools,
 +  colcon-library-path,
++  colcon-metadata,
++  colcon-notification,
++  colcon-output,
++  colcon-package-information,
++  colcon-package-selection,
++  colcon-parallel-executor,
++  colcon-powershell,
++  colcon-python-setup-py,
++  colcon-recursive-crawl,
++  colcon-ros,
 +  colcon-test-result,
-+  packaging,
-+
-+  # tests
-+  pytestCheckHook,
-+  pytest-cov-stub,
-+  scspell,
-+  writableTmpDirAsHomeHook,
++  colcon-zsh,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "colcon-cmake";
-+  version = "0.2.30";
++  pname = "colcon-common-extensions";
++  version = "0.3.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "colcon";
-+    repo = "colcon-cmake";
++    repo = "colcon-common-extensions";
 +    tag = finalAttrs.version;
-+    hash = "sha256-yBTXLxIFWFCPAsn9hDeUCNRpCLw3Dj7WzvTx3pjHi0g=";
++    hash = "sha256-WgE+33zJb44O7wv1+7vgRnR+Mq7UKn7FFDS6MP8sAjQ=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
 +    colcon
++    colcon-argcomplete
++    colcon-bash
++    colcon-cd
++    colcon-cmake
++    colcon-defaults
++    colcon-devtools
 +    colcon-library-path
++    colcon-metadata
++    colcon-notification
++    colcon-output
++    colcon-package-information
++    colcon-package-selection
++    colcon-parallel-executor
++    colcon-powershell
++    colcon-python-setup-py
++    colcon-recursive-crawl
++    colcon-ros
 +    colcon-test-result
-+    packaging
++    colcon-zsh
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-cov-stub
-+    scspell
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  disabledTestPaths = [
-+    "test/test_flake8.py"
-+  ];
-+
-+  pythonImportsCheck = [ "colcon_cmake" ];
++  pythonImportsCheck = [ "colcon_common_extensions" ];
 +
 +  meta = {
-+    description = "Extension for colcon to support CMake packages";
++    description = "Meta package aggregating colcon-core and common extensions";
 +    homepage = "https://colcon.readthedocs.io";
-+    downloadPage = "https://github.com/colcon/colcon-cmake";
-+    changelog = "https://github.com/colcon/colcon-cmake/releases/tag/${finalAttrs.src.tag}";
++    downloadPage = "https://github.com/colcon/colcon-common-extensions";
++    changelog = "https://github.com/colcon/colcon-common-extensions/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      amronos
-+      guelakais
-+    ];
++    maintainers = with lib.maintainers; [ guelakais ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d8fd929dfe30..294d5d70c96b 100644
+index 294d5d70c96b..98dac0ea7688 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3481,6 +3481,8 @@ self: super: with self; {
+@@ -3483,6 +3483,8 @@ self: super: with self; {
  
-   colcon-cd = callPackage ../development/python-modules/colcon-cd { };
+   colcon-cmake = callPackage ../development/python-modules/colcon-cmake { };
  
-+  colcon-cmake = callPackage ../development/python-modules/colcon-cmake { };
++  colcon-common-extensions = callPackage ../development/python-modules/colcon-common-extensions { };
 +
    colcon-coveragepy-result = callPackage ../development/python-modules/colcon-coveragepy-result { };
  
