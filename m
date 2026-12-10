@@ -1,120 +1,111 @@
 From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] colcon: modernizing, enabled now working tests, added changelog
-Date: Thu, 10 Dec 2026 14:44:40 +0000
-Message-ID: <600364.patch.5da7f1abfda9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.colcon-argcomplete: modernizing, enabled now working tests, added changelog
+Date: Thu, 10 Dec 2026 14:44:41 +0000
+Message-ID: <600364.patch.e28e45c27ad5@nixpkgs.nixlore.dev>
 In-Reply-To: <600364@nixpkgs.nixlore.dev>
 References: <600364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600364/commits/5da7f1abfda929b927ed0f9bc16900f5f0bb138c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600364/commits/e28e45c27ad5f35956be4d67769cead58bea018e
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210144440.oHHNciFTqpJe5cNpYefvQsJby5StXmcLkFjNIn8LNSE@z>
+Message-ID: <20261210144441.FHBt4q9j2GkyHGxi8ahlygYG36F3AwxoK1DlhCaetAA@z>
 
 ---
- .../colcon/0001-update-setuptools.patch       | 13 ---------
- .../python-modules/colcon/default.nix         | 29 +++++++++----------
- 2 files changed, 13 insertions(+), 29 deletions(-)
- delete mode 100644 pkgs/development/python-modules/colcon/0001-update-setuptools.patch
+ .../colcon-argcomplete/default.nix            | 31 ++++++++++++++-----
+ .../colcon-argcomplete/no-pkg-resources.patch | 11 +++++++
+ 2 files changed, 35 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/development/python-modules/colcon-argcomplete/no-pkg-resources.patch
 
-diff --git a/pkgs/development/python-modules/colcon/0001-update-setuptools.patch b/pkgs/development/python-modules/colcon/0001-update-setuptools.patch
-deleted file mode 100644
-index 3c955a3d4c7f..000000000000
---- a/pkgs/development/python-modules/colcon/0001-update-setuptools.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/setup.cfg b/setup.cfg
--index 3f97885..3b55c34 100644
----- a/setup.cfg
--+++ b/setup.cfg
--@@ -38,7 +38,7 @@ install_requires =
--   pytest-cov
--   pytest-repeat
--   pytest-rerunfailures
---  setuptools>=30.3.0,<80
--+  setuptools>=30.3.0
--   # toml is also supported but deprecated
--   tomli>=1.0.0; python_version < "3.11"
-- packages = find:
-diff --git a/pkgs/development/python-modules/colcon/default.nix b/pkgs/development/python-modules/colcon/default.nix
-index 7224b67214d4..f98a6f481778 100644
---- a/pkgs/development/python-modules/colcon/default.nix
-+++ b/pkgs/development/python-modules/colcon/default.nix
-@@ -11,6 +11,7 @@
-   python-dateutil,
-   pyyaml,
-   # tests
+diff --git a/pkgs/development/python-modules/colcon-argcomplete/default.nix b/pkgs/development/python-modules/colcon-argcomplete/default.nix
+index 51318977456c..bdc9f9e929ae 100644
+--- a/pkgs/development/python-modules/colcon-argcomplete/default.nix
++++ b/pkgs/development/python-modules/colcon-argcomplete/default.nix
+@@ -5,10 +5,13 @@
+   colcon,
+   setuptools,
+   argcomplete,
 +  flake8,
    pytestCheckHook,
    pytest-cov-stub,
-   pytest-repeat,
-@@ -19,22 +20,18 @@
-   writableTmpDirAsHomeHook,
++  scspell,
++  writableTmpDirAsHomeHook,
  }:
- 
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "colcon-core";
--  version = "0.21.3";
-+  version = "0.21.4";
+   pname = "colcon-argcomplete";
+   version = "0.3.3";
    pyproject = true;
- 
+@@ -16,10 +19,15 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "colcon";
-     repo = "colcon-core";
+     repo = "colcon-argcomplete";
 -    tag = version;
--    hash = "sha256-ZjfOgw/fvRe1WhZTX7FdExsN95PNOrKcy46/m3JeerA=";
 +    tag = finalAttrs.version;
-+    hash = "sha256-dNYsI8ZOfjNdFuxPL/XTXHN70JWVLSZCRQHzICItX9M=";
+     hash = "sha256-A6ia9OVZa+DwChVwCmkjvDtUloiFQyqtmhlaApbD7iI=";
    };
  
--  # Upstream tracking issue: https://github.com/ros2/ros2/issues/1738
--  # This will break some functionality of building setuptools packages using colcon, other package types should work fine
--  patches = [ ./0001-update-setuptools.patch ];
--
++  patches = [
++    # pkg_resources was removed in setuptools >= 82
++    ./no-pkg-resources.patch
++  ];
++
    build-system = [ setuptools ];
  
    dependencies = [
-@@ -46,6 +43,7 @@ buildPythonPackage rec {
+@@ -28,13 +36,20 @@ buildPythonPackage rec {
    ];
  
    nativeCheckInputs = [
 +    flake8
      pytestCheckHook
      pytest-cov-stub
-     pytest-repeat
-@@ -54,12 +52,9 @@ buildPythonPackage rec {
-     writableTmpDirAsHomeHook
++    scspell
++    writableTmpDirAsHomeHook
    ];
  
 -  disabledTestPaths = [
--    # Skip the linter tests that require additional dependencies
 -    "test/test_flake8.py"
--    # Skip failing Python build tests
--    "test/test_build_python.py"
--  ];
+-    "test/test_spell_check.py"
 +  enabledTestPaths = [ "test/" ];
 +
 +  enabledTests = [ "test" ];
++
++  disabledTests = [
++    # Fails with newer flake8 rules
++    "flake8"
+   ];
  
-   pythonImportsCheck = [ "colcon_core" ];
- 
-@@ -72,7 +67,9 @@ buildPythonPackage rec {
+   pythonImportsCheck = [
+@@ -43,8 +58,10 @@ buildPythonPackage rec {
  
    meta = {
-     description = "Command line tool to build sets of software packages";
--    homepage = "https://github.com/colcon/colcon-core";
+     description = "Extension for colcon-core to provide command line completion using argcomplete";
+-    homepage = "https://github.com/colcon/colcon-argcomplete";
 +    homepage = "https://colcon.readthedocs.io/en/released/";
-+    downloadPage = "https://github.com/colcon/colcon-core";
-+    changelog = "https://github.com/colcon/colcon-core/releases/tag/${finalAttrs.src.tag}";
++    downloadPage = "https://github.com/colcon/colcon-argcomplete";
++    changelog = "https://github.com/colcon/colcon-argcomplete/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       amronos
-@@ -80,4 +77,4 @@ buildPythonPackage rec {
-     ];
-     mainProgram = "colcon";
+     maintainers = with lib.maintainers; [ guelakais ];
    };
 -}
 +})
+diff --git a/pkgs/development/python-modules/colcon-argcomplete/no-pkg-resources.patch b/pkgs/development/python-modules/colcon-argcomplete/no-pkg-resources.patch
+new file mode 100644
+index 000000000000..b38e04d2c91b
+--- /dev/null
++++ b/pkgs/development/python-modules/colcon-argcomplete/no-pkg-resources.patch
+@@ -0,0 +1,11 @@
++--- a/setup.py
+++++ b/setup.py
++@@ -13,7 +13,7 @@
++     sys.exit(1)
++ 
++ if 'BUILD_DEBIAN_PACKAGE' not in os.environ:
++-    from pkg_resources import parse_version
+++    parse_version = lambda s: tuple(int(x) for x in __import__('re').findall(r'\d+', s))
++     from setuptools import __version__ as setuptools_version
++     minimum_version = '40.5.0'
++     if parse_version(setuptools_version) < parse_version(minimum_version):
