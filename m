@@ -1,18 +1,23 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nixos/activation: use nixos-init during activation to deduplicate logic
-Date: Thu, 10 Dec 2026 15:35:33 +0000
-Message-ID: <527922.c7591314052@nixpkgs.nixlore.dev>
-In-Reply-To: <527922@nixpkgs.nixlore.dev>
-References: <527922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/activation: warn about deprecated activation scripts
+Date: Thu, 10 Dec 2026 15:45:08 +0000
+Message-ID: <557322.rc4875023601@nixpkgs.nixlore.dev>
+In-Reply-To: <557322.patch.034c17d40480@nixpkgs.nixlore.dev>
+References: <557322@nixpkgs.nixlore.dev> <557322.patch.034c17d40480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922#issuecomment-7591314052
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557322#discussion_r4875023601
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210153533.2qBqQP8b27vmH69Q1wIQFBIMDc8Ky3aC17GdG9nZkOA@z>
+Message-ID: <20261210154508.geye_Dh9zlNW72OrESisDYvgu0eu7b5lQ-ySmy4jZSE@z>
 
-> Why don't we make bootspec a part of these other systems (e.g. containers)? I don't see a reason to introduce this separate nixos-init.json
+> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+> @@ -46,6 +46,9 @@
+>    - `clockenstein` replaces `gnome-calendar`, `unfold` replaces `file-roller`, `velocitty` replaces `gnome-terminal`, and `cinnamon-screenshot` replaces `gnome-screenshot`.
+>    - `nemo-seahorse` is now a Nemo action instead of a Nemo extension. Install it directly with `environment.systemPackages` instead of overriding `nemo-with-extensions`.
+>  
+> +- Activation scripts (`system.activationScripts`) are deprecated and now emit a warning.
 
-I've done this now.
+I feel like we should sync the added link to the wiki to here, too.
