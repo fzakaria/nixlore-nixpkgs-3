@@ -1,41 +1,49 @@
-From: "whispers" <vcs@whispers.systems>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] swtpm: 0.10.1-unstable-2026-05-21 -> 0.10.2-unstable-2026-12-18
-Date: Thu, 10 Dec 2026 21:06:06 +0000
-Message-ID: <600497.patch.811d527e21d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] python3Packages.cryptography: 50.0.2 -> 51.0.1
+Date: Thu, 10 Dec 2026 21:06:07 +0000
+Message-ID: <600497.patch.dd27795b7bb3@nixpkgs.nixlore.dev>
 In-Reply-To: <600497@nixpkgs.nixlore.dev>
 References: <600497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/811d527e21d2805a755acb40e0d33db1816680e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/dd27795b7bb305f9dd2112981e4afb3aab95e9fb
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/stefanberger/swtpm/compare/89a67f3d4070887a1ab86ca641f8da13529c54b7...9a32612d9841a7911118ffb78a639c71af95c29b
-(cherry picked from commit 805a9ffa8d247c09ff313933db54ac266663c887)
+Diff: https://github.com/pyca/cryptography/compare/50.0.2...51.0.1
+
+Changelog: https://cryptography.io/en/latest/changelog/#v51-0-1
+(cherry picked from commit c754edb641d15ef7a0f4aeefe8599f337f3fd869)
 ---
- pkgs/by-name/sw/swtpm/package.nix | 6 +++---
+ pkgs/development/python-modules/cryptography/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sw/swtpm/package.nix b/pkgs/by-name/sw/swtpm/package.nix
-index 054b7860d3d2..aff5a34b53d9 100644
---- a/pkgs/by-name/sw/swtpm/package.nix
-+++ b/pkgs/by-name/sw/swtpm/package.nix
-@@ -29,13 +29,13 @@
+diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+index 275e5446b0ed..62e28260880e 100644
+--- a/pkgs/development/python-modules/cryptography/default.nix
++++ b/pkgs/development/python-modules/cryptography/default.nix
+@@ -21,19 +21,19 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "swtpm";
--  version = "0.10.1-unstable-2026-05-21"; # fuse3 support, switch to openssl
-+  version = "0.10.2-unstable-2026-12-18"; # fuse3 support, switch to openssl
+ buildPythonPackage rec {
+   pname = "cryptography";
+-  version = "50.0.2";
++  version = "51.0.1";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "stefanberger";
-     repo = "swtpm";
--    rev = "89a67f3d4070887a1ab86ca641f8da13529c54b7";
--    hash = "sha256-ebVfzKloJGmiaguxtcPC/MUuOQYzxIZDdi/0oEGXJ64=";
-+    rev = "9a32612d9841a7911118ffb78a639c71af95c29b";
-+    hash = "sha256-aclbmXa7Djk1l9hwzbHQABDlx5DE+IVvWGRdS0B//Qo=";
+     owner = "pyca";
+     repo = "cryptography";
+     tag = version;
+-    hash = "sha256-FbJ3dCur3P7tf6Y617KuX0Gp9ptIlxIlZ7C9GYCoCe0=";
++    hash = "sha256-NEh34HBwPTOPZ5mZIS0Z846oeIOuUApioP3GYpr1p3s=";
    };
  
-   nativeBuildInputs = [
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-OUfcs3MIoEwUx1BQV1ZYnAx9IDEbQUWEaeddwK0LLmQ=";
++    hash = "sha256-+yTF8NYIBZzeQY2DdHeQWKLHNGq3y0ZpZGStXvfzKI4=";
+   };
+ 
+   postPatch = ''
