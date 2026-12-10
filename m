@@ -1,110 +1,28 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] nixos/movim: add canonical scheme option so users can post publicly
-Date: Sat, 21 Nov 2026 05:45:47 +0000
-Message-ID: <591174.patch.867d7a353ecb@nixpkgs.nixlore.dev>
-In-Reply-To: <591174@nixpkgs.nixlore.dev>
-References: <591174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/movim: finalPackage pattern + minor fixups
+Date: Thu, 10 Dec 2026 19:18:47 +0000
+Message-ID: <591174.rc4877828367@nixpkgs.nixlore.dev>
+In-Reply-To: <591174.patch.867d7a353ecb@nixpkgs.nixlore.dev>
+References: <591174@nixpkgs.nixlore.dev> <591174.patch.867d7a353ecb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174/commits/867d7a353ecba551918064581b53f0867c6ae1da
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#discussion_r4877828367
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210191847.SV0ZdygOxbOd_60DDOr861d7IEpJwQHjickFF9L-gFQ@z>
 
----
- nixos/modules/services/web-apps/movim.nix    | 41 ++++++++++++++++++--
- nixos/tests/web-apps/movim/ejabberd-h2o.nix  |  1 +
- nixos/tests/web-apps/movim/prosody-nginx.nix |  1 +
- 3 files changed, 40 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
+> @@ -609,6 +511,105 @@ in
+> [...]
+> +                    rm -rf $out/{.env,cache} ${appDir}/{log,public/cache,public/images}
+> +                    ln -s ${cfg.dataDir}/.env ${appDir}/.env
+> +                    ln -s ${cfg.dataDir}/public/cache ${appDir}/public/cache
+> +                    ln -s ${cfg.dataDir}/public/images ${appDir}/public/images
+> +                    ln -s ${cfg.logDir} ${appDir}/log
+> +                    ln -s ${cfg.runtimeDir}/cache ${appDir}/cache
+> +                    # Expose PHP Composer for scripts
+> +                    mkdir -p $out/bin
 
-diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
-index 1db9647fe56f..9796bbe89160 100644
---- a/nixos/modules/services/web-apps/movim.nix
-+++ b/nixos/modules/services/web-apps/movim.nix
-@@ -161,6 +161,25 @@ in
-         description = "Fully-qualified domain name (FQDN) for the Movim instance.";
-       };
- 
-+      canonicalScheme = mkOption {
-+        type =
-+          with types;
-+          nullOr (enum [
-+            "http"
-+            "https"
-+          ]);
-+        default = null;
-+        example = "https";
-+        description = ''
-+          While the daemon can/will be hosted schemeless for compatibility with
-+          both plain + TLS-encrypted traffic, public posts require *1* scheme to
-+          satisify Atom’s spec + Movim’s URL validator (& Movim’s code does not
-+          handle being able to post publically without Atom nor is there an
-+          obvious error about the problem). If you don’t need or care about
-+          public posts this can option can be ignored.
-+        '';
-+      };
-+
-       port = mkOption {
-         type = types.port;
-         default = 8080;
-@@ -470,9 +489,13 @@ in
-   };
- 
-   config = mkIf cfg.enable {
--    warnings = lib.optional (
--      cfg.verbose && cfg.debug
--    ) "Both verbose & debug options are on for the Movim service. Debug will take priority.";
-+    warnings =
-+      lib.optional (
-+        cfg.verbose && cfg.debug
-+      ) "Both verbose & debug options are on for the Movim service. Debug will take priority."
-+      ++
-+        lib.optional (cfg.canonicalScheme == null)
-+          "services.movim.canonicalScheme is null. Everything except *public* posting should work, but a value of “http” or “https” will enable all features.";
- 
-     assertions = [
-       (
-@@ -558,6 +581,18 @@ in
-                     makeBinaryWrapper "${lib.getBin finalAttrs.php.packages.composer}/bin/composer" "$out/bin/movim-composer" \
-                       --add-flags "--working-dir=${appDir}"
-                   ''
-+                  # Schemeless URLs do not pass the validator for Atom, so
-+                  # prepend the canonical scheme if needed. Then, use set href
-+                  # for the validator instead of rechecking $enc.
-+                  + lib.optionalString (cfg.canonicalScheme != null) /* bash */ ''
-+                    substituteInPlace "${appDir}/app/Post.php" \
-+                      --replace-fail \
-+                        "\$att->href = \$enc['href'];" \
-+                        "\$att->href = str_starts_with(\$enc['href'], '//') ? '${cfg.canonicalScheme}:' . \$enc['href'] : \$enc['href'];" \
-+                      --replace-fail \
-+                        "if (Validator::url()->isValid(\$enc['href'])) {" \
-+                        "if (Validator::url()->isValid(\$att->href)) {"
-+                  ''
-                   + lib.optionalString (podConfigFlags != "") (
-                     lib.concatStringsSep "\n" (
-                       lib.attrsets.foldlAttrs (
-diff --git a/nixos/tests/web-apps/movim/ejabberd-h2o.nix b/nixos/tests/web-apps/movim/ejabberd-h2o.nix
-index e6f4a83c1b2b..f1a49bc2c981 100644
---- a/nixos/tests/web-apps/movim/ejabberd-h2o.nix
-+++ b/nixos/tests/web-apps/movim/ejabberd-h2o.nix
-@@ -193,6 +193,7 @@ in
- 
-         services.movim = {
-           inherit (movim) domain port;
-+          canonicalScheme = "http";
-           enable = true;
-           verbose = true;
-           podConfig = {
-diff --git a/nixos/tests/web-apps/movim/prosody-nginx.nix b/nixos/tests/web-apps/movim/prosody-nginx.nix
-index 65aa66f2676e..f79b22018691 100644
---- a/nixos/tests/web-apps/movim/prosody-nginx.nix
-+++ b/nixos/tests/web-apps/movim/prosody-nginx.nix
-@@ -34,6 +34,7 @@ in
- 
-         services.movim = {
-           inherit (movim) domain port;
-+          canonicalScheme = "http";
-           enable = true;
-           verbose = true;
-           podConfig = {
+does `$out/bin` not exist already in the `postInstall`?
