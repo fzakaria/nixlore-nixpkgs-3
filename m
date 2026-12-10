@@ -1,59 +1,59 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] webdav: 5.18.0 -> 6.0.0, add nixos test
-Date: Thu, 10 Dec 2026 01:43:31 +0000
-Message-ID: <600119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] webdav: 5.18.0 -> 6.0.0
+Date: Thu, 10 Dec 2026 01:43:32 +0000
+Message-ID: <600119.patch.e025629f4434@nixpkgs.nixlore.dev>
+In-Reply-To: <600119@nixpkgs.nixlore.dev>
+References: <600119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600119/commits/e025629f44347c545f59321bf79ab116dd5bc316
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210014331.Hhza8Ej0DWwjs3ICwSI71LxRGkME1jJBqlMA9W3kkWg@z>
-
-- **webdav: 5.18.0 -> 6.0.0**
-- **nixos/tests/webdav: init**
 
 Diff: https://github.com/hacdias/webdav/compare/v5.18.0...v6.0.0
 
 Changelog: https://github.com/hacdias/webdav/releases/tag/v6.0.0
-
-I put the changelog in nixos instead of nixpkgs because the breakage affects `services.webdav.settings`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600119
-base-commit: f4582cb0186584ad9fd9d85045a3eed49a6e8366
+ nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
+ pkgs/by-name/we/webdav/package.nix                | 6 +++---
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index ef7f58096dcb..5dc08d90c017 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -56,6 +56,8 @@
+ 
+ - `runc` was removed from the default runtime list of `podman`. To keep the previous behavior, set `virtualisation.podman.extraRuntimes = [ pkgs.runc ]`.
+ 
++- `webdav` has updated to v6 with breaking configuration changes. Please view the [release notes](https://github.com/hacdias/webdav/releases/tag/v6.0.0).
++
+ - `services.prosody.muc.*.roomDefaultPublic` now defaults to `false` instead of `true` to match the upstream Prosody default (`muc_room_default_public`).
+   Newly created MUC rooms will no longer be publicly listed by default unless explicitly configured.
+   Set `roomDefaultPublic = true;` on your MUC component(s) to restore the previous behavior.
+diff --git a/pkgs/by-name/we/webdav/package.nix b/pkgs/by-name/we/webdav/package.nix
+index e3751ab73117..ba3ea6f2a875 100644
+--- a/pkgs/by-name/we/webdav/package.nix
++++ b/pkgs/by-name/we/webdav/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "webdav";
+-  version = "5.18.0";
++  version = "6.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hacdias";
+     repo = "webdav";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-sG3q81B9Nj6dcCDWUiHG1f0k35Of5jcnTyKPMIWBCJE=";
++    hash = "sha256-uB2pTOTNKA1T+wmZCOtVOl+rSlTeeE+FK/rM2r1/BXQ=";
+   };
+ 
+-  vendorHash = "sha256-j6SnaYOloE7l684DI9KyqPASbOuvq7DJN8IYNmm9GNg=";
++  vendorHash = "sha256-CBNyrCmE1gGzG+z9HvkLl9vbpQm85IO6hbA1BjHIKxg=";
+ 
+   __darwinAllowLocalNetworking = true;
+ 
