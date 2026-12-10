@@ -1,45 +1,28 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] nixos/movim: move to systemd-nspawn
-Date: Sat, 21 Nov 2026 05:45:52 +0000
-Message-ID: <591174.patch.6988dda25dd7@nixpkgs.nixlore.dev>
-In-Reply-To: <591174@nixpkgs.nixlore.dev>
-References: <591174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/movim: finalPackage pattern + canonicalScheme + systemd-nspawn + fixups
+Date: Thu, 10 Dec 2026 19:18:47 +0000
+Message-ID: <591174.rc4877828367@nixpkgs.nixlore.dev>
+In-Reply-To: <591174.patch.939b2c739f0d@nixpkgs.nixlore.dev>
+References: <591174@nixpkgs.nixlore.dev> <591174.patch.939b2c739f0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174/commits/6988dda25dd729b8b657b92b77cce241101d7077
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#discussion_r4877828367
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210191847.0_mIav9whU-POjWmhncEc-bmYU8c9VxsimAh9xFfq4c@z>
 
----
- nixos/tests/web-apps/movim/ejabberd-h2o.nix  | 2 +-
- nixos/tests/web-apps/movim/prosody-nginx.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
+> @@ -609,6 +511,105 @@ in
+> [...]
+> +                    rm -rf $out/{.env,cache} ${appDir}/{log,public/cache,public/images}
+> +                    ln -s ${cfg.dataDir}/.env ${appDir}/.env
+> +                    ln -s ${cfg.dataDir}/public/cache ${appDir}/public/cache
+> +                    ln -s ${cfg.dataDir}/public/images ${appDir}/public/images
+> +                    ln -s ${cfg.logDir} ${appDir}/log
+> +                    ln -s ${cfg.runtimeDir}/cache ${appDir}/cache
+> +                    # Expose PHP Composer for scripts
+> +                    mkdir -p $out/bin
 
-diff --git a/nixos/tests/web-apps/movim/ejabberd-h2o.nix b/nixos/tests/web-apps/movim/ejabberd-h2o.nix
-index f1a49bc2c981..5761ea1ef036 100644
---- a/nixos/tests/web-apps/movim/ejabberd-h2o.nix
-+++ b/nixos/tests/web-apps/movim/ejabberd-h2o.nix
-@@ -182,7 +182,7 @@ in
-     maintainers = with lib.maintainers; [ toastal ];
-   };
- 
--  nodes = {
-+  containers = {
-     server =
-       { pkgs, ... }:
-       {
-diff --git a/nixos/tests/web-apps/movim/prosody-nginx.nix b/nixos/tests/web-apps/movim/prosody-nginx.nix
-index f79b22018691..2363ddf8250e 100644
---- a/nixos/tests/web-apps/movim/prosody-nginx.nix
-+++ b/nixos/tests/web-apps/movim/prosody-nginx.nix
-@@ -23,7 +23,7 @@ in
-     maintainers = with lib.maintainers; [ toastal ];
-   };
- 
--  nodes = {
-+  containers = {
-     server =
-       { pkgs, ... }:
-       {
+does `$out/bin` not exist already in the `postInstall`?
