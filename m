@@ -1,58 +1,51 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] softhsm: add upstream patches for openssl 4
-Date: Thu, 10 Dec 2026 21:06:00 +0000
-Message-ID: <600497.patch.0e9db428f6a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] pkcs11helper: add upstream patch for openssl 4
+Date: Thu, 10 Dec 2026 21:06:01 +0000
+Message-ID: <600497.patch.417de2b864e7@nixpkgs.nixlore.dev>
 In-Reply-To: <600497@nixpkgs.nixlore.dev>
 References: <600497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/0e9db428f6a9322f8c04ba8c1fcfa0c3f059adcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/417de2b864e7c2617fe775c598e3b55b2398ad79
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-openssl 4.0 makes the asn1 string types opaque, so use the correct
-accessor functions instead. upstream bundled the fixes along with fixes
-for memory leaks, so we fetch those for good measure as well.
-
-same patches in fedora: https://src.fedoraproject.org/rpms/softhsm/blob/ea9f8ed257afcf5c5534dc3063ae9d329ea4f7c7/f/memory-leaks-and-openssl-4.patch
+openssl 4 makes ASN1_TIME opaque, so accessor functions are required
+instead of doing arithmetic on raw structure fields. backport the patch
+which does so upstream.
 ---
- pkgs/by-name/so/softhsm/package.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/by-name/pk/pkcs11helper/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/by-name/so/softhsm/package.nix b/pkgs/by-name/so/softhsm/package.nix
-index 851b9f5544cf..112a261ed618 100644
---- a/pkgs/by-name/so/softhsm/package.nix
-+++ b/pkgs/by-name/so/softhsm/package.nix
+diff --git a/pkgs/by-name/pk/pkcs11helper/package.nix b/pkgs/by-name/pk/pkcs11helper/package.nix
+index 91470923b694..1d36f0352305 100644
+--- a/pkgs/by-name/pk/pkcs11helper/package.nix
++++ b/pkgs/by-name/pk/pkcs11helper/package.nix
 @@ -2,6 +2,7 @@
    lib,
    stdenv,
    fetchFromGitHub,
 +  fetchpatch,
+   pkg-config,
    openssl,
-   sqlite,
    autoreconfHook,
-@@ -19,6 +20,22 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-gwqdgGCVPQwPkE6gFlZxZdk6Ln/qZn3CmMfbcLm9p04=";
+@@ -18,6 +19,17 @@ stdenv.mkDerivation rec {
+     hash = "sha256-0U3HK/6JmdNwus9fs6g86YrTAFVjgK/o7dQb69A5zlU=";
    };
  
 +  patches = [
-+    # openssl 4.0 makes the asn1 string types opaque, so use the correct
-+    # accessor functions instead. upstream bundled the fixes along with fixes
-+    # for memory leaks, so we fetch those for good measure as well.
++    # openssl 4 makes ASN1_TIME opaque, so accessor functions are required
++    # instead of doing arithmetic on raw structure fields.
 +    (fetchpatch {
-+      name = "memory-leak-in-ossl-bytestring2oid.patch";
-+      url = "https://github.com/softhsm/SoftHSMv2/commit/57e10cbbe75069be92c7e9720c180a05833481fc.patch";
-+      hash = "sha256-P+9LO/vAfHnJq3ee1V4xQrgJ8lve+geC+p4pY6Eklxs=";
-+    })
-+    (fetchpatch {
-+      name = "memory-leak-in-eddsa-printablestring-and-openssl4-compat.patch";
-+      url = "https://github.com/softhsm/SoftHSMv2/commit/d23ea09d318c03c033420d065f1c64b019cc94ed.patch";
-+      hash = "sha256-CZZoNPDcd7gBURCTFYU1MaI58PzD3ks5R0RMjZTDqiE=";
++      name = "openssl4-compat.patch";
++      url = "https://github.com/OpenSC/pkcs11-helper/commit/59cc22b8d65669da599f1c435fdfe35d4e07db0e.patch";
++      excludes = [ "ChangeLog" ];
++      hash = "sha256-0iDn3zzF/EoX8iJ220rL20+psdLZK4diqdwsy8p7Oc4=";
 +    })
 +  ];
 +
    nativeBuildInputs = [
      autoreconfHook
-   ];
+     pkg-config
