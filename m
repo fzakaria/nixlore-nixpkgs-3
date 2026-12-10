@@ -1,42 +1,42 @@
 From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] mautrix-meta: use mkMautrixBridge
-Date: Thu, 10 Dec 2026 02:55:49 +0000
-Message-ID: <600133.patch.4285b9ec586a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] mautrix-signal: use mkMautrixBridge
+Date: Thu, 10 Dec 2026 02:55:50 +0000
+Message-ID: <600133.patch.c2fab6a2010b@nixpkgs.nixlore.dev>
 In-Reply-To: <600133@nixpkgs.nixlore.dev>
 References: <600133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133/commits/4285b9ec586aec24a2b710a31f8a7104e411b41b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133/commits/c2fab6a2010b7aaa4b4271c3503f16566cc68d9a
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version is now checked with versionCheckHook instead of passthru.tests.version.
+The binary is now linked with -s -w like the other bridges, and the package gains an update script.
 ---
- pkgs/by-name/ma/mautrix-meta/package.nix | 65 ++++++------------------
- 1 file changed, 16 insertions(+), 49 deletions(-)
+ pkgs/by-name/ma/mautrix-signal/package.nix | 58 ++++++----------------
+ 1 file changed, 16 insertions(+), 42 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mautrix-meta/package.nix b/pkgs/by-name/ma/mautrix-meta/package.nix
-index 024836a15010..966c3f4178dd 100644
---- a/pkgs/by-name/ma/mautrix-meta/package.nix
-+++ b/pkgs/by-name/ma/mautrix-meta/package.nix
-@@ -1,67 +1,35 @@
+diff --git a/pkgs/by-name/ma/mautrix-signal/package.nix b/pkgs/by-name/ma/mautrix-signal/package.nix
+index c7620fa88159..c22123bbba1b 100644
+--- a/pkgs/by-name/ma/mautrix-signal/package.nix
++++ b/pkgs/by-name/ma/mautrix-signal/package.nix
+@@ -1,59 +1,38 @@
  {
+   lib,
+   stdenv,
 -  buildGoModule,
 -  fetchFromGitHub,
--  nix-update-script,
-   lib,
-+  mkMautrixBridge,
-   nixosTests,
 -  olm,
--  testers,
--  mautrix-meta,
--  # This option enables the use of an experimental pure-Go implementation of the
--  # Olm protocol instead of libolm for end-to-end encryption. Using goolm is not
--  # recommended by the mautrix developers, but they are interested in people
--  # trying it out in non-production-critical environments and reporting any
--  # issues they run into.
++  mkMautrixBridge,
+   libsignal-ffi,
+   zlib,
+-  versionCheckHook,
+-  # This option enables the use of an experimental pure-Go implementation of
+-  # the Olm protocol instead of libolm for end-to-end encryption. Using goolm
+-  # is not recommended by the mautrix developers, but they are interested in
+-  # people trying it out in non-production-critical environments and reporting
+-  # any issues they run into.
 -  withGoolm ? false,
 +  # Use goolm, the pure-Go implementation of the Olm protocol, for end-to-end
 +  # encryption. goolm is the default upstream since December 2026; set this to
@@ -44,71 +44,75 @@ index 024836a15010..966c3f4178dd 100644
 +  withGoolm ? true,
  }:
  
+ let
+   cppStdLib = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
+ in
 -buildGoModule (finalAttrs: {
 +mkMautrixBridge {
-   pname = "mautrix-meta";
+   pname = "mautrix-signal";
    version = "26.11";
    tag = "v0.2611.0";
-+  hash = "sha256-cyA8zi+jrOC6SCRXSb2RNmqpZkpVzXShrHnCCoxPwJs=";
-+  vendorHash = "sha256-sootqoQ0F6TjYnWYbXws2Nu6puCTA31oEtBN8F7lkQ8=";
-+
-+  inherit withGoolm;
- 
-   subPackages = [
-     "cmd/mautrix-meta"
-     "cmd/mautrix-instagram"
-   ];
++  hash = "sha256-/Jr2cRjccNPmIXQQdI2Mt1izeSxTLkSTldSW/5W/9yo=";
++  vendorHash = "sha256-16OVFkboYzZM3RORAuskvCBRAA3lx1MFXNIddSqsuVY=";
  
 -  src = fetchFromGitHub {
 -    owner = "mautrix";
--    repo = "meta";
+-    repo = "signal";
 -    inherit (finalAttrs) tag;
--    hash = "sha256-cyA8zi+jrOC6SCRXSb2RNmqpZkpVzXShrHnCCoxPwJs=";
+-    hash = "sha256-/Jr2cRjccNPmIXQQdI2Mt1izeSxTLkSTldSW/5W/9yo=";
 -  };
++  inherit withGoolm;
+ 
+-  buildInputs =
+-    (lib.optional (!withGoolm) olm)
+-    ++ (lib.optional withGoolm stdenv.cc.cc.lib)
+-    ++ [
+-      # must match the version used in https://github.com/mautrix/signal/tree/main/pkg/libsignalgo
+-      # see https://github.com/mautrix/signal/issues/401
+-      libsignal-ffi
+-      zlib
+-    ];
 -
--  buildInputs = lib.optional (!withGoolm) olm;
 -  tags = lib.optional withGoolm "goolm";
--
--  vendorHash = "sha256-sootqoQ0F6TjYnWYbXws2Nu6puCTA31oEtBN8F7lkQ8=";
++  buildInputs = (lib.optional withGoolm stdenv.cc.cc.lib) ++ [
++    # must match the version used in https://github.com/mautrix/signal/tree/main/pkg/libsignalgo
++    # see https://github.com/mautrix/signal/issues/401
++    libsignal-ffi
++    zlib
++  ];
+ 
+   env = lib.optionalAttrs withGoolm {
+     CGO_LDFLAGS = toString [ cppStdLib ];
+   };
+ 
+-  vendorHash = "sha256-16OVFkboYzZM3RORAuskvCBRAA3lx1MFXNIddSqsuVY=";
 -
 -  ldflags = [
--    "-s"
--    "-w"
 -    "-X"
 -    "main.Tag=${finalAttrs.tag}"
 -  ];
 -
--  passthru = {
--    tests = {
--      inherit (nixosTests)
--        mautrix-meta-postgres
--        mautrix-meta-sqlite
--        ;
--
--      version = testers.testVersion {
--        package = mautrix-meta;
--        version = "v${finalAttrs.version}";
--      };
--    };
--
--    updateScript = nix-update-script { };
-+  passthru.tests = {
-+    inherit (nixosTests)
-+      mautrix-meta-postgres
-+      mautrix-meta-sqlite
-+      ;
-   };
+-  doCheck = true;
+   preCheck = ''
+     # Needed by the tests to be able to find libstdc++
+     export LD_LIBRARY_PATH="${stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH"
+@@ -67,11 +46,7 @@ buildGoModule (finalAttrs: {
+     unset LD_LIBRARY_PATH
+   '';
  
+-  doInstallCheck = true;
+-  nativeInstallCheckInputs = [ versionCheckHook ];
+-
    meta = {
--    homepage = "https://github.com/mautrix/meta";
-     description = "Matrix-Meta puppeting bridge";
+-    homepage = "https://github.com/mautrix/signal";
+     description = "Matrix-Signal puppeting bridge";
      license = lib.licenses.agpl3Plus;
      maintainers = with lib.maintainers; [
-@@ -69,6 +37,5 @@ buildGoModule (finalAttrs: {
-       sumnerevans
+@@ -80,6 +55,5 @@ buildGoModule (finalAttrs: {
+       SchweGELBin
        logn
      ];
--    mainProgram = "mautrix-meta";
+-    mainProgram = "mautrix-signal";
    };
 -})
 +}
