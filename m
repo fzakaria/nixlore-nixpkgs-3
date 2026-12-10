@@ -1,52 +1,36 @@
-From: "Robert Medeiros" <robert@crimeminister.org>
+From: "EvilBoi123" <muhammadalif3003@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] overturemaps: 2.1.1 -> 2.2.0
-Date: Tue, 22 Dec 2026 03:46:57 +0000
-Message-ID: <605841.patch.cf091663049d@nixpkgs.nixlore.dev>
-In-Reply-To: <605841@nixpkgs.nixlore.dev>
-References: <605841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainer: add evilboi123
+Date: Thu, 10 Dec 2026 05:23:39 +0000
+Message-ID: <600167.patch.6ad61646ebb7@nixpkgs.nixlore.dev>
+In-Reply-To: <600167@nixpkgs.nixlore.dev>
+References: <600167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605841/commits/cf091663049d77bc20ecc597405f9132dff470e8
-X-GitHub-Login: crimeminister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600167/commits/6ad61646ebb7c027efe10c1412e3d1813c6af5e2
+X-GitHub-Login: EvilBoi123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210052339.krqB0vwfg5mwwT01Q9rw3TJ713PyEHkxuQwX4fv2LSc@z>
 
-v2.1.2 replaced orjson with msgspec due to orjson CVEs: CVE-2026-111182,
-CVE-2026-111186, CVE-2026-111189, CVE-2026-120506.
-
-Changelog:
-https://github.com/OvertureMaps/overturemaps-py/compare/v2.1.1...v2.2.0
 ---
- pkgs/by-name/ov/overturemaps/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/ov/overturemaps/package.nix b/pkgs/by-name/ov/overturemaps/package.nix
-index 3f56ac6b79ff..0b26bbe3b84a 100644
---- a/pkgs/by-name/ov/overturemaps/package.nix
-+++ b/pkgs/by-name/ov/overturemaps/package.nix
-@@ -6,12 +6,12 @@
- 
- python3Packages.buildPythonPackage (finalAttrs: {
-   pname = "overturemaps";
--  version = "2.1.1";
-+  version = "2.2.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-yM2vMwJx40j3Bmb+X94UqfFSA3tZcT4fw1WrSbQknZo=";
-+    hash = "sha256-xJDxpk2XYShhGVddR83OuEfw1nlNl9vVYfnNuH6kgmw=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8d1d1d1d88fb..9c62a4859ebe 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9199,6 +9199,12 @@
+     githubId = 159288204;
+     name = "evey";
    };
- 
-   nativeBuildInputs = with python3Packages; [
-@@ -21,8 +21,8 @@ python3Packages.buildPythonPackage (finalAttrs: {
-   dependencies = with python3Packages; [
-     click
-     colorama
-+    msgspec
-     numpy
--    orjson
-     pyarrow
-     pyfiglet
-     shapely
++  evilboi123 = {
++    name = "Alif Husaini";
++    github = "EvilBoi123";
++    githubId = 102599991;
++    email = "muhammadalif3003@gmail.com";
++  };
+   evilbulgarian = {
+     email = "vladi@aresgate.net";
+     github = "evilbulgarian";
