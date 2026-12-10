@@ -1,80 +1,98 @@
-From: "al1h3n" <al1h3n@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: gopeed: Unable to initialize Gopeed runtime.
-Date: Sun, 20 Dec 2026 17:03:28 +0000
-Message-ID: <605122@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/22] orca: 51.1 -> 51.2
+Date: Thu, 10 Dec 2026 21:53:22 +0000
+Message-ID: <600515.patch.d275c74e661c@nixpkgs.nixlore.dev>
+In-Reply-To: <600515@nixpkgs.nixlore.dev>
+References: <600515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/605122
-X-GitHub-Login: al1h3n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515/commits/d275c74e661cb108a09b856b8af2f904bd839f69
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (27.05)
-
-### Describe the bug
-
-When gopeed is installed via `nix-shell -p gopeed` or added to home/environment.packages and then opened, an error code occurs in gopeed window.
-
-https://github.com/user-attachments/assets/a545a91d-4c37-4fba-85f3-c206ad94e0de
-
-### Steps to reproduce
-
-That bug is reproducable almost anywhere. Just add gopeed to your list of packages. E.g. in my repo with nixOS configurations (https://github.com/al1h3n/molnixos/blob/main/modules/home/registry.nix, utilities line -> gopeed package) it works even though I literally didn't touch or edit anything in package.
-
-### Minimal reproducer
-```nix
-
-```
-### Expected behaviour
-
-A regular gopeed window with UI was supposed to occur.
-
-### Screenshots
-
-https://github.com/user-attachments/assets/0ddaec1b-cf61-482d-a4a5-e8077ab2b5cf
-
-### Relevant log output
-```console
-When launching from terminal:
-(com.gopeed.gopeed:24612): Atk-CRITICAL **: 22:01:42.942: atk_socket_embed: assertion 'plug_id != NULL' failed
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.3.9-cachyos-lto, MolnixOS, 27.05 (Axolotl), 27.05.20261216.23bf328`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.6`
- - nixpkgs: `/nix/store/ylp7amg8n56i7r2f183sl0c558wgyir1-source`
-
-### Notify maintainers
-
-@rntpts
-
+https://gitlab.gnome.org/GNOME/orca/-/compare/51.1...51.2
 ---
+ .../or/orca/fix-extension-import-test.patch   | 41 +++++++++++++++++++
+ pkgs/by-name/or/orca/package.nix              |  7 +++-
+ 2 files changed, 46 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/or/orca/fix-extension-import-test.patch
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/605122
+diff --git a/pkgs/by-name/or/orca/fix-extension-import-test.patch b/pkgs/by-name/or/orca/fix-extension-import-test.patch
+new file mode 100644
+index 000000000000..42d6868cd0e8
+--- /dev/null
++++ b/pkgs/by-name/or/orca/fix-extension-import-test.patch
+@@ -0,0 +1,41 @@
++From 1f039b906e1a446b9203e2b01d1322322f31c901 Mon Sep 17 00:00:00 2001
++From: Tom Hunze <dev@thunze.de>
++Date: Sun, 20 Dec 2026 15:18:51 +0100
++Subject: [PATCH] Fix TestExtensionImport when dependencies are provided via
++ PYTHONPATH
++
++The Python dependencies required to execute the tests may be provided
++via `PYTHONPATH` instead of being installed at a fixed location. This
++patch sets the `PYTHONPATH` provided to the subprocess spawned in the
++`test_extension_can_be_imported_first` test such that it extends
++the `PYTHONPATH` from the test environment instead of replacing it.
++This allows the spawned process to find the required modules, such as
++`gi`, when they are provided via `PYTHONPATH` in the test environment.
++---
++ tests/unit_tests/test_extension.py | 5 ++++-
++ 1 file changed, 4 insertions(+), 1 deletion(-)
++
++diff --git a/tests/unit_tests/test_extension.py b/tests/unit_tests/test_extension.py
++index 33c02a919..1132b1ac6 100644
++--- a/tests/unit_tests/test_extension.py
+++++ b/tests/unit_tests/test_extension.py
++@@ -518,12 +518,15 @@ import orca.extension
++         """Test orca.extension can be the first Orca module imported."""
++ 
++         src_dir = Path(__file__).resolve().parents[2] / "src"
+++        pythonpath = os.environ.get("PYTHONPATH")
+++        pythonpath = f"{src_dir}{os.pathsep}{pythonpath}" if pythonpath else str(src_dir)
+++
++         result = subprocess.run(
++             [sys.executable, "-c", self._IMPORT_EXTENSION_FIRST],
++             capture_output=True,
++             check=False,
++             cwd=tmp_path,
++-            env={**os.environ, "PYTHONPATH": str(src_dir)},
+++            env={**os.environ, "PYTHONPATH": pythonpath},
++             text=True,
++         )
++         assert result.returncode == 0, result.stderr
++-- 
++2.56.1
++
+diff --git a/pkgs/by-name/or/orca/package.nix b/pkgs/by-name/or/orca/package.nix
+index 007a9676d271..8339cc82a7b3 100644
+--- a/pkgs/by-name/or/orca/package.nix
++++ b/pkgs/by-name/or/orca/package.nix
+@@ -34,13 +34,13 @@
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "orca";
+-  version = "51.1";
++  version = "51.2";
+ 
+   pyproject = false;
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/orca/${lib.versions.major finalAttrs.version}/orca-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-IoKTlEdOn95/3UawOpjJqY61lRBrIftxr9vi+CQ2B3s=";
++    hash = "sha256-UFHISiiS2A3th2QE27cSt9v3uSdu5W/t/99m30Dw4tI=";
+   };
+ 
+   patches = [
+@@ -48,6 +48,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+       pgrep = "${procps}/bin/pgrep";
+       xkbcomp = "${xkbcomp}/bin/xkbcomp";
+     })
++
++    # Upstream MR: https://gitlab.gnome.org/GNOME/orca/-/merge_requests/312
++    ./fix-extension-import-test.patch
+   ];
+ 
+   cargoRoot = "subprojects/mathcat-py";
