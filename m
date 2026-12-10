@@ -1,49 +1,130 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] python3Packages.cryptography: 50.0.2 -> 51.0.1
-Date: Thu, 10 Dec 2026 21:06:07 +0000
-Message-ID: <600497.patch.1c822ca20b8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] python3Packages.trustme: add unmerged pr for cryptography 51 compat
+Date: Thu, 10 Dec 2026 21:06:08 +0000
+Message-ID: <600497.patch.653f1e6b8acf@nixpkgs.nixlore.dev>
 In-Reply-To: <600497@nixpkgs.nixlore.dev>
 References: <600497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/1c822ca20b8d382546e544a689cf90a0541aa7f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/653f1e6b8acf32b21906a56e939efc71bd15a7e2
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyca/cryptography/compare/50.0.2...51.0.1
-
-Changelog: https://cryptography.io/en/latest/changelog/#v51-0-1
-(cherry picked from commit c754edb641d15ef7a0f4aeefe8599f337f3fd869)
 ---
- pkgs/development/python-modules/cryptography/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/trustme/default.nix        |  4 +
+ .../only-subjectaltname-with-identities.patch | 89 +++++++++++++++++++
+ 2 files changed, 93 insertions(+)
+ create mode 100644 pkgs/development/python-modules/trustme/only-subjectaltname-with-identities.patch
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index 275e5446b0ed..62e28260880e 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -21,19 +21,19 @@
- 
- buildPythonPackage rec {
-   pname = "cryptography";
--  version = "50.0.2";
-+  version = "51.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pyca";
-     repo = "cryptography";
-     tag = version;
--    hash = "sha256-FbJ3dCur3P7tf6Y617KuX0Gp9ptIlxIlZ7C9GYCoCe0=";
-+    hash = "sha256-NEh34HBwPTOPZ5mZIS0Z846oeIOuUApioP3GYpr1p3s=";
+diff --git a/pkgs/development/python-modules/trustme/default.nix b/pkgs/development/python-modules/trustme/default.nix
+index 950103d9058e..117b24d9a378 100644
+--- a/pkgs/development/python-modules/trustme/default.nix
++++ b/pkgs/development/python-modules/trustme/default.nix
+@@ -20,6 +20,10 @@ buildPythonPackage rec {
+     hash = "sha256-ZSi6K7x/LbQfM4JcjdE+Pj650zS6D5CXE8jDE59K5H8=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-OUfcs3MIoEwUx1BQV1ZYnAx9IDEbQUWEaeddwK0LLmQ=";
-+    hash = "sha256-+yTF8NYIBZzeQY2DdHeQWKLHNGq3y0ZpZGStXvfzKI4=";
-   };
++  # fixes tests with crytography 51
++  # https://github.com/python-trio/trustme/pull/732
++  patches = [ ./only-subjectaltname-with-identities.patch ];
++
+   build-system = [ hatchling ];
  
-   postPatch = ''
+   dependencies = [
+diff --git a/pkgs/development/python-modules/trustme/only-subjectaltname-with-identities.patch b/pkgs/development/python-modules/trustme/only-subjectaltname-with-identities.patch
+new file mode 100644
+index 000000000000..816874805f0b
+--- /dev/null
++++ b/pkgs/development/python-modules/trustme/only-subjectaltname-with-identities.patch
+@@ -0,0 +1,89 @@
++From 1f854aed41ad3c66bf7bf36896b9f77345fd8883 Mon Sep 17 00:00:00 2001
++From: Khem Raj <raj.khem@gmail.com>
++Date: Tue, 8 Dec 2026 05:31:28 -0800
++Subject: [PATCH 1/2] Only add subjectAltName when there are identities
++
++issue_cert(common_name=...) without any identities added a
++subjectAltName extension with an empty GeneralNames list. RFC 5280
++4.2.1.6 requires at least one name there, and cryptography 51.0.0 now
++enforces it: SubjectAlternativeName([]) raises
++
++  ValueError: general_names must be a non-empty list
++
++so issuing a common-name-only certificate fails, as test_CN shows.
++
++Add the extension only when identities are given, and check in test_CN
++that a common-name-only certificate has no subjectAltName.
++---
++ src/trustme/__init__.py | 12 +++++++++---
++ tests/test_trustme.py   |  3 +++
++ 2 files changed, 12 insertions(+), 3 deletions(-)
++
++diff --git a/src/trustme/__init__.py b/src/trustme/__init__.py
++index 1040892..e54c127 100644
++--- a/src/trustme/__init__.py
+++++ b/src/trustme/__init__.py
++@@ -391,7 +391,7 @@ def issue_cert(
++             ski_ext.value
++         )
++ 
++-        cert = (
+++        builder = (
++             _cert_builder_common(
++                 _name(
++                     organization_unit_name or "Testing cert #" + random_text(),
++@@ -408,13 +408,19 @@ def issue_cert(
++                 critical=True,
++             )
++             .add_extension(aki, critical=False)
++-            .add_extension(
+++        )
+++        # An empty subjectAltName is invalid (RFC 5280 4.2.1.6), and
+++        # cryptography >= 51 refuses to build one, so only add it when there
+++        # are identities to put in it.
+++        if identities:
+++            builder = builder.add_extension(
++                 x509.SubjectAlternativeName(
++                     [_identity_string_to_x509(ident) for ident in identities]
++                 ),
++                 critical=True,
++             )
++-            .add_extension(
+++        cert = (
+++            builder.add_extension(
++                 x509.KeyUsage(
++                     digital_signature=True,
++                     content_commitment=False,
++diff --git a/tests/test_trustme.py b/tests/test_trustme.py
++index 93275bc..e089953 100644
++--- a/tests/test_trustme.py
+++++ b/tests/test_trustme.py
++@@ -491,6 +491,9 @@ def test_CN() -> None:
++     cert = x509.load_pem_x509_certificate(pem)
++     common_names = cert.subject.get_attributes_for_oid(x509.oid.NameOID.COMMON_NAME)
++     assert common_names[0].value == "woo"
+++    # ...and has no subjectAltName, since an empty one is invalid
+++    with pytest.raises(x509.ExtensionNotFound):
+++        cert.extensions.get_extension_for_class(x509.SubjectAlternativeName)
++ 
++     # Common name + SAN
++     pem = ca.issue_cert("example.com", common_name="woo").cert_chain_pems[0].bytes()
++
++From 5a8bf13c88ee69eb9b67d08d79701dcbb2c162d4 Mon Sep 17 00:00:00 2001
++From: Khem Raj <raj.khem@gmail.com>
++Date: Tue, 8 Dec 2026 05:34:58 -0800
++Subject: [PATCH 2/2] Add newsfragment for #732
++
++---
++ newsfragments/732.bugfix.rst | 1 +
++ 1 file changed, 1 insertion(+)
++ create mode 100644 newsfragments/732.bugfix.rst
++
++diff --git a/newsfragments/732.bugfix.rst b/newsfragments/732.bugfix.rst
++new file mode 100644
++index 0000000..4163b70
++--- /dev/null
+++++ b/newsfragments/732.bugfix.rst
++@@ -0,0 +1 @@
+++Fix issuing a certificate with only a common name on cryptography 51, which rejects an empty subjectAltName extension.
++
