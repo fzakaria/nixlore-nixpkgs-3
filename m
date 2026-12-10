@@ -1,43 +1,27 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/webdav: remove the nginx config that gixy dislikes
-Date: Thu, 10 Dec 2026 01:43:34 +0000
-Message-ID: <600119.patch.e7b8433804e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] webdav: 5.18.0 -> 6.0.0, add nixos test
+Date: Thu, 10 Dec 2026 01:45:28 +0000
+Message-ID: <600119.r6272405851@nixpkgs.nixlore.dev>
 In-Reply-To: <600119@nixpkgs.nixlore.dev>
 References: <600119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600119/commits/e7b8433804e06f548d48f9f85947dd6c70b51953
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600119#pullrequestreview-6272405851
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210014528.Wo62rn7pMT8llZyHJ2Cwnx5EV8xtRmVVdSYvApjnJDI@z>
 
-¯\_(ツ)_/¯
----
- nixos/tests/webdav.nix | 13 -------------
- 1 file changed, 13 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/tests/webdav.nix b/nixos/tests/webdav.nix
-index d9ca8a12fdf6..4754e4cd1086 100644
---- a/nixos/tests/webdav.nix
-+++ b/nixos/tests/webdav.nix
-@@ -75,19 +75,6 @@ in
-         sslCertificate = snakeoil.${domain}.cert;
-         sslCertificateKey = snakeoil.${domain}.key;
-         locations."/".proxyPass = "http://127.0.0.1:${toString config.services.webdav.settings.port}";
--
--        # https://github.com/hacdias/webdav#nginx-configuration-example
--        locations."/".extraConfig = ''
--          # Ensure COPY and MOVE commands work by rewriting the Destination header to
--          # contain only the path, e.g. /test.txt. Note that the captured group already
--          # includes the leading slash: adding another one would produce a Destination
--          # such as //test.txt, which is parsed as a host name and rejected.
--          set $dest $http_destination;
--          if ($http_destination ~ "^https?://[^/]+(?<path>/.*)$") {
--            set $dest $path;
--          }
--          proxy_set_header Destination $dest;
--        '';
-       };
-     };
- 
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
