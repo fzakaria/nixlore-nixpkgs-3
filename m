@@ -1,72 +1,98 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/22] gnome: 51.1 -> 51.2
-Date: Thu, 10 Dec 2026 21:53:02 +0000
-Message-ID: <600515@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/22] orca: 51.1 -> 51.2
+Date: Thu, 10 Dec 2026 21:53:22 +0000
+Message-ID: <600515.patch.1dd478b33399@nixpkgs.nixlore.dev>
+In-Reply-To: <600515@nixpkgs.nixlore.dev>
+References: <600515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600515/commits/1dd478b33399679ec2335490f0a155e4960fab1c
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210215302.0-JQkdz_dGokl-Pxkjy3vDyU0VpqXXR8-WgjZ4rqtiI@z>
 
-- Announcement: https://discourse.gnome.org/t/gnome-51-2-is-released/40751
-- Changelog: https://download.gnome.org/sources/gnome-build-meta/51/gnome-build-meta-51.2.news
-
-Some of the necessary updates are already on `staging` and/or `master`.
-
-Package updates that are handled separately as they need to go through staging:
-
-- https://github.com/NixOS/nixpkgs/pull/600536
-- https://github.com/NixOS/nixpkgs/pull/600538
-- https://github.com/NixOS/nixpkgs/pull/600553
-- https://github.com/NixOS/nixpkgs/pull/600556
-- https://github.com/NixOS/nixpkgs/pull/591847
-- https://github.com/NixOS/nixpkgs/pull/600561
-
-Related issues:
-
-- https://github.com/NixOS/nixpkgs/issues/575925
-
-Previous GNOME update:
-
-- https://github.com/NixOS/nixpkgs/pull/584116
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+https://gitlab.gnome.org/GNOME/orca/-/compare/51.1...51.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600515
-base-commit: 2a0d74a013a486f282a578eda4a5c04e55b4f20a
+ .../or/orca/fix-extension-import-test.patch   | 41 +++++++++++++++++++
+ pkgs/by-name/or/orca/package.nix              |  7 +++-
+ 2 files changed, 46 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/or/orca/fix-extension-import-test.patch
+
+diff --git a/pkgs/by-name/or/orca/fix-extension-import-test.patch b/pkgs/by-name/or/orca/fix-extension-import-test.patch
+new file mode 100644
+index 000000000000..42d6868cd0e8
+--- /dev/null
++++ b/pkgs/by-name/or/orca/fix-extension-import-test.patch
+@@ -0,0 +1,41 @@
++From 1f039b906e1a446b9203e2b01d1322322f31c901 Mon Sep 17 00:00:00 2001
++From: Tom Hunze <dev@thunze.de>
++Date: Sun, 20 Dec 2026 15:18:51 +0100
++Subject: [PATCH] Fix TestExtensionImport when dependencies are provided via
++ PYTHONPATH
++
++The Python dependencies required to execute the tests may be provided
++via `PYTHONPATH` instead of being installed at a fixed location. This
++patch sets the `PYTHONPATH` provided to the subprocess spawned in the
++`test_extension_can_be_imported_first` test such that it extends
++the `PYTHONPATH` from the test environment instead of replacing it.
++This allows the spawned process to find the required modules, such as
++`gi`, when they are provided via `PYTHONPATH` in the test environment.
++---
++ tests/unit_tests/test_extension.py | 5 ++++-
++ 1 file changed, 4 insertions(+), 1 deletion(-)
++
++diff --git a/tests/unit_tests/test_extension.py b/tests/unit_tests/test_extension.py
++index 33c02a919..1132b1ac6 100644
++--- a/tests/unit_tests/test_extension.py
+++++ b/tests/unit_tests/test_extension.py
++@@ -518,12 +518,15 @@ import orca.extension
++         """Test orca.extension can be the first Orca module imported."""
++ 
++         src_dir = Path(__file__).resolve().parents[2] / "src"
+++        pythonpath = os.environ.get("PYTHONPATH")
+++        pythonpath = f"{src_dir}{os.pathsep}{pythonpath}" if pythonpath else str(src_dir)
+++
++         result = subprocess.run(
++             [sys.executable, "-c", self._IMPORT_EXTENSION_FIRST],
++             capture_output=True,
++             check=False,
++             cwd=tmp_path,
++-            env={**os.environ, "PYTHONPATH": str(src_dir)},
+++            env={**os.environ, "PYTHONPATH": pythonpath},
++             text=True,
++         )
++         assert result.returncode == 0, result.stderr
++-- 
++2.56.1
++
+diff --git a/pkgs/by-name/or/orca/package.nix b/pkgs/by-name/or/orca/package.nix
+index 007a9676d271..8e1e5b46abfd 100644
+--- a/pkgs/by-name/or/orca/package.nix
++++ b/pkgs/by-name/or/orca/package.nix
+@@ -34,13 +34,13 @@
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "orca";
+-  version = "51.1";
++  version = "51.2";
+ 
+   pyproject = false;
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/orca/${lib.versions.major finalAttrs.version}/orca-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-IoKTlEdOn95/3UawOpjJqY61lRBrIftxr9vi+CQ2B3s=";
++    hash = "sha256-UFHISiiS2A3th2QE27cSt9v3uSdu5W/t/99m30Dw4tI=";
+   };
+ 
+   patches = [
+@@ -48,6 +48,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+       pgrep = "${procps}/bin/pgrep";
+       xkbcomp = "${xkbcomp}/bin/xkbcomp";
+     })
++
++    # https://gitlab.gnome.org/GNOME/orca/-/merge_requests/312
++    ./fix-extension-import-test.patch
+   ];
+ 
+   cargoRoot = "subprojects/mathcat-py";
