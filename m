@@ -1,25 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mongoc_2: init at 2.6.0
-Date: Sun, 30 Aug 2026 01:46:08 +0000
-Message-ID: <411219.rc3888194193@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 12:36:39 +0000
+Message-ID: <411219.rc4872384005@nixpkgs.nixlore.dev>
 In-Reply-To: <411219.patch.b3c4e5ac7482@nixpkgs.nixlore.dev>
 References: <411219@nixpkgs.nixlore.dev> <411219.patch.b3c4e5ac7482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411219#discussion_r3888194193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411219#discussion_r4872384005
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260830014608.2p7yYziSCFu2CLIvM8PUcgk5gqs-DlRHWw_9n5IKbT4@z>
+Message-ID: <20261210123639.WTuktp3jb9k6cl4Wvp4SoqvJ3LBZQwBKG315n9Xnxho@z>
 
-> diff --git a/pkgs/by-name/mo/mongoc/package.nix b/pkgs/by-name/mo/mongoc/package.nix
-> @@ -10,19 +10,25 @@
->    icu,
->    cyrus_sasl,
->    snappy,
-> +  nix-update-script,
-> +  version ? "1.30.8",
-> +  hash ? "sha256-gdng/aVri59LkHTX+CZqSa9rQ/29EAai3DPXsWm+4HM=",
+> diff --git a/pkgs/by-name/mo/mongoc/generic.nix b/pkgs/by-name/mo/mongoc/generic.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +    "-DENABLE_UNINSTALL=OFF"
+> +    "-DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF"
+> +    "-DCMAKE_INSTALL_LIBDIR=lib"
+> +  ];
+> +
+> +  # remove forbidden reference to $TMPDIR
+> +  preFixup = ''
+> +    rm -rf src/{libmongoc,libbson}
 
-I would rather move this file to a generic.nix file and make both packages import from it, so that we do not rely here on the fallback values.
+```suggestion
+    rm -r src/{libmongoc,libbson}
+```
+we want to notice when they are done
