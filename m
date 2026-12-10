@@ -1,31 +1,58 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/16] softhsm: enable parallel building
-Date: Thu, 10 Dec 2026 21:05:59 +0000
-Message-ID: <600497.patch.6fd049473278@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/16] softhsm: add upstream patches for openssl 4
+Date: Thu, 10 Dec 2026 21:06:00 +0000
+Message-ID: <600497.patch.cde0cb14c016@nixpkgs.nixlore.dev>
 In-Reply-To: <600497@nixpkgs.nixlore.dev>
 References: <600497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/6fd0494732787af42a6fe2d237625f11822faee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/cde0cb14c016c760a2f83d72426db6cc12ed1872
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+openssl 4.0 makes the asn1 string types opaque, so use the correct
+accessor functions instead. upstream bundled the fixes along with fixes
+for memory leaks, so we fetch those for good measure as well.
+
+same patches in fedora: https://src.fedoraproject.org/rpms/softhsm/blob/ea9f8ed257afcf5c5534dc3063ae9d329ea4f7c7/f/memory-leaks-and-openssl-4.patch
 ---
- pkgs/by-name/so/softhsm/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/so/softhsm/package.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/pkgs/by-name/so/softhsm/package.nix b/pkgs/by-name/so/softhsm/package.nix
-index 0a8a56c7dc3b..851b9f5544cf 100644
+index 851b9f5544cf..112a261ed618 100644
 --- a/pkgs/by-name/so/softhsm/package.nix
 +++ b/pkgs/by-name/so/softhsm/package.nix
-@@ -45,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   openssl,
+   sqlite,
+   autoreconfHook,
+@@ -19,6 +20,22 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-gwqdgGCVPQwPkE6gFlZxZdk6Ln/qZn3CmMfbcLm9p04=";
+   };
  
-   __structuredAttrs = true;
- 
-+  enableParallelBuilding = true;
++  patches = [
++    # openssl 4.0 makes the asn1 string types opaque, so use the correct
++    # accessor functions instead. upstream bundled the fixes along with fixes
++    # for memory leaks, so we fetch those for good measure as well.
++    (fetchpatch {
++      name = "memory-leak-in-ossl-bytestring2oid.patch";
++      url = "https://github.com/softhsm/SoftHSMv2/commit/57e10cbbe75069be92c7e9720c180a05833481fc.patch";
++      hash = "sha256-P+9LO/vAfHnJq3ee1V4xQrgJ8lve+geC+p4pY6Eklxs=";
++    })
++    (fetchpatch {
++      name = "memory-leak-in-eddsa-printablestring-and-openssl4-compat.patch";
++      url = "https://github.com/softhsm/SoftHSMv2/commit/d23ea09d318c03c033420d065f1c64b019cc94ed.patch";
++      hash = "sha256-CZZoNPDcd7gBURCTFYU1MaI58PzD3ks5R0RMjZTDqiE=";
++    })
++  ];
 +
-   meta = {
-     homepage = "https://www.softhsm.org/";
-     description = "Cryptographic store accessible through a PKCS #11 interface";
+   nativeBuildInputs = [
+     autoreconfHook
+   ];
