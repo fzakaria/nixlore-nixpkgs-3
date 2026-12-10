@@ -1,42 +1,84 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cliproxyapi: 8.1.23 -> 8.1.31
-Date: Sat, 19 Dec 2026 08:10:52 +0000
-Message-ID: <604568.patch.91062fd72716@nixpkgs.nixlore.dev>
-In-Reply-To: <604568@nixpkgs.nixlore.dev>
-References: <604568@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] mautrix-gmessages: use mkMautrixBridge
+Date: Thu, 10 Dec 2026 02:55:48 +0000
+Message-ID: <600133.patch.235b2641a1d8@nixpkgs.nixlore.dev>
+In-Reply-To: <600133@nixpkgs.nixlore.dev>
+References: <600133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604568/commits/91062fd72716a4651dae7607ab8d50f5beedd945
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133/commits/235b2641a1d876a5ad35aaeab5a28f6c363c8478
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The version is now checked with versionCheckHook instead of passthru.tests.version.
 ---
- pkgs/by-name/cl/cliproxyapi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ma/mautrix-gmessages/package.nix | 41 ++++---------------
+ 1 file changed, 8 insertions(+), 33 deletions(-)
 
-diff --git a/pkgs/by-name/cl/cliproxyapi/package.nix b/pkgs/by-name/cl/cliproxyapi/package.nix
-index 95efefb111f6..c6192977f655 100644
---- a/pkgs/by-name/cl/cliproxyapi/package.nix
-+++ b/pkgs/by-name/cl/cliproxyapi/package.nix
-@@ -11,16 +11,16 @@ buildGoModule (finalAttrs: {
-   __structuredAttrs = true;
+diff --git a/pkgs/by-name/ma/mautrix-gmessages/package.nix b/pkgs/by-name/ma/mautrix-gmessages/package.nix
+index 3ba6f8296b5c..3e0d70739772 100644
+--- a/pkgs/by-name/ma/mautrix-gmessages/package.nix
++++ b/pkgs/by-name/ma/mautrix-gmessages/package.nix
+@@ -1,52 +1,27 @@
+ {
+   lib,
+-  buildGoModule,
+-  fetchFromGitHub,
+-  nix-update-script,
+-  testers,
+-  mautrix-gmessages,
++  mkMautrixBridge,
++  # Use goolm, the pure-Go implementation of the Olm protocol, for end-to-end
++  # encryption. goolm is the default upstream since December 2026; set this to
++  # false to use libolm instead.
++  withGoolm ? true,
+ }:
  
-   pname = "cliproxyapi";
--  version = "8.1.23";
-+  version = "8.1.31";
+-buildGoModule (finalAttrs: {
++mkMautrixBridge (finalAttrs: {
+   pname = "mautrix-gmessages";
+   version = "26.12";
+   tag = "v0.2612.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "mautrix";
+-    repo = "gmessages";
+-    inherit (finalAttrs) tag;
+-    hash = "sha256-MZkPllaHRn/mg7jhYAYAOs450SyzVA8ZtGGTAZCZhm8=";
+-  };
+-
++  hash = "sha256-MZkPllaHRn/mg7jhYAYAOs450SyzVA8ZtGGTAZCZhm8=";
+   vendorHash = "sha256-AhaFI0sYuShUsZx+PhDiemUiAo1ZCexZMABUiA9Kuk0=";
  
-   src = fetchFromGitHub {
-     owner = "router-for-me";
-     repo = "CLIProxyAPI";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MqB8aR2GRjB3o5FFb/g2XFBRc5JAFgFn5vSGrp9LMHY=";
-+    hash = "sha256-EHuL/g21TV6mA7b0eg1PaEAasC4A1mAW2P8hlmHYWGM=";
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X"
+-    "main.Tag=${finalAttrs.tag}"
+-  ];
+-
+-  doCheck = true;
+-
+-  passthru = {
+-    updateScript = nix-update-script { };
+-    tests.version = testers.testVersion {
+-      package = mautrix-gmessages;
+-      version = "v${finalAttrs.version}";
+-    };
+-  };
++  inherit withGoolm;
+ 
+   meta = {
+     description = "Matrix-Google Messages puppeting bridge";
+-    homepage = "https://github.com/mautrix/gmessages";
+-    changelog = "https://github.com/mautrix/gmessages/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [
+       sumnerevans
+       logn
+     ];
+-    mainProgram = "mautrix-gmessages";
    };
- 
--  vendorHash = "sha256-WUbMD30d1CU1KWFey8dIG0K/lO4TCObiuDJowITRwk8=";
-+  vendorHash = "sha256-0Z+YLc70yYGHhsEqqLoHCsZe5n9lIFLiRQ+yzejqDfg=";
- 
-   subPackages = [ "cmd/server" ];
- 
+ })
