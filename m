@@ -1,130 +1,41 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "whispers" <vcs@whispers.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] python3Packages.trustme: add unmerged pr for cryptography 51 compat
-Date: Thu, 10 Dec 2026 21:06:08 +0000
-Message-ID: <600497.patch.653f1e6b8acf@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] libetebase: use tag and standard pkg-config test name
+Date: Thu, 10 Dec 2026 21:06:09 +0000
+Message-ID: <600497.patch.9d73fce1d38a@nixpkgs.nixlore.dev>
 In-Reply-To: <600497@nixpkgs.nixlore.dev>
 References: <600497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/653f1e6b8acf32b21906a56e939efc71bd15a7e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/9d73fce1d38af5160422da760b3c3030bd5fcb5a
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit e08e723714a6f587d7124bb8d0f14d06d949dfb3)
 ---
- .../python-modules/trustme/default.nix        |  4 +
- .../only-subjectaltname-with-identities.patch | 89 +++++++++++++++++++
- 2 files changed, 93 insertions(+)
- create mode 100644 pkgs/development/python-modules/trustme/only-subjectaltname-with-identities.patch
+ pkgs/by-name/li/libetebase/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trustme/default.nix b/pkgs/development/python-modules/trustme/default.nix
-index 950103d9058e..117b24d9a378 100644
---- a/pkgs/development/python-modules/trustme/default.nix
-+++ b/pkgs/development/python-modules/trustme/default.nix
-@@ -20,6 +20,10 @@ buildPythonPackage rec {
-     hash = "sha256-ZSi6K7x/LbQfM4JcjdE+Pj650zS6D5CXE8jDE59K5H8=";
+diff --git a/pkgs/by-name/li/libetebase/package.nix b/pkgs/by-name/li/libetebase/package.nix
+index 8ac432988762..7971c37d2c3b 100644
+--- a/pkgs/by-name/li/libetebase/package.nix
++++ b/pkgs/by-name/li/libetebase/package.nix
+@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "etesync";
+     repo = "libetebase";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-B+MfnYbxIbgMHFWWOYhap1MEbV3/NNYuR9goJDTNn9A=";
    };
  
-+  # fixes tests with crytography 51
-+  # https://github.com/python-trio/trustme/pull/732
-+  patches = [ ./only-subjectaltname-with-identities.patch ];
-+
-   build-system = [ hatchling ];
+@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ln -s $out/lib/libetebase.so $out/lib/libetebase.so.0
+   '';
  
-   dependencies = [
-diff --git a/pkgs/development/python-modules/trustme/only-subjectaltname-with-identities.patch b/pkgs/development/python-modules/trustme/only-subjectaltname-with-identities.patch
-new file mode 100644
-index 000000000000..816874805f0b
---- /dev/null
-+++ b/pkgs/development/python-modules/trustme/only-subjectaltname-with-identities.patch
-@@ -0,0 +1,89 @@
-+From 1f854aed41ad3c66bf7bf36896b9f77345fd8883 Mon Sep 17 00:00:00 2001
-+From: Khem Raj <raj.khem@gmail.com>
-+Date: Tue, 8 Dec 2026 05:31:28 -0800
-+Subject: [PATCH 1/2] Only add subjectAltName when there are identities
-+
-+issue_cert(common_name=...) without any identities added a
-+subjectAltName extension with an empty GeneralNames list. RFC 5280
-+4.2.1.6 requires at least one name there, and cryptography 51.0.0 now
-+enforces it: SubjectAlternativeName([]) raises
-+
-+  ValueError: general_names must be a non-empty list
-+
-+so issuing a common-name-only certificate fails, as test_CN shows.
-+
-+Add the extension only when identities are given, and check in test_CN
-+that a common-name-only certificate has no subjectAltName.
-+---
-+ src/trustme/__init__.py | 12 +++++++++---
-+ tests/test_trustme.py   |  3 +++
-+ 2 files changed, 12 insertions(+), 3 deletions(-)
-+
-+diff --git a/src/trustme/__init__.py b/src/trustme/__init__.py
-+index 1040892..e54c127 100644
-+--- a/src/trustme/__init__.py
-++++ b/src/trustme/__init__.py
-+@@ -391,7 +391,7 @@ def issue_cert(
-+             ski_ext.value
-+         )
-+ 
-+-        cert = (
-++        builder = (
-+             _cert_builder_common(
-+                 _name(
-+                     organization_unit_name or "Testing cert #" + random_text(),
-+@@ -408,13 +408,19 @@ def issue_cert(
-+                 critical=True,
-+             )
-+             .add_extension(aki, critical=False)
-+-            .add_extension(
-++        )
-++        # An empty subjectAltName is invalid (RFC 5280 4.2.1.6), and
-++        # cryptography >= 51 refuses to build one, so only add it when there
-++        # are identities to put in it.
-++        if identities:
-++            builder = builder.add_extension(
-+                 x509.SubjectAlternativeName(
-+                     [_identity_string_to_x509(ident) for ident in identities]
-+                 ),
-+                 critical=True,
-+             )
-+-            .add_extension(
-++        cert = (
-++            builder.add_extension(
-+                 x509.KeyUsage(
-+                     digital_signature=True,
-+                     content_commitment=False,
-+diff --git a/tests/test_trustme.py b/tests/test_trustme.py
-+index 93275bc..e089953 100644
-+--- a/tests/test_trustme.py
-++++ b/tests/test_trustme.py
-+@@ -491,6 +491,9 @@ def test_CN() -> None:
-+     cert = x509.load_pem_x509_certificate(pem)
-+     common_names = cert.subject.get_attributes_for_oid(x509.oid.NameOID.COMMON_NAME)
-+     assert common_names[0].value == "woo"
-++    # ...and has no subjectAltName, since an empty one is invalid
-++    with pytest.raises(x509.ExtensionNotFound):
-++        cert.extensions.get_extension_for_class(x509.SubjectAlternativeName)
-+ 
-+     # Common name + SAN
-+     pem = ca.issue_cert("example.com", common_name="woo").cert_chain_pems[0].bytes()
-+
-+From 5a8bf13c88ee69eb9b67d08d79701dcbb2c162d4 Mon Sep 17 00:00:00 2001
-+From: Khem Raj <raj.khem@gmail.com>
-+Date: Tue, 8 Dec 2026 05:34:58 -0800
-+Subject: [PATCH 2/2] Add newsfragment for #732
-+
-+---
-+ newsfragments/732.bugfix.rst | 1 +
-+ 1 file changed, 1 insertion(+)
-+ create mode 100644 newsfragments/732.bugfix.rst
-+
-+diff --git a/newsfragments/732.bugfix.rst b/newsfragments/732.bugfix.rst
-+new file mode 100644
-+index 0000000..4163b70
-+--- /dev/null
-++++ b/newsfragments/732.bugfix.rst
-+@@ -0,0 +1 @@
-++Fix issuing a certificate with only a common name on cryptography 51, which rejects an empty subjectAltName extension.
-+
+-  passthru.tests.pkgs-config = testers.testMetaPkgConfig libetebase;
++  passthru.tests.pkg-config = testers.testMetaPkgConfig libetebase;
+ 
+   meta = {
+     description = "C library for Etebase";
