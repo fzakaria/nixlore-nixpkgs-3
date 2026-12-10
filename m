@@ -2,11 +2,11 @@ From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
 Subject: [PATCH 14/14] python3Packages.trio: skip buggy tests with openssl 4.1
 Date: Thu, 10 Dec 2026 21:06:10 +0000
-Message-ID: <600497.patch.5c352f499ce4@nixpkgs.nixlore.dev>
+Message-ID: <600497.patch.c396badbfcb8@nixpkgs.nixlore.dev>
 In-Reply-To: <600497@nixpkgs.nixlore.dev>
 References: <600497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/5c352f499ce4881c1649fa766c0a09fecc057dfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/c396badbfcb8c9e6f8065ee3c56f5bfde3a3b83f
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
