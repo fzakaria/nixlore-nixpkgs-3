@@ -1,28 +1,33 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.dedalus: init at 3.0.5
-Date: Thu, 10 Dec 2026 20:52:51 +0000
-Message-ID: <600199.rc4879055936@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 20:58:00 +0000
+Message-ID: <600199.rc4879118897@nixpkgs.nixlore.dev>
 In-Reply-To: <600199.patch.dbbb3589e861@nixpkgs.nixlore.dev>
 References: <600199@nixpkgs.nixlore.dev> <600199.patch.dbbb3589e861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600199#discussion_r4879055936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600199#discussion_r4879118897
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210205251.-h4ooLqDG0-17HxaueDHS3SRVDLflZnhljPNyfB1v_w@z>
+Message-ID: <20261210205800.F1a3rqvpuUYV_fjwTxwfC-PH4KXSnAA86bAoQZK9WCU@z>
 
 > diff --git a/pkgs/development/python-modules/dedalus/default.nix b/pkgs/development/python-modules/dedalus/default.nix
 > @@ -0,0 +1,113 @@
 > [...]
-> +  pname = "dedalus";
-> +  inherit version;
-> +  pyproject = true;
+> +    numexpr
+> +    numpy
+> +    scipy
+> +    xarray
+> +  ];
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "DedalusProject";
-> +    repo = "dedalus";
-> +    rev = "v${version}";
+> +  doCheck = true;
+> +  pythonRemoveDeps = [
 
-When I say that you should write `tag` there, you write `tag`. A `rev` would point to a specific commit, and that’s not what this is. This is a release tag, which is why it says `tag`. Period.
+```suggestion
+  doCheck = true;
+  
+  pythonRemoveDeps = [
+```
+Are you trying to troll me? Blank lines make code easier to read. I don’t see why this is even up for debate.
