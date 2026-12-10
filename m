@@ -1,38 +1,36 @@
-From: "Keyruu" <Keyruu@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mcp-proxy: 0.13.0 -> 0.13.3
-Date: Tue, 08 Dec 2026 15:03:11 +0000
-Message-ID: <599374@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] mkMautrixBridge: init
+Date: Thu, 10 Dec 2026 02:55:46 +0000
+Message-ID: <600133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599374
-X-GitHub-Login: Keyruu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208150311.chdN_DRposuqzJeObgSNWYICNnI92aqcRYeYZgooRDo@z>
+Message-ID: <20261210025546.0pJKPftkpExqZUSfOSFVG6xYgo_yTCxc_uSpDdKl5Vw@z>
 
-Update mcp-proxy to 0.13.3 as there has been a needed security fix. Fixes #599354.
+Add a build helper for Go mautrix bridges built on bridgev2. It fetches the source from github.com/mautrix, choosing libolm or goolm, embedding the release tag, a version check, the update script and common meta attributes.
 
-0.13.3 requires `mcp>=1.30.0`, which is already on master via `python3Packages.mcp_1: 1.29.0 -> 1.30.0` (20240334386d). Backporting to release-26.11 needs that commit as well, since `mcp_1` is still at 1.29.0 there.
-
-The bump to 0.15.x will follow in a separate, master-only PR so that this one stays backportable.
+adds the helper to all current bridgev2 bridges
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [X] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
+  - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
@@ -40,6 +38,7 @@ The bump to 0.15.x will follow in a separate, master-only PR so that this one st
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
 [automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
 [lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
@@ -51,9 +50,5 @@ The bump to 0.15.x will follow in a separate, master-only PR so that this one st
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-AI disclosure: prepared with AI assistance (`Assisted-by: Pi (deepseek-v4.1-flash)` in the commit), reviewed by the package maintainer before marking ready.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/599374
-base-commit: ff1c026d7ddf3edc9bbff6a5c40106dcd28d130f
+GitHub: https://github.com/NixOS/nixpkgs/pull/600133
+base-commit: 3d57c0aae6b5f0c11c487beff86fba74f9776f51
