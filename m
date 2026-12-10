@@ -1,31 +1,33 @@
 From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] mkMautrixBridge: init
-Date: Thu, 10 Dec 2026 03:40:22 +0000
-Message-ID: <600133.rc4867139876@nixpkgs.nixlore.dev>
-In-Reply-To: <600133.patch.44b347e0ec26@nixpkgs.nixlore.dev>
-References: <600133@nixpkgs.nixlore.dev> <600133.patch.44b347e0ec26@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 03:41:48 +0000
+Message-ID: <600133.c7574193586@nixpkgs.nixlore.dev>
+In-Reply-To: <600133@nixpkgs.nixlore.dev>
+References: <600133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#discussion_r4867139876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600133#issuecomment-7574193586
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210034022.O2ZLg1d9uNuqlLQ3YjkfuOyREADKx2r5eQD-L5PuDbY@z>
+Message-ID: <20261210034148.L11NfBWDPJOwpVlytTLjbZAFK3GomqA8SnC6YJ37s1Y@z>
 
-> diff --git a/doc/build-helpers/special/mkmautrixbridge.section.md b/doc/build-helpers/special/mkmautrixbridge.section.md
-> @@ -0,0 +1,88 @@
-> [...]
-> +
-> +: The hash of the source fetched from GitHub.
-> +  Not passed on to the derivation, so it can't be changed with `overrideAttrs`; override `src` instead.
-> +
-> +`withGoolm` (Boolean; _optional_)
-> +
-> +: Use goolm, an experimental pure-Go implementation of the Olm protocol, instead of libolm.
-> +  The mautrix developers don't recommend goolm for production yet, but are interested in reports from people trying it.
+## `nixpkgs-review` result
 
-```suggestion
-: Use goolm, a pure-Go implementation of the Olm protocol, instead of the deprecated libolm.
-  goolm will become the default in NixOS 27.05. To remain on libolm, set this to false.
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600133`
+Commit: `305940fe8785123084dfbb947b896fd975f48cdf`
+
+---
+### `aarch64-darwin`
+
+  ✅ 6 packages built:
+
+- mautrix-gmessages
+- mautrix-meta
+- mautrix-slack
+- mautrix-whatsapp
+- mautrix-signal
+- nixpkgs-manual
