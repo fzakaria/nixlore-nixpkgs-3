@@ -1,67 +1,52 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] libretro: fix build of 9 more cores on darwin
-Date: Sun, 27 Dec 2026 23:47:31 +0000
-Message-ID: <608274.c8133540354@nixpkgs.nixlore.dev>
-In-Reply-To: <608274@nixpkgs.nixlore.dev>
-References: <608274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glib: 2.90.1 -> 2.90.3
+Date: Thu, 10 Dec 2026 23:30:28 +0000
+Message-ID: <600553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608274#issuecomment-8133540354
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600553
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210233028.bDjb3cWwcTMGzDRj_4fY4eBkl0VIXo6EpyJPyr01RYk@z>
 
-## `nixpkgs-review` result
+https://gitlab.gnome.org/GNOME/glib/-/compare/2.90.1...2.90.3
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Limited to the 9 changed cores, `retroarch-free` and `retroarch-full` not built.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux — `glib`, `gtk4`
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`. — Plus `gtk4-demo`
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 608274 --extra-nixpkgs-config '{ allowUnfree = true; }' --package libretro.bluemsx --package libretro.dosbox-pure --package libretro.mame2003 --package libretro.mame2003-plus --package libretro.beetle-supafaust --package libretro.bsnes-hd --package libretro.eightyone --package libretro.hatari --package libretro.thepowdertoy`
-Commit: `ad90d1808910ffc7f3ccf89825f1080f300e7827`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  ✅ 9 packages built:
-
-- libretro.beetle-supafaust
-- libretro.bsnes-hd
-- libretro.mame2003-plus
-- libretro.mame2003
-- libretro.bluemsx
-- libretro.hatari
-- libretro.thepowdertoy
-- libretro.eightyone
-- libretro.dosbox-pure
-
----
-### `aarch64-linux`
-
-  ✅ 9 packages built:
-
-- libretro.hatari
-- libretro.beetle-supafaust
-- libretro.bsnes-hd
-- libretro.dosbox-pure
-- libretro.eightyone
-- libretro.mame2003
-- libretro.bluemsx
-- libretro.thepowdertoy
-- libretro.mame2003-plus
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin`
-
-  ✅ 9 packages built:
-
-- libretro.beetle-supafaust
-- libretro.dosbox-pure
-- libretro.eightyone
-- libretro.bluemsx
-- libretro.mame2003
-- libretro.mame2003-plus
-- libretro.hatari
-- libretro.thepowdertoy
-- libretro.bsnes-hd
+GitHub: https://github.com/NixOS/nixpkgs/pull/600553
+base-commit: e6934cbebbcf3e4104c49c1360c77d6119c40ba2
