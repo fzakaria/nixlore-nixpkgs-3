@@ -1,34 +1,54 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: use nixpkgs Chromium for browser previews
-Date: Sat, 19 Dec 2026 23:59:32 +0000
-Message-ID: <582335.c7877082226@nixpkgs.nixlore.dev>
-In-Reply-To: <582335@nixpkgs.nixlore.dev>
-References: <582335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] discord-phoenix{,-canary,-development,-ptb,-stable}: init
+Date: Fri, 11 Dec 2026 11:40:46 +0000
+Message-ID: <600743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582335#issuecomment-7877082226
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211114046.9o8JGEsu2rmbvkD1ztQmPZ1XmJTmeNcYannWTGkUVFQ@z>
 
-## `nixpkgs-review` result
+Related: https://github.com/NixOS/nixpkgs/issues/583381
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Continuation of: https://github.com/NixOS/nixpkgs/pull/599792
 
-Command: `nixpkgs-review pr 582335`
-Commit: `e65cffc5391bd40bc59cfeacda7fc973a1c64388`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- t3code
-
----
-### `aarch64-linux`
-
-  ❌ 1 package failed to build:
-
-- t3code
+GitHub: https://github.com/NixOS/nixpkgs/pull/600743
+base-commit: dc6eb5a19163df62e08ae518a251dd1142e55347
