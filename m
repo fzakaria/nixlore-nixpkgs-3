@@ -1,18 +1,28 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/movim: finalPackage pattern + canonicalScheme + fixups
-Date: Fri, 11 Dec 2026 11:27:09 +0000
-Message-ID: <591174.rc4887016652@nixpkgs.nixlore.dev>
-In-Reply-To: <591174.rc4878342234@nixpkgs.nixlore.dev>
-References: <591174@nixpkgs.nixlore.dev> <591174.rc4878342234@nixpkgs.nixlore.dev>
+Date: Fri, 11 Dec 2026 12:48:48 +0000
+Message-ID: <591174.rc4887892427@nixpkgs.nixlore.dev>
+In-Reply-To: <591174.rc4886971900@nixpkgs.nixlore.dev>
+References: <591174@nixpkgs.nixlore.dev> <591174.rc4886971900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#discussion_r4887016652
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#discussion_r4887892427
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211112709.j42ZRitLD5ftIIC_G31Hon6r4b4QOchZo2njXLxtd3I@z>
+Message-ID: <20261211124848.qgrRjEIt8hTpsBdoauVbnPgEURSPLKDhsx2Z4kk3HIg@z>
 
 > diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
+> @@ -609,6 +511,101 @@ in
+> [...]
+> +                  + /* bash */ ''
+> +                    # Symlinking in our state directories
+> +                    rm -rf $out/{.env,cache} ${appDir}/{log,public/cache,public/images}
+> +                    ln -s ${cfg.dataDir}/.env ${appDir}/.env
+> +                    ln -s ${cfg.dataDir}/public/cache ${appDir}/public/cache
+> +                    ln -s ${cfg.dataDir}/public/images ${appDir}/public/images
+> +                    ln -s ${cfg.logDir} ${appDir}/log
+> +                    ln -s ${cfg.runtimeDir}/cache ${appDir}/cache
 
-could do a warning instead of an assert
+This didn’t work for me. Not sure it’s providing _that_ much value to just explicitly list instead of POSIX expansion.
