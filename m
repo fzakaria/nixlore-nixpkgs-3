@@ -1,52 +1,51 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxPackages.tbs: sign modules before compression
-Date: Fri, 11 Dec 2026 17:35:40 +0000
-Message-ID: <600927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages.tbs: sign modules before compression
+Date: Fri, 11 Dec 2026 17:35:41 +0000
+Message-ID: <600927.patch.cf5059fb8bb0@nixpkgs.nixlore.dev>
+In-Reply-To: <600927@nixpkgs.nixlore.dev>
+References: <600927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600927/commits/cf5059fb8bb0b1a42c50f2cf0b01ba68a4ce08a7
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211173540.bnKP2IoSVqjsEsFWhYF85loqDncxCpsAfqXxUNpU7sw@z>
-
-fix #600381
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261211173541.SINQGsDBFK_f6B60s0VmnG-LiA0_e_PMc_5n6kMwdfg@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600927
-base-commit: a72f6714e42caf3af0382bc36a030598e6b347c1
+ pkgs/os-specific/linux/tbs/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/tbs/default.nix b/pkgs/os-specific/linux/tbs/default.nix
+index 050f0a8c0d8d..fd97b15b2505 100644
+--- a/pkgs/os-specific/linux/tbs/default.nix
++++ b/pkgs/os-specific/linux/tbs/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   kernel,
+   kmod,
++  kmodigest,
+   patchutils,
+   perlPackages,
+ }:
+@@ -67,12 +68,18 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [
+     patchutils
+     kmod
++    kmodigest
+     perlPackages.ProcProcessTable
+   ]
+   ++ kernel.moduleBuildDependencies;
+ 
+   postInstall = ''
+-    find $out/lib/modules/${kernel.modDirVersion} -name "*.ko" -exec xz {} \;
++    # media_build installs the modules itself, bypassing kbuild's signing rule.
++    find "$out/lib/modules/${kernel.modDirVersion}" -type f -name '*.ko' -print0 |
++      while IFS= read -r -d "" module; do
++        kmodigest "$module"
++        xz "$module"
++      done
+   '';
+ 
+   meta = {
