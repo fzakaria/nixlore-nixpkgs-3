@@ -1,22 +1,18 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nezha: 2.12.1 -> 2.12.2; nezha-agent: 2.5.2 -> 2.12.0; nezha-theme-admin: 2.7.1 -> 2.12.0
-Date: Fri, 11 Dec 2026 00:41:07 +0000
-Message-ID: <598215.r6290915835@nixpkgs.nixlore.dev>
+Date: Fri, 11 Dec 2026 00:42:31 +0000
+Message-ID: <598215.c7605613493@nixpkgs.nixlore.dev>
 In-Reply-To: <598215@nixpkgs.nixlore.dev>
 References: <598215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598215#pullrequestreview-6290915835
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598215#issuecomment-7605613493
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211004107.GlhtL81hTV-t-kjUe9ae3OEkxGIDZCkbbMuv49XMFAI@z>
+Message-ID: <20261211004231.w6GM5X_9oVUUf47O7yB8_HryUmcO0KQ4itjS9Tg-6GE@z>
 
-Approved.
+> A warning though
 
-Looks good!
-
-A warning though -- you have [vigilant mode](https://docs.github.com/en/authentication/managing-commit-signature-verification/displaying-verification-statuses-for-all-of-your-commits#about-vigilant-mode) enabled but didn't sign your commits here. So you should either sign your commits or disable the mode (since the commits show "Unverified" in the UI).
-
-Reviewed-by: Skyb0rg007 <Skyb0rg007@users.noreply.github.com>
+I forgot that, thanks for reminding.
