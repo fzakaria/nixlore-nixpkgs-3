@@ -1,64 +1,145 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/24] python3Packages.boost: build only boost::python
-Date: Fri, 11 Dec 2026 15:23:20 +0000
-Message-ID: <600851@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/24] libtorrent-rasterbar-1_2_x: drop
+Date: Fri, 11 Dec 2026 15:23:44 +0000
+Message-ID: <600851.patch.a2f8a96f94fe@nixpkgs.nixlore.dev>
+In-Reply-To: <600851@nixpkgs.nixlore.dev>
+References: <600851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/a2f8a96f94fe2906ffe7de532252b7e2dc28b169
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211152320.4aHZneqxiJMWO5SKeJfjQbHBb18i_3Xb2h6NLfmS4-k@z>
 
-Hi,
+leaf package with no maintainer and a v2 which seems used instead.
 
-This PR configure the boost build system to build *only* boost python in `python3Packages.boost`.
-
-It save resources, but also fix issues when both `pkgs.boost` and `python3Packages.boost` are used, and the 2 eg. `libboost_serialization.so` conflict with each other depending on the link order of the different dependencies.
-
-At first I thought this would break many packages which declare a dependency on `python3Packages.boost` while also requiring `pkgs.boost`, but actually they were quite few in the ~5000 packages I did rebuild to check that (`nix-eval-jobs` on `lib.recurseIntoAttrs pkgs.python3Packages` with a valid `--check-cache-status` on nixos-unstable, diffed with the same on that pr to see which one should be rebuild).
-
-Some packages did need some additional cmake tweaking to remove use of legacy FindBoost.cmake, but that is not a big issue.
-
-Also, several packages had unrelated test issues for me: I'm not sure if we should include that here or not.
-
-This follow debugging of https://github.com/stack-of-tasks/pinocchio/issues/2885 in https://github.com/stack-of-tasks/pinocchio/pull/2998
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+And I can't get it work with split boost / boost-python
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600851
-base-commit: 3d1fa2a1f5bd8d3d5008c7bb8c4768a59deaa4c5
+ .../li/libtorrent-rasterbar-1_2_x/package.nix | 104 ------------------
+ pkgs/top-level/aliases.nix                    |   1 +
+ 2 files changed, 1 insertion(+), 104 deletions(-)
+ delete mode 100644 pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix
+
+diff --git a/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix b/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix
+deleted file mode 100644
+index 31257990f36d..000000000000
+--- a/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix
++++ /dev/null
+@@ -1,104 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  pkg-config,
+-  autoreconfHook,
+-  zlib,
+-  boost186,
+-  openssl,
+-  python311,
+-  libiconv,
+-  ncurses,
+-  boost-build,
+-}:
+-
+-let
+-  version = "1.2.19";
+-
+-  # Make sure we override python, so the correct version is chosen
+-  # for the bindings, if overridden
+-  boostPython = boost186.override (_: {
+-    enablePython = true;
+-    python = python311;
+-    enableStatic = true;
+-    enableShared = false;
+-    enableSingleThreaded = false;
+-    enableMultiThreaded = true;
+-    # So that libraries will be named like 'libboost_system.a' instead
+-    # of 'libboost_system-x64.a'.
+-    taggedLayout = false;
+-  });
+-
+-  opensslStatic = openssl.override (_: {
+-    static = true;
+-  });
+-
+-in
+-stdenv.mkDerivation {
+-  pname = "libtorrent-rasterbar";
+-  inherit version;
+-
+-  src = fetchFromGitHub {
+-    owner = "arvidn";
+-    repo = "libtorrent";
+-    rev = "v${version}";
+-    hash = "sha256-HkpaOCBL+0Kc7M9DmnW2dUGC+b60a7n5n3i1SyRfkb4=";
+-  };
+-
+-  enableParallelBuilding = true;
+-
+-  env.SETUPTOOLS_USE_DISTUTILS = "stdlib";
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    boost-build
+-    pkg-config
+-    python311.pkgs.setuptools
+-  ];
+-
+-  buildInputs = [
+-    boostPython
+-    opensslStatic
+-    zlib
+-    python311
+-    libiconv
+-    ncurses
+-  ];
+-
+-  preAutoreconf = ''
+-    mkdir -p build-aux
+-    cp m4/config.rpath build-aux
+-  '';
+-
+-  preConfigure = ''
+-    configureFlagsArray+=('PYTHON_INSTALL_PARAMS=--prefix=$(DESTDIR)$(prefix) --single-version-externally-managed --record=installed-files.txt')
+-  '';
+-
+-  postInstall = ''
+-    moveToOutput "include" "$dev"
+-    moveToOutput "lib/${python311.libPrefix}" "$python"
+-  '';
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-    "python"
+-  ];
+-
+-  configureFlags = [
+-    "--enable-python-binding"
+-    "--with-libiconv=yes"
+-    "--with-boost=${boostPython.dev}"
+-    "--with-boost-libdir=${boostPython.out}/lib"
+-  ];
+-
+-  meta = {
+-    homepage = "https://libtorrent.org/";
+-    description = "C++ BitTorrent implementation focusing on efficiency and scalability";
+-    license = lib.licenses.bsd3;
+-    maintainers = [ ];
+-    broken = stdenv.hostPlatform.isDarwin;
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index bfc616f2fd8f..06e88e11dcae 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1602,6 +1602,7 @@ mapAliases {
+   libtensorflow-bin = throw "'libtensorflow-bin' has been removed as it was broken for years and unmaintained"; # Converted to throw 2025-10-27
+   libtool_1_5 = throw "'libtool_1_5' has been removed in favor of 'libtool'"; # Added 2026-09-22
+   libtorrent = throw "'libtorrent' has been renamed to 'libtorrent-rakshasa' for clearer distinction from 'libtorrent-rasterbar'"; # Added 2025-09-10
++  libtorrent-rasterbar-1_2_x = throw "'libtorrent-rasterbar-1_2_x' has been removed"; # Added 2026-12-22
+   libtransmission = throw "libtransmission_3 has been removed in favour of libtransmission_4. Note that upgrade caused data loss for some users so backup is recommended (see NixOS 24.11 release notes for details)"; # Converted to throw 2025-10-26
+   libtransmission_3 = throw "libtransmission_3 has been removed in favour of libtransmission_4. Note that upgrade caused data loss for some users so backup is recommended (see NixOS 24.11 release notes for details)"; # Converted to throw 2025-10-26
+   libubox-wolfssl = throw "'libubox-wolfssl' has been removed, use 'libubox' or 'libubox-mbedtls'"; # Added 2026-03-29
