@@ -1,60 +1,65 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] python3Packages.boost: build only boost::python
-Date: Fri, 11 Dec 2026 15:23:20 +0000
-Message-ID: <600851@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/16] python3Packages.graph-tool: fix boost / boost::python
+Date: Fri, 11 Dec 2026 15:23:29 +0000
+Message-ID: <600851.patch.798a34030538@nixpkgs.nixlore.dev>
+In-Reply-To: <600851@nixpkgs.nixlore.dev>
+References: <600851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/798a340305387ba6d8b89c0112b4f5244eaa1400
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211152320.ucxmdIoZk7QyhESgYv7qIOkADndhn4hCBaTXvVj6KmA@z>
-
-Hi,
-
-This PR configure the boost build system to build *only* boost python in `python3Packages.boost`.
-
-It save resources, but also fix issues when both `pkgs.boost` and `python3Packages.boost` are used, and the 2 eg. `libboost_serialization.so` conflict with each other depending on the link order of the different dependencies.
-
-I did rebuild a bunch of things (~12k packages) to try to find those which need fixing, but I probably missed some.
-
-This follow debugging of https://github.com/stack-of-tasks/pinocchio/issues/2885 in https://github.com/stack-of-tasks/pinocchio/pull/2998
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600851
-base-commit: 644ade60bfe50ad764d387090d1d237ae88554c5
+ .../python-modules/graph-tool/default.nix         | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/graph-tool/default.nix b/pkgs/development/python-modules/graph-tool/default.nix
+index 47285d764bdb..6aa71ec07930 100644
+--- a/pkgs/development/python-modules/graph-tool/default.nix
++++ b/pkgs/development/python-modules/graph-tool/default.nix
+@@ -20,6 +20,7 @@
+   numpy,
+   onetbb,
+   pkg-config,
++  pkgs,
+   pycairo,
+   pygobject3,
+   python,
+@@ -32,10 +33,6 @@
+ }:
+ 
+ let
+-  boost' = boost.override {
+-    enablePython = true;
+-    inherit python;
+-  };
+   nauty' = nauty.override { enableThreadsafe = true; };
+ in
+ buildPythonPackage (finalAttrs: {
+@@ -58,7 +55,12 @@ buildPythonPackage (finalAttrs: {
+ 
+   configureFlags =
+     lib.mapAttrsToList (lib.withFeatureAs true) {
+-      boost-libdir = "${lib.getLib boost'}/lib";
++      boost-context = "boost_context";
++      boost-coroutine = "boost_coroutine";
++      boost-graph = "boost_graph";
++      boost-iostreams = "boost_iostreams";
++      boost-json = "boost_json";
++      boost-regex = "boost_regex";
+       cgal = lib.getDev cgal;
+       python-module-path = "${placeholder "out"}/${python.sitePackages}";
+     }
+@@ -91,7 +93,8 @@ buildPythonPackage (finalAttrs: {
+   # https://graph-tool.skewed.de/installation.html#manual-compilation
+   buildInputs = [
+     bliss
+-    boost'
++    pkgs.boost
++    boost
+     cairomm_1_16
+     cgal
+     eigen_5
