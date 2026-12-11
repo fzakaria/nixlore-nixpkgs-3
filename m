@@ -1,46 +1,53 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] nextpnr: fix boost / boost::python
-Date: Fri, 11 Dec 2026 15:23:31 +0000
-Message-ID: <600851.patch.c03c2c1d6fa0@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] ceph: fix boost / boost::python
+Date: Fri, 11 Dec 2026 15:23:32 +0000
+Message-ID: <600851.patch.2fe76725be51@nixpkgs.nixlore.dev>
 In-Reply-To: <600851@nixpkgs.nixlore.dev>
 References: <600851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/c03c2c1d6fa0b28371be4ead3272aac0a19a1ab7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/2fe76725be51c51e44bdfe9068c8d6905d7ce5db
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/nextpnr/package.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/by-name/ce/ceph/ceph.nix  | 2 ++
+ pkgs/by-name/ce/ceph/scope.nix | 3 ++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ne/nextpnr/package.nix b/pkgs/by-name/ne/nextpnr/package.nix
-index 68258aeb0ad9..aa4295c6cd69 100644
---- a/pkgs/by-name/ne/nextpnr/package.nix
-+++ b/pkgs/by-name/ne/nextpnr/package.nix
-@@ -33,11 +33,6 @@
- }:
- 
- let
--  boostPython = boost.override {
--    python = python3;
--    enablePython = true;
--  };
--
-   prjbeyond_src = fetchFromGitHub {
-     owner = "YosysHQ-GmbH";
-     repo = "prjbeyond-db";
-@@ -109,9 +104,10 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    boostPython
-+    boost
-     eigen
-     python3Packages.apycula
-+    python3Packages.boost
-   ]
-   ++ lib.optionals enableGui [
-     qt6.qtbase
+diff --git a/pkgs/by-name/ce/ceph/ceph.nix b/pkgs/by-name/ce/ceph/ceph.nix
+index c39c3db73072..a6ee42ac98a5 100644
+--- a/pkgs/by-name/ce/ceph/ceph.nix
++++ b/pkgs/by-name/ce/ceph/ceph.nix
+@@ -26,6 +26,7 @@
+   arrow-cpp,
+   babeltrace,
+   ceph-boost,
++  ceph-boost-python,
+   bzip2,
+   cryptsetup,
+   cunit,
+@@ -178,6 +179,7 @@ stdenv.mkDerivation {
+       arrow-cpp
+       babeltrace
+       ceph-boost
++      ceph-boost-python
+       bzip2
+       # Adding `ceph-python-env` here adds the env's `site-packages` to `PYTHONPATH` during the build.
+       # This is important, otherwise the build system may not find the Python deps and then
+diff --git a/pkgs/by-name/ce/ceph/scope.nix b/pkgs/by-name/ce/ceph/scope.nix
+index 563e9a2733a7..0b6c59910953 100644
+--- a/pkgs/by-name/ce/ceph/scope.nix
++++ b/pkgs/by-name/ce/ceph/scope.nix
+@@ -14,7 +14,8 @@ lib.makeScope pkgs.newScope (self: {
+   #   and default to that.
+   # * The version that Ceph downloads if `-DWITH_SYSTEM_BOOST:BOOL=ON` is not given
+   #   is declared in `cmake/modules/BuildBoost.cmake` line `set(boost_version ...)`.
+-  ceph-boost = self.callPackage (
++  ceph-boost = self.callPackage ({ boost187 }: boost187) { };
++  ceph-boost-python = self.callPackage (
+     { boost187, ceph-python }:
+     boost187.override {
+       enablePython = true;
