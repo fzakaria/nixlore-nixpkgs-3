@@ -1,38 +1,43 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/22] python3Packages.kantoku: disable some tests
-Date: Fri, 11 Dec 2026 15:23:34 +0000
-Message-ID: <600851.patch.4fe350c7dd51@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/22] python3Packages.pyezvizapi: disable some tests
+Date: Fri, 11 Dec 2026 15:23:35 +0000
+Message-ID: <600851.patch.078acb9bf856@nixpkgs.nixlore.dev>
 In-Reply-To: <600851@nixpkgs.nixlore.dev>
 References: <600851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/4fe350c7dd513d7956937e768f1daa1327d31e5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/078acb9bf85608d7beed7d50bf28e54992556641
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211152334.TZrlZng_qR67zZZyooa7BA8jZJTBDsxkw7LB9a4i6MY@z>
+Message-ID: <20261211152335.99GJL6sCLdEag2l5qfWT-9JOQ7jkcM60lAbPOf6CK4s@z>
 
 ```python
 =========================== short test summary info ============================
-FAILED tests/test_plugin_resource_watcher.py::TestResourceWatcher::test_resource_watcher_max_mem - AssertionError: False is not true
-FAILED tests/test_plugin_resource_watcher.py::TestResourceWatcher::test_resource_watcher_max_mem_abs - AssertionError: False is not true
-==== 2 failed, 262 passed, 3 skipped, 9 deselected, 150 warnings in 31.27s =====
+FAILED tests/streaming/media/test_shared_clock.py::test_shared_atomic_replace_preserves_existing_permissions[420] - OSError: [Errno 95] Operation not supported: '/build/pytest-of-nixbld/pytes...
+FAILED tests/streaming/media/test_shared_clock.py::test_shared_atomic_replace_preserves_existing_permissions[416] - OSError: [Errno 95] Operation not supported: '/build/pytest-of-nixbld/pytes...
+FAILED tests/streaming/media/test_shared_clock.py::test_shared_atomic_replace_preserves_existing_permissions[384] - OSError: [Errno 95] Operation not supported: '/build/pytest-of-nixbld/pytes...
+FAILED tests/streaming/media/test_shared_clock.py::test_shared_atomic_replace_preserves_symlink_target[True-True] - OSError: [Errno 95] Operation not supported: '/build/pytest-of-nixbld/pytes...
+FAILED tests/streaming/media/test_shared_clock.py::test_shared_atomic_replace_preserves_symlink_target[False-True] - OSError: [Errno 95] Operation not supported: '/build/pytest-of-nixbld/pytes...
+FAILED tests/streaming/media/test_shared_clock.py::test_shared_replacement_copies_ownership_before_mode[True] - OSError: [Errno 95] Operation not supported: '/build/pytest-of-nixbld/pytes...
+6 failed, 6923 passed, 120 skipped, 163 deselected in 96.19s (0:01:36)
 ```
 ---
- pkgs/development/python-modules/kantoku/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/pyezvizapi/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/kantoku/default.nix b/pkgs/development/python-modules/kantoku/default.nix
-index c16798ca151c..0c5917e6571c 100644
---- a/pkgs/development/python-modules/kantoku/default.nix
-+++ b/pkgs/development/python-modules/kantoku/default.nix
-@@ -48,6 +48,8 @@ buildPythonPackage (finalAttrs: {
-   disabledTests = [
-     # AssertionError
-     "test_streams"
-+    "test_resource_watcher_max_mem"
-+    "test_resource_watcher_max_mem_abs"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # Assertion error when test_socketstats hits a permission error
+diff --git a/pkgs/development/python-modules/pyezvizapi/default.nix b/pkgs/development/python-modules/pyezvizapi/default.nix
+index d8d80deb281e..1a3395dcc151 100644
+--- a/pkgs/development/python-modules/pyezvizapi/default.nix
++++ b/pkgs/development/python-modules/pyezvizapi/default.nix
+@@ -67,6 +67,9 @@ buildPythonPackage (finalAttrs: {
+     # ffmpeg fails
+     "test_native_timing_remux_preserves_variable_video_and_missing_aac"
+     # OSError: [Errno 95] Operation not supported
++    "test_shared_atomic_replace_preserves_existing_permissions"
++    "test_shared_atomic_replace_preserves_symlink_target"
++    "test_shared_replacement_copies_ownership_before_mode"
+     "test_shared_replacement_preserves_xattrs_or_leaves_original"
+     "test_shared_replacement_restores_posix_acl_after_mode"
+   ];
