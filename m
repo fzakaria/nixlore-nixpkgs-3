@@ -1,48 +1,48 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/25] python3Packages.boost: build only boost::python
-Date: Fri, 11 Dec 2026 15:23:21 +0000
-Message-ID: <600851.patch.d24352c00dea@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/25] toppra: update cmake / boost::python
+Date: Fri, 11 Dec 2026 15:23:22 +0000
+Message-ID: <600851.patch.350fde87a9c0@nixpkgs.nixlore.dev>
 In-Reply-To: <600851@nixpkgs.nixlore.dev>
 References: <600851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/d24352c00dea6a3fd79a8e8dda31ad50245c7983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/350fde87a9c00285f2bc2ea1aeebcc335fa03554
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211152321.RRCPSt2OoKyUv4SifpsOsx5h3E14g2SwquI0LgfeCUg@z>
+Message-ID: <20261211152322.oJXGYb5-mEsxXEWZxrZwsNhIFmmufGI3hcoG5pKftmM@z>
 
-This save resources, but also fix issues when both
-pkgs.boost and python3Packages.boost are used,
-and the 2 eg. libboost_serialization.so conflict with each other
-depending on the link order of the different dependencies.
 ---
- pkgs/development/libraries/boost/generic.nix | 1 +
- pkgs/top-level/python-packages.nix           | 1 -
- 2 files changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/to/toppra/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index 62d74b3c5665..e30de9b7fa73 100644
---- a/pkgs/development/libraries/boost/generic.nix
-+++ b/pkgs/development/libraries/boost/generic.nix
-@@ -148,6 +148,7 @@ let
-     ++ lib.optional (link != "static") "runtime-link=${runtime-link}"
-     ++ lib.optional (variant == "release") "debug-symbols=off"
-     ++ lib.optional (toolset != null) "toolset=${toolset}"
-+    ++ lib.optional enablePython "--with-python" # this disable the build of other boost libs
-     ++ lib.optional (!enablePython) "--without-python"
-     ++ lib.optional needUserConfig "--user-config=user-config.jam"
-     ++ lib.optional (stdenv.buildPlatform.isDarwin && stdenv.hostPlatform.isLinux) "pch=off"
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 02eb2203c948..28fda80964d0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2670,7 +2670,6 @@ self: super: with self; {
-   booleanoperations = callPackage ../development/python-modules/booleanoperations { };
+diff --git a/pkgs/by-name/to/toppra/package.nix b/pkgs/by-name/to/toppra/package.nix
+index 77a40669c4e3..8816bef882e1 100644
+--- a/pkgs/by-name/to/toppra/package.nix
++++ b/pkgs/by-name/to/toppra/package.nix
+@@ -35,9 +35,13 @@ stdenv.mkDerivation (finalAttrs: {
+   # /build/source/toppra/toppra/cpp/toppra_int.cpython-313-x86_64-linux-gnu.so:
+   # No such file or directory
+   postPatch = ''
+-    substituteInPlace bindings/CMakeLists.txt --replace-fail \
+-      "LIBRARY_OUTPUT_DIRECTORY $""{TOPPRA_PYTHON_SOURCE_DIR}" \
+-      "LIBRARY_OUTPUT_DIRECTORY $""{CMAKE_CURRENT_BINARY_DIR}"
++    substituteInPlace bindings/CMakeLists.txt \
++      --replace-fail \
++        "python$""{PYTHON_VERSION}" \
++        "python" \
++      --replace-fail \
++        "LIBRARY_OUTPUT_DIRECTORY $""{TOPPRA_PYTHON_SOURCE_DIR}" \
++        "LIBRARY_OUTPUT_DIRECTORY $""{CMAKE_CURRENT_BINARY_DIR}"
+   '';
  
-   # Build boost for this specific Python version
--  # TODO: use separate output for libboost_python.so
-   boost = toPythonModule (
-     pkgs.boost.override {
-       inherit (self) python numpy;
+   nativeBuildInputs = [
+@@ -67,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
+     (lib.cmakeBool "OPT_MSGPACK" true)
+     (lib.cmakeBool "PYTHON_BINDINGS" true)
++    (lib.cmakeFeature "CMAKE_POLICY_DEFAULT_CMP0167" "NEW") # dont use FindBoost.cmake
+     (lib.cmakeFeature "PYTHON_VERSION" (lib.versions.majorMinor python3Packages.python.version))
+   ];
+ 
