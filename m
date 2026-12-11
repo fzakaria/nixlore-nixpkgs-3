@@ -1,31 +1,30 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbus-glib: enable strictDeps, structuredAttrs, modernize
-Date: Wed, 09 Dec 2026 23:16:51 +0000
-Message-ID: <600087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord-phoenix: init
+Date: Fri, 11 Dec 2026 11:40:46 +0000
+Message-ID: <600743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600087
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209231651.kB_8J-ptcOaaPwNoSLVO-HzGPUKnILp4xidjM3RTqIY@z>
+Message-ID: <20261211114046.wH0zX_97fdYJzXAbuRHj6jh5y95CdBih_4B9aG_2M4g@z>
 
-No change in CA hashes of the `$out` and `$devdoc` outputs, only path changes in `$dev`.
+Continuation of: https://github.com/NixOS/nixpkgs/pull/599792
 
-#178468
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [X] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -49,5 +48,5 @@ No change in CA hashes of the `$out` and `$devdoc` outputs, only path changes in
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600087
-base-commit: 2e5a88fa462d31568003609da069467df5ab1cce
+GitHub: https://github.com/NixOS/nixpkgs/pull/600743
+base-commit: 8be9c46862499905f4fc1c296ab9cc101be976bc
