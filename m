@@ -1,54 +1,42 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_mirth:_0-unstable-2026-11-20_=E2=86=92_0-unstable-2?= =?utf-8?q?026-12-17?=
-Date: Fri, 11 Dec 2026 03:56:27 +0000
-Message-ID: <600614@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_mirth:_0-unstable-2026-11-20_=E2=86=92_0-unstable-2?= =?utf-8?q?026-12-10?=
+Date: Fri, 11 Dec 2026 03:56:28 +0000
+Message-ID: <600614.patch.9854e4018ab6@nixpkgs.nixlore.dev>
+In-Reply-To: <600614@nixpkgs.nixlore.dev>
+References: <600614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600614/commits/9854e4018ab6a7c3e694bf2d9223bc7d49ee937b
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211035627.WwCJtHFJP9gSGfLEnhcKN38osShGgxZqTTEZTbhlI90@z>
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600614
-base-commit: 39e990560c8a44dca9d3e07a0e6f9aee42c83265
+ pkgs/by-name/mi/mirth/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mi/mirth/package.nix b/pkgs/by-name/mi/mirth/package.nix
+index 2286e0ce8447..6529cfae47d2 100644
+--- a/pkgs/by-name/mi/mirth/package.nix
++++ b/pkgs/by-name/mi/mirth/package.nix
+@@ -9,8 +9,8 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mirth";
+-  version = "0-unstable-2026-11-20";
+-  gitRev = "3f0d776de0edec4737ba144ed35f7f3c6a6f5383";
++  version = "0-unstable-2026-12-10";
++  gitRev = "89e64003358173b96496e0b0d34f8a31654bc7c0";
+   __structuredAttrs = true;
+ 
+   src = fetchzip {
+@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
+       "https://github.com/mirth-lang/mirth/archive/${finalAttrs.gitRev}.zip"
+       "https://git.sr.ht/~typeswitch/mirth/archive/${finalAttrs.gitRev}.tar.gz"
+     ];
+-    hash = "sha256-/zUNDjZn9d0qGJNmIDCLGJrMojD223xfa6o27iJJUck=";
++    hash = "sha256-lN7lMUIIymz3g96dbv64ihgSjyD80hJdJRtIYQzNtNs=";
+   };
+ 
+   postPatch = ''
