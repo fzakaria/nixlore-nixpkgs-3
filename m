@@ -1,36 +1,31 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/20] python3Packages.phonopy: disable one failing test
-Date: Fri, 11 Dec 2026 15:23:30 +0000
-Message-ID: <600851.patch.bd6c99635e05@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/20] python3Packages.tsid: update cmake / boost::python
+Date: Fri, 11 Dec 2026 15:23:31 +0000
+Message-ID: <600851.patch.2a46f177d029@nixpkgs.nixlore.dev>
 In-Reply-To: <600851@nixpkgs.nixlore.dev>
 References: <600851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/bd6c99635e059a887cf10deecd5b3b0cc7f09df6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/2a46f177d0299c2afd83a17a40844ba70d2fb568
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211152330.BbPhtFIzIe-AeqDpshoBmeAjd4PA0SUiH3kmK9zGGu4@z>
+Message-ID: <20261211152331.s85pyXLMKyWFJHfQ_s_LWhXMRdelolan-3D9GWmZ9sg@z>
 
-seems fine on hydra, but always fail on 3 different x86_64-linux for me
 ---
- pkgs/development/python-modules/phonopy/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/tsid/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/phonopy/default.nix b/pkgs/development/python-modules/phonopy/default.nix
-index c8ef83828c63..3dd3d172f784 100644
---- a/pkgs/development/python-modules/phonopy/default.nix
-+++ b/pkgs/development/python-modules/phonopy/default.nix
-@@ -62,6 +62,11 @@ buildPythonPackage (finalAttrs: {
-     symfc
-   ];
+diff --git a/pkgs/development/python-modules/tsid/default.nix b/pkgs/development/python-modules/tsid/default.nix
+index 7fbf21fba188..4cf48712637e 100644
+--- a/pkgs/development/python-modules/tsid/default.nix
++++ b/pkgs/development/python-modules/tsid/default.nix
+@@ -18,6 +18,7 @@ toPythonModule (
+     cmakeFlags = super.cmakeFlags ++ [
+       (lib.cmakeBool "BUILD_PYTHON_INTERFACE" true)
+       (lib.cmakeBool "BUILD_STANDALONE_PYTHON_INTERFACE" buildStandalone)
++      (lib.cmakeFeature "CMAKE_POLICY_DEFAULT_CMP0167" "NEW") # dont use FindBoost.cmake
+     ];
  
-+  disabledTests = [
-+    # phonopy.qha.lattice_smoothing.EinsteinFitFailure: no acceptable 3-term Einstein fit out of 6 converged (6 non-positive Einstein temperature)
-+    "test_smoothing_terms_reach_the_output_header"
-+  ];
-+
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+     # those are used by CMake at configure/build time
