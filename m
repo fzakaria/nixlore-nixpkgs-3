@@ -1,43 +1,28 @@
-From: "NullCube" <nullcub3@gmail.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pelican-panel: display version in the app
-Date: Fri, 11 Dec 2026 10:11:43 +0000
-Message-ID: <600723.patch.0c161dd1a0d6@nixpkgs.nixlore.dev>
-In-Reply-To: <600723@nixpkgs.nixlore.dev>
-References: <600723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pelican-panel: update + pelican-wings: update
+Date: Fri, 11 Dec 2026 11:17:49 +0000
+Message-ID: <600723.rc4886919726@nixpkgs.nixlore.dev>
+In-Reply-To: <600723.patch.0c161dd1a0d6@nixpkgs.nixlore.dev>
+References: <600723@nixpkgs.nixlore.dev> <600723.patch.0c161dd1a0d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600723/commits/0c161dd1a0d641a3f669cd5c308a9ec90c7f2936
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600723#discussion_r4886919726
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211111749.YhkRej1YT9Z-a0kht2rVjP_KuKtXvaOkLvUgGmx8D-0@z>
 
-also remove unnecessary name definition
----
- pkgs/by-name/pe/pelican-panel/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pe/pelican-panel/package.nix b/pkgs/by-name/pe/pelican-panel/package.nix
+> @@ -5,47 +5,29 @@
+> [...]
+> -  stdenvNoCC,
+>    yarnConfigHook,
+> -  nix-update-script,
+>    dataDir ? "/var/lib/pelican-panel",
+>    enablePlugins ? false,
+>  }:
+> -stdenvNoCC.mkDerivation (finalAttrs: {
+> +php85.buildComposerProject2 (finalAttrs: {
 
-diff --git a/pkgs/by-name/pe/pelican-panel/package.nix b/pkgs/by-name/pe/pelican-panel/package.nix
-index b4711aea9f64..21329aa9d4c3 100644
---- a/pkgs/by-name/pe/pelican-panel/package.nix
-+++ b/pkgs/by-name/pe/pelican-panel/package.nix
-@@ -10,8 +10,6 @@
-   enablePlugins ? false,
- }:
- php85.buildComposerProject2 (finalAttrs: {
--  name = "${finalAttrs.pname}-${finalAttrs.version}";
--
-   pname = "pelican-panel";
-   version = "1.0.0";
- 
-@@ -53,6 +51,10 @@ php85.buildComposerProject2 (finalAttrs: {
-     ln -s ${dataDir}/bootstrap/cache $out/bootstrap/cache
-     ln -s ${dataDir}/storage $out/storage
- 
-+    # Updates the version reported in the app
-+    substituteInPlace $out/config/app.php \
-+      --replace-fail "'version' => 'canary'" "'version' => '${finalAttrs.version}'"
-+
-     runHook postInstall
-   '';
- 
+Should this be just `php.buildComposerProject2` and then you specify the php version separately? The nixpkgs manual implies that you can set the `php` attribute in order to specify it's version instead of like this, but I'm wondering if you *should*, if that makes sense?
