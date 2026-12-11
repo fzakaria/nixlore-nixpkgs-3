@@ -1,28 +1,26 @@
 From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] graalvmPackages.graalvm-ce-musl: limit platforms to linux x86_64
-Date: Fri, 11 Dec 2026 15:51:42 +0000
-Message-ID: <600616.c7626187640@nixpkgs.nixlore.dev>
-In-Reply-To: <600616@nixpkgs.nixlore.dev>
-References: <600616@nixpkgs.nixlore.dev>
+Date: Fri, 11 Dec 2026 16:08:50 +0000
+Message-ID: <600616.rc4890370090@nixpkgs.nixlore.dev>
+In-Reply-To: <600616.patch.6dcf0a8a5286@nixpkgs.nixlore.dev>
+References: <600616@nixpkgs.nixlore.dev> <600616.patch.6dcf0a8a5286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600616#issuecomment-7626187640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600616#discussion_r4890370090
 X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211155142.Gds1yo5eoc6Kzj2rnNU-5z6OZ1kS9l3LQIhaUWwuHu8@z>
+Message-ID: <20261211160850.3iezMmZAaiuNdzbRnixLoaX3ccKj_9yUyKWxWNbizIw@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/jf/jfmt-java/package.nix b/pkgs/by-name/jf/jfmt-java/package.nix
+> @@ -75,6 +75,7 @@ maven_4.buildMavenPackage (finalAttrs: {
+>      license = lib.licenses.asl20;
+>      maintainers = with lib.maintainers; [ britter ];
+>      mainProgram = "jfmt";
+> -    platforms = lib.platforms.linux;
+> +    # Error: The musl libc is not supported for target architecture 'aarch64'. Currently, only AMD64 is supported.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600616`
-Commit: `c37d37b260f27646b63550895470206fc855d3a1`
-
----
-### `aarch64-linux`
-
-  ⏩ 1 package marked as broken and skipped:
-
-- jfmt-java
+```suggestion
+    # musl libc used by graalvm-ce-musl is only supported for target architecture 'x86_64-linux'.
+```
