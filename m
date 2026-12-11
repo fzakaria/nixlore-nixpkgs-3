@@ -1,60 +1,101 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] robotframework-robocop: init at 9.5.1
-Date: Fri, 11 Dec 2026 16:48:14 +0000
-Message-ID: <600903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] robotframework-robocop: init at 9.5.1
+Date: Fri, 11 Dec 2026 16:48:15 +0000
+Message-ID: <600903.patch.876aa63aede5@nixpkgs.nixlore.dev>
+In-Reply-To: <600903@nixpkgs.nixlore.dev>
+References: <600903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600903/commits/876aa63aede5007c219c3cb6cc04842e975f602b
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211164814.fqzI14Uy-gN3Ks50HSs9JW6y6hdZXoYQBnFE9hf-a-4@z>
 
-Add [Robocop](https://robocop.dev), the linter and formatter for Robot Framework.
+Robocop is the linter and formatter for Robot Framework. Since Robocop
+6.0, it contains the Robotidy formatter as `robocop format`, and the
+standalone robotframework-tidy is deprecated. This package gives users
+a migration target before robotframework-tidy is removed.
 
-Since Robocop 6.0, the Robotidy formatter is part of Robocop as `robocop format`, and the standalone `robotframework-tidy` is deprecated upstream (it prints a deprecation warning when it runs). This package gives users a migration target. I plan to remove `robotframework-tidy` in the 27.05 cycle.
+The `mcp` extra is declared, but fastmcp is marked broken with mcp 2,
+so the robocop-mcp program is removed from the output until fastmcp
+works again.
 
-The `mcp` extra is declared, but `fastmcp` is marked broken with `mcp` 2, so the `robocop-mcp` program is removed from the output until `fastmcp` works again.
-
-Checked: `robocop --version`, `robocop --help`, `robocop format` and `robocop check` on a sample `.robot` file. 2262 tests pass.
-
-This change was prepared with AI assistance (Claude Code) and reviewed by me. Tested on x86_64-linux only.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600903
-base-commit: 294bdf740d1e4c8bcdbbf354c798dbaff0b455da
+ .../ro/robotframework-robocop/package.nix     | 66 +++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/ro/robotframework-robocop/package.nix
+
+diff --git a/pkgs/by-name/ro/robotframework-robocop/package.nix b/pkgs/by-name/ro/robotframework-robocop/package.nix
+new file mode 100644
+index 000000000000..2d2d07c894c4
+--- /dev/null
++++ b/pkgs/by-name/ro/robotframework-robocop/package.nix
+@@ -0,0 +1,66 @@
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
++}:
++
++python3.pkgs.buildPythonApplication (finalAttrs: {
++  pname = "robotframework-robocop";
++  version = "9.5.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "MarketSquare";
++    repo = "robotframework-robocop";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-kBxwTmH+xoBpRkLs0aECcXHsO1XHYaKhFVW5vi8ooeE=";
++  };
++
++  build-system = with python3.pkgs; [ hatchling ];
++
++  dependencies = with python3.pkgs; [
++    jinja2
++    msgpack
++    pathspec
++    platformdirs
++    rich
++    robotframework
++    tomli-w
++    typer
++    typing-extensions
++  ];
++
++  optional-dependencies = with python3.pkgs; {
++    mcp = [
++      fastmcp
++      pydantic
++    ];
++  };
++
++  # fastmcp is broken with mcp >= 2, so robocop-mcp fails on import.
++  # Restore robocop-mcp when fastmcp builds again.
++  postInstall = ''
++    rm $out/bin/robocop-mcp
++  '';
++
++  pythonImportsCheck = [ "robocop" ];
++
++  nativeCheckInputs = [
++    python3.pkgs.pytestCheckHook
++    versionCheckHook
++    writableTmpDirAsHomeHook
++  ];
++
++  enabledTestPaths = [ "tests" ];
++
++  meta = {
++    description = "Static code analysis tool (linter) and code formatter for Robot Framework";
++    homepage = "https://robocop.dev";
++    changelog = "https://github.com/MarketSquare/robotframework-robocop/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ otavio ];
++    mainProgram = "robocop";
++  };
++})
