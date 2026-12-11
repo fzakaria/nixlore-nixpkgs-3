@@ -1,33 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailpit: 1.34.1 -> 1.35.1
-Date: Fri, 11 Dec 2026 19:17:07 +0000
-Message-ID: <600965.patch.60adb0c02e26@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: 1.34.1 -> 1.35.1
+Date: Fri, 11 Dec 2026 20:06:02 +0000
+Message-ID: <600965.c7633059015@nixpkgs.nixlore.dev>
 In-Reply-To: <600965@nixpkgs.nixlore.dev>
 References: <600965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600965/commits/60adb0c02e26c0bf9c9e82fab8d38b8b843245a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600965#issuecomment-7633059015
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211200602.Tq202e2Mk90zA1srpnMK1ESTPaVNnJK4YzoGG1OQ2T8@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600965`
+Commit: `7196395a56a7b7c6b9a803bafcaa62db0e95bd8f`
 
 ---
- pkgs/by-name/ma/mailpit/source.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/ma/mailpit/source.nix b/pkgs/by-name/ma/mailpit/source.nix
-index 19768c928740..33462e761c44 100644
---- a/pkgs/by-name/ma/mailpit/source.nix
-+++ b/pkgs/by-name/ma/mailpit/source.nix
-@@ -1,6 +1,6 @@
- {
--  version = "1.34.1";
--  hash = "sha256-SsocGvF2KAUBk0ZnR2s20ohhDnSLQSFkmzjJCnHSCI8=";
--  npmDepsHash = "sha256-Vq2VFvSRXwqn3WRBKkCZ36xPXx2ry7gsAK1A7aj/fkg=";
--  vendorHash = "sha256-E2WWBqZ9lEtFLsOxbKTpzfPs8W2VVwOHl4YHariIaYs=";
-+  version = "1.35.1";
-+  hash = "sha256-8IkaBRbas9TnW65zVpZ0eLMH7rrzVCpH316+/e8fFjU=";
-+  npmDepsHash = "sha256-4Q6u6w0ZbkaLzqTZ8mdvnOSLxX2t3yslQwUAxXZSpsA=";
-+  vendorHash = "sha256-EmTnDGUHRdfDq162epuo4ZjOW32Szbg+0WxR9ArpSyY=";
- }
+  ✅ 1 package built:
+
+- mailpit
