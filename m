@@ -1,115 +1,37 @@
-From: "frahz" <me@frahz.dev>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] single-file-cli: 1.1.49 -> 2.35.0
-Date: Fri, 04 Dec 2026 20:30:42 +0000
-Message-ID: <597638.patch.de4d0905499f@nixpkgs.nixlore.dev>
-In-Reply-To: <597638@nixpkgs.nixlore.dev>
-References: <597638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-desktop: init at 19.9903.1
+Date: Fri, 11 Dec 2026 04:58:08 +0000
+Message-ID: <587988.c7610386965@nixpkgs.nixlore.dev>
+In-Reply-To: <587988@nixpkgs.nixlore.dev>
+References: <587988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597638/commits/de4d0905499f335fd581bb729d609859f9d267e1
-X-GitHub-Login: frahz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#issuecomment-7610386965
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211045808.jehz-IWNv-4gmhV-yIZ86a12_tKpDQj-CM_G1yfumzE@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 587988`
+Commit: [`0ed4a772053bc38870653877bd6a17036e016250`](https://github.com/NixOS/nixpkgs/commit/0ed4a772053bc38870653877bd6a17036e016250) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0ed4a772053bc38870653877bd6a17036e016250..pull/587988/head))
+Merge: [`d71c591fdc725f91affd9dbc29beee0c37d81ff0`](https://github.com/NixOS/nixpkgs/commit/d71c591fdc725f91affd9dbc29beee0c37d81ff0)
+
+Triggered by @brudel (31035681)
+Logs: https://github.com/brudel/nixpkgs-review-gha/actions/runs/48716511308/attempts/1
 
 ---
- doc/release-notes/rl-2705.section.md        |  2 +
- pkgs/by-name/si/single-file-cli/package.nix | 47 ++++++++++++---------
- 2 files changed, 30 insertions(+), 19 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index 0325004f6add..94c168297fb7 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -36,6 +36,8 @@
-   If a `BackupStorageLocation` or `VolumeSnapshotLocation` uses `spec.config.credentialsFile`, switch to a Kubernetes Secret referenced by `spec.credential`.
-   See the [upstream release notes](https://github.com/velero-io/velero/releases/tag/v1.19.0#breaking-changes).
- 
-+- `single-file-cli` has been updated from 1.1.49 to 2.35.0. See the [upstream releases](https://github.com/gildas-lormeau/single-file-cli/releases) for changes to command-line options and browser support.
-+
- - `nitrotpm-tools` has been updated from 1.1.2 to 2.0.0, which contains several breaking changes:
-   - `nitro-tpm-attest` now needs the kernel resource manager `/dev/tpmrm0`, and `TPM_RESOURCE_MANAGER_DEVICE` sets its path.
-   - On kernels before 6.3, `nitro-tpm-attest` also needs `/dev/tpm0`, and `TPM_DEVICE` now only sets the path of this device.
-diff --git a/pkgs/by-name/si/single-file-cli/package.nix b/pkgs/by-name/si/single-file-cli/package.nix
-index 541fd9bdd95c..471e0435b6f5 100644
---- a/pkgs/by-name/si/single-file-cli/package.nix
-+++ b/pkgs/by-name/si/single-file-cli/package.nix
-@@ -5,50 +5,59 @@
-   fetchFromGitHub,
-   chromium,
-   python3,
-+  nix-update-script,
- }:
--buildNpmPackage {
-+
-+buildNpmPackage (finalAttrs: {
-   pname = "single-file-cli";
--  version = "1.1.49";
-+  version = "2.35.0";
- 
-   src = fetchFromGitHub {
-     owner = "gildas-lormeau";
-     repo = "single-file-cli";
--    rev = "af0f6f119edd8bf82bce3860fa55cfad869ac874";
--    hash = "sha256-5pozqrIIanoLF4eugLxPRsUaoUYJurliovFFBYO/mC4=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-459VA/Rfgp9vb4STf8k0zfwkqDf/nWjOspFqLEoTEMc=";
-   };
--  npmDepsHash = "sha256-wiBpWw9nb/pWVGIc4Vl/IxxR5ic0LzLMMr3WxRNvYdM=";
-+  npmDepsHash = "sha256-OuLfZW0xHGkuKOIK4Z08v5UmAmLFZpCm2TrUiLXLCsw=";
- 
--  nativeCheckInputs = [ chromium ];
--  doCheck = stdenv.hostPlatform.isLinux;
-+  dontNpmBuild = true;
- 
--  postBuild = ''
--    patchShebangs ./single-file
--  '';
-+  nativeCheckInputs = [
-+    chromium
-+    python3
-+  ];
-+  doCheck = stdenv.hostPlatform.isLinux;
- 
-   checkPhase = ''
-     runHook preCheck
- 
--    ${python3}/bin/python -m http.server --bind 127.0.0.1 &
-+    python -m http.server --bind 127.0.0.1 &
-     pid=$!
-+    trap 'kill "$pid"; wait "$pid" || true' EXIT
- 
--    ./single-file \
-+    node single-file-node.js \
-       --browser-headless \
--      --browser-executable-path chromium-browser\
--      http://127.0.0.1:8000
-+      --browser-executable-path "$(command -v chromium-browser)" \
-+      http://127.0.0.1:8000 output.html
- 
--    grep -F 'Page saved with SingleFile' 'Directory listing for'*.html
-+    grep -F 'Page saved with SingleFile' output.html
-+    grep -F 'Directory listing for' output.html
- 
--    kill $pid
--    wait
-+    kill "$pid"
-+    wait "$pid" || true
-+    trap - EXIT
- 
-     runHook postCheck
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "CLI tool for saving a faithful copy of a complete web page in a single HTML file";
-     homepage = "https://github.com/gildas-lormeau/single-file-cli";
--    license = lib.licenses.agpl3Only;
-+    changelog = "https://github.com/gildas-lormeau/single-file-cli/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.agpl3Plus;
-     maintainers = with lib.maintainers; [ n8henrie ];
-     mainProgram = "single-file";
-   };
--}
-+})
+- claude-desktop
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- claude-desktop
