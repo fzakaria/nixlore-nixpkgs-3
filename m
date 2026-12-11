@@ -1,16 +1,16 @@
-From: "natsukagami" <natsukagami@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] discord-phoenix{,-canary,-development,-ptb,-stable}: init
-Date: Fri, 11 Dec 2026 17:24:56 +0000
-Message-ID: <600743.c7628788375@nixpkgs.nixlore.dev>
+Date: Fri, 11 Dec 2026 17:32:08 +0000
+Message-ID: <600743.c7629022241@nixpkgs.nixlore.dev>
 In-Reply-To: <600743@nixpkgs.nixlore.dev>
 References: <600743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7628788375
-X-GitHub-Login: natsukagami
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7629022241
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211172456.xRV96qM7c62A2iOGPH2jAjcdMselc6ZiNrKo3IQfJxA@z>
+Message-ID: <20261211173208.Tl-h64wvfrwvRBP-X9Q9lP6F8nDsduCFKiL8I4ibHXo@z>
 
-~~I'm getting mismatched hashes~~ all good now
+@natsukagami Yea sorry, I was re-working the update script
