@@ -1,46 +1,81 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "proitheus" <me@mail.proitheus.top>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-backgroundremoval: fix build on darwin
-Date: Tue, 22 Dec 2026 10:33:30 +0000
-Message-ID: <605938.c7947353557@nixpkgs.nixlore.dev>
-In-Reply-To: <605938@nixpkgs.nixlore.dev>
-References: <605938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ankiAddons.field-reporter: init
+Date: Fri, 11 Dec 2026 05:36:39 +0000
+Message-ID: <600636.patch.9e31a6ca93d9@nixpkgs.nixlore.dev>
+In-Reply-To: <600636@nixpkgs.nixlore.dev>
+References: <600636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605938#issuecomment-7947353557
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600636/commits/9e31a6ca93d94ad28eefd4a937af330560b8748e
+X-GitHub-Login: proItheus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Previously AutoOrder, automate various commonly language learning/mining related Anki related tasks. As mentioned in various famous language learning guides like TheMoeWay.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
-
-Command: `nixpkgs-review pr 605938`
-Commit: [`fe741df792062a6cb7e064f119994845026e1e30`](https://github.com/NixOS/nixpkgs/commit/fe741df792062a6cb7e064f119994845026e1e30) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fe741df792062a6cb7e064f119994845026e1e30..pull/605938/head))
-Merge: [`e7cae4a3bf769323b1afd57e4f35ff054e0d477c`](https://github.com/NixOS/nixpkgs/commit/e7cae4a3bf769323b1afd57e4f35ff054e0d477c)
-
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/51031117521/attempts/1
-
+Used a patch from newer fork as original repo is not compatible with modern anki.
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+ pkgs/by-name/an/anki/addons/default.nix       |  2 +
+ .../an/anki/addons/fieldreporter/default.nix  | 39 +++++++++++++++++++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/an/anki/addons/fieldreporter/default.nix
 
-- obs-studio-plugins.obs-backgroundremoval
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- obs-studio-plugins.obs-backgroundremoval
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- obs-studio-plugins.obs-backgroundremoval
+diff --git a/pkgs/by-name/an/anki/addons/default.nix b/pkgs/by-name/an/anki/addons/default.nix
+index 68cda18fc101..033aa725e330 100644
+--- a/pkgs/by-name/an/anki/addons/default.nix
++++ b/pkgs/by-name/an/anki/addons/default.nix
+@@ -14,6 +14,8 @@
+ 
+   crowdanki = callPackage ./crowdanki { };
+ 
++  fieldreporter = callPackage ./fieldreporter { };
++
+   fsrs4anki-helper = callPackage ./fsrs4anki-helper { };
+ 
+   image-occlusion-enhanced = callPackage ./image-occlusion-enhanced { };
+diff --git a/pkgs/by-name/an/anki/addons/fieldreporter/default.nix b/pkgs/by-name/an/anki/addons/fieldreporter/default.nix
+new file mode 100644
+index 000000000000..49974fd99de6
+--- /dev/null
++++ b/pkgs/by-name/an/anki/addons/fieldreporter/default.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  fetchFromGitHub,
++  fetchpatch2,
++  anki-utils,
++  nix-update-script,
++}:
++anki-utils.buildAnkiAddon (finalAttrs: {
++  pname = "fieldreporter";
++  version = "0-unstable-2026-01-12";
++  src = fetchFromGitHub {
++    owner = "KamWithK";
++    repo = "FieldReporter";
++    rev = "10ebe8ccf6c20f8c41772f70dc9add2d33c54d4f";
++    sha256 = "5/cEv5f50/TYc+AnR0c+dVoNZkFhPKAHSgeyYhOapwM=";
++  };
++
++  patches = [
++    (fetchpatch2 {
++      name = "some-fixes-from-fork"; # see https://github.com/KamWithK/FieldReporter/pull/6 . the original repo seems to be unmaintained
++      url = "https://patch-diff.githubusercontent.com/raw/KamWithK/FieldReporter/pull/6.patch?full_index=1";
++      sha256 = "nIDRoJ3C5XY/h/S5z3z7g/WP3bJzM1ubmSyeboWNDJE=";
++    })
++  ];
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=branch" ];
++  };
++
++  meta = {
++    description = "Various commonly manually handled Anki language learning/mining related tasks automated (previously auto reorder)";
++    longDescription = ''
++      The default addon config will not work correctly! See https://github.com/L-M-Sherlock/FieldReporter/blob/master/config.md for config options
++    '';
++    homepage = "https://github.com/KamWithK/FieldReporter";
++    license = lib.licenses.unfree; # no clear license
++    maintainers = with lib.maintainers; [ proitheus ];
++  };
++})
