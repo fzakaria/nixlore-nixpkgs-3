@@ -1,16 +1,16 @@
-From: "natsukagami" <natsukagami@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] discord-phoenix: init
-Date: Fri, 11 Dec 2026 17:24:56 +0000
-Message-ID: <600743.c7628788375@nixpkgs.nixlore.dev>
+Date: Fri, 11 Dec 2026 17:32:08 +0000
+Message-ID: <600743.c7629022241@nixpkgs.nixlore.dev>
 In-Reply-To: <600743@nixpkgs.nixlore.dev>
 References: <600743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7628788375
-X-GitHub-Login: natsukagami
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7629022241
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211172456.IXihe-aEO_ASe4xrUZkNkTKYMW8Qywi6mrJVxhZib3Y@z>
+Message-ID: <20261211173208.ziP_1SGpS85u8i9t2hmj02zz4fkPzyCEvBvNXqlChgE@z>
 
-~~I'm getting mismatched hashes~~ all good now
+@natsukagami Yea sorry, I was re-working the update script
