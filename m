@@ -1,38 +1,55 @@
 From: "Sergei Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] julia_113-bin: 1.13.4 -> 1.13.6
-Date: Fri, 11 Dec 2026 12:21:07 +0000
-Message-ID: <600766.patch.07d3bd0e9a98@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] julia_113: 1.13.4 -> 1.13.6
+Date: Fri, 11 Dec 2026 12:21:08 +0000
+Message-ID: <600766.patch.9d6d5cb89295@nixpkgs.nixlore.dev>
 In-Reply-To: <600766@nixpkgs.nixlore.dev>
 References: <600766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600766/commits/07d3bd0e9a9860da252004acf9c823e608f57abb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600766/commits/9d6d5cb892958facf30a4633ca6bcb3f75cc5433
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+add pkg-config to nativeBuildInputs, required by bundled nghttp2 1.72.0
 ---
- pkgs/development/compilers/julia/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/julia/default.nix | 4 ++--
+ pkgs/development/compilers/julia/generic.nix | 2 ++
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/julia/default.nix b/pkgs/development/compilers/julia/default.nix
-index 50aa8333538a..3adf47bd6c14 100644
+index 3adf47bd6c14..c27e0b275446 100644
 --- a/pkgs/development/compilers/julia/default.nix
 +++ b/pkgs/development/compilers/julia/default.nix
-@@ -66,11 +66,11 @@ in
-   );
-   julia_113-bin = wrapJulia (
-     callPackage (import ./generic-bin.nix {
--      version = "1.13.4";
-+      version = "1.13.6";
-       sha256 = {
--        x86_64-linux = "0c21xka08bakf4nhcjagsahlh3js2bbn856laz6wryli7gqmh5ng";
--        aarch64-linux = "1rad4x05xmb6v39fxxail2mxviby4snf9w2zr78fr8a93sslr0fi";
--        aarch64-darwin = "1zm8p63k5s85rh4rcd30hm53cjs89vxfx1x9cakvkbfb7scs2n4f";
-+        x86_64-linux = "0kbrigqhlasvcwv7vgx0i785fgb15l8idhj6y8x62d3zs49334jw";
-+        aarch64-linux = "154fnb6v01rf5812nwdqg7qcg6paj6fh0ch3dq9d5sgw9phdjh7l";
-+        aarch64-darwin = "1y6hhz1gzwqf3dyj0xmpjndcgh3l1177j8zakgbiycf9c71fv2jm";
-       };
-     }) { }
-   );
+@@ -157,8 +157,8 @@ in
+   julia_113 = wrapJulia (
+     callPackage
+       (import ./generic.nix {
+-        version = "1.13.4";
+-        hash = "sha256-VbtEQsiHo+mfKHtTxGf91eeON2NE6iqEhldC0Ton1xw=";
++        version = "1.13.6";
++        hash = "sha256-GeP1hPD09cNb0a8Ncs++azKgFane9YLXd+DuE3mtM6c=";
+         patches = [
+           # Upstream only sets CMAKE_BUILD_RPATH on Darwin (JuliaLang/julia#63103).
+           # On Linux in the Nix sandbox, intermediate build tools like llvm-min-tblgen
+diff --git a/pkgs/development/compilers/julia/generic.nix b/pkgs/development/compilers/julia/generic.nix
+index 1ce1a561f986..9617c35c37d6 100644
+--- a/pkgs/development/compilers/julia/generic.nix
++++ b/pkgs/development/compilers/julia/generic.nix
+@@ -18,6 +18,7 @@
+   perl,
+   gnum4,
+   openssl,
++  pkg-config,
+   libxml2,
+   zlib,
+   buildPackages,
+@@ -83,6 +84,7 @@ stdenv.mkDerivation rec {
+     perl
+     gnum4
+     openssl
++    pkg-config
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     curl
