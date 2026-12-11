@@ -1,50 +1,20 @@
-From: "imcvampire" <imcvampire@users.noreply.github.com>
+From: "libracoder" <libracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kiri: init at 0.3.2
-Date: Mon, 16 Nov 2026 13:22:14 +0000
-Message-ID: <589012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kiri: init at 0.3.2
+Date: Fri, 11 Dec 2026 06:57:19 +0000
+Message-ID: <589012.c7612733591@nixpkgs.nixlore.dev>
+In-Reply-To: <589012@nixpkgs.nixlore.dev>
+References: <589012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589012
-X-GitHub-Login: imcvampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589012#issuecomment-7612733591
+X-GitHub-Login: libracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261116132214.Z2lCzOdB09aewEuj2evUnzgXuMusgNzM0SEQD_OEyxI@z>
+Message-ID: <20261211065719.R48_yVVmZOD4qgZjWizimhKn04k4Q1Qv3E3gCcGpu4o@z>
 
-## Things done
+Hi @imcvampire, I maintain Kiri upstream. Thanks for packaging it, and for the update script and the care taken with the signed macOS bundle.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Are you still working on this? The latest release is now [0.3.2](https://github.com/libracoder/kiri/releases/tag/v0.3.2), so it would be good to init at that. I'm happy to help with the bump and test the build, or to be added as a co-maintainer so updates don't rest on one person.
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/589012
-base-commit: e7681da520cd720b7825dbb784100393fd3a2dfe
+Reviewers: this is ready for a look whenever someone has time.
