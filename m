@@ -1,17 +1,17 @@
-From: "WitteShadovv" <WitteShadovv@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] proton-lumo-code: init at 0.6.9
-Date: Fri, 11 Dec 2026 10:11:48 +0000
-Message-ID: <600453.rc4886229253@nixpkgs.nixlore.dev>
+Date: Fri, 11 Dec 2026 15:22:17 +0000
+Message-ID: <600453.rc4889757991@nixpkgs.nixlore.dev>
 In-Reply-To: <600453.rc4882635506@nixpkgs.nixlore.dev>
 References: <600453@nixpkgs.nixlore.dev> <600453.rc4882635506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600453#discussion_r4886229253
-X-GitHub-Login: WitteShadovv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600453#discussion_r4889757991
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211101148.TeaPCm5J-BKWLk6UmnzvPlGPcFo5Y2JwfWbFH8Jsp2Y@z>
+Message-ID: <20261211152217.pL1uelTU4JEogjDFq0MTUnGFf5xFbT10AHbf-bXeTgg@z>
 
 > diff --git a/pkgs/by-name/pr/proton-lumo-code/package.nix b/pkgs/by-name/pr/proton-lumo-code/package.nix
 > @@ -0,0 +1,77 @@
@@ -25,12 +25,4 @@ Message-ID: <20261211101148.TeaPCm5J-BKWLk6UmnzvPlGPcFo5Y2JwfWbFH8Jsp2Y@z>
 > +    homepage = "https://proton.me/lumo/code";
 > +    license = lib.licenses.gpl3Plus;
 
-I'm not sure as the pkgs/README.md says this:
-
-> meta.license must be set and match the upstream license.
-> If there is no upstream license, meta.license should default to lib.licenses.unfree.
-> If in doubt, try to contact the upstream developers for clarification.
-
-and Proton uses the gpl3Plus license for Lumo Code: https://github.com/ProtonLumo/lumo-code?tab=GPL-3.0-1-ov-file
-
-I'm happy to change it if it's needed and even happier if Proton releases the crates as they promised.
+Sure but the fact that it pulls in proprietary software and there’s no way to separate the unfree software from the free software means that in my mind we should mark the whole thing as unfree
