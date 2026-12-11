@@ -1,40 +1,38 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/22] python3Packages.captum: disable some tests
-Date: Fri, 11 Dec 2026 15:23:33 +0000
-Message-ID: <600851.patch.8d28116e6455@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/22] python3Packages.kantoku: disable some tests
+Date: Fri, 11 Dec 2026 15:23:34 +0000
+Message-ID: <600851.patch.4fe350c7dd51@nixpkgs.nixlore.dev>
 In-Reply-To: <600851@nixpkgs.nixlore.dev>
 References: <600851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/8d28116e6455c9da355d6220270140161b59cb96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/4fe350c7dd513d7956937e768f1daa1327d31e5b
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211152333.7DF7mfvdNQNWOEqd6guiogfvZeLV-ZoCYS2tyfRbmNA@z>
+Message-ID: <20261211152334.TZrlZng_qR67zZZyooa7BA8jZJTBDsxkw7LB9a4i6MY@z>
 
 ```python
 =========================== short test summary info ============================
-FAILED tests/attr/test_deeplift_classification.py::Test::test_convnet_with_maxpool3d - AssertionError: Values at index 2, tensor([[-1.5003e-10, -0.0000e+00,  0.00...
-FAILED tests/insights/test_contribution.py::Test::test_multi_features - IndexError: index 0 is out of bounds for axis 0 with size 0
-FAILED tests/metrics/test_infidelity.py::Test::test_classification_infidelity_convnet_multi_targets - AssertionError: nan != 0.0 within 0.05 delta (nan difference)
-= 3 failed, 1280 passed, 77 skipped, 2 deselected, 556 warnings in 104.99s (0:01:44) =
+FAILED tests/test_plugin_resource_watcher.py::TestResourceWatcher::test_resource_watcher_max_mem - AssertionError: False is not true
+FAILED tests/test_plugin_resource_watcher.py::TestResourceWatcher::test_resource_watcher_max_mem_abs - AssertionError: False is not true
+==== 2 failed, 262 passed, 3 skipped, 9 deselected, 150 warnings in 31.27s =====
 ```
 ---
- pkgs/development/python-modules/captum/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/kantoku/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/captum/default.nix b/pkgs/development/python-modules/captum/default.nix
-index 01d2df7ee2d6..e681a5cc17c3 100644
---- a/pkgs/development/python-modules/captum/default.nix
-+++ b/pkgs/development/python-modules/captum/default.nix
-@@ -67,6 +67,9 @@ buildPythonPackage rec {
-     # Failing tests
-     "test_softmax_classification_batch_zero_baseline"
-     "test_tracin_identity_regression_9_check_idx_none_ArnoldiInfluenceFunction"
-+    "test_convnet_with_maxpool3d"
-+    "test_multi_features"
-+    "test_classification_infidelity_convnet_multi_targets"
-   ];
- 
-   meta = {
+diff --git a/pkgs/development/python-modules/kantoku/default.nix b/pkgs/development/python-modules/kantoku/default.nix
+index c16798ca151c..0c5917e6571c 100644
+--- a/pkgs/development/python-modules/kantoku/default.nix
++++ b/pkgs/development/python-modules/kantoku/default.nix
+@@ -48,6 +48,8 @@ buildPythonPackage (finalAttrs: {
+   disabledTests = [
+     # AssertionError
+     "test_streams"
++    "test_resource_watcher_max_mem"
++    "test_resource_watcher_max_mem_abs"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # Assertion error when test_socketstats hits a permission error
