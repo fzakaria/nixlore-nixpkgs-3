@@ -1,54 +1,288 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fotema: 2.4.2 -> 2.5.2
-Date: Fri, 11 Dec 2026 01:32:04 +0000
-Message-ID: <600580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fotema: 2.4.2 -> 2.5.2
+Date: Fri, 11 Dec 2026 01:32:05 +0000
+Message-ID: <600580.patch.188d3530d168@nixpkgs.nixlore.dev>
+In-Reply-To: <600580@nixpkgs.nixlore.dev>
+References: <600580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600580/commits/188d3530d16851420d23fa436b640c5e84ac5cc7
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211013204.xt9zrEkQSy2P3cnBr-_WnconOvRDoq3rGGVlF0ztq1Y@z>
 
 https://github.com/blissd/fotema/releases/tag/v2.5.2
 
-Upstream's Cargo.lock now has ffmpeg-next 9 (which supports ffmpeg 8.1), so we can drop the patch.
+Upstream's Cargo.lock now has ffmpeg-next 9 so we can drop the patch.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600580
-base-commit: 958358e88db4a2bb86f4a9459acc1f4097193ada
+ .../fotema/cargo-lock-bump-ffmpeg-next.patch  | 193 ------------------
+ pkgs/by-name/fo/fotema/package.nix            |  23 +--
+ 2 files changed, 8 insertions(+), 208 deletions(-)
+ delete mode 100644 pkgs/by-name/fo/fotema/cargo-lock-bump-ffmpeg-next.patch
+
+diff --git a/pkgs/by-name/fo/fotema/cargo-lock-bump-ffmpeg-next.patch b/pkgs/by-name/fo/fotema/cargo-lock-bump-ffmpeg-next.patch
+deleted file mode 100644
+index ba274dd90ca8..000000000000
+--- a/pkgs/by-name/fo/fotema/cargo-lock-bump-ffmpeg-next.patch
++++ /dev/null
+@@ -1,193 +0,0 @@
+---- a/Cargo.lock
+-+++ b/Cargo.lock
+-@@ -428,7 +428,7 @@
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "993776b509cfb49c750f11b8f07a46fa23e0a1386ffc01fb1e7d343efc387895"
+- dependencies = [
+-- "bitflags 2.10.0",
+-+ "bitflags 2.11.1",
+-  "cexpr",
+-  "clang-sys",
+-  "itertools 0.13.0",
+-@@ -454,9 +454,9 @@
+- 
+- [[package]]
+- name = "bitflags"
+--version = "2.10.0"
+-+version = "2.11.1"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "812e12b5285cc515a9c72a5c1d3b6d46a19dac5acfef5265968c166106e31dd3"
+-+checksum = "c4512299f36f043ab09a583e57bceb5a5aab7a73db1805848e8fef3c9e8c78b3"
+- 
+- [[package]]
+- name = "bitreader"
+-@@ -555,7 +555,7 @@
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "b01fe135c0bd16afe262b6dea349bd5ea30e6de50708cec639aae7c5c14cc7e4"
+- dependencies = [
+-- "bitflags 2.10.0",
+-+ "bitflags 2.11.1",
+-  "cairo-sys-rs",
+-  "glib",
+-  "libc",
+-@@ -1132,20 +1132,20 @@
+- 
+- [[package]]
+- name = "ffmpeg-next"
+--version = "8.0.0"
+-+version = "8.1.0"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "d658424d233cbd993a972dd73a66ca733acd12a494c68995c9ac32ae1fe65b40"
+-+checksum = "f7c4bd5ab1ac61f29c634df1175d350ded29cf74c3c6d4f7030431a5ae3c7d5d"
+- dependencies = [
+-- "bitflags 2.10.0",
+-+ "bitflags 2.11.1",
+-  "ffmpeg-sys-next",
+-  "libc",
+- ]
+- 
+- [[package]]
+- name = "ffmpeg-sys-next"
+--version = "8.0.1"
+-+version = "8.1.0"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "9bca20aa4ee774fe384c2490096c122b0b23cf524a9910add0686691003d797b"
+-+checksum = "a314bc0e022a33a99567ed4bd2576bd58ffd8fcff7891c29194cfecc26a62547"
+- dependencies = [
+-  "bindgen",
+-  "cc",
+-@@ -1709,7 +1709,7 @@
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "16de123c2e6c90ce3b573b7330de19be649080ec612033d397d72da265f1bd8b"
+- dependencies = [
+-- "bitflags 2.10.0",
+-+ "bitflags 2.11.1",
+-  "futures-channel",
+-  "futures-core",
+-  "futures-executor",
+-@@ -1796,7 +1796,7 @@
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "6e9b31c7fa5ccb9d91317c956e767daef59be9fee3ae9df30468470368678482"
+- dependencies = [
+-- "bitflags 2.10.0",
+-+ "bitflags 2.11.1",
+-  "gufo-common",
+-  "half",
+-  "memmap2",
+-@@ -1816,7 +1816,7 @@
+- checksum = "7dfec0cd29d5ecfb1dd723868e22e2c49441020f35d5f14307018ff0a1679e2f"
+- dependencies = [
+-  "async-lock",
+-- "bitflags 2.10.0",
+-+ "bitflags 2.11.1",
+-  "blocking",
+-  "env_logger",
+-  "futures-util",
+-@@ -2819,7 +2819,7 @@
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "3d0b95e02c851351f877147b7deea7b1afb1df71b63aa5f8270716e0c5720616"
+- dependencies = [
+-- "bitflags 2.10.0",
+-+ "bitflags 2.11.1",
+-  "libc",
+- ]
+- 
+-@@ -2829,7 +2829,7 @@
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "0e5310a2c5b6ffbc094b5f70a2ca7b79ed36ad90e6f90994b166489a1bce3fcc"
+- dependencies = [
+-- "bitflags 2.10.0",
+-+ "bitflags 2.11.1",
+-  "libc",
+-  "libseccomp-sys",
+-  "pkg-config",
+-@@ -3190,7 +3190,7 @@
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "74523f3a35e05aba87a1d978330aef40f67b0304ac79c1c00b294c9830543db6"
+- dependencies = [
+-- "bitflags 2.10.0",
+-+ "bitflags 2.11.1",
+-  "cfg-if",
+-  "cfg_aliases",
+-  "libc",
+-@@ -3422,7 +3422,7 @@
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "08838db121398ad17ab8531ce9de97b244589089e290a384c900cb9ff7434328"
+- dependencies = [
+-- "bitflags 2.10.0",
+-+ "bitflags 2.11.1",
+-  "cfg-if",
+-  "foreign-types 0.3.2",
+-  "libc",
+-@@ -3631,7 +3631,7 @@
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "60769b8b31b2a9f263dae2776c37b1b28ae246943cf719eb6946a1db05128a61"
+- dependencies = [
+-- "bitflags 2.10.0",
+-+ "bitflags 2.11.1",
+-  "crc32fast",
+-  "fdeflate",
+-  "flate2",
+-@@ -3996,7 +3996,7 @@
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "ed2bf2547551a7053d6fdfafda3f938979645c44812fbfcda098faae3f1a362d"
+- dependencies = [
+-- "bitflags 2.10.0",
+-+ "bitflags 2.11.1",
+- ]
+- 
+- [[package]]
+-@@ -4242,7 +4242,7 @@
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "165ca6e57b20e1351573e3729b958bc62f0e48025386970b6e4d29e7a7e71f3f"
+- dependencies = [
+-- "bitflags 2.10.0",
+-+ "bitflags 2.11.1",
+-  "chrono",
+-  "fallible-iterator",
+-  "fallible-streaming-iterator",
+-@@ -4323,7 +4323,7 @@
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "146c9e247ccc180c1f61615433868c99f3de3ae256a30a43b49f67c2d9171f34"
+- dependencies = [
+-- "bitflags 2.10.0",
+-+ "bitflags 2.11.1",
+-  "errno",
+-  "libc",
+-  "linux-raw-sys",
+-@@ -4465,7 +4465,7 @@
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "897b2245f0b511c87893af39b033e5ca9cce68824c4d7e7630b5a1d339658d02"
+- dependencies = [
+-- "bitflags 2.10.0",
+-+ "bitflags 2.11.1",
+-  "core-foundation 0.9.4",
+-  "core-foundation-sys",
+-  "libc",
+-@@ -4478,7 +4478,7 @@
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "b3297343eaf830f66ede390ea39da1d462b6b0c1b000f420d0a83f898bbbe6ef"
+- dependencies = [
+-- "bitflags 2.10.0",
+-+ "bitflags 2.11.1",
+-  "core-foundation 0.10.1",
+-  "core-foundation-sys",
+-  "libc",
+-@@ -4844,7 +4844,7 @@
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "a13f3d0daba03132c0aa9767f98351b3488edc2c100cda2d2ec2b04f3d8d3c8b"
+- dependencies = [
+-- "bitflags 2.10.0",
+-+ "bitflags 2.11.1",
+-  "core-foundation 0.9.4",
+-  "system-configuration-sys 0.6.0",
+- ]
+-@@ -5205,7 +5205,7 @@
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "d4e6559d53cc268e5031cd8429d05415bc4cb4aefc4aa5d6cc35fbf5b924a1f8"
+- dependencies = [
+-- "bitflags 2.10.0",
+-+ "bitflags 2.11.1",
+-  "bytes",
+-  "futures-util",
+-  "http 1.4.0",
+diff --git a/pkgs/by-name/fo/fotema/package.nix b/pkgs/by-name/fo/fotema/package.nix
+index 8cbdd87aa8e1..d2202fa0ffd8 100644
+--- a/pkgs/by-name/fo/fotema/package.nix
++++ b/pkgs/by-name/fo/fotema/package.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  applyPatches,
+   clangStdenv,
+   fetchFromGitHub,
+   rustPlatform,
+@@ -18,8 +17,9 @@
+   wrapGAppsHook4,
+ 
+   libadwaita,
++  aws-lc,
+   openssl,
+-  ffmpeg_8,
++  ffmpeg,
+   onnxruntime,
+   libshumate,
+   opencv,
+@@ -33,26 +33,18 @@
+ # opencv-binding-generator *really* wants to execute `clang` itself...
+ clangStdenv.mkDerivation (finalAttrs: {
+   pname = "fotema";
+-  version = "2.4.2";
++  version = "2.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "blissd";
+     repo = "fotema";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-g1CxgK8gaX24TFnlGUons3ve8Ow9YaiMh1kMwlcP/F8=";
++    hash = "sha256-9tO8RTnUUGlTnlGCYftr9xMhILXO4SXciNCYvORK4fE=";
+   };
+ 
+-  patches = [
+-    # Bump ffmpeg-next 8.0.0 -> 8.1.0 in Cargo.lock for ffmpeg 8.1 compatibility.
+-    ./cargo-lock-bump-ffmpeg-next.patch
+-  ];
+-
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit (finalAttrs) pname version;
+-    src = applyPatches {
+-      inherit (finalAttrs) src patches;
+-    };
+-    hash = "sha256-AEZY1QODq4F+CTrJce14qA6XSZjv29wSwIqUjZPWJo4=";
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-LhSeLoB/0JE4u6Q5W6LQmBexKHFWSmHfoVlih0zSA2g=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -73,8 +65,9 @@ clangStdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     libadwaita
++    aws-lc
+     openssl
+-    ffmpeg_8
++    ffmpeg
+     onnxruntime
+     libshumate
+     opencv
