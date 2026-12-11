@@ -1,17 +1,17 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/movim: finalPackage pattern + minor fixups
-Date: Fri, 11 Dec 2026 12:48:48 +0000
-Message-ID: <591174.rc4887892427@nixpkgs.nixlore.dev>
+Date: Fri, 11 Dec 2026 12:51:27 +0000
+Message-ID: <591174.rc4887922862@nixpkgs.nixlore.dev>
 In-Reply-To: <591174.rc4886971900@nixpkgs.nixlore.dev>
 References: <591174@nixpkgs.nixlore.dev> <591174.rc4886971900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#discussion_r4887892427
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#discussion_r4887922862
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211124848.dGmVDGVDd9106pZ2Ign0NS5fpGe_ap4uQRxH_o2AmKI@z>
+Message-ID: <20261211125127.zmpqd8bpG24VxMWILD7wi0eZHist9mmTitrS9Yf1I54@z>
 
 > diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
 > @@ -609,6 +511,101 @@ in
@@ -25,4 +25,4 @@ Message-ID: <20261211124848.dGmVDGVDd9106pZ2Ign0NS5fpGe_ap4uQRxH_o2AmKI@z>
 > +                    ln -s ${cfg.logDir} ${appDir}/log
 > +                    ln -s ${cfg.runtimeDir}/cache ${appDir}/cache
 
-This didn’t work for me. Not sure it’s providing _that_ much value to just explicitly list instead of POSIX expansion.
+Rip, disregard then :)
