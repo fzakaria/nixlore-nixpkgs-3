@@ -1,75 +1,40 @@
 From: "Austin Eschweiler" <austin.eschweiler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pocket-id: 2.19.3 -> 3.2.0
-Date: Fri, 11 Dec 2026 18:59:34 +0000
-Message-ID: <600960.patch.4cd0337bad59@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pocket-id: wait for /healthz before db assertions
+Date: Fri, 11 Dec 2026 18:59:35 +0000
+Message-ID: <600960.patch.332fcc653269@nixpkgs.nixlore.dev>
 In-Reply-To: <600960@nixpkgs.nixlore.dev>
 References: <600960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960/commits/4cd0337bad594cae723c2cab5451989ee2ea7840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960/commits/332fcc65326906127de241fc309534e4c079dbf5
 X-GitHub-Login: Eschguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/pocket-id/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ nixos/tests/pocket-id.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
-index 8e0ca13feeb1..91585aa19083 100644
---- a/pkgs/by-name/po/pocket-id/package.nix
-+++ b/pkgs/by-name/po/pocket-id/package.nix
-@@ -4,7 +4,7 @@
-   buildGoModule,
-   stdenvNoCC,
-   nodejs,
--  pnpm_11,
-+  pnpm_12,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   pnpmBuildHook,
-@@ -14,22 +14,22 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "pocket-id";
--  version = "2.19.3";
-+  version = "3.2.0";
+diff --git a/nixos/tests/pocket-id.nix b/nixos/tests/pocket-id.nix
+index 5acbd9e5575d..56203b419f2a 100644
+--- a/nixos/tests/pocket-id.nix
++++ b/nixos/tests/pocket-id.nix
+@@ -70,7 +70,7 @@ in
+     in
+     ''
+       machineSqlite.wait_for_unit("pocket-id.service")
+-      machineSqlite.wait_for_open_port(${toString settingsSqlite.PORT})
++      machineSqlite.wait_until_succeeds("curl -sf http://localhost:${toString settingsSqlite.PORT}/healthz")
  
-   src = fetchFromGitHub {
-     owner = "pocket-id";
-     repo = "pocket-id";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OUMV3F9exAEQEJYndv1aToncDaMQ0ILck7RF3gBM63g=";
-+    hash = "sha256-yOCAb7bWNqfNTLtPEGZEN5Ul50SPbgPkHmOVpKbImAQ=";
-   };
+       backend_status = machineSqlite.succeed("curl -L -o /tmp/backend-output -w '%{http_code}' http://localhost:${toString settingsSqlite.PORT}/api/users/me")
+       assert backend_status == "401"
+@@ -81,7 +81,7 @@ in
  
-   sourceRoot = "${finalAttrs.src.name}/backend";
  
--  vendorHash = "sha256-Cm/YWyByIaLgF/AVVo94kCQFncZlHafNP5aRA58rcDM=";
-+  vendorHash = "sha256-6YJ0K5KQ+k6WOs5eBBSFRiHdwtp1Z7aJmfA79vmWdxI=";
+       machinePostgres.wait_for_unit("pocket-id.service")
+-      machinePostgres.wait_for_open_port(${toString settingsPostgres.PORT})
++      machinePostgres.wait_until_succeeds("curl -sf http://localhost:${toString settingsPostgres.PORT}/healthz")
  
-   env.CGO_ENABLED = 0;
-   ldflags = [
--    "-X github.com/pocket-id/pocket-id/backend/internal/common.Version=${finalAttrs.version}"
-+    "-X github.com/pocket-id/pocket-id/backend/internal/version.Current=${finalAttrs.version}"
-     "-buildid=${finalAttrs.version}"
-   ];
- 
-@@ -64,13 +64,13 @@ buildGoModule (finalAttrs: {
-       nodejs
-       pnpmConfigHook
-       pnpmBuildHook
--      pnpm_11
-+      pnpm_12
-     ];
-     pnpmDeps = fetchPnpmDeps {
-       inherit (finalAttrs) pname version src;
--      pnpm = pnpm_11;
-+      pnpm = pnpm_12;
-       fetcherVersion = 5;
--      hash = "sha256-ioO8DfAs5UgqsRdwIHYhqQv67PLOslk03k+LXd1yKXA=";
-+      hash = "sha256-T5qyPwyJAksGtwfD2s+WflDPcTHbKmERT02MG3MUuOU=";
-     };
- 
-     env.BUILD_OUTPUT_PATH = "dist";
+       backend_status = machinePostgres.succeed("curl -L -o /tmp/backend-output -w '%{http_code}' http://localhost:${toString settingsPostgres.PORT}/api/users/me")
+       assert backend_status == "401"
