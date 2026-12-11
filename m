@@ -1,17 +1,29 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] msgpack-cxx: enable structuredAttrs, add cmakeConfigModules/hasCmakeConfigModules
-Date: Sat, 05 Dec 2026 15:24:16 +0000
-Message-ID: <597970@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/16] python3Packages.boost: build only boost::python
+Date: Fri, 11 Dec 2026 15:23:20 +0000
+Message-ID: <600851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597970
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205152416.YaNXQRZO1w6W_eyCusXngQ6LejXe30lCZ1mGi20_p_w@z>
+Message-ID: <20261211152320.iLUy_on6n1sHmuMnyK-YGnsngcX6xP2Ts3oMOYfCy6s@z>
 
-No change in CA hash of the output.
+Hi,
+
+This PR configure the boost build system to build *only* boost python in `python3Packages.boost`.
+
+It save resources, but also fix issues when both `pkgs.boost` and `python3Packages.boost` are used, and the 2 eg. `libboost_serialization.so` conflict with each other depending on the link order of the different dependencies.
+
+At first I thought this would break many packages which declare a dependency on `python3Packages.boost` while also requiring `pkgs.boost`, but actually they were quite few in the ~5000 packages I did rebuild to check that (`nix-eval-jobs` on `lib.recurseIntoAttrs pkgs.python3Packages` with a valid `--check-cache-status` on nixos-unstable, diffed with the same on that pr to see which one should be rebuild).
+
+Some packages did need some additional cmake tweaking to remove use of legacy FindBoost.cmake, but that is not a big issue.
+
+Also, several packages had unrelated test issues for me: I'm not sure if we should include that here or not.
+
+This follow debugging of https://github.com/stack-of-tasks/pinocchio/issues/2885 in https://github.com/stack-of-tasks/pinocchio/pull/2998
 
 ## Things done
 
@@ -20,10 +32,10 @@ No change in CA hash of the output.
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +60,5 @@ No change in CA hash of the output.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597970
-base-commit: d8ed20b7dcab53ec9a1dafcd85ddf8a205f10bd9
+GitHub: https://github.com/NixOS/nixpkgs/pull/600851
+base-commit: 57b9ced23726866bf6f136828ffe05813f67815a
