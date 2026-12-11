@@ -1,39 +1,39 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/23] python3Packages.gattlib: add pkgs.boost
-Date: Fri, 11 Dec 2026 15:23:25 +0000
-Message-ID: <600851.patch.fa64b45a54f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/23] python3Packages.rdkit: add pkgs.boost
+Date: Fri, 11 Dec 2026 15:23:26 +0000
+Message-ID: <600851.patch.5510a884a68e@nixpkgs.nixlore.dev>
 In-Reply-To: <600851@nixpkgs.nixlore.dev>
 References: <600851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/fa64b45a54f3b85c8dad561c9aac5a10d66c2e93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/5510a884a68ed943a5fe4d1e4d5aea3e6e2f4148
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211152325.szH5pu6oC2h1T9NW5fiYBIw0SSepmE7FDzP1HJczYik@z>
+Message-ID: <20261211152326.xtMQEp2W3QdFvrWphtcIeYIUPgALjUqox1ooKB_8zNk@z>
 
 ---
- pkgs/development/python-modules/gattlib/default.nix | 2 ++
+ pkgs/development/python-modules/rdkit/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/gattlib/default.nix b/pkgs/development/python-modules/gattlib/default.nix
-index 3073ee291ddc..3ed63c1f1c19 100644
---- a/pkgs/development/python-modules/gattlib/default.nix
-+++ b/pkgs/development/python-modules/gattlib/default.nix
-@@ -12,6 +12,7 @@
-   bluez,
-   boost,
-   glib,
+diff --git a/pkgs/development/python-modules/rdkit/default.nix b/pkgs/development/python-modules/rdkit/default.nix
+index 414b63f258f8..3529b5713383 100644
+--- a/pkgs/development/python-modules/rdkit/default.nix
++++ b/pkgs/development/python-modules/rdkit/default.nix
+@@ -17,6 +17,7 @@
+   numpy,
+   pandas,
+   pillow,
 +  pkgs,
  }:
- 
- buildPythonPackage rec {
-@@ -50,6 +51,7 @@ buildPythonPackage rec {
-   buildInputs = [
-     bluez
-     boost
+ let
+   external = {
+@@ -138,6 +139,7 @@ buildPythonPackage rec {
+     coordgenlibs
+     eigen
+     maeparser
 +    pkgs.boost
-     glib
    ];
  
+   dependencies = [
