@@ -1,49 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.kilocode.kilo-code: 7.8.40 -> 7.11.2
-Date: Wed, 23 Dec 2026 07:09:03 +0000
-Message-ID: <606300.patch.d1973892acc6@nixpkgs.nixlore.dev>
-In-Reply-To: <606300@nixpkgs.nixlore.dev>
-References: <606300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-26.11] python3Packages.readme-renderer: 45.0 -> 46.0, correct optional-dependencies, fail hard if optional dependencies are missing
+Date: Fri, 11 Dec 2026 18:34:48 +0000
+Message-ID: <600953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606300/commits/d1973892acc6a2ab1672f9b6d677c09cab46b0e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600953
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211183448.2eDoYOUXCH-1ob3wcLz8YAZoagIlNn1Gb4nKGtDCvrk@z>
+
+Bot-based backport to `staging-26.11`, triggered by a label in #600034.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
- .../vscode/extensions/kilocode.kilo-code/default.nix      | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/kilocode.kilo-code/default.nix b/pkgs/applications/editors/vscode/extensions/kilocode.kilo-code/default.nix
-index fbdcb4238e87..256e4af1d070 100644
---- a/pkgs/applications/editors/vscode/extensions/kilocode.kilo-code/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/kilocode.kilo-code/default.nix
-@@ -12,22 +12,22 @@ vscode-utils.buildVscodeMarketplaceExtension {
-       sources = {
-         "x86_64-linux" = {
-           arch = "linux-x64";
--          hash = "sha256-bcH9fAvXzH6sNdAN8FUzp2VLueijOPhr4w1ugG6QcyU=";
-+          hash = "sha256-6+oMtPfLcCfUIZ8/xaYQn5LzcS4rxzNyDMvUyHKz3VQ=";
-         };
-         "aarch64-linux" = {
-           arch = "linux-arm64";
--          hash = "sha256-OLaxXPLGUHcqJaaXjb4pjW26LgVNpKlzpJ593ZIga2I=";
-+          hash = "sha256-ogbJnNMRcL3FqKChKTGo0BScQF+nSAhfwGply30PeAc=";
-         };
-         "aarch64-darwin" = {
-           arch = "darwin-arm64";
--          hash = "sha256-MNJ/DthQSMsSD1s/LZWdxTxYJq8uiA3G5sRgEiBD8A0=";
-+          hash = "sha256-K39paYzGVuodwLTu+WoptbZj8ZB9s41o2QfdJSHvSxs=";
-         };
-       };
-     in
-     {
-       publisher = "kilocode";
-       name = "Kilo-Code";
--      version = "7.8.40";
-+      version = "7.11.2";
-     }
-     // sources.${stdenv.hostPlatform.system}
-       or (throw "Unsupported system ${stdenv.hostPlatform.system}");
+GitHub: https://github.com/NixOS/nixpkgs/pull/600953
+base-commit: 6df61d67d5b3eeb296f69ea15f41d1ae31dc580d
