@@ -1,53 +1,30 @@
-From: "alfarel" <alfarelcynthesis@proton.me>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tauon: 14.0.0 -> 15.2.0
-Date: Thu, 10 Dec 2026 17:48:13 +0000
-Message-ID: <600440.patch.266922c98460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tauon: 14.0.0 -> 15.2.0, python3Packages.janome: init at 0.5.2
+Date: Fri, 11 Dec 2026 00:12:59 +0000
+Message-ID: <600440.c7605016287@nixpkgs.nixlore.dev>
 In-Reply-To: <600440@nixpkgs.nixlore.dev>
 References: <600440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600440/commits/266922c98460bb0c50f1d59f7058ae7c24bc357b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600440#issuecomment-7605016287
 X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211001259.phPh2EMWU4LwDE2Shav7KYqQoC5oD_fVZKKVYlaAoKg@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600440`
+Commit: `e1a30ab6fcfbffda7af2f5d91fb9b82fc0a75b74`
 
 ---
- pkgs/by-name/ta/tauon/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ta/tauon/package.nix b/pkgs/by-name/ta/tauon/package.nix
-index c21f238c3416..bb1cb4b8dd25 100644
---- a/pkgs/by-name/ta/tauon/package.nix
-+++ b/pkgs/by-name/ta/tauon/package.nix
-@@ -31,14 +31,15 @@
-   pulseaudio,
-   rustPlatform,
-   withDiscordRPC ? true,
-+  withTransliteration ? true,
- }:
- let
--  version = "14.0.0";
-+  version = "15.2.0";
-   src = fetchFromGitHub {
-     owner = "Taiko2k";
-     repo = "Tauon";
-     tag = "v${version}";
--    hash = "sha256-IKPNXKVI1hDrl3uJEBqYu2HU4YewaP1L0tJ6bup3YG8=";
-+    hash = "sha256-MVOjSNZqs4anroGaeeUMRuzeHU2GVwYSiJtQtGxr5gM=";
-   };
- 
-   lrclib-solver = rustPlatform.buildRustPackage {
-@@ -135,9 +136,12 @@ python3Packages.buildPythonApplication {
-       setproctitle
-       tidalapi
-       unidecode
-+      watchdog
-       zeroconf
-     ]
-     ++ lib.optional withDiscordRPC pypresence
-+    # ~400MB with DB
-+    ++ lib.optional withTransliteration janome
-     ++ lib.optional stdenv.hostPlatform.isLinux dbus-python;
- 
-   makeWrapperArgs = [
+  ✅ 3 packages built:
+
+- python313Packages.janome
+- python314Packages.janome
+- tauon
