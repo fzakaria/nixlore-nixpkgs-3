@@ -1,30 +1,38 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] python3Packages.mim-solvers: update cmake / boost::python
-Date: Fri, 11 Dec 2026 15:23:24 +0000
-Message-ID: <600851.patch.1934f6fd9cd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] python3Packages.gattlib: add pkgs.boost
+Date: Fri, 11 Dec 2026 15:23:25 +0000
+Message-ID: <600851.patch.6bbdf7fbff9c@nixpkgs.nixlore.dev>
 In-Reply-To: <600851@nixpkgs.nixlore.dev>
 References: <600851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/1934f6fd9cd9dfb3eaae343cf2b90346c78da513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/6bbdf7fbff9c895cb729cf94643259eaa0f9fddb
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mim-solvers/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/gattlib/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/mim-solvers/default.nix b/pkgs/development/python-modules/mim-solvers/default.nix
-index ca90458c4476..c5e08fae2f78 100644
---- a/pkgs/development/python-modules/mim-solvers/default.nix
-+++ b/pkgs/development/python-modules/mim-solvers/default.nix
-@@ -29,6 +29,7 @@ toPythonModule (
-     cmakeFlags = super.cmakeFlags ++ [
-       (lib.cmakeBool "BUILD_PYTHON_INTERFACE" true)
-       (lib.cmakeBool "BUILD_STANDALONE_PYTHON_INTERFACE" buildStandalone)
-+      (lib.cmakeFeature "CMAKE_POLICY_DEFAULT_CMP0167" "NEW") # dont use FindBoost.cmake
-     ];
+diff --git a/pkgs/development/python-modules/gattlib/default.nix b/pkgs/development/python-modules/gattlib/default.nix
+index 3073ee291ddc..3ed63c1f1c19 100644
+--- a/pkgs/development/python-modules/gattlib/default.nix
++++ b/pkgs/development/python-modules/gattlib/default.nix
+@@ -12,6 +12,7 @@
+   bluez,
+   boost,
+   glib,
++  pkgs,
+ }:
  
-     # this is used by CMake at configure/build time
+ buildPythonPackage rec {
+@@ -50,6 +51,7 @@ buildPythonPackage rec {
+   buildInputs = [
+     bluez
+     boost
++    pkgs.boost
+     glib
+   ];
+ 
