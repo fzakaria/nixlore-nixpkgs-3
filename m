@@ -1,48 +1,31 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/25] toppra: update cmake / boost::python
-Date: Fri, 11 Dec 2026 15:23:22 +0000
-Message-ID: <600851.patch.350fde87a9c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/25] python3Packages.example-robot-data: update cmake / boost::python
+Date: Fri, 11 Dec 2026 15:23:23 +0000
+Message-ID: <600851.patch.31d1d8303449@nixpkgs.nixlore.dev>
 In-Reply-To: <600851@nixpkgs.nixlore.dev>
 References: <600851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/350fde87a9c00285f2bc2ea1aeebcc335fa03554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/31d1d83034498283291f01b18708857fc540e644
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211152322.oJXGYb5-mEsxXEWZxrZwsNhIFmmufGI3hcoG5pKftmM@z>
+Message-ID: <20261211152323.T94bTC2VdioVA6Hu_cVQqBXbF72YuGCvmAekZAvaqNY@z>
 
 ---
- pkgs/by-name/to/toppra/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/example-robot-data/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/to/toppra/package.nix b/pkgs/by-name/to/toppra/package.nix
-index 77a40669c4e3..8816bef882e1 100644
---- a/pkgs/by-name/to/toppra/package.nix
-+++ b/pkgs/by-name/to/toppra/package.nix
-@@ -35,9 +35,13 @@ stdenv.mkDerivation (finalAttrs: {
-   # /build/source/toppra/toppra/cpp/toppra_int.cpython-313-x86_64-linux-gnu.so:
-   # No such file or directory
-   postPatch = ''
--    substituteInPlace bindings/CMakeLists.txt --replace-fail \
--      "LIBRARY_OUTPUT_DIRECTORY $""{TOPPRA_PYTHON_SOURCE_DIR}" \
--      "LIBRARY_OUTPUT_DIRECTORY $""{CMAKE_CURRENT_BINARY_DIR}"
-+    substituteInPlace bindings/CMakeLists.txt \
-+      --replace-fail \
-+        "python$""{PYTHON_VERSION}" \
-+        "python" \
-+      --replace-fail \
-+        "LIBRARY_OUTPUT_DIRECTORY $""{TOPPRA_PYTHON_SOURCE_DIR}" \
-+        "LIBRARY_OUTPUT_DIRECTORY $""{CMAKE_CURRENT_BINARY_DIR}"
-   '';
+diff --git a/pkgs/development/python-modules/example-robot-data/default.nix b/pkgs/development/python-modules/example-robot-data/default.nix
+index f8ba30e176e9..c54589f93bf6 100644
+--- a/pkgs/development/python-modules/example-robot-data/default.nix
++++ b/pkgs/development/python-modules/example-robot-data/default.nix
+@@ -18,6 +18,7 @@ toPythonModule (
+     cmakeFlags = super.cmakeFlags ++ [
+       (lib.cmakeBool "BUILD_PYTHON_INTERFACE" true)
+       (lib.cmakeBool "BUILD_STANDALONE_PYTHON_INTERFACE" buildStandalone)
++      (lib.cmakeFeature "CMAKE_POLICY_DEFAULT_CMP0167" "NEW") # dont use FindBoost.cmake
+     ];
  
-   nativeBuildInputs = [
-@@ -67,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-     (lib.cmakeBool "OPT_MSGPACK" true)
-     (lib.cmakeBool "PYTHON_BINDINGS" true)
-+    (lib.cmakeFeature "CMAKE_POLICY_DEFAULT_CMP0167" "NEW") # dont use FindBoost.cmake
-     (lib.cmakeFeature "PYTHON_VERSION" (lib.versions.majorMinor python3Packages.python.version))
-   ];
- 
+     nativeBuildInputs = super.nativeBuildInputs ++ [
