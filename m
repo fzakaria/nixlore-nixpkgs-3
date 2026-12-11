@@ -1,51 +1,75 @@
-From: "Eschguy" <Eschguy@users.noreply.github.com>
+From: "Austin Eschweiler" <austin.eschweiler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pocket-id: 2.19.3 -> 3.2.0
-Date: Fri, 11 Dec 2026 18:59:33 +0000
-Message-ID: <600960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pocket-id: 2.19.3 -> 3.2.0
+Date: Fri, 11 Dec 2026 18:59:34 +0000
+Message-ID: <600960.patch.4cd0337bad59@nixpkgs.nixlore.dev>
+In-Reply-To: <600960@nixpkgs.nixlore.dev>
+References: <600960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960/commits/4cd0337bad594cae723c2cab5451989ee2ea7840
 X-GitHub-Login: Eschguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211185933.tjM_0hv02NuRHqVDO1rSRDQ-X5dBXuHiEgSOI4Pugto@z>
-
-Changelog: https://github.com/pocket-id/pocket-id/compare/v2.19.3...v3.2.0
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [X] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600960
-base-commit: 1c8bd1d9e52c50927aa5ece2e0cbdc606066d2f0
+ pkgs/by-name/po/pocket-id/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
+index 8e0ca13feeb1..91585aa19083 100644
+--- a/pkgs/by-name/po/pocket-id/package.nix
++++ b/pkgs/by-name/po/pocket-id/package.nix
+@@ -4,7 +4,7 @@
+   buildGoModule,
+   stdenvNoCC,
+   nodejs,
+-  pnpm_11,
++  pnpm_12,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   pnpmBuildHook,
+@@ -14,22 +14,22 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "pocket-id";
+-  version = "2.19.3";
++  version = "3.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pocket-id";
+     repo = "pocket-id";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OUMV3F9exAEQEJYndv1aToncDaMQ0ILck7RF3gBM63g=";
++    hash = "sha256-yOCAb7bWNqfNTLtPEGZEN5Ul50SPbgPkHmOVpKbImAQ=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/backend";
+ 
+-  vendorHash = "sha256-Cm/YWyByIaLgF/AVVo94kCQFncZlHafNP5aRA58rcDM=";
++  vendorHash = "sha256-6YJ0K5KQ+k6WOs5eBBSFRiHdwtp1Z7aJmfA79vmWdxI=";
+ 
+   env.CGO_ENABLED = 0;
+   ldflags = [
+-    "-X github.com/pocket-id/pocket-id/backend/internal/common.Version=${finalAttrs.version}"
++    "-X github.com/pocket-id/pocket-id/backend/internal/version.Current=${finalAttrs.version}"
+     "-buildid=${finalAttrs.version}"
+   ];
+ 
+@@ -64,13 +64,13 @@ buildGoModule (finalAttrs: {
+       nodejs
+       pnpmConfigHook
+       pnpmBuildHook
+-      pnpm_11
++      pnpm_12
+     ];
+     pnpmDeps = fetchPnpmDeps {
+       inherit (finalAttrs) pname version src;
+-      pnpm = pnpm_11;
++      pnpm = pnpm_12;
+       fetcherVersion = 5;
+-      hash = "sha256-ioO8DfAs5UgqsRdwIHYhqQv67PLOslk03k+LXd1yKXA=";
++      hash = "sha256-T5qyPwyJAksGtwfD2s+WflDPcTHbKmERT02MG3MUuOU=";
+     };
+ 
+     env.BUILD_OUTPUT_PATH = "dist";
