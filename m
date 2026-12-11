@@ -1,43 +1,29 @@
-From: "NullCube" <nullcub3@gmail.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pelican-panel: display version in the app
-Date: Fri, 11 Dec 2026 10:11:43 +0000
-Message-ID: <600723.patch.423738d97de7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pelican-panel: update + pelican-wings: update
+Date: Fri, 11 Dec 2026 10:21:50 +0000
+Message-ID: <600723.c7617280016@nixpkgs.nixlore.dev>
 In-Reply-To: <600723@nixpkgs.nixlore.dev>
 References: <600723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600723/commits/423738d97de798470c66a6fb00098cf98e5a8210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600723#issuecomment-7617280016
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211102150.4h3pcRmTVn3aFpBz-aPi7KaUTtWyzsd5BBJyxEJs6Kc@z>
 
-also removes unnecessary name definition
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600723`
+Commit: `6d512b2aad5119f18673045d47cda81fe7bb7a88`
+
 ---
- pkgs/by-name/pe/pelican-panel/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/pe/pelican-panel/package.nix b/pkgs/by-name/pe/pelican-panel/package.nix
-index b4711aea9f64..21329aa9d4c3 100644
---- a/pkgs/by-name/pe/pelican-panel/package.nix
-+++ b/pkgs/by-name/pe/pelican-panel/package.nix
-@@ -10,8 +10,6 @@
-   enablePlugins ? false,
- }:
- php85.buildComposerProject2 (finalAttrs: {
--  name = "${finalAttrs.pname}-${finalAttrs.version}";
--
-   pname = "pelican-panel";
-   version = "1.0.0";
- 
-@@ -53,6 +51,10 @@ php85.buildComposerProject2 (finalAttrs: {
-     ln -s ${dataDir}/bootstrap/cache $out/bootstrap/cache
-     ln -s ${dataDir}/storage $out/storage
- 
-+    # Updates the version reported in the app
-+    substituteInPlace $out/config/app.php \
-+      --replace-fail "'version' => 'canary'" "'version' => '${finalAttrs.version}'"
-+
-     runHook postInstall
-   '';
- 
+  ✅ 2 packages built:
+
+- pelican-wings
+- pelican-panel
