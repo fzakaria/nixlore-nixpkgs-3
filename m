@@ -1,38 +1,47 @@
-From: "otakutyrant" <otakutyrant@users.noreply.github.com>
+From: "otakutyrant" <otakutyrant@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libass: enable libunibreak
-Date: Fri, 11 Dec 2026 14:38:18 +0000
-Message-ID: <600841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libass: enable libunibreak
+Date: Fri, 11 Dec 2026 14:38:19 +0000
+Message-ID: <600841.patch.b07ca81af279@nixpkgs.nixlore.dev>
+In-Reply-To: <600841@nixpkgs.nixlore.dev>
+References: <600841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600841/commits/b07ca81af279ca0cfac8bdd57ba372ad6f8db4d2
 X-GitHub-Login: otakutyrant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211143818.TRX_t30f-ZaOOFhzqXvfTLtvjVbV6LonYWizmZHnn7M@z>
-
-Make libass support unibreak for CJK users. [The support is also enabled on Arch Linux.](https://gitlab.archlinux.org/archlinux/packaging/packages/libass/-/blob/main/PKGBUILD?ref_type=heads#L42)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600841
-base-commit: bb421d20ff62df8749276d2d5926a79e469a8fb8
+ pkgs/by-name/li/libass/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/li/libass/package.nix b/pkgs/by-name/li/libass/package.nix
+index ac1199162deb..c34497fb31be 100644
+--- a/pkgs/by-name/li/libass/package.nix
++++ b/pkgs/by-name/li/libass/package.nix
+@@ -7,6 +7,8 @@
+   freetype,
+   fribidi,
+   harfbuzz,
++  libunibreak,
++  libunibreakSupport ? true, # Ensure proper Unicode/CJK line-breaking support
+   fontconfigSupport ? true,
+   fontconfig ? null, # fontconfig support
+   largeTilesSupport ? false, # Use larger tiles in the rasterizer
+@@ -30,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   configureFlags = [
++    (lib.enableFeature libunibreakSupport "libunibreak")
+     (lib.enableFeature fontconfigSupport "fontconfig")
+     (lib.enableFeature largeTilesSupport "large-tiles")
+   ];
+@@ -44,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+     fribidi
+     harfbuzz
+   ]
++  ++ lib.optional libunibreakSupport libunibreak
+   ++ lib.optional fontconfigSupport fontconfig;
+ 
+   meta = {
