@@ -1,17 +1,17 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] nixos/movim: finalPackage pattern + canonicalScheme + systemd-nspawn + fixups
-Date: Fri, 11 Dec 2026 11:22:52 +0000
-Message-ID: <591174.rc4886971900@nixpkgs.nixlore.dev>
-In-Reply-To: <591174.patch.939b2c739f0d@nixpkgs.nixlore.dev>
-References: <591174@nixpkgs.nixlore.dev> <591174.patch.939b2c739f0d@nixpkgs.nixlore.dev>
+Date: Fri, 11 Dec 2026 11:23:17 +0000
+Message-ID: <591174.rc4886976348@nixpkgs.nixlore.dev>
+In-Reply-To: <591174.rc4886971900@nixpkgs.nixlore.dev>
+References: <591174@nixpkgs.nixlore.dev> <591174.rc4886971900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#discussion_r4886971900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#discussion_r4886976348
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211112252.HGQboGL793fJLTTELfK72q9frtIoh7E6gxBWGn_JBsU@z>
+Message-ID: <20261211112317.mTgDmNJpUTWyFz0sktCBmgbDJpoJ0g-MzV_wRg9sw3A@z>
 
 > diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
 > @@ -609,6 +511,101 @@ in
@@ -25,8 +25,4 @@ Message-ID: <20261211112252.HGQboGL793fJLTTELfK72q9frtIoh7E6gxBWGn_JBsU@z>
 > +                    ln -s ${cfg.logDir} ${appDir}/log
 > +                    ln -s ${cfg.runtimeDir}/cache ${appDir}/cache
 
-```suggestion
-                    ln -s ${cfg.dataDir}/{.env, public/{cache, images}} ${appDir}                  
-                    ln -s ${cfg.logDir} ${appDir}/log
-                    ln -s ${cfg.runtimeDir}/cache ${appDir}
-```
+fairly certain this will work as expected
