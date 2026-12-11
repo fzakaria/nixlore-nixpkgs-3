@@ -1,53 +1,145 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/24] gplates: fix boost / boost::python
-Date: Fri, 11 Dec 2026 15:23:43 +0000
-Message-ID: <600851.patch.e539f25232ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/24] libtorrent-rasterbar-1_2_x: drop
+Date: Fri, 11 Dec 2026 15:23:44 +0000
+Message-ID: <600851.patch.77fdc8524357@nixpkgs.nixlore.dev>
 In-Reply-To: <600851@nixpkgs.nixlore.dev>
 References: <600851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/e539f25232ed79d5f11b6450af1658e528a65ff3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/77fdc85243577f389614556e7ada569bcf945d91
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211152343.9AQCQ7UVx2vjZKi0uExosyR4picRoG2Iq8XeVrenbq0@z>
 
+leaf package with no maintainer and a v2 which seems used instead.
+
+And I can't get it work with split boost / boost-python
 ---
- pkgs/by-name/gp/gplates/package.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ .../li/libtorrent-rasterbar-1_2_x/package.nix | 104 ------------------
+ pkgs/top-level/aliases.nix                    |   1 +
+ 2 files changed, 1 insertion(+), 104 deletions(-)
+ delete mode 100644 pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix
 
-diff --git a/pkgs/by-name/gp/gplates/package.nix b/pkgs/by-name/gp/gplates/package.nix
-index 4bc28098d800..21c08c9b8551 100644
---- a/pkgs/by-name/gp/gplates/package.nix
-+++ b/pkgs/by-name/gp/gplates/package.nix
-@@ -26,13 +26,13 @@ let
-       numpy
-     ]
-   );
--  boost' = boost.override {
-+  boost-python = boost.override {
-     enablePython = true;
-     inherit python;
-   };
--  cgal' = cgal.override {
--    boost = boost';
+diff --git a/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix b/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix
+deleted file mode 100644
+index 31257990f36d..000000000000
+--- a/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix
++++ /dev/null
+@@ -1,104 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  pkg-config,
+-  autoreconfHook,
+-  zlib,
+-  boost186,
+-  openssl,
+-  python311,
+-  libiconv,
+-  ncurses,
+-  boost-build,
+-}:
+-
+-let
+-  version = "1.2.19";
+-
+-  # Make sure we override python, so the correct version is chosen
+-  # for the bindings, if overridden
+-  boostPython = boost186.override (_: {
+-    enablePython = true;
+-    python = python311;
+-    enableStatic = true;
+-    enableShared = false;
+-    enableSingleThreaded = false;
+-    enableMultiThreaded = true;
+-    # So that libraries will be named like 'libboost_system.a' instead
+-    # of 'libboost_system-x64.a'.
+-    taggedLayout = false;
+-  });
+-
+-  opensslStatic = openssl.override (_: {
+-    static = true;
+-  });
+-
+-in
+-stdenv.mkDerivation {
+-  pname = "libtorrent-rasterbar";
+-  inherit version;
+-
+-  src = fetchFromGitHub {
+-    owner = "arvidn";
+-    repo = "libtorrent";
+-    rev = "v${version}";
+-    hash = "sha256-HkpaOCBL+0Kc7M9DmnW2dUGC+b60a7n5n3i1SyRfkb4=";
 -  };
-+  # cgal' = cgal.override {
-+  #   boost = boost';
-+  # };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gplates";
-@@ -57,8 +57,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    boost'
--    cgal'
-+    boost
-+    boost-python
-+    cgal
-     gdal
-     glew
-     gmp
+-
+-  enableParallelBuilding = true;
+-
+-  env.SETUPTOOLS_USE_DISTUTILS = "stdlib";
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    boost-build
+-    pkg-config
+-    python311.pkgs.setuptools
+-  ];
+-
+-  buildInputs = [
+-    boostPython
+-    opensslStatic
+-    zlib
+-    python311
+-    libiconv
+-    ncurses
+-  ];
+-
+-  preAutoreconf = ''
+-    mkdir -p build-aux
+-    cp m4/config.rpath build-aux
+-  '';
+-
+-  preConfigure = ''
+-    configureFlagsArray+=('PYTHON_INSTALL_PARAMS=--prefix=$(DESTDIR)$(prefix) --single-version-externally-managed --record=installed-files.txt')
+-  '';
+-
+-  postInstall = ''
+-    moveToOutput "include" "$dev"
+-    moveToOutput "lib/${python311.libPrefix}" "$python"
+-  '';
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-    "python"
+-  ];
+-
+-  configureFlags = [
+-    "--enable-python-binding"
+-    "--with-libiconv=yes"
+-    "--with-boost=${boostPython.dev}"
+-    "--with-boost-libdir=${boostPython.out}/lib"
+-  ];
+-
+-  meta = {
+-    homepage = "https://libtorrent.org/";
+-    description = "C++ BitTorrent implementation focusing on efficiency and scalability";
+-    license = lib.licenses.bsd3;
+-    maintainers = [ ];
+-    broken = stdenv.hostPlatform.isDarwin;
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index bfc616f2fd8f..57cf9e1dcfaf 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1567,6 +1567,7 @@ mapAliases {
+   libqtdbustest = warnAlias "'libqtdbustest' has been renamed to 'libsForQt5.libqtdbustest'" libsForQt5.libqtdbustest; # Added 2026-03-10
+   libquotient = throw "'libquotient' for qt5 was removed as upstream removed qt5 support. Consider explicitly upgrading to qt6 'libquotient'"; # Converted to throw 2025-07-04
+   libraop = throw "'libraop' has been removed because Music-Assistant switched fully to airplay-cli"; # Added 2026-07-31
++  libtorrent-rasterbar-1_2_x = throw "'libtorrent-rasterbar-1_2_x' has been removed"; # Added 2026-12-22
+   LibreArp = throw "'LibreArp' has been renamed to/replaced by 'librearp'"; # Converted to throw 2025-10-27
+   LibreArp-lv2 = throw "'LibreArp-lv2' has been renamed to/replaced by 'librearp-lv2'"; # Converted to throw 2025-10-27
+   ####
