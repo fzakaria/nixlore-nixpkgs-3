@@ -1,39 +1,29 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "JohannesKleine" <JohannesKleine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_edn:_1.12.2_=E2=86=92_1.12.3?=
-Date: Sat, 05 Dec 2026 13:53:59 +0000
-Message-ID: <597937.patch.b77abb4a593b@nixpkgs.nixlore.dev>
-In-Reply-To: <597937@nixpkgs.nixlore.dev>
-References: <597937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] edn-c: init at 1.12.2
+Date: Fri, 11 Dec 2026 09:45:02 +0000
+Message-ID: <597937.rc4885949814@nixpkgs.nixlore.dev>
+In-Reply-To: <597937.patch.b77abb4a593b@nixpkgs.nixlore.dev>
+References: <597937@nixpkgs.nixlore.dev> <597937.patch.b77abb4a593b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597937/commits/b77abb4a593b25bde63b8740363640bfa0993dd5
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597937#discussion_r4885949814
+X-GitHub-Login: JohannesKleine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211094502.HavtZ303-ny-yWYX7yteeWg3rDJAPpmXo4ItGQxRghk@z>
 
----
- pkgs/by-name/ed/edn-c/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ed/edn-c/package.nix b/pkgs/by-name/ed/edn-c/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  '';
+> +
+> +  passthru.tests = {
+> +    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+> +  };
+> +
+> +  meta = {
+> +    description = "Fast, zero-copy EDN (Extensible Data Notation) reader and writer written in C11 with SIMD acceleration";
 
-diff --git a/pkgs/by-name/ed/edn-c/package.nix b/pkgs/by-name/ed/edn-c/package.nix
-index 453407c0e35e..b84d127ce46b 100644
---- a/pkgs/by-name/ed/edn-c/package.nix
-+++ b/pkgs/by-name/ed/edn-c/package.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "edn.c";
--  version = "1.12.2";
-+  version = "1.12.3";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "DotFox";
-     repo = "edn.c";
-     tag = finalAttrs.version;
--    hash = "sha256-+ASQHUahplIQfeHZqBVVTc0QQ0pcd8dbEUkiR1KSgVA=";
-+    hash = "sha256-YP8ZoTjjRocyaXXR9KA4PNzNn79jd61PRbjrwlaYCXk=";
-   };
- 
-   strictDeps = true;
+homepage = "https://github.com/DotFox/edn.c";
+changelog = "https://github.com/DotFox/edn.c/releases/tag/v${finalAttrs.version}"; #did not find a release, so for now the first line should be in there
