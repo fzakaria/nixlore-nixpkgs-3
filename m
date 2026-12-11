@@ -1,52 +1,48 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] graalvmPackages.graalvm-ce-musl: limit platforms to linux x86_64
-Date: Fri, 11 Dec 2026 04:09:35 +0000
-Message-ID: <600616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] graalvmPackages.graalvm-ce-musl: limit platforms to x86_64-linux
+Date: Fri, 11 Dec 2026 04:09:36 +0000
+Message-ID: <600616.patch.d4d5c80d45e9@nixpkgs.nixlore.dev>
+In-Reply-To: <600616@nixpkgs.nixlore.dev>
+References: <600616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600616/commits/d4d5c80d45e9e7400ff11dab1d2ead4616419cc2
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211040935.q6m9miM_G7ZBxnOJnhd84XvFNJFib4vdpKFYrF9EAvE@z>
-
-taken from the hydra log for the arm build of jfmt-java: https://hydra.nixos.org/build/355961260/step/2/log/tail
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600616
-base-commit: ea42f10956ba002c69be386419ffda7346b44e68
+ pkgs/development/compilers/graalvm/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/graalvm/default.nix b/pkgs/development/compilers/graalvm/default.nix
+index 7cc634d7995e..28f8a7b985fd 100644
+--- a/pkgs/development/compilers/graalvm/default.nix
++++ b/pkgs/development/compilers/graalvm/default.nix
+@@ -13,7 +13,12 @@ lib.makeScope pkgs.newScope (
+ 
+     graalvm-ce = self.callPackage ./community-edition/graalvm-ce { };
+ 
+-    graalvm-ce-musl = self.callPackage ./community-edition/graalvm-ce { useMusl = true; };
++    graalvm-ce-musl = (self.callPackage ./community-edition/graalvm-ce { useMusl = true; }).overrideAttrs (old: {
++      meta = old.meta // {
++        # due to musl usage building outside of x86_64 is broken
++        platforms = [ "x86_64-linux" ];
++      };
++    });
+ 
+     graaljs = self.callPackage ./community-edition/graaljs { };
+ 
+@@ -23,9 +28,9 @@ lib.makeScope pkgs.newScope (
+ 
+     truffleruby = self.callPackage ./community-edition/truffleruby { };
+ 
+-    graalvm-oracle_25 = (self.callPackage ./graalvm-oracle { version = "25"; }).overrideAttrs (prev: {
++    graalvm-oracle_25 = (self.callPackage ./graalvm-oracle { version = "25"; }).overrideAttrs {
+       autoPatchelfIgnoreMissingDeps = [ "libonnxruntime.so.1" ];
+-    });
++    };
+     graalvm-oracle_17 = self.callPackage ./graalvm-oracle { version = "17"; };
+     graalvm-oracle = self.graalvm-oracle_25;
+   }
