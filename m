@@ -1,22 +1,50 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "m0nhawk" <m0nhawk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode-browse: init at 0.4.0
-Date: Fri, 13 Nov 2026 19:51:45 +0000
-Message-ID: <585097.c6863285342@nixpkgs.nixlore.dev>
-In-Reply-To: <585097@nixpkgs.nixlore.dev>
-References: <585097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] entire: 0.13.6 -> 0.14.1
+Date: Fri, 11 Dec 2026 16:48:43 +0000
+Message-ID: <600904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585097#issuecomment-6863285342
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600904
+X-GitHub-Login: m0nhawk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261113195145.kmb74pBaxKu8t7x9o0zcdbPYOyb-5rNLQYIhCMVH-OI@z>
+Message-ID: <20261211164843.-cPq0MolOEOaFukeE9ml5LWFLxfSdZycX2jrj1HDGG8@z>
 
-browse does not fit opencode's plugin system, for two reasons:
+## Things done
 
-1. It is not a plugin. opencode plugins are JS modules that export hook functions (tool.execute.before, file.edited, ...); @opencode/browse exports none of that — it is a standalone CLI and MCP server (plus a SKILL.md for agents that support skills). Upstream's own docs describe it as "a driver, not an agent" consumed over MCP, and it works with any MCP-capable client, not just opencode. The intended opencode integration is an MCP entry in opencode.json pointing at the browse binary, which is exactly what this package puts on PATH.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-2. The plugin loader would be a worse supply chain for nixpkgs users: npm plugins are installed by opencode at runtime with Bun into ~/.cache/opencode/node_modules — an unpinned, unverified download outside the nix store. The package pins the exact tarball and the whole dependency set by hash and builds offline.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-If upstream later ships an actual plugin surface for it, we can revisit; as released, the CLI/MCP-server packaging is the faithful one.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600904
+base-commit: b2c09c48862a3454fe0fa1912e036b5251c6687f
