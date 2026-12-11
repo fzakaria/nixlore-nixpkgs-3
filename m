@@ -1,31 +1,47 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/23] python3Packages.tsid: update cmake / boost::python
-Date: Fri, 11 Dec 2026 15:23:31 +0000
-Message-ID: <600851.patch.b22cbe65dd6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/23] nextpnr: fix boost / boost::python
+Date: Fri, 11 Dec 2026 15:23:32 +0000
+Message-ID: <600851.patch.60bfff2ef5fe@nixpkgs.nixlore.dev>
 In-Reply-To: <600851@nixpkgs.nixlore.dev>
 References: <600851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/b22cbe65dd6f0976671953e8a07670a02248ebec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/60bfff2ef5feeb0826e02629639cb409637281fd
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211152331.p39Z5jyqxtrq-LOWKCTyj8Pqa4w6a9bZ9887RJuASWw@z>
+Message-ID: <20261211152332.WpsZph3G9iwCXQ7DJljwRPF9BQ_zuLE7DCBq2tc7pjs@z>
 
 ---
- pkgs/development/python-modules/tsid/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/ne/nextpnr/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tsid/default.nix b/pkgs/development/python-modules/tsid/default.nix
-index 7fbf21fba188..4cf48712637e 100644
---- a/pkgs/development/python-modules/tsid/default.nix
-+++ b/pkgs/development/python-modules/tsid/default.nix
-@@ -18,6 +18,7 @@ toPythonModule (
-     cmakeFlags = super.cmakeFlags ++ [
-       (lib.cmakeBool "BUILD_PYTHON_INTERFACE" true)
-       (lib.cmakeBool "BUILD_STANDALONE_PYTHON_INTERFACE" buildStandalone)
-+      (lib.cmakeFeature "CMAKE_POLICY_DEFAULT_CMP0167" "NEW") # dont use FindBoost.cmake
-     ];
+diff --git a/pkgs/by-name/ne/nextpnr/package.nix b/pkgs/by-name/ne/nextpnr/package.nix
+index 68258aeb0ad9..aa4295c6cd69 100644
+--- a/pkgs/by-name/ne/nextpnr/package.nix
++++ b/pkgs/by-name/ne/nextpnr/package.nix
+@@ -33,11 +33,6 @@
+ }:
  
-     # those are used by CMake at configure/build time
+ let
+-  boostPython = boost.override {
+-    python = python3;
+-    enablePython = true;
+-  };
+-
+   prjbeyond_src = fetchFromGitHub {
+     owner = "YosysHQ-GmbH";
+     repo = "prjbeyond-db";
+@@ -109,9 +104,10 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    boostPython
++    boost
+     eigen
+     python3Packages.apycula
++    python3Packages.boost
+   ]
+   ++ lib.optionals enableGui [
+     qt6.qtbase
