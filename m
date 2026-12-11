@@ -1,19 +1,51 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Eschguy" <Eschguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dotnet-stage0-sdk (`aarch64-linux`)
-Date: Thu, 17 Dec 2026 20:40:12 +0000
-Message-ID: <603842.c7820276192@nixpkgs.nixlore.dev>
-In-Reply-To: <603842@nixpkgs.nixlore.dev>
-References: <603842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pocket-id: 2.19.3 -> 3.2.0
+Date: Fri, 11 Dec 2026 18:59:33 +0000
+Message-ID: <600960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/603842#issuecomment-7820276192
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960
+X-GitHub-Login: Eschguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211185933.OdNmAOrKAxN_ubAdVwTIOgEqO7r3RJpcb9M4jFvftqE@z>
 
-I checked the `dotnet-stage0-vmr` outputs for .NET 10 and 11 on `aarch64-linux`. The SDK and `Private.SourceBuilt.Artifacts` are missing from cache.nixos.org, but both are present at the exact same store paths on nix-community.cachix.org.
+Changelog: https://github.com/pocket-id/pocket-id/compare/v2.19.3...v3.2.0
+## Things done
 
-For .NET 11, that's [446 MB](https://cache.nixos.org/qc21xrqdcn0jxxgj87g0czl2595mfh6h.narinfo) vs [3.21 GB](https://nix-community.cachix.org/qc21xrqdcn0jxxgj87g0czl2595mfh6h.narinfo) unpacked.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [X] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-The [.NET 11 build log](https://cache.nixos.org/log/cqmnxp0x0pl2q0bqa8gf17fbfv561al2-dotnet-stage0-vmr-11.0.0.drv) stops at the same point as .NET 10. I couldn't tell why, but I'd suggest printing `artifacts/log/Release/sdk/sdk.log` and failing the build if the SDK tarball is missing.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600960
+base-commit: bf739b22bcdea90da7c80cbff4fbdf1ebb53c26c
