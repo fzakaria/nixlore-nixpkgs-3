@@ -1,30 +1,29 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] toolbox: 0.0.99.3 -> 0.4
-Date: Mon, 11 Aug 2025 13:59:20 +0000
-Message-ID: <432812@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] python3Packages.boost: build only boost::python
+Date: Fri, 11 Dec 2026 15:23:20 +0000
+Message-ID: <600851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432812
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20250811135920.xBSkJnlCjF1Gvv6Z8PHJ-bqeLmAzPnNsE0oFDkc9A_k@z>
+Message-ID: <20261211152320.712bqfqofFEktKbpmQL8r3iheDms8dk3OLvRqIfK5Sg@z>
 
-toolbox: 0.0.99.3 -> 0.4
+Hi,
 
-Fixes https://github.com/NixOS/nixpkgs/issues/243113
+This PR configure the boost build system to build *only* boost python in `python3Packages.boost`.
 
-Changelogs: [0.1.0](https://github.com/containers/toolbox/releases/tag/0.1.0), [0.1.1](https://github.com/containers/toolbox/releases/tag/0.1.1), [0.1.2](https://github.com/containers/toolbox/releases/tag/0.1.2), [0.2](https://github.com/containers/toolbox/releases/tag/0.2), [0.3](https://github.com/containers/toolbox/releases/tag/0.3), [0.4](https://github.com/containers/toolbox/releases/tag/0.4)
+It save resources, but also fix issues when both `pkgs.boost` and `python3Packages.boost` are used, and the 2 eg. `libboost_serialization.so` conflict with each other depending on the link order of the different dependencies.
 
-- Second commit: `toolbox: add onny as maintainer`
-- `buildInputs = [ shadow ]` (`shadow/subid.h` needed since 0.1; `libsubid` dlopen path patched to the Nix store path in `postPatch`)
-- `ldflags`: `-extldflags=-Wl,-z,lazy` (incomplete NVML stub library; same as upstream `src/go-build-wrapper`)
-- Completions: generated via `toolbox completion bash|fish|zsh` (static `completion/bash/toolbox` removed upstream)
-- `glibc.patch`: updated for current `src/cmd/create.go`
-- `fix-cmd-init-cgroup.patch`: `cmd` `init()` must not exit when `/sys/fs/cgroup` is unavailable for `completion`/unit tests (Nix sandbox)
+At first I thought this would break many packages which declare a dependency on `python3Packages.boost` while also requiring `pkgs.boost`, but actually they were quite few in the ~5000 packages I did rebuild to check that (`nix-eval-jobs` on `lib.recurseIntoAttrs pkgs.python3Packages` with a valid `--check-cache-status` on nixos-unstable, diffed with the same on that pr to see which one should be rebuild).
 
-Assisted-by: OpenCode (Muse Ember 1.1 Free)
+Some packages did need some additional cmake tweaking to remove use of legacy FindBoost.cmake, but that is not a big issue.
+
+Also, several packages had unrelated test issues for me: I'm not sure if we should include that here or not.
+
+This follow debugging of https://github.com/stack-of-tasks/pinocchio/issues/2885 in https://github.com/stack-of-tasks/pinocchio/pull/2998
 
 ## Things done
 
@@ -32,11 +31,11 @@ Assisted-by: OpenCode (Muse Ember 1.1 Free)
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -61,5 +60,5 @@ Assisted-by: OpenCode (Muse Ember 1.1 Free)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/432812
-base-commit: 29bf0df97035fd5ff0fcb74facafee28efe44155
+GitHub: https://github.com/NixOS/nixpkgs/pull/600851
+base-commit: 98156dbbed254cbbbe2f6458f7cd8a4b158441cd
