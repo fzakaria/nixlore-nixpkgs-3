@@ -1,36 +1,54 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/23] python3Packages.nvidia-modelopt: disable some tests
-Date: Fri, 11 Dec 2026 15:23:40 +0000
-Message-ID: <600851.patch.37f2d807c382@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/23] ceph: fix boost / boost::python
+Date: Fri, 11 Dec 2026 15:23:41 +0000
+Message-ID: <600851.patch.b1dee35b259c@nixpkgs.nixlore.dev>
 In-Reply-To: <600851@nixpkgs.nixlore.dev>
 References: <600851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/37f2d807c3825e4a0f455c291ff35b6c23eed7f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/b1dee35b259cf149c9b566c26ab00927853ad044
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211152340.S1t_mzO4Nt5mc8B09swZ-_fddbAxUTHDXordvjpK9SM@z>
+Message-ID: <20261211152341.-ZkXwVj5lgg5wN1Xj7Y-lZcZ8ZETAD0WVJpzwtd1R9E@z>
 
-```python
-=========================== short test summary info ============================
-FAILED tests/unit/torch/quantization/test_quant_conv.py::TestQuantConvND::test_weight_fake_quant_per_channel[QuantConvTranspose3d-conv_transpose3d-input_shape5] - assert False
-= 1 failed, 1933 passed, 22 skipped, 39 deselected, 12 xfailed, 566 warnings in 72.65s (0:01:12) =
-```
 ---
- pkgs/development/python-modules/nvidia-modelopt/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/ce/ceph/ceph.nix  | 2 ++
+ pkgs/by-name/ce/ceph/scope.nix | 3 ++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/nvidia-modelopt/default.nix b/pkgs/development/python-modules/nvidia-modelopt/default.nix
-index c802d08fd44f..8b72b3d38d40 100644
---- a/pkgs/development/python-modules/nvidia-modelopt/default.nix
-+++ b/pkgs/development/python-modules/nvidia-modelopt/default.nix
-@@ -218,6 +218,7 @@ buildPythonPackage (finalAttrs: {
-   disabledTests = [
-     "test_no_quant"
-     "test_weight_fake_quant_per_tensor"
-+    "test_weight_fake_quant_per_channel"
-   ];
- 
-   disabledTestPaths = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+diff --git a/pkgs/by-name/ce/ceph/ceph.nix b/pkgs/by-name/ce/ceph/ceph.nix
+index c39c3db73072..a6ee42ac98a5 100644
+--- a/pkgs/by-name/ce/ceph/ceph.nix
++++ b/pkgs/by-name/ce/ceph/ceph.nix
+@@ -26,6 +26,7 @@
+   arrow-cpp,
+   babeltrace,
+   ceph-boost,
++  ceph-boost-python,
+   bzip2,
+   cryptsetup,
+   cunit,
+@@ -178,6 +179,7 @@ stdenv.mkDerivation {
+       arrow-cpp
+       babeltrace
+       ceph-boost
++      ceph-boost-python
+       bzip2
+       # Adding `ceph-python-env` here adds the env's `site-packages` to `PYTHONPATH` during the build.
+       # This is important, otherwise the build system may not find the Python deps and then
+diff --git a/pkgs/by-name/ce/ceph/scope.nix b/pkgs/by-name/ce/ceph/scope.nix
+index 563e9a2733a7..0b6c59910953 100644
+--- a/pkgs/by-name/ce/ceph/scope.nix
++++ b/pkgs/by-name/ce/ceph/scope.nix
+@@ -14,7 +14,8 @@ lib.makeScope pkgs.newScope (self: {
+   #   and default to that.
+   # * The version that Ceph downloads if `-DWITH_SYSTEM_BOOST:BOOL=ON` is not given
+   #   is declared in `cmake/modules/BuildBoost.cmake` line `set(boost_version ...)`.
+-  ceph-boost = self.callPackage (
++  ceph-boost = self.callPackage ({ boost187 }: boost187) { };
++  ceph-boost-python = self.callPackage (
+     { boost187, ceph-python }:
+     boost187.override {
+       enablePython = true;
