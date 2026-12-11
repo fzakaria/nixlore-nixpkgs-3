@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-container-toolkit: 1.20.2 -> 1.20.3
-Date: Mon, 14 Dec 2026 23:29:57 +0000
-Message-ID: <602560.patch.0a9ab014610f@nixpkgs.nixlore.dev>
-In-Reply-To: <602560@nixpkgs.nixlore.dev>
-References: <602560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord-phoenix{,-canary,-development,-ptb,-stable}: init
+Date: Fri, 11 Dec 2026 11:40:46 +0000
+Message-ID: <600743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602560/commits/0a9ab014610f411171967ba6f6c956b4c981d054
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211114046.QKrAhzU0Hh_UpPmIzkdmjPkkKn2pPxDnj2GfoSgFhj4@z>
+
+Continuation of: https://github.com/NixOS/nixpkgs/pull/599792
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/nv/nvidia-container-toolkit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/nv/nvidia-container-toolkit/package.nix b/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
-index c6560dbc7b6a..7aa3db6d400c 100644
---- a/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
-+++ b/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
-@@ -12,7 +12,7 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "nvidia-container-toolkit";
--  version = "1.20.2";
-+  version = "1.20.3";
- 
-   __structuredAttrs = true;
- 
-@@ -20,7 +20,7 @@ buildGoModule (finalAttrs: {
-     owner = "NVIDIA";
-     repo = "nvidia-container-toolkit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/aiDppChkLJwt8uEkpdatCjN30K9uuxFdX5KZMRGO70=";
-+    hash = "sha256-CJ6mTdzf837/5WmUWe1Z1UR2pAEUf0ckN5THa11SMlY=";
-   };
- 
-   outputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/600743
+base-commit: 4ff744ffbf5fd38975f48773e0830365847eaa71
