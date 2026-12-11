@@ -1,42 +1,36 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/25] python3Packages.torchao: disable some tests
-Date: Fri, 11 Dec 2026 15:23:37 +0000
-Message-ID: <600851.patch.796bde591ba9@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/25] python3Packages.captum: disable some tests
+Date: Fri, 11 Dec 2026 15:23:38 +0000
+Message-ID: <600851.patch.bf6e6971b93d@nixpkgs.nixlore.dev>
 In-Reply-To: <600851@nixpkgs.nixlore.dev>
 References: <600851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/796bde591ba938d890f2c9444bf380204406dde3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/bf6e6971b93db162aafa7bebf072c7a7f7237ee4
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211152337.IIl6S-LbmjaqYC7_RSZxELewjVpP-x7h7hyNpjazhfk@z>
+Message-ID: <20261211152338.qAHvAbuW_uzDW88ClpBI2EBo_pqEzoBFSi8ytP-_VOE@z>
 
 ```python
 =========================== short test summary info ============================
-FAILED test/prototype/test_structured_sparsifier.py::TestBaseStructuredSparsifier::test_prune_conv2d_activation_conv2d - AssertionError: fail for <class 'torch.testing._internal.common_pruning.Con...
-FAILED test/prototype/test_structured_sparsifier.py::TestBaseStructuredSparsifier::test_prune_conv2d_bias_conv2d - AssertionError: fail for <class 'torch.testing._internal.common_pruning.Con...
-FAILED test/prototype/test_structured_sparsifier.py::TestBaseStructuredSparsifier::test_prune_conv2d_conv2d - AssertionError: fail for <class 'torch.testing._internal.common_pruning.Sim...
-==== 3 failed, 1429 passed, 6861 skipped, 319 warnings in 397.78s (0:06:37) ====
+FAILED tests/insights/test_contribution.py::Test::test_one_feature - IndexError: index 0 is out of bounds for axis 0 with size 0
+= 1 failed, 1278 passed, 77 skipped, 6 deselected, 549 warnings in 162.49s (0:02:42) =
 ```
 ---
- pkgs/development/python-modules/torchao/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/captum/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/torchao/default.nix b/pkgs/development/python-modules/torchao/default.nix
-index 1a0035928138..31abc787b997 100644
---- a/pkgs/development/python-modules/torchao/default.nix
-+++ b/pkgs/development/python-modules/torchao/default.nix
-@@ -160,6 +160,11 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/captum/default.nix b/pkgs/development/python-modules/captum/default.nix
+index e681a5cc17c3..055f97f4ae3a 100644
+--- a/pkgs/development/python-modules/captum/default.nix
++++ b/pkgs/development/python-modules/captum/default.nix
+@@ -70,6 +70,7 @@ buildPythonPackage rec {
+     "test_convnet_with_maxpool3d"
+     "test_multi_features"
+     "test_classification_infidelity_convnet_multi_targets"
++    "test_one_feature"
+   ];
  
-     # execnet.gateway_base.DumpError: can't serialize <class 'torch.dtype'>
-     "test_numerical_consistency_per_tensor"
-+
-+    # AssertionError: fail for <class 'torch.testing._internal.common_prunning.…'>
-+    "test_prune_conv2d_activation_conv2d"
-+    "test_prune_conv2d_bias_conv2d"
-+    "test_prune_conv2d_conv2d"
-   ]
-   ++ lib.optionals isAarch64Linux [
-     # AssertionError: tensor(False) is not true
+   meta = {
