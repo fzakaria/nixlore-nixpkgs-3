@@ -1,38 +1,30 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] python3Packages.rdkit: add pkgs.boost
-Date: Fri, 11 Dec 2026 15:23:26 +0000
-Message-ID: <600851.patch.ed02f15df91e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] python3Packages.ndcurves: update cmake / boost::python
+Date: Fri, 11 Dec 2026 15:23:27 +0000
+Message-ID: <600851.patch.ddbf9ba6ae5b@nixpkgs.nixlore.dev>
 In-Reply-To: <600851@nixpkgs.nixlore.dev>
 References: <600851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/ed02f15df91ee14bcd35e57307f523056ea27e7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/ddbf9ba6ae5b8b045a422392f7f0110b7d90c0bb
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rdkit/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/nd/ndcurves/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/rdkit/default.nix b/pkgs/development/python-modules/rdkit/default.nix
-index 414b63f258f8..3529b5713383 100644
---- a/pkgs/development/python-modules/rdkit/default.nix
-+++ b/pkgs/development/python-modules/rdkit/default.nix
-@@ -17,6 +17,7 @@
-   numpy,
-   pandas,
-   pillow,
-+  pkgs,
- }:
- let
-   external = {
-@@ -138,6 +139,7 @@ buildPythonPackage rec {
-     coordgenlibs
-     eigen
-     maeparser
-+    pkgs.boost
-   ];
- 
-   dependencies = [
+diff --git a/pkgs/by-name/nd/ndcurves/package.nix b/pkgs/by-name/nd/ndcurves/package.nix
+index d4bb2d67e682..e5d619362939 100644
+--- a/pkgs/by-name/nd/ndcurves/package.nix
++++ b/pkgs/by-name/nd/ndcurves/package.nix
+@@ -48,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ [
+       (lib.cmakeBool "BUILD_PYTHON_INTERFACE" pythonSupport)
+       (lib.cmakeBool "CURVES_WITH_PINOCCHIO_SUPPORT" true)
++      (lib.cmakeFeature "CMAKE_POLICY_DEFAULT_CMP0167" "NEW") # dont use FindBoost.cmake
+     ]
+     ++ lib.optional stdenv.hostPlatform.isAarch64 (
+       lib.cmakeFeature "CMAKE_CTEST_ARGUMENTS" "--exclude-regex;'curves_tests|python-curves'"
