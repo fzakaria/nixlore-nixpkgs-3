@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python3Packages.pytest-unmagic: fix for pytest 9.2 (#602045)
-Date: Sat, 12 Dec 2026 15:19:42 +0000
-Message-ID: <601400.patch.aed398f0b3c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] Merge master into staging-next
+Date: Sat, 12 Dec 2026 15:19:43 +0000
+Message-ID: <601400.patch.cd2b78b7c341@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/aed398f0b3c82a9f85536ec54fd19aa38012cb89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/cd2b78b7c3411f833eb6a1fe80097cad777bacf2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151942.nV8marxi1UgEqAUk5oNhah94vLwznybN70DHAstuK-Q@z>
+Message-ID: <20261212151943.SciNgsQ4fnY0-jSi0_tmVIFTU_2KnB9MRrpvzM0Vd6I@z>
 
-[nixlore: commit aed398f0b3c82a9f85536ec54fd19aa38012cb89 is a merge and has no patch of its own.]
+[nixlore: commit cd2b78b7c3411f833eb6a1fe80097cad777bacf2 is a merge and has no patch of its own.]
