@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] ghc: use ld.bfd instead of gold (#595942)
-Date: Sat, 12 Dec 2026 15:19:55 +0000
-Message-ID: <601400.patch.d798957942cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] libgcrypt: 1.12.4 -> 1.12.5 (#599830)
+Date: Sat, 12 Dec 2026 15:19:56 +0000
+Message-ID: <601400.patch.3eb3fc5d6e6f@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d798957942cf92b78b63216d6af965f7accb9489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/3eb3fc5d6e6fb5dec9ad5dce0ccf56f42db427b3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151955.pL44ez9kNtuRo72Pte18PjXNCCfG_2gNe-7WFUn1yDo@z>
+Message-ID: <20261212151956.j2Vq5aR1bxQAd7i6afx4jOgE-5GwQQKZ_9U4Gs8mmcw@z>
 
-[nixlore: commit d798957942cf92b78b63216d6af965f7accb9489 is a merge and has no patch of its own.]
+[nixlore: commit 3eb3fc5d6e6fb5dec9ad5dce0ccf56f42db427b3 is a merge and has no patch of its own.]
