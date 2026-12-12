@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.httpx2: 2.16.2 -> 2.18.1 (#599541)
-Date: Sat, 12 Dec 2026 15:19:27 +0000
-Message-ID: <601400.patch.727eca9bb3a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] nixos-test-driver: fix version in pyproject.toml (#599710)
+Date: Sat, 12 Dec 2026 15:19:28 +0000
+Message-ID: <601400.patch.9324e278f079@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/727eca9bb3a43a861aba1a3baeac7ca7d4a3aa2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/9324e278f0792ff0af456fab10a8f2ce45b620ec
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151927.YcLsZMVHlFTunQGmyz3ekslZXKQH_YDYFDgd6_YbbPY@z>
+Message-ID: <20261212151928.8vSRwLcNwpu3R45thxFrqn5GaEDc-3aaVmhgspW58A0@z>
 
-[nixlore: commit 727eca9bb3a43a861aba1a3baeac7ca7d4a3aa2a is a merge and has no patch of its own.]
+[nixlore: commit 9324e278f0792ff0af456fab10a8f2ce45b620ec is a merge and has no patch of its own.]
