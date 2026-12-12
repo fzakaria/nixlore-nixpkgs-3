@@ -1,33 +1,31 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victorialogs: 1.55.0 -> 1.56.0
-Date: Mon, 14 Dec 2026 18:06:16 +0000
-Message-ID: <602413.c7708959103@nixpkgs.nixlore.dev>
-In-Reply-To: <602413@nixpkgs.nixlore.dev>
-References: <602413@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-12
+Date: Sat, 12 Dec 2026 15:19:12 +0000
+Message-ID: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602413#issuecomment-7708959103
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151912.N9iXXqBZBGwtLLVUTqkcLqwbeIzsHOcXUmBaIvTa3oo@z>
 
-## `nixpkgs-review` result
+##### Helpful links
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
 
-Command: `nixpkgs-review pr 602413 --additional-package victorialogs.tests`
-Commit: `e2e06e56ccbf49b85fda920e9db558b78e2caed0`
+##### Important breakages
+_nothing so far :-)_
 
 ---
-### `x86_64-linux`
-
-  ✅ 2 tests built:
-
-- victorialogs.tests.local-write
-- victorialogs.tests.remote-write-with-vlagent
-
-  ✅ 2 packages built:
-
-- vlagent
-- victorialogs
+GitHub: https://github.com/NixOS/nixpkgs/pull/601400
+base-commit: 27f6b6e35c1c8c54b4b0cb7194484e7696ff0173
