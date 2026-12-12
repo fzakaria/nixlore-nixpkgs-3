@@ -1,17 +1,31 @@
-From: "aksiksi" <aksiksi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-network-connectivity: 2.19.0 -> 2.20.0
-Date: Thu, 17 Dec 2026 14:01:56 +0000
-Message-ID: <603587.r6392779211@nixpkgs.nixlore.dev>
-In-Reply-To: <603587@nixpkgs.nixlore.dev>
-References: <603587@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-12
+Date: Sat, 12 Dec 2026 15:19:12 +0000
+Message-ID: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603587#pullrequestreview-6392779211
-X-GitHub-Login: aksiksi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151912.qEe3NLjSgWviXUnv8OQnhJ_vuGYIIP_crLFDxMV9YjI@z>
 
-Approved.
+##### Helpful links
 
-Reviewed-by: aksiksi <aksiksi@users.noreply.github.com>
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601400
+base-commit: a2a5f88296450b65b496dc2ca9ba66f87e09f289
