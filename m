@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_7_4: init at 7.4
-Date: Mon, 21 Dec 2026 10:15:22 +0000
-Message-ID: <605308.c7908787955@nixpkgs.nixlore.dev>
-In-Reply-To: <605308@nixpkgs.nixlore.dev>
-References: <605308@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-12
+Date: Sat, 12 Dec 2026 15:19:12 +0000
+Message-ID: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605308#issuecomment-7908787955
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151912.dKE-KGouWnZF4F74Hl2nLJ3iylr5WXU80xzvQY6ozb0@z>
 
-Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
+##### Helpful links
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.11
-git worktree add -d .worktree/backport-605308-to-release-26.11 origin/release-26.11
-cd .worktree/backport-605308-to-release-26.11
-git switch --create backport-605308-to-release-26.11
-git cherry-pick -x 79bb6a76346fe47f006b40b01932b14d6b23f839
-```
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601400
+base-commit: 7beafaa6ea47239de3344326053a8e4208d1c327
