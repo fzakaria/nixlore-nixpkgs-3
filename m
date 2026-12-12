@@ -1,54 +1,175 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vault-tasks: 0.13.0 -> 2.0.4, rename to vault-tasks-tui
-Date: Sat, 12 Dec 2026 14:57:08 +0000
-Message-ID: <601388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vault-tasks: 0.13.0 -> 2.0.4, rename to vault-tasks-tui
+Date: Sat, 12 Dec 2026 14:57:09 +0000
+Message-ID: <601388.patch.0b82b53b8bf5@nixpkgs.nixlore.dev>
+In-Reply-To: <601388@nixpkgs.nixlore.dev>
+References: <601388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601388/commits/0b82b53b8bf50a1227f3767cafba56c7c7b64a59
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212145708.Z_Kxq26i3asm-zYkGKTd84v8l1GmTLs4wCK0MpbNwfc@z>
-
-fixes the hydra build issue
-
-the rename matches the new upstream name
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601388
-base-commit: 237243f9ec85d7912548d6419127433a1f81afc8
+ pkgs/by-name/va/vault-tasks-tui/package.nix | 65 +++++++++++++++++++++
+ pkgs/by-name/va/vault-tasks/package.nix     | 64 --------------------
+ pkgs/top-level/aliases.nix                  |  1 +
+ 3 files changed, 66 insertions(+), 64 deletions(-)
+ create mode 100644 pkgs/by-name/va/vault-tasks-tui/package.nix
+ delete mode 100644 pkgs/by-name/va/vault-tasks/package.nix
+
+diff --git a/pkgs/by-name/va/vault-tasks-tui/package.nix b/pkgs/by-name/va/vault-tasks-tui/package.nix
+new file mode 100644
+index 000000000000..829c78516404
+--- /dev/null
++++ b/pkgs/by-name/va/vault-tasks-tui/package.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  stdenv,
++  buildPackages,
++  installShellFiles,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "vault-tasks-tui";
++  version = "2.0.4";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "louis-thevenet";
++    repo = "vault-tasks";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-pDDhrF3HXr+jaC8+ZutXYtY4wDbZv2i400Y54mKhXCs=";
++  };
++
++  cargoHash = "sha256-DpSFP5tt3dWpGK0Cdz3Xy9QcQU258RieDXb0DNGrqTI=";
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  postInstall = ''
++    install -Dm444 desktop/vault-tasks-tui.desktop -t $out/share/applications
++  ''
++  + (
++    let
++      vault-tasks-tui =
++        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
++          placeholder "out"
++        else
++          buildPackages.vault-tasks-tui;
++    in
++    ''
++      # vault-tasks-tui tries to load a config file from ~/.config/ before generating completions
++      export HOME="$(mktemp -d)"
++
++      installShellCompletion --cmd vault-tasks-tui \
++        --bash <(${vault-tasks-tui}/bin/vault-tasks-tui generate-completions bash) \
++        --fish <(${vault-tasks-tui}/bin/vault-tasks-tui generate-completions fish) \
++        --zsh <(${vault-tasks-tui}/bin/vault-tasks-tui generate-completions zsh)
++    ''
++  );
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "TUI Markdown Task Manager";
++    longDescription = ''
++      vault-tasks-tui is a TUI Markdown task manager.
++      It will parse any Markdown file or vault and display the tasks it contains.
++    '';
++    homepage = "https://github.com/louis-thevenet/vault-tasks";
++    license = lib.licenses.mit;
++    mainProgram = "vault-tasks-tui";
++    maintainers = with lib.maintainers; [ louis-thevenet ];
++  };
++})
+diff --git a/pkgs/by-name/va/vault-tasks/package.nix b/pkgs/by-name/va/vault-tasks/package.nix
+deleted file mode 100644
+index 3fbe4a5a4533..000000000000
+--- a/pkgs/by-name/va/vault-tasks/package.nix
++++ /dev/null
+@@ -1,64 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  rustPlatform,
+-  stdenv,
+-  buildPackages,
+-  installShellFiles,
+-  nix-update-script,
+-}:
+-let
+-  version = "0.13.0";
+-in
+-rustPlatform.buildRustPackage {
+-  pname = "vault-tasks";
+-  inherit version;
+-  src = fetchFromGitHub {
+-    owner = "louis-thevenet";
+-    repo = "vault-tasks";
+-    rev = "v${version}";
+-    hash = "sha256-XWeY2l82n51O4/LKPOJZOXf7PCRPOUshFg832iDvmuA=";
+-  };
+-
+-  cargoHash = "sha256-znc2oKpovsXyrUhKvBVMorv7yWM39xNgaNDiq/5I6Dg=";
+-
+-  nativeBuildInputs = [
+-    installShellFiles
+-  ];
+-
+-  postInstall = ''
+-    install -Dm444 desktop/vault-tasks.desktop -t $out/share/applications
+-  ''
+-  + (
+-    let
+-      vault-tasks =
+-        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
+-          placeholder "out"
+-        else
+-          buildPackages.vault-tasks;
+-    in
+-    ''
+-      # vault-tasks tries to load a config file from ~/.config/ before generating completions
+-      export HOME="$(mktemp -d)"
+-
+-      installShellCompletion --cmd vault-tasks \
+-        --bash <(${vault-tasks}/bin/vault-tasks generate-completions bash) \
+-        --fish <(${vault-tasks}/bin/vault-tasks generate-completions fish) \
+-        --zsh <(${vault-tasks}/bin/vault-tasks generate-completions zsh)
+-    ''
+-  );
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    description = "TUI Markdown Task Manager";
+-    longDescription = ''
+-      vault-tasks is a TUI Markdown task manager.
+-      It will parse any Markdown file or vault and display the tasks it contains.
+-    '';
+-    homepage = "https://github.com/louis-thevenet/vault-tasks";
+-    license = lib.licenses.mit;
+-    mainProgram = "vault-tasks";
+-    maintainers = with lib.maintainers; [ louis-thevenet ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 0bf5f0d06879..a9accc82856f 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2942,6 +2942,7 @@ mapAliases {
+   varnish80Packages = throw "varnish 8.0 is EOL. Please upgrade to 'vinyl-cache_9'."; # Added 2026-10-13
+   varnish = throw "varnish 8.0 is EOL. Please upgrade to 'vinyl-cache_9'."; # Added 2026-10-13
+   varnishPackages = throw "varnish 8.0 is EOL. Please upgrade to 'vinyl-cache_9'."; # Added 2026-10-13
++  vault-tasks = warnAlias "'vault-tasks' has been renamed to 'vault-tasks-tui'" vault-tasks-tui; # Added 2026-12-26
+   vaults = throw "'vaults' has been removed as it depends on 'fuse2', which is deprecated and no longer available in Nixpkgs."; # Added 2026-07-12
+   vaultwarden-vault = throw "'vaultwarden-vault' has been renamed to/replaced by 'vaultwarden.webvault'"; # Converted to throw 2025-10-27
+   vazir-fonts = throw "'vazir-fonts' has been renamed to 'vazirmatn'"; # Added 2026-06-15
