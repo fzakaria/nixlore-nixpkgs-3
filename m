@@ -1,39 +1,33 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python3Packages.whoosh-compat: ignore tests that broke with tantivy 0.27.0
-Date: Sat, 12 Dec 2026 15:20:46 +0000
-Message-ID: <601400.patch.71e215a8e4b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python3Packages.icalevents: unpin python-dateutil
+Date: Sat, 12 Dec 2026 15:20:47 +0000
+Message-ID: <601400.patch.bcda24313e28@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/71e215a8e4b2c0edf94cb889e452df4b9aaf0a09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/bcda24313e28f6ec4c3000946ce9d03d2fa35761
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/whoosh-compat/default.nix           | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/python-modules/icalevents/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/whoosh-compat/default.nix b/pkgs/development/python-modules/whoosh-compat/default.nix
-index 8f612898d8fe..81b1a51a9fc6 100644
---- a/pkgs/development/python-modules/whoosh-compat/default.nix
-+++ b/pkgs/development/python-modules/whoosh-compat/default.nix
-@@ -39,6 +39,16 @@ buildPythonPackage (finalAttrs: {
-   ]
-   ++ finalAttrs.passthru.optional-dependencies.tantivy;
+diff --git a/pkgs/development/python-modules/icalevents/default.nix b/pkgs/development/python-modules/icalevents/default.nix
+index 073ed071d9f7..22a80caa66cd 100644
+--- a/pkgs/development/python-modules/icalevents/default.nix
++++ b/pkgs/development/python-modules/icalevents/default.nix
+@@ -37,6 +37,10 @@ buildPythonPackage rec {
+     poetry-core
+   ];
  
-+  disabledTests = [
-+    # Tests do not account for json subpath support, yet
-+    "quote-and-backslash-round-trip"
-+    "test_json_subpath_multitoken_and"
-+    "test_json_subpath_parse_query_fallback_honors_multitoken_and_or"
-+    "test_json_subpath_phrase_fallback_slop_is_silently_ignored"
-+    "test_json_subpath_phrase_fallback_ignores_multitoken"
-+    "test_json_subpath_phrase_slop_and_multitoken"
++  pythonRelaxDeps = [
++    "python-dateutil"
 +  ];
 +
-   pythonImportsCheck = [ "whoosh_compat" ];
- 
-   meta = {
+   dependencies = [
+     icalendar
+     python-dateutil
