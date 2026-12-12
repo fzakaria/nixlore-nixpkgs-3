@@ -1,44 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] lerc: 4.3.0 -> 4.3.1
-Date: Sat, 12 Dec 2026 15:19:52 +0000
-Message-ID: <601400.patch.cb2ffb56494d@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python3Packages.idna: 3.20 -> 3.21
+Date: Sat, 12 Dec 2026 15:19:53 +0000
+Message-ID: <601400.patch.9973c9bca13b@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/cb2ffb56494d0d510deb29977bb27ffe459db394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/9973c9bca13bbb948563847d22964018143f8eff
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151952.BkPGOzVgI73Ai00cIkZWE30D8lny3YCuT2UIz7tx_GU@z>
+Message-ID: <20261212151953.IWCktMdQStXg4XYFATDMVDdvyeVCALIulEW6xzd4gb4@z>
 
-Diff: https://github.com/esri/lerc/compare/v4.3.0...v4.3.1
+Diff: https://github.com/kjd/idna/compare/v3.20...v3.21
 
-Changelog: https://github.com/Esri/lerc/blob/v4.3.1/CHANGELOG.md
+Changelog: https://github.com/kjd/idna/blob/v3.21/HISTORY.md
 ---
- pkgs/by-name/le/lerc/package.nix | 4 ++--
+ pkgs/development/python-modules/idna/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/le/lerc/package.nix b/pkgs/by-name/le/lerc/package.nix
-index 2faf809da3f8..3bbde25ad57a 100644
---- a/pkgs/by-name/le/lerc/package.nix
-+++ b/pkgs/by-name/le/lerc/package.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/idna/default.nix b/pkgs/development/python-modules/idna/default.nix
+index 6f665a2b3a67..e1faebaf473b 100644
+--- a/pkgs/development/python-modules/idna/default.nix
++++ b/pkgs/development/python-modules/idna/default.nix
+@@ -9,14 +9,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lerc";
--  version = "4.3.0";
-+  version = "4.3.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "idna";
+-  version = "3.20";
++  version = "3.21";
+   pyproject = true;
  
-   outputs = [
-     "out"
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "esri";
-     repo = "lerc";
+   src = fetchFromGitHub {
+     owner = "kjd";
+     repo = "idna";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-ClrsgFGJCYDQD3Aorjqa+THiN+UPzrR+SomOqButX8Q=";
-+    hash = "sha256-GX6pgwlUaahm2WbTftb2KWr9EexXtsOcFYcPw23C3io=";
+-    hash = "sha256-RLwFtWOxsf0s1DI5sdwYY/DuXbhyADqAbp0arREIc30=";
++    hash = "sha256-gv9O1tdyY9u0+bLqdMPdeMJhO2iw+4vwZbaQAk9EBxI=";
    };
  
-   # Required to get the freebsd-ports patch to apply.
+   build-system = [ flit-core ];
