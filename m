@@ -1,15 +1,16 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] cargo-nextest: use cargo features to disable dtrace on darwin
-Date: Tue, 15 Dec 2026 14:33:58 +0000
-Message-ID: <602410.merged.1797345238@nixpkgs.nixlore.dev>
-In-Reply-To: <602410@nixpkgs.nixlore.dev>
-References: <602410@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] cups: 2.4.20 -> 2.4.21 (#599600)
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.2e5a88fa462d@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602410
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/2e5a88fa462d31568003609da069467df5ab1cce
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.liiTBPjdQ9FPfpDGOnKWKVVwxIzaUQSDFLfEC4TFx0g@z>
 
-Merged into staging-next as b1f4234cb89fa7620df77c6d7b47a3ea0afdf798.
+[nixlore: commit 2e5a88fa462d31568003609da069467df5ab1cce is a merge and has no patch of its own.]
