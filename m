@@ -1,22 +1,37 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.args: drop
-Date: Mon, 14 Dec 2026 09:26:22 +0000
-Message-ID: <334535.rc4910701768@nixpkgs.nixlore.dev>
-In-Reply-To: <334535.patch.96bf17fd3276@nixpkgs.nixlore.dev>
-References: <334535@nixpkgs.nixlore.dev> <334535.patch.96bf17fd3276@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] libgcrypt: 1.12.4 -> 1.12.5
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.4a74d0e21ab4@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334535#discussion_r4910701768
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/4a74d0e21ab408cd9f0fc1e03a1bc8bf03ff5d9a
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.75FU3gNKOPH_7QYvJCm96xhGRrGW0DUkiyB9WVYC53w@z>
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -179,6 +179,7 @@ mapAliases {
->    class-doc = throw "'class-doc' has been removed as its no longer used and no longer updated '"; # Added 2026-11-18
->    class-registry = throw "'class-registry' has been renamed to/replaced by 'phx-class-registry'"; # Converted to throw 2025-10-29
->    cmd2_4 = cmd2; # added 2026-11-14
-> +  clint = throw "'clint' has been removed as the upstream repository was archived in 2024"; # added 2026-06-31
+---
+ pkgs/by-name/li/libgcrypt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-this probably should be updated
+diff --git a/pkgs/by-name/li/libgcrypt/package.nix b/pkgs/by-name/li/libgcrypt/package.nix
+index 0b3c35895961..cf9b7d147e9d 100644
+--- a/pkgs/by-name/li/libgcrypt/package.nix
++++ b/pkgs/by-name/li/libgcrypt/package.nix
+@@ -17,11 +17,11 @@ assert enableCapabilities -> stdenv.hostPlatform.isLinux;
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libgcrypt";
+-  version = "1.12.4";
++  version = "1.12.5";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/libgcrypt/libgcrypt-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-139o9Ih5UQ55ovZZd8zGiYF4HqCSPlvf+sKhk+o9Zg4=";
++    hash = "sha256-5E8wcb1mtrBreYKvQr7ygAGYT36iQPn6dLV1ICaGy90=";
+   };
+ 
+   outputs = [
