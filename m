@@ -9,7 +9,7 @@ X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212200519.KLtdLUMVW2dTcWFZbPcNpR70UjUU6APKq6P92_k8Rno@z>
+Message-ID: <20261212200519.YPj6zaiQMtyNWYmMmRzLljGpzUnGlG9bQU6971HS4ac@z>
 
 ## Summary
 
@@ -26,8 +26,8 @@ Message-ID: <20261212200519.KLtdLUMVW2dTcWFZbPcNpR70UjUU6APKq6P92_k8Rno@z>
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
