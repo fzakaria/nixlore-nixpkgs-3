@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] curlMinimal: 8.23.0 -> 8.24.0 (#599881)
-Date: Sat, 12 Dec 2026 15:20:42 +0000
-Message-ID: <601400.patch.75022d87ca1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] valkey: 9.2.0 -> 9.2.2 (#600047)
+Date: Sat, 12 Dec 2026 15:20:43 +0000
+Message-ID: <601400.patch.21c998dd3408@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/75022d87ca1b59efe4d7f6f9082eff9962ad79b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/21c998dd3408f9d25914222ee731918db7261a55
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152042.chb6M8S4rl-_pmTu3OnZQrQ-pNGfz6syk8NRzOqP3Ew@z>
+Message-ID: <20261212152043.z4rRBrhe5fjrF4UWqW5SqW1YTDXwjwxNQwMpiOZInjU@z>
 
-[nixlore: commit 75022d87ca1b59efe4d7f6f9082eff9962ad79b9 is a merge and has no patch of its own.]
+[nixlore: commit 21c998dd3408f9d25914222ee731918db7261a55 is a merge and has no patch of its own.]
