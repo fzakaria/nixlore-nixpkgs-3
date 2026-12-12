@@ -1,31 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-12
-Date: Sat, 12 Dec 2026 15:19:12 +0000
-Message-ID: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] nixos-test-driver: fix version in pyproject.toml (#599710)
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.9324e278f079@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/9324e278f0792ff0af456fab10a8f2ce45b620ec
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151912.xMiAZT1UxwMYvROsh2f3jg8E0880IlPOd-A3pg_f7SI@z>
+Message-ID: <20261212151913.ouAVxqVt_EIzD61uq0CcbWrGtM-EbDq3CLApkQBJO6Y@z>
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
-
-##### Important breakages
-_nothing so far :-)_
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/601400
-base-commit: 0c66cf4285292ac62bc5a4f2dc5b8a52ba7bc9eb
+[nixlore: commit 9324e278f0792ff0af456fab10a8f2ce45b620ec is a merge and has no patch of its own.]
