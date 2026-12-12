@@ -1,26 +1,21 @@
-From: "MunsMan" <MunsMan@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] martin: adding darwin support
-Date: Sun, 29 Nov 2026 09:34:11 +0000
-Message-ID: <594959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustup: 1.29.3 -> 1.29.4
+Date: Sat, 12 Dec 2026 19:03:01 +0000
+Message-ID: <601479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594959
-X-GitHub-Login: MunsMan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601479
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261129093411.c-4MTZHouSE0LqCmXXgjtFypxk8gpUyumdtQnSE4qCo@z>
+Message-ID: <20261212190301.twBpaiZh2fMbv6GQcDjwz39s9nht26oiQ8-95bY8G6E@z>
 
-Adding aarch64-darwin support to martin by adding support for darwin to maplibre-native backend.
+blog: https://blog.rust-lang.org/2026/12/17/Rustup-1.29.4/
+changelog: https://github.com/rust-lang/rustup/blob/1.29.4/CHANGELOG.md
+diff: https://github.com/rust-lang/rustup/compare/1.29.3...1.29.4
 
-I tried running martin.tests.withCheck on aarch64-darwin, though postgresql-test-hook is currently marked unsupported on Darwin.
-Running NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1 nix-build -A martin.tests.withCheck (with MARTIN_BIN set) passes all unit and integration tests, with 5 martin-e2e-tests (cache_control) tests failing with ReadyTimeout, likely due to the macOS build sandbox (not investigated further).
-
-Basic usage of martin on aarch64-darwin works.
-
-I used some AI for debugging the `maplibre-native`. Testing and verification are done completely manually.
-
-This PR is the update to #594311
+also fixes build on staging-next since tests there currently fail with cargo 1.100's build dir layout v2
 
 ## Things done
 
@@ -31,7 +26,7 @@ This PR is the update to #594311
   - [ ] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (x86_64-linux)
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -57,5 +52,5 @@ This PR is the update to #594311
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594959
+GitHub: https://github.com/NixOS/nixpkgs/pull/601479
 base-commit: b110632d8bb77c51adb0b78d317ce5c23e9a991a
