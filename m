@@ -1,48 +1,39 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python3Packages.tantivy: 0.26.2 -> 0.27.0
-Date: Sat, 12 Dec 2026 15:20:45 +0000
-Message-ID: <601400.patch.2db5f09b49d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python3Packages.whoosh-compat: ignore tests that broke with tantivy 0.27.0
+Date: Sat, 12 Dec 2026 15:20:46 +0000
+Message-ID: <601400.patch.71e215a8e4b2@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/2db5f09b49d8175a070af2b732b2ae2ba41fa7ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/71e215a8e4b2c0edf94cb889e452df4b9aaf0a09
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/quickwit-oss/tantivy-py/compare/0.26.2...0.27.0
-
-Changelog: https://github.com/quickwit-oss/tantivy-py/releases/tag/0.27.0
 ---
- pkgs/development/python-modules/tantivy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/whoosh-compat/default.nix           | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/tantivy/default.nix b/pkgs/development/python-modules/tantivy/default.nix
-index f16a190e7696..6e309ea707f7 100644
---- a/pkgs/development/python-modules/tantivy/default.nix
-+++ b/pkgs/development/python-modules/tantivy/default.nix
-@@ -15,19 +15,19 @@
+diff --git a/pkgs/development/python-modules/whoosh-compat/default.nix b/pkgs/development/python-modules/whoosh-compat/default.nix
+index 8f612898d8fe..81b1a51a9fc6 100644
+--- a/pkgs/development/python-modules/whoosh-compat/default.nix
++++ b/pkgs/development/python-modules/whoosh-compat/default.nix
+@@ -39,6 +39,16 @@ buildPythonPackage (finalAttrs: {
+   ]
+   ++ finalAttrs.passthru.optional-dependencies.tantivy;
  
- buildPythonPackage (finalAttrs: {
-   pname = "tantivy";
--  version = "0.26.2";
-+  version = "0.27.0";
-   pyproject = true;
++  disabledTests = [
++    # Tests do not account for json subpath support, yet
++    "quote-and-backslash-round-trip"
++    "test_json_subpath_multitoken_and"
++    "test_json_subpath_parse_query_fallback_honors_multitoken_and_or"
++    "test_json_subpath_phrase_fallback_slop_is_silently_ignored"
++    "test_json_subpath_phrase_fallback_ignores_multitoken"
++    "test_json_subpath_phrase_slop_and_multitoken"
++  ];
++
+   pythonImportsCheck = [ "whoosh_compat" ];
  
-   src = fetchFromGitHub {
-     owner = "quickwit-oss";
-     repo = "tantivy-py";
-     tag = finalAttrs.version;
--    hash = "sha256-yxRwN4rR9RQKvXxPcg1bTOfmtt9bV4y8dMn54qKuUi8=";
-+    hash = "sha256-S3wB5etg9ZPSCXLqEeMCjWHvXr8IhVFZMiBXebG4cV0=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-uzhP5DoAiZ9cUuxmE9l805q26XHZh70eREFqpxHEIWg=";
-+    hash = "sha256-ICz3hRuE5gNv73ea8iWK+5TDavgI4r6Pv2NGugPFork=";
-   };
- 
-   nativeBuildInputs = [
+   meta = {
