@@ -1,17 +1,62 @@
-From: "nanoyaki" <nanoyaki@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] shoko: 5.3.3 -> 6.0.1, associated changes
-Date: Fri, 01 Jan 2027 04:04:05 +0000
-Message-ID: <608900.c8272655592@nixpkgs.nixlore.dev>
-In-Reply-To: <608900@nixpkgs.nixlore.dev>
-References: <608900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nix-prefetch-torrent: init; nix-prefetch-script: add nix-prefetch-torrent
+Date: Sat, 12 Dec 2026 17:56:09 +0000
+Message-ID: <601444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608900#issuecomment-8272655592
-X-GitHub-Login: nanoyaki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212175609.EZl8jF5Y_VrbXXyEwY4ffCVmD6Eb0a7aCoxRE7L2f1Y@z>
 
-Please rename this PR to `shoko: 5.3.3 -> 6.0.1; shoko-webui: 2.5.9 -> 2.6.1; luarenamer: 5.10.1 -> 6.4.4+abstr.6.0.1` and merge 4a3587f0974e1d7340c9afb5d548c5ff89c62703 and f73cd113b513326680ecab6657a9c8bf39e5ac4e as well as 8ba4c7bd6291844a1bc7828eef462b7f6d099d79 and bd76bbacdb07a4e105fe3e685405baa07e6da7eb.
+Stdout was able to be piped to `jq`. I would post console outputs, but I didn’t want to download Linux ISO so I choose something smaller.
 
-Keep the description more concise next time, explaining the commits in detail is not necessary.
+Primary motivator is in the wake of potential legislation like the U.S.’s TRACE Act, I think we should start considering decentralized fetching more than we have been such that we aren’t forced to dox ourselves by using US-based platforms. \*looks around this Git forge\* Secondary motivator will be adding this as a fetcher type to Nixtamal, `pkgs.nixtamal`.
+
+For context I made the [nix-prefetch-darcs](https://github.com/NixOS/nixpkgs/pull/439865) & [nix-prefetch-pijul](https://github.com/NixOS/nixpkgs/pull/405600) scripts (+ improvements to both since) & borrows heavily from those scripts.
+
+What’s missing is that you can do like postFetch scripting & such; I didn’t want to think about that for this merge request.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601444
+base-commit: a72856cc38483756b23d4205aff1deceb1fcc82c
