@@ -1,50 +1,53 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miniupnpc: 2.3.3 -> 2.3.5
-Date: Sat, 12 Dec 2026 04:54:41 +0000
-Message-ID: <601164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miniupnpc: 2.3.3 -> 2.3.5
+Date: Sat, 12 Dec 2026 04:54:42 +0000
+Message-ID: <601164.patch.ee1749a53fe1@nixpkgs.nixlore.dev>
+In-Reply-To: <601164@nixpkgs.nixlore.dev>
+References: <601164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601164/commits/ee1749a53fe12ef608a327bd95478016b04868a5
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212045441.L_20HNCcSkHCbFkP2chcDN1CJMNBtHq1F_EOqr_TFXc@z>
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601164
-base-commit: 112f87b4e607d00c1e93b6119e8fc84ff4abc9a8
+ pkgs/by-name/mi/miniupnpc/package.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/mi/miniupnpc/package.nix b/pkgs/by-name/mi/miniupnpc/package.nix
+index 3a76e65a1bde..d1c6b5f715ac 100644
+--- a/pkgs/by-name/mi/miniupnpc/package.nix
++++ b/pkgs/by-name/mi/miniupnpc/package.nix
+@@ -11,27 +11,17 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "miniupnpc";
+-  version = "2.3.3";
++  version = "2.3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "miniupnp";
+     repo = "miniupnp";
+     tag = "miniupnpc_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
+-    hash = "sha256-8EWchUppW4H2kEUCGBXIk1meARJj2usKKO5gFYPoW3s=";
++    hash = "sha256-GbxRlYguf79AE1unfgPLGAXOgRbjL9h9h7rghyoBKc8=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/miniupnpc";
+ 
+-  patches = [
+-    # fix missing include
+-    # remove on next release
+-    (fetchpatch {
+-      url = "https://github.com/miniupnp/miniupnp/commit/e263ab6f56c382e10fed31347ec68095d691a0e8.patch";
+-      hash = "sha256-PHqjruFOcsGT3rdFS/GD3wEvalCmoRY4BtIKFxCjKDw=";
+-      stripLen = 1;
+-    })
+-  ];
+-
+   strictDeps = true;
+   __structuredAttrs = true;
+ 
