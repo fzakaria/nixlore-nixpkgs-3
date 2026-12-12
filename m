@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] nixos/tests/printing-firefox-remote: init (#600500)
-Date: Sat, 12 Dec 2026 15:20:47 +0000
-Message-ID: <601400.patch.5c2325be1a14@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] xterm: 413 -> 414 (#600097)
+Date: Sat, 12 Dec 2026 15:20:48 +0000
+Message-ID: <601400.patch.77d8f4828451@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/5c2325be1a143a2a0a5375e599bfa5416d156a8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/77d8f48284514898ee8618d0dcbe986c2a79a1f9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152047.e1awMzNPEAeNZPkfEL-l87pcuAfyS32fGws_jO7K8MA@z>
+Message-ID: <20261212152048.As87dCZc92-pu6ZF0aHtUXnCrcZhqloTtxnI2D_7_HU@z>
 
-[nixlore: commit 5c2325be1a143a2a0a5375e599bfa5416d156a8f is a merge and has no patch of its own.]
+[nixlore: commit 77d8f48284514898ee8618d0dcbe986c2a79a1f9 is a merge and has no patch of its own.]
