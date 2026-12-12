@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] ghostscript: 10.08.0 -> 10.08.1 (#600250)
-Date: Sat, 12 Dec 2026 15:20:41 +0000
-Message-ID: <601400.patch.f877c599bdf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] Merge master into staging-next
+Date: Sat, 12 Dec 2026 15:20:42 +0000
+Message-ID: <601400.patch.1f3a7d52d6c4@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/f877c599bdf7c7e7e18efcbf0828d15c2c71ef2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/1f3a7d52d6c41b5a9a0a621161427d3027dae34b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f877c599bdf7c7e7e18efcbf0828d15c2c71ef2f is a merge and has no patch of its own.]
+[nixlore: commit 1f3a7d52d6c41b5a9a0a621161427d3027dae34b is a merge and has no patch of its own.]
