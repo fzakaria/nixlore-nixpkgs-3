@@ -1,16 +1,44 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] libaom: 3.15.2 -> 3.15.3 (#589197)
-Date: Sat, 12 Dec 2026 15:19:51 +0000
-Message-ID: <601400.patch.0266e26b14a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] lerc: 4.3.0 -> 4.3.1
+Date: Sat, 12 Dec 2026 15:19:52 +0000
+Message-ID: <601400.patch.cb2ffb56494d@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/0266e26b14a3c6cc231c22316a36e51182b3621e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/cb2ffb56494d0d510deb29977bb27ffe459db394
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151951.6DFso86PRTdnOGtBxgJY2NnvXaNQEecKjrwVVBXXUAg@z>
+Message-ID: <20261212151952.BkPGOzVgI73Ai00cIkZWE30D8lny3YCuT2UIz7tx_GU@z>
 
-[nixlore: commit 0266e26b14a3c6cc231c22316a36e51182b3621e is a merge and has no patch of its own.]
+Diff: https://github.com/esri/lerc/compare/v4.3.0...v4.3.1
+
+Changelog: https://github.com/Esri/lerc/blob/v4.3.1/CHANGELOG.md
+---
+ pkgs/by-name/le/lerc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/le/lerc/package.nix b/pkgs/by-name/le/lerc/package.nix
+index 2faf809da3f8..3bbde25ad57a 100644
+--- a/pkgs/by-name/le/lerc/package.nix
++++ b/pkgs/by-name/le/lerc/package.nix
+@@ -10,7 +10,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lerc";
+-  version = "4.3.0";
++  version = "4.3.1";
+ 
+   outputs = [
+     "out"
+@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "esri";
+     repo = "lerc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ClrsgFGJCYDQD3Aorjqa+THiN+UPzrR+SomOqButX8Q=";
++    hash = "sha256-GX6pgwlUaahm2WbTftb2KWr9EexXtsOcFYcPw23C3io=";
+   };
+ 
+   # Required to get the freebsd-ports patch to apply.
