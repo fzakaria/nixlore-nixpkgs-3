@@ -1,60 +1,104 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "nicknb" <nicknb@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] teamspeak6-client: 6.0.0-beta5.2 -> 6.0.0-beta5.3, fetch from Internet Archive
-Date: Sat, 12 Dec 2026 14:28:39 +0000
-Message-ID: <601375@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] teamspeak6-client: update update script to use Internet Archive
+Date: Sat, 12 Dec 2026 14:28:41 +0000
+Message-ID: <601375.patch.14cf7356a778@nixpkgs.nixlore.dev>
+In-Reply-To: <601375@nixpkgs.nixlore.dev>
+References: <601375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601375/commits/14cf7356a778be1a8aa3896616a3ae903e501195
 X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212142839.UGyi3jwa2PdGfnVavoA5W3Szjo7Q2cDFva2ac8mXFUE@z>
 
-Upstream likes to delete old versions from their download server quickly
-after a new one is released.
-
+The script uses an existing tarball snapshot from the IA if one is
+available. Otherwise, it uploads the current tarball itself.
 ---
+ pkgs/by-name/te/teamspeak6-client/update.sh | 67 +++++++++++++++++++--
+ 1 file changed, 61 insertions(+), 6 deletions(-)
 
-The current package fails to build because of this.
-
-Changelog: https://community.teamspeak.com/t/teamspeak-6-0-0-beta5-3-quality-of-life-hotfix/66024
-
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/601375
-base-commit: 1319ce1b1b5282da594397b2d3c4d6aa14321ee7
+diff --git a/pkgs/by-name/te/teamspeak6-client/update.sh b/pkgs/by-name/te/teamspeak6-client/update.sh
+index 28cc59325917..8a38283bbb68 100755
+--- a/pkgs/by-name/te/teamspeak6-client/update.sh
++++ b/pkgs/by-name/te/teamspeak6-client/update.sh
+@@ -1,13 +1,17 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell --pure -i bash -p bash curl cacert ripgrep nix nix-update git
++#!nix-shell --pure -i bash -p bash curl cacert common-updater-scripts gnugrep nix nix-update jq
+ set -euo pipefail
+ 
++download_url=$(
++    curl --fail --silent --show-error "https://teamspeak.com/en/downloads/#ts6client" |
++        grep -o 'https://files.teamspeak-services.com/pre_releases/client/.*/teamspeak-client.tar.xz' |
++        head -n1
++)
++
+ latest_version=$(
+-    curl https://teamspeak.com/en/downloads/#ts6client | \
+-    rg -o 'https://files.teamspeak-services.com/pre_releases/client/.*/teamspeak-client.tar.xz' | \
+-    head -n1 | \
+-    sed -n 's|.*/client/\(.*\)/teamspeak-client.tar.xz|\1|p'
++    sed -n 's|.*/client/\(.*\)/teamspeak-client.tar.xz|\1|p' <<< "$download_url"
+ )
++
+ current_version=$(nix eval --raw .#teamspeak6-client.version)
+ 
+ echo "latest  version: $latest_version"
+@@ -18,4 +22,55 @@ if [[ "$latest_version" == "$current_version" ]]; then
+     exit 0
+ fi
+ 
+-nix-update teamspeak6-client --version "$latest_version"
++get_latest_snapshot_url() {
++    local resp
++    resp=$(curl -L --fail --silent --show-error \
++        "https://archive.org/wayback/available?url=$1")
++
++    if ! jq -e '.archived_snapshots | has("closest")' <<< "$resp" > /dev/null ||
++       ! jq -e '.archived_snapshots.closest.available' <<< "$resp" > /dev/null; then
++        return 1
++    fi
++
++    snapshot_url=$(
++        jq -r '.archived_snapshots.closest.url' <<< "$resp" | sed 's|^http:|https:|'
++    )
++}
++
++upload_archive() {
++    echo "trying to upload $1 to the Internet Archive"
++
++    snapshot_url="$(curl -L --fail --silent --show-error --retry 5 \
++        --retry-delay 30 --retry-all-errors --retry-max-time 600 \
++        --max-time 600 -o /dev/null --write-out '%{url_effective}' \
++        "https://web.archive.org/save/$1")"
++
++    if [[ ! "$snapshot_url" =~ ^https://web.archive.org/web/.*$ ]]; then
++        echo "failed to upload $1 to the Internet Archive"
++        exit 1
++    fi
++
++    echo "successfully uploaded $1 to the Internet Archive"
++
++    local tries=20
++    for i in $(seq $tries); do
++        echo "waiting for the snapshot to become available for download ($i/$tries)"
++        if curl --head --fail --max-redirs 0 --silent -o /dev/null "$snapshot_url"; then
++            return 0
++        fi
++        sleep 30
++    done
++
++    echo "failed to fetch uploaded tarball back from the Internet Archive"
++    exit 1
++}
++
++if ! get_latest_snapshot_url "$download_url"; then
++    upload_archive "$download_url"
++fi
++
++hash=$(nix store prefetch-file --json --hash-type sha256 "$snapshot_url" | jq -r .hash)
++
++update-source-version teamspeak6-client "$latest_version" "$hash" "$snapshot_url"
++
++echo "updated to $latest_version"
