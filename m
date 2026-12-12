@@ -1,15 +1,16 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustls-ffi: v0.15.7 -> v0.15.8
-Date: Sun, 20 Dec 2026 21:14:34 +0000
-Message-ID: <604763.merged.1797801274@nixpkgs.nixlore.dev>
-In-Reply-To: <604763@nixpkgs.nixlore.dev>
-References: <604763@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.mistune: disable timing-sensitive tests (#597575)
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.ad83fe9b498f@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604763
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/ad83fe9b498fa14421052380a041f72dfb0b7687
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.aN9dg57yrz4R-ttpzwM7ddfdIT7u18U7v77aK0Rjm0E@z>
 
-Merged into master as 68fcfd7f9c6cd330c8a4c869c688ac66cdbca5f3.
+[nixlore: commit ad83fe9b498fa14421052380a041f72dfb0b7687 is a merge and has no patch of its own.]
