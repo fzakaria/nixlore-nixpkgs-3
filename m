@@ -1,15 +1,16 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: systemd-journal-gatewayd.socket exists but is invalid when services.journald.enableHttpGateway = false
-Date: Mon, 07 Dec 2026 22:20:24 +0000
-Message-ID: <62766.closed.1796682024@nixpkgs.nixlore.dev>
-In-Reply-To: <62766@nixpkgs.nixlore.dev>
-References: <62766@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] Merge staging-next into staging
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.fe8358cf67bc@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62766
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/fe8358cf67bcac2a08ff6020b9794fe992e5efae
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.3JxJLafgHJ1cdmljkpIwsXW-GPNK7hqTqwLW4Pp9dUA@z>
 
-Closed.
+[nixlore: commit fe8358cf67bcac2a08ff6020b9794fe992e5efae is a merge and has no patch of its own.]
