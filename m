@@ -1,34 +1,41 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] nettle_3: introduce top-level alias
-Date: Sat, 12 Dec 2026 15:19:31 +0000
-Message-ID: <601400.patch.e702ef8eee71@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] sequoia-wot: pin nettle_3
+Date: Sat, 12 Dec 2026 15:19:32 +0000
+Message-ID: <601400.patch.97f07cca48bd@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e702ef8eee71188f951a180b6d605c55ee2dbd22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/97f07cca48bd81b5ee19d09af8983f6b21c189c4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151931.gMGl952YE6rFUXAPGgewjzdEoRX2O5JIshLq2cZvRg0@z>
+Message-ID: <20261212151932.R3rLu7zl-yZf-Yi3w79PSx5VMR3yE-bwzPCc-FZ24vE@z>
 
 ---
- pkgs/top-level/all-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/se/sequoia-wot/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ed611ebcb855..18a47d3ae9b8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5743,8 +5743,9 @@ with pkgs;
-         stdenv = if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
-       };
+diff --git a/pkgs/by-name/se/sequoia-wot/package.nix b/pkgs/by-name/se/sequoia-wot/package.nix
+index a93d6d031ad5..5254931f5c1a 100644
+--- a/pkgs/by-name/se/sequoia-wot/package.nix
++++ b/pkgs/by-name/se/sequoia-wot/package.nix
+@@ -5,7 +5,7 @@
+   fetchFromGitLab,
+   installShellFiles,
+   pkg-config,
+-  nettle,
++  nettle_3,
+   openssl,
+   sqlite,
+   gnupg,
+@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     sqlite
+   ]
+   ++ lib.optionals (!stdenv.targetPlatform.isWindows) [
+-    nettle
++    nettle_3
+   ];
  
--  nettle = import ../development/libraries/nettle { inherit callPackage fetchurl; };
-+  nettle_3 = import ../development/libraries/nettle { inherit callPackage fetchurl; };
-   nettle_4 = import ../development/libraries/nettle/4.nix { inherit callPackage fetchurl; };
-+  nettle = nettle_3;
- 
-   libnghttp2 = nghttp2.lib;
- 
+   buildFeatures = [
