@@ -1,26 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/programs/kopia: init
-Date: Wed, 23 Dec 2026 06:37:29 +0000
-Message-ID: <516018.r6474478796@nixpkgs.nixlore.dev>
-In-Reply-To: <516018@nixpkgs.nixlore.dev>
-References: <516018@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.pyotp: 2.12.4 -> 2.12.5 (#601145)
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.84c35b47c5d6@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516018#pullrequestreview-6474478796
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/84c35b47c5d6b68ac92085f65dc3168490870951
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.6z0pJxmV8X4EobO5lhrmLg3a0SHdBaV1jgD100VfXxI@z>
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+[nixlore: commit 84c35b47c5d6b68ac92085f65dc3168490870951 is a merge and has no patch of its own.]
