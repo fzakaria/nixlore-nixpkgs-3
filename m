@@ -1,57 +1,43 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python3Packages.mcp_1: 1.29.0 -> 1.30.0, pin pytest 9.1
-Date: Sat, 12 Dec 2026 15:19:51 +0000
-Message-ID: <601400.patch.20240334386d@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python3Packages.langsmith: skip some more broken tests
+Date: Sat, 12 Dec 2026 15:19:52 +0000
+Message-ID: <601400.patch.4c53cd2c739e@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/20240334386d0c74068e04d14917afc27215fe4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/4c53cd2c739e98cb15beac6092c17e28f22f27dc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151951.TBAyhs8PUO4yr1KZ-cQmDl6u-nOe8d8ydTR2OGzuJOU@z>
+Message-ID: <20261212151952.z5owjPgzXO5JI_fZJ-KdTTl8PrXjn6cGts6SdIvAxTA@z>
 
-Tests don't even start with latest pytest, 1.29.0 is also broken with latest pydantic.
 ---
- pkgs/development/python-modules/mcp/1.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/langsmith/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/mcp/1.nix b/pkgs/development/python-modules/mcp/1.nix
-index a168b6cc90c4..ff9ada26dd67 100644
---- a/pkgs/development/python-modules/mcp/1.nix
-+++ b/pkgs/development/python-modules/mcp/1.nix
-@@ -36,20 +36,20 @@
-   pytest-asyncio,
-   pytest-examples,
-   pytest-xdist,
--  pytestCheckHook,
-+  pytest9_1CheckHook,
-   requests,
- }:
+diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
+index db3c417f3486..833905478bc7 100644
+--- a/pkgs/development/python-modules/langsmith/default.nix
++++ b/pkgs/development/python-modules/langsmith/default.nix
+@@ -117,6 +117,9 @@ buildPythonPackage (finalAttrs: {
  
- buildPythonPackage (finalAttrs: {
-   pname = "mcp";
--  version = "1.29.0";
-+  version = "1.30.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "modelcontextprotocol";
-     repo = "python-sdk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lRlj5RT/R5zrYL5XpdQR2l9t99G94WTsubN0gSQekMc=";
-+    hash = "sha256-EkmTqsK+vBJcURuwFkhtNJMFgtzgw/7Cd+Fpav4P/ko=";
-   };
- 
-   # time.sleep(0.1) feels a bit optimistic and it has been flaky whilst
-@@ -103,7 +103,7 @@ buildPythonPackage (finalAttrs: {
-     pytest-asyncio
-     pytest-examples
-     pytest-xdist
--    pytestCheckHook
-+    pytest9_1CheckHook
-     requests
+     # "Invalid http_client" argument
+     "test_session_write_uses_v1"
++
++    # broken with latest opentelemetry-sdk
++    "test_default_size_audio_fits_one_otlp_request"
    ]
-   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # flaky (timing sensitive)
+@@ -145,6 +148,9 @@ buildPythonPackage (finalAttrs: {
+ 
+     # fragile: fails on schema changes in anthropic api
+     "tests/unit_tests/wrappers/test_openai_agents_api.py"
++
++    # broken with latest httpx2
++    "tests/unit_tests/test_async_client.py"
+   ];
+ 
+   pythonImportsCheck = [ "langsmith" ];
