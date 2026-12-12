@@ -1,31 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-12
-Date: Sat, 12 Dec 2026 15:19:12 +0000
-Message-ID: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] xterm: enable structuredAttrs
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.451991efaac0@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/451991efaac0aa388cc2de04ae9c8ca65133899c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151912.eNEhW_TqCtPKQQNDhAF6TV8hFAMzbKc-o97wo6lgp68@z>
-
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
-
-##### Important breakages
-_nothing so far :-)_
+Message-ID: <20261212151913.aeGhPT4tze-7magPdg1atsxM8ysMenTzx6qzkX-qMj4@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601400
-base-commit: 0e38b80e89954d74990f056730ca713b6d95cdd6
+ pkgs/by-name/xt/xterm/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/xt/xterm/package.nix b/pkgs/by-name/xt/xterm/package.nix
+index a2e80184a79c..46c6392005af 100644
+--- a/pkgs/by-name/xt/xterm/package.nix
++++ b/pkgs/by-name/xt/xterm/package.nix
+@@ -118,6 +118,8 @@ stdenv.mkDerivation (finalAttrs: {
+     };
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Terminal emulator for the X Window System";
+     longDescription = ''
