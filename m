@@ -1,30 +1,31 @@
-From: "naderhaj" <naderhaj@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.libtmux: disable tests failing on darwin
-Date: Wed, 23 Dec 2026 09:37:29 +0000
-Message-ID: <603184.r6476692870@nixpkgs.nixlore.dev>
-In-Reply-To: <603184@nixpkgs.nixlore.dev>
-References: <603184@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-12
+Date: Sat, 12 Dec 2026 15:19:12 +0000
+Message-ID: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603184#pullrequestreview-6476692870
-X-GitHub-Login: naderhaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151912.mpCH8n2_QqOqthW_62kuNSTa9SDVXfwFk6_AI6haY9o@z>
 
-Approved.
+##### Helpful links
 
-I rebuilt on `aarch64-darwin`
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
 
-```bash
-❯ ./results/tmuxp-aarch64-darwin/bin/tmuxp --version
-tmuxp 1.84.0, libtmux 0.70.0
-❯ ./results/tmuxp-aarch64-darwin/bin/tmuxp ls
-No workspaces found.
+##### Important breakages
+_nothing so far :-)_
 
-Global workspace directories:
-  XDG default: ~/.config/tmuxp (not found)
-  Legacy: ~/.tmuxp (not found)
-```
-
-Reviewed-by: naderhaj <naderhaj@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601400
+base-commit: 63b5daad2e11573be2ca0ccd46ddd5f9d37833b7
