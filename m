@@ -1,53 +1,44 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] cargo-tauri: fix test with Rust 1.100
-Date: Sat, 12 Dec 2026 15:19:57 +0000
-Message-ID: <601400.patch.6f479fd54e04@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python3Packages.asyncssh: backport fix for latest openssl
+Date: Sat, 12 Dec 2026 15:19:58 +0000
+Message-ID: <601400.patch.e4df27f13026@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/6f479fd54e04538d210bba6291cb02d43054ee91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e4df27f130263c6069f5b50d9d1cbcc0863a8187
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151957.IpiPPlJiX_Vnj-voSQbCwrvg7zOjtxq8xhHbz4R4k84@z>
+Message-ID: <20261212151958.id-abt4OSo4icdfCCgoNCOdWDMIJdudJUg_t3FfL_NU@z>
 
 ---
- pkgs/by-name/ca/cargo-tauri/cargo-1.100.patch | 13 +++++++++++++
- pkgs/by-name/ca/cargo-tauri/package.nix       |  2 ++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/by-name/ca/cargo-tauri/cargo-1.100.patch
+ pkgs/development/python-modules/asyncssh/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/ca/cargo-tauri/cargo-1.100.patch b/pkgs/by-name/ca/cargo-tauri/cargo-1.100.patch
-new file mode 100644
-index 000000000000..a0ca4d0fbb44
---- /dev/null
-+++ b/pkgs/by-name/ca/cargo-tauri/cargo-1.100.patch
-@@ -0,0 +1,13 @@
-+diff --git a/crates/tauri-cli/tests/init.rs b/crates/tauri-cli/tests/init.rs
-+index 6022d1a56..8234a6eb6 100644
-+--- a/crates/tauri-cli/tests/init.rs
-++++ b/crates/tauri-cli/tests/init.rs
-+@@ -13,7 +13,7 @@ fn init_non_interactive_works() {
-+   // Determine the path to the cargo-tauri binary.
-+   // The test binary is in target/debug/deps/, so we navigate up to target/debug/
-+   let current_exe = std::env::current_exe().unwrap();
-+-  let target_debug = current_exe.parent().unwrap().parent().unwrap();
-++  let target_debug = current_exe.parent().unwrap().parent().unwrap().parent().unwrap().parent().unwrap().parent().unwrap();
-+   let cargo_tauri = if cfg!(windows) {
-+     target_debug.join("cargo-tauri.exe")
-+   } else {
-diff --git a/pkgs/by-name/ca/cargo-tauri/package.nix b/pkgs/by-name/ca/cargo-tauri/package.nix
-index 4d8f04b1f72f..ecdb280dc8d5 100644
---- a/pkgs/by-name/ca/cargo-tauri/package.nix
-+++ b/pkgs/by-name/ca/cargo-tauri/package.nix
-@@ -54,6 +54,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # Linux bundles would download a prebuilt asset:// GStreamer plugin; apps get
-     # nixpkgs' build of it through the hook's wrapper instead.
-     ./skip-gst-plugin-download.patch
-+    # https://github.com/tauri-apps/tauri/issues/16805
-+    ./cargo-1.100.patch
+diff --git a/pkgs/development/python-modules/asyncssh/default.nix b/pkgs/development/python-modules/asyncssh/default.nix
+index 595ef16723a8..3cf3a46f03e4 100644
+--- a/pkgs/development/python-modules/asyncssh/default.nix
++++ b/pkgs/development/python-modules/asyncssh/default.nix
+@@ -4,6 +4,7 @@
+   buildPythonPackage,
+   cryptography,
+   fetchFromGitHub,
++  fetchpatch,
+   fido2,
+   gssapi,
+   ifaddr,
+@@ -65,6 +66,12 @@ buildPythonPackage (finalAttrs: {
+     # However that broke the test on NixOS, failing with
+     # "Operation not permitted"
+     ./fix-sftp-chmod-test-nixos.patch
++
++    # backport patch to fix tests with latest openssl
++    (fetchpatch {
++      url = "https://github.com/ronf/asyncssh/commit/1951b9117abc138f19ef590bbb2b7b7cc8830b9e.diff";
++      hash = "sha256-JOZ4jZnsp4TZ88QjUvCAdyvbCMNJkUCtYOmswlXwL0M=";
++    })
    ];
  
-   cargoBuildFlags = [
+   disabledTests = [
