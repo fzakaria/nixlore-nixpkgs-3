@@ -1,41 +1,48 @@
-From: "Lillecarl" <Lillecarl@users.noreply.github.com>
+From: "Yifei Sun" <ysun@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.libtmux: disable tests failing on darwin
-Date: Wed, 16 Dec 2026 12:39:54 +0000
-Message-ID: <603184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cfspeedtest: 2.3.0 -> 2.3.2
+Date: Sat, 12 Dec 2026 20:50:23 +0000
+Message-ID: <601534.patch.c61c44a006e1@nixpkgs.nixlore.dev>
+In-Reply-To: <601534@nixpkgs.nixlore.dev>
+References: <601534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603184
-X-GitHub-Login: Lillecarl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601534/commits/c61c44a006e13de5407f70a6457ba966d48a69e5
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216123954.LyMZUI9FAYzIWixyRnXJxJKrHcKl-GwLwzX60wOAiIM@z>
+Message-ID: <20261212205023.xgwEFQ6G4cAXv3vln5habmQl_HPCLalENsgEwJpDeEU@z>
 
-`python3Packages.libtmux` 0.70.0 fails four tests on `aarch64-darwin`, so the package and its dependent `tmuxp` do not build there, and cache.nixos.org has no darwin substitute for either.
+Diff: https://github.com/code-inflation/cfspeedtest/compare/v2.3.0...v2.3.2
 
-- `test_long_symlinked_tmpdir_is_measured_after_resolving`, `test_server_context_manager_spares_the_default_socket` and `test_server_sessions_missing_socket_returns_empty` create unix sockets under the build directory (`/nix/var/nix/builds/nix-<id>/pytest-of-<user>/...`); on darwin those paths measure 125–128 bytes and exceed the 103-byte kernel limit for unix socket paths, raising `libtmux.exc.SocketPathTooLong`.
-- `test_unusable_tmux_tmpdir_falls_back_to_tmp` expects `/tmp/tmux-<uid>/dev`, but darwin resolves `/tmp` to `/private/tmp`.
-
-The PR skips the four tests on darwin only.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [Package tests] at `passthru.tests`: full suite passes except the four listed above.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-
+Changelog: https://github.com/code-inflation/cfspeedtest/releases/tag/v2.3.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603184
-base-commit: 7fd7a0cce80298cc4499caa744093f94ccd30bee
+ pkgs/by-name/cf/cfspeedtest/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cf/cfspeedtest/package.nix b/pkgs/by-name/cf/cfspeedtest/package.nix
+index 648d348c28bd..c51b2a445554 100644
+--- a/pkgs/by-name/cf/cfspeedtest/package.nix
++++ b/pkgs/by-name/cf/cfspeedtest/package.nix
+@@ -11,7 +11,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cfspeedtest";
+-  version = "2.3.0";
++  version = "2.3.2";
+ 
+   __structuredAttrs = true;
+   __darwinAllowLocalNetworking = true;
+@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "code-inflation";
+     repo = "cfspeedtest";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ut3o5vSd4kiEQ2ymFEHj3SNmHKJTpbm0Dzh9XFCeOP8=";
++    hash = "sha256-/D1HP2sfgysmnHv+15x4nLg5UZ+fgOn0YHDuOULHyJ8=";
+   };
+ 
+-  cargoHash = "sha256-Rxp0JS6Y8XqSp0dQBzK8KOgIwQm0+TbofInnU2uzpVk=";
++  cargoHash = "sha256-195Blo6MM6HqA/aY5v6I9uOB+Ot6Q1iX4SJuBs5lbK0=";
+ 
+   buildInputs = [ aws-lc ];
+ 
