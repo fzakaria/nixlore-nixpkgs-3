@@ -1,54 +1,80 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencommit: 3.3.12 -> 4.0.1
-Date: Sat, 12 Dec 2026 23:33:03 +0000
-Message-ID: <601591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencommit: 3.3.12 -> 4.0.1
+Date: Sat, 12 Dec 2026 23:33:04 +0000
+Message-ID: <601591.patch.066d57f215a4@nixpkgs.nixlore.dev>
+In-Reply-To: <601591@nixpkgs.nixlore.dev>
+References: <601591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601591/commits/066d57f215a47961a8bf7f2088f8bd23736a2eb1
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212233303.c_8MlSYJ2E8C2s5nQPTKg16uAHHF6De6p1QZrXlBC_c@z>
 
-Changelog:
-https://github.com/di-sukharev/opencommit/releases/tag/v4.0.0
-https://github.com/di-sukharev/opencommit/releases/tag/v4.0.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6.3-Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601591
-base-commit: 76c2e268928a78ab47a148f6838c518b222b8aa3
+ doc/release-notes/rl-2705.section.md   |  5 +++++
+ pkgs/by-name/op/opencommit/package.nix | 12 +++++++++---
+ 2 files changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index bb757c7658de..fe85e4275979 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -30,6 +30,11 @@
+ 
+ - `rauthy` has been updated from 0.37 to 0.38, which contains breaking changes. See the [upstream changelog](https://github.com/sebadob/rauthy/releases/tag/v0.38.0) for more details.
+ 
++- `opencommit` 4.0.1 only reads commit message formatting options from the repository's `.env` file.
++  Set other options in the shell or with `oco config set`. Use `OCO_API_KEY` for providers that require a key.
++  `oco --yes` no longer prompts, stages files or pushes commits.
++  See the [4.0.0 release notes](https://github.com/di-sukharev/opencommit/releases/tag/v4.0.0) for provider changes and migration instructions.
++
+ - `secretive` has been updated from 3.0.4 to 4.0.0, which requires macOS 15 or later. See the [upstream release notes](https://github.com/maxgoedjen/secretive/releases/tag/v4.0.0).
+ 
+ - The `velero` 1.19.0 server skips existing Restic backups during sync and can no longer restore them.
+diff --git a/pkgs/by-name/op/opencommit/package.nix b/pkgs/by-name/op/opencommit/package.nix
+index 79ea75b926b4..4b094185d21f 100644
+--- a/pkgs/by-name/op/opencommit/package.nix
++++ b/pkgs/by-name/op/opencommit/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildNpmPackage,
+   fetchFromGitHub,
++  gitMinimal,
+   nix-update-script,
+   npm-lockfile-fix,
+ }:
+@@ -10,23 +11,28 @@ buildNpmPackage (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   pname = "opencommit";
+-  version = "3.3.12";
++  version = "4.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "di-sukharev";
+     repo = "opencommit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5mI7D+KUXkLLuRi18IqI+xOiW49YKNbvG6MkAzbfl6I=";
++    hash = "sha256-kdzXBTTWVa/lc9kyqzuu74eKbBrUYS9ywzjSmnTg3xY=";
+     postFetch = ''
+       # Fix lockfile issues with bundled dependencies
+       ${lib.getExe npm-lockfile-fix} $out/package-lock.json
+     '';
+   };
+ 
+-  npmDepsHash = "sha256-m4TtvXOffgJV6ZlhGLslnllOdRTl4Q5EriE6r24QYVI=";
++  npmDepsHash = "sha256-utR+6h+H49oJeGPi/RncqCBor6pcmGVdnf/uhIvoFo4=";
+ 
+   doCheck = true;
+ 
++  # The tests start HTTP servers on 127.0.0.1.
++  __darwinAllowLocalNetworking = true;
++
++  nativeCheckInputs = [ gitMinimal ];
++
+   checkPhase = ''
+     runHook preCheck
+     npm run test:unit
