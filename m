@@ -1,15 +1,54 @@
-From: "Shangshui0302" <Shangshui0302@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strata: init at 1.2.1
-Date: Mon, 21 Dec 2026 04:03:17 +0000
-Message-ID: <570118.c7901154469@nixpkgs.nixlore.dev>
-In-Reply-To: <570118@nixpkgs.nixlore.dev>
-References: <570118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencommit: 3.3.12 -> 4.0.1
+Date: Sat, 12 Dec 2026 23:33:03 +0000
+Message-ID: <601591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-7901154469
-X-GitHub-Login: Shangshui0302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601591
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212233303.c_8MlSYJ2E8C2s5nQPTKg16uAHHF6De6p1QZrXlBC_c@z>
 
-Hi @sheeeng, sorry to bother you — I noticed CI on this PR is still stuck waiting for approval, and I'm guessing it might be because the old "Changes requested" review on `328e731` is still active. Both points are already addressed in `48e7d6d`, and your `nixpkgs-review` passed on both Linux arches. When you get a chance, could you dismiss or update that review (and approve CI to run)? Thanks!
+Changelog:
+https://github.com/di-sukharev/opencommit/releases/tag/v4.0.0
+https://github.com/di-sukharev/opencommit/releases/tag/v4.0.1
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601591
+base-commit: 76c2e268928a78ab47a148f6838c518b222b8aa3
