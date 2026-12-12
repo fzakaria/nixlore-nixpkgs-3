@@ -1,41 +1,43 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] ripasso-cursive: pin nettle_3
-Date: Sat, 12 Dec 2026 15:19:41 +0000
-Message-ID: <601400.patch.c33c552e3342@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] gnutls: nettle -> nettle_4
+Date: Sat, 12 Dec 2026 15:19:42 +0000
+Message-ID: <601400.patch.40c8cc6b597b@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c33c552e3342a457d41bb4943319f61536b335e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/40c8cc6b597b58233c0bfae1b0bc0141efa7dc68
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151941.dnjC4AxjqrwATqeeq4EMUjbNpIIxW5EoZ6lZq6Jt8wM@z>
+Message-ID: <20261212151942.n4EMfAPGGispp-4WY3Gs7JOOPIbAgx2Afw8vM5A8QfM@z>
 
+Nettle 4 gets found by configure and satisfies the dependency requirements.
+`ldd $out/lib/libgnutls.so` confirms `nettle_4` is linked into gnutls.
 ---
- pkgs/by-name/ri/ripasso-cursive/package.nix | 4 ++--
+ pkgs/by-name/gn/gnutls/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ri/ripasso-cursive/package.nix b/pkgs/by-name/ri/ripasso-cursive/package.nix
-index fb5e4b50300b..47ce314f2a51 100644
---- a/pkgs/by-name/ri/ripasso-cursive/package.nix
-+++ b/pkgs/by-name/ri/ripasso-cursive/package.nix
-@@ -13,7 +13,7 @@
- 
-   # buildInputs
-   libgpg-error,
+diff --git a/pkgs/by-name/gn/gnutls/package.nix b/pkgs/by-name/gn/gnutls/package.nix
+index df21d5943035..263751d022f6 100644
+--- a/pkgs/by-name/gn/gnutls/package.nix
++++ b/pkgs/by-name/gn/gnutls/package.nix
+@@ -4,7 +4,7 @@
+   fetchurl,
+   zlib,
+   libtasn1,
 -  nettle,
-+  nettle_3,
-   openssl,
-   libxcb,
- 
-@@ -51,7 +51,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildInputs = [
-     gpgme
-     libgpg-error
--    nettle
-+    nettle_3
-     openssl
-     libxcb
++  nettle_4,
+   pkg-config,
+   perl,
+   gmp,
+@@ -171,7 +171,7 @@ stdenv.mkDerivation (finalAttrs: {
+     util-linux
    ];
+ 
+-  propagatedBuildInputs = [ nettle ];
++  propagatedBuildInputs = [ nettle_4 ];
+ 
+   strictDeps = true;
+ 
