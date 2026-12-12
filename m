@@ -1,42 +1,41 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] valkey: 9.2.0 -> 9.2.2
-Date: Sat, 12 Dec 2026 15:19:29 +0000
-Message-ID: <601400.patch.9256d82c7c78@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] xvfb-run: enable structuredAttrs, use hash
+Date: Sat, 12 Dec 2026 15:19:30 +0000
+Message-ID: <601400.patch.66734fed8e22@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/9256d82c7c78f215de8f4f20bbef5fdc1fbab3d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/66734fed8e220c75961a0b05c2c472251c8aedb3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151929.vWayARpypv-mtRJDFduht6Za1EzGmz1adKgYlP1z-7w@z>
+Message-ID: <20261212151930.p9mqpCVzMmjJzBKEBzvGjuR-3HRj-pZxKX2rzgMsQTc@z>
 
-changelog: https://github.com/valkey-io/valkey/releases/tag/9.2.2
-
-diff: https://github.com/valkey-io/valkey/compare/9.2.0...9.2.2
 ---
- pkgs/by-name/va/valkey/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/xv/xvfb-run/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
-index af76100539cf..359b57b80d6a 100644
---- a/pkgs/by-name/va/valkey/package.nix
-+++ b/pkgs/by-name/va/valkey/package.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "valkey";
--  version = "9.2.0";
-+  version = "9.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "valkey-io";
-     repo = "valkey";
-     rev = finalAttrs.version;
--    hash = "sha256-w64NFcv8n2+gdAOZpc6uWzbd2uoGcevD4ooXS3gh9oY=";
-+    hash = "sha256-hGtcm02Ir8xRULg/vBD0p4uqZT3qyOAfSiY8O57uF0I=";
+diff --git a/pkgs/by-name/xv/xvfb-run/package.nix b/pkgs/by-name/xv/xvfb-run/package.nix
+index 6743ee4b1fa4..0ea2a5a82309 100644
+--- a/pkgs/by-name/xv/xvfb-run/package.nix
++++ b/pkgs/by-name/xv/xvfb-run/package.nix
+@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation {
+     owner = "archlinux";
+     repo = "svntogit-packages";
+     rev = "87f67054c49b32511893acd22be94c47ecd44b4a";
+-    sha256 = "sha256-KEg92RYgJd7naHFDKbdXEy075bt6NLcmX8VhQROHVPs=";
++    hash = "sha256-KEg92RYgJd7naHFDKbdXEy075bt6NLcmX8VhQROHVPs=";
    };
  
-   patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
+   nativeBuildInputs = [
+@@ -80,6 +80,8 @@ stdenvNoCC.mkDerivation {
+     updateScript = ./update.sh;
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Convenience script to run a virtualized X-Server";
+     homepage = "https://github.com/archlinux/svntogit-packages";
