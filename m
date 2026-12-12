@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] Merge staging-next into staging
-Date: Sat, 12 Dec 2026 15:20:21 +0000
-Message-ID: <601400.patch.daf4feb8bdfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] qt{5,6}.qtbase, qt5.wrapQtAppsHook: support strictDeps (#601093)
+Date: Sat, 12 Dec 2026 15:20:22 +0000
+Message-ID: <601400.patch.491fe0ff4dcd@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/daf4feb8bdfddab789265a25d6be47309f79a82e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/491fe0ff4dcdda2810237d08d51811bd98e1f5cf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152021.Ph1IBzl7irCK4FY8rtN17IgT7fWMFyg5if5qYwDYAKE@z>
+Message-ID: <20261212152022.rnNZ60McWdyZKOmyWLZH_mOc_pqQq196shOYbfex1i0@z>
 
-[nixlore: commit daf4feb8bdfddab789265a25d6be47309f79a82e is a merge and has no patch of its own.]
+[nixlore: commit 491fe0ff4dcdda2810237d08d51811bd98e1f5cf is a merge and has no patch of its own.]
