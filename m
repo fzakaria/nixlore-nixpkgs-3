@@ -1,80 +1,86 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "IanHollow" <IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] stevia: use fetchurl to download source & fix systemd user dir
-Date: Mon, 14 Dec 2026 21:29:01 +0000
-Message-ID: <602501.patch.de3917222908@nixpkgs.nixlore.dev>
-In-Reply-To: <602501@nixpkgs.nixlore.dev>
-References: <602501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rea: 7.2.0, source-built helpers, and a skills output
+Date: Sat, 12 Dec 2026 20:05:19 +0000
+Message-ID: <601512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/de39172229082ac37209cda764a0f1d6d16ec1cc
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601512
+X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212200519.PgQ6FyAstgqAqUFE_MMzv5CUQJ0n-sYmGheJ6uITIzY@z>
 
-NixOS puts systemd user units in ./share by default.
+## Summary
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
+- [REA 7.2.0](https://github.com/morluto/rea/releases/tag/rea-agents-7.2.0)
+- [Upstream Darwin helper support](https://github.com/morluto/rea/pull/19319)
+- [Related Nixpkgs proposal](https://github.com/NixOS/nixpkgs/pull/574658)
+
+| | Before | After |
+| --- | --- | --- |
+| Node | `nodejs` + engine substitutions | `nodejs_24` |
+| PTY | `@lydell/node-pty-*` prebuilds | Lydell `v1.1.0` + `node-gyp` |
+| macOS Swift helpers | Runtime `xcrun swiftc` | `bridge/process/rea-process-token-reader` + `bridge/native/rea-native-ui` |
+| Outputs | `out` | `out`, `skills` |
+| Linux process inventory | System `ps` / caller PATH | System `ps` / Nix store `procps` in the shared resolver |
+| Frida | npm package without a native binding | omitted |
+```text
+ pkgs/by-name/re/rea/darwin-helpers.nix |  41 ++++++++++++++++++
+ pkgs/by-name/re/rea/node-pty.nix       |  68 ++++++++++++++++++++++++++++++
+ pkgs/by-name/re/rea/package.nix        | 112 ++++++++++++++++++++++++++++++++++++++++---------
+ pkgs/by-name/re/rea/smoke-test.mjs     | 119 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ pkgs/by-name/re/rea/smoke-test.nix     |  13 ++++++
+ 5 files changed, 333 insertions(+), 20 deletions(-)
+```
+## Evidence
+
+| Environment | Result |
+| --- | --- |
+| x86_64-linux | REA 7.2.0 sandbox build and `rea.tests.smoke` passed, including direct Node PTY capture with empty PATH |
+| aarch64-linux | Evaluation passed |
+| aarch64-darwin | Package and smoke-test evaluation passed |
+| x86_64-freebsd | Evaluation passed |
+| `rea.skills` | 0 store references |
+```sh
+nix-build --no-out-link -A rea -A rea.tests.smoke
+```
+**Assisted-by** · Codex (`gpt-6.2-sol`) · code, tests, draft preparation
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/st/stevia/package.nix | 23 +++++++++++------------
- 1 file changed, 11 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/by-name/st/stevia/package.nix b/pkgs/by-name/st/stevia/package.nix
-index e68b765e2543..3a6e57bf83b7 100644
---- a/pkgs/by-name/st/stevia/package.nix
-+++ b/pkgs/by-name/st/stevia/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitLab,
-+  fetchurl,
-   meson,
-   ninja,
-   pkg-config,
-@@ -24,27 +24,22 @@
-   libhandy,
-   libxkbcommon,
-   systemdLibs,
--  nix-update-script,
-+  directoryListingUpdater,
-   dconf,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "stevia";
-   version = "0.59.0";
- 
--  src = fetchFromGitLab {
--    domain = "gitlab.gnome.org";
--    owner = "World/Phosh";
--    repo = "stevia";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-/yaXYxAQvpaoJqoMI2kP0VnonUpogz4D+eQ7jWAa3gQ=";
--    # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
--    forceFetchGit = true;
-+  src = fetchurl {
-+    url = "https://sources.phosh.mobi/releases/phosh-osk-stevia/phosh-osk-stevia-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-l/nUAgG6dY9O9s6mnjb+fJvef7lCukMeLNHWRAxkY48=";
-   };
- 
-   mesonFlags = [
-     "-Dgovarnam=disabled" # Isn't packaged as of now
-     "-Dc_args=-I${glib.dev}/include/gio-unix-2.0"
--    "-Dsystemd_user_unit_dir=${placeholder "out"}/lib/systemd/user"
-+    "-Dsystemd_user_unit_dir=${placeholder "out"}/share/systemd/user"
-   ];
- 
-   postPatch = ''
-@@ -82,7 +77,11 @@ stdenv.mkDerivation (finalAttrs: {
-     dconf
-   ];
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    updateScript = directoryListingUpdater {
-+      pname = "phosh-osk-stevia";
-+    };
-+  };
- 
-   meta = {
-     description = "User friendly on screen keyboard for Phosh";
+GitHub: https://github.com/NixOS/nixpkgs/pull/601512
+base-commit: bfadd2e41f9548b1dbd85da0cbbef2d58b472082
