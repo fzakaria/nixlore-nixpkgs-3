@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_019/100]_liburing:_enable_strictDeps,_structuredAttrs,_a?= =?utf-8?q?dd_pkgConfigModules/te=E2=80=A6?=
-Date: Sat, 12 Dec 2026 15:19:31 +0000
-Message-ID: <601400.patch.3731b6368044@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] socat: enable strictDeps, enable structuredAttrs, modernize (#597984)
+Date: Sat, 12 Dec 2026 15:19:32 +0000
+Message-ID: <601400.patch.6f9a755bfa01@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/3731b63680443e1aa412be1c8feb307d8124d0d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/6f9a755bfa018b29002c11aefcb2d769083bb66f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151931.oG4Vq9jLpdogO-XYGMfbifLG2PcgbIKR8-xbxsv6Ixk@z>
+Message-ID: <20261212151932.cE0K9ugjYZaAmBxBGRASyB8YWBhvWFY4mUoGrN_pyfg@z>
 
-[nixlore: commit 3731b63680443e1aa412be1c8feb307d8124d0d4 is a merge and has no patch of its own.]
+[nixlore: commit 6f9a755bfa018b29002c11aefcb2d769083bb66f is a merge and has no patch of its own.]
