@@ -1,52 +1,156 @@
-From: "imizgun" <imizgun@users.noreply.github.com>
+From: "Mikhail Marasanov" <mihamar2005@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hammer-editor: init at 4.0.3
-Date: Sat, 12 Dec 2026 13:37:53 +0000
-Message-ID: <601352@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hammer-editor: init at 4.0.3
+Date: Sat, 12 Dec 2026 13:37:55 +0000
+Message-ID: <601352.patch.f65f3493784c@nixpkgs.nixlore.dev>
+In-Reply-To: <601352@nixpkgs.nixlore.dev>
+References: <601352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601352/commits/f65f3493784cc225ea2208998c17b277cff9dd86
 X-GitHub-Login: imizgun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212133753.IwxizQNj4FqUJkZvDjj8tQSyeIf1W23t47tOA5vALH8@z>
-
-Init a [Hammer Editor](https://hammer.ink/), a convenient tool for writing books, at 4.0.3.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux (wasn't tested, but hashes are the same)
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601352
-base-commit: e0a6a570733ae56a8fa437aa89f5fbc7955f1dbb
+ pkgs/by-name/ha/hammer-editor/package.nix | 131 ++++++++++++++++++++++
+ 1 file changed, 131 insertions(+)
+ create mode 100644 pkgs/by-name/ha/hammer-editor/package.nix
+
+diff --git a/pkgs/by-name/ha/hammer-editor/package.nix b/pkgs/by-name/ha/hammer-editor/package.nix
+new file mode 100644
+index 000000000000..8e06520cf326
+--- /dev/null
++++ b/pkgs/by-name/ha/hammer-editor/package.nix
+@@ -0,0 +1,131 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  autoPatchelfHook,
++  makeWrapper,
++  copyDesktopItems,
++  makeDesktopItem,
++  alsa-lib,
++  cairo,
++  dbus,
++  fontconfig,
++  freetype,
++  gdk-pixbuf,
++  glib,
++  gtk3,
++  libGL,
++  libxkbcommon,
++  pango,
++  wayland,
++  libx11,
++  libxext,
++  libxi,
++  libxrender,
++  libxtst,
++}:
++
++let
++  sources = {
++    x86_64-linux = {
++      suffix = "x64";
++      hash = "sha256-NIGwAm3i26jUVTANa0C+PsOgnOOCx8mVEh1QQ1pKx+Y=";
++    };
++    aarch64-linux = {
++      suffix = "arm64";
++      hash = "sha256-qrUvv28Dx6nNMPMD+yT0RNdYpWPFy6HzvrqCneRJlWM=";
++    };
++  };
++
++  source =
++    sources.${stdenv.hostPlatform.system}
++      or (throw "hammer-editor: unsupported platform ${stdenv.hostPlatform.system}");
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "hammer-editor";
++  version = "4.0.3";
++
++  src = fetchurl {
++    url = "https://github.com/Darkrock-Studios/hammer-editor/releases/download/v${finalAttrs.version}/hammer-${source.suffix}.tar.gz";
++    inherit (source) hash;
++  };
++
++  sourceRoot = "hammer";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    makeWrapper
++    copyDesktopItems
++  ];
++
++  # A jlink runtime plus compose multiplatform Skia bindings
++  buildInputs = [
++    alsa-lib
++    fontconfig
++    freetype
++    libGL
++    libx11
++    libxext
++    libxi
++    libxrender
++    libxtst
++    stdenv.cc.cc.lib
++  ];
++
++  installPhase = ''
++     runHook preInstall
++
++     mkdir -p $out/lib/hammer
++     cp -r . $out/lib/hammer
++
++     install -Dm644 lib/hammer.png \
++       $out/share/icons/hicolor/256x256/apps/studio.darkrock.hammer.png
++
++    makeWrapper $out/lib/hammer/bin/hammer $out/bin/hammer \
++       --prefix LD_LIBRARY_PATH : ${
++         lib.makeLibraryPath [
++           cairo
++           dbus
++           gdk-pixbuf
++           glib
++           gtk3
++           libGL
++           libxkbcommon
++           pango
++           wayland
++         ]
++       }
++
++     runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "studio.darkrock.hammer";
++      desktopName = "Hammer";
++      genericName = "Story editor";
++      comment = "A simple tool for building stories";
++      exec = "hammer";
++      icon = "studio.darkrock.hammer";
++      categories = [
++        "Office"
++        "WordProcessor"
++      ];
++      startupWMClass = "com-darkrockstudios-apps-hammer-desktop-MainKt";
++    })
++  ];
++
++  meta = {
++    description = "Simple tool for building stories";
++    homepage = "https://github.com/Darkrock-Studios/hammer-editor";
++    changelog = "https://github.com/Darkrock-Studios/hammer-editor/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    mainProgram = "hammer";
++    maintainers = with lib.maintainers; [ imizgun ];
++    platforms = lib.attrNames sources;
++  };
++})
