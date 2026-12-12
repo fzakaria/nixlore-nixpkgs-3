@@ -1,15 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] staging-nixos merge for 2026-12-20
-Date: Mon, 21 Dec 2026 05:11:30 +0000
-Message-ID: <605251.c7902293385@nixpkgs.nixlore.dev>
-In-Reply-To: <605251@nixpkgs.nixlore.dev>
-References: <605251@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] nixos/tests/printing-firefox-remote: init (#600500)
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.5c2325be1a14@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605251#issuecomment-7902293385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/5c2325be1a143a2a0a5375e599bfa5416d156a8f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.tASrHBj9B5Hwb_yHEdyExn0y7O6TP4COnJHxl7P3K0Y@z>
 
-Sounds OK.  We can do an `unstable-small` with this but full channels will most likely skip to after the current `staging-next`.
+[nixlore: commit 5c2325be1a143a2a0a5375e599bfa5416d156a8f is a merge and has no patch of its own.]
