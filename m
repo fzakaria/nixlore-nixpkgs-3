@@ -1,20 +1,67 @@
-From: "Drackrath" <Drackrath@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] heroic-unwrapped: 2.22.4 -> 3.0.0-beta.3, add Darwin support
-Date: Mon, 30 Nov 2026 13:26:37 +0000
-Message-ID: <593389.c7279852539@nixpkgs.nixlore.dev>
-In-Reply-To: <593389@nixpkgs.nixlore.dev>
-References: <593389@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] unvanquished: fix for nettle_4
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.a630d0bd0423@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593389#issuecomment-7279852539
-X-GitHub-Login: Drackrath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/a630d0bd042344857310abdb1f73bdbefe7da23a
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261130132637.3Czl-Y5AQRJJ60mO7AjjuxXSVLR5yhwDD3rtkKcf4LQ@z>
+Message-ID: <20261212151913.163RFaCmgaooS2zmUKePRgGUW8Fq49_WxclDUY6TSZw@z>
 
-> > The steam-integration will not use umu for launching, rather it drives to use the linux-runtimes from the installed steam on host/wine to run those, since the manifests already configure the runtime aswell as keeping online-features working, since umu disables those because of its own architectural limitations.
-> 
-> Thanks for the clarification. I'll continue testing to see if I notice any odd behavior.
+---
+ pkgs/by-name/un/unvanquished/package.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-I have a lot of open PR's that need to land. Testing on Beta v2 when its out would probably solve a lot of your questions.
+diff --git a/pkgs/by-name/un/unvanquished/package.nix b/pkgs/by-name/un/unvanquished/package.nix
+index e907c722d4cb..36ac8a87e652 100644
+--- a/pkgs/by-name/un/unvanquished/package.nix
++++ b/pkgs/by-name/un/unvanquished/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchzip,
+   fetchFromGitHub,
++  fetchpatch,
+   sdl3,
+   buildFHSEnv,
+   cmake,
+@@ -24,7 +25,7 @@
+   lua5_2_compat,
+   makeDesktopItem,
+   ncurses,
+-  nettle,
++  nettle_4,
+   openal,
+   opusfile,
+   zlib,
+@@ -152,6 +153,17 @@ stdenv.mkDerivation rec {
+     copyDesktopItems
+   ];
+ 
++  patches = [
++    (fetchpatch {
++      # nettle 4 compat
++      # https://github.com/DaemonEngine/Daemon/pull/1973
++      url = "https://github.com/DaemonEngine/Daemon/commit/379d88a0687995b6cb6074368fcc68c163e5242d.patch";
++      hash = "sha256-E6Uu9k+w5FifUSE4M5LYODJwKDPWCGSfOmFvSLmAFiI=";
++      stripLen = 1;
++      extraPrefix = "daemon/";
++    })
++  ];
++
+   buildInputs = [
+     gmp
+     libGL
+@@ -159,7 +171,7 @@ stdenv.mkDerivation rec {
+     ncurses
+     geoip
+     lua5_2_compat
+-    nettle
++    nettle_4
+     curl
+     sdl3
+     freetype
