@@ -1,44 +1,33 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python3Packages.asyncssh: backport fix for latest openssl
-Date: Sat, 12 Dec 2026 15:20:02 +0000
-Message-ID: <601400.patch.e4df27f13026@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] lasuite-meet: don't check Python metadata
+Date: Sat, 12 Dec 2026 15:20:03 +0000
+Message-ID: <601400.patch.ecdfd1b9d8a5@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e4df27f130263c6069f5b50d9d1cbcc0863a8187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/ecdfd1b9d8a57ea9b6d130dbbcf8c08a6343f060
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152002.CUPegMxV0HKrf-ElAhFVMqpD4Yd52pUiOmv7E7cs60w@z>
+Message-ID: <20261212152003._q7bRPO08I0Vwl6oD9xz9HTFQID_8BW_xR3ZCmjfpIs@z>
 
 ---
- pkgs/development/python-modules/asyncssh/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/la/lasuite-meet/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/asyncssh/default.nix b/pkgs/development/python-modules/asyncssh/default.nix
-index 595ef16723a8..3cf3a46f03e4 100644
---- a/pkgs/development/python-modules/asyncssh/default.nix
-+++ b/pkgs/development/python-modules/asyncssh/default.nix
-@@ -4,6 +4,7 @@
-   buildPythonPackage,
-   cryptography,
-   fetchFromGitHub,
-+  fetchpatch,
-   fido2,
-   gssapi,
-   ifaddr,
-@@ -65,6 +66,12 @@ buildPythonPackage (finalAttrs: {
-     # However that broke the test on NixOS, failing with
-     # "Operation not permitted"
-     ./fix-sftp-chmod-test-nixos.patch
-+
-+    # backport patch to fix tests with latest openssl
-+    (fetchpatch {
-+      url = "https://github.com/ronf/asyncssh/commit/1951b9117abc138f19ef590bbb2b7b7cc8830b9e.diff";
-+      hash = "sha256-JOZ4jZnsp4TZ88QjUvCAdyvbCMNJkUCtYOmswlXwL0M=";
-+    })
-   ];
+diff --git a/pkgs/by-name/la/lasuite-meet/package.nix b/pkgs/by-name/la/lasuite-meet/package.nix
+index c96570a82117..b54610c42227 100644
+--- a/pkgs/by-name/la/lasuite-meet/package.nix
++++ b/pkgs/by-name/la/lasuite-meet/package.nix
+@@ -137,6 +137,9 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+       ln -sv ${finalAttrs.passthru.mail}/ $out/${python.sitePackages}/core/templates/mail
+     '';
  
-   disabledTests = [
++  # pname is `lasuite-meet`, pyproject.toml is just `meet`
++  dontCheckPythonMetadata = true;
++
+   passthru = {
+     inherit mail frontend;
+     addons = {
