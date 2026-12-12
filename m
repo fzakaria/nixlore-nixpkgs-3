@@ -1,41 +1,41 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] default-crate-overrides: nettle-sys: pin nettle_3
-Date: Sat, 12 Dec 2026 15:19:33 +0000
-Message-ID: <601400.patch.c516ea67e617@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.johnnycanencrypt: pin to nettle_3
+Date: Sat, 12 Dec 2026 15:19:34 +0000
+Message-ID: <601400.patch.aea283a6834e@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c516ea67e617a7bc28a2fd90df0308407a4cf760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/aea283a6834e1555b89f86bcea62099eea633f04
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151933.o9Dj9NxZbPKpX1eKjP0j4qugIYAf8CXFzYRFoJITs9Q@z>
+Message-ID: <20261212151934.tpDCdqn8kTJms2fbH8Q4iOg1j4QMUR0JT3Vk9RAZSZU@z>
 
 ---
- pkgs/build-support/rust/default-crate-overrides.nix | 4 ++--
+ pkgs/development/python-modules/johnnycanencrypt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
-index bd7f36d12a48..5b87531afed2 100644
---- a/pkgs/build-support/rust/default-crate-overrides.nix
-+++ b/pkgs/build-support/rust/default-crate-overrides.nix
-@@ -32,7 +32,7 @@
-   libtool,
-   linux-pam,
-   llvmPackages,
+diff --git a/pkgs/development/python-modules/johnnycanencrypt/default.nix b/pkgs/development/python-modules/johnnycanencrypt/default.nix
+index 17348ed902ac..8fd0b2fcc434 100644
+--- a/pkgs/development/python-modules/johnnycanencrypt/default.nix
++++ b/pkgs/development/python-modules/johnnycanencrypt/default.nix
+@@ -5,7 +5,7 @@
+   fetchFromGitHub,
+   httpx,
+   libiconv,
 -  nettle,
 +  nettle_3,
-   openssl,
-   pango,
+   pcsclite,
    pkg-config,
-@@ -277,7 +277,7 @@
-   nettle-sys = attrs: {
-     nativeBuildInputs = [ pkg-config ];
-     buildInputs = [
--      nettle
-+      nettle_3
-       clang
-     ];
-     LIBCLANG_PATH = "${lib.getLib llvmPackages.libclang}/lib";
+   pytestCheckHook,
+@@ -47,7 +47,7 @@ buildPythonPackage rec {
+   ]);
+ 
+   buildInputs = [
+-    nettle
++    nettle_3 # needed for sequoia-openpgp crate, which uses nettle backend by default and does not yet support nettle 4.x
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ pcsclite ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
