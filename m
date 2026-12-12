@@ -1,304 +1,69 @@
 From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fetchtorrent: add nix-prefetch-torrent
-Date: Sat, 12 Dec 2026 17:56:10 +0000
-Message-ID: <601444.patch.582444f8c13e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nix-prefetch-script: add nix-prefetch-torrent
+Date: Sat, 12 Dec 2026 17:56:11 +0000
+Message-ID: <601444.patch.b8510835caa4@nixpkgs.nixlore.dev>
 In-Reply-To: <601444@nixpkgs.nixlore.dev>
 References: <601444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444/commits/582444f8c13edd454ef1ae002a0a66cf41c5893a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444/commits/b8510835caa49e5c6998040d3797724699e1c8cb
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fetchtorrent/nix-prefetch-torrent         | 279 ++++++++++++++++++
- 1 file changed, 279 insertions(+)
- create mode 100644 pkgs/build-support/fetchtorrent/nix-prefetch-torrent
+ .../nix-prefetch-scripts/default.nix                 | 12 ++++++++++++
+ pkgs/top-level/all-packages.nix                      |  1 +
+ 2 files changed, 13 insertions(+)
 
-diff --git a/pkgs/build-support/fetchtorrent/nix-prefetch-torrent b/pkgs/build-support/fetchtorrent/nix-prefetch-torrent
-new file mode 100644
-index 000000000000..f5bbcd2b021f
---- /dev/null
-+++ b/pkgs/build-support/fetchtorrent/nix-prefetch-torrent
-@@ -0,0 +1,279 @@
-+#!/usr/bin/env bash
-+set -eu -o pipefail
-+
-+name="bittorrent"
-+backend="transmission"
-+torrent_URI=
-+config_JSON=
-+config_file=
-+flatten=1
-+recursive_hash=1
-+exp_hash=
-+
-+usage() {
-+	echo "Usage: nix-prefetch-torrent [options] [TORRENT] [EXPECTED-HASH]"
-+	echo
-+	echo "Options:"
-+	echo "	--name <NAME>         Symbolic store path name to use for the"
-+	echo "	                      result."
-+	echo "	--backend <BACKEND>   Backend program for fetching the torrent"
-+	echo "	                      where ∈ {transmission, rqbit} (default:"
-+	echo "	                      $backend)."
-+	echo "	--config-file <FILE>  JSON config file (transmission only)."
-+	echo "	--config-JSON <JSON>  JSON as string (transmission only)."
-+	echo "	--do-not-flatten      Don’t flatten the torrent’s out directory."
-+	echo "	--flat-hash           Don’t recursively hash out directory."
-+	echo "	--hash <HASH>         Expected hash."
-+	echo "	--help                Show this help message."
-+}
-+
-+set_name_to_URI_hash_derived() {
-+	local uri hash
-+	uri="$1"
-+	hash=$(printf '%s' "$uri" | sed 's/.*xt=urn:bt[im]h:\([^&]\{64\}\|[^&]\{40\}\).*/\1/')
-+	if [ -n "$hash" ] && [ "$hash" != "$uri" ]; then
-+		name="bittorrent-$hash"
-+	fi
-+}
-+
-+# Argument parsing
-+while [ $# -gt 0 ]; do
-+	case "$1" in
-+		--name)
-+			name="$2"; shift 2 ;;
-+		--backend)
-+			backend="$2"; shift 2 ;;
-+		--config-JSON)
-+			config_JSON="$2"; shift 2 ;;
-+		--config-file)
-+			config_file="$2"; shift 2 ;;
-+		--do-not-flatten)
-+			flatten=; shift ;;
-+		--flat-hash)
-+			recursive_hash=; shift ;;
-+		--hash)
-+			exp_hash="$2"; shift 2 ;;
-+		--help)
-+			usage; exit 0 ;;
-+		*)
-+			# Positional arguments
-+			if [ -z "$torrent_URI" ]; then
-+				torrent_URI="$1"
-+				if [ "$name" = "bittorrent" ]; then
-+					set_name_to_URI_hash_derived "$torrent_URI"
-+				fi
-+				shift
-+			elif [ -z "$exp_hash" ]; then
-+				exp_hash="$1"
-+				shift
-+			else
-+				echo "Error: Too many arguments" >&2
-+				usage
-+				exit 1
-+			fi
-+			;;
-+	esac
-+done
-+
-+# Argument validation
-+if [ -z "$torrent_URI" ]; then
-+	echo "Error: Torrent URL/Magnet URI is required" >&2
-+	echo >&2
-+	usage
-+	exit 1
-+fi
-+config_arg_count=0
-+[ -n "$config_JSON" ] && config_arg_count=$(( config_arg_count + 1))
-+[ -n "$config_file" ] && config_arg_count=$(( config_arg_count + 1))
-+if [ "$config_arg_count" -gt 1 ]; then
-+	echo "Error: no more than 1 of --config-file & --config-JSON can be set." >&2
-+	echo >&2
-+	usage
-+	exit 1
-+elif [ "$backend" != "transmission" ] && [ "$backend" != "rqbit" ]; then
-+	echo "Error: invalid backend “$backend”" >&2
-+	echo >&2
-+	usage
-+	exit 1
-+elif [ "$backend" != "rqbit" ] && [ -z "$flatten" ]; then
-+	echo "--do-not-flatten not supported by backend: “$backend”" >&2
-+	echo >&2
-+	usage
-+	exit 1
-+fi
-+
-+hash=
-+hash_algo="${NIX_HASH_ALGO:-"sha256"}"
-+hash_format="${hashFormat:-"--base32"}"
-+final_path=
-+final_config=
-+
-+# If the hash was given, a file with that hash may already be in the store.
-+if [ -n "$exp_hash" ]; then
-+	final_path=$(nix-store --print-fixed-path ${recursive_hash:+--recursive} "$hash_algo" "$exp_hash" "$name")
-+	if ! nix-store --check-validity "$final_path" 2>/dev/null; then
-+		final_path=""
-+	fi
-+	hash="$exp_hash"
-+fi
-+
-+torrent_finish() {
-+	local target_dir="$1"
-+	local download_dir="$2"
-+
-+	if [ -z "${flatten:-}" ]; then
-+		return 0
-+	fi
-+
-+	(
-+		shopt -s dotglob nullglob
-+		local downloaded_files=("$download_dir"/*)
-+		if [[ ${#downloaded_files[@]} -eq 0 ]]; then
-+			echo "Failed to download any files." >&2
-+			exit 1
-+		elif
-+			[[ ${#downloaded_files[@]} -eq 1 ]] && [[ -d "${downloaded_files[0]}" ]]
-+		then
-+			# Flatten the directory, so that only the torrent contents are in $target_dir,
-+			# not the folder name
-+			mv -v "${downloaded_files[0]}"/* "$target_dir" >&2
-+		else
-+			# Either we downloaded a single (regular) file, or we downloaded
-+			# multiple files/directories. We can't flatten, so we move them to
-+			# $target_dir.
-+			mv -v "${downloaded_files[@]}" "$target_dir" >&2
-+		fi
-+		rm -v -rf "$download_dir" >&2
-+	)
-+}
-+export -f torrent_finish
-+
-+# If we don’t know the hash or a path with that hash doesn’t exist, download
-+# the file and add it to the store.
-+if [ -z "$final_path" ]; then
-+	# Setup + validate config
-+	if [ "$config_arg_count" -gt 0 ]; then
-+		if [ "$backend" != "transmission" ]; then
-+			echo "Error: config only works with the transmission backend" >&2
-+			exit 1
-+		fi
-+
-+		if [ -n "$config_JSON" ]; then
-+			if ! final_config=$(jq -c -e . <<<"$config_JSON"); then
-+				echo "Error: config must be valid JSON" >&2
-+				exit 1
-+			fi
-+		else # file? t
-+			if [ ! -f "$config_file" ]; then
-+				echo "Error: config not found @ “$config_file”" >&2
-+				exit 1
-+			fi
-+			if ! final_config=$(jq -c -e . "$config_file"); then
-+				echo "Error: config file must be valid JSON @ “$config_file”" >&2
-+				exit 1
-+			fi
-+		fi
-+	fi
-+
-+	tmp_home=$(realpath "$(mktemp -d --tmpdir nix-prefetch-torrent-XXXXXXXX)")
-+	tmp_root=$(realpath "$(mktemp -d --tmpdir nix-prefetch-torrent-out-XXXXXXXX)")
-+	tmp_torrent="$tmp_root/$name"
-+	mkdir -p "$tmp_torrent"
-+	HOME="$tmp_home"
-+	mkdir -p "$HOME"
-+	torrent_download=
-+	if [ -n "${flatten:-}" ]; then
-+		torrent_download=$(mktemp -d "$tmp_torrent/downloadedDirectory.XXXXXXXXXX")
-+	else
-+		torrent_download="$tmp_torrent"
-+	fi
-+	export HOME flatten torrent_download tmp_home tmp_torrent
-+
-+	cleanup() {
-+		rm -rf "$tmp_home" "$tmp_root"
-+	}
-+	trap cleanup EXIT
-+
-+	port="$(shuf -n 1 -i 49152-65535)"
-+
-+	case "$backend" in
-+		transmission)
-+			mkdir -p "$HOME/.config/transmission"
-+			if [ -n "$final_config" ]; then
-+				printf '%s' "$final_config" >"$HOME/.config/transmission/settings.json"
-+			fi
-+			finish_script=$(mktemp "$tmp_home/transmission-finish-XXXXXX.sh")
-+
-+			cat >"$finish_script" <<-'EOF'
-+			#!/usr/bin/env bash
-+			set -eu -o pipefail
-+			torrent_finish "$tmp_torrent" "$torrent_download" && touch "$tmp_home/.✓torrent"
-+			kill "$PPID"
-+			EOF
-+			chmod +x "$finish_script"
-+
-+			return_code=0
-+			transmission-cli \
-+				--port "$port" \
-+				--portmap \
-+				--finish "$finish_script" \
-+				--download-dir "$torrent_download" \
-+				"$torrent_URI" >&2 || return_code=$?
-+
-+			if [ ! -e "$tmp_home/.✓torrent" ]; then
-+				echo "Error: transmission-cli failed to fetch “$torrent_URI” (exit $return_code)" >&2
-+				find "$tmp_torrent" >&2
-+				exit 1
-+			fi
-+			;;
-+
-+		rqbit)
-+			rqbit \
-+				--disable-dht-persistence \
-+				--http-api-listen-addr "127.0.0.1:$port" \
-+				download \
-+				-o "$torrent_download" \
-+				--exit-on-finish \
-+				"$torrent_URI" >&2
-+
-+			torrent_finish "$tmp_torrent" "$torrent_download"
-+			;;
-+
-+		*)
-+			echo "Error: invalid backend “$backend”" >&2
-+			exit 1
-+			;;
-+	esac
-+
-+	hash="$(nix-hash --type "$hash_algo" "$hash_format" "$tmp_torrent")"
-+	final_path=$(nix-store --add-fixed ${recursive_hash:+--recursive} "$hash_algo" "$tmp_torrent")
-+
-+	if [ -n "$exp_hash" ] && [ "$exp_hash" != "$hash" ]; then
-+		echo "Hash mismatch for “$torrent_URI”" >&2
-+		echo "Expected: $exp_hash" >&2
-+		echo "Got:      $hash" >&2
-+		exit 1
-+	fi
-+fi
-+
-+json_escape() {
-+	printf '%s' "$1" | jq -Rs .
-+}
-+
-+cat <<EOF
-+{
-+	"url": $(json_escape "$torrent_URI"),
-+	"backend": $(json_escape "$backend"),
-+	"flatten": $(if [ -n "$flatten" ]; then echo "true"; else echo "false"; fi),
-+	"recursiveHash": $(if [ -n "$recursive_hash" ]; then echo "true"; else echo "false"; fi),
-+EOF
-+if [ -n "$final_config" ]; then cat <<EOF
-+	"config": $final_config,
-+EOF
-+fi; cat <<EOF
-+	"path": "$final_path",
-+	$(json_escape "$hash_algo"): $(json_escape "$hash"),
-+	"hash": "$(nix-hash --to-sri --type "$hash_algo" "$hash")"
-+}
-+EOF
-+# vim: noet ci pi sts=0 :
+diff --git a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
+index 979552321d2d..2dd22ff68caf 100644
+--- a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
++++ b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
+@@ -19,7 +19,9 @@
+   jq,
+   mercurial,
+   pijul,
++  rqbit,
+   subversion,
++  transmission_4,
+ }:
+ 
+ let
+@@ -98,6 +100,15 @@ rec {
+     cacert
+     jq
+   ];
++  nix-prefetch-torrent =
++    mkPrefetchScript "torrent" ../../../build-support/fetchtorrent/nix-prefetch-torrent
++      [
++        cacert
++        gnused
++        jq
++        rqbit
++        transmission_4
++      ];
+ 
+   nix-prefetch-scripts = buildEnv {
+     name = "nix-prefetch-scripts";
+@@ -111,6 +122,7 @@ rec {
+       nix-prefetch-hg
+       nix-prefetch-svn
+       nix-prefetch-pijul
++      nix-prefetch-torrent
+     ];
+ 
+     meta = {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ef01b5678298..e6b5a604b892 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9519,6 +9519,7 @@ with pkgs;
+     nix-prefetch-hg
+     nix-prefetch-pijul
+     nix-prefetch-svn
++    nix-prefetch-torrent
+     nix-prefetch-scripts
+     ;
+ 
