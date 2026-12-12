@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_067/100]_[staging-next]_libiscsi:_set_-Wno-error=3Dunuse?= =?utf-8?q?d-but-set-variable_(#602=E2=80=A6?=
-Date: Sat, 12 Dec 2026 15:20:19 +0000
-Message-ID: <601400.patch.833d76f55204@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python3Packages.icalevents: unpin python-dateutil (#602875)
+Date: Sat, 12 Dec 2026 15:20:20 +0000
+Message-ID: <601400.patch.60c39186dd82@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/833d76f5520495a42e6e7b6d20cbb1039adafcad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/60c39186dd82562efe93ef3c2cb21b240cad201f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152019.irVa1fD_P-02k0wQGIYRNdo-SXV48vqp6crw3vQDxS4@z>
+Message-ID: <20261212152020.CQly5bS1gvwili5l35RU4vbQOZwzsx7YA8g7iYmwAPo@z>
 
-[nixlore: commit 833d76f5520495a42e6e7b6d20cbb1039adafcad is a merge and has no patch of its own.]
+[nixlore: commit 60c39186dd82562efe93ef3c2cb21b240cad201f is a merge and has no patch of its own.]
