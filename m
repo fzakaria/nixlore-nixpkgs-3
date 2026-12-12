@@ -1,40 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] rasm: 3.3.4 -> 3.3.5
-Date: Sat, 12 Dec 2026 15:20:32 +0000
-Message-ID: <601400.patch.f4ce1b3cd75a@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] vips: enable __structuredAttrs, migrate to versionCheckHook
+Date: Sat, 12 Dec 2026 15:20:33 +0000
+Message-ID: <601400.patch.f3a3b2f9742e@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/f4ce1b3cd75a896192e3c8c0ec5227ad01d45f0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/f3a3b2f9742ef8e1c3d5f7f8c24eef5fcaf7107c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also don't build the examples.
 ---
- pkgs/by-name/ra/rasm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/vi/vips/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ra/rasm/package.nix b/pkgs/by-name/ra/rasm/package.nix
-index 0e6860b638c9..92ed72149d2c 100644
---- a/pkgs/by-name/ra/rasm/package.nix
-+++ b/pkgs/by-name/ra/rasm/package.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/by-name/vi/vips/package.nix b/pkgs/by-name/vi/vips/package.nix
+index 68d7d659b080..a13544de63d2 100644
+--- a/pkgs/by-name/vi/vips/package.nix
++++ b/pkgs/by-name/vi/vips/package.nix
+@@ -55,12 +55,15 @@
+   testers,
+   nix-update-script,
+   imaginary,
++  versionCheckHook,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rasm";
--  version = "3.3.4";
-+  version = "3.3.5";
+   pname = "vips";
+   version = "8.19.0";
  
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "EdouardBERGE";
-     repo = "rasm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4wxdusSPDGUvA9e7LDBy5WaR4+UqEOmwogcL4IXW/Ew=";
-+    hash = "sha256-vYbd9mzEeAr18nUc2GDfrq7VUJ1BRYZ/pcFQmBgYzmE=";
-   };
++  __structuredAttrs = true;
++
+   outputs = [
+     "bin"
+     "out"
+@@ -142,6 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonEnable "pdfium" false)
+     (lib.mesonEnable "nifti" false)
+     (lib.mesonEnable "spng" false) # we want to use libpng
++    (lib.mesonBool "examples" false)
+     (lib.mesonEnable "introspection" withIntrospection)
+   ]
+   ++ lib.optional withDevDoc (lib.mesonBool "docs" true)
+@@ -151,15 +155,14 @@ stdenv.mkDerivation (finalAttrs: {
+     moveToOutput "share/doc" "$devdoc"
+   '';
  
-   nativeBuildInputs = [ installShellFiles ];
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
+   passthru = {
+     tests = {
+       pkg-config = testers.hasPkgConfigModules {
+         package = finalAttrs.finalPackage;
+       };
+-      version = testers.testVersion {
+-        package = finalAttrs.finalPackage;
+-        command = "vips --version";
+-      };
+       inherit imaginary;
+     };
+     updateScript = nix-update-script {
