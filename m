@@ -1,52 +1,41 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-hookshot: 7.6.2 -> 7.7.0
-Date: Sat, 19 Dec 2026 12:31:44 +0000
-Message-ID: <604626@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] meli: pin to nettle_3
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.b03e9e6b5a1a@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604626
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/b03e9e6b5a1a0275b6571a3c95738739023e30c5
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261219123144.n3rvyU0rKhyVi2QOGxUIyG7N6Hk9ieNHYAq4qYpYai4@z>
-
-https://github.com/matrix-org/matrix-hookshot/releases/tag/7.7.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261212151913.ACaGZ30LEx6zJylB_k9XrFXpZzMisIjkAg1HfYzLOuo@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/604626
-base-commit: 92ffeac9a0b90dfa312e7d57de339dd396c0f14b
+ pkgs/by-name/me/meli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/me/meli/package.nix b/pkgs/by-name/me/meli/package.nix
+index 9032a7f66bf3..4f435aeadbe1 100644
+--- a/pkgs/by-name/me/meli/package.nix
++++ b/pkgs/by-name/me/meli/package.nix
+@@ -18,7 +18,7 @@
+   openssl,
+   dbus,
+   sqlite,
+-  nettle,
++  nettle_3,
+ 
+   # runtime deps
+   gpgme,
+@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage rec {
+     openssl
+     dbus
+     sqlite
+-    nettle
++    nettle_3 # nettle-sys crate does not support nettle 4, https://git.meli-email.org/meli/meli/src/commit/0054c817de8f7e8c2787df3cd0b52fe56b92df14/melib/Cargo.toml#L72
+   ];
+ 
+   nativeCheckInputs = [
