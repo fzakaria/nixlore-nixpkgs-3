@@ -1,31 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-12
-Date: Sat, 12 Dec 2026 15:19:12 +0000
-Message-ID: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.grpcio: 1.85.1 -> 1.86.0
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.1b22733120f1@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/1b22733120f1ec4cac00387016bfe0f1e7dcded2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151912.9lS_KJ0jNViuwWY3jaxF0kDzZm4JCkl-6Euy7p8G96k@z>
-
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
-
-##### Important breakages
-_nothing so far :-)_
+Message-ID: <20261212151913.nzmtvDqNoXax8Cg4MVgFy9e6EGdvMRO3_oOMdvYcdHY@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601400
-base-commit: 2910898284a214eb61f1ac6ed9b3784ee26434d1
+ pkgs/development/python-modules/grpcio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
+index 706cbd2023e9..36acce724ea9 100644
+--- a/pkgs/development/python-modules/grpcio/default.nix
++++ b/pkgs/development/python-modules/grpcio/default.nix
+@@ -20,12 +20,12 @@
+ # nixpkgs-update: no auto update
+ buildPythonPackage rec {
+   pname = "grpcio";
+-  version = "1.85.1";
++  version = "1.86.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-X1MCh9XeX39mCJ6tgd5E9nhxYpRNqzki76Zd/f8Qih0=";
++    hash = "sha256-Kr/w2fxN3xi5zFrZxkZAZerdgWbb91LKgyH2mTIXOXU=";
+   };
+ 
+   postPatch = ''
