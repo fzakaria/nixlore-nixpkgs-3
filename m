@@ -1,31 +1,41 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-12
-Date: Sat, 12 Dec 2026 15:19:12 +0000
-Message-ID: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] sequoia-git: pin nettle_3
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.cfeac25732a8@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/cfeac25732a8ad3d3fbc924b50bdc5a84a290467
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151912.lU5RoW_bLXH_Ak5eO_1QeBncWm_beFaQDQUGDZkICDA@z>
-
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
-
-##### Important breakages
-_nothing so far :-)_
+Message-ID: <20261212151913.criT_8aWfviE5vkDd3VNfbg3_AqzBjx-1ZHF7ZcBJiU@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601400
-base-commit: 5347a9f627a5d5c4d60942aeb98b17dcf2f3a1bf
+ pkgs/by-name/se/sequoia-git/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/se/sequoia-git/package.nix b/pkgs/by-name/se/sequoia-git/package.nix
+index b86b4e6b35d2..2e1efa681a5e 100644
+--- a/pkgs/by-name/se/sequoia-git/package.nix
++++ b/pkgs/by-name/se/sequoia-git/package.nix
+@@ -4,7 +4,7 @@
+   rustPlatform,
+   fetchFromGitLab,
+   openssl,
+-  nettle,
++  nettle_3,
+   sqlite,
+   pkg-config,
+   installShellFiles,
+@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (final: {
+   buildInputs = [
+     libgit2
+     openssl.dev
+-    nettle.dev
++    nettle_3.dev
+     sqlite.dev
+   ];
+ 
