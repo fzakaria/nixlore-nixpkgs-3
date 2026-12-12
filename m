@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] Merge staging-next into staging
-Date: Sat, 12 Dec 2026 15:20:30 +0000
-Message-ID: <601400.patch.8b945a722f8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] ghc: use ld.bfd instead of gold (#595942)
+Date: Sat, 12 Dec 2026 15:20:31 +0000
+Message-ID: <601400.patch.d798957942cf@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/8b945a722f8a5231d5e2fbbd0eeb81aea1559dfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d798957942cf92b78b63216d6af965f7accb9489
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152030.Bwb05BTPTA288phtPaJm7KpNvOqQlCTf_iPEy-P7HYo@z>
+Message-ID: <20261212152031.xaJZOotZBzIyXBOYx1W3dWG-PZmKUVPH1ZFtfG-VW0g@z>
 
-[nixlore: commit 8b945a722f8a5231d5e2fbbd0eeb81aea1559dfe is a merge and has no patch of its own.]
+[nixlore: commit d798957942cf92b78b63216d6af965f7accb9489 is a merge and has no patch of its own.]
