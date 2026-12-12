@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] qt5.qtModule: enable strictDeps (#601094)
-Date: Sat, 12 Dec 2026 15:20:47 +0000
-Message-ID: <601400.patch.df5bb79a4253@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] linux-pam: 1.7.3 -> 1.7.4 (#598451)
+Date: Sat, 12 Dec 2026 15:20:48 +0000
+Message-ID: <601400.patch.cbd8baf14435@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/df5bb79a425354ade4e9d07d943d96152ee7a460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/cbd8baf14435e788b7a4f427132b9f90b8ede8d4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152047.G0XJt-cBxIzUHQXIkDSZVqo8A1IBw0UqG-J00_4wG2w@z>
+Message-ID: <20261212152048.WB8i6OqwfyHzQPMo-8F0SI5SdG8xfTPM3qO-Q1zWXqw@z>
 
-[nixlore: commit df5bb79a425354ade4e9d07d943d96152ee7a460 is a merge and has no patch of its own.]
+[nixlore: commit cbd8baf14435e788b7a4f427132b9f90b8ede8d4 is a merge and has no patch of its own.]
