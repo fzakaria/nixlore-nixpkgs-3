@@ -1,15 +1,31 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-nvidia-gpu-exporter: 1.15.1 -> 2.0.0
-Date: Wed, 23 Dec 2026 10:06:10 +0000
-Message-ID: <579500.c7988357261@nixpkgs.nixlore.dev>
-In-Reply-To: <579500@nixpkgs.nixlore.dev>
-References: <579500@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-12
+Date: Sat, 12 Dec 2026 15:19:12 +0000
+Message-ID: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579500#issuecomment-7988357261
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151912.ZS2wCipCFWYZFH9vc2-g5GTx8g65tdftiIXKXzXkMug@z>
 
-The module always passes --collect.backend explicitly, so this update doesn't change behaviour for module users. I agree that nvml is the better default, but it renames the status metric and ignores a custom nvidia-smi-command, so I'd do that in a separate PR with a release note.
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601400
+base-commit: 6ef5325804596da403e1a94f78803eec6d54c935
