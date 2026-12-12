@@ -1,19 +1,16 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sable-desktop: init at 26.12.3
-Date: Thu, 24 Dec 2026 00:25:57 +0000
-Message-ID: <573087.r6488956829@nixpkgs.nixlore.dev>
-In-Reply-To: <573087@nixpkgs.nixlore.dev>
-References: <573087@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] [staging-next] taskflow: fix build with clang 22+ (#597802)
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.825b300aaad2@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#pullrequestreview-6488956829
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/825b300aaad2a84ddd56c2141d54162f198be7d2
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.UesRxdrH4g6j27OOVHDRtNqyOwMNqKgywYPPJ2UpqcA@z>
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
+[nixlore: commit 825b300aaad2a84ddd56c2141d54162f198be7d2 is a merge and has no patch of its own.]
