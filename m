@@ -1,41 +1,41 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] sequoia-git: pin nettle_3
-Date: Sat, 12 Dec 2026 15:20:41 +0000
-Message-ID: <601400.patch.cfeac25732a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] sequoia-chameleon-gnupg: pin nettle_3
+Date: Sat, 12 Dec 2026 15:20:42 +0000
+Message-ID: <601400.patch.91a3ea1abb9e@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/cfeac25732a8ad3d3fbc924b50bdc5a84a290467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/91a3ea1abb9eabc78348c2231c004e617e7e4bda
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152041.f_kZ8r7g0LAsym7ztWxaaXjMNkNLT9U7nLCJmDeqZo0@z>
+Message-ID: <20261212152042._O2kaSHomDeiT5fxF_PMIL4XGa8xEqHcu68lG8UwcXE@z>
 
 ---
- pkgs/by-name/se/sequoia-git/package.nix | 4 ++--
+ pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/se/sequoia-git/package.nix b/pkgs/by-name/se/sequoia-git/package.nix
-index b86b4e6b35d2..2e1efa681a5e 100644
---- a/pkgs/by-name/se/sequoia-git/package.nix
-+++ b/pkgs/by-name/se/sequoia-git/package.nix
+diff --git a/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix b/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
+index 415feafc741f..3ac63cc8b917 100644
+--- a/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
++++ b/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
 @@ -4,7 +4,7 @@
-   rustPlatform,
    fetchFromGitLab,
-   openssl,
+   pkg-config,
+   makeWrapper,
 -  nettle,
 +  nettle_3,
+   openssl,
    sqlite,
-   pkg-config,
-   installShellFiles,
-@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (final: {
-   buildInputs = [
-     libgit2
-     openssl.dev
--    nettle.dev
-+    nettle_3.dev
-     sqlite.dev
+   gnupg,
+@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
    ];
  
+   buildInputs = [
+-    nettle
++    nettle_3
+     openssl
+     sqlite
+   ];
