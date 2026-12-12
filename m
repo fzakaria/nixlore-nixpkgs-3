@@ -1,32 +1,16 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] qt5.qtModule: enable strictDeps
-Date: Sat, 12 Dec 2026 15:20:45 +0000
-Message-ID: <601400.patch.2483aef408b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] Merge staging-next into staging
+Date: Sat, 12 Dec 2026 15:20:46 +0000
+Message-ID: <601400.patch.f47c79f41ea5@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/2483aef408b36af8c09661f1219ac6c59d46bd59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/f47c79f41ea5f676c0d92f9f1d547f7468566c80
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152045.LduNtFX3rtcCLHtvpxwiCZ2bYqOMiDHY68nC6kUG5wo@z>
+Message-ID: <20261212152046.MAtW1w19be5DGK7L5AqAc8Uw3vPXC_4kQ6jE7QO6TJk@z>
 
----
- pkgs/development/libraries/qt-5/qtModule.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/libraries/qt-5/qtModule.nix b/pkgs/development/libraries/qt-5/qtModule.nix
-index db3519cdda51..38cf377e6e22 100644
---- a/pkgs/development/libraries/qt-5/qtModule.nix
-+++ b/pkgs/development/libraries/qt-5/qtModule.nix
-@@ -30,6 +30,8 @@ mkDerivation (
- 
-     buildInputs = args.buildInputs or [ ];
- 
-+    strictDeps = true;
-+
-     nativeBuildInputs =
-       (args.nativeBuildInputs or [ ])
-       ++ [
+[nixlore: commit f47c79f41ea5f676c0d92f9f1d547f7468566c80 is a merge and has no patch of its own.]
