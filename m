@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python3Packages.pyotp: 2.12.4 -> 2.12.5 (#601145)
-Date: Sat, 12 Dec 2026 15:20:11 +0000
-Message-ID: <601400.patch.84c35b47c5d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.xmltodict: 1.0.5 -> 1.1.1 (#601116)
+Date: Sat, 12 Dec 2026 15:20:12 +0000
+Message-ID: <601400.patch.bf305ded0f98@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/84c35b47c5d6b68ac92085f65dc3168490870951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/bf305ded0f985aa43d631b5a11d10339d0bddb0b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152011.eLIkeOnfqkk6_Y8047pT_9ZCKprRTxZwosCjoEG98Is@z>
+Message-ID: <20261212152012.R_1eW_YGjErpcqS_1LI1pmgYAS3zLzMiPunH1UX37wU@z>
 
-[nixlore: commit 84c35b47c5d6b68ac92085f65dc3168490870951 is a merge and has no patch of its own.]
+[nixlore: commit bf305ded0f985aa43d631b5a11d10339d0bddb0b is a merge and has no patch of its own.]
