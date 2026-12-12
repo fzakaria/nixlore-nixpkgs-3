@@ -1,41 +1,103 @@
 From: "nicknb" <nicknb@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] teamspeak6-client: 6.0.0-beta5.2 -> 6.0.0-beta5.3, fetch from Internet Archive
-Date: Sat, 12 Dec 2026 14:28:40 +0000
-Message-ID: <601375.patch.34fbab648de2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] teamspeak6-client: update update script to upload and/or fetch from Internet Archive
+Date: Sat, 12 Dec 2026 14:28:41 +0000
+Message-ID: <601375.patch.615e261ff5a4@nixpkgs.nixlore.dev>
 In-Reply-To: <601375@nixpkgs.nixlore.dev>
 References: <601375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601375/commits/34fbab648de2d1540a56b1433c31558283cd5a82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601375/commits/615e261ff5a4f6f6ba97fd2c5055bcfe08a1e3a5
 X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212142840.5EUeERA76VIxTxRmGdOzsdCrArZVcCE2_G6XxDGZScY@z>
 
-Upstream likes to delete old versions from their download server quickly
-after a new one is released.
 ---
- pkgs/by-name/te/teamspeak6-client/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/te/teamspeak6-client/update.sh | 68 +++++++++++++++++++--
+ 1 file changed, 62 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/te/teamspeak6-client/package.nix b/pkgs/by-name/te/teamspeak6-client/package.nix
-index 8334233223e0..750f6bee5768 100644
---- a/pkgs/by-name/te/teamspeak6-client/package.nix
-+++ b/pkgs/by-name/te/teamspeak6-client/package.nix
-@@ -36,11 +36,12 @@
+diff --git a/pkgs/by-name/te/teamspeak6-client/update.sh b/pkgs/by-name/te/teamspeak6-client/update.sh
+index 28cc59325917..0d4e9ab9da09 100755
+--- a/pkgs/by-name/te/teamspeak6-client/update.sh
++++ b/pkgs/by-name/te/teamspeak6-client/update.sh
+@@ -1,13 +1,17 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell --pure -i bash -p bash curl cacert ripgrep nix nix-update git
++#!nix-shell --pure -i bash -p bash curl cacert common-updater-scripts gnugrep nix nix-update jq
+ set -euo pipefail
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "teamspeak6-client";
--  version = "6.0.0-beta5.2";
-+  version = "6.0.0-beta5.3";
++download_url=$(
++    curl --fail --silent --show-error "https://teamspeak.com/en/downloads/#ts6client" |
++    grep -o 'https://files.teamspeak-services.com/pre_releases/client/.*/teamspeak-client.tar.xz' |
++    head -n1
++)
++
+ latest_version=$(
+-    curl https://teamspeak.com/en/downloads/#ts6client | \
+-    rg -o 'https://files.teamspeak-services.com/pre_releases/client/.*/teamspeak-client.tar.xz' | \
+-    head -n1 | \
+-    sed -n 's|.*/client/\(.*\)/teamspeak-client.tar.xz|\1|p'
++    sed -n 's|.*/client/\(.*\)/teamspeak-client.tar.xz|\1|p' <<< "$download_url"
+ )
++
+ current_version=$(nix eval --raw .#teamspeak6-client.version)
  
-   src = fetchurl {
--    url = "https://files.teamspeak-services.com/pre_releases/client/${finalAttrs.version}/teamspeak-client.tar.xz";
--    hash = "sha256-QsxGxjH8K6poZ2L9yeixWX93RvpKSwR14bgzLIxX3S8=";
-+    # Upstream deletes old versions from their download server very quickly.
-+    url = "https://web.archive.org/web/20261212135413/https://files.teamspeak-services.com/pre_releases/client/6.0.0-beta5.3/teamspeak-client.tar.xz";
-+    hash = "sha256-huSjPe8suSKbhvvaNLsRKYVfu76YcM6oIUGZFL83jTU=";
-   };
+ echo "latest  version: $latest_version"
+@@ -18,4 +22,56 @@ if [[ "$latest_version" == "$current_version" ]]; then
+     exit 0
+ fi
  
-   sourceRoot = ".";
+-nix-update teamspeak6-client --version "$latest_version"
++get_latest_snapshot_url() {
++    local resp=$(curl -L --fail --silent --show-error \
++        "https://archive.org/wayback/available?url=$1")
++
++    if ! jq -e '.archived_snapshots | has("closest")' <<< "$resp" > /dev/null ||
++       ! jq -e '.archived_snapshots.closest.available' <<< "$resp" > /dev/null; then
++        return 1
++    fi
++
++    snapshot_url=$(
++        jq -r '.archived_snapshots.closest.url' <<< "$resp" | sed 's|^http:|https:|'
++    )
++}
++
++upload_archive() {
++    echo "trying to upload $1 to the Internet Archive"
++
++    snapshot_url="$(curl -L --fail --silent --show-error --retry 5 \
++        --retry-delay 30 --retry-all-errors --retry-max-time 600 \
++        --max-time 600 -o /dev/null --write-out '%{url_effective}' \
++        "https://web.archive.org/save/$1")"
++
++    echo "$snapshot_url"
++
++    if [[ ! "$snapshot_url" =~ ^https://web.archive.org/web/.*$ ]]; then
++        echo "failed to upload $1 to the Internet Archive"
++        exit 1
++    fi
++
++    echo "successfully uploaded $1 to the Internet Archive"
++
++    local count=20
++    for i in $(seq $count); do
++        echo "waiting for the snapshot to become available for download ($i/$count)"
++        if curl --head --fail --max-redirs 0 --silent -o /dev/null "$snapshot_url"; then
++            return 0
++        fi
++        sleep 30
++    done
++
++    echo "failed to fetch uploaded tarball back from the Internet Archive"
++    exit 1
++}
++
++if ! get_latest_snapshot_url "$download_url"; then
++    upload_archive "$download_url"
++fi
++
++hash=$(nix store prefetch-file --json --hash-type sha256 "$snapshot_url" | jq -r .hash)
++
++update-source-version teamspeak6-client "$latest_version" "$hash" "$snapshot_url"
++
++echo "updated to $latest_version"
