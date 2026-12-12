@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python3Packages.wand: 0.7.3 -> 0.7.4 (#602567)
-Date: Sat, 12 Dec 2026 15:20:37 +0000
-Message-ID: <601400.patch.edcf687c9d90@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_086/100]_[staging-next]_libvpx:_avoid_spaces_in_configur?= =?utf-8?q?eFlags_for_darwin/cygw=E2=80=A6?=
+Date: Sat, 12 Dec 2026 15:20:38 +0000
+Message-ID: <601400.patch.7eff192ba81a@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/edcf687c9d907faad7334d3f16fe1c3fa0699190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/7eff192ba81ad0f8eec8650ea7285f46d49068b9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit edcf687c9d907faad7334d3f16fe1c3fa0699190 is a merge and has no patch of its own.]
+[nixlore: commit 7eff192ba81ad0f8eec8650ea7285f46d49068b9 is a merge and has no patch of its own.]
