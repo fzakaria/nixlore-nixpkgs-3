@@ -1,72 +1,67 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] fpm2: 0.90.1 -> 0.90.2, fix for nettle_4
-Date: Sat, 12 Dec 2026 15:20:07 +0000
-Message-ID: <601400.patch.403b085565c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] unvanquished: fix for nettle_4
+Date: Sat, 12 Dec 2026 15:20:08 +0000
+Message-ID: <601400.patch.a630d0bd0423@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/403b085565c798940f389188236ec41eb7744fc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/a630d0bd042344857310abdb1f73bdbefe7da23a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152007.hZ5MtjBdJ_6Rl7gLbdarMNN_fMCSgHaohlOBKSVEAB8@z>
+Message-ID: <20261212152008.F0OWEPBtEA_vq7NJwvmjKyRmh5ny-iGzEDsV22lDBP0@z>
 
 ---
- pkgs/by-name/fp/fpm2/package.nix | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ pkgs/by-name/un/unvanquished/package.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fp/fpm2/package.nix b/pkgs/by-name/fp/fpm2/package.nix
-index bbcc7f46de56..d98e1b639fbd 100644
---- a/pkgs/by-name/fp/fpm2/package.nix
-+++ b/pkgs/by-name/fp/fpm2/package.nix
-@@ -2,32 +2,42 @@
-   lib,
+diff --git a/pkgs/by-name/un/unvanquished/package.nix b/pkgs/by-name/un/unvanquished/package.nix
+index e907c722d4cb..36ac8a87e652 100644
+--- a/pkgs/by-name/un/unvanquished/package.nix
++++ b/pkgs/by-name/un/unvanquished/package.nix
+@@ -3,6 +3,7 @@
    stdenv,
-   fetchurl,
+   fetchzip,
+   fetchFromGitHub,
 +  fetchpatch,
-   pkg-config,
-   gnupg,
-   gtk3,
-   libxml2,
--  intltool,
+   sdl3,
+   buildFHSEnv,
+   cmake,
+@@ -24,7 +25,7 @@
+   lua5_2_compat,
+   makeDesktopItem,
+   ncurses,
 -  nettle,
 +  nettle_4,
-+  meson,
-+  ninja,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fpm2";
--  version = "0.90.1";
-+  version = "0.90.2";
- 
-   src = fetchurl {
-     url = "https://als.regnet.cz/fpm2/download/fpm2-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-G6PF5wlEc19jtqOxBTp/10dQiFYPDO/W6v9Oyzz1lZA=";
-+    hash = "sha256-hbKplr2/ZQKLkqjB187tYnh1YFYjRKP2Y5fnzYXXIDA=";
-   };
+   openal,
+   opusfile,
+   zlib,
+@@ -152,6 +153,17 @@ stdenv.mkDerivation rec {
+     copyDesktopItems
+   ];
  
 +  patches = [
 +    (fetchpatch {
-+      url = "https://aur.archlinux.org/cgit/aur.git/plain/fix-nettle-digest.patch?h=fpm2&id=ab5fb15bbfa561771e3e691ad6160796c3f629c9";
-+      hash = "sha256-WcR7c8SvzD92KRPcrJDlaVR672P4AFfrtc6Lg3i4z+U=";
++      # nettle 4 compat
++      # https://github.com/DaemonEngine/Daemon/pull/1973
++      url = "https://github.com/DaemonEngine/Daemon/commit/379d88a0687995b6cb6074368fcc68c163e5242d.patch";
++      hash = "sha256-E6Uu9k+w5FifUSE4M5LYODJwKDPWCGSfOmFvSLmAFiI=";
++      stripLen = 1;
++      extraPrefix = "daemon/";
 +    })
 +  ];
 +
-   nativeBuildInputs = [
-+    meson
-     pkg-config
--    intltool
-+    ninja
-   ];
    buildInputs = [
-     gnupg
-     gtk3
-     libxml2
+     gmp
+     libGL
+@@ -159,7 +171,7 @@ stdenv.mkDerivation rec {
+     ncurses
+     geoip
+     lua5_2_compat
 -    nettle
 +    nettle_4
-   ];
- 
-   meta = {
+     curl
+     sdl3
+     freetype
