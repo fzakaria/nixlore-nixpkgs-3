@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] python3Packages.icalevents: unpin python-dateutil (#602875)
-Date: Sat, 12 Dec 2026 15:20:20 +0000
-Message-ID: <601400.patch.60c39186dd82@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python3Packages.aioimaplib: use pytest 9.1 (#602880)
+Date: Sat, 12 Dec 2026 15:20:21 +0000
+Message-ID: <601400.patch.7f54e4a7b301@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/60c39186dd82562efe93ef3c2cb21b240cad201f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/7f54e4a7b301544865bdb6910550736fc98422de
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152020.CQly5bS1gvwili5l35RU4vbQOZwzsx7YA8g7iYmwAPo@z>
+Message-ID: <20261212152021.xbDgCFfI2rQzAMv6qVe6gdozQ9NUl4_5uAi51i_NIEM@z>
 
-[nixlore: commit 60c39186dd82562efe93ef3c2cb21b240cad201f is a merge and has no patch of its own.]
+[nixlore: commit 7f54e4a7b301544865bdb6910550736fc98422de is a merge and has no patch of its own.]
