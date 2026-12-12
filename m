@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] buildMozillaMach: only use full LTO on x86_64-linux (#603216)
-Date: Sat, 12 Dec 2026 15:20:47 +0000
-Message-ID: <601400.patch.1f165d8f8e65@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] Merge master into staging-next
+Date: Sat, 12 Dec 2026 15:20:48 +0000
+Message-ID: <601400.patch.5f22a9c3ef4d@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/1f165d8f8e65641cd02f138e242fe81c05424c12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/5f22a9c3ef4d59bc22adf0812afa7b6b2128ba6c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1f165d8f8e65641cd02f138e242fe81c05424c12 is a merge and has no patch of its own.]
+[nixlore: commit 5f22a9c3ef4d59bc22adf0812afa7b6b2128ba6c is a merge and has no patch of its own.]
