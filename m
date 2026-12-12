@@ -1,83 +1,73 @@
 From: "Josha Ahern" <joshainglis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] postgresqlPackages.address_standardizer: init at 3.7.0
-Date: Sat, 12 Dec 2026 01:50:08 +0000
-Message-ID: <601126.patch.5eaf6f279e0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] postgresqlPackages.postgis_tiger_geocoder: init at 2025.2
+Date: Sat, 12 Dec 2026 01:50:09 +0000
+Message-ID: <601126.patch.8d3a68ce8103@nixpkgs.nixlore.dev>
 In-Reply-To: <601126@nixpkgs.nixlore.dev>
 References: <601126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601126/commits/5eaf6f279e0e95d8770ef4596dbae618f26c4461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601126/commits/8d3a68ce8103afeb4742fa5fbf693fc9f726f217
 X-GitHub-Login: joshainglis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212015008.YKBVV91qkRhuSFUD_tFcM7OboXUTg0GU5-8VTP-U99I@z>
+Message-ID: <20261212015009.nOW-qhlUUGUSOuVAwPxmvkumXVmuH1yjpAiPygAVnSU@z>
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- .../postgresql/ext/address_standardizer.nix   | 56 +++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/servers/sql/postgresql/ext/address_standardizer.nix
+ .../postgresql/ext/postgis_tiger_geocoder.nix | 46 +++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/ext/postgis_tiger_geocoder.nix
 
-diff --git a/pkgs/servers/sql/postgresql/ext/address_standardizer.nix b/pkgs/servers/sql/postgresql/ext/address_standardizer.nix
+diff --git a/pkgs/servers/sql/postgresql/ext/postgis_tiger_geocoder.nix b/pkgs/servers/sql/postgresql/ext/postgis_tiger_geocoder.nix
 new file mode 100644
-index 000000000000..d84e1b0e7325
+index 000000000000..d05841c5971b
 --- /dev/null
-+++ b/pkgs/servers/sql/postgresql/ext/address_standardizer.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/servers/sql/postgresql/ext/postgis_tiger_geocoder.nix
+@@ -0,0 +1,46 @@
 +{
-+  fetchFromGitHub,
++  fetchurl,
 +  lib,
-+  pcre2,
++  perl,
 +  postgresql,
 +  postgresqlBuildExtension,
 +  postgresqlTestExtension,
 +}:
 +
 +postgresqlBuildExtension (finalAttrs: {
-+  pname = "address_standardizer";
-+  version = "3.7.0";
++  pname = "postgis_tiger_geocoder";
++  version = "2025.2";
 +
-+  src = fetchFromGitHub {
-+    owner = "postgis";
-+    repo = "address_standardizer";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-13kI9VmSCYDUy5fv3v/lA9K8uPf0aWOo4xAGCjJq648=";
++  src = fetchurl {
++    url = "https://download.osgeo.org/postgis/source/postgis_tiger_geocoder/postgis_tiger_geocoder-${finalAttrs.version}.tar.gz";
++    hash = "sha256-wzz7+0B4Xbh1Sja+ZgYOjQI3c+fhvo+4piK7PEjbn1Q=";
 +  };
 +
-+  buildInputs = [ pcre2 ];
-+
-+  # PostgreSQL treats ANY as a literal version. Expose both upstream upgrade
-+  # scripts under the versions bundled with PostGIS 3.6.
-+  postInstall = ''
-+    for script in "$out"/share/postgresql/extension/*--ANY--*.sql; do
-+      for version in 3.6.{0..4}; do
-+        ln -sr "$script" "''${script/--ANY--/--$version--}"
-+      done
-+    done
-+  '';
++  nativeBuildInputs = [ perl ];
 +
 +  passthru.tests.extension = postgresqlTestExtension {
 +    inherit (finalAttrs) finalPackage;
++    withPackages = [ "postgis" ];
 +    sql = ''
-+      CREATE EXTENSION address_standardizer;
-+      CREATE EXTENSION address_standardizer_data_us;
++      CREATE EXTENSION postgis_tiger_geocoder CASCADE;
++      SET search_path = public, tiger;
 +    '';
 +    asserts = [
 +      {
-+        query = "(standardize_address('us_lex', 'us_gaz', 'us_rules', '1 Devonshire Place, Boston, MA 02109')).house_num";
-+        expected = "'1'";
-+        description = "Standardize a US address using the supplied data";
++        query = "(normalize_address('1 Devonshire Place, Boston, MA 02109')).zip";
++        expected = "'02109'";
++        description = "Normalize an address without loading census data";
 +      }
 +    ];
 +  };
 +
 +  meta = {
-+    description = "PostgreSQL extensions for parsing and standardizing addresses with US reference data";
-+    homepage = "https://github.com/postgis/address_standardizer";
-+    changelog = "https://github.com/postgis/address_standardizer/blob/v${finalAttrs.version}/NEWS.md";
-+    license = lib.licenses.mit;
++    description = "Geocoder and reverse geocoder for PostGIS using US Census TIGER data";
++    homepage = "https://gitea.osgeo.org/postgis/postgis_tiger_geocoder";
++    changelog = "https://gitea.osgeo.org/postgis/postgis_tiger_geocoder/src/tag/${finalAttrs.version}/NEWS.md";
++    license = lib.licenses.gpl2Only;
 +    maintainers = [ lib.maintainers.joshainglis ];
 +    inherit (postgresql.meta) platforms;
++    broken = lib.versionOlder postgresql.version "16";
 +  };
 +})
