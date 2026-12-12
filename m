@@ -1,49 +1,35 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] libjcat: build with openssl
-Date: Sat, 12 Dec 2026 15:19:37 +0000
-Message-ID: <601400.patch.33d259e9f7fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] zxing-cpp: fix cmake include paths
+Date: Sat, 12 Dec 2026 15:19:38 +0000
+Message-ID: <601400.patch.87bb5b153f5b@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/33d259e9f7fe77d25d5522f709e419e3d8cea6b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/87bb5b153f5b18910a4aa0d6cf51b54777679542
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151937.fxKW3AzDSyDm44Gw_OHdpdmGCLfn1OQcNisSmc-vS7k@z>
+Message-ID: <20261212151938.mf_eEfY0kdkL6ennbizSR0KJQLUUPbXmgysw2XNi1TA@z>
 
-gnutls bad, and also the tests break for some reason.
 ---
- pkgs/by-name/li/libjcat/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/zx/zxing-cpp/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/li/libjcat/package.nix b/pkgs/by-name/li/libjcat/package.nix
-index 2790e7ab2729..b3294c7503c7 100644
---- a/pkgs/by-name/li/libjcat/package.nix
-+++ b/pkgs/by-name/li/libjcat/package.nix
-@@ -13,6 +13,7 @@
-   gtk-doc,
-   meson,
-   ninja,
-+  openssl,
-   pkg-config,
-   python3,
-   nixosTests,
-@@ -59,13 +60,15 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     glib
-     json-glib
--    gnutls
-+    openssl
-     gpgme
+diff --git a/pkgs/by-name/zx/zxing-cpp/package.nix b/pkgs/by-name/zx/zxing-cpp/package.nix
+index b9b204dda08a..c09c5cae3115 100644
+--- a/pkgs/by-name/zx/zxing-cpp/package.nix
++++ b/pkgs/by-name/zx/zxing-cpp/package.nix
+@@ -49,6 +49,11 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeFeature "ZXING_WRITERS" "BOTH")
    ];
  
-   mesonFlags = [
-     "-Dgtkdoc=true"
-     "-Dinstalled_test_prefix=${placeholder "installedTests"}"
-+    "-Dgnutls_pkcs7=false"
-+    "-Dopenssl_pkcs7=true"
-   ];
- 
-   doCheck = true;
++  postFixup = ''
++    substituteInPlace $dev/lib/cmake/ZXing/ZXingTargets.cmake \
++      --replace-fail "\''${_IMPORT_PREFIX}/include" "$dev/include"
++  '';
++
+   passthru = {
+     tests = {
+       inherit (python3.pkgs) zxing-cpp;
