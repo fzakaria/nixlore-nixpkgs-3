@@ -1,41 +1,41 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] wslay: pin to nettle_3
-Date: Sat, 12 Dec 2026 15:19:45 +0000
-Message-ID: <601400.patch.e030f0e1debc@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] viking: pin nettle_3
+Date: Sat, 12 Dec 2026 15:19:46 +0000
+Message-ID: <601400.patch.445fc95584f9@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e030f0e1debc5803e1239461590ad3aa83f15feb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/445fc95584f914fc9cb2a353a8ec8a73117439c5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151945.iq43z297EbKgbXQZceQVWE8w2KAYUMN1Cxzc8KE2Ayw@z>
+Message-ID: <20261212151946.WDqfuPlE8nS9Jg8Db8TtKuOhV1vRBCwpur1u3ddBNrc@z>
 
 ---
- pkgs/by-name/ws/wslay/package.nix | 4 ++--
+ pkgs/by-name/vi/viking/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ws/wslay/package.nix b/pkgs/by-name/ws/wslay/package.nix
-index 229d1e335859..6d4a29c432c8 100644
---- a/pkgs/by-name/ws/wslay/package.nix
-+++ b/pkgs/by-name/ws/wslay/package.nix
-@@ -6,7 +6,7 @@
-   cunit,
-   sphinx,
-   autoreconfHook,
+diff --git a/pkgs/by-name/vi/viking/package.nix b/pkgs/by-name/vi/viking/package.nix
+index fc726f7b40ae..60d4c4a7b42e 100644
+--- a/pkgs/by-name/vi/viking/package.nix
++++ b/pkgs/by-name/vi/viking/package.nix
+@@ -30,7 +30,7 @@
+   withMBTiles ? true,
+   sqlite,
+   withMd5Hash ? true,
 -  nettle,
 +  nettle_3,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-     sphinx
-   ];
- 
--  buildInputs = [ nettle ];
-+  buildInputs = [ nettle_3 ];
- 
-   doCheck = true;
+   withOAuth ? true,
+   liboauth,
+   withRealtimeGPSTracking ? (!stdenv.hostPlatform.isDarwin),
+@@ -74,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional withMagic file
+   ++ lib.optional withMapnik mapnik
+   ++ lib.optional withMBTiles sqlite
+-  ++ lib.optional withMd5Hash nettle
++  ++ lib.optional withMd5Hash nettle_3
+   ++ lib.optional withOAuth liboauth
+   ++ lib.optional withRealtimeGPSTracking gpsd;
  
