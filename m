@@ -1,30 +1,18 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tauon: 14.0.0 -> 15.2.0, python3Packages.janome: init at 0.5.2
-Date: Fri, 11 Dec 2026 00:29:52 +0000
-Message-ID: <600440.c7605357202@nixpkgs.nixlore.dev>
+Date: Sat, 12 Dec 2026 16:12:00 +0000
+Message-ID: <600440.r6313978588@nixpkgs.nixlore.dev>
 In-Reply-To: <600440@nixpkgs.nixlore.dev>
 References: <600440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600440#issuecomment-7605357202
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600440#pullrequestreview-6313978588
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211002952.iCvCWvbzEOnZZA_PAgyeDnYy6VR4Sf-GNA2TC91GNGg@z>
+Message-ID: <20261212161200.IxbQkcfM33RRfF7qYGZn73Xay43NWP3y2CYzgDNouS4@z>
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600440`
-Commit: `e5bc498cc44f16b4a509887de6e5e3758dfcd128`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python313Packages.janome
-- python314Packages.janome
-- tauon
+Reviewed-by: jansol <jansol@users.noreply.github.com>
