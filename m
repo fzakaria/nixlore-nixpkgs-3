@@ -1,51 +1,55 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] gst_all_1.gst-plugins-bad: remove unused gnutls dependency
-Date: Sat, 12 Dec 2026 15:19:13 +0000
-Message-ID: <601400.patch.edc7743494ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] libnice: build with openssl
+Date: Sat, 12 Dec 2026 15:19:14 +0000
+Message-ID: <601400.patch.eb1184a13603@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/edc7743494ef016c2318ee6f89331160d1020536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/eb1184a13603b2864c479785c583efc6b450b866
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151913.rrkUy6w3bmKuQN_J6FPrnUVzCgeAyhtrMsoaPLsfiHM@z>
+Message-ID: <20261212151914.MPJFOCWk1iNtGnkekC2kQRm01zCZFkYigNM8qyWcrpY@z>
 
-In the gstreamer source code, the only mention of `gnutls` in -bad is
-`libcurl3-gnutls-dev` in a README, nothing in source. `gnutls` does have
-corresponding source in -good, but that does not have an effect while
-openssl is in use. Thus, gnutls seems unused here.
+gnutls does not support PQC and is generally not that well maintained.
+Upstream supports both openssl and gnutls, so use openssl.
 ---
- pkgs/development/libraries/gstreamer/bad/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/by-name/li/libnice/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index 4fe7af0725e5..84d935edb697 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchurl,
--  fetchpatch,
-   replaceVars,
-   meson,
-   ninja,
-@@ -85,7 +84,6 @@
-   libva,
-   wayland,
-   libwebp,
+diff --git a/pkgs/by-name/li/libnice/package.nix b/pkgs/by-name/li/libnice/package.nix
+index 8a162fcbeb4f..670a7882577a 100644
+--- a/pkgs/by-name/li/libnice/package.nix
++++ b/pkgs/by-name/li/libnice/package.nix
+@@ -10,7 +10,7 @@
+   glib,
+   gupnp-igd,
+   gst_all_1,
 -  gnutls,
-   mjpegtools,
-   libGL,
-   addDriverRunpath,
-@@ -192,7 +190,6 @@ stdenv.mkDerivation (finalAttrs: {
-     srtp
-     fluidsynth
-     libwebp
++  openssl,
+   enableDocumentation ? stdenv.buildPlatform == stdenv.hostPlatform,
+   gtk-doc,
+   docbook_xsl,
+@@ -86,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     gst_all_1.gstreamer
+     gst_all_1.gst-plugins-base
 -    gnutls
-     game-music-emu
-     openssl
-     libxml2
++    openssl
+     gupnp-igd
+   ];
+ 
+@@ -94,7 +94,10 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+   ];
+ 
+-  mesonFlags = lib.mapAttrsToList lib.mesonEnable {
++  mesonFlags = [
++    (lib.mesonOption "crypto-library" "openssl")
++  ]
++  ++ lib.mapAttrsToList lib.mesonEnable {
+     gtk_doc = enableDocumentation;
+     introspection = withIntrospection;
+ 
