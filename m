@@ -1,31 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-12
-Date: Sat, 12 Dec 2026 15:19:12 +0000
-Message-ID: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.syrupy: 6.1.1 -> 7.0.4
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.58c2419b462c@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/58c2419b462c9428c459616b636fad22a4d0add9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151912.57Jr7j-xj2dDByOwNNpnAJpQdEfsA2EDlWKC4O4uKeQ@z>
+Message-ID: <20261212151913.ahCI_tdDD-Lrc_lOGeJGBygWL4xbx6HPGjM-JExkgEI@z>
 
-##### Helpful links
+Diff: https://github.com/syrupy-project/syrupy/compare/v6.1.1...v7.0.4
 
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
-
-##### Important breakages
-_nothing so far :-)_
-
+Changelog: https://github.com/syrupy-project/syrupy/blob/v7.0.4/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601400
-base-commit: 6c48f5836af6c27a5860109665468d40fa4ea4d9
+ pkgs/development/python-modules/syrupy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/syrupy/default.nix b/pkgs/development/python-modules/syrupy/default.nix
+index d9ff97878d31..5238973d9854 100644
+--- a/pkgs/development/python-modules/syrupy/default.nix
++++ b/pkgs/development/python-modules/syrupy/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "syrupy";
+-  version = "6.1.1";
++  version = "7.0.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "syrupy-project";
+     repo = "syrupy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+WuG0UDxbAIVci+/IfRqvKr4YM3ewzvEAtk6PEiBcpw=";
++    hash = "sha256-JGMT3YZATFmO+QUg+ZHmRfYAPmTc00ptSLtIWGMA+xU=";
+   };
+ 
+   build-system = [ hatchling ];
