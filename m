@@ -1,35 +1,42 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] zxing-cpp: fix cmake include paths
-Date: Sat, 12 Dec 2026 15:19:32 +0000
-Message-ID: <601400.patch.87bb5b153f5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] freerdp: 3.34.0 -> 3.34.2
+Date: Sat, 12 Dec 2026 15:19:33 +0000
+Message-ID: <601400.patch.d61ddfd72b07@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/87bb5b153f5b18910a4aa0d6cf51b54777679542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d61ddfd72b07485229bf0537013eb6d663dab03c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151932.V2Lzptye5j4MTL6UT8m0Jf1aYozgdf2lYzYeJfj_4T0@z>
+Message-ID: <20261212151933.mm8xxHnf2l0ugQ8OaX7msWIIVsFPePnkd6Y7H45ZwDg@z>
 
+Diff: https://github.com/FreeRDP/FreeRDP/compare/3.34.0...3.34.2
+
+Changelog: https://github.com/FreeRDP/FreeRDP/releases/tag/3.34.2
 ---
- pkgs/by-name/zx/zxing-cpp/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/fr/freerdp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/zx/zxing-cpp/package.nix b/pkgs/by-name/zx/zxing-cpp/package.nix
-index b9b204dda08a..c09c5cae3115 100644
---- a/pkgs/by-name/zx/zxing-cpp/package.nix
-+++ b/pkgs/by-name/zx/zxing-cpp/package.nix
-@@ -49,6 +49,11 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "ZXING_WRITERS" "BOTH")
-   ];
+diff --git a/pkgs/by-name/fr/freerdp/package.nix b/pkgs/by-name/fr/freerdp/package.nix
+index aecd3c844770..840ea1a3ae03 100644
+--- a/pkgs/by-name/fr/freerdp/package.nix
++++ b/pkgs/by-name/fr/freerdp/package.nix
+@@ -72,13 +72,13 @@
  
-+  postFixup = ''
-+    substituteInPlace $dev/lib/cmake/ZXing/ZXingTargets.cmake \
-+      --replace-fail "\''${_IMPORT_PREFIX}/include" "$dev/include"
-+  '';
-+
-   passthru = {
-     tests = {
-       inherit (python3.pkgs) zxing-cpp;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "freerdp";
+-  version = "3.34.0";
++  version = "3.34.2";
+ 
+   src = fetchFromGitHub {
+     owner = "FreeRDP";
+     repo = "FreeRDP";
+     tag = finalAttrs.version;
+-    hash = "sha256-uTni9ds9Uom0mA8/uyTHMOtjxTtc8AH24fxQPrKCj6Y=";
++    hash = "sha256-Jf3oKW0cfC4uV1PV/AYKan0kD3n1w55vqQvHE5gk9jE=";
+   };
+ 
+   postPatch = ''
