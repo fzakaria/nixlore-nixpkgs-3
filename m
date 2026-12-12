@@ -1,27 +1,31 @@
-From: "joe-saronic" <joe-saronic@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcap-cli: add passthru.tests.full
-Date: Mon, 21 Dec 2026 06:10:43 +0000
-Message-ID: <560711.rc4997566146@nixpkgs.nixlore.dev>
-In-Reply-To: <560711.rc4992761815@nixpkgs.nixlore.dev>
-References: <560711@nixpkgs.nixlore.dev> <560711.rc4992761815@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-12
+Date: Sat, 12 Dec 2026 15:19:12 +0000
+Message-ID: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560711#discussion_r4997566146
-X-GitHub-Login: joe-saronic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151912.x3RUS7mhMQYnVYlb7d1gW8cTIcr_yVtVGSoSkHAMS8k@z>
 
-> diff --git a/pkgs/by-name/mc/mcap-cli/package.nix b/pkgs/by-name/mc/mcap-cli/package.nix
-> @@ -70,12 +70,38 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +        "testdata/db3"
-> +        "tests/conformance/data"
-> +      ];
-> +      fetchLFS = true;
-> +      hash = "sha256-lhErIL0hW/XFo8WWTtAc0LewtFFDzX8QvdKksngk2Ow=";
-> +    };
-> +    tests.full = finalAttrs.finalPackage.overrideAttrs (old: {
-> +      checkFlags = [ ];
+##### Helpful links
 
-This attr is a list of skipped tests in the base package. I added a comment since I expect that question can reasonably be expected to come up again.
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601400
+base-commit: f8fba6730c8a35129befa4ba9265006acff54ead
