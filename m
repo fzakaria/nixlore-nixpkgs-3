@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] libedit: 20260508-3.1 -> 20260512-3.1 (#543048)
-Date: Sat, 12 Dec 2026 15:19:59 +0000
-Message-ID: <601400.patch.471ca09ac863@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] libaom: 3.15.2 -> 3.15.3 (#589197)
+Date: Sat, 12 Dec 2026 15:20:00 +0000
+Message-ID: <601400.patch.0266e26b14a3@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/471ca09ac863174418edcc3c0f84025f2436ab4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/0266e26b14a3c6cc231c22316a36e51182b3621e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151959.vTkhaiXk5BBicwY6XcWcT9_woRcs_QvW5bhgTUqdPS4@z>
+Message-ID: <20261212152000.6gdCGEEb4W-_36ToDPMkvB8-JhDE4O_TQ-66Lbuxui8@z>
 
-[nixlore: commit 471ca09ac863174418edcc3c0f84025f2436ab4f is a merge and has no patch of its own.]
+[nixlore: commit 0266e26b14a3c6cc231c22316a36e51182b3621e is a merge and has no patch of its own.]
