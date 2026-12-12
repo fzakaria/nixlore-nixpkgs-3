@@ -1,16 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] Merge master into staging-next
-Date: Sat, 12 Dec 2026 15:19:26 +0000
-Message-ID: <601400.patch.7bc5f525e6d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.meteorjson: disable `test_deep_loads_with_small_stack`
+Date: Sat, 12 Dec 2026 15:19:27 +0000
+Message-ID: <601400.patch.edb5a1368528@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/7bc5f525e6d6e3c0193512d50d14a66da41547b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/edb5a13685283ad36722348f91f0903e67d493e6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151926.O3JvAwt2-w1gLz9ydcMtFajY0XWxRnCDfSOJuDDt3Hs@z>
+Message-ID: <20261212151927.zQ4aMmKH8_Q3uhYn34mzFER7n7Ogj23kiQRyokz92jQ@z>
 
-[nixlore: commit 7bc5f525e6d6e3c0193512d50d14a66da41547b4 is a merge and has no patch of its own.]
+https://hydra.nixos.org/build/357381475/step/2/log
+
+Locally reproducing the test failure shows that the segfault already
+happens at import time. A stack size limit of 96K seems very low for
+running Python in general, and the actual stack usage can vary depending
+on various factors, so I don't think this test is very useful for us.
+---
+ pkgs/development/python-modules/meteorjson/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/meteorjson/default.nix b/pkgs/development/python-modules/meteorjson/default.nix
+index 8ad10adb676e..0917b582b3a0 100644
+--- a/pkgs/development/python-modules/meteorjson/default.nix
++++ b/pkgs/development/python-modules/meteorjson/default.nix
+@@ -55,6 +55,13 @@ buildPythonPackage (finalAttrs: {
+     pytz
+   ];
+ 
++  disabledTestPaths = [
++    # Segfaults at import time. A stack size limit of 96K seems very low for
++    # running Python in general, and the actual stack usage can vary depending
++    # on various factors.
++    "test/test_issue19.py::test_deep_loads_with_small_stack"
++  ];
++
+   meta = {
+     changelog = "https://github.com/trailofbits/meteorjson/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Fast Python JSON library";
