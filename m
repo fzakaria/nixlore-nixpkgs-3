@@ -1,58 +1,67 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "repparw" <ubritos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codex: only refresh hashes in nix-update update step
-Date: Sat, 12 Dec 2026 21:33:43 +0000
-Message-ID: <601543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codex: only refresh hashes in nix-update update step
+Date: Sat, 12 Dec 2026 21:33:44 +0000
+Message-ID: <601543.patch.46c58fad6be0@nixpkgs.nixlore.dev>
+In-Reply-To: <601543@nixpkgs.nixlore.dev>
+References: <601543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601543/commits/46c58fad6be042c8d8351ed926ad3d93b62dc936
 X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212213343.GHaPAsRxcgFFLV9nZXfVBxtQe8b1KS0qYV3v6br-Sgw@z>
 
-`update-build-commit.sh` already fetches `/releases/latest` to get the latest stable tag. Letting `nix-update` run GitHub release discovery again with `--use-github-releases` fetches up to 1000 releases in pages of 100, each about 40 MB for `openai/codex`, and repeatedly fails on `r-ryantm` with [HTTP 504](https://nixpkgs-update-logs.nix-community.org/codex/2026-12-05.log) or [incomplete reads](https://nixpkgs-update-logs.nix-community.org/codex/2026-11-25.log).
+update-build-commit.sh already fetches /releases/latest to resolve the latest stable tag. Letting nix-update discover releases again with --use-github-releases fetches up to 1000 releases in pages of 100, each about 40 MB for openai/codex, and r-ryantm runs have failed with HTTP 504 and incomplete reads.
 
-Validate the `rust-vX.Y.Z` tag, set `version` and `buildCommit` from it in `update-build-commit.sh`, and pass `--version=skip` to `nix-update` in `package.nix` so it only refreshes the source and Cargo hashes for that version.
+Set version and buildCommit from the validated rust-vX.Y.Z tag in update-build-commit.sh, and pass --version=skip to nix-update so it only refreshes the source and Cargo hashes for that version.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-  - [x] Ran `nix-shell maintainers/scripts/update.nix --argstr package codex --argstr skip-prompt true` on x86_64-linux with `GITHUB_TOKEN` from a downgraded 0.175.0 tree. It updated cleanly to 0.177.4, with `version`, `buildCommit`, `src.hash` and `cargoHash` matching upstream `master` afterwards.
-  - [x] Confirmed the same `codex` derivation as upstream `master` with `nix-instantiate --eval`, plus `nixfmt --check` and `bash -n` on the changed files. Codex itself was not built.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-Assisted-by: OpenAI Codex (GPT-6.3-Astra) and OpenCode (Muse Ember 1.1 Free) · diagnosis, patch, review fixes, PR
-
+Assisted-by: OpenAI Codex (GPT-6.3-astra)
+Assisted-by: OpenCode (Muse Ember 1.1 Free)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601543
-base-commit: 6a59296c1cf00f803614f5562e958f280d9d1811
+ pkgs/by-name/co/codex/package.nix            | 8 +-------
+ pkgs/by-name/co/codex/update-build-commit.sh | 8 ++++++++
+ 2 files changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
+index 58839f889dc3..b7ae95837fa1 100644
+--- a/pkgs/by-name/co/codex/package.nix
++++ b/pkgs/by-name/co/codex/package.nix
+@@ -275,13 +275,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   passthru.updateScript = _experimental-update-script-combinators.sequence [
+     ./update-build-commit.sh
+-    (nix-update-script {
+-      extraArgs = [
+-        "--use-github-releases"
+-        "--version-regex"
+-        "^rust-v(\\d+\\.\\d+\\.\\d+)$"
+-      ];
+-    })
++    (nix-update-script { extraArgs = [ "--version=skip" ]; })
+     ./update-librusty.sh
+   ];
+ 
+diff --git a/pkgs/by-name/co/codex/update-build-commit.sh b/pkgs/by-name/co/codex/update-build-commit.sh
+index 1962e9df2b7c..43636ca62c72 100755
+--- a/pkgs/by-name/co/codex/update-build-commit.sh
++++ b/pkgs/by-name/co/codex/update-build-commit.sh
+@@ -9,10 +9,18 @@ package_file="$package_dir/package.nix"
+ release=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} --silent --fail --location \
+   "https://api.github.com/repos/openai/codex/releases/latest")
+ tag=$(jq --exit-status --raw-output '.tag_name' <<<"$release")
++if [[ ! "$tag" =~ ^rust-v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
++  echo "Unexpected Codex release tag: $tag" >&2
++  exit 1
++fi
+ commit=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} --silent --fail --location \
+   "https://api.github.com/repos/openai/codex/commits/$tag" \
+   | jq --exit-status --raw-output '.sha')
+ 
++sed --in-place --regexp-extended \
++  "s|version = \"[0-9]+\.[0-9]+\.[0-9]+\";|version = \"${tag#rust-v}\";|" \
++  "$package_file"
++
+ sed --in-place --regexp-extended \
+   "s|buildCommit = \"[0-9a-f]{40}\";|buildCommit = \"$commit\";|" \
+   "$package_file"
