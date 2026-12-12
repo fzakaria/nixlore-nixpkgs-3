@@ -1,42 +1,34 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.python-discovery: skip failing test on darwin
-Date: Sat, 12 Dec 2026 15:19:46 +0000
-Message-ID: <601400.patch.52bdb634e61f@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.django-postgres-extra: allow newer python-dateutil
+Date: Sat, 12 Dec 2026 15:19:47 +0000
+Message-ID: <601400.patch.1c387359832d@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/52bdb634e61f3871916b8cdfc5c71fbbc4530cd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/1c387359832d6e7019dc834fbcb43665d3f83fe6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151946.HS2SZqMSKzhjlsxM9TgjSBFMJvBXWPt1-VZ1UIw7gco@z>
+Message-ID: <20261212151947.xMzIP0moITrnqn_ISwJL2G2c7al65PebcpJwXq0IEZw@z>
 
 ---
- .../development/python-modules/python-discovery/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/django-postgres-extra/default.nix          | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-discovery/default.nix b/pkgs/development/python-modules/python-discovery/default.nix
-index 3132c05cb02e..8b9a26bfe820 100644
---- a/pkgs/development/python-modules/python-discovery/default.nix
-+++ b/pkgs/development/python-modules/python-discovery/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -49,6 +50,11 @@ buildPythonPackage (finalAttrs: {
-     vermin
+diff --git a/pkgs/development/python-modules/django-postgres-extra/default.nix b/pkgs/development/python-modules/django-postgres-extra/default.nix
+index f0cf350ff370..e279ef097193 100644
+--- a/pkgs/development/python-modules/django-postgres-extra/default.nix
++++ b/pkgs/development/python-modules/django-postgres-extra/default.nix
+@@ -38,6 +38,10 @@ buildPythonPackage rec {
+     python-dateutil
    ];
  
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # PermissionError: [Errno 13] Permission denied
-+    "test_shim_unsearchable_directory_is_skipped"
++  pythonRelaxDeps = [
++    "python-dateutil" # https://github.com/SectorLabs/django-postgres-extra/pull/302
 +  ];
 +
-   meta = {
-     description = "Python interpreter discovery";
-     changelog = "https://github.com/tox-dev/python-discovery/releases/tag/${finalAttrs.src.tag}";
+   nativeCheckInputs = [
+     dj-database-url
+     freezegun
