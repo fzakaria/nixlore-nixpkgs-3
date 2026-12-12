@@ -1,67 +1,75 @@
 From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] aws-c-cal: build against aws-lc
-Date: Sat, 12 Dec 2026 15:19:35 +0000
-Message-ID: <601400.patch.f10815ecf8e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] s2n-tls: build against aws-lc
+Date: Sat, 12 Dec 2026 15:19:36 +0000
+Message-ID: <601400.patch.3356ce65b594@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/f10815ecf8e977dfd6b9fb00b7a0233ae6f2e0d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/3356ce65b594f281719577b902ea0ad9f5275e2a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151935.3HUn3-9rnOqEdeqxjKEEFNHzNpo-tRpgSJI9eAwHw54@z>
+Message-ID: <20261212151936.oCwzpd3FI5xdWVh67AFX32gcZe_KYxy8VJaydZgapNU@z>
 
-aws-c-cal bundles a Findcrypto.cmake module, which fails to find our
-system build of AWS-LC.
+s2n-tls bundles a Findcrypto.cmake module, which only builds against a
+system AWS-LC when `S2N_AWSLC_DIST_PKG` is set in the downstream build.
 
-Our AWS-LC package already ships proper cmake files.
-We instead patch `aws-c-cal-config.cmake` to always look up AWS-LC in config mode.
+Our AWS-LC package already ships proper cmake files, so that is not needed.
+We instead patch `s2n-config.cmake` to always look up AWS-LC in config mode.
 This makes it always use the cmake module from our AWS-LC package
-instead of the bundled one.
----
- pkgs/by-name/aw/aws-c-cal/package.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+instead of the one from s2n-tls.
 
-diff --git a/pkgs/by-name/aw/aws-c-cal/package.nix b/pkgs/by-name/aw/aws-c-cal/package.nix
-index 0668cd07a02a..db6f893c603a 100644
---- a/pkgs/by-name/aw/aws-c-cal/package.nix
-+++ b/pkgs/by-name/aw/aws-c-cal/package.nix
-@@ -5,7 +5,7 @@
+s2n-tls only does PQC when linked against aws-lc [1].
+It temporarily allows linking openssl 4.0 [2], but
+that will be unsupported eventually.
+
+[1] https://github.com/aws/s2n-tls/blob/a57eb3c58afb73ee3d4fda229811f30e8901f183/docs/usage-guide/topics/ch16-post-quantum.md?plain=1#L27
+[2] https://github.com/aws/s2n-tls/blob/a57eb3c58afb73ee3d4fda229811f30e8901f183/docs/BUILD.md?plain=1#L148
+
+Co-authored-by: Grimmauld <Grimmauld@grimmauld.de>
+---
+ pkgs/by-name/s2/s2n-tls/package.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/s2/s2n-tls/package.nix b/pkgs/by-name/s2/s2n-tls/package.nix
+index 4a36940a7f59..9fb360fc06f1 100644
+--- a/pkgs/by-name/s2/s2n-tls/package.nix
++++ b/pkgs/by-name/s2/s2n-tls/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
    cmake,
-   aws-c-common,
-   nix,
+   ninja,
 -  openssl,
 +  aws-lc,
+   nix,
  }:
- 
  stdenv.mkDerivation (finalAttrs: {
-@@ -22,17 +22,22 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ cmake ];
- 
--  buildInputs = [
--    aws-c-common
--    openssl
--  ];
-+  buildInputs = [ aws-c-common ];
-+
-+  propagatedBuildInputs = [ aws-lc ]; # aws-c-cal-config has find_dependency(crypto).
- 
-   strictDeps = true;
- 
-   cmakeFlags = [
--    "-DBUILD_SHARED_LIBS=ON"
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" stdenv.hostPlatform.hasSharedLibraries)
+@@ -30,15 +30,22 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja
    ];
+ 
+-  buildInputs = [ openssl ];
++  propagatedBuildInputs = [ aws-lc ]; # s2n-config has find_dependency(crypto).
+ 
+-  propagatedBuildInputs = [ openssl ]; # s2n-config has find_dependency(LibCrypto).
+-
+-  cmakeFlags = [ (lib.cmakeBool "BUILD_SHARED_LIBS" true) ];
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_SHARED_LIBS" stdenv.hostPlatform.hasSharedLibraries)
++    (lib.cmakeBool "S2N_AWSLC_DIST_PKG" true)
++  ];
+ 
+   doCheck = true;
+   preCheck = "unset NIX_SSL_CERT_FILE";
  
 +  postPatch = ''
 +    # Force consumers to look up aws-lc in config mode, lookup would fail otherwise
-+    substituteInPlace cmake/aws-c-cal-config.cmake \
++    substituteInPlace cmake/s2n-config.cmake \
 +      --replace-fail 'find_dependency(crypto)' 'find_dependency(crypto CONFIG)'
 +  '';
 +
-   passthru.tests = {
-     inherit nix;
-   };
+   postInstall = ''
+     moveToOutput lib/s2n/cmake "$dev"
+ 
