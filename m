@@ -1,72 +1,33 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] zxing-cpp: enable structuredAttrs, modernize
-Date: Sat, 12 Dec 2026 15:20:25 +0000
-Message-ID: <601400.patch.a213edf2b283@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] mkGoDerivation: install LICENSE file
+Date: Sat, 12 Dec 2026 15:20:26 +0000
+Message-ID: <601400.patch.47ac9d6e7f51@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/a213edf2b28385872eb02babd7dace11093f60e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/47ac9d6e7f510befb821cd5b97d597349f86f361
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152025.QTWWPX0eBKfDxTaewTfxggzDbVMpiYEIeLDdBy7lNZg@z>
+Message-ID: <20261212152026.jIYrtv0BV5aofUJtp4SfR0xgyBm1kUfqaG-S6raD2T8@z>
 
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- pkgs/by-name/zx/zxing-cpp/package.nix | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/go/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/zx/zxing-cpp/package.nix b/pkgs/by-name/zx/zxing-cpp/package.nix
-index 7577c7613a16..b9b204dda08a 100644
---- a/pkgs/by-name/zx/zxing-cpp/package.nix
-+++ b/pkgs/by-name/zx/zxing-cpp/package.nix
-@@ -8,6 +8,7 @@
-   libzint,
-   pkg-config,
-   stb,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -41,20 +42,28 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   cmakeFlags = [
--    "-DZXING_BLACKBOX_TESTS=OFF"
--    "-DZXING_DEPENDENCIES=LOCAL"
--    "-DZXING_EXAMPLES=ON"
--    "-DZXING_USE_BUNDLED_ZINT=OFF"
-+    (lib.cmakeBool "ZXING_BLACKBOX_TESTS" false)
-+    (lib.cmakeFeature "ZXING_DEPENDENCIES" "LOCAL")
-+    (lib.cmakeBool "ZXING_EXAMPLES" true)
-+    (lib.cmakeBool "ZXING_USE_BUNDLED_ZINT" false)
-     (lib.cmakeFeature "ZXING_WRITERS" "BOTH")
-   ];
- 
-   passthru = {
-     tests = {
-       inherit (python3.pkgs) zxing-cpp;
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-+      cmake-config = testers.hasCmakeConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-     };
-     updateScript = nix-update-script { };
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://github.com/zxing-cpp/zxing-cpp";
-     changelog = "https://github.com/zxing-cpp/zxing-cpp/releases/tag/${finalAttrs.src.rev}";
-@@ -74,5 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
-       qweered
-     ];
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "zxing" ];
-+    cmakeConfigModules = [ "ZXing" ];
-   };
- })
+diff --git a/pkgs/development/compilers/go/generic.nix b/pkgs/development/compilers/go/generic.nix
+index 50449a581429..f8774eeb5f52 100644
+--- a/pkgs/development/compilers/go/generic.nix
++++ b/pkgs/development/compilers/go/generic.nix
+@@ -167,7 +167,7 @@ lib.extendMkDerivation {
+       installPhase = ''
+         runHook preInstall
+         mkdir -p $out/share/go
+-        cp -a bin pkg src lib misc api doc go.env VERSION $out/share/go
++        cp -a bin pkg src lib misc api doc go.env VERSION LICENSE $out/share/go
+         mkdir -p $out/bin
+         ln -s $out/share/go/bin/* $out/bin
+         runHook postInstall
