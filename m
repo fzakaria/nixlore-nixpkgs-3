@@ -1,16 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python3Packages.cloudpickle: 3.1.2 -> 3.1.3 (#590487)
-Date: Sat, 12 Dec 2026 15:19:30 +0000
-Message-ID: <601400.patch.404e0e155f38@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] nettle_3: introduce top-level alias
+Date: Sat, 12 Dec 2026 15:19:31 +0000
+Message-ID: <601400.patch.e702ef8eee71@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/404e0e155f38eb8e6b41729ca29d017ec5d50233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e702ef8eee71188f951a180b6d605c55ee2dbd22
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151930.mckwzN-3-_n0t_A_bKgvj4pK3GK3CVfZeUH88ME7qXE@z>
+Message-ID: <20261212151931.gMGl952YE6rFUXAPGgewjzdEoRX2O5JIshLq2cZvRg0@z>
 
-[nixlore: commit 404e0e155f38eb8e6b41729ca29d017ec5d50233 is a merge and has no patch of its own.]
+---
+ pkgs/top-level/all-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ed611ebcb855..18a47d3ae9b8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5743,8 +5743,9 @@ with pkgs;
+         stdenv = if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
+       };
+ 
+-  nettle = import ../development/libraries/nettle { inherit callPackage fetchurl; };
++  nettle_3 = import ../development/libraries/nettle { inherit callPackage fetchurl; };
+   nettle_4 = import ../development/libraries/nettle/4.nix { inherit callPackage fetchurl; };
++  nettle = nettle_3;
+ 
+   libnghttp2 = nghttp2.lib;
+ 
