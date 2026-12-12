@@ -1,112 +1,53 @@
-From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.getopts: init at 1.0.0
-Date: Sat, 18 Jan 2025 19:49:25 +0000
-Message-ID: <374877.patch.300565847284@nixpkgs.nixlore.dev>
-In-Reply-To: <374877@nixpkgs.nixlore.dev>
-References: <374877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.memray: 1.19.3 -> 1.21.0
+Date: Sat, 12 Dec 2026 11:42:28 +0000
+Message-ID: <601275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374877/commits/300565847284d323301117a723e1dc5d13b0150b
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601275
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212114228.y4IEHLNdkm-hdrOWkd168naGTyermyDDgFqBDON7sDs@z>
 
-Also resort the file.
+
+Closes https://github.com/NixOS/nixpkgs/issues/600875
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/shells/fish/plugins/default.nix | 18 ++++++++++--------
- pkgs/shells/fish/plugins/getopts.nix | 24 ++++++++++++++++++++++++
- 2 files changed, 34 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/shells/fish/plugins/getopts.nix
-
-diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
-index cc62f7e0adff..60d527714457 100644
---- a/pkgs/shells/fish/plugins/default.nix
-+++ b/pkgs/shells/fish/plugins/default.nix
-@@ -18,17 +18,17 @@ lib.makeScope newScope (
- 
-     bang-bang = callPackage ./bang-bang.nix { };
- 
-+    bass = callPackage ./bass.nix { };
-+
-     bobthefish = callPackage ./bobthefish.nix { };
- 
-     bobthefisher = callPackage ./bobthefisher.nix { };
- 
-     buildFishPlugin = callPackage ./build-fish-plugin.nix { };
- 
--    colored-man-pages = callPackage ./colored-man-pages.nix { };
--
-     clownfish = callPackage ./clownfish.nix { };
- 
--    bass = callPackage ./bass.nix { };
-+    colored-man-pages = callPackage ./colored-man-pages.nix { };
- 
-     done = callPackage ./done.nix { };
- 
-@@ -36,17 +36,17 @@ lib.makeScope newScope (
- 
-     fifc = callPackage ./fifc.nix { };
- 
--    fishbang = callPackage ./fishbang.nix { };
--
-     fish-bd = callPackage ./fish-bd.nix { };
- 
-+    fish-you-should-use = callPackage ./fish-you-should-use.nix { };
-+
-+    fishbang = callPackage ./fishbang.nix { };
-+
-     # Fishtape 2.x and 3.x aren't compatible,
-     # but both versions are used in the tests of different other plugins.
-     fishtape = callPackage ./fishtape.nix { };
-     fishtape_3 = callPackage ./fishtape_3.nix { };
- 
--    fish-you-should-use = callPackage ./fish-you-should-use.nix { };
--
-     foreign-env = callPackage ./foreign-env { };
- 
-     forgit = callPackage ./forgit.nix { };
-@@ -55,10 +55,12 @@ lib.makeScope newScope (
- 
-     fzf-fish = callPackage ./fzf-fish.nix { };
- 
--    github-copilot-cli-fish = callPackage ./github-copilot-cli-fish.nix { };
-+    getopts = callPackage ./getopts.nix { };
- 
-     git-abbr = callPackage ./git-abbr.nix { };
- 
-+    github-copilot-cli-fish = callPackage ./github-copilot-cli-fish.nix { };
-+
-     grc = callPackage ./grc.nix { };
- 
-     gruvbox = callPackage ./gruvbox.nix { };
-diff --git a/pkgs/shells/fish/plugins/getopts.nix b/pkgs/shells/fish/plugins/getopts.nix
-new file mode 100644
-index 000000000000..2cb0effd640b
---- /dev/null
-+++ b/pkgs/shells/fish/plugins/getopts.nix
-@@ -0,0 +1,24 @@
-+{
-+  buildFishPlugin,
-+  lib,
-+  fetchFromGitHub,
-+}:
-+buildFishPlugin {
-+  pname = "getopts";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "jorgebucaran";
-+    repo = "getopts.fish";
-+    rev = "4b74206725c3e11d739675dc2bb84c77d893e901";
-+    sha256 = "sha256-9hRFBmjrCgIUNHuOJZvOufyLsfreJfkeS6XDcCPesvw=";
-+  };
-+
-+  meta = {
-+    description = "Parse CLI options in fish";
-+    homepage = "https://github.com/jorgebucaran/getopts.fish";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ llakala ];
-+    platforms = lib.platforms.all;
-+  };
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/601275
+base-commit: 767dac2b8fac6c58eb07bc63a3b4c1130773d556
