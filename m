@@ -1,17 +1,41 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-music-kontrollers.synthpod: unstable-2021-10-22 -> 0.1.6715
-Date: Sat, 19 Dec 2026 10:01:20 +0000
-Message-ID: <603127.c7865053695@nixpkgs.nixlore.dev>
-In-Reply-To: <603127@nixpkgs.nixlore.dev>
-References: <603127@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] sequoia-sop: pin nettle_3
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.038bb0355881@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603127#issuecomment-7865053695
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/038bb03558813bc34b89c4e61d4e556c3d877cac
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.OmnHNouS-UoC1quk-bj_-znpE6qMtyH4uENE8LB4bDQ@z>
 
-> It looks okay to me, but why are we no longer using the generic builder?
+---
+ pkgs/by-name/se/sequoia-sop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Because the generic builder uses a tarball source with fetchurl, and we switched to the git source that is currently being maintained, which doesn't offer tarballs. mephisto also doesn't use the generic builder, so there's precedent. I decided to modernize it while at it, and moving it to by-name later is easier if the maintainer decides to do it.
+diff --git a/pkgs/by-name/se/sequoia-sop/package.nix b/pkgs/by-name/se/sequoia-sop/package.nix
+index bdb7e6792d9e..326f02e4990d 100644
+--- a/pkgs/by-name/se/sequoia-sop/package.nix
++++ b/pkgs/by-name/se/sequoia-sop/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   fetchFromGitLab,
+-  nettle,
++  nettle_3,
+   nix-update-script,
+   installShellFiles,
+   rustPlatform,
+@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    nettle
++    nettle_3
+     sqlite
+   ];
+ 
