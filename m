@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python3Packages.msgraph-sdk: allow newer flit-core (#602536)
-Date: Sat, 12 Dec 2026 15:19:49 +0000
-Message-ID: <601400.patch.61e6af924c04@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python3Packages.python-discovery: skip failing test on darwin (#602444)
+Date: Sat, 12 Dec 2026 15:19:50 +0000
+Message-ID: <601400.patch.886a34f67442@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/61e6af924c044049d0df3b9b99e61c1eafca3898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/886a34f6744276280785c66ec524b2901ba0bbba
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151949.rZDJ2WcpWLPz775sE9-PlXyiYzOItdfNKnwG3iHVnvs@z>
+Message-ID: <20261212151950.zxg9WYOvQ4hCpDfZFxSXcxdOZLLGDT2l0ls0VMRrVxo@z>
 
-[nixlore: commit 61e6af924c044049d0df3b9b99e61c1eafca3898 is a merge and has no patch of its own.]
+[nixlore: commit 886a34f6744276280785c66ec524b2901ba0bbba is a merge and has no patch of its own.]
