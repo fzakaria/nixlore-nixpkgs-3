@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] lerc: 4.3.0 -> 4.3.1 (#600138)
-Date: Sat, 12 Dec 2026 15:20:08 +0000
-Message-ID: <601400.patch.def6dea8d4cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3Packages.idna: 3.20 -> 3.21 (#600142)
+Date: Sat, 12 Dec 2026 15:20:09 +0000
+Message-ID: <601400.patch.26f17638b570@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/def6dea8d4cf8d38cb3e61fb66c7db797c0f9366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/26f17638b570bb68a1fd0eb03b586e0b734a56de
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152008.ZGxjmXhxKMhqxVh49eGPWChx2Rt6CjdAjAjSk7cNgcw@z>
+Message-ID: <20261212152009.-qMicmEoIQSajDdNt5PMS6Ik8iLtQkMTSWGMC01vJ80@z>
 
-[nixlore: commit def6dea8d4cf8d38cb3e61fb66c7db797c0f9366 is a merge and has no patch of its own.]
+[nixlore: commit 26f17638b570bb68a1fd0eb03b586e0b734a56de is a merge and has no patch of its own.]
