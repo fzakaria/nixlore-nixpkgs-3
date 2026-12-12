@@ -1,31 +1,50 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "whispers" <vcs@whispers.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-12
-Date: Sat, 12 Dec 2026 15:19:12 +0000
-Message-ID: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] perlPackages.Tk: fetch debian patches to fix with clang 23
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.67578c0c26b2@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/67578c0c26b2679a3bdbc2d939b5ffc65411d91d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151912.cKiUycagtAUltH5KjmTDOJYn9OPGEQiK8o1QuCC1JLc@z>
+Message-ID: <20261212151913.hpDvIPqZl4uy-XEjEMvWG691Jir7kGQL3psMvs7DtMI@z>
 
-##### Helpful links
+despite being intended for gcc, these debian patches fix the build of
+some of the ancient code here with clang 23.
 
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
-
-##### Important breakages
-_nothing so far :-)_
-
+frankly, the state of upstream maintenance is rather concerning, but not
+sure we can do much about that right now.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601400
-base-commit: 67c76f587f495e2a001a9678fd9e0e713530de08
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 8133bd6a7e02..fc81416988df 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -37676,6 +37676,21 @@ with self;
+       # Fix failing configure test due to implicit int return value of main, which results
+       # in an error with clang 16.
+       ../development/perl-modules/tk-configure-implicit-int-fix.patch
++      # Fix build with Clang 23.
++      (fetchDebianPatch {
++        pname = "perl-tk";
++        version = "1:804.036+git20260828+dfsg";
++        debianRevision = "1";
++        patch = "80-Fix-STRLEN-vs-int-pointer-confusion-in-Tcl_GetByteAr.patch";
++        hash = "sha256-ShNX7PF31c0OpCfatOygr0bS//4ioaXb1zsscoY4dYE=";
++      })
++      (fetchDebianPatch {
++        pname = "perl-tk";
++        version = "1:804.036+git20260828+dfsg";
++        debianRevision = "1";
++        patch = "gcc-14.patch";
++        hash = "sha256-9Zp8XBNQg91fXc+bkD/46lgnqdjqHSIZrpAEXlVweYw=";
++      })
+     ];
+     postPatch = ''
+       substituteInPlace pTk/mTk/additions/imgWindow.c \
