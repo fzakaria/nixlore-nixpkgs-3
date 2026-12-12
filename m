@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] Merge master into staging-next
-Date: Sat, 12 Dec 2026 15:20:01 +0000
-Message-ID: <601400.patch.cd2b78b7c341@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] imagemagick: 7.1.2-37 -> 7.1.2-38 (#602023)
+Date: Sat, 12 Dec 2026 15:20:02 +0000
+Message-ID: <601400.patch.0bf733a773b5@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/cd2b78b7c3411f833eb6a1fe80097cad777bacf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/0bf733a773b5ccee67a55ca3bbabd38e7039cd00
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152001.7V3fLQoaCaqztC1m52nvhTzZKxBG8qByrjG_wuYNStY@z>
+Message-ID: <20261212152002.TY_Y6hWeOK7Ke7gg5LhS8e1FK-1_M89b9ptDsTbPA9s@z>
 
-[nixlore: commit cd2b78b7c3411f833eb6a1fe80097cad777bacf2 is a merge and has no patch of its own.]
+[nixlore: commit 0bf733a773b5ccee67a55ca3bbabd38e7039cd00 is a merge and has no patch of its own.]
