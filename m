@@ -1,16 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Solomon Victorino" <git@solomonvictorino.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] Merge master into staging-next
-Date: Sat, 12 Dec 2026 15:20:40 +0000
-Message-ID: <601400.patch.d9acb3830e9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] maintainers: add solomonv
+Date: Sat, 12 Dec 2026 15:20:41 +0000
+Message-ID: <601400.patch.d8e037bf9160@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d9acb3830e9ee7d8db4faf2c138bbc9d46687c80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d8e037bf91604b36327548ecdfb36488258f07c9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152040.S7GYZfnSy8MfI7pBVwwGSpJqIKP_cxZtqHDJHYAHHyM@z>
+Message-ID: <20261212152041.RL6pGoLmiOWEufhSebGbUULx0Ci9lnPvGOKkeEGgw44@z>
 
-[nixlore: commit d9acb3830e9ee7d8db4faf2c138bbc9d46687c80 is a merge and has no patch of its own.]
+---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e2ab158a4f3a..d5d0ed4da8fc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28385,6 +28385,12 @@
+     githubId = 73885403;
+     keys = [ { fingerprint = "F779 4E05 D8BB A608 73D0  1312 4FD6 B0D5 1C9A B6BD"; } ];
+   };
++  solomonv = {
++    name = "Solomon Victorino";
++    github = "sgvictorino";
++    githubId = 9170316;
++    matrix = "@solomon:pub.solar";
++  };
+   solson = {
+     email = "scott@solson.me";
+     matrix = "@solson:matrix.org";
