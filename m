@@ -1,57 +1,16 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] json-glib: fix CVE-2026-120194
-Date: Sat, 12 Dec 2026 15:20:30 +0000
-Message-ID: <601400.patch.d7dd6632bb13@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python3Packages.mako: 1.4.1 -> 1.4.3 (#569074) (#600030)
+Date: Sat, 12 Dec 2026 15:20:31 +0000
+Message-ID: <601400.patch.991cc0e67083@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d7dd6632bb139c5af24a728b255e93253f629fad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/991cc0e6708391db036dc78bf4e90c86a900bf38
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152030.6MeICzLvugLuEts5IXdlUVk-gkhcM2ruYfxHxJgnBQw@z>
+Message-ID: <20261212152031.1c6hZelV1PsWO2ntLMPoJBS7pyKHEhRXU3v0eoPQQsE@z>
 
-CVE-2026-120194
-https://github.com/NixOS/nixpkgs/issues/581718
-https://gitlab.gnome.org/GNOME/json-glib/-/issues/96
----
- pkgs/by-name/js/json-glib/package.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-diff --git a/pkgs/by-name/js/json-glib/package.nix b/pkgs/by-name/js/json-glib/package.nix
-index 1439ceb1e8fc..8c839d6d8442 100644
---- a/pkgs/by-name/js/json-glib/package.nix
-+++ b/pkgs/by-name/js/json-glib/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   docutils,
-   glib,
-   meson,
-@@ -40,6 +41,22 @@ stdenv.mkDerivation rec {
-   patches = [
-     # Add option for changing installation path of installed tests.
-     ./meson-add-installed-tests-prefix-option.patch
-+
-+    # Required for the CVE-2026-120194 patch to apply
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/json-glib/-/merge_requests/105.patch";
-+      hash = "sha256-YvVgLSCS+TxQECSt0HgF3oiDdcjAfIGcIJxIr1Sw7rI=";
-+    })
-+    # Required for the CVE-2026-120194 patch to apply
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/json-glib/-/commit/9ca49338a42b0ffa63bfa96cebc3756d9bab3b7d.patch";
-+      hash = "sha256-xyDqvJZGMSi8CroDc1Wwk+2u4l84VVmFCUmUOmDFseM=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2026-120194.patch";
-+      url = "https://gitlab.gnome.org/GNOME/json-glib/-/merge_requests/109.diff";
-+      hash = "sha256-BHVuGEqakzFDivwZ/+afKgX2tvBoox6RQ2whv06eyXw=";
-+    })
-   ];
- 
-   strictDeps = true;
+[nixlore: commit 991cc0e6708391db036dc78bf4e90c86a900bf38 is a merge and has no patch of its own.]
