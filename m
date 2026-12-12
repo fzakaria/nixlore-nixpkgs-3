@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] Merge staging-next into staging
-Date: Sat, 12 Dec 2026 15:19:47 +0000
-Message-ID: <601400.patch.c826996e5922@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python3Packages.cloudpickle: 3.1.2 -> 3.1.3 (#590487)
+Date: Sat, 12 Dec 2026 15:19:48 +0000
+Message-ID: <601400.patch.404e0e155f38@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c826996e59224beeec64bd96598d97c6df4fca4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/404e0e155f38eb8e6b41729ca29d017ec5d50233
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151947.MDo3s5ejYXPy_C0aGv6XpkxUzb_ZfvLXXLyuliAw_q0@z>
+Message-ID: <20261212151948.a-5w-4EGZ85jncOjQe5KeHwEjUVRy7Q93tCl6Ge4VSA@z>
 
-[nixlore: commit c826996e59224beeec64bd96598d97c6df4fca4d is a merge and has no patch of its own.]
+[nixlore: commit 404e0e155f38eb8e6b41729ca29d017ec5d50233 is a merge and has no patch of its own.]
