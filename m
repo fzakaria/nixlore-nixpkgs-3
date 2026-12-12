@@ -1,41 +1,33 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] sequoia-wot: pin nettle_3
-Date: Sat, 12 Dec 2026 15:19:23 +0000
-Message-ID: <601400.patch.97f07cca48bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] nototools: don't check Python metadata
+Date: Sat, 12 Dec 2026 15:19:24 +0000
+Message-ID: <601400.patch.8e3c16dd8029@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/97f07cca48bd81b5ee19d09af8983f6b21c189c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/8e3c16dd8029a1dd469a2afae915c0a74ff72497
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151923.ysMNj4XTHcxJo6emcPpPUp0cWdcvjzSxS-MK5B1uOc8@z>
+Message-ID: <20261212151924.D20csBplEqHLd7AVZkck_CcItPKA-YxvozjQss9YNjI@z>
 
 ---
- pkgs/by-name/se/sequoia-wot/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/no/nototools/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/se/sequoia-wot/package.nix b/pkgs/by-name/se/sequoia-wot/package.nix
-index a93d6d031ad5..5254931f5c1a 100644
---- a/pkgs/by-name/se/sequoia-wot/package.nix
-+++ b/pkgs/by-name/se/sequoia-wot/package.nix
-@@ -5,7 +5,7 @@
-   fetchFromGitLab,
-   installShellFiles,
-   pkg-config,
--  nettle,
-+  nettle_3,
-   openssl,
-   sqlite,
-   gnupg,
-@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     sqlite
-   ]
-   ++ lib.optionals (!stdenv.targetPlatform.isWindows) [
--    nettle
-+    nettle_3
-   ];
+diff --git a/pkgs/by-name/no/nototools/package.nix b/pkgs/by-name/no/nototools/package.nix
+index 172a6a52c5a2..de9a1dd31b1d 100644
+--- a/pkgs/by-name/no/nototools/package.nix
++++ b/pkgs/by-name/no/nototools/package.nix
+@@ -73,6 +73,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
  
-   buildFeatures = [
+   pythonImportsCheck = [ "nototools" ];
+ 
++  # Python project is called notofonttools
++  dontCheckPythonMetadata = true;
++
+   meta = {
+     description = "Noto fonts support tools and scripts plus web site generation";
+     homepage = "https://github.com/notofonts/nototools";
