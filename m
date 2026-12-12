@@ -1,31 +1,51 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-12
-Date: Sat, 12 Dec 2026 15:19:12 +0000
-Message-ID: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] gst_all_1.gst-plugins-bad: remove unused gnutls dependency
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.edc7743494ef@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/edc7743494ef016c2318ee6f89331160d1020536
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151912.5_stMGti02R51ifuLU_tQE7nPY5hFMQ3wzumdKYGae8@z>
+Message-ID: <20261212151913.rrkUy6w3bmKuQN_J6FPrnUVzCgeAyhtrMsoaPLsfiHM@z>
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
-
-##### Important breakages
-_nothing so far :-)_
-
+In the gstreamer source code, the only mention of `gnutls` in -bad is
+`libcurl3-gnutls-dev` in a README, nothing in source. `gnutls` does have
+corresponding source in -good, but that does not have an effect while
+openssl is in use. Thus, gnutls seems unused here.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601400
-base-commit: bb3ddf5756b21a6ba102d022c07f542fb03aa66a
+ pkgs/development/libraries/gstreamer/bad/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index 4fe7af0725e5..84d935edb697 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  fetchpatch,
+   replaceVars,
+   meson,
+   ninja,
+@@ -85,7 +84,6 @@
+   libva,
+   wayland,
+   libwebp,
+-  gnutls,
+   mjpegtools,
+   libGL,
+   addDriverRunpath,
+@@ -192,7 +190,6 @@ stdenv.mkDerivation (finalAttrs: {
+     srtp
+     fluidsynth
+     libwebp
+-    gnutls
+     game-music-emu
+     openssl
+     libxml2
