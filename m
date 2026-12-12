@@ -1,34 +1,16 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python3Packages.django-postgres-extra: allow newer python-dateutil
-Date: Sat, 12 Dec 2026 15:20:22 +0000
-Message-ID: <601400.patch.1c387359832d@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python3Packages.willow: unpin flit-core (#602135)
+Date: Sat, 12 Dec 2026 15:20:23 +0000
+Message-ID: <601400.patch.564f956348fd@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/1c387359832d6e7019dc834fbcb43665d3f83fe6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/564f956348fddd1641357a9bc554ddcf8a56fa3d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152022.XPL74zYpXW_fT3Uj2mzFDHe9pRBsS_hNB0pruDzsJCY@z>
+Message-ID: <20261212152023.qKRDU9j0rkGiAUohhe2kpOf2Ou_Xq8JSMRbTWm2LCPw@z>
 
----
- .../python-modules/django-postgres-extra/default.nix          | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/python-modules/django-postgres-extra/default.nix b/pkgs/development/python-modules/django-postgres-extra/default.nix
-index f0cf350ff370..e279ef097193 100644
---- a/pkgs/development/python-modules/django-postgres-extra/default.nix
-+++ b/pkgs/development/python-modules/django-postgres-extra/default.nix
-@@ -38,6 +38,10 @@ buildPythonPackage rec {
-     python-dateutil
-   ];
- 
-+  pythonRelaxDeps = [
-+    "python-dateutil" # https://github.com/SectorLabs/django-postgres-extra/pull/302
-+  ];
-+
-   nativeCheckInputs = [
-     dj-database-url
-     freezegun
+[nixlore: commit 564f956348fddd1641357a9bc554ddcf8a56fa3d is a merge and has no patch of its own.]
