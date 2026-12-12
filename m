@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.calmsize: 0.1.3 -> 0.1.4
-Date: Sat, 12 Dec 2026 15:20:18 +0000
-Message-ID: <601400.patch.4ef6f25b334e@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] paperless-ngx: relax python-dateutil, don't check metadata
+Date: Sat, 12 Dec 2026 15:20:19 +0000
+Message-ID: <601400.patch.1d62fbd6bb0e@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/4ef6f25b334ee527fe33ca8815b947468927d2a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/1d62fbd6bb0eca5836121d0cd6573b8e97ea8210
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/calmsize/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pa/paperless-ngx/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/calmsize/default.nix b/pkgs/development/python-modules/calmsize/default.nix
-index 10a55e2e2ff1..f46d34860c43 100644
---- a/pkgs/development/python-modules/calmsize/default.nix
-+++ b/pkgs/development/python-modules/calmsize/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
+index cd6c78b996ed..2f112dba0283 100644
+--- a/pkgs/by-name/pa/paperless-ngx/package.nix
++++ b/pkgs/by-name/pa/paperless-ngx/package.nix
+@@ -93,6 +93,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+     "imap-tools"
+     "ocrmypdf"
+     "filelock"
++    "python-dateutil"
+   ];
  
- buildPythonPackage rec {
-   pname = "calmsize";
--  version = "0.1.3";
-+  version = "0.1.4";
-   pyproject = true;
+   dependencies =
+@@ -280,6 +281,8 @@ pythonPackages.buildPythonApplication (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "Stonesjtu";
-     repo = "calmsize";
-     tag = version;
--    hash = "sha256-D4UMzgYq++w6+Od0t9mDP4S+3Tc/ME5++NOlozXXALQ=";
-+    hash = "sha256-Vqopu6Ogc+YFDG6UoaEJ7M5DJWq9ZyGvOnURv7XJCEY=";
-   };
+   doCheck = !stdenv.hostPlatform.isDarwin;
  
-   build-system = [ setuptools ];
++  dontCheckPythonMetadata = true;
++
+   passthru = {
+     frontend = callPackage ./frontend.nix {
+       inherit (finalAttrs) src version;
