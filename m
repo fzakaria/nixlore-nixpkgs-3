@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] Merge master into staging-next
-Date: Sat, 12 Dec 2026 15:19:50 +0000
-Message-ID: <601400.patch.800c72ce973e@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] libnice: build with openssl (#599736)
+Date: Sat, 12 Dec 2026 15:19:51 +0000
+Message-ID: <601400.patch.a7eb153a2b61@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/800c72ce973e11f1f2c2f3c6e15e9999e5154e9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/a7eb153a2b610c2b61c9bc9a3f7ef39621809c3e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151950.3UJIuUgkJDgcjJv-FgDDPhasF25bNjpav3kPfAls0Q8@z>
+Message-ID: <20261212151951.8zviyCeS0bSlOuydkNlP3LNBB8OwUjIvlrJEg4H229k@z>
 
-[nixlore: commit 800c72ce973e11f1f2c2f3c6e15e9999e5154e9b is a merge and has no patch of its own.]
+[nixlore: commit a7eb153a2b610c2b61c9bc9a3f7ef39621809c3e is a merge and has no patch of its own.]
