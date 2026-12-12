@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] libgcrypt: 1.12.4 -> 1.12.5 (#599830)
-Date: Sat, 12 Dec 2026 15:19:23 +0000
-Message-ID: <601400.patch.3eb3fc5d6e6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] Merge staging-next into staging
+Date: Sat, 12 Dec 2026 15:19:24 +0000
+Message-ID: <601400.patch.98156dbbed25@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/3eb3fc5d6e6fb5dec9ad5dce0ccf56f42db427b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/98156dbbed254cbbbe2f6458f7cd8a4b158441cd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151923.iMA_NvQKRLp9BI5W7EEWkC5mdVvpWXl2_w8P_TA6SQU@z>
+Message-ID: <20261212151924.GCHr80rz-dh1sp7inqQQS9lIkiog_9CuJLvig0fggMg@z>
 
-[nixlore: commit 3eb3fc5d6e6fb5dec9ad5dce0ccf56f42db427b3 is a merge and has no patch of its own.]
+[nixlore: commit 98156dbbed254cbbbe2f6458f7cd8a4b158441cd is a merge and has no patch of its own.]
