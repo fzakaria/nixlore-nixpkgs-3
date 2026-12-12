@@ -1,27 +1,31 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setxkbmap: 1.3.4 -> 1.3.5
-Date: Thu, 17 Dec 2026 06:12:23 +0000
-Message-ID: <603345.r6386058082@nixpkgs.nixlore.dev>
-In-Reply-To: <603345@nixpkgs.nixlore.dev>
-References: <603345@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-12
+Date: Sat, 12 Dec 2026 15:19:12 +0000
+Message-ID: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603345#pullrequestreview-6386058082
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151912.pHf-Krt4SUQWBov7obS8r-wVS6rYhU27EMvgQAz1Iho@z>
 
-Approved.
+##### Helpful links
 
-- [x] 1.3.5 is the newest upstream tag (xorg/app/setxkbmap)
-- [x] Source hash matches a fresh fetch of the tag
-- [x] Builds on x86_64-linux on current master with only this diff applied
-- [x] `setxkbmap -version` prints 1.3.5
-- [x] Diff is limited to version and hash
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
 
-Checked with help from an AI assistant.
+##### Important breakages
+_nothing so far :-)_
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: kamadorueda <kamadorueda@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601400
+base-commit: 2afec6c937f558e97ded72851d28ff3307e9f0ef
