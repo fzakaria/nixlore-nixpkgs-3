@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.orjson: turn into wrapper around meteorjson (#600461)
-Date: Sat, 12 Dec 2026 15:19:35 +0000
-Message-ID: <601400.patch.a07fac00bfca@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] Merge remote-tracking branch 'origin/master' into staging-next
+Date: Sat, 12 Dec 2026 15:19:36 +0000
+Message-ID: <601400.patch.2a0479c3d2c9@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/a07fac00bfcaa0669e7d5486c7f9615420d1351d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/2a0479c3d2c92c9e21fccbb52064afed645a9fe2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151935.lElWrwJMEMLCfQA2Konc-sEctEQi4SOjEqGqplqJI7s@z>
+Message-ID: <20261212151936.U9Hh7dEsfbvnmn8Zhc7WlNDbD0IrFb8XJkq_YK-boLE@z>
 
-[nixlore: commit a07fac00bfcaa0669e7d5486c7f9615420d1351d is a merge and has no patch of its own.]
+[nixlore: commit 2a0479c3d2c92c9e21fccbb52064afed645a9fe2 is a merge and has no patch of its own.]
