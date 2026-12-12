@@ -1,15 +1,43 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parla: 0.12.0 -> 0.13.0
-Date: Sat, 19 Dec 2026 22:45:52 +0000
-Message-ID: <604461.merged.1797720352@nixpkgs.nixlore.dev>
-In-Reply-To: <604461@nixpkgs.nixlore.dev>
-References: <604461@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] gnutls: nettle -> nettle_4
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.40c8cc6b597b@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604461
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/40c8cc6b597b58233c0bfae1b0bc0141efa7dc68
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.7o4wQXXwxe8PI4cva4RbOXOMG5-kdgsgwGCzz4_P8Rs@z>
 
-Merged into master as 3c4bcc46bb59ff5d165679f7cc90abdf35e6a677.
+Nettle 4 gets found by configure and satisfies the dependency requirements.
+`ldd $out/lib/libgnutls.so` confirms `nettle_4` is linked into gnutls.
+---
+ pkgs/by-name/gn/gnutls/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gnutls/package.nix b/pkgs/by-name/gn/gnutls/package.nix
+index df21d5943035..263751d022f6 100644
+--- a/pkgs/by-name/gn/gnutls/package.nix
++++ b/pkgs/by-name/gn/gnutls/package.nix
+@@ -4,7 +4,7 @@
+   fetchurl,
+   zlib,
+   libtasn1,
+-  nettle,
++  nettle_4,
+   pkg-config,
+   perl,
+   gmp,
+@@ -171,7 +171,7 @@ stdenv.mkDerivation (finalAttrs: {
+     util-linux
+   ];
+ 
+-  propagatedBuildInputs = [ nettle ];
++  propagatedBuildInputs = [ nettle_4 ];
+ 
+   strictDeps = true;
+ 
