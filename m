@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] far2l: 2.9.1-unstable-2026-10-27 -> 2.9.1-unstable-2026-12-14
-Date: Tue, 15 Dec 2026 10:37:31 +0000
-Message-ID: <597633.merged.1797331051@nixpkgs.nixlore.dev>
-In-Reply-To: <597633@nixpkgs.nixlore.dev>
-References: <597633@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] xvfb-run: enable structuredAttrs, use hash (#600038)
+Date: Sat, 12 Dec 2026 15:20:22 +0000
+Message-ID: <601400.patch.d0b0af339ebd@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597633
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d0b0af339ebd67265fcb638a0627a2b82f625c0a
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212152022.IhUvHoJZl2C2EgB8FaB-SI2tfxi7SWds8blpGi0EqSI@z>
 
-Merged into master as ed933654aa95a3acb0755043816662110b69b951.
+[nixlore: commit d0b0af339ebd67265fcb638a0627a2b82f625c0a is a merge and has no patch of its own.]
