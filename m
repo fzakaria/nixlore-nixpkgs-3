@@ -1,62 +1,53 @@
-From: "Solomon Victorino" <git@solomonvictorino.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] gnutls: build with leancrypto for PQC
-Date: Sat, 12 Dec 2026 15:20:49 +0000
-Message-ID: <601400.patch.abec506bd89b@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] gnutls: reduce leancrypto's closure impact
+Date: Sat, 12 Dec 2026 15:20:50 +0000
+Message-ID: <601400.patch.85b7dcd898b6@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/abec506bd89b16803511e38dcd713849cf7c0923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/85b7dcd898b611b371f2509f22f7e90084775423
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152049.-5NUpQw0XDqmRhySU068ge_dftZCf7dbjU7BpBAqJXg@z>
 
+Now the impact on the full runtime closure
+is ~0.7 MiB instead of dozens of MiB.
 ---
- pkgs/by-name/gn/gnutls/package.nix     | 4 ++++
- pkgs/by-name/le/leancrypto/package.nix | 2 +-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/gn/gnutls/package.nix     | 5 +++++
+ pkgs/by-name/le/leancrypto/package.nix | 5 +++++
+ 2 files changed, 10 insertions(+)
 
 diff --git a/pkgs/by-name/gn/gnutls/package.nix b/pkgs/by-name/gn/gnutls/package.nix
-index 20b468db82db..3dc147aeb404 100644
+index 3dc147aeb404..fb503859d72e 100644
 --- a/pkgs/by-name/gn/gnutls/package.nix
 +++ b/pkgs/by-name/gn/gnutls/package.nix
-@@ -24,6 +24,8 @@
-   libunistring,
-   withP11-kit ? !stdenv.hostPlatform.isStatic,
-   p11-kit,
-+  withLeancrypto ? true,
-+  leancrypto,
-   # certificate compression - only zlib now, more possible: zstd, brotli
+@@ -181,6 +181,11 @@ stdenv.mkDerivation (finalAttrs: {
  
-   # for passthru.tests
-@@ -126,6 +128,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "--disable-dependency-tracking"
-       "--enable-fast-install"
-       (lib.withFeature withP11-kit "p11-kit")
-+      (lib.withFeature withLeancrypto "leancrypto")
-       (lib.enableFeature cxxBindings "cxx")
-       (lib.enableFeature withDane "libdane")
-     ]
-@@ -162,6 +165,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optional withP11-kit p11-kit
-   ++ lib.optional (tpmSupport && stdenv.hostPlatform.isLinux) trousers
-+  ++ lib.optional withLeancrypto leancrypto
-   ++ lib.optionals withDane [ unbound ];
+   propagatedBuildInputs = [ nettle ];
  
-   nativeBuildInputs = [
++  # We use static linking, as it leads to smaller runtime closure in a simple way.
++  # GnuTLS only pulls a small part of leancrypto functionality and only temporarily:
++  # https://gitlab.com/gnutls/gnutls/-/merge_requests/1925
++  disallowedReferences = lib.optional withLeancrypto leancrypto;
++
+   strictDeps = true;
+ 
+   inherit doCheck;
 diff --git a/pkgs/by-name/le/leancrypto/package.nix b/pkgs/by-name/le/leancrypto/package.nix
-index 570829a6feda..035184be4a93 100644
+index 035184be4a93..0e15db46acf2 100644
 --- a/pkgs/by-name/le/leancrypto/package.nix
 +++ b/pkgs/by-name/le/leancrypto/package.nix
-@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
-         publicDomain
-         cc0
-       ]
--      ++ lib.optional withCertGenerators [
-+      ++ lib.optionals withCertGenerators [
-         gpl2Only
-         unfree
-       ];
+@@ -57,6 +57,11 @@ stdenv.mkDerivation rec {
+ 
+   __structuredAttrs = true;
+ 
++  # Force static linking to optimize closure; see gnutls.
++  postInstall = ''
++    rm "$out"/lib/*.so*
++  '';
++
+   meta = {
+     homepage = "https://leancrypto.org/";
+     description = "Lean cryptographic library usable for bare-metal environments";
