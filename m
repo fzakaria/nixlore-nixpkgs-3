@@ -1,52 +1,62 @@
-From: "MuntasirSZN" <MuntasirSZN@users.noreply.github.com>
+From: "Muntasir Mahmud" <muntasir.joypurhat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zapfast: 0.21.3 -> 0.22.1
-Date: Sat, 12 Dec 2026 07:34:20 +0000
-Message-ID: <601186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zapfast: 0.21.3 -> 0.22.1
+Date: Sat, 12 Dec 2026 07:34:21 +0000
+Message-ID: <601186.patch.58473ed00889@nixpkgs.nixlore.dev>
+In-Reply-To: <601186@nixpkgs.nixlore.dev>
+References: <601186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601186/commits/58473ed00889c3f9799484bcf65d85fdf7cedbfe
 X-GitHub-Login: MuntasirSZN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212073420.zrE1m19wxQvoV9lkM1cNS7w1xqYvtUHj1rGigltfA_E@z>
 
-Update zapfast to latest
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Muntasir Mahmud <muntasir.joypurhat@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601186
-base-commit: 309b2df116a8079b5b77024e1e31d624eec86da3
+ pkgs/by-name/za/zapfast/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/za/zapfast/package.nix b/pkgs/by-name/za/zapfast/package.nix
+index 7fd7803f37d1..c88f2a3f23a8 100644
+--- a/pkgs/by-name/za/zapfast/package.nix
++++ b/pkgs/by-name/za/zapfast/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   rustPlatform,
+   fetchFromGitHub,
++  cacert,
+   pkg-config,
+   cmake,
+   makeWrapper,
+@@ -37,7 +38,7 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zapfast";
+-  version = "0.21.3";
++  version = "0.22.1";
+ 
+   __structuredAttrs = true;
+ 
+@@ -45,10 +46,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "crmne";
+     repo = "zapfast";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-eDXn2wSXK7zYx+6ZUBP2r2ovjsGzHxR3G7REq+ermQY=";
++    hash = "sha256-GA9QSy29+A/u3WLThqxdho9PXUhh98iuIBEv6TYP+KE=";
+   };
+ 
+-  cargoHash = "sha256-dL+TQNzkk3iQt4GvCotqgA3QBO4gXDZGLpxQ6mond0Q=";
++  cargoHash = "sha256-EzY1wE6pRH1Q18vw0F4s/UGsnZ7m6qHSEsWxtMhZZKg=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -75,6 +76,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   env.ZAPFAST_TEST_RTL_FONT = "${liberation_ttf}/share/fonts/truetype/LiberationSans-Regular.ttf";
+ 
++  nativeCheckInputs = [ cacert ];
++
+   cargoTestFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+     "--lib"
+     "--bin"
