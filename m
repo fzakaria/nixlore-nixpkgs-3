@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.btsocket: migrate to pyproject (#527311)
-Date: Sat, 12 Dec 2026 15:19:40 +0000
-Message-ID: <601400.patch.c99a459a7e9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python3Packages.anyio: Skip another test with short timeout (#584902)
+Date: Sat, 12 Dec 2026 15:19:41 +0000
+Message-ID: <601400.patch.80942dd337a5@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c99a459a7e9fcc470aad4abb88c9ad5c00691dcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/80942dd337a5ffdaf8eee5304133f6095b7dbab5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151940.1BWV3yFHJvu_k5EonVV2q-_OGB0loazsIQeGgllQhP8@z>
+Message-ID: <20261212151941.yZBdP7ucPjBhqM-Zpvz5Z5cogvf71VL7GVjGAUTPpwA@z>
 
-[nixlore: commit c99a459a7e9fcc470aad4abb88c9ad5c00691dcb is a merge and has no patch of its own.]
+[nixlore: commit 80942dd337a5ffdaf8eee5304133f6095b7dbab5 is a merge and has no patch of its own.]
