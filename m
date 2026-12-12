@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] libaio: enable strictDeps, structuredAttrs, modernize (#598004)
-Date: Sat, 12 Dec 2026 15:19:34 +0000
-Message-ID: <601400.patch.50d501c0c8ac@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_023/100]_libnetfilter=5Fconntrack:_enable_strictDeps,_st?= =?utf-8?q?ructuredAttrs,_modernize=E2=80=A6?=
+Date: Sat, 12 Dec 2026 15:19:35 +0000
+Message-ID: <601400.patch.0c8d2fc4e58f@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/50d501c0c8acdc68ad3c3e1858d0c6a8e5f99aec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/0c8d2fc4e58feba9a3ade658a5e6981ed352c254
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151934.UaChWwRSo36fRNRPkoNB2PSOH5OxwAMrUdyERaqY71U@z>
+Message-ID: <20261212151935.KLEl472QlNeSJxFJmNxB8dXlCCy_Qozdow8EJwbH2HY@z>
 
-[nixlore: commit 50d501c0c8acdc68ad3c3e1858d0c6a8e5f99aec is a merge and has no patch of its own.]
+[nixlore: commit 0c8d2fc4e58feba9a3ade658a5e6981ed352c254 is a merge and has no patch of its own.]
