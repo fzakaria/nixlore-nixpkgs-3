@@ -1,31 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-12
-Date: Sat, 12 Dec 2026 15:19:12 +0000
-Message-ID: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] nototools: don't check Python metadata
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.8e3c16dd8029@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/8e3c16dd8029a1dd469a2afae915c0a74ff72497
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151912.WdSj5pe_gW6ak008BzGJPQBfEOWaMZvs_prDWNztkb0@z>
-
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
-
-##### Important breakages
-_nothing so far :-)_
+Message-ID: <20261212151913.XbJbhpOOM6GKisGC_Dk5y4QnZYHJMO3kkJir4AtlBqY@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601400
-base-commit: 24590700e6a46cfd92dddb70c1a0989a996a4a4f
+ pkgs/by-name/no/nototools/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/no/nototools/package.nix b/pkgs/by-name/no/nototools/package.nix
+index 172a6a52c5a2..de9a1dd31b1d 100644
+--- a/pkgs/by-name/no/nototools/package.nix
++++ b/pkgs/by-name/no/nototools/package.nix
+@@ -73,6 +73,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   pythonImportsCheck = [ "nototools" ];
+ 
++  # Python project is called notofonttools
++  dontCheckPythonMetadata = true;
++
+   meta = {
+     description = "Noto fonts support tools and scripts plus web site generation";
+     homepage = "https://github.com/notofonts/nototools";
