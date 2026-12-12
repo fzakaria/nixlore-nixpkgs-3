@@ -1,41 +1,41 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] freewheeling: pin to nettle_3
-Date: Sat, 12 Dec 2026 15:19:40 +0000
-Message-ID: <601400.patch.c00dc7321127@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] wslay: pin to nettle_3
+Date: Sat, 12 Dec 2026 15:19:41 +0000
+Message-ID: <601400.patch.e030f0e1debc@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c00dc73211277005540ce5ed43ede81a03a0aa08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e030f0e1debc5803e1239461590ad3aa83f15feb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151940.hXGtTz2UNkwEN_EraFZn2yeyEYPHNkAxavAfpf7QmQo@z>
+Message-ID: <20261212151941.-gCupiJEJsUB8V-nt871N2xnc8XXZaG4l7OceS6igbs@z>
 
 ---
- pkgs/by-name/fr/freewheeling/package.nix | 4 ++--
+ pkgs/by-name/ws/wslay/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fr/freewheeling/package.nix b/pkgs/by-name/fr/freewheeling/package.nix
-index 03c8aa94be87..26f066c37e32 100644
---- a/pkgs/by-name/fr/freewheeling/package.nix
-+++ b/pkgs/by-name/fr/freewheeling/package.nix
-@@ -17,7 +17,7 @@
-   libsndfile,
-   libogg,
-   libx11,
+diff --git a/pkgs/by-name/ws/wslay/package.nix b/pkgs/by-name/ws/wslay/package.nix
+index 229d1e335859..6d4a29c432c8 100644
+--- a/pkgs/by-name/ws/wslay/package.nix
++++ b/pkgs/by-name/ws/wslay/package.nix
+@@ -6,7 +6,7 @@
+   cunit,
+   sphinx,
+   autoreconfHook,
 -  nettle,
 +  nettle_3,
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libogg
-     libsm
-     libx11
--    nettle
-+    nettle_3
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+     sphinx
    ];
  
-   env.NIX_CFLAGS_COMPILE = "-I${lib.getDev libxml2}/include/libxml2";
+-  buildInputs = [ nettle ];
++  buildInputs = [ nettle_3 ];
+ 
+   doCheck = true;
+ 
