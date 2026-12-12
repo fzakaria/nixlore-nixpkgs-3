@@ -1,17 +1,16 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.blake3: 1.0.8 -> 1.0.12
-Date: Wed, 23 Dec 2026 06:17:41 +0000
-Message-ID: <599611.rc5028558328@nixpkgs.nixlore.dev>
-In-Reply-To: <599611.rc5025989710@nixpkgs.nixlore.dev>
-References: <599611@nixpkgs.nixlore.dev> <599611.rc5025989710@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] linux-pam: 1.7.3 -> 1.7.4 (#598451)
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.cbd8baf14435@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599611#discussion_r5028558328
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/cbd8baf14435e788b7a4f427132b9f90b8ede8d4
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.Ja-Bouqno42lvNNg4nw2TQ0yF1RduK91ZRzk1llImTo@z>
 
-> diff --git a/pkgs/development/python-modules/blake3/default.nix b/pkgs/development/python-modules/blake3/default.nix
-
-Thanks! Good catch, fixed now.
+[nixlore: commit cbd8baf14435e788b7a4f427132b9f90b8ede8d4 is a merge and has no patch of its own.]
