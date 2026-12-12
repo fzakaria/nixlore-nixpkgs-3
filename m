@@ -1,40 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] aws-c-s3: 1.1.2 -> 1.5.3
-Date: Sat, 12 Dec 2026 15:19:53 +0000
-Message-ID: <601400.patch.886619dafdd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] aws-c-sdkutils: 1.0.0 -> 1.0.1
+Date: Sat, 12 Dec 2026 15:19:54 +0000
+Message-ID: <601400.patch.cc01c945dc84@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/886619dafdd576598d2ae1a6c0c2ab9a5175c879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/cc01c945dc84e59b460d999d1f6d57d558eb2c56
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151953.2Ygkn0UzhH52mI529_l-6tStPdiQpF3QwpKA_jhsxZM@z>
+Message-ID: <20261212151954.IuShF4WAw4F7XSk5LBZxN4IR4uvI9_mAqGp1BxViDHQ@z>
 
-Diff: https://github.com/awslabs/aws-c-s3/compare/v1.1.2...v1.5.3
+Diff: https://github.com/awslabs/aws-c-sdkutils/compare/v1.0.0...v1.0.1
 ---
- pkgs/by-name/aw/aws-c-s3/package.nix | 4 ++--
+ pkgs/by-name/aw/aws-c-sdkutils/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/aw/aws-c-s3/package.nix b/pkgs/by-name/aw/aws-c-s3/package.nix
-index 29ff6f97cd60..4d85c8ea6ba7 100644
---- a/pkgs/by-name/aw/aws-c-s3/package.nix
-+++ b/pkgs/by-name/aw/aws-c-s3/package.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/by-name/aw/aws-c-sdkutils/package.nix b/pkgs/by-name/aw/aws-c-sdkutils/package.nix
+index e6dcc833ea0b..6829a3e8ba9a 100644
+--- a/pkgs/by-name/aw/aws-c-sdkutils/package.nix
++++ b/pkgs/by-name/aw/aws-c-sdkutils/package.nix
+@@ -10,13 +10,13 @@
  stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-c-s3";
+   pname = "aws-c-sdkutils";
    # nixpkgs-update: no auto update
--  version = "1.1.2";
-+  version = "1.5.3";
+-  version = "1.0.0";
++  version = "1.0.1";
  
    src = fetchFromGitHub {
      owner = "awslabs";
-     repo = "aws-c-s3";
+     repo = "aws-c-sdkutils";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-s3oH2Z7pctiH00W2TN6WTDrTX1dLhZ/mes1JmPemIGw=";
-+    hash = "sha256-p7VHV4I8EFhJn2qs0vf7H1o3SRY+gE7BfoDNXlDaKjY=";
+-    hash = "sha256-SxEt4W5Bxdo+gJiP09FRKzGrqW/wO4NufRgBbWDph/g=";
++    hash = "sha256-OVKIDnnFxF1VBg7FajKsCZ1PwIMW/pP35K+VYNGTxXQ=";
    };
  
    nativeBuildInputs = [
