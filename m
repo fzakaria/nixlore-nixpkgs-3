@@ -1,31 +1,41 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-12
-Date: Sat, 12 Dec 2026 15:19:12 +0000
-Message-ID: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] sequoia-wot: pin nettle_3
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.97f07cca48bd@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/97f07cca48bd81b5ee19d09af8983f6b21c189c4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151912.QqKSzVJESAeQqjpxDP4Zq11qaDJNh3VDsERQOPwIy50@z>
-
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
-
-##### Important breakages
-_nothing so far :-)_
+Message-ID: <20261212151913.IhAf0vzjacYvnSVHYuNZjxCPS_clgxIFgwKFW96qP-4@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601400
-base-commit: c5ba9ffde0700afc4c13fe9f99b47f6fa551a299
+ pkgs/by-name/se/sequoia-wot/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/se/sequoia-wot/package.nix b/pkgs/by-name/se/sequoia-wot/package.nix
+index a93d6d031ad5..5254931f5c1a 100644
+--- a/pkgs/by-name/se/sequoia-wot/package.nix
++++ b/pkgs/by-name/se/sequoia-wot/package.nix
+@@ -5,7 +5,7 @@
+   fetchFromGitLab,
+   installShellFiles,
+   pkg-config,
+-  nettle,
++  nettle_3,
+   openssl,
+   sqlite,
+   gnupg,
+@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     sqlite
+   ]
+   ++ lib.optionals (!stdenv.targetPlatform.isWindows) [
+-    nettle
++    nettle_3
+   ];
+ 
+   buildFeatures = [
