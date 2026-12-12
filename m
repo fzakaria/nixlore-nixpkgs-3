@@ -1,15 +1,16 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot Browse Network Shares in Thunar
-Date: Mon, 07 Dec 2026 23:46:01 +0000
-Message-ID: <22064.closed.1796687161@nixpkgs.nixlore.dev>
-In-Reply-To: <22064@nixpkgs.nixlore.dev>
-References: <22064@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] Merge staging-next into staging
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.c6d44a498d41@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22064
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c6d44a498d417485eb55a995654bf441b95cfc1e
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.tp8Xc-2myIqQx3G9EkMxWU1qq5dObBar8S8NN5lkLwM@z>
 
-Closed as not planned.
+[nixlore: commit c6d44a498d417485eb55a995654bf441b95cfc1e is a merge and has no patch of its own.]
