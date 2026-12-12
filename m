@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] send-lxmf: init at 0-unstable-2026-05-15
-Date: Mon, 14 Dec 2026 12:55:31 +0000
-Message-ID: <532330.closed.1797252931@nixpkgs.nixlore.dev>
-In-Reply-To: <532330@nixpkgs.nixlore.dev>
-References: <532330@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.httpx2: 2.16.2 -> 2.18.1 (#599541)
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.727eca9bb3a4@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532330
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/727eca9bb3a43a861aba1a3baeac7ca7d4a3aa2a
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.BeMVLEKJgSgRB600Pq1TQA-Z8Kv0nZbPl_86UnSj4EY@z>
 
-Closed without merging.
+[nixlore: commit 727eca9bb3a43a861aba1a3baeac7ca7d4a3aa2a is a merge and has no patch of its own.]
