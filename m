@@ -1,54 +1,37 @@
 From: "whispers" <vcs@whispers.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] libiscsi: apply env.NIX_CFLAGS_COMPILE to all platforms
-Date: Sat, 12 Dec 2026 15:20:20 +0000
-Message-ID: <601400.patch.d4ff2dc9c5b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] libiscsi: set -Wno-error=unused-but-set-variable
+Date: Sat, 12 Dec 2026 15:20:21 +0000
+Message-ID: <601400.patch.67d82ab13cce@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d4ff2dc9c5b6d3d4d7ca1a341b2f277f736870f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/67d82ab13cced5054eee67c6826e603d9aaa088f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152020.yfO-bTBcF3J78oBTihDK6DVTfV6RXVt2lATACNksCfg@z>
+Message-ID: <20261212152021.Qme5WHWVy2nfD7p1tqCzmu9tbpV9XmMjU0MrlIP-tGA@z>
 
-it's a bit silly to keep adding to this platform list when the flags are
-supported on all relevant compilers and the list of platforms keeps
-growing.
+this is currently failing on macos, as the code which uses some of these
+variables is conditional on the exact platform. "fixing" it with a patch
+would just increase code complexity unnecessarily. let's just make this
+warning non-fatal.
 ---
- pkgs/by-name/li/libiscsi/package.nix | 21 ++++++++-------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ pkgs/by-name/li/libiscsi/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/li/libiscsi/package.nix b/pkgs/by-name/li/libiscsi/package.nix
-index e7a75d63d740..05a41866112d 100644
+index 05a41866112d..247f765fbbd7 100644
 --- a/pkgs/by-name/li/libiscsi/package.nix
 +++ b/pkgs/by-name/li/libiscsi/package.nix
-@@ -23,19 +23,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ autoreconfHook ];
- 
--  env =
--    lib.optionalAttrs
--      (stdenv.hostPlatform.is32bit || stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isRiscV)
--      {
--        NIX_CFLAGS_COMPILE = toString [
--          # iscsi-discard.c:223:57: error: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Werror,-Wformat]
--          "-Wno-error=format"
--          # multithreading.c:257:16: error: 'sem_init' is deprecated [-Werror,-Wdeprecated-declarations]
--          "-Wno-error=deprecated-declarations"
--          # scsi-lowlevel.c:1244:11: error: cast from 'uint8_t *' (aka 'unsigned char *') to 'uint16_t *' (aka 'unsigned short *') increases required alignment from 1 to 2 [-Werror,-Wcast-align]
--          "-Wno-error=cast-align"
--        ];
--      };
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    # iscsi-discard.c:223:57: error: format specifies type 'unsigned long' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Werror,-Wformat]
-+    "-Wno-error=format"
-+    # multithreading.c:257:16: error: 'sem_init' is deprecated [-Werror,-Wdeprecated-declarations]
-+    "-Wno-error=deprecated-declarations"
-+    # scsi-lowlevel.c:1244:11: error: cast from 'uint8_t *' (aka 'unsigned char *') to 'uint16_t *' (aka 'unsigned short *') increases required alignment from 1 to 2 [-Werror,-Wcast-align]
-+    "-Wno-error=cast-align"
-+  ];
+@@ -30,6 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Wno-error=deprecated-declarations"
+     # scsi-lowlevel.c:1244:11: error: cast from 'uint8_t *' (aka 'unsigned char *') to 'uint16_t *' (aka 'unsigned short *') increases required alignment from 1 to 2 [-Werror,-Wcast-align]
+     "-Wno-error=cast-align"
++    # socket.c:82:17: error: variable 'iface_rr' set but not used [-Werror,-Wunused-but-set-global]
++    # variables are used, but conditional on platform
++    "-Wno-error=unused-but-set-variable"
+   ];
  
    meta = {
-     description = "iSCSI client library and utilities";
