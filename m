@@ -1,41 +1,41 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] meli: pin to nettle_3
-Date: Sat, 12 Dec 2026 15:19:41 +0000
-Message-ID: <601400.patch.b03e9e6b5a1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] openpgp-ca: pin nettle_3
+Date: Sat, 12 Dec 2026 15:19:42 +0000
+Message-ID: <601400.patch.9d5451145c0c@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/b03e9e6b5a1a0275b6571a3c95738739023e30c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/9d5451145c0c1ce248723a1c158cbfcf07351d7d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151941.kmNNWmvCulBMCvVYbmcL70A1cgPs0ygK8e2m1hFxKbs@z>
+Message-ID: <20261212151942._023T6iETq1DoicY30d7R2s6z8Z-LQj2o7ZBUotUj2Y@z>
 
 ---
- pkgs/by-name/me/meli/package.nix | 4 ++--
+ pkgs/by-name/op/openpgp-ca/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/me/meli/package.nix b/pkgs/by-name/me/meli/package.nix
-index 9032a7f66bf3..4f435aeadbe1 100644
---- a/pkgs/by-name/me/meli/package.nix
-+++ b/pkgs/by-name/me/meli/package.nix
-@@ -18,7 +18,7 @@
-   openssl,
-   dbus,
-   sqlite,
+diff --git a/pkgs/by-name/op/openpgp-ca/package.nix b/pkgs/by-name/op/openpgp-ca/package.nix
+index 1e310229002f..013b7f9b5b2b 100644
+--- a/pkgs/by-name/op/openpgp-ca/package.nix
++++ b/pkgs/by-name/op/openpgp-ca/package.nix
+@@ -1,7 +1,7 @@
+ {
+   fetchFromGitLab,
+   lib,
 -  nettle,
 +  nettle_3,
- 
-   # runtime deps
-   gpgme,
-@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage rec {
+   nix-update-script,
+   rustPlatform,
+   pkg-config,
+@@ -37,7 +37,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
      openssl
-     dbus
      sqlite
+     pcsclite
 -    nettle
-+    nettle_3 # nettle-sys crate does not support nettle 4, https://git.meli-email.org/meli/meli/src/commit/0054c817de8f7e8c2787df3cd0b52fe56b92df14/melib/Cargo.toml#L72
++    nettle_3 # nettle-sys crate via sequoia-openpgp
    ];
  
-   nativeCheckInputs = [
+   # Most tests rely on gnupg being able to write to /run/user
