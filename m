@@ -1,35 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-discovery: undo rebuild on Linux
-Date: Tue, 15 Dec 2026 00:16:53 +0000
-Message-ID: <602582.patch.f61c97c401d7@nixpkgs.nixlore.dev>
-In-Reply-To: <602582@nixpkgs.nixlore.dev>
-References: <602582@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-12
+Date: Sat, 12 Dec 2026 15:19:12 +0000
+Message-ID: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602582/commits/f61c97c401d7daf14c9f832e51b1139117ab0df0
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151912.m8f1-M5XjNg6Ss5TW82fLy3yf03C07XXdG3-aPk1UnU@z>
+
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
+
+##### Important breakages
+_nothing so far :-)_
 
 ---
- pkgs/development/python-modules/python-discovery/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/python-discovery/default.nix b/pkgs/development/python-modules/python-discovery/default.nix
-index 8b9a26bfe820..954f0c2cb9aa 100644
---- a/pkgs/development/python-modules/python-discovery/default.nix
-+++ b/pkgs/development/python-modules/python-discovery/default.nix
-@@ -50,10 +50,10 @@ buildPythonPackage (finalAttrs: {
-     vermin
-   ];
- 
--  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+  disabledTests = if stdenv.hostPlatform.isDarwin then [
-     # PermissionError: [Errno 13] Permission denied
-     "test_shim_unsearchable_directory_is_skipped"
--  ];
-+  ] else null;
- 
-   meta = {
-     description = "Python interpreter discovery";
+GitHub: https://github.com/NixOS/nixpkgs/pull/601400
+base-commit: ea42f10956ba002c69be386419ffda7346b44e68
