@@ -1,41 +1,41 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] pihole-ftl: nettle -> nettle_4
-Date: Sat, 12 Dec 2026 15:19:50 +0000
-Message-ID: <601400.patch.f0338a560ff0@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] radsecproxy: nettle -> nettle_4
+Date: Sat, 12 Dec 2026 15:19:51 +0000
+Message-ID: <601400.patch.3d21daff8406@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/f0338a560ff0040244af3fda1e6ddb3602c35c3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/3d21daff84065743f961ab3b61c9a75cea8e8e33
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151950.sI9DceaGoWQt-kHYmeULkD2yCImcEXtll5o99sm50Y0@z>
+Message-ID: <20261212151951.odkV0XrlItb1KRitrzsVFnazlk6qFyqKEGwl0j3R-OI@z>
 
 ---
- pkgs/by-name/pi/pihole-ftl/package.nix | 4 ++--
+ pkgs/by-name/ra/radsecproxy/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pi/pihole-ftl/package.nix b/pkgs/by-name/pi/pihole-ftl/package.nix
-index d3b0fc79db1c..6f5dea48ef36 100644
---- a/pkgs/by-name/pi/pihole-ftl/package.nix
-+++ b/pkgs/by-name/pi/pihole-ftl/package.nix
-@@ -7,7 +7,7 @@
-   libunistring,
-   mbedtls_4,
-   ncurses,
+diff --git a/pkgs/by-name/ra/radsecproxy/package.nix b/pkgs/by-name/ra/radsecproxy/package.nix
+index e1d29c798c47..4642fde1b90f 100644
+--- a/pkgs/by-name/ra/radsecproxy/package.nix
++++ b/pkgs/by-name/ra/radsecproxy/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   openssl,
+   autoreconfHook,
 -  nettle,
 +  nettle_4,
-   nix-update-script,
-   nixosTests,
-   readline,
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libunistring
-     mbedtls_4
-     ncurses
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     openssl
 -    nettle
 +    nettle_4
-     readline
    ];
  
+   configureFlags = [
