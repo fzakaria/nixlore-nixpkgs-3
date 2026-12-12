@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] modemmanager: enable structuredAttrs, modernize (#600334)
-Date: Sat, 12 Dec 2026 15:19:42 +0000
-Message-ID: <601400.patch.85188776bd72@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python3Packages.awscrt: 0.38.1 -> 0.38.3 (#600186)
+Date: Sat, 12 Dec 2026 15:19:43 +0000
+Message-ID: <601400.patch.439d80afa645@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/85188776bd7253f9d1d05df4fc77b0331507995f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/439d80afa645baae206271c47c7e5a31f3aff7f5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151942.-WfwQjpg4Agxb72sNGiw1k0Ivqrd-xSrbJhDoNumFCE@z>
+Message-ID: <20261212151943.WEVzLz3g-iJdDzBUaAc_XJLG1iSlp_sFS1moJYu06l8@z>
 
-[nixlore: commit 85188776bd7253f9d1d05df4fc77b0331507995f is a merge and has no patch of its own.]
+[nixlore: commit 439d80afa645baae206271c47c7e5a31f3aff7f5 is a merge and has no patch of its own.]
