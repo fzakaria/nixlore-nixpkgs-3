@@ -1,33 +1,16 @@
-From: "K900" <me@0upti.me>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] nixos-rebuild: don't check Python metadata
-Date: Sat, 12 Dec 2026 15:20:05 +0000
-Message-ID: <601400.patch.e4d64271d4a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] merge master into staging-next
+Date: Sat, 12 Dec 2026 15:20:06 +0000
+Message-ID: <601400.patch.3ac067c9db43@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e4d64271d4a9914db46a152b8012c5e404ccc016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/3ac067c9db43a1c07d9275f084dd81a8c1247ad6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152005._FcE7fQQpFZTlqxUFUxgkr2_jO5qYQ8CVKc171s-sDU@z>
+Message-ID: <20261212152006.YLI_D-FARJZ9Zr_tiC32Wn5TU3fQKnHu4dSRaCyMVGM@z>
 
----
- pkgs/by-name/ni/nixos-rebuild/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/ni/nixos-rebuild/package.nix b/pkgs/by-name/ni/nixos-rebuild/package.nix
-index e19e23095427..c87ef396711d 100644
---- a/pkgs/by-name/ni/nixos-rebuild/package.nix
-+++ b/pkgs/by-name/ni/nixos-rebuild/package.nix
-@@ -103,6 +103,9 @@ python3Packages.buildPythonApplication rec {
-       };
-     };
- 
-+  # complains about version which we really don't care about
-+  dontCheckPythonMetadata = true;
-+
-   meta = {
-     description = "Rebuild your NixOS configuration and switch to it, on local hosts and remote";
-     homepage = "https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/ni/nixos-rebuild";
+[nixlore: commit 3ac067c9db43a1c07d9275f084dd81a8c1247ad6 is a merge and has no patch of its own.]
