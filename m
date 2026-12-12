@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] various: remove unused/explicit nettle dependency (#599239)
-Date: Sat, 12 Dec 2026 15:19:15 +0000
-Message-ID: <601400.patch.26bdd508d2f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] Merge staging-next into staging
+Date: Sat, 12 Dec 2026 15:19:16 +0000
+Message-ID: <601400.patch.e758798c8a29@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/26bdd508d2f28e99f2230f1c50e1a0ec5170c0bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e758798c8a297668e37e382b07bf8aa96939c031
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151915.K4OQdNhamH7HlgpB4nOMT85C_RWgTPIBZD2o7I2nAr8@z>
+Message-ID: <20261212151916.zJA8WjsDsQ4SS7wDt3TvdzL3VmsTPvCC7_2IM5Q4HmU@z>
 
-[nixlore: commit 26bdd508d2f28e99f2230f1c50e1a0ec5170c0bb is a merge and has no patch of its own.]
+[nixlore: commit e758798c8a297668e37e382b07bf8aa96939c031 is a merge and has no patch of its own.]
