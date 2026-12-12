@@ -1,18 +1,30 @@
-From: "lhecker" <lhecker@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/firewalld: Fix zones not allowing for target=default
-Date: Thu, 10 Dec 2026 15:57:21 +0000
-Message-ID: <600389.c7591930448@nixpkgs.nixlore.dev>
-In-Reply-To: <600389@nixpkgs.nixlore.dev>
-References: <600389@nixpkgs.nixlore.dev>
+Date: Sat, 12 Dec 2026 05:24:32 +0000
+Message-ID: <600389.rc4897055325@nixpkgs.nixlore.dev>
+In-Reply-To: <600389.patch.74476ded991a@nixpkgs.nixlore.dev>
+References: <600389@nixpkgs.nixlore.dev> <600389.patch.74476ded991a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600389#issuecomment-7591930448
-X-GitHub-Login: lhecker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600389#discussion_r4897055325
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210155721.TmOaUYnog-mYfXTeKo1Et7AJPZT_vMBvjYHZZ2oGuK8@z>
+Message-ID: <20261212052432.ay80Yd_SCUDY9sNMrc6_C_-PnlQVM6pInQjRW8EmOuE@z>
 
-@Prince213 I apologize for the 2nd notification - here I go again...
+> diff --git a/nixos/modules/services/networking/firewalld/zone.nix b/nixos/modules/services/networking/firewalld/zone.nix
+> @@ -93,13 +93,13 @@ in
+> [...]
+>              "ACCEPT"
+>              "%%REJECT%%"
+>              "DROP"
+> -          ];
+> -          description = "Action for packets that doesn't match any rules.";
+> -          default = "%%REJECT%%";
+> +          ]);
+> +          description = "Action for packets that doesn't match any rules. If null, ICMP are accepted and all other packets are rejected (default behavior).";
 
-I saw you were the original author of the module. Thanks for making it! If you have time, I would appreciate your thoughts on this PR. I found this issue when migrating a server from Arch to NixOS, which is my first time using Nix.
+```suggestion
+          description = "Action for packets that doesn't match any rules. If null, ICMP packets are accepted and others are rejected.";
+```
