@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] mkGoDerivation: install LICENSE and PATENTS file (#599238)
-Date: Sat, 12 Dec 2026 15:19:36 +0000
-Message-ID: <601400.patch.25eb3cfcd9ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.btsocket: migrate to pyproject (#527311)
+Date: Sat, 12 Dec 2026 15:19:37 +0000
+Message-ID: <601400.patch.c99a459a7e9f@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/25eb3cfcd9ec1590db8e5ea33dbc99671c2c6b0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c99a459a7e9fcc470aad4abb88c9ad5c00691dcb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151936.HxcnCt7pOxEf4DIHZ7ZUtzToM8wWqMhvtwGiANLtJ_c@z>
+Message-ID: <20261212151937.7obkvTl_OJkxk89211EgpYjsxNr0wzqexg96JaNLU3A@z>
 
-[nixlore: commit 25eb3cfcd9ec1590db8e5ea33dbc99671c2c6b0a is a merge and has no patch of its own.]
+[nixlore: commit c99a459a7e9fcc470aad4abb88c9ad5c00691dcb is a merge and has no patch of its own.]
