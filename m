@@ -1,31 +1,41 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-12
-Date: Sat, 12 Dec 2026 15:19:12 +0000
-Message-ID: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] freewheeling: pin to nettle_3
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.c00dc7321127@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c00dc73211277005540ce5ed43ede81a03a0aa08
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151912.3mZykq3rUP0iNcJewGitUSg39XW9XSDektFFSiuFjRc@z>
-
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
-
-##### Important breakages
-_nothing so far :-)_
+Message-ID: <20261212151913.YV8ZJr29nlCHGCc4iCx8jY5xCaVblWJ3HFkCnZwMP3I@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601400
-base-commit: 8a892450227631c3bc0cfd26194371f51036e7be
+ pkgs/by-name/fr/freewheeling/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fr/freewheeling/package.nix b/pkgs/by-name/fr/freewheeling/package.nix
+index 03c8aa94be87..26f066c37e32 100644
+--- a/pkgs/by-name/fr/freewheeling/package.nix
++++ b/pkgs/by-name/fr/freewheeling/package.nix
+@@ -17,7 +17,7 @@
+   libsndfile,
+   libogg,
+   libx11,
+-  nettle,
++  nettle_3,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libogg
+     libsm
+     libx11
+-    nettle
++    nettle_3
+   ];
+ 
+   env.NIX_CFLAGS_COMPILE = "-I${lib.getDev libxml2}/include/libxml2";
