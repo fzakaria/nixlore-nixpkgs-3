@@ -1,34 +1,31 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nxp-pn5xx: install module through modules_install
-Date: Sun, 20 Dec 2026 06:06:24 +0000
-Message-ID: <603390.c7881626393@nixpkgs.nixlore.dev>
-In-Reply-To: <603390@nixpkgs.nixlore.dev>
-References: <603390@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-12
+Date: Sat, 12 Dec 2026 15:19:12 +0000
+Message-ID: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603390#issuecomment-7881626393
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151912.4ikjfVH8EYXRIhyvG-B2alD2xTedeA-orknPs90T07E@z>
 
-## `nixpkgs-review` result
+##### Helpful links
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
 
-Command: `nixpkgs-review pr 603390`
-Commit: `132ee7313e5fd264fc17f20cdf43858baf7d1ca0`
+##### Important breakages
+_nothing so far :-)_
 
 ---
-### `x86_64-linux`
-
-  ✅ 8 packages built:
-
-- linuxKernel.packages.linux_6_1.nxp-pn5xx
-- linuxKernel.packages.linux_6_12.nxp-pn5xx
-- linuxPackages.nxp-pn5xx (linuxKernel.packages.linux_6_18.nxp-pn5xx)
-- linuxKernel.packages.linux_6_6.nxp-pn5xx
-- linuxPackages_latest.nxp-pn5xx (linuxKernel.packages.linux_7_3.nxp-pn5xx)
-- linuxPackages_xanmod.nxp-pn5xx (linuxKernel.packages.linux_xanmod.nxp-pn5xx)
-- linuxPackages_xanmod_latest.nxp-pn5xx (linuxKernel.packages.linux_xanmod_latest.nxp-pn5xx, linuxPackages_xanmod_stable.nxp-pn5xx)
-- linuxPackages_zen.nxp-pn5xx (linuxKernel.packages.linux_zen.nxp-pn5xx)
+GitHub: https://github.com/NixOS/nixpkgs/pull/601400
+base-commit: a7184fe992754623569e1ed770642884de06253d
