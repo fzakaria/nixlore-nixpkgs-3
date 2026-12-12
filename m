@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] [staging] mbedtls: 3.6.7 -> 3.6.8, mbedtls_4: 4.2.0 -> 4.3.0 (#598090)
-Date: Sat, 12 Dec 2026 15:20:31 +0000
-Message-ID: <601400.patch.adebb1adf4c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] curlMinimal: 8.23.0 -> 8.24.0 (#599881)
+Date: Sat, 12 Dec 2026 15:20:32 +0000
+Message-ID: <601400.patch.75022d87ca1b@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/adebb1adf4c6f26b0893329769881db59b03718b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/75022d87ca1b59efe4d7f6f9082eff9962ad79b9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152031.pyf6oephSsqSaxckQtMFAD46c8g2pUYzDWnTbqWJMmU@z>
+Message-ID: <20261212152032.V-hczA8zXVv5KOGp_P_Rz2FrKTyiCVxNuZnD2IKEQsg@z>
 
-[nixlore: commit adebb1adf4c6f26b0893329769881db59b03718b is a merge and has no patch of its own.]
+[nixlore: commit 75022d87ca1b59efe4d7f6f9082eff9962ad79b9 is a merge and has no patch of its own.]
