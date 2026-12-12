@@ -1,15 +1,31 @@
-From: "emaiax" <emaiax@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iterm2: 3.7.4 -> 3.7.7
-Date: Wed, 23 Dec 2026 00:12:07 +0000
-Message-ID: <583810.closed.1797984727@nixpkgs.nixlore.dev>
-In-Reply-To: <583810@nixpkgs.nixlore.dev>
-References: <583810@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-12
+Date: Sat, 12 Dec 2026 15:19:12 +0000
+Message-ID: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583810
-X-GitHub-Login: emaiax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151912.9SjPkuhPeqEFMY-PZirfn1rrmEZl3t1tOlXWkUo6Z08@z>
 
-Closed without merging.
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601400
+base-commit: b0b6a70fdb91ec0587b827d6b5a84d2a2946b2fc
