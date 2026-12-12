@@ -1,40 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] aws-c-mqtt: 1.0.0 -> 1.1.5
-Date: Sat, 12 Dec 2026 15:20:02 +0000
-Message-ID: <601400.patch.0d7502467f5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] aws-c-s3: 1.1.2 -> 1.5.3
+Date: Sat, 12 Dec 2026 15:20:03 +0000
+Message-ID: <601400.patch.886619dafdd5@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/0d7502467f5a06dd2d07baa56fad00573ca183e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/886619dafdd576598d2ae1a6c0c2ab9a5175c879
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152002.VFXR6Z3pCUtUGygN87x7SA8d-YbxV6bog4Jq_iDtDDo@z>
+Message-ID: <20261212152003.uPAG1z2C5MuN0DtTJNoXCSgjRG_GxHwFlnmHZ2Bqgss@z>
 
-Diff: https://github.com/awslabs/aws-c-mqtt/compare/v1.0.0...v1.1.5
+Diff: https://github.com/awslabs/aws-c-s3/compare/v1.1.2...v1.5.3
 ---
- pkgs/by-name/aw/aws-c-mqtt/package.nix | 4 ++--
+ pkgs/by-name/aw/aws-c-s3/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/aw/aws-c-mqtt/package.nix b/pkgs/by-name/aw/aws-c-mqtt/package.nix
-index 5b85d9ba7c68..57e251fb3f9a 100644
---- a/pkgs/by-name/aw/aws-c-mqtt/package.nix
-+++ b/pkgs/by-name/aw/aws-c-mqtt/package.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/by-name/aw/aws-c-s3/package.nix b/pkgs/by-name/aw/aws-c-s3/package.nix
+index 29ff6f97cd60..4d85c8ea6ba7 100644
+--- a/pkgs/by-name/aw/aws-c-s3/package.nix
++++ b/pkgs/by-name/aw/aws-c-s3/package.nix
+@@ -17,13 +17,13 @@
  stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-c-mqtt";
+   pname = "aws-c-s3";
    # nixpkgs-update: no auto update
--  version = "1.0.0";
-+  version = "1.1.5";
+-  version = "1.1.2";
++  version = "1.5.3";
  
    src = fetchFromGitHub {
      owner = "awslabs";
-     repo = "aws-c-mqtt";
+     repo = "aws-c-s3";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-6k3Ca25fRPqV+QW0+VEUdbB0JUFjqvZo8R7eaiEby0c=";
-+    hash = "sha256-9mw2n/RWq/TGt1LKfSzIb30xyL+6WTEDlcGj9S0olcY=";
+-    hash = "sha256-s3oH2Z7pctiH00W2TN6WTDrTX1dLhZ/mes1JmPemIGw=";
++    hash = "sha256-p7VHV4I8EFhJn2qs0vf7H1o3SRY+gE7BfoDNXlDaKjY=";
    };
  
    nativeBuildInputs = [
