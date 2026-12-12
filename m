@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mprisence: 1.9.2 -> 1.10.0
-Date: Tue, 15 Dec 2026 12:03:18 +0000
-Message-ID: <602742.patch.f0b69e27fd4e@nixpkgs.nixlore.dev>
-In-Reply-To: <602742@nixpkgs.nixlore.dev>
-References: <602742@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] xvfb-run: enable structuredAttrs, use hash
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.66734fed8e22@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602742/commits/f0b69e27fd4e68146a8d6ffb525cc208de5ca7df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/66734fed8e220c75961a0b05c2c472251c8aedb3
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.wtERBc-Cu9UEt3VK-HEnmf7KJ4O9mHfeyfaNA81PQmA@z>
 
 ---
- pkgs/by-name/mp/mprisence/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/xv/xvfb-run/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/mp/mprisence/package.nix b/pkgs/by-name/mp/mprisence/package.nix
-index 76d354bee6d7..4a2a3c1daeaf 100644
---- a/pkgs/by-name/mp/mprisence/package.nix
-+++ b/pkgs/by-name/mp/mprisence/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mprisence";
--  version = "1.9.2";
-+  version = "1.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "lazykern";
-     repo = "mprisence";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NcHUEwAPfB1olyJ0D3fjpJcmgmMyew0hKAYPJpNFV+4=";
-+    hash = "sha256-ra7n2Fx5YnfmSL6o9zFpnw4vI+muygpYbj2L82pMP+A=";
+diff --git a/pkgs/by-name/xv/xvfb-run/package.nix b/pkgs/by-name/xv/xvfb-run/package.nix
+index 6743ee4b1fa4..0ea2a5a82309 100644
+--- a/pkgs/by-name/xv/xvfb-run/package.nix
++++ b/pkgs/by-name/xv/xvfb-run/package.nix
+@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation {
+     owner = "archlinux";
+     repo = "svntogit-packages";
+     rev = "87f67054c49b32511893acd22be94c47ecd44b4a";
+-    sha256 = "sha256-KEg92RYgJd7naHFDKbdXEy075bt6NLcmX8VhQROHVPs=";
++    hash = "sha256-KEg92RYgJd7naHFDKbdXEy075bt6NLcmX8VhQROHVPs=";
    };
  
--  cargoHash = "sha256-9lVHV2R+Di4R2FAEhZ9IG0gsgBThLf9+oJEJLUJ/9ZM=";
-+  cargoHash = "sha256-BpNPGlO/Ii6rsjOhBUIyMKRh0ElM0hwbhQVBlK8QCWA=";
+   nativeBuildInputs = [
+@@ -80,6 +80,8 @@ stdenvNoCC.mkDerivation {
+     updateScript = ./update.sh;
+   };
  
-   # Required for some of the tests
-   __darwinAllowLocalNetworking = true;
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Convenience script to run a virtualized X-Server";
+     homepage = "https://github.com/archlinux/svntogit-packages";
