@@ -1,15 +1,16 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nostdinc/nolibc flags not respected in wrapper-cc
-Date: Mon, 07 Dec 2026 15:47:22 +0000
-Message-ID: <44530.closed.1796658442@nixpkgs.nixlore.dev>
-In-Reply-To: <44530@nixpkgs.nixlore.dev>
-References: <44530@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.filelock: 4.2.6 -> 4.3.3 (#599549)
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.4fd27cbf2e30@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44530
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/4fd27cbf2e30b6d0be2a82546ece0f801d7dd864
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.1F7hdaqtQGfW1HpJT56u30_S-TsaR2UEDD5ZtqmbHfM@z>
 
-Closed.
+[nixlore: commit 4fd27cbf2e30b6d0be2a82546ece0f801d7dd864 is a merge and has no patch of its own.]
