@@ -1,43 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python3Packages.idna: 3.20 -> 3.21
-Date: Sat, 12 Dec 2026 15:19:53 +0000
-Message-ID: <601400.patch.9973c9bca13b@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python3Packages.multipart: 2.0.1 -> 2.0.2
+Date: Sat, 12 Dec 2026 15:19:54 +0000
+Message-ID: <601400.patch.2c3c8aa38379@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/9973c9bca13bbb948563847d22964018143f8eff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/2c3c8aa383790bfc282a08ea2ce33675b2060e37
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151953.IWCktMdQStXg4XYFATDMVDdvyeVCALIulEW6xzd4gb4@z>
+Message-ID: <20261212151954.EIn5HKgZMWZb138HeaJ1jkV6-eiTcz_ZIZWpPVVJBAY@z>
 
-Diff: https://github.com/kjd/idna/compare/v3.20...v3.21
+Diff: https://github.com/defnull/multipart/compare/v2.0.1...v2.0.2
 
-Changelog: https://github.com/kjd/idna/blob/v3.21/HISTORY.md
+Changelog: https://github.com/defnull/multipart/releases/tag/v2.0.2
 ---
- pkgs/development/python-modules/idna/default.nix | 4 ++--
+ pkgs/development/python-modules/multipart/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/idna/default.nix b/pkgs/development/python-modules/idna/default.nix
-index 6f665a2b3a67..e1faebaf473b 100644
---- a/pkgs/development/python-modules/idna/default.nix
-+++ b/pkgs/development/python-modules/idna/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/multipart/default.nix b/pkgs/development/python-modules/multipart/default.nix
+index 691fbf5b4687..ac92e3030eff 100644
+--- a/pkgs/development/python-modules/multipart/default.nix
++++ b/pkgs/development/python-modules/multipart/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "idna";
--  version = "3.20";
-+  version = "3.21";
+   pname = "multipart";
+-  version = "2.0.1";
++  version = "2.0.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "kjd";
-     repo = "idna";
+     owner = "defnull";
+     repo = "multipart";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-RLwFtWOxsf0s1DI5sdwYY/DuXbhyADqAbp0arREIc30=";
-+    hash = "sha256-gv9O1tdyY9u0+bLqdMPdeMJhO2iw+4vwZbaQAk9EBxI=";
+-    hash = "sha256-Klo2HaIBo3xrCzQT2BxVpRCdaaKqCT1vtITMPABE6s0=";
++    hash = "sha256-9aHAcuOTDdkK6cXg9uOhm3rvEi14hnain6F3crEv6JM=";
    };
  
    build-system = [ flit-core ];
