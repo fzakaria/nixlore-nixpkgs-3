@@ -1,31 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-12
-Date: Sat, 12 Dec 2026 15:19:12 +0000
-Message-ID: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.anyio: Skip another test with short timeout (#584902)
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.80942dd337a5@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/80942dd337a5ffdaf8eee5304133f6095b7dbab5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151912.GGvKuQNCZ8OL8bsbNXyVH9OOr4sVwOC3ncMQQhJ5T8o@z>
+Message-ID: <20261212151913.dQX5EcyoIDMvGg-eUx8htxSBqtdrmOXxvYivg-UgHV0@z>
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
-
-##### Important breakages
-_nothing so far :-)_
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/601400
-base-commit: 4c4ad63ea8bcc6e0ae6cc5186b624f60a6a00da9
+[nixlore: commit 80942dd337a5ffdaf8eee5304133f6095b7dbab5 is a merge and has no patch of its own.]
