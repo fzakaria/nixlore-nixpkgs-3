@@ -1,37 +1,31 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assimp: 6.0.5 -> 6.0.6
-Date: Mon, 14 Dec 2026 06:15:13 +0000
-Message-ID: <588980.r6325540759@nixpkgs.nixlore.dev>
-In-Reply-To: <588980@nixpkgs.nixlore.dev>
-References: <588980@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-12
+Date: Sat, 12 Dec 2026 15:19:12 +0000
+Message-ID: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588980#pullrequestreview-6325540759
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151912.5_stMGti02R51ifuLU_tQE7nPY5hFMQ3wzumdKYGae8@z>
 
-Approved.
+##### Helpful links
 
-Few downstream deps rebuilt with it. Seems fine.
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review --package dartsim --package qt6.qt3d --package assimp --package f3d --package coal`
-Commit: `18afecfaf7cec1be453fb4e4cfd3ad982f7b8e1d`
+##### Important breakages
+_nothing so far :-)_
 
 ---
-### `aarch64-linux`
-
-  ✅ 5 packages built:
-
-- assimp
-- coal
-- dartsim
-- f3d
-- qt6.qt3d
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/601400
+base-commit: bb3ddf5756b21a6ba102d022c07f542fb03aa66a
