@@ -1,39 +1,42 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.grpcio-status: 1.85.1 -> 1.86.0
-Date: Sat, 12 Dec 2026 15:20:07 +0000
-Message-ID: <601400.patch.efc3b724d705@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.pyotp: add home-assistant.tests.components.otp to passthru.tests
+Date: Sat, 12 Dec 2026 15:20:08 +0000
+Message-ID: <601400.patch.63511d726b55@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/efc3b724d705d79ba5fc821585cf2f5c196c9fdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/63511d726b5583296ecea2f51dc845bb05ea34de
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152007.8FY6WxArG3iqhFpeJPZ344NxRC1CcpYrFw7c-sPfZGw@z>
+Message-ID: <20261212152008.Rc4yI0wxSUUK1hEjqCRVpXMKlU93KypVkzti33fRH4E@z>
 
 ---
- pkgs/development/python-modules/grpcio-status/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyotp/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/grpcio-status/default.nix b/pkgs/development/python-modules/grpcio-status/default.nix
-index e777c14cbf9a..5c0286153c64 100644
---- a/pkgs/development/python-modules/grpcio-status/default.nix
-+++ b/pkgs/development/python-modules/grpcio-status/default.nix
-@@ -12,13 +12,13 @@
- # nixpkgs-update: no auto update
- buildPythonPackage rec {
-   pname = "grpcio-status";
--  version = "1.85.1";
-+  version = "1.86.0";
-   format = "setuptools";
+diff --git a/pkgs/development/python-modules/pyotp/default.nix b/pkgs/development/python-modules/pyotp/default.nix
+index 77ca2c4a0e9d..a268dbafe173 100644
+--- a/pkgs/development/python-modules/pyotp/default.nix
++++ b/pkgs/development/python-modules/pyotp/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   hatch-vcs,
+   hatchling,
++  home-assistant,
+   unittestCheckHook,
+ }:
  
-   src = fetchPypi {
-     pname = "grpcio_status";
-     inherit version;
--    hash = "sha256-P2umCQ15S3FIsj8DNVrd1WvuK3gXShJ4TE2bTijIko4=";
-+    hash = "sha256-p9Jhu0ksmie6a54urKreAZ50ILFsS/i/Jq0SNeeGvGA=";
-   };
+@@ -28,6 +29,10 @@ buildPythonPackage (finalAttrs: {
  
-   postPatch = ''
+   pythonImportsCheck = [ "pyotp" ];
+ 
++  passthru.tests = {
++    home-assistant = home-assistant.tests.components.otp;
++  };
++
+   meta = {
+     changelog = "https://github.com/pyauth/pyotp/blob/v${finalAttrs.version}/Changes.rst";
+     description = "Python One Time Password Library";
