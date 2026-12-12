@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_078/100]_[staging-next]_python3Packages.meteorjson:_disa?= =?utf-8?q?ble_`test=5Fdeep=5Floads=5Fw=E2=80=A6?=
-Date: Sat, 12 Dec 2026 15:20:30 +0000
-Message-ID: <601400.patch.97cf1c992aab@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] swiftPackages.llvmPackages.clang: add libedit to build inputs (#596074)
+Date: Sat, 12 Dec 2026 15:20:31 +0000
+Message-ID: <601400.patch.5c655ff42b09@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/97cf1c992aab1f7cc8f5ef18c970c54a0676c957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/5c655ff42b0994d5e7c784cbdc4836f0dab8ddf5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152030.aNR1bdekxWghSY3_rN9yogsHq8s1XDeMOp4EimDNWwE@z>
+Message-ID: <20261212152031.IZGjjgsibAbfwGbJ85qpj88J-8zQZs_0i9j77RG5rP4@z>
 
-[nixlore: commit 97cf1c992aab1f7cc8f5ef18c970c54a0676c957 is a merge and has no patch of its own.]
+[nixlore: commit 5c655ff42b0994d5e7c784cbdc4836f0dab8ddf5 is a merge and has no patch of its own.]
