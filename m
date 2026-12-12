@@ -1,64 +1,208 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llmman: init at 0.1.803, docker-sbx: add llmman support
-Date: Sat, 12 Dec 2026 12:47:07 +0000
-Message-ID: <601324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llmman: init at 0.1.870
+Date: Sat, 12 Dec 2026 12:47:08 +0000
+Message-ID: <601324.patch.344dbdad5d87@nixpkgs.nixlore.dev>
+In-Reply-To: <601324@nixpkgs.nixlore.dev>
+References: <601324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601324/commits/344dbdad5d8751478146de47836eab4cbc1dc68c
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212124707.-2BcaBfckcCr-8fxsl0AAfX3EQiPb_003gfK1iTdx0I@z>
 
-Adds [llmman](https://github.com/llmmanorg/llmman), a tool for running local LLMs and for connecting to a large list of remote LLM providers.
-This is used by `docker-sbx` to use local LLMs, and as a way to use other providers.
-
-llmman's build is pretty crazy, as it is a Rust program that statically links a Golang static library and downloads a .png at compile-time.
-The version in the Cargo.toml is always 0.1.0 -- they set this based on the latest git tag in CI ([link](https://github.com/llmmanorg/llmman/blob/003db3f686c7076b7f06ec5dcacfef0283b71130/.github/workflows/ci.yml#L228)).
-So the nixpkgs build updates the Cargo.toml and Cargo.lock in the preBuild.
-
-It also embeds the git commit hash (`LLMMAN_GIT_DESCRIBE`) -- this can't just be set to the empty string as `build.rs` will shell out to `git describe` unless `LLMMAN_GIT_DESCRIBE` is non-empty. Their releases include the hash so I'm just keeping it updated in the update.sh script.
-
-Closes #600845
-
-Right now the Darwin build of docker-sbx still uses the llmman that is a part of the tarball -- @erics118 let me know if you can test this but it might be a good idea to use the nixpkgs version.
-In a related note, I should probably do the same for `mkfs.erofs` and `mkfs.ext4` as there's been bugs in the version `docker-sbx` includes [in the past](https://github.com/docker/sbx-releases/issues/481). That may not work for darwin due to norarization (see https://github.com/docker/sbx-releases/issues/392) but could be worth testing.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601324
-base-commit: 05f78ddc7ec45d126237fe72e512efe2ff119860
+ pkgs/by-name/ll/llmman/package.nix | 124 +++++++++++++++++++++++++++++
+ pkgs/by-name/ll/llmman/update.sh   |  50 ++++++++++++
+ 2 files changed, 174 insertions(+)
+ create mode 100644 pkgs/by-name/ll/llmman/package.nix
+ create mode 100755 pkgs/by-name/ll/llmman/update.sh
+
+diff --git a/pkgs/by-name/ll/llmman/package.nix b/pkgs/by-name/ll/llmman/package.nix
+new file mode 100644
+index 000000000000..f771a4e13acb
+--- /dev/null
++++ b/pkgs/by-name/ll/llmman/package.nix
+@@ -0,0 +1,124 @@
++{
++  lib,
++  fetchFromGitHub,
++  fetchurl,
++  rustPlatform,
++  buildGoModule,
++  linkFarm,
++  cacert,
++  git,
++  versionCheckHook,
++  pkg-config,
++  aws-lc,
++  zstd,
++  go,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "llmman";
++  version = "0.1.870";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "llmmanorg";
++    repo = "llmman";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-N3F9l6XBe5TBsB6UQtj0uyih+DeH5VqIaf7o3vZRYUk=";
++  };
++
++  cargoHash = "sha256-VlsmBixTYwik1kWWHaASDkya3X4sQxgRBVeiR0qmXYk=";
++
++  goModules =
++    (buildGoModule {
++      pname = "${finalAttrs.pname}-go-shim";
++      inherit (finalAttrs) version src;
++      modRoot = "go-shim";
++      vendorHash = "sha256-1hm4/arA5Z8/PEz3qv7d0FiEwA3Q6XmKbNCpa79uUZs=";
++    }).goModules;
++
++  # Pinned in build.rs's FETCHED_ASSETS
++  manateePng = fetchurl {
++    url = "https://github.com/llmmanorg/llmman/releases/download/docs-assets/llmman-mark.png";
++    hash = "sha256-xgNnEaNJ3I+LK0QFvpCzQrR3289KfZXrfQW0JwKiQdU=";
++  };
++
++  webuiFetched = linkFarm "llmman-webui-fetched" {
++    "manatee.png" = finalAttrs.manateePng;
++  };
++
++  postPatch = ''
++    substituteInPlace build.rs \
++      --replace-fail 'out_dir.join("webui_fetched")' 'PathBuf::from("${finalAttrs.webuiFetched}")'
++
++    # The fake ssh scripts reset PATH to /usr/bin:/bin, which lacks
++    # mktemp/mkfifo in the sandbox; keep the inherited PATH instead.
++    substituteInPlace tests/ssh.rs \
++      --replace-fail '$FAKE_SSH_BIN:/usr/bin:/bin' '$FAKE_SSH_BIN:$PATH'
++  '';
++
++  nativeBuildInputs = [
++    pkg-config
++    go
++  ];
++
++  buildInputs = [
++    aws-lc
++    zstd
++  ];
++
++  cargoBuildFlags = [
++    "--bin=llmman"
++  ];
++
++  env = {
++    LLMMAN_GIT_DESCRIBE = "2d495cf";
++    GOFLAGS = "-mod=vendor -trimpath";
++    GOPROXY = "off";
++    GOTOOLCHAIN = "local";
++  };
++
++  preBuild = ''
++    # Do this here instead of postPatch to make sure cargoSetupHook has
++    # already compared Cargo.lock against the vendored copy.
++    substituteInPlace Cargo.toml \
++      --replace-fail 'version = "0.1.0"' 'version = "${finalAttrs.version}"'
++    substituteInPlace Cargo.lock \
++      --replace-fail $'name = "llmman"\nversion = "0.1.0"' $'name = "llmman"\nversion = "${finalAttrs.version}"'
++
++    export GOCACHE=$TMPDIR/go-cache
++    export GOPATH=$TMPDIR/go
++    cp -r --no-preserve=mode ${finalAttrs.goModules} go-shim/vendor
++  '';
++
++  nativeCheckInputs = [
++    cacert
++    git
++  ];
++
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  checkFlags = [
++    # require network access
++    "--skip=hf::download::tests::head_metadata_reads_the_intermediate_hop_not_the_final_cdn_response"
++    "--skip=xet_fetch::tests::download_writes_and_hashes_a_real_small_xet_backed_file_and_reports_its_size"
++    "--skip=xet_fetch::tests::stream_to_writer_downloads_a_real_small_xet_backed_file"
++    "--skip=xet_fetch::tests::stream_to_writer_rejects_an_invalid_hash_cleanly"
++    # pulls a model from docker.io
++    "--skip=launch_qwen_with_model"
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = ./update.sh;
++
++  meta = {
++    description = "Run any agent on any model, models stored as OCI images";
++    homepage = "https://llmmanorg.github.io/";
++    changelog = "https://github.com/llmmanorg/llmman/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    mainProgram = "llmman";
++    maintainers = [ lib.maintainers.skyesoss ];
++  };
++})
+diff --git a/pkgs/by-name/ll/llmman/update.sh b/pkgs/by-name/ll/llmman/update.sh
+new file mode 100755
+index 000000000000..fdf9b0fad47d
+--- /dev/null
++++ b/pkgs/by-name/ll/llmman/update.sh
+@@ -0,0 +1,50 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p coreutils gawk gnugrep gnused git nix nix-update
++# shellcheck shell=bash
++
++set -euo pipefail
++
++repo=https://github.com/llmmanorg/llmman
++
++# Skip upstream's `bNNNN` tags and its `docs-assets` release.
++nix-update --version-regex '^v([0-9.]+)$' llmman
++
++file=$(nix-instantiate --eval --raw -A llmman.meta.position | sed 's/:[0-9]*$//')
++version=$(nix-instantiate --eval --raw -A llmman.version)
++
++# Prefer the peeled commit if the tag is annotated.
++rev=$(git ls-remote --exit-code "$repo" "refs/tags/v$version" "refs/tags/v$version^{}" |
++  awk '{ sha = $1 } $2 ~ /\^\{\}$/ { peeled = $1 } END { print peeled ? peeled : sha }')
++sed -i "s|LLMMAN_GIT_DESCRIBE = \"[^\"]*\";|LLMMAN_GIT_DESCRIBE = \"${rev:0:7}\";|" "$file"
++
++# build.rs downloads its FETCHED_ASSETS at build time
++src=$(nix-build --no-out-link -A llmman.src)
++assets=$(sed -n '/^const FETCHED_ASSETS/,/\];/p' "$src/build.rs")
++if [[ $(grep -c 'url:' <<<"$assets") != 1 ]]; then
++  echo "update.sh: expected exactly one entry in build.rs's FETCHED_ASSETS:" >&2
++  echo "$assets" >&2
++  exit 1
++fi
++field() {
++  sed -n "s/^.*\b$1: \"\([^\"]*\)\".*$/\1/p" <<<"$assets"
++}
++assetPath=$(field path)
++assetUrl=$(field url)
++assetHash="sha256-$(nix-hash --type sha256 --to-base64 "$(field sha256)")"
++oldHash=$(nix-instantiate --eval --raw -A llmman.manateePng.outputHash)
++
++sed -i \
++  -e "s|\"[^\"]*\" = finalAttrs.manateePng;|\"$assetPath\" = finalAttrs.manateePng;|" \
++  -e "s|url = \"[^\"]*/releases/download/docs-assets/[^\"]*\";|url = \"$assetUrl\";|" \
++  -e "s|$oldHash|$assetHash|" \
++  "$file"
++
++for want in "\"${rev:0:7}\"" "\"$assetPath\"" "\"$assetUrl\"" "\"$assetHash\""; do
++  grep -qF "$want" "$file" || {
++    echo "update.sh: failed to write $want to $file" >&2
++    exit 1
++  }
++done
++
++# Check the hash
++nix-build --no-out-link -A llmman.manateePng >/dev/null
