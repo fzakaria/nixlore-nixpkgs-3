@@ -1,33 +1,58 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] leancrypto: more portable shared library removal
-Date: Sat, 12 Dec 2026 15:20:07 +0000
-Message-ID: <601400.patch.3c583a305f47@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] libvpx: avoid spaces in configureFlags for darwin/cygwin
+Date: Sat, 12 Dec 2026 15:20:08 +0000
+Message-ID: <601400.patch.e1936d3c569a@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/3c583a305f4710c5a2f640334ad2d27727c0a88b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e1936d3c569aeca41a49d6799b7c88b65669b931
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152007.15ZFOfjCFAQKnspyspe19P0D1JMSR-IYXv_h8G-dBM4@z>
+Message-ID: <20261212152008.6pFCcS9hVvV0dDE-eBFBF9r9RS45k62of9SBvz0nvxQ@z>
 
-My mistake; with this it builds for me on aarch64-darwin.
+Surprisingly, this didn't break the (Darwin) build, but
+
+```
+configureFlags: ... --enable-static\ --disable-shared ...
+...
+./configure: line 450: __disable_shared: command not found
+```
 ---
- pkgs/by-name/le/leancrypto/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/libvpx/package.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/le/leancrypto/package.nix b/pkgs/by-name/le/leancrypto/package.nix
-index d584e9e56eab..10191121a067 100644
---- a/pkgs/by-name/le/leancrypto/package.nix
-+++ b/pkgs/by-name/le/leancrypto/package.nix
-@@ -84,7 +84,7 @@ stdenv.mkDerivation rec {
- 
-   # Force static linking to optimize closure; see gnutls.
-   postInstall = ''
--    rm "$out"/lib/*.so*
-+    rm "$out"/lib/*${stdenv.hostPlatform.extensions.sharedLibrary}*
-   '';
- 
-   meta = {
+diff --git a/pkgs/by-name/li/libvpx/package.nix b/pkgs/by-name/li/libvpx/package.nix
+index 9e5e4e5ae749..0ede3abf059c 100644
+--- a/pkgs/by-name/li/libvpx/package.nix
++++ b/pkgs/by-name/li/libvpx/package.nix
+@@ -208,8 +208,6 @@ stdenv.mkDerivation (finalAttrs: {
+     (enableFeature realtimeOnlySupport "realtime-only")
+     (enableFeature ontheflyBitpackingSupport "onthefly-bitpacking")
+     (enableFeature errorConcealmentSupport "error-concealment")
+-    # Shared libraries are only supported on ELF platforms
+-    (if isDarwin || isCygwin then "--enable-static --disable-shared" else "--enable-shared")
+     (enableFeature smallSupport "small")
+     (enableFeature postprocVisualizerSupport "postproc-visualizer")
+     (enableFeature unitTestsSupport "unit-tests")
+@@ -228,6 +226,18 @@ stdenv.mkDerivation (finalAttrs: {
+       experimentalSpatialSvcSupport || experimentalFpMbStatsSupport || experimentalEmulateHardwareSupport
+     ) "experimental")
+   ]
++  # Shared libraries are only supported on ELF platforms
++  ++ (
++    if isDarwin || isCygwin then
++      [
++        "--enable-static"
++        "--disable-shared"
++      ]
++    else
++      [
++        "--enable-shared"
++      ]
++  )
+   ++ optional (target != null) "--target=${target}"
+   ++ optional (target != null && isCygwin) "--enable-static-msvcrt"
+   # Experimental features
