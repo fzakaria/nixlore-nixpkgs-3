@@ -1,15 +1,16 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/throne: allow resolve1.set-dns-over-tls action
-Date: Tue, 22 Dec 2026 19:23:41 +0000
-Message-ID: <606028.closed.1797967421@nixpkgs.nixlore.dev>
-In-Reply-To: <606028@nixpkgs.nixlore.dev>
-References: <606028@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] valkey: 9.2.0 -> 9.2.2 (#600047)
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.21c998dd3408@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606028
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/21c998dd3408f9d25914222ee731918db7261a55
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.U_byYriROaZZv9Wn-QaeDBFZYv_oECt4ma3lperw_ZA@z>
 
-Closed without merging.
+[nixlore: commit 21c998dd3408f9d25914222ee731918db7261a55 is a merge and has no patch of its own.]
