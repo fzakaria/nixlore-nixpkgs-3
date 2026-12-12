@@ -1,27 +1,31 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cssmodules-language-server: init at 1.5.2
-Date: Tue, 15 Dec 2026 18:32:46 +0000
-Message-ID: <464012.c7745613594@nixpkgs.nixlore.dev>
-In-Reply-To: <464012@nixpkgs.nixlore.dev>
-References: <464012@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-12
+Date: Sat, 12 Dec 2026 15:19:12 +0000
+Message-ID: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464012#issuecomment-7745613594
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151912.esWF6YupFXcNHo4xhqKpikDR0pkX6pPq0gQk7g_qzxw@z>
 
-## `nixpkgs-review` result
+##### Helpful links
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
 
-Command: `nixpkgs-review pr 464012`
-Commit: `22fb60855f0652ef00bcbed70c075f975667eb8a`
+##### Important breakages
+_nothing so far :-)_
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- cssmodules-language-server
+GitHub: https://github.com/NixOS/nixpkgs/pull/601400
+base-commit: 230977c3492cfda43127270d30e358bf0b9e6455
