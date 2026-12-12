@@ -1,37 +1,16 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mago: 1.59.0 -> 1.66.2
-Date: Mon, 14 Dec 2026 21:42:45 +0000
-Message-ID: <588720.r6340124768@nixpkgs.nixlore.dev>
-In-Reply-To: <588720@nixpkgs.nixlore.dev>
-References: <588720@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] libpwquality: enable strictDeps, structuredAttrs, modernize (#597994)
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.c7db6d6e2f33@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588720#pullrequestreview-6340124768
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c7db6d6e2f3325ee337156c2727b70b9cc86c3cc
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.2i5PqkjoHEl2zSOq8R-uiCv6U7CwiHCuUWMaE7x-WYM@z>
 
-```patch
-diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
-index f88a9063588e..c2db76ea079e 100644
---- a/pkgs/by-name/ma/mago/package.nix
-+++ b/pkgs/by-name/ma/mago/package.nix
-@@ -3,6 +3,7 @@
-   lib,
-   rustPackages_1_100,
-   fetchFromGitHub,
-+  gitMinimal,
-   installShellFiles,
-   pkg-config,
-   openssl,
-@@ -46,6 +47,8 @@ rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
-       --fish <("$out/bin/mago" generate-completions fish)
-   '';
- 
-+  nativeCheckInputs = [ gitMinimal ];
-+
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
-```
+[nixlore: commit c7db6d6e2f3325ee337156c2727b70b9cc86c3cc is a merge and has no patch of its own.]
