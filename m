@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python3Packages.wiim: 0.4.1 -> 0.4.2
-Date: Sat, 12 Dec 2026 15:20:48 +0000
-Message-ID: <601400.patch.d2b1cdb3e91c@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python3Packages.aioimaplib: use pytest 9.1
+Date: Sat, 12 Dec 2026 15:20:49 +0000
+Message-ID: <601400.patch.9a55873abb5e@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d2b1cdb3e91c9827967ea8a3e9e2dfc35209ca8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/9a55873abb5ef8f1a554a9a4218e8a78f4bc8a5c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Otherwise the tests fail with
+
+    AttributeError: 'FixtureManager' object has no attribute '_arg2fixturedefs'. Did you mean: '_arg2node2fixturedefs'?
+
+due to the old pytest-asyncio version.
 ---
- pkgs/development/python-modules/wiim/default.nix | 4 ++--
+ pkgs/development/python-modules/aioimaplib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wiim/default.nix b/pkgs/development/python-modules/wiim/default.nix
-index 6aca2b8099d6..b369f197f628 100644
---- a/pkgs/development/python-modules/wiim/default.nix
-+++ b/pkgs/development/python-modules/wiim/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/aioimaplib/default.nix b/pkgs/development/python-modules/aioimaplib/default.nix
+index cb5774ea2c3a..dc86e4daa6e0 100644
+--- a/pkgs/development/python-modules/aioimaplib/default.nix
++++ b/pkgs/development/python-modules/aioimaplib/default.nix
+@@ -8,7 +8,7 @@
+   poetry-core,
+   pyopenssl,
+   pytest-asyncio_0,
+-  pytestCheckHook,
++  pytest9_1CheckHook,
+   pytz,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "wiim";
--  version = "0.4.1";
-+  version = "0.4.2";
-   pyproject = true;
+@@ -40,7 +40,7 @@ buildPythonPackage (finalAttrs: {
+     mock
+     pyopenssl
+     pytest-asyncio_0
+-    pytestCheckHook
++    pytest9_1CheckHook
+     pytz
+   ];
  
-   src = fetchFromGitHub {
-     owner = "Linkplay2020";
-     repo = "wiim";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hVSDYT9hjXRvB6lbCKCcj2mNS8szHgRichiq/2n5Uwc=";
-+    hash = "sha256-K8Ht9PH6YbvsDUnwQCWcUgtQfl7MuQi6PJospoXtwxI=";
-   };
- 
-   build-system = [ setuptools ];
