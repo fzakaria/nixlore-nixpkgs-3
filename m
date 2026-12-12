@@ -1,28 +1,57 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] verus: init at 0.2026.12.06.d8ac11a
-Date: Thu, 03 Dec 2026 17:35:57 +0000
-Message-ID: <595697.rc4788804792@nixpkgs.nixlore.dev>
-In-Reply-To: <595697.patch.3e09031ceec2@nixpkgs.nixlore.dev>
-References: <595697@nixpkgs.nixlore.dev> <595697.patch.3e09031ceec2@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] libqrtr-glib: enable structuredAttrs, modernize
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.e6d087698989@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595697#discussion_r4788804792
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e6d0876989897ade53ebf1f589cf71781feb1d88
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203173557.NO6JejYZRG37CNAsCHvJoVJwx9H4pkJ0xYpzXxoY9gw@z>
+Message-ID: <20261212151913.0h9AeNKJhh6u7p3f9MY6A29JhNeAEZpBJappn0U2jn4@z>
 
-> diff --git a/pkgs/by-name/ve/verus/package.nix b/pkgs/by-name/ve/verus/package.nix
-> @@ -0,0 +1,150 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Verified Rust for low-level systems code";
-> +    homepage = "https://github.com/verus-lang/verus";
-> +    changelog = "https://github.com/verus-lang/verus/releases/tag/${finalAttrs.src.tag}";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ anish ];
-> +    platforms = with lib.platforms; linux ++ darwin;
+---
+ pkgs/by-name/li/libqrtr-glib/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-You might want to intersect this with rustc.meta.platforms
+diff --git a/pkgs/by-name/li/libqrtr-glib/package.nix b/pkgs/by-name/li/libqrtr-glib/package.nix
+index d8983e84ac37..27d72e835dfc 100644
+--- a/pkgs/by-name/li/libqrtr-glib/package.nix
++++ b/pkgs/by-name/li/libqrtr-glib/package.nix
+@@ -11,6 +11,7 @@
+   docbook-xsl-nons,
+   docbook_xml_dtd_43,
+   glib,
++  testers,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -26,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+     domain = "gitlab.freedesktop.org";
+     owner = "mobile-broadband";
+     repo = "libqrtr-glib";
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     hash = "sha256-1zsGwZogsI0QvIvvQy5FhcRSq2Q75/J724OcM+K/QBo=";
+   };
+ 
+@@ -53,11 +54,16 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+   ];
+ 
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "https://gitlab.freedesktop.org/mobile-broadband/libqrtr-glib";
+     description = "Qualcomm IPC Router protocol helper library";
+     teams = [ lib.teams.freedesktop ];
+     platforms = lib.platforms.linux;
+     license = lib.licenses.lgpl2Plus;
++    pkgConfigModules = [ "qrtr-glib" ];
+   };
+ })
