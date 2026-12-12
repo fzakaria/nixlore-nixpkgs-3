@@ -1,41 +1,41 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] dcpomatic: nettle -> nettle_4
-Date: Sat, 12 Dec 2026 15:20:35 +0000
-Message-ID: <601400.patch.5d7b8fb8e689@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] dnsmasq: nettle -> nettle_4
+Date: Sat, 12 Dec 2026 15:20:36 +0000
+Message-ID: <601400.patch.e3e15a71b1d7@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/5d7b8fb8e689500fd151b6abe62f16edc421c948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e3e15a71b1d7112203cc92a7d5551628c9f42b9e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152035.bE_ZlQ3aZ81MN1IYH89Is3Bje1LjsuRQ8lij8PmiBzE@z>
+Message-ID: <20261212152036.WhbGr98IhLJH5G_ZCJ7BV3SuGL2Rehjz5ypJK5P4aaM@z>
 
 ---
- pkgs/by-name/dc/dcpomatic/package.nix | 4 ++--
+ pkgs/by-name/dn/dnsmasq/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/dc/dcpomatic/package.nix b/pkgs/by-name/dc/dcpomatic/package.nix
-index 06f9bfe249c6..db54f97f9737 100644
---- a/pkgs/by-name/dc/dcpomatic/package.nix
-+++ b/pkgs/by-name/dc/dcpomatic/package.nix
-@@ -26,7 +26,7 @@
-   xercesc,
-   ffmpeg-headless,
-   fmt,
+diff --git a/pkgs/by-name/dn/dnsmasq/package.nix b/pkgs/by-name/dn/dnsmasq/package.nix
+index e757543b412a..60905a9809a2 100644
+--- a/pkgs/by-name/dn/dnsmasq/package.nix
++++ b/pkgs/by-name/dn/dnsmasq/package.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   fetchurl,
+   pkg-config,
 -  nettle,
 +  nettle_4,
-   libjpeg,
-   sqlite,
-   wxwidgets_3_2,
-@@ -87,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ffmpeg-headless
-     fmt
-     libsub
+   libidn2,
+   libnetfilter_conntrack,
+   nftables,
+@@ -90,7 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
 -    nettle
 +    nettle_4
-     libjpeg
-     sqlite
-     wxwidgets_3_2
+     libidn2
+   ]
+   ++ lib.optionals dbusSupport [ dbus ]
