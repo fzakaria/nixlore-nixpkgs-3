@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] Merge remote-tracking branch 'origin/master' into staging-next
-Date: Sat, 12 Dec 2026 15:19:38 +0000
-Message-ID: <601400.patch.2a0479c3d2c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] Merge master into staging-next
+Date: Sat, 12 Dec 2026 15:19:39 +0000
+Message-ID: <601400.patch.93e726a6a8f2@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/2a0479c3d2c92c9e21fccbb52064afed645a9fe2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/93e726a6a8f28f3af56eefb686dcc56717e42df3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151938.6pCISt0Im7N7LLx91keuQLuBKt7i9bNpNF5C4fzVJ0o@z>
+Message-ID: <20261212151939.7_nL-h6oxFRA1iqvMXZAtJF8KjVaZtOvR5tAuRjM9_4@z>
 
-[nixlore: commit 2a0479c3d2c92c9e21fccbb52064afed645a9fe2 is a merge and has no patch of its own.]
+[nixlore: commit 93e726a6a8f28f3af56eefb686dcc56717e42df3 is a merge and has no patch of its own.]
