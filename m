@@ -1,16 +1,67 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] grpc: 1.85.1 -> 1.86.0 (#600140)
-Date: Sat, 12 Dec 2026 15:20:30 +0000
-Message-ID: <601400.patch.aef211d9db14@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] libqmi: enable structuredAttrs, modernize
+Date: Sat, 12 Dec 2026 15:20:31 +0000
+Message-ID: <601400.patch.490ec3a43240@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/aef211d9db14aa7edb6a06a55c61148967d78280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/490ec3a43240666c62e83fc37670fb4035183649
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152030.GPItnK23Axeawf27pQT_lF67j8oa1_yd9bksfHAC7uo@z>
+Message-ID: <20261212152031.5xm0QXIhFUxB_3ms8VhLI2UYdztY8MZU6W_WebdiJx4@z>
 
-[nixlore: commit aef211d9db14aa7edb6a06a55c61148967d78280 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/li/libqmi/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libqmi/package.nix b/pkgs/by-name/li/libqmi/package.nix
+index 41196e51aaf6..4db95bc89d4f 100644
+--- a/pkgs/by-name/li/libqmi/package.nix
++++ b/pkgs/by-name/li/libqmi/package.nix
+@@ -23,6 +23,7 @@
+     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
+     && stdenv.hostPlatform.emulatorAvailable buildPackages,
+   withMan ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
++  testers,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -39,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+     domain = "gitlab.freedesktop.org";
+     owner = "mobile-broadband";
+     repo = "libqmi";
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     hash = "sha256-bJbNfnKVJuhy/6EJgu5b7t6vxNTex/5heTzMzTzVREw=";
+   };
+ 
+@@ -85,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
+ 
+   mesonFlags = [
+-    "-Dudevdir=${placeholder "out"}/lib/udev"
++    (lib.mesonOption "udevdir" "${placeholder "out"}/lib/udev")
+     (lib.mesonBool "gtk_doc" withIntrospection)
+     (lib.mesonBool "introspection" withIntrospection)
+     (lib.mesonBool "man" withMan)
+@@ -100,6 +101,10 @@ stdenv.mkDerivation (finalAttrs: {
+       build-aux/qmi-codegen/qmi-codegen
+   '';
+ 
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "https://www.freedesktop.org/wiki/Software/libqmi/";
+     description = "Modem protocol helper library";
+@@ -112,5 +117,6 @@ stdenv.mkDerivation (finalAttrs: {
+       gpl2Plus
+     ];
+     changelog = "https://gitlab.freedesktop.org/mobile-broadband/libqmi/-/blob/${finalAttrs.version}/NEWS";
++    pkgConfigModules = [ "qmi-glib" ];
+   };
+ })
