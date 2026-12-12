@@ -1,62 +1,47 @@
-From: "Muntasir Mahmud" <muntasir.joypurhat@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zapfast: 0.21.3 -> 0.22.1
-Date: Sat, 12 Dec 2026 07:34:21 +0000
-Message-ID: <601186.patch.58473ed00889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapfast: 0.21.3 -> 0.22.1
+Date: Sat, 12 Dec 2026 08:23:18 +0000
+Message-ID: <601186.c7648151571@nixpkgs.nixlore.dev>
 In-Reply-To: <601186@nixpkgs.nixlore.dev>
 References: <601186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601186/commits/58473ed00889c3f9799484bcf65d85fdf7cedbfe
-X-GitHub-Login: MuntasirSZN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601186#issuecomment-7648151571
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212082318.M_FqVAryl73ovBWkxG9knzXlp6ih7u_QdV4vdT1cOtg@z>
 
-Signed-off-by: Muntasir Mahmud <muntasir.joypurhat@gmail.com>
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 601186 --tests`
+Commit: [`8ce304baaf86e9b717b4bc1370e0883823320b5d`](https://github.com/NixOS/nixpkgs/commit/8ce304baaf86e9b717b4bc1370e0883823320b5d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8ce304baaf86e9b717b4bc1370e0883823320b5d..pull/601186/head))
+Merge: [`fe8a9c068465557e857bb9d3bfcf81d15f40d17b`](https://github.com/NixOS/nixpkgs/commit/fe8a9c068465557e857bb9d3bfcf81d15f40d17b)
+
+Triggered by @MuntasirSZN (161931072)
+Logs: https://github.com/MuntasirSZN/nixpkgs-review-gha/actions/runs/48947739114/attempts/1
+
 ---
- pkgs/by-name/za/zapfast/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/za/zapfast/package.nix b/pkgs/by-name/za/zapfast/package.nix
-index 7fd7803f37d1..c88f2a3f23a8 100644
---- a/pkgs/by-name/za/zapfast/package.nix
-+++ b/pkgs/by-name/za/zapfast/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   rustPlatform,
-   fetchFromGitHub,
-+  cacert,
-   pkg-config,
-   cmake,
-   makeWrapper,
-@@ -37,7 +38,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zapfast";
--  version = "0.21.3";
-+  version = "0.22.1";
- 
-   __structuredAttrs = true;
- 
-@@ -45,10 +46,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "crmne";
-     repo = "zapfast";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eDXn2wSXK7zYx+6ZUBP2r2ovjsGzHxR3G7REq+ermQY=";
-+    hash = "sha256-GA9QSy29+A/u3WLThqxdho9PXUhh98iuIBEv6TYP+KE=";
-   };
- 
--  cargoHash = "sha256-dL+TQNzkk3iQt4GvCotqgA3QBO4gXDZGLpxQ6mond0Q=";
-+  cargoHash = "sha256-EzY1wE6pRH1Q18vw0F4s/UGsnZ7m6qHSEsWxtMhZZKg=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -75,6 +76,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   env.ZAPFAST_TEST_RTL_FONT = "${liberation_ttf}/share/fonts/truetype/LiberationSans-Regular.ttf";
- 
-+  nativeCheckInputs = [ cacert ];
-+
-   cargoTestFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-     "--lib"
-     "--bin"
+- zapfast
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- zapfast
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- zapfast
