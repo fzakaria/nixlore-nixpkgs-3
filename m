@@ -1,41 +1,41 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] rdfind: nettle -> nettle_4
-Date: Sat, 12 Dec 2026 15:19:55 +0000
-Message-ID: <601400.patch.ed3f4677c75c@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] epiphany: nettle -> nettle_4
+Date: Sat, 12 Dec 2026 15:19:56 +0000
+Message-ID: <601400.patch.e6fb3a3a08de@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/ed3f4677c75c68f3592b3033c349422045a5ca31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e6fb3a3a08deb5da24032fca0a3dca40dbdf012b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151955.6zv5-yHBH-JNPe-9hmRzpsqTOGDpRpkPJupvAD3CjQ8@z>
+Message-ID: <20261212151956.oFyUP_EwDPWdqhAL-y5ZSEGQfnLf9roy2dZ9KpHhW10@z>
 
 ---
- pkgs/by-name/rd/rdfind/package.nix | 4 ++--
+ pkgs/by-name/ep/epiphany/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/rd/rdfind/package.nix b/pkgs/by-name/rd/rdfind/package.nix
-index a1e3e3fd9f52..8d7fe1810b4a 100644
---- a/pkgs/by-name/rd/rdfind/package.nix
-+++ b/pkgs/by-name/rd/rdfind/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   fetchurl,
-   autoreconfHook,
+diff --git a/pkgs/by-name/ep/epiphany/package.nix b/pkgs/by-name/ep/epiphany/package.nix
+index 4961bce40968..963dc9ed0d23 100644
+--- a/pkgs/by-name/ep/epiphany/package.nix
++++ b/pkgs/by-name/ep/epiphany/package.nix
+@@ -27,7 +27,7 @@
+   isocodes,
+   desktop-file-utils,
+   docutils,
 -  nettle,
 +  nettle_4,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # autoconf 2.73 fixes this, so we autoreconf to avoid this issue.
-   nativeBuildInputs = [ autoreconfHook ];
- 
--  buildInputs = [ nettle ];
-+  buildInputs = [ nettle_4 ];
- 
-   meta = {
-     homepage = "https://rdfind.pauldreik.se/";
+   gdk-pixbuf,
+   gst_all_1,
+   json-glib,
+@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libsecret
+     libsoup_3
+     libxml2
+-    nettle
++    nettle_4
+     p11-kit
+     sqlite
+     webkitgtk_6_0
