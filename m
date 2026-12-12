@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] [staging-next] python3Packages.clang: update for clang 23 (#602370)
-Date: Sat, 12 Dec 2026 15:20:32 +0000
-Message-ID: <601400.patch.b0797bf69bcf@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] Merge master into staging-next
+Date: Sat, 12 Dec 2026 15:20:33 +0000
+Message-ID: <601400.patch.71210cb29f44@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/b0797bf69bcf0f318f257d22ff5722436b77be9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/71210cb29f44e5b6d784c813ce80612f86843be0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152032.ofG5OaHXoHGDzYBrym-BeS8YI8SVce-wRUx2Skv14Os@z>
+Message-ID: <20261212152033.ECW2b4920ip_cQpN5JH7MWYAXF5hDMNRrMd8xXrC58U@z>
 
-[nixlore: commit b0797bf69bcf0f318f257d22ff5722436b77be9a is a merge and has no patch of its own.]
+[nixlore: commit 71210cb29f44e5b6d784c813ce80612f86843be0 is a merge and has no patch of its own.]
