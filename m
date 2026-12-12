@@ -1,31 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-12
-Date: Sat, 12 Dec 2026 15:19:12 +0000
-Message-ID: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.pyotp: 2.12.4 -> 2.12.5
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.d1c431954cf7@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d1c431954cf7324b652086a6b7174cade63ebc6c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151912.dKE-KGouWnZF4F74Hl2nLJ3iylr5WXU80xzvQY6ozb0@z>
+Message-ID: <20261212151913.Wd0VXs00gqJA6I44ggErbV2bdpTJH1kQ0ry4zlP1Sfk@z>
 
-##### Helpful links
+Diff: https://github.com/pyauth/pyotp/compare/v2.12.4...v2.12.5
 
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
-
-##### Important breakages
-_nothing so far :-)_
-
+Changelog: https://github.com/pyauth/pyotp/blob/v2.12.5/Changes.rst
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601400
-base-commit: 7beafaa6ea47239de3344326053a8e4208d1c327
+ pkgs/development/python-modules/pyotp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyotp/default.nix b/pkgs/development/python-modules/pyotp/default.nix
+index a268dbafe173..2f49bae5270e 100644
+--- a/pkgs/development/python-modules/pyotp/default.nix
++++ b/pkgs/development/python-modules/pyotp/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pyotp";
+-  version = "2.12.4";
++  version = "2.12.5";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pyauth";
+     repo = "pyotp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-A7bKutavleVOReBmS19YJWtE/k3YGR30Un46KZvAoRE=";
++    hash = "sha256-6uKuPLQmcm0AUdtrelF0GwrzCR7YpOWXVf2ozcYwPWw=";
+   };
+ 
+   build-system = [
