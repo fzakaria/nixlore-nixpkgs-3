@@ -1,40 +1,50 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "whispers" <vcs@whispers.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] perlPackages.BC: expand incompatible-pointer-types allow to all compilers
-Date: Sat, 12 Dec 2026 15:19:40 +0000
-Message-ID: <601400.patch.bb24d7dc4a17@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] perlPackages.Tk: fetch debian patches to fix with clang 23
+Date: Sat, 12 Dec 2026 15:19:41 +0000
+Message-ID: <601400.patch.67578c0c26b2@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/bb24d7dc4a176eaa2f74a3a331054ef540864547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/67578c0c26b2679a3bdbc2d939b5ffc65411d91d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151940.QPWL1irne9s56f7LB-UlIYF1dpik3-KS9XUxOOZ_HUA@z>
+Message-ID: <20261212151941.SRncu-PLooeNl7F8Bgvhjb2JFTMZMtNIknoDppBQ9K4@z>
 
-this warning is now triggering with clang 23, which will become the
-default soon™. this is needed to fix the build on darwin.
+despite being intended for gcc, these debian patches fix the build of
+some of the ancient code here with clang 23.
 
-we went looking around upstream and other distros for patches, but were
-unable to find very much. hopefully allowing this is fine. it's been
-fine on linux for a while, at least.
+frankly, the state of upstream maintenance is rather concerning, but not
+sure we can do much about that right now.
 ---
- pkgs/top-level/perl-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8133bd6a7e02..85528cc9b47b 100644
+index 8133bd6a7e02..fc81416988df 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2417,9 +2417,7 @@ with self;
-       IPCRun
-       Opcodes
+@@ -37676,6 +37676,21 @@ with self;
+       # Fix failing configure test due to implicit int return value of main, which results
+       # in an error with clang 16.
+       ../development/perl-modules/tk-configure-implicit-int-fix.patch
++      # Fix build with Clang 23.
++      (fetchDebianPatch {
++        pname = "perl-tk";
++        version = "1:804.036+git20260828+dfsg";
++        debianRevision = "1";
++        patch = "80-Fix-STRLEN-vs-int-pointer-confusion-in-Tcl_GetByteAr.patch";
++        hash = "sha256-ShNX7PF31c0OpCfatOygr0bS//4ioaXb1zsscoY4dYE=";
++      })
++      (fetchDebianPatch {
++        pname = "perl-tk";
++        version = "1:804.036+git20260828+dfsg";
++        debianRevision = "1";
++        patch = "gcc-14.patch";
++        hash = "sha256-9Zp8XBNQg91fXc+bkD/46lgnqdjqHSIZrpAEXlVweYw=";
++      })
      ];
--    env = lib.optionalAttrs stdenv.cc.isGNU {
--      NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
--    };
-+    env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
-     doCheck = false; # test fails
-     meta = {
-       description = "Perl compiler";
+     postPatch = ''
+       substituteInPlace pTk/mTk/additions/imgWindow.c \
