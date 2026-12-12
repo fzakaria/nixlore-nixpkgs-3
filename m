@@ -1,42 +1,31 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cinnabar: 0.7.3 -> 0.7.5
-Date: Tue, 15 Dec 2026 06:10:55 +0000
-Message-ID: <602643.c7725500974@nixpkgs.nixlore.dev>
-In-Reply-To: <602643@nixpkgs.nixlore.dev>
-References: <602643@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-12
+Date: Sat, 12 Dec 2026 15:19:12 +0000
+Message-ID: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602643#issuecomment-7725500974
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151912.f7Im750BewCvpbFLOc5v8l6_fTxjUrdVBp8_WtD-14Y@z>
 
-## :white_check_mark: `nixpkgs-review` result
+##### Helpful links
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
 
-Command: `nixpkgs-review pr 602643`
-Commit: [`050d95578fcf42b0ad6d3c293d7e037ed20db014`](https://github.com/NixOS/nixpkgs/commit/050d95578fcf42b0ad6d3c293d7e037ed20db014) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/050d95578fcf42b0ad6d3c293d7e037ed20db014..pull/602643/head))
-Merge: [`c7a821879f2ec3ef738af69af0effc6fc09730f5`](https://github.com/NixOS/nixpkgs/commit/c7a821879f2ec3ef738af69af0effc6fc09730f5)
-
-Triggered by @DaVinci42 (4347318)
-Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/49476203218/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- git-cinnabar
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- git-cinnabar
+##### Important breakages
+_nothing so far :-)_
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- git-cinnabar
+GitHub: https://github.com/NixOS/nixpkgs/pull/601400
+base-commit: 082643466abda56ec087bdb1279e1e1777d9c5ca
