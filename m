@@ -1,67 +1,57 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] libqmi: enable structuredAttrs, modernize
-Date: Sat, 12 Dec 2026 15:19:22 +0000
-Message-ID: <601400.patch.490ec3a43240@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] libqrtr-glib: enable structuredAttrs, modernize
+Date: Sat, 12 Dec 2026 15:19:23 +0000
+Message-ID: <601400.patch.e6d087698989@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/490ec3a43240666c62e83fc37670fb4035183649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e6d0876989897ade53ebf1f589cf71781feb1d88
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151922.aUBW_KME3eNTCjf6N3EKby0gDADoh8LnrZDUUGHf2mQ@z>
+Message-ID: <20261212151923.JIpmaL-CLjUwkXqaTXi4v7RQxoua4pdh9uYkn8qE2DM@z>
 
 ---
- pkgs/by-name/li/libqmi/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libqrtr-glib/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libqmi/package.nix b/pkgs/by-name/li/libqmi/package.nix
-index 41196e51aaf6..4db95bc89d4f 100644
---- a/pkgs/by-name/li/libqmi/package.nix
-+++ b/pkgs/by-name/li/libqmi/package.nix
-@@ -23,6 +23,7 @@
-     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
-     && stdenv.hostPlatform.emulatorAvailable buildPackages,
-   withMan ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
+diff --git a/pkgs/by-name/li/libqrtr-glib/package.nix b/pkgs/by-name/li/libqrtr-glib/package.nix
+index d8983e84ac37..27d72e835dfc 100644
+--- a/pkgs/by-name/li/libqrtr-glib/package.nix
++++ b/pkgs/by-name/li/libqrtr-glib/package.nix
+@@ -11,6 +11,7 @@
+   docbook-xsl-nons,
+   docbook_xml_dtd_43,
+   glib,
 +  testers,
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -39,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -26,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
      domain = "gitlab.freedesktop.org";
      owner = "mobile-broadband";
-     repo = "libqmi";
+     repo = "libqrtr-glib";
 -    rev = finalAttrs.version;
 +    tag = finalAttrs.version;
-     hash = "sha256-bJbNfnKVJuhy/6EJgu5b7t6vxNTex/5heTzMzTzVREw=";
+     hash = "sha256-1zsGwZogsI0QvIvvQy5FhcRSq2Q75/J724OcM+K/QBo=";
    };
  
-@@ -85,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
- 
-   mesonFlags = [
--    "-Dudevdir=${placeholder "out"}/lib/udev"
-+    (lib.mesonOption "udevdir" "${placeholder "out"}/lib/udev")
-     (lib.mesonBool "gtk_doc" withIntrospection)
-     (lib.mesonBool "introspection" withIntrospection)
-     (lib.mesonBool "man" withMan)
-@@ -100,6 +101,10 @@ stdenv.mkDerivation (finalAttrs: {
-       build-aux/qmi-codegen/qmi-codegen
-   '';
+@@ -53,11 +54,16 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+   ];
  
 +  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 +
 +  __structuredAttrs = true;
 +
    meta = {
-     homepage = "https://www.freedesktop.org/wiki/Software/libqmi/";
-     description = "Modem protocol helper library";
-@@ -112,5 +117,6 @@ stdenv.mkDerivation (finalAttrs: {
-       gpl2Plus
-     ];
-     changelog = "https://gitlab.freedesktop.org/mobile-broadband/libqmi/-/blob/${finalAttrs.version}/NEWS";
-+    pkgConfigModules = [ "qmi-glib" ];
+     homepage = "https://gitlab.freedesktop.org/mobile-broadband/libqrtr-glib";
+     description = "Qualcomm IPC Router protocol helper library";
+     teams = [ lib.teams.freedesktop ];
+     platforms = lib.platforms.linux;
+     license = lib.licenses.lgpl2Plus;
++    pkgConfigModules = [ "qrtr-glib" ];
    };
  })
