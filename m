@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] Merge branch 'staging-nixos' into staging-next
-Date: Sat, 12 Dec 2026 15:19:17 +0000
-Message-ID: <601400.patch.a4109c5b7b36@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python3Packages.pyotp: 2.12.4 -> 2.12.5 (#601145)
+Date: Sat, 12 Dec 2026 15:19:18 +0000
+Message-ID: <601400.patch.84c35b47c5d6@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/a4109c5b7b36f1caa02087b755947a9f32e72dd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/84c35b47c5d6b68ac92085f65dc3168490870951
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151917.sJwZaQa6Xf271Ei5hS04YrNPjXN5Wz0W8zV1cHOSVJw@z>
+Message-ID: <20261212151918.zV-Z-sMGsmh2WnQ3GoylGiCb-Tzhk1x21AVga6VSwjc@z>
 
-[nixlore: commit a4109c5b7b36f1caa02087b755947a9f32e72dd2 is a merge and has no patch of its own.]
+[nixlore: commit 84c35b47c5d6b68ac92085f65dc3168490870951 is a merge and has no patch of its own.]
