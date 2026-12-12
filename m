@@ -1,16 +1,65 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] Merge staging-next into staging
-Date: Sat, 12 Dec 2026 15:19:13 +0000
-Message-ID: <601400.patch.7b41d7786c9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] modemmanager: enable structuredAttrs, modernize
+Date: Sat, 12 Dec 2026 15:19:14 +0000
+Message-ID: <601400.patch.0a7ce08dfdc5@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/7b41d7786c9b1784c43370966c90ef8fd0b7f67c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/0a7ce08dfdc54d4c487c5b0e17be0b272f8c5b28
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151913.WFf1jSieNswowQUWGqNbwYE5fKy4aRJBGWgmMsLdec4@z>
+Message-ID: <20261212151914.sXag-rTxX0zv83KCUW1fqjemPAgdY6T7KvXDM2bOyW0@z>
 
-[nixlore: commit 7b41d7786c9b1784c43370966c90ef8fd0b7f67c is a merge and has no patch of its own.]
+---
+ pkgs/by-name/mo/modemmanager/package.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mo/modemmanager/package.nix b/pkgs/by-name/mo/modemmanager/package.nix
+index a0bfff3f6468..4fd252f5a21d 100644
+--- a/pkgs/by-name/mo/modemmanager/package.nix
++++ b/pkgs/by-name/mo/modemmanager/package.nix
+@@ -28,9 +28,10 @@
+   withPolkit ? lib.meta.availableOn stdenv.hostPlatform polkit,
+   systemdLibs,
+   withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
++  testers,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "modemmanager";
+   version = "1.24.2";
+ 
+@@ -38,7 +39,7 @@ stdenv.mkDerivation rec {
+     domain = "gitlab.freedesktop.org";
+     owner = "mobile-broadband";
+     repo = "ModemManager";
+-    rev = version;
++    tag = finalAttrs.version;
+     hash = "sha256-rBLOqpx7Y2BB6/xvhIw+rDEXsLtePhHLBvfpSuJzQik=";
+   };
+ 
+@@ -121,11 +122,19 @@ stdenv.mkDerivation rec {
+     runHook postInstallCheck
+   '';
+ 
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
++  __structuredAttrs = true;
++
+   meta = {
+     description = "WWAN modem manager, part of NetworkManager";
+     homepage = "https://www.freedesktop.org/wiki/Software/ModemManager/";
+     license = lib.licenses.gpl2Plus;
+     teams = [ lib.teams.freedesktop ];
+     platforms = lib.platforms.linux;
++    pkgConfigModules = [
++      "mm-glib"
++      "ModemManager"
++    ];
+   };
+-}
++})
