@@ -1,46 +1,38 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] fdk_aac: backport i686 build fix
-Date: Sat, 12 Dec 2026 15:19:32 +0000
-Message-ID: <601400.patch.ee3439fc534b@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] elfutils: skip tests on i686
+Date: Sat, 12 Dec 2026 15:19:33 +0000
+Message-ID: <601400.patch.0ea21dfc6c82@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/ee3439fc534bec1bfcff39dc4e2cf56c43799557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/0ea21dfc6c824e1e14f0f316ffcb887d370b6a2d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151932.QOQASGHz4QddbGh6PcLEH8Pi15O_I3w2_RdgI3spBE0@z>
+Message-ID: <20261212151933.DbzL7phiwIPYiT_BLUyjtn3ke0uEqGh0I5hjmxmW9KE@z>
 
+See comment.
 ---
- pkgs/by-name/fd/fdk_aac/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/el/elfutils/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fd/fdk_aac/package.nix b/pkgs/by-name/fd/fdk_aac/package.nix
-index d0bd98946ed9..61dd5e815468 100644
---- a/pkgs/by-name/fd/fdk_aac/package.nix
-+++ b/pkgs/by-name/fd/fdk_aac/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
-   exampleSupport ? false, # Example encoding program
-+  fetchpatch,
- }:
+diff --git a/pkgs/by-name/el/elfutils/package.nix b/pkgs/by-name/el/elfutils/package.nix
+index 5dcad764a54c..937346047700 100644
+--- a/pkgs/by-name/el/elfutils/package.nix
++++ b/pkgs/by-name/el/elfutils/package.nix
+@@ -133,8 +133,11 @@ stdenv.mkDerivation (finalAttrs: {
+     !stdenv.hostPlatform.isMusl
+     # Test suite tries using `uname` to determine whether certain tests
+     # can be executed, so we need to match build and host platform exactly.
+-    && (stdenv.hostPlatform == stdenv.buildPlatform);
+-  doInstallCheck = !stdenv.hostPlatform.isMusl && (stdenv.hostPlatform == stdenv.buildPlatform);
++    && (stdenv.hostPlatform == stdenv.buildPlatform)
++    # Tries to run things on host /bin/sh, which is not i686, and gets very confused.
++    # This may need to be extended to other targets that do 32-bit-on-64-bit shenanigans.
++    && !stdenv.hostPlatform.isi686;
++  doInstallCheck = finalAttrs.doCheck;
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -14,6 +15,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-cLlYV7lY+495RIkweoeEXd5MwfzqBg8/KfQOSy/hbII=";
-   };
- 
-+  # backport i686 build fix
-+  patches = lib.optionals stdenv.hostPlatform.isi686 [
-+    (fetchpatch {
-+      url = "https://github.com/mstorsjo/fdk-aac/commit/c41c3c7516ea8d0d78a53b96b30bed3a29745cc6.diff";
-+      hash = "sha256-x5cVaXCiUjugHWZO5fZlX2frEuqIfLCuxB0ildlSub8=";
-+    })
-+  ];
-+
-   outputs = [
-     "out"
-     "dev"
+   passthru.updateScript = gitUpdater {
+     url = "https://sourceware.org/git/elfutils.git";
