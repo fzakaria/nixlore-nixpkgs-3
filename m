@@ -1,31 +1,41 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-12
-Date: Sat, 12 Dec 2026 15:19:12 +0000
-Message-ID: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] epiphany: nettle -> nettle_4
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.e6fb3a3a08de@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e6fb3a3a08deb5da24032fca0a3dca40dbdf012b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151912.4ikjfVH8EYXRIhyvG-B2alD2xTedeA-orknPs90T07E@z>
-
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
-
-##### Important breakages
-_nothing so far :-)_
+Message-ID: <20261212151913.gbiT50YOnC3hPy1oIkYM73x2jQLQdI-4ER-9dKbakaU@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601400
-base-commit: a7184fe992754623569e1ed770642884de06253d
+ pkgs/by-name/ep/epiphany/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ep/epiphany/package.nix b/pkgs/by-name/ep/epiphany/package.nix
+index 4961bce40968..963dc9ed0d23 100644
+--- a/pkgs/by-name/ep/epiphany/package.nix
++++ b/pkgs/by-name/ep/epiphany/package.nix
+@@ -27,7 +27,7 @@
+   isocodes,
+   desktop-file-utils,
+   docutils,
+-  nettle,
++  nettle_4,
+   gdk-pixbuf,
+   gst_all_1,
+   json-glib,
+@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libsecret
+     libsoup_3
+     libxml2
+-    nettle
++    nettle_4
+     p11-kit
+     sqlite
+     webkitgtk_6_0
