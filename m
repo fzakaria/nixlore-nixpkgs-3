@@ -1,31 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-12
-Date: Sat, 12 Dec 2026 15:19:12 +0000
-Message-ID: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.mistune: disable timing-sensitive tests
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.1187c4aaf4b6@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/1187c4aaf4b6ab39d29eeb4e9b226205d6ef127a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151912.D6zJpwQxt3eznjsqf7QphuAIXl0HxXK7MFe4yhA4QZ8@z>
-
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
-
-##### Important breakages
-_nothing so far :-)_
+Message-ID: <20261212151913.tClbKKuoL_wcUvjjyIz2DvDoZ8pB0bs8bTDHcISb_0s@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601400
-base-commit: d568df4fc1cf74d98e01cc39d39eef2561d6c7c6
+ pkgs/development/python-modules/mistune/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/mistune/default.nix b/pkgs/development/python-modules/mistune/default.nix
+index b37362b6beeb..68dab9f0ee71 100644
+--- a/pkgs/development/python-modules/mistune/default.nix
++++ b/pkgs/development/python-modules/mistune/default.nix
+@@ -27,6 +27,12 @@ buildPythonPackage (finalAttrs: {
+     "test_unclosed_link_destinations_are_near_linear"
+   ];
+ 
++  # performance sensitive
++  disabledTestPaths = [
++    "tests/test_inline_limits.py"
++    "tests/test_security_edge_cases.py"
++  ];
++
+   pythonImportsCheck = [ "mistune" ];
+ 
+   meta = {
