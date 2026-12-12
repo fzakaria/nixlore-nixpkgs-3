@@ -1,28 +1,28 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/mautrix: unify bridge modules
-Date: Sat, 12 Dec 2026 00:00:39 +0000
-Message-ID: <581772.rc4895503822@nixpkgs.nixlore.dev>
-In-Reply-To: <581772.patch.3c8f29d94ee5@nixpkgs.nixlore.dev>
-References: <581772@nixpkgs.nixlore.dev> <581772.patch.3c8f29d94ee5@nixpkgs.nixlore.dev>
+Date: Sat, 12 Dec 2026 12:39:00 +0000
+Message-ID: <581772.rc4898517129@nixpkgs.nixlore.dev>
+In-Reply-To: <581772.patch.4e5d77b21fd4@nixpkgs.nixlore.dev>
+References: <581772@nixpkgs.nixlore.dev> <581772.patch.4e5d77b21fd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#discussion_r4895503822
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#discussion_r4898517129
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212000039.7CGpW7X7W6h9xSUlD7RV0uIyxA9_XoVfNTBDVQmDGHQ@z>
+Message-ID: <20261212123900.iUlqModj01wWa_0_Lf2Me0rI1moPPaReRfT7OkPt2s4@z>
 
-> diff --git a/pkgs/by-name/ma/mautrix-telegram/package.nix b/pkgs/by-name/ma/mautrix-telegram/package.nix
-> @@ -1,115 +1,54 @@
+> diff --git a/nixos/modules/services/matrix/mautrix/telegram.md b/nixos/modules/services/matrix/mautrix/telegram.md
+> @@ -0,0 +1,43 @@
 > [...]
-> +  tags = lib.optional withGoolm "goolm";
+> +existing database. Verify the migration before starting the packaged bridge:
+> +Go releases starting with 26.10 cannot migrate the Python database.
 > +
->    meta = {
->      homepage = "https://github.com/mautrix/telegram";
->      description = "Matrix-Telegram hybrid puppeting/relaybot bridge";
->      license = lib.licenses.agpl3Plus;
->      platforms = lib.platforms.linux;
->      maintainers = with lib.maintainers; [
+> +Port the migrated settings to NixOS: use `settings.network` for MTProto
+> +credentials and `settings.database` for the database connection. Preserve the
+> +original encryption pickle key if encryption was enabled. The Go module uses
+> +`config.yaml`, not the old `config.json`. Archive the old configuration
+> +securely after verifying the migration; moving it does not migrate the database.
 
-If you could add me (`logn`) to maintainers please, that would be great.
+Nit: IME how-tos are easier to read when you have one bullet point per migration step
