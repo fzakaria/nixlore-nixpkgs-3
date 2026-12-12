@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.anyio: Skip another test with short timeout (#584902)
-Date: Sat, 12 Dec 2026 15:20:40 +0000
-Message-ID: <601400.patch.80942dd337a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] Merge staging-next into staging
+Date: Sat, 12 Dec 2026 15:20:41 +0000
+Message-ID: <601400.patch.d2eb3e51d146@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/80942dd337a5ffdaf8eee5304133f6095b7dbab5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d2eb3e51d14612e82fc602b83ab53d9ca0a1c067
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152040.QIZ93rLHJEMixTFHOCER7YbWShxxZy2G_fXfv9KKR4c@z>
+Message-ID: <20261212152041.0_zD4mOPhXfhLii-IWL-muNzepkmVEuvEMlj0CVg2vE@z>
 
-[nixlore: commit 80942dd337a5ffdaf8eee5304133f6095b7dbab5 is a merge and has no patch of its own.]
+[nixlore: commit d2eb3e51d14612e82fc602b83ab53d9ca0a1c067 is a merge and has no patch of its own.]
