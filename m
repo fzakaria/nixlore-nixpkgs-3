@@ -1,63 +1,72 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] gavl: fix for nettle_4
-Date: Sat, 12 Dec 2026 15:19:56 +0000
-Message-ID: <601400.patch.2c5bc1855a49@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] fpm2: 0.90.1 -> 0.90.2, fix for nettle_4
+Date: Sat, 12 Dec 2026 15:19:57 +0000
+Message-ID: <601400.patch.403b085565c7@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/2c5bc1855a495e34f8481127685826aa3595554d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/403b085565c798940f389188236ec41eb7744fc5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151956.xIrD_TfEhuaidBm4HlcEM3eFv-nlmjMj34kCVbxLrX8@z>
+Message-ID: <20261212151957.HT7jBYMNaB-5T3xlTlvEgEbv_4zDqJK77uK9DPQPafE@z>
 
 ---
- pkgs/by-name/ga/gavl/package.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/by-name/fp/fpm2/package.nix | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ga/gavl/package.nix b/pkgs/by-name/ga/gavl/package.nix
-index 06663d21f57d..2565d711d3ca 100644
---- a/pkgs/by-name/ga/gavl/package.nix
-+++ b/pkgs/by-name/ga/gavl/package.nix
-@@ -2,13 +2,14 @@
-   autoreconfHook,
-   doxygen,
-   fetchFromGitHub,
-+  fetchpatch,
-   gnutls,
+diff --git a/pkgs/by-name/fp/fpm2/package.nix b/pkgs/by-name/fp/fpm2/package.nix
+index bbcc7f46de56..d98e1b639fbd 100644
+--- a/pkgs/by-name/fp/fpm2/package.nix
++++ b/pkgs/by-name/fp/fpm2/package.nix
+@@ -2,32 +2,42 @@
    lib,
-   libdrm,
-   libGL,
-   libGLU,
-   libpng,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   pkg-config,
+   gnupg,
+   gtk3,
+   libxml2,
+-  intltool,
 -  nettle,
 +  nettle_4,
-   pkg-config,
-   stdenv,
-   zlib,
-@@ -25,6 +26,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-nvgBsUiSF6+voMzo5XRWHig2Iq8DD2hVV5hWodGxgQo=";
++  meson,
++  ninja,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fpm2";
+-  version = "0.90.1";
++  version = "0.90.2";
+ 
+   src = fetchurl {
+     url = "https://als.regnet.cz/fpm2/download/fpm2-${finalAttrs.version}.tar.xz";
+-    sha256 = "sha256-G6PF5wlEc19jtqOxBTp/10dQiFYPDO/W6v9Oyzz1lZA=";
++    hash = "sha256-hbKplr2/ZQKLkqjB187tYnh1YFYjRKP2Y5fnzYXXIDA=";
    };
  
 +  patches = [
 +    (fetchpatch {
-+      # nettle 4 compat
-+      url = "https://github.com/bplaum/gavl/commit/0d2fb32914be97da389be4b693de036fd0da5b1b.patch";
-+      hash = "sha256-ILs/CX8UdOyJeFJKx9LFQFFnrtXliU7bGHQHq3kU/2E=";
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/fix-nettle-digest.patch?h=fpm2&id=ab5fb15bbfa561771e3e691ad6160796c3f629c9";
++      hash = "sha256-WcR7c8SvzD92KRPcrJDlaVR672P4AFfrtc6Lg3i4z+U=";
 +    })
 +  ];
 +
-   strictDeps = true;
-   __structuredAttrs = true;
- 
-@@ -40,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libGL
-     libGLU
-     libpng
+   nativeBuildInputs = [
++    meson
+     pkg-config
+-    intltool
++    ninja
+   ];
+   buildInputs = [
+     gnupg
+     gtk3
+     libxml2
 -    nettle
 +    nettle_4
-     zlib
    ];
  
+   meta = {
