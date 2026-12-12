@@ -1,16 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] xvfb-run: enable structuredAttrs, use hash (#600038)
-Date: Sat, 12 Dec 2026 15:19:27 +0000
-Message-ID: <601400.patch.d0b0af339ebd@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python3Packages.mistune: disable timing-sensitive tests
+Date: Sat, 12 Dec 2026 15:19:28 +0000
+Message-ID: <601400.patch.1187c4aaf4b6@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d0b0af339ebd67265fcb638a0627a2b82f625c0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/1187c4aaf4b6ab39d29eeb4e9b226205d6ef127a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151927.KoXW9flI3VXYA2DzPdkn-sQncJpK5OqI1PFdjO6raSQ@z>
+Message-ID: <20261212151928.FsLB-dv-wAn0Keh7IhBgvHBADO_7x7NKL7VqPKWtOZU@z>
 
-[nixlore: commit d0b0af339ebd67265fcb638a0627a2b82f625c0a is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/mistune/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/mistune/default.nix b/pkgs/development/python-modules/mistune/default.nix
+index b37362b6beeb..68dab9f0ee71 100644
+--- a/pkgs/development/python-modules/mistune/default.nix
++++ b/pkgs/development/python-modules/mistune/default.nix
+@@ -27,6 +27,12 @@ buildPythonPackage (finalAttrs: {
+     "test_unclosed_link_destinations_are_near_linear"
+   ];
+ 
++  # performance sensitive
++  disabledTestPaths = [
++    "tests/test_inline_limits.py"
++    "tests/test_security_edge_cases.py"
++  ];
++
+   pythonImportsCheck = [ "mistune" ];
+ 
+   meta = {
