@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] libnfnetlink: enable strictDeps, structuredAttrs, modernize (#598014)
-Date: Sat, 12 Dec 2026 15:19:19 +0000
-Message-ID: <601400.patch.03a0329f99e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] softhsm: enable structuredAttrs (#598077)
+Date: Sat, 12 Dec 2026 15:19:20 +0000
+Message-ID: <601400.patch.1d57be9a09fe@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/03a0329f99e1e41ff8e2be8041564d11ec474926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/1d57be9a09fe5156547f4fb5bef49ac47c27b00f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151919.LELxj0s9Aqo-4esmrkJoZsKBeY4IvG_9FQneP4a6dOU@z>
+Message-ID: <20261212151920.GVnJcREkBPj4Po2JPWDFPfmN7u2Sk3TYdyAxhzivtQk@z>
 
-[nixlore: commit 03a0329f99e1e41ff8e2be8041564d11ec474926 is a merge and has no patch of its own.]
+[nixlore: commit 1d57be9a09fe5156547f4fb5bef49ac47c27b00f is a merge and has no patch of its own.]
