@@ -1,19 +1,31 @@
-From: "jherland" <jherland@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudquery: 6.51.1 -> 6.52.0
-Date: Fri, 18 Dec 2026 12:06:41 +0000
-Message-ID: <604181.r6410148606@nixpkgs.nixlore.dev>
-In-Reply-To: <604181@nixpkgs.nixlore.dev>
-References: <604181@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-12
+Date: Sat, 12 Dec 2026 15:19:12 +0000
+Message-ID: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604181#pullrequestreview-6410148606
-X-GitHub-Login: jherland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151912.wnybIJ9GeVY7XBvwP43lS63CthfaXMKkr-HmqFhfIFQ@z>
 
-Approved.
+##### Helpful links
 
-@NixOS/nixpkgs-merge-bot merge
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
 
-Reviewed-by: jherland <jherland@users.noreply.github.com>
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601400
+base-commit: 12d058e186edeb75ce9c8cc159de1273dc5b8ec5
