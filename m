@@ -1,15 +1,43 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 159.0.8154.58 -> 159.0.8154.107
-Date: Tue, 15 Dec 2026 22:58:05 +0000
-Message-ID: <602983.merged.1797375485@nixpkgs.nixlore.dev>
-In-Reply-To: <602983@nixpkgs.nixlore.dev>
-References: <602983@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.multipart: 2.0.1 -> 2.0.2
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.2c3c8aa38379@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602983
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/2c3c8aa383790bfc282a08ea2ce33675b2060e37
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.A4Em0al4wk-KOIIpjW73WfTlzG27m_G1YQvxtgaAzJE@z>
 
-Merged into master as 0d80861435712837a4783fd16ed5f21f1a3bf809.
+Diff: https://github.com/defnull/multipart/compare/v2.0.1...v2.0.2
+
+Changelog: https://github.com/defnull/multipart/releases/tag/v2.0.2
+---
+ pkgs/development/python-modules/multipart/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/multipart/default.nix b/pkgs/development/python-modules/multipart/default.nix
+index 691fbf5b4687..ac92e3030eff 100644
+--- a/pkgs/development/python-modules/multipart/default.nix
++++ b/pkgs/development/python-modules/multipart/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "multipart";
+-  version = "2.0.1";
++  version = "2.0.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "defnull";
+     repo = "multipart";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Klo2HaIBo3xrCzQT2BxVpRCdaaKqCT1vtITMPABE6s0=";
++    hash = "sha256-9aHAcuOTDdkK6cXg9uOhm3rvEi14hnain6F3crEv6JM=";
+   };
+ 
+   build-system = [ flit-core ];
