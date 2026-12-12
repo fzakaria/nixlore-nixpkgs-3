@@ -1,15 +1,34 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Teensyduino package contains broken teensy-loader
-Date: Mon, 07 Dec 2026 11:06:26 +0000
-Message-ID: <75537.closed.1796641586@nixpkgs.nixlore.dev>
-In-Reply-To: <75537@nixpkgs.nixlore.dev>
-References: <75537@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] nodejs_24: 24.23.0 -> 24.24.0
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.e7536e883fd1@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75537
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e7536e883fd1e208c4e948bfc092520ee3cc7050
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.Wq6b9wBdfuMEaRyf7B7h2DS2hf89dHNM9K6aF8k5eN0@z>
 
-Closed.
+---
+ pkgs/development/web/nodejs/v24.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
+index 247d7eda786e..38a698122766 100644
+--- a/pkgs/development/web/nodejs/v24.nix
++++ b/pkgs/development/web/nodejs/v24.nix
+@@ -25,8 +25,8 @@ let
+       [ ];
+ in
+ buildNodejs {
+-  version = "24.23.0";
+-  sha256 = "762120ef4b869f99a4225f6b5c469a6f62e103569b4888ae0f56da82e14b404e";
++  version = "24.24.0";
++  sha256 = "8ee4652b61182ed3770d20d2d2e3ac9cdab571328ebd3f0289359ae2392fbbdd";
+   patches =
+     (lib.optional (!(stdenv.hostPlatform.emulatorAvailable buildPackages)) (fetchpatch2 {
+       url = "https://raw.githubusercontent.com/buildroot/buildroot/2f0c31bffdb59fb224387e35134a6d5e09a81d57/package/nodejs/nodejs-src/0003-include-obj-name-in-shared-intermediate.patch";
