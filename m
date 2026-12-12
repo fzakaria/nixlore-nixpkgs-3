@@ -1,95 +1,57 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.msgspec: skip some tests on 32-bit time
-Date: Sat, 12 Dec 2026 15:19:26 +0000
-Message-ID: <601400.patch.837ffda1bd1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.mcp_1: 1.29.0 -> 1.30.0, pin pytest 9.1
+Date: Sat, 12 Dec 2026 15:19:27 +0000
+Message-ID: <601400.patch.20240334386d@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/837ffda1bd1e240a035c6534392360bf7dab21d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/20240334386d0c74068e04d14917afc27215fe4a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151926.ukpBrLzo6gyGugdNf4nv-ktl3qgQhtoSNJ2GvHCVpFU@z>
+Message-ID: <20261212151927.yHuiM4J6b0icuBl2QFezOh4FjVny7RKZUQeogCzN9SM@z>
 
-Also switch to finalAttrs so we can do rebuild avoidance trick
-without Lix warning about it.
+Tests don't even start with latest pytest, 1.29.0 is also broken with latest pydantic.
 ---
- .../python-modules/msgspec/default.nix        | 24 ++++++++++++-------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/mcp/1.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/msgspec/default.nix b/pkgs/development/python-modules/msgspec/default.nix
-index 48c80b938ddf..716a96565f15 100644
---- a/pkgs/development/python-modules/msgspec/default.nix
-+++ b/pkgs/development/python-modules/msgspec/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   attrs,
-@@ -21,7 +22,7 @@
-   tomli-w,
+diff --git a/pkgs/development/python-modules/mcp/1.nix b/pkgs/development/python-modules/mcp/1.nix
+index a168b6cc90c4..ff9ada26dd67 100644
+--- a/pkgs/development/python-modules/mcp/1.nix
++++ b/pkgs/development/python-modules/mcp/1.nix
+@@ -36,20 +36,20 @@
+   pytest-asyncio,
+   pytest-examples,
+   pytest-xdist,
+-  pytestCheckHook,
++  pytest9_1CheckHook,
+   requests,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "msgspec";
-   version = "0.22.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "mcp";
+-  version = "1.29.0";
++  version = "1.30.0";
    pyproject = true;
-@@ -29,7 +30,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
-     owner = "msgspec";
-     repo = "msgspec";
--    tag = version;
-+    tag = finalAttrs.version;
-     # Note that this hash changes after some time after release because they
-     # use `$Format:%d$` in msgspec/_version.py, and GitHub produces different
-     # tarballs depending on whether tagged commit is the last commit, see
-@@ -49,8 +50,8 @@ buildPythonPackage rec {
-       pre-commit
-       pyright
-     ]
--    ++ optional-dependencies.doc
--    ++ optional-dependencies.test;
-+    ++ finalAttrs.optional-dependencies.doc
-+    ++ finalAttrs.optional-dependencies.test;
-     doc = [
-       furo
-       ipython
-@@ -63,8 +64,8 @@ buildPythonPackage rec {
-       msgpack
-       pytest
-     ]
--    ++ optional-dependencies.yaml
--    ++ optional-dependencies.toml;
-+    ++ finalAttrs.optional-dependencies.yaml
-+    ++ finalAttrs.optional-dependencies.toml;
-     toml = [ tomli-w ];
-     yaml = [ pyyaml ];
+     owner = "modelcontextprotocol";
+     repo = "python-sdk";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-lRlj5RT/R5zrYL5XpdQR2l9t99G94WTsubN0gSQekMc=";
++    hash = "sha256-EkmTqsK+vBJcURuwFkhtNJMFgtzgw/7Cd+Fpav4P/ko=";
    };
-@@ -76,13 +77,20 @@ buildPythonPackage rec {
-   # `tests/typing` runs type checkers
-   enabledTestPaths = [ "tests/unit" ];
  
-+  # FIXME(time32)
-+  ${if stdenv.hostPlatform.is32bit then "disabledTests" else null} = [
-+    "test_timestamp32_upper"
-+    "test_timestamp64_upper"
-+    "test_timestamp96_upper"
-+  ];
-+
-   pythonImportsCheck = [ "msgspec" ];
- 
-   meta = {
-     description = "Module to handle JSON/MessagePack";
-     homepage = "https://github.com/msgspec/msgspec";
--    changelog = "https://github.com/msgspec/msgspec/releases/tag/${src.tag}";
-+    changelog = "https://github.com/msgspec/msgspec/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+   # time.sleep(0.1) feels a bit optimistic and it has been flaky whilst
+@@ -103,7 +103,7 @@ buildPythonPackage (finalAttrs: {
+     pytest-asyncio
+     pytest-examples
+     pytest-xdist
+-    pytestCheckHook
++    pytest9_1CheckHook
+     requests
+   ]
+   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
