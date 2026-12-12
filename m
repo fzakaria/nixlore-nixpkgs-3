@@ -1,15 +1,16 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bridge-utils: drop
-Date: Tue, 15 Dec 2026 00:39:44 +0000
-Message-ID: <602587.patch.14f9498fa534@nixpkgs.nixlore.dev>
-In-Reply-To: <602587@nixpkgs.nixlore.dev>
-References: <602587@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] xvfb-run: enable structuredAttrs, use hash (#600038)
+Date: Sat, 12 Dec 2026 15:20:30 +0000
+Message-ID: <601400.patch.d0b0af339ebd@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602587/commits/14f9498fa53468091a3302d079dc0941f20a82f9
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d0b0af339ebd67265fcb638a0627a2b82f625c0a
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212152030.AkSX8MfGMdeLb5JDgu8IHKCK_XnIwOnPCumwhNlKqvI@z>
 
-[nixlore: commit 14f9498fa53468091a3302d079dc0941f20a82f9 is not available, so this message has no patch.]
+[nixlore: commit d0b0af339ebd67265fcb638a0627a2b82f625c0a is a merge and has no patch of its own.]
