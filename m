@@ -1,18 +1,18 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tauon: 14.0.0 -> 15.2.0, python3Packages.janome: init at 0.5.2
-Date: Sat, 12 Dec 2026 19:19:02 +0000
-Message-ID: <600440.c7658195365@nixpkgs.nixlore.dev>
+Date: Sat, 12 Dec 2026 23:05:06 +0000
+Message-ID: <600440.r6316084106@nixpkgs.nixlore.dev>
 In-Reply-To: <600440@nixpkgs.nixlore.dev>
 References: <600440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600440#issuecomment-7658195365
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600440#pullrequestreview-6316084106
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212191902.RMQz3c_RgYNNB65DfDYQtLHmGiSO0E9eHTUXIOUJJpM@z>
+Message-ID: <20261212230506.xQtRa-OggJ7VnSvdFx8Yb02YnEbXpCcpb0tcLmmJWJY@z>
 
-> yeah I checked all the options (furigana i.e. kana on top of kanji), everything to hiragana, and everything to romaji
+Approved.
 
-Thank you for checking! (and for correcting my vaguely remembered list)
+Reviewed-by: jansol <jansol@users.noreply.github.com>
