@@ -1,54 +1,65 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openjfx*: enable strictDeps and structuredAttrs for all versions
-Date: Fri, 04 Dec 2026 17:13:26 +0000
-Message-ID: <597569@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] modemmanager: enable structuredAttrs, modernize
+Date: Sat, 12 Dec 2026 15:20:15 +0000
+Message-ID: <601400.patch.0a7ce08dfdc5@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597569
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/0a7ce08dfdc54d4c487c5b0e17be0b272f8c5b28
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204171326.aHeFsFUxySIW7ROmXh4VCHOR-0XLoz3AdJuoofhrSoQ@z>
-
-~Instead, set them to true for the new version, but leave them undefined for the old ones. Otherwise this interferes needlessly with {strictDeps,structuredAttrs}ByDefault and testing in that area.~
-
-~Should be zero rebuilds for the standard nixpkgs config.~
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261212152015.2a2SkJvb4iB1OO5A9433aNyEHGyOaO1kjCQ4HyV132Y@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597569
-base-commit: 3cd26cac6274f40a3d0cae9816fccb45c6a42470
+ pkgs/by-name/mo/modemmanager/package.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mo/modemmanager/package.nix b/pkgs/by-name/mo/modemmanager/package.nix
+index a0bfff3f6468..4fd252f5a21d 100644
+--- a/pkgs/by-name/mo/modemmanager/package.nix
++++ b/pkgs/by-name/mo/modemmanager/package.nix
+@@ -28,9 +28,10 @@
+   withPolkit ? lib.meta.availableOn stdenv.hostPlatform polkit,
+   systemdLibs,
+   withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
++  testers,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "modemmanager";
+   version = "1.24.2";
+ 
+@@ -38,7 +39,7 @@ stdenv.mkDerivation rec {
+     domain = "gitlab.freedesktop.org";
+     owner = "mobile-broadband";
+     repo = "ModemManager";
+-    rev = version;
++    tag = finalAttrs.version;
+     hash = "sha256-rBLOqpx7Y2BB6/xvhIw+rDEXsLtePhHLBvfpSuJzQik=";
+   };
+ 
+@@ -121,11 +122,19 @@ stdenv.mkDerivation rec {
+     runHook postInstallCheck
+   '';
+ 
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
++  __structuredAttrs = true;
++
+   meta = {
+     description = "WWAN modem manager, part of NetworkManager";
+     homepage = "https://www.freedesktop.org/wiki/Software/ModemManager/";
+     license = lib.licenses.gpl2Plus;
+     teams = [ lib.teams.freedesktop ];
+     platforms = lib.platforms.linux;
++    pkgConfigModules = [
++      "mm-glib"
++      "ModemManager"
++    ];
+   };
+-}
++})
