@@ -1,33 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] nototools: don't check Python metadata
-Date: Sat, 12 Dec 2026 15:19:26 +0000
-Message-ID: <601400.patch.8e3c16dd8029@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] sequoia-git: pin nettle_3
+Date: Sat, 12 Dec 2026 15:19:27 +0000
+Message-ID: <601400.patch.cfeac25732a8@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/8e3c16dd8029a1dd469a2afae915c0a74ff72497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/cfeac25732a8ad3d3fbc924b50bdc5a84a290467
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151926._xHm9qQO7TNMt1yajlkwv0wegmnUVwhSmh6vaSfSePs@z>
+Message-ID: <20261212151927.D6oObunGjjo0nkzeQ0IEFkwqcv6p8DeoIca90h68M1k@z>
 
 ---
- pkgs/by-name/no/nototools/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/se/sequoia-git/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/no/nototools/package.nix b/pkgs/by-name/no/nototools/package.nix
-index 172a6a52c5a2..de9a1dd31b1d 100644
---- a/pkgs/by-name/no/nototools/package.nix
-+++ b/pkgs/by-name/no/nototools/package.nix
-@@ -73,6 +73,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
+diff --git a/pkgs/by-name/se/sequoia-git/package.nix b/pkgs/by-name/se/sequoia-git/package.nix
+index b86b4e6b35d2..2e1efa681a5e 100644
+--- a/pkgs/by-name/se/sequoia-git/package.nix
++++ b/pkgs/by-name/se/sequoia-git/package.nix
+@@ -4,7 +4,7 @@
+   rustPlatform,
+   fetchFromGitLab,
+   openssl,
+-  nettle,
++  nettle_3,
+   sqlite,
+   pkg-config,
+   installShellFiles,
+@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (final: {
+   buildInputs = [
+     libgit2
+     openssl.dev
+-    nettle.dev
++    nettle_3.dev
+     sqlite.dev
+   ];
  
-   pythonImportsCheck = [ "nototools" ];
- 
-+  # Python project is called notofonttools
-+  dontCheckPythonMetadata = true;
-+
-   meta = {
-     description = "Noto fonts support tools and scripts plus web site generation";
-     homepage = "https://github.com/notofonts/nototools";
