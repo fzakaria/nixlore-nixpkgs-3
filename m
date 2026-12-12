@@ -1,18 +1,28 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] lean4: 4.35.0 -> 4.37.0, unify with `leanPackages.lean4`
-Date: Fri, 04 Dec 2026 15:09:39 +0000
-Message-ID: <587419.r6191355385@nixpkgs.nixlore.dev>
-In-Reply-To: <587419@nixpkgs.nixlore.dev>
-References: <587419@nixpkgs.nixlore.dev>
+Date: Sat, 12 Dec 2026 23:01:02 +0000
+Message-ID: <587419.rc4901110936@nixpkgs.nixlore.dev>
+In-Reply-To: <587419.patch.07e2db1f033e@nixpkgs.nixlore.dev>
+References: <587419@nixpkgs.nixlore.dev> <587419.patch.07e2db1f033e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587419#pullrequestreview-6191355385
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587419#discussion_r4901110936
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204150939.IdWe8URxIxrDhL1oPrPGxiADYY13s0m_eUSh-y6eVkk@z>
+Message-ID: <20261212230102.vX4sJIdw_j_OfDPj9Hsq19WlVJPBjW0bAWnXcyKefwY@z>
 
-Approved.
+> diff --git a/pkgs/by-name/le/lean4/package.nix b/pkgs/by-name/le/lean4/package.nix
+> @@ -30,29 +47,32 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  patches = [
+> +    # Darwin's stdenv uses GNU sed and the GNU coreutils
+> +    ./macos-test-flags-gnu.patch
+>  
+> -  preConfigure = ''
+> -    patchShebangs stage0/src/bin/ src/bin/
+> +    # Don't export `libcadical.a`'s symbols in Lean's shared libraries
+> +    ./cadical-no-reexport.patch
 
-Reviewed-by: jthulhu <jthulhu@users.noreply.github.com>
+Can we upstream this or link an issue/PR where they refused this patch?
