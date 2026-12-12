@@ -1,64 +1,41 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] {lib,}filezilla: nettle -> nettle_4
-Date: Sat, 12 Dec 2026 15:19:46 +0000
-Message-ID: <601400.patch.a4b2a9335384@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] fzssh: nettle -> nettle_4
+Date: Sat, 12 Dec 2026 15:19:47 +0000
+Message-ID: <601400.patch.a78b11e5729e@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/a4b2a933538454a763a28268ed1cb70feb558bed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/a78b11e5729eccb5de0346d348c2ab8ece44bd9e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151946.eAdYtRe-3BCfYUa5Ld51RjPZ3Hx7zYbmPVdkjNgYUXg@z>
+Message-ID: <20261212151947.H55523rY520cAhM4uZh2njyePsU_KN2_PLn27ZrtbLQ@z>
 
 ---
- pkgs/by-name/fi/filezilla/package.nix    | 4 ++--
- pkgs/by-name/li/libfilezilla/package.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/fz/fzssh/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fi/filezilla/package.nix b/pkgs/by-name/fi/filezilla/package.nix
-index f3d9d3db1502..445cb8af9ab5 100644
---- a/pkgs/by-name/fi/filezilla/package.nix
-+++ b/pkgs/by-name/fi/filezilla/package.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/by-name/fz/fzssh/package.nix b/pkgs/by-name/fz/fzssh/package.nix
+index fa0b1ac2cc6a..57fe499c49fe 100644
+--- a/pkgs/by-name/fz/fzssh/package.nix
++++ b/pkgs/by-name/fz/fzssh/package.nix
+@@ -5,7 +5,7 @@
+   libargon2,
    libfilezilla,
-   libidn,
-   makeBinaryWrapper,
+   meson,
 -  nettle,
 +  nettle_4,
+   ninja,
    pkg-config,
-   pugixml,
-   sqlite,
-@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gnutls
-     libfilezilla
-     libidn
--    nettle
-+    nettle_4
-     pugixml
-     sqlite
-     tinyxml
-diff --git a/pkgs/by-name/li/libfilezilla/package.nix b/pkgs/by-name/li/libfilezilla/package.nix
-index 6bc3a438abef..d3f279994a37 100644
---- a/pkgs/by-name/li/libfilezilla/package.nix
-+++ b/pkgs/by-name/li/libfilezilla/package.nix
-@@ -7,7 +7,7 @@
-   directoryListingUpdater,
-   gettext,
-   gnutls,
--  nettle,
-+  nettle_4,
-   pkg-config,
-   libiconv,
-   libxcrypt,
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+   stdenv,
+@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
    buildInputs = [
-     gettext
-     gnutls
+     libargon2
+     libfilezilla
 -    nettle
 +    nettle_4
-     libxcrypt
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+   ];
+ 
+   doCheck = true;
