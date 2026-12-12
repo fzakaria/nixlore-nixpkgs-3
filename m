@@ -1,50 +1,40 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] taskflow: fix build with clang 22+
-Date: Sat, 12 Dec 2026 15:19:44 +0000
-Message-ID: <601400.patch.e0cd762e9e27@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] perlPackages.BC: expand incompatible-pointer-types allow to all compilers
+Date: Sat, 12 Dec 2026 15:19:45 +0000
+Message-ID: <601400.patch.bb24d7dc4a17@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e0cd762e9e270f3f860337c90d87068d7659661d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/bb24d7dc4a176eaa2f74a3a331054ef540864547
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151944.HQf4V78fv9ECO6HZoqb5Q8eQGL2evUij-UXBCqtxdUA@z>
+Message-ID: <20261212151945.OPr-3w6-It0pckqJRZTyj-dT2Hb8pbwm-MMhYniLk8c@z>
 
-doctest 2.5.0+ tries to work around some changes in clang 22, which
-seems like the right move for most users. however, taskflow uses several
-doctest declarations on the same line via macros, which breaks the test
-compilation. in https://redirect.github.com/doctest/doctest/pull/1079,
-doctest upstream describes how to effectively opt-out, so let's use the
-relevant define to do that.
+this warning is now triggering with clang 23, which will become the
+default soon™. this is needed to fix the build on darwin.
+
+we went looking around upstream and other distros for patches, but were
+unable to find very much. hopefully allowing this is fine. it's been
+fine on linux for a while, at least.
 ---
- pkgs/by-name/ta/taskflow/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/top-level/perl-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ta/taskflow/package.nix b/pkgs/by-name/ta/taskflow/package.nix
-index 5db3cbcd2e71..5e810551d8cf 100644
---- a/pkgs/by-name/ta/taskflow/package.nix
-+++ b/pkgs/by-name/ta/taskflow/package.nix
-@@ -20,6 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   patches = [
-+    # replace this with the native TF_USE_SYSTEM_DOCTEST once
-+    # https://github.com/taskflow/taskflow/pull/820 is released.
-     (replaceVars ./unvendor-doctest.patch {
-       inherit doctest;
-     })
-@@ -54,6 +56,11 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     # building the tests implies running them in the buildPhase
-     (lib.cmakeBool "TF_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-+
-+    # taskflow registers many tests in one macro, which breaks with newer
-+    # doctest versions which try to accomodate for clang 22+. use the opt-out
-+    # described in https://github.com/doctest/doctest/pull/1079.
-+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-DDOCTEST_COUNTER=__COUNTER__")
-   ];
- 
-   doCheck = true;
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 8133bd6a7e02..85528cc9b47b 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -2417,9 +2417,7 @@ with self;
+       IPCRun
+       Opcodes
+     ];
+-    env = lib.optionalAttrs stdenv.cc.isGNU {
+-      NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+-    };
++    env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+     doCheck = false; # test fails
+     meta = {
+       description = "Perl compiler";
