@@ -1,16 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] gst_all_1.gst-plugins-bad: remove unused gnutls dependency (#599731)
-Date: Sat, 12 Dec 2026 15:19:26 +0000
-Message-ID: <601400.patch.c084ea848135@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] leancrypto: fix execstack
+Date: Sat, 12 Dec 2026 15:19:27 +0000
+Message-ID: <601400.patch.1ace10509c2a@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c084ea848135910d7e827e9c9b7f8e28139b0c0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/1ace10509c2afaa712a1a824007a2e0aee182d93
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151926.ZuKpikAi4m0cbcolr48UMubYn9YMp-w1Vaa4cb0ioqA@z>
+Message-ID: <20261212151927.H-arsNtGSt2EqMRDxCMepS_rz13cgR67ctvsX4PcpcQ@z>
 
-[nixlore: commit c084ea848135910d7e827e9c9b7f8e28139b0c0e is a merge and has no patch of its own.]
+---
+ pkgs/by-name/le/leancrypto/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/le/leancrypto/package.nix b/pkgs/by-name/le/leancrypto/package.nix
+index 1904b4bfe344..420db118f687 100644
+--- a/pkgs/by-name/le/leancrypto/package.nix
++++ b/pkgs/by-name/le/leancrypto/package.nix
+@@ -21,6 +21,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-7+GWgGJsclKUegFKByVIlQ+71AwRljUwQrsqA5r2iZQ=";
+   };
+ 
++  patches = [
++    # Fix gnutls getting linked with execstack
++    (fetchpatch {
++      url = "https://github.com/smuellerDD/leancrypto/commit/5daff8c2cc76c5a032ac8508a34aedaaac29f59e.diff";
++      hash = "sha256-UDrfibrnN/PpYpH0a9OjF/mhoutuay2cCjWnetGWSbU=";
++    })
++  ];
++
+   outputs = [
+     "out"
+     "doc"
