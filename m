@@ -1,16 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_089/100]_[staging-next]_cargo-nextest:_use_cargo_feature?= =?utf-8?q?s_to_disable_dtrace_on=E2=80=A6?=
-Date: Sat, 12 Dec 2026 15:20:41 +0000
-Message-ID: <601400.patch.b1f4234cb89f@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python3Packages.icalevents: unpin python-dateutil
+Date: Sat, 12 Dec 2026 15:20:42 +0000
+Message-ID: <601400.patch.bcda24313e28@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/b1f4234cb89fa7620df77c6d7b47a3ea0afdf798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/bcda24313e28f6ec4c3000946ce9d03d2fa35761
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152041.DoJpgvaUDXS6d0s2GY8qaIQB6TNgRPRdJ4OYRkxyCw4@z>
+Message-ID: <20261212152042.JjSKdj6AtnvDlEK_GlSRAvOCfmlCuTHAAa6SVS7XvOI@z>
 
-[nixlore: commit b1f4234cb89fa7620df77c6d7b47a3ea0afdf798 is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/icalevents/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/icalevents/default.nix b/pkgs/development/python-modules/icalevents/default.nix
+index 073ed071d9f7..22a80caa66cd 100644
+--- a/pkgs/development/python-modules/icalevents/default.nix
++++ b/pkgs/development/python-modules/icalevents/default.nix
+@@ -37,6 +37,10 @@ buildPythonPackage rec {
+     poetry-core
+   ];
+ 
++  pythonRelaxDeps = [
++    "python-dateutil"
++  ];
++
+   dependencies = [
+     icalendar
+     python-dateutil
