@@ -1,39 +1,55 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] ghostscript: 10.08.0 -> 10.08.1
-Date: Sat, 12 Dec 2026 15:19:14 +0000
-Message-ID: <601400.patch.be62b5b44076@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] protobuf: 36.2 -> 37.0
+Date: Sat, 12 Dec 2026 15:19:15 +0000
+Message-ID: <601400.patch.e3a6c38c8c00@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/be62b5b4407655c14a9bcb4b30b98012b93ac505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e3a6c38c8c0022f5918c5b75bcde13043d0f4bcb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151914.lFAOT_pwG8Ggd2J6F_QOwK0jyZrRNr_PGiWIPCCH5n0@z>
+Message-ID: <20261212151915.Tm4e3wPowre_w4ZYdyOQnY7HV0uNVuqXvCpDyAF1WkE@z>
 
+Diff: https://github.com/protocolbuffers/protobuf/compare/v36.2...v37.0
+
+Changelog: https://github.com/protocolbuffers/protobuf/releases/tag/v37.0
 ---
- pkgs/by-name/gh/ghostscript/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/protobuf/7.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gh/ghostscript/package.nix b/pkgs/by-name/gh/ghostscript/package.nix
-index f879a04b18ef..d2aa38476ec9 100644
---- a/pkgs/by-name/gh/ghostscript/package.nix
-+++ b/pkgs/by-name/gh/ghostscript/package.nix
-@@ -67,13 +67,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ghostscript${lib.optionalString x11Support "-with-X"}";
--  version = "10.08.0";
-+  version = "10.08.1";
+diff --git a/pkgs/development/python-modules/protobuf/7.nix b/pkgs/development/python-modules/protobuf/7.nix
+index 2d407bc45ce1..19cefbca9685 100644
+--- a/pkgs/development/python-modules/protobuf/7.nix
++++ b/pkgs/development/python-modules/protobuf/7.nix
+@@ -9,12 +9,12 @@
  
-   src = fetchurl {
-     url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs${
-       lib.replaceStrings [ "." ] [ "" ] finalAttrs.version
-     }/ghostscript-${finalAttrs.version}.tar.xz";
--    hash = "sha256-wgSSvI67lsh/ouUqCSbhzajN6V1mFF4BiscT/tXaOM8=";
-+    hash = "sha256-0P0AWxxL3v3H9IEMlEhUR1V5zQ1k39tKykUgPYdE7Kg=";
+ buildPythonPackage (finalAttrs: {
+   pname = "protobuf";
+-  version = "7.36.2";
++  version = "7.37.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-SX0EY/8zFmgdpsC56NBstGXWGrzgC2E6tCImF1ZE0bs=";
++    hash = "sha256-DYBZDMTZp7DvllN/6eTctavJIZ7qEcjx21kVaUCo6mg=";
    };
  
-   patches = [
+   build-system = [ setuptools ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 93e60fc846fa..e4072adac12c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5898,7 +5898,7 @@ with pkgs;
+ 
+   # this version should align with the static protobuf version linked into python3.pkgs.tensorflow
+   # $ nix-shell -I nixpkgs=$(git rev-parse --show-toplevel) -p python3.pkgs.tensorflow --run "python3 -c 'import google.protobuf; print(google.protobuf.__version__)'"
+-  protobuf = protobuf_36;
++  protobuf = protobuf_37;
+ 
+   inherit
+     ({
