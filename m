@@ -1,39 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bump-my-version: 1.8.7 -> 1.8.8
-Date: Sat, 05 Dec 2026 11:09:34 +0000
-Message-ID: <597888.patch.c93c2b06a96d@nixpkgs.nixlore.dev>
-In-Reply-To: <597888@nixpkgs.nixlore.dev>
-References: <597888@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.awscrt: depends on libcrypto
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.9dedbba16bce@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597888/commits/c93c2b06a96d82d2fc47caf75f38368ec169c900
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/9dedbba16bcef5d26cb42d8794e291b69049ee77
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.Hqd15crPfOf0qti7XNfJoXo3QAcDrV_zz_avok--Kos@z>
 
+Without openssl or aws-lc the build fails with
+
+    /nix/store/zmgigwj6svrmkhjf5xz91ggrz2dc5f34-binutils-2.46.1/bin/ld.bfd: cannot find -lcrypto: No such file or directory
 ---
- pkgs/development/python-modules/bump-my-version/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/awscrt/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/bump-my-version/default.nix b/pkgs/development/python-modules/bump-my-version/default.nix
-index 0413bd021f42..5ed55bcb8594 100644
---- a/pkgs/development/python-modules/bump-my-version/default.nix
-+++ b/pkgs/development/python-modules/bump-my-version/default.nix
-@@ -31,14 +31,14 @@
+diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
+index c7fa3e5abce6..2f67adbb6f9a 100644
+--- a/pkgs/development/python-modules/awscrt/default.nix
++++ b/pkgs/development/python-modules/awscrt/default.nix
+@@ -13,6 +13,7 @@
+   aws-c-mqtt,
+   aws-c-s3,
+   aws-checksums,
++  aws-lc,
+   s2n-tls,
+ }:
  
- buildPythonPackage rec {
-   pname = "bump-my-version";
--  version = "1.8.7";
-+  version = "1.8.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "callowayproject";
-     repo = "bump-my-version";
-     tag = version;
--    hash = "sha256-UVOHtxtvgXZljHGDY6R9U+0Eol5TYY+9tCCc81Ut4Mg=";
-+    hash = "sha256-/o/VCSNAce5kvyincFVKPIU2tnzvPPubvcwGF5MGJEw=";
+@@ -26,6 +27,11 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-Dc6/qnDPB5EzzSNSEZ49Bem4yh0WIXNs+1TAPz1f7w8=";
    };
  
-   build-system = [
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "libname='crypto'" "libname='crypto-awslc'"
++  '';
++
+   build-system = [ setuptools ];
+ 
+   buildInputs = [
+@@ -39,6 +45,7 @@ buildPythonPackage (finalAttrs: {
+     aws-c-mqtt
+     aws-c-s3
+     aws-checksums
++    aws-lc
+     s2n-tls
+   ];
+ 
