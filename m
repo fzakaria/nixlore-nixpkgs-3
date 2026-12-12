@@ -1,16 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atheme: 7.2.12-unstable-2026-08-18 -> 7.2.12-unstable-2026-11-10
-Date: Thu, 17 Dec 2026 00:14:23 +0000
-Message-ID: <603456.c7790178263@nixpkgs.nixlore.dev>
-In-Reply-To: <603456@nixpkgs.nixlore.dev>
-References: <603456@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] elfutils: skip tests on i686
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.0ea21dfc6c82@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603456#issuecomment-7790178263
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/0ea21dfc6c824e1e14f0f316ffcb887d370b6a2d
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #603457
+See comment.
+---
+ pkgs/by-name/el/elfutils/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/el/elfutils/package.nix b/pkgs/by-name/el/elfutils/package.nix
+index 5dcad764a54c..937346047700 100644
+--- a/pkgs/by-name/el/elfutils/package.nix
++++ b/pkgs/by-name/el/elfutils/package.nix
+@@ -133,8 +133,11 @@ stdenv.mkDerivation (finalAttrs: {
+     !stdenv.hostPlatform.isMusl
+     # Test suite tries using `uname` to determine whether certain tests
+     # can be executed, so we need to match build and host platform exactly.
+-    && (stdenv.hostPlatform == stdenv.buildPlatform);
+-  doInstallCheck = !stdenv.hostPlatform.isMusl && (stdenv.hostPlatform == stdenv.buildPlatform);
++    && (stdenv.hostPlatform == stdenv.buildPlatform)
++    # Tries to run things on host /bin/sh, which is not i686, and gets very confused.
++    # This may need to be extended to other targets that do 32-bit-on-64-bit shenanigans.
++    && !stdenv.hostPlatform.isi686;
++  doInstallCheck = finalAttrs.doCheck;
+ 
+   passthru.updateScript = gitUpdater {
+     url = "https://sourceware.org/git/elfutils.git";
