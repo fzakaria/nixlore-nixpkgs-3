@@ -1,30 +1,28 @@
-From: "eymeric" <hatchchien@protonmail.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] mautrix-telegram: add logn as maintainer
-Date: Sun, 01 Nov 2026 14:10:12 +0000
-Message-ID: <581772.patch.3c8f29d94ee5@nixpkgs.nixlore.dev>
-In-Reply-To: <581772@nixpkgs.nixlore.dev>
-References: <581772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/mautrix: unify bridge modules
+Date: Sat, 12 Dec 2026 00:00:39 +0000
+Message-ID: <581772.rc4895503822@nixpkgs.nixlore.dev>
+In-Reply-To: <581772.patch.3c8f29d94ee5@nixpkgs.nixlore.dev>
+References: <581772@nixpkgs.nixlore.dev> <581772.patch.3c8f29d94ee5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772/commits/3c8f29d94ee5ed39de16a826e74b2b50099c4713
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#discussion_r4895503822
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212000039.7CGpW7X7W6h9xSUlD7RV0uIyxA9_XoVfNTBDVQmDGHQ@z>
 
----
- pkgs/by-name/ma/mautrix-telegram/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/ma/mautrix-telegram/package.nix b/pkgs/by-name/ma/mautrix-telegram/package.nix
+> @@ -1,115 +1,54 @@
+> [...]
+> +  tags = lib.optional withGoolm "goolm";
+> +
+>    meta = {
+>      homepage = "https://github.com/mautrix/telegram";
+>      description = "Matrix-Telegram hybrid puppeting/relaybot bridge";
+>      license = lib.licenses.agpl3Plus;
+>      platforms = lib.platforms.linux;
+>      maintainers = with lib.maintainers; [
 
-diff --git a/pkgs/by-name/ma/mautrix-telegram/package.nix b/pkgs/by-name/ma/mautrix-telegram/package.nix
-index ac2aa3765153..0650a3ba1bd8 100644
---- a/pkgs/by-name/ma/mautrix-telegram/package.nix
-+++ b/pkgs/by-name/ma/mautrix-telegram/package.nix
-@@ -51,6 +51,7 @@ buildGoModule (finalAttrs: {
-       bartoostveen
-       nyanloutre
-       nickcao
-+      logn
-     ];
-     mainProgram = "mautrix-telegram";
-   };
+If you could add me (`logn`) to maintainers please, that would be great.
