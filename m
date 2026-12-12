@@ -1,63 +1,96 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] neatvnc: fix for nettle_4
-Date: Sat, 12 Dec 2026 15:20:04 +0000
-Message-ID: <601400.patch.d86481bdd130@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] looking-glass-client: fix for nettle_4
+Date: Sat, 12 Dec 2026 15:20:05 +0000
+Message-ID: <601400.patch.49a5117f1f02@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d86481bdd130ea9d2b38d6a4ec26624c1ec404d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/49a5117f1f02071a10bb5bfb576a27cf99686410
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152004.AYAhJ7i93g5XqVx5Ejc1TzKyQm136gYTy5wOjoJdUcE@z>
+Message-ID: <20261212152005.Y13uAy8zEyG4r9Bbp8XaYPhk3eKYf-vJmhoBL43KYn0@z>
 
 ---
- pkgs/by-name/ne/neatvnc/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ .../nanosvg-unvendor.diff                     |  6 ++---
+ .../lo/looking-glass-client/package.nix       | 23 +++++++++++++------
+ 2 files changed, 19 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/ne/neatvnc/package.nix b/pkgs/by-name/ne/neatvnc/package.nix
-index 0fd0347df8ae..d7d7264268a1 100644
---- a/pkgs/by-name/ne/neatvnc/package.nix
-+++ b/pkgs/by-name/ne/neatvnc/package.nix
-@@ -2,6 +2,7 @@
-   lib,
+diff --git a/pkgs/by-name/lo/looking-glass-client/nanosvg-unvendor.diff b/pkgs/by-name/lo/looking-glass-client/nanosvg-unvendor.diff
+index 08f7d4ce7d49..711d1c68aa1f 100644
+--- a/pkgs/by-name/lo/looking-glass-client/nanosvg-unvendor.diff
++++ b/pkgs/by-name/lo/looking-glass-client/nanosvg-unvendor.diff
+@@ -1,7 +1,7 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
++diff --git a/client/CMakeLists.txt b/client/CMakeLists.txt
+ index 3755adc..55e1eb3 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
++--- a/client/CMakeLists.txt
+++++ b/client/CMakeLists.txt
+ @@ -25,6 +25,7 @@ include(OptimizeForNative) # option(OPTIMIZE_FOR_NATIVE)
+  include(UninstallTarget)
+ 
+diff --git a/pkgs/by-name/lo/looking-glass-client/package.nix b/pkgs/by-name/lo/looking-glass-client/package.nix
+index 4860b936c30f..3c15769c09b6 100644
+--- a/pkgs/by-name/lo/looking-glass-client/package.nix
++++ b/pkgs/by-name/lo/looking-glass-client/package.nix
+@@ -2,11 +2,12 @@
    stdenv,
+   lib,
    fetchFromGitHub,
 +  fetchpatch,
-   meson,
-   ninja,
    pkg-config,
-@@ -11,7 +12,7 @@
-   libdrm,
-   libjpeg_turbo,
-   libgbm,
+   cmake,
+   freefont_ttf,
+   spice-protocol,
 -  nettle,
 +  nettle_4,
-   pixman,
-   zlib,
-   python3,
-@@ -29,6 +30,13 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-705anCyw/hta7pLNPPCGj0D706OqkiebBU1i5oYMFjs=";
-   };
+   libbfd,
+   fontconfig,
+   libffi,
+@@ -53,8 +54,21 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  patches = [
+   patches = [
+     ./nanosvg-unvendor.diff
 +    (fetchpatch {
-+      url = "https://src.fedoraproject.org/rpms/neatvnc/raw/b77378779ca6833f9d5723e79ce3cf627bdf015a/f/0001-Use-nettle-hogweed-version-4.patch";
-+      hash = "sha256-X6n2hjUOhT8ChVVPwvx+AVlwFdfcqWR7gmcnhRcwlfo=";
++      # nettle 4 compat
++      # https://github.com/gnif/LookingGlass/pull/1271
++      url = "https://github.com/gnif/PureSpice/commit/8177f993b04fd3193d3437c53fcc2fcd97bb938f.patch";
++      hash = "sha256-q1jdhm4vutw5sEd2V7biHTGNq8vy1Mhoy3ZRIHTAd7M=";
++      stripLen = 1;
++      extraPrefix = "repos/PureSpice/";
 +    })
-+  ];
-+
-   strictDeps = true;
+   ];
  
++  postPatch = ''
++    echo ${finalAttrs.src.rev} > VERSION
++    cd client
++  '';
++
    nativeBuildInputs = [
-@@ -44,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libdrm
-     libjpeg_turbo
-     libgbm
+     cmake
+     pkg-config
+@@ -68,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+     spice-protocol
+     expat
+     libbfd
 -    nettle
 +    nettle_4
-     pixman
-     zlib
-   ];
+     fontconfig
+     libffi
+     nanosvg
+@@ -107,11 +121,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals (!pulseSupport) [ "-DENABLE_PULSEAUDIO=no" ]
+   ++ lib.optionals (!pipewireSupport) [ "-DENABLE_PIPEWIRE=no" ];
+ 
+-  postUnpack = ''
+-    echo ${finalAttrs.src.rev} > source/VERSION
+-    export sourceRoot="source/client"
+-  '';
+-
+   postInstall = ''
+     mkdir -p $out/share/pixmaps
+     cp $src/resources/lg-logo.png $out/share/pixmaps
