@@ -1,34 +1,16 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] qt5.wrapQtAppsHook: propagate qtwayland to the target platform
-Date: Sat, 12 Dec 2026 15:20:24 +0000
-Message-ID: <601400.patch.506dc1a8278b@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] libqmi: enable structuredAttrs, modernize (#600315)
+Date: Sat, 12 Dec 2026 15:20:25 +0000
+Message-ID: <601400.patch.d357154c1c12@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/506dc1a8278bfa4ccc02eea2bdfdd86b9b987262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d357154c1c123185f41d5241a7824af834fb92ea
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152024.mNkllrKYTEDNr_U6ZERT_ohBAjODInhxGhmZznY5Yos@z>
+Message-ID: <20261212152025.p4jJ1h9lCXNnn0jyHFVJZL70EAM18fo5AotL0ll_LP4@z>
 
----
- pkgs/development/libraries/qt-5/5.15/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index 5ef17e29aa22..1d2ec39d77dc 100644
---- a/pkgs/development/libraries/qt-5/5.15/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -308,6 +308,10 @@ let
-             makeBinaryWrapper
-           ]
-           ++ lib.optional stdenv.hostPlatform.isLinux qtwayland.dev;
-+          # Host platform qtwayland for the wrappers.  With strictDeps and in
-+          # cross builds, qtHostPathHook ignores the build platform copy above,
-+          # which then only provides tools on PATH, such as qmlcachegen.
-+          depsTargetTargetPropagated = lib.optional stdenv.targetPlatform.isLinux qtwayland.dev;
-           passthru.tests = callPackages ../../qt-6/tests/wrap-qt-apps-hook.nix {
-             inherit qtbase wrapQtAppsHook;
-           };
+[nixlore: commit d357154c1c123185f41d5241a7824af834fb92ea is a merge and has no patch of its own.]
