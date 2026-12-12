@@ -1,55 +1,72 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] protobuf: 36.2 -> 37.0
-Date: Sat, 12 Dec 2026 15:19:15 +0000
-Message-ID: <601400.patch.e3a6c38c8c00@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] zxing-cpp: enable structuredAttrs, modernize
+Date: Sat, 12 Dec 2026 15:19:16 +0000
+Message-ID: <601400.patch.a213edf2b283@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e3a6c38c8c0022f5918c5b75bcde13043d0f4bcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/a213edf2b28385872eb02babd7dace11093f60e1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151915.Tm4e3wPowre_w4ZYdyOQnY7HV0uNVuqXvCpDyAF1WkE@z>
+Message-ID: <20261212151916.wBgdBcqqsBIsT4M47rySeD5iW5jL97LL5F8KkcEzW3g@z>
 
-Diff: https://github.com/protocolbuffers/protobuf/compare/v36.2...v37.0
-
-Changelog: https://github.com/protocolbuffers/protobuf/releases/tag/v37.0
 ---
- pkgs/development/python-modules/protobuf/7.nix | 4 ++--
- pkgs/top-level/all-packages.nix                | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/zx/zxing-cpp/package.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/protobuf/7.nix b/pkgs/development/python-modules/protobuf/7.nix
-index 2d407bc45ce1..19cefbca9685 100644
---- a/pkgs/development/python-modules/protobuf/7.nix
-+++ b/pkgs/development/python-modules/protobuf/7.nix
-@@ -9,12 +9,12 @@
+diff --git a/pkgs/by-name/zx/zxing-cpp/package.nix b/pkgs/by-name/zx/zxing-cpp/package.nix
+index 7577c7613a16..b9b204dda08a 100644
+--- a/pkgs/by-name/zx/zxing-cpp/package.nix
++++ b/pkgs/by-name/zx/zxing-cpp/package.nix
+@@ -8,6 +8,7 @@
+   libzint,
+   pkg-config,
+   stb,
++  testers,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "protobuf";
--  version = "7.36.2";
-+  version = "7.37.0";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+@@ -41,20 +42,28 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-SX0EY/8zFmgdpsC56NBstGXWGrzgC2E6tCImF1ZE0bs=";
-+    hash = "sha256-DYBZDMTZp7DvllN/6eTctavJIZ7qEcjx21kVaUCo6mg=";
+   cmakeFlags = [
+-    "-DZXING_BLACKBOX_TESTS=OFF"
+-    "-DZXING_DEPENDENCIES=LOCAL"
+-    "-DZXING_EXAMPLES=ON"
+-    "-DZXING_USE_BUNDLED_ZINT=OFF"
++    (lib.cmakeBool "ZXING_BLACKBOX_TESTS" false)
++    (lib.cmakeFeature "ZXING_DEPENDENCIES" "LOCAL")
++    (lib.cmakeBool "ZXING_EXAMPLES" true)
++    (lib.cmakeBool "ZXING_USE_BUNDLED_ZINT" false)
+     (lib.cmakeFeature "ZXING_WRITERS" "BOTH")
+   ];
+ 
+   passthru = {
+     tests = {
+       inherit (python3.pkgs) zxing-cpp;
++      pkg-config = testers.hasPkgConfigModules {
++        package = finalAttrs.finalPackage;
++      };
++      cmake-config = testers.hasCmakeConfigModules {
++        package = finalAttrs.finalPackage;
++      };
+     };
+     updateScript = nix-update-script { };
    };
  
-   build-system = [ setuptools ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 93e60fc846fa..e4072adac12c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5898,7 +5898,7 @@ with pkgs;
- 
-   # this version should align with the static protobuf version linked into python3.pkgs.tensorflow
-   # $ nix-shell -I nixpkgs=$(git rev-parse --show-toplevel) -p python3.pkgs.tensorflow --run "python3 -c 'import google.protobuf; print(google.protobuf.__version__)'"
--  protobuf = protobuf_36;
-+  protobuf = protobuf_37;
- 
-   inherit
-     ({
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "https://github.com/zxing-cpp/zxing-cpp";
+     changelog = "https://github.com/zxing-cpp/zxing-cpp/releases/tag/${finalAttrs.src.rev}";
+@@ -74,5 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
+       qweered
+     ];
+     platforms = lib.platforms.unix;
++    pkgConfigModules = [ "zxing" ];
++    cmakeConfigModules = [ "ZXing" ];
+   };
+ })
