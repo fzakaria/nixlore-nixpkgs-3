@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] aws-lc: migrate to fetchGoModules
-Date: Sat, 12 Dec 2026 15:20:03 +0000
-Message-ID: <601400.patch.4b13ca76a4a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] perlPackages.PerconaToolkit: migrate to fetchGoModules
+Date: Sat, 12 Dec 2026 15:20:04 +0000
+Message-ID: <601400.patch.1c6f6ec70530@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/4b13ca76a4a520c528513824333f963337d04493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/1c6f6ec7053050b4a93550d9240e7906a8587a79
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,35 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/aw/aws-lc/package.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ .../perl-modules/Percona-Toolkit/default.nix       | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
-index 68308ab2af9b..009fa155896a 100644
---- a/pkgs/by-name/aw/aws-lc/package.nix
-+++ b/pkgs/by-name/aw/aws-lc/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
+diff --git a/pkgs/development/perl-modules/Percona-Toolkit/default.nix b/pkgs/development/perl-modules/Percona-Toolkit/default.nix
+index d90662bab8f3..605e99fc9c78 100644
+--- a/pkgs/development/perl-modules/Percona-Toolkit/default.nix
++++ b/pkgs/development/perl-modules/Percona-Toolkit/default.nix
+@@ -7,7 +7,7 @@
+   IOSocketSSL,
+   TermReadKey,
+   go,
 -  buildGoModule,
 +  fetchGoModules,
-   cmake,
-   ninja,
-   go,
-@@ -85,11 +85,10 @@ stdenv.mkDerivation (finalAttrs: {
-     rust-bindgen
-   ];
+   git,
+ }:
+ 
+@@ -24,13 +24,11 @@ let
+     leaveDotGit = true;
+   };
  
 -  goDeps =
 -    (buildGoModule {
--      inherit (finalAttrs) pname version src;
--      vendorHash = "sha256-495bUr3Cuo7kuhuNLMVhrVg9NXTAXyFmnXRmBrCHovA=";
+-      pname = "Percona-Toolkit go-bindings";
+-      inherit src version;
+-
+-      vendorHash = "sha256-LdUWZdoKVsYcL6DO0U18pHMmF4D+5PwMdlJf416H4hA=";
 -    }).goModules;
 +  goDeps = fetchGoModules {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-495bUr3Cuo7kuhuNLMVhrVg9NXTAXyFmnXRmBrCHovA=";
++    pname = "Percona-Toolkit go-bindings";
++    inherit src version;
++    hash = "sha256-LdUWZdoKVsYcL6DO0U18pHMmF4D+5PwMdlJf416H4hA=";
 +  };
- 
-   # it seems that ENABLE_DIST_PKG rejects apple because of symbol versioning,
-   # but we disable symbol versioning ourselves.
+ in
+ buildPerlPackage {
+   pname = "Percona-Toolkit";
