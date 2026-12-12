@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dux-gop: 2.1.1 -> 2.2.0
-Date: Fri, 18 Dec 2026 15:04:51 +0000
-Message-ID: <604246.patch.d8a38440f68f@nixpkgs.nixlore.dev>
-In-Reply-To: <604246@nixpkgs.nixlore.dev>
-References: <604246@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] nettle_3: introduce top-level alias
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.e702ef8eee71@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604246/commits/d8a38440f68fd3c0c6e05c832010ab48987a689e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e702ef8eee71188f951a180b6d605c55ee2dbd22
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.EcnTBXhthYGzrsr10G-xesOwBQbpUPsNUvJlq9eAIRI@z>
 
 ---
- pkgs/by-name/du/dux-gop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/du/dux-gop/package.nix b/pkgs/by-name/du/dux-gop/package.nix
-index 342fd8ecfe88..3e57a529bb14 100644
---- a/pkgs/by-name/du/dux-gop/package.nix
-+++ b/pkgs/by-name/du/dux-gop/package.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ed611ebcb855..18a47d3ae9b8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5743,8 +5743,9 @@ with pkgs;
+         stdenv = if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
+       };
  
- buildGo127Module (finalAttrs: {
-   pname = "dux-gop";
--  version = "2.1.1";
-+  version = "2.2.0";
+-  nettle = import ../development/libraries/nettle { inherit callPackage fetchurl; };
++  nettle_3 = import ../development/libraries/nettle { inherit callPackage fetchurl; };
+   nettle_4 = import ../development/libraries/nettle/4.nix { inherit callPackage fetchurl; };
++  nettle = nettle_3;
  
-   __structuredAttrs = true;
+   libnghttp2 = nghttp2.lib;
  
-@@ -16,7 +16,7 @@ buildGo127Module (finalAttrs: {
-     owner = "duxlabs-dev";
-     repo = "dux-gop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cIgKTjylOaShxgTedHywHi4Sk3bzSrooY+E2grlK3WU=";
-+    hash = "sha256-FsI+MP2f8vUqWQs0xyXk32J/IZGBGBPsNX85eEsr/WY=";
-   };
- 
-   vendorHash = "sha256-ajtmBCQ4OdIpjOQeiL+hj3e6PL2Np4NLnMAcA1AsW/w=";
