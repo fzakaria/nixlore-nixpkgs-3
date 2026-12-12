@@ -1,52 +1,44 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python3Packages.quart-trio: use finalAttrs
-Date: Sat, 12 Dec 2026 15:20:48 +0000
-Message-ID: <601400.patch.4b50d2e66ea0@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python3Packages.ocrmypdf: 17.14.2 -> 17.15.1
+Date: Sat, 12 Dec 2026 15:20:49 +0000
+Message-ID: <601400.patch.8c8c9075cab7@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/4b50d2e66ea0b835d2243c394e160d3c24370c41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/8c8c9075cab745d527e804ee1d56b99cbd052827
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152048.2f_zGpVIH7aMzASCG2yDZiswN0w1glF0NdHBbUxGxYc@z>
+Message-ID: <20261212152049.HSeyaOOTfdyengtSik-3cfhyZ_zz3JwwFFHeKRQT2Zs@z>
 
+Diff: https://github.com/ocrmypdf/OCRmyPDF/compare/v17.14.2...v17.15.1
+
+Changelog: https://github.com/ocrmypdf/OCRmyPDF/blob/v17.15.1/docs/releasenotes/version17.md
 ---
- pkgs/development/python-modules/quart-trio/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/ocrmypdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/quart-trio/default.nix b/pkgs/development/python-modules/quart-trio/default.nix
-index 332f7a5572b9..d1f8ed4de351 100644
---- a/pkgs/development/python-modules/quart-trio/default.nix
-+++ b/pkgs/development/python-modules/quart-trio/default.nix
-@@ -19,7 +19,7 @@
-   pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
+index 13667c627803..bef18ca228d1 100644
+--- a/pkgs/development/python-modules/ocrmypdf/default.nix
++++ b/pkgs/development/python-modules/ocrmypdf/default.nix
+@@ -39,7 +39,7 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "quart-trio";
-   version = "0.13.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "ocrmypdf";
+-  version = "17.14.2";
++  version = "17.15.1";
    pyproject = true;
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
-     owner = "pgjones";
-     repo = "quart-trio";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-+nK1Ba+aRMlFsniMu0ZaR4pFD6DquMNEAWpXsV/etAY=";
+@@ -52,7 +52,7 @@ buildPythonPackage (finalAttrs: {
+     postFetch = ''
+       rm "$out/.git_archival.txt"
+     '';
+-    hash = "sha256-5HGkwF98L7TnFP2WjJfowD4BCttMnBhCEjXWInbQwjU=";
++    hash = "sha256-B2S8ZhECLowjdvXo+a/9buuc2kS5Hu1pJi9IWEE+NG4=";
    };
  
-@@ -55,8 +55,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Quart-Trio is an extension for Quart to support the Trio event loop";
-     homepage = "https://github.com/pgjones/quart-trio";
--    changelog = "https://github.com/pgjones/quart-trio/blob/${src.tag}/CHANGELOG.rst";
-+    changelog = "https://github.com/pgjones/quart-trio/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ hexa ];
-   };
--}
-+})
+   patches = [
