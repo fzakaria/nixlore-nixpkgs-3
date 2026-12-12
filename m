@@ -1,39 +1,16 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solanum: 0-unstable-2026-12-15 -> 0-unstable-2026-12-20
-Date: Mon, 21 Dec 2026 19:44:12 +0000
-Message-ID: <605671.patch.2c605ef4b35d@nixpkgs.nixlore.dev>
-In-Reply-To: <605671@nixpkgs.nixlore.dev>
-References: <605671@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_001/100]_leancrypto:_init_at_1.9.1,_gnutls:_build_with_l?= =?utf-8?q?eancrypto_for_PQC_(#38=E2=80=A6?=
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.7d6a618dd2b9@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605671/commits/2c605ef4b35d3e2d49edce792cb7bf39e04dd2f3
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/7d6a618dd2b9576ec6fbd3e96909ac7f1b51c48d
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.Ay57Zae0u8Jl8Tk_i0SFlBdh9o6iOXtz_75UeFeg45w@z>
 
----
- pkgs/by-name/so/solanum/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/so/solanum/package.nix b/pkgs/by-name/so/solanum/package.nix
-index 3feb238bd04c..850764712087 100644
---- a/pkgs/by-name/so/solanum/package.nix
-+++ b/pkgs/by-name/so/solanum/package.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "solanum";
--  version = "0-unstable-2026-12-15";
-+  version = "0-unstable-2026-12-20";
- 
-   src = fetchFromGitHub {
-     owner = "solanum-ircd";
-     repo = "solanum";
--    rev = "d7ad54b736a006ce5f10e556bc18ab7811105833";
--    hash = "sha256-98/sSRci5nLJTjZ5D0qZ3Cyd3AJhlTjjRsmxLnpJt0s=";
-+    rev = "62bd42a18d9b72fecce0bc7140467cb9ee1ed0fe";
-+    hash = "sha256-aJ0rf4AMa5HpuOwpggqPrbu6+Ftf3qTqXdVkrFqywAU=";
-   };
- 
-   postPatch = ''
+[nixlore: commit 7d6a618dd2b9576ec6fbd3e96909ac7f1b51c48d is a merge and has no patch of its own.]
