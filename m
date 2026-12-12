@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.xmltodict: 1.0.5 -> 1.1.1 (#601116)
-Date: Sat, 12 Dec 2026 15:19:26 +0000
-Message-ID: <601400.patch.bf305ded0f98@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] Merge remote-tracking branch 'origin/master' into staging-next
+Date: Sat, 12 Dec 2026 15:19:27 +0000
+Message-ID: <601400.patch.24814cb348b3@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/bf305ded0f985aa43d631b5a11d10339d0bddb0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/24814cb348b3f3436bc7eddc812798014b364eb1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151926.QpIrUgohnQ9DtHgD794SwRcs4PdC2Nlbt1eckYujIOo@z>
+Message-ID: <20261212151927.DlKR6KUdeYt4zju9c-r8KrcW7K-pyth4_b7HgcHFQnI@z>
 
-[nixlore: commit bf305ded0f985aa43d631b5a11d10339d0bddb0b is a merge and has no patch of its own.]
+[nixlore: commit 24814cb348b3f3436bc7eddc812798014b364eb1 is a merge and has no patch of its own.]
