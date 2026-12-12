@@ -1,31 +1,54 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-12
-Date: Sat, 12 Dec 2026 15:19:12 +0000
-Message-ID: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] gnutls: reduce leancrypto's closure impact
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.85b7dcd898b6@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/85b7dcd898b611b371f2509f22f7e90084775423
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151912.ziuITozPfILzgm2ybD_74nT8g5m7ni6h-2nXyIxH-qM@z>
+Message-ID: <20261212151913.E1fgifPGCUemsCbrRripyO123EhLFrWT0v7pua9w2lw@z>
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
-
-##### Important breakages
-_nothing so far :-)_
-
+Now the impact on the full runtime closure
+is ~0.7 MiB instead of dozens of MiB.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601400
-base-commit: ebab8c9a6e6715703c10b74f01ecd8e22ee8bf24
+ pkgs/by-name/gn/gnutls/package.nix     | 5 +++++
+ pkgs/by-name/le/leancrypto/package.nix | 5 +++++
+ 2 files changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/gn/gnutls/package.nix b/pkgs/by-name/gn/gnutls/package.nix
+index 3dc147aeb404..fb503859d72e 100644
+--- a/pkgs/by-name/gn/gnutls/package.nix
++++ b/pkgs/by-name/gn/gnutls/package.nix
+@@ -181,6 +181,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   propagatedBuildInputs = [ nettle ];
+ 
++  # We use static linking, as it leads to smaller runtime closure in a simple way.
++  # GnuTLS only pulls a small part of leancrypto functionality and only temporarily:
++  # https://gitlab.com/gnutls/gnutls/-/merge_requests/1925
++  disallowedReferences = lib.optional withLeancrypto leancrypto;
++
+   strictDeps = true;
+ 
+   inherit doCheck;
+diff --git a/pkgs/by-name/le/leancrypto/package.nix b/pkgs/by-name/le/leancrypto/package.nix
+index 035184be4a93..0e15db46acf2 100644
+--- a/pkgs/by-name/le/leancrypto/package.nix
++++ b/pkgs/by-name/le/leancrypto/package.nix
+@@ -57,6 +57,11 @@ stdenv.mkDerivation rec {
+ 
+   __structuredAttrs = true;
+ 
++  # Force static linking to optimize closure; see gnutls.
++  postInstall = ''
++    rm "$out"/lib/*.so*
++  '';
++
+   meta = {
+     homepage = "https://leancrypto.org/";
+     description = "Lean cryptographic library usable for bare-metal environments";
