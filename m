@@ -1,44 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-alloydb-auth-proxy: 1.18.0 -> 1.19.0
-Date: Wed, 23 Dec 2026 18:15:59 +0000
-Message-ID: <606569.patch.1f0c1dd16e62@nixpkgs.nixlore.dev>
-In-Reply-To: <606569@nixpkgs.nixlore.dev>
-References: <606569@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-12
+Date: Sat, 12 Dec 2026 15:19:12 +0000
+Message-ID: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606569/commits/1f0c1dd16e62fe864456469061b20976d755ecb0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151912.fsL6bv0nQ33vBPQWbcrE0zCknP4hsiNQES2D8_TrZ1I@z>
+
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
+
+##### Important breakages
+_nothing so far :-)_
 
 ---
- pkgs/by-name/go/google-alloydb-auth-proxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/go/google-alloydb-auth-proxy/package.nix b/pkgs/by-name/go/google-alloydb-auth-proxy/package.nix
-index c21f09466369..acd86971853d 100644
---- a/pkgs/by-name/go/google-alloydb-auth-proxy/package.nix
-+++ b/pkgs/by-name/go/google-alloydb-auth-proxy/package.nix
-@@ -7,18 +7,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "google-alloydb-auth-proxy";
--  version = "1.18.0";
-+  version = "1.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleCloudPlatform";
-     repo = "alloydb-auth-proxy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-I2hJRLojlj2pp6C3emD3WtemrMGIBd5XPXVw2dFqDoQ=";
-+    hash = "sha256-PGD5fw8I+JUQOPhQoItnEoi9wKt2ZgEjP4ouiVvG7Cw=";
-   };
- 
-   subPackages = [ "." ];
- 
--  vendorHash = "sha256-k2W3iQMxLXwNPSRg6DJ8dnS8ni2CJh+XeRlCEcF1Wwk=";
-+  vendorHash = "sha256-wseA8P2bI7NGWilZS810/ow1QEihuZu4qbr4OUZwlX8=";
- 
-   checkFlags = [
-     "-short"
+GitHub: https://github.com/NixOS/nixpkgs/pull/601400
+base-commit: e20bc8393afac7dc29cdc0d27b868ccad9ebe67a
