@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] Merge staging-next into staging
-Date: Sat, 12 Dec 2026 15:19:27 +0000
-Message-ID: <601400.patch.e758798c8a29@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] aws-c-*: 1.0.0 -> ... (#600168)
+Date: Sat, 12 Dec 2026 15:19:28 +0000
+Message-ID: <601400.patch.bfd21db3453d@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e758798c8a297668e37e382b07bf8aa96939c031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/bfd21db3453d300f67a7e7ec322018478ca89d17
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151927.n1oK5wtPtLhC1G7qef9HXFKHOKjPhm1PUciiKp0DLmc@z>
+Message-ID: <20261212151928.Oyf58AEAutHck6NFNRqRnK7f6SvDQIwsFJMxh5sTsWI@z>
 
-[nixlore: commit e758798c8a297668e37e382b07bf8aa96939c031 is a merge and has no patch of its own.]
+[nixlore: commit bfd21db3453d300f67a7e7ec322018478ca89d17 is a merge and has no patch of its own.]
