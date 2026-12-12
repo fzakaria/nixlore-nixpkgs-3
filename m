@@ -1,27 +1,31 @@
-From: "ImUrX" <ImUrX@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] suwayomi-server: refactor + 2.1.1867 -> 2.4.2373; suwayomi-webui: init at 20260929.01
-Date: Thu, 24 Dec 2026 00:12:05 +0000
-Message-ID: <560397.rc5040205969@nixpkgs.nixlore.dev>
-In-Reply-To: <560397.patch.649b7f1b814e@nixpkgs.nixlore.dev>
-References: <560397@nixpkgs.nixlore.dev> <560397.patch.649b7f1b814e@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-12
+Date: Sat, 12 Dec 2026 15:19:12 +0000
+Message-ID: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560397#discussion_r5040205969
-X-GitHub-Login: ImUrX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151912.jAcoGaoC4YyQjUUEUvSmq5yTfEEKiR9vg_f3vmV6Nzo@z>
 
-> diff --git a/nixos/modules/services/web-apps/suwayomi-server.nix b/nixos/modules/services/web-apps/suwayomi-server.nix
-> @@ -11,17 +11,65 @@ let
-> [...]
-> +        settings:
-> +        lib.recursiveUpdate settings {
-> +          server.basicAuthEnabled = null;
-> +          server.basicAuthUsername = null;
-> +          server.basicAuthPasswordFile = null;
-> +          server.authPasswordFile = null;
-> +          server.authPassword =
-> +            if (settings.server.authMode == "basic_auth" || settings.server.authMode == "simple_login") then
+##### Helpful links
 
-what about `ui_login`?
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601400
+base-commit: a2bc81dfa2ad8a28beb277984ff7902f7d24755c
