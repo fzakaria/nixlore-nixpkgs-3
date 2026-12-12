@@ -1,52 +1,32 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python3Packages.django-countries: drop graphene-django dependency
-Date: Sat, 12 Dec 2026 15:19:21 +0000
-Message-ID: <601400.patch.c70d0edcefd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] nodejs: mark broken on i686-linux
+Date: Sat, 12 Dec 2026 15:19:22 +0000
+Message-ID: <601400.patch.a2377ce42368@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c70d0edcefd8b3ef9cd11f7622beb919d6f91b6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/a2377ce42368598858cec982ca17e82d805e1898
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151921.TuRVRtUIYRG7jXgjJRsKwhjHktRkCrVYKKgL2hlAgfA@z>
+Message-ID: <20261212151922.nmZX7DRwlStgqGNKEoX_IyHRlbMAKH9OiIK-Zqx0P5Y@z>
 
-It's dead, Jim.
 ---
- .../python-modules/django-countries/default.nix            | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/web/nodejs/nodejs.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/django-countries/default.nix b/pkgs/development/python-modules/django-countries/default.nix
-index 19d133db267f..9116a4f47d7b 100644
---- a/pkgs/development/python-modules/django-countries/default.nix
-+++ b/pkgs/development/python-modules/django-countries/default.nix
-@@ -13,7 +13,6 @@
-   # tests
-   django,
-   djangorestframework,
--  graphene-django,
-   pytestCheckHook,
-   pytest-django,
- }:
-@@ -45,7 +44,6 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     django
-     djangorestframework
--    graphene-django
-     pytestCheckHook
-     pytest-django
-   ];
-@@ -55,6 +53,11 @@ buildPythonPackage rec {
-     "test_iter_caching"
-   ];
- 
-+  disabledTestPaths = [
-+    # uses graphene, which is very dead
-+    "django_countries/tests/graphql"
-+  ];
-+
-   meta = {
-     description = "Provides a country field for Django models";
-     longDescription = ''
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index 3f61ac971d3e..c5a23961f64f 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -658,6 +658,8 @@ let
+             lib.platforms.linux ++ lib.platforms.darwin ++ lib.platforms.freebsd
+           ) lib.platforms.littleEndian)
+           ++ [ "s390x-linux" ];
++        # Breaks constantly, should probably not be used
++        badPlatforms = [ "i686-linux" ];
+         # This broken condition is likely too conservative. Feel free to loosen it if it works.
+         broken =
+           !canExecute && !canEmulate && (stdenv.buildPlatform.parsed.cpu != stdenv.hostPlatform.parsed.cpu);
