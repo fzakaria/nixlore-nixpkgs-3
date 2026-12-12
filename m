@@ -1,16 +1,48 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python3Packages.awscrt: 0.38.1 -> 0.38.3 (#600186)
-Date: Sat, 12 Dec 2026 15:20:32 +0000
-Message-ID: <601400.patch.439d80afa645@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] qt5.qtbase, qt6.qtbase: register qmakePathHook for host inputs
+Date: Sat, 12 Dec 2026 15:20:33 +0000
+Message-ID: <601400.patch.bb9eca206d51@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/439d80afa645baae206271c47c7e5a31f3aff7f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/bb9eca206d51753eccf169520803cf89540fc69d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152032.kHLZleUfg1oXEF3OWuDqFR1xTa-DqTb6g4xHPpzLJ38@z>
+Message-ID: <20261212152033.DHto3SuGm5a2-r3De4k2pSl1syXfoGxxQxo_JNhf4yI@z>
 
-[nixlore: commit 439d80afa645baae206271c47c7e5a31f3aff7f5 is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh | 3 +++
+ pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh | 3 +++
+ 2 files changed, 6 insertions(+)
+
+diff --git a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
+index 1a9b94032868..50ce29f850ed 100644
+--- a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
++++ b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
+@@ -57,6 +57,9 @@ qmakePathHook() {
+     fi
+ }
+ envBuildHostHooks+=(qmakePathHook)
++# With strictDeps, the hook above only sees nativeBuildInputs.  The Qt modules
++# that qmake builds against are in buildInputs, so look at those too.
++envHostTargetHooks+=(qmakePathHook)
+ 
+ # Propagate any runtime dependency of the building package.
+ # Each dependency is propagated to the user environment and as a build
+diff --git a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
+index f2cbd39ac6cd..dfe89fe83a1e 100644
+--- a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
++++ b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
+@@ -34,6 +34,9 @@ else # Only set up Qt once.
+         fi
+     }
+     envBuildHostHooks+=(qmakePathHook)
++    # With strictDeps, the hook above only sees nativeBuildInputs.  The Qt
++    # modules that qmake builds against are in buildInputs, so look at those too.
++    envHostTargetHooks+=(qmakePathHook)
+ 
+     declare -g qttoolsPathSeen=
+     qtToolsHook() {
