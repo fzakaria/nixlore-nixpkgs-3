@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] qt{5,6}.qtbase, qt5.wrapQtAppsHook: support strictDeps (#601093)
-Date: Sat, 12 Dec 2026 15:20:40 +0000
-Message-ID: <601400.patch.491fe0ff4dcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] libraw: add patch for CVE-2026-135167 (#593437)
+Date: Sat, 12 Dec 2026 15:20:41 +0000
+Message-ID: <601400.patch.5f729ff253ca@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/491fe0ff4dcdda2810237d08d51811bd98e1f5cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/5f729ff253ca133eed844163aa33cd7dbdc6f7eb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152040.SP7mD_nkcc6LdDEuOY5L8iRjfuA_WLvEw8Sy56Ek5rQ@z>
+Message-ID: <20261212152041.0bM4GB4wJEgmlLp_js3cdmPBzp8wnLLkoDXyGiwIOIo@z>
 
-[nixlore: commit 491fe0ff4dcdda2810237d08d51811bd98e1f5cf is a merge and has no patch of its own.]
+[nixlore: commit 5f729ff253ca133eed844163aa33cd7dbdc6f7eb is a merge and has no patch of its own.]
