@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] Merge remote-tracking branch 'origin/staging-next' into staging
-Date: Sat, 12 Dec 2026 15:20:33 +0000
-Message-ID: <601400.patch.62e350ec9c7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] nettle: point attr to nettle 4.x (#598990)
+Date: Sat, 12 Dec 2026 15:20:34 +0000
+Message-ID: <601400.patch.1c47164a6596@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/62e350ec9c7c03790fa9fdf1e836ac8e575a160c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/1c47164a65960bd6812adf107d7db4a8f4c2c41a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152033.ZfGh2vVeRW88Rowi-fkDgyGDk1lMICFF1mUFIIvHgOU@z>
+Message-ID: <20261212152034.a5z_J3lWdjxxIPkiGMuNYZKKFDrnOsBy-K23Hn-sVCY@z>
 
-[nixlore: commit 62e350ec9c7c03790fa9fdf1e836ac8e575a160c is a merge and has no patch of its own.]
+[nixlore: commit 1c47164a65960bd6812adf107d7db4a8f4c2c41a is a merge and has no patch of its own.]
