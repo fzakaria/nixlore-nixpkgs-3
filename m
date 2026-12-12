@@ -1,31 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-12
-Date: Sat, 12 Dec 2026 15:19:12 +0000
-Message-ID: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.grpcio-channelz: 1.85.1 -> 1.86.0
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.475242480b95@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/475242480b95a49f062a6d932a4f107b7fd21fa0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151912.DW0LsXofCoLkTWMTch08gV9n8hFV7yEldeu82a2uQUE@z>
-
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
-
-##### Important breakages
-_nothing so far :-)_
+Message-ID: <20261212151913.TF7VQl2r9NtGkntyw6E4lshN9rzxt58TuYOQ1rd_04M@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601400
-base-commit: af9561bd98c0cec25048baaa143d009cdf9e9939
+ pkgs/development/python-modules/grpcio-channelz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/grpcio-channelz/default.nix b/pkgs/development/python-modules/grpcio-channelz/default.nix
+index 2a16c646c6d9..5a05b3d01194 100644
+--- a/pkgs/development/python-modules/grpcio-channelz/default.nix
++++ b/pkgs/development/python-modules/grpcio-channelz/default.nix
+@@ -12,13 +12,13 @@
+ # nixpkgs-update: no auto update
+ buildPythonPackage rec {
+   pname = "grpcio-channelz";
+-  version = "1.85.1";
++  version = "1.86.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "grpcio_channelz";
+     inherit version;
+-    hash = "sha256-urkzSagg5xTGuCfjdLsQiW2/as+kXfa2zPqa8TMB5No=";
++    hash = "sha256-xzQqLKWrghBRsE7CPoLU44Sjay/CxvXw+PymYiaGRfo=";
+   };
+ 
+   build-system = [ setuptools ];
