@@ -1,16 +1,42 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] fontconfig: add gettext to build inputs on Darwin (#596410)
-Date: Sat, 12 Dec 2026 15:19:42 +0000
-Message-ID: <601400.patch.22e538828982@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] imagemagick: 7.1.2-37 -> 7.1.2-38
+Date: Sat, 12 Dec 2026 15:19:43 +0000
+Message-ID: <601400.patch.13e0ef2a9105@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/22e5388289821d745442c1b9ac4d5d34e520192d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/13e0ef2a91059b9b270451676eaee44d5512cdeb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151942.8xmOUQ3Ky9TdEzJEy-sl6IdnmfmtpJ0tvHEoXcMXXVE@z>
+Message-ID: <20261212151943.Pxra83zsDc4PT7Y5YkED8HmoY5eXYRAS6I1w_5PeO20@z>
 
-[nixlore: commit 22e5388289821d745442c1b9ac4d5d34e520192d is a merge and has no patch of its own.]
+Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-37...7.1.2-38
+
+Changelog: https://github.com/ImageMagick/Website/blob/main/docs/changelog/index.md
+---
+ pkgs/by-name/im/imagemagick/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/im/imagemagick/package.nix b/pkgs/by-name/im/imagemagick/package.nix
+index 489851595e9d..aadadcf3314c 100644
+--- a/pkgs/by-name/im/imagemagick/package.nix
++++ b/pkgs/by-name/im/imagemagick/package.nix
+@@ -69,13 +69,13 @@ assert libraqmSupport -> freetypeSupport;
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "imagemagick";
+-  version = "7.1.2-37";
++  version = "7.1.2-38";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick";
+     tag = finalAttrs.version;
+-    hash = "sha256-pHnh/LzyxTYIkvrBu4L4ZsnWA1ZmnSPNyVjNYSvwLas=";
++    hash = "sha256-pmVlfiIUVwFRDA8/H8aXTsErP31rlmjiv1QTJkbVH0E=";
+   };
+ 
+   outputs = [
