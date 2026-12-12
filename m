@@ -1,34 +1,45 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] nodejs_24: 24.23.0 -> 24.24.0
-Date: Sat, 12 Dec 2026 15:19:15 +0000
-Message-ID: <601400.patch.e7536e883fd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] libnice: use meson disabledTests
+Date: Sat, 12 Dec 2026 15:19:16 +0000
+Message-ID: <601400.patch.b2f8e4b07ff2@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e7536e883fd1e208c4e948bfc092520ee3cc7050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/b2f8e4b07ff2c2019ce0975e9f85b94619bcc862
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151915.2vg_PeME15y5Brr8Nl0TdxvuIhKkCqndQXusk4O60w8@z>
+Message-ID: <20261212151916.MJ9mNTRiMjJloGmUT4O98yZNTD3hgmqKRINMwr1PCqQ@z>
 
 ---
- pkgs/development/web/nodejs/v24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libnice/package.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index 247d7eda786e..38a698122766 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -25,8 +25,8 @@ let
-       [ ];
- in
- buildNodejs {
--  version = "24.23.0";
--  sha256 = "762120ef4b869f99a4225f6b5c469a6f62e103569b4888ae0f56da82e14b404e";
-+  version = "24.24.0";
-+  sha256 = "8ee4652b61182ed3770d20d2d2e3ac9cdab571328ebd3f0289359ae2392fbbdd";
-   patches =
-     (lib.optional (!(stdenv.hostPlatform.emulatorAvailable buildPackages)) (fetchpatch2 {
-       url = "https://raw.githubusercontent.com/buildroot/buildroot/2f0c31bffdb59fb224387e35134a6d5e09a81d57/package/nodejs/nodejs-src/0003-include-obj-name-in-shared-intermediate.patch";
+diff --git a/pkgs/by-name/li/libnice/package.nix b/pkgs/by-name/li/libnice/package.nix
+index 670a7882577a..8c3626a7b9bb 100644
+--- a/pkgs/by-name/li/libnice/package.nix
++++ b/pkgs/by-name/li/libnice/package.nix
+@@ -58,15 +58,14 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+     substituteInPlace docs/reference/libnice/meson.build \
+       --replace-fail "version: '<1.30', " ""
+-  ''
+-  # Manually remove failing tests until we have disabledTests for meson
+-  # The failures are due to the sandbox restricting network sockets
+-  + ''
+-    substituteInPlace tests/meson.build \
+-      --replace-fail "'test-slow-resolving'," "" \
+-      --replace-fail "'test-set-port-range'," ""
+   '';
+ 
++  # The failures are due to the sandbox restricting network sockets
++  disabledTests = [
++    "test-slow-resolving"
++    "test-set-port-range"
++  ];
++
+   nativeBuildInputs = [
+     meson
+     ninja
