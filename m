@@ -1,33 +1,16 @@
-From: "K900" <me@0upti.me>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] lasuite-meet: don't check Python metadata
-Date: Sat, 12 Dec 2026 15:20:25 +0000
-Message-ID: <601400.patch.ecdfd1b9d8a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] Merge master into staging-next
+Date: Sat, 12 Dec 2026 15:20:26 +0000
+Message-ID: <601400.patch.e24e862f1639@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/ecdfd1b9d8a57ea9b6d130dbbcf8c08a6343f060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e24e862f163905a167fb0f68e4544a8304cb37bf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152025.eg570tvVkDaZVDj7uWvbZz8NOFwkus0pnwdP5wf0HQg@z>
+Message-ID: <20261212152026.bO9xnm_uE4EvTD1opLhHwR2UerIc9WSmEZEUCf-XC44@z>
 
----
- pkgs/by-name/la/lasuite-meet/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/la/lasuite-meet/package.nix b/pkgs/by-name/la/lasuite-meet/package.nix
-index c96570a82117..b54610c42227 100644
---- a/pkgs/by-name/la/lasuite-meet/package.nix
-+++ b/pkgs/by-name/la/lasuite-meet/package.nix
-@@ -137,6 +137,9 @@ python.pkgs.buildPythonApplication (finalAttrs: {
-       ln -sv ${finalAttrs.passthru.mail}/ $out/${python.sitePackages}/core/templates/mail
-     '';
- 
-+  # pname is `lasuite-meet`, pyproject.toml is just `meet`
-+  dontCheckPythonMetadata = true;
-+
-   passthru = {
-     inherit mail frontend;
-     addons = {
+[nixlore: commit e24e862f163905a167fb0f68e4544a8304cb37bf is a merge and has no patch of its own.]
