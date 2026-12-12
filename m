@@ -1,54 +1,110 @@
-From: "BerriJ" <BerriJ@users.noreply.github.com>
+From: "Dr. Jonathan Berrisch" <Jonathan@Berrisch.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.secretspec: init at 0.22.0
-Date: Sat, 12 Dec 2026 13:32:27 +0000
-Message-ID: <601349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.secretspec: init at 0.22.0
+Date: Sat, 12 Dec 2026 13:32:28 +0000
+Message-ID: <601349.patch.b7b5d7409f18@nixpkgs.nixlore.dev>
+In-Reply-To: <601349@nixpkgs.nixlore.dev>
+References: <601349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601349/commits/b7b5d7409f183d5332c21a35dd010a4be42cb3e9
 X-GitHub-Login: BerriJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212133227.LkK6Hr5-ae4I9rjapFT62EK1ualRVT-1_4-Ms0UgHgo@z>
-
-This adds the [secretspec python package](https://github.com/cachix/secretspec/tree/main/secretspec-py). It provides:
-
-> Python bindings for [SecretSpec](https://secretspec.dev/), a declarative secrets manager.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601349
-base-commit: 2d72c13a15e35591cb88c1d21178f9c9ed0e2e57
+ .../python-modules/secretspec/default.nix     | 71 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/development/python-modules/secretspec/default.nix
+
+diff --git a/pkgs/development/python-modules/secretspec/default.nix b/pkgs/development/python-modules/secretspec/default.nix
+new file mode 100644
+index 000000000000..603981a6221b
+--- /dev/null
++++ b/pkgs/development/python-modules/secretspec/default.nix
+@@ -0,0 +1,71 @@
++{
++  fetchFromGitHub,
++  lib,
++  buildPythonPackage,
++  rustPlatform,
++  pkg-config,
++  pytestCheckHook,
++  aws-lc,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "secretspec";
++  version = "0.22.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "cachix";
++    repo = "secretspec";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-87nFqYWoIu9G5gdzIkH/AsrF/cHDk6O4KG3UvFzduXw=";
++  };
++
++  buildAndTestSubdir = "secretspec-py";
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      ;
++    hash = "sha256-4i5JNtH/jpWtzfhp0+TkZCBkPbfLtTjmGG1mzJdy8zo=";
++  };
++
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++    pkg-config
++  ];
++
++  buildInputs = [
++    aws-lc
++  ];
++
++  env.CARGO_TARGET_DIR = "./target";
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    cd secretspec-py/tests
++  '';
++
++  # The installed wheel already contains the extension. The upstream conftest
++  # rebuilds it with `maturin develop`, which is only needed for source trees.
++  pytestFlags = [
++    "--noconftest"
++  ];
++
++  pythonImportsCheck = [
++    "secretspec"
++  ];
++
++  meta = {
++    description = "Python bindings for SecretSpec, a declarative secrets manager";
++    homepage = "https://github.com/cachix/secretspec";
++    changelog = "https://github.com/cachix/secretspec/blob/main/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ berrij ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dbdcd2a07b33..0efcda3fc9be 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19236,6 +19236,8 @@ self: super: with self; {
+ 
+   secp256k1 = callPackage ../development/python-modules/secp256k1 { inherit (pkgs) secp256k1; };
+ 
++  secretspec = callPackage ../development/python-modules/secretspec { };
++
+   secretstorage = callPackage ../development/python-modules/secretstorage { };
+ 
+   sectools = callPackage ../development/python-modules/sectools { };
