@@ -1,37 +1,72 @@
-From: "corngood-bot" <corngood-bot@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godotPackages_4: 4.7 -> 4.8
-Date: Thu, 17 Dec 2026 18:01:08 +0000
-Message-ID: <603812.c7815581326@nixpkgs.nixlore.dev>
-In-Reply-To: <603812@nixpkgs.nixlore.dev>
-References: <603812@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] zxing-cpp: enable structuredAttrs, modernize
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.a213edf2b283@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603812#issuecomment-7815581326
-X-GitHub-Login: corngood-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/a213edf2b28385872eb02babd7dace11093f60e1
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
-
-Command: `nixpkgs-review pr 603812 --tests`
-Commit: [`51d5b07186919b10cce540d31ef5501049e10b1c`](https://github.com/NixOS/nixpkgs/commit/51d5b07186919b10cce540d31ef5501049e10b1c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/51d5b07186919b10cce540d31ef5501049e10b1c..pull/603812/head))
-Merge: [`8db3d5e1de5aed455a43cfcdac1b8714fec8304e`](https://github.com/NixOS/nixpkgs/commit/8db3d5e1de5aed455a43cfcdac1b8714fec8304e)
-
-Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/50120231927/attempts/1
+Message-ID: <20261212151913.l190TbTwTYPl-8qxBIOCt45DI0Y1CuxOOy0NcoNf34c@z>
 
 ---
-### `x86_64-linux`
+ pkgs/by-name/zx/zxing-cpp/package.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- find-billy
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- find-billy
+diff --git a/pkgs/by-name/zx/zxing-cpp/package.nix b/pkgs/by-name/zx/zxing-cpp/package.nix
+index 7577c7613a16..b9b204dda08a 100644
+--- a/pkgs/by-name/zx/zxing-cpp/package.nix
++++ b/pkgs/by-name/zx/zxing-cpp/package.nix
+@@ -8,6 +8,7 @@
+   libzint,
+   pkg-config,
+   stb,
++  testers,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -41,20 +42,28 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   cmakeFlags = [
+-    "-DZXING_BLACKBOX_TESTS=OFF"
+-    "-DZXING_DEPENDENCIES=LOCAL"
+-    "-DZXING_EXAMPLES=ON"
+-    "-DZXING_USE_BUNDLED_ZINT=OFF"
++    (lib.cmakeBool "ZXING_BLACKBOX_TESTS" false)
++    (lib.cmakeFeature "ZXING_DEPENDENCIES" "LOCAL")
++    (lib.cmakeBool "ZXING_EXAMPLES" true)
++    (lib.cmakeBool "ZXING_USE_BUNDLED_ZINT" false)
+     (lib.cmakeFeature "ZXING_WRITERS" "BOTH")
+   ];
+ 
+   passthru = {
+     tests = {
+       inherit (python3.pkgs) zxing-cpp;
++      pkg-config = testers.hasPkgConfigModules {
++        package = finalAttrs.finalPackage;
++      };
++      cmake-config = testers.hasCmakeConfigModules {
++        package = finalAttrs.finalPackage;
++      };
+     };
+     updateScript = nix-update-script { };
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "https://github.com/zxing-cpp/zxing-cpp";
+     changelog = "https://github.com/zxing-cpp/zxing-cpp/releases/tag/${finalAttrs.src.rev}";
+@@ -74,5 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
+       qweered
+     ];
+     platforms = lib.platforms.unix;
++    pkgConfigModules = [ "zxing" ];
++    cmakeConfigModules = [ "ZXing" ];
+   };
+ })
