@@ -1,41 +1,41 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] sequoia-sqv: pin nettle_3
-Date: Sat, 12 Dec 2026 15:19:31 +0000
-Message-ID: <601400.patch.bbfb2100dc27@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] default-crate-overrides: nettle-sys: pin nettle_3
+Date: Sat, 12 Dec 2026 15:19:32 +0000
+Message-ID: <601400.patch.c516ea67e617@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/bbfb2100dc2722410872a1d66234172dce357b57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c516ea67e617a7bc28a2fd90df0308407a4cf760
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151931.XqjW-LZeFkI4Ge5hHh6SH0wlHp3y2-tU2QsLhZcWbks@z>
+Message-ID: <20261212151932.xTVZ4m9psKy6y6ibI6_N8qqyGii-hKHNr4ptopjg8Fo@z>
 
 ---
- pkgs/by-name/se/sequoia-sqv/package.nix | 4 ++--
+ pkgs/build-support/rust/default-crate-overrides.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/se/sequoia-sqv/package.nix b/pkgs/by-name/se/sequoia-sqv/package.nix
-index 25f660d792df..e271671df08e 100644
---- a/pkgs/by-name/se/sequoia-sqv/package.nix
-+++ b/pkgs/by-name/se/sequoia-sqv/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   fetchFromGitLab,
+diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
+index bd7f36d12a48..5b87531afed2 100644
+--- a/pkgs/build-support/rust/default-crate-overrides.nix
++++ b/pkgs/build-support/rust/default-crate-overrides.nix
+@@ -32,7 +32,7 @@
+   libtool,
+   linux-pam,
+   llvmPackages,
 -  nettle,
 +  nettle_3,
-   nix-update-script,
-   rustPlatform,
+   openssl,
+   pango,
    pkg-config,
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    nettle
-+    nettle_3
-   ];
-   # Install shell completion files and manual pages. Unfortunately it is hard to
-   # predict the paths to all of these files generated during the build, and it
+@@ -277,7 +277,7 @@
+   nettle-sys = attrs: {
+     nativeBuildInputs = [ pkg-config ];
+     buildInputs = [
+-      nettle
++      nettle_3
+       clang
+     ];
+     LIBCLANG_PATH = "${lib.getLib llvmPackages.libclang}/lib";
