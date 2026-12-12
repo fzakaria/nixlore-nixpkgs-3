@@ -1,19 +1,41 @@
-From: "digitalrane" <digitalrane@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] xen: patch with XSAs 533, 534, 536, 537, 538, 539, 540, 541, 548, 549, 550, 551 and 552
-Date: Sun, 20 Dec 2026 06:28:27 +0000
-Message-ID: <604076.r6428740944@nixpkgs.nixlore.dev>
-In-Reply-To: <604076@nixpkgs.nixlore.dev>
-References: <604076@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] radsecproxy: nettle -> nettle_4
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.3d21daff8406@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604076#pullrequestreview-6428740944
-X-GitHub-Login: digitalrane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/3d21daff84065743f961ab3b61c9a75cea8e8e33
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.JmXspdPTfcQKqR45nI1pT59RwTvWCtkOSJgKugbJP10@z>
 
-Approved.
+---
+ pkgs/by-name/ra/radsecproxy/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-LGTM
-
-Reviewed-by: digitalrane <digitalrane@users.noreply.github.com>
+diff --git a/pkgs/by-name/ra/radsecproxy/package.nix b/pkgs/by-name/ra/radsecproxy/package.nix
+index e1d29c798c47..4642fde1b90f 100644
+--- a/pkgs/by-name/ra/radsecproxy/package.nix
++++ b/pkgs/by-name/ra/radsecproxy/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   openssl,
+   autoreconfHook,
+-  nettle,
++  nettle_4,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     openssl
+-    nettle
++    nettle_4
+   ];
+ 
+   configureFlags = [
