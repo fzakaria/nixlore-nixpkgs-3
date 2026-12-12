@@ -1,55 +1,41 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] octavePackages.general: nettle -> nettle_4
-Date: Sat, 12 Dec 2026 15:19:54 +0000
-Message-ID: <601400.patch.5e3d7b3ab4cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] dcpomatic: nettle -> nettle_4
+Date: Sat, 12 Dec 2026 15:19:55 +0000
+Message-ID: <601400.patch.5d7b8fb8e689@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/5e3d7b3ab4cce1e925d313ad7675da593c2a7f25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/5d7b8fb8e689500fd151b6abe62f16edc421c948
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151954.Vh-7DF8XpEH1W-MRu517k605_STy1tepFT-_PVfjgT4@z>
+Message-ID: <20261212151955.DKZdmMqf2BpgxIH29F21vsNVyv17EIcF4gcX6sgNrkU@z>
 
 ---
- pkgs/development/octave-modules/general/default.nix | 4 ++--
- pkgs/top-level/octave-packages.nix                  | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/dc/dcpomatic/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/octave-modules/general/default.nix b/pkgs/development/octave-modules/general/default.nix
-index b0f8ece425b1..86bf51f4d498 100644
---- a/pkgs/development/octave-modules/general/default.nix
-+++ b/pkgs/development/octave-modules/general/default.nix
-@@ -4,7 +4,7 @@
-   fetchurl,
-   pkg-config,
-   autoreconfHook,
+diff --git a/pkgs/by-name/dc/dcpomatic/package.nix b/pkgs/by-name/dc/dcpomatic/package.nix
+index 06f9bfe249c6..db54f97f9737 100644
+--- a/pkgs/by-name/dc/dcpomatic/package.nix
++++ b/pkgs/by-name/dc/dcpomatic/package.nix
+@@ -26,7 +26,7 @@
+   xercesc,
+   ffmpeg-headless,
+   fmt,
 -  nettle,
 +  nettle_4,
- }:
- 
- buildOctavePackage rec {
-@@ -22,7 +22,7 @@ buildOctavePackage rec {
-   ];
- 
-   buildInputs = [
+   libjpeg,
+   sqlite,
+   wxwidgets_3_2,
+@@ -87,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ffmpeg-headless
+     fmt
+     libsub
 -    nettle
 +    nettle_4
-   ];
- 
-   # autoreconfHook provides an autoreconfPhase that is run as a
-diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-index 4d1a19bdf688..3c123a56c5f9 100644
---- a/pkgs/top-level/octave-packages.nix
-+++ b/pkgs/top-level/octave-packages.nix
-@@ -107,7 +107,7 @@ makeScope newScope (
-     ga = callPackage ../development/octave-modules/ga { };
- 
-     general = callPackage ../development/octave-modules/general {
--      nettle = pkgs.nettle;
-+      nettle_4 = pkgs.nettle_4;
-     };
- 
-     generate_html = callPackage ../development/octave-modules/generate_html { };
+     libjpeg
+     sqlite
+     wxwidgets_3_2
