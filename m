@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] yarn-berry-fetcher: fix build with clang 23 (#602738)
-Date: Sat, 12 Dec 2026 15:20:38 +0000
-Message-ID: <601400.patch.e2f812abdac8@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] Merge master into staging-next
+Date: Sat, 12 Dec 2026 15:20:39 +0000
+Message-ID: <601400.patch.4d137ffc48d6@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e2f812abdac86dc58090b30e013711e98bb208ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/4d137ffc48d6c69e57ea670c436320765a1ca7fa
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152038.qM2IbYM2kq0YdqZLBE8tede9UEqotDTgwZ6sdhX87Eg@z>
+Message-ID: <20261212152039.NkyIqj3F6InsuAOfkny8-vzhYpNP_AdQwZkGQSxXTc0@z>
 
-[nixlore: commit e2f812abdac86dc58090b30e013711e98bb208ea is a merge and has no patch of its own.]
+[nixlore: commit 4d137ffc48d6c69e57ea670c436320765a1ca7fa is a merge and has no patch of its own.]
