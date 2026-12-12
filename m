@@ -1,38 +1,36 @@
-From: "K900" <me@0upti.me>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] leancrypto: fix execstack
-Date: Sat, 12 Dec 2026 15:19:23 +0000
-Message-ID: <601400.patch.1ace10509c2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] libvpx: fix loongarch64-linux build
+Date: Sat, 12 Dec 2026 15:19:24 +0000
+Message-ID: <601400.patch.7f40b8f65718@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/1ace10509c2afaa712a1a824007a2e0aee182d93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/7f40b8f65718a24658e4e2e1c6d54835430e9632
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151923.Pott4w8gghgy-Ig4Yq1cbALRXpx1fZA5ltEVYpYH-C4@z>
+Message-ID: <20261212151924.KDbBF4BqNpN-79dKJbG69ds8jzDYMzSbbXHuDBt7SGM@z>
 
 ---
- pkgs/by-name/le/leancrypto/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/li/libvpx/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/le/leancrypto/package.nix b/pkgs/by-name/le/leancrypto/package.nix
-index 1904b4bfe344..420db118f687 100644
---- a/pkgs/by-name/le/leancrypto/package.nix
-+++ b/pkgs/by-name/le/leancrypto/package.nix
-@@ -21,6 +21,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-7+GWgGJsclKUegFKByVIlQ+71AwRljUwQrsqA5r2iZQ=";
-   };
- 
-+  patches = [
-+    # Fix gnutls getting linked with execstack
-+    (fetchpatch {
-+      url = "https://github.com/smuellerDD/leancrypto/commit/5daff8c2cc76c5a032ac8508a34aedaaac29f59e.diff";
-+      hash = "sha256-UDrfibrnN/PpYpH0a9OjF/mhoutuay2cCjWnetGWSbU=";
-+    })
-+  ];
-+
-   outputs = [
-     "out"
-     "doc"
+diff --git a/pkgs/by-name/li/libvpx/package.nix b/pkgs/by-name/li/libvpx/package.nix
+index a4b94e1e3989..9e5e4e5ae749 100644
+--- a/pkgs/by-name/li/libvpx/package.nix
++++ b/pkgs/by-name/li/libvpx/package.nix
+@@ -228,10 +228,8 @@ stdenv.mkDerivation (finalAttrs: {
+       experimentalSpatialSvcSupport || experimentalFpMbStatsSupport || experimentalEmulateHardwareSupport
+     ) "experimental")
+   ]
+-  ++ optionals (target != null) [
+-    "--target=${target}"
+-    (lib.optionalString stdenv.hostPlatform.isCygwin "--enable-static-msvcrt")
+-  ]
++  ++ optional (target != null) "--target=${target}"
++  ++ optional (target != null && isCygwin) "--enable-static-msvcrt"
+   # Experimental features
+   ++ optional experimentalSpatialSvcSupport "--enable-spatial-svc"
+   ++ optional experimentalFpMbStatsSupport "--enable-fp-mb-stats"
