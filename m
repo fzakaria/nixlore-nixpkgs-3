@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] aws-lc: 5.15.0 -> 5.16.0 (#599604)
-Date: Sat, 12 Dec 2026 15:20:05 +0000
-Message-ID: <601400.patch.ab72d2d12583@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.docutils: 0.23 -> 0.23.1 (#599508)
+Date: Sat, 12 Dec 2026 15:20:06 +0000
+Message-ID: <601400.patch.d80fc42daec2@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/ab72d2d12583ae4f9b2d59a1f4fddf209c463bc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d80fc42daec2ccbb630f4e61d12f4b6c63151ea8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152005.f4A80jhg2darhE9r8X4gbFfm8EfM8uAKM1KLAh_cN4A@z>
+Message-ID: <20261212152006.XowiApbR3e_47GIKdHXAy9UebiYLSlRQZQmnJvih9Dk@z>
 
-[nixlore: commit ab72d2d12583ae4f9b2d59a1f4fddf209c463bc5 is a merge and has no patch of its own.]
+[nixlore: commit d80fc42daec2ccbb630f4e61d12f4b6c63151ea8 is a merge and has no patch of its own.]
