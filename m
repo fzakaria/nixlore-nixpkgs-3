@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] Merge master into staging-next
-Date: Sat, 12 Dec 2026 15:20:36 +0000
-Message-ID: <601400.patch.aaf44e999a12@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3Packages.syrupy: 6.1.1 -> 7.0.4 (#601133)
+Date: Sat, 12 Dec 2026 15:20:37 +0000
+Message-ID: <601400.patch.75ea9f9fcedd@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/aaf44e999a1229ffe6521e6c2a3c2cb5ec11ade7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/75ea9f9fcedd4dfc03dfb1a23ef0113d7e013999
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152036.-ua8wqoylYbvD7a9IZdvKA6prRfFLmo1-KbQXAX8VAM@z>
+Message-ID: <20261212152037.TwlJIIijn7_faD0vdp56UNHtISi0o93J0IJsP2b55HQ@z>
 
-[nixlore: commit aaf44e999a1229ffe6521e6c2a3c2cb5ec11ade7 is a merge and has no patch of its own.]
+[nixlore: commit 75ea9f9fcedd4dfc03dfb1a23ef0113d7e013999 is a merge and has no patch of its own.]
