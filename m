@@ -1,28 +1,31 @@
-From: "naderhaj" <naderhaj@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rift-wm: 0.8.5 -> 0.9.1
-Date: Fri, 11 Dec 2026 11:52:51 +0000
-Message-ID: <595960.r6298090415@nixpkgs.nixlore.dev>
-In-Reply-To: <595960@nixpkgs.nixlore.dev>
-References: <595960@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-12
+Date: Sat, 12 Dec 2026 15:19:12 +0000
+Message-ID: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595960#pullrequestreview-6298090415
-X-GitHub-Login: naderhaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211115251.YsPPGP2QQD_Z1m_DNFiPbrQwtF5DGsXa-gH3j34zjNc@z>
+Message-ID: <20261212151912.q5Jof6u5yM9NYTWiVQN5gnTEhwucnGjrXTG_t1syVLs@z>
 
-Approved.
+##### Helpful links
 
-I tested the new version ✅
-```bash
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
 
-❯ R=results/rift-wm-aarch64-darwin/bin                                                                                             
+##### Important breakages
+_nothing so far :-)_
 
-❯ $R/rift --version 
-
-rift 0.9.0
-```
-
-Reviewed-by: naderhaj <naderhaj@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601400
+base-commit: c422587e9b95d871ab9f8cbf1909d704b945f0e4
