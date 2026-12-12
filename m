@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] Merge master into staging-next
-Date: Sat, 12 Dec 2026 15:20:34 +0000
-Message-ID: <601400.patch.c745f1000a01@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python313Packages.backports-zstd: 1.8.1 -> 1.9.0 (#602998)
+Date: Sat, 12 Dec 2026 15:20:35 +0000
+Message-ID: <601400.patch.ef32d80edf7e@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c745f1000a01ab2d210dfd40cabcb0e801fa9ee6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/ef32d80edf7e16b760bc4df0ea77265a07508f15
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152034._QqFXCjWaG4m3Mi1WC263YaiVf04a0XRctW592kYSH0@z>
+Message-ID: <20261212152035.v2kWGd5e-5RJ69L_2h_y20goHptvZ3BetPBDqprlExM@z>
 
-[nixlore: commit c745f1000a01ab2d210dfd40cabcb0e801fa9ee6 is a merge and has no patch of its own.]
+[nixlore: commit ef32d80edf7e16b760bc4df0ea77265a07508f15 is a merge and has no patch of its own.]
