@@ -1,62 +1,67 @@
-From: "K900" <me@0upti.me>
+From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qui: 1.36.1 -> 1.38.0
-Date: Tue, 15 Dec 2026 11:19:07 +0000
-Message-ID: <602726.patch.054c50b221db@nixpkgs.nixlore.dev>
-In-Reply-To: <602726@nixpkgs.nixlore.dev>
-References: <602726@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] aws-c-cal: build against aws-lc
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.f10815ecf8e9@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602726/commits/054c50b221db06a2f185030a8314aedb4c57a933
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/f10815ecf8e977dfd6b9fb00b7a0233ae6f2e0d7
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.C8XTMRSTifvrHRK1o3kqvB0NmSimnSlTaiGhMXxm6Lc@z>
 
+aws-c-cal bundles a Findcrypto.cmake module, which fails to find our
+system build of AWS-LC.
+
+Our AWS-LC package already ships proper cmake files.
+We instead patch `aws-c-cal-config.cmake` to always look up AWS-LC in config mode.
+This makes it always use the cmake module from our AWS-LC package
+instead of the bundled one.
 ---
- pkgs/by-name/qu/qui/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/by-name/aw/aws-c-cal/package.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
-index 3cc7b0d72336..bce1c30a627e 100644
---- a/pkgs/by-name/qu/qui/package.nix
-+++ b/pkgs/by-name/qu/qui/package.nix
-@@ -14,12 +14,12 @@
+diff --git a/pkgs/by-name/aw/aws-c-cal/package.nix b/pkgs/by-name/aw/aws-c-cal/package.nix
+index 0668cd07a02a..db6f893c603a 100644
+--- a/pkgs/by-name/aw/aws-c-cal/package.nix
++++ b/pkgs/by-name/aw/aws-c-cal/package.nix
+@@ -5,7 +5,7 @@
+   cmake,
+   aws-c-common,
+   nix,
+-  openssl,
++  aws-lc,
  }:
- buildGo127Module (finalAttrs: {
-   pname = "qui";
--  version = "1.36.1";
-+  version = "1.38.0";
-   src = fetchFromGitHub {
-     owner = "autobrr";
-     repo = "qui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xsWSDXJAUHcK2x0+ljK372bB2FG4gvdr+713mypczTo=";
-+    hash = "sha256-m3ZhBtjl9aUIp1L3bMff7AvDU/TlA0KVoRDW191cbj4=";
-   };
  
-   qui-web = stdenvNoCC.mkDerivation (finalAttrs': {
-@@ -43,7 +43,7 @@ buildGo127Module (finalAttrs: {
-         ;
-       pnpm = pnpm_11;
-       fetcherVersion = 4;
--      hash = "sha256-2gDYiO/tBJMAUR93jy8L9bG1IU8/Ebv4K+g6Gs7KT5k=";
-+      hash = "sha256-ekxcX3caeaw3d6U7XyLnfiJCUbmVG/+4XDo0d4PMV7M=";
-     };
+ stdenv.mkDerivation (finalAttrs: {
+@@ -22,17 +22,22 @@ stdenv.mkDerivation (finalAttrs: {
  
-     postBuild = ''
-@@ -55,12 +55,14 @@ buildGo127Module (finalAttrs: {
-     '';
-   });
+   nativeBuildInputs = [ cmake ];
  
--  vendorHash = "sha256-j4KkQXCJFy+m9GG09CtPGIlBdHdsxhE/6Vn/vWr8ykQ=";
-+  vendorHash = "sha256-06AKYsrCVOaiRNrwXxeaTAf2+cfBR7xBcurZzjfIhpo=";
- 
-   preBuild = ''
-     cp -r ${finalAttrs.qui-web}/* web/dist
-   '';
- 
-+  subPackages = [ "cmd/qui" ];
+-  buildInputs = [
+-    aws-c-common
+-    openssl
+-  ];
++  buildInputs = [ aws-c-common ];
 +
-   ldflags = [
-     "-X github.com/autobrr/qui/internal/buildinfo.Version=${finalAttrs.version}"
-     "-X main.PolarOrgID="
++  propagatedBuildInputs = [ aws-lc ]; # aws-c-cal-config has find_dependency(crypto).
+ 
+   strictDeps = true;
+ 
+   cmakeFlags = [
+-    "-DBUILD_SHARED_LIBS=ON"
++    (lib.cmakeBool "BUILD_SHARED_LIBS" stdenv.hostPlatform.hasSharedLibraries)
+   ];
+ 
++  postPatch = ''
++    # Force consumers to look up aws-lc in config mode, lookup would fail otherwise
++    substituteInPlace cmake/aws-c-cal-config.cmake \
++      --replace-fail 'find_dependency(crypto)' 'find_dependency(crypto CONFIG)'
++  '';
++
+   passthru.tests = {
+     inherit nix;
+   };
