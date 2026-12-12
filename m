@@ -1,54 +1,32 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] gnutls: reduce leancrypto's closure impact
-Date: Sat, 12 Dec 2026 15:20:46 +0000
-Message-ID: <601400.patch.85b7dcd898b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] leancrypto: add myself into .meta.maintainers
+Date: Sat, 12 Dec 2026 15:20:47 +0000
+Message-ID: <601400.patch.6309837fd2c2@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/85b7dcd898b611b371f2509f22f7e90084775423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/6309837fd2c2edd0eb607a42130c5cde1578760c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152046.gqFxM65xgoKDkEnF-pLaLu3uFcB3q4jQItavVUpTObQ@z>
+Message-ID: <20261212152047.VyTEaX5saS_svpDFmH7q5__0RurQk4Bs-wMQXfa-pd0@z>
 
-Now the impact on the full runtime closure
-is ~0.7 MiB instead of dozens of MiB.
+At least as long as this is a key dependency of gnutls...
 ---
- pkgs/by-name/gn/gnutls/package.nix     | 5 +++++
- pkgs/by-name/le/leancrypto/package.nix | 5 +++++
- 2 files changed, 10 insertions(+)
+ pkgs/by-name/le/leancrypto/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/gn/gnutls/package.nix b/pkgs/by-name/gn/gnutls/package.nix
-index 3dc147aeb404..fb503859d72e 100644
---- a/pkgs/by-name/gn/gnutls/package.nix
-+++ b/pkgs/by-name/gn/gnutls/package.nix
-@@ -181,6 +181,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   propagatedBuildInputs = [ nettle ];
- 
-+  # We use static linking, as it leads to smaller runtime closure in a simple way.
-+  # GnuTLS only pulls a small part of leancrypto functionality and only temporarily:
-+  # https://gitlab.com/gnutls/gnutls/-/merge_requests/1925
-+  disallowedReferences = lib.optional withLeancrypto leancrypto;
-+
-   strictDeps = true;
- 
-   inherit doCheck;
 diff --git a/pkgs/by-name/le/leancrypto/package.nix b/pkgs/by-name/le/leancrypto/package.nix
-index 035184be4a93..0e15db46acf2 100644
+index 0e15db46acf2..1904b4bfe344 100644
 --- a/pkgs/by-name/le/leancrypto/package.nix
 +++ b/pkgs/by-name/le/leancrypto/package.nix
-@@ -57,6 +57,11 @@ stdenv.mkDerivation rec {
- 
-   __structuredAttrs = true;
- 
-+  # Force static linking to optimize closure; see gnutls.
-+  postInstall = ''
-+    rm "$out"/lib/*.so*
-+  '';
-+
-   meta = {
-     homepage = "https://leancrypto.org/";
-     description = "Lean cryptographic library usable for bare-metal environments";
+@@ -85,6 +85,7 @@ stdenv.mkDerivation rec {
+       ];
+     maintainers = with lib.maintainers; [
+       solomonv
++      vcunat
+     ];
+     platforms = lib.platforms.all;
+   };
