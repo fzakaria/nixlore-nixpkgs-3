@@ -1,49 +1,16 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbc: enable strictDeps, structuredAttrs, add pkgConfigModules/testMetaPkgConfig
-Date: Tue, 15 Dec 2026 23:21:20 +0000
-Message-ID: <602992.patch.8ecf03ae7cc6@nixpkgs.nixlore.dev>
-In-Reply-To: <602992@nixpkgs.nixlore.dev>
-References: <602992@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] openapv: 1.1.2.0 -> 1.1.3.0 (#577446)
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.580fb7955c8f@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602992/commits/8ecf03ae7cc6aa276c02f214f5ac4c90c0c5ce1e
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/580fb7955c8f83d478072f08147816b455060a2e
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212151913.VpLTY7kn6JSkxAiuXysLT7OZUSRvh1zUHghIRii1dp0@z>
 
----
- pkgs/by-name/sb/sbc/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/by-name/sb/sbc/package.nix b/pkgs/by-name/sb/sbc/package.nix
-index f68b63a270cd..d863cb690e4c 100644
---- a/pkgs/by-name/sb/sbc/package.nix
-+++ b/pkgs/by-name/sb/sbc/package.nix
-@@ -4,6 +4,7 @@
-   fetchurl,
-   pkg-config,
-   libsndfile,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -23,11 +24,18 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ libsndfile ];
- 
-+  strictDeps = true;
-+
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "SubBand Codec Library";
-     homepage = "https://bluez.github.io/";
-     changelog = "https://git.kernel.org/pub/scm/bluetooth/sbc.git/tree/ChangeLog?h=${finalAttrs.version}";
-     license = lib.licenses.gpl2;
-     platforms = lib.platforms.linux;
-+    pkgConfigModules = [ "sbc" ];
-   };
- })
+[nixlore: commit 580fb7955c8f83d478072f08147816b455060a2e is a merge and has no patch of its own.]
