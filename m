@@ -1,16 +1,57 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] libqrtr-glib: enable structuredAttrs, modernize (#600317)
-Date: Sat, 12 Dec 2026 15:20:25 +0000
-Message-ID: <601400.patch.46d1e991b84a@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] json-glib: fix CVE-2026-120194
+Date: Sat, 12 Dec 2026 15:20:26 +0000
+Message-ID: <601400.patch.d7dd6632bb13@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/46d1e991b84a237f82f882367d01127ee818ecb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d7dd6632bb139c5af24a728b255e93253f629fad
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212152025.dNEGfR5uXjJjsGb8nP1hYNHILE9TuxetgAxetsnPGoM@z>
+Message-ID: <20261212152026.knf4voB-Ys4KakaXj5nOe3lgYhQuK2qb_Wgn8BbvOIU@z>
 
-[nixlore: commit 46d1e991b84a237f82f882367d01127ee818ecb1 is a merge and has no patch of its own.]
+CVE-2026-120194
+https://github.com/NixOS/nixpkgs/issues/581718
+https://gitlab.gnome.org/GNOME/json-glib/-/issues/96
+---
+ pkgs/by-name/js/json-glib/package.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/by-name/js/json-glib/package.nix b/pkgs/by-name/js/json-glib/package.nix
+index 1439ceb1e8fc..8c839d6d8442 100644
+--- a/pkgs/by-name/js/json-glib/package.nix
++++ b/pkgs/by-name/js/json-glib/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   docutils,
+   glib,
+   meson,
+@@ -40,6 +41,22 @@ stdenv.mkDerivation rec {
+   patches = [
+     # Add option for changing installation path of installed tests.
+     ./meson-add-installed-tests-prefix-option.patch
++
++    # Required for the CVE-2026-120194 patch to apply
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/json-glib/-/merge_requests/105.patch";
++      hash = "sha256-YvVgLSCS+TxQECSt0HgF3oiDdcjAfIGcIJxIr1Sw7rI=";
++    })
++    # Required for the CVE-2026-120194 patch to apply
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/json-glib/-/commit/9ca49338a42b0ffa63bfa96cebc3756d9bab3b7d.patch";
++      hash = "sha256-xyDqvJZGMSi8CroDc1Wwk+2u4l84VVmFCUmUOmDFseM=";
++    })
++    (fetchpatch {
++      name = "CVE-2026-120194.patch";
++      url = "https://gitlab.gnome.org/GNOME/json-glib/-/merge_requests/109.diff";
++      hash = "sha256-BHVuGEqakzFDivwZ/+afKgX2tvBoox6RQ2whv06eyXw=";
++    })
+   ];
+ 
+   strictDeps = true;
