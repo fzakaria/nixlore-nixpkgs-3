@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] protobuf: 36.2 -> 37.0 (#600238)
-Date: Sat, 12 Dec 2026 15:19:16 +0000
-Message-ID: <601400.patch.4cf308aa50ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] hwdata: 0.413 -> 0.414 (#598496)
+Date: Sat, 12 Dec 2026 15:19:17 +0000
+Message-ID: <601400.patch.9dc4b970779f@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/4cf308aa50aed0754f640fac8f5a39b06e4f9944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/9dc4b970779f4968b06413486508836bfb9a17bf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151916.CuUrrauTqbJtyJa1EhOBjnPB8ik0Ix4sQVqr52yTZ7g@z>
+Message-ID: <20261212151917.uZxU6LOGVPmxi2znrcXyLwvhqImB_SVq85He-XQ8TH4@z>
 
-[nixlore: commit 4cf308aa50aed0754f640fac8f5a39b06e4f9944 is a merge and has no patch of its own.]
+[nixlore: commit 9dc4b970779f4968b06413486508836bfb9a17bf is a merge and has no patch of its own.]
