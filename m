@@ -1,30 +1,52 @@
-From: "Aleksander Zien" <Aleks@nderZien.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nimbra: add m1m3-50 to maintainers
-Date: Mon, 14 Dec 2026 13:30:57 +0000
-Message-ID: <602322.patch.d604fdcb1e7f@nixpkgs.nixlore.dev>
-In-Reply-To: <602322@nixpkgs.nixlore.dev>
-References: <602322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers/teams: add xr team
+Date: Sun, 13 Dec 2026 23:40:37 +0000
+Message-ID: <602120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602322/commits/d604fdcb1e7fc767413e18a3d8e4c4c48f04cfb4
-X-GitHub-Login: m1m3-50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602120
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213234037.QszRXxlRWTn_S187zp712oNOOB6DHxc_cJg_Ej5wSqc@z>
+
+~~Waiting for team to be added to `Nixpkgs maintainers`. Also needs a workflow run of https://github.com/NixOS/nixpkgs/actions/workflows/teams.yml afterwards~~
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ni/nimbra/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/ni/nimbra/package.nix b/pkgs/by-name/ni/nimbra/package.nix
-index cb2265a6a17e..87e9dd4d4de7 100644
---- a/pkgs/by-name/ni/nimbra/package.nix
-+++ b/pkgs/by-name/ni/nimbra/package.nix
-@@ -172,6 +172,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     description = "A calm, fast email client";
-     homepage = "https://github.com/nimbra-mail/desktop";
-     license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ m1m3-50 ];
-     # Upstream also builds for macOS and Windows; WebKitGTK is Linux's web view.
-     platforms = lib.platforms.linux;
-     mainProgram = "nimbra";
+GitHub: https://github.com/NixOS/nixpkgs/pull/602120
+base-commit: 2f375240f1a791ddb77ab857d81e61bd4ee06925
