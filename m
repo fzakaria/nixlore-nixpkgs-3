@@ -1,31 +1,52 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teamspeak6-client: 6.0.0-beta5.2 -> 6.0.0-beta5.3, fetch from Internet Archive
-Date: Fri, 18 Dec 2026 01:00:03 +0000
-Message-ID: <601375.c7826362267@nixpkgs.nixlore.dev>
-In-Reply-To: <601375@nixpkgs.nixlore.dev>
-References: <601375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clash-rs: 0.12.0 -> 0.13.0
+Date: Sun, 13 Dec 2026 01:32:25 +0000
+Message-ID: <601629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601375#issuecomment-7826362267
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601629
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213013225.zuQVzcONulHfk3Ajj3zhHwONuVsYMehbL1ghgfzyMd4@z>
 
-Thanks for your review!
+AI-disclosure: Implemented with the Pi agent using Inkling 2 Small.
 
->> +    curl --fail --silent --show-error "https://teamspeak.com/en/downloads/#ts6client" |
->> +    grep -o 'https://files.teamspeak-services.com/pre_releases/client/.*/teamspeak-client.tar.xz' |
->> +    head -n1
-> Nit: at a glance these look like separate statements due to (lack of) indentation.
+## Things done
 
-Fair.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-> shellcheck SC2155: Declare and assign separately to avoid masking return values.
->     local resp
->     resp=$(curl -L --fail --silent --show-error \
->         "https://archive.org/wayback/available?url=$1")
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Good catch, should've run shellcheck myself before, honestly.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-I applied both of your suggestions.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601629
+base-commit: 1319ce1b1b5282da594397b2d3c4d6aa14321ee7
