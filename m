@@ -1,45 +1,52 @@
 From: "beviu" <contact@beviu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] bcachefs-tools: reenable doCheck
-Date: Sun, 13 Dec 2026 15:54:50 +0000
-Message-ID: <601905.patch.5e3f6cac2914@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] bcachefs-tools: directly override PKGCONFIG_GENERATORDIR
+Date: Sun, 13 Dec 2026 15:54:51 +0000
+Message-ID: <601905.patch.c2f54830aff5@nixpkgs.nixlore.dev>
 In-Reply-To: <601905@nixpkgs.nixlore.dev>
 References: <601905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905/commits/5e3f6cac2914b1f635b6cd9b7d6544bfbe515931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905/commits/c2f54830aff5d4fbb7fb0e3c2dac48d384414949
 X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was disabled by 90f01b1c5522347f32ad950fb198dbd9a62e1da0
-("bcachefs-tools: disable tests") but since somewhere between versions
-1.9 and 1.11, the UAPI testing code was removed from the repository so
-tests can now be run even if the host kernel doesn't have a bcachefs
-module.
+In a next commit, we're going to remove udev from the dependencies.
+udev.dev contains share/systemd.pc so removing it will make the
+"pkg-config --variable=systemdsystemgeneratordir systemd" command in the
+Makefile fail. This is true even when the override environment variable
+is set.
 
-The file and variable in the code that is removed by this commit no
-longer exist.
+Setting PKGCONFIG_GENERATORDIR makes the Makefile skip the pkg-config
+command.
+
+This also makes the code more consistent.
 ---
- pkgs/by-name/bc/bcachefs-tools/package.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index e1a4ab1b4e23..44e5ff77e29e 100644
+index 44e5ff77e29e..1713a51c0a8d 100644
 --- a/pkgs/by-name/bc/bcachefs-tools/package.nix
 +++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -131,14 +131,6 @@ stdenv.mkDerivation (finalAttrs: {
-     PKG_CONFIG_SYSTEMD_SYSTEMDSYSTEMGENERATORDIR = "${placeholder "out"}/lib/systemd/system-generators";
+@@ -112,7 +112,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "INITRAMFS_DIR=${placeholder "out"}/etc/initramfs-tools"
+     "DKMSDIR=${placeholder "dkms"}"
+ 
+-    # Tries to install to the 'systemd-minimal' and 'udev' nix installation paths
++    # While adding systemdMinimal and udev to buildInputs would let the Makefile
++    # set these automatically using the paths in systemd.pc and udev.pc, they
++    # would point to systemdMinimal and udev's /lib instead of ours.
++    "PKGCONFIG_GENERATORDIR=$(out)/lib/systemd/system-generators"
+     "PKGCONFIG_SERVICEDIR=$(out)/lib/systemd/system"
+     "PKGCONFIG_UDEVDIR=$(out)/lib/udev"
+   ]
+@@ -128,7 +131,6 @@ stdenv.mkDerivation (finalAttrs: {
+   env = {
+     CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
+     "CARGO_TARGET_${stdenv.hostPlatform.rust.cargoEnvVarTarget}_LINKER" = "${stdenv.cc.targetPrefix}cc";
+-    PKG_CONFIG_SYSTEMD_SYSTEMDSYSTEMGENERATORDIR = "${placeholder "out"}/lib/systemd/system-generators";
    };
  
--  # FIXME: Try enabling this once the default linux kernel is at least 6.7
--  doCheck = false; # needs bcachefs module loaded on builder
--
--  preCheck = lib.optionalString (!fuseSupport) ''
--    rm tests/test_fuse.py
--  '';
--  checkFlags = [ "BCACHEFS_TEST_USE_VALGRIND=no" ];
--
    doInstallCheck = true;
-   nativeInstallCheckInputs = [
-     udevCheckHook
