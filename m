@@ -1,28 +1,16 @@
 From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] odin4: init at 7.6.0
-Date: Sun, 13 Dec 2026 21:41:29 +0000
-Message-ID: <593936.rc4906373429@nixpkgs.nixlore.dev>
-In-Reply-To: <593936.patch.01589af52a4e@nixpkgs.nixlore.dev>
-References: <593936@nixpkgs.nixlore.dev> <593936.patch.01589af52a4e@nixpkgs.nixlore.dev>
+Date: Sun, 13 Dec 2026 21:41:33 +0000
+Message-ID: <593936.r6322355515@nixpkgs.nixlore.dev>
+In-Reply-To: <593936@nixpkgs.nixlore.dev>
+References: <593936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593936#discussion_r4906373429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593936#pullrequestreview-6322355515
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213214129.GvNbdeN4fkjahSEKaOd0eSzKdgpOO-hGB1uujaYff84@z>
+Message-ID: <20261213214133.wdkHi0Yd3OMzJO0tYhnaMnsV-3w7s2gR87UcgA27MGw@z>
 
-> diff --git a/pkgs/by-name/od/odin4/package.nix b/pkgs/by-name/od/odin4/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin/ $out/lib/udev/rules.d
-> +    cp -v ${finalAttrs.pname} $out/bin
-> +    cp -v ${finalAttrs.pname}-gui $out/bin
-> +    cp -v ${finalAttrs.src}/udev/60-${finalAttrs.pname}.rules $out/lib/udev/rules.d
-
-This runs inside src; so we don’t need to use the final attrs src pattern
+Changes requested.
