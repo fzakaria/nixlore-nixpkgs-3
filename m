@@ -1,39 +1,67 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] syncthingtray: enable tests in a way that fixes darwin build
-Date: Sun, 13 Dec 2026 15:10:09 +0000
-Message-ID: <601889.patch.4c4848f29280@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_syncthingtray:_2.1.7_=E2=86=92_2.1.10?=
+Date: Sun, 13 Dec 2026 15:20:54 +0000
+Message-ID: <601889.c7674901181@nixpkgs.nixlore.dev>
 In-Reply-To: <601889@nixpkgs.nixlore.dev>
 References: <601889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601889/commits/4c4848f292804c9e6002f852b133b5f5269dd30d
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601889#issuecomment-7674901181
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213152054.lRk5Zmx6k1RzpLqB0M0sWjuqzSns2nhz9qTpBttPwvA@z>
+
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 601889`
+Commit: [`0674d00e30b0a122149422ffb33f14c065755f89`](https://github.com/NixOS/nixpkgs/commit/0674d00e30b0a122149422ffb33f14c065755f89) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0674d00e30b0a122149422ffb33f14c065755f89..pull/601889/head))
+Merge: [`57dbbef58bdec5934a38fc97757464a709046a71`](https://github.com/NixOS/nixpkgs/commit/57dbbef58bdec5934a38fc97757464a709046a71)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/49126009255/attempts/1
 
 ---
- pkgs/by-name/sy/syncthingtray/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+### `x86_64-linux`
+:x: 2 packages failed to build:
 
-diff --git a/pkgs/by-name/sy/syncthingtray/package.nix b/pkgs/by-name/sy/syncthingtray/package.nix
-index 64f9eb47ba45..ed91a63097cb 100644
---- a/pkgs/by-name/sy/syncthingtray/package.nix
-+++ b/pkgs/by-name/sy/syncthingtray/package.nix
-@@ -71,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   # syncthing server seems to hang on darwin, causing tests to fail.
-   doCheck = !stdenv.hostPlatform.isDarwin;
-+  checkTarget = "tests test";
-   preCheck = ''
-     export QT_QPA_PLATFORM=offscreen
-     export QT_PLUGIN_PATH="${lib.getBin kdePackages.qtbase}/${kdePackages.qtbase.qtPluginPrefix}"
-@@ -91,8 +92,6 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "QT_PACKAGE_PREFIX" "Qt${lib.versions.major kdePackages.qtbase.version}")
-     (lib.cmakeFeature "KF_PACKAGE_PREFIX" "KF${lib.versions.major kdePackages.qtbase.version}")
-     (lib.cmakeBool "BUILD_TESTING" (finalAttrs.finalPackage.doCheck or false))
--    # See https://github.com/Martchus/syncthingtray/issues/208
--    (lib.cmakeBool "EXCLUDE_TESTS_FROM_ALL" false)
-     (lib.cmakeFeature "AUTOSTART_EXEC_PATH" autostartExecPath)
-     # See https://github.com/Martchus/syncthingtray/issues/42
-     (lib.cmakeFeature "QT_PLUGIN_DIR" "${placeholder "out"}/${kdePackages.qtbase.qtPluginPrefix}")
+- syncthingtray-minimal
+- syncthingtray
+:white_check_mark: 5 packages built:
+
+- libsForQt5.qtforkawesome
+- libsForQt5.qtutilities
+- kdePackages.qtutilities (qt6Packages.qtutilities)
+- qt6Packages.qtforkawesome (kdePackages.qtforkawesome)
+- tageditor
+
+---
+### `aarch64-linux`
+:x: 2 packages failed to build:
+
+- syncthingtray-minimal
+- syncthingtray
+:white_check_mark: 5 packages built:
+
+- libsForQt5.qtforkawesome
+- libsForQt5.qtutilities
+- kdePackages.qtutilities (qt6Packages.qtutilities)
+- qt6Packages.qtforkawesome (kdePackages.qtforkawesome)
+- tageditor
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 2 packages failed to build:
+
+- syncthingtray
+- syncthingtray-minimal
+:white_check_mark: 5 packages built:
+
+- kdePackages.qtforkawesome (qt6Packages.qtforkawesome)
+- kdePackages.qtutilities (qt6Packages.qtutilities)
+- libsForQt5.qtforkawesome
+- libsForQt5.qtutilities
+- tageditor
