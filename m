@@ -1,15 +1,15 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] versionCheckHook: keep every element of versionCheckKeepEnvironment
-Date: Sun, 13 Dec 2026 22:18:47 +0000
-Message-ID: <602087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wrapGAppsHook: read every element of wrapPrefixVariables
+Date: Sun, 13 Dec 2026 22:18:52 +0000
+Message-ID: <602088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602088
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213221847.n307T2Go-lPDipN1dQRfzyZqUOfHjWtSL9FTypyZn7g@z>
+Message-ID: <20261213221852.N9cN5QuQ20zkK0Efymx26rYHZZAZJzoJjNgLHiFXZdg@z>
 
 
 ## Things done
@@ -47,5 +47,5 @@ Message-ID: <20261213221847.n307T2Go-lPDipN1dQRfzyZqUOfHjWtSL9FTypyZn7g@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602087
+GitHub: https://github.com/NixOS/nixpkgs/pull/602088
 base-commit: ba9df61e61eb6c305cb3cbb6d421d428e65ae7e8
