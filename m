@@ -1,75 +1,100 @@
-From: "dimitrijer" <dimitrijer@users.noreply.github.com>
+From: =?utf-8?q?Dimitrije_Radojevi=C4=87?= <me@dimitrije.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oxcaml: 5.2.0+ox -> 5.4.0-ox9
-Date: Sun, 13 Dec 2026 22:50:20 +0000
-Message-ID: <602105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oxcaml: 5.2.0+ox -> 5.4.0-ox9
+Date: Sun, 13 Dec 2026 22:50:21 +0000
+Message-ID: <602105.patch.9611b876ae9b@nixpkgs.nixlore.dev>
+In-Reply-To: <602105@nixpkgs.nixlore.dev>
+References: <602105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602105/commits/9611b876ae9b9e6a68011769607666243d3cded6
 X-GitHub-Login: dimitrijer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213225020.KtiewklsFQg_DYngCgpfno1ZWdAj6_W3jC9RaI5kqXE@z>
 
-OxCaml moved to an OCaml 5.4-based release line. The current Jane Street v0.18 preview libraries require 5.4.0-ox9.
+OxCaml moved to an OCaml 5.4-based release line. The current Jane Street
+v0.18 preview libraries require 5.4.0-ox9.
 
-Just copied a couple of new things from upstream's `default.nix`:
-* drop `--enable-runtime5` (now the only runtime)
-* set `dontFixLibtool`
-* drop the vectorizer .dump.expected workaround.
+Following upstream's default.nix: drop --enable-runtime5 (now the only
+runtime), set dontFixLibtool, and drop the vectorizer .dump.expected
+workaround.
 
-I used Claude Opus 5.5 to generate the diff.
-
-I also tested with `multidomain = true` -- the compiler builds and a toy program using multidomain compiles and works as expected.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `82e3e77f03bcfe6f54133aa5649ca05d1651a05e`
-
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
-### `x86_64-linux`
+ pkgs/by-name/ox/oxcaml/package.nix | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-  ✅ 1 package built:
-
-- oxcaml
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/602105
-base-commit: 2c8060572a08aac56cb2166419ca100d67149fa3
+diff --git a/pkgs/by-name/ox/oxcaml/package.nix b/pkgs/by-name/ox/oxcaml/package.nix
+index 5b6f151c294b..67f99a8c4894 100644
+--- a/pkgs/by-name/ox/oxcaml/package.nix
++++ b/pkgs/by-name/ox/oxcaml/package.nix
+@@ -1,5 +1,5 @@
+ # This derivation is based on upstream:
+-# https://github.com/oxcaml/oxcaml/blob/2fa02927477e84914033bb252723bcd0bb56a5ec/default.nix
++# https://github.com/oxcaml/oxcaml/blob/c4aac9393f6763c9697206a972e112eb89bcc244/default.nix
+ {
+   lib,
+   stdenv,
+@@ -26,7 +26,8 @@
+   framePointers ? addressSanitizer,
+   multidomain ? false,
+   ocamltest ? true,
+-  pollInsertion ? false,
++  # configure only allows multiple domains with poll insertion enabled.
++  pollInsertion ? multidomain,
+   stackChecks ? false,
+   warnError ? true,
+   syntaxQuotations ? false,
+@@ -69,18 +70,17 @@ in
+ 
+ effectiveStdenv.mkDerivation {
+   pname = "oxcaml";
+-  version = "5.2.0+ox";
++  version = "5.4.0-ox9";
+ 
+   src = fetchFromGitHub {
+     owner = "oxcaml";
+     repo = "oxcaml";
+-    # The 5.2.0minus-40 tag at time of writing.
+-    rev = "2fa02927477e84914033bb252723bcd0bb56a5ec";
+-    hash = "sha256-W5/JMiZJvelNtnQZ1KvkvgzsdxKls/0BPO4Zw/XRT6I=";
++    # The 5.4.0-ox9 tag at time of writing.
++    rev = "c4aac9393f6763c9697206a972e112eb89bcc244";
++    hash = "sha256-9JcNBPHqfR4Ga+4G4cSH2unoeQaLYDtbMC4pSsGAAIM=";
+   };
+ 
+   configureFlags = [
+-    "--enable-runtime5"
+     "--cache-file=/dev/null"
+     "--with-objcopy=${llvm}/bin/llvm-objcopy"
+     "--enable-assembler-suitable-for-dissector=${llvm}/bin/llvm-mc"
+@@ -123,6 +123,10 @@ effectiveStdenv.mkDerivation {
+   separateDebugInfo = false;
+   setOutputFlags = false;
+ 
++  # Nothing here runs libtool, so stop configurePhase from rewriting
++  # sys_lib_search_path in the checked-in build-aux/ltmain.sh.
++  dontFixLibtool = true;
++
+   postPatch = ''
+     substituteInPlace Makefile Makefile.ox \
+       --replace-fail 'SHELL = /usr/bin/env bash' 'SHELL = ${bash}/bin/bash'
+@@ -132,9 +136,6 @@ effectiveStdenv.mkDerivation {
+       testsuite/tests/typing-jkind-bounds/poly-variant-limit/test_ikinds.ml \
+       --replace-fail '/usr/bin/env bash' '${bash}/bin/bash'
+ 
+-    # Upstream has this file on main branch, empty.
+-    touch oxcaml/tests/backend/vectorizer/test_register_compatible_vectorized.cmx.dump.expected
+-
+     patchShebangs --build .
+   '';
+ 
+@@ -178,7 +179,7 @@ effectiveStdenv.mkDerivation {
+   passthru = {
+     # Read by nixpkgs' findlib and the OCaml build-support helpers.
+     nativeCompilers = true;
+-    inherit bootCompiler;
++    inherit bootCompiler multidomain;
+   };
+ 
+   meta = {
