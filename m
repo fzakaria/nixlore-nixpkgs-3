@@ -1,12 +1,12 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libdvdcss: correct license, update links and adopt
-Date: Sun, 13 Dec 2026 03:26:14 +0000
-Message-ID: <601658.patch.60638f0de167@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libdvdcss: check pkg-config files during build
+Date: Sun, 13 Dec 2026 03:26:15 +0000
+Message-ID: <601658.patch.c189756eed5f@nixpkgs.nixlore.dev>
 In-Reply-To: <601658@nixpkgs.nixlore.dev>
 References: <601658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601658/commits/60638f0de167ce50d5db7eba57c587166bdd72f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601658/commits/c189756eed5f421ffb72c3cdff383ff562394d03
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,47 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (GPT-6.3-Astra)
 ---
- pkgs/by-name/li/libdvdcss/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libdvdcss/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/li/libdvdcss/package.nix b/pkgs/by-name/li/libdvdcss/package.nix
-index a2598c562104..6081e4ec0060 100644
+index 6081e4ec0060..8afaedab2aad 100644
 --- a/pkgs/by-name/li/libdvdcss/package.nix
 +++ b/pkgs/by-name/li/libdvdcss/package.nix
-@@ -30,10 +30,16 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -4,7 +4,8 @@
+   fetchFromGitLab,
+   meson,
+   ninja,
+-  testers,
++  pkgConfigCheckHook,
++  validatePkgConfig,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -22,13 +23,16 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     meson
+     ninja
++    validatePkgConfig
+   ];
+ 
+-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-
+   strictDeps = true;
    __structuredAttrs = true;
  
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ pkgConfigCheckHook ];
++  pkgConfigModules = [ "libdvdcss" ];
++
    meta = {
--    homepage = "http://www.videolan.org/developers/libdvdcss.html";
--    changelog = "https://code.videolan.org/videolan/libdvdcss/blob/${finalAttrs.src.tag}/NEWS";
      description = "Library for decrypting DVDs";
--    license = lib.licenses.gpl2;
-+    homepage = "https://www.videolan.org/developers/libdvdcss.html";
-+    changelog = "https://code.videolan.org/videolan/libdvdcss/-/blob/${finalAttrs.src.tag}/NEWS";
-+    license =
-+      with lib.licenses;
-+      AND [
-+        gpl2Plus
-+        lgpl21Plus # dvdcss/version.h
-+      ];
-+    maintainers = with lib.maintainers; [ iamanaws ];
+     homepage = "https://www.videolan.org/developers/libdvdcss.html";
+@@ -41,6 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
+       ];
+     maintainers = with lib.maintainers; [ iamanaws ];
      platforms = lib.platforms.unix;
-     pkgConfigModules = [ "libdvdcss" ];
+-    pkgConfigModules = [ "libdvdcss" ];
++    inherit (finalAttrs) pkgConfigModules;
    };
+ })
