@@ -1,15 +1,15 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] patchPpdFilesHook: patch every element of ppdFileCommands
-Date: Sun, 13 Dec 2026 22:18:15 +0000
-Message-ID: <602081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bmake: copy every element of tarballs in distPhase
+Date: Sun, 13 Dec 2026 22:18:20 +0000
+Message-ID: <602082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602082
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213221815.JScWb5JWDpbOA04q16gT_HIkjl5nzHWkt_9ksui6pzU@z>
+Message-ID: <20261213221820.61jhsuNDdRZKmZ4iVBU2JDT2zB3_0kyqDo9K2uFFd04@z>
 
 
 ## Things done
@@ -47,5 +47,5 @@ Message-ID: <20261213221815.JScWb5JWDpbOA04q16gT_HIkjl5nzHWkt_9ksui6pzU@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602081
-base-commit: ac09882257a6a58c2bfafd56225b0185adca5574
+GitHub: https://github.com/NixOS/nixpkgs/pull/602082
+base-commit: ba9df61e61eb6c305cb3cbb6d421d428e65ae7e8
