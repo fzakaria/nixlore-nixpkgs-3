@@ -1,29 +1,43 @@
 From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/rayfish: init
-Date: Fri, 18 Dec 2026 22:05:12 +0000
-Message-ID: <601808.rc4983848831@nixpkgs.nixlore.dev>
-In-Reply-To: <601808.rc4983259114@nixpkgs.nixlore.dev>
-References: <601808@nixpkgs.nixlore.dev> <601808.rc4983259114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/rayfish: init
+Date: Sun, 13 Dec 2026 11:38:14 +0000
+Message-ID: <601808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601808#discussion_r4983848831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601808
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213113814.ASHPZgNv8-vg4y-_FL71f27k-pQ3dcdEyfXXzamyZl0@z>
 
-> diff --git a/nixos/tests/rayfish.nix b/nixos/tests/rayfish.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  nodes.machine = {
-> +    services.rayfish = {
-> +      enable = true;
-> +      openFirewall = true;
-> +    };
-> +  };
-> +
-> +  testScript = ''
+Adds the `services.rayfish` NixOS module for [Rayfish](https://rayfish.xyz) (`pkgs.rayfish`), along with a NixOS VM test and 27.05 release note entry.
 
-Done in e2e01861a84c
+Related: nix-darwin/nix-darwin#1953
 
-Added a two-node mesh SSH whitelist/blacklist test which verifies SSH is blocked when off, rejected at auth when enabled without an allow rule, permits non-root meshtest while denying root under default allow, and denies again after deny
+cc @debtquity @Br1ght0ne
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests] (`nixosTests.rayfish`).
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601808
+base-commit: 9661ec9ba2294d58c9e88e789b7b288efc0dce84
