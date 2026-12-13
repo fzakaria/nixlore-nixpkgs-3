@@ -1,15 +1,15 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wrapGAppsHook: read every element of wrapPrefixVariables
-Date: Sun, 13 Dec 2026 22:18:52 +0000
-Message-ID: <602088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] copyPkgconfigItems: copy every element of pkgconfigItems
+Date: Sun, 13 Dec 2026 22:18:57 +0000
+Message-ID: <602089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602089
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213221852.N9cN5QuQ20zkK0Efymx26rYHZZAZJzoJjNgLHiFXZdg@z>
+Message-ID: <20261213221857.-ZO9X-NJH4BBF3UVh4_TH_h2Kx0LdSJ7_DY3K3hne6Q@z>
 
 
 ## Things done
@@ -47,5 +47,5 @@ Message-ID: <20261213221852.N9cN5QuQ20zkK0Efymx26rYHZZAZJzoJjNgLHiFXZdg@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602088
+GitHub: https://github.com/NixOS/nixpkgs/pull/602089
 base-commit: ba9df61e61eb6c305cb3cbb6d421d428e65ae7e8
