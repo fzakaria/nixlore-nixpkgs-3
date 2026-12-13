@@ -1,44 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "beviu" <beviu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitpulsar: 1.4.0 -> 1.5.0
-Date: Tue, 15 Dec 2026 22:49:14 +0000
-Message-ID: <602984.patch.490f253b74d0@nixpkgs.nixlore.dev>
-In-Reply-To: <602984@nixpkgs.nixlore.dev>
-References: <602984@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] bcachefs-tools: 1.39.7 -> 1.40.2
+Date: Sun, 13 Dec 2026 15:54:48 +0000
+Message-ID: <601905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602984/commits/490f253b74d09f76b74ceea452f33cbd9eb1a372
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905
+X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213155448.fZFUxbWknFsv7URBtg303dXRkKcmmBX_jW5DAKSaRdM@z>
+
+Changelog: https://github.com/koverstreet/bcachefs-tools/blob/v1.40.1/Changelog.mdwn
+
+## Things done
+
+Booted a system with Linux 7.4.0-rc6 and the bcachefs 1.40.1 module and tested basic bcachefs-tools commands like `show-super`, `version` and `fs top`.
+
+This was on top of `nixos-unstable`. I rebased on top of `master` after testing.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/gi/gitpulsar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gi/gitpulsar/package.nix b/pkgs/by-name/gi/gitpulsar/package.nix
-index a4080bff458b..e4fc14d9ae2a 100644
---- a/pkgs/by-name/gi/gitpulsar/package.nix
-+++ b/pkgs/by-name/gi/gitpulsar/package.nix
-@@ -17,7 +17,7 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gitpulsar";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   __structuredAttrs = true;
- 
-@@ -25,10 +25,10 @@ rustPlatform.buildRustPackage rec {
-     owner = "ilshat-apps";
-     repo = "gitpulsar";
-     tag = "v${version}";
--    hash = "sha256-+b6zpTw9m8VSTLeNIx02VBJVVosgmqAy69rnUaIUATY=";
-+    hash = "sha256-2cKeMzw9dJJL4+Sw0py+kVh/aFMxHNlsXu7xP5SUHVo=";
-   };
- 
--  cargoHash = "sha256-68YPufrOqhqfRWvrgz5MOqpfeSsynVyHy9gjlIIqdT0=";
-+  cargoHash = "sha256-e60zjwGQDICgWh8l4QiSTJJ8uvvgqcv6XbjiHzjcWdg=";
- 
-   nativeBuildInputs = [
-     pkg-config
+GitHub: https://github.com/NixOS/nixpkgs/pull/601905
+base-commit: 769f2ab92916da6447ebc1c8568d247cf60b6dc9
