@@ -1,42 +1,36 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.ms-python.python: pass every propagatedBuildInputs element to buildPythonPath
-Date: Sun, 13 Dec 2026 05:00:01 +0000
-Message-ID: <601685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cygwin-dll-link: use getAllOutputNames in _linkDeps
+Date: Sun, 13 Dec 2026 05:42:34 +0000
+Message-ID: <601704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601704
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213050001.lDvnKD_are0OwjOw2Ik0DmQ4_c6bYT1H7MQDRvccmj0@z>
+Message-ID: <20261213054234.o7h-fYyng_IuT4VshhNQsJvbS7YvIBEHPdna3uU_DPQ@z>
 
-`postPatch` runs `buildPythonPath "$propagatedBuildInputs"`.  Since buildVscodeMarketplaceExtension enables `__structuredAttrs` (ff6b395f209e, #538285), `$propagatedBuildInputs` expands to the first array element only (debugpy).  `run-jedi-language-server.py` therefore adds only the debugpy site directory to `sys.path` and then imports `jedi_language_server`.
+`_linkDeps` in cygwin-dll-link.sh (a56ff336a78e, #444470) loops `for output in $outputs` to find the output a binary belongs to.  Under `__structuredAttrs`, `outputs` is an associative array and `$outputs` expands to nothing, so `inOutput` stays empty for every SA package, and a missing DLL of an output binary is skipped instead of failing the build.
 
-This passes `"${propagatedBuildInputs[*]}"`.
+This loops over `$(getAllOutputNames)`, as the rest of the file does.
 
-Before (first line of `python_files/run-jedi-language-server.py`, cache.nixos.org output):
+Output loop, replayed for an SA derivation with outputs `out` and `lib`:
 ```
-site.addsitedir(p, k), ['/nix/store/...-python3.14-debugpy-1.8.22/lib/python3.14/site-packages']
+before: (loop end)
+after:  visits lib
+        visits out
+        (loop end)
 ```
-After (x86_64-linux, local build):
-```
-site.addsitedir(p, k), ['/nix/store/...-python3.14-debugpy-1.8.22/lib/python3.14/site-packages','/nix/store/...-python3.14-jedi-language-server-0.47.0/lib/python3.14/site-packages','/nix/store/...-python3.14-docstring-to-markdown-0.17/lib/python3.14/site-packages', ...]
-```
-The fixed path list has jedi-language-server and its 11 dependencies.
+The hook is used only by the cross stdenv for a Cygwin host, so on x86_64-linux this changes `cygwin.cygwinDllLinkHook` and the `pkgsCross.x86_64-cygwin` packages, and no native package.  Not built.
 
-Sandbox builds on GitHub runners, Nixpkgs 478c8314389e without (before) and with (after) this commit, x86_64-linux and aarch64-linux:
-```
-before: run-jedi-language-server.py adds 1 site directory (debugpy)
-after:  run-jedi-language-server.py adds 13 site directories (debugpy, jedi-language-server and its 11 dependencies)
-```
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
@@ -65,5 +59,5 @@ after:  run-jedi-language-server.py adds 13 site directories (debugpy, jedi-lang
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601685
+GitHub: https://github.com/NixOS/nixpkgs/pull/601704
 base-commit: e734e28f08cbd1b3b67811d85a177d3cb1d60146
