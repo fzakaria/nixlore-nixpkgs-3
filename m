@@ -1,31 +1,44 @@
-From: "thesn10" <38666407+thesn10@users.noreply.github.com>
+From: "dfjay" <dfjay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] foundry: add thesn to maintainers
-Date: Fri, 20 Nov 2026 13:16:44 +0000
-Message-ID: <590855.patch.322139445d60@nixpkgs.nixlore.dev>
-In-Reply-To: <590855@nixpkgs.nixlore.dev>
-References: <590855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] svelte-language-server: 0.18.8 -> 0.19.2
+Date: Sun, 13 Dec 2026 12:00:23 +0000
+Message-ID: <601814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590855/commits/322139445d60c5affdf1ee47401ca2ef8aff97d4
-X-GitHub-Login: thesn10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601814
+X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213120023.Lx-0KuIJ_dUKPY1UZfSGnFNeXzypqFUbm2RK6MGebbs@z>
 
-Assisted-by: Claude Code (claude-sonnet-5-5)
+Changelog: https://github.com/sveltejs/language-tools/releases/tag/svelte-language-server%400.19.0
+Changelog: https://github.com/sveltejs/language-tools/releases/tag/svelte-language-server%400.19.1
+Changelog: https://github.com/sveltejs/language-tools/releases/tag/svelte-language-server%400.19.2
+
+The package builds successfully, but svelteserver fails at startup with: Cannot find module 'svelte/compiler'.
+
+Tested on aarch64-darwin with both Svelte 4 and 5 projects.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
 ---
- pkgs/by-name/fo/foundry/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/fo/foundry/package.nix b/pkgs/by-name/fo/foundry/package.nix
-index 97ad440d4d0b..6c7e7a1206a3 100644
---- a/pkgs/by-name/fo/foundry/package.nix
-+++ b/pkgs/by-name/fo/foundry/package.nix
-@@ -93,6 +93,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       mitchmindtree
-       msanft
-       samooyo
-+      thesn
-     ];
-     platforms = lib.platforms.unix;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/601814
+base-commit: 5d6c695483c18e08f8a3c5dff71e7f4a7e21f780
