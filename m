@@ -1,627 +1,636 @@
 From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] jellystat: 1.1.12 -> 2.0.1
-Date: Sun, 13 Dec 2026 08:04:37 +0000
-Message-ID: <601738.patch.dc99d0cb8a5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/jellystat: update for Jellystat v2
+Date: Sun, 13 Dec 2026 08:04:38 +0000
+Message-ID: <601738.patch.bd9f1d0c39e9@nixpkgs.nixlore.dev>
 In-Reply-To: <601738@nixpkgs.nixlore.dev>
 References: <601738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601738/commits/dc99d0cb8a5bbfb4aac818864bf692171a7654b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601738/commits/bd9f1d0c39e9a4801a39904d173a29575a82329a
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jellystat v2 is a rewrite with a .NET backend and a Next.js UI, and moved to the JellyStat organisation. The UI is packaged separately as jellystat-ui. The licence changed from MIT to GPL-3.0-only.
-
-Changelog: https://github.com/JellyStat/JellyStat-API-Core/releases/tag/v2.0.1
+Rename the options to v2's variables (JWT_KEY, DB_*), add port and listenAddress, use a new jellystat_v2 database on systems with a stateVersion before 27.05, and refuse to start on a database that holds Jellystat v1 data.
 ---
- doc/release-notes/rl-2705.section.md          |   7 +
- pkgs/by-name/je/jellystat/deps.json           | 402 ++++++++++++++++++
- .../jellystat/nixpkgs-paths-and-updates.patch |  47 ++
- pkgs/by-name/je/jellystat/package.nix         |  84 ++--
- 4 files changed, 501 insertions(+), 39 deletions(-)
- create mode 100644 pkgs/by-name/je/jellystat/deps.json
- create mode 100644 pkgs/by-name/je/jellystat/nixpkgs-paths-and-updates.patch
+ nixos/doc/manual/redirects.json               |   6 +
+ .../manual/release-notes/rl-2705.section.md   |   2 +
+ nixos/modules/services/misc/jellystat.md      |  68 +++++--
+ nixos/modules/services/misc/jellystat.nix     | 185 ++++++++++++------
+ nixos/tests/jellystat.nix                     |  55 ++++--
+ 5 files changed, 220 insertions(+), 96 deletions(-)
 
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index f15fe0add983..d6d3175efa4b 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -19,6 +19,13 @@
-   It drops the configuration wizard, renames the per-second hook `on-<cycle>-running` to `on-<cycle>-tick`, and changes the JSON-RPC wire, so a running server must be restarted after upgrading.
-   See the [release notes](https://github.com/pimalaya/comodoro/releases/tag/v3.0.0) and the [migration guide](https://github.com/pimalaya/comodoro/blob/v3.0.0/MIGRATION.md).
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index de92e9508fc2..2002908fe1d6 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -8,6 +8,9 @@
+   "module-services-jellystat-external-database": [
+     "index.html#module-services-jellystat-external-database"
+   ],
++  "module-services-jellystat-migrating": [
++    "index.html#module-services-jellystat-migrating"
++  ],
+   "module-services-jellystat-paths": [
+     "index.html#module-services-jellystat-paths"
+   ],
+@@ -20,6 +23,9 @@
+   "module-services-jellystat-troubleshooting": [
+     "index.html#module-services-jellystat-troubleshooting"
+   ],
++  "module-services-jellystat-updates": [
++    "index.html#module-services-jellystat-updates"
++  ],
+   "module-services-mesh-llm": [
+     "index.html#module-services-mesh-llm"
+   ],
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 40b8ceebaec2..86514e21a121 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -41,6 +41,8 @@
  
-+- `jellystat` has been updated from 1.1.12 to 2.0.1, a rewrite with a .NET backend and a new web interface, which moved to [JellyStat/Jellystat](https://github.com/JellyStat/Jellystat).
-+  Jellystat v2 needs a new database: only the watch history carries over, by restoring a v1 backup in v2. Take a backup in v1 before upgrading.
-+  Its configuration variables changed too, for example `JWT_SECRET` is now `JWT_KEY` and the `POSTGRES_*` variables are now `DB_*`.
-+  The licence changed from MIT to GPL-3.0-only.
-+  The web interface is packaged separately as `jellystat-ui`, which follows upstream's UI releases.
-+  NixOS users should read the release notes for `services.jellystat` and the [upstream migration guide](https://github.com/JellyStat/Jellystat#migrating-from-v1).
+ - `services.wiki-js.package` has been added and must be explicity set if `system.stateVersion` is older than 27.05, otherwise it defaults to `wiki-js_3`
+ 
++- `jellystat` was updated to 2.0.1, a rewrite of Jellystat that moved to [JellyStat/Jellystat](https://github.com/JellyStat/Jellystat). It needs a new database and keeps only the watch history from v1, which you carry over by restoring a v1 backup. [services.jellystat](#opt-services.jellystat.enable) changed with it: `secretFiles.JWT_SECRET` is now `secretFiles.JWT_KEY` and must be at least 32 characters, the `POSTGRES_*` settings are now `DB_*`, and `JS_PORT` and `JS_LISTEN_IP` are now [](#opt-services.jellystat.port) and [](#opt-services.jellystat.listenAddress). On systems with a `system.stateVersion` older than 27.05 the local database is now `jellystat_v2`, and the service refuses to start on a database that still holds Jellystat v1 data. Take a backup in v1 before upgrading, and see the [migration guide](#module-services-jellystat-migrating).
 +
- - `dotnet-{sdk,runtime,aspnetcore}` have been updated from version 8 to 10, to match the current LTS release.
+ - `runc` was removed from the default runtime list of `podman`. To keep the previous behavior, set `virtualisation.podman.extraRuntimes = [ pkgs.runc ]`.
  
- - `mangohud` now names its Vulkan layers as upstream does, `VK_LAYER_MANGOHUD_overlay_x86_64` and `VK_LAYER_MANGOHUD_overlay_x86`, instead of `VK_LAYER_MANGOHUD_overlay_64_x86_64` and `VK_LAYER_MANGOHUD_overlay_32_x86`.
-diff --git a/pkgs/by-name/je/jellystat/deps.json b/pkgs/by-name/je/jellystat/deps.json
-new file mode 100644
-index 000000000000..ba337a5924d4
---- /dev/null
-+++ b/pkgs/by-name/je/jellystat/deps.json
-@@ -0,0 +1,402 @@
-+[
-+  {
-+    "pname": "BCrypt.Net-Next",
-+    "version": "4.2.0",
-+    "hash": "sha256-dqDg0iQQUjncCN+bIASlsrxt4oEfyg/JkPu34wSRpc4="
-+  },
-+  {
-+    "pname": "dotnet-ef",
-+    "version": "9.0.0",
-+    "hash": "sha256-/Ru/H2WXX/SCqF2s0M1DJkaw+6Nikm+ccrveqiOXggA="
-+  },
-+  {
-+    "pname": "EFCore.BulkExtensions.Core",
-+    "version": "10.0.1",
-+    "hash": "sha256-scog3IHw0HFhZ3D4vHlKIwsdMHBNvJcHUIiV1UE3tAw="
-+  },
-+  {
-+    "pname": "EFCore.BulkExtensions.PostgreSql",
-+    "version": "10.0.1",
-+    "hash": "sha256-SpESaoMWoIBBPWwwJGSYTfDiZoi2+LPGdHeV2Efce18="
-+  },
-+  {
-+    "pname": "ExCSS",
-+    "version": "4.3.1",
-+    "hash": "sha256-nNn5+YEaqKSULhtDsImNEyndU/MHna7VpZNUExmo80o="
-+  },
-+  {
-+    "pname": "Gridify",
-+    "version": "2.20.0",
-+    "hash": "sha256-wpWwFpvjLafGQUP6NhgOwxquef4wOIkQkMTCxo9AVMM="
-+  },
-+  {
-+    "pname": "Gridify.EntityFramework",
-+    "version": "2.20.0",
-+    "hash": "sha256-wOxZyTeBr4lL8AArvWQsJEJjHOfV2qwrT6+3o2zOoQw="
-+  },
-+  {
-+    "pname": "HarfBuzzSharp",
-+    "version": "14.2.0",
-+    "hash": "sha256-cEkZAAu4L+brtdCtvKYRP6hTt10boEtfAwZBbJsiAww="
-+  },
-+  {
-+    "pname": "HarfBuzzSharp.NativeAssets.Linux",
-+    "version": "14.2.0",
-+    "hash": "sha256-fBG1Zump6wSqMkThfcd3pU7T5EL6zoZy9ZZolqhMWME="
-+  },
-+  {
-+    "pname": "HarfBuzzSharp.NativeAssets.macOS",
-+    "version": "14.2.0",
-+    "hash": "sha256-IpegqPf0off+ZVcc+Z8bhnjnwuyEB6XYNtUI0jFO00I="
-+  },
-+  {
-+    "pname": "HarfBuzzSharp.NativeAssets.Win32",
-+    "version": "14.2.0",
-+    "hash": "sha256-wj5Q6O56SZWo/oVFrQDssT3//6oXgX0xrDIdTmf5POM="
-+  },
-+  {
-+    "pname": "Humanizer.Core",
-+    "version": "2.14.1",
-+    "hash": "sha256-EXvojddPu+9JKgOG9NSQgUTfWq1RpOYw7adxDPKDJ6o="
-+  },
-+  {
-+    "pname": "MedallionTopologicalSort",
-+    "version": "1.0.0",
-+    "hash": "sha256-pWRZ4ZEDmljvUsfm0lFRoniDmAGnap2SlbgviuBSChE="
-+  },
-+  {
-+    "pname": "Microsoft.AspNetCore.Authentication.JwtBearer",
-+    "version": "10.0.12",
-+    "hash": "sha256-IU/+veKQnThKpmOxuZLV9dCcnDL3ENlVMFb66EzNdfs="
-+  },
-+  {
-+    "pname": "Microsoft.AspNetCore.OpenApi",
-+    "version": "10.0.12",
-+    "hash": "sha256-wgFQ5FKNBHSL2RH/mXaOLbLMdL2IryDyC9bKDXL3w+U="
-+  },
-+  {
-+    "pname": "Microsoft.Bcl.Cryptography",
-+    "version": "10.0.2",
-+    "hash": "sha256-+OYtcWsd1qZcEXadYeA4t6+pyADg1APQCxpKUtP002M="
-+  },
-+  {
-+    "pname": "Microsoft.Build.Framework",
-+    "version": "17.11.31",
-+    "hash": "sha256-YS4oASrmC5dmZrx5JPS7SfKmUpIJErlUpVDsU3VrfFE="
-+  },
-+  {
-+    "pname": "Microsoft.Build.Framework",
-+    "version": "18.0.2",
-+    "hash": "sha256-fO31KAdDs2J0RUYD1ov9UB3ucsbALan7K0YdWW+yg7A="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis.Analyzers",
-+    "version": "3.11.0",
-+    "hash": "sha256-hQ2l6E6PO4m7i+ZsfFlEx+93UsLPo4IY3wDkNG11/Sw="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis.Common",
-+    "version": "5.0.0",
-+    "hash": "sha256-g4ALvBSNyHEmSb1l5TFtWW7zEkiRmhqLx4XWZu9sr2U="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis.CSharp",
-+    "version": "5.0.0",
-+    "hash": "sha256-ctBCkQGFpH/xT5rRE3xibu9YxPD108RuC4a4Z25koG8="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis.CSharp.Workspaces",
-+    "version": "5.0.0",
-+    "hash": "sha256-yWVcLt/f2CouOfFy966glGdtSFy+RcgrU1dd9UtlL/Q="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis.Workspaces.Common",
-+    "version": "5.0.0",
-+    "hash": "sha256-Bir5e1gEhgQQ6upQmVKQHAKLRfenAu60DAzNupNnZsQ="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
-+    "version": "5.0.0",
-+    "hash": "sha256-+58+iqTayTiE0pDaog1U8mjaDA8bNNDLA8gjCQZZudo="
-+  },
-+  {
-+    "pname": "Microsoft.Data.Sqlite.Core",
-+    "version": "10.0.12",
-+    "hash": "sha256-Xo7TUwBtrfVdXH9W0jcyHCC7EMeGJi5rJVJnVuEDYzI="
-+  },
-+  {
-+    "pname": "Microsoft.EntityFrameworkCore",
-+    "version": "10.0.12",
-+    "hash": "sha256-fp+YNwzgQXjXBNG8ajuGvaHCVCMPHkh+T6Zm8suDI/U="
-+  },
-+  {
-+    "pname": "Microsoft.EntityFrameworkCore",
-+    "version": "10.0.4",
-+    "hash": "sha256-V3Vwl1MtVMRTPo7a9lAgs6UaeMnFV3eEsKnLyPaPMHA="
-+  },
-+  {
-+    "pname": "Microsoft.EntityFrameworkCore.Abstractions",
-+    "version": "10.0.12",
-+    "hash": "sha256-a11Hrsmscf9c9CSCEMuqgQvUAxv4+rxo1UQKiq06Z9E="
-+  },
-+  {
-+    "pname": "Microsoft.EntityFrameworkCore.Analyzers",
-+    "version": "10.0.12",
-+    "hash": "sha256-zzmR8wvC/Cv8CMNymH+l7sTf2ZBusYcSM8QXL4KbJxQ="
-+  },
-+  {
-+    "pname": "Microsoft.EntityFrameworkCore.Design",
-+    "version": "10.0.12",
-+    "hash": "sha256-ELwF0de3m7iO5RZZBMJEyjzjgn7PyswFdPmMFQuqk+8="
-+  },
-+  {
-+    "pname": "Microsoft.EntityFrameworkCore.Relational",
-+    "version": "10.0.12",
-+    "hash": "sha256-mTqJgn7ceg0204YefpZa9PNFcX8CFUhB/D807gh8V5I="
-+  },
-+  {
-+    "pname": "Microsoft.EntityFrameworkCore.Relational",
-+    "version": "10.0.3",
-+    "hash": "sha256-R7drIYehRV6c3W3VV7JHs9w6kwqFvkM83IkcaX82sDM="
-+  },
-+  {
-+    "pname": "Microsoft.EntityFrameworkCore.Relational",
-+    "version": "10.0.4",
-+    "hash": "sha256-WwGoCwNxDXyqfBvUX9fGa/6X+yiDBuE7hf3csU78+Os="
-+  },
-+  {
-+    "pname": "Microsoft.EntityFrameworkCore.Sqlite",
-+    "version": "10.0.12",
-+    "hash": "sha256-kUNFwnuSlORTFGcKwf81ENcRI8iU5t86kQsDE9O5qgc="
-+  },
-+  {
-+    "pname": "Microsoft.EntityFrameworkCore.Sqlite.Core",
-+    "version": "10.0.12",
-+    "hash": "sha256-vGhLhEyux3xF/mQ1ZUtOqR1tZlpV+av48zFxBGHSvzE="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyModel",
-+    "version": "10.0.12",
-+    "hash": "sha256-tHviUAsJyfG4vHsZPqqnpRXoIYsN+1pDsD9Fss6zF/8="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Hosting.WindowsServices",
-+    "version": "10.0.12",
-+    "hash": "sha256-YOdT8Ul5yOsNkTvp3bbRbd9KdOerNUi4kEvfRvMvd/I="
-+  },
-+  {
-+    "pname": "Microsoft.IdentityModel.Abstractions",
-+    "version": "8.23.0",
-+    "hash": "sha256-zifppQ3IMcUZvypp0B7LLAShjGSf2jUReA3jRnTPC7s="
-+  },
-+  {
-+    "pname": "Microsoft.IdentityModel.JsonWebTokens",
-+    "version": "8.23.0",
-+    "hash": "sha256-R+IgPejqaH61agVBHOEP2eiieVbyrM7wTvKqLA24XZo="
-+  },
-+  {
-+    "pname": "Microsoft.IdentityModel.Logging",
-+    "version": "8.23.0",
-+    "hash": "sha256-9Ho55VVVAsXmWuUQXKuGh83Gz6mO4uQR86Gnjb+SVSo="
-+  },
-+  {
-+    "pname": "Microsoft.IdentityModel.Protocols",
-+    "version": "8.19.2",
-+    "hash": "sha256-soADEUQsOp1Hytt1qLo+jOOeq7uy7I7tUOWogXeQXFY="
-+  },
-+  {
-+    "pname": "Microsoft.IdentityModel.Protocols.OpenIdConnect",
-+    "version": "8.19.2",
-+    "hash": "sha256-uSrN5xlG+SXlxg4NACFU2FSlC3V3hYojdhU8lUc687o="
-+  },
-+  {
-+    "pname": "Microsoft.IdentityModel.Tokens",
-+    "version": "8.23.0",
-+    "hash": "sha256-Tkkc4HFS/Fw6Z6jqUKuI8TSLGYutTs+r1mAvXuJQ6fc="
-+  },
-+  {
-+    "pname": "Microsoft.OpenApi",
-+    "version": "2.12.0",
-+    "hash": "sha256-B42H4dhWZye4EID+Xr6X8jh5n0XcNwncX6iShkyiKic="
-+  },
-+  {
-+    "pname": "Microsoft.VisualStudio.Azure.Containers.Tools.Targets",
-+    "version": "1.23.0",
-+    "hash": "sha256-9XfEk8iYkrOpuxBVLECcirUt/xVlVtuE6sou7G1UuQE="
-+  },
-+  {
-+    "pname": "Microsoft.VisualStudio.SolutionPersistence",
-+    "version": "1.0.52",
-+    "hash": "sha256-KZGPtOXe6Hv8RrkcsgoLKTRyaCScIpQEa2NhNB3iOXw="
-+  },
-+  {
-+    "pname": "Mono.TextTemplating",
-+    "version": "3.0.0",
-+    "hash": "sha256-VlgGDvgNZb7MeBbIZ4DE2Nn/j2aD9k6XqNHnASUSDr0="
-+  },
-+  {
-+    "pname": "NetTopologySuite",
-+    "version": "2.6.0",
-+    "hash": "sha256-HxcqD0KfYhRt0jlGQSU6T+D6HF29yckqg3PEPHygRc4="
-+  },
-+  {
-+    "pname": "Newtonsoft.Json",
-+    "version": "13.0.4",
-+    "hash": "sha256-8JCB1FdAW681qXP6DFDWvycu1oPyVoxaYgpJ2pUvZSk="
-+  },
-+  {
-+    "pname": "NextjsStaticHosting.AspNetCore",
-+    "version": "0.9.3-preview",
-+    "hash": "sha256-hsd6IVWsjQpyTDioS8DYIol5oOHvZ0vkMtizXmmFhqc="
-+  },
-+  {
-+    "pname": "Npgsql",
-+    "version": "10.0.3",
-+    "hash": "sha256-ddCXCSOoyfy7035OvnL+4LEDYqHjZyPoZ3ffG2coMW0="
-+  },
-+  {
-+    "pname": "Npgsql.EntityFrameworkCore.PostgreSQL",
-+    "version": "10.0.3",
-+    "hash": "sha256-2ImviEfJ21Dk7pjLJRFCndi5fqDLOl4gkmtGxH3O48Q="
-+  },
-+  {
-+    "pname": "Scalar.AspNetCore",
-+    "version": "2.17.14",
-+    "hash": "sha256-AOtKz3UOvg9yVVLOZoZmU/zWm19Eu7DExPvuoCN5aSI="
-+  },
-+  {
-+    "pname": "ShimSkiaSharp",
-+    "version": "5.2.3",
-+    "hash": "sha256-ByxOSD1i8uqeHu/yBl9g12Hx2HBeDVm3Yrce96b5+lg="
-+  },
-+  {
-+    "pname": "SkiaSharp",
-+    "version": "4.148.0",
-+    "hash": "sha256-HbeLR5Nc3tBtOoZBSUPXFLrEsznJIj0WiGDu71mD68c="
-+  },
-+  {
-+    "pname": "SkiaSharp.NativeAssets.Linux",
-+    "version": "4.148.0",
-+    "hash": "sha256-HXm+t5/1Wd16MZaYPJlMjzUkHhhJHid2mwD7MPfWbTs="
-+  },
-+  {
-+    "pname": "SkiaSharp.NativeAssets.macOS",
-+    "version": "4.148.0",
-+    "hash": "sha256-2IGAz4c3xV4cHw6H7kK4wWs9PELAnGmqtTRYxbLFTDA="
-+  },
-+  {
-+    "pname": "SkiaSharp.NativeAssets.Win32",
-+    "version": "4.148.0",
-+    "hash": "sha256-vy7F1FR44BqybBGx/GHw7kjIKpwuwl7BBUaCrtEz/0c="
-+  },
-+  {
-+    "pname": "SQLitePCLRaw.bundle_e_sqlite3",
-+    "version": "2.1.12",
-+    "hash": "sha256-qaBua1oxP27zZ1+RmX0BKt7/6KqeH/1p7Uak5oWwVOE="
-+  },
-+  {
-+    "pname": "SQLitePCLRaw.core",
-+    "version": "2.1.12",
-+    "hash": "sha256-rwaQQTj/ptyVpZkTPWTSVHFtb6zHVDprO5EHk9rp3KU="
-+  },
-+  {
-+    "pname": "SQLitePCLRaw.lib.e_sqlite3",
-+    "version": "3.53.3",
-+    "hash": "sha256-cstyR3khjgJIM6IeKQPHlanpDAv6AVIPJ5kMNkE/MtQ="
-+  },
-+  {
-+    "pname": "SQLitePCLRaw.provider.e_sqlite3",
-+    "version": "2.1.12",
-+    "hash": "sha256-3ysycZkuXXGRhsRnHjz0+GWAl8FUy81BSUq1lMWZdZU="
-+  },
-+  {
-+    "pname": "Svg.Animation",
-+    "version": "5.2.3",
-+    "hash": "sha256-dNPVKZfoGltIGB0/FjJb7R9gjIMIoZH+JyK7qrBdk3s="
-+  },
-+  {
-+    "pname": "Svg.Custom",
-+    "version": "5.2.3",
-+    "hash": "sha256-fbcYHwIGagcAkrf2c2l1YX+Q0Un/lOSg9S3yoegQowc="
-+  },
-+  {
-+    "pname": "Svg.Model",
-+    "version": "5.2.3",
-+    "hash": "sha256-YSZVS1/IO+ek/VKuIZ39DqEZsJMHZEDWN4WbuC+VfKU="
-+  },
-+  {
-+    "pname": "Svg.SceneGraph",
-+    "version": "5.2.3",
-+    "hash": "sha256-0g3/jeSZpN1JQapVCQuCmwQVBk5oB/zvqFG5GQkZpu4="
-+  },
-+  {
-+    "pname": "Svg.Skia",
-+    "version": "5.2.3",
-+    "hash": "sha256-0lV4e3V/HeMzr/YCeVbvn7xzrsPrgJNJxOraUBnq0aI="
-+  },
-+  {
-+    "pname": "Swashbuckle.AspNetCore.SwaggerUI",
-+    "version": "10.3.0",
-+    "hash": "sha256-+ulNdMXoRT4tolOqD+uokroWVteH2HHtRDqzZyOo3N0="
-+  },
-+  {
-+    "pname": "System.CodeDom",
-+    "version": "6.0.0",
-+    "hash": "sha256-uPetUFZyHfxjScu5x4agjk9pIhbCkt5rG4Axj25npcQ="
-+  },
-+  {
-+    "pname": "System.Composition",
-+    "version": "9.0.0",
-+    "hash": "sha256-FehOkQ2u1p8mQ0/wn3cZ+24HjhTLdck8VZYWA1CcgbM="
-+  },
-+  {
-+    "pname": "System.Composition.AttributedModel",
-+    "version": "9.0.0",
-+    "hash": "sha256-a7y7H6zj+kmYkllNHA402DoVfY9IaqC3Ooys8Vzl24M="
-+  },
-+  {
-+    "pname": "System.Composition.Convention",
-+    "version": "9.0.0",
-+    "hash": "sha256-tw4vE5JRQ60ubTZBbxoMPhtjOQCC3XoDFUH7NHO7o8U="
-+  },
-+  {
-+    "pname": "System.Composition.Hosting",
-+    "version": "9.0.0",
-+    "hash": "sha256-oOxU+DPEEfMCuNLgW6wSkZp0JY5gYt44FJNnWt+967s="
-+  },
-+  {
-+    "pname": "System.Composition.Runtime",
-+    "version": "9.0.0",
-+    "hash": "sha256-AyIe+di1TqwUBbSJ/sJ8Q8tzsnTN+VBdJw4K8xZz43s="
-+  },
-+  {
-+    "pname": "System.Composition.TypedParts",
-+    "version": "9.0.0",
-+    "hash": "sha256-F5fpTUs3Rr7yP/NyIzr+Xn5NdTXXp8rrjBnF9UBBUog="
-+  },
-+  {
-+    "pname": "System.IdentityModel.Tokens.Jwt",
-+    "version": "8.23.0",
-+    "hash": "sha256-ryxGTme+3DxKafyudEWA5GoUQwTRz9C2viDS9I3OkYQ="
-+  },
-+  {
-+    "pname": "System.IO.Hashing",
-+    "version": "7.0.0",
-+    "hash": "sha256-qSnksoYgYj7yui822gJh/xdww0D6zjkCR9zyE9CqNG4="
-+  },
-+  {
-+    "pname": "System.Linq.Dynamic.Core",
-+    "version": "1.7.4",
-+    "hash": "sha256-rhTPFvYyAD/ZYuKCiv166i7T/VkYyGoVVqv06MnZWwI="
-+  },
-+  {
-+    "pname": "System.ServiceProcess.ServiceController",
-+    "version": "10.0.12",
-+    "hash": "sha256-gMjdlmK1QOhNXN7wu19MhQB4Re4grwMOz6uz/E8IU5E="
-+  },
-+  {
-+    "pname": "Yarp.ReverseProxy",
-+    "version": "2.1.0",
-+    "hash": "sha256-ysi7/JwdOV1aXLA0FvsKwAyiZLSh3n7+/3c3NWu6EiA="
-+  }
-+]
-diff --git a/pkgs/by-name/je/jellystat/nixpkgs-paths-and-updates.patch b/pkgs/by-name/je/jellystat/nixpkgs-paths-and-updates.patch
-new file mode 100644
-index 000000000000..ec1f40ddad56
---- /dev/null
-+++ b/pkgs/by-name/je/jellystat/nixpkgs-paths-and-updates.patch
-@@ -0,0 +1,47 @@
-+diff --git a/Global.cs b/Global.cs
-+index 8625f52..b959224 100644
-+--- a/Global.cs
-++++ b/Global.cs
-+@@ -50,7 +50,10 @@ namespace Jellystat_API_Core
-+         public static string? GeoLiteAccountId { get; set; }
-+         public static string? GeoLiteLicenseKey { get; set; }
-+ 
-+-        public static readonly string BackupDirectory = Path.Combine(AppContext.BaseDirectory, "backups");
-++        // nixpkgs: the app folder is in the read-only Nix store, so allow keeping backups elsewhere
-++        public static readonly string BackupDirectory = Environment.GetEnvironmentVariable("JS_BACKUP_DIR") is { Length: > 0 } backupDir
-++            ? Path.GetFullPath(backupDir)
-++            : Path.Combine(AppContext.BaseDirectory, "backups");
-+         public static string WebUIDirectory { get; set; } = string.Empty;
-+         public static readonly HashSet<string> BackupExtensions = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ".bac", ".json", ".jsonl" };
-+ 
-+diff --git a/Services/Updates/UpdateCheckService.cs b/Services/Updates/UpdateCheckService.cs
-+index 816da3f..c05918c 100644
-+--- a/Services/Updates/UpdateCheckService.cs
-++++ b/Services/Updates/UpdateCheckService.cs
-+@@ -57,6 +57,8 @@ namespace Jellystat_API_Core.Services.Updates
-+         /// <summary>Fetches the UI release.json now, bypassing the timer, and refreshes the stored result on success.</summary>
-+         public async Task<UIReleaseInfo?> FetchLatestUiAsync(CancellationToken cancellationToken = default)
-+         {
-++            // nixpkgs: the UI and API come from the Nix store, so never look for or install updates from GitHub
-++            return null;
-+             var result = await FetchJsonAsync<UIReleaseInfo>(UIReleaseUrl, cancellationToken);
-+             if (result.Value != null) LatestUi = result.Value;
-+             return result.Value;
-+@@ -144,6 +146,8 @@ namespace Jellystat_API_Core.Services.Updates
-+ 
-+         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
-+         {
-++            // nixpkgs: the UI and API come from the Nix store, so never look for or install updates from GitHub
-++            return;
-+             try
-+             {
-+                 while (!stoppingToken.IsCancellationRequested)
-+@@ -172,6 +176,8 @@ namespace Jellystat_API_Core.Services.Updates
-+         /// </summary>
-+         public async Task<RefreshResult> RefreshAsync(CancellationToken cancellationToken = default)
-+         {
-++            // nixpkgs: the UI and API come from the Nix store, so never look for or install updates from GitHub
-++            return new RefreshResult(true, null, null);
-+             await _refreshLock.WaitAsync(cancellationToken);
-+             try
-+             {
-diff --git a/pkgs/by-name/je/jellystat/package.nix b/pkgs/by-name/je/jellystat/package.nix
-index 1b8e538c4e05..f5df7bea276c 100644
---- a/pkgs/by-name/je/jellystat/package.nix
-+++ b/pkgs/by-name/je/jellystat/package.nix
-@@ -1,72 +1,78 @@
+ - `services.prosody.muc.*.roomDefaultPublic` now defaults to `false` instead of `true` to match the upstream Prosody default (`muc_room_default_public`).
+diff --git a/nixos/modules/services/misc/jellystat.md b/nixos/modules/services/misc/jellystat.md
+index 818deeed11cf..7cef1d2a5fb5 100644
+--- a/nixos/modules/services/misc/jellystat.md
++++ b/nixos/modules/services/misc/jellystat.md
+@@ -1,6 +1,6 @@
+ # Jellystat {#module-services-jellystat}
+ 
+-[Jellystat](https://github.com/CyferShepard/Jellystat) is a free and open source statistics and analytics application for Jellyfin servers.
++[Jellystat](https://github.com/JellyStat/Jellystat) is a free and open source statistics app for Jellyfin and Emby servers.
+ 
+ ## Quickstart {#module-services-jellystat-quickstart}
+ 
+@@ -9,36 +9,42 @@
+   services.jellystat = {
+     enable = true;
+     openFirewall = true;
+-    secretFiles.JWT_SECRET = "/run/secrets/jellystat-jwt";
++    secretFiles.JWT_KEY = "/run/secrets/jellystat-jwt";
+   };
+ }
+ ```
+ 
+-This configuration creates a local PostgreSQL database named `jellystat`. Jellystat connects to it over the Unix socket in {file}`/run/postgresql` with peer authentication, so no database password is needed.
++The JWT key must be at least 32 characters long. Generate one with `openssl rand -base64 48`.
+ 
+-Open `http://<host>:3000` and create the first user, which becomes the administrator.
++This configuration creates a local PostgreSQL database. Jellystat connects to it over the Unix socket in {file}`/run/postgresql` with peer authentication, so no database password is needed.
++The database is named `jellystat` on systems with a {option}`system.stateVersion` of 27.05 or later, and `jellystat_v2` on older systems, so that it never reuses a Jellystat v1 database.
++
++Open `http://<host>:3000` and follow the setup wizard to create the first user and connect a Jellyfin or Emby server.
+ 
+ ## Configuration {#module-services-jellystat-configuration}
+ 
+-{option}`services.jellystat.settings` maps directly onto the [environment variables](https://github.com/CyferShepard/Jellystat#environmental-variables) documented upstream.
+-The module defines the common variables with types and defaults. Any other variable can be added as a string, integer or boolean:
++{option}`services.jellystat.settings` maps directly onto the [environment variables](https://github.com/JellyStat/Jellystat#environment-variables) documented upstream.
++The module defines the database variables with types and defaults. Any other variable can be added as a string, integer or boolean:
+ 
+ ```nix
+ {
+   services.jellystat.settings = {
+     TZ = "Australia/Brisbane";
+-    JS_BASE_URL = "/jellystat";
++    REJECT_SELF_SIGNED_CERTIFICATES = false;
+   };
+ }
+ ```
+ 
++Set the listening address and port with {option}`services.jellystat.listenAddress` and {option}`services.jellystat.port`.
++Jellystat must be served from the root of a domain: it cannot be put below a path such as `/jellystat`.
++
+ ## Secrets {#module-services-jellystat-secrets}
+ 
+ {option}`services.jellystat.secretFiles` maps environment variable names to files.
+ The module passes each file to the service with systemd `LoadCredential=` and exports its contents at startup, so secrets never enter the Nix store.
+ This works with secret-management tools such as sops-nix or agenix.
+ 
+-{option}`services.jellystat.secretFiles.JWT_SECRET` is required. Add other secrets the same way:
++{option}`services.jellystat.secretFiles.JWT_KEY` is required. Add other secrets the same way:
+ 
+ ```nix
+ {
+@@ -58,31 +64,57 @@ This works with secret-management tools such as sops-nix or agenix.
+     database.createLocally = false;
+ 
+     settings = {
+-      POSTGRES_IP = "db.example.com";
+-      POSTGRES_USER = "jellystat";
+-      POSTGRES_SSL_ENABLED = true;
++      DB_HOST = "db.example.com";
++      DB_USERNAME = "jellystat";
++      DB_NAME = "jellystat";
+     };
+ 
+     secretFiles = {
+-      JWT_SECRET = "/run/secrets/jellystat-jwt";
+-      POSTGRES_PASSWORD = "/run/secrets/jellystat-db-password";
++      JWT_KEY = "/run/secrets/jellystat-jwt";
++      DB_PASSWORD = "/run/secrets/jellystat-db-password";
+     };
+   };
+ }
+ ```
+ 
+-{option}`services.jellystat.secretFiles.POSTGRES_PASSWORD` is required when {option}`services.jellystat.database.createLocally` is disabled.
++{option}`services.jellystat.secretFiles.DB_PASSWORD` is required when {option}`services.jellystat.database.createLocally` is disabled.
+ 
+ ## Directories {#module-services-jellystat-paths}
+ 
+-By default, Jellystat stores its state in {file}`/var/lib/jellystat`:
+-
+-- {file}`/var/lib/jellystat/backups`, set as `JS_BACKUP_DIR`
+-- {file}`/var/lib/jellystat/env`, set as `JS_ENV_DIR`
++By default, Jellystat stores its state in {file}`/var/lib/jellystat`, and its backups in {file}`/var/lib/jellystat/backups`.
+ 
+ Change the location with {option}`services.jellystat.dataDir`.
+ The module creates the directories automatically: through `StateDirectory=` below {file}`/var/lib`, and through systemd-tmpfiles anywhere else.
+ 
++## Updates {#module-services-jellystat-updates}
++
++The web interface is built from source and installed with the package.
++Jellystat's own update checks and its in-app UI updater are turned off: updates come through nixpkgs.
++
++## Migrating from Jellystat v1 {#module-services-jellystat-migrating}
++
++Jellystat v2 is a rewrite and uses a new database. Only the watch history moves over from v1: users, libraries and items are synced again from the media server, and Jellystat accounts, settings and API keys have to be set up again.
++
++1. Before upgrading, open Jellystat v1, go to **Settings → Backup**, create a backup and download it.
++2. Rename the v1 options:
++
++   | Jellystat v1                    | Jellystat v2                              |
++   | ------------------------------- | ----------------------------------------- |
++   | `secretFiles.JWT_SECRET`        | `secretFiles.JWT_KEY` (32+ characters)    |
++   | `secretFiles.POSTGRES_PASSWORD` | `secretFiles.DB_PASSWORD`                 |
++   | `settings.POSTGRES_IP`          | `settings.DB_HOST`                        |
++   | `settings.POSTGRES_PORT`        | `settings.DB_PORT`                        |
++   | `settings.POSTGRES_USER`        | `settings.DB_USERNAME`                    |
++   | `settings.POSTGRES_DB`          | `settings.DB_NAME`                        |
++   | `settings.JS_PORT`              | {option}`services.jellystat.port`          |
++   | `settings.JS_LISTEN_IP`         | {option}`services.jellystat.listenAddress` |
++
++   `JS_BASE_URL` and `JS_ENV_DIR` have no replacement.
++3. Rebuild. On systems with a {option}`system.stateVersion` older than 27.05, v2 uses a new local database named `jellystat_v2`, and the v1 database `jellystat` is left untouched.
++4. Open Jellystat, follow the setup wizard and add the same Jellyfin or Emby server that v1 tracked.
++5. Go to **Settings → Backups**, upload the v1 backup and restore it.
++6. Once you are happy with the result, the v1 database can be dropped with `sudo -u postgres dropdb jellystat`.
++
+ ## Troubleshooting {#module-services-jellystat-troubleshooting}
+ 
+ ```ShellSession
+diff --git a/nixos/modules/services/misc/jellystat.nix b/nixos/modules/services/misc/jellystat.nix
+index f968929c475a..12f826a2d3f0 100644
+--- a/nixos/modules/services/misc/jellystat.nix
++++ b/nixos/modules/services/misc/jellystat.nix
+@@ -1,6 +1,7 @@
  {
    lib,
--  buildNpmPackage,
-+  buildDotnetModule,
-   fetchFromGitHub,
--  makeWrapper,
--  nodejs_24,
-+  dotnetCorePackages,
-+  fontconfig,
-+  makeFontsConf,
-+  dejavu_fonts,
-+  jellystat-ui,
-   nix-update-script,
-   nixosTests,
+   config,
++  options,
+   pkgs,
+   ...
  }:
--buildNpmPackage (finalAttrs: {
-+buildDotnetModule (finalAttrs: {
-   pname = "jellystat";
--  version = "1.1.12";
-+  version = "2.0.1";
+@@ -17,15 +18,54 @@ let
+   toEnvValue = v: if lib.isBool v then lib.boolToString v else toString v;
  
-   __structuredAttrs = true;
-+  strictDeps = true;
+   secretFiles = lib.filterAttrs (_: v: v != null) cfg.secretFiles;
++
++  # Jellystat v2 must not reuse a Jellystat v1 database, which systems from
++  # before 27.05 may still have under the name `jellystat`.
++  defaultDatabase =
++    if lib.versionOlder config.system.stateVersion "27.05" then "jellystat_v2" else "jellystat";
++
++  # Variables of Jellystat v1 that v2 no longer reads, and what replaces them.
++  v1Variables = {
++    JS_PORT = "services.jellystat.port";
++    JS_LISTEN_IP = "services.jellystat.listenAddress";
++    JS_BASE_URL = "nothing: v2 can only be served from the root of a domain";
++    JS_ENV_DIR = "nothing";
++    POSTGRES_IP = "services.jellystat.settings.DB_HOST";
++    POSTGRES_PORT = "services.jellystat.settings.DB_PORT";
++    POSTGRES_USER = "services.jellystat.settings.DB_USERNAME";
++    POSTGRES_DB = "services.jellystat.settings.DB_NAME";
++    POSTGRES_PASSWORD = "services.jellystat.secretFiles.DB_PASSWORD";
++    JWT_SECRET = "services.jellystat.secretFiles.JWT_KEY";
++  };
++  # Whether the configuration chose a database itself, rather than relying on
++  # the default, which changed with Jellystat v2.
++  databaseNameSet = lib.any (def: def ? DB_NAME) options.services.jellystat.settings.definitions;
++
++  usedV1Variables = lib.filter (name: cfg.settings ? ${name} || cfg.secretFiles ? ${name}) (
++    lib.attrNames v1Variables
++  );
+ in
+ {
+   options.services.jellystat = {
+-    enable = lib.mkEnableOption "Jellystat, a statistics app for Jellyfin";
++    enable = lib.mkEnableOption "Jellystat, a statistics app for Jellyfin and Emby";
  
-   src = fetchFromGitHub {
--    owner = "CyferShepard";
--    repo = "Jellystat";
--    tag = finalAttrs.version;
--    hash = "sha256-DVWo6zeEOAE3EaCXmN1JYouCvyG1lx4OrJP3BGnjumo=";
-+    owner = "JellyStat";
-+    repo = "JellyStat-API-Core";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-TcFhAGgz5FbVHTMcGGOJYcdVajbJoivVVp/mSJKi1FE=";
-   };
+     package = lib.mkPackageOption pkgs "jellystat" { };
  
-   patches = [
--    ./remove-hardcoded-path.patch
-+    # Read the backup folder from JS_BACKUP_DIR, and turn off the GitHub update
-+    # checks and the in-app UI updater, which writes into the Nix store.
-+    ./nixpkgs-paths-and-updates.patch
-   ];
+     openFirewall = lib.mkEnableOption "opening the firewall for Jellystat's HTTP port";
  
--  npmDepsFetcherVersion = 2;
-+  projectFile = "Jellystat-API-Core.csproj";
-+  nugetDeps = ./deps.json;
++    port = lib.mkOption {
++      type = lib.types.port;
++      default = 3000;
++      description = "Port Jellystat listens on.";
++    };
++
++    listenAddress = lib.mkOption {
++      type = lib.types.str;
++      default = "0.0.0.0";
++      example = "[::]";
++      description = "Address Jellystat listens on. Wrap IPv6 addresses in brackets.";
++    };
++
+     user = lib.mkOption {
+       type = lib.types.str;
+       default = defaultUser;
+@@ -35,24 +75,24 @@ in
+       '';
+     };
  
--  npmDepsHash = "sha256-hVvwjm3oY9NBVP98Vf2cBkDY7N9AeIL2PauSuk2NaVM=";
-+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-+  dotnet-runtime = dotnetCorePackages.aspnetcore_10_0;
- 
--  makeCacheWritable = true;
-+  executables = [ "Jellystat-API-Core" ];
- 
--  nodejs = nodejs_24;
-+  # SkiaSharp renders report exports and needs fontconfig to find fonts.
-+  runtimeDeps = [ fontconfig ];
- 
--  npmPackFlags = [ "--ignore-scripts" ];
+-    dataDir = lib.mkOption {
++    group = lib.mkOption {
+       type = lib.types.str;
+-      default = "/var/lib/jellystat";
++      default = defaultGroup;
+       description = ''
+-        Persistent Jellystat state directory, holding the `backups` and `env`
+-        subdirectories.
 -
--  env.NODE_OPTIONS = "--openssl-legacy-provider";
-+  makeWrapperArgs = [
-+    # The Next.js UI is served from ./wwwroot, relative to the content root.
-+    "--chdir"
-+    "${placeholder "out"}/lib/jellystat"
-+    # Fallback fonts for report exports, like the upstream image installs.
-+    "--set-default"
-+    "FONTCONFIG_FILE"
-+    "${makeFontsConf { fontDirectories = [ dejavu_fonts.minimal ]; }}"
-+  ];
+-        Directories below {file}`/var/lib` are managed with systemd's
+-        `StateDirectory=`, other locations with systemd-tmpfiles.
++        Group under which Jellystat runs. The group is only created
++        automatically when left at the default.
+       '';
+     };
  
--  postPatch = ''
--    substituteInPlace backend/server.js \
--      --replace-fail "const PORT = 3000;" "const PORT = Number(process.env.JS_PORT || 3000);"
-+  postInstall = ''
-+    rm -rf $out/lib/jellystat/wwwroot
-+    ln -s ${finalAttrs.passthru.ui} $out/lib/jellystat/wwwroot
+-    group = lib.mkOption {
++    dataDir = lib.mkOption {
+       type = lib.types.str;
+-      default = defaultGroup;
++      default = "/var/lib/jellystat";
+       description = ''
+-        Group under which Jellystat runs. The group is only created
+-        automatically when left at the default.
++        Persistent Jellystat state directory. Backups are kept in its
++        `backups` subdirectory.
++
++        Directories below {file}`/var/lib` are managed with systemd's
++        `StateDirectory=`, other locations with systemd-tmpfiles.
+       '';
+     };
+ 
+@@ -77,19 +117,7 @@ in
+         );
+ 
+         options = {
+-          JS_PORT = lib.mkOption {
+-            type = lib.types.port;
+-            default = 3000;
+-            description = "Port Jellystat listens on.";
+-          };
+-
+-          JS_LISTEN_IP = lib.mkOption {
+-            type = lib.types.str;
+-            default = "0.0.0.0";
+-            description = "Address Jellystat listens on.";
+-          };
+-
+-          POSTGRES_IP = lib.mkOption {
++          DB_HOST = lib.mkOption {
+             type = lib.types.str;
+             default = "/run/postgresql";
+             description = ''
+@@ -97,37 +125,41 @@ in
+             '';
+           };
+ 
+-          POSTGRES_PORT = lib.mkOption {
++          DB_PORT = lib.mkOption {
+             type = lib.types.port;
+             default = config.services.postgresql.settings.port;
+             defaultText = lib.literalExpression "config.services.postgresql.settings.port";
+             description = "PostgreSQL port.";
+           };
+ 
+-          POSTGRES_USER = lib.mkOption {
++          DB_USERNAME = lib.mkOption {
+             type = lib.types.str;
+             default = cfg.user;
+             defaultText = lib.literalExpression "config.services.jellystat.user";
+             description = "PostgreSQL user.";
+           };
+ 
+-          POSTGRES_DB = lib.mkOption {
++          DB_NAME = lib.mkOption {
+             type = lib.types.str;
+-            default = cfg.settings.POSTGRES_USER;
+-            defaultText = lib.literalExpression "config.services.jellystat.settings.POSTGRES_USER";
+-            description = "PostgreSQL database name.";
++            default = defaultDatabase;
++            defaultText = lib.literalExpression ''
++              if lib.versionOlder config.system.stateVersion "27.05" then "jellystat_v2" else "jellystat"
++            '';
++            description = ''
++              PostgreSQL database name. Jellystat v2 needs a database of its
++              own: do not point it at a Jellystat v1 database.
++            '';
+           };
+         };
+       };
+       default = { };
+       example = {
+         TZ = "Australia/Brisbane";
+-        JS_BASE_URL = "/jellystat";
+-        POSTGRES_SSL_ENABLED = true;
++        REJECT_SELF_SIGNED_CERTIFICATES = false;
+       };
+       description = ''
+         Environment variables passed to Jellystat. See the
+-        [upstream documentation](https://github.com/CyferShepard/Jellystat#environmental-variables)
++        [upstream documentation](https://github.com/JellyStat/Jellystat#environment-variables)
+         for the available variables. Secrets belong in
+         {option}`services.jellystat.secretFiles` instead.
+       '';
+@@ -138,12 +170,16 @@ in
+         freeformType = lib.types.attrsOf lib.types.path;
+ 
+         options = {
+-          JWT_SECRET = lib.mkOption {
++          JWT_KEY = lib.mkOption {
+             type = lib.types.path;
+-            description = "Path to a file containing the JWT signing secret.";
++            description = ''
++              Path to a file containing the key that signs sign-in tokens. It
++              must be at least 32 characters long, for example the output of
++              `openssl rand -base64 48`.
++            '';
+           };
+ 
+-          POSTGRES_PASSWORD = lib.mkOption {
++          DB_PASSWORD = lib.mkOption {
+             type = lib.types.nullOr lib.types.path;
+             default = null;
+             description = ''
+@@ -155,7 +191,7 @@ in
+       };
+       example = lib.literalExpression ''
+         {
+-          JWT_SECRET = "/run/secrets/jellystat-jwt";
++          JWT_KEY = "/run/secrets/jellystat-jwt";
+           JS_GEOLITE_LICENSE_KEY = "/run/secrets/geolite-key";
+         }
+       '';
+@@ -170,26 +206,37 @@ in
+   config = lib.mkIf cfg.enable {
+     assertions = [
+       {
+-        assertion =
+-          cfg.database.createLocally
+-          -> cfg.settings.POSTGRES_USER == cfg.user && cfg.settings.POSTGRES_DB == cfg.settings.POSTGRES_USER;
++        assertion = cfg.database.createLocally -> cfg.settings.DB_USERNAME == cfg.user;
+         message = ''
+-          services.jellystat.database.createLocally uses peer authentication, so
+-          settings.POSTGRES_USER and settings.POSTGRES_DB must both equal services.jellystat.user.
++          services.jellystat.database.createLocally uses peer authentication, so settings.DB_USERNAME must equal services.jellystat.user.
+         '';
+       }
+       {
+-        assertion = !cfg.database.createLocally -> cfg.secretFiles.POSTGRES_PASSWORD != null;
++        assertion = !cfg.database.createLocally -> cfg.secretFiles.DB_PASSWORD != null;
+         message = ''
+-          services.jellystat.secretFiles.POSTGRES_PASSWORD must be set when
++          services.jellystat.secretFiles.DB_PASSWORD must be set when
+           services.jellystat.database.createLocally is disabled.
+         '';
+       }
++      {
++        assertion = usedV1Variables == [ ];
++        message = ''
++          Jellystat v2 no longer reads these Jellystat v1 variables, set in services.jellystat.settings or services.jellystat.secretFiles:
++          ${lib.concatMapStrings (name: "\n  - ${name}: use ${v1Variables.${name}}") usedV1Variables}
++
++          See the Jellystat section of the NixOS manual for migrating from v1.
++        '';
++      }
+     ];
+ 
++    warnings = lib.optional (lib.versionOlder config.system.stateVersion "27.05" && !databaseNameSet) ''
++      services.jellystat now runs Jellystat v2, a rewrite that needs a new database. It uses the local database `${cfg.settings.DB_NAME}`, and leaves a Jellystat v1 database `jellystat` untouched. Only the watch history carries over from v1, by restoring a v1 backup in v2: see the Jellystat section of the NixOS manual.
++
++      Set services.jellystat.settings.DB_NAME to silence this warning.
++    '';
++
+     services.jellystat.settings = lib.mapAttrs (_: lib.mkDefault) {
+-      JS_BACKUP_DIR = "${cfg.dataDir}/backups";
+-      JS_ENV_DIR = "${cfg.dataDir}/env";
++      ASPNETCORE_URLS = "http://${cfg.listenAddress}:${toString cfg.port}";
+     };
+ 
+     users = {
+@@ -208,7 +255,6 @@ in
+         [
+           cfg.dataDir
+           "${cfg.dataDir}/backups"
+-          "${cfg.dataDir}/env"
+         ]
+         (_: {
+           d = {
+@@ -218,19 +264,19 @@ in
+         })
+     );
+ 
+-    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.settings.JS_PORT ];
++    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
+ 
+     services.postgresql = lib.mkIf cfg.database.createLocally {
+       enable = true;
+-      ensureDatabases = [ cfg.settings.POSTGRES_DB ];
+-      ensureUsers = [
+-        {
+-          name = cfg.settings.POSTGRES_USER;
+-          ensureDBOwnership = true;
+-        }
+-      ];
++      ensureDatabases = [ cfg.settings.DB_NAME ];
++      ensureUsers = [ { name = cfg.settings.DB_USERNAME; } ];
+     };
+ 
++    # ensureDBOwnership only works when the database and user share a name.
++    systemd.services.postgresql-setup.postStart = lib.mkIf cfg.database.createLocally ''
++      psql -tAc ${lib.escapeShellArg ''ALTER DATABASE "${cfg.settings.DB_NAME}" OWNER TO "${cfg.settings.DB_USERNAME}"''}
++    '';
++
+     systemd.services.jellystat = {
+       description = "Jellystat service";
+       wantedBy = [ "multi-user.target" ];
+@@ -238,16 +284,33 @@ in
+       requires = lib.optional cfg.database.createLocally "postgresql.target";
+       wants = [ "network-online.target" ];
+ 
+-      # Jellystat refuses to start when POSTGRES_PASSWORD is undefined, even
+-      # though peer authentication does not use it.
++      # Jellystat refuses to start when DB_PASSWORD is undefined, even though
++      # peer authentication does not use it.
+       environment =
+-        lib.optionalAttrs (cfg.secretFiles.POSTGRES_PASSWORD == null) { POSTGRES_PASSWORD = ""; }
+-        // lib.mapAttrs (_: toEnvValue) cfg.settings;
++        lib.optionalAttrs (cfg.secretFiles.DB_PASSWORD == null) { DB_PASSWORD = ""; }
++        // lib.mapAttrs (_: toEnvValue) cfg.settings
++        // {
++          JS_BACKUP_DIR = "${cfg.dataDir}/backups";
++          # ASP.NET Core keeps its data protection keys below $HOME.
++          HOME = cfg.dataDir;
++        };
+ 
+       script = ''
+         ${lib.concatMapStrings (name: ''
+           export ${name}="$(< "$CREDENTIALS_DIRECTORY/${name}")"
+         '') (lib.attrNames secretFiles)}
++      ''
++      + lib.optionalString cfg.database.createLocally ''
++        # Jellystat v2 would run its migrations on top of a Jellystat v1 database.
++        if [ -n "$(${lib.getExe' config.services.postgresql.package "psql"} \
++          -h ${lib.escapeShellArg cfg.settings.DB_HOST} -p ${toString cfg.settings.DB_PORT} \
++          -d ${lib.escapeShellArg cfg.settings.DB_NAME} \
++          -tAc "SELECT to_regclass('public.jf_playback_activity')")" ]; then
++          echo "Database ${cfg.settings.DB_NAME} belongs to Jellystat v1. Set services.jellystat.settings.DB_NAME to a new database; see the Jellystat section of the NixOS manual." >&2
++          exit 1
++        fi
++      ''
++      + ''
+         exec ${lib.getExe cfg.package}
+       '';
+ 
+@@ -255,12 +318,10 @@ in
+         Type = "simple";
+         User = cfg.user;
+         Group = cfg.group;
+-        WorkingDirectory = "${cfg.package}/share/jellystat/backend";
+         LoadCredential = lib.mapAttrsToList (name: file: "${name}:${file}") secretFiles;
+         StateDirectory = lib.mkIf useStateDirectory [
+           stateDir
+           "${stateDir}/backups"
+-          "${stateDir}/env"
+         ];
+         StateDirectoryMode = ":0750";
+         Restart = "always";
+diff --git a/nixos/tests/jellystat.nix b/nixos/tests/jellystat.nix
+index c8bbb47acfcc..3f1d4112c2bc 100644
+--- a/nixos/tests/jellystat.nix
++++ b/nixos/tests/jellystat.nix
+@@ -1,4 +1,7 @@
+ { lib, pkgs, ... }:
++let
++  uiTag = lib.last (lib.splitString "-" pkgs.jellystat.ui.version);
++in
+ {
+   name = "jellystat";
+   meta.maintainers = with lib.maintainers; [ mistyttm ];
+@@ -8,14 +11,17 @@
+       common = {
+         services.jellystat = {
+           enable = true;
+-          secretFiles.JWT_SECRET = pkgs.writeText "jellystat-jwt" "test-jwt-secret";
++          secretFiles.JWT_KEY = pkgs.writeText "jellystat-jwt" "test-jwt-key-that-is-at-least-32-characters";
+         };
++        # The service is slow to start under emulation.
++        virtualisation.memorySize = 2048;
+       };
+     in
+     {
+       machine = common;
+       customDataDir = lib.recursiveUpdate common {
+         services.jellystat.dataDir = "/srv/jellystat";
++        system.stateVersion = "26.11";
+       };
+     };
+ 
+@@ -28,43 +34,60 @@
+ 
+     with subtest("state directories are created"):
+         machine.succeed("test -d /var/lib/jellystat/backups")
+-        machine.succeed("test -d /var/lib/jellystat/env")
+ 
+     with subtest("database is reachable over the socket"):
+-        config = json.loads(machine.wait_until_succeeds(
+-            "curl --fail -s http://localhost:3000/auth/isConfigured"
++        info = json.loads(machine.wait_until_succeeds(
++            "curl --fail -s http://localhost:3000/System/Info"
+         ))
+-        assert config["state"] == 0, f"unexpected state: {config}"
++        assert info["state"] == "Unconfigured", f"unexpected state: {info}"
++        assert info["uiTag"] == "${uiTag}", f"unexpected UI tag: {info}"
++
++    with subtest("UI is served"):
++        machine.succeed("curl --fail -s http://localhost:3000/ | grep -i '<html'")
+ 
+     with subtest("protected API rejects unauthenticated requests"):
+         machine.succeed(
+-            "test $(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/api/getconfig) = 401"
++            "test $(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/Api/Version) = 401"
+         )
+ 
+     with subtest("first user can be created and log in"):
+         creds = json.dumps({"username": "admin", "password": "admin"})
+         machine.succeed(
+             f"curl --fail -s -H 'Content-Type: application/json' -d '{creds}' "
+-            "http://localhost:3000/auth/createuser"
++            "http://localhost:3000/Auth/CreateUser"
+         )
+-        # Signing the token requires JWT_SECRET from LoadCredential.
++        # Signing the token requires JWT_KEY from LoadCredential.
+         token = json.loads(machine.succeed(
+             f"curl --fail -s -H 'Content-Type: application/json' -d '{creds}' "
+-            "http://localhost:3000/auth/login"
++            "http://localhost:3000/Auth/Login"
+         ))["token"]
+         assert token, "login returned no token"
+ 
+-    with subtest("authenticated API request succeeds"):
+-        config = json.loads(machine.succeed(
++    with subtest("updates are never offered"):
++        version = json.loads(machine.succeed(
+             f"curl --fail -s -H 'Authorization: Bearer {token}' "
+-            "http://localhost:3000/api/getconfig"
++            "http://localhost:3000/Api/CheckForUpdates -X POST"
+         ))
+-        assert config["APP_USER"] == "admin", f"unexpected config: {config}"
++        assert not version["uiHasUpdate"], f"unexpected UI update: {version}"
++        assert not version["apiHasUpdate"], f"unexpected API update: {version}"
++
++    with subtest("refuses to start on a Jellystat v1 database"):
++        machine.succeed(
++            "runuser -u postgres -- psql -d jellystat -c 'CREATE TABLE jf_playback_activity ()'"
++        )
++        machine.systemctl("restart jellystat.service")
++        machine.wait_until_succeeds(
++            "journalctl -u jellystat.service | grep 'belongs to Jellystat v1'"
++        )
+ 
+-    with subtest("custom dataDir is created"):
++    with subtest("custom dataDir and pre-27.05 database name"):
+         customDataDir.wait_for_unit("jellystat.service")
+         customDataDir.wait_for_open_port(3000)
+-        for d in ["/srv/jellystat/backups", "/srv/jellystat/env"]:
+-            customDataDir.succeed(f"test \"$(stat -c %U:%G {d})\" = jellystat:jellystat")
++        customDataDir.succeed("test \"$(stat -c %U:%G /srv/jellystat/backups)\" = jellystat:jellystat")
++        customDataDir.wait_until_succeeds("curl --fail -s http://localhost:3000/System/Info")
++        owner = customDataDir.succeed(
++            "runuser -u postgres -- psql -tAc \"SELECT pg_get_userbyid(datdba) FROM pg_database WHERE datname = 'jellystat_v2'\""
++        ).strip()
++        assert owner == "jellystat", f"unexpected owner of jellystat_v2: {owner!r}"
    '';
- 
--  nativeBuildInputs = [ makeWrapper ];
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/share/jellystat $out/bin
--    cp -r . $out/share/jellystat/
--
--    makeWrapper ${nodejs_24}/bin/node $out/bin/jellystat \
--      --chdir $out/share/jellystat \
--      --add-flags $out/share/jellystat/backend/server.js
--
--    runHook postInstall
-+  postFixup = ''
-+    mv $out/bin/Jellystat-API-Core $out/bin/jellystat
-   '';
- 
-   passthru = {
-+    ui = jellystat-ui;
-     updateScript = nix-update-script { };
-     tests = { inherit (nixosTests) jellystat; };
-   };
- 
--  meta = with lib; {
--    description = "Jellystat is a free and open source Statistics App for Jellyfin";
--    homepage = "https://github.com/CyferShepard/Jellystat";
--    license = licenses.mit;
--    maintainers = with maintainers; [ mistyttm ];
-+  meta = {
-+    description = "Statistics app for Jellyfin and Emby";
-+    homepage = "https://github.com/JellyStat/Jellystat";
-+    changelog = "https://github.com/JellyStat/JellyStat-API-Core/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ mistyttm ];
-     mainProgram = "jellystat";
--    platforms = platforms.all;
-+    platforms = lib.platforms.linux;
-   };
- })
+ }
