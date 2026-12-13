@@ -1,17 +1,17 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/3]_syncthingtray:_2.1.7_=E2=86=92_2.1.10?=
-Date: Sun, 13 Dec 2026 15:20:54 +0000
-Message-ID: <601889.c7674901181@nixpkgs.nixlore.dev>
+Date: Sun, 13 Dec 2026 15:29:40 +0000
+Message-ID: <601889.c7675036348@nixpkgs.nixlore.dev>
 In-Reply-To: <601889@nixpkgs.nixlore.dev>
 References: <601889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601889#issuecomment-7674901181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601889#issuecomment-7675036348
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213152054.1AWC02iVPSUy-0UI4iw3neFx8n19okRYRP2gQIi_vxw@z>
+Message-ID: <20261213152940.0Ky7hRsR8lOAL5Xn-2lGtXqlHLGXo3lo5DDzAtZqI1Y@z>
 
 ## :x: `nixpkgs-review` result
 
@@ -22,7 +22,7 @@ Commit: [`0674d00e30b0a122149422ffb33f14c065755f89`](https://github.com/NixOS/ni
 Merge: [`57dbbef58bdec5934a38fc97757464a709046a71`](https://github.com/NixOS/nixpkgs/commit/57dbbef58bdec5934a38fc97757464a709046a71)
 
 Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/49126009255/attempts/1
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/49127536382/attempts/1
 
 ---
 ### `x86_64-linux`
@@ -46,10 +46,10 @@ Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/49126009255/atte
 - syncthingtray
 :white_check_mark: 5 packages built:
 
-- libsForQt5.qtforkawesome
-- libsForQt5.qtutilities
 - kdePackages.qtutilities (qt6Packages.qtutilities)
-- qt6Packages.qtforkawesome (kdePackages.qtforkawesome)
+- kdePackages.qtforkawesome (qt6Packages.qtforkawesome)
+- libsForQt5.qtutilities
+- libsForQt5.qtforkawesome
 - tageditor
 
 ---
