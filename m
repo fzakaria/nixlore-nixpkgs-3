@@ -1,61 +1,35 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meson.setupHook: pass every ninjaFlags element to meson-test-prereq
-Date: Sun, 13 Dec 2026 05:48:38 +0000
-Message-ID: <601707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meson.setupHook: pass every ninjaFlags element to meson-test-prereq
+Date: Sun, 13 Dec 2026 05:48:39 +0000
+Message-ID: <601707.patch.359049312b05@nixpkgs.nixlore.dev>
+In-Reply-To: <601707@nixpkgs.nixlore.dev>
+References: <601707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601707/commits/359049312b057affaa31b7f94197179a6c72794e
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213054838.cm6lWoh9UZD_2TdI3PBbI2Wohv8KiLu7hes6QqdC3a8@z>
 
-`mesonCheckPhase` runs `TERM=dumb ninja -j"$buildCores" $ninjaFlags "${ninjaFlagsArray[@]}" meson-test-prereq`.  Under `__structuredAttrs` `$ninjaFlags` expands to the first element only.  The SA consumers that set `ninjaFlags` today (lix, xtb) have one element, so nothing is lost now.
-
-This builds the argument list with `concatTo`, as `ninjaBuildPhase` does.
-
-`ninja` argv, replayed for lix with `ninjaFlags = [ "-v" "-k0" ]`:
-```
-before: <ninja> <-j8> <-v> <meson-test-prereq>
-after:  <ninja> <-j8> <-v> <-k0> <meson-test-prereq>
-```
-Mass rebuild (glib, systemd, lix, and hello on aarch64-darwin change), so the target is staging.  Not built.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: T3 Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601707
-base-commit: d3b65c19544d16a120abf7f32d45e011c8d34495
+ pkgs/by-name/me/meson/setup-hook.sh | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/me/meson/setup-hook.sh b/pkgs/by-name/me/meson/setup-hook.sh
+index 6548008d6662..75905357d0e8 100644
+--- a/pkgs/by-name/me/meson/setup-hook.sh
++++ b/pkgs/by-name/me/meson/setup-hook.sh
+@@ -75,7 +75,10 @@ mesonCheckPhase() {
+         buildCores="$NIX_BUILD_CORES"
+     fi
+ 
+-    TERM=dumb ninja -j"$buildCores" $ninjaFlags "${ninjaFlagsArray[@]}" meson-test-prereq
++    local -a prereqFlagsArray=("-j$buildCores")
++    concatTo prereqFlagsArray ninjaFlags ninjaFlagsArray
++
++    TERM=dumb ninja "${prereqFlagsArray[@]}" meson-test-prereq
+ 
+     # Parallel checking is enabled by default.
+     local testCores=1
