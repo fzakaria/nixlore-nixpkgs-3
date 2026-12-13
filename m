@@ -1,47 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homepage-dashboard: 2.9.1 -> 2.10.0
-Date: Mon, 14 Dec 2026 10:27:51 +0000
-Message-ID: <602267.patch.d3d60fa267b5@nixpkgs.nixlore.dev>
-In-Reply-To: <602267@nixpkgs.nixlore.dev>
-References: <602267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] claws-mail: pass python packages to buildPythonPath
+Date: Sun, 13 Dec 2026 05:27:21 +0000
+Message-ID: <601697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602267/commits/d3d60fa267b531f63d2b666eed4a13109ab886ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601697
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213052721.Wmcq1RaPKrcqADdyWdiBJxJ2vfql3dCl8vw6-kghYvE@z>
+
+`preFixup` runs `buildPythonPath "$out $pythonPkgs"`.  Since 553ad198c200 (#113663), `pythonPkgs` is a Nix `let` binding, so the shell variable `$pythonPkgs` is unset, and `$out` has no `nix-support/propagated-build-inputs`.  buildPythonPath finds nothing and the wrapper sets no `PYTHONPATH`, so the python plugin (`python.so`) cannot import `gi` (pygobject3).
+
+This interpolates the list: `buildPythonPath "$out ${toString pythonPkgs}"`.
+
+Before (cache.nixos.org output):
+```
+$ grep -c PYTHONPATH bin/claws-mail
+0
+```
+After (x86_64-linux, local build), `bin/claws-mail` exports:
+```
+PYTHONPATH='/nix/store/c2z0q783s80x8h9nz49la18xacx7sbp4-python3.14-pygobject-3.58.1/lib/python3.14/site-packages'$PYTHONPATH
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/ho/homepage-dashboard/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ho/homepage-dashboard/package.nix b/pkgs/by-name/ho/homepage-dashboard/package.nix
-index b743f79b7e8d..a5b1907dc7af 100644
---- a/pkgs/by-name/ho/homepage-dashboard/package.nix
-+++ b/pkgs/by-name/ho/homepage-dashboard/package.nix
-@@ -31,13 +31,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "homepage-dashboard";
--  version = "2.9.1";
-+  version = "2.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "gethomepage";
-     repo = "homepage";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-X2paP7G3QWNjm7Sml1k1LAmgPUkt+D5X9vx8Mg5Krt0=";
-+    hash = "sha256-pezu9krkiHiOqU0eXft4y0eJAFoR1jYWOeZ6FbkNEHI=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-IyfEPq5fDFTu8Fmg1nL6+Ap1I/ugiyxNGYNxgVdu9DQ=";
-+    hash = "sha256-HxBqjzHqBPO7ERr5F5s2iyPZkan0yHivERQd9KqYo1k=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/601697
+base-commit: 309b2df116a8079b5b77024e1e31d624eec86da3
