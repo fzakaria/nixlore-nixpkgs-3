@@ -1,40 +1,44 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "beviu" <contact@beviu.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.opentype-sanitizer: rename from ots-python, 9.1.0 -> 9.2.0
-Date: Tue, 15 Dec 2026 22:51:38 +0000
-Message-ID: <602982.c7752497623@nixpkgs.nixlore.dev>
-In-Reply-To: <602982@nixpkgs.nixlore.dev>
-References: <602982@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] bcachefs-tools: substitute absolute path to libsystemd.so.0 in dlopen
+Date: Sun, 13 Dec 2026 15:54:49 +0000
+Message-ID: <601905.patch.5b8f1079c92a@nixpkgs.nixlore.dev>
+In-Reply-To: <601905@nixpkgs.nixlore.dev>
+References: <601905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602982#issuecomment-7752497623
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905/commits/5b8f1079c92a81b22bf27214d5442799d4278e4b
+X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 602982`
-Commit: `a7f247f0be8b442d9777df36203c6a7a1cdd6217`
-
+systemd is used here instead of systemdLibs because a later commit will
+also need to reference its systemd-ask-password executable.
 ---
-### `x86_64-linux`
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-  ⏩ 2 packages present in ofBorg's evaluation, but not found in the checkout:
-
-- python314Packages.ots-python
-- python315Packages.ots-python
-
-  ✅ 9 packages built:
-
-- bricolage-grotesque
-- gftools (python314Packages.gftools)
-- karakeep
-- python314Packages.opentype-sanitizer
-- martian-mono
-- jetbrains-mono
-- python315Packages.opentype-sanitizer
-- fontbakery (python314Packages.fontbakery)
-- python314Packages.notobuilder
+diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
+index 81dfb227985b..e1a4ab1b4e23 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/package.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
+@@ -21,6 +21,8 @@
+   rustc,
+   rustPlatform,
+   rust-bindgen,
++  systemd,
++  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
+   jq,
+   makeWrapper,
+   nix-update-script,
+@@ -71,6 +73,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     substituteInPlace src/commands/mount.rs \
+       --replace-fail 'std::process::Command::new("modprobe")' 'std::process::Command::new("${lib.getExe' kmod "modprobe"}")'
++  ''
++  + lib.optionalString systemdSupport ''
++    substituteInPlace src/commands/fusemount.rs \
++      --replace-fail 'c"libsystemd.so.0"' 'c"${lib.getLib systemd}/lib/libsystemd.so.0"'
+   '';
+ 
+   nativeBuildInputs = [
