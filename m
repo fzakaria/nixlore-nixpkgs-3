@@ -1,18 +1,16 @@
-From: "MarkusZoppelt" <MarkusZoppelt@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] anomaly-hex: 3.4.0 -> 3.8.1
-Date: Sun, 13 Dec 2026 10:24:39 +0000
-Message-ID: <595970.r6319243082@nixpkgs.nixlore.dev>
+Date: Sun, 13 Dec 2026 13:48:57 +0000
+Message-ID: <595970.c7673460884@nixpkgs.nixlore.dev>
 In-Reply-To: <595970@nixpkgs.nixlore.dev>
 References: <595970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#pullrequestreview-6319243082
-X-GitHub-Login: MarkusZoppelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595970#issuecomment-7673460884
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213102439.UNHxVgsmERv1gkECqY4aqDcRvD9PBlgcgvqwOba6vG0@z>
+Message-ID: <20261213134857.Cwg3PEyzWb0r_wCEip1wC4q8yHLErwaN7WOLfaKtWUs@z>
 
-Approved.
-
-Reviewed-by: MarkusZoppelt <MarkusZoppelt@users.noreply.github.com>
+Well, I do hope someone with a committer bit will notice this before it goes to 3.9.x 😂
