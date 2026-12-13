@@ -1,16 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "balintbarna" <balintbarna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackfire: 2026.11.1 -> 2026.12.1
-Date: Mon, 14 Dec 2026 14:21:32 +0000
-Message-ID: <601793.c7702105747@nixpkgs.nixlore.dev>
-In-Reply-To: <601793@nixpkgs.nixlore.dev>
-References: <601793@nixpkgs.nixlore.dev>
+Subject: Re: mixxx: crashes when opened
+Date: Sun, 13 Dec 2026 22:09:58 +0000
+Message-ID: <549635.c7681377358@nixpkgs.nixlore.dev>
+In-Reply-To: <549635@nixpkgs.nixlore.dev>
+References: <549635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601793#issuecomment-7702105747
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549635#issuecomment-7681377358
+X-GitHub-Login: balintbarna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213220958.2dMBx2LnIU43i21jPHaKNEFD8cziod3jvmKzUpswhb8@z>
 
-Successfully created backport PR for `release-26.11`:
-- #602339
+I'm getting the same error on
+Mixxx 2.5.6
+channel nixos-26.11.937.dd3cfcafd316
+
+I haven't updated my system in a couple days...
+
+edit: I just tried with fresh sources and installing mixxx from unstable and still getting the same error
