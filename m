@@ -1,15 +1,15 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wrapGNUstepAppsHook: keep every element of gnustepWrapperArgs,wrapGNUstepAppsHook: add every output to the runtime prefixes
-Date: Sun, 13 Dec 2026 22:17:59 +0000
-Message-ID: <602078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv/cygwin: record every build input as a runtime dependency
+Date: Sun, 13 Dec 2026 22:18:05 +0000
+Message-ID: <602079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602079
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213221759.4KcDwfg1bg-LTn423bWlay_DEDG2TotCJKpphMxUdlc@z>
+Message-ID: <20261213221805.WYfuabYl4VWpdKNIGIvnXA-qnXBzx9In3BDdTKc2SIc@z>
 
 
 ## Things done
@@ -17,7 +17,7 @@ Message-ID: <20261213221759.4KcDwfg1bg-LTn423bWlay_DEDG2TotCJKpphMxUdlc@z>
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -47,5 +47,5 @@ Message-ID: <20261213221759.4KcDwfg1bg-LTn423bWlay_DEDG2TotCJKpphMxUdlc@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602078
+GitHub: https://github.com/NixOS/nixpkgs/pull/602079
 base-commit: ac09882257a6a58c2bfafd56225b0185adca5574
