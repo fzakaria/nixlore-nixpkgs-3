@@ -1,28 +1,41 @@
-From: "1Jo1" <1Jo1@users.noreply.github.com>
+From: "dfjay" <dfjay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] workmux init at 0.1.284
-Date: Fri, 04 Dec 2026 13:49:45 +0000
-Message-ID: <597493.c7413432645@nixpkgs.nixlore.dev>
-In-Reply-To: <597493@nixpkgs.nixlore.dev>
-References: <597493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aerospace: 0.21.3-Beta -> 0.22.2-Beta
+Date: Sun, 13 Dec 2026 11:28:19 +0000
+Message-ID: <601806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597493#issuecomment-7413432645
-X-GitHub-Login: 1Jo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601806
+X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204134945.3bNWsVEdM8z3msVrciY-YzuBsV7f2vC_bCFE_fdnisg@z>
+Message-ID: <20261213112819.c7rLqgN3sGHB-0xWWViUKyp8DUhQioS_Df2kpa44y5E@z>
 
-## `nixpkgs-review` result
+Changelog: 
+https://github.com/nikitabobko/AeroSpace/releases/tag/v0.22.0-Beta
+https://github.com/nikitabobko/AeroSpace/releases/tag/v0.22.1-Beta
+https://github.com/nikitabobko/AeroSpace/releases/tag/v0.22.2-Beta
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 597493`
-Commit: `dca3824000b2694358fb68015ea5c4cc42bcc67f`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- workmux
+GitHub: https://github.com/NixOS/nixpkgs/pull/601806
+base-commit: 09dc63daaa2c3f5e96acefafb2203d287b7b958b
