@@ -1,21 +1,52 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patchPpdFilesHook: patch every element of ppdFileCommands
-Date: Sat, 19 Dec 2026 08:06:15 +0000
-Message-ID: <602081.r6422461174@nixpkgs.nixlore.dev>
-In-Reply-To: <602081@nixpkgs.nixlore.dev>
-References: <602081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] jellystat: 1.1.12 -> 2.0.1; jellystat-ui: init at 1.0.0-530981b; nixos/jellystat: update for Jellystat v2
+Date: Sun, 13 Dec 2026 08:04:35 +0000
+Message-ID: <601738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602081#pullrequestreview-6422461174
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601738
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213080435.p5NqKCmTyYatoD9eCrwdFZ-RXUQ4852KFOTA8Hly4jI@z>
 
-Approved.
+Major overhaul of jellystat
 
-I built `pkgs.foomatic-db{,-ppds{,-withNonfreeDb}}` after cherry-picking [the commit](https://github.com/NixOS/nixpkgs/pull/602081/commits/fb6f669a287c6bd104da5a990c3adaa781bf2ea2) onto [recent nixos-unstable](https://github.com/NixOS/nixpkgs/tree/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6).  The result is bit-wise identical with what I get without the commit.  I wholeheartedly approve.
+## Things done
 
-Once this is merged, I'll un-draft [a follow-up](https://github.com/NixOS/nixpkgs/pull/604566) that removes [a workaround](https://github.com/NixOS/nixpkgs/commit/bd69b9f65208031dcc2dd12aae6049673fb646c0) in `pkgs.foomatic-db{,-ppds}` that becomes unnecessary with the pull request at hand.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [X] [Package tests] at `passthru.tests`.
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [X] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [X] Module update: when the change is significant.
 
-Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601738
+base-commit: 870bbd64ce11dc64cfe9699c382a19c081d47fa0
