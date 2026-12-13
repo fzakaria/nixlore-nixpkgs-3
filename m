@@ -1,15 +1,15 @@
 From: "lepinx" <lepinx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.filelock: 4.2.6 -> 4.3.3 (#599549)
-Date: Sun, 13 Dec 2026 23:21:45 +0000
-Message-ID: <602114.patch.4fd27cbf2e30@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python3Packages.httpx2: 2.16.2 -> 2.18.1 (#599541)
+Date: Sun, 13 Dec 2026 23:21:46 +0000
+Message-ID: <602114.patch.727eca9bb3a4@nixpkgs.nixlore.dev>
 In-Reply-To: <602114@nixpkgs.nixlore.dev>
 References: <602114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602114/commits/4fd27cbf2e30b6d0be2a82546ece0f801d7dd864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602114/commits/727eca9bb3a43a861aba1a3baeac7ca7d4a3aa2a
 X-GitHub-Login: lepinx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4fd27cbf2e30b6d0be2a82546ece0f801d7dd864 is a merge and has no patch of its own.]
+[nixlore: commit 727eca9bb3a43a861aba1a3baeac7ca7d4a3aa2a is a merge and has no patch of its own.]
