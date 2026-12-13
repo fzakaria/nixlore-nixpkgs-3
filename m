@@ -1,32 +1,36 @@
 From: "beviu" <contact@beviu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] bcachefs-tools: enable __structuredAttrs and strictDeps
-Date: Sun, 13 Dec 2026 15:54:57 +0000
-Message-ID: <601905.patch.6c1915dba7d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] bcachefs-tools: stop manually stripping the module
+Date: Sun, 13 Dec 2026 15:54:58 +0000
+Message-ID: <601905.patch.3c1e84828280@nixpkgs.nixlore.dev>
 In-Reply-To: <601905@nixpkgs.nixlore.dev>
 References: <601905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905/commits/6c1915dba7d3d3bc7b04ddd4b85963cc47cdde24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905/commits/3c1e848282809af5e26d3f2dba29fb5b89894f66
 X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is already done by INSTALL_MOD_STRIP=1 included in
+kernelModuleMakeFlags.
 ---
- pkgs/by-name/bc/bcachefs-tools/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/bc/bcachefs-tools/kernel-module.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 362965465634..f0eaae5b622e 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -28,6 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "bcachefs-tools";
-   version = "1.40.1";
+diff --git a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
+index 1d392d30396e..c735b0d20418 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
+@@ -26,11 +26,6 @@ stdenv.mkDerivation {
+     "KRUSTFLAGS=--remap-path-prefix=${rustPlatform.rustLibSrc}/=/rust-lib-src/"
+   ];
  
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
+-  # Modules are installed compressed, so the generic strip hooks skip them.
+-  # Strip before compression, like ZFS kernel module does.
+-  postBuild = ''
+-    find . -name '*.ko' -print0 | xargs -0 -P$NIX_BUILD_CORES ${stdenv.cc.targetPrefix}strip --strip-debug
+-  '';
+ 
+   installPhase = ''
+     runHook preInstall
