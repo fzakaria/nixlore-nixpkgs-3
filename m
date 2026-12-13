@@ -1,15 +1,15 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] importNpmLock.npmConfigHook: pass every element of npm flag lists
-Date: Sun, 13 Dec 2026 22:18:36 +0000
-Message-ID: <602085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tcl: keep every element of tclWrapperArgs
+Date: Sun, 13 Dec 2026 22:18:41 +0000
+Message-ID: <602086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602086
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213221836.M8FVRiy6D8MoHWeu4jX8csi3CUk7Rz33Welb-QjUhsI@z>
+Message-ID: <20261213221841.9lFIo2t5yOjgFPFeeKPAOuIYRkcqfDKewZE9mfu7XV8@z>
 
 
 ## Things done
@@ -17,7 +17,7 @@ Message-ID: <20261213221836.M8FVRiy6D8MoHWeu4jX8csi3CUk7Rz33Welb-QjUhsI@z>
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -47,5 +47,5 @@ Message-ID: <20261213221836.M8FVRiy6D8MoHWeu4jX8csi3CUk7Rz33Welb-QjUhsI@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602085
-base-commit: ac09882257a6a58c2bfafd56225b0185adca5574
+GitHub: https://github.com/NixOS/nixpkgs/pull/602086
+base-commit: ba9df61e61eb6c305cb3cbb6d421d428e65ae7e8
