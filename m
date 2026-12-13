@@ -1,31 +1,42 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "dfjay" <dfjay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koffan: 2.17.0 -> 2.20.0
-Date: Sat, 05 Dec 2026 11:31:56 +0000
-Message-ID: <597808.c7437250005@nixpkgs.nixlore.dev>
-In-Reply-To: <597808@nixpkgs.nixlore.dev>
-References: <597808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] svelte-language-server: 0.18.8 -> 0.19.0
+Date: Sun, 13 Dec 2026 12:00:23 +0000
+Message-ID: <601814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597808#issuecomment-7437250005
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601814
+X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205113156.NUIg1WQHRRbf7zQ0DuqYLw25Fds9CVZHBjJ27Y4GZEI@z>
+Message-ID: <20261213120023.mS682E0urogu346XiVdq-7Fh0Tu90GKMg8dMcDb-gM8@z>
 
-## :x: `nixpkgs-review` result
+Changelog: https://github.com/sveltejs/language-tools/releases/tag/svelte-language-server%400.19.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
+The package builds successfully, but svelteserver fails at startup with: Cannot find module 'svelte/compiler'.
 
-Command: `nixpkgs-review pr 597808`
-Commit: [`1e0da9efab55220ccdfa6bfcfe1859dd67df4fee`](https://github.com/NixOS/nixpkgs/commit/1e0da9efab55220ccdfa6bfcfe1859dd67df4fee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e0da9efab55220ccdfa6bfcfe1859dd67df4fee..pull/597808/head))
-Merge: [`61609645893b353f3f31390d28787690c45ceecb`](https://github.com/NixOS/nixpkgs/commit/61609645893b353f3f31390d28787690c45ceecb)
+Tested on aarch64-darwin with both Svelte 4 and 5 projects.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/47514352253/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- koffan
+GitHub: https://github.com/NixOS/nixpkgs/pull/601814
+base-commit: 74c0a847f19c5ee611ef607db2bb680692362861
