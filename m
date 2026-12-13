@@ -1,42 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] panicparse: 2.5.0 -> 2.6.0
-Date: Fri, 01 Jan 2027 22:41:10 +0000
-Message-ID: <610310.c8292710348@nixpkgs.nixlore.dev>
-In-Reply-To: <610310@nixpkgs.nixlore.dev>
-References: <610310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libaacs: 0.11.1 -> 0.12.0
+Date: Sun, 13 Dec 2026 07:48:11 +0000
+Message-ID: <601732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610310#issuecomment-8292710348
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601732
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213074811.uopI2hvghNuG4y7CKYz4qNRdqRupdFZFFtTokOcTyaA@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Bump, clean up, fix static linking, add tests and adopt
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`248a013`](https://github.com/Defelo/nixpkgs-review-gha/commit/248a013a1e60cb18f6897786390361906cec2404))
+Changelog: https://code.videolan.org/videolan/libaacs/-/blob/0.12.0/ChangeLog
 
-Command: `nixpkgs-review pr 610310`
-Commit: [`a398c09672e40f063a79b862fa64755ad491867d`](https://github.com/NixOS/nixpkgs/commit/a398c09672e40f063a79b862fa64755ad491867d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a398c09672e40f063a79b862fa64755ad491867d..pull/610310/head))
-Merge: [`954e9f43fbb5c7f30b7777d46955ec6bd33c2501`](https://github.com/NixOS/nixpkgs/commit/954e9f43fbb5c7f30b7777d46955ec6bd33c2501)
+## Things done
 
-Triggered by @kamadorueda (47480384)
-Logs: https://github.com/kamadorueda/nixpkgs-review-gha/actions/runs/53210456124/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- panicparse
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- panicparse
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- panicparse
+GitHub: https://github.com/NixOS/nixpkgs/pull/601732
+base-commit: f6993b3cf00fa1530b89f04d8f0a27998c535929
