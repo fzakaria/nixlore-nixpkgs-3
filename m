@@ -1,28 +1,32 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] matrix-nexus: init at 1.1.4, nixos/matrix-nexus: init module
-Date: Tue, 01 Dec 2026 05:05:24 +0000
-Message-ID: <589765.rc4749539275@nixpkgs.nixlore.dev>
+Date: Sun, 13 Dec 2026 00:40:27 +0000
+Message-ID: <589765.rc4901494120@nixpkgs.nixlore.dev>
 In-Reply-To: <589765.patch.241dfeee1d6a@nixpkgs.nixlore.dev>
 References: <589765@nixpkgs.nixlore.dev> <589765.patch.241dfeee1d6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589765#discussion_r4749539275
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589765#discussion_r4901494120
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201050524.CE5BcIEw9wQjUbZEJy-p-VfJoigMnuPXnxCWY-RJEwA@z>
+Message-ID: <20261213004027.-AsNJdCb_4Nf16YkJQM9UmZUC2i3Pk8ZKOBD1KliJ6U@z>
 
-> diff --git a/pkgs/by-name/ma/matrix-nexus/package.nix b/pkgs/by-name/ma/matrix-nexus/package.nix
-> @@ -0,0 +1,93 @@
+> diff --git a/pkgs/by-name/ma/matrix-nexus/wrap-pkg-config.nix b/pkgs/by-name/ma/matrix-nexus/wrap-pkg-config.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +
-> +  nativeBuildInputs = [
-> +    # flutter build hooks lose PKG_CONFIG_PATH, so we wrap pkg-config to allow access to native
-> +    # libraries like libxi and libx11. this was fixed upstream, and is temporary until it makes
-> +    # its way to buildFlutterApplication:
-> +    # https://github.com/dart-lang/native/commit/18386375888e370851e2f8851a2d7ca84273d6f5
-> +    (callPackage ./wrap-pkg-config.nix { })
+> +    gtk3
+> +    libx11
+> +    libxi
 > +  ];
+> +
+> +  installPhase = ''
+> +    makeWrapper ${pkg-config-unwrapped}/bin/pkg-config $out/bin/pkg-config \
+> +      --prefix PKG_CONFIG_PATH : "$PKG_CONFIG_PATH"
 
-Try dropping in favor of `export PATH=${callPackage ./wrap-pkg-config.nix { }}/bin:$PATH` at the top of `preBuild`, should fix failure.
+This is broken in the cross-compilation case, should be:
+```suggestion
+      --prefix PKG_CONFIG_PATH : "$PKG_CONFIG_PATH_${pkg-config.suffixSalt}"
+```
+I have no idea how well flutter supports cross-comp, so non-blocking.
