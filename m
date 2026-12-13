@@ -1,17 +1,17 @@
 From: "NikoPit" <NikoPit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strata-cli: init at 0.2.30
-Date: Sun, 13 Dec 2026 12:07:09 +0000
-Message-ID: <601818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] strata-desktop: init at 0.2.30
+Date: Sun, 13 Dec 2026 12:07:12 +0000
+Message-ID: <601819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601819
 X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213120709.xuarcpModFcYd8ZHmprXrx-lu4mUNGjMEJHzyujj29w@z>
+Message-ID: <20261213120712.2iHR-j3JeGsLLZZsNAwCDhYt2J8W3niwRyniUeNjm0Y@z>
 
-Packaged cli version of [strata](https://github.com/Niko1221/Strata).
+Packaged desktop version of [strata](https://github.com/Niko1221/Strata).
 
 ## Things done
 
@@ -22,7 +22,7 @@ Packaged cli version of [strata](https://github.com/Niko1221/Strata).
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -48,5 +48,5 @@ Packaged cli version of [strata](https://github.com/Niko1221/Strata).
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601818
+GitHub: https://github.com/NixOS/nixpkgs/pull/601819
 base-commit: 25a9d3056d73f904ee8671109fcf30ee39005429
