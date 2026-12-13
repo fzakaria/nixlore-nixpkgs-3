@@ -1,15 +1,15 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octave: write every element of requiredOctavePackages
-Date: Sun, 13 Dec 2026 22:17:54 +0000
-Message-ID: <602077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wrapGNUstepAppsHook: keep every element of gnustepWrapperArgs,wrapGNUstepAppsHook: add every output to the runtime prefixes
+Date: Sun, 13 Dec 2026 22:17:59 +0000
+Message-ID: <602078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602078
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213221754.CDzZGTLxmaH8O8wgycuRZLJCOridyvehAgOyHW_ZaIA@z>
+Message-ID: <20261213221759.4KcDwfg1bg-LTn423bWlay_DEDG2TotCJKpphMxUdlc@z>
 
 
 ## Things done
@@ -47,5 +47,5 @@ Message-ID: <20261213221754.CDzZGTLxmaH8O8wgycuRZLJCOridyvehAgOyHW_ZaIA@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602077
+GitHub: https://github.com/NixOS/nixpkgs/pull/602078
 base-commit: ac09882257a6a58c2bfafd56225b0185adca5574
