@@ -1,32 +1,52 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty: add x11Support and waylandSupport flags
-Date: Wed, 28 Oct 2026 04:46:23 +0000
-Message-ID: <578365.rc4396965514@nixpkgs.nixlore.dev>
-In-Reply-To: <578365.patch.2c363469ae7c@nixpkgs.nixlore.dev>
-References: <578365@nixpkgs.nixlore.dev> <578365.patch.2c363469ae7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clash-rs: 0.12.0 -> 0.12.2
+Date: Sun, 13 Dec 2026 01:32:25 +0000
+Message-ID: <601629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578365#discussion_r4396965514
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601629
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261028044623.7Ffy9zImoyFMikEcZJVXrtD2djcnR7XUfF3wu4fgH8Y@z>
+Message-ID: <20261213013225.w4JCM_T1xSSv8QaoiY0CTtYq1yQmISAb2SqUbw9sdXw@z>
 
-> diff --git a/pkgs/by-name/al/alacritty/package.nix b/pkgs/by-name/al/alacritty/package.nix
-> @@ -87,6 +97,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
->  
->    buildInputs = rpathLibs;
->  
-> +  buildFeatures =
-> +    [ ] ++ [ (lib.optionals waylandSupport "wayland") ] ++ [ (lib.optionals x11Support "x11") ];
+AI-disclosure: Implemented with the Pi agent using Inkling 2 Small.
 
-The empty list at the beginning is not necessary. Also the list surrounding each of the options are not necessary either. And since you are only wrapping a single value you can use lib.optional instead of lib optionals. 
+## Things done
 
-So:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-```
-buildFeatures =
-  (lib.optional waylandSupport "wayland")
-  ++ (lib.optional x11Support "x11");
-```
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601629
+base-commit: dab4bb3309c761dbe4c8fec6626053983fe8159c
