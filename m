@@ -1,88 +1,73 @@
-From: "C0D3-M4513R" <C0D3-M4513R@users.noreply.github.com>
+From: "C0D3 M4513R" <28912031+C0D3-M4513R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitfocus-companion: more customisation over LD_LIBRARY_PATH
-Date: Sun, 13 Dec 2026 01:38:18 +0000
-Message-ID: <601630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitfocus-companion: more customisation over LD_LIBRARY_PATH
+Date: Sun, 13 Dec 2026 01:38:19 +0000
+Message-ID: <601630.patch.2c88222c0f55@nixpkgs.nixlore.dev>
+In-Reply-To: <601630@nixpkgs.nixlore.dev>
+References: <601630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601630/commits/2c88222c0f553d8dae6efe969ff49bdfd0a8343c
 X-GitHub-Login: C0D3-M4513R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213013818.hC1wylaficX23KDCCUvq99Q-PJphgz9f88vZ_x5GvRY@z>
 
-This commit makes the LD_LIBRARY_PATH user customisable, via overrides. This also changes the LD_LIBRARY_PATH in the wrapper to add onto it, instead of completely replacing LD_LIBRARY_PATH.
+This commit makes the LD_LIBRARY_PATH user customisable, via overrides.
+This also changes the LD_LIBRARY_PATH in the wrapper to add onto it, instead of completely replacing LD_LIBRARY_PATH.
 
-This change is necessary, as some modules require certain system-libraries to exist in order to function. An example of this is the surface-midi module, which require alsa.
-I am also working on updating the pulseaudio-server module, which requires pulseaudio.
-Furthermore I have created a pipewire-server module, which requires pipewire.
-
-This pr DOES NOT add all those libs. Instead it just provides a way for users to add libs via overrides, as there might be many more modules, which require libraries and it is unclear how many users would be using those modules in the first place.
-
-supersedes: #591916
-
-@Tiebe What do you think of this?
-
-https://github.com/NixOS/nixpkgs/pull/591916#pullrequestreview-6015995946
-
-Confirmed working via home-manager:
-```nix
-{config, lib, pkgs, nixpkgs-companion, ...}:
-
-let 
- companion = nixpkgs-companion.pkgs.bitfocus-companion.override (previous: {
-    moduleLibraries = (previous.moduleLibraries or []) ++ [
-      pkgs.udev
-      pkgs.libusb1
-      pkgs.alsa-lib
-      pkgs.libpulseaudio
-      pkgs.pipewire
-    ];
-  });
-
-in
-{
-  systemd.user.services.companion = {
-    Service = {
-      ExecStart = "${lib.getExe companion} --extra-module-path ${config.home.homeDirectory}/Projects/Companion/dev-modules";
-    };
-  };
-}
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: C0D3 M4513R <28912031+C0D3-M4513R@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601630
-base-commit: c3354dd00a558fb1d91e90f8c5a40be3a3876cff
+ pkgs/by-name/bi/bitfocus-companion/package.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bitfocus-companion/package.nix b/pkgs/by-name/bi/bitfocus-companion/package.nix
+index 964635cf4bb6..d80b099caea8 100644
+--- a/pkgs/by-name/bi/bitfocus-companion/package.nix
++++ b/pkgs/by-name/bi/bitfocus-companion/package.nix
+@@ -11,6 +11,9 @@
+   libusb1,
+   electron,
+   makeWrapper,
++  nix-update-script,
++
++  moduleLibraries ? [ ],
+ }:
+ 
+ let
+@@ -24,6 +27,11 @@ let
+     }
+   ) (lib.importJSON ./builtin-surface-modules.json);
+ 
++  defaultLibs = [
++    udev
++    libusb1
++  ];
++
+   selectSystem =
+     attrs:
+     attrs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+@@ -81,10 +89,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    libusb1
+     nodejs_26
+     electron
+-    udev
+   ];
+ 
+   missingHashes = ./missing-hashes.json;
+@@ -140,12 +146,7 @@ stdenv.mkDerivation rec {
+ 
+     makeWrapper ${lib.getExe nodejs_26} $out/bin/bitfocus-companion \
+       --add-flags $out/share/bitfocus-companion/dist/main.js \
+-      --set LD_LIBRARY_PATH "${
+-        lib.makeLibraryPath [
+-          libusb1
+-          udev
+-        ]
+-      }" \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath (moduleLibraries ++ defaultLibs)}" \
+       --set NODE_PATH $out/share/bitfocus-companion/node_modules
+ 
+     runHook postInstall
