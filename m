@@ -1,21 +1,19 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mobile-broadband-provider-info: 20240407 -> 20261111
-Date: Fri, 18 Dec 2026 20:29:34 +0000
-Message-ID: <591847.r6417626177@nixpkgs.nixlore.dev>
-In-Reply-To: <591847@nixpkgs.nixlore.dev>
-References: <591847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.numcodecs: 0.16.5 -> 0.17.1
+Date: Sun, 13 Dec 2026 12:28:15 +0000
+Message-ID: <601825.r6319717449@nixpkgs.nixlore.dev>
+In-Reply-To: <601825@nixpkgs.nixlore.dev>
+References: <601825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591847#pullrequestreview-6417626177
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601825#pullrequestreview-6319717449
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213122815.epM3EUKt9CAEyDfso46cirRAbUGKpyoaCR389gi51es@z>
 
-Approved.
-
-- Diff LGTM
-- Verified that `mobile-broadband-provider-info` builds on all 3 major platforms
-- Verified that `networkmanager` (revdep) builds on `x86_64-linux`
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+The PR's base branch is set to `master`, and this PR causes 537 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
