@@ -1,59 +1,15 @@
 From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lfortran: 0.69.0 -> 0.71.0
-Date: Sun, 13 Dec 2026 15:19:15 +0000
-Message-ID: <601893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lfortran: 0.69.0 -> 0.71.0
+Date: Sun, 13 Dec 2026 15:19:16 +0000
+Message-ID: <601893.patch.28120a67f1a4@nixpkgs.nixlore.dev>
+In-Reply-To: <601893@nixpkgs.nixlore.dev>
+References: <601893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601893/commits/28120a67f1a4304e7be24cd04ab6927961fca105
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213151915.ybEucVQKhreLTBoTxgBQFQH4es5Ne1WKKhBDL1-yTF4@z>
 
-upstream update required manual intervention, namely:
-
-- add lld, which the driver now links statically on Linux.
-- link the Polly static archives with the other LLVM archives; libLLVMLTO.a references getPollyPluginInfo() in nixpkgs' Polly-enabled lLVM.
-- disable test_lld_toolchain_discovery: the built-in LLD expects GCC and glibc in one FHS/Conda-style prefix, not in separate store paths.
-- default LFORTRAN_LINKER to clang, since the built-in LLD cannot discover a Nix toolchain.
-
-upd: includes latest ~0.70.1~ 0.71.0 version
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/601893
-base-commit: aea103d09123d6cf09d3d2ed012f8198e95a04ff
+[nixlore: commit 28120a67f1a4304e7be24cd04ab6927961fca105 is not available, so this message has no patch.]
