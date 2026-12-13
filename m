@@ -1,54 +1,443 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio{,-plugins}: move to by-name
-Date: Sun, 13 Dec 2026 04:49:09 +0000
-Message-ID: <601677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obs-studio{,-plugins}: move to by-name
+Date: Sun, 13 Dec 2026 04:49:10 +0000
+Message-ID: <601677.patch.8e99e6ce3100@nixpkgs.nixlore.dev>
+In-Reply-To: <601677@nixpkgs.nixlore.dev>
+References: <601677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601677/commits/8e99e6ce31008a106cdcde96fd5c371ce9438dd9
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213044909.8pu__mzNRJZ5ZTVceTO1tLilP9bLZhzzXMHncZBEyDc@z>
 
 Move pkgs/applications/video/obs-studio to pkgs/by-name/ob/obs-studio, and the plugins to pkgs/by-name/ob/obs-studio-plugin-set.
 
 obs-studio-plugin-set is a dummy package, like libretroPackages, so the plugin set has its own by-name directory that nixpkgs-merge-bot can attach a team to. It can't be named obs-studio-plugins, as that would clash with the real set, which stays in all-packages.nix along with wrapOBS.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601677
-base-commit: 8d07ca9e9cf54c653aa316c70ca8e9e2252f9ee4
+ .../video/obs-studio/CMakeUserPresets.json    |  18 -
+ pkgs/applications/video/obs-studio/Info.plist |  44 ---
+ pkgs/applications/video/obs-studio/cef.json   |  20 -
+ .../video/obs-studio/darwin-ninja.patch       | 200 ----------
+ .../applications/video/obs-studio/default.nix | 365 -----------------
+ .../applications/video/obs-studio/plugins.nix |   8 -
+ .../advanced-scene-switcher/package.nix       | 104 -----
+ .../plugins/distroav/hardcode-ndi-path.patch  |  25 --
+ .../obs-studio/plugins/distroav/package.nix   |  70 ----
+ .../plugins/droidcam-obs/package.nix          |  77 ----
+ .../plugins/input-overlay/package.nix         |  97 -----
+ .../plugins/looking-glass-obs/package.nix     |  46 ---
+ .../plugins/obs-3d-effect/package.nix         |  44 ---
+ .../plugins/obs-advanced-masks/package.nix    |  60 ---
+ .../plugins/obs-aitum-multistream/package.nix |  52 ---
+ .../obs-aitum-stream-suite/package.nix        |  50 ---
+ .../plugins/obs-backgroundremoval/package.nix |  81 ----
+ .../plugins/obs-bilibili-stream/package.nix   |  65 ----
+ .../obs-browser-transition/package.nix        |  50 ---
+ .../plugins/obs-color-monitor/package.nix     |  48 ---
+ .../plugins/obs-command-source/package.nix    |  43 --
+ .../plugins/obs-composite-blur/package.nix    |  45 ---
+ .../plugins/obs-dir-watch-media/package.nix   |  48 ---
+ ...nsaver-fix-obs_properties_add_button.patch |  55 ---
+ ...bs-dvd-screensaver-obs-33-image-file.patch |  94 -----
+ .../plugins/obs-dvd-screensaver/package.nix   |  46 ---
+ .../plugins/obs-freeze-filter/package.nix     |  53 ---
+ .../plugins/obs-gradient-source/package.nix   |  44 ---
+ .../plugins/obs-gstreamer/package.nix         |  81 ----
+ .../obs-hyperion/check-state-changed.patch    |  13 -
+ .../plugins/obs-hyperion/package.nix          |  69 ----
+ .../plugins/obs-livesplit-one/package.nix     |  58 ---
+ .../plugins/obs-markdown/package.nix          |  49 ---
+ .../obs-media-controls/fix-cmake.patch        |  25 --
+ .../plugins/obs-media-controls/package.nix    |  55 ---
+ .../plugins/obs-move-transition/package.nix   |  43 --
+ .../plugins/obs-multi-rtmp/package.nix        |  52 ---
+ .../plugins/obs-mute-filter/package.nix       |  39 --
+ .../obs-studio/plugins/obs-noise/package.nix  |  39 --
+ .../obs-pipewire-audio-capture/package.nix    |  55 ---
+ .../plugins/obs-plugin-countdown/package.nix  |  52 ---
+ .../plugins/obs-recursion-effect/package.nix  |  57 ---
+ .../plugins/obs-replay-source/package.nix     |  46 ---
+ .../plugins/obs-retro-effects/package.nix     |  39 --
+ .../plugins/obs-rgb-levels/package.nix        |  39 --
+ .../plugins/obs-scale-to-sound/package.nix    |  44 ---
+ .../obs-scene-as-transition/package.nix       |  43 --
+ .../plugins/obs-shaderfilter/package.nix      |  55 ---
+ .../plugins/obs-source-clone/package.nix      |  45 ---
+ .../plugins/obs-source-record/package.nix     |  48 ---
+ .../plugins/obs-source-switcher/package.nix   |  45 ---
+ .../obs-stroke-glow-shadow/package.nix        |  40 --
+ .../plugins/obs-teleport/package.nix          |  62 ---
+ .../plugins/obs-text-pthread/package.nix      |  53 ---
+ .../plugins/obs-transition-table/package.nix  |  58 ---
+ .../obs-studio/plugins/obs-tuna/package.nix   |  66 ----
+ .../obs-studio/plugins/obs-vaapi/package.nix  |  78 ----
+ .../plugins/obs-vertical-canvas/package.nix   |  55 ---
+ .../plugins/obs-vintage-filter/package.nix    |  48 ---
+ .../plugins/obs-vkcapture/package.nix         | 103 -----
+ .../obs-studio/plugins/obs-vnc/package.nix    |  51 ---
+ .../plugins/obs-wayland-hotkeys/package.nix   |  49 ---
+ .../plugins/obs-websocket/package.nix         |  50 ---
+ .../obs-studio/plugins/pixel-art/package.nix  |  39 --
+ .../obs-studio/plugins/waveform/package.nix   |  54 ---
+ .../obs-studio/plugins/wlrobs/package.nix     |  71 ----
+ .../video/obs-studio/setup-hook.sh            |  33 --
+ pkgs/applications/video/obs-studio/update.sh  |  30 --
+ .../applications/video/obs-studio/wrapper.nix | 121 ------
+ .../ob/obs-studio-plugin-set/package.nix      |  34 ++
+ .../ob/obs-studio-plugin-set/plugins.nix      |  15 +
+ .../advanced-scene-switcher/package.nix       | 104 +++++
+ .../plugins/distroav/hardcode-ndi-path.patch  |  25 ++
+ .../plugins/distroav/package.nix              |  70 ++++
+ .../plugins/droidcam-obs/package.nix          |  77 ++++
+ .../plugins/input-overlay/package.nix         |  97 +++++
+ .../plugins/looking-glass-obs/package.nix     |  46 +++
+ .../plugins/obs-3d-effect/package.nix         |  44 +++
+ .../plugins/obs-advanced-masks/package.nix    |  60 +++
+ .../plugins/obs-aitum-multistream/package.nix |  52 +++
+ .../obs-aitum-stream-suite/package.nix        |  50 +++
+ .../plugins/obs-backgroundremoval/package.nix |  81 ++++
+ .../plugins/obs-bilibili-stream/package.nix   |  65 ++++
+ .../obs-browser-transition/package.nix        |  50 +++
+ .../plugins/obs-color-monitor/package.nix     |  48 +++
+ .../plugins/obs-command-source/package.nix    |  43 ++
+ .../plugins/obs-composite-blur/package.nix    |  45 +++
+ .../plugins/obs-dir-watch-media/package.nix   |  48 +++
+ ...nsaver-fix-obs_properties_add_button.patch |  55 +++
+ ...bs-dvd-screensaver-obs-33-image-file.patch |  94 +++++
+ .../plugins/obs-dvd-screensaver/package.nix   |  46 +++
+ .../plugins/obs-freeze-filter/package.nix     |  53 +++
+ .../plugins/obs-gradient-source/package.nix   |  44 +++
+ .../plugins/obs-gstreamer/package.nix         |  81 ++++
+ .../obs-hyperion/check-state-changed.patch    |  13 +
+ .../plugins/obs-hyperion/package.nix          |  69 ++++
+ .../plugins/obs-livesplit-one/package.nix     |  58 +++
+ .../plugins/obs-markdown/package.nix          |  49 +++
+ .../obs-media-controls/fix-cmake.patch        |  25 ++
+ .../plugins/obs-media-controls/package.nix    |  55 +++
+ .../plugins/obs-move-transition/package.nix   |  43 ++
+ .../plugins/obs-multi-rtmp/package.nix        |  52 +++
+ .../plugins/obs-mute-filter/package.nix       |  39 ++
+ .../plugins/obs-noise/package.nix             |  39 ++
+ .../obs-pipewire-audio-capture/package.nix    |  55 +++
+ .../plugins/obs-plugin-countdown/package.nix  |  52 +++
+ .../plugins/obs-recursion-effect/package.nix  |  57 +++
+ .../plugins/obs-replay-source/package.nix     |  46 +++
+ .../plugins/obs-retro-effects/package.nix     |  39 ++
+ .../plugins/obs-rgb-levels/package.nix        |  39 ++
+ .../plugins/obs-scale-to-sound/package.nix    |  44 +++
+ .../obs-scene-as-transition/package.nix       |  43 ++
+ .../plugins/obs-shaderfilter/package.nix      |  55 +++
+ .../plugins/obs-source-clone/package.nix      |  45 +++
+ .../plugins/obs-source-record/package.nix     |  48 +++
+ .../plugins/obs-source-switcher/package.nix   |  45 +++
+ .../obs-stroke-glow-shadow/package.nix        |  40 ++
+ .../plugins/obs-teleport/package.nix          |  62 +++
+ .../plugins/obs-text-pthread/package.nix      |  53 +++
+ .../plugins/obs-transition-table/package.nix  |  58 +++
+ .../plugins/obs-tuna/package.nix              |  66 ++++
+ .../plugins/obs-vaapi/package.nix             |  78 ++++
+ .../plugins/obs-vertical-canvas/package.nix   |  55 +++
+ .../plugins/obs-vintage-filter/package.nix    |  48 +++
+ .../plugins/obs-vkcapture/package.nix         | 103 +++++
+ .../plugins/obs-vnc/package.nix               |  51 +++
+ .../plugins/obs-wayland-hotkeys/package.nix   |  49 +++
+ .../plugins/obs-websocket/package.nix         |  50 +++
+ .../plugins/pixel-art/package.nix             |  39 ++
+ .../plugins/waveform/package.nix              |  54 +++
+ .../plugins/wlrobs/package.nix                |  71 ++++
+ .../ob/obs-studio/CMakeUserPresets.json       |  18 +
+ pkgs/by-name/ob/obs-studio/Info.plist         |  44 +++
+ pkgs/by-name/ob/obs-studio/cef.json           |  20 +
+ pkgs/by-name/ob/obs-studio/darwin-ninja.patch | 200 ++++++++++
+ pkgs/by-name/ob/obs-studio/package.nix        | 366 ++++++++++++++++++
+ pkgs/by-name/ob/obs-studio/setup-hook.sh      |  33 ++
+ pkgs/by-name/ob/obs-studio/update.sh          |  30 ++
+ pkgs/by-name/ob/obs-studio/wrapper.nix        | 121 ++++++
+ pkgs/top-level/all-packages.nix               |   6 +-
+ 140 files changed, 4148 insertions(+), 4108 deletions(-)
+ delete mode 100644 pkgs/applications/video/obs-studio/CMakeUserPresets.json
+ delete mode 100644 pkgs/applications/video/obs-studio/Info.plist
+ delete mode 100644 pkgs/applications/video/obs-studio/cef.json
+ delete mode 100644 pkgs/applications/video/obs-studio/darwin-ninja.patch
+ delete mode 100644 pkgs/applications/video/obs-studio/default.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/distroav/hardcode-ndi-path.patch
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/distroav/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/droidcam-obs/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/input-overlay/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/looking-glass-obs/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-3d-effect/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-advanced-masks/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-aitum-multistream/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-aitum-stream-suite/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-backgroundremoval/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-bilibili-stream/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-browser-transition/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-color-monitor/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-command-source/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-composite-blur/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-dir-watch-media/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-dvd-screensaver/obs-dvd-screensaver-fix-obs_properties_add_button.patch
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-dvd-screensaver/obs-dvd-screensaver-obs-33-image-file.patch
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-dvd-screensaver/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-freeze-filter/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-gradient-source/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-gstreamer/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-hyperion/check-state-changed.patch
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-hyperion/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-livesplit-one/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-markdown/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-media-controls/fix-cmake.patch
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-media-controls/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-move-transition/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-multi-rtmp/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-mute-filter/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-noise/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-pipewire-audio-capture/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-plugin-countdown/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-recursion-effect/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-replay-source/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-retro-effects/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-rgb-levels/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-scale-to-sound/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-scene-as-transition/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-shaderfilter/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-source-clone/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-source-record/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-source-switcher/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-stroke-glow-shadow/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-teleport/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-text-pthread/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-transition-table/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-tuna/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-vaapi/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-vintage-filter/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-vkcapture/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-vnc/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-wayland-hotkeys/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/obs-websocket/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/pixel-art/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/waveform/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/plugins/wlrobs/package.nix
+ delete mode 100644 pkgs/applications/video/obs-studio/setup-hook.sh
+ delete mode 100755 pkgs/applications/video/obs-studio/update.sh
+ delete mode 100644 pkgs/applications/video/obs-studio/wrapper.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/advanced-scene-switcher/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/distroav/hardcode-ndi-path.patch
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/distroav/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/droidcam-obs/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/input-overlay/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/looking-glass-obs/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-3d-effect/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-advanced-masks/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-multistream/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-stream-suite/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-backgroundremoval/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-bilibili-stream/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-browser-transition/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-color-monitor/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-command-source/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-composite-blur/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-dir-watch-media/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-dvd-screensaver/obs-dvd-screensaver-fix-obs_properties_add_button.patch
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-dvd-screensaver/obs-dvd-screensaver-obs-33-image-file.patch
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-dvd-screensaver/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-freeze-filter/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-gradient-source/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-gstreamer/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-hyperion/check-state-changed.patch
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-hyperion/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-livesplit-one/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-markdown/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-media-controls/fix-cmake.patch
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-media-controls/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-move-transition/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-multi-rtmp/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-mute-filter/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-noise/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-pipewire-audio-capture/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-plugin-countdown/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-recursion-effect/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-replay-source/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-retro-effects/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-rgb-levels/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-scale-to-sound/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-scene-as-transition/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-shaderfilter/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-source-clone/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-source-record/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-source-switcher/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-stroke-glow-shadow/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-teleport/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-text-pthread/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-transition-table/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-tuna/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-vaapi/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-vertical-canvas/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-vintage-filter/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-vkcapture/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-vnc/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-wayland-hotkeys/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-websocket/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/pixel-art/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/waveform/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio-plugin-set/plugins/wlrobs/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio/CMakeUserPresets.json
+ create mode 100644 pkgs/by-name/ob/obs-studio/Info.plist
+ create mode 100644 pkgs/by-name/ob/obs-studio/cef.json
+ create mode 100644 pkgs/by-name/ob/obs-studio/darwin-ninja.patch
+ create mode 100644 pkgs/by-name/ob/obs-studio/package.nix
+ create mode 100644 pkgs/by-name/ob/obs-studio/setup-hook.sh
+ create mode 100755 pkgs/by-name/ob/obs-studio/update.sh
+ create mode 100644 pkgs/by-name/ob/obs-studio/wrapper.nix
+
+[nixlore: this patch is 279837 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/video/obs-studio/CMakeUserPresets.json b/pkgs/applications/video/obs-studio/CMakeUserPresets.json
+diff --git a/pkgs/applications/video/obs-studio/Info.plist b/pkgs/applications/video/obs-studio/Info.plist
+diff --git a/pkgs/applications/video/obs-studio/cef.json b/pkgs/applications/video/obs-studio/cef.json
+diff --git a/pkgs/applications/video/obs-studio/darwin-ninja.patch b/pkgs/applications/video/obs-studio/darwin-ninja.patch
+diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins.nix b/pkgs/applications/video/obs-studio/plugins.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/package.nix b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/distroav/hardcode-ndi-path.patch b/pkgs/applications/video/obs-studio/plugins/distroav/hardcode-ndi-path.patch
+diff --git a/pkgs/applications/video/obs-studio/plugins/distroav/package.nix b/pkgs/applications/video/obs-studio/plugins/distroav/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/droidcam-obs/package.nix b/pkgs/applications/video/obs-studio/plugins/droidcam-obs/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/input-overlay/package.nix b/pkgs/applications/video/obs-studio/plugins/input-overlay/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/looking-glass-obs/package.nix b/pkgs/applications/video/obs-studio/plugins/looking-glass-obs/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-3d-effect/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-3d-effect/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-advanced-masks/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-advanced-masks/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-aitum-multistream/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-aitum-multistream/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-aitum-stream-suite/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-aitum-stream-suite/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-backgroundremoval/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-backgroundremoval/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-bilibili-stream/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-bilibili-stream/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-browser-transition/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-browser-transition/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-color-monitor/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-color-monitor/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-command-source/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-command-source/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-composite-blur/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-composite-blur/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-dir-watch-media/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-dir-watch-media/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-dvd-screensaver/obs-dvd-screensaver-fix-obs_properties_add_button.patch b/pkgs/applications/video/obs-studio/plugins/obs-dvd-screensaver/obs-dvd-screensaver-fix-obs_properties_add_button.patch
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-dvd-screensaver/obs-dvd-screensaver-obs-33-image-file.patch b/pkgs/applications/video/obs-studio/plugins/obs-dvd-screensaver/obs-dvd-screensaver-obs-33-image-file.patch
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-dvd-screensaver/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-dvd-screensaver/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-freeze-filter/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-freeze-filter/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-gradient-source/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-gradient-source/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-gstreamer/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-gstreamer/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-hyperion/check-state-changed.patch b/pkgs/applications/video/obs-studio/plugins/obs-hyperion/check-state-changed.patch
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-hyperion/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-hyperion/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-livesplit-one/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-livesplit-one/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-markdown/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-markdown/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-media-controls/fix-cmake.patch b/pkgs/applications/video/obs-studio/plugins/obs-media-controls/fix-cmake.patch
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-media-controls/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-media-controls/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-move-transition/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-move-transition/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-multi-rtmp/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-multi-rtmp/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-mute-filter/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-mute-filter/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-noise/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-noise/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-pipewire-audio-capture/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-pipewire-audio-capture/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-plugin-countdown/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-plugin-countdown/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-recursion-effect/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-recursion-effect/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-replay-source/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-replay-source/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-retro-effects/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-retro-effects/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-rgb-levels/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-rgb-levels/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-scale-to-sound/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-scale-to-sound/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-scene-as-transition/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-scene-as-transition/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-shaderfilter/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-shaderfilter/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-source-clone/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-source-clone/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-source-record/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-source-record/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-source-switcher/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-source-switcher/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-stroke-glow-shadow/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-stroke-glow-shadow/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-teleport/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-teleport/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-text-pthread/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-text-pthread/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-transition-table/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-transition-table/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-tuna/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-tuna/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vaapi/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-vaapi/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vintage-filter/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-vintage-filter/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vkcapture/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-vkcapture/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vnc/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-vnc/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-wayland-hotkeys/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-wayland-hotkeys/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-websocket/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-websocket/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/pixel-art/package.nix b/pkgs/applications/video/obs-studio/plugins/pixel-art/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/waveform/package.nix b/pkgs/applications/video/obs-studio/plugins/waveform/package.nix
+diff --git a/pkgs/applications/video/obs-studio/plugins/wlrobs/package.nix b/pkgs/applications/video/obs-studio/plugins/wlrobs/package.nix
+diff --git a/pkgs/applications/video/obs-studio/setup-hook.sh b/pkgs/applications/video/obs-studio/setup-hook.sh
+diff --git a/pkgs/applications/video/obs-studio/update.sh b/pkgs/applications/video/obs-studio/update.sh
+diff --git a/pkgs/applications/video/obs-studio/wrapper.nix b/pkgs/applications/video/obs-studio/wrapper.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/advanced-scene-switcher/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/advanced-scene-switcher/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/distroav/hardcode-ndi-path.patch b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/distroav/hardcode-ndi-path.patch
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/distroav/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/distroav/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/droidcam-obs/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/droidcam-obs/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/input-overlay/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/input-overlay/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/looking-glass-obs/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/looking-glass-obs/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-3d-effect/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-3d-effect/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-advanced-masks/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-advanced-masks/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-multistream/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-multistream/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-stream-suite/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-stream-suite/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-backgroundremoval/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-backgroundremoval/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-bilibili-stream/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-bilibili-stream/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-browser-transition/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-browser-transition/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-color-monitor/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-color-monitor/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-command-source/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-command-source/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-composite-blur/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-composite-blur/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-dir-watch-media/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-dir-watch-media/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-dvd-screensaver/obs-dvd-screensaver-fix-obs_properties_add_button.patch b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-dvd-screensaver/obs-dvd-screensaver-fix-obs_properties_add_button.patch
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-dvd-screensaver/obs-dvd-screensaver-obs-33-image-file.patch b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-dvd-screensaver/obs-dvd-screensaver-obs-33-image-file.patch
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-dvd-screensaver/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-dvd-screensaver/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-freeze-filter/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-freeze-filter/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-gradient-source/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-gradient-source/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-gstreamer/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-gstreamer/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-hyperion/check-state-changed.patch b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-hyperion/check-state-changed.patch
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-hyperion/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-hyperion/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-livesplit-one/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-livesplit-one/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-markdown/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-markdown/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-media-controls/fix-cmake.patch b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-media-controls/fix-cmake.patch
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-media-controls/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-media-controls/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-move-transition/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-move-transition/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-multi-rtmp/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-multi-rtmp/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-mute-filter/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-mute-filter/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-noise/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-noise/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-pipewire-audio-capture/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-pipewire-audio-capture/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-plugin-countdown/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-plugin-countdown/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-recursion-effect/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-recursion-effect/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-replay-source/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-replay-source/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-retro-effects/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-retro-effects/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-rgb-levels/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-rgb-levels/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-scale-to-sound/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-scale-to-sound/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-scene-as-transition/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-scene-as-transition/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-shaderfilter/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-shaderfilter/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-source-clone/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-source-clone/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-source-record/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-source-record/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-source-switcher/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-source-switcher/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-stroke-glow-shadow/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-stroke-glow-shadow/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-teleport/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-teleport/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-text-pthread/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-text-pthread/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-transition-table/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-transition-table/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-tuna/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-tuna/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-vaapi/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-vaapi/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-vertical-canvas/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-vertical-canvas/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-vintage-filter/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-vintage-filter/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-vkcapture/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-vkcapture/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-vnc/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-vnc/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-wayland-hotkeys/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-wayland-hotkeys/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-websocket/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-websocket/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/pixel-art/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/pixel-art/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/waveform/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/waveform/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/wlrobs/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/wlrobs/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio/CMakeUserPresets.json b/pkgs/by-name/ob/obs-studio/CMakeUserPresets.json
+diff --git a/pkgs/by-name/ob/obs-studio/Info.plist b/pkgs/by-name/ob/obs-studio/Info.plist
+diff --git a/pkgs/by-name/ob/obs-studio/cef.json b/pkgs/by-name/ob/obs-studio/cef.json
+diff --git a/pkgs/by-name/ob/obs-studio/darwin-ninja.patch b/pkgs/by-name/ob/obs-studio/darwin-ninja.patch
+diff --git a/pkgs/by-name/ob/obs-studio/package.nix b/pkgs/by-name/ob/obs-studio/package.nix
+diff --git a/pkgs/by-name/ob/obs-studio/setup-hook.sh b/pkgs/by-name/ob/obs-studio/setup-hook.sh
+diff --git a/pkgs/by-name/ob/obs-studio/update.sh b/pkgs/by-name/ob/obs-studio/update.sh
+diff --git a/pkgs/by-name/ob/obs-studio/wrapper.nix b/pkgs/by-name/ob/obs-studio/wrapper.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/8e99e6ce31008a106cdcde96fd5c371ce9438dd9.patch
