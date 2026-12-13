@@ -1,41 +1,25 @@
-From: "beviu" <contact@beviu.com>
+From: "beviu" <beviu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] bcachefs-tools: use installFlags and installTarget for the module
-Date: Sun, 13 Dec 2026 15:54:59 +0000
-Message-ID: <601905.patch.510bbf1c91a9@nixpkgs.nixlore.dev>
-In-Reply-To: <601905@nixpkgs.nixlore.dev>
-References: <601905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] bcachefs-tools: 1.39.7 -> 1.40.2
+Date: Sun, 13 Dec 2026 15:57:36 +0000
+Message-ID: <601905.rc4904920949@nixpkgs.nixlore.dev>
+In-Reply-To: <601905.patch.0b343d652e29@nixpkgs.nixlore.dev>
+References: <601905@nixpkgs.nixlore.dev> <601905.patch.0b343d652e29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905/commits/510bbf1c91a994702de33f2fb0402ae9bec0a9f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905#discussion_r4904920949
 X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213155736.vz1RUAeY1Yj3IAR_TDl3vk6zt7i6Dp3bV_nuvGSBJ_s@z>
 
----
- pkgs/by-name/bc/bcachefs-tools/kernel-module.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
+> @@ -27,48 +19,26 @@
+>    versionCheckHook,
+>    nixosTests,
+>    installShellFiles,
+> -  fuseSupport ? false,
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
-index 1b8446ea0cef..7c6d388da912 100644
---- a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
-@@ -30,12 +30,13 @@ stdenv.mkDerivation {
-     "KRUSTFLAGS=--remap-path-prefix=${rustPlatform.rustLibSrc}/=/rust-lib-src/"
-   ];
- 
-+  installTargets = [ "modules_install" ];
- 
--  installPhase = ''
--    runHook preInstall
--    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$(pwd) modules_install "''${makeFlags[@]}" "''${installFlags[@]}"
--    runHook postInstall
--  '';
-+  installFlags = [
-+    "-C"
-+    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "M=$(PWD)"
-+  ];
- 
-   passthru = {
-     inherit (bcachefs-tools.passthru) tests;
+There doesn't seem to be a way to disable FUSE support anymore.
+
+Should this be kept to not break users that set it?
