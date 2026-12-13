@@ -1,54 +1,46 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nelua: use lua55Packages.luacheck
-Date: Sun, 13 Dec 2026 22:31:14 +0000
-Message-ID: <602095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nelua: use lua55Packages.luacheck
+Date: Sun, 13 Dec 2026 22:31:15 +0000
+Message-ID: <602095.patch.c243abf9ae5f@nixpkgs.nixlore.dev>
+In-Reply-To: <602095@nixpkgs.nixlore.dev>
+References: <602095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602095/commits/c243abf9ae5f78cb4720779639530008e91af7b0
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213223114.cp9cDGUI5qHBwZAcZ0xC-KZ8GIpJgUgU7GajABeWCjk@z>
+Message-ID: <20261213223115.H_yfVxmACK5mgijWxos3ISglBpWEycYIxd__Kc2hDr4@z>
 
-luacheck only runs in `make check`, and it starts on Lua 5.5 now that #571062 landed, so the Lua 5.2 pin isn't needed anymore. The check phase still reports 0 warnings.
+luacheck only runs in `make check` as a static linter (nelua builds
+its own bundled Lua), and it now starts on Lua 5.5, so the Lua 5.2
+pin is no longer needed.
 
-Part of #570322.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602095
-base-commit: f93cd8cc6c6d079a8faae823245ac5763508557d
+ pkgs/by-name/ne/nelua/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nelua/package.nix b/pkgs/by-name/ne/nelua/package.nix
+index a9e251d0dbc2..4bb2f1777ed6 100644
+--- a/pkgs/by-name/ne/nelua/package.nix
++++ b/pkgs/by-name/ne/nelua/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  lua52Packages,
++  lua55Packages,
+   unstableGitUpdater,
+ }:
+ 
+@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
+ 
+-  nativeCheckInputs = [ lua52Packages.luacheck ];
++  nativeCheckInputs = [ lua55Packages.luacheck ];
+ 
+   doCheck = true;
+ 
