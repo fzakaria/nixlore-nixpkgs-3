@@ -1,17 +1,54 @@
-From: "alex09x" <alex09x@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rust-analyzer: excessive memory usage on Windows WSL2 with large Cargo workspaces
-Date: Tue, 15 Dec 2026 01:26:52 +0000
-Message-ID: <522209.c7719926889@nixpkgs.nixlore.dev>
-In-Reply-To: <522209@nixpkgs.nixlore.dev>
-References: <522209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio{,-plugins}: move to by-name
+Date: Sun, 13 Dec 2026 04:49:09 +0000
+Message-ID: <601677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522209#issuecomment-7719926889
-X-GitHub-Login: alex09x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601677
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213044909.8pu__mzNRJZ5ZTVceTO1tLilP9bLZhzzXMHncZBEyDc@z>
 
-For the Nix vs rustup comparison, could you include the full output of `rust-analyzer --version` for each binary and check which one the editor actually launched? I'd also record the server's RSS separately from cargo and rustc during the same edit.
+Move pkgs/applications/video/obs-studio to pkgs/by-name/ob/obs-studio, and the plugins to pkgs/by-name/ob/obs-studio-plugin-set.
 
-I ran into that measurement issue benchmarking [Rust Intelligence](https://github.com/alex09x/rust-intelligence#measured). A background check can change the peak quite a bit even when the server's own memory barely moves.
+obs-studio-plugin-set is a dummy package, like libretroPackages, so the plugin set has its own by-name directory that nixpkgs-merge-bot can attach a team to. It can't be named obs-studio-plugins, as that would clash with the real set, which stays in all-packages.nix along with wrapOBS.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601677
+base-commit: 8d07ca9e9cf54c653aa316c70ca8e9e2252f9ee4
