@@ -1,30 +1,53 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caelestia-shell: init module
-Date: Fri, 28 Aug 2026 00:15:38 +0000
-Message-ID: <555829.rc3876840110@nixpkgs.nixlore.dev>
-In-Reply-To: <555829.patch.5952b78585b9@nixpkgs.nixlore.dev>
-References: <555829@nixpkgs.nixlore.dev> <555829.patch.5952b78585b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.numcodecs: use finalAttrs
+Date: Sun, 13 Dec 2026 12:22:38 +0000
+Message-ID: <601825.patch.79e99aa691a0@nixpkgs.nixlore.dev>
+In-Reply-To: <601825@nixpkgs.nixlore.dev>
+References: <601825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555829#discussion_r3876840110
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601825/commits/79e99aa691a0adcb2554aad8cd22418c7d798e81
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260828001538.srr07unY2JLQNOJElIa40h-FdDhWDC3OOqLvVEzxEVM@z>
 
-> diff --git a/nixos/modules/programs/wayland/caelestia-shell.nix b/nixos/modules/programs/wayland/caelestia-shell.nix
-> @@ -0,0 +1,227 @@
-> [...]
-> +          material-symbols
-> +          rubik
-> +          nerd-fonts.caskaydia-cove
-> +          nerd-fonts.jetbrains-mono
-> +        ];
-> +      })
-> +
-> +      (lib.mkIf cfg.recommendedServices.enable {
+---
+ pkgs/development/python-modules/numcodecs/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-```suggestion
-```
-Those are all mkDefault, so people can turn them off if they do not want one of the services but halfing features not working sounds like a bad idea.
+diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
+index ef6f77ba48fe..97b26ed5f709 100644
+--- a/pkgs/development/python-modules/numcodecs/default.nix
++++ b/pkgs/development/python-modules/numcodecs/default.nix
+@@ -28,13 +28,13 @@
+   zstd,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "numcodecs";
+   version = "0.16.5";
+   pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-DQ+2CFL4TAvZVDzE0que79N/yO/MQQrNR3fmKh0wAxg=";
+   };
+ 
+@@ -68,7 +68,7 @@ buildPythonPackage rec {
+     pyzstd
+     zstd
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+   disabledTestPaths = [
+     # https://github.com/zarr-developers/numcodecs/issues/815
+@@ -85,4 +85,4 @@ buildPythonPackage rec {
+     description = "Buffer compression and transformation codecs for use in data storage and communication applications";
+     maintainers = with lib.maintainers; [ doronbehar ];
+   };
+-}
++})
