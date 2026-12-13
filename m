@@ -1,39 +1,34 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildLuarocksPackage: pass every makeWrapperArgs element to wrapProgram
-Date: Sun, 13 Dec 2026 05:45:36 +0000
-Message-ID: <601705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meson.setupHook: pass every ninjaFlags element to meson-test-prereq
+Date: Sun, 13 Dec 2026 05:48:38 +0000
+Message-ID: <601707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601707
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213054536.Q5FGtiHygYdBFrfTuKeUN7dkjgJuLEoGeLp0hzreA-w@z>
+Message-ID: <20261213054838.XvTolD-DChp110Hc202osfIAUziUIzBRiFtpQF1AZl0@z>
 
-`wrapLuaProgramsIn` builds the wrapper arguments with `local -a user_args="($makeWrapperArgs)"`.  buildLuarocksPackage sets `__structuredAttrs = true`, so `$makeWrapperArgs` expands to the first array element only.  No luarocks package in Nixpkgs sets `makeWrapperArgs` today, so nothing is lost now; a package that sets it would pass only its first element to `wrapProgram`.
+`mesonCheckPhase` runs `TERM=dumb ninja -j"$buildCores" $ninjaFlags "${ninjaFlagsArray[@]}" meson-test-prereq`.  Under `__structuredAttrs` `$ninjaFlags` expands to the first element only.  The SA consumers that set `ninjaFlags` today (lix, xtb) have one element, so nothing is lost now.
 
-This uses the array when `makeWrapperArgs` is an array and the previous string parsing otherwise, the same code as `wrapPythonProgramsIn` in pkgs/development/interpreters/python/wrap.sh.
+This builds the argument list with `concatTo`, as `ninjaBuildPhase` does.
 
-`wrapProgram` argv, replayed with `makeWrapperArgs = [ "--set" "FOO" "a b" ]`:
+`ninja` argv, replayed for lix with `ninjaFlags = [ "-v" "-k0" ]`:
 ```
-before: <wrapProgram> <bin/x> <--set>
-after:  <wrapProgram> <bin/x> <--set> <FOO> <a b>
+before: <ninja> <-j8> <-v> <meson-test-prereq>
+after:  <ninja> <-j8> <-v> <-k0> <meson-test-prereq>
 ```
-Rebuilds every buildLuarocksPackage package and their dependents, including neovim-unwrapped, so the target is staging.  Not built on the staging base.
+Mass rebuild (glib, systemd, lix, and hello on aarch64-darwin change), so the target is staging.  Not built.
 
-Sandbox builds of `luaPackages.luacheck` with `makeWrapperArgs = [ "--set" "SX1_MARK" "yes" ]` added, on GitHub runners, Nixpkgs 478c8314389e without (before) and with (after) this commit, x86_64-linux and aarch64-linux:
-```
-before: fails in versionCheckPhase: bin/luacheck: line 50: export: `=': not a valid identifier
-after:  builds, versionCheckPhase finds Luacheck: 1.2.0
-```
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
@@ -62,5 +57,5 @@ after:  builds, versionCheckPhase finds Luacheck: 1.2.0
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601705
+GitHub: https://github.com/NixOS/nixpkgs/pull/601707
 base-commit: fe8f03d8fd327ef6020d60cedc582b106dc87897
