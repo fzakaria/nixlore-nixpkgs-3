@@ -1,52 +1,45 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] weechat: migrate {unwrapped,wrapWeechat,weechatScripts} to by-name and update recurseIntoAttrs paths
-Date: Sun, 13 Dec 2026 15:19:21 +0000
-Message-ID: <601894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] weechat: migrate wrapper to by-name
+Date: Sun, 13 Dec 2026 15:19:22 +0000
+Message-ID: <601894.patch.b5f0f3c1fbf9@nixpkgs.nixlore.dev>
+In-Reply-To: <601894@nixpkgs.nixlore.dev>
+References: <601894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601894/commits/b5f0f3c1fbf9d580ec7936998271cc12e7d223ee
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213151921.wHJ9lrkAf3s6z_wOThGN5sEOe4Iz4S-ESqcAdAiNkZY@z>
-
-migrate `weechat` and `weechat-unwrapped` to by-name and update recurseintoAttrs paths.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601894
-base-commit: 1afc0540e7a99b02481f8a59bfe4e4f151df145a
+ pkgs/by-name/we/weechat/package.nix | 6 ++++++
+ pkgs/top-level/all-packages.nix     | 2 --
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/we/weechat/package.nix
+
+diff --git a/pkgs/by-name/we/weechat/package.nix b/pkgs/by-name/we/weechat/package.nix
+new file mode 100644
+index 000000000000..92ecf693940d
+--- /dev/null
++++ b/pkgs/by-name/we/weechat/package.nix
+@@ -0,0 +1,6 @@
++{
++  wrapWeechat,
++  weechat-unwrapped,
++}:
++
++wrapWeechat weechat-unwrapped { }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2513ea78bce9..e4b35bbf3bcf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8606,8 +8606,6 @@ with pkgs;
+     guile = guile_3_0;
+   };
+ 
+-  weechat = wrapWeechat weechat-unwrapped { };
+-
+   weechatScripts = recurseIntoAttrs (callPackage ../applications/networking/irc/weechat/scripts { });
+ 
+   westonLite = weston.override {
