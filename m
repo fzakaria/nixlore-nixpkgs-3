@@ -1,30 +1,154 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.numcodecs: add meta.chanelog
-Date: Sun, 13 Dec 2026 12:22:40 +0000
-Message-ID: <601825.patch.577178482c05@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.numcodecs: 0.16.5 -> 0.17.1
+Date: Sun, 13 Dec 2026 12:22:41 +0000
+Message-ID: <601825.patch.9012297825f4@nixpkgs.nixlore.dev>
 In-Reply-To: <601825@nixpkgs.nixlore.dev>
 References: <601825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601825/commits/577178482c0556f48a397fca2b155d86ad0637ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601825/commits/9012297825f4b336c80eba4b6d3f69ea01e27545
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/zarr-developers/numcodecs/compare/v0.16.5...v0.17.1
+
+Fixes https://github.com/NixOS/nixpkgs/issues/600813
 ---
- pkgs/development/python-modules/numcodecs/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../python-modules/numcodecs/default.nix      | 51 ++++++++++++-------
+ pkgs/top-level/python-packages.nix            |  6 ++-
+ 2 files changed, 39 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
-index f9d1471ef291..cb929017b2fb 100644
+index cb929017b2fb..a9f52d80bf19 100644
 --- a/pkgs/development/python-modules/numcodecs/default.nix
 +++ b/pkgs/development/python-modules/numcodecs/default.nix
-@@ -84,6 +84,7 @@ buildPythonPackage (finalAttrs: {
+@@ -5,15 +5,23 @@
+   fetchFromGitHub,
  
+   # build-system
+-  setuptools,
+   setuptools-scm,
+   cython,
++  meson-python,
+   py-cpuinfo,
+ 
++  # nativeBuildInputs
++  pkg-config,
++
+   # dependencies
+   numpy,
+   typing-extensions,
+ 
++  # buildInputs
++  c-blosc,
++  lz4,
++  zstd,
++
+   # optional-dependencies
+   crc32c,
+   google-crc32c,
+@@ -22,15 +30,14 @@
+ 
+   # tests
+   msgpack,
+-  python,
+   pytestCheckHook,
++  pytest-cov-stub,
+   importlib-metadata,
+-  zstd,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "numcodecs";
+-  version = "0.16.5";
++  version = "0.17.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -38,16 +45,20 @@ buildPythonPackage (finalAttrs: {
+     repo = "numcodecs";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-H/sds2Unnk0MSORFPY5ye2ASx4ub0w522BikCxeYbwo=";
++    hash = "sha256-IuZDwXsXDPW48doJutemsyNRgjBI5Cy7U6KKKlX0YXA=";
+   };
+ 
+   build-system = [
+-    setuptools
+     setuptools-scm
+     cython
++    meson-python
+     py-cpuinfo
+   ];
+ 
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
+   dependencies = [
+     numpy
+     typing-extensions
+@@ -61,27 +72,33 @@ buildPythonPackage (finalAttrs: {
+     # zfpy = [ zfpy ];
+   };
+ 
+-  preBuild = lib.optionalString (stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.avx2Support) ''
+-    export DISABLE_NUMCODECS_AVX2=1
++  buildInputs = [
++    c-blosc
++    lz4
++    zstd
++  ];
++  mesonFlags = [
++    (lib.mesonBool "avx2" (stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.avx2Support))
++  ]
++  ++ map (feat: lib.mesonOption "system_${feat}" "enabled") [
++    "blosc"
++    "lz4"
++    "zstd"
++  ];
++
++  preBuild = ''
++    patchShebangs src/numcodecs/_build_utils/
+   '';
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
++    pytest-cov-stub
+     importlib-metadata
+     pyzstd
+     zstd
+   ]
+   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+-  disabledTestPaths = [
+-    # https://github.com/zarr-developers/numcodecs/issues/815
+-    "numcodecs/tests/test_pcodec.py"
+-  ];
+-
+-  # https://github.com/NixOS/nixpkgs/issues/255262
+-  preCheck = "pushd $out/${python.sitePackages}";
+-  postCheck = "popd";
+-
    meta = {
      homepage = "https://github.com/zarr-developers/numcodecs";
-+    changelog = "https://github.com/zarr-developers/numcodecs/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     description = "Buffer compression and transformation codecs for use in data storage and communication applications";
-     maintainers = with lib.maintainers; [ doronbehar ];
+     changelog = "https://github.com/zarr-developers/numcodecs/releases/tag/${finalAttrs.src.tag}";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f4aac9b95c65..b7b182761e9d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12591,7 +12591,11 @@ self: super: with self; {
+   numbagg = callPackage ../development/python-modules/numbagg { };
+ 
+   numcodecs = callPackage ../development/python-modules/numcodecs {
+-    inherit (pkgs) zstd;
++    inherit (pkgs)
++      c-blosc
++      lz4
++      zstd
++      ;
+   };
+ 
+   numdifftools = callPackage ../development/python-modules/numdifftools { };
