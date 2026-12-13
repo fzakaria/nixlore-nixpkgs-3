@@ -1,15 +1,15 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv/cygwin: record every build input as a runtime dependency
-Date: Sun, 13 Dec 2026 22:18:05 +0000
-Message-ID: <602079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] patchPpdFilesHook: patch every element of ppdFileCommands
+Date: Sun, 13 Dec 2026 22:18:15 +0000
+Message-ID: <602081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602081
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213221805.WYfuabYl4VWpdKNIGIvnXA-qnXBzx9In3BDdTKc2SIc@z>
+Message-ID: <20261213221815.JScWb5JWDpbOA04q16gT_HIkjl5nzHWkt_9ksui6pzU@z>
 
 
 ## Things done
@@ -47,5 +47,5 @@ Message-ID: <20261213221805.WYfuabYl4VWpdKNIGIvnXA-qnXBzx9In3BDdTKc2SIc@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602079
+GitHub: https://github.com/NixOS/nixpkgs/pull/602081
 base-commit: ac09882257a6a58c2bfafd56225b0185adca5574
