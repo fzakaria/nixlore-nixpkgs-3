@@ -1,74 +1,25 @@
-From: "Marco De Luca" <marcodl404@gmail.com>
+From: "lepinx" <lepinx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] topf: init at 0.6.2
-Date: Wed, 02 Sep 2026 20:50:41 +0000
-Message-ID: <559285.patch.f6ada6a7f1fe@nixpkgs.nixlore.dev>
-In-Reply-To: <559285@nixpkgs.nixlore.dev>
-References: <559285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: disable ACPI_TINY_POWER_BUTTON
+Date: Sun, 13 Dec 2026 23:21:30 +0000
+Message-ID: <602114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559285/commits/f6ada6a7f1fe179d4b4a1628e9d8b6fb0b678810
-X-GitHub-Login: mdnix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602114
+X-GitHub-Login: lepinx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213232130.6rBtliYoPLIgmdjMu59XTpmDiypF2vXcb6tR5ZfyU9E@z>
+
+`ACPI_TINY_POWER_BUTTON` is an alternative to `ACPI_BUTTON`, but Kconfig still
+lets both be built as modules, so both match the same ACPI power button and
+module load order decides which one wins. When the tiny driver wins, a power
+button event seen on s2idle resume powers the machine off (NixOS/nixpkgs#577729).
+NixOS handles the power key through `ACPI_BUTTON` and logind.
+
+Resulting config: `# CONFIG_ACPI_TINY_POWER_BUTTON is not set` instead of
+`CONFIG_ACPI_TINY_POWER_BUTTON=m`.
 
 ---
- pkgs/by-name/to/topf/package.nix | 49 ++++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/to/topf/package.nix
-
-diff --git a/pkgs/by-name/to/topf/package.nix b/pkgs/by-name/to/topf/package.nix
-new file mode 100644
-index 000000000000..0d21e5b835a7
---- /dev/null
-+++ b/pkgs/by-name/to/topf/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  buildGo127Module,
-+  fetchFromGitHub,
-+  lib,
-+  versionCheckHook,
-+}:
-+
-+buildGo127Module (finalAttrs: {
-+  pname = "topf";
-+  version = "0.6.2";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "postfinance";
-+    repo = "topf";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-frUyZtpA0iyFwHxlN5SqZ0WFfU4sMalmdkHtulg+B3I=";
-+  };
-+
-+  vendorHash = "sha256-VLZLPM1/a1Lf5ggk4pwB/AL+Drrdfmm3f9DYjvpBKcA=";
-+
-+  subPackages = [ "cmd/topf" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${finalAttrs.version}"
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  meta = {
-+    description = "CLI for managing Talos based Kubernetes clusters";
-+    longDescription = ''
-+      TOPF (Talos Orchestrator by PostFinance) manages Talos based
-+      Kubernetes clusters. It provides functionality for bootstrapping
-+      new clusters, resetting existing ones, and applying configuration
-+      changes.
-+    '';
-+    homepage = "https://github.com/postfinance/topf";
-+    changelog = "https://github.com/postfinance/topf/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    mainProgram = "topf";
-+    maintainers = with lib.maintainers; [ mdnix ];
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/602114
+base-commit: a7d0264d6ed220adf9809b51f7f9fbcd93869973
