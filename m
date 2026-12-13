@@ -1,153 +1,114 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "Sergei Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-brush: init at 2.32.0
-Date: Thu, 19 Nov 2026 09:17:32 +0000
-Message-ID: <590295.patch.f2e315415657@nixpkgs.nixlore.dev>
-In-Reply-To: <590295@nixpkgs.nixlore.dev>
-References: <590295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lfortran: 0.69.0 -> 0.71.0
+Date: Sun, 13 Dec 2026 15:19:16 +0000
+Message-ID: <601893.patch.28120a67f1a4@nixpkgs.nixlore.dev>
+In-Reply-To: <601893@nixpkgs.nixlore.dev>
+References: <601893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590295/commits/f2e315415657c5d9ab8f62a0fae55089abe61e3b
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601893/commits/28120a67f1a4304e7be24cd04ab6927961fca105
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213151916.QtUiXwp8xq9LFWIJK2VeEItleZGpzRwqAOAB6wwueRk@z>
 
+upstream update required manual intervention, namely:
+
+- add lld, which the driver now links statically on Linux.
+- link the Polly static archives with the other LLVM archives;
+  libLLVMLTO.a references getPollyPluginInfo() in nixpkgs' Polly-enabled
+  lLVM.
+- disable test_lld_toolchain_discovery: the built-in LLD expects GCC and
+  glibc in one FHS/Conda-style prefix, not in separate store paths.
+- default LFORTRAN_LINKER to clang, since the built-in LLD cannot discover
+  a Nix toolchain.
+
+Assisted-by: OpenCode (DeepSeek V4.1 Flash)
 ---
- pkgs/by-name/op/open-brush/package.nix | 128 +++++++++++++++++++++++++
- 1 file changed, 128 insertions(+)
- create mode 100644 pkgs/by-name/op/open-brush/package.nix
+ pkgs/by-name/lf/lfortran/package.nix | 42 +++++++++++++++++++++-------
+ 1 file changed, 32 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/op/open-brush/package.nix b/pkgs/by-name/op/open-brush/package.nix
-new file mode 100644
-index 000000000000..a48123de3f19
---- /dev/null
-+++ b/pkgs/by-name/op/open-brush/package.nix
-@@ -0,0 +1,128 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchzip,
-+  autoPatchelfHook,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  makeWrapper,
-+  alsa-lib,
-+  dbus,
-+  libGL,
-+  libpulseaudio,
-+  libx11,
-+  libxcursor,
-+  libxext,
-+  libxi,
-+  libxinerama,
-+  libxkbcommon,
-+  libxrandr,
-+  libxscrnsaver,
-+  libxxf86vm,
-+  nix-update-script,
-+  udev,
-+  vulkan-loader,
-+  wayland,
-+  zlib,
-+}:
+diff --git a/pkgs/by-name/lf/lfortran/package.nix b/pkgs/by-name/lf/lfortran/package.nix
+index 123b3f6a0ed5..33616a4153a8 100644
+--- a/pkgs/by-name/lf/lfortran/package.nix
++++ b/pkgs/by-name/lf/lfortran/package.nix
+@@ -22,13 +22,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lfortran";
+-  version = "0.69.0";
++  version = "0.71.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lfortran";
+     repo = "lfortran";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Wx/8u8kKQkXgR29wXTS6xtOR+w7c30ELrqGysx6koOc=";
++    hash = "sha256-/2PN9P7AEzJa9Wn3FbswXwirFX5cTKF7jO6ufOZgeqI=";
+   };
+ 
+   strictDeps = true;
+@@ -53,16 +53,25 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   dontUseNinjaCheck = true;
+ 
+-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+-    # Sandboxed builds lack access to Metal GPU devices
+-    "test_gpu_launch_geometry_metal"
+-    "test_gpu_metal_runtime"
+-    "test_gpu_metal_memory"
+-    # Sandboxed builds lack pseudo-terminal (PTY) access
+-    "test_repl"
+-  ];
++  disabledTests =
++    lib.optionals stdenv.hostPlatform.isDarwin [
++      # Sandboxed builds lack access to Metal GPU devices
++      "test_gpu_launch_geometry_metal"
++      "test_gpu_metal_runtime"
++      "test_gpu_metal_memory"
++      # Sandboxed builds lack pseudo-terminal (PTY) access
++      "test_repl"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      # The built-in LLD looks for GCC's startup objects in a single
++      # Conda/FHS-style prefix. Nix splits GCC, glibc and their crt*.o files
++      # across separate store paths, so the built-in linker cannot discover a
++      # toolchain here. The binary defaults to the external clang driver.
++      "test_lld_toolchain_discovery"
++    ];
+ 
+   buildInputs = [
++    llvmPackages.lld
+     llvmPackages.llvm
+     zstd
+     zlib
+@@ -96,6 +105,15 @@ stdenv.mkDerivation (finalAttrs: {
+     patchShebangs build0.sh
+     substituteInPlace build0.sh \
+       --replace-fail "source ci/version.sh" "echo \"${finalAttrs.version}\" > version"
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "open-brush";
-+  version = "2.32.0";
-+
-+  # source build is not worth it for unity based projects
-+  src = fetchzip {
-+    url = "https://github.com/icosa-foundation/open-brush/releases/download/${finalAttrs.version}/OpenBrush_Linux_${finalAttrs.version}.zip";
-+    hash = "sha256-+s5SI4v05VqjwQeShRj62ouJu47XSFLL4y/TnrFh+S4=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    copyDesktopItems
-+    makeWrapper
-+  ];
-+
-+  runtimeDependencies = [
-+    alsa-lib
-+    dbus
-+    libGL
-+    libpulseaudio
-+    libx11
-+    libxcursor
-+    libxext
-+    libxi
-+    libxinerama
-+    libxkbcommon
-+    libxrandr
-+    libxscrnsaver
-+    libxxf86vm
-+    udev
-+    vulkan-loader
-+    wayland
-+  ];
-+
-+  buildInputs = finalAttrs.runtimeDependencies ++ [
-+    stdenv.cc.cc.lib
-+    zlib
-+  ];
-+
-+  appendRunpaths = [
-+    (lib.makeLibraryPath finalAttrs.runtimeDependencies)
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out/opt/open-brush"
-+    cp -r * "$out/opt/open-brush/"
-+    chmod +x "$out/opt/open-brush/OpenBrush"
-+
-+    mkdir -p "$out/bin"
-+    makeWrapper "$out/opt/open-brush/OpenBrush" "$out/bin/open-brush" \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.runtimeDependencies}"
-+
-+    mkdir -p "$out/share/icons/hicolor/128x128/apps"
-+    ln -s "$out/opt/open-brush/OpenBrush_Data/Resources/UnityPlayer.png" "$out/share/icons/hicolor/128x128/apps/open-brush.png"
-+    ln -s "$out/bin/open-brush" "$out/bin/OpenBrush"
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "open-brush";
-+      desktopName = "Open Brush";
-+      comment = finalAttrs.meta.description;
-+      icon = "open-brush";
-+      exec = "open-brush";
-+      categories = [
-+        "Graphics"
-+        "3DGraphics"
-+      ];
-+      actions = {
-+        "Monoscopic" = {
-+          name = "Desktop (Monoscopic) Mode";
-+          exec = "open-brush --EnableMonoscopicMode";
-+        };
-+      };
-+    })
-+  ];
-+
-+  # Has many pre-releases we should only package latest release
-+  # https://github.com/icosa-foundation/open-brush/releases/latest
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Open source evolution of Tilt Brush for 3D painting in VR";
-+    homepage = "https://openbrush.app";
-+    changelog = "https://github.com/icosa-foundation/open-brush/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    teams = with lib.teams; [ ngi ];
-+    mainProgram = "open-brush";
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+  };
-+})
++    # LFortran links LLD and LLVM statically, globbing libLLVM*.a. Our LLVM is
++    # built with Polly, so libLLVMLTO.a references getPollyPluginInfo(), which
++    # only libPolly.a provides (llvm-config --link-static --libs lto lists
++    # -lPolly -lPollyISL). Include the Polly archives in that glob.
++    substituteInPlace src/bin/CMakeLists.txt \
++      --replace-fail \
++        'file(GLOB _llvm_static_libs "''${LLVM_LIBRARY_DIR}/libLLVM*.a")' \
++        'file(GLOB _llvm_static_libs "''${LLVM_LIBRARY_DIR}/libLLVM*.a" "''${LLVM_LIBRARY_DIR}/libPolly*.a")'
+   '';
+ 
+   preCheck = ''
+@@ -105,8 +123,12 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = true;
+ 
+   # clang links executables; `-g` runs llvm-dwarfdump (and dsymutil on Darwin).
++  # Default to the external driver: LFortran's built-in LLD cannot discover a
++  # Nix toolchain (see disabledTests above). Users can still pass
++  # `--linker=lld` explicitly.
+   postInstall = ''
+     wrapProgram $out/bin/lfortran \
++      --set-default LFORTRAN_LINKER clang \
+       --prefix PATH : ${
+         lib.makeBinPath [
+           llvmPackages.clang
