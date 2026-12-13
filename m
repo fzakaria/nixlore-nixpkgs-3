@@ -1,16 +1,30 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.datalab-platform: 1.4.1 -> 1.4.3
-Date: Wed, 09 Dec 2026 05:55:17 +0000
-Message-ID: <599695.c7541897958@nixpkgs.nixlore.dev>
-In-Reply-To: <599695@nixpkgs.nixlore.dev>
-References: <599695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] odin4: init at 7.3.1
+Date: Sun, 13 Dec 2026 21:31:54 +0000
+Message-ID: <593936.rc4906330295@nixpkgs.nixlore.dev>
+In-Reply-To: <593936.patch.baebb9e494f3@nixpkgs.nixlore.dev>
+References: <593936@nixpkgs.nixlore.dev> <593936.patch.baebb9e494f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599695#issuecomment-7541897958
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593936#discussion_r4906330295
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209055517.WSBziZdlwbr72Gx1c5l4KwlJyaAUuuwb2c5OTK_7KGE@z>
+Message-ID: <20261213213154.fhWH5y87BpdqwbFJc1wQ9kugLMZGM8SY9UwSvhVmYGw@z>
 
-Darwin build is failing currently https://hydra.nixos.org/build/356976666, requires https://github.com/nixos/nixpkgs/pull/591727
+> diff --git a/pkgs/by-name/od/odin4/package.nix b/pkgs/by-name/od/odin4/package.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +    (lib.cmakeBool "ODIN4_BUILD_TESTS" finalAttrs.doCheck)
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin/ $out/lib/udev/rules.d
+> +    cp -v ${finalAttrs.pname} $out/bin
+
+Using final attrs pname is discouraged. Can you just replace this with Odin 
+
+See https://github.com/NixOS/nixpkgs/issues/310373
