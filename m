@@ -1,44 +1,29 @@
-From: "Otavio Salvador" <otavio@ossystems.tech>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oelint-adv: 9.14.2 -> 9.15.0
-Date: Sun, 13 Dec 2026 23:35:32 +0000
-Message-ID: <602119.patch.ad513b3d285d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oelint-adv: 9.14.2 -> 9.15.0
+Date: Sun, 13 Dec 2026 23:41:10 +0000
+Message-ID: <602119.c7682776581@nixpkgs.nixlore.dev>
 In-Reply-To: <602119@nixpkgs.nixlore.dev>
 References: <602119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602119/commits/ad513b3d285d47d4a6823964b36f9ffa017ffd94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602119#issuecomment-7682776581
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213234110.pcszdkUqhQsjgBWKEHbU75OdOAnjuIJjIzGIXyiFIEw@z>
 
-Changelogs:
-- https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.14.3
-- https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.15.0
+## `nixpkgs-review` result
 
-Assisted-by: Claude Code (claude-opus-5-5)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602119`
+Commit: `717dcb91d4449af0502bb9245bf145050b5e1afa`
+
 ---
- pkgs/by-name/oe/oelint-adv/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/oe/oelint-adv/package.nix b/pkgs/by-name/oe/oelint-adv/package.nix
-index c44d42842ef7..54956d64fca7 100644
---- a/pkgs/by-name/oe/oelint-adv/package.nix
-+++ b/pkgs/by-name/oe/oelint-adv/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "oelint-adv";
--  version = "9.14.2";
-+  version = "9.15.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "priv-kweihmann";
-     repo = "oelint-adv";
-     tag = finalAttrs.version;
--    hash = "sha256-llheZpVu1vEkMWTAJgLfgdnkQzvuQ3LHrBRV7kRgcxE=";
-+    hash = "sha256-c0AlZYPYlDhLdfHISM7s5cQQHwC7HmICnKib7MoDaV4=";
-   };
- 
-   postPatch = ''
+  ✅ 2 packages built:
+
+- oelint-adv
+- bitbake-language-server
