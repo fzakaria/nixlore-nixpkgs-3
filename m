@@ -1,28 +1,16 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] teamspeak6-client: 6.0.0-beta5.2 -> 6.0.0-beta5.3, fetch from Internet Archive
-Date: Sat, 12 Dec 2026 22:05:46 +0000
-Message-ID: <601375.c7660815793@nixpkgs.nixlore.dev>
+Date: Sun, 13 Dec 2026 13:41:24 +0000
+Message-ID: <601375.r6320126422@nixpkgs.nixlore.dev>
 In-Reply-To: <601375@nixpkgs.nixlore.dev>
 References: <601375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601375#issuecomment-7660815793
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601375#pullrequestreview-6320126422
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212220546.KkhNyvCCBt1N9Pxr5sEJ1nEJhXEefx2R-0npzTPBuBE@z>
+Message-ID: <20261213134124.IV2set7GZn78xD6GbpY9J0FsYpkQk_tL4ztgGxOYYpg@z>
 
-> ```suggestion
->     url = "https://web.archive.org/web/20261212135413/https://files.teamspeak-services.com/pre_releases/client/${finalAttrs.version}/teamspeak-client.tar.xz";
-> ```
->
-> Nitpick, LGTM otherwise.
-
-I also thought about doing this but decided against it since (to me)
-this implies the archive url is dynamic, whereas it actually needs to be
-fully replaced each update.
-
-Yes, the version string is always going to be contained, but *this exact
-url* will never contain another version string. So hard coding feels
-more natural to me here.
+Can you update the update script? [`soloist`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/so/soloist/update.sh) has one that takes a snapshot from archive.org.
