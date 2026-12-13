@@ -1,55 +1,29 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] widelands-unwrapped: drop unused lua input
-Date: Sun, 13 Dec 2026 20:59:37 +0000
-Message-ID: <602025.patch.ade95c5d7e24@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bam, widelands-unwrapped: drop unused lua input
+Date: Sun, 13 Dec 2026 21:15:19 +0000
+Message-ID: <602025.c7680504939@nixpkgs.nixlore.dev>
 In-Reply-To: <602025@nixpkgs.nixlore.dev>
 References: <602025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602025/commits/ade95c5d7e247da89d1425ba03b3350d5432391e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602025#issuecomment-7680504939
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213211519.6axvbNUtcugAK3lahD-zv3vWOu29ZSYXm3d9f_M4aGM@z>
 
-Widelands builds its bundled Eris, a Lua 5.3 fork, from
-src/third_party/eris and never looks for a system Lua, so the
-lua5_2_compat input is never used.
+## `nixpkgs-review` result
 
-Part of https://github.com/NixOS/nixpkgs/issues/570322.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Command: `nixpkgs-review pr 602025`
+Commit: `18b5e2aa71f53c7d514e43b89b75c01c13f58d35`
+
 ---
- pkgs/by-name/wi/widelands-unwrapped/package.nix | 5 -----
- 1 file changed, 5 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/wi/widelands-unwrapped/package.nix b/pkgs/by-name/wi/widelands-unwrapped/package.nix
-index 8dc0e09f3ddf..bdecf3873e87 100644
---- a/pkgs/by-name/wi/widelands-unwrapped/package.nix
-+++ b/pkgs/by-name/wi/widelands-unwrapped/package.nix
-@@ -17,7 +17,6 @@
-   icu,
-   installShellFiles,
-   libpng,
--  lua5_2_compat,
-   python3,
-   zlib,
-   minizip,
-@@ -27,9 +26,6 @@
-   libxext,
-   libx11,
- }:
--let
--  lua = lua5_2_compat;
--in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "widelands-unwrapped";
-@@ -74,7 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
-     glew
-     icu
-     libpng
--    lua
-     zlib
-     minizip
-     asio
+  ✅ 2 packages built:
+
+- bam
+- widelands-unwrapped
