@@ -1,39 +1,60 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchGoModules: init, add consumer
-Date: Wed, 28 Oct 2026 17:01:05 +0000
-Message-ID: <578640.rc4403610534@nixpkgs.nixlore.dev>
-In-Reply-To: <578640.patch.704227c2fecc@nixpkgs.nixlore.dev>
-References: <578640@nixpkgs.nixlore.dev> <578640.patch.704227c2fecc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams/obs: init
+Date: Sun, 13 Dec 2026 08:19:31 +0000
+Message-ID: <601740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578640#discussion_r4403610534
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601740
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261028170105.QncEQPwqKlAwU_AxaoF2t-6B0W2bcCUdBCnjR8owjAM@z>
+Message-ID: <20261213081931.xSA27Zb4q8UORoRpKh4WURkuRQdNckRVo_DGwFYkioQ@z>
 
-> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-> @@ -80,130 +92,51 @@ lib.extendMkDerivation {
-> [...]
-> +              postBuild = finalAttrs.modPostBuild or "";
-> +              sourceRoot = finalAttrs.sourceRoot or "";
-> +              setSourceRoot = finalAttrs.setSourceRoot or "";
-> +              env = finalAttrs.env or { };
-> +            }
-> +            // lib.optionalAttrs (args ? modConfigurePhase) { configurePhase = args.modConfigurePhase; }
-> +            // lib.optionalAttrs (args ? modBuildPhase) { buildPhase = args.modBuildPhase; }
-> +            // lib.optionalAttrs (args ? modInstallPhase) { installPhase = args.modInstallPhase; }
+Whilst helping with the Gaming team's general updates, we found that OBS has been severely lacking in maintenance. I've spent the last few weeks updating it to fit with nixpkgs. But now comes the part that is very helpful. I was originally going to put OBS under the gaming team, but I've decided the better approach will be to have a dedicated OBS team. Just allows us to properly maintain OBS and its plugins (and avoid pinging all the gaming maintainers ^-^)
 
-[Blocker]
+We're starting the team with @iedame, @moeleak, and myself
 
-This is a hot path.
-Please optimise with dynamic attributes to avoid unnecessary set updating.
+I will also ping the old maintainers, I haven't added you because I haven't had a chance to discuss this with any of you so I'd rather it not come as a shock/surprise (@fpletz, @jb55, and @materusPL will need to be added to the maintainer list if they still want to help out, also pinging @flexiondotorg who was the maintainer of most of the older plugins)
 
-```suggestion
-              ${if args ? modConfigurePhase then "configurePhase" else null} = args.modConfigurePhase;
-              ${if args ? modBuildPhase then "buildPhase" else null} = args.modBuildPhase;
-              ${if args ? modInstallPhase then "installPhase" else null} = args.modInstallPhase;
-              env = finalAttrs.env or { };
-            }
-```
+Feel free to let me know if you want to help out with keeping OBS up to date, I should be able to invite you to the Gaming team matrix room which is where we can have discussion ^^)
+
+~~This is going to be a draft until the main team gets approved and everything syncs up :)~~
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601740
+base-commit: 619da856dd394883fb606cb69d6ef89a9f50d50e
