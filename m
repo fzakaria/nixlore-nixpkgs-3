@@ -1,19 +1,25 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "lepinx" <lepinx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wanderer: improve secrets handling
-Date: Mon, 14 Dec 2026 10:21:47 +0000
-Message-ID: <582248.c7695318464@nixpkgs.nixlore.dev>
-In-Reply-To: <582248@nixpkgs.nixlore.dev>
-References: <582248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: disable ACPI_TINY_POWER_BUTTON
+Date: Sun, 13 Dec 2026 23:21:30 +0000
+Message-ID: <602114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582248#issuecomment-7695318464
-X-GitHub-Login: charludo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602114
+X-GitHub-Login: lepinx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213232130.vZ149ynX9tDcAD7QfFZCX7y-EvSXFcSNgZ6A-3RuKYo@z>
 
-> I have migrated my config to this branch. Works great. Good move if there are new secrets at some point. I haven't yet contributed much, so that's probably the reason.
+`ACPI_TINY_POWER_BUTTON` is an alternative to `ACPI_BUTTON`, but Kconfig still
+lets both be built as modules, so both match the same ACPI power button and
+module load order decides which one wins. When the tiny driver wins, a power
+button event seen on s2idle resume powers the machine off (NixOS/nixpkgs#577729).
+NixOS handles the power key through `ACPI_BUTTON` and logind.
 
-Great to hear.
+Resulting config: `# CONFIG_ACPI_TINY_POWER_BUTTON is not set` instead of
+`CONFIG_ACPI_TINY_POWER_BUTTON=m`.
 
-Unfortunately, wanderer has been in nixpkgs for a while now, so I think we *do* need to properly handle old-style configs; I pushed a new version of this branch that should hopefully be enough for that.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602114
+base-commit: b016ba7008a8b440f1bb0c0bc074adb1405b571a
