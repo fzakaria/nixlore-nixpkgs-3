@@ -1,31 +1,40 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] paperless-ngx.frontend: fix meta.pos
-Date: Sat, 12 Dec 2026 17:54:19 +0000
-Message-ID: <601443.patch.7e4ec60954ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] paperless-ngx: 3.5.1 -> 3.6.1
+Date: Sun, 13 Dec 2026 17:44:00 +0000
+Message-ID: <601443.c7677119017@nixpkgs.nixlore.dev>
 In-Reply-To: <601443@nixpkgs.nixlore.dev>
 References: <601443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601443/commits/7e4ec60954ee3e47b523fb1844816d4a136ba0bb
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601443#issuecomment-7677119017
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213174400.wEcDI6id9luPYvGwdzn7Ihvkcl0Ng2QMEKjjhRESaUc@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601443 --checkout commit`
+Commit: `925970ccae0b8d8a9a8ad8182fb5b837cdf64de8`
 
 ---
- pkgs/by-name/pa/paperless-ngx/frontend.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/pa/paperless-ngx/frontend.nix b/pkgs/by-name/pa/paperless-ngx/frontend.nix
-index 24855cff99a4..2a48a41767fe 100644
---- a/pkgs/by-name/pa/paperless-ngx/frontend.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/frontend.nix
-@@ -82,5 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  inherit meta;
-+  meta = {
-+    inherit (meta) description homepage changelog license platforms maintainers;
-+  };
- })
+  ✅ 13 packages built:
+
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.sqlite-vec
+- python313Packages.tantivy
+- python313Packages.whoosh-compat
+- python313Packages.lancedb
+- python314Packages.lancedb
+- python314Packages.sqlite-vec
+- python314Packages.tantivy
+- python314Packages.whoosh-compat
+- sqlite-vec
+- python314Packages.langgraph-checkpoint-sqlite
+- paperless-ngx
+- headroom
