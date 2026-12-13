@@ -1,52 +1,162 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] jellystat: 1.1.12 -> 2.0.1; jellystat-ui: init at 1.0.0-530981b; nixos/jellystat: update for Jellystat v2
-Date: Sun, 13 Dec 2026 08:04:35 +0000
-Message-ID: <601738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jellystat-ui: init at 1.0.0-530981b
+Date: Sun, 13 Dec 2026 08:04:36 +0000
+Message-ID: <601738.patch.c63768f5e668@nixpkgs.nixlore.dev>
+In-Reply-To: <601738@nixpkgs.nixlore.dev>
+References: <601738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601738/commits/c63768f5e66810b8f40a1948ba9be0fdfed396e1
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213080435.p5NqKCmTyYatoD9eCrwdFZ-RXUQ4852KFOTA8Hly4jI@z>
-
-Major overhaul of jellystat
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [X] [Package tests] at `passthru.tests`.
-  - [X] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [X] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [X] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601738
-base-commit: 870bbd64ce11dc64cfe9699c382a19c081d47fa0
+ pkgs/by-name/je/jellystat-ui/package.nix      | 60 ++++++++++++++++
+ .../je/jellystat/remove-hardcoded-path.patch  | 69 -------------------
+ 2 files changed, 60 insertions(+), 69 deletions(-)
+ create mode 100644 pkgs/by-name/je/jellystat-ui/package.nix
+ delete mode 100644 pkgs/by-name/je/jellystat/remove-hardcoded-path.patch
+
+diff --git a/pkgs/by-name/je/jellystat-ui/package.nix b/pkgs/by-name/je/jellystat-ui/package.nix
+new file mode 100644
+index 000000000000..26d5934cc9a6
+--- /dev/null
++++ b/pkgs/by-name/je/jellystat-ui/package.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  nodejs_24,
++  nix-update-script,
++  nixosTests,
++}:
++buildNpmPackage (finalAttrs: {
++  pname = "jellystat-ui";
++  # Upstream publishes a release for every build of main, tagged with the short commit hash.
++  version = "1.0.0-530981b";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "JellyStat";
++    repo = "Jellystat-UI";
++    tag = "jellystat-ui-v${finalAttrs.version}";
++    hash = "sha256-bdPKn5XeusURxtxKU9rYMcvES1eOll5uc4csbLVXVwk=";
++  };
++
++  nodejs = nodejs_24;
++
++  npmDepsFetcherVersion = 2;
++  npmDepsHash = "sha256-jYobTs3mN5knj0Fwikp9AqBhy+4HCHazPAmQJ9vsHV0=";
++
++  makeCacheWritable = true;
++
++  env.NEXT_TELEMETRY_DISABLED = "1";
++
++  installPhase = ''
++    runHook preInstall
++
++    cp -r out $out
++    # The API reports the running UI build from the name of this marker file,
++    # as upstream's release zips do.
++    touch $out/${lib.last (lib.splitString "-" finalAttrs.version)}.emtag
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    updateScript = nix-update-script {
++      extraArgs = [ "--version-regex=jellystat-ui-v(.*)" ];
++    };
++    # The UI tracks upstream's main branch, so check it still works with the
++    # packaged API.
++    tests = { inherit (nixosTests) jellystat; };
++  };
++
++  meta = {
++    description = "Web interface for Jellystat";
++    homepage = "https://github.com/JellyStat/Jellystat-UI";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ mistyttm ];
++    platforms = lib.platforms.all;
++  };
++})
+diff --git a/pkgs/by-name/je/jellystat/remove-hardcoded-path.patch b/pkgs/by-name/je/jellystat/remove-hardcoded-path.patch
+deleted file mode 100644
+index 62aeec9e008c..000000000000
+--- a/pkgs/by-name/je/jellystat/remove-hardcoded-path.patch
++++ /dev/null
+@@ -1,69 +0,0 @@
+-diff --git a/backend/classes/backup.js b/backend/classes/backup.js
+---- a/backend/classes/backup.js
+-+++ b/backend/classes/backup.js
+-@@ -19,1 +19,3 @@
+--const backupfolder = "backup-data";
+-+const backupfolder = process.env.JS_BACKUP_DIR
+-+  ? path.resolve(process.env.JS_BACKUP_DIR)
+-+  : path.join(__dirname, "..", "backup-data");
+-@@ -84,1 +84,1 @@
+--    const backuppath = path.join(__dirname, "..", backupfolder);
+-+    const backuppath = backupfolder;
+-@@ -111,1 +111,1 @@
+--    const directoryPath = path.join(__dirname, "..", backupfolder, `backup_${now.format("YYYY-MM-DD HH-mm-ss")}.jsonl`);
+-+    const directoryPath = path.join(backupfolder, `backup_${now.format("YYYY-MM-DD HH-mm-ss")}.jsonl`);
+-@@ -157,1 +157,1 @@
+--    const directoryPathDelete = path.join(__dirname, "..", backupfolder);
+-+    const directoryPathDelete = backupfolder;
+-@@ -184,1 +184,1 @@
+--      const oldBackupFile = path.join(__dirname, "..", backupfolder, oldBackup.name);
+-+      const oldBackupFile = path.join(backupfolder, oldBackup.name);
+-diff --git a/backend/classes/env.js b/backend/classes/env.js
+---- a/backend/classes/env.js
+-+++ b/backend/classes/env.js
+-@@ -19,1 +19,6 @@
+--  const outputPath = path.join(__dirname, "..", "..", "dist", "env.js");
+-+  const envDir = process.env.JS_ENV_DIR ? path.resolve(process.env.JS_ENV_DIR) : path.join(__dirname, "..", "..", "dist");
+-+  const outputPath = path.join(envDir, "env.js");
+-+
+-+  if (process.env.JS_ENV_DIR) {
+-+    fs.mkdirSync(envDir, { recursive: true });
+-+  }
+-diff --git a/backend/routes/backup.js b/backend/routes/backup.js
+---- a/backend/routes/backup.js
+-+++ b/backend/routes/backup.js
+-@@ -31,1 +31,3 @@
+--const backupfolder = "backup-data";
+-+const backupfolder = process.env.JS_BACKUP_DIR
+-+  ? path.resolve(process.env.JS_BACKUP_DIR)
+-+  : path.join(__dirname, "..", "backup-data");
+-@@ -312,1 +312,1 @@
+--    const filePath = path.join(__dirname, "..", backupfolder, filename);
+-+    const filePath = path.join(backupfolder, filename);
+-@@ -331,1 +331,1 @@
+--    const directoryPath = path.join(__dirname, "..", backupfolder);
+-+    const directoryPath = backupfolder;
+-@@ -358,1 +358,1 @@
+--  const filePath = path.join(__dirname, "..", backupfolder, filename);
+-+  const filePath = path.join(backupfolder, filename);
+-@@ -366,1 +366,1 @@
+--    const filePath = path.join(__dirname, "..", backupfolder, filename);
+-+    const filePath = path.join(backupfolder, filename);
+-@@ -385,1 +385,1 @@
+--    cb(null, path.join(__dirname, "..", backupfolder)); // Set the destination folder for uploaded files
+-+    cb(null, backupfolder); // Set the destination folder for uploaded files
+-diff --git a/backend/server.js b/backend/server.js
+---- a/backend/server.js
+-+++ b/backend/server.js
+-@@ -107,0 +108,11 @@
+-+// When JS_ENV_DIR is set, env.js is written outside of `root` (e.g. because
+-+// `root` lives on a read-only filesystem), so serve it explicitly from
+-+// there instead of relying on the findFile() lookup below, which only
+-+// searches under `root`.
+-+if (process.env.JS_ENV_DIR) {
+-+  const envDir = path.resolve(process.env.JS_ENV_DIR);
+-+  app.get(/\/env\.js$/, (req, res) => {
+-+    res.sendFile(path.join(envDir, "env.js"));
+-+  });
+-+}
+-+
