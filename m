@@ -1,57 +1,174 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] dsssl: init at 1.79; docbook2x: added __structuredAttrs = true; docbook-utils: init at 0.6.15; openjade: added dsssl installation; fcron: modernizing; nixos/system/services/fcron: init; nixos/tests: added fcron modularServices test
-Date: Sun, 13 Dec 2026 11:35:09 +0000
-Message-ID: <601807@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] fcron: modernizing
+Date: Sun, 13 Dec 2026 11:35:13 +0000
+Message-ID: <601807.patch.aceef351349a@nixpkgs.nixlore.dev>
+In-Reply-To: <601807@nixpkgs.nixlore.dev>
+References: <601807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807/commits/aceef351349a7791649ec885b76ef963d09952b6
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213113509.HbypGtaxPuvB1wlJVK4NGFGsj2OIGIXkxJYKqKMawLU@z>
-
-## Things done
-I’ve simply adjusted things so that fcron is now built directly from the package source. Nothing major—I just wanted more control over the build process. I’m not quite finished yet. I wanted to add a modular service on top of that.
-- dsssl: init at 1.79
-- docbook-utils: init at 0.6.15
-- openjade: added dsssl installation
-- fcron: modernizing
-- nixos/system/services/fcron: init
-- nixos/tests: added fcron modularServices tests
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601807
-base-commit: 768bef2afa41c2d45084e29394fbc5b88566c65e
+ doc/release-notes/rl-2705.section.md |  2 +
+ pkgs/by-name/fc/fcron/package.nix    | 76 +++++++++++++++++++++++-----
+ 2 files changed, 64 insertions(+), 14 deletions(-)
+
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index d2d55e4dff0a..2278c3b4c7ac 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -92,6 +92,8 @@
+ 
+ - GHC no longer uses the deprecated gold linker on certain GNU platforms. It now always uses the platform's default linker.
+ 
++- `fcron` will now by builded by default from the sources on [githug](https://github.com/yo8192/fcron) to enhance configurability and oversight of the package build process.
++
+ - `opsdroid`'s optional dependencies for connectors, databases and parsers have been moved to `optional-dependencies`
+ 
+ - `godot-mono` now supports using a dotnet version other than the one it was built with. To do so, override `useDotnetFromEnv` to `true` in the package and add your desired dotnet version (or versions using `dotnetCorePackages.combinePackages`) to your build time environment, e.g. in `stdenv.mkDerivation`'s `nativeBuildInputs`.
+diff --git a/pkgs/by-name/fc/fcron/package.nix b/pkgs/by-name/fc/fcron/package.nix
+index 6e5919366711..e679b153544c 100644
+--- a/pkgs/by-name/fc/fcron/package.nix
++++ b/pkgs/by-name/fc/fcron/package.nix
+@@ -4,31 +4,47 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
+   fetchpatch2,
+   autoreconfHook,
+   perl,
+   buildPackages,
+   busybox,
+   vim,
++  docbook2x,
++  docbook_sgml_dtd_41,
++  dsssl,
++  lynx,
++  openjade,
++  python3,
+   sendmailProgram ?
+     if lib.meta.availableOn stdenv.hostPlatform busybox then "${busybox}/sbin/sendmail" else null,
+   editorProgram ? if lib.meta.availableOn stdenv.hostPlatform vim then "${vim}/bin/vi" else null,
+   nixosTests,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fcron";
+-  version = "3.4.1";
++  version = "3_4_1";
+ 
+-  src = fetchurl {
+-    url = "http://fcron.free.fr/archives/fcron-${finalAttrs.version}.src.tar.gz";
+-    sha256 = "sha256-dXF+ORbLzvvN5Y57/VFRUNdfdjI4Wy22vdL7wkKJ7NU=";
++  src = fetchFromGitHub {
++    owner = "yo8192";
++    repo = "fcron";
++    tag = "ver${finalAttrs.version}";
++    sha256 = "sha256-OvYD9Cb1Kzt/rBZpO0Ahu7nmtRJHPH2gfYZSXZ6EFMY=";
+   };
+ 
+   # fcron-test-for-fdatasync.patch below modifies configure.in and config.h.in,
+   # so configure needs to be rebuilt.
+-  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [
++    autoreconfHook
++    docbook2x
++    dsssl
++    lynx
++    openjade
++    python3
++  ];
+ 
+   buildInputs = [ perl ];
+ 
+@@ -48,19 +64,37 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   configureFlags = [
+-    "--with-sendmail=${if sendmailProgram == null then "no" else sendmailProgram}"
+-    "--with-editor=${if editorProgram == null then "no" else editorProgram}"
+-    "--with-bootinstall=no"
++    (lib.withFeatureAs (sendmailProgram != null) "sendmail" sendmailProgram)
++    (lib.withFeatureAs (editorProgram != null) "editor" editorProgram)
++    (lib.withFeature false "bootinstall")
+     "--localstatedir=/var"
+     "--sysconfdir=/etc"
+     "--with-rootname=root"
+     "--with-rootgroup=root"
+-    "--disable-checks"
++    "--with-db2man=${docbook2x}/bin/docbook2man"
++    "--with-dsssl-dir=${dsssl}/share/sgml/docbook/dsssl-stylesheets"
+   ]
+   ++ lib.optionals (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
+     "ac_cv_func_memcmp_working=yes"
+   ];
+ 
++  # The GitHub source does not include prebuilt documentation.
++  postPatch = ''
++    substituteInPlace doc/Makefile.in \
++      --replace-fail 'install-staged: doc-if-none clean' 'install-staged: doc-if-none' \
++      --replace-fail '> /dev/null 2>&1 ;' ';'
++  '';
++
++  env.SGML_CATALOG_FILES = lib.concatStringsSep ":" [
++    "${openjade}/share/sgml/openjade/catalog"
++    "${docbook_sgml_dtd_41}/sgml/dtd/docbook-4.1/docbook.cat"
++  ];
++
++  # docbook2x's docbook2man expects SGML input.
++  preBuild = ''
++    makeFlagsArray+=("DB2MAN_BEFORE=docbook2man --sgml" "DB2MAN_AFTER=")
++  '';
++
+   installTargets = [ "install-staged" ]; # install does also try to change permissions of /etc/* files
+ 
+   # fcron tries to install pid into system directory on install
+@@ -75,23 +109,37 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   preConfigure = ''
+-    sed -i 's@/usr/bin/env perl@${lib.getExe buildPackages.perl}@g' configure script/*
++    substituteInPlace configure script/* \
++      --replace-fail '/usr/bin/env perl' '${lib.getExe buildPackages.perl}'
++
+     # Don't let fcron create the group fcron, nix(os) should do this
+-    sed -i '2s@.*@exit 0@' script/user-group
++    substituteInPlace script/user-group \
++      --replace-fail '# Check if the user and group given in arguments' 'exit 0'
+ 
+     # --with-bootinstall=no shoud do this, didn't work. So just exit the script before doing anything
+-    sed -i '2s@.*@exit 0@' script/boot-install
++    substituteInPlace script/boot-install \
++      --replace-fail '# Install fcron under SysV system.' 'exit 0'
+ 
+     # also don't use chown or chgrp for documentation (or whatever) when installing
+     find -type f | xargs sed -i -e 's@^\(\s\)*chown@\1:@' -e 's@^\(\s\)*chgrp@\1:@'
+   '';
+ 
+-  passthru.tests.nixos = nixosTests.fcron;
++  passthru = {
++    tests.nixos = nixosTests.fcron;
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        "ver(.*)"
++      ];
++    };
++  };
+ 
+   meta = {
+     description = "Command scheduler with extended capabilities over cron and anacron";
+     homepage = "http://fcron.free.fr";
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ guelakais ];
++    mainProgram = "fcron";
+   };
+ })
