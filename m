@@ -1,48 +1,67 @@
-From: "Otavio Salvador" <otavio@ossystems.tech>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode-dts2repl: 0-unstable-2026-12-10 -> 0-unstable-2026-12-15
-Date: Thu, 17 Dec 2026 09:03:40 +0000
-Message-ID: <603594.patch.461a5aeaeb02@nixpkgs.nixlore.dev>
-In-Reply-To: <603594@nixpkgs.nixlore.dev>
-References: <603594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oelint-adv: 9.14.2 -> 9.15.2
+Date: Sun, 13 Dec 2026 23:35:31 +0000
+Message-ID: <602119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603594/commits/461a5aeaeb02d75bb7814476498132892c00ea9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602119
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213233531.o93nWxFA8XBGrIVRyMWaFGWla9mbZI2p-T8e7y-B5Ww@z>
 
-This update adds overlay stubs for NXP MKE17Z9 (OSC32_CR) and MCXW236
-(secure ANACTRL, non-secure syscon mirror) and for STM32N6 RCC
-initialization. It also sets the default number of MPU regions for
-Cortex-R8 cores.
+Changelogs:
+- https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.14.3
+- https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.15.0
+- https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.15.1
+- https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.15.2
 
-Changes: https://github.com/antmicro/dts2repl/compare/65c610379a9c...4f4f86871a8f
+oelint-adv 9.14.3 is a bug-fix release: `oelint.vars.multilineident` now handles quotation, and `oelint.vars.dependsclass` allows native dependencies in nativesdk recipes.
 
-Assisted-by: Claude Code (claude-opus-5-5)
+oelint-adv 9.15.0 adds the `oelint.vars.featurescheck` rule. It flags plain assignments to `*_FEATURES` check variables. The rule is inactive by default, so existing lint results do not change.
+
+oelint-adv 9.15.1 and 9.15.2 relax two rules: `task.network` accepts the new boolean flags, and `oelint.vars.valuequoted` accepts unquoted `True` and `False` values (for example `CLEANBROKEN = True`).
+
+The dependency requirements did not change (`oelint-parser ~= 8.12`, `oelint-data >= 1.7.0`).
+
+This PR was prepared with AI assistance (Claude Code). I reviewed the changes and the test results. Tested on x86_64-linux only.
+
+## Things done
+
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/re/renode-dts2repl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/re/renode-dts2repl/package.nix b/pkgs/by-name/re/renode-dts2repl/package.nix
-index 85b51bf71394..8dca62dd2177 100644
---- a/pkgs/by-name/re/renode-dts2repl/package.nix
-+++ b/pkgs/by-name/re/renode-dts2repl/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication {
-   pname = "renode-dts2repl";
--  version = "0-unstable-2026-12-10";
-+  version = "0-unstable-2026-12-15";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "antmicro";
-     repo = "dts2repl";
--    rev = "65c610379a9c3b5dfdf11c1736da955299b4d907";
--    hash = "sha256-kS3iET3uFLyrXekO1L5M1RCiFRdfW6cNoq8gu7dgz54=";
-+    rev = "4f4f86871a8f222179f5c79b7a728cc6520bc804";
-+    hash = "sha256-2U0GGYnGf1aSOGkxw5CS1ki9X3KP5qfuxzLakpuQf/0=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/602119
+base-commit: 50b05776ca9d0f78c2a3410b434da8d4b54a6561
