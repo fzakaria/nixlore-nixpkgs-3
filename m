@@ -1,35 +1,31 @@
 From: "beviu" <contact@beviu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] bcachefs-tools: don't set installFlags
-Date: Sun, 13 Dec 2026 15:54:55 +0000
-Message-ID: <601905.patch.2ed30c838bb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] bcachefs-tools: set SKIP_COMPLETIONS=1
+Date: Sun, 13 Dec 2026 15:54:56 +0000
+Message-ID: <601905.patch.479b7fc1944c@nixpkgs.nixlore.dev>
 In-Reply-To: <601905@nixpkgs.nixlore.dev>
 References: <601905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905/commits/2ed30c838bb38c5b63ef92dbed0630cf48905d0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905/commits/479b7fc1944c603d725616395e55166acf8587dc
 X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The install Makefile rule already implies install_dkms.
+We already install completions on our own in postInstall.
 ---
- pkgs/by-name/bc/bcachefs-tools/package.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 1ef0281af7b4..4aa242c70529 100644
+index 4aa242c70529..c373b69b6fdd 100644
 --- a/pkgs/by-name/bc/bcachefs-tools/package.nix
 +++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -85,11 +85,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -74,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "VERSION=${finalAttrs.version}"
+     "INITRAMFS_DIR=${placeholder "out"}/etc/initramfs-tools"
+     "DKMSDIR=${placeholder "dkms"}"
++    "SKIP_COMPLETIONS=1"
  
-   enableParallelBuilding = true;
- 
--  installFlags = [
--    "install"
--    "install_dkms"
--  ];
--
-   env = {
-     CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
-   }
+     # While adding systemdMinimal and udev to buildInputs would let the Makefile
+     # set these automatically using the paths in systemd.pc and udev.pc, they
