@@ -1,30 +1,30 @@
 From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.dedalus: init at 3.0.5
-Date: Sun, 13 Dec 2026 21:21:37 +0000
-Message-ID: <600199.rc4906289010@nixpkgs.nixlore.dev>
+Date: Sun, 13 Dec 2026 21:49:43 +0000
+Message-ID: <600199.rc4906413329@nixpkgs.nixlore.dev>
 In-Reply-To: <600199.patch.dbbb3589e861@nixpkgs.nixlore.dev>
 References: <600199@nixpkgs.nixlore.dev> <600199.patch.dbbb3589e861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600199#discussion_r4906289010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600199#discussion_r4906413329
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213212137.QDA1U8RgzBykNwOPczF4bX0d7oavjeHcN-w35V1mU-8@z>
+Message-ID: <20261213214943.lqKz4n1_YxXLuv40sfqfxh7oNj-E4envsDxunUe2c6A@z>
 
 > diff --git a/pkgs/development/python-modules/dedalus/default.nix b/pkgs/development/python-modules/dedalus/default.nix
 > @@ -0,0 +1,117 @@
 > [...]
-> +    numpy
-> +    setuptools
-> +    wheel
 > +  ];
 > +
-> +  dependencies = [
-> +    docopt
-> +    # NOTE: Supposed to use h5py with parallel HDF5 (MPI), but nixpkgs' h5py uses serial HDF (no MPI), so distributed/multi-process file output may not work.
+> +  checkPhase = ''
+> +    runHook preCheck
+> +    mkdir -p "$TMPDIR/dedalus-tests" && cd "$TMPDIR/dedalus-tests"
+> +    python -m dedalus test
+> +    runHook postCheck
+> +  '';
 
-Technically we have h5py-mpi, but that should not be used in libraries, because we can only ever support a single variant of libraries without running into duplicate module name conflicts (e.g. when two different h5py variants would both be in the same Python dependency tree, the Python module names would clash).
+It'd be really great if we could use `pytestCheckHook` here instead, as that would allow us e.g. to easily disable individual tests if they fail using `disabledTests`, pass flags to pytest via `pytestFlags`, etc.
 
-(Just FYI, no change is needed here.)
+This could then also allow us to remove the `pytest-benchmark` and `pytest-cov` dependencies. (We're generally not interested in benchmarking nor measuring coverage.)
