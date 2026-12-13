@@ -1,15 +1,15 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yt-dlp: remove literal quotes from wrapper PATH
-Date: Sun, 13 Dec 2026 22:17:29 +0000
-Message-ID: <602072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yarnBuildHook: pass every element of yarnBuildFlags
+Date: Sun, 13 Dec 2026 22:17:39 +0000
+Message-ID: <602074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602074
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213221729.FOzRuRn98Dj9Ve_ttGTio4nymVxojcSW3dSXxwIv9P0@z>
+Message-ID: <20261213221739.T-XN5XYU-cXP29TCQAFMGKlYBaN4uXf6PEoT5epNo8A@z>
 
 
 ## Things done
@@ -47,5 +47,5 @@ Message-ID: <20261213221729.FOzRuRn98Dj9Ve_ttGTio4nymVxojcSW3dSXxwIv9P0@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602072
+GitHub: https://github.com/NixOS/nixpkgs/pull/602074
 base-commit: ac09882257a6a58c2bfafd56225b0185adca5574
