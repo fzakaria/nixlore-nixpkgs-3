@@ -1,26 +1,25 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "beviu" <beviu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openiscsi: enable strictDeps, structuredAttrs, modernize
-Date: Wed, 09 Dec 2026 23:47:03 +0000
-Message-ID: <600100@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] bcachefs-tools: 1.39.7 -> 1.40.2
+Date: Sun, 13 Dec 2026 15:54:48 +0000
+Message-ID: <601905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600100
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905
+X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209234703.jYNAm0u3VtUsV5iTbz-MfKdbH5dZ5REPDpcGpXa4g8w@z>
+Message-ID: <20261213155448.Ou_mjEZwknGvjqMrsELEIEIJ0uenLDLKiRDywk3dlc8@z>
 
-Substitution is no longer needed:
-https://github.com/open-iscsi/open-iscsi/commit/f71c5cff9a96f709b67704f1f09177265174bff1
+Changelog: https://github.com/koverstreet/bcachefs-tools/blob/v1.40.2/Changelog.mdwn
 
-The package is probably still not 100% reproducible because of InitiatorName.
-
-Changes in the output are paths / date (fixed from now on) / InitiatorName . If anyone knows what that represents and if we can fix it let me know.
-
-#178468
+Closes #396220.
 
 ## Things done
+
+Booted a system with Linux 7.4.0-rc6 and the bcachefs 1.40.1 module and tested basic bcachefs-tools commands like `show-super`, `version` and `fs top`.
+
+This was on top of `nixos-unstable`. I rebased on top of `master` after testing.
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -29,7 +28,7 @@ Changes in the output are paths / date (fixed from now on) / InitiatorName . If 
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -55,5 +54,5 @@ Changes in the output are paths / date (fixed from now on) / InitiatorName . If 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600100
-base-commit: 270093f8ad8463f884779091a58522d632edfee6
+GitHub: https://github.com/NixOS/nixpkgs/pull/601905
+base-commit: 00eb0a70afe85f9364f0c3785b67d7990afec555
