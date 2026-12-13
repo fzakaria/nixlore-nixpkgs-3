@@ -1,15 +1,59 @@
-From: "dimitrijer" <dimitrijer@users.noreply.github.com>
+From: "lepinx" <lepinx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into oxcaml-5.4.0-ox9
-Date: Sun, 13 Dec 2026 22:50:22 +0000
-Message-ID: <602105.patch.da272e92e131@nixpkgs.nixlore.dev>
-In-Reply-To: <602105@nixpkgs.nixlore.dev>
-References: <602105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: disable ACPI_TINY_POWER_BUTTON
+Date: Sun, 13 Dec 2026 23:21:30 +0000
+Message-ID: <602114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602105/commits/da272e92e1310c849218d47cf858137dfe6a9c5d
-X-GitHub-Login: dimitrijer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602114
+X-GitHub-Login: lepinx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261213232130.xbJKsvfgylJ-XzuNOpUz2VWTxcupuFiLPvLq-Iyrxgw@z>
 
-[nixlore: commit da272e92e1310c849218d47cf858137dfe6a9c5d is a merge and has no patch of its own.]
+linux: disable ACPI_TINY_POWER_BUTTON
+
+Disable the competing driver for the same power button as ACPI_BUTTON.
+
+On an ASUS VivoBook 14 the machine would not come back from suspend. I hit
+this a few months ago and only reported it recently, see #577729.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+Assisted-by: gentle-pi (DeepSeek V4 Flash)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602114
+base-commit: fe645128dd1033c1c268145b6ac9a54c69386549
