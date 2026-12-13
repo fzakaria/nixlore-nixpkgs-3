@@ -1,54 +1,61 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nelua: use lua55Packages.luacheck
-Date: Sun, 13 Dec 2026 22:31:14 +0000
-Message-ID: <602095@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nelua: add versionCheckHook
+Date: Sun, 13 Dec 2026 22:31:16 +0000
+Message-ID: <602095.patch.ea87292f2b20@nixpkgs.nixlore.dev>
+In-Reply-To: <602095@nixpkgs.nixlore.dev>
+References: <602095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602095/commits/ea87292f2b20dae386537184dd8fc918bfc1a183
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213223114.ZeL4-o5ncNOI7HQsT_osNnwYekhL2ZRNdpMP63xv9ZI@z>
 
-luacheck only runs in `make check`, and it starts on Lua 5.5 now that #571062 landed, so the Lua 5.2 pin isn't needed anymore. The check phase still reports 0 warnings.
+Running the installed compiler catches breakage that the luacheck pass
+in checkPhase cannot see. `--version` reports the pinned git hash rather
+than the unstable version, so match on that. The launcher script needs
+coreutils from PATH and the compiler reads HOME, so keep both.
 
-Part of #570322.
+Also set meta.mainProgram.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602095
-base-commit: 75bec9f273cd7b83537b48b4a99ff1ee616f71b4
+ pkgs/by-name/ne/nelua/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/ne/nelua/package.nix b/pkgs/by-name/ne/nelua/package.nix
+index 4bb2f1777ed6..2f28d11ff442 100644
+--- a/pkgs/by-name/ne/nelua/package.nix
++++ b/pkgs/by-name/ne/nelua/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   lua55Packages,
++  versionCheckHook,
+   unstableGitUpdater,
+ }:
+ 
+@@ -29,6 +30,14 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = true;
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++  preVersionCheck = "version=${finalAttrs.src.rev}";
++  versionCheckKeepEnvironment = [
++    "HOME"
++    "PATH"
++  ];
++
+   passthru.updateScript = unstableGitUpdater {
+     # no releases, only stale "latest" tag
+     hardcodeZeroVersion = true;
+@@ -38,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Minimal, efficient, statically-typed and meta-programmable systems programming language heavily inspired by Lua, which compiles to C and native code";
+     homepage = "https://nelua.io/";
+     license = lib.licenses.mit;
++    mainProgram = "nelua";
+     platforms = lib.platforms.all;
+     maintainers = [ ];
+   };
