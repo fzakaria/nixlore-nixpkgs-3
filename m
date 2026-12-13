@@ -1,56 +1,45 @@
-From: "beviu" <beviu@users.noreply.github.com>
+From: "beviu" <contact@beviu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] bcachefs-tools: 1.39.7 -> 1.40.1
-Date: Sun, 13 Dec 2026 15:54:48 +0000
-Message-ID: <601905@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] bcachefs-tools: reenable doCheck
+Date: Sun, 13 Dec 2026 15:54:49 +0000
+Message-ID: <601905.patch.deae17a1bb83@nixpkgs.nixlore.dev>
+In-Reply-To: <601905@nixpkgs.nixlore.dev>
+References: <601905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905/commits/deae17a1bb83aedc6dc319e7fa66c017ed86b255
 X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213155448.Js9mZKw_FD9A360EJgXKJ1crU_MVm4g52k98wq9UVDE@z>
 
-Changelog: https://github.com/koverstreet/bcachefs-tools/blob/v1.40.1/Changelog.mdwn
+It was disabled by 90f01b1c5522347f32ad950fb198dbd9a62e1da0
+("bcachefs-tools: disable tests") but since somewhere between versions
+1.9 and 1.11, the UAPI testing code was removed from the repository so
+tests can now be run even if the host kernel doesn't have a bcachefs
+module.
 
-## Things done
-
-Booted a system with Linux 7.4.0-rc6 and the bcachefs 1.40.1 module and tested basic bcachefs-tools commands like `show-super`, `version` and `fs top`.
-
-This was on top of `nixos-unstable`. I rebased on top of `master` after testing.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+The file and variable in the code that is removed by this commit no
+longer exist.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601905
-base-commit: 8d07ca9e9cf54c653aa316c70ca8e9e2252f9ee4
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
+index 81dfb227985b..6992b58e2abe 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/package.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
+@@ -125,14 +125,6 @@ stdenv.mkDerivation (finalAttrs: {
+     PKG_CONFIG_SYSTEMD_SYSTEMDSYSTEMGENERATORDIR = "${placeholder "out"}/lib/systemd/system-generators";
+   };
+ 
+-  # FIXME: Try enabling this once the default linux kernel is at least 6.7
+-  doCheck = false; # needs bcachefs module loaded on builder
+-
+-  preCheck = lib.optionalString (!fuseSupport) ''
+-    rm tests/test_fuse.py
+-  '';
+-  checkFlags = [ "BCACHEFS_TEST_USE_VALGRIND=no" ];
+-
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [
+     udevCheckHook
