@@ -1,59 +1,45 @@
 From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lfortran: 0.69.0 -> 0.71.0
-Date: Sun, 13 Dec 2026 15:19:15 +0000
-Message-ID: <601893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lfortran: 0.69.0 -> 0.71.0
+Date: Sun, 13 Dec 2026 15:41:02 +0000
+Message-ID: <601893.c7675211364@nixpkgs.nixlore.dev>
+In-Reply-To: <601893@nixpkgs.nixlore.dev>
+References: <601893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601893#issuecomment-7675211364
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213151915.3BQpe5b8_rOlH3TRoNVbI-OVwViovRFyy-WT4W6g1Os@z>
+Message-ID: <20261213154102.wlFfYGn0l4SROej4VG9tgSn3Oyz1kgmSA8R8pxmF_8I@z>
 
-upstream update required manual intervention, namely:
+## :white_check_mark: `nixpkgs-review` result
 
-- add lld, which the driver now links statically on Linux.
-- link the Polly static archives with the other LLVM archives; libLLVMLTO.a references getPollyPluginInfo() in nixpkgs' Polly-enabled lLVM.
-- disable test_lld_toolchain_discovery: the built-in LLD expects GCC and glibc in one FHS/Conda-style prefix, not in separate store paths.
-- default LFORTRAN_LINKER to clang, since the built-in LLD cannot discover a Nix toolchain.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-upd: includes latest ~0.70.1~ 0.71.0 version
+Command: `nixpkgs-review pr 601893`
+Commit: [`b615b560012d9630d8649d562a26fd759f6730ab`](https://github.com/NixOS/nixpkgs/commit/b615b560012d9630d8649d562a26fd759f6730ab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b615b560012d9630d8649d562a26fd759f6730ab..pull/601893/head))
+Merge: [`956c69d415a98da400f5e55679bddb819d4e0f83`](https://github.com/NixOS/nixpkgs/commit/956c69d415a98da400f5e55679bddb819d4e0f83)
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/49127457649/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601893
-base-commit: a263d0bc0d53e171ab48db6e0411c59436749888
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lfortran
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lfortran
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lfortran
