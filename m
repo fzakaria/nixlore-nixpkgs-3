@@ -1,52 +1,46 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.safelz4: 0.2.1 -> 0.3.1
-Date: Sun, 13 Dec 2026 11:09:06 +0000
-Message-ID: <601803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.safelz4: 0.2.1 -> 0.3.0
+Date: Sun, 13 Dec 2026 11:09:07 +0000
+Message-ID: <601803.patch.d6dd9e599c1f@nixpkgs.nixlore.dev>
+In-Reply-To: <601803@nixpkgs.nixlore.dev>
+References: <601803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601803/commits/d6dd9e599c1fabf1a47c3e545162911e54b64c7b
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213110906.6NUsbrl4BiEKzKtMrWzlp6p5GheQtlXgn9lvVA6uaJo@z>
-
-#601799 + meta update
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261213110907.ptWotarw-fVeyc7vode0rOd3_jsFTkU9YnbjjXC9PAI@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601803
-base-commit: 849f33f58f4c2992aca2ac556b14aa0072ae8f58
+ pkgs/development/python-modules/safelz4/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/safelz4/default.nix b/pkgs/development/python-modules/safelz4/default.nix
+index 78e649db750c..3e0ad77b8467 100644
+--- a/pkgs/development/python-modules/safelz4/default.nix
++++ b/pkgs/development/python-modules/safelz4/default.nix
+@@ -13,19 +13,19 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "safelz4";
+-  version = "0.2.1";
++  version = "0.3.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "LVivona";
+     repo = "safelz4";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Nbvycbpt5TzwBZnbQT81savLprH9E0zq6eN3Qxi0/jI=";
++    hash = "sha256-f9NSeY49jmurNbaxl9wH12Y1KeZxitIYerpUJXXHznk=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-lJeEdaeMSyG1egRbMPepPfVPI1dL7hZS2bObZ3Rhopw=";
++    hash = "sha256-K+DGRk1fWmEAWG2vtNQNSBNXX7vsVxSh0mZy7vQ/nNU=";
+   };
+ 
+   build-system = [
