@@ -1,35 +1,58 @@
-From: "motoki317" <motoki317@gmail.com>
+From: "motoki317" <motoki317@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc/release-notes: add google-genai 3 breaking changes
-Date: Mon, 14 Dec 2026 05:13:11 +0000
-Message-ID: <602187.patch.bd8e88cf5492@nixpkgs.nixlore.dev>
-In-Reply-To: <602187@nixpkgs.nixlore.dev>
-References: <602187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.google-genai: 2.33.0 -> 3.9.0
+Date: Mon, 14 Dec 2026 05:13:09 +0000
+Message-ID: <602187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602187/commits/bd8e88cf5492c7d19c257a861a9f384e24635861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602187
 X-GitHub-Login: motoki317
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214051309.hf2Cn0Nl0emnnyUtTzJDtUyOFz6JZ2NWvWzKLUO38To@z>
 
-Assisted-by: Claude Code (Anthropic Claude Opus 5.5)
+This pull request updates google-genai python package to v3 (a major upgrade) with new required dependencies.
+Automatic upgrade seems to have been down due to a missing package (httpx2): https://nixpkgs-update-logs.nixos.org/python3Packages.google-genai/2026-12-09.log
+
+google-genai v3 changelog: https://github.com/googleapis/js-genai/releases/tag/v3.0.0
+- Default Gemini Developer API version is now `v1` (stable one) instead of `v1beta` (including newer features)
+- Minimum Node.js version is now 22 (was 20)
+- Other type changes (`CodeExecutionResultStep.result`)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- doc/release-notes/rl-2705.section.md | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index 7e52b8e94f50..36229f23e918 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -60,6 +60,11 @@
- - `python3Packages.icalendar` 7.3.2 parses strings passed to `Component.from_ical()` as calendar data. To read a file, pass a `pathlib.Path` object.
-   See the [upstream changelog](https://github.com/PyCalendar/icalendar/blob/v7.3.2/CHANGES.rst#731-2026-11-20).
- 
-+- `python3Packages.google-genai` has been updated from 2.33.0 to 3.9.0, which contains breaking changes.
-+  Clients of the Gemini Developer API now default to API version `v1` instead of `v1beta`. The Live API, context caching and some model aliases, such as `gemini-flash-latest`, are only available on `v1beta`; set `GOOGLE_GENAI_API_VERSION=beta` to restore the previous default.
-+  The default HTTP client is now `httpx2` instead of `httpx`.
-+  See the [upstream release notes](https://github.com/googleapis/python-genai/releases/tag/v3.0.0).
-+
- - `python3Packages.dmgbuild` has been updated from 1.6.7 to 2.0.0 and replaces `hdiutil` with `diskutil`, requiring macOS 14 or later.
-   The default format changed from `UDBZ` to `ULFO`, `UDRW` is replaced by `RAW`, `compression_level` is ignored, and `license` is deprecated.
-   See the [upstream release notes](https://github.com/dmgbuild/dmgbuild/releases/tag/v2.0.0) for all breaking changes.
+GitHub: https://github.com/NixOS/nixpkgs/pull/602187
+base-commit: f56b7191d809249788d7f197f635b2526b860bca
