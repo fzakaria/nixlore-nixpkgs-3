@@ -1,77 +1,51 @@
-From: "Polyfloyd" <floyd@polyfloyd.nl>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imgproxy: 3.31.3 -> 4.0.27 (#599273, #585521)
-Date: Mon, 14 Dec 2026 22:10:14 +0000
-Message-ID: <602512.patch.e69afd032123@nixpkgs.nixlore.dev>
-In-Reply-To: <602512@nixpkgs.nixlore.dev>
-References: <602512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aprutils: enable strictDeps, structuredAttrs, modernize
+Date: Mon, 14 Dec 2026 22:10:15 +0000
+Message-ID: <602513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602512/commits/e69afd032123352fbdc585150cde746d14c3d61a
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602513
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/im/imgproxy/package.nix | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+No change in CA hashes of the outputs (when cherry-picked onto master).
 
-diff --git a/pkgs/by-name/im/imgproxy/package.nix b/pkgs/by-name/im/imgproxy/package.nix
-index ae823708f76a..fa0d33fcfdeb 100644
---- a/pkgs/by-name/im/imgproxy/package.nix
-+++ b/pkgs/by-name/im/imgproxy/package.nix
-@@ -7,20 +7,22 @@
-   gobject-introspection,
-   stdenv,
-   libunwind,
-+  nix-update-script,
-+  versionCheckHook,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "imgproxy";
--  version = "3.31.3";
-+  version = "4.0.27";
- 
-   src = fetchFromGitHub {
-     owner = "imgproxy";
-     repo = "imgproxy";
--    hash = "sha256-sfxHtg6vpMuUeMA8/mh+x6Mrn3tzGYBsggAS6IhTpKo=";
-+    hash = "sha256-ntusd/zzBDK/ZRBOtW15xKpe1QJAOsVEgUknIBd+77A=";
-     rev = "v${finalAttrs.version}";
-   };
- 
--  vendorHash = "sha256-coHlsBh+ujEU9D/RloONAl+TDaxEJMdvvaNEuWe4SP8=";
-+  vendorHash = "sha256-QULisDX3GLXmSFXElg+sJ3+tHbn0PvPkXJzClf97y+8=";
- 
-   __darwinAllowLocalNetworking = true;
- 
-@@ -35,12 +37,26 @@ buildGoModule (finalAttrs: {
-     export CGO_LDFLAGS_ALLOW='-(s|w)'
-   '';
- 
-+  # The test suite needs the large testdata/test-images git submodule and compares exact
-+  # pixel hashes that depend on the libvips build, which makes it too brittle to run here
-+  doCheck = false;
-+
-+  postInstall = ''
-+    mv $out/bin/cli $out/bin/imgproxy
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "version";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Fast and secure on-the-fly image processing server written in Go";
-     mainProgram = "imgproxy";
-     homepage = "https://imgproxy.net";
-     changelog = "https://github.com/imgproxy/imgproxy/blob/${finalAttrs.src.rev}/CHANGELOG.md";
--    license = lib.licenses.mit;
-+    license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ paluh ];
-   };
- })
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602513
+base-commit: 53a9596611d3b9edbc83b6ae12147ee1772d0d9e
