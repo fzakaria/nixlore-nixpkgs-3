@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] lemmy-ui: 0.19.21 -> 0.19.22
-Date: Mon, 14 Dec 2026 04:03:24 +0000
-Message-ID: <602174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lemmy-ui: 0.19.21 -> 0.19.22
+Date: Mon, 14 Dec 2026 04:03:25 +0000
+Message-ID: <602174.patch.ed849d073db5@nixpkgs.nixlore.dev>
+In-Reply-To: <602174@nixpkgs.nixlore.dev>
+References: <602174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602174/commits/ed849d073db52ce07d199c637a497333b9de2636
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #602111.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c79c57855a621b47e4cfafa3df12f3223145ffab)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602174
-base-commit: ca529737804636db054bc392df29def8d2b79cf2
+ pkgs/by-name/le/lemmy-ui/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/le/lemmy-ui/package.nix b/pkgs/by-name/le/lemmy-ui/package.nix
+index 9c0abee7a9c2..722a69e9c198 100644
+--- a/pkgs/by-name/le/lemmy-ui/package.nix
++++ b/pkgs/by-name/le/lemmy-ui/package.nix
+@@ -14,14 +14,14 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "lemmy-ui";
+-  version = "0.19.21";
++  version = "0.19.22";
+ 
+   src = fetchFromGitHub {
+     owner = "LemmyNet";
+     repo = "lemmy-ui";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-2M5noLwLo6x44dfrwLkz+X3BUpSiWoXmoahGGT94yak=";
++    hash = "sha256-+MbZbQT1HxTuBru2gwd+YzE91faoSMT0G11MHeRqr0E=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -39,7 +39,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_11;
+     fetcherVersion = 4;
+-    hash = "sha256-hCyA8hKamPKfxJ8nq7wj+teoihhsijBnLGY6KI5DCbg=";
++    hash = "sha256-slHRaBbao+Ocr5PeTXIfonkKDPfABrke9CHJubNdE3w=";
+   };
+ 
+   buildPhase = ''
