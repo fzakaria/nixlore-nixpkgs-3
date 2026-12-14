@@ -1,12 +1,12 @@
 From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/river-classic: `river` -> `river-classic`
-Date: Mon, 14 Dec 2026 04:57:52 +0000
-Message-ID: <602184.patch.88c753ef9edb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos:/river: init
+Date: Mon, 14 Dec 2026 04:57:53 +0000
+Message-ID: <602184.patch.b6944e9292a1@nixpkgs.nixlore.dev>
 In-Reply-To: <602184@nixpkgs.nixlore.dev>
 References: <602184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602184/commits/88c753ef9edb2c8dff19dadbeca8fa56807e61a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602184/commits/b6944e9292a12efe9563de1d38dccee5f2ef2571
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,32 +14,52 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Yiyu Zhou <yiyu@yiyuzhou.io>
 ---
- nixos/modules/module-list.nix                 |   2 +-
- .../programs/wayland/river-classic.nix        |  98 +++++++++++++++++
- nixos/modules/programs/wayland/river.nix      | 103 ------------------
- 3 files changed, 99 insertions(+), 104 deletions(-)
- create mode 100644 nixos/modules/programs/wayland/river-classic.nix
- delete mode 100644 nixos/modules/programs/wayland/river.nix
+ doc/release-notes/rl-2705.section.md     |  4 ++
+ nixos/modules/module-list.nix            |  1 +
+ nixos/modules/programs/wayland/river.nix | 84 ++++++++++++++++++++++++
+ 3 files changed, 89 insertions(+)
+ create mode 100644 nixos/modules/programs/wayland/river.nix
 
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index 7e52b8e94f50..f114cffe50e3 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -79,6 +79,8 @@
+ 
+ - `zoom-us`'s `*XdgDesktopPortalSupport` arguments are deprecated in favor of `targetPkgs`.
+ 
++- [river](https://isaacfreund.com/software/river/), a non-monolithic Wayland compositor.  Unlike other Wayland compositors, river does not combine the compositor and window manager into one program.  Instead, users can choose any window manager implementing the [river-window-management-v1](https://isaacfreund.com/docs/wayland/river-window-management-v1) protocol.  Available as [programs.river](#opt-programs.river.enable).
++
+ - `opsdroid`'s optional dependencies for connectors, databases and parsers have been moved to `optional-dependencies`
+ 
+ - `godot-mono` now supports using a dotnet version other than the one it was built with. To do so, override `useDotnetFromEnv` to `true` in the package and add your desired dotnet version (or versions using `dotnetCorePackages.combinePackages`) to your build time environment, e.g. in `stdenv.mkDerivation`'s `nativeBuildInputs`.
+@@ -91,6 +93,8 @@
+ 
+ - `lib.getExe drv` no longer falls back to `drv.pname` when `drv.meta.mainProgram` is unset, `mainProgram` is now required.
+ 
++- `programs.river` no longer refers to river-classic, which was renamed to [`programs.river-classic`](#opt-programs.river-classic.enable) in NixOS 25.11.  It now configures river 0.4 and later, which needs a separate window manager such as kwm, and the default of [`programs.river.extraPackages`](#opt-programs.river.extraPackages) is now empty.  If you still use `programs.river` for river 0.3, switch to `programs.river-classic`.
++
+ ### Deprecations {#sec-nixpkgs-release-27.05-lib-deprecations}
+ 
+ - Create the first release note entry in this section!
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 149e80a60f7a..9dba63573915 100644
+index 9dba63573915..59c3090ebb4e 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -383,7 +383,7 @@
-   ./programs/wayland/niri.nix
+@@ -384,6 +384,7 @@
    ./programs/wayland/noctalia.nix
    ./programs/wayland/pinnacle.nix
--  ./programs/wayland/river.nix
-+  ./programs/wayland/river-classic.nix
+   ./programs/wayland/river-classic.nix
++  ./programs/wayland/river.nix
    ./programs/wayland/sway.nix
    ./programs/wayland/umbriel.nix
    ./programs/wayland/uwsm.nix
-diff --git a/nixos/modules/programs/wayland/river-classic.nix b/nixos/modules/programs/wayland/river-classic.nix
+diff --git a/nixos/modules/programs/wayland/river.nix b/nixos/modules/programs/wayland/river.nix
 new file mode 100644
-index 000000000000..dd4a85bda6fb
+index 000000000000..796c34c7b26c
 --- /dev/null
-+++ b/nixos/modules/programs/wayland/river-classic.nix
-@@ -0,0 +1,98 @@
++++ b/nixos/modules/programs/wayland/river.nix
+@@ -0,0 +1,84 @@
 +{
 +  config,
 +  lib,
@@ -48,202 +68,79 @@ index 000000000000..dd4a85bda6fb
 +}:
 +
 +let
-+  cfg = config.programs.river-classic;
++  cfg = config.programs.river;
 +
-+  wayland-lib = import ./lib.nix { inherit lib; };
++  # TODO: iirc river has its own config for launching the window manager. Maybe explore using that instead...?
++
++  riverInit = pkgs.writeShellScript "river-init" ''
++    # Inside this script we have already setup our wayland environment
++    # ie: WAYLAND_DISPLAY = 1
++
++    # Updates the activation environment with the system variables that
++    # were presumably set by river
++    # https://dbus.freedesktop.org/doc/dbus-update-activation-environment.1.html
++    ${lib.getExe' pkgs.dbus "dbus-update-activation-environment"} --systemd \
++      WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
++
++    exec ${lib.getExe cfg.windowManager}
++  '';
++
++  riverSession =
++    pkgs.writeTextFile {
++      name = "river-session";
++      destination = "/share/wayland-sessions/river.desktop";
++      text = ''
++        [Desktop Entry]
++        Name=${lib.getName cfg.windowManager}
++        Comment=River Wayland compositor
++        Exec=${lib.getExe cfg.package} -c ${riverInit}
++        Type=Application
++        DesktopNames=river
++        DesktopNames=${lib.getName cfg.windowManager}
++      '';
++    }
++    // {
++      providedSessions = [ "river" ];
++    };
 +in
 +{
-+  options.programs.river-classic = {
-+    enable = lib.mkEnableOption "river-classic, a dynamic tiling Wayland compositor";
++  options.programs.river = {
++    enable = lib.mkEnableOption "River, a non-monolithic Wayland compositor";
 +
-+    package =
-+      lib.mkPackageOption pkgs "river-classic" {
-+        nullable = true;
-+        extraDescription = ''
-+          If the package is not overridable with `xwaylandSupport`, then the module option
-+          {option}`xwayland` will have no effect.
++    package = lib.mkPackageOption pkgs "river" { };
 +
-+          Set to `null` to not add any River package to your path.
-+          This should be done if you want to use the Home Manager River module to install River.
-+        '';
-+      }
-+      // {
-+        apply =
-+          p:
-+          if p == null then
-+            null
-+          else
-+            wayland-lib.genFinalPackage p {
-+              xwaylandSupport = cfg.xwayland.enable;
-+            };
-+      };
-+
-+    xwayland.enable = lib.mkEnableOption "XWayland" // {
-+      default = true;
-+    };
-+
-+    extraPackages = lib.mkOption {
-+      type = with lib.types; listOf package;
-+      default = with pkgs; [
-+        swaylock
-+        foot
-+        dmenu
-+      ];
-+      defaultText = lib.literalExpression ''
-+        with pkgs; [ swaylock foot dmenu ];
-+      '';
-+      example = lib.literalExpression ''
-+        with pkgs; [ alacritty rofi light ]
-+      '';
++    # TODO: verify an error is raised if no window manager is provided
++    windowManager = lib.mkOption {
++      type = lib.types.package;
++      example = lib.literalExpression "pkgs.rill";
 +      description = ''
-+        Extra packages to be installed system wide. See
-+        [Common X11 apps used on i3 with Wayland alternatives](https://github.com/swaywm/sway/wiki/i3-Migration-Guide#common-x11-apps-used-on-i3-with-wayland-alternatives)
-+        for a list of useful software.
++        Window manager to launch alongside River.
 +      '';
 +    };
 +  };
 +
-+  imports = [
-+    (lib.mkRenamedOptionModule
-+      [ "programs" "river" "xwayland" "enable" ]
-+      [ "programs" "river-classic" "xwayland" "enable" ]
-+    )
-+    (lib.mkRenamedOptionModule
-+      [ "programs" "river" "extraPackages" ]
-+      [ "programs" "river-classic" "extraPackages" ]
-+    )
-+  ];
-+
 +  config = lib.mkIf cfg.enable (
 +    lib.mkMerge [
 +      {
-+        environment.systemPackages = lib.optional (cfg.package != null) cfg.package ++ cfg.extraPackages;
-+
-+        # To make a river session available if a display manager like SDDM is enabled:
-+        services.displayManager.sessionPackages = lib.optional (cfg.package != null) cfg.package;
-+
-+        # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1050913
-+        xdg.portal.config.river.default = lib.mkDefault [
-+          "wlr"
-+          "gtk"
++        environment.systemPackages = [
++          cfg.package
++          cfg.windowManager
 +        ];
++
++        services.displayManager.sessionPackages = [ riverSession ];
++
++        xdg.portal.config.river = {
++          default = lib.mkDefault [ "gtk" ];
++          "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
++          "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
++        };
 +      }
 +
 +      (import ./wayland-session.nix {
 +        inherit lib pkgs;
-+        enableXWayland = cfg.xwayland.enable;
 +      })
 +    ]
 +  );
 +
-+  meta.maintainers = with lib.maintainers; [ GaetanLepage ];
++  meta.maintainers = with lib.maintainers; [ evanwporter ];
 +}
-diff --git a/nixos/modules/programs/wayland/river.nix b/nixos/modules/programs/wayland/river.nix
-deleted file mode 100644
-index 6e8a811e549c..000000000000
---- a/nixos/modules/programs/wayland/river.nix
-+++ /dev/null
-@@ -1,103 +0,0 @@
--{
--  config,
--  lib,
--  pkgs,
--  ...
--}:
--
--let
--  cfg = config.programs.river-classic;
--
--  wayland-lib = import ./lib.nix { inherit lib; };
--in
--{
--  options.programs.river-classic = {
--    enable = lib.mkEnableOption "river-classic, a dynamic tiling Wayland compositor";
--
--    package =
--      lib.mkPackageOption pkgs "river-classic" {
--        nullable = true;
--        extraDescription = ''
--          If the package is not overridable with `xwaylandSupport`, then the module option
--          {option}`xwayland` will have no effect.
--
--          Set to `null` to not add any River package to your path.
--          This should be done if you want to use the Home Manager River module to install River.
--        '';
--      }
--      // {
--        apply =
--          p:
--          if p == null then
--            null
--          else
--            wayland-lib.genFinalPackage p {
--              xwaylandSupport = cfg.xwayland.enable;
--            };
--      };
--
--    xwayland.enable = lib.mkEnableOption "XWayland" // {
--      default = true;
--    };
--
--    extraPackages = lib.mkOption {
--      type = with lib.types; listOf package;
--      default = with pkgs; [
--        swaylock
--        foot
--        dmenu
--      ];
--      defaultText = lib.literalExpression ''
--        with pkgs; [ swaylock foot dmenu ];
--      '';
--      example = lib.literalExpression ''
--        with pkgs; [ alacritty rofi light ]
--      '';
--      description = ''
--        Extra packages to be installed system wide. See
--        [Common X11 apps used on i3 with Wayland alternatives](https://github.com/swaywm/sway/wiki/i3-Migration-Guide#common-x11-apps-used-on-i3-with-wayland-alternatives)
--        for a list of useful software.
--      '';
--    };
--  };
--
--  imports = [
--    (lib.mkRenamedOptionModule [ "programs" "river" "enable" ] [ "programs" "river-classic" "enable" ])
--    (lib.mkRenamedOptionModule
--      [ "programs" "river" "package" ]
--      [ "programs" "river-classic" "package" ]
--    )
--    (lib.mkRenamedOptionModule
--      [ "programs" "river" "xwayland" "enable" ]
--      [ "programs" "river-classic" "xwayland" "enable" ]
--    )
--    (lib.mkRenamedOptionModule
--      [ "programs" "river" "extraPackages" ]
--      [ "programs" "river-classic" "extraPackages" ]
--    )
--  ];
--
--  config = lib.mkIf cfg.enable (
--    lib.mkMerge [
--      {
--        environment.systemPackages = lib.optional (cfg.package != null) cfg.package ++ cfg.extraPackages;
--
--        # To make a river session available if a display manager like SDDM is enabled:
--        services.displayManager.sessionPackages = lib.optional (cfg.package != null) cfg.package;
--
--        # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1050913
--        xdg.portal.config.river.default = lib.mkDefault [
--          "wlr"
--          "gtk"
--        ];
--      }
--
--      (import ./wayland-session.nix {
--        inherit lib pkgs;
--        enableXWayland = cfg.xwayland.enable;
--      })
--    ]
--  );
--
--  meta.maintainers = with lib.maintainers; [ GaetanLepage ];
--}
