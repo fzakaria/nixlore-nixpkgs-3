@@ -1,17 +1,19 @@
-From: "Sha1rholder" <Sha1rholder@users.noreply.github.com>
+From: "achoqt" <achoqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sign bootloader to make it compatible with UEFI secure boot?
-Date: Wed, 09 Sep 2026 23:00:09 +0000
-Message-ID: <42127.c5609901533@nixpkgs.nixlore.dev>
-In-Reply-To: <42127@nixpkgs.nixlore.dev>
-References: <42127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix(doc): wrong url in the manual header to redirect to nixpkgs
+Date: Mon, 14 Dec 2026 12:55:05 +0000
+Message-ID: <602313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42127#issuecomment-5609901533
-X-GitHub-Login: Sha1rholder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602313
+X-GitHub-Login: achoqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214125505.XDp4uV-Bpkp8SwkOwxmI5cZUfO-s2A5gl0Pm7syOIx8@z>
 
-> [We are currently working on making Lanzaboote work out of the box in upstream Nixpkgs.](https://github.com/nix-community/lanzaboote#state-of-upstreaming-to-nixpkgs)
+Fix the url that redirects to [nixpkgs](https://nixos.org/manual/nixos/stable/) in the nixos manual header.
+It was redirecting to itself.
 
-Is there a roadmap or a blog to state current NixOS secure boot support situation?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602313
+base-commit: 4fd15926a258e872ca079cfcae9d32668b072fe1
