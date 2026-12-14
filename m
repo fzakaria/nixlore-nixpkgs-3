@@ -1,16 +1,16 @@
-From: "ser" <ser@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] bulwark: 1.14.2 -> 1.25.1, nixos/bulwark: update & improve module, add themes support, bulwark-plugins: add missing plugins from extension store, update
-Date: Sat, 12 Dec 2026 08:43:42 +0000
-Message-ID: <574920.c7648534422@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 10:49:13 +0000
+Message-ID: <574920.c7696057751@nixpkgs.nixlore.dev>
 In-Reply-To: <574920@nixpkgs.nixlore.dev>
 References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-7648534422
-X-GitHub-Login: ser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-7696057751
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212084342.nqWwM1JyfFiHiMrEYuByJoYOcn8YmictY9QlJFeEHvQ@z>
+Message-ID: <20261214104913.7Xy9O1i5cq9ulJ3ShQlTbC5_rzK_BFJVFkoc7BM-sPY@z>
 
-Continuing the topic, I do not see any reason why the admin should be involved in the key creation, nixos should generate a key when it's not specified and place it in a default directory. Of course if admin wants to specify it from his secrets, he should still be able to.
+Deployed this pr on my server. Works great.
