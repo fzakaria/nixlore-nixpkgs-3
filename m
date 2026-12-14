@@ -1,19 +1,23 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "PapayaJackal" <PapayaJackal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cutter: fix file picker crash with GTK
-Date: Mon, 14 Dec 2026 20:25:15 +0000
-Message-ID: <532917.r6338950676@nixpkgs.nixlore.dev>
-In-Reply-To: <532917@nixpkgs.nixlore.dev>
-References: <532917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rspamd: disable allow_file_and_shm_inputs for workers
+Date: Mon, 14 Dec 2026 20:26:08 +0000
+Message-ID: <602421.c7712817812@nixpkgs.nixlore.dev>
+In-Reply-To: <602421@nixpkgs.nixlore.dev>
+References: <602421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532917#pullrequestreview-6338950676
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602421#issuecomment-7712817812
+X-GitHub-Login: PapayaJackal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@LeSuisse 
 
-Approved automatically on behalf of @iamanaws (78835633) following the successful run of `nixpkgs-review` ([Logs](https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/49353212519/attempts/6))
+I can't speak for every mailserver setup out there, but the way this is usually configured is that the MTA talks to the rspamd proxy worker over milter, which then passes the email to the controller worker via an HTTP request. With this change, the message is passed from proxy to controller in an HTTP POST body instead of a file path to shm - so rspamd does the right thing for them automatically.
 
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Or have the worker listen on a unix socket instead of 127.0.0.1, in which case this option is ignored, and they get the old shm behavior regardless.
+
+Or use the postfix integration (`services.rspamd.postfix.enable`) which scans the message directly in the milter proxy process and does not touch the controller worker at all.
+
+Only things that submit mail directly to the controller worker over HTTP would break - I really don't think this is common.
