@@ -1,40 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.supabase_supabase: 1.11.1 -> 1.12.1
-Date: Mon, 14 Dec 2026 17:15:35 +0000
-Message-ID: <602401.patch.96936a281ff6@nixpkgs.nixlore.dev>
-In-Reply-To: <602401@nixpkgs.nixlore.dev>
-References: <602401@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] vimPlugins: update on 2026-12-14
+Date: Mon, 14 Dec 2026 17:15:52 +0000
+Message-ID: <602402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602401/commits/96936a281ff666bca14b2e215a9c21c4cf12b6c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602402
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 4f2651c54aa8..88fd397354e2 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1273,13 +1273,13 @@
-     "vendorHash": "sha256-InZJy2LBzDKfmCnTd4KhofAik63gpWdUcP0itt8Defk="
-   },
-   "supabase_supabase": {
--    "hash": "sha256-byjmuRZKVxuJu7kJGAfKgVWOTQaz9w9m/h7HqmJMrAE=",
-+    "hash": "sha256-Xl4iKqkUe9MeV1vpjM2Brv7t/cLFspLBQQsDwJMjL5k=",
-     "homepage": "https://registry.terraform.io/providers/supabase/supabase",
-     "owner": "supabase",
-     "repo": "terraform-provider-supabase",
--    "rev": "v1.11.1",
--    "spdx": "MPL-2.0",
--    "vendorHash": "sha256-ZIuZL4RFktH3646w1o2YSFAWEQQsDVQdGINcGpTU04c="
-+    "rev": "v1.12.1",
-+    "spdx": "MIT",
-+    "vendorHash": "sha256-7KFKwA8m/aVa6CyWxO6A6Ld3beG7boJ846HNOLdwl9U="
-   },
-   "sysdiglabs_sysdig": {
-     "hash": "sha256-HTHoMX0pK8j9Uw8K/cxHHRpkMs5vFsCBAxCa1MU1+a8=",
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602402
+base-commit: aea6bde9bd3b02b8a36bd1ea49d9059ec790e8ee
