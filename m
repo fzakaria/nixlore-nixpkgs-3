@@ -1,57 +1,46 @@
-From: "Malpiszonekx4" <Malpiszonekx4@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kilo: 7.8.27 -> 7.8.40, fix build
-Date: Mon, 14 Dec 2026 18:13:25 +0000
-Message-ID: <602420@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_syncthingtray:_2.1.7_=E2=86=92_2.1.10?=
+Date: Mon, 14 Dec 2026 18:15:50 +0000
+Message-ID: <601889.c7709238493@nixpkgs.nixlore.dev>
+In-Reply-To: <601889@nixpkgs.nixlore.dev>
+References: <601889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602420
-X-GitHub-Login: Malpiszonekx4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601889#issuecomment-7709238493
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214181325.Z7dU2F3O2R5o1lnDKNc-dbB3ckH56_kaSGk1ZYUOReE@z>
 
-Updates Kilo CLI from version 7.8.27 to 7.8.40.
-[All changes](https://github.com/Kilo-Org/kilocode/compare/v7.8.27...v7.8.40)
+## `nixpkgs-review` result
 
-Disables Bun version check that runs during build and fails because unstable provides a newer version of Bun with security fixes the version check is meant to enforce.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Closes #602214
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 601889`
+Commit: `4c4848f292804c9e6002f852b133b5f5269dd30d`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602420
-base-commit: cb2de84df4018b9c6f131a181038e854c4799af2
+### `x86_64-linux`
+
+  ✅ 7 packages built:
+
+- kdePackages.qtforkawesome (qt6Packages.qtforkawesome)
+- libsForQt5.qtforkawesome
+- libsForQt5.qtutilities
+- qt6Packages.qtutilities (kdePackages.qtutilities)
+- syncthingtray-minimal
+- syncthingtray
+- tageditor
+
+---
+### `aarch64-darwin`
+
+  ✅ 7 packages built:
+
+- kdePackages.qtforkawesome (qt6Packages.qtforkawesome)
+- kdePackages.qtutilities (qt6Packages.qtutilities)
+- libsForQt5.qtforkawesome
+- syncthingtray
+- syncthingtray-minimal
+- tageditor
+- libsForQt5.qtutilities
