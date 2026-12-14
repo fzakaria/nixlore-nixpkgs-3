@@ -1,53 +1,35 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exegol4: fix invalid gitpython version
-Date: Mon, 14 Dec 2026 21:48:15 +0000
-Message-ID: <602507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exegol4: fix invalid gitpython version
+Date: Mon, 14 Dec 2026 21:48:16 +0000
+Message-ID: <602507.patch.31d3d967f63a@nixpkgs.nixlore.dev>
+In-Reply-To: <602507@nixpkgs.nixlore.dev>
+References: <602507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602507/commits/31d3d967f63a08363907533876c97ec5ea91a9af
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gitpython, at the time of writing this commit is at `3.2.1`, we don't want to keep updating this each update as long as it works
-
-found in hydra https://hydra.nixos.org/build/356981053
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+gitpython, at the time of writing this commit is at `3.2.1`,
+we don't want to keep updating this each update as long as it works
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602507
-base-commit: d8d9f0825e5ebf02e056243fb16a4d0f2e02a446
+ pkgs/by-name/ex/exegol4/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/ex/exegol4/package.nix b/pkgs/by-name/ex/exegol4/package.nix
+index 8419c0bb48cf..6565cda6d189 100644
+--- a/pkgs/by-name/ex/exegol4/package.nix
++++ b/pkgs/by-name/ex/exegol4/package.nix
+@@ -14,6 +14,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     hash = "sha256-+LnZSFRW7EvG+cPwMStgO6qD4AjOGkLzCarXBrW3Aak=";
+   };
+ 
++  postPatch = ''
++    sed -i 's/GitPython~=3.1.43/GitPython>=3.1.43/' pyproject.toml
++  '';
++
+   build-system = with python3Packages; [ pdm-backend ];
+ 
+   pythonRelaxDeps = [
