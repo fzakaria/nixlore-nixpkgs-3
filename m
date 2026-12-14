@@ -1,18 +1,18 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "achoqt" <achoqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/openssh: default to post-quantum key exchange and ECDSA host keys
-Date: Mon, 14 Dec 2026 12:45:10 +0000
-Message-ID: <602306.rc4913158344@nixpkgs.nixlore.dev>
-In-Reply-To: <602306.patch.e2a85b0361d5@nixpkgs.nixlore.dev>
-References: <602306@nixpkgs.nixlore.dev> <602306.patch.e2a85b0361d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix(doc): wrong url in the manual header to redirect to nixpkgs
+Date: Mon, 14 Dec 2026 12:55:05 +0000
+Message-ID: <602313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306#discussion_r4913158344
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602313
+X-GitHub-Login: achoqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214124510.Lb8xowjUfYbc86CSvIF7xKUjmuuqdwpmUBafKAjufY0@z>
 
-> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+Simply fix the url that redirects to [nixpkgs](https://nixos.org/manual/nixos/stable/) in the nixos manual header.
+It was redirecting to itself.
 
-FWIW when the next OpenSSH version is released, I'd switch this to `ssh-mldsa87-p384`, [added recently to master](https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602313
+base-commit: 4fd15926a258e872ca079cfcae9d32668b072fe1
