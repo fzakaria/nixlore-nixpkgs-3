@@ -1,46 +1,73 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zoom: unbreak, enable on darwin, adopt
-Date: Mon, 14 Dec 2026 17:02:26 +0000
-Message-ID: <602395.c7707102220@nixpkgs.nixlore.dev>
-In-Reply-To: <602395@nixpkgs.nixlore.dev>
-References: <602395@nixpkgs.nixlore.dev>
+Subject: Update Request: home-assistant: 2026.12.1 -> 2026.12.2
+Date: Mon, 14 Dec 2026 17:02:30 +0000
+Message-ID: <602397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602395#issuecomment-7707102220
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602397
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+- Stable (26.11)
 
-Command: `nixpkgs-review pr 602395`
-Commit: [`c601d99491be1cf9acb8d26a8f479d9645c2c8d5`](https://github.com/NixOS/nixpkgs/commit/c601d99491be1cf9acb8d26a8f479d9645c2c8d5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c601d99491be1cf9acb8d26a8f479d9645c2c8d5..pull/602395/head))
-Merge: [`96a30f8a457e2c2ab4885b049ac42e6eeb2af4c1`](https://github.com/NixOS/nixpkgs/commit/96a30f8a457e2c2ab4885b049ac42e6eeb2af4c1)
+### Package name
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/49341091862/attempts/1
+home-assistant
+
+### Upstream version
+
+2026.12.2
+
+### Nixpkgs version
+
+2026.12.1
+
+### Changelog
+
+https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/
+
+### Additional context
+
+# Situation
+
+Currently 2026.12.2 has been updated in unstable but it is not backported to 26.11 (current stable release) and instead the library with the CVE is fixed in:
+
+https://github.com/NixOS/nixpkgs/pull/600461
+
+with a backport to stable with:
+
+https://github.com/NixOS/nixpkgs/pull/601514
+
+# Issue
+
+The Remote feature of Nabu Casa checks if the version of Home Assistant is 2026.12.1 or older and blocks access until it is updated to 2026.12.2 or newer. To fix this https://github.com/NixOS/nixpkgs/pull/600547 would need to be backported. 
+
+### Notify maintainers
+
+
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- zoom
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- zoom
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- zoom
+GitHub: https://github.com/NixOS/nixpkgs/issues/602397
