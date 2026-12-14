@@ -1,34 +1,27 @@
-From: "Polyfloyd" <floyd@polyfloyd.nl>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] zitadel: Drop nrabulinski as maintainer
-Date: Mon, 14 Dec 2026 23:16:06 +0000
-Message-ID: <602551.patch.c250ca86f790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zitadel: 2.71.7 -> 4.22.0
+Date: Mon, 14 Dec 2026 23:16:47 +0000
+Message-ID: <602551.r6341388203@nixpkgs.nixlore.dev>
 In-Reply-To: <602551@nixpkgs.nixlore.dev>
 References: <602551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602551/commits/c250ca86f7901d05199fcbc6b3e3a908c579198f
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602551#pullrequestreview-6341388203
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214231647.5zqIq4vDFcUGjzaP774A-tzNcTFce2Xp7pMZ12Gu_QQ@z>
 
----
- pkgs/by-name/zi/zitadel/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/zi/zitadel/package.nix b/pkgs/by-name/zi/zitadel/package.nix
-index 493e2a1e7e22..e39149d28dda 100644
---- a/pkgs/by-name/zi/zitadel/package.nix
-+++ b/pkgs/by-name/zi/zitadel/package.nix
-@@ -187,7 +187,10 @@ buildGoModule rec {
-       lib.licenses.mit
-     ];
-     sourceProvenance = [ lib.sourceTypes.fromSource ];
--    maintainers = [ lib.maintainers.nrabulinski ];
-+    maintainers = [ ];
-+    knownVulnerabilities = [
-+      "Zitadel has no active maintainer in nixpkgs and is not keeping up with the many reported vulnerabilities"
-+    ];
-     mainProgram = "zitadel";
-   };
- }
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
