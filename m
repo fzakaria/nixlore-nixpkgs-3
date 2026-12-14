@@ -1,137 +1,57 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Malpiszonekx4" <Malpiszonekx4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/frigate: resolve GHSA-mfpr-ww27-42p4
-Date: Sun, 13 Dec 2026 22:34:02 +0000
-Message-ID: <602096.patch.6cdb672e470c@nixpkgs.nixlore.dev>
-In-Reply-To: <602096@nixpkgs.nixlore.dev>
-References: <602096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kilo: 7.8.27 -> 7.8.40, fix build
+Date: Mon, 14 Dec 2026 18:13:25 +0000
+Message-ID: <602420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602096/commits/6cdb672e470cef2bc426ea259ca692bbfacc13a9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602420
+X-GitHub-Login: Malpiszonekx4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214181325.zevRUap2oDyhER_hdGQlw_6JlOOVAwItYW_-2NaY-zI@z>
+
+Updates Kilo CLI from version 7.8.27 to 7.8.40.
+[All changes](https://github.com/Kilo-Org/kilocode/compare/v7.8.27...v7.8.40)
+
+Disables Bun version check that runs during build and fails because unstable provides a newer version of Bun with security fixes the version check is meant to enforce.
+
+Closes #602214
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- nixos/modules/services/video/frigate.nix | 48 +++++++++++++++++++-----
- 1 file changed, 39 insertions(+), 9 deletions(-)
-
-diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-index 7e613794e6f3..d96424ed280f 100644
---- a/nixos/modules/services/video/frigate.nix
-+++ b/nixos/modules/services/video/frigate.nix
-@@ -469,19 +469,28 @@ in
-           "/ws" = {
-             proxyPass = "http://frigate-mqtt-ws/";
-             recommendedProxySettings = true;
--            proxyWebsockets = true;
--            extraConfig = nginxAuthRequest + nginxProxySettings;
-+            extraConfig =
-+              nginxAuthRequest
-+              + nginxProxySettings
-+              + ''
-+                proxy_set_header Upgrade $frigate_forward_upgrade;
-+                proxy_set_header Connection $frigate_forward_connection;
-+              '';
-           };
-           "/live/jsmpeg" = {
-             proxyPass = "http://frigate-jsmpeg/";
-             recommendedProxySettings = true;
--            proxyWebsockets = true;
--            extraConfig = nginxAuthRequest + nginxProxySettings;
-+            extraConfig =
-+              nginxAuthRequest
-+              + nginxProxySettings
-+              + ''
-+                proxy_set_header Upgrade $frigate_forward_upgrade;
-+                proxy_set_header Connection $frigate_forward_connection;
-+              '';
-           };
-           # frigate lovelace card uses this path
-           "/live/mse/api/ws" = {
-             proxyPass = "http://frigate-go2rtc/api/ws";
--            proxyWebsockets = true;
-             recommendedProxySettings = true;
-             extraConfig =
-               nginxAuthRequest
-@@ -492,11 +501,12 @@ in
-                 limit_except GET {
-                     deny  all;
-                 }
-+                proxy_set_header Upgrade $frigate_forward_upgrade;
-+                proxy_set_header Connection $frigate_forward_connection;
-               '';
-           };
-           "/live/webrtc/api/ws" = {
-             proxyPass = "http://frigate-go2rtc/api/ws";
--            proxyWebsockets = true;
-             recommendedProxySettings = true;
-             extraConfig =
-               nginxAuthRequest
-@@ -507,6 +517,8 @@ in
-                 limit_except GET {
-                     deny  all;
-                 }
-+                proxy_set_header Upgrade $frigate_forward_upgrade;
-+                proxy_set_header Connection $frigate_forward_connection;
-               '';
-           };
-           # pass through go2rtc player
-@@ -525,7 +537,6 @@ in
-           # integrationn uses this to add webrtc candidate
-           "/api/go2rtc/webrtc" = {
-             proxyPass = "http://frigate-go2rtc/api/webrtc";
--            proxyWebsockets = true;
-             recommendedProxySettings = true;
-             extraConfig =
-               nginxAuthRequest
-@@ -536,6 +547,8 @@ in
-                 limit_except POST {
-                     deny  all;
-                 }
-+                proxy_set_header Upgrade $frigate_forward_upgrade;
-+                proxy_set_header Connection $frigate_forward_connection;
-               '';
-           };
-           "~* /api/.*\\.(jpg|jpeg|png|webp|gif)$" = {
-@@ -564,7 +577,7 @@ in
-                 proxy_cache_use_stale updating;
-                 proxy_cache_valid 200 5s;
-                 proxy_cache_bypass $http_x_cache_bypass;
--                proxy_no_cache $should_not_cache;
-+                proxy_no_cache $frigate_should_not_cache;
-                 add_header X-Cache-Status $upstream_cache_status;
- 
-                 location /api/vod/ {
-@@ -717,13 +730,30 @@ in
-                 }
-             }
-         }
-+
-       '';
-       appendHttpConfig = ''
-         # frigate
--        map $sent_http_content_type $should_not_cache {
-+        map $sent_http_content_type $frigate_should_not_cache {
-           'application/json' 0;
-           default 1;
-         }
-+
-+        # Only a WebSocket handshake to a backend that serves WebSockets is forwarded
-+        # as an upgrade. The API has no upgrade routes, and an HTTP server that is
-+        # sent an Upgrade header it does not act on may leave the request body
-+        # unread and parse it as the next request on the connection.
-+        map "$proxy_host:$http_upgrade" $frigate_forward_upgrade {
-+            volatile;
-+            default "";
-+            "~*^(mqtt_ws|jsmpeg|go2rtc):websocket$" "websocket";
-+        }
-+        # An empty Connection header keeps upstream connections reusable
-+        map $frigate_forward_upgrade $frigate_forward_connection {
-+            volatile;
-+            default "";
-+            "websocket" "Upgrade";
-+        }
-       '';
-     };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/602420
+base-commit: cb2de84df4018b9c6f131a181038e854c4799af2
