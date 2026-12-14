@@ -1,19 +1,35 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptpad: 2025.9.0 -> 2026.10.0
-Date: Mon, 14 Dec 2026 20:54:19 +0000
-Message-ID: <511890.r6339401862@nixpkgs.nixlore.dev>
-In-Reply-To: <511890@nixpkgs.nixlore.dev>
-References: <511890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Package QTEE minkipc stack
+Date: Mon, 14 Dec 2026 20:54:32 +0000
+Message-ID: <602453.rc4920073678@nixpkgs.nixlore.dev>
+In-Reply-To: <602453.patch.1c3d14dee771@nixpkgs.nixlore.dev>
+References: <602453@nixpkgs.nixlore.dev> <602453.patch.1c3d14dee771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511890#pullrequestreview-6339401862
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602453#discussion_r4920073678
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/hardware/minkipc.nix b/nixos/modules/services/hardware/minkipc.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +    ;
+> +
+> +  cfg = config.services.minkipc;
+> +in
+> +{
+> +  meta.maintainers = [ lib.maintainers.dmfrpro ];
+> +
+> +  options.services.minkipc = {
 
-marking as request change just to make it clear this PR is broken right now and it'd be harmful to merge (haven't had time to look at it since my previous comment in https://github.com/NixOS/nixpkgs/pull/511890#issuecomment-6681039819 and the service doesn't work + adding a comment as Sandro requested + new minor version to roll in)
+I decided to maintain "qualcomm's TEE supplicant" separated from existing `services.tee-supplicant`:
 
-I'm sorry for the lack of progress, really no time for OSS/personal projects lately and I'm not actively using cryptpad anywhere so the incentive is pretty low.. I still have this in my backlog but any help with the issues I listed would be appreciated!
+1. I tried a unified tee-supplicant module and this is awful. Core problem is that OP-TEE loads plugins at runtime (thus we have pluginsDir option) while QTEE loads "plugins" at compile time
+
+2. Theoretically several TEEs may run on the same machine (at least via Hafnium on v8.4+). Despite no vendor does this (and probably won't do in the future) separated supplicant modules may coexist (however this will require patching QTEE because it hardcodes /dev/tee0 in the code & udev rules while OP-TEE supports dynamic /dev/teeX discovery)
+
+3. Both modules are simple, while unified tee-supplicant is kinda hard to read.
+
+4. In the future there's a chance that other ARM vendor custom TEE services in nixpkgs will appear, each with own quirks. Stacking all this to services.tee-supplicant will produce unmaintainable mess
