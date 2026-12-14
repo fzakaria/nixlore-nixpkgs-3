@@ -1,15 +1,15 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nanomsg: 1.1.5 -> 1.3.0
-Date: Mon, 14 Dec 2026 06:13:18 +0000
-Message-ID: <601422.merged.1797228798@nixpkgs.nixlore.dev>
-In-Reply-To: <601422@nixpkgs.nixlore.dev>
-References: <601422@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Nanomsg_versions_0.5-beta_through_1.x_before_1.2.3_has_a_re?= =?utf-8?q?motely_=E2=80=A6?=
+Date: Mon, 14 Dec 2026 06:13:19 +0000
+Message-ID: <566790.closed.1797228799@nixpkgs.nixlore.dev>
+In-Reply-To: <566790@nixpkgs.nixlore.dev>
+References: <566790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566790
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb3ddf5756b21a6ba102d022c07f542fb03aa66a.
+Closed.
