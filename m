@@ -1,27 +1,15 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lean4: 4.35.0 -> 4.36.0, unify with `leanPackages.lean4`
-Date: Mon, 14 Dec 2026 14:00:08 +0000
-Message-ID: <587419.rc4914120274@nixpkgs.nixlore.dev>
-In-Reply-To: <587419.rc4901110936@nixpkgs.nixlore.dev>
-References: <587419@nixpkgs.nixlore.dev> <587419.rc4901110936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] mealie: 3.31.0 -> 3.33.0
+Date: Mon, 14 Dec 2026 14:01:08 +0000
+Message-ID: <602312.merged.1797256868@nixpkgs.nixlore.dev>
+In-Reply-To: <602312@nixpkgs.nixlore.dev>
+References: <602312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587419#discussion_r4914120274
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602312
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/lean4/package.nix b/pkgs/by-name/le/lean4/package.nix
-> @@ -30,29 +47,32 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  patches = [
-> +    # Darwin's stdenv uses GNU sed and the GNU coreutils
-> +    ./macos-test-flags-gnu.patch
->  
-> -  preConfigure = ''
-> -    patchShebangs stage0/src/bin/ src/bin/
-> +    # Don't export `libcadical.a`'s symbols in Lean's shared libraries
-> +    ./cadical-no-reexport.patch
-
-Success: https://github.com/leanprover/lean4/pull/17185
+Merged into release-26.11 as 492ca963659c36329788c18547d568c08fd244f4.
