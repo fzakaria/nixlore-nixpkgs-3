@@ -1,50 +1,35 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] phosh: add many new programs
-Date: Mon, 14 Dec 2026 21:28:51 +0000
-Message-ID: <602501@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] nixos/phosh: replace GNOME portal with wlroots portal
+Date: Mon, 14 Dec 2026 21:29:07 +0000
+Message-ID: <602501.patch.49fc0390bd72@nixpkgs.nixlore.dev>
+In-Reply-To: <602501@nixpkgs.nixlore.dev>
+References: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/49fc0390bd72daf32eeae3a078d418e94a4ebc78
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214212851.0PUx7jkeGtpr-ho4bbBkpOS9-2Dh7rz8dwmeLjM_yUA@z>
 
-## Things done
+According to ${pkgs.phosh}/share/xdg-desktop-portal/phosh-portals.conf,
+Phosh prefers the wlroots portal instead of the GNOME portal.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602501
-base-commit: 9003ad5e0e83b4cee61870c2fad738d334cca012
+ nixos/modules/services/desktop-managers/phosh.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/desktop-managers/phosh.nix b/nixos/modules/services/desktop-managers/phosh.nix
+index 84776d0792f5..5246a8014ab6 100644
+--- a/nixos/modules/services/desktop-managers/phosh.nix
++++ b/nixos/modules/services/desktop-managers/phosh.nix
+@@ -225,7 +225,7 @@ in
+       enable = true;
+       extraPortals = [
+         pkgs.xdg-desktop-portal-phosh
+-        pkgs.xdg-desktop-portal-gnome
++        pkgs.xdg-desktop-portal-wlr
+         pkgs.xdg-desktop-portal-gtk
+       ];
+       configPackages = lib.mkDefault [ pkgs.phosh ];
