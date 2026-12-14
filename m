@@ -1,27 +1,15 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] teamviewer: update, fix teamviewerd startup
-Date: Mon, 14 Dec 2026 18:43:54 +0000
-Message-ID: <602385.rc4918327922@nixpkgs.nixlore.dev>
-In-Reply-To: <602385.rc4918283393@nixpkgs.nixlore.dev>
-References: <602385@nixpkgs.nixlore.dev> <602385.rc4918283393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tango-cpp: 10.3.4.1 -> 10.3.5
+Date: Mon, 14 Dec 2026 18:44:14 +0000
+Message-ID: <599832.merged.1797273854@nixpkgs.nixlore.dev>
+In-Reply-To: <599832@nixpkgs.nixlore.dev>
+References: <599832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602385#discussion_r4918327922
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599832
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/teamviewer/package.nix b/pkgs/by-name/te/teamviewer/package.nix
-> @@ -76,12 +94,20 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
-> +    # wrapstdc++ derives the executable name from $0, which wrapProgram changes.
-> +    # Link directly to the binaries (also used by tvw_libcheck) and let
-> +    # autoPatchelfHook resolve the C++ runtime from Nixpkgs.
-> +    find "$out/share/teamviewer/tv_bin" -lname '*/wrapstdc++' | while IFS= read -r launcher; do
-> +      ln -sfn "_$(basename "$launcher")" "$launcher"
-> +      assertExecutable "$launcher"
-> +      test -x "$launcher"
-
-oof sorry, how did I miss that
+Merged into master as df738a4f8747c7c5f60f9d474decbe126bce33e5.
