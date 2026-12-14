@@ -1,27 +1,51 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] (Draft) NixOS vars
-Date: Mon, 14 Dec 2026 09:36:56 +0000
-Message-ID: <547171.c7694053236@nixpkgs.nixlore.dev>
-In-Reply-To: <547171@nixpkgs.nixlore.dev>
-References: <547171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maestro: 2.13.0 -> 2.14.0
+Date: Mon, 14 Dec 2026 09:42:34 +0000
+Message-ID: <602252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#issuecomment-7694053236
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602252
+X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214093656.oWWc2acTZKFtBbIQMM38Ukk7ze9e3Sp_vB2bllpqrXc@z>
 
-> Vars takes care of how to generate secrets while the contract takes care of how a service can ask for a secret.
+https://github.com/mobile-dev-inc/Maestro/releases/tag/cli-2.14.0
 
-Hence my proposal to separate consumer concerns out of the vars (provider/generator). Today there is this `deploy` flag: https://github.com/NixOS/nixpkgs/pull/547171/changes#diff-4870f84bd934b1e77301dff37b236ac73093b5e4c28d29e776f1b2bda88ec735R38
+## Things done
 
-This duplicates the information a consumer edge already has.  If a services consumes it, it must be deployed. 
-If the deploy flag stays: what should happen if deploy = false but the service declares a consumer? Or the other way around, where should it be deployed if no services needs it?
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-In my zerotier example above, this leads to 2 problems:
-- jon must declare the identities of sara and bob to compute their IPs (because there is no seperate provider / consumer idea yet)
-- If someone forgets deploy = false, jon receives the private keys of both machines.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-So I propose: Vars drops `deploy` (and potentially other consumer concerns) and fulfills only fileSecrets requests.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602252
+base-commit: 144b6efe373af60a0fd00b7c94915092f999335c
