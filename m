@@ -1,33 +1,28 @@
-From: "axodentally" <24368475+Axolord@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] teamviewer: add teamvieweruri.desktop
-Date: Mon, 14 Dec 2026 16:32:37 +0000
-Message-ID: <602385.patch.d6b2d4062a5b@nixpkgs.nixlore.dev>
-In-Reply-To: <602385@nixpkgs.nixlore.dev>
-References: <602385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] teamviewer: update, fix teamviewerd startup
+Date: Mon, 14 Dec 2026 17:36:45 +0000
+Message-ID: <602385.rc4917378063@nixpkgs.nixlore.dev>
+In-Reply-To: <602385.patch.d6b2d4062a5b@nixpkgs.nixlore.dev>
+References: <602385@nixpkgs.nixlore.dev> <602385.patch.d6b2d4062a5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602385/commits/d6b2d4062a5bad757244019da4cdb0f1114ef0a6
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602385#discussion_r4917378063
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214173645.nZYD_ZbpbCJGz5rATQ-Rh0w5QA6I4Q8Jh8CRAAnz3PE@z>
 
----
- pkgs/by-name/te/teamviewer/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/by-name/te/teamviewer/package.nix b/pkgs/by-name/te/teamviewer/package.nix
+> @@ -76,12 +94,19 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>        $out/share/teamviewer/tv_bin/script/{teamviewer_setup,teamviewerd.sysv,teamviewerd.service,teamviewerd.*.conf,tv-delayed-start.sh}
+>  
+> +    # wrapstdc++ derives the executable name from $0, which wrapProgram changes.
+> +    # Link directly to the binaries (also used by tvw_libcheck) and let
+> +    # autoPatchelfHook resolve the C++ runtime from Nixpkgs.
+> +    find "$out/share/teamviewer/tv_bin" -lname '*/wrapstdc++' | while IFS= read -r launcher; do
+> +      ln -sfn "_$(basename "$launcher")" "$launcher"
+> +      test -x "$launcher"
 
-diff --git a/pkgs/by-name/te/teamviewer/package.nix b/pkgs/by-name/te/teamviewer/package.nix
-index 4588ea4aeaff..f92473d76234 100644
---- a/pkgs/by-name/te/teamviewer/package.nix
-+++ b/pkgs/by-name/te/teamviewer/package.nix
-@@ -140,6 +140,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     sed -i "s,/opt/teamviewer,$out/share/teamviewer,g" $out/share/teamviewer/tv_bin/desktop/com.teamviewer.*.desktop
- 
-+    substituteInPlace "$out/share/teamviewer/tv_bin/desktop/teamvieweruri.desktop" \
-+      --replace-fail '/opt/teamviewer/tv_bin/script/teamviewer --url "%u"' "$out/bin/teamviewer --url %u"
-+    ln -s "$out/share/teamviewer/tv_bin/desktop/teamvieweruri.desktop" "$out/share/applications"
-+
-     substituteInPlace $out/share/teamviewer/tv_bin/script/tvw_aux \
-       --replace '/lib64/ld-linux-x86-64.so.2' '${glibc.out}/lib/ld-linux-x86-64.so.2'
-     substituteInPlace $out/share/teamviewer/tv_bin/script/tvw_config \
+I think using `assertExecutable` here would be a better fit.
