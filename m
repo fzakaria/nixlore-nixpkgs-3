@@ -1,17 +1,18 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libnice: enable strictDeps, enable structuredAttrs
-Date: Tue, 15 Dec 2026 23:53:13 +0000
-Message-ID: <603000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openldap: enable strictDeps, structuredAttrs, modernize
+Date: Mon, 14 Dec 2026 23:55:22 +0000
+Message-ID: <602570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602570
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215235313.vNpQnOfx6LXNg44ObmbQRR59s7MIITWJp6ylWD3E5zc@z>
+Message-ID: <20261214235522.iVxcwEcT1Z1iJtWnMST1LO_pC2wYTUhTSsywWHVCsNI@z>
 
-No change in CA hashes of the outputs (when cherry-picked onto master).
+No change in CA hashes of the outputs (when cherry-picked onto master), except for path changes in `$man`.
+Also tested `openldap.tests` (on master).
 
 #178468
 
@@ -50,5 +51,5 @@ No change in CA hashes of the outputs (when cherry-picked onto master).
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603000
-base-commit: 736bdae50f92dfd9307735eca34135770f4e7868
+GitHub: https://github.com/NixOS/nixpkgs/pull/602570
+base-commit: 4c4aa264fa175a39e3a161acc1bba8e89bab2fa4
