@@ -1,108 +1,15 @@
-From: "Fiona Behrens" <me@kloenk.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextpnr-openxc7: init at 1.0.0
-Date: Mon, 14 Dec 2026 19:32:17 +0000
-Message-ID: <602435.patch.db4c367c6f94@nixpkgs.nixlore.dev>
-In-Reply-To: <602435@nixpkgs.nixlore.dev>
-References: <602435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] softflowd: 1.1.1 -> 2.0.0
+Date: Mon, 14 Dec 2026 19:32:33 +0000
+Message-ID: <602208.merged.1797276753@nixpkgs.nixlore.dev>
+In-Reply-To: <602208@nixpkgs.nixlore.dev>
+References: <602208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602435/commits/db4c367c6f94200a6b78e400a88ba8a9ef8c9762
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602208
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nextpnr-openxc7/package.nix | 83 +++++++++++++++++++++
- 1 file changed, 83 insertions(+)
- create mode 100644 pkgs/by-name/ne/nextpnr-openxc7/package.nix
-
-diff --git a/pkgs/by-name/ne/nextpnr-openxc7/package.nix b/pkgs/by-name/ne/nextpnr-openxc7/package.nix
-new file mode 100644
-index 000000000000..36269beb87f0
---- /dev/null
-+++ b/pkgs/by-name/ne/nextpnr-openxc7/package.nix
-@@ -0,0 +1,83 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  nextpnr,
-+
-+  enableGui ? false,
-+
-+  architectures ? [
-+    # The following uarchitectures are under the himbaechel architecture
-+    "xilinx"
-+  ],
-+
-+  xilinx-devices ? null,
-+}:
-+let
-+  prjxray-db = fetchFromGitHub {
-+    owner = "openxc7";
-+    repo = "prjxray-db";
-+    rev = "8a0a5e656e49d292fd845bceab11401158aa2559";
-+    hash = "sha256-cqWi34lE5z0hfEib9YrQg8bTgupli43Su80Pkh56s4g=";
-+  };
-+
-+  uArches = [
-+    "gowin"
-+    "ng-ultra"
-+    "gatemate"
-+    "example"
-+    "xilinx"
-+  ];
-+  selectedUArches = lib.intersectLists uArches architectures;
-+
-+  majorArches = [
-+    "ice40"
-+    "ecp5"
-+    "nexus"
-+    "generic"
-+    "himbaechel"
-+  ];
-+  selectedArches = lib.intersectLists majorArches (
-+    architectures ++ lib.optional (selectedUArches != [ ]) "himbaechel"
-+  );
-+
-+  hasArch = arch: output: lib.optionals (lib.elem arch selectedArches) output;
-+  hasUArch = arch: output: lib.optionals (lib.elem arch selectedUArches) output;
-+in
-+(nextpnr.override { inherit enableGui; architectures = selectedArches; }).overrideAttrs (finalAttrs: oldAttrs: {
-+  pname = "nextpnr-openxc7";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "openxc7";
-+    repo = "nextpnr";
-+    tag = finalAttrs.version;
-+    hash = "sha256-jcxkUkJ7jer7ydXZaqllvkcihqPvaJNXf1pPhChfs0g=";
-+    fetchSubmodules = true;
-+    leaveDotGit = true;
-+    postFetch = "rm -rf $out/.git";
-+  };
-+
-+  checkValidArch = if selectedArches == [ ] then
-+      lib.throw ''
-+        No valid architecture selected! Please enable at least one of the following
-+          [ ice40 ecp5 nexus generic gowin ng-ultra gatemate example xilinx ]
-+      ''
-+    else
-+      "";
-+
-+  cmakeFlags = oldAttrs.cmakeFlags ++ [
-+    (lib.cmakeFeature "ARCH" (lib.strings.concatStringsSep ";" selectedArches))
-+  ] ++ hasArch "himbaechel" [
-+    (lib.cmakeFeature "HIMBAECHEL_UARCH" (lib.strings.concatStringsSep ";" selectedUArches))
-+  ] ++ hasUArch "xilinx" [
-+    (lib.cmakeFeature "HIMBAECHEL_PRJXRAY_DB" prjxray-db.outPath)
-+  ] ++ (lib.optional (xilinx-devices != null) (lib.cmakeFeature "HIMBAECHEL_XILINX_DEVICES" (lib.strings.concatStringsSep ";" xilinx-devices)));
-+
-+  meta = nextpnr.meta // {
-+    description = "openXC7 for of nextpnr";
-+    homepage = "https://github.com/openXC7/nextpnr";
-+    maintainers = with lib.maintainers; [
-+      kloenk rcoeurjoly
-+    ];
-+  };
-+})
+Merged into master as a89d869742d917183653ced676c75be1fc01e0ca.
