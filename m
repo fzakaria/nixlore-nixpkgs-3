@@ -1,42 +1,43 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-phoenix: init
-Date: Mon, 14 Dec 2026 23:13:13 +0000
-Message-ID: <600743.c7717079767@nixpkgs.nixlore.dev>
-In-Reply-To: <600743@nixpkgs.nixlore.dev>
-References: <600743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.scanpy: 1.13.0 -> 1.13.1
+Date: Mon, 14 Dec 2026 23:07:19 +0000
+Message-ID: <602547.patch.fe435381c606@nixpkgs.nixlore.dev>
+In-Reply-To: <602547@nixpkgs.nixlore.dev>
+References: <602547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7717079767
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602547/commits/fe435381c6065c291fa53179a5a5e1ba1338338a
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214230719.XYEFkQ721eqsjBDY0iJAJvG3UhNjS0nLf7AzeYxXcOI@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Diff: https://github.com/scverse/scanpy/compare/1.13.0...1.13.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
-
-Command: `nixpkgs-review pr 600743`
-Commit: [`97d7882accbc1baa83c30e482badcbbfa43507ba`](https://github.com/NixOS/nixpkgs/commit/97d7882accbc1baa83c30e482badcbbfa43507ba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/97d7882accbc1baa83c30e482badcbbfa43507ba..pull/600743/head))
-Merge: [`d33dbf23b230476bfe7dc7b517b67af2fbbd26c1`](https://github.com/NixOS/nixpkgs/commit/d33dbf23b230476bfe7dc7b517b67af2fbbd26c1)
-
-Logs: https://github.com/4evy/nixpkgs-review-gha/actions/runs/49416634350/attempts/1
-
+Changelog: https://github.com/scverse/scanpy/releases/tag/1.13.1
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/scanpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 5 packages built:
-
-- discord-phoenix
-- discord-phoenix-ptb
-- discord-phoenix-stable
-- discord-phoenix-canary
-- discord-phoenix-development
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- discord-phoenix
-- discord-phoenix-development
+diff --git a/pkgs/development/python-modules/scanpy/default.nix b/pkgs/development/python-modules/scanpy/default.nix
+index f00cbc40e948..b5c57344a2f5 100644
+--- a/pkgs/development/python-modules/scanpy/default.nix
++++ b/pkgs/development/python-modules/scanpy/default.nix
+@@ -62,14 +62,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "scanpy";
+-  version = "1.13.0";
++  version = "1.13.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "scverse";
+     repo = "scanpy";
+     tag = finalAttrs.version;
+-    hash = "sha256-S4PDxQbp/XQ4UCkW548syT1QE6PTmXCpx/UGpILXfHM=";
++    hash = "sha256-NL65E6JCQ82WzsSgGE/t8YUg/4916yQFBOr4SEPoWJ4=";
+   };
+ 
+   postPatch =
