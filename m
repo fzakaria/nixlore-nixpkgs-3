@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchGoModules: init, add consumer
-Date: Mon, 14 Dec 2026 19:21:27 +0000
-Message-ID: <578640.c7711061730@nixpkgs.nixlore.dev>
-In-Reply-To: <578640@nixpkgs.nixlore.dev>
-References: <578640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdelta: 3.2.2 -> 3.3.0
+Date: Mon, 14 Dec 2026 19:22:42 +0000
+Message-ID: <602250.merged.1797276162@nixpkgs.nixlore.dev>
+In-Reply-To: <602250@nixpkgs.nixlore.dev>
+References: <602250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578640#issuecomment-7711061730
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602250
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Considering that version bumps of packages whose hashes are changed here would cause merge conflicts, it would be a good idea to merge it early.
+Merged into master as 57670ed5ba9f9b37e1c48031bb3c1f3abc734822.
