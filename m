@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove zalakain
-Date: Mon, 14 Dec 2026 22:20:24 +0000
-Message-ID: <598833.r6340666465@nixpkgs.nixlore.dev>
-In-Reply-To: <598833@nixpkgs.nixlore.dev>
-References: <598833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.233.0 -> 0.234.0
+Date: Mon, 14 Dec 2026 15:37:14 +0000
+Message-ID: <602290.c7704462741@nixpkgs.nixlore.dev>
+In-Reply-To: <602290@nixpkgs.nixlore.dev>
+References: <602290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598833#pullrequestreview-6340666465
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602290#issuecomment-7704462741
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
