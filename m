@@ -1,12 +1,12 @@
 From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] clampazzo: init at 0.2.0-unstable-2026-12-11
-Date: Mon, 14 Dec 2026 21:29:05 +0000
-Message-ID: <602501.patch.eb94a434cbde@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] cameractrl: init at 1.0
+Date: Mon, 14 Dec 2026 21:28:59 +0000
+Message-ID: <602501.patch.27be9e568c25@nixpkgs.nixlore.dev>
 In-Reply-To: <602501@nixpkgs.nixlore.dev>
 References: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/eb94a434cbde20249f3a9160ebde1432b8d3acf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/27be9e568c259bb469a958bad7161a2e01abf6ce
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,62 +14,76 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
- pkgs/by-name/cl/clampazzo/package.nix | 49 +++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/cl/clampazzo/package.nix
+ pkgs/by-name/ca/cameractrl/package.nix | 63 ++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/ca/cameractrl/package.nix
 
-diff --git a/pkgs/by-name/cl/clampazzo/package.nix b/pkgs/by-name/cl/clampazzo/package.nix
+diff --git a/pkgs/by-name/ca/cameractrl/package.nix b/pkgs/by-name/ca/cameractrl/package.nix
 new file mode 100644
-index 000000000000..25df2767111f
+index 000000000000..d4efbb757535
 --- /dev/null
-+++ b/pkgs/by-name/cl/clampazzo/package.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/by-name/ca/cameractrl/package.nix
+@@ -0,0 +1,63 @@
 +{
 +  lib,
-+  rustPlatform,
++  stdenv,
 +  fetchFromGitLab,
-+  just,
-+  nix-update-script,
++  wrapGAppsHook4,
++  appstream,
++  blueprint-compiler,
++  desktop-file-utils,
++  gettext,
++  glib,
++  gtk4,
++  gtk4-layer-shell,
++  libadwaita,
++  libgudev,
++  meson,
++  ninja,
++  pkg-config,
++  vala,
 +}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "clampazzo";
-+  # Use unstable for fixed systemd service
-+  version = "0.2.0-unstable-2026-12-11";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "cameractrl";
++  version = "1.0";
 +
 +  src = fetchFromGitLab {
-+    domain = "gitlab.nura.eco";
-+    owner = "nura";
-+    repo = "clampazzo";
-+    rev = "8b55655eb71ecd4ec2a5dfb95111f4a630d81e57";
-+    hash = "sha256-lXYdXoxLq0aXuSKf3zHuXUm8OEUoAIyKJInm0eoUEus=";
++    owner = "NekoCWD";
++    repo = "cameractrl";
++    tag = finalAttrs.version;
++    hash = "sha256-a+r4zmTMbBrhAB3WRHHXk1iz4ER/DNvH7XeDxxXbryI=";
 +  };
-+
-+  cargoHash = "sha256-kzhB5QXoTdwrIAniJiupRKwCpgtCesqgy3M0+4rQsAg=";
 +
 +  strictDeps = true;
-+  __structuredAttrs = true;
 +
 +  nativeBuildInputs = [
-+    just
++    appstream
++    blueprint-compiler
++    desktop-file-utils
++    gettext
++    glib
++    gtk4
++    meson
++    ninja
++    pkg-config
++    vala
++    wrapGAppsHook4
 +  ];
 +
-+  installPhase = ''
-+    runHook preInstall
++  buildInputs = [
++    gtk4
++    gtk4-layer-shell
++    libadwaita
++    libgudev
++  ];
 +
-+    PREFIX="$out" just install
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
++  __structuredAttrs = true;
 +
 +  meta = {
-+    description = "Deamon for increasing UI responsiveness";
-+    homepage = "https://gitlab.nura.eco/nura/clampazzo";
-+    license = lib.licenses.gpl3Plus;
++    description = "Manual focus control overlay for Phosh";
++    homepage = "https://gitlab.com/NekoCWD/cameractrl";
++    license = with lib.licenses; [ gpl3Plus ];
 +    maintainers = with lib.maintainers; [ ungeskriptet ];
-+    mainProgram = "clampazzo";
++    mainProgram = "cameractrl";
 +  };
 +})
