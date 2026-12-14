@@ -1,151 +1,130 @@
 From: "Valentin Gagarin" <valentin.gagarin@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos-render-docs-redirects: update locations from the renderer's output
-Date: Mon, 14 Dec 2026 23:03:26 +0000
-Message-ID: <602544.patch.a059c40efc84@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixpkgs-manual: build identifiers' current locations
+Date: Mon, 14 Dec 2026 23:03:27 +0000
+Message-ID: <602544.patch.0d625a95eea2@nixpkgs.nixlore.dev>
 In-Reply-To: <602544@nixpkgs.nixlore.dev>
 References: <602544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602544/commits/a059c40efc84027d1d7962b51df2f12fec33bfb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602544/commits/0d625a95eea2cb578b009fc173c8ca11a6c82586
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nixos_render_docs_redirects/__init__.py   | 16 +++++
- .../src/tests/test_redirects.py               | 63 +++++++++++++++++++
- 2 files changed, 79 insertions(+)
+ doc/README.md               | 10 +++++++
+ doc/doc-support/package.nix | 56 ++++++++++++++++++++++++++-----------
+ 2 files changed, 50 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixos-render-docs-redirects/src/nixos_render_docs_redirects/__init__.py b/pkgs/by-name/ni/nixos-render-docs-redirects/src/nixos_render_docs_redirects/__init__.py
-index d09849ac4866..d833bece8715 100644
---- a/pkgs/by-name/ni/nixos-render-docs-redirects/src/nixos_render_docs_redirects/__init__.py
-+++ b/pkgs/by-name/ni/nixos-render-docs-redirects/src/nixos_render_docs_redirects/__init__.py
-@@ -27,6 +27,15 @@ def move_content(redirects: dict[str, list[str]], identifier: str, path: str) ->
-     return redirects
+diff --git a/doc/README.md b/doc/README.md
+index 3e6a9657ed50..01f28e5e0225 100644
+--- a/doc/README.md
++++ b/doc/README.md
+@@ -41,6 +41,16 @@ If the `nixos-render-docs` source-code changes, `devmode` must be restarted.
+ To build the documentation, run `nix-build doc`.
+ A successful build is stored in `./result/share/doc/nixpkgs/manual.html`.
  
++### Updating redirects
++
++After adding content or moving it to another page, update the [redirects file](../pkgs/by-name/ni/nixos-render-docs/README.md#redirects-system) within the developer environment:
++
++```ShellSession
++$ redirects update-locations < $(nix-build -A locations)
++```
++
++This does not handle renamed or removed identifiers; use `redirects rename-identifier` or `redirects remove-and-redirect` for those.
++
+ ### Testing redirects
  
-+def update_locations(redirects: dict[str, list[str]], locations: dict[str, str]) -> dict[str, list[str]]:
-+    for identifier, location in locations.items():
-+        if identifier not in redirects:
-+            redirects = add_content(redirects, identifier, location.split('#')[0])
-+        elif redirects[identifier][0] != location:
-+            redirects[identifier] = [location] + [l for l in redirects[identifier] if l != location]
-+    return redirects
+ Once you have a successful build, you can open the aforementioned path in a browser along with the anchor, and observe the redirection.
+diff --git a/doc/doc-support/package.nix b/doc/doc-support/package.nix
+index 5533a4ca38c9..bbe3270b1d04 100644
+--- a/doc/doc-support/package.nix
++++ b/doc/doc-support/package.nix
+@@ -52,6 +52,22 @@ stdenvNoCC.mkDerivation (
+       inherit (lib.evalModules { modules = [ ../../modules/generic/meta-maintainers.nix ]; }) options;
+       transformOptions = opt: hide-lib (mapURLs opt);
+     };
 +
-+
- def rename_identifier(
-     redirects: dict[str, list[str]],
-     old_identifier: str,
-@@ -77,6 +86,9 @@ def main():
-     move_content_cmd.add_argument("identifier", type=str)
-     move_content_cmd.add_argument("path", type=str)
++    args = [
++      "--manpage-urls=./manpage-urls.json"
++      "--redirects=./redirects.json"
++      "--revision=${nixpkgs.rev or "master"}"
++      "--stylesheet=style.css"
++      "--stylesheet=highlightjs/mono-blue.css"
++      "--script=./highlightjs/highlight.pack.js"
++      "--script=./highlightjs/loader.js"
++      "--script=./anchor.min.js"
++      "--script=./anchor-use.js"
++      "--sidebar-depth=3"
++      "--experimental-config=./nav.json"
++      "--header=${./header.html}"
++      "--no-navheader"
++    ];
+   in
+   {
+     version = lib.trivial.release;
+@@ -85,9 +101,7 @@ stdenvNoCC.mkDerivation (
+       ln -s ${docs.generic.meta-maintainers.optionsJSON}/share/doc/nixos/options.json ./options-modules-generic-meta-maintainers.json
+     '';
  
-+    commands.add_parser("update-locations",
-+                        help='Read a locations map from stdin and update the redirects file.')
-+
-     rename_id_cmd = commands.add_parser("rename-identifier")
-     rename_id_cmd.add_argument("old_identifier", type=str)
-     rename_id_cmd.add_argument("new_identifier", type=str)
-@@ -99,6 +111,9 @@ def main():
-             redirects = move_content(redirects, args.identifier, args.path)
-             print(f"Moved '{args.identifier}' to the new path: {args.path}")
+-    buildPhase = ''
+-      runHook preBuild
+-
++    preBuild = ''
+       substituteInPlace ./languages-frameworks/python.section.md \
+         --subst-var-by python-interpreter-table "$(<"${pythonInterpreterTable}")"
  
-+        elif args.command == "update-locations":
-+            redirects = update_locations(redirects, json.load(sys.stdin))
-+
-         elif args.command == "rename-identifier":
-             redirects = rename_identifier(redirects, args.old_identifier, args.new_identifier)
-             print(f"Renamed identifier from {args.old_identifier} to {args.new_identifier}")
-@@ -108,6 +123,7 @@ def main():
-             print(f"Redirect from '{args.identifier}' to '{args.target_identifier}' added.")
-     except Exception as error:
-         print(error, file=sys.stderr)
-+        sys.exit(1)
-     else:
-         with open(args.file, "w") as file:
-             json.dump(redirects, file, indent=2)
-diff --git a/pkgs/by-name/ni/nixos-render-docs-redirects/src/tests/test_redirects.py b/pkgs/by-name/ni/nixos-render-docs-redirects/src/tests/test_redirects.py
-index ae648d5e26c9..0cef010e7245 100644
---- a/pkgs/by-name/ni/nixos-render-docs-redirects/src/tests/test_redirects.py
-+++ b/pkgs/by-name/ni/nixos-render-docs-redirects/src/tests/test_redirects.py
-@@ -1,9 +1,11 @@
-+import copy
- import unittest
- from nixos_render_docs_redirects import (
-     add_content,
-     move_content,
-     rename_identifier,
-     remove_and_redirect,
-+    update_locations,
-     IdentifierExists,
-     IdentifierNotFound,
- )
-@@ -28,6 +30,67 @@ class RedirectsTestCase(unittest.TestCase):
-             add_content(result, "foo", "another/path.html")
+@@ -106,21 +120,13 @@ stdenvNoCC.mkDerivation (
+         ${documentation-highlighter}/loader.js
  
+       cp -t out ./style.css ./anchor.min.js ./anchor-use.js
++    '';
++
++    buildPhase = ''
++      runHook preBuild
  
-+    def test_update_locations(self):
-+        initial_redirects = {
-+            "back-to-previous-page": [
-+                "b.html#back-to-previous-page",
-+                "a.html#back-to-previous-page",
-+            ],
-+            "moved-to-other-page": [
-+                "a.html#moved-to-other-page",
-+            ],
-+            "removed-from-source": [
-+                "a.html#removed-from-source",
-+            ],
-+            "unchanged": [
-+                "a.html#unchanged",
-+            ],
-+        }
-+        locations = {
-+            "back-to-previous-page": "a.html#back-to-previous-page",
-+            "moved-to-other-page": "b.html#moved-to-other-page",
-+            "new": "b.html#new",
-+            "unchanged": "a.html#unchanged",
-+        }
-+        final_redirects = {
-+            "back-to-previous-page": [
-+                "a.html#back-to-previous-page",
-+                "b.html#back-to-previous-page",
-+            ],
-+            "moved-to-other-page": [
-+                "b.html#moved-to-other-page",
-+                "a.html#moved-to-other-page",
-+            ],
-+            "new": [
-+                "b.html#new",
-+            ],
-+            "removed-from-source": [
-+                "a.html#removed-from-source",
-+            ],
-+            "unchanged": [
-+                "a.html#unchanged",
-+            ],
-+        }
+       nixos-render-docs manual html \
+-        --manpage-urls ./manpage-urls.json \
+-        --redirects ./redirects.json \
+-        --revision ${nixpkgs.rev or "master"} \
+-        --stylesheet style.css \
+-        --stylesheet highlightjs/mono-blue.css \
+-        --script ./highlightjs/highlight.pack.js \
+-        --script ./highlightjs/loader.js \
+-        --script ./anchor.min.js \
+-        --script ./anchor-use.js \
+-        --sidebar-depth 3 \
+-        --experimental-config ./nav.json \
+-        --header ${./header.html}\
+-        --no-navheader \
++        ${lib.escapeShellArgs args} \
+         manual.md \
+         out/index.html
+ 
+@@ -171,6 +177,24 @@ stdenvNoCC.mkDerivation (
+           ];
+         };
+ 
++      locations = finalAttrs.finalPackage.overrideAttrs {
++        pname = "nixpkgs-manual-locations";
 +
-+        result = update_locations(initial_redirects, locations)
-+        self.assertEqual(list(result.items()), list(final_redirects.items()))
++        buildPhase = ''
++          runHook preBuild
 +
-+    def test_update_locations_after_rename(self):
-+        initial_redirects = {
-+            "old-name": [
-+                "page.html#old-name",
-+                "previous-page.html#old-name",
-+            ],
-+        }
-+        locations = {
-+            "new-name": "page.html#new-name",
-+        }
++          nixos-render-docs manual html \
++            ${lib.escapeShellArgs args} \
++            --dump-locations \
++            manual.md \
++            out/index.html > "$out"
 +
-+        updated = update_locations(copy.deepcopy(initial_redirects), locations)
-+        repaired = remove_and_redirect(updated, "old-name", "new-name")
-+        renamed = rename_identifier(copy.deepcopy(initial_redirects), "old-name", "new-name")
-+        self.assertEqual(list(repaired.items()), list(renamed.items()))
++          runHook postBuild
++        '';
 +
-     def test_move_content(self):
-         initial_redirects = {
-             "foo": ["path/to/foo.html#foo"],
++        installPhase = "runHook preInstall; runHook postInstall";
++      };
++
+       tests = {
+         # Don't run this in CI because it's not reproducible
+         manpage-urls = callPackage ../tests/manpage-urls.nix { };
