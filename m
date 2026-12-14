@@ -1,15 +1,27 @@
-From: "charlieegan3" <charlieegan3@users.noreply.github.com>
+From: "Myzel394" <Myzel394@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opa-envoy-plugin: 1.22.4-envoy -> 1.23.0-envoy-1
-Date: Mon, 14 Dec 2026 10:17:58 +0000
-Message-ID: <596710.c7695200568@nixpkgs.nixlore.dev>
-In-Reply-To: <596710@nixpkgs.nixlore.dev>
-References: <596710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] there: 2.0.0 -> 2.1.2
+Date: Mon, 14 Dec 2026 10:18:05 +0000
+Message-ID: <602255.c7695204716@nixpkgs.nixlore.dev>
+In-Reply-To: <602255@nixpkgs.nixlore.dev>
+References: <602255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596710#issuecomment-7695200568
-X-GitHub-Login: charlieegan3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602255#issuecomment-7695204716
+X-GitHub-Login: Myzel394
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602255`
+Commit: `ac90d54b2ef997437bcbf7566397f5b8de8afbd4`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- there
