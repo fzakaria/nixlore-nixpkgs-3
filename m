@@ -1,15 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lsiutil, raspberrypi-eeprom, teeworlds: enable strictDeps and structuredAttrs
-Date: Mon, 14 Dec 2026 08:53:22 +0000
-Message-ID: <601765.c7692923517@nixpkgs.nixlore.dev>
-In-Reply-To: <601765@nixpkgs.nixlore.dev>
-References: <601765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-boot: add options for entry naming and date format
+Date: Mon, 14 Dec 2026 11:36:24 +0000
+Message-ID: <516959.r6329778778@nixpkgs.nixlore.dev>
+In-Reply-To: <516959@nixpkgs.nixlore.dev>
+References: <516959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601765#issuecomment-7692923517
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516959#pullrequestreview-6329778778
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why was this closed? Can I reopen it?
+Approved.
+
+Reviewed-by: mio-aotearoa <mio-aotearoa@users.noreply.github.com>
