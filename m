@@ -1,23 +1,22 @@
-From: "Eschguy" <Eschguy@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 2.19.3 -> 3.1.0
-Date: Mon, 14 Dec 2026 18:28:00 +0000
-Message-ID: <600960.rc4918117659@nixpkgs.nixlore.dev>
-In-Reply-To: <600960.rc4918022378@nixpkgs.nixlore.dev>
-References: <600960@nixpkgs.nixlore.dev> <600960.rc4918022378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add new platforms
+Date: Mon, 14 Dec 2026 18:28:56 +0000
+Message-ID: <602133.rc4918129856@nixpkgs.nixlore.dev>
+In-Reply-To: <602133.patch.82fad4e0e163@nixpkgs.nixlore.dev>
+References: <602133@nixpkgs.nixlore.dev> <602133.patch.82fad4e0e163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#discussion_r4918117659
-X-GitHub-Login: Eschguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4918129856
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
-> @@ -4,7 +4,7 @@
->    buildGoModule,
->    stdenvNoCC,
->    nodejs,
-> -  pnpm_11,
-> +  pnpm,
+> diff --git a/pkgs/misc/optee-os/default.nix b/pkgs/misc/optee-os/default.nix
+> @@ -24,18 +26,46 @@ let
+>        platform,
+>        extraMakeFlags ? [ ],
+>        extraMeta ? { },
+> +      extraNativeBuildInputs ? [ ],
 
-Works for me
+hm, this is easy to get wrong for an end user, for example when providing a non-empty value for this argument by a user outside of this `callPackage`, the values won't get spliced properly, thus requiring using stuff like `pkgsBuildBuild`. I see we're only using it to add cmake for that one package, is there a reason we shouldn't just always include that in `nativeBuildInputs`?
