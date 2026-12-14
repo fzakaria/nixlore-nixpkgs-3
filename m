@@ -1,24 +1,17 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "sadorowo" <sadorowo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omp: 19.5.1 -> 19.6.1
-Date: Mon, 14 Dec 2026 12:30:12 +0000
-Message-ID: <602256.rc4912983624@nixpkgs.nixlore.dev>
-In-Reply-To: <602256.patch.e95126cd27d3@nixpkgs.nixlore.dev>
-References: <602256@nixpkgs.nixlore.dev> <602256.patch.e95126cd27d3@nixpkgs.nixlore.dev>
+Subject: Re: nixos/minecraft-server: systemd hardening may be too restrictive
+Date: Mon, 14 Dec 2026 12:32:28 +0000
+Message-ID: <601486.c7698992247@nixpkgs.nixlore.dev>
+In-Reply-To: <601486@nixpkgs.nixlore.dev>
+References: <601486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602256#discussion_r4912983624
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601486#issuecomment-7698992247
+X-GitHub-Login: sadorowo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
-> @@ -65,7 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
->        --replace-fail 'rust-version = "1.101"' 'rust-version = "1.99"'
->  
->      substituteInPlace crates/shell/src/bash/vm/proc.rs \
-> -      --replace-fail 'pub const fn has_work(&self)' 'pub fn has_work(&self)'
-> +      --replace-fail 'pub const fn has_work(&self)' 'pub fn has_work(&self)' \
-> +      --replace-fail 'pub const fn has_code(&self)' 'pub fn has_code(&self)'
+> Does it work to not allow chown? But just return EPERM?
 
-why the duplication?
+In my case, yes.
