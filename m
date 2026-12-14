@@ -1,31 +1,31 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "m1m3-50" <m1m3-50@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] libsoup_3: 3.8.1 -> 3.8.2
-Date: Wed, 16 Dec 2026 14:58:03 +0000
-Message-ID: <603230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nimbra: init at 0.1.67
+Date: Mon, 14 Dec 2026 13:30:54 +0000
+Message-ID: <602322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603230
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602322
+X-GitHub-Login: m1m3-50
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216145803.Z4zqF5eI2cJUDf60V5jGjcXkGAzlZ0S4gOaT2BlLhjI@z>
+Message-ID: <20261214133054.kC76hkAFPFQcsJI2ps3o68vTKnLc5_2LEorlx1R5dnk@z>
 
-Manual backport of https://github.com/NixOS/nixpkgs/pull/603040.
+Adding [Nimbra](https://github.com/nimbra-mail/desktop).
 
-(cherry picked from commit 8b2555fb02a1f4520221b3f9bc1e0943e0e6fcb5)
+Blazing fast mail. No bloat. A native email client written in Rust.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
-- Built on platform (see my comment below for details):
+- Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +50,5 @@ Manual backport of https://github.com/NixOS/nixpkgs/pull/603040.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603230
-base-commit: 8f94a52365ea93d3e8c297a755eb48563ad75a1f
+GitHub: https://github.com/NixOS/nixpkgs/pull/602322
+base-commit: c6621ffc6dafac02714d3c52d43830d97dc61dfe
