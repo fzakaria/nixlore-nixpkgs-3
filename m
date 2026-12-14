@@ -1,35 +1,30 @@
-From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networking.networkmanager.appendNameservers doesn't do anything
-Date: Fri, 22 May 2026 19:49:11 +0000
-Message-ID: <65925.c4522257992@nixpkgs.nixlore.dev>
-In-Reply-To: <65925@nixpkgs.nixlore.dev>
-References: <65925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npb: 1.3.0 -> 1.3.1
+Date: Mon, 14 Dec 2026 08:10:11 +0000
+Message-ID: <602186.r6326703682@nixpkgs.nixlore.dev>
+In-Reply-To: <602186@nixpkgs.nixlore.dev>
+References: <602186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65925#issuecomment-4522257992
-X-GitHub-Login: DerRockWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602186#pullrequestreview-6326703682
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214081011.h690Qsi2PNA4Lv2nnRLPmvMuzonmDtozZ-s5okJGZj0@z>
 
-I also noticed something else. Whenever a different / new DNS server is announced via DHCP (or rather requested by the client), `resolvconf` (I guess) notices it and updates `/etc/resolv.conf` accordingly.
-The issue with that is that `resolvconf` just uses whatever `resolvconf -l` returns (also present in `/run/resolvconf/keys/NetworkManager`, not sure what comes first), this does **not** include the nameservers added by the dispatcher script.
+Approved.
 
-A small example to make the issue more clear (using `appendNameservers`):
-
-Before DNS servers of DHCP were changes:
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 5845f98838c97f955775009bea141c8e442b692c → 5845f98838c97f955775009bea141c8e442b692c\*
+```sh
+npb -s aarch64-linux --base 5845f98838c97f955775009bea141c8e442b692c --head 5845f98838c97f955775009bea141c8e442b692c --patch 5aaf34772a610f8effd41ab4be620bc948494f8a...9b1648df2319ae5262b4c3b0220926302c7945f5
 ```
-nameserver 192.168.178.1 # from DHCP
-nameserver 9.9.9.9             # from appendNameservers
-```
-After DHCP config change:
-```
-nameserver 192.168.178.1 # from DHCP (old)
-nameserver 192.168.178.2 # from DHCP (new)
-```
+Expand this for a legend of all symbols below.
+- ✅ = succesfully built                                                                                 - ❌ = failed tobuild                                                                                    - 🚫 = dependecy failed to build                                                                         - ❔ = couldn't try to build                                                                             - ⏩ = failed to evaluate                                                                                - ➖ = doesn't exist
 
-(`9.9.9.9` is suddenly gone and will only come back when restarting or `nmcli connection up`)
+### `aarch64-linux`
 
-That's another not so nice side effect of using `resolvconf` together with `appendNameservers` 🙁 
+✅ → ✅ · 1 paage
+- `npb`
 
-**EDIT**: this also happens when I disable `resolvconf` (`networking.resolvconf.enable = false;`) and set `networking.networkmanager.settings.main.rc-manager` to `"file"`. So maybe that a "feature" of NetworkManager?
+Reviewed-by: me-and <me-and@users.noreply.github.com>
