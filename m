@@ -1,51 +1,60 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluez: enable strictDeps, structuredAttrs, add pkgConfigModules/testMetaPkgConfig
-Date: Mon, 14 Dec 2026 22:03:10 +0000
-Message-ID: <602511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluez: enable strictDeps, structuredAttrs, add pkgConfigModules/testMetaPkgConfig
+Date: Mon, 14 Dec 2026 22:03:11 +0000
+Message-ID: <602511.patch.988e5b0d5ab7@nixpkgs.nixlore.dev>
+In-Reply-To: <602511@nixpkgs.nixlore.dev>
+References: <602511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602511/commits/988e5b0d5ab783b792c28377ff1e7502b0e3d166
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only path changes in the output (when cherry-picked onto master).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602511
-base-commit: 53a9596611d3b9edbc83b6ae12147ee1772d0d9e
+ pkgs/by-name/bl/bluez/package.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bl/bluez/package.nix b/pkgs/by-name/bl/bluez/package.nix
+index 72605eee52f6..00720c6784c1 100644
+--- a/pkgs/by-name/bl/bluez/package.nix
++++ b/pkgs/by-name/bl/bluez/package.nix
+@@ -25,6 +25,7 @@
+     && stdenv.hostPlatform.emulatorAvailable buildPackages,
+   gitUpdater,
+   udevCheckHook,
++  testers,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -62,6 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
+     udevCheckHook
+   ];
+ 
++  strictDeps = true;
++
+   outputs = [
+     "out"
+     "dev"
+@@ -180,12 +183,18 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
+-  passthru.updateScript = gitUpdater {
+-    url = "https://git.kernel.org/pub/scm/bluetooth/bluez.git";
++  passthru = {
++    updateScript = gitUpdater {
++      url = "https://git.kernel.org/pub/scm/bluetooth/bluez.git";
++    };
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     mainProgram = "btinfo";
++    pkgConfigModules = [ "bluez" ];
+     inherit (bluez-headers.meta)
+       changelog
+       description
