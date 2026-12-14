@@ -1,50 +1,34 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] vimPlugins: update on 2026-12-14
-Date: Mon, 14 Dec 2026 17:15:52 +0000
-Message-ID: <602402@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] vimPlugins.nvchad-ui: skip nvchad.au in the require check
+Date: Mon, 14 Dec 2026 17:15:53 +0000
+Message-ID: <602402.patch.152e8235df97@nixpkgs.nixlore.dev>
+In-Reply-To: <602402@nixpkgs.nixlore.dev>
+References: <602402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602402/commits/152e8235df97c2eeeda8e59a79951aa3a86a008a
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The BufWritePost autocmd takes its patterns from the user’s Lua config
+files. In the empty check environment Neovim rejects the empty list:
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+    nvchad/au.lua:35: No non-empty patterns specified
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602402
-base-commit: aea6bde9bd3b02b8a36bd1ea49d9059ec790e8ee
+ pkgs/applications/editors/vim/plugins/overrides.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index b2b44697fa5a..a277f9ca3aa8 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -3258,6 +3258,7 @@ assertNoAdditions {
+       "nvchad.cheatsheet.grid"
+       "nvchad.cheatsheet.simple"
+       "nvchad.blink.config"
++      "nvchad.au"
+       # Circular dependency with base46
+       "nvchad.utils"
+       "nvchad.themes.api"
