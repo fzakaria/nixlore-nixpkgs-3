@@ -1,31 +1,30 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "joe-saronic" <joe-saronic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add new platforms
-Date: Mon, 14 Dec 2026 23:00:28 +0000
-Message-ID: <602133.rc4921572272@nixpkgs.nixlore.dev>
-In-Reply-To: <602133.rc4907132680@nixpkgs.nixlore.dev>
-References: <602133@nixpkgs.nixlore.dev> <602133.rc4907132680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{mcap,mcap-protobuf-support}: init
+Date: Mon, 14 Dec 2026 23:01:08 +0000
+Message-ID: <560364.c7716798869@nixpkgs.nixlore.dev>
+In-Reply-To: <560364@nixpkgs.nixlore.dev>
+References: <560364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4921572272
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364#issuecomment-7716798869
+X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/optee-os/default.nix b/pkgs/misc/optee-os/default.nix
-> @@ -120,28 +155,157 @@ let
-> [...]
-> +  opteeAltera = buildOptee {
-> +    platform = "altera";
-> +    extraMeta.platforms = [ "aarch64-linux" ];
-> +  };
-> +
-> +  opteeAutomotiveRd1ae = buildOptee {
-> +    platform = "automotive_rd";
-> +    patches = [ ./rd1ae-max-pe-per-cpu.patch ];
+## `nixpkgs-review` result
 
-If OP-TEE core team disables this platform on CI build, then I'm not sure we should be enabling it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It might be one patch today, but if upstream aren't testing the platform, then nothing is stopping another regression.
+Command: `nixpkgs-review pr 560364`
+Commit: `837881bb878d1331ae37aaa30cf05f72cb00e88f`
 
-It's a sign that this is a niche platform, and so unclear if it's unsuitable for addition to nixpkgs.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mcap
+- python313Packages.mcap-protobuf-support
+- python314Packages.mcap
+- python314Packages.mcap-protobuf-support
