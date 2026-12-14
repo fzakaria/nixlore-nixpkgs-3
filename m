@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Kde 4.13.2
-Date: Sun, 21 Sep 2014 02:22:55 +0000
-Message-ID: <3054.closed.1411266175@nixpkgs.nixlore.dev>
-In-Reply-To: <3054@nixpkgs.nixlore.dev>
-References: <3054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trimmomatic: 0.40 -> 0.42
+Date: Mon, 14 Dec 2026 20:55:45 +0000
+Message-ID: <602234.c7713611989@nixpkgs.nixlore.dev>
+In-Reply-To: <602234@nixpkgs.nixlore.dev>
+References: <602234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3054
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602234#issuecomment-7713611989
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Other than that, it worked for me on linux
