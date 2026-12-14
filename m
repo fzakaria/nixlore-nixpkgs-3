@@ -1,33 +1,31 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cutter: fix file picker crash with GTK
-Date: Sat, 12 Dec 2026 23:45:36 +0000
-Message-ID: <532917.rc4901300693@nixpkgs.nixlore.dev>
-In-Reply-To: <532917.patch.d404e9d30289@nixpkgs.nixlore.dev>
-References: <532917@nixpkgs.nixlore.dev> <532917.patch.d404e9d30289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] teamviewer: update, fix teamviewerd startup
+Date: Mon, 14 Dec 2026 17:47:38 +0000
+Message-ID: <602385.rc4917527997@nixpkgs.nixlore.dev>
+In-Reply-To: <602385.patch.382e5752fddf@nixpkgs.nixlore.dev>
+References: <602385@nixpkgs.nixlore.dev> <602385.patch.382e5752fddf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532917#discussion_r4901300693
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602385#discussion_r4917527997
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212234536.DT5TfVlWUjmYN8QlgKNA1o3tZWiRz9fHu3sF28WWz8M@z>
 
-> diff --git a/pkgs/by-name/cu/cutter/package.nix b/pkgs/by-name/cu/cutter/package.nix
+> diff --git a/pkgs/by-name/te/teamviewer/package.nix b/pkgs/by-name/te/teamviewer/package.nix
+> @@ -57,15 +64,26 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    makeBinaryWrapper
+>    ];
+>    buildInputs = [
+> -    minizip
+> +    stdenv.cc.cc.lib
+>      icu63
+>      nss
+> +    # Libraries needed by TeamViewer's bundled Qt (see https://github.com/NixOS/nixpkgs/issues/321333).
 
-Welcome to nixpkgs!
+Is the reference to #321333 still relevant now that TeamViewer has switched to Qt 6? I think we could simplify this to:
 
-please pass `gappsWrapperArgs` to `qtWrapperArgs` to avoid double wrapping
-
-see https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/gnome.section.md?plain=1#L191
-
-```suggestion
-    preBuild = ''
-      qtWrapperArgs+=(--prefix PYTHONPATH : "$PYTHONPATH")
-    '';
-
-    dontWrapGApps = true;
-    preFixup = ''
-      qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
-    '';
-```
+ ```nix
+ # Libraries needed by TeamViewer's bundled Qt 6.
+ ```
