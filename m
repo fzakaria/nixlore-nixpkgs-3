@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ghc: 9.12.5-rc5 -> 9.12.5
-Date: Mon, 14 Dec 2026 09:56:38 +0000
-Message-ID: <602258.closed.1797242198@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 09:56:39 +0000
+Message-ID: <602258.reopened.1797242199@nixpkgs.nixlore.dev>
 In-Reply-To: <602258@nixpkgs.nixlore.dev>
 References: <602258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
