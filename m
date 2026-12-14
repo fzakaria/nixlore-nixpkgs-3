@@ -1,39 +1,27 @@
-From: "poz" <poz@poz.pet>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ponyc: fix linking on non-x86_64 systems
-Date: Mon, 14 Dec 2026 23:27:13 +0000
-Message-ID: <602558.patch.af21117ba573@nixpkgs.nixlore.dev>
-In-Reply-To: <602558@nixpkgs.nixlore.dev>
-References: <602558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add new platforms
+Date: Mon, 14 Dec 2026 23:31:14 +0000
+Message-ID: <602133.c7717486412@nixpkgs.nixlore.dev>
+In-Reply-To: <602133@nixpkgs.nixlore.dev>
+References: <602133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602558/commits/af21117ba5730f52d4268ff805743731cc62aed2
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#issuecomment-7717486412
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/build/source/build/libs/lib64/libgtest.a(gtest-all.cc.o): in function `testing::internal::StackLowerThanAddress(void const*, bool*)':
-gtest-all.cc:(.text+0x18): relocation truncated to fit: R_AARCH64_LD64_GOTPAGE_LO15 against symbol `__stack_chk_guard@@GLIBC_2.17' defined in .data.rel.ro section in /nix/store/amkplj84nzrafnrxdczmffbk89pw8h8r-glibc-2.44-79/lib/ld-linux-aarch64.so.1
-/nix/store/02i8fyv4bvj9w8m6lh5qqwxi2zg3n5lf-binutils-2.46/bin/ld.bfd: gtest-all.cc:(.text+0x18): warning: too many GOT entries for -fpic, please recompile with -fPIC
-/nix/store/02i8fyv4bvj9w8m6lh5qqwxi2zg3n5lf-binutils-2.46/bin/ld.bfd: final link failed
-collect2: error: ld returned 1 exit status
----
- pkgs/by-name/po/ponyc/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> I'm glad to see support for RISC-V added here.
+> 
+> I'm a bit unclear over whether all 27 targets meet the bar for new packages, as described in https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package :
+> 
+> > How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small.
+> 
+> OP-TEE is already pretty niche (that I'm in!), do we know of many nixpkgs users of OP-TEE on automotive targets?
+> 
+> I think we can rely on users organically adding these targets as they need them.
+> 
+> The qemu targets are nice for testing.
 
-diff --git a/pkgs/by-name/po/ponyc/package.nix b/pkgs/by-name/po/ponyc/package.nix
-index d505ed22a9a8..c3dfb23ac22f 100644
---- a/pkgs/by-name/po/ponyc/package.nix
-+++ b/pkgs/by-name/po/ponyc/package.nix
-@@ -144,6 +144,11 @@ stdenv.mkDerivation (finalAttrs: {
-       export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -DPONY_NIX_LINK_LIBDIRS=\"${lib.getLib pcre2}/lib:${lib.getLib openssl}/lib\""
-     '';
- 
-+  cmakeFlags = lib.optionals (!stdenv.hostPlatform.isx86_64) [
-+    # otherwise fails to link due to too many GOT entries
-+    (lib.cmakeFeature "PONY_PIC_FLAG" "-fPIC")
-+  ];
-+
-   # Upstream drives the build through CMakePresets (which fix the binaryDir and
-   # compiler), so we bypass the cmake setup hook's configurePhase and invoke the
-   # presets directly rather than fight its flags.
+Thank you for review, I also think that adding platforms on-demand would fit here better, will remove rn
