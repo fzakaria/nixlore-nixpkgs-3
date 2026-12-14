@@ -1,15 +1,32 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "kshg9" <kshg9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctx7: 0.13.1 -> 0.13.3
-Date: Mon, 14 Dec 2026 16:29:48 +0000
-Message-ID: <602376.c7706131137@nixpkgs.nixlore.dev>
-In-Reply-To: <602376@nixpkgs.nixlore.dev>
-References: <602376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searxng: 0-unstable-2026-10-25 -> 0-unstable-2026-12-12
+Date: Mon, 14 Dec 2026 16:30:41 +0000
+Message-ID: <601973.c7706156673@nixpkgs.nixlore.dev>
+In-Reply-To: <601973@nixpkgs.nixlore.dev>
+References: <601973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602376#issuecomment-7706131137
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601973#issuecomment-7706156673
+X-GitHub-Login: kshg9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601973 --tests`
+Commit: `6269564be6c9ddd8ee695d7054985a57104de469`
+
+---
+### `x86_64-linux`
+
+  ❌ 2 packages failed to build:
+
+- searxng.tests.searxng.fancy
+- searxng.tests.searxng.basic
+
+  ✅ 1 package built:
+
+- searxng
