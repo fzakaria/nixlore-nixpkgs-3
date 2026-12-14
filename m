@@ -1,47 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "maxbronnikov10" <maxbronnikov10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyroute2: 0.9.7 -> 0.9.8
-Date: Mon, 14 Dec 2026 22:11:53 +0000
-Message-ID: <602469.c7715608800@nixpkgs.nixlore.dev>
-In-Reply-To: <602469@nixpkgs.nixlore.dev>
-References: <602469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.pg_local_cache: init at 3.1.1
+Date: Mon, 14 Dec 2026 22:12:17 +0000
+Message-ID: <572290.c7715618781@nixpkgs.nixlore.dev>
+In-Reply-To: <572290@nixpkgs.nixlore.dev>
+References: <572290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602469#issuecomment-7715608800
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572290#issuecomment-7715618781
+X-GitHub-Login: maxbronnikov10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Built and tested on x86_64-linux against PostgreSQL 14–19, all good.
+> 
+> One nit: could you squash the follow-up commits into the init commit? [e903dcb](https://github.com/NixOS/nixpkgs/commit/e903dcb06d3d441508cad7f1a850fc6fdd8d0b3b) marks PG19 broken and the next one drops it again.
+> 
+> LGTM otherwise. Thanks :)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 602469`
-Commit: `f2c0672134de4d89d6fac44e2bdcbb8db104745e`
-
----
-### `x86_64-linux`
-
-  ✅ 21 packages built:
-
-- python314Packages.pyroute2
-- python313Packages.pyroute2
-- ifstate
-- python314Packages.aiodiscover
-- python313Packages.aiodiscover
-- python314Packages.unifi-discovery
-- python313Packages.unifi-discovery
-- tests.home-assistant-components.unifi
-- tests.home-assistant-components.dhcp
-- tests.home-assistant-components.unifi_discovery
-- tests.home-assistant-components.thread
-- handheld-daemon
-- tests.home-assistant-components.otbr
-- tests.home-assistant-components.mitsubishi_comfort
-- tests.home-assistant-components.homeassistant_hardware
-- tests.home-assistant-components.unifi_access
-- tests.home-assistant-components.unifiprotect
-- tests.home-assistant-components.homekit_controller
-- knot-resolver-manager_6
-- tests.home-assistant-components.default_config
-- hid-tools
+Thx! Done
