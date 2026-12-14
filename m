@@ -1,12 +1,12 @@
 From: "Dmitry Alekhine" <dmfr2021y@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] scp-firmware-source: init at 0-unstable-2025-05-13
-Date: Mon, 14 Dec 2026 00:27:36 +0000
-Message-ID: <602133.patch.473b7f3baf19@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] optee-test: init at 4.11.0
+Date: Mon, 14 Dec 2026 00:27:37 +0000
+Message-ID: <602133.patch.961501b0c79a@nixpkgs.nixlore.dev>
 In-Reply-To: <602133@nixpkgs.nixlore.dev>
 References: <602133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133/commits/473b7f3baf193229ce7f24f3f09245c7f032ef7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133/commits/961501b0c79af82fde24e6a11ad52d9756f02281
 X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,59 +14,98 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Dmitry Alekhine <dmfr2021y@gmail.com>
 ---
- .../sc/scp-firmware-source/package.nix        | 46 +++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/sc/scp-firmware-source/package.nix
+ pkgs/by-name/op/optee-test/package.nix | 85 ++++++++++++++++++++++++++
+ 1 file changed, 85 insertions(+)
+ create mode 100644 pkgs/by-name/op/optee-test/package.nix
 
-diff --git a/pkgs/by-name/sc/scp-firmware-source/package.nix b/pkgs/by-name/sc/scp-firmware-source/package.nix
+diff --git a/pkgs/by-name/op/optee-test/package.nix b/pkgs/by-name/op/optee-test/package.nix
 new file mode 100644
-index 000000000000..2b046b7ebf0a
+index 000000000000..030b3ac0f9c3
 --- /dev/null
-+++ b/pkgs/by-name/sc/scp-firmware-source/package.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/by-name/op/optee-test/package.nix
+@@ -0,0 +1,85 @@
 +{
-+  fetchFromGitLab,
++  fetchFromGitHub,
++  isNixOS ? true,
 +  lib,
++  nix-update-script,
++  openssl,
++  optee-client,
++  opteeQemuAarch64,
++  pkgsBuildBuild,
 +  stdenv,
-+  unstableGitUpdater,
++  symlinkJoin,
++  taDevKit ? opteeQemuAarch64.devkit,
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "scp-firmware-source";
-+  version = "0-unstable-2025-05-13";
++let
++  pythonWithPackages = pkgsBuildBuild.python3.withPackages (
++    p: with p; [
++      cryptography
++      pyelftools
++    ]
++  );
 +
-+  src = fetchFromGitLab {
-+    domain = "git.gitlab.arm.com";
-+    owner = "firmware";
-+    repo = "SCP-firmware";
-+    rev = "0d48080449e3bd3e5218a31c5f24a6068004c5af";
-+    hash = "sha256-+ZZ7gQuaBJ5Iq10DAThWmDgQI8F43Lu4RnkQM5h054A=";
++  opteeClientExport = symlinkJoin {
++    name = "optee-client-export";
++    paths = [
++      optee-client
++      optee-client.lib
++      optee-client.dev
++    ];
++  };
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "optee-test";
++  version = "4.11.0";
++
++  src = fetchFromGitHub {
++    owner = "OP-TEE";
++    repo = "optee_test";
++    rev = finalAttrs.version;
++    hash = "sha256-iAKs1jlKHWp2GJuuYtZPeJJd1coSpPfbtItWwUD5cYk=";
 +  };
 +
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  dontConfigure = true;
-+  dontBuild = true;
++  enableParallelBuilding = true;
 +
-+  installPhase = ''
-+    runHook preInstall
++  nativeBuildInputs = [ pythonWithPackages ];
++  buildInputs = [
++    openssl
++    optee-client
++  ];
 +
-+    mkdir -p $out
-+    cp -r . $out/source
-+
-+    runHook postInstall
++  postPatch = ''
++    patchShebangs .
 +  '';
 +
-+  passthru.updateScript = unstableGitUpdater {
-+    url = "https://git.gitlab.arm.com/firmware/SCP-firmware.git";
-+    hardcodeZeroVersion = true;
-+  };
++  makeFlags = [
++    "O=$(NIX_BUILD_TOP)/optee-test-out"
++    "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
++    "OPTEE_CLIENT_EXPORT=${opteeClientExport}"
++    "TA_DEV_KIT_DIR=${taDevKit}"
++    "DESTDIR=$(out)"
++    "TA_DIR=${if isNixOS then "/run/current-system/sw/lib/optee_armtz" else "/lib/optee_armtz"}"
++    "CFG_TEE_PLUGIN_LOAD_PATH=/lib/tee-supplicant/plugins"
++  ];
++
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Arm SCP/MCP firmware reference implementation";
-+    homepage = "https://gitlab.arm.com/firmware/SCP-firmware";
-+    license = lib.licenses.bsd3;
-+    maintainers = [ lib.maintainers.dmfrpro ];
++    description = "OP-TEE sanity test suite";
++    homepage = "https://github.com/OP-TEE/optee_test";
++    changelog = "https://github.com/OP-TEE/optee_test/releases/tag/${finalAttrs.version}";
++    license = [
++      lib.licenses.gpl2Only
++      lib.licenses.bsd2
++    ];
++    maintainers = [
++      lib.maintainers.jmbaur
++      lib.maintainers.dmfrpro
++    ];
++    platforms = [ "aarch64-linux" ];
++    mainProgram = "xtest";
 +  };
-+}
++})
