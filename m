@@ -1,29 +1,16 @@
 From: "SJ-Fang23" <SJ-Fang23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] wechat-uos: 4.1.1.7 -> 4.1.13.23
-Date: Mon, 07 Dec 2026 02:39:37 +0000
-Message-ID: <585494.rc4820321954@nixpkgs.nixlore.dev>
-In-Reply-To: <585494.rc4819317953@nixpkgs.nixlore.dev>
-References: <585494@nixpkgs.nixlore.dev> <585494.rc4819317953@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 06:30:10 +0000
+Message-ID: <585494.c7689820707@nixpkgs.nixlore.dev>
+In-Reply-To: <585494@nixpkgs.nixlore.dev>
+References: <585494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585494#discussion_r4820321954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585494#issuecomment-7689820707
 X-GitHub-Login: SJ-Fang23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207023937.6mhBRZDyB3H_j_xybLm3jEVhlbJTafFYjgE0Hkiqf9w@z>
+Message-ID: <20261214063010.MYPf_qjF6D8nDOfwUEMoeFHqw1F04ohcjkexXe3QzUE@z>
 
-> diff --git a/pkgs/by-name/we/wechat-uos/package.nix b/pkgs/by-name/we/wechat-uos/package.nix
-> @@ -182,6 +192,19 @@ let
->          runHook postInstall
->        '';
->  
-> +      postInstall = ''
-> +        appEx="$out/opt/apps/com.tencent.wechat/files/RadiumWMPF/runtime/WeChatAppEx"
-> +        if [ -e "$appEx" ]; then
-
-Thanks! I checked the 4.1.13.23 debs for every supported system (amd64, arm64 and loongarch64): `opt/apps/com.tencent.wechat/files/RadiumWMPF/runtime/WeChatAppEx` is present and executable in all of them. All supported systems are Linux and `src` already throws for anything else, so the runtime `[ -e ]` test was unnecessary. I removed it and wrap the file unconditionally; if upstream ever drops it, `wrapProgramShell` fails the build instead of silently skipping the wrapper. This also matches the existing `wechat` package, which handles `WeChatAppEx` unconditionally.
-
-Fixed in https://github.com/SJ-Fang23/nixpkgs/commit/368b9b42210cd7776d34f29ff030d672ccb33432.
-
-Assisted-by: omp deepseek/deepseek-flash
+ Thanks for the review — gentle ping @SuperSandro2000: the review comment is resolved and CI is fully green. The only change is the removal of the redundant [ -e ] check you asked about, so I believe the approval still applies. Is there anything else you'd like changed, or could this be merged when you have a moment?
