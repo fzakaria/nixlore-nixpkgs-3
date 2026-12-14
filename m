@@ -1,15 +1,21 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "jeevcat" <jeevcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csharp-ls: 0.28.0 -> 0.30.0
-Date: Mon, 14 Dec 2026 19:47:32 +0000
-Message-ID: <589867.merged.1797277652@nixpkgs.nixlore.dev>
-In-Reply-To: <589867@nixpkgs.nixlore.dev>
-References: <589867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.11] nixos/systemd-boot: use a valid version string in boot entries
+Date: Mon, 14 Dec 2026 19:48:04 +0000
+Message-ID: <602448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589867
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602448
+X-GitHub-Login: jeevcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d67a2133fea8b5a22c4d08035a3bbd772f9f6ea.
+Backport of https://github.com/NixOS/nixpkgs/pull/584625 to `release-26.11`.
+
+Cherry-picked from `631492d5f25757c2f02f8e442aa150b360030fad` with `git cherry-pick -x`.
+
+Assisted-by: OpenCode (DeepSeek V4.1 Flash 1214). Draft prepared for @jeevcat to review and test before marking ready.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602448
+base-commit: 061c5f4e2952aa56e9e85ade840b03373283ef45
