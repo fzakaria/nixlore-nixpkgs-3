@@ -1,70 +1,52 @@
-From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxqt.lxqt-clip: init at 2.5.0
-Date: Sat, 12 Dec 2026 17:10:52 +0000
-Message-ID: <599953.rc4899604630@nixpkgs.nixlore.dev>
-In-Reply-To: <599953.patch.fa72b3f20552@nixpkgs.nixlore.dev>
-References: <599953@nixpkgs.nixlore.dev> <599953.patch.fa72b3f20552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] cosmic: remove stale dependencies
+Date: Mon, 14 Dec 2026 17:54:34 +0000
+Message-ID: <602412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599953#discussion_r4899604630
-X-GitHub-Login: Irgendeinwer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602412
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212171052.ppJT1LaWp-b7avHG2gwYeiqXTzcb73d9ZP6XKKWvVSg@z>
+Message-ID: <20261214175434.holb_ZnUrvuArocuKrxwYwqw9RmNP3sPcpS2VtGQrLo@z>
 
-> diff --git a/pkgs/desktops/lxqt/lxqt-clip/default.nix b/pkgs/desktops/lxqt/lxqt-clip/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  meta = {
-> +    homepage = "https://github.com/lxqt/lxqt-clip";
-> +    description = "LXQt clipboard history applet";
-> +    license = lib.licenses.gpl2Plus;
-> +    platforms = lib.platforms.linux;
-> +    teams = [ lib.teams.lxqt ];
-> +  };
-> +}
+## Things done
 
-```suggestion
-stdenv.mkDerivation (finalAttrs: {
-  pname = "lxqt-clip";
-  version = "2.5.0";
+Part of: https://github.com/NixOS/nixpkgs/issues/508830
 
-  src = fetchFromGitHub {
-    owner = "lxqt";
-    repo = "lxqt-clip";
-    tag = finalAttrs.version;
-    hash = "sha256-g+gv4OJhqyUvPcpD7tXR6DovwROCUPB7k7M6HAaRI80=";
-  };
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-  nativeBuildInputs = [
-    cmake
-    lxqt-build-tools
-    qttools
-    wrapQtAppsHook
-  ];
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  buildInputs = [
-    kwindowsystem
-    kguiaddons
-    liblxqt
-    libqtxdg
-    qtsvg
-    qtwayland
-  ];
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-  passthru.updateScript = gitUpdater { };
-
-  meta = {
-    homepage = "https://github.com/lxqt/lxqt-clip";
-    description = "LXQt clipboard history applet";
-    license = lib.licenses.gpl2Plus;
-    platforms = lib.platforms.linux;
-    mainProgram = "lxqt-clip";
-    teams = [ lib.teams.lxqt ];
-  };
-})
-```
-
-Use finalAttrs instead of rec, tag instead of rev, and add `mainProgram = "lxqt-clip";
-`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602412
+base-commit: 27f6b6e35c1c8c54b4b0cb7194484e7696ff0173
