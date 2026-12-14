@@ -1,28 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.56 -> 0.3.57
-Date: Mon, 14 Dec 2026 22:08:27 +0000
-Message-ID: <602470.c7715522668@nixpkgs.nixlore.dev>
-In-Reply-To: <602470@nixpkgs.nixlore.dev>
-References: <602470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gupnp-igd: enable strictDeps, structuredAttrs, modernize
+Date: Mon, 14 Dec 2026 22:08:32 +0000
+Message-ID: <602508.r6340501140@nixpkgs.nixlore.dev>
+In-Reply-To: <602508@nixpkgs.nixlore.dev>
+References: <602508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602470#issuecomment-7715522668
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602508#pullrequestreview-6340501140
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 602470`
-Commit: `51198ea244f9e39a3e1b906df8e0327bbefef33a`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python313Packages.pyexploitdb
-- python314Packages.pyexploitdb
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
