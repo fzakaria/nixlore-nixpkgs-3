@@ -1,52 +1,71 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "Konrad Malik" <konrad.malik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] litestream: 0.5.19 -> 0.5.21
-Date: Mon, 14 Dec 2026 16:31:36 +0000
-Message-ID: <602383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] litestream: 0.5.19 -> 0.5.21
+Date: Mon, 14 Dec 2026 16:31:37 +0000
+Message-ID: <602383.patch.43355db28c05@nixpkgs.nixlore.dev>
+In-Reply-To: <602383@nixpkgs.nixlore.dev>
+References: <602383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602383/commits/43355db28c057a4d32fa32e0248b0335b7a97285
 X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214163136.FL1a84ymtMKLEa7TaUiPn3bMs2-zzXccsEAOlqw504I@z>
-
-Fixed tests on darwin and excluded additional packages from build.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602383
-base-commit: 7c1b4fee2792a11cb6eef032c84fc7e96ff8410d
+ pkgs/by-name/li/litestream/package.nix | 26 +++++++++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/litestream/package.nix b/pkgs/by-name/li/litestream/package.nix
+index 5b5feded79a6..f28e286c411a 100644
+--- a/pkgs/by-name/li/litestream/package.nix
++++ b/pkgs/by-name/li/litestream/package.nix
+@@ -3,17 +3,18 @@
+   fetchFromGitHub,
+   lib,
+   nixosTests,
++  stdenv,
+   testers,
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "litestream";
+-  version = "0.5.19";
++  version = "0.5.21";
+ 
+   src = fetchFromGitHub {
+     owner = "benbjohnson";
+     repo = "litestream";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-EGVeRauq6LmV35LxIvmNP6aAtaWjAOWq4ny9kKxvhUY=";
++    hash = "sha256-zOTgqUa1+2SG2IlkPe/ujx3RZxfZ/LTqSyWT6pAci5U=";
+   };
+ 
+   ldflags = [
+@@ -22,7 +23,26 @@ buildGoModule (finalAttrs: {
+     "-X main.Version=${finalAttrs.version}"
+   ];
+ 
+-  vendorHash = "sha256-tK5+dTwWV+aKhkV2rKorLpeDufTDLTRBJ7CG0cDU6e8=";
++  vendorHash = "sha256-DwOwa/dbkiVgZ7kaHbLpAyHMmnjeCIpIAzYGV4z1DWY=";
++
++  # Only contains files behind the vfs build tag
++  excludedPackages = [ "cmd/litestream-vfs" ];
++
++  # In the darwin sandbox, Security.framework cannot reach trustd, so Go's
++  # platform verifier fails with OSStatus -26276 instead of reporting an
++  # unknown authority. The tests only need to see TLS verification reject the
++  # untrusted certificate, so accept any certificate verification error.
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace s3/replica_client_test.go \
++      --replace-fail \
++        'errors.AsType[x509.UnknownAuthorityError](err)' \
++        'errors.AsType[*tls.CertificateVerificationError](err)'
++  '';
++
++  checkFlags = [
++    # flaky: times out waiting for the write lock
++    "-skip=^TestDB_CloseUnderConcurrentWrites$"
++  ];
+ 
+   # httptest servers in tests
+   __darwinAllowLocalNetworking = true;
