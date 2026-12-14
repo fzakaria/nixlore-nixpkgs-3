@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paratest: 7.30.0 -> 7.31.0
-Date: Mon, 14 Dec 2026 11:09:50 +0000
-Message-ID: <602189.merged.1797246590@nixpkgs.nixlore.dev>
-In-Reply-To: <602189@nixpkgs.nixlore.dev>
-References: <602189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dms: 1.9.0 -> 1.9.1
+Date: Mon, 14 Dec 2026 11:09:52 +0000
+Message-ID: <599701.r6329409776@nixpkgs.nixlore.dev>
+In-Reply-To: <599701@nixpkgs.nixlore.dev>
+References: <599701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602189
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599701#pullrequestreview-6329409776
+X-GitHub-Login: Irgendeinwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5541074431567173b60d39d9323d39dcf26ec5b7.
+Approved.
+
+Reviewed-by: Irgendeinwer <Irgendeinwer@users.noreply.github.com>
