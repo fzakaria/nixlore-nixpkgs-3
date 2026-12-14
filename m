@@ -1,15 +1,15 @@
-From: "mstarzyk" <mstarzyk@users.noreply.github.com>
+From: "justpranavrs" <justpranavrs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miller: 6.22.0 -> 6.24.0
-Date: Mon, 14 Dec 2026 17:37:18 +0000
-Message-ID: <591927.c7708137601@nixpkgs.nixlore.dev>
-In-Reply-To: <591927@nixpkgs.nixlore.dev>
-References: <591927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tmp: fix misleading documentation in boot.tmp.tmpfsSize
+Date: Mon, 14 Dec 2026 17:37:33 +0000
+Message-ID: <602404.c7708144963@nixpkgs.nixlore.dev>
+In-Reply-To: <602404@nixpkgs.nixlore.dev>
+References: <602404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591927#issuecomment-7708137601
-X-GitHub-Login: mstarzyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602404#issuecomment-7708144963
+X-GitHub-Login: justpranavrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Could a maintainer please add `backport release-26.11` ?🐱
