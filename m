@@ -1,15 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] binutils, build-fhs-userenv: make use of ld fallback
-Date: Tue, 08 Dec 2026 12:29:00 +0000
-Message-ID: <59595.closed.1796732940@nixpkgs.nixlore.dev>
-In-Reply-To: <59595@nixpkgs.nixlore.dev>
-References: <59595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mochi: 26.11.2 -> 26.12.1
+Date: Mon, 14 Dec 2026 09:51:18 +0000
+Message-ID: <601964.r6328134910@nixpkgs.nixlore.dev>
+In-Reply-To: <601964@nixpkgs.nixlore.dev>
+References: <601964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59595
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601964#pullrequestreview-6328134910
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
