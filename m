@@ -1,28 +1,28 @@
 From: "benmccann" <benmccann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
-Date: Mon, 14 Dec 2026 17:30:50 +0000
-Message-ID: <520196.rc4917289451@nixpkgs.nixlore.dev>
-In-Reply-To: <520196.patch.fa6dc191a4d2@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev> <520196.patch.fa6dc191a4d2@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 17:31:28 +0000
+Message-ID: <520196.rc4917298751@nixpkgs.nixlore.dev>
+In-Reply-To: <520196@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4917289451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4917298751
 X-GitHub-Login: benmccann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214173050.KZMDL5K3Pegs6LuQQ45yr76exJTLKmpV0M6mVB1on_s@z>
+Message-ID: <20261214173128.OSF_THgTv0xZd6nBPF_I145Z_HBr0ZNMwtafAj7QQKo@z>
 
-> diff --git a/pkgs/development/python-modules/mcap-ros2-support/default.nix b/pkgs/development/python-modules/mcap-ros2-support/default.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/development/python-modules/mcap/default.nix b/pkgs/development/python-modules/mcap/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
 > +    owner = "foxglove";
 > +    repo = "mcap";
-> +    tag = "releases/python/mcap-ros2-support/v${finalAttrs.version}";
+> +    rev = "releases/python/mcap/v${finalAttrs.version}";
 > +    hash = "sha256-DzXce7PP/4qL/wY7Mn6JOsb28TAOcoLulSLnO8c+djw=";
 > +    fetchLFS = true;
 > +  };
 > +
-> +  sourceRoot = "source/python/mcap-ros2-support";
+> +  sourceRoot = "source/python/mcap";
 
- Use sourceRoot = "${finalAttrs.src.name}/python/mcap"; instead of  source/
+ Use sourceRoot = "${finalAttrs.src.name}/python/mcap"; instead of  hard-coding source/
