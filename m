@@ -1,28 +1,32 @@
 From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add riscv support
-Date: Mon, 14 Dec 2026 00:29:33 +0000
-Message-ID: <602133.rc4907121206@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 00:30:42 +0000
+Message-ID: <602133.rc4907125721@nixpkgs.nixlore.dev>
 In-Reply-To: <602133.patch.9ffe2aaa6d1c@nixpkgs.nixlore.dev>
 References: <602133@nixpkgs.nixlore.dev> <602133.patch.9ffe2aaa6d1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4907121206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4907125721
 X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214002933.aPqZ_PF5xQ1amn4AE4t3lA3PTdnz3p5wssx_hLJ1q5Q@z>
+Message-ID: <20261214003042.qXoIm4paNrITs95D1djGtKs6Kn09R3Q839qPMzoHMEk@z>
 
 > diff --git a/pkgs/by-name/op/optee-test/package.nix b/pkgs/by-name/op/optee-test/package.nix
 > @@ -0,0 +1,85 @@
 > [...]
-> +    homepage = "https://github.com/OP-TEE/optee_test";
-> +    changelog = "https://github.com/OP-TEE/optee_test/releases/tag/${finalAttrs.version}";
-> +    license = [
-> +      lib.licenses.gpl2Only
-> +      lib.licenses.bsd2
-> +    ];
-> +    maintainers = [
-> +      lib.maintainers.jmbaur
+> +  nix-update-script,
+> +  openssl,
+> +  optee-client,
+> +  opteeQemuAarch64,
+> +  pkgsBuildBuild,
+> +  stdenv,
+> +  symlinkJoin,
+> +  taDevKit ? opteeQemuAarch64.devkit,
 
-@jmbaur I added you as well. Is it ok that I add myself as a secondary maintainer to all packages (I'm working with OP-TEE projects on my job btw)?
+```nix
+  taDevKit ? opteeQemuAarch64.devkit,
+```
+
+I decided to avoid per-platform optee-test build, let it be overrideable easily
