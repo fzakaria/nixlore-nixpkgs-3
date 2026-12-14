@@ -1,34 +1,27 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "jeevcat" <jeevcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-surgeon: init at 0.1.17
-Date: Sat, 12 Dec 2026 17:21:28 +0000
-Message-ID: <528046.rc4899656545@nixpkgs.nixlore.dev>
-In-Reply-To: <528046.patch.776b2ec5240e@nixpkgs.nixlore.dev>
-References: <528046@nixpkgs.nixlore.dev> <528046.patch.776b2ec5240e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.11] nixos/systemd-boot: use a valid version string in boot entries
+Date: Mon, 14 Dec 2026 19:48:04 +0000
+Message-ID: <602448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528046#discussion_r4899656545
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602448
+X-GitHub-Login: jeevcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212172128.2oCgrvrMm0hFntcTlF_Tknnks3V7QjJBSSX1rqFm6k4@z>
+Message-ID: <20261214194804.ImhZmykjXDw4Oi9IAcncHLNtEB4Oc2D77vDabwgV9cg@z>
 
-> diff --git a/pkgs/by-name/gi/git-surgeon/package.nix b/pkgs/by-name/gi/git-surgeon/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    ]))
-> +  ];
-> +
-> +  doInstallCheck = true;
-> +
-> +  postInstallCheck = ''
-> +    # The tests assume Git initializes repositories with a main branch.
-> +    export GIT_CONFIG_GLOBAL=$(mktemp)
+Backport of https://github.com/NixOS/nixpkgs/pull/584625 to `release-26.11`.
 
-Nit; not blocking, and with my apologies for not spotting this first time around: this construction means that if `mktemp` fails, it won't be immediately spotted, and instead we'll get some confusing errors later. This is [ShellCheck SC2155](https://www.shellcheck.net/wiki/SC2155).
-
-
-```suggestion
-    GIT_CONFIG_GLOBAL=$(mktemp)
-    export GIT_CONFIG_GLOBAL
+To remove a bunch spam in my error logs like:
 ```
+/boot/loader/entries/nixos-N+N.conf:N: Version string 'Generation N NixOS 
+```
+
+Cherry-picked from `631492d5f25757c2f02f8e442aa150b360030fad` with `git cherry-pick -x`.
+
+Assisted-by: OpenCode (DeepSeek V4.1 Flash 1214).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602448
+base-commit: 061c5f4e2952aa56e9e85ade840b03373283ef45
