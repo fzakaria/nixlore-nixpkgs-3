@@ -1,29 +1,50 @@
-From: "JuanQ" <87898162+juanqp07@users.noreply.github.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] nori-cli: keep package sources self-contained
-Date: Mon, 09 Nov 2026 19:17:04 +0000
-Message-ID: <585652.patch.abd1ca4c7ab8@nixpkgs.nixlore.dev>
-In-Reply-To: <585652@nixpkgs.nixlore.dev>
-References: <585652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Package QTEE minkipc stack
+Date: Mon, 14 Dec 2026 19:56:38 +0000
+Message-ID: <602453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652/commits/abd1ca4c7ab81846a341dae65bd5f4fdb4754980
-X-GitHub-Login: juanqp07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602453
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214195638.qOlL7BmIlurXrZamAF0JGL3AXnlrJGCYGOKrqIgZ3mI@z>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/no/nori-cli/Cargo.lock  | 11124 +++++++++++++++++++++++++
- pkgs/by-name/no/nori-cli/common.nix  |    22 +
- pkgs/by-name/no/nori-cli/package.nix |     2 +-
- 3 files changed, 11147 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/no/nori-cli/Cargo.lock
- create mode 100644 pkgs/by-name/no/nori-cli/common.nix
-
-[nixlore: this patch is 276585 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/by-name/no/nori-cli/Cargo.lock b/pkgs/by-name/no/nori-cli/Cargo.lock
-diff --git a/pkgs/by-name/no/nori-cli/common.nix b/pkgs/by-name/no/nori-cli/common.nix
-diff --git a/pkgs/by-name/no/nori-cli/package.nix b/pkgs/by-name/no/nori-cli/package.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/abd1ca4c7ab81846a341dae65bd5f4fdb4754980.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/602453
+base-commit: 2063584bb14035bee103efc78c623f40fb86aaf2
