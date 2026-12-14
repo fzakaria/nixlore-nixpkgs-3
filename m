@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.datalab-platform: 1.4.1 -> 1.4.3
-Date: Mon, 14 Dec 2026 17:10:15 +0000
-Message-ID: <599695.c7707335080@nixpkgs.nixlore.dev>
-In-Reply-To: <599695@nixpkgs.nixlore.dev>
-References: <599695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clementine: 1.4.8 -> 1.4.9
+Date: Mon, 14 Dec 2026 17:10:17 +0000
+Message-ID: <602227.merged.1797268217@nixpkgs.nixlore.dev>
+In-Reply-To: <602227@nixpkgs.nixlore.dev>
+References: <602227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599695#issuecomment-7707335080
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602227
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh OK I see, thanks for explaining. Running nixpkgs-review now.
+Merged into master as fe9a4184ea7986ec546f2af642caf3ba1eeb2cf9.
