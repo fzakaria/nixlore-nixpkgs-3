@@ -1,17 +1,27 @@
-From: "qrzbing" <qrzbing@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picgo: 3.0.5 -> 3.1.0
-Date: Mon, 14 Dec 2026 16:09:37 +0000
-Message-ID: <602268.r6334441427@nixpkgs.nixlore.dev>
-In-Reply-To: <602268@nixpkgs.nixlore.dev>
-References: <602268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isaacsim: init at 6.2.0
+Date: Mon, 14 Dec 2026 16:10:26 +0000
+Message-ID: <602107.c7705502356@nixpkgs.nixlore.dev>
+In-Reply-To: <602107@nixpkgs.nixlore.dev>
+References: <602107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602268#pullrequestreview-6334441427
-X-GitHub-Login: qrzbing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602107#issuecomment-7705502356
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: qrzbing <qrzbing@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602107`
+Commit: `76e2e31307e4989fbf4d5cdb3af76fd271600533`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- isaacsim
