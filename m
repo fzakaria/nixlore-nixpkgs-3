@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "witchof0x20" <witchof0x20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aprutil: enable strictDeps, structuredAttrs, modernize
-Date: Mon, 14 Dec 2026 22:24:16 +0000
-Message-ID: <602513.reopened.1797287056@nixpkgs.nixlore.dev>
-In-Reply-To: <602513@nixpkgs.nixlore.dev>
-References: <602513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-phoenix: init at 2.0.101555
+Date: Mon, 14 Dec 2026 22:24:28 +0000
+Message-ID: <600743.c7715926367@nixpkgs.nixlore.dev>
+In-Reply-To: <600743@nixpkgs.nixlore.dev>
+References: <600743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602513
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7715926367
+X-GitHub-Login: witchof0x20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214222416.QcB-zk1PhWYWzFI0up9E_Xaj3aMZcee_Nh_36X7-ZtY@z>
 
-Reopened.
+bwrap on the fhs version should probably pass through /etc/localtime. Testing this, I get a bug where the TZ defaults to America/New_York
