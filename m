@@ -1,15 +1,54 @@
-From: "usovalx" <usovalx@users.noreply.github.com>
+From: "m1m3-50" <m1m3-50@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent: trim -nox runtime closure to exclude Qt Declarative and QtSvg
-Date: Sat, 19 Dec 2026 18:56:10 +0000
-Message-ID: <604755.c7872867109@nixpkgs.nixlore.dev>
-In-Reply-To: <604755@nixpkgs.nixlore.dev>
-References: <604755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nimbra: init at 0.1.74
+Date: Mon, 14 Dec 2026 13:30:54 +0000
+Message-ID: <602322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604755#issuecomment-7872867109
-X-GitHub-Login: usovalx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602322
+X-GitHub-Login: m1m3-50
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214133054.iGP0DOljT2PW5Ewi02sb27oKK-J5LQY12T5rimJa76I@z>
 
-As a note - the change scoped to linux only, I don't have darwin at hand to verify the change there.
+Adding [Nimbra](https://github.com/nimbra-mail/desktop).
+
+Blazing fast mail. No bloat. A native email client written in Rust.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602322
+base-commit: 223aadb239d01d0a70d4cf973a36c75215a9ddde
