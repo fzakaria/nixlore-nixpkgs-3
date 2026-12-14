@@ -1,16 +1,33 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Clara Engler" <cve@cve.cx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/49] Merge master into staging-nixos
-Date: Mon, 14 Dec 2026 21:11:26 +0000
-Message-ID: <602490.patch.fe645128dd10@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/49] linux_7_3: 7.3.8 -> 7.3.9
+Date: Mon, 14 Dec 2026 21:11:27 +0000
+Message-ID: <602490.patch.6ee96028bbf3@nixpkgs.nixlore.dev>
 In-Reply-To: <602490@nixpkgs.nixlore.dev>
 References: <602490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602490/commits/fe645128dd1033c1c268145b6ac9a54c69386549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602490/commits/6ee96028bbf3ec0f1b5d39439aabefbcd4bca3fa
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214211126.QgWVf8LMxFwH3bPOfkYBeSNST00gbeII4qZNGaum8l4@z>
 
-[nixlore: commit fe645128dd1033c1c268145b6ac9a54c69386549 is a merge and has no patch of its own.]
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 836123484656..984a79046c15 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -25,8 +25,8 @@
+         "lts": true
+     },
+     "7.3": {
+-        "version": "7.3.8",
+-        "hash": "sha256-kuEY837JlxuyD5EUTMWQf6xK94mfYBCWgc4kYuDiLuw=",
++        "version": "7.3.9",
++        "hash": "sha256-C042r/po3P6F/uRXXhdgBg+/XUexeU1j+VCcGl3MNK4=",
+         "lts": false
+     }
+ }
