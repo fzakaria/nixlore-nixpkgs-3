@@ -1,16 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rPackages: fix UTF-8 locale builds
-Date: Mon, 14 Dec 2026 22:11:21 +0000
-Message-ID: <602455.c7715595985@nixpkgs.nixlore.dev>
-In-Reply-To: <602455@nixpkgs.nixlore.dev>
-References: <602455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kernel updates for 2026-12-14
+Date: Mon, 14 Dec 2026 22:17:36 +0000
+Message-ID: <602379.merged.1797286656@nixpkgs.nixlore.dev>
+In-Reply-To: <602379@nixpkgs.nixlore.dev>
+References: <602379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602455#issuecomment-7715595985
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602379
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214221121.XPjCG6QOmWY7w6_jp6Dd1hW_T5pkVOcpx0JRmUyuVpM@z>
 
-Could we have them as separate commits? Sorry I was ambiguous when i suggested one PR.
+Merged into staging-nixos as facb9d0df4f2f13d1588c5391fb02b340660e0b4.
