@@ -1,12 +1,12 @@
 From: "Clara Engler" <cve@cve.cx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/49] linux_7_3: 7.3.8 -> 7.3.9
-Date: Mon, 14 Dec 2026 21:11:27 +0000
-Message-ID: <602490.patch.6ee96028bbf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/49] linux_6_18: 6.18.67 -> 6.18.68
+Date: Mon, 14 Dec 2026 21:11:28 +0000
+Message-ID: <602490.patch.5673a34f78d1@nixpkgs.nixlore.dev>
 In-Reply-To: <602490@nixpkgs.nixlore.dev>
 References: <602490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602490/commits/6ee96028bbf3ec0f1b5d39439aabefbcd4bca3fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602490/commits/5673a34f78d159444e1b26c6f7e6a4dc08706bb6
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 836123484656..984a79046c15 100644
+index 984a79046c15..fd2143c963eb 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -25,8 +25,8 @@
+@@ -20,8 +20,8 @@
+         "lts": true
+     },
+     "6.18": {
+-        "version": "6.18.67",
+-        "hash": "sha256-UQGuy5GYyBU/aRW19RhjM7jl8Bt/Ga5GXznBTcOgpUw=",
++        "version": "6.18.68",
++        "hash": "sha256-nX9wSFLeZNMks1g948Y5diiV37SgDveIpxCaxlkeNAs=",
          "lts": true
      },
      "7.3": {
--        "version": "7.3.8",
--        "hash": "sha256-kuEY837JlxuyD5EUTMWQf6xK94mfYBCWgc4kYuDiLuw=",
-+        "version": "7.3.9",
-+        "hash": "sha256-C042r/po3P6F/uRXXhdgBg+/XUexeU1j+VCcGl3MNK4=",
-         "lts": false
-     }
- }
