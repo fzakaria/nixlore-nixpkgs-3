@@ -1,32 +1,24 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libmrss: set __structuredAttrs, strictDeps
-Date: Mon, 14 Dec 2026 23:06:34 +0000
-Message-ID: <602545.patch.8910b2f1e1a4@nixpkgs.nixlore.dev>
-In-Reply-To: <602545@nixpkgs.nixlore.dev>
-References: <602545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] merve: add cmakeConfigModules/hasCmakeConfigModules
+Date: Mon, 14 Dec 2026 23:06:36 +0000
+Message-ID: <602546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602545/commits/8910b2f1e1a4a1717c46e7f032b3d68ba554b01c
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602546
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rs/rsstail/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #602479.
 
-diff --git a/pkgs/by-name/rs/rsstail/package.nix b/pkgs/by-name/rs/rsstail/package.nix
-index 50c6308796d3..10e929e7a61c 100644
---- a/pkgs/by-name/rs/rsstail/package.nix
-+++ b/pkgs/by-name/rs/rsstail/package.nix
-@@ -9,6 +9,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "rsstail";
-   version = "2.2";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchFromGitHub {
-     owner = "folkertvanheusden";
-     repo = "rsstail";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602546
+base-commit: 987cb8b36bfada6945285f22f2bc003c5890263b
