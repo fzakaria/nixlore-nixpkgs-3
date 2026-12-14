@@ -1,30 +1,28 @@
 From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add riscv support
-Date: Mon, 14 Dec 2026 22:30:55 +0000
-Message-ID: <602133.rc4921243586@nixpkgs.nixlore.dev>
-In-Reply-To: <602133.rc4918037698@nixpkgs.nixlore.dev>
-References: <602133@nixpkgs.nixlore.dev> <602133.rc4918037698@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 22:31:29 +0000
+Message-ID: <602133.rc4921249922@nixpkgs.nixlore.dev>
+In-Reply-To: <602133.rc4917912372@nixpkgs.nixlore.dev>
+References: <602133@nixpkgs.nixlore.dev> <602133.rc4917912372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4921243586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4921249922
 X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214223055.AHAmw6bEe4iuR6KyvE5_tvlX2kbAh0koaGDilvrfB1Y@z>
+Message-ID: <20261214223129.lF5qf6Ib8_aiazypNsxQ3n7WKz8k-W8wJZD5A5t3eoE@z>
 
-> diff --git a/pkgs/by-name/sc/scp-firmware-source/package.nix b/pkgs/by-name/sc/scp-firmware-source/package.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/by-name/op/optee-test/package.nix b/pkgs/by-name/op/optee-test/package.nix
+> @@ -0,0 +1,85 @@
 > [...]
-> +  pname = "scp-firmware";
-> +  version = "0-unstable-2025-05-13";
+> +  __structuredAttrs = true;
 > +
-> +  src = fetchFromGitLab {
-> +    domain = "git.gitlab.arm.com";
-> +    owner = "firmware";
-> +    repo = "SCP-firmware";
-> +    rev = "0d48080449e3bd3e5218a31c5f24a6068004c5af";
+> +  enableParallelBuilding = true;
+> +
+> +  nativeBuildInputs = [ pythonWithPackages ];
+> +  buildInputs = [
+> +    openssl
+> +    optee-client.lib
 
-> It probably makes sense to exclude that build for now. An end user can always build it themselves in the meantime.
-
-I can exclude targets which are excluded in linaro CI for 4.11 (including broken one with .patch)
+fixed
