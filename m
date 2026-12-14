@@ -1,49 +1,38 @@
 From: "Kenji Berthold" <aks.kenji@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] cosmic-settings: remove unused dependencies
-Date: Mon, 14 Dec 2026 17:54:41 +0000
-Message-ID: <602412.patch.372f0721d3f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] cosmic-screenshot: remove pkg-config
+Date: Mon, 14 Dec 2026 17:54:42 +0000
+Message-ID: <602412.patch.76d0883d88fb@nixpkgs.nixlore.dev>
 In-Reply-To: <602412@nixpkgs.nixlore.dev>
 References: <602412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602412/commits/372f0721d3f9561a88dce499e6ef4cec48a7749c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602412/commits/76d0883d88fb4c757c3409dd013fe762fbbc0a40
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-settings/package.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/by-name/co/cosmic-screenshot/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-settings/package.nix b/pkgs/by-name/co/cosmic-settings/package.nix
-index f98930dbc56d..684c67ac1f11 100644
---- a/pkgs/by-name/co/cosmic-settings/package.nix
-+++ b/pkgs/by-name/co/cosmic-settings/package.nix
-@@ -3,17 +3,11 @@
-   stdenv,
+diff --git a/pkgs/by-name/co/cosmic-screenshot/package.nix b/pkgs/by-name/co/cosmic-screenshot/package.nix
+index 95638fa6bb30..2597de00df25 100644
+--- a/pkgs/by-name/co/cosmic-screenshot/package.nix
++++ b/pkgs/by-name/co/cosmic-screenshot/package.nix
+@@ -4,7 +4,6 @@
    fetchFromGitHub,
    rustPlatform,
--  cmake,
    just,
-   libcosmicAppHook,
-   pkg-config,
--  expat,
-   libinput,
--  fontconfig,
--  freetype,
-   isocodes,
--  pipewire,
--  pulseaudio,
-   udev,
-   dav1d,
-   pciutils,
-@@ -54,8 +48,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+-  pkg-config,
+   nixosTests,
+   nix-update-script,
+ }:
+@@ -28,7 +27,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   buildInputs = [
-     libinput
--    pipewire
--    pulseaudio
-     udev
-     dav1d
-     pciutils
+   nativeBuildInputs = [
+     just
+-    pkg-config
+   ];
+ 
+   dontUseJustBuild = true;
