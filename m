@@ -1,45 +1,50 @@
-From: "Connor Grady" <connor.grady@gmail.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] qui: clean up meta
-Date: Mon, 21 Dec 2026 23:17:50 +0000
-Message-ID: <605759.patch.9d13a599ba49@nixpkgs.nixlore.dev>
-In-Reply-To: <605759@nixpkgs.nixlore.dev>
-References: <605759@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] phosh: add many new programs
+Date: Mon, 14 Dec 2026 21:28:51 +0000
+Message-ID: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605759/commits/9d13a599ba4958fd1a3eb6151a27a0218b3a228a
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214212851.PgMMgHnE-1nPsnQeUWcQIo1lxiDmWPsQVJscGxjuzVU@z>
 
-Assisted-by: OpenCode (Claude Opus 5.5)
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/qu/qui/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
-index d4ce80d2faaa..9a75ac104cff 100644
---- a/pkgs/by-name/qu/qui/package.nix
-+++ b/pkgs/by-name/qu/qui/package.nix
-@@ -102,16 +102,17 @@ buildGoModule (finalAttrs: {
-   };
- 
-   meta = {
--    description = "Modern alternative webUI for qBittorrent, with multi-instance support";
-+    description = "qBittorrent web UI for multiple instances, with workflow automation and cross-seeding";
-     license = lib.licenses.gpl2Plus;
--    homepage = "https://github.com/autobrr/qui";
--    changelog = "https://github.com/autobrr/qui/releases/tag/v${finalAttrs.version}";
-+    sourceProvenance = with lib.sourceTypes; [ fromSource ];
-+    homepage = "https://getqui.com";
-+    changelog = "https://github.com/autobrr/qui/releases/tag/${finalAttrs.src.tag}";
-     maintainers = with lib.maintainers; [
-       pta2002
-       AAAAAASomeThingsFailToEvaluate
-       connor-grady
-     ];
-     mainProgram = "qui";
--    platforms = lib.platforms.unix;
-+    platforms = with lib.platforms; darwin ++ freebsd ++ linux;
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/602501
+base-commit: 8282eef7503538b98123cdb4ce8039e261d340c8
