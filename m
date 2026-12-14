@@ -1,43 +1,39 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libsv: fix versioning
-Date: Mon, 14 Dec 2026 23:35:00 +0000
-Message-ID: <602565.patch.65326f95130b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsv: set passthru.tests.pkg-config
+Date: Mon, 14 Dec 2026 23:42:18 +0000
+Message-ID: <602565.c7717727628@nixpkgs.nixlore.dev>
 In-Reply-To: <602565@nixpkgs.nixlore.dev>
 References: <602565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602565/commits/65326f95130b5f71144d3d2fa6dafdb6fcae04c8
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602565#issuecomment-7717727628
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214234218.1XG42sa51KLR1zV8VNKeBWOwP1_ZelpZpDjtSKsZlAY@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602565 --package libsv --package libsv.tests`
+Commit: `33ce504457bcd039ae17409920312e15307224b2`
 
 ---
- pkgs/by-name/li/libsv/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/li/libsv/package.nix b/pkgs/by-name/li/libsv/package.nix
-index 27a14cc85ed2..e9cb3bc8d9be 100644
---- a/pkgs/by-name/li/libsv/package.nix
-+++ b/pkgs/by-name/li/libsv/package.nix
-@@ -8,7 +8,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libsv";
--  version = "1.2";
-+  version = "1.2.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -20,6 +20,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-sc7WTRY8XTm5+J+zlS7tGa2f+2d7apj+XHyBafZXXeE=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace cmake/properties.cmake \
-+      --replace-fail "_MINOR 0)" "_MINOR 2)"
-+  '';
-+
-   nativeBuildInputs = [ cmake ];
- 
-   passthru.tests.pkg-config = testers.hasPkgConfigModules {
+  ❌ 1 package failed to build:
+
+- libsv.tests.pkg-config
+
+  ✅ 1 package built:
+
+- libsv
+
+---
+
+libsv.tests.pkg-config
+<pre>checking pkg-config module libsv in /nix/store/mmgrc48vdgajbf3r476xwy4d93k8bvac-libsv-1.2
+❌ pkg-config module libsv exists at version 1.0.0 != 1.2 (drv version)
+1 version mismatches</pre>
