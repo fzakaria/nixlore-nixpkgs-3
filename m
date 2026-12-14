@@ -1,73 +1,18 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "brainrake" <brainrake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] peertube: 8.3.2 -> 9.0.0
-Date: Mon, 14 Dec 2026 08:37:20 +0000
-Message-ID: <602237.patch.9cc603ea041f@nixpkgs.nixlore.dev>
-In-Reply-To: <602237@nixpkgs.nixlore.dev>
-References: <602237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writers.makeScriptWriter: add runtimeInputs and inheritPath
+Date: Mon, 14 Dec 2026 08:35:37 +0000
+Message-ID: <600384.r6327018506@nixpkgs.nixlore.dev>
+In-Reply-To: <600384@nixpkgs.nixlore.dev>
+References: <600384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602237/commits/9cc603ea041f9872e8302b2426bd32066e0773d8
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600384#pullrequestreview-6327018506
+X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214083537.H3xROAArZphjMmgTnVA1qCiTC_NbfdRRZbqxQvRhmsc@z>
 
-Changelog: https://github.com/Chocobozzz/PeerTube/blob/v9.0.0/CHANGELOG.md
-Diff: https://github.com/Chocobozzz/PeerTube/compare/v8.3.2...v9.0.0
----
- pkgs/by-name/pe/peertube/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/pe/peertube/package.nix b/pkgs/by-name/pe/peertube/package.nix
-index c2dbe30d95e2..df2874c31e49 100644
---- a/pkgs/by-name/pe/peertube/package.nix
-+++ b/pkgs/by-name/pe/peertube/package.nix
-@@ -11,7 +11,7 @@
-   fd,
-   jq,
-   pnpmConfigHook,
--  pnpm_10,
-+  pnpm_12,
-   which,
- 
-   # runtime
-@@ -22,7 +22,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "peertube";
--  version = "8.3.2";
-+  version = "9.0.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "Chocobozzz";
-     repo = "PeerTube";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-x41ngH8fiuMm0xG/YP+qRQRWJ9bGd5vFae6aoK3j6qk=";
-+    hash = "sha256-P/JrSSCt8Am8dHYxzFjJdfuuEgke3+4Vx2ON1YCipYE=";
-   };
- 
-   outputs = [
-@@ -42,9 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
--    pnpm = pnpm_10;
--    fetcherVersion = 3;
--    hash = "sha256-nGmDbJ+2ChGccC5cGJuG/Cbc/QVqH0t0S9/M/hbGY8A=";
-+    pnpm = pnpm_12;
-+    fetcherVersion = 5;
-+    hash = "sha256-e+e8YCgxqbi+ip7qFdSEYugNkLUUsIQcD6Rtid3hjng=";
-   };
- 
-   nativeBuildInputs = [
-@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-     fd
-     jq
-     pnpmConfigHook
--    pnpm_10
-+    pnpm_12
-     nodejs_24
-     which
-   ];
+- The docs mentioned in the PR body, recommending `makeWrapperArgs` are not updated.
