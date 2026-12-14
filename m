@@ -1,55 +1,90 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "Benedikt Ritter" <beneritter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trimmomatic: 0.40 -> 0.42
-Date: Mon, 14 Dec 2026 08:12:40 +0000
-Message-ID: <602234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trimmomatic: 0.40 -> 0.42
+Date: Mon, 14 Dec 2026 08:12:41 +0000
+Message-ID: <602234.patch.769f6a04778f@nixpkgs.nixlore.dev>
+In-Reply-To: <602234@nixpkgs.nixlore.dev>
+References: <602234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602234/commits/769f6a04778fa48c8fd12d31d5f231367d63ef59
 X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last maven update we did in https://github.com/NixOS/nixpkgs/pull/592019 left
-trimmomatic with an outdated mvnHash. This was because build for version 0.40 failed
-due to a dependency no longer being available in one of the remote repositories.
-This PR update trimmomatic to the latest version 0.42, which also requires building
-it with JDK 25.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602234
-base-commit: f1507a4cee1209339b00652cf7fd52c626eb4550
+ pkgs/by-name/tr/trimmomatic/package.nix | 26 ++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/tr/trimmomatic/package.nix b/pkgs/by-name/tr/trimmomatic/package.nix
+index fb8194eb71e9..35b4e29afbf7 100644
+--- a/pkgs/by-name/tr/trimmomatic/package.nix
++++ b/pkgs/by-name/tr/trimmomatic/package.nix
+@@ -1,39 +1,43 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  jre_minimal,
++  jdk25,
++  jre25_minimal,
+   makeWrapper,
+   stripJavaArchivesHook,
+   maven,
++  git,
+   nix-update-script,
+ }:
+ 
+-maven.buildMavenPackage rec {
++maven.buildMavenPackage (finalAttrs: {
+   pname = "trimmomatic";
+-  version = "0.40";
++  version = "0.42";
+ 
+   src = fetchFromGitHub {
+     owner = "usadellab";
+     repo = "Trimmomatic";
+-    rev = "v${version}";
+-    hash = "sha256-pLUjSVePN++G2XZrdKEdobgBO+UD0PZ9wlhSUlZ7na8=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-rzJbW+v1aqhUbRCqtS1f3lvzKaL2pRdjuBNovrCRcJ8=";
+   };
+ 
+-  mvnHash = "sha256-XSY60Z6/i9tc9C4dPRa6/Ldo8xU8smH9bmkBJcapy/I=";
++  mvnHash = "sha256-GRH0bBxZd3ks3ccfUV+TcNZo3tkPeKFTY15I4dqBqow=";
++  mvnJdk = jdk25;
+ 
+   nativeBuildInputs = [
+     makeWrapper
+     stripJavaArchivesHook
++    git
+   ];
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -Dm644 target/trimmomatic-${version}.jar -t $out/share/trimmomatic
++    install -Dm644 target/trimmomatic-${finalAttrs.version}.jar -t $out/share/trimmomatic
+     cp -r adapters $out/share/trimmomatic
+ 
+-    makeWrapper ${lib.getBin jre_minimal}/bin/java $out/bin/trimmomatic \
+-        --add-flags "-jar $out/share/trimmomatic/trimmomatic-${version}.jar"
++    makeWrapper ${lib.getBin jre25_minimal}/bin/java $out/bin/trimmomatic \
++        --add-flags "-jar $out/share/trimmomatic/trimmomatic-${finalAttrs.version}.jar"
+ 
+     runHook postInstall
+   '';
+@@ -43,7 +47,7 @@ maven.buildMavenPackage rec {
+   };
+ 
+   meta = {
+-    changelog = "https://github.com/usadellab/Trimmomatic/releases/tag/v${version}";
++    changelog = "https://github.com/usadellab/Trimmomatic/releases/tag/v${finalAttrs.version}";
+     description = "Flexible read trimming tool for Illumina NGS data";
+     longDescription = ''
+       Trimmomatic performs a variety of useful trimming tasks for illumina
+@@ -61,4 +65,4 @@ maven.buildMavenPackage rec {
+     mainProgram = "trimmomatic";
+     maintainers = [ lib.maintainers.kupac ];
+   };
+-}
++})
