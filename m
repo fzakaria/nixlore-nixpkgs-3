@@ -1,32 +1,19 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.glocaltokens: 0.7.3 -> 2.0.0
-Date: Mon, 30 Nov 2026 22:36:21 +0000
-Message-ID: <594930.rc4746491585@nixpkgs.nixlore.dev>
-In-Reply-To: <594930.patch.ced433f2063e@nixpkgs.nixlore.dev>
-References: <594930@nixpkgs.nixlore.dev> <594930.patch.ced433f2063e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] merve: add cmakeConfigModules/hasCmakeConfigModules
+Date: Mon, 14 Dec 2026 22:52:03 +0000
+Message-ID: <602479.r6341072914@nixpkgs.nixlore.dev>
+In-Reply-To: <602479@nixpkgs.nixlore.dev>
+References: <602479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594930#discussion_r4746491585
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602479#pullrequestreview-6341072914
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261130223621.QAkTC8lLSyL_aMOhAg2UM90p_qnt1R6nmW95sUVoEPc@z>
 
-> diff --git a/pkgs/development/python-modules/glocaltokens/default.nix b/pkgs/development/python-modules/glocaltokens/default.nix
-> @@ -8,62 +8,65 @@
-> [...]
->      "glocaltokens.scanner"
->    ];
->  
->    meta = {
->      description = "Library to extract google home devices local authentication tokens from google servers";
->      homepage = "https://github.com/leikoilja/glocaltokens";
-> -    changelog = "https://github.com/leikoilja/glocaltokens/releases/tag/${src.tag}";
-> +    changelog = "https://github.com/leikoilja/glocaltokens/releases/tag/v${finalAttrs.version}";
+Approved.
 
-```suggestion
-    changelog = "https://github.com/leikoilja/glocaltokens/releases/tag/${finalAttrs.src.tag}";
-```
+@NixOS/nixpkgs-merge-bot merge
 
-We can keep `src.tag` via `finalAttrs.src.tag`.
+Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
