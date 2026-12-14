@@ -1,23 +1,18 @@
 From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add new platforms
-Date: Mon, 14 Dec 2026 18:28:56 +0000
-Message-ID: <602133.rc4918129856@nixpkgs.nixlore.dev>
-In-Reply-To: <602133.patch.c9c3679fc7c0@nixpkgs.nixlore.dev>
-References: <602133@nixpkgs.nixlore.dev> <602133.patch.c9c3679fc7c0@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 18:36:40 +0000
+Message-ID: <602133.rc4918230475@nixpkgs.nixlore.dev>
+In-Reply-To: <602133.patch.473b7f3baf19@nixpkgs.nixlore.dev>
+References: <602133@nixpkgs.nixlore.dev> <602133.patch.473b7f3baf19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4918129856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4918230475
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214182856.s6I0rp68Gh2LwxzrpZr6V1WjhehjSeqwJlcfesZ7RE4@z>
+Message-ID: <20261214183640.RvXU42WkGvQu9Ga8M482PSRg0Z8QO1MBFmGjHm1HMNU@z>
 
-> diff --git a/pkgs/misc/optee-os/default.nix b/pkgs/misc/optee-os/default.nix
-> @@ -24,18 +26,46 @@ let
->        platform,
->        extraMakeFlags ? [ ],
->        extraMeta ? { },
-> +      extraNativeBuildInputs ? [ ],
+> diff --git a/pkgs/by-name/sc/scp-firmware-source/package.nix b/pkgs/by-name/sc/scp-firmware-source/package.nix
 
-hm, this is easy to get wrong for an end user, for example when providing a non-empty value for this argument by a user outside of this `callPackage`, the values won't get spliced properly, thus requiring using stuff like `pkgsBuildBuild`. I see we're only using it to add cmake for that one package, is there a reason we shouldn't just always include that in `nativeBuildInputs`?
+should this be called something like `scp-firmware-source` since nothing is being built here?
