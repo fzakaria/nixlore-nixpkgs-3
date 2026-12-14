@@ -1,15 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linearmouse: fix code signature and upgrade to 0.13.0
+Subject: Re: [PATCH 0/1] ghostscriptX: enable strictDeps, enable structuredAttrs
 Date: Mon, 14 Dec 2026 21:06:26 +0000
-Message-ID: <599877.merged.1797282386@nixpkgs.nixlore.dev>
-In-Reply-To: <599877@nixpkgs.nixlore.dev>
-References: <599877@nixpkgs.nixlore.dev>
+Message-ID: <600065.merged.1797282386@nixpkgs.nixlore.dev>
+In-Reply-To: <600065@nixpkgs.nixlore.dev>
+References: <600065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599877
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600065
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f680e23ad3907b548c4741cb3e01bf1a8d5fd575.
+Merged into staging as 53a9596611d3b9edbc83b6ae12147ee1772d0d9e.
