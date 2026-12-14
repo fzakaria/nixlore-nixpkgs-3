@@ -1,59 +1,67 @@
-From: "NullString1" <NullString1@users.noreply.github.com>
+From: "NullString1" <kernd2005@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plasticity: fix startup crash on 26.2.x
-Date: Mon, 14 Dec 2026 12:20:26 +0000
-Message-ID: <602300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plasticity: fix startup crash on 26.2.x
+Date: Mon, 14 Dec 2026 12:20:27 +0000
+Message-ID: <602300.patch.a197e4e3854d@nixpkgs.nixlore.dev>
+In-Reply-To: <602300@nixpkgs.nixlore.dev>
+References: <602300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602300/commits/a197e4e3854d0e427da1ec986a75fe88886a7e9c
 X-GitHub-Login: NullString1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes two startup issues in `plasticity` 26.2.x:
+Plasticity 26.2.x fails to start for two reasons:
 
-1. **Renderer crash (`Render process gone { reason: 'crashed', exitCode: 139 }`):**
-   `lib/Plasticity/resources/app.asar.unpacked/.webpack/renderer/pk.node` is protected with VMProtect and verifies its own on-disk integrity at startup. Running `autoPatchelfHook` over it modifies its ELF headers (appending a `LOAD` segment for `.dynsym`/`.dynstr`), which immediately triggers `SIGSEGV`.
-   - Disable automatic `autoPatchelf` (`dontAutoPatchelf = true`) and stripping (`dontStrip = true`), temporarily move `pk.node` aside while running `autoPatchelf -- "$out"` in `postFixup`, and supply its runtime library paths (`stdenv.cc.cc` lib + the `renderer` directory) via `LD_LIBRARY_PATH` in `gappsWrapperArgs`.
+1. resources/app.asar.unpacked/.webpack/renderer/pk.node is protected
+   with VMProtect and checks its own on-disk integrity at startup.
+   Patching it via autoPatchelfHook modifies its ELF headers and causes
+   the renderer process to crash immediately with SIGSEGV (exit code 139).
+   Skip autoPatchelf and stripping on pk.node, and provide its runtime
+   library search path via LD_LIBRARY_PATH in gappsWrapperArgs.
 
-2. **GPU process EGL error (`Could not dlopen native EGL: libEGL.so.1`):**
-   `libGLESv2.so` (ANGLE) fails to `dlopen("libEGL.so.1")` because `DT_RUNPATH` on the main `Plasticity` binary is not transitive to `dlopen()` calls from shared libraries.
-   - Include `libglvnd` in the `LD_LIBRARY_PATH` wrapper prefix.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+2. ANGLE's libGLESv2.so fails to dlopen libEGL.so.1 because DT_RUNPATH
+   on the main Plasticity binary is not transitive to shared libraries.
+   Adding libglvnd to LD_LIBRARY_PATH resolves the GPU process failure.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602300
-base-commit: ee9d51d434db05015d2333fff7bfbae0eeea2926
+ pkgs/by-name/pl/plasticity/package.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/pkgs/by-name/pl/plasticity/package.nix b/pkgs/by-name/pl/plasticity/package.nix
+index 909545755f37..5ea930913d75 100644
+--- a/pkgs/by-name/pl/plasticity/package.nix
++++ b/pkgs/by-name/pl/plasticity/package.nix
+@@ -96,6 +96,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   dontUnpack = true;
++  dontAutoPatchelf = true;
++  dontStrip = true;
+ 
+   # can't find anything on the internet about these files, no clue what they do
+   autoPatchelfIgnoreMissingDeps = [
+@@ -134,6 +136,23 @@ stdenv.mkDerivation rec {
+ 
+     rm "$out/lib/Plasticity/libvulkan.so.1"
+     ln -s -t "$out/lib/Plasticity" "${lib.getLib vulkan-loader}/lib/libvulkan.so.1"
++
++    gappsWrapperArgs+=(
++      --prefix LD_LIBRARY_PATH : "${
++        lib.makeLibraryPath [
++          libglvnd
++          (lib.getLib stdenv.cc.cc)
++        ]
++      }:$out/lib/Plasticity/resources/app.asar.unpacked/.webpack/renderer"
++    )
++  '';
++
++  postFixup = ''
++    # pk.node is protected with VMProtect and verifies its own on-disk integrity
++    # at startup; modifying it with patchelf triggers SIGSEGV (exit code 139).
++    mv "$out/lib/Plasticity/resources/app.asar.unpacked/.webpack/renderer/pk.node" "$TMPDIR/pk.node"
++    autoPatchelf -- "$out"
++    mv "$TMPDIR/pk.node" "$out/lib/Plasticity/resources/app.asar.unpacked/.webpack/renderer/pk.node"
+   '';
+ 
+   meta = {
