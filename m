@@ -1,28 +1,17 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openssh: ensure sshd works with alternative allocators
-Date: Thu, 19 Nov 2026 19:28:35 +0000
-Message-ID: <590565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libarchive: fix build on NetBSD
+Date: Mon, 14 Dec 2026 14:47:09 +0000
+Message-ID: <602347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590565
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602347
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261119192835.TXINFLT5PBdi2jbcoUKi1HrJUshadugTFOo4ymQ3ED0@z>
+Message-ID: <20261214144709.rd9_7tKk2eKXuVtiwKT3-15YNngIPUo1HphGjnjQGcw@z>
 
-Fixes `sshd` when using `jemalloc` globally on aarch64.
-
-1st commit here runs all the `openssh` NixOS tests under `jemalloc` (and `mimalloc`). `jemalloc` fails on aarch64 with errors like:
-
-```
-> nix-build -A nixosTests.openssh-jemalloc 
-...
-server-no-openssl # sshd-session[769]: ssh_dispatch_run_fatal: Connection from 2001:db8:1::2 port 52824: memory allocation failed [preauth]
-!!! Test "no-openssl" failed with error: "command `ssh … server-no-openssl true` failed (exit code 255)"
-```
-
-2nd commit backports an [upstream fix](https://github.com/openssh/openssh-portable/pull/752).
+Can be tested with `pkgsCross.x86_64-netbsd.libarchive` - fails to build before, passes after.
 
 ## Things done
 
@@ -31,18 +20,8 @@ server-no-openssl # sshd-session[769]: ssh_dispatch_run_fatal: Connection from 2
 - Built on platform:
   - [x] x86_64-linux
   - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+  - [x] aarch64-darwin
+  - [x] x86_64-netbsd (cross from linux)
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -59,5 +38,5 @@ server-no-openssl # sshd-session[769]: ssh_dispatch_run_fatal: Connection from 2
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590565
+GitHub: https://github.com/NixOS/nixpkgs/pull/602347
 base-commit: 024a2576894a25ed8abfe4b3da032889af2d9c64
