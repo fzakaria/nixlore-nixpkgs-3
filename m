@@ -1,19 +1,17 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nori, nori-cli: init at 0.8.0
-Date: Mon, 14 Dec 2026 22:04:18 +0000
-Message-ID: <585652.c7715408538@nixpkgs.nixlore.dev>
-In-Reply-To: <585652@nixpkgs.nixlore.dev>
-References: <585652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.trafilatura: 2.3.1 -> 2.4.0
+Date: Mon, 14 Dec 2026 22:19:37 +0000
+Message-ID: <601086.r6340655361@nixpkgs.nixlore.dev>
+In-Reply-To: <601086@nixpkgs.nixlore.dev>
+References: <601086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#issuecomment-7715408538
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601086#pullrequestreview-6340655361
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214220418.7scFxJEPC0AOCqgllHXhc6pId-yK7a0krsQ_oGZuRKs@z>
 
-There are newer versions and also source-build nix packages in the repos flake now. 
+Approved.
 
-So if possible, i would love to see this PR updated to the latest version and built from source instead of using the appimage.
-This also likely removes the need for a FHS environment.
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
