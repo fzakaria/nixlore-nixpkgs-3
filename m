@@ -1,15 +1,16 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/49] kernel updates for 2026-12-14 (#602379)
-Date: Mon, 14 Dec 2026 21:11:33 +0000
-Message-ID: <602490.patch.facb9d0df4f2@nixpkgs.nixlore.dev>
-In-Reply-To: <602490@nixpkgs.nixlore.dev>
-References: <602490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rPackages: fix UTF-8 locale builds
+Date: Mon, 14 Dec 2026 22:11:21 +0000
+Message-ID: <602455.c7715595985@nixpkgs.nixlore.dev>
+In-Reply-To: <602455@nixpkgs.nixlore.dev>
+References: <602455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602490/commits/facb9d0df4f2f13d1588c5391fb02b340660e0b4
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602455#issuecomment-7715595985
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214221121.XPjCG6QOmWY7w6_jp6Dd1hW_T5pkVOcpx0JRmUyuVpM@z>
 
-[nixlore: commit facb9d0df4f2f13d1588c5391fb02b340660e0b4 is a merge and has no patch of its own.]
+Could we have them as separate commits? Sorry I was ambiguous when i suggested one PR.
