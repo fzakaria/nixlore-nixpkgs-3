@@ -1,50 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicle-explorer: 0-unstable-2026-12-01 -> 0-unstable-2026-12-11
-Date: Mon, 14 Dec 2026 20:24:26 +0000
-Message-ID: <602466.patch.d0cbe834023f@nixpkgs.nixlore.dev>
-In-Reply-To: <602466@nixpkgs.nixlore.dev>
-References: <602466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ossia-score: 3.9.0 -> 3.9.1
+Date: Mon, 14 Dec 2026 20:19:15 +0000
+Message-ID: <602464.patch.e7ca59d70144@nixpkgs.nixlore.dev>
+In-Reply-To: <602464@nixpkgs.nixlore.dev>
+References: <602464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602466/commits/d0cbe834023f014edf48c20c7525c6dc5df05cd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602464/commits/e7ca59d70144e1cfd9f7f438339dabbc24ce361b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214201915.jfBYu3PBg_FAQ6BbTbLVIfQvOskUaZN21EwKCfKdXSM@z>
 
 ---
- pkgs/by-name/ra/radicle-explorer/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/os/ossia-score/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
-index 9d329ba7e667..ac0d02b2bcf7 100644
---- a/pkgs/by-name/ra/radicle-explorer/package.nix
-+++ b/pkgs/by-name/ra/radicle-explorer/package.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/by-name/os/ossia-score/package.nix b/pkgs/by-name/os/ossia-score/package.nix
+index 3eb2d6c98502..95e02283edd2 100644
+--- a/pkgs/by-name/os/ossia-score/package.nix
++++ b/pkgs/by-name/os/ossia-score/package.nix
+@@ -44,13 +44,13 @@
  
- buildNpmPackage (finalAttrs: {
-   pname = "radicle-explorer";
--  version = "0-unstable-2026-12-01";
-+  version = "0-unstable-2026-12-11";
+ clangStdenv.mkDerivation (finalAttrs: {
+   pname = "ossia-score";
+-  version = "3.9.0";
++  version = "3.9.1";
  
-   src = fetchFromRadicle {
-     seed = "seed.radicle.dev";
-     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
--    rev = "18788fecb722c3cbc6647770489e138ccfefb0ef";
-+    rev = "297a0192e2c56b9cd27aff0474150fb0ca6c8fa6";
-     nonConeMode = true;
-     sparseCheckout = [
-       "/explorer"
-@@ -23,10 +23,10 @@ buildNpmPackage (finalAttrs: {
-       "/package.json"
-       "/shared"
-     ];
--    hash = "sha256-mLc0qWfxoUCdGimWJktEKZ7kJ1nXScF96melRR5WaLc=";
-+    hash = "sha256-qPxQzGVahafA7v+nvmYDJ/AO6QwuXHpPjc6YE5pPcwU=";
+   src = fetchFromGitHub {
+     owner = "ossia";
+     repo = "score";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IDJDDiuplJx/Vr4UOy4h3JqUrXd64eI3IBKYUnXWBgs=";
++    hash = "sha256-Hf4MLamCBjt+XXvr8hGiIMKdtExQQRPH6pR01UfVzqw=";
+     fetchSubmodules = true;
    };
- 
--  npmDepsHash = "sha256-snCaZtx4PVot+zo7iH8mLBLEzoGEb+wCfpKzoygXzlU=";
-+  npmDepsHash = "sha256-8dJYWm/UPp8YusejRzbrK4F8Fngt0J3ConNsy1Tlu5U=";
- 
-   npmWorkspace = "explorer";
  
