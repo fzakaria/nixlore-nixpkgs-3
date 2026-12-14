@@ -1,19 +1,27 @@
-From: "Cleboost" <Cleboost@users.noreply.github.com>
+From: "benmccann" <benmccann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] noctalia packages: bump
-Date: Mon, 14 Dec 2026 17:32:36 +0000
-Message-ID: <602393.r6336037504@nixpkgs.nixlore.dev>
-In-Reply-To: <602393@nixpkgs.nixlore.dev>
-References: <602393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python314Packages.rosbag-resurrector: init at 0.9.0; python314Packages.mcap: init at 0.6.0; python314Packages.mcap-ros2-support: init at 1.6.0
+Date: Mon, 14 Dec 2026 17:32:47 +0000
+Message-ID: <520196.rc4917317709@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.patch.e23b5da33fd2@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.patch.e23b5da33fd2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602393#pullrequestreview-6336037504
-X-GitHub-Login: Cleboost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4917317709
+X-GitHub-Login: benmccann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/mcap/default.nix b/pkgs/development/python-modules/mcap/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  dependencies = [
+> +    lz4
+> +    zstandard
+> +  ];
+> +
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
+> +  doCheck = true;
 
-the luciole part looks good to me :) thx
-
-Reviewed-by: Cleboost <Cleboost@users.noreply.github.com>
+ doCheck = true; is the default and can be removed
