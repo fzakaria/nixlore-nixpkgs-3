@@ -1,35 +1,89 @@
 From: "LittleWhole" <dsling@umd.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add littlewhole
-Date: Mon, 14 Dec 2026 23:33:40 +0000
-Message-ID: <602563.patch.7452ab3aa97a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pairview: init at 0.3.1
+Date: Mon, 14 Dec 2026 23:33:41 +0000
+Message-ID: <602563.patch.4972c45cfffb@nixpkgs.nixlore.dev>
 In-Reply-To: <602563@nixpkgs.nixlore.dev>
 References: <602563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602563/commits/7452ab3aa97aec9521f97546a5bb8b4839b9e30e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602563/commits/4972c45cfffbcbfded4a1a205e692b37f6156b7a
 X-GitHub-Login: LittleWhole
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/pa/pairview/package.nix | 64 ++++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/pa/pairview/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 86de3fc8b7d8..86eb187c6cbe 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17298,6 +17298,12 @@
-     githubId = 61109829;
-     name = "Litchi Pi";
-   };
-+  littlewhole = {
-+    email = "dsling@umd.edu";
-+    github = "LittleWhole";
-+    githubId = 23426503;
-+    name = "LittleWhole";
+diff --git a/pkgs/by-name/pa/pairview/package.nix b/pkgs/by-name/pa/pairview/package.nix
+new file mode 100644
+index 000000000000..7c35726c2007
+--- /dev/null
++++ b/pkgs/by-name/pa/pairview/package.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  electron,
++  makeWrapper,
++  perl,
++  wl-clipboard,
++}:
++
++buildNpmPackage rec {
++  pname = "pairview";
++  version = "0.3.1";
++
++  src = fetchFromGitHub {
++    owner = "LittleWhole";
++    repo = "pairview";
++    rev = "v${version}";
++    hash = "sha256-yyW4QWpE/ns+3U0mV6RJb2ub3Drk0uAOvvOFqgNdxVA=";
 +  };
-   livnev = {
-     email = "lev@liv.nev.org.uk";
-     github = "livnev";
++
++  npmDepsHash = "sha256-wjJKYGfgwCqyV8zm9jUiYw5dSNRIlNLQnkO7II/YR6I=";
++  ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildPhase = ''
++    runHook preBuild
++    npm run build
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/pairview $out/bin $out/share/applications $out/share/icons/hicolor/512x512/apps $out/share/metainfo $out/share/licenses/pairview
++    cp -r out package.json resources $out/share/pairview/
++    npm prune --omit=dev
++    cp -r node_modules $out/share/pairview/
++    makeWrapper ${electron}/bin/electron $out/bin/pairview \
++      --add-flags "$out/share/pairview" \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          perl
++          wl-clipboard
++        ]
++      }
++    cp resources/pairview.desktop $out/share/applications/pairview.desktop
++    substituteInPlace $out/share/applications/pairview.desktop \
++      --replace-fail "Exec=pairview" "Exec=$out/bin/pairview"
++    cp resources/icon.png $out/share/icons/hicolor/512x512/apps/pairview.png
++    cp resources/app.pairview.desktop.metainfo.xml $out/share/metainfo/
++    cp LICENSE $out/share/licenses/pairview/LICENSE
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Fast paired RAW and JPEG photo viewer";
++    homepage = "https://github.com/LittleWhole/pairview";
++    changelog = "https://github.com/LittleWhole/pairview/blob/main/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.littlewhole ];
++    mainProgram = "pairview";
++    platforms = lib.platforms.linux;
++  };
++}
