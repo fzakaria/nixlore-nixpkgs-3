@@ -9,13 +9,13 @@ X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214081240.SXWD0xyp-1uA7zhrjMFQDBfXOAqpfXecnkpdQg8dLFE@z>
+Message-ID: <20261214081240.DnlorGsicbGoRrCQa1vK98PujK7Jfy0TxzrZIqh4-c4@z>
 
-The last maven update we did in https://github.com/NixOS/nixpkgs/pull/592019 left
-trimmomatic with an outdated mvnHash. This was because build for version 0.40 failed
-due to a dependency no longer being available in one of the remote repositories.
-This PR updates trimmomatic to the latest version 0.42, which also requires building
-it with JDK 25.
+The last maven update we did in #592019 left trimmomatic with an outdated
+mvnHash. This was because build for version 0.40 failed due to a dependency no
+longer being available in one of the remote repositories. This PR updates
+trimmomatic to the latest version 0.42, which also requires building it with
+JDK 25.
 
 ## Things done
 
