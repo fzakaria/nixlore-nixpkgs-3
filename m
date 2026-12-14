@@ -1,24 +1,37 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] linux: disable ACPI_TINY_POWER_BUTTON
-Date: Mon, 14 Dec 2026 10:24:13 +0000
-Message-ID: <602114.r6328690982@nixpkgs.nixlore.dev>
-In-Reply-To: <602114@nixpkgs.nixlore.dev>
-References: <602114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vscodium-from-source: init 1.143.17232 ; and nixos/vscodium-server module
+Date: Mon, 14 Dec 2026 10:25:10 +0000
+Message-ID: <593801.c7695423602@nixpkgs.nixlore.dev>
+In-Reply-To: <593801@nixpkgs.nixlore.dev>
+References: <593801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602114#pullrequestreview-6328690982
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593801#issuecomment-7695423602
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## :x: `nixpkgs-review` result
 
-The PR's base branch is set to `staging-nixos`, but 2112 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto 2329eece176af66bf67d4dc865045ba9143f3065 b016ba7008a8b440f1bb0c0bc074adb1405b571a
-  git push --force-with-lease
-  ```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 593801 --package vscodium-from-source --package vscodium-from-source.web`
+Commit: [`1c3a62d69da18ca770fa0ba9a75c14ca6dd2b08a`](https://github.com/NixOS/nixpkgs/commit/1c3a62d69da18ca770fa0ba9a75c14ca6dd2b08a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1c3a62d69da18ca770fa0ba9a75c14ca6dd2b08a..pull/593801/head))
+Merge: [`ce5c7f3a944c7783be672304460ce03948303c6a`](https://github.com/NixOS/nixpkgs/commit/ce5c7f3a944c7783be672304460ce03948303c6a)
+
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/49262267705/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- vscodium-from-source
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscodium-from-source
