@@ -1,56 +1,129 @@
-From: "The-Bober" <The-Bober@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jlcone: init at 1.0.74
-Date: Tue, 15 Dec 2026 15:44:53 +0000
-Message-ID: <602821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zigbee2mqtt: support multiple instances
+Date: Mon, 14 Dec 2026 18:56:15 +0000
+Message-ID: <602356.c7710363014@nixpkgs.nixlore.dev>
+In-Reply-To: <602356@nixpkgs.nixlore.dev>
+References: <602356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602821
-X-GitHub-Login: The-Bober
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602356#issuecomment-7710363014
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215154453.0Zl5k9KmvzA6_tFHozMc_llUS2DwKjvjuqr6vk8ZFXQ@z>
+Message-ID: <20261214185615.CS0spg_DKWOXAMXdyJx-jKAEaHE9UFvgtEwMbd4fQW4@z>
 
-New package: JLCONE, the JLCPCB desktop client. https://jlcone.com/download
+tested on real hardware, two zigbee coordinators with two zigbee2mqtt instances
+```nix
+    zigbee2mqtt-module.url = "github:matdibu/nixpkgs/zigbee2mqtt-multi-instance";
+```
+```json
+    "zigbee2mqtt-module": {
+      "locked": {
+        "lastModified": 1797262156,
+        "narHash": "sha256-zEXNyWDvtmcdnaJOg5bNxU/iyY+JXoBGBY+J8PtYNjE=",
+        "owner": "matdibu",
+        "repo": "nixpkgs",
+        "rev": "d4e666f740bde8aff82c9615b29a0ef328426a6c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "matdibu",
+        "ref": "zigbee2mqtt-multi-instance",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    }
+```
+```nix
+{
+  inputs,
+  config,
+  ...
+}:
+{
+  disabledModules = [ "services/home-automation/zigbee2mqtt.nix" ];
 
-Repackages the vendor's Electron `.deb` (unfree, x86_64-linux only).
+  imports = [ "${inputs.zigbee2mqtt-module}/nixos/modules/services/home-automation/zigbee2mqtt.nix" ];
 
-Disclosure: Claude Code (claude-sonnet-5-5) assisted with the package and this description. See the `Assisted-by:` trailer on the commit.
+  services = {
+    zigbee2mqtt = {
+      instances = {
+        slzb-mr4u-up = {
+          enable = true;
+          settings = {
+            frontend = {
+              enabled = true;
+              port = 8080;
+            };
+            serial = {
+              port = "tcp://slzb-mr4u-up.internal:7638";
+              baudrate = 115200;
+              adapter = "zstack";
+              disable_led = false;
+            };
+            advanced = {
+              pan_id = <REDACTED>;
+              ext_pan_id = [
+                <REDACTED>
+              ];
+              network_key = [
+                <REDACTED>
+              ];
+              channel = 25;
+              transmit_power = 20;
+            };
+            mqtt = {
+              server = "mqtt://127.0.0.1:1883";
+              user = "slzb-mr4u-up";
+              password = "slzb-mr4u-up";
+              base_topic = "zigbee2mqtt/slzb-mr4u-up";
+            };
+          };
+        };
+        slzb-mr4u-down = {
+          enable = true;
+          settings = {
+            frontend = {
+              enabled = true;
+              port = 8081;
+            };
+            serial = {
+              port = "tcp://slzb-mr4u-down.internal:7638";
+              baudrate = 115200;
+              adapter = "zstack";
+              disable_led = false;
+            };
+            advanced = {
+              pan_id = <REDACTED>;
+              ext_pan_id = [
+                <REDACTED>
+              ];
+              network_key = [
+                <REDACTED>
+              ];
+              channel = 25;
+              transmit_power = 20;
+            };
+            mqtt = {
+              server = "mqtt://127.0.0.1:1883";
+              user = "slzb-mr4u-down";
+              password = "slzb-mr4u-down";
+              base_topic = "zigbee2mqtt/slzb-mr4u-down";
+            };
+          };
+        };
+      };
+    };
+  };
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/602821
-base-commit: ba399c2b97e7e38c17fa0ed33148210a2372df78
+  networking.firewall.allowedTCPPorts = [
+    config.services.zigbee2mqtt.instances.slzb-mr4u-up.settings.frontend.port
+    config.services.zigbee2mqtt.instances.slzb-mr4u-down.settings.frontend.port
+  ];
+}
+```
+had to manually specify some more `advanced` fields
+`network_key` and `pan_id` were identical between the two adapters
+`ext_pan_id` was set to the ieee address
+specifying all of them manually fixed the issues I had with devices trying to connect to both adapters
