@@ -1,33 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.quarto.quarto: 1.140.0 -> 1.141.0
-Date: Mon, 14 Dec 2026 06:10:34 +0000
-Message-ID: <602203.patch.ccd04083d38e@nixpkgs.nixlore.dev>
-In-Reply-To: <602203@nixpkgs.nixlore.dev>
-References: <602203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.cgi: 4.59 -> 5.02
+Date: Mon, 14 Dec 2026 06:12:34 +0000
+Message-ID: <588958.r6325516580@nixpkgs.nixlore.dev>
+In-Reply-To: <588958@nixpkgs.nixlore.dev>
+References: <588958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602203/commits/ccd04083d38e842226b7f9c79f059944020bc44d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588958#pullrequestreview-6325516580
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/quarto.quarto/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/quarto.quarto/default.nix b/pkgs/applications/editors/vscode/extensions/quarto.quarto/default.nix
-index 417f09051f9f..ed5b80d0f81d 100644
---- a/pkgs/applications/editors/vscode/extensions/quarto.quarto/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/quarto.quarto/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "quarto";
-     publisher = "quarto";
--    version = "1.140.0";
--    hash = "sha256-BbZ3ukiQDbW4wtr9Spbk/xZUURepRbRV/BkWEtCD7SI=";
-+    version = "1.141.0";
-+    hash = "sha256-J/icLv+tdY8i//BbHT/9Idl3Vn6DDP/x1Oi7OwXo5Ns=";
-   };
-   meta = {
-     changelog = "https://marketplace.visualstudio.com/items/quarto.quarto/changelog";
+Rebuild a few of the downstream consumers, seems fine.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --package perlPackages.CGIFast --package perlPackages.TestWWWMechanizeCGI --package perlPackages.WWWMechanize --package perlPackages.TemplateToolkit --package perlPackages.CGIEmulatePSGI --package perlPackages.HTMLMason --package perlPackages.CGICompile --package git --package perlPackages.CGI`
+Commit: `b70bf9dae87d06c16f151c2d25007394257cd0f6`
+
+---
+### `aarch64-linux`
+
+  ✅ 9 packages built:
+
+- git
+- perlPackages.CGI
+- perlPackages.CGICompile
+- perlPackages.CGIEmulatePSGI
+- perlPackages.CGIFast
+- perlPackages.HTMLMason
+- perlPackages.TemplateToolkit
+- perlPackages.TestWWWMechanizeCGI
+- perlPackages.WWWMechanize
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
