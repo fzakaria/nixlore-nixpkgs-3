@@ -1,29 +1,45 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add pdfrw and pagelabels
-Date: Tue, 06 Jan 2026 21:19:27 +0000
-Message-ID: <69637.rc2666333218@nixpkgs.nixlore.dev>
-In-Reply-To: <69637.rc2666331770@nixpkgs.nixlore.dev>
-References: <69637@nixpkgs.nixlore.dev> <69637.rc2666331770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recomplauncher-unwrapped: 0.95.0-beta.1 -> 0.95.0-beta.2
+Date: Mon, 14 Dec 2026 07:52:22 +0000
+Message-ID: <601877.c7691518479@nixpkgs.nixlore.dev>
+In-Reply-To: <601877@nixpkgs.nixlore.dev>
+References: <601877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69637#discussion_r2666333218
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601877#issuecomment-7691518479
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pagelabels/default.nix b/pkgs/development/python-modules/pagelabels/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  version = "1.2.0";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "07as5kzyvj66bfgvx8bph8gkyj6cgm4lhgxwb78bpdl4m8y8kpma";
-> +  };
-> +
-> +  buildInputs = [ pdfrw ];
+## :white_check_mark: `nixpkgs-review` result
 
-Fix is in:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-- https://github.com/NixOS/nixpkgs/pull/477554
+Command: `nixpkgs-review pr 601877`
+Commit: [`360c2cb3eeb13bdb5638d9acae7659247e029443`](https://github.com/NixOS/nixpkgs/commit/360c2cb3eeb13bdb5638d9acae7659247e029443) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/360c2cb3eeb13bdb5638d9acae7659247e029443..pull/601877/head))
+Merge: [`3ba6582c0b2709198b0a4434ce01653e847db935`](https://github.com/NixOS/nixpkgs/commit/3ba6582c0b2709198b0a4434ce01653e847db935)
+
+Logs: https://github.com/Mistyttm/nixpkgs-review-gha/actions/runs/49234542024/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- recomplauncher-unwrapped
+- recomplauncher
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- recomplauncher-unwrapped
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- recomplauncher-unwrapped
