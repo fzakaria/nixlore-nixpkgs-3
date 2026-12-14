@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] rocqPackages.mathcomp-word: use Coq
-Date: Mon, 14 Dec 2026 06:48:06 +0000
-Message-ID: <602222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocqPackages.mathcomp-word: use Coq
+Date: Mon, 14 Dec 2026 06:48:07 +0000
+Message-ID: <602222.patch.35fe14029a39@nixpkgs.nixlore.dev>
+In-Reply-To: <602222@nixpkgs.nixlore.dev>
+References: <602222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602222/commits/35fe14029a39251bbb8bae87dc94b65c2184f508
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #601032.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 141889925a8f2974ba7cbe9c9efa6dbcf1d94893)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602222
-base-commit: ca529737804636db054bc392df29def8d2b79cf2
+ pkgs/development/rocq-modules/mathcomp-word/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/rocq-modules/mathcomp-word/default.nix b/pkgs/development/rocq-modules/mathcomp-word/default.nix
+index 7542faca7684..10e5f173aed7 100644
+--- a/pkgs/development/rocq-modules/mathcomp-word/default.nix
++++ b/pkgs/development/rocq-modules/mathcomp-word/default.nix
+@@ -44,7 +44,7 @@ mkRocqDerivation {
+   repo = "coqword";
+   useDune = true;
+ 
+-  useCoqifVersion = v: v != null && v != "dev" && lib.versions.isLe "4" v;
++  useCoq = true;
+ 
+   releaseRev = v: "v${v}";
+ 
