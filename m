@@ -1,15 +1,19 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servarr-ffmpeg: drop
-Date: Mon, 14 Dec 2026 13:24:55 +0000
-Message-ID: <598761.merged.1797254695@nixpkgs.nixlore.dev>
-In-Reply-To: <598761@nixpkgs.nixlore.dev>
-References: <598761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sklearn-compat: 0.1.6 -> 0.1.7
+Date: Mon, 14 Dec 2026 13:27:19 +0000
+Message-ID: <601719.r6331443879@nixpkgs.nixlore.dev>
+In-Reply-To: <601719@nixpkgs.nixlore.dev>
+References: <601719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598761
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601719#pullrequestreview-6331443879
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0feae41b00ace61e1d7548c516e5e7c1a38d9248.
+Approved.
+
+also fixes imbalanced-learn
+
+Reviewed-by: jadewilk <jadewilk@users.noreply.github.com>
