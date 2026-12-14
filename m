@@ -1,15 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Clara Engler" <cve@cve.cx>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homepage-dashboard: 2.9.1 -> 2.10.0
-Date: Mon, 14 Dec 2026 16:29:31 +0000
-Message-ID: <602267.merged.1797265771@nixpkgs.nixlore.dev>
-In-Reply-To: <602267@nixpkgs.nixlore.dev>
-References: <602267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] linux_7_3: 7.3.8 -> 7.3.9
+Date: Mon, 14 Dec 2026 16:24:04 +0000
+Message-ID: <602379.patch.6ee96028bbf3@nixpkgs.nixlore.dev>
+In-Reply-To: <602379@nixpkgs.nixlore.dev>
+References: <602379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602267
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602379/commits/6ee96028bbf3ec0f1b5d39439aabefbcd4bca3fa
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 350d26f49c3a3514661147a390c93f1d10d3d6cc.
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 836123484656..984a79046c15 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -25,8 +25,8 @@
+         "lts": true
+     },
+     "7.3": {
+-        "version": "7.3.8",
+-        "hash": "sha256-kuEY837JlxuyD5EUTMWQf6xK94mfYBCWgc4kYuDiLuw=",
++        "version": "7.3.9",
++        "hash": "sha256-C042r/po3P6F/uRXXhdgBg+/XUexeU1j+VCcGl3MNK4=",
+         "lts": false
+     }
+ }
