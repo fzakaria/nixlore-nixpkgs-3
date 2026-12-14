@@ -1,51 +1,65 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shaderc: enable strictDeps, enable structuredAttrs, modernize
-Date: Mon, 14 Dec 2026 22:16:32 +0000
-Message-ID: <602516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shaderc: enable strictDeps, enable structuredAttrs, modernize
+Date: Mon, 14 Dec 2026 22:16:33 +0000
+Message-ID: <602516.patch.72baf5ee792c@nixpkgs.nixlore.dev>
+In-Reply-To: <602516@nixpkgs.nixlore.dev>
+References: <602516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602516/commits/72baf5ee792caf82ca238c9db41250894da44083
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hashes of the outputs (when cherry-picked onto master).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602516
-base-commit: 6cfc1ca3b5837cfb5f3b980b0fd2249021d6c1ff
+ pkgs/by-name/sh/shaderc/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shaderc/package.nix b/pkgs/by-name/sh/shaderc/package.nix
+index 63fcc8f11e88..653264afd32b 100644
+--- a/pkgs/by-name/sh/shaderc/package.nix
++++ b/pkgs/by-name/sh/shaderc/package.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "shaderc";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-OiBv18zxeE/gqY4zOMXTsCdkAEWo9BIehdu/adw0+cE=";
+   };
+ 
+@@ -50,8 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
+     python3
+   ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    cctools
+     darwin.autoSignDarwinBinariesHook
+   ];
+ 
+@@ -59,11 +59,13 @@ stdenv.mkDerivation (finalAttrs: {
+     glslang
+   ];
+ 
++  strictDeps = true;
++
+   postInstall = ''
+     moveToOutput "lib/*.a" $static
+   '';
+ 
+-  cmakeFlags = [ "-DSHADERC_SKIP_TESTS=ON" ];
++  cmakeFlags = [ (lib.cmakeBool "SHADERC_SKIP_TESTS" true) ];
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook
+@@ -77,6 +79,8 @@ stdenv.mkDerivation (finalAttrs: {
+     versionCheck = false;
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Collection of tools, libraries and tests for shader compilation";
+     inherit (finalAttrs.src.meta) homepage;
