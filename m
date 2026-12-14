@@ -1,17 +1,17 @@
-From: "MishowHD" <MishowHD@users.noreply.github.com>
+From: "shikanime" <shikanime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 2.5.0 -> 2.5.1
-Date: Mon, 14 Dec 2026 13:38:01 +0000
-Message-ID: <602310.r6331628839@nixpkgs.nixlore.dev>
-In-Reply-To: <602310@nixpkgs.nixlore.dev>
-References: <602310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/amd-npu: init
+Date: Mon, 14 Dec 2026 13:38:16 +0000
+Message-ID: <578489.c7700790802@nixpkgs.nixlore.dev>
+In-Reply-To: <578489@nixpkgs.nixlore.dev>
+References: <578489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602310#pullrequestreview-6331628839
-X-GitHub-Login: MishowHD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578489#issuecomment-7700790802
+X-GitHub-Login: shikanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Any news @shikanime ?
 
-Reviewed-by: MishowHD <MishowHD@users.noreply.github.com>
+Still waiting on @513841
