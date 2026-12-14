@@ -1,22 +1,24 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add new platforms
-Date: Mon, 14 Dec 2026 22:32:04 +0000
-Message-ID: <602133.rc4921256437@nixpkgs.nixlore.dev>
-In-Reply-To: <602133.rc4918129856@nixpkgs.nixlore.dev>
-References: <602133@nixpkgs.nixlore.dev> <602133.rc4918129856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove auntie
+Date: Mon, 14 Dec 2026 22:32:05 +0000
+Message-ID: <598841.c7716113111@nixpkgs.nixlore.dev>
+In-Reply-To: <598841@nixpkgs.nixlore.dev>
+References: <598841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4921256437
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598841#issuecomment-7716113111
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/optee-os/default.nix b/pkgs/misc/optee-os/default.nix
-> @@ -24,18 +26,46 @@ let
->        platform,
->        extraMakeFlags ? [ ],
->        extraMeta ? { },
-> +      extraNativeBuildInputs ? [ ],
+Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
 
-fixed
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.11
+git worktree add -d .worktree/backport-598841-to-release-26.11 origin/release-26.11
+cd .worktree/backport-598841-to-release-26.11
+git switch --create backport-598841-to-release-26.11
+git cherry-pick -x ed7cb514cf217c029afb4cb28d50a488228db35b
+```
