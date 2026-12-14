@@ -1,19 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python3Packages.clang: update for clang 23
-Date: Mon, 14 Dec 2026 19:06:54 +0000
-Message-ID: <602370.r6337681090@nixpkgs.nixlore.dev>
-In-Reply-To: <602370@nixpkgs.nixlore.dev>
-References: <602370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rspamd: disable allow_file_and_shm_inputs for workers
+Date: Mon, 14 Dec 2026 19:07:05 +0000
+Message-ID: <602421.c7710664518@nixpkgs.nixlore.dev>
+In-Reply-To: <602421@nixpkgs.nixlore.dev>
+References: <602421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602370#pullrequestreview-6337681090
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602421#issuecomment-7710664518
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM, glad to see `finalAttrs:` be used here.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+I do not know rspamd well enough, what could break with this? This is most likely what is going to guide how we should handle 26.11.
