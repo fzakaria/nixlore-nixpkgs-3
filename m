@@ -1,28 +1,28 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "sochotnicky" <sochotnicky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zigbee2mqtt: support multiple instances
+Subject: Re: intune-portal: latest version bump missing libfido2 dependency
 Date: Mon, 14 Dec 2026 15:26:30 +0000
-Message-ID: <602356.c7704131244@nixpkgs.nixlore.dev>
-In-Reply-To: <602356@nixpkgs.nixlore.dev>
-References: <602356@nixpkgs.nixlore.dev>
+Message-ID: <602363.c7704131223@nixpkgs.nixlore.dev>
+In-Reply-To: <602363@nixpkgs.nixlore.dev>
+References: <602363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602356#issuecomment-7704131244
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602363#issuecomment-7704131223
+X-GitHub-Login: sochotnicky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 602356`
-Commit: `d788b5246b7bba187dfafcd292acbaab92e13cd1`
-
----
-### `x86_64-linux`
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+Workaround if folks need it:
+```
+ nixpkgs.overlays = [
+      (final: prev: {
+        intune-portal = prev.intune-portal.overrideAttrs (old: {
+          postBuild = (old.postBuild or "") + ''
+            for b in intune-portal intune-agent intune-daemon; do
+              patchelf --add-rpath ${prev.lib.makeLibraryPath [ prev.libfido2 ]} opt/microsoft/intune/bin/$b
+            done
+          '';
+        });
+      })
+    ];
+```
