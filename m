@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] curlMinimal: 8.23.0 -> 8.24.0
-Date: Mon, 14 Dec 2026 13:40:55 +0000
-Message-ID: <601356.c7700869193@nixpkgs.nixlore.dev>
-In-Reply-To: <601356@nixpkgs.nixlore.dev>
-References: <601356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamviewer: 15.84.7 -> 15.84.8
+Date: Mon, 14 Dec 2026 13:41:26 +0000
+Message-ID: <602276.c7700883567@nixpkgs.nixlore.dev>
+In-Reply-To: <602276@nixpkgs.nixlore.dev>
+References: <602276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601356#issuecomment-7700869193
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602276#issuecomment-7700883567
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,22 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 601356 --package curlMinimal.tests`
-Commit: `1c5de4356ced2cd219c0797d2881f47b429654e7`
+Command: `nixpkgs-review pr 602276`
+Commit: `ce61b2a92d0accc93e0cc46de4f78bad40edba4c`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 11 tests built:
+  ✅ 1 package built:
 
-- curlMinimal.tests.coeurl
-- curlMinimal.tests.withCheck
-- curlMinimal.tests.fetchpatch
-- curlMinimal.tests.curlpp
-- curlMinimal.tests.pkg-config
-- curlMinimal.tests.static
-- curlMinimal.tests.php-curl
-- curlMinimal.tests.haskell-curl
-- curlMinimal.tests.pycurl
-- curlMinimal.tests.nginx-http3.nginx
-- curlMinimal.tests.nginx-http3.angie
+- teamviewer
