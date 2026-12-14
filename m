@@ -1,27 +1,20 @@
-From: "Superredstone" <Superredstone@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rufin: 0.21.0 -> 0.22.0
-Date: Tue, 15 Dec 2026 14:37:15 +0000
-Message-ID: <602792.c7738565532@nixpkgs.nixlore.dev>
-In-Reply-To: <602792@nixpkgs.nixlore.dev>
-References: <602792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/river: init, kwm: init at 0.3.0, kwim: init at 0.2.0
+Date: Mon, 14 Dec 2026 05:33:06 +0000
+Message-ID: <550395.c7688728749@nixpkgs.nixlore.dev>
+In-Reply-To: <550395@nixpkgs.nixlore.dev>
+References: <550395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602792#issuecomment-7738565532
-X-GitHub-Login: Superredstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550395#issuecomment-7688728749
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214053306.0y46tgBisrCk3f-kV0YIAsIQDRtvZ62Oo1hFtzz8FTI@z>
 
-## `nixpkgs-review` result
+Why closing this ? 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+edit:
 
-Command: `nixpkgs-review pr 602792`
-Commit: `2112002447d5eb869d5b73ab6f37839ee006fc45`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- rufin
+Found it out: https://github.com/NixOS/moderation/commit/2d353e1b9be40ed37fb97b60309162ca200302f4
