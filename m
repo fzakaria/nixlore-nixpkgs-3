@@ -1,78 +1,52 @@
 From: "Daniel Woffinden" <daw@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] kbfs: migrate from fuse2 to fuse3
-Date: Mon, 14 Dec 2026 00:04:56 +0000
-Message-ID: <602129.patch.e95918490431@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/kbfs: migrate from fuse2 to fuse3
+Date: Mon, 14 Dec 2026 00:04:57 +0000
+Message-ID: <602129.patch.cbc4f4b2729e@nixpkgs.nixlore.dev>
 In-Reply-To: <602129@nixpkgs.nixlore.dev>
 References: <602129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602129/commits/e95918490431657d4686a8a2a214aed28ef3723e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602129/commits/cbc4f4b2729e1485b7a75dd25f8e9708c6b01540
 X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fuse2 (and therefore fusermount) were removed in
-https://github.com/NixOS/nixpkgs/issues/526161,
-causing kbfs to fail to mount:
+Migrate the kbfs _module_ to fusermount3.
 
-```
-[WARN kbfs mounter.go:123] 014 fusermount unmount resulted in unknown error: output=[]; err=exec: "fusermount": executable file not found in $PATH
-[WARN kbfs mounter.go:40] 015 KBFS failed to FUSE mount at /home/daw/keybase: fusermount: exec: "fusermount": executable file not found in $PATH
-[ERRO kbfs mount_interrupter.go:52] 016 Mounting the filesystem failed: fusermount: exec: "fusermount": executable file not found in $PATH
-```
+https://github.com/NixOS/nixpkgs/issues/526161 removed fuse2, causing
+kbfs to fail to mount
 
-Patch kbfs, and its vendored dependencies, to use fusermount3 instead.
-
-Also explicitly add fuse3 to the path with a wrapper (prior to
-https://github.com/NixOS/nixpkgs/commit/ef352e5401b276b155a93cba39e6a02ac2d7ebfc,
-fusermount was ambiently enabled on NixOS).
+Also explicitly enable fuse, which was recently made disabled-by-default
+in https://github.com/NixOS/nixpkgs/commit/ef352e5401b276b155a93cba39e6a02ac2d7ebfc
 
 Assisted-by: Antigravity (Gemini 4 Carbon)
 ---
- pkgs/by-name/kb/kbfs/package.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ nixos/modules/services/network-filesystems/kbfs.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/kb/kbfs/package.nix b/pkgs/by-name/kb/kbfs/package.nix
-index 5353aa455aee..2cee663a3c1b 100644
---- a/pkgs/by-name/kb/kbfs/package.nix
-+++ b/pkgs/by-name/kb/kbfs/package.nix
-@@ -1,7 +1,10 @@
- {
-   lib,
-+  stdenv,
-   buildGoModule,
-+  fuse3,
-   keybase,
-+  makeBinaryWrapper,
- }:
+diff --git a/nixos/modules/services/network-filesystems/kbfs.nix b/nixos/modules/services/network-filesystems/kbfs.nix
+index c0501ae01eb1..cdab34f779dc 100644
+--- a/nixos/modules/services/network-filesystems/kbfs.nix
++++ b/nixos/modules/services/network-filesystems/kbfs.nix
+@@ -80,16 +80,18 @@ in
+             ];
+             ExecStartPre = [
+               "${pkgs.coreutils}/bin/mkdir -p \"${cfg.mountPoint}\""
+-              "-${wrapperDir}/fusermount -uz \"${cfg.mountPoint}\""
++              "-${wrapperDir}/fusermount3 -uz \"${cfg.mountPoint}\""
+             ];
+             ExecStart = "${pkgs.kbfs}/bin/kbfsfuse ${toString cfg.extraFlags} \"${cfg.mountPoint}\"";
+-            ExecStop = "${wrapperDir}/fusermount -uz \"${cfg.mountPoint}\"";
++            ExecStop = "${wrapperDir}/fusermount3 -uz \"${cfg.mountPoint}\"";
+             Restart = "on-failure";
+             PrivateTmp = true;
+           };
+           wantedBy = [ "default.target" ];
+         };
  
- buildGoModule {
-@@ -16,6 +19,27 @@ buildGoModule {
-     "kbfs/kbfsgit/git-remote-keybase"
-   ];
++        programs.fuse.enable = true;
++
+         services.keybase.enable = true;
  
-+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    makeBinaryWrapper
-+  ];
-+
-+  postConfigure = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    substituteInPlace kbfs/libfuse/mounter.go \
-+      --replace-fail '"fusermount"' '"fusermount3"'
-+    substituteInPlace vendor/bazil.org/fuse/mount_linux.go \
-+      --replace-fail '"fusermount"' '"fusermount3"' \
-+      --replace-fail 'fusermount: failed to open' 'fusermount3: failed to open' \
-+      --replace-fail 'fusermount: failed to access mountpoint ' 'fusermount3: failed to access mountpoint '
-+    substituteInPlace vendor/bazil.org/fuse/unmount_linux.go \
-+      --replace-fail '"fusermount"' '"fusermount3"'
-+  '';
-+
-+  # Use --suffix so /run/wrappers/bin/fusermount3 takes precedence on NixOS.
-+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    wrapProgram $out/bin/kbfsfuse \
-+      --suffix PATH : "${lib.makeBinPath [ fuse3 ]}"
-+  '';
-+
-   tags = [ "production" ];
-   ldflags = [
-     "-s"
+         environment.systemPackages = [ pkgs.kbfs ];
