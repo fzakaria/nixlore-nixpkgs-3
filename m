@@ -1,6 +1,6 @@
 From: "motoki317" <motoki317@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.google-genai: 2.33.0 -> 3.9.0
+Subject: [PATCH 0/2] python3Packages.google-genai: 2.33.0 -> 3.9.0
 Date: Mon, 14 Dec 2026 05:13:09 +0000
 Message-ID: <602187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -9,7 +9,7 @@ X-GitHub-Login: motoki317
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214051309.MnFBxRQtSg4ZT06rnph7mlKy9ugW-rbBbj9AzobZvCU@z>
+Message-ID: <20261214051309.CKbChDb1f0YDGtt7pigucpx0x04KHEytAAndY3QHlpg@z>
 
 This pull request updates google-genai python package to v3 (a major upgrade) with new required dependencies.
 Automatic upgrade seems to have been down due to a missing package (httpx2): https://nixpkgs-update-logs.nixos.org/python3Packages.google-genai/2026-12-09.log
