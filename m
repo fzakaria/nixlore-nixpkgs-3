@@ -1,32 +1,38 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] parson: set __structuredAttrs, strictDeps
-Date: Mon, 14 Dec 2026 23:15:45 +0000
-Message-ID: <602550.patch.f2101202b78a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] parson: provide pkg-config in nativeBuildInputs
+Date: Mon, 14 Dec 2026 23:15:46 +0000
+Message-ID: <602550.patch.67e86fcde5c2@nixpkgs.nixlore.dev>
 In-Reply-To: <602550@nixpkgs.nixlore.dev>
 References: <602550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602550/commits/f2101202b78ac8419cc5e537cb0d4cec4d464170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602550/commits/67e86fcde5c2e023b4654f51f0dc7b1f91cddba8
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/parson/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/pa/parson/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/pa/parson/package.nix b/pkgs/by-name/pa/parson/package.nix
-index 0fd421e222c2..741778ea66f1 100644
+index 741778ea66f1..83a966c7f1e4 100644
 --- a/pkgs/by-name/pa/parson/package.nix
 +++ b/pkgs/by-name/pa/parson/package.nix
-@@ -11,6 +11,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "parson";
-   version = "1.5.3";
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   meson,
+   ninja,
++  pkg-config,
+   testers,
+ }:
  
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchFromGitHub {
-     owner = "kgabis";
-     repo = "parson";
+@@ -24,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     meson
+     ninja
++    pkg-config
+   ];
+ 
+   passthru.tests.pkg-config = testers.hasPkgConfigModules {
