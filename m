@@ -1,43 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cornucopia: 1.0.1 -> 1.1.0
-Date: Thu, 24 Dec 2026 01:35:32 +0000
-Message-ID: <606732.patch.2cfc74e213a1@nixpkgs.nixlore.dev>
-In-Reply-To: <606732@nixpkgs.nixlore.dev>
-References: <606732@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] phosh: add many new programs
+Date: Mon, 14 Dec 2026 21:28:51 +0000
+Message-ID: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/606732/commits/2cfc74e213a1346ebaee233267d5693f8fa07a85
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214212851.423NEM86o7hxBqcgh_VqIJov86ACkcJWpq0aPs7Q0U4@z>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/co/cornucopia/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/co/cornucopia/package.nix b/pkgs/by-name/co/cornucopia/package.nix
-index 31a0fbca9087..3314bbb0b47f 100644
---- a/pkgs/by-name/co/cornucopia/package.nix
-+++ b/pkgs/by-name/co/cornucopia/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cornucopia";
--  version = "1.0.1";
-+  version = "1.1.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "cornucopia-rs";
-     repo = "cornucopia";
-     tag = "cornucopia-v${finalAttrs.version}";
--    hash = "sha256-dmIodvHxnSgjLXFIzP6Oo2e/EOqkuT3JjMKZn0ka200=";
-+    hash = "sha256-e4J8pF4L11DnAnCSfG3tMR0+NmHzIcR4Cvzb0or5j7I=";
-   };
- 
--  cargoHash = "sha256-kuxjjCNrjbmlbB6sCa9NHCV5ooC1SwqbasIe0Igottc=";
-+  cargoHash = "sha256-rh66lvqWlJlCqJhEoQLvclORpLAEdkQrDZZn9qLENZI=";
- 
-   cargoBuildFlags = [ "--package=cornucopia" ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/602501
+base-commit: 6213dcf856445a7f1c681e65d0e5e0a3e06274c0
