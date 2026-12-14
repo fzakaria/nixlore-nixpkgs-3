@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] teams/obs: init
-Date: Mon, 14 Dec 2026 16:37:47 +0000
-Message-ID: <602389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams/obs: init
+Date: Mon, 14 Dec 2026 16:37:48 +0000
+Message-ID: <602389.patch.6817a3cdde88@nixpkgs.nixlore.dev>
+In-Reply-To: <602389@nixpkgs.nixlore.dev>
+References: <602389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602389/commits/6817a3cdde88afa64b23dceab0d679deaed2b483
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #601740.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8b7d27f4dad4f2a61a327d7405617137add24b62)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602389
-base-commit: b001a094963ba87033c007e451d0de51a7f19e50
+ maintainers/team-list.nix                      | 4 ++++
+ pkgs/applications/video/obs-studio/default.nix | 1 +
+ 2 files changed, 5 insertions(+)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 82cb43f7cacd..e6873a62ad89 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -604,6 +604,10 @@ with lib.maintainers;
+     enableFeatureFreezePing = true;
+   };
+ 
++  obs = {
++    github = "obs";
++  };
++
+   ocaml = {
+     github = "ocaml";
+     enableFeatureFreezePing = true;
+diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
+index 69b4bb465a1f..cf182954ff52 100644
+--- a/pkgs/applications/video/obs-studio/default.nix
++++ b/pkgs/applications/video/obs-studio/default.nix
+@@ -263,5 +263,6 @@ stdenv.mkDerivation (finalAttrs: {
+       "aarch64-linux"
+     ];
+     mainProgram = "obs";
++    teams = [ lib.teams.obs ];
+   };
+ })
