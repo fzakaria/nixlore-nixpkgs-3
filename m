@@ -1,32 +1,28 @@
 From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add new platforms
-Date: Mon, 14 Dec 2026 18:13:25 +0000
-Message-ID: <602133.rc4917912372@nixpkgs.nixlore.dev>
-In-Reply-To: <602133.patch.961501b0c79a@nixpkgs.nixlore.dev>
-References: <602133@nixpkgs.nixlore.dev> <602133.patch.961501b0c79a@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 18:21:58 +0000
+Message-ID: <602133.rc4918037698@nixpkgs.nixlore.dev>
+In-Reply-To: <602133.patch.473b7f3baf19@nixpkgs.nixlore.dev>
+References: <602133@nixpkgs.nixlore.dev> <602133.patch.473b7f3baf19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4917912372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4918037698
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214181325.z6a5Ui04mF0j-NH5isA5rxeX0Jou_F6K0XJuarqgiOI@z>
+Message-ID: <20261214182158.zIzv39L4bpCB65mGVqHbq3WdEwp79uimfgKFRFmGsb0@z>
 
-> diff --git a/pkgs/by-name/op/optee-test/package.nix b/pkgs/by-name/op/optee-test/package.nix
-> @@ -0,0 +1,85 @@
+> diff --git a/pkgs/by-name/sc/scp-firmware-source/package.nix b/pkgs/by-name/sc/scp-firmware-source/package.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +  __structuredAttrs = true;
+> +  pname = "scp-firmware";
+> +  version = "0-unstable-2025-05-13";
 > +
-> +  enableParallelBuilding = true;
-> +
-> +  nativeBuildInputs = [ pythonWithPackages ];
-> +  buildInputs = [
-> +    openssl
-> +    optee-client.lib
+> +  src = fetchFromGitLab {
+> +    domain = "git.gitlab.arm.com";
+> +    owner = "firmware";
+> +    repo = "SCP-firmware";
+> +    rev = "0d48080449e3bd3e5218a31c5f24a6068004c5af";
 
-shouldn't this be without the explicit output?
-
-```suggestion
-    optee-client
-```
+why not v2.16.0?
