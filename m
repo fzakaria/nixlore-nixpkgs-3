@@ -1,15 +1,19 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Better dconf support, and removal from packages
-Date: Tue, 23 Jun 2026 17:59:28 +0000
-Message-ID: <11239.c4782028656@nixpkgs.nixlore.dev>
-In-Reply-To: <11239@nixpkgs.nixlore.dev>
-References: <11239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python3Packages.clang: update for clang 23
+Date: Mon, 14 Dec 2026 19:06:54 +0000
+Message-ID: <602370.r6337681090@nixpkgs.nixlore.dev>
+In-Reply-To: <602370@nixpkgs.nixlore.dev>
+References: <602370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11239#issuecomment-4782028656
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602370#pullrequestreview-6337681090
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still an issue
+Approved.
+
+Diff LGTM, glad to see `finalAttrs:` be used here.
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
