@@ -1,29 +1,19 @@
-From: "grace-lovelace" <grace-lovelace@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vcs2l: add vcsTools argument for the tools on vcs's PATH
-Date: Mon, 14 Dec 2026 23:12:10 +0000
-Message-ID: <602549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libclipboard: set passthru.tests.pkg-config
+Date: Mon, 14 Dec 2026 23:27:42 +0000
+Message-ID: <602559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602549
-X-GitHub-Login: grace-lovelace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602559
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214231210.rUH4VEosMfdAde3B7spi5oMJRX0h4s4lrZWYyCnRt0A@z>
+Message-ID: <20261214232742.-1vgVJQZDvKv7dPSavWQ4iy-rHgVY4qAZ7k7BAxb3lw@z>
 
-Updates to the package signature to add the `vcsTools` argument for the tools on `vcs`'s `PATH`, which permits a user to configure which VCS packages they wish to be in the closure through a simple override. Users who only need some of the tools shouldn't carry the rest. If a tool is left out, `vcs` then uses whatever is on the user's PATH, and fails with a clear "Could not find 'git' executable" if it isn't there.
+No change in CA hash of the output.
 
-The defaults are unchanged, so the derivation is identical and there should be 0 rebuilds. I noted that `mercurial`, which is supported by `vcs2l`, was not included in the original closure. I opted not to update the default closure, but I did leave a comment that it is an option.
-
-Example usage with reduced tool closure scope:
-```nix
-vcs2l.override { vcsTools = [ pkgs.git ]; }
-```
-Example usage with `git` and `mercurial` only:
-```nix
-vcs2l.override { vcsTools = [ pkgs.git pkgs.mercurial ]; }
-```
-Assisted-by: Claude Code (Claude Opus 5.5)
+Almost the last one :)
 
 ## Things done
 
@@ -34,7 +24,7 @@ Assisted-by: Claude Code (Claude Opus 5.5)
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -60,5 +50,5 @@ Assisted-by: Claude Code (Claude Opus 5.5)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602549
-base-commit: 8d6fe94ee7f9af88c9621c777a6f12f5d90aec31
+GitHub: https://github.com/NixOS/nixpkgs/pull/602559
+base-commit: fd8bbddbb962a45fbe7e85b05bd275eb5b1a1d66
