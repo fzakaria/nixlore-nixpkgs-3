@@ -1,41 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] merve: 1.2.2 -> 1.2.3
-Date: Mon, 14 Dec 2026 20:13:48 +0000
-Message-ID: <602462.patch.bb42d8f9f8dc@nixpkgs.nixlore.dev>
-In-Reply-To: <602462@nixpkgs.nixlore.dev>
-References: <602462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] merve: 1.2.2 -> 1.2.3
+Date: Mon, 14 Dec 2026 20:13:49 +0000
+Message-ID: <602416.c7712477232@nixpkgs.nixlore.dev>
+In-Reply-To: <602416@nixpkgs.nixlore.dev>
+References: <602416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602462/commits/bb42d8f9f8dc3cd475e940f0e8b678540527a255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602416#issuecomment-7712477232
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f3a311fceeed377f7314362b105106ad5178e8b4)
----
- pkgs/by-name/me/merve/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/me/merve/package.nix b/pkgs/by-name/me/merve/package.nix
-index 08a38426257f..18dfe6b7c244 100644
---- a/pkgs/by-name/me/merve/package.nix
-+++ b/pkgs/by-name/me/merve/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "merve";
--  version = "1.2.2";
-+  version = "1.2.3";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "nodejs";
-     repo = "merve";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CrdQNAAUbV9k15IFEQjYiMpwbj3iE7imjnN6HloTk40=";
-+    hash = "sha256-M8GDrUp4kPepX9VR8VdMmJusKKQl7sGx2L64IFtv5nM=";
-   };
- 
-   doCheck = true;
+Successfully created backport PR for `staging-26.11`:
+- #602462
