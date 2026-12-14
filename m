@@ -1,56 +1,44 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openttd-jgrpp: 0.73.5 -> 0.74.0
-Date: Mon, 14 Dec 2026 13:14:35 +0000
-Message-ID: <602316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openttd-jgrpp: 0.73.5 -> 0.74.0
+Date: Mon, 14 Dec 2026 13:14:36 +0000
+Message-ID: <602316.patch.77c03f196727@nixpkgs.nixlore.dev>
+In-Reply-To: <602316@nixpkgs.nixlore.dev>
+References: <602316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602316/commits/77c03f196727588e0845c3b52ea917fa91ad38ab
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/openttd-jgrpp/2026-12-10.log
-
-Release: https://github.com/JGRennison/OpenTTD-patches/releases/tag/jgrpp-0.74.0
-Diff: https://github.com/JGRennison/OpenTTD-patches/compare/jgrpp-0.73.5...jgrpp-0.74.0
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602316
-base-commit: 4b971e473592c3bb9ebe1c720e6e8eb23b671857
+ pkgs/by-name/op/openttd-jgrpp/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/op/openttd-jgrpp/package.nix b/pkgs/by-name/op/openttd-jgrpp/package.nix
+index f45e9399fb9d..b7c2fc7c8990 100644
+--- a/pkgs/by-name/op/openttd-jgrpp/package.nix
++++ b/pkgs/by-name/op/openttd-jgrpp/package.nix
+@@ -9,15 +9,18 @@
+ openttd.overrideAttrs (
+   finalAttrs: oldAttrs: {
+     pname = "openttd-jgrpp";
+-    version = "0.73.5";
++    version = "0.74.0";
+ 
+     src = fetchFromGitHub {
+       owner = "JGRennison";
+       repo = "OpenTTD-patches";
+       tag = "jgrpp-${finalAttrs.version}";
+-      hash = "sha256-V5o2hkk2QNXy6GcmV6nuVuBQQfHdRLZhrW35VEasuF8=";
++      hash = "sha256-bkoxpndR6eUoKotKaPKXZ5BG4Xza2DtBF4NL5wmLxH0=";
+     };
+ 
++    # openttd's CMake 4.5 fix is already in this source
++    patches = [ ];
++
+     buildInputs = oldAttrs.buildInputs ++ [ zstd ];
+ 
+     buildFlags = [
