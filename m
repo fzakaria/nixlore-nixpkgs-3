@@ -1,16 +1,22 @@
-From: "benjaminbugl" <benjaminbugl@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchurl: Add resumable flag
-Date: Wed, 09 Dec 2026 06:26:50 +0000
-Message-ID: <589505.c7542498461@nixpkgs.nixlore.dev>
-In-Reply-To: <589505@nixpkgs.nixlore.dev>
-References: <589505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gradle: make Java use the IPv4 stack on darwin
+Date: Mon, 14 Dec 2026 08:18:44 +0000
+Message-ID: <602002.rc4909998051@nixpkgs.nixlore.dev>
+In-Reply-To: <602002.patch.426010e53170@nixpkgs.nixlore.dev>
+References: <602002@nixpkgs.nixlore.dev> <602002.patch.426010e53170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589505#issuecomment-7542498461
-X-GitHub-Login: benjaminbugl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602002#discussion_r4909998051
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209062650.CAKaLFKuYfbx4J6WHxx4SpxMPDv-IL7YIeil3zFpcmA@z>
 
-Thanks, will do! It'll probably be either today or on the weekend, depending on some IRL circumstances.
+> diff --git a/pkgs/by-name/ja/java-hamcrest/package.nix b/pkgs/by-name/ja/java-hamcrest/package.nix
+> @@ -32,6 +32,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>      runHook postInstall
+>    '';
+>  
+> +  __darwinAllowLocalNetworking = true;
+
+❓ why do we need this in addition to the setup hook code?
