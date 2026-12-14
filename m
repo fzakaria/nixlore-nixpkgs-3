@@ -1,15 +1,15 @@
-From: "dimitrijer" <dimitrijer@users.noreply.github.com>
+From: "mads256h" <mads256h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Merge branch 'NixOS:master' into oxcaml-janestreet-0.18
-Date: Mon, 14 Dec 2026 00:44:21 +0000
-Message-ID: <602140.patch.0ce35562b161@nixpkgs.nixlore.dev>
-In-Reply-To: <602140@nixpkgs.nixlore.dev>
-References: <602140@nixpkgs.nixlore.dev>
+Subject: Re: nixos/minecraft-server: systemd hardening may be too restrictive
+Date: Mon, 14 Dec 2026 12:38:11 +0000
+Message-ID: <601486.c7699142682@nixpkgs.nixlore.dev>
+In-Reply-To: <601486@nixpkgs.nixlore.dev>
+References: <601486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602140/commits/0ce35562b16112c5cd748f8f570bd4a15c4c126f
-X-GitHub-Login: dimitrijer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601486#issuecomment-7699142682
+X-GitHub-Login: mads256h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0ce35562b16112c5cd748f8f570bd4a15c4c126f is a merge and has no patch of its own.]
+We should maybe keep it that way. I cant see why minecraft server should be mucking about with file permission / ownership.
