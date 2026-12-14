@@ -1,57 +1,56 @@
-From: "Malpiszonekx4" <Malpiszonekx4@users.noreply.github.com>
+From: "Malpiszonekx4" <55206564+Malpiszonekx4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kilo: 7.8.27 -> 7.8.40, fix build
-Date: Mon, 14 Dec 2026 18:13:25 +0000
-Message-ID: <602420@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] kilo: reduce size of node_modules derivation
+Date: Mon, 14 Dec 2026 18:13:28 +0000
+Message-ID: <602420.patch.cf02a95d2eac@nixpkgs.nixlore.dev>
+In-Reply-To: <602420@nixpkgs.nixlore.dev>
+References: <602420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602420/commits/cf02a95d2eacfc1983244161e1e4c3d1f2cf7bd8
 X-GitHub-Login: Malpiszonekx4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214181325.6Dm53j-CGgLBCsXHC-S5SCVRLUknYpzke_ytlOPAe6s@z>
 
-Updates Kilo CLI from version 7.8.27 to 7.8.40.
-[All changes](https://github.com/Kilo-Org/kilocode/compare/v7.8.27...v7.8.40)
-
-Disables Bun version check that runs during build and fails because unstable provides a newer version of Bun with security fixes the version check is meant to enforce.
-
-Closes #602214
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+install dependencies only for required packages and target platform
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602420
-base-commit: d8d9f0825e5ebf02e056243fb16a4d0f2e02a446
+ pkgs/by-name/ki/kilo/package.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ki/kilo/package.nix b/pkgs/by-name/ki/kilo/package.nix
+index 528c7db32100..402feefc725f 100644
+--- a/pkgs/by-name/ki/kilo/package.nix
++++ b/pkgs/by-name/ki/kilo/package.nix
+@@ -47,11 +47,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+       export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
+       bun install \
+-        --cpu="*" \
++        --cpu="${if stdenvNoCC.hostPlatform.isAarch64 then "arm64" else "x64"}" \
++        --filter './' \
++        --filter './packages/opencode' \
++        --filter './packages/kilo-console' \
+         --frozen-lockfile \
+         --ignore-scripts \
+         --no-progress \
+-        --os="*"
++        --os="${if stdenvNoCC.hostPlatform.isLinux then "linux" else "darwin"}"
+ 
+       bun --bun ./nix/scripts/canonicalize-node-modules.ts
+       bun --bun ./nix/scripts/normalize-bun-binaries.ts
+@@ -70,7 +73,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     dontFixup = true;
+ 
+-    outputHash = "sha256-MKbMWpCK69dgTPz4pMDQ9SwBAkEBlJc+30ufrK73dhg=";
++    outputHash =
++      {
++        x86_64-linux = "sha256-hv/Rp3MI3qOedIc2sz1V6FjrO/74KZjmMPB4+EQyENE=";
++        aarch64-linux = "sha256-HFJXDhec+RA93+8rRFUXg79+OlIgWoUSRHGCcGIdHm8=";
++        aarch64-darwin = "sha256-UwpiZIGfxph83/01fZKIGFunilx8KpbfiKdAWS1QFmI=";
++      }
++      .${stdenvNoCC.hostPlatform.system}
++        or (throw "unsupported system ${stdenvNoCC.hostPlatform.system}");
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+   };
