@@ -1,50 +1,36 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <rosscomputerguy@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] llvmPackages_git: 24.0.0-unstable-2026-12-06 -> 24.0.0-unstable-2026-12-27
-Date: Mon, 14 Dec 2026 03:33:57 +0000
-Message-ID: <602172@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] llvmPackages_git: 24.0.0-unstable-2026-12-20 -> 24.0.0-unstable-2026-12-27
+Date: Mon, 14 Dec 2026 03:34:00 +0000
+Message-ID: <602172.patch.ea59bd8d4dfa@nixpkgs.nixlore.dev>
+In-Reply-To: <602172@nixpkgs.nixlore.dev>
+References: <602172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602172/commits/ea59bd8d4dfa0085f4cedc967712c0ea351e71ae
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214033357.qwh9W1DZHZHD1YhRBI88LdukK6zVKtVyYJFs_F3cyxc@z>
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261214033400.TiYRYIu_48npDTB4iDBiKj5CWxKfR9JXA99o8gkhqOs@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602172
-base-commit: 114d9dd88ce1124dfb2c7a01305d52609e393b50
+ pkgs/development/compilers/llvm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
+index 9ea4920cf1d2..c3b21297b230 100644
+--- a/pkgs/development/compilers/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/default.nix
+@@ -28,9 +28,9 @@ let
+     "22.1.8".officialRelease.sha256 = "sha256-SF7wFuh4kXZTytpdgX7vUZItKtRobnVICm+ixze4iG0=";
+     "23.1.6".officialRelease.sha256 = "sha256-zhZdCo2xbt9G9wKTsLsjDZcdA+zn+fi9ygd0hkNe3Rc=";
+     "24.0.0-git".gitRelease = {
+-      rev = "08afea691b34a9a9e956919959a765afff3e0bc5";
+-      rev-version = "24.0.0-unstable-2026-12-20";
+-      sha256 = "sha256-feReKRQJ4FbhPGY4wOYosuQYhJ9BBAvOxX8csJIHewg=";
++      rev = "c0d4a97f991185906495e98afd967911d9efbd83";
++      rev-version = "24.0.0-unstable-2026-12-27";
++      sha256 = "sha256-mDROpDtAA12BSDyKByzwYZBOICU7uuoBKVyzuRcJDfw=";
+     };
+   }
+   // llvmVersions;
