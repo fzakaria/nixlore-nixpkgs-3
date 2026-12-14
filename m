@@ -1,22 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rspamd: disable allow_file_and_shm_inputs for workers
-Date: Mon, 14 Dec 2026 20:31:28 +0000
-Message-ID: <602421.rc4919781025@nixpkgs.nixlore.dev>
-In-Reply-To: <602421.rc4918660868@nixpkgs.nixlore.dev>
-References: <602421@nixpkgs.nixlore.dev> <602421.rc4918660868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextpnr-openxc7: init at 1.0.0
+Date: Mon, 14 Dec 2026 20:31:56 +0000
+Message-ID: <602435.c7712974376@nixpkgs.nixlore.dev>
+In-Reply-To: <602435@nixpkgs.nixlore.dev>
+References: <602435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602421#discussion_r4919781025
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602435#issuecomment-7712974376
+X-GitHub-Login: RCoeurjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/rspamd.nix b/nixos/modules/services/mail/rspamd.nix
-> @@ -184,6 +184,10 @@ let
->      enabled: socks:
->      concatStringsSep "\n  " (flatten (map (each: "bind_socket = \"${each.rawEntry}\";") socks));
->  
-> +  denyFileAndShmInputs = pkgs.writeText "deny-file-and-shm-inputs.inc" ''
+the description is wrong. why not build all archs unconditionally? other than that, lgtm 
 
-To me, it feels weird to call the option the opposite of what rspamd calls it.
+I'm ok with being a co maintainer.
