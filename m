@@ -1,53 +1,31 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libadwaita: enable strictDeps, structuredAttrs, modernize
-Date: Mon, 14 Dec 2026 23:22:52 +0000
-Message-ID: <602555.patch.4abc24a02818@nixpkgs.nixlore.dev>
-In-Reply-To: <602555@nixpkgs.nixlore.dev>
-References: <602555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] parson: set passthru.tests.pkg-config
+Date: Mon, 14 Dec 2026 23:23:01 +0000
+Message-ID: <602550.c7717303828@nixpkgs.nixlore.dev>
+In-Reply-To: <602550@nixpkgs.nixlore.dev>
+References: <602550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602555/commits/4abc24a02818ef24b23436370cabc33f0688eafc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602550#issuecomment-7717303828
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libadwaita/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libadwaita/package.nix b/pkgs/by-name/li/libadwaita/package.nix
-index b6c6f5f3bfda..895bbd51deef 100644
---- a/pkgs/by-name/li/libadwaita/package.nix
-+++ b/pkgs/by-name/li/libadwaita/package.nix
-@@ -54,10 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   mesonFlags = [
--    "-Ddocumentation=true"
--  ]
--  ++ lib.optionals (!finalAttrs.finalPackage.doCheck) [
--    "-Dtests=false"
-+    (lib.mesonBool "documentation" true)
-+    (lib.mesonBool "tests" finalAttrs.finalPackage.doCheck)
-   ];
- 
-   buildInputs = [
-@@ -77,6 +75,8 @@ stdenv.mkDerivation (finalAttrs: {
-     xvfb-run
-   ];
- 
-+  strictDeps = true;
-+
-   # Tests had to be disabled on Darwin because test-button-content fails
-   #
-   # not ok /Adwaita/ButtonContent/style_class_button - Gdk-FATAL-CRITICAL:
-@@ -126,6 +126,8 @@ stdenv.mkDerivation (finalAttrs: {
-     };
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     changelog = "https://gitlab.gnome.org/GNOME/libadwaita/-/blob/${finalAttrs.version}/NEWS";
-     description = "Library to help with developing UI for mobile devices using GTK/GNOME";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602550 --package parson.tests --package parson`
+Commit: `67e86fcde5c2e023b4654f51f0dc7b1f91cddba8`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- parson.tests.pkg-config
+
+  ✅ 1 package built:
+
+- parson
