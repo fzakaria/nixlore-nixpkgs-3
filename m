@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] c-blosc2: 3.5.0 -> 3.7.0, python3Packages.blosc2: 4.14.1 -> 4.16.0
-Date: Mon, 14 Dec 2026 16:56:26 +0000
-Message-ID: <591727.r6335324550@nixpkgs.nixlore.dev>
-In-Reply-To: <591727@nixpkgs.nixlore.dev>
-References: <591727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboxPlugins.netbox-custom-objects: 1.0.0 -> 1.0.1
+Date: Mon, 14 Dec 2026 16:57:11 +0000
+Message-ID: <602365.c7706948865@nixpkgs.nixlore.dev>
+In-Reply-To: <602365@nixpkgs.nixlore.dev>
+References: <602365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591727#pullrequestreview-6335324550
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602365#issuecomment-7706948865
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks pretty good.
+@NixOS/nixpkgs-merge-bot merge
