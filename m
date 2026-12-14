@@ -1,28 +1,24 @@
-From: "benmccann" <benmccann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{mcap,mcap-protobuf-support}: init
-Date: Mon, 14 Dec 2026 17:35:45 +0000
-Message-ID: <560364.rc4917362878@nixpkgs.nixlore.dev>
-In-Reply-To: <560364.patch.b07b2bfe0d02@nixpkgs.nixlore.dev>
-References: <560364@nixpkgs.nixlore.dev> <560364.patch.b07b2bfe0d02@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] merve: 1.2.2 -> 1.2.3
+Date: Mon, 14 Dec 2026 20:13:38 +0000
+Message-ID: <602461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364#discussion_r4917362878
-X-GitHub-Login: benmccann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602461
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214173545.ZW3GNRDdVO7CZhu6TwfS6NyX7ilc69fEL9UXrvdAu7k@z>
 
-> diff --git a/pkgs/development/python-modules/mcap/default.nix b/pkgs/development/python-modules/mcap/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [ "mcap" ];
-> +
-> +  passthru.tests = {
-> +    # the whole suite, with the fixtures placed where the tests expect them
-> +    # relative to their monorepo home at python/mcap/tests
-> +    full = finalAttrs.finalPackage.overrideAttrs (old: {
+Bot-based backport to `staging-26.05`, triggered by a label in #602416.
 
- passthru.tests.full builds with the same name as the package (python3.14-mcap-1.4.0), which makes nixpkgs-review output confusing. Give it a distinct name.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602461
+base-commit: 1ca213a6680fdf8a2bbab0420510210a9a13940f
