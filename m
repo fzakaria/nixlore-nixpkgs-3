@@ -1,54 +1,45 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] traefik: 3.8.0 -> 3.8.2
-Date: Mon, 14 Dec 2026 14:42:03 +0000
-Message-ID: <602346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] traefik: 3.8.0 -> 3.8.2
+Date: Mon, 14 Dec 2026 14:42:04 +0000
+Message-ID: <602346.patch.c8abffe579ad@nixpkgs.nixlore.dev>
+In-Reply-To: <602346@nixpkgs.nixlore.dev>
+References: <602346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602346/commits/c8abffe579ad795347ac956530b9a6c4bc7445f7
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214144203.JryzbvkXAifMfAX6_nBNQLZjYajtMvybaw784FXrYnA@z>
 
-Diff: https://github.com/traefik/traefik/compare/v3.8.0...v3.8.2
+Diff: https://github.com/traefik/traefik/compare/v3.8.0...v3.8.3
 
-Changelog: https://github.com/traefik/traefik/raw/v3.8.2/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/traefik/traefik/raw/v3.8.3/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602346
-base-commit: 7c940bb893ef75e54001183e86dfcd9b5cb6770f
+ pkgs/by-name/tr/traefik/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/tr/traefik/package.nix b/pkgs/by-name/tr/traefik/package.nix
+index 078acae0d08c..40d20a8b762a 100644
+--- a/pkgs/by-name/tr/traefik/package.nix
++++ b/pkgs/by-name/tr/traefik/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGo127Module (finalAttrs: {
+   pname = "traefik";
+-  version = "3.8.0";
++  version = "3.8.3";
+ 
+   # Archive with static assets for webui
+   src = fetchzip {
+     url = "https://github.com/traefik/traefik/releases/download/v${finalAttrs.version}/traefik-v${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-VInvElg1cea9a/3pi0bN7/KfcyYPlFHmWK1EEtxSJm0=";
++    hash = "sha256-QAjKdU+LNhvLKbUeUFWE2NwjyXTNnqUkmlGyz93itJk=";
+     stripRoot = false;
+   };
+ 
+-  vendorHash = "sha256-P+qkZYG81wVF09i0h3a2f8Qx90/QUulnkuV9YcQ7JJY=";
++  vendorHash = "sha256-H62z7vDsK1rjZZvWZ0veXfQh+JJlzLM2FEXRxdX329g=";
+ 
+   proxyVendor = true;
+ 
