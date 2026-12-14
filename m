@@ -1,15 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] todds: mark aarch64-linux as broken
-Date: Mon, 14 Dec 2026 17:18:52 +0000
-Message-ID: <602396.merged.1797268732@nixpkgs.nixlore.dev>
-In-Reply-To: <602396@nixpkgs.nixlore.dev>
-References: <602396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.datalab-platform: 1.4.1 -> 1.4.3
+Date: Mon, 14 Dec 2026 17:20:25 +0000
+Message-ID: <599695.c7707637108@nixpkgs.nixlore.dev>
+In-Reply-To: <599695@nixpkgs.nixlore.dev>
+References: <599695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602396
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599695#issuecomment-7707637108
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 2144ecaecceb74c89af3b0e99411ed14daf3b689.
+Thanks.
