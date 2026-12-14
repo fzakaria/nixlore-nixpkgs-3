@@ -1,109 +1,24 @@
-From: "Austin Eschweiler" <austin.eschweiler@gmail.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pocket-id: add assertions/warnings for v3 upgrade
-Date: Fri, 11 Dec 2026 18:59:36 +0000
-Message-ID: <600960.patch.bf80acdde8f6@nixpkgs.nixlore.dev>
-In-Reply-To: <600960@nixpkgs.nixlore.dev>
-References: <600960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pocket-id: 2.19.3 -> 3.2.0
+Date: Mon, 14 Dec 2026 14:21:18 +0000
+Message-ID: <600960.rc4914426779@nixpkgs.nixlore.dev>
+In-Reply-To: <600960.patch.4cd0337bad59@nixpkgs.nixlore.dev>
+References: <600960@nixpkgs.nixlore.dev> <600960.patch.4cd0337bad59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960/commits/bf80acdde8f61bdb04bbb7de1784d3690f5a0ef8
-X-GitHub-Login: Eschguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#discussion_r4914426779
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214142118.d0IroxzxvniMjL2kbzh9LSFotPpPkGOjTFgIHy6Fa_0@z>
 
----
- nixos/modules/services/security/pocket-id.nix | 65 ++++++++++++++-----
- 1 file changed, 48 insertions(+), 17 deletions(-)
+> diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
+> @@ -4,7 +4,7 @@
+>    buildGoModule,
+>    stdenvNoCC,
+>    nodejs,
+> -  pnpm_11,
+> +  pnpm,
 
-diff --git a/nixos/modules/services/security/pocket-id.nix b/nixos/modules/services/security/pocket-id.nix
-index b86e982e25c1..e9c9ca690bbc 100644
---- a/nixos/modules/services/security/pocket-id.nix
-+++ b/nixos/modules/services/security/pocket-id.nix
-@@ -147,8 +147,8 @@ in
-   };
- 
-   config = mkIf cfg.enable {
--    assertions = (
--      map
-+    assertions =
-+      (map
-         (
-           # Converted to assert 2026-01-08
-           setting: {
-@@ -168,7 +168,23 @@ in
-           "SQLITE_DB_PATH"
-           "INTERNAL_BACKEND_URL"
-         ]
--    );
-+      )
-+      ++ (map
-+        (
-+          # Added 2026-12-17
-+          setting: {
-+            assertion = !(cfg.settings ? "${setting}");
-+            message = ''
-+              `services.pocket-id.settings.${setting}` has been replaced.
-+              See [v3 migration guide](https://pocket-id.org/docs/setup/upgrade-to-v3).
-+            '';
-+          })
-+        [
-+          "AUTO_CREATE_OIDC_CLIENT_SECRET"
-+          "EMAIL_VERIFICATION_ENABLED"
-+          "EMAIL_ONE_TIME_ACCESS_AS_UNAUTHENTICATED_ENABLED"
-+        ]
-+      );
- 
-     warnings =
-       (concatMap
-@@ -185,21 +201,36 @@ in
-           "LDAP_BIND_PASSWORD"
-         ]
-       )
--      ++ (concatMap
--        (
--          # Added 2026-01-08
--          setting:
--          optional (cfg.settings ? "${setting}") ''
--            `services.pocket-id.settings.${setting}` is deprecated.
--            See [v2 migration guide](https://pocket-id.org/docs/setup/major-releases/migrate-v2).
--          ''
-+      ++ (
-+        concatMap
-+          (
-+            # Added 2026-01-08
-+            setting:
-+            optional (cfg.settings ? "${setting}") ''
-+              `services.pocket-id.settings.${setting}` is deprecated.
-+              See [v2 migration guide](https://pocket-id.org/docs/setup/major-releases/migrate-v2).
-+            ''
-+          )
-+          [
-+            "DB_PROVIDER"
-+            "KEYS_PATH"
-+            "KEYS_STORAGE"
-+            "LDAP_ATTRIBUTE_ADMIN_GROUP"
-+          ]
-+        ++ (concatMap
-+          (
-+            # Added 2026-12-17
-+            setting:
-+            optional (cfg.settings ? "${setting}") ''
-+              `services.pocket-id.settings.${setting}` is deprecated.
-+              See [v3 migration guide](https://pocket-id.org/docs/setup/upgrade-to-v3).
-+            ''
-+          )
-+          [
-+            "ACCENT_COLOR"
-+            "EMAIL_ONE_TIME_ACCESS_AS_ADMIN_ENABLED"
-+          ]
-         )
--        [
--          "DB_PROVIDER"
--          "KEYS_PATH"
--          "KEYS_STORAGE"
--          "LDAP_ATTRIBUTE_ADMIN_GROUP"
--        ]
-       );
- 
-     systemd.tmpfiles.rules = [
+Why unpin pnpm? [Upstream still appears to use pnpm 11](https://github.com/pocket-id/pocket-id/blob/v3.1.0/package.json#L19)
