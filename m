@@ -1,15 +1,19 @@
-From: "JuanQ" <87898162+juanqp07@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] nori: update packages to 1.3.5
-Date: Mon, 09 Nov 2026 19:17:05 +0000
-Message-ID: <585652.patch.dc89d37534ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nori, nori-cli: init at 0.8.0
+Date: Mon, 14 Dec 2026 22:04:18 +0000
+Message-ID: <585652.c7715408538@nixpkgs.nixlore.dev>
 In-Reply-To: <585652@nixpkgs.nixlore.dev>
 References: <585652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652/commits/dc89d37534ed6b796ab9048f2843924e75b498b9
-X-GitHub-Login: juanqp07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#issuecomment-7715408538
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214220418.7scFxJEPC0AOCqgllHXhc6pId-yK7a0krsQ_oGZuRKs@z>
 
-Assisted-by: ChatGPT (OpenAI GPT-6)
+There are newer versions and also source-build nix packages in the repos flake now. 
+
+So if possible, i would love to see this PR updated to the latest version and built from source instead of using the appimage.
+This also likely removes the need for a FHS environment.
