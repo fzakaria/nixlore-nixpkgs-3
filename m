@@ -1,27 +1,15 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add new platforms
-Date: Mon, 14 Dec 2026 22:21:58 +0000
-Message-ID: <602133.rc4921144219@nixpkgs.nixlore.dev>
-In-Reply-To: <602133.rc4918037698@nixpkgs.nixlore.dev>
-References: <602133@nixpkgs.nixlore.dev> <602133.rc4918037698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.135 -> 3.16.137
+Date: Mon, 14 Dec 2026 22:22:52 +0000
+Message-ID: <602294.merged.1797286972@nixpkgs.nixlore.dev>
+In-Reply-To: <602294@nixpkgs.nixlore.dev>
+References: <602294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4921144219
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602294
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scp-firmware/package.nix b/pkgs/by-name/sc/scp-firmware/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  pname = "scp-firmware";
-> +  version = "0-unstable-2025-05-13";
-> +
-> +  src = fetchFromGitLab {
-> +    domain = "git.gitlab.arm.com";
-> +    owner = "firmware";
-> +    repo = "SCP-firmware";
-> +    rev = "0d48080449e3bd3e5218a31c5f24a6068004c5af";
-
-`product/optee/stm32mp2/sub-stm32mp2.mk` is needed for stm32 target but is missing in 2.16 tag
+Merged into master as f52325aec487d2ceaf2c5ab2eb36ed1b0e338d1a.
