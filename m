@@ -1,33 +1,58 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gradio: disable some more flaky tests
-Date: Mon, 28 Dec 2026 02:21:24 +0000
-Message-ID: <608304.patch.29897d8c2354@nixpkgs.nixlore.dev>
-In-Reply-To: <608304@nixpkgs.nixlore.dev>
-References: <608304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] proxsuite: 0.8.2 -> 0.8.4
+Date: Mon, 14 Dec 2026 23:35:03 +0000
+Message-ID: <602566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608304/commits/29897d8c235480e5e26ddbf2559203402213b192
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602566
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214233503.cM9RsvMolk3PTvRgUe_XIayRevLlv4rxTkWpisZG7Aw@z>
 
-Unknown cause.
+Diff: https://github.com/simple-robotics/proxsuite/compare/v0.8.2...v0.8.4
+
+Changelog: https://github.com/Simple-Robotics/proxsuite/blob/v0.8.4/CHANGELOG.md
+
+the bot somehow failed this, not sure why: https://nixpkgs-update-logs.nixos.org/proxsuite/2026-12-14.log
+
+while here, add testers.hasCmakeConfigModules.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/gradio/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
-index fddedb289a05..982a8a33918c 100644
---- a/pkgs/development/python-modules/gradio/default.nix
-+++ b/pkgs/development/python-modules/gradio/default.nix
-@@ -243,7 +243,9 @@ buildPythonPackage (finalAttrs: {
-     "test_should_warn_url_not_having_version"
- 
-     # Flaky, unknown reason
-+    "test_audio_to_file_float32_non_wav[mp3]"
-     "test_in_interface"
-+    "test_the_first_segment_s_padding_stays_inside_the_lead_tolerance[22050]"
- 
-     # shap is too often broken in nixpkgs
-     "test_shapley_text"
+GitHub: https://github.com/NixOS/nixpkgs/pull/602566
+base-commit: 77a4d7c2bae12e5c5eab203393129af9c8c362d5
