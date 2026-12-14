@@ -1,53 +1,41 @@
 From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bibletime: fix qt call is ambiguous build failure
-Date: Mon, 14 Dec 2026 08:16:42 +0000
-Message-ID: <602235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bibletime: fix qt call is ambiguous build failure
+Date: Mon, 14 Dec 2026 08:32:17 +0000
+Message-ID: <602235.c7692421762@nixpkgs.nixlore.dev>
+In-Reply-To: <602235@nixpkgs.nixlore.dev>
+References: <602235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602235#issuecomment-7692421762
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214081642.QemaMW6NeXTj_7cMvPYQIedTO19qgLvO_fbeCFUs_Z8@z>
 
-Fix https://github.com/NixOS/nixpkgs/issues/601897
-Also open a PR upstream #(doing it right now)
+## :white_check_mark: `nixpkgs-review` result for [#602235](https://github.com/NixOS/nixpkgs/pull/602235)
 
-## Things done
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Command: `nixpkgs-review pr 602235`
+Commit: [`a0d34f34a4b1df7f72e0a91659a53f2e0efc3163`](https://github.com/NixOS/nixpkgs/commit/a0d34f34a4b1df7f72e0a91659a53f2e0efc3163) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a0d34f34a4b1df7f72e0a91659a53f2e0efc3163..pull/602235/head))
+Merge: [`488cbd0971013a34f69601e6a1e5b413b384ffaa`](https://github.com/NixOS/nixpkgs/commit/488cbd0971013a34f69601e6a1e5b413b384ffaa)
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/49242717862/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602235
-base-commit: f1507a4cee1209339b00652cf7fd52c626eb4550
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bibletime
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bibletime
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
