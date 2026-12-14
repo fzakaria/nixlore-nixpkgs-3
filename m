@@ -1,16 +1,20 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fastrpc: init at 1.0.10
-Date: Sat, 12 Dec 2026 05:17:47 +0000
-Message-ID: <595228.c7645234213@nixpkgs.nixlore.dev>
-In-Reply-To: <595228@nixpkgs.nixlore.dev>
-References: <595228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-web-unwrapped, element-desktop: 1.12.33 -> 1.12.38
+Date: Mon, 14 Dec 2026 11:44:19 +0000
+Message-ID: <592161.rc4912441565@nixpkgs.nixlore.dev>
+In-Reply-To: <592161.patch.dd25b71a7494@nixpkgs.nixlore.dev>
+References: <592161@nixpkgs.nixlore.dev> <592161.patch.dd25b71a7494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595228#issuecomment-7645234213
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592161#discussion_r4912441565
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212051747.tJg-NGJ20XINS8IBZ3DxgNO2vGnqQokgsYkAL69RNuI@z>
+Message-ID: <20261214114419.emdkalUquEnY-rB9VSpuLYuc1L7Mipyz8MvrLJZgng8@z>
 
-cc @burk3, I'd appreciate if you help us with upstreaming everything to nixpkgs
+> diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
+
+```suggestion
+  pnpm = pnpm_12;
+```
