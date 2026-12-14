@@ -1,26 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headplane: move release notes to correct file
-Date: Mon, 14 Dec 2026 16:35:49 +0000
-Message-ID: <602388.r6334953321@nixpkgs.nixlore.dev>
-In-Reply-To: <602388@nixpkgs.nixlore.dev>
-References: <602388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING: disallow LLMs for translations of prose
+Date: Mon, 14 Dec 2026 16:36:06 +0000
+Message-ID: <599954.rc4916474012@nixpkgs.nixlore.dev>
+In-Reply-To: <599954.rc4872949241@nixpkgs.nixlore.dev>
+References: <599954@nixpkgs.nixlore.dev> <599954.rc4872949241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602388#pullrequestreview-6334953321
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599954#discussion_r4916474012
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+As long as you and the author do not speak the same "language" (do not carry the same semiotic "culture" to interpret one's experiences through), looking at the author's artifacts without establishing a feedback loop must not be considered a reliable way to decode the original thought 🤷🏿 
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+We're going in circles here @7c6f434c
