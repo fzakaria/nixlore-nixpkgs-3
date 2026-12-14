@@ -1,70 +1,50 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "Cathal Mullan" <contact@cathal.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stdenvAdapters.{useMoldLinker,useWildLinker}: evaluate lazily
-Date: Mon, 14 Dec 2026 19:51:20 +0000
-Message-ID: <602450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenvAdapters.useMoldLinker: drop GCC 12 check
+Date: Mon, 14 Dec 2026 19:51:21 +0000
+Message-ID: <602450.patch.cc87cd989adc@nixpkgs.nixlore.dev>
+In-Reply-To: <602450@nixpkgs.nixlore.dev>
+References: <602450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602450/commits/cc87cd989adc24dd56579bf1cff0898c80015a50
 X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows `stdenvAdapters.useMoldLinker` / `stdenvAdapters.useWildLinker` to work with `config.replaceCrossStdenv`.
-```nix
-nixpkgs.pkgs = import nixpkgs {
-  localSystem = "aarch64-unknown-linux-gnu";
-  crossSystem = "aarch64-unknown-linux-musl";
-
-  config = {
-    replaceCrossStdenv =
-      {
-        buildPackages,
-        baseStdenv,
-      }:
-
-      buildPackages.stdenvAdapters.useWildLinker baseStdenv;
-  };
-};
-```
-Previously this would hit an `infinite recursion encountered` error.
-
-While I'm here, I dropped the old GCC 12 gate, since it's no longer supported anyways.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602450
-base-commit: 0d67a2133fea8b5a22c4d08035a3bbd772f9f6ea
+ pkgs/stdenv/adapters.nix | 20 +++++++-------------
+ 1 file changed, 7 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index a6cef3632917..0d18c476ee91 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -342,20 +342,14 @@ rec {
+         {
+           allowedRequisites = null;
+           cc = stdenv.cc.override { inherit bintools; };
+-          # gcc >12.1.0 supports '-fuse-ld=mold'
+-          # the wrap ld above in bintools supports gcc <12.1.0 and shouldn't harm >12.1.0
+-          # https://github.com/rui314/mold#how-to-use
+         }
+-        //
+-          lib.optionalAttrs
+-            (stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12"))
+-            {
+-              mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
+-                env = (args.env or { }) // {
+-                  NIX_CFLAGS_LINK = toString (args.env.NIX_CFLAGS_LINK or "") + " -fuse-ld=mold";
+-                };
+-              });
+-            }
++        // lib.optionalAttrs (stdenv.cc.isClang || stdenv.cc.isGNU) {
++          mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
++            env = (args.env or { }) // {
++              NIX_CFLAGS_LINK = toString (args.env.NIX_CFLAGS_LINK or "") + " -fuse-ld=mold";
++            };
++          });
++        }
+       );
+ 
+   useWildLinker =
