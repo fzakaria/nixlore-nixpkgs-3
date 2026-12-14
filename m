@@ -1,15 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.datalab-platform: 1.4.1 -> 1.4.3
-Date: Mon, 14 Dec 2026 16:43:22 +0000
-Message-ID: <599695.reopened.1797266602@nixpkgs.nixlore.dev>
-In-Reply-To: <599695@nixpkgs.nixlore.dev>
-References: <599695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todds: mark aarch64-linux as broken
+Date: Mon, 14 Dec 2026 16:44:46 +0000
+Message-ID: <601931.r6335119980@nixpkgs.nixlore.dev>
+In-Reply-To: <601931@nixpkgs.nixlore.dev>
+References: <601931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599695
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601931#pullrequestreview-6335119980
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Thanks. We can mark as broken and I will have a look at the issue in the mean time. I do not own an aarch64 machine, though, so this is a reasonable TMP "solution".
+
+Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
