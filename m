@@ -1,16 +1,18 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] neverball: update to 1.7.0-alpha.3 and add Darwin support
-Date: Sat, 17 Oct 2026 01:06:34 +0000
-Message-ID: <521749.c6227745124@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 14:08:41 +0000
+Message-ID: <521749.r6332147504@nixpkgs.nixlore.dev>
 In-Reply-To: <521749@nixpkgs.nixlore.dev>
 References: <521749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521749#issuecomment-6227745124
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521749#pullrequestreview-6332147504
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261017010634._EmYG05ODSTRSfh4mhMiENhyhqLhOc3AHbldq66ycwQ@z>
+Message-ID: <20261214140841.PhuuhJaDsbyHo0cJmVJn3eU58ug-vXgIS2rwE1f-MAs@z>
 
-Hmm, missed this was already maintainer-reviewed. Feel free to ping me in a week (or I will receive notification when @Rhys-T has had time to look that the updated bump is still good). Code looks good to me.
+Changes requested.
+
+Looks like there's a few new tags upstream. Please update.
