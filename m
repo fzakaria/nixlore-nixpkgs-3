@@ -1,30 +1,55 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustpbx: init at 0.5.2
-Date: Mon, 14 Dec 2026 10:19:01 +0000
-Message-ID: <599123.rc4911412240@nixpkgs.nixlore.dev>
-In-Reply-To: <599123.rc4911115799@nixpkgs.nixlore.dev>
-References: <599123@nixpkgs.nixlore.dev> <599123.rc4911115799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastcore: 2.3.19 -> 2.3.20
+Date: Mon, 14 Dec 2026 19:11:02 +0000
+Message-ID: <602249.c7710774008@nixpkgs.nixlore.dev>
+In-Reply-To: <602249@nixpkgs.nixlore.dev>
+References: <602249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599123#discussion_r4911412240
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602249#issuecomment-7710774008
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214101901.lIG58YRHqyy5LUMgZNdtK0mZvi-MFUBqjFpsyFtHDcs@z>
 
-> diff --git a/pkgs/by-name/ru/rustpbx/package.nix b/pkgs/by-name/ru/rustpbx/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "restsend";
-> +    repo = "rustpbx";
-> +    rev = "d29013bf1b4020bdf320bd90aa00157b80ebbcbe";
-> +    hash = "sha256-QBXSgjAddv2SfOdxBD/PEpCbnMUEg+bUT6YTgZiOwHA=";
-> +  };
+## `nixpkgs-review` result
 
-> \# The common `v` prefix is not used in the upstream project.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-no need for this.
+Command: `nixpkgs-review pr 602249`
+Commit: `600d35e7ca059b10f0dd6ae94512f21741df54c1`
+
+---
+### `x86_64-linux`
+
+  ✅ 29 packages built:
+
+- python313Packages.fastcore
+- python313Packages.fastgit
+- python314Packages.apswutils
+- python314Packages.fastcore
+- python313Packages.apswutils
+- python314Packages.fastgit
+- python313Packages.fastlite
+- python314Packages.execnb
+- python313Packages.fasttransform
+- python314Packages.fastlite
+- ghdorker
+- python314Packages.ghapi
+- python313Packages.execnb
+- python314Packages.fastspec
+- python313Packages.fasttransport
+- python313Packages.fastspec
+- python314Packages.fasttransport
+- python313Packages.ghapi
+- python314Packages.nbdev
+- python314Packages.fasttransform
+- python314Packages.python-fasthtml
+- python314Packages.fastprogress
+- python314Packages.fastdownload
+- python313Packages.python-fasthtml
+- python313Packages.fastprogress
+- python313Packages.fastdownload
+- python313Packages.nbdev
+- python314Packages.fastai
+- python313Packages.fastai
