@@ -1,50 +1,119 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] phosh: add many new programs
-Date: Mon, 14 Dec 2026 21:28:51 +0000
-Message-ID: <602501@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] phosh: fix JPEG XL wallpapers, expose plugin icon path, fix variable
+Date: Mon, 14 Dec 2026 21:29:03 +0000
+Message-ID: <602501.patch.6ed659a1dcae@nixpkgs.nixlore.dev>
+In-Reply-To: <602501@nixpkgs.nixlore.dev>
+References: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/6ed659a1dcae41cd5748625640fbc912b49ef1ff
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214212851.lSwVPZZZaPKq1Vk_9pcH7IL0v-ryg24EIPFLOwcew7o@z>
 
-## Things done
+Fixes the following issue:
+```
+phosh[1895]: '/run/current-system/sw/share/backgrounds/gnome/blendpills-d.jxl' not found in cache
+phosh[1895]: Failed to load background image: Unrecognized image file format
+```
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Copied from the gnome-shell package.
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602501
-base-commit: d2e94095660a025c514032d11295bf8e792c9630
+ pkgs/by-name/ph/phosh/package.nix             | 29 ++++++++++++++++++-
+ .../ph/phosh/phosh-plugin-icon-dir.patch      | 12 ++++++++
+ 2 files changed, 40 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/ph/phosh/phosh-plugin-icon-dir.patch
+
+diff --git a/pkgs/by-name/ph/phosh/package.nix b/pkgs/by-name/ph/phosh/package.nix
+index 4c1c8d8caac5..016b1c0ba141 100644
+--- a/pkgs/by-name/ph/phosh/package.nix
++++ b/pkgs/by-name/ph/phosh/package.nix
+@@ -12,6 +12,7 @@
+   gi-docgen,
+   glib,
+   gmobile,
++  gnome,
+   gnome-bluetooth,
+   gnome-control-center,
+   gnome-desktop,
+@@ -23,6 +24,8 @@
+   libadwaita,
+   libgudev,
+   libhandy,
++  libjxl,
++  librsvg,
+   libsecret,
+   libxkbcommon,
+   meson,
+@@ -44,6 +47,7 @@
+   upower,
+   wayland,
+   wayland-scanner,
++  webp-pixbuf-loader,
+   wrapGAppsHook4,
+   xvfb-run,
+ }:
+@@ -81,6 +85,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-C2vnZYaR7i3z+IRRuYD8XK9D0i2oEQF9P/gU+pJJ4/c=";
+   };
+ 
++  patches = [
++    ./phosh-plugin-icon-dir.patch
++  ];
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
+   nativeBuildInputs = [
+     docutils
+     gi-docgen
+@@ -158,11 +171,25 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postCheck
+   '';
+ 
++  postInstall = ''
++    # Pull in WebP and JXL support for gnome-backgrounds.
++    # In postInstall to run before gappsWrapperArgsHook.
++    export GDK_PIXBUF_MODULE_FILE="${
++      gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
++        extraLoaders = [
++          libjxl
++          librsvg
++          webp-pixbuf-loader
++        ];
++      }
++    }"
++  '';
++
+   # Depends on GSettings schemas in gnome-shell
+   preFixup = ''
+     gappsWrapperArgs+=(
+       --prefix XDG_DATA_DIRS : "${glib.getSchemaDataDirPath gnome-shell}"
+-      --set GNOME_SESSION "${gnome-session}/bin/gnome-session"
++      --set PHOSH_GNOME_SESSION "${gnome-session}/bin/gnome-session"
+     )
+   '';
+ 
+diff --git a/pkgs/by-name/ph/phosh/phosh-plugin-icon-dir.patch b/pkgs/by-name/ph/phosh/phosh-plugin-icon-dir.patch
+new file mode 100644
+index 000000000000..2e3534fe4ed8
+--- /dev/null
++++ b/pkgs/by-name/ph/phosh/phosh-plugin-icon-dir.patch
+@@ -0,0 +1,12 @@
++diff --git a/plugins/meson.build b/plugins/meson.build
++index afec5e99..f2800660 100644
++--- a/plugins/meson.build
+++++ b/plugins/meson.build
++@@ -49,6 +49,7 @@ pkgconfig.generate(
++     'quick_setting_plugins_dir=@0@'.format(plugins_dir),
++     'quick_setting_prefs_dir=@0@'.format(plugin_prefs_dir),
++     'status_icons_plugins_dir=@0@'.format(plugins_dir),
+++    'phosh_plugin_icon_dir=@0@'.format(phosh_plugin_icon_dir),
++   ],
++   subdirs: phosh_plugin_header_subdir,
++   version: meson.project_version(),
