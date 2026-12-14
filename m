@@ -1,24 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/discourse: restrict permission of mail-receiver service state directory
-Date: Mon, 14 Dec 2026 11:36:53 +0000
-Message-ID: <601956.rc4912360796@nixpkgs.nixlore.dev>
-In-Reply-To: <601956.patch.6cee712aae19@nixpkgs.nixlore.dev>
-References: <601956@nixpkgs.nixlore.dev> <601956.patch.6cee712aae19@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dedalus: init at 3.0.5
+Date: Mon, 14 Dec 2026 20:21:26 +0000
+Message-ID: <600199.rc4919650765@nixpkgs.nixlore.dev>
+In-Reply-To: <600199.patch.dbbb3589e861@nixpkgs.nixlore.dev>
+References: <600199@nixpkgs.nixlore.dev> <600199.patch.dbbb3589e861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601956#discussion_r4912360796
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600199#discussion_r4919650765
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214113653.Wmlz0V4Ht9K_tzs7X_t7ZJ-LDbKMzROY75V5h7GVxbA@z>
+Message-ID: <20261214202126.CI49QXH6QfoEwWAQ6lITVmPybgOGsgdCbG7t5L19bS4@z>
 
-> diff --git a/nixos/tests/discourse.nix b/nixos/tests/discourse.nix
-> @@ -207,6 +213,9 @@ in
->            'curl -sS -f https://${discourseDomain}/posts -X POST -H "Content-Type: application/json" -H "Api-Key: $(<api_key)" -H "Api-Username: system" -d \'${request}\' ',
->        )
-> 
-> +      # Creating API keys is only possible as discourse user
-> +      discourse.fail("sudo -u unprivileged discourse-rake api_key:create_master[secondary]")
+> diff --git a/pkgs/development/python-modules/dedalus/default.nix b/pkgs/development/python-modules/dedalus/default.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +    "py"
+> +    "pytest"
+> +    "pytest-benchmark"
+> +    "pytest-cov"
+> +    "pytest-xdist"
+> +  ];
+> +
+> +  nativeCheckInputs = [ pytestCheckHook ];
 
-nobody/nogroup?
+```suggestion
+  nativeCheckInputs = [
+    pytestCheckHook
+    pytest-xdist
+  ];
+```
+
+I'd add pytest-xdist back, otherwise tests are extremely slow. (pytest-xdist has a setup hook to pass `--numprocesses` to pytest.)
