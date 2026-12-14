@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elan: stop patching toolchains
-Date: Mon, 14 Dec 2026 15:08:38 +0000
-Message-ID: <602355.r6333271785@nixpkgs.nixlore.dev>
-In-Reply-To: <602355@nixpkgs.nixlore.dev>
-References: <602355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Pantheon updates 2026-12-13
+Date: Mon, 14 Dec 2026 15:08:47 +0000
+Message-ID: <601757.merged.1797260927@nixpkgs.nixlore.dev>
+In-Reply-To: <601757@nixpkgs.nixlore.dev>
+References: <601757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602355#pullrequestreview-6333271785
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601757
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Merged into master as 10d9b3cf9a8a186caaa54e1e9dd7f1fa803ec9b9.
