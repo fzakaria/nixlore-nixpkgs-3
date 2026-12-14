@@ -1,22 +1,19 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "brainrake" <brainrake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] athens: 0.19.2 -> 0.20.0
-Date: Mon, 14 Dec 2026 09:15:09 +0000
-Message-ID: <601250.c7693464138@nixpkgs.nixlore.dev>
-In-Reply-To: <601250@nixpkgs.nixlore.dev>
-References: <601250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writers.makeScriptWriter: add runtimeInputs and inheritPath
+Date: Mon, 14 Dec 2026 08:35:37 +0000
+Message-ID: <600384.r6327018506@nixpkgs.nixlore.dev>
+In-Reply-To: <600384@nixpkgs.nixlore.dev>
+References: <600384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601250#issuecomment-7693464138
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600384#pullrequestreview-6327018506
+X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214083537.iK00FrlPFCaXcCinxzgnZ9-8UTDphWBkVzEfh_Ovrz4@z>
 
-Green `nixpkgs-review` here is misleading - the old `src` still has the 0.19.2 hash. E.g. check the upstream diff
+Changes requested.
 
-```bash
-ls "$(nix-build -A athens.src --no-out-link)/pkg/godl"
-```
-
-@jon-garmilla-dev , also I'd suggest you run `nix-build -A athens.src.src --check --no-out-link` to check mismatch in the derivation.
-Given that go deps have changed, `vendorHash` must change as well.
+- The docs mentioned in the PR body, recommending `makeWrapperArgs` are not updated.
+- $0 is changed to `.something-wrapped`
