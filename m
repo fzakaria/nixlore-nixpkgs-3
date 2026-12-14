@@ -1,60 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alist: 3.66.0 -> 3.69.0
-Date: Mon, 14 Dec 2026 16:32:21 +0000
-Message-ID: <602384.patch.293da36f0a22@nixpkgs.nixlore.dev>
-In-Reply-To: <602384@nixpkgs.nixlore.dev>
-References: <602384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] teamviewer: update, fix teamviewerd startup
+Date: Mon, 14 Dec 2026 16:32:32 +0000
+Message-ID: <602385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602384/commits/293da36f0a22b087925ed67dea3b43b5f47309dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602385
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alist/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Things done
+Since the update to 15.84.7 in #599381 (and the backports) the teamviewer daemon does not start up anymore.
 
-diff --git a/pkgs/by-name/al/alist/package.nix b/pkgs/by-name/al/alist/package.nix
-index 1e58f9911e50..30e73a55e7b9 100644
---- a/pkgs/by-name/al/alist/package.nix
-+++ b/pkgs/by-name/al/alist/package.nix
-@@ -10,13 +10,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "alist";
--  version = "3.66.0";
-+  version = "3.69.0";
- 
-   src = fetchFromGitHub {
-     owner = "AlistGo";
-     repo = "alist";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uvK9UTqutExpD7QI4Ey0OxhbIkRtN1hVhfqDO7MWnOg=";
-+    hash = "sha256-CC5HNsbjdBtLYsj8Evg6zhYuI806+fXBmdFeHJASyNE=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -37,7 +37,7 @@ buildGoModule (finalAttrs: {
-   '';
- 
-   proxyVendor = true;
--  vendorHash = "sha256-czFr9FPlE/m0KS8AiqVlj9uNIzxk1KHnKXbMiQxXMJI=";
-+  vendorHash = "sha256-ZkQ5Pv0EKDGCXLl1mkbCTlItmr/x7Ls6O0OU543rw1Y=";
- 
-   tags = [ "jsoniter" ];
- 
-@@ -95,10 +95,10 @@ buildGoModule (finalAttrs: {
- 
-   passthru = {
-     updateScript = lib.getExe (callPackage ./update.nix { });
--    webVersion = "3.66.0";
-+    webVersion = "3.67.0";
-     web = fetchzip {
-       url = "https://github.com/AlistGo/alist-web/releases/download/${finalAttrs.passthru.webVersion}/dist.tar.gz";
--      hash = "sha256-SO5jjzzulDg7hGc1agGzUl+XnqAQ+U10Bfvzk8E4m0E=";
-+      hash = "sha256-vkVFo85B9RdyDqfcIEWnlqnRpU9Q0/8yx+rzFMExPoM=";
-     };
-   };
- 
+This is because Teamviewer introduced a wrapper script `wrapstdc++` around their executeables. When `wrapProgram` renames the daemon launcher to `.teamviewerd-wrapped`, this script calls the non-existent executeable `_.teamviewerd-wrapped` (instead of the proper `_teamviewerd`). But we don't need that script anyways, so I removed it and wrapped the original executeables again, similar to how it was done previously.
+
+In the process I also updated to current version 15.84.8.
+
+Then, the build process was a bit strange, since teamviewer ships their own Qt6, but we still had `libsForQt5.wrapQtAppsHool` as a dependency. Now, that is streamlined and the actually needed dependencies are listed directly.
+And I removed unnecessary qt/qml debug symbols. With those meassures I reduced closure size by 177.2 MiB + 130.3 MiB compared to the current branch.
+
+More details in the commits and messages.
+
+Also, I added a test that checks if the daemon start up correctly, so that such a regression can be catched automatically.
+
+---
+Notice: I used opencode with openai models in finding, testing and implementing these things. I carefully reviewed those and did testing on my own.
+
+I tested teamviewer functionality on my laptop running GNOME under wayland, both giving support to another computer and receiving support. Both worked.
+
+---
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602385
+base-commit: 773e32c7a314cb9416df21d49eeb61b67d766998
