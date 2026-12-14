@@ -1,32 +1,59 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.validate-pyproject-schema-store?= =?utf-8?q?:_2026.12.12_->_2026.1=E2=80=A6?=
-Date: Mon, 14 Dec 2026 22:09:06 +0000
-Message-ID: <602467.c7715539225@nixpkgs.nixlore.dev>
-In-Reply-To: <602467@nixpkgs.nixlore.dev>
-References: <602467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imgproxy: 3.31.3 -> 4.0.27
+Date: Mon, 14 Dec 2026 22:10:13 +0000
+Message-ID: <602512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602467#issuecomment-7715539225
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602512
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Mitigates vulnerabilities reported in #599273 and #585521, mostly DoS issues it seems.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This also moves the package major version from 3 to 4, upstream changed the license from MIT to Apache 2.0.
 
-Command: `nixpkgs-review pr 602467`
-Commit: `60edcf1e0657e387752b99075ffdf8f6860e387a`
+I disabled the check phase. The project requires a large test corpus of images to operate on and I did not think that was appropriate to pull in at every rebuild. There are also tests that do byte-by-byte comparisons of images, which fail due to version differences in libvips.
+
+Claude was able to stamp out a working subset of the test suite, but I decided to just disable it entirely as it probably requires future work to keep up and I do not think that is a worthwhile effort. I added `versionCheckHook` instead as excuse.
+
+Assisted-by: Claude Code (Claude Opus 5.5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 6 packages built:
-
-- python314Packages.validate-pyproject-schema-store
-- python314Packages.validate-pyproject
-- python313Packages.validate-pyproject-schema-store
-- python313Packages.validate-pyproject
-- python313Packages.ini2toml
-- python314Packages.ini2toml
+GitHub: https://github.com/NixOS/nixpkgs/pull/602512
+base-commit: 65bb5b08c770f9fd6a70b9e66e526b8766eb7a43
