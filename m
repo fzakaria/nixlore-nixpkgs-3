@@ -1,34 +1,15 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 2.19.3 -> 3.1.0
-Date: Mon, 14 Dec 2026 18:20:52 +0000
-Message-ID: <600960.rc4918022378@nixpkgs.nixlore.dev>
-In-Reply-To: <600960.patch.b3892cb99c97@nixpkgs.nixlore.dev>
-References: <600960@nixpkgs.nixlore.dev> <600960.patch.b3892cb99c97@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mailpit: only build mailpit and sendmail
+Date: Mon, 14 Dec 2026 18:27:04 +0000
+Message-ID: <602407.merged.1797272824@nixpkgs.nixlore.dev>
+In-Reply-To: <602407@nixpkgs.nixlore.dev>
+References: <602407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#discussion_r4918022378
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602407
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214182052.u9vhGNrqHZ8gUOwvI3gSypq40UY_NU2v_QkOt9z2oHI@z>
 
-> diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
-> @@ -4,7 +4,7 @@
->    buildGoModule,
->    stdenvNoCC,
->    nodejs,
-> -  pnpm_11,
-> +  pnpm,
-
-```suggestion
-  pnpm_12,
-```
-
-Then for a cleaner diff, define `let … in` on module:
-
-```
-let
-  pnpm = pnpm_12;
-in
-```
+Merged into release-26.05 as 16ee1a8b87f5aa4abbb6b4a268d175b18850179b.
