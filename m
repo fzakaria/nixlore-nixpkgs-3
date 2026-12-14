@@ -1,45 +1,24 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu-e2k: init at 1.2
-Date: Mon, 14 Dec 2026 10:25:18 +0000
-Message-ID: <598066.c7695428074@nixpkgs.nixlore.dev>
-In-Reply-To: <598066@nixpkgs.nixlore.dev>
-References: <598066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] aurralPlugins.lidarr: 0.3.0 -> 0.4.1
+Date: Mon, 14 Dec 2026 12:41:49 +0000
+Message-ID: <602307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598066#issuecomment-7695428074
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602307
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #602278.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 598066`
-Commit: [`62456ed9cdf1c2d0adf46db2d180edfbeda2138f`](https://github.com/NixOS/nixpkgs/commit/62456ed9cdf1c2d0adf46db2d180edfbeda2138f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/62456ed9cdf1c2d0adf46db2d180edfbeda2138f..pull/598066/head))
-Merge: [`408b81945b9f15b8eff7a93a32459c29f42f9fa2`](https://github.com/NixOS/nixpkgs/commit/408b81945b9f15b8eff7a93a32459c29f42f9fa2)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/49263911023/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qemu-e2k
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qemu-e2k
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/602307
+base-commit: 53a6b1dba428eedca8b1f4a783b5886df9efb0e6
