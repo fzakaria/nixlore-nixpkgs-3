@@ -1,45 +1,30 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] traefik: 3.8.0 -> 3.8.2
-Date: Mon, 14 Dec 2026 14:42:04 +0000
-Message-ID: <602346.patch.c8abffe579ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] traefik: add adamcstephens as maintainer
+Date: Mon, 14 Dec 2026 14:42:05 +0000
+Message-ID: <602346.patch.d5e3cddb1c79@nixpkgs.nixlore.dev>
 In-Reply-To: <602346@nixpkgs.nixlore.dev>
 References: <602346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602346/commits/c8abffe579ad795347ac956530b9a6c4bc7445f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602346/commits/d5e3cddb1c7996c622c2b9c9c035c828b2148288
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/traefik/traefik/compare/v3.8.0...v3.8.3
-
-Changelog: https://github.com/traefik/traefik/raw/v3.8.3/CHANGELOG.md
 ---
- pkgs/by-name/tr/traefik/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/tr/traefik/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/tr/traefik/package.nix b/pkgs/by-name/tr/traefik/package.nix
-index 078acae0d08c..40d20a8b762a 100644
+index 40d20a8b762a..b7dd6f779201 100644
 --- a/pkgs/by-name/tr/traefik/package.nix
 +++ b/pkgs/by-name/tr/traefik/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "traefik";
--  version = "3.8.0";
-+  version = "3.8.3";
- 
-   # Archive with static assets for webui
-   src = fetchzip {
-     url = "https://github.com/traefik/traefik/releases/download/v${finalAttrs.version}/traefik-v${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-VInvElg1cea9a/3pi0bN7/KfcyYPlFHmWK1EEtxSJm0=";
-+    hash = "sha256-QAjKdU+LNhvLKbUeUFWE2NwjyXTNnqUkmlGyz93itJk=";
-     stripRoot = false;
-   };
- 
--  vendorHash = "sha256-P+qkZYG81wVF09i0h3a2f8Qx90/QUulnkuV9YcQ7JJY=";
-+  vendorHash = "sha256-H62z7vDsK1rjZZvWZ0veXfQh+JJlzLM2FEXRxdX329g=";
- 
-   proxyVendor = true;
- 
+@@ -48,6 +48,7 @@ buildGo127Module (finalAttrs: {
+     changelog = "https://github.com/traefik/traefik/raw/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
++      adamcstephens
+       djds
+       vdemeester
+     ];
