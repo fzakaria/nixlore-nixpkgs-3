@@ -1,15 +1,24 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zrepl: don't require local-fs.target
-Date: Mon, 14 Dec 2026 16:37:12 +0000
-Message-ID: <602371.merged.1797266232@nixpkgs.nixlore.dev>
-In-Reply-To: <602371@nixpkgs.nixlore.dev>
-References: <602371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] teams/obs: init
+Date: Mon, 14 Dec 2026 16:37:47 +0000
+Message-ID: <602389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602371
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602389
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb9577205363dedcc617967393474931d2a42e50.
+Bot-based backport to `release-26.11`, triggered by a label in #601740.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602389
+base-commit: b001a094963ba87033c007e451d0de51a7f19e50
