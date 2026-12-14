@@ -1,21 +1,29 @@
-From: "iv-nn" <iv-nn@users.noreply.github.com>
+From: "ivann" <ivann@0xf.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] koito: add known vulnerability CVE-2026-72591
-Date: Mon, 14 Dec 2026 13:47:33 +0000
-Message-ID: <602329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] koito: add known vulnerability CVE-2026-72591
+Date: Mon, 14 Dec 2026 13:47:34 +0000
+Message-ID: <602329.patch.b30544527892@nixpkgs.nixlore.dev>
+In-Reply-To: <602329@nixpkgs.nixlore.dev>
+References: <602329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602329/commits/b3054452789289fc0da632e7eda0d5958df18b21
 X-GitHub-Login: iv-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [CVE-2026-72591](https://tracker.security.nixos.org/suggestions/by-id/22063) to the known vulnerabilities.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602329
-base-commit: 078e123e692a1670fd8e1869e1c7291a36052ff3
+ pkgs/by-name/ko/koito/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ko/koito/package.nix b/pkgs/by-name/ko/koito/package.nix
+index ac0f34192312..ccc6f402ec7d 100644
+--- a/pkgs/by-name/ko/koito/package.nix
++++ b/pkgs/by-name/ko/koito/package.nix
+@@ -76,5 +76,6 @@ buildGoModule (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ iv-nn ];
+     mainProgram = "koito";
++    knownVulnerabilities = [ "CVE-2026-72591" ];
+   };
+ })
