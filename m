@@ -1,16 +1,30 @@
-From: "brudel" <brudel@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-desktop: init at 19.9903.1
-Date: Fri, 11 Dec 2026 05:01:21 +0000
-Message-ID: <587988.c7610463198@nixpkgs.nixlore.dev>
-In-Reply-To: <587988@nixpkgs.nixlore.dev>
-References: <587988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] single-file-cli: 1.1.49 -> 2.32.0
+Date: Mon, 14 Dec 2026 09:30:33 +0000
+Message-ID: <597638.rc4910752850@nixpkgs.nixlore.dev>
+In-Reply-To: <597638.patch.de4d0905499f@nixpkgs.nixlore.dev>
+References: <597638@nixpkgs.nixlore.dev> <597638.patch.de4d0905499f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#issuecomment-7610463198
-X-GitHub-Login: brudel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597638#discussion_r4910752850
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211050121.Zy63dCXY73Ime6oWMBnVFU17L3glvgfYIOxiO7qTpGQ@z>
+Message-ID: <20261214093033.iw0Nn2slhIevPW4Om4FaCYhCKkUEjFBRXxdiETWt1NM@z>
 
-Friendly ping @SuperSandro2000 :)
+> diff --git a/pkgs/by-name/si/single-file-cli/package.nix b/pkgs/by-name/si/single-file-cli/package.nix
+> @@ -5,50 +5,59 @@
+> [...]
+>  
+> +  passthru.updateScript = nix-update-script { };
+> +
+>    meta = {
+>      description = "CLI tool for saving a faithful copy of a complete web page in a single HTML file";
+>      homepage = "https://github.com/gildas-lormeau/single-file-cli";
+> -    license = lib.licenses.agpl3Only;
+> +    changelog = "https://github.com/gildas-lormeau/single-file-cli/releases/tag/v${finalAttrs.version}";
+
+```suggestion
+    changelog = "https://github.com/gildas-lormeau/single-file-cli/releases/tag/${finalAttrs.src.tag}";
+```
