@@ -1,12 +1,12 @@
 From: "Dmitry Alekhine" <dmfr2021y@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] optee-client: 4.7.0 -> 4.11.0
-Date: Mon, 14 Dec 2026 00:27:34 +0000
-Message-ID: <602133.patch.0b77b1d4d307@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] optee-os: 4.7.0 -> 4.11.0
+Date: Mon, 14 Dec 2026 00:27:35 +0000
+Message-ID: <602133.patch.0567d68411be@nixpkgs.nixlore.dev>
 In-Reply-To: <602133@nixpkgs.nixlore.dev>
 References: <602133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133/commits/0b77b1d4d3075c2b1921227e85d536fbbe272c10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133/commits/0567d68411be8c61d9a25a44e61a43b2e1f9a4d1
 X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,57 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Dmitry Alekhine <dmfr2021y@gmail.com>
 ---
- pkgs/by-name/op/optee-client/package.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/misc/optee-os/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/op/optee-client/package.nix b/pkgs/by-name/op/optee-client/package.nix
-index a693484b37e3..78fb1bfc9723 100644
---- a/pkgs/by-name/op/optee-client/package.nix
-+++ b/pkgs/by-name/op/optee-client/package.nix
-@@ -3,6 +3,7 @@
-   isNixOS ? true,
+diff --git a/pkgs/misc/optee-os/default.nix b/pkgs/misc/optee-os/default.nix
+index 416e87b3dd46..8cd73cd071c0 100644
+--- a/pkgs/misc/optee-os/default.nix
++++ b/pkgs/misc/optee-os/default.nix
+@@ -2,19 +2,20 @@
+   dtc,
+   fetchFromGitHub,
    lib,
-   libuuid,
 +  nix-update-script,
-   pkg-config,
+   nukeReferences,
+   pkgsBuildBuild,
    stdenv,
-   which,
-@@ -10,13 +11,13 @@
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "optee-client";
--  version = "4.7.0";
-+  version = "4.11.0";
+ let
+-  defaultVersion = "4.7.0";
++  defaultVersion = "4.11.0";
  
-   src = fetchFromGitHub {
+   defaultSrc = fetchFromGitHub {
      owner = "OP-TEE";
-     repo = "optee_client";
--    rev = finalAttrs.version;
--    hash = "sha256-MZPT3GbAInFGL0OZH1aCDTdmd95LsI8RmpbtPE0fp4s=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-lHn7gOvFU7ZF7IjouVLaGrAN2h0f6imCJiMTDO6y0/Y=";
+     repo = "optee_os";
+-    rev = defaultVersion;
+-    hash = "sha256-kvp3GDBZtKlephyW+oxHmXnqvCe1jL+PN1i/MCw6SX0=";
++    tag = defaultVersion;
++    hash = "sha256-d/E1FaP7NmSRQyWx9Gly3QjCW31H+xkiB5Ih8u5n00o=";
    };
  
-   outputs = [
-@@ -57,15 +58,17 @@ stdenv.mkDerivation (finalAttrs: {
-     mv "$out/include" "$dev"
-   '';
+   buildOptee = lib.makeOverridable (
+@@ -108,6 +109,8 @@ let
+         outputDev = "devkit";
+         outputLib = "devkit";
  
-+  passthru.updateScript = nix-update-script { };
++        passthru.updateScript = nix-update-script { };
 +
-   meta = {
-     description = "Normal world client for OPTEE OS";
-     homepage = "https://github.com/OP-TEE/optee_client";
-     changelog = "https://github.com/OP-TEE/optee_client/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.bsd2;
--    maintainers = [ lib.maintainers.jmbaur ];
--    platforms = [
--      "aarch64-linux"
--      "armv7l-linux"
-+    maintainers = [
-+      lib.maintainers.jmbaur
-+      lib.maintainers.dmfrpro
-     ];
-+    platforms = lib.platforms.linux;
-   };
- })
+         meta = {
+           description = "Trusted Execution Environment for ARM";
+           homepage = "https://github.com/OP-TEE/optee_os";
+@@ -116,6 +119,7 @@ let
+           maintainers = [
+             lib.maintainers.jmbaur
+             lib.maintainers.tomfitzhenry
++            lib.maintainers.dmfrpro
+           ];
+         }
+         // extraMeta;
