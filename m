@@ -1,138 +1,49 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/20] firefox-mobile: 5.5.1 -> 5.5.2
-Date: Mon, 14 Dec 2026 21:29:11 +0000
-Message-ID: <602501.patch.162d1bb3b0a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] phosh: fixes & new programs
+Date: Mon, 14 Dec 2026 21:43:10 +0000
+Message-ID: <602501.c7714866978@nixpkgs.nixlore.dev>
 In-Reply-To: <602501@nixpkgs.nixlore.dev>
 References: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/162d1bb3b0a65baa28130663b7009302be0dd68a
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501#issuecomment-7714866978
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214214310.yL-q_P9sUZYAbZE0NM-pJ7rnJPUsyU8akSUXiws9sw4@z>
 
-* Mark app as mobile-friendly by setting X-Purism-FormFactor
-* Update to 5.5.2
-* Make package overridable by `config.programs.firefox`
-* Update description & homepage
-* Add updateScript
-* Add myself as maintainer
+## :white_check_mark: `nixpkgs-review` result
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 602501`
+Commit: [`09b0f9337ec95e1530d2ada12752cb23ba45d949`](https://github.com/NixOS/nixpkgs/commit/09b0f9337ec95e1530d2ada12752cb23ba45d949) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/09b0f9337ec95e1530d2ada12752cb23ba45d949..pull/602501/head))
+Merge: [`ee9f2830723b54dd63c2599c78f8a53a91b93a2c`](https://github.com/NixOS/nixpkgs/commit/ee9f2830723b54dd63c2599c78f8a53a91b93a2c)
+
+Triggered by @ungeskriptet (40729975)
+Logs: https://github.com/ungeskriptet/nixpkgs-review-gha/actions/runs/49397577885/attempts/1
+
 ---
- pkgs/by-name/fi/firefox-mobile/package.nix | 84 ++++++++++++++++------
- 1 file changed, 64 insertions(+), 20 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 7 packages built:
 
-diff --git a/pkgs/by-name/fi/firefox-mobile/package.nix b/pkgs/by-name/fi/firefox-mobile/package.nix
-index e191c6277a87..adf7324bb310 100644
---- a/pkgs/by-name/fi/firefox-mobile/package.nix
-+++ b/pkgs/by-name/fi/firefox-mobile/package.nix
-@@ -1,43 +1,87 @@
- {
-+  lib,
-   runCommand,
-   fetchFromGitLab,
--  wrapFirefox,
--  firefox-unwrapped,
--}:
--
-+  firefox,
-+  gitUpdater,
-+  ...
-+}@args:
- let
--  pkg = fetchFromGitLab {
-+  cleanArgs = removeAttrs args [
-+    "lib"
-+    "runCommand"
-+    "fetchFromGitLab"
-+    "firefox"
-+    "gitUpdater"
-+  ];
-+  version = "5.5.2";
-+  src = fetchFromGitLab {
-     domain = "gitlab.nura.eco";
-     owner = "nura";
-     repo = "mobile-config-firefox";
--    rev = "5.5.1";
--    hash = "sha256-kIMeVKUI8/MdCJIkBlcYYEUnN7+ciDpKuReAeKkn8VY=";
-+    tag = version;
-+    hash = "sha256-XxOLkTyEYTfdK55dsfZOL8GguHv/6JdmAv2xwcoaxDY=";
-   };
-   mobileConfigDir = runCommand "mobile-config-firefox" { } ''
-     mkdir -p $out
--    cp -r ${pkg}/src/modules/. $out/
--    cp -r ${pkg}/src/themes $out/
-+    cp -r ${src}/src/modules/. $out/
-+    cp -r ${src}/src/themes $out/
-   '';
- 
-   mobileConfigAutoconfig = runCommand "mobile-config-autoconfig.js" { } ''
--    substitute ${pkg}/src/mobile-config-autoconfig.js $out \
-+    substitute ${src}/src/mobile-config-autoconfig.js $out \
-       --replace-fail "/usr/lib/mobile-config-firefox" "${mobileConfigDir}"
-   '';
- 
-   mobileConfigPrefs = runCommand "mobile-config-prefs.js" { } ''
-     # Remove the autoconfig setup lines since we handle that through extraPrefsFiles
--    grep -v "general.config.filename" ${pkg}/src/mobile-config-prefs.js | \
-+    grep -v "general.config.filename" ${src}/src/mobile-config-prefs.js | \
-     grep -v "general.config.obscure_value" | \
-     grep -v "general.config.sandbox_enabled" > $out
-   '';
- in
--wrapFirefox firefox-unwrapped {
--  extraPrefsFiles = [
--    mobileConfigAutoconfig
--    mobileConfigPrefs
--  ];
-+(firefox.override (
-+  prev:
-+  (
-+    cleanArgs
-+    // {
-+      pname = "firefox-mobile";
- 
--  extraPoliciesFiles = [
--    "${pkg}/src/policies.json"
--  ];
--}
-+      extraPrefsFiles =
-+        (prev.extraPrefsFiles or [ ])
-+        ++ (cleanArgs.extraPrefsFiles or [ ])
-+        ++ [
-+          mobileConfigAutoconfig
-+          mobileConfigPrefs
-+        ];
-+
-+      extraPoliciesFiles =
-+        (prev.extraPoliciesFiles or [ ])
-+        ++ (cleanArgs.extraPoliciesFiles or [ ])
-+        ++ [
-+          "${src}/src/policies.json"
-+        ];
-+    }
-+  )
-+)).overrideAttrs
-+  (prev: {
-+    desktopItem = prev.desktopItem.override (prevDesktop: {
-+      extraConfig = (prevDesktop.extraConfig or { }) // {
-+        X-Purism-FormFactor = "Workstation;Mobile;";
-+      };
-+    });
-+
-+    # Override position for updateScript
-+    pos = __curPos;
-+
-+    passthru = (prev.passthru or { }) // {
-+      inherit src version;
-+      updateScript = gitUpdater { };
-+    };
-+
-+    meta = (prev.meta or { }) // {
-+      description = "Mobile and privacy friendly configuration for Firefox";
-+      maintainers = (prev.meta.maintainers or [ ]) ++ (with lib.maintainers; [ ungeskriptet ]);
-+      homepage = "https://gitlab.nura.eco/nura/mobile-config-firefox";
-+    };
-+  })
+- cellbroadcastd
+- phosh-session-services
+- phosh-file-selector
+- vvmd
+- phosh-antispam
+- phosh-wifi-qr-connect
+- vvmplayer
+
+---
+### `aarch64-linux`
+:white_check_mark: 7 packages built:
+
+- cellbroadcastd
+- phosh-session-services
+- phosh-file-selector
+- vvmd
+- phosh-antispam
+- phosh-wifi-qr-connect
+- vvmplayer
