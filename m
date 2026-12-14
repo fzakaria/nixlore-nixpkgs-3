@@ -1,17 +1,22 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llmfit: 1.1.23 -> 1.1.24
-Date: Mon, 14 Dec 2026 09:28:41 +0000
-Message-ID: <602241.r6327743369@nixpkgs.nixlore.dev>
-In-Reply-To: <602241@nixpkgs.nixlore.dev>
-References: <602241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.args: drop
+Date: Mon, 14 Dec 2026 09:28:46 +0000
+Message-ID: <334535.rc4910729553@nixpkgs.nixlore.dev>
+In-Reply-To: <334535.rc4910701768@nixpkgs.nixlore.dev>
+References: <334535@nixpkgs.nixlore.dev> <334535.rc4910701768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602241#pullrequestreview-6327743369
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334535#discussion_r4910729553
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -179,6 +179,7 @@ mapAliases {
+>    class-doc = throw "'class-doc' has been removed as its no longer used and no longer updated '"; # Added 2026-11-18
+>    class-registry = throw "'class-registry' has been renamed to/replaced by 'phx-class-registry'"; # Converted to throw 2025-10-29
+>    cmd2_4 = cmd2; # added 2026-11-14
+> +  clint = throw "'clint' has been removed as the upstream repository was archived in 2024"; # added 2026-06-31
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+true ahah
