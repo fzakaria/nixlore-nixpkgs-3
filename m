@@ -1,28 +1,28 @@
 From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] WIP: QTEE minkipc stack
-Date: Mon, 14 Dec 2026 20:59:50 +0000
-Message-ID: <602453.rc4920142226@nixpkgs.nixlore.dev>
-In-Reply-To: <602453.patch.1c3d14dee771@nixpkgs.nixlore.dev>
-References: <602453@nixpkgs.nixlore.dev> <602453.patch.1c3d14dee771@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 21:03:22 +0000
+Message-ID: <602453.rc4920185059@nixpkgs.nixlore.dev>
+In-Reply-To: <602453.patch.b0fd5fbe517f@nixpkgs.nixlore.dev>
+References: <602453@nixpkgs.nixlore.dev> <602453.patch.b0fd5fbe517f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602453#discussion_r4920142226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602453#discussion_r4920185059
 X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214205950.jphf9OLjwxEY2wehQm3anWbB-PKbv_JMXAuR6iSIMCg@z>
+Message-ID: <20261214210322.Yp55Bmz3-ch2-0gUppxEkeXZFwKy9b_WgA_WocWWjmI@z>
 
-> diff --git a/nixos/modules/services/hardware/minkipc.nix b/nixos/modules/services/hardware/minkipc.nix
-> @@ -0,0 +1,109 @@
+> diff --git a/pkgs/by-name/qc/qcomtee/package.nix b/pkgs/by-name/qc/qcomtee/package.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +    clientPackage = mkPackageOption pkgs "qcomtee" {
-> +      extraDescription = "Installed alongside MinkIPC to provide QTEE client libraries and diagnostics.";
-> +    };
 > +
-> +    extraPackages = mkOption {
-> +      type = types.listOf types.package;
-> +      default = [ ];
-> +      description = "Additional client or diagnostic packages to install.";
+> +  cmakeFlags = [
+> +    (lib.cmakeBool "BUILD_UNITTEST" true)
+> +    (lib.cmakeFeature "QCBOR_DIR_HINT" "${qcbor}")
+> +  ];
+> +
+> +  postInstall = ''
+> +    install -Dm755 tests/qcomteetest "$out/bin/qcomteetest"
 
-This is kept mostly for testing utils like xtest_qtee (however, xtest doesn't pass any of built-in tests because of inexistence of test TAs, and qualcomm's upstream `qtee-tas` package provides only TAs signed by **test keys**, which release QTEE rejects to load)
+Idk should we carry this test package? At least it helped me to ensure QTEE works
