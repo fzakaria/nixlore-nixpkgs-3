@@ -1,23 +1,24 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odamex: 12.3.0 -> 12.4.0
-Date: Mon, 14 Dec 2026 06:04:07 +0000
-Message-ID: <599885.c7689319137@nixpkgs.nixlore.dev>
-In-Reply-To: <599885@nixpkgs.nixlore.dev>
-References: <599885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] odamex: 12.3.0 -> 12.4.0
+Date: Mon, 14 Dec 2026 06:04:55 +0000
+Message-ID: <602199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599885#issuecomment-7689319137
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602199
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214060407.YN8kvuEHVxdYQBXikzEksUL6dAC60VporIlKZMTquR8@z>
 
-> Working as expected on x86_64-linux
+Bot-based backport to `release-26.05`, triggered by a label in #599885.
 
-Thanks for reviewing and merging!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-> This is a minor version release with many bug fixes, feature additions, and performance improvements.
-> This will be the last minor release before we release our next major version, Odamex 13!
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-I'm gonna backport this since it's not breaking (see [release notes](https://github.com/odamex/odamex/releases/tag/12.4.0)).
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602199
+base-commit: b0fd7ffe9e02e9d021d670bdec6751c68ae32289
