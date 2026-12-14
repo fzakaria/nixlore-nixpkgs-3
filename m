@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] assimp: 6.0.5 -> 6.0.6
-Date: Mon, 14 Dec 2026 06:26:05 +0000
-Message-ID: <602209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] assimp: 6.0.5 -> 6.0.6
+Date: Mon, 14 Dec 2026 06:26:06 +0000
+Message-ID: <602209.patch.fbedd46b67ec@nixpkgs.nixlore.dev>
+In-Reply-To: <602209@nixpkgs.nixlore.dev>
+References: <602209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602209/commits/fbedd46b67eca9bb3e625c95a8e0fc3c4111f3ed
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #588980.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 11d131d950f3239d3a271a22af40903bdfabcb9f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602209
-base-commit: 682e7371dcde63ba33b0488799114d70db179742
+ pkgs/by-name/as/assimp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/as/assimp/package.nix b/pkgs/by-name/as/assimp/package.nix
+index 24769c4a231c..204eba86e0fb 100644
+--- a/pkgs/by-name/as/assimp/package.nix
++++ b/pkgs/by-name/as/assimp/package.nix
+@@ -9,7 +9,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "assimp";
+-  version = "6.0.5";
++  version = "6.0.6";
+   outputs = [
+     "out"
+     "lib"
+@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "assimp";
+     repo = "assimp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-QWBi1pl5C76UtPhB6SmFipm9oEdnfhELMT3MqfV6oxg=";
++    hash = "sha256-p0f+deb5ba96k3iNlPE6M8i97xHIvEWeufWQ3qJ54pQ=";
+   };
+ 
+   postPatch = ''
