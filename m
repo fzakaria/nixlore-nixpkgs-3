@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmono, openmono-nerd, openmono-kinky: init at 1.002
-Date: Mon, 14 Dec 2026 15:01:17 +0000
-Message-ID: <596814.merged.1797260477@nixpkgs.nixlore.dev>
-In-Reply-To: <596814@nixpkgs.nixlore.dev>
-References: <596814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.175.0 -> 0.177.4
+Date: Mon, 14 Dec 2026 15:02:29 +0000
+Message-ID: <600896.merged.1797260549@nixpkgs.nixlore.dev>
+In-Reply-To: <600896@nixpkgs.nixlore.dev>
+References: <600896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596814
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600896
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b907cd5dac30f06aa0bcc0e573f1bbef549c6493.
+Merged into master as f3ffc4b2285df1c0b3cdea23d1bc85cb15f113b6.
