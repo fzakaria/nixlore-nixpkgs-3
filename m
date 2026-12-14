@@ -1,51 +1,38 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "oddlama" <oddlama@oddlama.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireguard-tools: fall back to coreutils on wg-quick
-Date: Mon, 14 Dec 2026 23:24:56 +0000
-Message-ID: <602557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireguard-tools: fall back to coreutils on wg-quick
+Date: Mon, 14 Dec 2026 23:24:57 +0000
+Message-ID: <602557.patch.80204d8a450f@nixpkgs.nixlore.dev>
+In-Reply-To: <602557@nixpkgs.nixlore.dev>
+References: <602557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602557/commits/80204d8a450f115a0b5d19ef1341082025d2f3fe
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wg-quick requires `readlink` to work. If called through pkexec (e.g. by unifi-endpoint) this will not contain any coreutils on the PATH already and fail.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602557
-base-commit: a6adcc379590612436bfbd43d5243216d2360f30
+ pkgs/by-name/wi/wireguard-tools/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/wi/wireguard-tools/package.nix b/pkgs/by-name/wi/wireguard-tools/package.nix
+index 025e1b9912b7..b2741c2e3512 100644
+--- a/pkgs/by-name/wi/wireguard-tools/package.nix
++++ b/pkgs/by-name/wi/wireguard-tools/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchzip,
+   nixosTests,
++  coreutils,
+   iptables,
+   iproute2,
+   makeWrapper,
+@@ -57,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+         } \
+         --suffix PATH : ${
+           lib.makeBinPath [
++            coreutils
+             iptables
+             openresolv
+           ]
