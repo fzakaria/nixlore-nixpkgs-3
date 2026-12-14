@@ -1,19 +1,17 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssh: ensure sshd works with alternative allocators
-Date: Mon, 14 Dec 2026 14:49:18 +0000
-Message-ID: <590565.c7702989005@nixpkgs.nixlore.dev>
-In-Reply-To: <590565@nixpkgs.nixlore.dev>
-References: <590565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmono, openmono-nerd, openmono-kinky: init at 1.002
+Date: Mon, 14 Dec 2026 14:54:34 +0000
+Message-ID: <596814.r6333009145@nixpkgs.nixlore.dev>
+In-Reply-To: <596814@nixpkgs.nixlore.dev>
+References: <596814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590565#issuecomment-7702989005
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596814#pullrequestreview-6333009145
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214144918.3NY8C5TTVlk0s1U8Gw6D7KGR0hLVXBCgLZhXKiUoX80@z>
 
-Upstream PR was merged, so taking its patch.
-Had to inline it due to a minor conflict though.
+Approved.
 
-Also added `mimalloc` test variants as well.
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
