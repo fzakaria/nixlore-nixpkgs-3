@@ -1,32 +1,17 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "EnovaMaker" <EnovaMaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] teamviewer: update, fix teamviewerd startup
-Date: Mon, 14 Dec 2026 17:47:38 +0000
-Message-ID: <602385.rc4917527997@nixpkgs.nixlore.dev>
-In-Reply-To: <602385.patch.a0771eebd135@nixpkgs.nixlore.dev>
-References: <602385@nixpkgs.nixlore.dev> <602385.patch.a0771eebd135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager-sstp: vendor CVE-2026-91838 patch
+Date: Mon, 14 Dec 2026 18:31:40 +0000
+Message-ID: <589214.c7709685748@nixpkgs.nixlore.dev>
+In-Reply-To: <589214@nixpkgs.nixlore.dev>
+References: <589214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602385#discussion_r4917527997
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589214#issuecomment-7709685748
+X-GitHub-Login: EnovaMaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214174738.lOXt1Vz4MyHF7JS3PEmp5Z337q31VAmtZ6WYCzhlLHY@z>
 
-> diff --git a/pkgs/by-name/te/teamviewer/package.nix b/pkgs/by-name/te/teamviewer/package.nix
-> @@ -57,15 +64,26 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    makeBinaryWrapper
->    ];
->    buildInputs = [
-> -    minizip
-> +    stdenv.cc.cc.lib
->      icu63
->      nss
-> +    # Libraries needed by TeamViewer's bundled Qt (see https://github.com/NixOS/nixpkgs/issues/321333).
+Until #598690 has the new tag, I’ll keep waiting. In the meantime, #589214 will remain open—as a precaution—until the fix is in the master branch.
 
-Is the reference to #321333 still relevant now that TeamViewer has switched to Qt 6? I think we could simplify this to:
-
- ```nix
- # Libraries needed by TeamViewer's bundled Qt 6.
- ```
+(Machine-translated from Portuguese.)
