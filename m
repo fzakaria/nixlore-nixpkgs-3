@@ -1,17 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libnxml: set __structuredAttrs, strictDeps, passthru.tests.pkg-config
-Date: Mon, 14 Dec 2026 23:20:04 +0000
-Message-ID: <602543.r6341425227@nixpkgs.nixlore.dev>
-In-Reply-To: <602543@nixpkgs.nixlore.dev>
-References: <602543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xterm: wrap UTF and KOI8R scripts properly
+Date: Mon, 14 Dec 2026 23:20:13 +0000
+Message-ID: <485982.r6341407922@nixpkgs.nixlore.dev>
+In-Reply-To: <485982@nixpkgs.nixlore.dev>
+References: <485982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602543#pullrequestreview-6341425227
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485982#pullrequestreview-6341407922
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>
+Changes requested.
