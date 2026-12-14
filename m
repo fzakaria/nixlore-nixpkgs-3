@@ -1,12 +1,12 @@
 From: "Dmitry Alekhine" <dmfr2021y@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] minkipc: init at 1.3.0
-Date: Mon, 14 Dec 2026 19:56:41 +0000
-Message-ID: <602453.patch.fe25c5b88889@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/minkipc: init
+Date: Mon, 14 Dec 2026 19:56:42 +0000
+Message-ID: <602453.patch.1c3d14dee771@nixpkgs.nixlore.dev>
 In-Reply-To: <602453@nixpkgs.nixlore.dev>
 References: <602453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602453/commits/fe25c5b88889e16fa03480a37834b18198f910ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602453/commits/1c3d14dee7710627fec15d80c537b053cd5e98bd
 X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,97 +14,149 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Dmitry Alekhine <dmfr2021y@gmail.com>
 ---
- pkgs/by-name/mi/minkipc/package.nix | 84 +++++++++++++++++++++++++++++
- 1 file changed, 84 insertions(+)
- create mode 100644 pkgs/by-name/mi/minkipc/package.nix
+ .../manual/release-notes/rl-2705.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/hardware/minkipc.nix   | 109 ++++++++++++++++++
+ 3 files changed, 112 insertions(+)
+ create mode 100644 nixos/modules/services/hardware/minkipc.nix
 
-diff --git a/pkgs/by-name/mi/minkipc/package.nix b/pkgs/by-name/mi/minkipc/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index f32619527df7..0db5c5a0c558 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -18,6 +18,8 @@
+ 
+ - [RPCS3](https://rpcs3.net), a PlayStation 3 emulator and debugger. Available as [programs.rpcs3](#opt-programs.rpcs3.enable). It also raises the hard `memlock` limit so RPCS3 can lock the 2 GiB it requests on startup.
+ 
++- [MinkIPC](https://github.com/qualcomm/minkipc), userspace support for Qualcomm Trusted Execution Environments. Available as [services.minkipc](#opt-services.minkipc.enable).
++
+ ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 149e80a60f7a..0b4ad4042959 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -738,6 +738,7 @@
+   ./services/hardware/libinput.nix
+   ./services/hardware/lirc.nix
+   ./services/hardware/logiops.nix
++  ./services/hardware/minkipc.nix
+   ./services/hardware/monado.nix
+   ./services/hardware/nvidia-container-toolkit
+   ./services/hardware/nvidia-optimus.nix
+diff --git a/nixos/modules/services/hardware/minkipc.nix b/nixos/modules/services/hardware/minkipc.nix
 new file mode 100644
-index 000000000000..c36fa6bfb47a
+index 000000000000..1e698ca916fa
 --- /dev/null
-+++ b/pkgs/by-name/mi/minkipc/package.nix
-@@ -0,0 +1,84 @@
++++ b/nixos/modules/services/hardware/minkipc.nix
+@@ -0,0 +1,109 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  glib,
-+  linuxHeaders,
-+  mink-idl-compiler,
-+  openssl,
-+  python3,
-+  qcbor,
-+  qcomtee,
-+  nix-update-script,
-+  taDir ? "/run/current-system/sw/lib/qtee-tas",
++  pkgs,
++  ...
 +}:
++let
++  inherit (lib)
++    getExe'
++    mkEnableOption
++    mkIf
++    mkOption
++    mkPackageOption
++    types
++    ;
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "minkipc";
-+  version = "1.3.0";
++  cfg = config.services.minkipc;
++in
++{
++  meta.maintainers = [ lib.maintainers.dmfrpro ];
 +
-+  src = fetchFromGitHub {
-+    owner = "qualcomm";
-+    repo = "minkipc";
-+    tag = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-K7Zo0go+s9T/eGUEuEjXkJH22xXc5C5XtIerKoAeIpU=";
++  options.services.minkipc = {
++    enable = mkEnableOption "MinkIPC userspace support for Qualcomm QTEE";
++
++    package = mkPackageOption pkgs "minkipc" { };
++
++    clientPackage = mkPackageOption pkgs "qcomtee" {
++      extraDescription = "Installed alongside MinkIPC to provide QTEE client libraries and diagnostics.";
++    };
++
++    extraPackages = mkOption {
++      type = types.listOf types.package;
++      default = [ ];
++      description = "Additional client or diagnostic packages to install.";
++    };
++
++    trustedApplicationPackages = mkOption {
++      type = types.listOf types.package;
++      default = [ ];
++      description = ''
++        Packages providing trusted applications below `lib/qtee-tas`, grouped
++        into directories matching device-tree compatible strings.
++      '';
++    };
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    mink-idl-compiler
-+    pkg-config
-+    python3
-+  ];
++  config = mkIf cfg.enable {
++    boot.kernelModules = [ "qcomtee" ];
 +
-+  buildInputs = [
-+    glib
-+    linuxHeaders
-+    openssl
-+    qcbor
-+    qcomtee
-+  ];
++    users.groups.qcomtee = { };
 +
-+  postPatch = ''
-+    patchShebangs qtee_supplicant/sfs_config.in
-+  '';
++    environment = {
++      systemPackages = [
++        cfg.package
++        cfg.clientPackage
++      ]
++      ++ cfg.extraPackages
++      ++ cfg.trustedApplicationPackages;
++      pathsToLink = lib.optional (cfg.trustedApplicationPackages != [ ]) "/lib/qtee-tas";
++    };
 +
-+  cmakeFlags = [
-+    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
-+    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
-+    (lib.cmakeBool "BUILD_UNITTEST" true)
-+    (lib.cmakeBool "USE_GLIB" true)
-+    (lib.cmakeFeature "MINKIDLC_BIN_DIR" "${mink-idl-compiler}/bin")
-+    (lib.cmakeFeature "QCBOR_DIR_HINT" "${qcbor}")
-+    (lib.cmakeFeature "QCOMTEE_DIR_HINT" "${qcomtee}")
-+    (lib.cmakeFeature "SYSTEMD_UNIT_DIR" "${placeholder "out"}/lib/systemd/system")
-+    (lib.cmakeFeature "UDEV_DIR" "${placeholder "out"}/lib/udev/rules.d")
-+    (lib.cmakeFeature "TA_DIR" taDir)
-+    (lib.cmakeFeature "DISTRO_GROUP" "qcomtee")
-+  ];
++    services.udev.packages = [ cfg.package ];
 +
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+  enableParallelBuilding = true;
++    systemd.services = {
++      sfsconfig = {
++        description = "QTEE secure filesystem configuration";
++        wantedBy = [ "multi-user.target" ];
++        serviceConfig = {
++          Type = "oneshot";
++          RemainAfterExit = true;
++          ExecStart = "${cfg.package}/libexec/sfs_config";
++        };
++      };
 +
-+  passthru.updateScript = nix-update-script { };
++      qteesupplicant = {
++        description = "Qualcomm QTEE userspace supplicant";
++        wantedBy = [ "multi-user.target" ];
++        bindsTo = [ "dev-tee0.device" ];
++        after = [
++          "dev-tee0.device"
++          "sfsconfig.service"
++        ];
++        serviceConfig = {
++          Type = "exec";
++          User = "root";
++          Group = "qcomtee";
++          ExecStart = getExe' cfg.package "qtee_supplicant";
++          Restart = "always";
++          AmbientCapabilities = "CAP_SYS_RAWIO";
++          CapabilityBoundingSet = "CAP_SYS_RAWIO";
++          NoNewPrivileges = true;
++          ProtectSystem = "strict";
++          ReadWritePaths = [
++            "/var/lib/tee"
++            "/var/lib/qtee_supplicant"
++          ];
++        };
++      };
++    };
 +
-+  meta = {
-+    description = "Qualcomm Mink IPC libraries, QTEE supplicant, and listeners";
-+    homepage = "https://github.com/qualcomm/minkipc";
-+    changelog = "https://github.com/qualcomm/minkipc/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      bsd2
-+      bsd3
++    systemd.tmpfiles.rules = [
++      "d /var/lib/tee 0755 root root -"
++      "d /var/lib/tee/qtee_supplicant 0755 root qcomtee -"
++      "d /var/lib/qtee_supplicant 0755 root root -"
++      "d /var/lib/qtee_supplicant/vendor 0755 root root -"
++      "d /var/lib/qtee_supplicant/vendor/tzstorage 0755 root qcomtee -"
 +    ];
-+    maintainers = with lib.maintainers; [ dmfrpro ];
-+    platforms = [
-+      "aarch64-linux"
-+      "armv7l-linux"
-+    ];
-+    mainProgram = "qtee_supplicant";
 +  };
-+})
++}
