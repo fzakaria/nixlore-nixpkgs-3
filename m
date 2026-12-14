@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flake8-bugbear: 26.11.22 -> 26.12.12
-Date: Mon, 14 Dec 2026 08:45:46 +0000
-Message-ID: <602240.patch.6871fa1b9eee@nixpkgs.nixlore.dev>
-In-Reply-To: <602240@nixpkgs.nixlore.dev>
-References: <602240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filesender: 3.15 -> 3.16
+Date: Mon, 14 Dec 2026 08:45:56 +0000
+Message-ID: <600040.r6327149048@nixpkgs.nixlore.dev>
+In-Reply-To: <600040@nixpkgs.nixlore.dev>
+References: <600040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602240/commits/6871fa1b9eeeb0690f407e5c84591c6a15367c65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600040#pullrequestreview-6327149048
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flake8-bugbear/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/flake8-bugbear/default.nix b/pkgs/development/python-modules/flake8-bugbear/default.nix
-index 094cd1a305cd..073cac29d087 100644
---- a/pkgs/development/python-modules/flake8-bugbear/default.nix
-+++ b/pkgs/development/python-modules/flake8-bugbear/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "flake8-bugbear";
--  version = "26.11.22";
-+  version = "26.12.12";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "PyCQA";
-     repo = "flake8-bugbear";
-     tag = version;
--    hash = "sha256-PdpgX/RHySM2Dwk4qMxl7OW6SN8P7Ak/V0c9MOZAmUk=";
-+    hash = "sha256-nLPqYSWe/QmLHV9or40sMAZLuwDVuCA+kQPqwatCWGE=";
-   };
- 
-   build-system = [ setuptools ];
+> Security bugfix release. Other bugfixes.
+
+No breaking changes (see [release notes](https://github.com/filesender/filesender/releases/tag/3.16)).
+
+## `nixpkgs-review` result for [#600040](https://github.com/NixOS/nixpkgs/pull/600040)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 600040`
+Commit: [`95fd3c72ff9aa99df6eae0afc3caf33e8391cf61`](https://github.com/NixOS/nixpkgs/commit/95fd3c72ff9aa99df6eae0afc3caf33e8391cf61) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/95fd3c72ff9aa99df6eae0afc3caf33e8391cf61..pull/600040/head))
+Merge: [`0604047f445d34ed143590249d9080cd00819f12`](https://github.com/NixOS/nixpkgs/commit/0604047f445d34ed143590249d9080cd00819f12)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/49242833471
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- filesender
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- filesender
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- filesender
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
