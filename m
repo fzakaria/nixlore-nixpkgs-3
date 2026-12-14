@@ -1,15 +1,15 @@
-From: "ForgottenBeast" <ForgottenBeast@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onionprobe: 1.4.1 -> 1.5.0
-Date: Mon, 14 Dec 2026 15:11:21 +0000
-Message-ID: <602301.c7703663818@nixpkgs.nixlore.dev>
-In-Reply-To: <602301@nixpkgs.nixlore.dev>
-References: <602301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rusty-path-of-building: 0.3.1 -> 0.3.7
+Date: Mon, 14 Dec 2026 15:11:24 +0000
+Message-ID: <602351.c7703665961@nixpkgs.nixlore.dev>
+In-Reply-To: <602351@nixpkgs.nixlore.dev>
+References: <602351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602301#issuecomment-7703663818
-X-GitHub-Login: ForgottenBeast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602351#issuecomment-7703665961
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-works for me, no issue with the build and it runs
+Typo in commit message?
