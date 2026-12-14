@@ -1,65 +1,28 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "benmccann" <benmccann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rosbag-resurrector: init at 0.9.0
-Date: Thu, 14 May 2026 20:29:28 +0000
-Message-ID: <520196.patch.1a09df7ffeab@nixpkgs.nixlore.dev>
-In-Reply-To: <520196@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python314Packages.mcap: init at 1.7.0;python314Packages.mcap-ros2-support: init at 0.6.0; python314Packages.rosbag-resurrector: init at 0.9.0;
+Date: Mon, 14 Dec 2026 17:23:23 +0000
+Message-ID: <520196.rc4917172358@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.patch.1a09df7ffeab@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.patch.1a09df7ffeab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196/commits/1a09df7ffeabf30163fb18d446e36d2bcee95504
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4917172358
+X-GitHub-Login: benmccann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214172323.XBUufjZ_t3jMOKheGodNibXE4uSjDCHVba4jdQWLXps@z>
 
----
- pkgs/by-name/ro/rosbag-resurrector/package.nix       |  1 +
- .../python-modules/rosbag-resurrector/default.nix    | 12 +++++++++---
- 2 files changed, 10 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/ro/rosbag-resurrector/package.nix
+> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  httpx,
+> +  pillow,
+> +  psutil,
+> +  pytest-asyncio,
+> +  pytestCheckHook,
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
 
-diff --git a/pkgs/by-name/ro/rosbag-resurrector/package.nix b/pkgs/by-name/ro/rosbag-resurrector/package.nix
-new file mode 100644
-index 000000000000..cf746d4bcfd5
---- /dev/null
-+++ b/pkgs/by-name/ro/rosbag-resurrector/package.nix
-@@ -0,0 +1 @@
-+{ python3Packages }: with python3Packages; toPythonApplication rosbag-resurrector
-diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
-index f25a97dc4754..1c48b0e41351 100644
---- a/pkgs/development/python-modules/rosbag-resurrector/default.nix
-+++ b/pkgs/development/python-modules/rosbag-resurrector/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  buildNpmPackage,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -43,6 +44,11 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-r1GwP9ObqtOTkQ41h4+GbiNgTfepvKhGywRv8/wPgk4=";
-   };
- 
-+  postPatch = ''
-+    rm -rf resurrector/dashboard/static
-+    cp -r ${finalAttrs.passthru.dashboard} resurrector/dashboard/static
-+  '';
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
-@@ -72,11 +78,11 @@ buildPythonPackage (finalAttrs: {
- 
-   disabledTests = [
-     # Flaky in the Nix sandbox: bridge subprocess may not bind/listen within the 10s startup timeout
--    "bridge_api"
-+    "bridge_keeps_serving_past_a_pipe_buffer_of_access_log"
-+    "start_works_when_log_dir_cannot_be_created"
-+    "bridge_streams_what_it_can_with_the_loaded_definitions"
-   ];
- 
--  enabledTestPaths = [ "tests/" ];
--
-   pythonImportsCheck = [ "resurrector" ];
- 
-   passthru = {
+rosbag-resurrector is broken. Its build fails the runtime dependency check with websockets not installed. Upstream's 0.9.0 lists websockets, httpx and Pillow as runtime dependencies. The PR leaves out websockets and puts the other two only in the test inputs. The PR's green checks don't build packages, which is how this slipped through.
