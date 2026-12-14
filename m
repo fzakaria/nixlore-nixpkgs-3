@@ -1,26 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix(switch-to-configuration-ng): switch user units after system units
-Date: Mon, 14 Dec 2026 06:13:23 +0000
-Message-ID: <602204.r6325523974@nixpkgs.nixlore.dev>
-In-Reply-To: <602204@nixpkgs.nixlore.dev>
-References: <602204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.cgi: 4.59 -> 5.02
+Date: Mon, 14 Dec 2026 06:13:33 +0000
+Message-ID: <588958.r6325525768@nixpkgs.nixlore.dev>
+In-Reply-To: <588958@nixpkgs.nixlore.dev>
+References: <588958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602204#pullrequestreview-6325523974
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588958#pullrequestreview-6325525768
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Rebuild a few of the downstream consumers, seems fine.
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+## `nixpkgs-review` result
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --package perlPackages.CGIFast --package perlPackages.TestWWWMechanizeCGI --package perlPackages.WWWMechanize --package perlPackages.TemplateToolkit --package perlPackages.CGIEmulatePSGI --package perlPackages.HTMLMason --package perlPackages.CGICompile --package git --package perlPackages.CGI`
+Commit: `b70bf9dae87d06c16f151c2d25007394257cd0f6`
+
+---
+### `aarch64-linux`
+
+  ✅ 9 packages built:
+
+- git
+- perlPackages.CGI
+- perlPackages.CGICompile
+- perlPackages.CGIEmulatePSGI
+- perlPackages.CGIFast
+- perlPackages.HTMLMason
+- perlPackages.TemplateToolkit
+- perlPackages.TestWWWMechanizeCGI
+- perlPackages.WWWMechanize
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
