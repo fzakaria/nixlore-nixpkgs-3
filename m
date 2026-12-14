@@ -1,26 +1,36 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flutter350: 3.50.1 -> 3.50.3; dart: 3.14.1 -> 3.14.3
-Date: Mon, 14 Dec 2026 21:16:20 +0000
-Message-ID: <599480.c7714161193@nixpkgs.nixlore.dev>
-In-Reply-To: <599480@nixpkgs.nixlore.dev>
-References: <599480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svelte-language-server: 0.18.8 -> 0.19.0
+Date: Mon, 14 Dec 2026 21:16:54 +0000
+Message-ID: <601814.c7714176525@nixpkgs.nixlore.dev>
+In-Reply-To: <601814@nixpkgs.nixlore.dev>
+References: <601814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599480#issuecomment-7714161193
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601814#issuecomment-7714176525
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ## esult
-> 
-> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-> 
-> Command: `nixpkgs-review pr 599480` Commit: `a03f9b7793d56bb05a4db79dc546913fa4e9c53a`
-> ### `aarch64-linux`
-> ⏩ 1 package marked as broken and skipped:
-> 
-> 
-> ❌ 4 packages failed to build:
+## :white_check_mark: `nixpkgs-review` result
 
-Are those failures related to this PR, or present on master?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 601814`
+Commit: [`805b83940a6ac80e8e439be435fedcc1d3289243`](https://github.com/NixOS/nixpkgs/commit/805b83940a6ac80e8e439be435fedcc1d3289243) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/805b83940a6ac80e8e439be435fedcc1d3289243..pull/601814/head))
+Merge: [`98ceaef98f077ca3fd033770dca0e0112f324467`](https://github.com/NixOS/nixpkgs/commit/98ceaef98f077ca3fd033770dca0e0112f324467)
+
+Triggered by @dfjay (41841630)
+Logs: https://github.com/dfjay/nixpkgs-review-gha/actions/runs/49394371900/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- svelte-language-server
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- svelte-language-server
