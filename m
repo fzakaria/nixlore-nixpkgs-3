@@ -1,53 +1,34 @@
-From: "nicolonic" <nicolonic@users.noreply.github.com>
+From: "nicolonic" <50383746+nicolonic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] autotouch: init at 0.2.0
-Date: Mon, 14 Dec 2026 22:49:13 +0000
-Message-ID: <602533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add nicolonic
+Date: Mon, 14 Dec 2026 22:49:14 +0000
+Message-ID: <602533.patch.844788a76679@nixpkgs.nixlore.dev>
+In-Reply-To: <602533@nixpkgs.nixlore.dev>
+References: <602533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602533/commits/844788a76679fd7833b5dcc339ab41b4534b721f
 X-GitHub-Login: nicolonic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `autotouch` 0.2.0, the command-line interface for the Autotouch AI REST API (`https://www.autotouch.ai`), built from the pure Go standard-library module at https://github.com/Autotouch-AI/autotouch-go (`vendorHash = null`).
-
-Also adds `nicolonic` to `maintainers/maintainer-list.nix` in a separate first commit (`maintainers: add nicolonic`).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602533
-base-commit: 89e103f5630b01a4ab182e209dbbcf3a10386851
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 86de3fc8b7d8..e9750b7d6ff0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -21646,6 +21646,11 @@
+     githubId = 11260285;
+     keys = [ { fingerprint = "22B2 237B 0158 EE61 704C E191 7684 D229 0313 47AA"; } ];
+   };
++  nicolonic = {
++    github = "nicolonic";
++    githubId = 50383746;
++    name = "Nicholas Nicolo";
++  };
+   nicomem = {
+     email = "nix@nicomem.com";
+     github = "nicomem";
