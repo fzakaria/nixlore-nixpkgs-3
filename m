@@ -1,60 +1,120 @@
-From: "shimunn" <shimunn@users.noreply.github.com>
+From: "shimun" <shimun@shimun.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] etebase-server: update to 0.15.1
-Date: Mon, 14 Dec 2026 18:42:07 +0000
-Message-ID: <602424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] etebase-server: update to 0.15.1
+Date: Mon, 14 Dec 2026 18:42:08 +0000
+Message-ID: <602424.patch.59198e3eb2b9@nixpkgs.nixlore.dev>
+In-Reply-To: <602424@nixpkgs.nixlore.dev>
+References: <602424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602424/commits/59198e3eb2b940b4cc594fbda1fa07f73e40a571
 X-GitHub-Login: shimunn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214184207.ZT91T4-bikSZ4Lge5wo-_6qnNxo_er34uIcSbhyD7n8@z>
-
-Updated to 0.15.1 which fixed sync issues with the current Android App (version 2.8.0) and the currently packaged etebase-server(version 0.14.2)
-
-Symptoms:
-
-Server
-```
-... HTTP/1.1" 422 Unprocessable Content 
-```
-Android App:
-```
-com.etebase.client.exceptions.HttpException: HTTP error 422! Code: 'null'. Detail: 'null'
-```
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602424
-base-commit: a8129a08feece5089307905d92b471006d69a16e
+ pkgs/by-name/et/etebase-server/package.nix | 59 +++++++++++++---------
+ 1 file changed, 36 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/by-name/et/etebase-server/package.nix b/pkgs/by-name/et/etebase-server/package.nix
+index 1308919281c0..bd13ac0030c8 100644
+--- a/pkgs/by-name/et/etebase-server/package.nix
++++ b/pkgs/by-name/et/etebase-server/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   python3,
++  redisTestHook,
+   withLdap ? false,
+   withPostgres ? true,
+   nix-update-script,
+@@ -10,54 +11,66 @@
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "etebase-server";
+-  version = "0.14.2";
+-  format = "setuptools";
++  version = "0.15.1";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "etesync";
+     repo = "server";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-W2u/d8X8luOzgy1CLNgujnwaoO1pR1QO1Ma7i4CGkdU=";
++    hash = "sha256-D6x9nYAdr0l3I+sBhuxO3CvG3zW+9x1AQ10iIK62oPk=";
+   };
+ 
+   patches = [ ./secret.patch ];
+ 
+-  doCheck = false;
++  build-system = with python3.pkgs; [ setuptools ];
+ 
+-  propagatedBuildInputs =
++  dependencies =
+     with python3.pkgs;
+     [
+       aiofiles
+-      django
++      django_5
+       fastapi
+       msgpack
++      pydantic
+       pynacl
+       redis
+-      uvicorn
+-      websockets
+-      watchfiles
+-      uvloop
+-      pyyaml
+-      python-dotenv
+-      httptools
+       typing-extensions
++      uvicorn
+     ]
++    ++ uvicorn.optional-dependencies.standard
+     ++ lib.optional withLdap python-ldap
+     ++ lib.optional withPostgres psycopg2;
+ 
+   postInstall = ''
+-    mkdir -p $out/bin $out/lib
+-    cp manage.py $out/bin/etebase-server
+-    wrapProgram $out/bin/etebase-server --prefix PYTHONPATH : "$PYTHONPATH"
+-    chmod +x $out/bin/etebase-server
++    install -Dm755 manage.py $out/bin/etebase-server
++  '';
++
++  nativeCheckInputs = [
++    redisTestHook
++  ]
++  ++ (with python3.pkgs; [
++    httpx2
++    pytest-django
++    pytestCheckHook
++  ]);
++
++  # settings.py needs a config file providing secret_file (see secret.patch)
++  preCheck = ''
++    printf '[global]\nsecret_file = %s\n' "$TMPDIR/secret.txt" > "$TMPDIR/etebase-server.ini"
++    export ETEBASE_EASY_CONFIG_PATH="$TMPDIR/etebase-server.ini"
++    export REDIS_SOCKET="$NIX_BUILD_TOP/redis.sock"
++    export ETEBASE_TEST_REDIS_URI="unix://$REDIS_SOCKET"
+   '';
+ 
+-  passthru.updateScript = nix-update-script { };
+-  passthru.python = python3;
+-  # PYTHONPATH of all dependencies used by the package
+-  passthru.pythonPath = python3.pkgs.makePythonPath finalAttrs.propagatedBuildInputs;
+-  passthru.tests = {
+-    nixosTest = nixosTests.etebase-server;
++  pythonImportsCheck = [ "etebase_server" ];
++
++  passthru = {
++    updateScript = nix-update-script { };
++    python = python3;
++    # PYTHONPATH of all dependencies used by the package
++    pythonPath = python3.pkgs.makePythonPath finalAttrs.passthru.dependencies;
++    tests.nixosTest = nixosTests.etebase-server;
+   };
+ 
+   meta = {
