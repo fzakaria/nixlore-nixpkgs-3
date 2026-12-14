@@ -1,39 +1,54 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boxfort: fix strictDeps attribute
-Date: Mon, 14 Dec 2026 23:51:32 +0000
-Message-ID: <601480.c7717924834@nixpkgs.nixlore.dev>
-In-Reply-To: <601480@nixpkgs.nixlore.dev>
-References: <601480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libsv: set passthru.tests.pkg-config
+Date: Mon, 14 Dec 2026 23:34:57 +0000
+Message-ID: <602565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601480#issuecomment-7717924834
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602565
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214233457.fuyTiFlWgNFz1YH7W_82JbtaBnA_2GUj9pjTIRmvRPY@z>
 
-## `nixpkgs-review` result
+No change in CA hash of the output.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+last one!! That should be all for my packages ;)
 
-Command: `nixpkgs-review pr 601480`
-Commit: `8761090a94a70d06b6f99bb2eea0d22e996d02ea`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin`
-
-  ❌ 13 packages failed to build:
-
-- boxfort
-- criterion
-- or-tools
-- python313Packages.ortools
-- python314Packages.ortools
-- python314Packages.slothy
-- scipopt-scip
-- python313Packages.slothy
-- slothy
-- scipopt-gcg
-- scipopt-ug
-- openroad
-- librelane
+GitHub: https://github.com/NixOS/nixpkgs/pull/602565
+base-commit: 4ff744ffbf5fd38975f48773e0830365847eaa71
