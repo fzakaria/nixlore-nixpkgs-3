@@ -1,15 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "AnnoyingRain5" <AnnoyingRain5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _010editor: 17.0.1 -> 17.0.3
-Date: Mon, 14 Dec 2026 07:16:37 +0000
-Message-ID: <592320.c7690759913@nixpkgs.nixlore.dev>
-In-Reply-To: <592320@nixpkgs.nixlore.dev>
-References: <592320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] discord: Fix updater patch to align with the new updater
+Date: Mon, 14 Dec 2026 07:21:14 +0000
+Message-ID: <602224.r6326165735@nixpkgs.nixlore.dev>
+In-Reply-To: <602224@nixpkgs.nixlore.dev>
+References: <602224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592320#issuecomment-7690759913
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602224#pullrequestreview-6326165735
+X-GitHub-Login: AnnoyingRain5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: AnnoyingRain5 <AnnoyingRain5@users.noreply.github.com>
