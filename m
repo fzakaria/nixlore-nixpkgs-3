@@ -1,126 +1,110 @@
 From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] vvmplayer: init at 2.6
-Date: Mon, 14 Dec 2026 21:28:55 +0000
-Message-ID: <602501.patch.67ed6b64b3c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] cellbroadcastd: init at 0.0.3
+Date: Mon, 14 Dec 2026 21:28:56 +0000
+Message-ID: <602501.patch.bc7d5bece969@nixpkgs.nixlore.dev>
 In-Reply-To: <602501@nixpkgs.nixlore.dev>
 References: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/67ed6b64b3c238e36ed5451ae555c3faf2ed1cdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/bc7d5bece96908b76b1f69609152056c8fe697b4
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214212855.C0rYsAY1gl3kTLCvhB8X04Dx9K6qF1qd1KBJ4O6xEvw@z>
+Message-ID: <20261214212856.psMY-XfRm3cV4lEFp4p2217RmjW76zFEd7ekbyNL3gU@z>
 
 Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
- pkgs/by-name/vv/vvmplayer/eds3.60.patch | 26 ++++++++++
- pkgs/by-name/vv/vvmplayer/package.nix   | 65 +++++++++++++++++++++++++
- 2 files changed, 91 insertions(+)
- create mode 100644 pkgs/by-name/vv/vvmplayer/eds3.60.patch
- create mode 100644 pkgs/by-name/vv/vvmplayer/package.nix
+ pkgs/by-name/ce/cellbroadcastd/package.nix | 68 ++++++++++++++++++++++
+ pkgs/by-name/ce/cellbroadcastd/update.sh   |  7 +++
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/by-name/ce/cellbroadcastd/package.nix
+ create mode 100755 pkgs/by-name/ce/cellbroadcastd/update.sh
 
-diff --git a/pkgs/by-name/vv/vvmplayer/eds3.60.patch b/pkgs/by-name/vv/vvmplayer/eds3.60.patch
+diff --git a/pkgs/by-name/ce/cellbroadcastd/package.nix b/pkgs/by-name/ce/cellbroadcastd/package.nix
 new file mode 100644
-index 000000000000..21ae39caaba9
+index 000000000000..7c2719938b4a
 --- /dev/null
-+++ b/pkgs/by-name/vv/vvmplayer/eds3.60.patch
-@@ -0,0 +1,26 @@
-+diff --git a/src/vvmplayer-contact-provider.c b/src/vvmplayer-contact-provider.c
-+index 5896b291abed..610c7bd42d2b 100644
-+--- a/src/vvmplayer-contact-provider.c
-++++ b/src/vvmplayer-contact-provider.c
-+@@ -111,13 +111,18 @@ vvm_eds_load_contact (VvmEds       *self,
-+   g_assert (E_IS_CONTACT (contact));
-+ 
-+   /* Only container should be freed, attribute is freed in VvmContact */
-++#if EDS_CHECK_VERSION(3, 59, 1)
-++  attributes = e_vcard_get_attributes_by_name (E_VCARD (contact), e_contact_field_name (field_id));
-++#else
-+   attributes = e_contact_get_attributes (contact, field_id);
-++#endif
-+ 
-+   for (GSList *l = (GSList *)attributes; l != NULL; l = l->next)
-+     {
-++      EVCardAttribute *attr = l->data;
-+       g_autofree char *value = NULL;
-+ 
-+-      value = e_vcard_attribute_get_value (l->data);
-++      value = e_vcard_attribute_get_value (attr);
-+ 
-+       if (value && *value)
-+         g_ptr_array_add (self->contacts_array,
-+
-+
-diff --git a/pkgs/by-name/vv/vvmplayer/package.nix b/pkgs/by-name/vv/vvmplayer/package.nix
-new file mode 100644
-index 000000000000..eb7f3a9e41a7
---- /dev/null
-+++ b/pkgs/by-name/vv/vvmplayer/package.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/by-name/ce/cellbroadcastd/package.nix
+@@ -0,0 +1,68 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitLab,
-+  appstream-glib,
-+  callaudiod,
-+  desktop-file-utils,
-+  evolution-data-server-gtk4,
-+  gettext,
-+  glib,
-+  gst_all_1,
-+  gtk4,
-+  libadwaita,
++  fetchurl,
 +  meson,
-+  ninja,
++  glib,
 +  pkg-config,
++  gmobile,
++  mobile-broadband-provider-info,
++  modemmanager,
++  gettext,
++  gobject-introspection,
++  vala,
++  ninja,
 +  wrapGAppsHook4,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "vvmplayer";
-+  version = "2.6";
++  pname = "cellbroadcastd";
++  version = "0.0.3";
 +
-+  src = fetchFromGitLab {
-+    owner = "kop316";
-+    repo = "vvmplayer";
-+    tag = finalAttrs.version;
-+    hash = "sha256-eSEXemihUDd3I3uxtIyfZJ5S5j9dXdv7w/D65TmNs6g=";
++  src = fetchurl {
++    url = "https://sources.phosh.mobi/releases/cellbroadcastd/cellbroadcastd-${finalAttrs.version}.tar.xz";
++    hash = "sha256-aG1EzQLiPvqt4NKOo/NNllYthW22d2/Qr028D+OjA5I=";
 +  };
++
++  outputs = [
++    "out"
++    "dev"
++  ];
 +
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [
-+    appstream-glib
-+    desktop-file-utils
 +    gettext
-+    gtk4
++    glib
 +    meson
 +    ninja
 +    pkg-config
++    vala
 +    wrapGAppsHook4
 +  ];
 +
 +  buildInputs = [
-+    callaudiod
-+    evolution-data-server-gtk4
 +    glib
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gstreamer
-+    libadwaita
++    gmobile
++    mobile-broadband-provider-info
++    modemmanager
++    gobject-introspection
 +  ];
 +
-+  patches = [
-+    ./eds3.60.patch
++  mesonFlags = [
++    (lib.mesonOption "systemd_user_unit_dir" "${placeholder "out"}/share/systemd/user")
 +  ];
++
++  passthru = {
++    updateScript = ./update.sh;
++  };
 +
 +  __structuredAttrs = true;
 +
 +  meta = {
-+    description = "Visual Voicemail Player";
-+    homepage = "https://gitlab.com/kop316/vvmplayer";
-+    mainProgram = "vvmplayer";
++    description = "Receive, notify about and keep a history of cell broadcast messages";
++    homepage = "https://gitlab.freedesktop.org/devrtz/cellbroadcastd";
 +    license = with lib.licenses; [ gpl3Plus ];
 +    maintainers = with lib.maintainers; [ ungeskriptet ];
++    mainProgram = "cellbroadcastd";
 +  };
 +})
+diff --git a/pkgs/by-name/ce/cellbroadcastd/update.sh b/pkgs/by-name/ce/cellbroadcastd/update.sh
+new file mode 100755
+index 000000000000..d4187bf71e00
+--- /dev/null
++++ b/pkgs/by-name/ce/cellbroadcastd/update.sh
+@@ -0,0 +1,7 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p common-updater-scripts git nix-update
++set -euo pipefail
++latest_tag=$(list-git-tags --url="https://gitlab.freedesktop.org/devrtz/cellbroadcastd.git" | sort -V | tail -n1)
++latest_tag=${latest_tag##v}
++cd "$(git rev-parse --show-toplevel)"
++nix-update --version "$latest_tag" cellbroadcastd
