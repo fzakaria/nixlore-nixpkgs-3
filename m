@@ -1,90 +1,29 @@
-From: "Benedikt Ritter" <beneritter@gmail.com>
+From: "mtul0729" <mtul0729@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trimmomatic: 0.40 -> 0.42
-Date: Mon, 14 Dec 2026 08:12:41 +0000
-Message-ID: <602234.patch.769f6a04778f@nixpkgs.nixlore.dev>
-In-Reply-To: <602234@nixpkgs.nixlore.dev>
-References: <602234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherpa-onnx: 1.13.8 -> 2.0.4
+Date: Mon, 14 Dec 2026 08:13:24 +0000
+Message-ID: <594460.rc4909950995@nixpkgs.nixlore.dev>
+In-Reply-To: <594460.rc4900761424@nixpkgs.nixlore.dev>
+References: <594460@nixpkgs.nixlore.dev> <594460.rc4900761424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602234/commits/769f6a04778fa48c8fd12d31d5f231367d63ef59
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594460#discussion_r4909950995
+X-GitHub-Login: mtul0729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trimmomatic/package.nix | 26 ++++++++++++++-----------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/by-name/sh/sherpa-onnx/package.nix b/pkgs/by-name/sh/sherpa-onnx/package.nix
+> @@ -30,59 +30,59 @@ let
+> [...]
+> -        hash = "sha256-kXbMZvx84e34XPNVsG4yDFfbYpffdCd/V1GDRoiTz2E=";
+> +        url = "https://github.com/csukuangfj/kaldi-hmm-gmm/archive/refs/tags/v1.4.0.tar.gz";
+> +        hash = "sha256-i/Di4T/p8qjSSsbMjsdLq6Ln2X2+ddprJzOwczsC1Zs=";
+>        };
+>      }
+>      {
+> -      name = "simple-sentencepiece-0.7.tar.gz";
+> +      name = "kaldi_native_io-1.23.2.tar.gz";
 
-diff --git a/pkgs/by-name/tr/trimmomatic/package.nix b/pkgs/by-name/tr/trimmomatic/package.nix
-index fb8194eb71e9..35b4e29afbf7 100644
---- a/pkgs/by-name/tr/trimmomatic/package.nix
-+++ b/pkgs/by-name/tr/trimmomatic/package.nix
-@@ -1,39 +1,43 @@
- {
-   lib,
-   fetchFromGitHub,
--  jre_minimal,
-+  jdk25,
-+  jre25_minimal,
-   makeWrapper,
-   stripJavaArchivesHook,
-   maven,
-+  git,
-   nix-update-script,
- }:
- 
--maven.buildMavenPackage rec {
-+maven.buildMavenPackage (finalAttrs: {
-   pname = "trimmomatic";
--  version = "0.40";
-+  version = "0.42";
- 
-   src = fetchFromGitHub {
-     owner = "usadellab";
-     repo = "Trimmomatic";
--    rev = "v${version}";
--    hash = "sha256-pLUjSVePN++G2XZrdKEdobgBO+UD0PZ9wlhSUlZ7na8=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-rzJbW+v1aqhUbRCqtS1f3lvzKaL2pRdjuBNovrCRcJ8=";
-   };
- 
--  mvnHash = "sha256-XSY60Z6/i9tc9C4dPRa6/Ldo8xU8smH9bmkBJcapy/I=";
-+  mvnHash = "sha256-GRH0bBxZd3ks3ccfUV+TcNZo3tkPeKFTY15I4dqBqow=";
-+  mvnJdk = jdk25;
- 
-   nativeBuildInputs = [
-     makeWrapper
-     stripJavaArchivesHook
-+    git
-   ];
- 
-   installPhase = ''
-     runHook preInstall
- 
--    install -Dm644 target/trimmomatic-${version}.jar -t $out/share/trimmomatic
-+    install -Dm644 target/trimmomatic-${finalAttrs.version}.jar -t $out/share/trimmomatic
-     cp -r adapters $out/share/trimmomatic
- 
--    makeWrapper ${lib.getBin jre_minimal}/bin/java $out/bin/trimmomatic \
--        --add-flags "-jar $out/share/trimmomatic/trimmomatic-${version}.jar"
-+    makeWrapper ${lib.getBin jre25_minimal}/bin/java $out/bin/trimmomatic \
-+        --add-flags "-jar $out/share/trimmomatic/trimmomatic-${finalAttrs.version}.jar"
- 
-     runHook postInstall
-   '';
-@@ -43,7 +47,7 @@ maven.buildMavenPackage rec {
-   };
- 
-   meta = {
--    changelog = "https://github.com/usadellab/Trimmomatic/releases/tag/v${version}";
-+    changelog = "https://github.com/usadellab/Trimmomatic/releases/tag/v${finalAttrs.version}";
-     description = "Flexible read trimming tool for Illumina NGS data";
-     longDescription = ''
-       Trimmomatic performs a variety of useful trimming tasks for illumina
-@@ -61,4 +65,4 @@ maven.buildMavenPackage rec {
-     mainProgram = "trimmomatic";
-     maintainers = [ lib.maintainers.kupac ];
-   };
--}
-+})
+Done in 2605b86. `python3Packages.python` now sits in `nativeBuildInputs` unconditionally, so the `PYTHON_EXECUTABLE` fallback in `kaldi_native_io` finds an interpreter even with `pythonSupport = false`. I checked that `sherpa-onnx.override { pythonSupport = false; }` evaluates with import-from-derivation disabled; the default build and the Python variants are covered by nixpkgs-review on the current head.
+
+Prepared with Codex CLI 0.174.0 (model auto/deepseek-v4.1-flash); reviewed before submission.
