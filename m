@@ -1,51 +1,16 @@
-From: "Noi0103" <noi0103@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perlPackages.CGI: 4.59 -> 4.72
-Date: Mon, 14 Dec 2026 06:28:14 +0000
-Message-ID: <602213.patch.922c44099268@nixpkgs.nixlore.dev>
-In-Reply-To: <602213@nixpkgs.nixlore.dev>
-References: <602213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.cgi: 4.59 -> 5.02
+Date: Mon, 14 Dec 2026 06:28:15 +0000
+Message-ID: <588958.c7689782746@nixpkgs.nixlore.dev>
+In-Reply-To: <588958@nixpkgs.nixlore.dev>
+References: <588958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602213/commits/922c440992681e19c43d0b49701a4662af2aebc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588958#issuecomment-7689782746
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/leejo/CGI.pm/releases/tag/v4.60
-https://github.com/leejo/CGI.pm/releases/tag/v4.61
-https://github.com/leejo/CGI.pm/releases/tag/v4.62
-https://github.com/leejo/CGI.pm/releases/tag/v4.63
-https://github.com/leejo/CGI.pm/releases/tag/v4.64
-https://github.com/leejo/CGI.pm/releases/tag/v4.65
-https://github.com/leejo/CGI.pm/releases/tag/v4.66
-https://github.com/leejo/CGI.pm/releases/tag/v4.67
-https://github.com/leejo/CGI.pm/releases/tag/v4.68
-https://github.com/leejo/CGI.pm/releases/tag/4.69
-https://github.com/leejo/CGI.pm/releases/tag/v4.70
-https://github.com/leejo/CGI.pm/releases/tag/v4.71
-https://github.com/leejo/CGI.pm/releases/tag/v4.72
-
-(cherry picked from commit 430774ddc6ddc26d4c81b379de6d9fed8b160b20)
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 291408ede977..9f4864cf6333 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -4563,10 +4563,10 @@ with self;
- 
-   CGI = buildPerlPackage {
-     pname = "CGI";
--    version = "4.59";
-+    version = "4.72";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/L/LE/LEEJO/CGI-4.59.tar.gz";
--      hash = "sha256-be5LibiLEOd8lvPAjRm1hq74M7F6Ql1hiq19KMJi+Rw=";
-+      url = "mirror://cpan/authors/id/L/LE/LEEJO/CGI-4.72.tar.gz";
-+      hash = "sha256-urwcpy2xiAg6HDgS3r6IxEc7lDsffGYigc1XxYCovdk=";
-     };
-     buildInputs = [
-       TestDeep
+Successfully created backport PR for `staging-26.11`:
+- #602213
