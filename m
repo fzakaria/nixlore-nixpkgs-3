@@ -1,34 +1,27 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/incus/virtual-machine: drop qemuImage stub
-Date: Mon, 14 Dec 2026 15:26:41 +0000
-Message-ID: <602364.patch.6f3f66bea9ba@nixpkgs.nixlore.dev>
-In-Reply-To: <602364@nixpkgs.nixlore.dev>
-References: <602364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badvpn: drop
+Date: Mon, 14 Dec 2026 15:26:42 +0000
+Message-ID: <601011.c7704138047@nixpkgs.nixlore.dev>
+In-Reply-To: <601011@nixpkgs.nixlore.dev>
+References: <601011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602364/commits/6f3f66bea9ba55da4de71c760ced5ac1d6cbd0cd
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601011#issuecomment-7704138047
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/incus-virtual-machine.nix | 5 -----
- 1 file changed, 5 deletions(-)
+> Upstream abandoning their software is pattern matching?
 
-diff --git a/nixos/modules/virtualisation/incus-virtual-machine.nix b/nixos/modules/virtualisation/incus-virtual-machine.nix
-index 19a5cef45b87..51dd17ac62be 100644
---- a/nixos/modules/virtualisation/incus-virtual-machine.nix
-+++ b/nixos/modules/virtualisation/incus-virtual-machine.nix
-@@ -22,11 +22,6 @@ in
-     ../profiles/qemu-guest.nix
-   ];
- 
--  options.system.build.qemuImage = lib.mkOption {
--    default = null;
--    description = "dummy option for backwards compatibilty. Use `system.build.repartImage` instead.";
--  }; # Added 2026-11-26
--
-   config = {
-     system.build.repartImage = config.image.repart.image.overrideAttrs (previousAttrs: {
-       nativeBuildInputs = previousAttrs.nativeBuildInputs ++ [ pkgs.qemu-utils ];
+Yes. Because the question is whether the problems are acutally plausible (not in the suggested usage) and whether they would have good chances to be fixed systematically if not for abandonment (not really)
+
+> I understand the different interpretations, but this PR is exactly working towards less of a mess in mine.
+
+It is a part of work towards increasing the churn and the mess: one can evaluate software for how risky its model is (and what implementation quality looks like), but that needs change rate as low as possible.
+
+> What are you doing towards that goal?
+
+Yours is not a realistic goal given the methods, so I am not lying to users with penny wise fixes while leaving pound-worth issues without even a plausible triage framework.
+
+Your logic is «we need to do something, this is something», creating an illusion that you keep up with the treadmill which does not correspond to any security promises you have resources to make.
