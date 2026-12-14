@@ -1,39 +1,102 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "eymeric" <hatchchien@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] srtp: 2.8.1 -> 2.8.2
-Date: Tue, 17 Nov 2026 21:07:30 +0000
-Message-ID: <589637.patch.a5739799348d@nixpkgs.nixlore.dev>
-In-Reply-To: <589637@nixpkgs.nixlore.dev>
-References: <589637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liquidsfz: init at 0.4.2
+Date: Mon, 14 Dec 2026 20:16:12 +0000
+Message-ID: <602463.patch.49047131296d@nixpkgs.nixlore.dev>
+In-Reply-To: <602463@nixpkgs.nixlore.dev>
+References: <602463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589637/commits/a5739799348dd18acaca778adcb1b28cbc07275f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602463/commits/49047131296d6bacd7e561b95fbdf0e5e005f99d
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/cisco/libsrtp/compare/v2.8.1...v2.8.2
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/sr/srtp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/liquidsfz/package.nix | 76 +++++++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
+ create mode 100644 pkgs/by-name/li/liquidsfz/package.nix
 
-diff --git a/pkgs/by-name/sr/srtp/package.nix b/pkgs/by-name/sr/srtp/package.nix
-index e917d7b948ca..fb447a55b1d4 100644
---- a/pkgs/by-name/sr/srtp/package.nix
-+++ b/pkgs/by-name/sr/srtp/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libsrtp";
--  version = "2.8.1";
-+  version = "2.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "cisco";
-     repo = "libsrtp";
-     rev = "v${version}";
--    sha256 = "sha256-kLuz3gPVDhm1fzcrXL4xky+hrTprJbcxgQCyb4nVThQ=";
-+    sha256 = "sha256-d4PMMtIMd5mRuJs60OyY5Rlf2DYYjLP+ZyjBmoygzYU=";
-   };
- 
-   outputs = [
+diff --git a/pkgs/by-name/li/liquidsfz/package.nix b/pkgs/by-name/li/liquidsfz/package.nix
+new file mode 100644
+index 000000000000..cd9074dac4d2
+--- /dev/null
++++ b/pkgs/by-name/li/liquidsfz/package.nix
+@@ -0,0 +1,76 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  pkg-config,
++  xz,
++  libsndfile,
++  libjack2,
++  readline,
++  lv2,
++  libGL,
++  libx11,
++  libxext,
++  libxrandr,
++  libxcursor,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "liquidsfz";
++  version = "0.4.2";
++
++  src = fetchFromGitHub {
++    owner = "swesterfeld";
++    repo = "liquidsfz";
++    tag = finalAttrs.version;
++    fetchSubmodules = true;
++    hash = "sha256-5fBz4qM1YfH34/sYGiluV2KeCMdi4zjlPwNAajnD+Zw=";
++  };
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    xz
++  ];
++
++  buildInputs = [
++    libsndfile
++    libjack2
++    readline
++    lv2
++    libGL
++    libx11
++    libxext
++    libxrandr
++    libxcursor
++  ];
++
++  # upstream defaults to a static-only library
++  configureFlags = [
++    "--enable-shared"
++    "--disable-static"
++  ];
++
++  strictDeps = true;
++  __structuredAttrs = true;
++  enableParallelBuilding = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Sampler library and JACK/LV2 sampler for the SFZ format";
++    homepage = "https://github.com/swesterfeld/liquidsfz";
++    changelog = "https://github.com/swesterfeld/liquidsfz/blob/${finalAttrs.src.tag}/NEWS";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ eymeric ];
++    mainProgram = "liquidsfz";
++    platforms = lib.platforms.linux;
++  };
++})
