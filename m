@@ -1,29 +1,30 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-cpp: 2.44.0 -> 3.6.0
-Date: Mon, 14 Dec 2026 13:21:20 +0000
-Message-ID: <492506.rc4913604682@nixpkgs.nixlore.dev>
-In-Reply-To: <492506.rc4900290343@nixpkgs.nixlore.dev>
-References: <492506@nixpkgs.nixlore.dev> <492506.rc4900290343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextflow: 26.10.7 -> 26.10.8
+Date: Mon, 14 Dec 2026 13:21:26 +0000
+Message-ID: <601976.c7700296042@nixpkgs.nixlore.dev>
+In-Reply-To: <601976@nixpkgs.nixlore.dev>
+References: <601976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492506#discussion_r4913604682
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601976#issuecomment-7700296042
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/google-cloud-cpp/package.nix b/pkgs/by-name/go/google-cloud-cpp/package.nix
-> @@ -74,14 +61,19 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    abseil-cpp
->      crc32c
->      (curl.override { inherit openssl; })
->      grpc
-> +    gtest
+@David-Moody wants to merge this PR.
 
-gtest is here because google-cloud-cpp installs and exports its mock target: https://github.com/googleapis/google-cloud-cpp/blob/v3.14.2/google/cloud/google_cloud_cpp_common.cmake#L288-L290
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: David-Moody is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: David-Moody is a maintainer of all touched packages on the master branch.
 
-gbenchmark is in `buildInputs` because we always build the tests and benchmarks, even when `doCheck = false;`. We do that to catch compile / link errors.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
