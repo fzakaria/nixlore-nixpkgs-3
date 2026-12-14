@@ -1,38 +1,50 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchPnpmCache: init
-Date: Tue, 22 Dec 2026 23:30:33 +0000
-Message-ID: <531657.r6464208817@nixpkgs.nixlore.dev>
-In-Reply-To: <531657@nixpkgs.nixlore.dev>
-References: <531657@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] phosh: add many new programs
+Date: Mon, 14 Dec 2026 21:28:51 +0000
+Message-ID: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#pullrequestreview-6464208817
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214212851.s2BKa7-cHAWDSE_K_mtin9AEjQR-CdG7p9xNmSipcw8@z>
 
-I moved immich to `fetchPnpmCache` to test it, and it seems to have built, but there are some possibly concerning warnings:
-- `.../node_modules/better-sqlite3 install: prebuild-install warn install tunneling socket could not be established, cause=connect ENETUNREACH 0.0.163.89:80 - Local (0.0.0.0:0)` (is mitm-proxy affecting other programs?)
-- ```
-	immich> Error: ERR_PNPM_FETCH_404
-	immich>
-	immich>   x installing dependencies
-	immich>   `-> Failed to resolve dependency tree: GET https://registry.npmjs.org/
-	immich>       @biomejs%2Fbiome: Not Found - 404
-	immich>   help: @biomejs/biome is not in the npm registry, or you have no permission
-	immich>         to fetch it.
-	immich>
-	immich>         No authorization header was set for the request.
-  ```
+## Things done
 
-This happened during the install phase, probably due to sharp? Anyway, this is for immich v3. The latest `master` already has immich v4, which probably won't have these warnings, but probably something that warrants a bit more investigation.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Good news tho: I updated pnpm 12, and immich/vencord/vesktop still built fine! So at least that's an improvement over the existing tooling.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-What do you think are the main blockers for this to be merged? I feel like this is the best approach we have at the moment, especially considering how fast upstream changes things. The registries should be pretty stable, so I don't see many ways this approach could fail in the future. It is also the approach taken with `prefetch-npm-deps`.
-
-Are there any metadata endpoints that we don't cover with pnpm-mirror that we should? It might bloat the FOD now, but maybe save some headaches in the future.
-I don't think we cache any [packuments](https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md#getpackage) right now. I know npm is using these endpoints now, but I guess pnpm is not? Regardless, we should look at the `prefetch-npm-deps` tooling, it seems very similar to what we want (can we reuse it?).
+GitHub: https://github.com/NixOS/nixpkgs/pull/602501
+base-commit: 9d9e3a53ff82af94144e9df70167a70d42421063
