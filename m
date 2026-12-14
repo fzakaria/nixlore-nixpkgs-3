@@ -1,48 +1,52 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libnxml: set passthru.tests.pkg-config
-Date: Mon, 14 Dec 2026 23:02:24 +0000
-Message-ID: <602543.patch.dd34bc4d8799@nixpkgs.nixlore.dev>
-In-Reply-To: <602543@nixpkgs.nixlore.dev>
-References: <602543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libnxml: set __structuredAttrs, strictDeps, passthru.tests.pkg-config
+Date: Mon, 14 Dec 2026 23:02:22 +0000
+Message-ID: <602543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602543/commits/dd34bc4d8799a46ec6985773fa37cc866d20f6c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602543
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214230222.bUEt7I2a4xsJy82pJFifZ8xUITP3aXbCPhi_qp11U2k@z>
+
+No change in CA hash of the output.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/li/libnxml/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/by-name/li/libnxml/package.nix b/pkgs/by-name/li/libnxml/package.nix
-index efc7f9782d72..85149bace9a4 100644
---- a/pkgs/by-name/li/libnxml/package.nix
-+++ b/pkgs/by-name/li/libnxml/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   autoreconfHook,
-   curl,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -23,11 +24,17 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [ curl ];
- 
-+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
-+    package = finalAttrs.finalPackage;
-+    versionCheck = true;
-+  };
-+
-   meta = {
-     homepage = "https://github.com/bakulf/libnxml";
-     description = "C library for parsing, writing and creating XML 1.0 and 1.1 files or streams";
-     license = lib.licenses.lgpl2;
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ sigmanificient ];
-+    pkgConfigModules = [ "nxml" ];
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/602543
+base-commit: 8be9c46862499905f4fc1c296ab9cc101be976bc
