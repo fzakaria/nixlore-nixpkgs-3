@@ -1,61 +1,54 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "m1m3-50" <m1m3-50@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipxe: enable structuredAttrs
-Date: Sun, 27 Dec 2026 12:28:49 +0000
-Message-ID: <607780.c8120320962@nixpkgs.nixlore.dev>
-In-Reply-To: <607780@nixpkgs.nixlore.dev>
-References: <607780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nimbra: init at 0.1.87
+Date: Mon, 14 Dec 2026 13:30:54 +0000
+Message-ID: <602322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607780#issuecomment-8120320962
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602322
+X-GitHub-Login: m1m3-50
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214133054.ILnYVrNY4rfpA6gWtEOkmE_yxEvmAeF77ny6ABrgYEI@z>
 
-## `nixpkgs-review` result
+Adding [Nimbra](https://github.com/nimbra-mail/desktop).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Blazing fast mail. No bloat. A native email client written in Rust.
 
-Command: `nixpkgs-review pr 607780`
-Commit: `edc3f88d4d3dd2948f43ae67b543c3e2e02549bf`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 35 packages built:
-
-- ipxe
-- kraft
-- appvm
-- collectd
-- libvirt
-- libvirt-dbus
-- libvirt-glib
-- libvmi
-- mgmt
-- librenms
-- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
-- libguestfs (python314Packages.guestfs)
-- gnome-boxes
-- perlPackages.SysVirt (perl5Packages.SysVirt)
-- field-monitor
-- prometheus-libvirt-exporter
-- podman-bootc
-- python314Packages.libvirt-python
-- xen (python314Packages.xen)
-- minikube
-- ocamlPackages.oxenstored (ocamlPackages_latest.oxenstored)
-- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
-- rubyPackages_4_0.ruby-libvirt
-- python315Packages.libvirt-python
-- python315Packages.guestfs
-- virt-top
-- python315Packages.xen
-- virt-viewer
-- vagrant
-- xen-guest-agent
-- diffoscope
-- qemu_xen
-- virt-manager
-- virt-v2v
-- virtnbdbackup
+GitHub: https://github.com/NixOS/nixpkgs/pull/602322
+base-commit: 7939755f4222b42829c03064976a3498e77ea718
