@@ -1,39 +1,15 @@
-From: "as3ii" <as3ii@users.noreply.github.com>
+From: "nilathedragon" <nilathedragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searxng: 0-unstable-2026-10-25 -> 0-unstable-2026-12-12
-Date: Mon, 14 Dec 2026 15:17:41 +0000
-Message-ID: <601973.c7703862476@nixpkgs.nixlore.dev>
-In-Reply-To: <601973@nixpkgs.nixlore.dev>
-References: <601973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxyman: 26.3.0 -> 26.4.0
+Date: Mon, 14 Dec 2026 15:17:43 +0000
+Message-ID: <601955.c7703863250@nixpkgs.nixlore.dev>
+In-Reply-To: <601955@nixpkgs.nixlore.dev>
+References: <601955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601973#issuecomment-7703862476
-X-GitHub-Login: as3ii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601955#issuecomment-7703863250
+X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 601973 --tests`
-Commit: `6269564be6c9ddd8ee695d7054985a57104de469`
-
----
-### `x86_64-linux`
-
-  ✅ 2 tests built:
-
-- searxng.tests.searxng.fancy
-- searxng.tests.searxng.basic
-
-  ✅ 1 package built:
-
-- searxng
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- searxng
+@NixOS/nixpkgs-merge-bot merge
