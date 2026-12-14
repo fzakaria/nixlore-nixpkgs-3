@@ -1,28 +1,14 @@
-From: "NullString1" <NullString1@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plasticity: fix startup crash on 26.2.x
-Date: Mon, 14 Dec 2026 12:20:26 +0000
-Message-ID: <602300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prek: install agent skill
+Date: Mon, 14 Dec 2026 12:26:37 +0000
+Message-ID: <602303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602300
-X-GitHub-Login: NullString1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602303
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214122026.jL0JOI1dm_S8GuqIWW-HW6uoQzGs6C1RweOnexX9toU@z>
-
-Fixes two startup issues in `plasticity` 26.2.x:
-
-1. **Renderer crash (`Render process gone { reason: 'crashed', exitCode: 139 }`):**
-   `lib/Plasticity/resources/app.asar.unpacked/.webpack/renderer/pk.node` appears to verify its own on-disk integrity at startup (it `mmap`s the entire file read-only and immediately faults with `SIGSEGV` if modified). Running `autoPatchelfHook` over it modifies its ELF headers (appending a `LOAD` segment for `.dynsym`/`.dynstr`), triggering the crash.
-   - Disable automatic `autoPatchelf` (`dontAutoPatchelf = true`) and stripping (`dontStrip = true`), temporarily move `pk.node` aside while running `autoPatchelf -- "$out"` in `postFixup`, and supply its runtime library paths (`stdenv.cc.cc` lib + the `renderer` directory) via `LD_LIBRARY_PATH` in `gappsWrapperArgs`.
-
-2. **GPU process EGL error (`Could not dlopen native EGL: libEGL.so.1`):**
-   `libGLESv2.so` (ANGLE) fails to `dlopen("libEGL.so.1")` because `DT_RUNPATH` on the main `Plasticity` binary is not transitive to `dlopen()` calls from shared libraries.
-   - Include `libglvnd` in the `LD_LIBRARY_PATH` wrapper prefix.
-
-
-Issue and fix diagnosed with assistance from Gemini Neon, all changes were hand reviewed and tested afterwards.
 
 ## Things done
 
@@ -59,5 +45,5 @@ Issue and fix diagnosed with assistance from Gemini Neon, all changes were hand 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602300
+GitHub: https://github.com/NixOS/nixpkgs/pull/602303
 base-commit: ee9d51d434db05015d2333fff7bfbae0eeea2926
