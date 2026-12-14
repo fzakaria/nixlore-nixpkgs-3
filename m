@@ -1,31 +1,15 @@
-From: "kholdrex" <kholdrex@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Python3 packages.langdetect rs init
-Date: Sun, 27 Dec 2026 16:38:19 +0000
-Message-ID: <608126@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] phosh: fixes & new programs
+Date: Mon, 14 Dec 2026 21:28:51 +0000
+Message-ID: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608126
-X-GitHub-Login: kholdrex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227163819.J-IXIuOq4PoozikKTn0fS9kBdnOxOWxevrZQ-_RcmKI@z>
-
-I'm the author of [langdetect-rs](https://github.com/SyntaxSpirits/langdetect-rs), a Rust port of langdetect with Python bindings.
-
-This PR adds it to nixpkgs and enables unstructured's test_lang.py, which was disabled because langdetect-rs wasn't packaged.
-
-Previously in `disabledTestPaths`:
-
-    # need langdetect-rs, which is not packaged
-    "test_unstructured/partition/common/test_lang.py"
-
-Tested on aarch64-linux only:
-
-- `langdetect-rs`: 132 passed, 1 skipped
-- `unstructured` (`test_lang.py`): 69 passed
-
-Commits: Claude Code (claude-opus-5-5)
+Message-ID: <20261214212851.jx2gUmu62voe0qZ2IgU030nIPKM_iGut-VOAfXniRx8@z>
 
 ## Things done
 
@@ -36,8 +20,8 @@ Commits: Claude Code (claude-opus-5-5)
   - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -62,5 +46,5 @@ Commits: Claude Code (claude-opus-5-5)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608126
-base-commit: 4810bffb9c1511f873ad401ffa60f96fd567b3bc
+GitHub: https://github.com/NixOS/nixpkgs/pull/602501
+base-commit: ed20ecc924756b934e27fb0b109f74a02e9a1876
