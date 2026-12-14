@@ -1,30 +1,15 @@
-From: "ac273043" <antoine.choquet@cea.fr>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix(doc): wrong url in the manual header to redirect to nixpkgs
-Date: Mon, 14 Dec 2026 12:55:06 +0000
-Message-ID: <602313.patch.8f7bfeea82fb@nixpkgs.nixlore.dev>
-In-Reply-To: <602313@nixpkgs.nixlore.dev>
-References: <602313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] send-lxmf: init at 0-unstable-2026-05-15
+Date: Mon, 14 Dec 2026 12:55:31 +0000
+Message-ID: <532330.closed.1797252931@nixpkgs.nixlore.dev>
+In-Reply-To: <532330@nixpkgs.nixlore.dev>
+References: <532330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602313/commits/8f7bfeea82fbf2883426367ddff5866e1e378f84
-X-GitHub-Login: achoqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532330
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/header.html | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/doc/manual/header.html b/nixos/doc/manual/header.html
-index d306c46848c4..3705962cace8 100644
---- a/nixos/doc/manual/header.html
-+++ b/nixos/doc/manual/header.html
-@@ -1,6 +1,6 @@
- <div class="manual-header">
-     <nav class="manual-header--tabs">
--        <a class="manual-header--tab" href="https://nixos.org/manual/nixos/stable/">Nixpkgs</a>
-+        <a class="manual-header--tab" href="https://nixos.org/manual/nixpkgs/stable/">Nixpkgs</a>
-         <a class="manual-header--tab manual-header--tab-active" href="#">NixOS</a>
-     </nav>
-     <span class="manual-header--title">NixOS Manual</span>
+Closed without merging.
