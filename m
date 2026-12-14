@@ -1,108 +1,56 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos:/river: init module
-Date: Mon, 14 Dec 2026 04:57:53 +0000
-Message-ID: <602184.patch.183ae891e22e@nixpkgs.nixlore.dev>
-In-Reply-To: <602184@nixpkgs.nixlore.dev>
-References: <602184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/river: init; nixos/river-classic: river -> river-classic
+Date: Mon, 14 Dec 2026 04:57:51 +0000
+Message-ID: <602184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602184/commits/183ae891e22e3467992a7bbbe1522b2f890fe010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602184
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214045751.MALOnWy5ktEf92lVeTg-Dvo4fSfL93N_87wGUwR4vEs@z>
+
+Since rill got merged into nixpkgs in #575637 and the other PR adding a river module #550395 was closed, I thought I might try my hand at making my nixos module for river.
+
+The goal is to have a single nixos module for the river compositor and allow configuring the module to launch [a river compatible window manager](https://codeberg.org/river/wiki/src/branch/main/pages/wm-list.md).
+
+This means any river compatible WM doesn't need its own module.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- nixos/modules/programs/wayland/river.nix | 83 ++++++++++++++++++++++++
- 1 file changed, 83 insertions(+)
- create mode 100644 nixos/modules/programs/wayland/river.nix
-
-diff --git a/nixos/modules/programs/wayland/river.nix b/nixos/modules/programs/wayland/river.nix
-new file mode 100644
-index 000000000000..26cb71c72bd9
---- /dev/null
-+++ b/nixos/modules/programs/wayland/river.nix
-@@ -0,0 +1,83 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.programs.river;
-+
-+  # TODO: iirc river has its own config for launching the window manager. Maybe explore using that instead...?
-+
-+  riverInit = pkgs.writeShellScript "river-init" ''
-+    # Inside this script we have already setup our wayland environment
-+    # ie: WAYLAND_DISPLAY = 1
-+
-+    # Updates the activation environment with the system variables that
-+    # were presumably set by river
-+    # https://dbus.freedesktop.org/doc/dbus-update-activation-environment.1.html
-+    ${lib.getExe' pkgs.dbus "dbus-update-activation-environment"} --systemd \
-+      WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
-+
-+    exec ${lib.getExe cfg.windowManager}
-+  '';
-+
-+  riverSession =
-+    pkgs.writeTextFile {
-+      name = "river-session";
-+      destination = "/share/wayland-sessions/river.desktop";
-+      text = ''
-+        [Desktop Entry]
-+        Name=River
-+        Comment=Non-monolithic Wayland compositor
-+        Exec=${lib.getExe cfg.package} -c ${riverInit}
-+        Type=Application
-+        DesktopNames=river
-+      '';
-+    }
-+    // {
-+      providedSessions = [ "river" ];
-+    };
-+in
-+{
-+  options.programs.river = {
-+    enable = lib.mkEnableOption "River, a non-monolithic Wayland compositor";
-+
-+    package = lib.mkPackageOption pkgs "river" { };
-+
-+    # TODO: verify an error is raised if no window manager is provided
-+    windowManager = lib.mkOption {
-+      type = lib.types.package;
-+      example = lib.literalExpression "pkgs.rill";
-+      description = ''
-+        Window manager to launch alongside River.
-+      '';
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable (
-+    lib.mkMerge [
-+      {
-+        environment.systemPackages = [
-+          cfg.package
-+          cfg.windowManager
-+        ];
-+
-+        services.displayManager.sessionPackages = [ riverSession ];
-+
-+        xdg.portal.config.river = {
-+          default = lib.mkDefault [ "gtk" ];
-+          "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
-+          "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
-+        };
-+      }
-+
-+      (import ./wayland-session.nix {
-+        inherit lib pkgs;
-+      })
-+    ]
-+  );
-+
-+  meta.maintainers = with lib.maintainers; [ evanwporter ];
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/602184
+base-commit: f56b7191d809249788d7f197f635b2526b860bca
