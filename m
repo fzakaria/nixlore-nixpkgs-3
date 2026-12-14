@@ -1,48 +1,29 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.50.2
-Date: Mon, 14 Dec 2026 13:06:19 +0000
-Message-ID: <584562.c7699875562@nixpkgs.nixlore.dev>
-In-Reply-To: <584562@nixpkgs.nixlore.dev>
-References: <584562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: 9.12.5-rc4 -> 9.12.5
+Date: Mon, 14 Dec 2026 13:06:53 +0000
+Message-ID: <602258.rc4913422998@nixpkgs.nixlore.dev>
+In-Reply-To: <602258.patch.089b568fa83f@nixpkgs.nixlore.dev>
+References: <602258@nixpkgs.nixlore.dev> <602258.patch.089b568fa83f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562#issuecomment-7699875562
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602258#discussion_r4913422998
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/ghc/9.12.5.nix b/pkgs/development/compilers/ghc/9.12.5.nix
+> @@ -1,5 +1,5 @@
+>  import ./common-hadrian.nix {
+> -  version = "9.12.4.20261102";
+> -  url = "https://downloads.haskell.org/~ghc/9.12.5-rc4/ghc-9.12.4.20261102-src.tar.gz";
+> -  sha256 = "sha256-niaQvDc3SV+rjC0vZQ7zCzhS8XtjWcausVimopPjEeA";
+> +  version = "9.12.5";
+> +  url = "https://downloads.haskell.org/~ghc/9.12.5/ghc-9.12.5-src.tar.gz";
+> +  sha256 = "sha256-BuS9s7HvCGbdG7EdbOVxLaHA9UDKf2HRYXBElxxFOcM=";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+URL is determined automatically, but defaults to `.tar.xz` for historical reasons (?).
 
-Command: `nixpkgs-review pr 584562`
-Commit: [`f01971d5b12fa1b43179ce3341bc873e79cd1b2c`](https://github.com/NixOS/nixpkgs/commit/f01971d5b12fa1b43179ce3341bc873e79cd1b2c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f01971d5b12fa1b43179ce3341bc873e79cd1b2c..pull/584562/head))
-Merge: [`0cc6e4bef415fdceee132bce75114e87ac245207`](https://github.com/NixOS/nixpkgs/commit/0cc6e4bef415fdceee132bce75114e87ac245207)
-
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/49280271555/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ladybird
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ladybird
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- ladybird
+```suggestion
+  sha256 = "22862dae9706c1383a4a91a5c1e2e2b00deadea61faaeb84cd199b43177ecc5b";
+```
