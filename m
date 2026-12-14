@@ -1,27 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add new platforms
-Date: Mon, 14 Dec 2026 23:25:21 +0000
-Message-ID: <602133.r6341487036@nixpkgs.nixlore.dev>
-In-Reply-To: <602133@nixpkgs.nixlore.dev>
-References: <602133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libnxml: set __structuredAttrs, strictDeps, passthru.tests.pkg-config
+Date: Mon, 14 Dec 2026 23:27:03 +0000
+Message-ID: <602543.merged.1797290823@nixpkgs.nixlore.dev>
+In-Reply-To: <602543@nixpkgs.nixlore.dev>
+References: <602543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#pullrequestreview-6341487036
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602543
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I'm glad to see support for RISC-V added here. 
-
-I'm a bit unclear over whether all 27 targets meet the bar for new packages, as described in https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package :
-
-> How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small.
-
-OP-TEE is already pretty niche (that I'm in!), do we know of many nixpkgs users of OP-TEE on automotive targets?
-
-I think we can rely on users organically adding these targets as they need them.
-
-The qemu targets are nice for testing.
+Merged into master as fd8bbddbb962a45fbe7e85b05bd275eb5b1a1d66.
