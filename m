@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qovery-cli: 1.189.4 -> 1.190.0
-Date: Mon, 14 Dec 2026 19:33:59 +0000
-Message-ID: <602437.patch.6e2f93253f7f@nixpkgs.nixlore.dev>
-In-Reply-To: <602437@nixpkgs.nixlore.dev>
-References: <602437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextpnr-openxc7: init at 1.0.0
+Date: Mon, 14 Dec 2026 19:32:16 +0000
+Message-ID: <602435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602437/commits/6e2f93253f7f8e699b029426f13daf31aeeb6a76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602435
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214193216.725CZ14UM_0lNq85hr_n365jgi1kmOlpA-XpUoUOj0Y@z>
+
+superseeds #601944
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+CC: @RCoeurjoly (not sure if you want to co-maintain this?)
 
 ---
- pkgs/by-name/qo/qovery-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/qo/qovery-cli/package.nix b/pkgs/by-name/qo/qovery-cli/package.nix
-index 88d72a84de1c..1b888eb7506a 100644
---- a/pkgs/by-name/qo/qovery-cli/package.nix
-+++ b/pkgs/by-name/qo/qovery-cli/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "qovery-cli";
--  version = "1.189.4";
-+  version = "1.190.0";
- 
-   src = fetchFromGitHub {
-     owner = "Qovery";
-     repo = "qovery-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rx54+EGYFzpsjdW9yOFfR++bkTHfW0I+3RwVZTXO6aU=";
-+    hash = "sha256-gzLuRz/S/TgGlPRRPrRoPAlLj07uNt2SGbn0DFLCOhY=";
-   };
- 
--  vendorHash = "sha256-N+LGNeqo0rEa+XHO8lDU+t5b9gbQg60xVga8kBn3Yw4=";
-+  vendorHash = "sha256-DKVmWARwAAYQHRrN/sOqW4jEUNwMHiJanai+OR8LaEc=";
- 
-   env.CGO_ENABLED = 0;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/602435
+base-commit: a89d869742d917183653ced676c75be1fc01e0ca
