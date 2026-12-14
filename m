@@ -1,10 +1,12 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stylua: 2.6.0 -> 2.7.0
-Date: Mon, 14 Dec 2026 08:40:57 +0000
-Message-ID: <602238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stylua: 2.6.0 -> 2.7.0
+Date: Mon, 14 Dec 2026 08:40:58 +0000
+Message-ID: <602238.patch.a16886c9682b@nixpkgs.nixlore.dev>
+In-Reply-To: <602238@nixpkgs.nixlore.dev>
+References: <602238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602238/commits/a16886c9682b753842b7fbb4b24783cf3f9348b6
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,31 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/johnnymorganz/stylua/compare/v2.6.0...v2.7.0
 
 Changelog: https://github.com/johnnymorganz/stylua/blob/v2.7.0/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602238
-base-commit: 4a5eebe10a33d62027835b46d5323c62e2b3e063
+ pkgs/by-name/st/stylua/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/st/stylua/package.nix b/pkgs/by-name/st/stylua/package.nix
+index b36d8f1dfd5d..5c81e06f22b2 100644
+--- a/pkgs/by-name/st/stylua/package.nix
++++ b/pkgs/by-name/st/stylua/package.nix
+@@ -14,16 +14,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "stylua";
+-  version = "2.6.0";
++  version = "2.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "johnnymorganz";
+     repo = "stylua";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-kaJXpW3dGICg1S180OY9eqHwVZUfvhMdV2yYwEWdSdI=";
++    sha256 = "sha256-3rmNzAcA0OMAZcG3LfGuzucf8pv5FpXLX+dKGDPbv4Q=";
+   };
+ 
+-  cargoHash = "sha256-zHPzpbBKCcZt3M5hdJYurdbmcAs7KMm5k59GNJ6U3cA=";
++  cargoHash = "sha256-Z9jAagJbPxJwKcRX6JV6gDh9QwYbt35SK7YxjKZqzpc=";
+ 
+   # remove cargo config so it can find the linker on aarch64-unknown-linux-gnu
+   postPatch = ''
