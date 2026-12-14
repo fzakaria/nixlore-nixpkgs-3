@@ -1,31 +1,28 @@
-From: "m1m3-50" <m1m3-50@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nimbra: init at 0.1.62
-Date: Mon, 14 Dec 2026 13:30:54 +0000
-Message-ID: <602322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zigbee2mqtt: support multiple instances
+Date: Mon, 14 Dec 2026 15:10:02 +0000
+Message-ID: <602356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602322
-X-GitHub-Login: m1m3-50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602356
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214133054.Q3Y06CxSzrMUrm1xR_m2dLHYnfOjj9yBZaU1m36O_5M@z>
 
-Adding [Nimbra](https://github.com/nimbra-mail/desktop).
-
-Blazing fast mail. No bloat. A native email client written in Rust.
+Adds multi-instance support to `services.zigbee2mqtt`, for users who have more than one zigbee coordinator.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +47,5 @@ Blazing fast mail. No bloat. A native email client written in Rust.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602322
-base-commit: 078e123e692a1670fd8e1869e1c7291a36052ff3
+GitHub: https://github.com/NixOS/nixpkgs/pull/602356
+base-commit: 10d9b3cf9a8a186caaa54e1e9dd7f1fa803ec9b9
