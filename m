@@ -1,35 +1,29 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xone: use in-tree xpad instead of xpad-noone
-Date: Sun, 27 Dec 2026 13:31:01 +0000
-Message-ID: <608048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] llvmPackages_git: 24.0.0-unstable-2026-12-06 -> 24.0.0-unstable-2026-12-20
+Date: Mon, 14 Dec 2026 03:33:57 +0000
+Message-ID: <602172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/608048
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602172
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261227133101.xEqWt5qn_9KYuCmD7XRhEbDETuhh1ERdh-yLws3kfrU@z>
-
-xpad-noone was enabled for xone to workaround xone blacklisting the mainline `xpad` driver: https://github.com/NixOS/nixpkgs/pull/396794.
-
-xone now doesn't blacklist xpad, and so no longer recommends xpad-noone: https://github.com/dlundqvist/xone/pull/289.
-
-This removes an extra kernel module (security + packaging benefit), and allows users to benefit from the mainline Linux kernel.
+Message-ID: <20261214033357.tUgSgyYhXI3cBN0PyyD1BA38OzIj0CtWlM3-0BI6A70@z>
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -52,5 +46,5 @@ This removes an extra kernel module (security + packaging benefit), and allows u
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/608048
-base-commit: 08ac72cbed1a9c80793a85c0cc28c4596ef1896a
+GitHub: https://github.com/NixOS/nixpkgs/pull/602172
+base-commit: 114d9dd88ce1124dfb2c7a01305d52609e393b50
