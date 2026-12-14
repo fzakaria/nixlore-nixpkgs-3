@@ -1,18 +1,21 @@
-From: "firelilith" <firelilith@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rusty-path-of-building: 0.3.6 -> 0.3.7
-Date: Mon, 14 Dec 2026 15:00:59 +0000
-Message-ID: <602351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zigbee2mqtt: support multiple instances
+Date: Mon, 14 Dec 2026 15:10:02 +0000
+Message-ID: <602356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602351
-X-GitHub-Login: firelilith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602356
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214150059.ziZY-A8zludELY-Zp7MJV36PZB5Vg09rtACxAHuxZtw@z>
+Message-ID: <20261214151002.ULYAxL_DRdGp482Y86_szctGthW7WMATOcRNQJPnQqE@z>
 
-Changelog:
-https://github.com/meehl/rusty-path-of-building/releases/tag/v0.3.7
+Adds multi-instance support to `services.zigbee2mqtt`, for users who have more than one zigbee coordinator.
+
+The alternative would have been to define another systemd instance from scratch, without all the structure/checks/hardening of the official one.
+
+Assisted-by: OpenCode Muse Ember 1.1 Free
 
 ## Things done
 
@@ -23,16 +26,16 @@ https://github.com/meehl/rusty-path-of-building/releases/tag/v0.3.7
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+  - [x] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -49,5 +52,5 @@ https://github.com/meehl/rusty-path-of-building/releases/tag/v0.3.7
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602351
+GitHub: https://github.com/NixOS/nixpkgs/pull/602356
 base-commit: ab099c96daef4e8da02084d45a13f89c5cd65d4b
