@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "KanagawaMarcos" <KanagawaMarcos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngtcp2: fix build on netbsd
-Date: Mon, 14 Dec 2026 15:28:38 +0000
-Message-ID: <598440.merged.1797262118@nixpkgs.nixlore.dev>
-In-Reply-To: <598440@nixpkgs.nixlore.dev>
-References: <598440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rayforge: 1.11.2 -> 1.14.0
+Date: Mon, 14 Dec 2026 15:29:33 +0000
+Message-ID: <587263.c7704227918@nixpkgs.nixlore.dev>
+In-Reply-To: <587263@nixpkgs.nixlore.dev>
+References: <587263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598440
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587263#issuecomment-7704227918
+X-GitHub-Login: KanagawaMarcos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1153078f82d71625d80fc103a0ca157500ba5417.
+Thanks for the heads-up! Bumped to 1.14.0 (with ruida-pa 0.24.0 and raydriver 1.3.2, as 1.14.0 pins them) and rebased onto master. 1.15.0 is still in beta, so I'll follow up once it's released.
