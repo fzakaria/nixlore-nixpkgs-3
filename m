@@ -1,26 +1,59 @@
-From: "cbaconnier" <cbaconnier@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] filen-desktop: 3.0.53 -> 3.0.55, fix runtime issues
-Date: Mon, 14 Dec 2026 10:25:28 +0000
-Message-ID: <599058.c7695432786@nixpkgs.nixlore.dev>
-In-Reply-To: <599058@nixpkgs.nixlore.dev>
-References: <599058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.waveform: 1.8.1 -> 1.9.1
+Date: Mon, 14 Dec 2026 10:31:17 +0000
+Message-ID: <602196.r6328800786@nixpkgs.nixlore.dev>
+In-Reply-To: <602196@nixpkgs.nixlore.dev>
+References: <602196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599058#issuecomment-7695432786
-X-GitHub-Login: cbaconnier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602196#pullrequestreview-6328800786
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214102528.jO3JpCeNziGTxGe-41Wfu7kxpLKRW76zM1qcaXwbDjg@z>
 
-Thanks!
-Tested on NixOS (x86_64-linux), works for me.
+Changes requested.
 
-3.0.55 also fixes a sync worker crash I had with 3.0.53, which blocked my syncs.
+LGTM, but we can also enable on aarch64 and drop postFixup with those changes:
+Tested on aarch64-linux and it produces the same layout and loads.
+
+```diff
+--- a/pkgs/applications/video/obs-studio/plugins/waveform/package.nix
++++ b/pkgs/applications/video/obs-studio/plugins/waveform/package.nix
+@@ -29,18 +29,16 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+   ];
+ 
+-  postFixup = ''
+-    mkdir -p $out/lib $out/share/obs/obs-plugins
+-    mv $out/${finalAttrs.pname}/bin/64bit $out/lib/obs-plugins
+-    mv $out/${finalAttrs.pname}/data $out/share/obs/obs-plugins/${finalAttrs.pname}
+-    rm -rf $out/${finalAttrs.pname}
+-  '';
+-
+   buildInputs = [
+     obs-studio
+     fftwFloat
+   ];
+ 
++  cmakeFlags = [
++    (lib.cmakeBool "PACKAGED_INSTALL" true)
++    (lib.cmakeBool "ENABLE_X86_SIMD" stdenv.hostPlatform.isx86_64)
++  ];
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+@@ -51,7 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
+       mistyttm
+     ];
+     license = lib.licenses.gpl3;
+-    # Hard coded x86_64 support
+-    platforms = [ "x86_64-linux" ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
+   };
+ })
 ```
-ENOTDIR: not a directory, lstat '[redacted]/.filen.trash.local/<uuid>/<uuid>''
-    at lstatSync (node:fs:1770:25)
-    at #onFolderEvent (node:internal/fs/recursive_watch:268:21)
-Worker exited with code 1.
-```
-Fixed upstream by https://github.com/FilenCloudDienste/filen-desktop/commit/86398f648510fff0f73d5361ead1dd70f7704591
