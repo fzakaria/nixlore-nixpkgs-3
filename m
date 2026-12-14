@@ -1,47 +1,30 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: only build mailpit and sendmail
-Date: Mon, 14 Dec 2026 07:29:27 +0000
-Message-ID: <602201.c7691030538@nixpkgs.nixlore.dev>
-In-Reply-To: <602201@nixpkgs.nixlore.dev>
-References: <602201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _010editor: 17.0.1 -> 17.0.3
+Date: Mon, 14 Dec 2026 07:29:55 +0000
+Message-ID: <592320.c7691040453@nixpkgs.nixlore.dev>
+In-Reply-To: <592320@nixpkgs.nixlore.dev>
+References: <592320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602201#issuecomment-7691030538
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592320#issuecomment-7691040453
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@eljamm wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f69e9dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/f69e9dd3a835f490ecfe1c2a41b936d5c637113c))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: eljamm is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 602201 -a mailpit.tests`
-Commit: [`e88b2c0be804dd92cb316749ddfba332606a116f`](https://github.com/NixOS/nixpkgs/commit/e88b2c0be804dd92cb316749ddfba332606a116f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e88b2c0be804dd92cb316749ddfba332606a116f..pull/602201/head))
-Merge: [`8585c7c28340522c5f7b4816cf527eb760add891`](https://github.com/NixOS/nixpkgs/commit/8585c7c28340522c5f7b4816cf527eb760add891)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/49234821498/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 tests built:
-
-- mailpit.tests.version
-- mailpit.tests.mailpit
-
-  :white_check_mark: 1 package built:
-
-- mailpit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 tests built:
-
-- mailpit.tests.version
-- mailpit.tests.mailpit
-
-  :white_check_mark: 1 package built:
-
-- mailpit
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
