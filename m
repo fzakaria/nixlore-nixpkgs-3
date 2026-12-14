@@ -1,60 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.wand: 0.7.3 -> 0.7.4
-Date: Mon, 14 Dec 2026 23:38:22 +0000
-Message-ID: <602567.patch.800027383d99@nixpkgs.nixlore.dev>
-In-Reply-To: <602567@nixpkgs.nixlore.dev>
-References: <602567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fromager: 0.105.0 -> 0.106.0
+Date: Mon, 14 Dec 2026 23:38:40 +0000
+Message-ID: <601739.c7717648794@nixpkgs.nixlore.dev>
+In-Reply-To: <601739@nixpkgs.nixlore.dev>
+References: <601739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602567/commits/800027383d99112bfa1d1c863eea4c39e0588599
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601739#issuecomment-7717648794
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/emcconville/wand/compare/0.7.3...0.7.4
+## `nixpkgs-review` result
 
-Changelog: https://docs.wand-py.org/en/0.7.4/changes.html
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601739`
+Commit: `22d8ed26e4dd7eea8964ce63574e5685e822a008`
+
 ---
- pkgs/development/python-modules/wand/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/wand/default.nix b/pkgs/development/python-modules/wand/default.nix
-index c1bb243bf103..484fd33dccc6 100644
---- a/pkgs/development/python-modules/wand/default.nix
-+++ b/pkgs/development/python-modules/wand/default.nix
-@@ -3,7 +3,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   imagemagickBig,
-   pytestCheckHook,
-   setuptools,
-@@ -11,24 +10,16 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "wand";
--  version = "0.7.3";
-+  version = "0.7.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "emcconville";
-     repo = "wand";
-     tag = finalAttrs.version;
--    hash = "sha256-Ckoa1d9Nh5tSQVmrcCkI/Xn/dEYaj/6gyMPnmO/Joao=";
-+    hash = "sha256-WhdCyALa6zUSm6TaKrPCE12zNxMWQM/6B10qv+437UA=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "imagemagick-7.1.2-37-compat.patch";
--      url = "https://github.com/emcconville/wand/commit/5478d93006ebeaec67cc38f105b3a7a7bb116c6a.patch";
--      hash = "sha256-ycAWZDNNSNYo4Z6To5WH+L3oCFS+pBYxMTVyV1lhkEU=";
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace wand/api.py --replace-fail \
-       "magick_home = os.environ.get('MAGICK_HOME')" \
+  ✅ 1 package built:
+
+- fromager
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- fromager
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- fromager
