@@ -1,15 +1,15 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "qrzbing" <qrzbing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to mount nfs shares as user in dolphin using KDE
-Date: Mon, 07 Dec 2026 22:21:39 +0000
-Message-ID: <24913.closed.1796682099@nixpkgs.nixlore.dev>
-In-Reply-To: <24913@nixpkgs.nixlore.dev>
-References: <24913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picgo: 3.0.5 -> 3.1.0
+Date: Mon, 14 Dec 2026 16:07:52 +0000
+Message-ID: <602268.c7705405545@nixpkgs.nixlore.dev>
+In-Reply-To: <602268@nixpkgs.nixlore.dev>
+References: <602268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24913
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602268#issuecomment-7705405545
+X-GitHub-Login: qrzbing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+@NixOS/nixpkgs-merge-bot merge
