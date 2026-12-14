@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clapper-unwrapped: disable GL uploader to fix playback crashes
-Date: Mon, 14 Dec 2026 12:01:59 +0000
-Message-ID: <591524.c7698087974@nixpkgs.nixlore.dev>
-In-Reply-To: <591524@nixpkgs.nixlore.dev>
-References: <591524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-gtr: init at 2.0.0
+Date: Mon, 14 Dec 2026 12:02:20 +0000
+Message-ID: <466343.c7698097097@nixpkgs.nixlore.dev>
+In-Reply-To: <466343@nixpkgs.nixlore.dev>
+References: <466343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591524#issuecomment-7698087974
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466343#issuecomment-7698097097
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8180
+`coderabbitai/git-worktree-runner` was archived by the owner on Nov 18, 2026
