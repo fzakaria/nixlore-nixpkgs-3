@@ -1,80 +1,65 @@
-From: "jadewilk" <jadewilk@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: keras
-Date: Mon, 14 Dec 2026 23:17:05 +0000
-Message-ID: <602552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pam_xdg: fix manpage directory and build on aarch64
+Date: Mon, 14 Dec 2026 23:17:25 +0000
+Message-ID: <602553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602552
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602553
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (27.05)
-
-### Steps to reproduce
-
-build it. lots and lots of tests failing due to floating point exceptions
-
-### Can Hydra reproduce this build failure?
-
-Hydra doesn’t try to build the package.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-https://gist.github.com/jadewilk/93ab8a4c58832955595c75ed98f43f8c
-https://gist.github.com/jadewilk/9a5f4d87893dddea35b04bc1e7d36f4f
-https://gist.github.com/jadewilk/6235d518cb4902e418edfcce64cb606c
-https://gist.github.com/jadewilk/9a161e86b38e82280f08eefb7ce59c62
-https://gist.github.com/jadewilk/b815867d612a9b88f57c0f64bc116b37
+the flag in that arm patch gives this error: https://hydra.nixos.org/build/357057664/step/1/log/tail
 ```
+Running phase: unpackPhase
+unpacking source archive /nix/store/79h650rwsdz6w1yi4snhdwyg18ia5scf-pam_xdg-0.8.5.tar.gz
+source root is pam_xdg-0.8.5
+setting SOURCE_DATE_EPOCH to timestamp 1732747988 of file "pam_xdg-0.8.5/pam_xdg.c"
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+build flags: SHELL=/nix/store/jqs61fdb9mwq6bxh4q48la40yv66s0yh-bash-5.3p20/bin/bash PREFIX=\$\(out\)
+gcc -DNDEBUG -O2 -W -Wall -Wextra -pedantic -Wno-uninitialized -Wno-unused-result -Wno-unused-value -fno-asynchronous-unwind-tables -fno-unwind-tables -fno-common -fstrict-aliasing -fstrict-overflow -fstack-protector-strong -D_FORTIFY_SOURCE=3 -fcf-protection=full -fPIE -fPIC -D XDG_CONFIG_DIR=/etc -D XDG_DATA_DIR_LOCAL=/usr/local -D XDG_RUNTIME_DIR_OUTER=/run  $(x=$(uname); [ "${x}" = "${x#Sun*}" ] && echo "" || echo "") -shared -o pam_xdg.so pam_xdg.c -lpam
+cc1: error: '[-fcf-protection=full](https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Instrumentation-Options.html#index-fcf-protection)' is not supported for this target
+make: *** [makefile:49: pam_xdg.so] Error 1
+```
+## Things done
 
-### Additional context
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-there is many more but i lost interest trying to find them all
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-happens on 3.16.0 and the previous 3.15.2
-
-### System metadata
-
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.65, NixOS, 27.05 (Axolotl), 27.05.20261209.a349d4b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.36.0`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/51gd0kkjywniq70vl29ngrxpprys89jw-source`
-
-### Notify maintainers
-
-@GaetanLepage 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/602552
+GitHub: https://github.com/NixOS/nixpkgs/pull/602553
+base-commit: 8d6fe94ee7f9af88c9621c777a6f12f5d90aec31
