@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Username404-59" <Username404-59@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] git: compress closure
-Date: Mon, 14 Dec 2026 17:53:11 +0000
-Message-ID: <572595.c7708584943@nixpkgs.nixlore.dev>
-In-Reply-To: <572595@nixpkgs.nixlore.dev>
-References: <572595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.hyprglass: init at 1.1.0
+Date: Mon, 14 Dec 2026 17:53:12 +0000
+Message-ID: <547498.closed.1797270792@nixpkgs.nixlore.dev>
+In-Reply-To: <547498@nixpkgs.nixlore.dev>
+References: <547498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572595#issuecomment-7708584943
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547498
+X-GitHub-Login: Username404-59
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, it's rebased. Let me know if there are any additional tests I should run before merging this.
+Closed without merging.
