@@ -1,26 +1,24 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] (Draft) NixOS vars
-Date: Mon, 14 Dec 2026 09:36:56 +0000
-Message-ID: <547171.c7694053236@nixpkgs.nixlore.dev>
-In-Reply-To: <547171@nixpkgs.nixlore.dev>
-References: <547171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] hydra: 0-unstable-2026-12-03 -> 0-unstable-2026-12-10
+Date: Mon, 14 Dec 2026 09:39:56 +0000
+Message-ID: <602251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#issuecomment-7694053236
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602251
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214093656.Zmnuow5e2tx8g8o0cgxghC3OFcdXknnY99aXL15j9xs@z>
 
-> Vars takes care of how to generate secrets while the contract takes care of how a service can ask for a secret.
+Bot-based backport to `release-26.11`, triggered by a label in #602123.
 
-Hence my proposal to separate consumer concerns out of the vars (provider/generator). Today there is this `deploy` flag: https://github.com/NixOS/nixpkgs/pull/547171/changes#diff-4870f84bd934b1e77301dff37b236ac73093b5e4c28d29e776f1b2bda88ec735R38
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-This duplicates the information a consumer edge already has.  If a services consumes it, it must be deployed. 
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-In my zerotier example above, this leads to 2 problems:
-- jon must declare the identities of sara and bob to compute their IPs
-- If someone forgets deploy = false, jon receives the private keys of both machines.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-So I propose: Vars drops `deploy` (and potentially other consumer concerns) and fulfills only fileSecrets requests instead.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602251
+base-commit: 2213b6e4d22f167b2092ae927f443e092ebf64fa
