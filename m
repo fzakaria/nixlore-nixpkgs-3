@@ -1,57 +1,51 @@
 From: "Malpiszonekx4" <55206564+Malpiszonekx4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] kilo: reduce size of node_modules derivation
-Date: Mon, 14 Dec 2026 18:13:28 +0000
-Message-ID: <602420.patch.cf02a95d2eac@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] kilo: 7.8.40 -> 7.10.0
+Date: Mon, 14 Dec 2026 18:13:29 +0000
+Message-ID: <602420.patch.aec6bb0108b9@nixpkgs.nixlore.dev>
 In-Reply-To: <602420@nixpkgs.nixlore.dev>
 References: <602420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602420/commits/cf02a95d2eacfc1983244161e1e4c3d1f2cf7bd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602420/commits/aec6bb0108b9ec3f2f636b49966aed9b2c424666
 X-GitHub-Login: Malpiszonekx4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214181328.sFPIHn4ofW_UFCxLaP333Miq_x3BxCptQppspVyNzfs@z>
 
-install dependencies only for required packages and target platform
 ---
- pkgs/by-name/ki/kilo/package.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ pkgs/by-name/ki/kilo/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/ki/kilo/package.nix b/pkgs/by-name/ki/kilo/package.nix
-index 528c7db32100..402feefc725f 100644
+index 402feefc725f..88aa8fad1cb7 100644
 --- a/pkgs/by-name/ki/kilo/package.nix
 +++ b/pkgs/by-name/ki/kilo/package.nix
-@@ -47,11 +47,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -17,13 +17,13 @@
  
-       export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
-       bun install \
--        --cpu="*" \
-+        --cpu="${if stdenvNoCC.hostPlatform.isAarch64 then "arm64" else "x64"}" \
-+        --filter './' \
-+        --filter './packages/opencode' \
-+        --filter './packages/kilo-console' \
-         --frozen-lockfile \
-         --ignore-scripts \
-         --no-progress \
--        --os="*"
-+        --os="${if stdenvNoCC.hostPlatform.isLinux then "linux" else "darwin"}"
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "kilo";
+-  version = "7.8.40";
++  version = "7.10.0";
  
-       bun --bun ./nix/scripts/canonicalize-node-modules.ts
-       bun --bun ./nix/scripts/normalize-bun-binaries.ts
-@@ -70,7 +73,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-     dontFixup = true;
- 
--    outputHash = "sha256-MKbMWpCK69dgTPz4pMDQ9SwBAkEBlJc+30ufrK73dhg=";
-+    outputHash =
-+      {
-+        x86_64-linux = "sha256-hv/Rp3MI3qOedIc2sz1V6FjrO/74KZjmMPB4+EQyENE=";
-+        aarch64-linux = "sha256-HFJXDhec+RA93+8rRFUXg79+OlIgWoUSRHGCcGIdHm8=";
-+        aarch64-darwin = "sha256-UwpiZIGfxph83/01fZKIGFunilx8KpbfiKdAWS1QFmI=";
-+      }
-+      .${stdenvNoCC.hostPlatform.system}
-+        or (throw "unsupported system ${stdenvNoCC.hostPlatform.system}");
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
+   src = fetchFromGitHub {
+     owner = "Kilo-Org";
+     repo = "kilocode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qEnWdW77ZzZy/2O2R/bFQNKAuSN6j73zC7/Buq2PmqE=";
++    hash = "sha256-e54AEIlQOubCpM8tzWeK4TC40atpndCV4Lr3cJJXjg4=";
    };
+ 
+   node_modules = stdenvNoCC.mkDerivation {
+@@ -75,9 +75,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     outputHash =
+       {
+-        x86_64-linux = "sha256-hv/Rp3MI3qOedIc2sz1V6FjrO/74KZjmMPB4+EQyENE=";
+-        aarch64-linux = "sha256-HFJXDhec+RA93+8rRFUXg79+OlIgWoUSRHGCcGIdHm8=";
+-        aarch64-darwin = "sha256-UwpiZIGfxph83/01fZKIGFunilx8KpbfiKdAWS1QFmI=";
++        x86_64-linux = "sha256-8VO8xBLrR+vx1152DFjXY9zVOM1EH+O6AE7xngoyW0I=";
++        aarch64-linux = "sha256-cbUqWf07eULVjNpQQHvTh8yImH0Em8ipvirFVLa1GlA=";
++        aarch64-darwin = "sha256-9yX8Ozx45EFENgOEdR9bxEsVd/ClS86pHyvSqahNdfg=";
+       }
+       .${stdenvNoCC.hostPlatform.system}
+         or (throw "unsupported system ${stdenvNoCC.hostPlatform.system}");
