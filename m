@@ -1,80 +1,49 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] stevia: use fetchurl to download source & fix systemd user dir
-Date: Mon, 14 Dec 2026 21:29:01 +0000
-Message-ID: <602501.patch.4ef5e72ecc70@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] phosh: add many new programs
+Date: Mon, 14 Dec 2026 21:43:10 +0000
+Message-ID: <602501.c7714866978@nixpkgs.nixlore.dev>
 In-Reply-To: <602501@nixpkgs.nixlore.dev>
 References: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/4ef5e72ecc7023a1662f68fd546b2b9d27ad9d7a
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501#issuecomment-7714866978
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214214310.1ZNUAC2gJkSH0CntcboJQigT-fmv7nHShsAdg9L1uc0@z>
 
-NixOS puts systemd user units in ./share by default.
+## :white_check_mark: `nixpkgs-review` result
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 602501`
+Commit: [`09b0f9337ec95e1530d2ada12752cb23ba45d949`](https://github.com/NixOS/nixpkgs/commit/09b0f9337ec95e1530d2ada12752cb23ba45d949) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/09b0f9337ec95e1530d2ada12752cb23ba45d949..pull/602501/head))
+Merge: [`ee9f2830723b54dd63c2599c78f8a53a91b93a2c`](https://github.com/NixOS/nixpkgs/commit/ee9f2830723b54dd63c2599c78f8a53a91b93a2c)
+
+Triggered by @ungeskriptet (40729975)
+Logs: https://github.com/ungeskriptet/nixpkgs-review-gha/actions/runs/49397577885/attempts/1
+
 ---
- pkgs/by-name/st/stevia/package.nix | 23 +++++++++++------------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 7 packages built:
 
-diff --git a/pkgs/by-name/st/stevia/package.nix b/pkgs/by-name/st/stevia/package.nix
-index e68b765e2543..3a6e57bf83b7 100644
---- a/pkgs/by-name/st/stevia/package.nix
-+++ b/pkgs/by-name/st/stevia/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitLab,
-+  fetchurl,
-   meson,
-   ninja,
-   pkg-config,
-@@ -24,27 +24,22 @@
-   libhandy,
-   libxkbcommon,
-   systemdLibs,
--  nix-update-script,
-+  directoryListingUpdater,
-   dconf,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "stevia";
-   version = "0.59.0";
- 
--  src = fetchFromGitLab {
--    domain = "gitlab.gnome.org";
--    owner = "World/Phosh";
--    repo = "stevia";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-/yaXYxAQvpaoJqoMI2kP0VnonUpogz4D+eQ7jWAa3gQ=";
--    # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
--    forceFetchGit = true;
-+  src = fetchurl {
-+    url = "https://sources.phosh.mobi/releases/phosh-osk-stevia/phosh-osk-stevia-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-l/nUAgG6dY9O9s6mnjb+fJvef7lCukMeLNHWRAxkY48=";
-   };
- 
-   mesonFlags = [
-     "-Dgovarnam=disabled" # Isn't packaged as of now
-     "-Dc_args=-I${glib.dev}/include/gio-unix-2.0"
--    "-Dsystemd_user_unit_dir=${placeholder "out"}/lib/systemd/user"
-+    "-Dsystemd_user_unit_dir=${placeholder "out"}/share/systemd/user"
-   ];
- 
-   postPatch = ''
-@@ -82,7 +77,11 @@ stdenv.mkDerivation (finalAttrs: {
-     dconf
-   ];
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    updateScript = directoryListingUpdater {
-+      pname = "phosh-osk-stevia";
-+    };
-+  };
- 
-   meta = {
-     description = "User friendly on screen keyboard for Phosh";
+- cellbroadcastd
+- phosh-session-services
+- phosh-file-selector
+- vvmd
+- phosh-antispam
+- phosh-wifi-qr-connect
+- vvmplayer
+
+---
+### `aarch64-linux`
+:white_check_mark: 7 packages built:
+
+- cellbroadcastd
+- phosh-session-services
+- phosh-file-selector
+- vvmd
+- phosh-antispam
+- phosh-wifi-qr-connect
+- vvmplayer
