@@ -1,32 +1,53 @@
-From: "imikado" <imikado@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] godot_4_8: init at 4.8-stable
-Date: Mon, 14 Dec 2026 20:27:14 +0000
-Message-ID: <601314.rc4919726896@nixpkgs.nixlore.dev>
-In-Reply-To: <601314.rc4913427116@nixpkgs.nixlore.dev>
-References: <601314@nixpkgs.nixlore.dev> <601314.rc4913427116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.teslajsonpy: 3.14.1 -> 3.15.0
+Date: Mon, 14 Dec 2026 20:27:17 +0000
+Message-ID: <602468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601314#discussion_r4919726896
-X-GitHub-Login: imikado
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602468
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
-> @@ -325,6 +337,14 @@ let
->                      nativeBuildInputs =
->                        prev.nativeBuildInputs or [ ] ++ lib.optional stdenv.hostPlatform.isElf autoPatchelfHook;
->  
-> +                    # libraries listed in the templates' .note.dlopen section
-> +                    buildInputs =
-> +                      prev.buildInputs or [ ]
-> +                      ++ lib.optionals stdenv.hostPlatform.isLinux [
+Diff: https://github.com/zabuldon/teslajsonpy/compare/v3.14.1...v3.15.0
 
-i got this output:
-`
-searching for dependencies of .../godot-export-templates-bin-4.8-stable-export/bin/test
-    libdbus-1.so.3 -> not found!
-    any(libudev.so.1, libudev.so.1, libudev.so.0) -> not found!
-auto-patchelf: 2 dependencies could not be satisfied
-error: auto-patchelf could not satisfy dependency libdbus-1.so.3 wanted by .../bin/test
-error: auto-patchelf could not satisfy dependency any(libudev.so.1, libudev.so.1, libudev.so.0) wanted by .../bin/test`
+Changelog: https://github.com/zabuldon/teslajsonpy/releases/tag/v3.15.0
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602468
+base-commit: 0b697bf61a4aebcc8bbcac05028ea731fc50c735
