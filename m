@@ -1,31 +1,43 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] luaPackages.fallo: 2.3.0-1-8bbbcd6b3db8c10ed68f51c2c6d79af99e5feed7 -> 2.3.0-1
-Date: Mon, 14 Dec 2026 17:03:19 +0000
-Message-ID: <602399.patch.98bdc6f25687@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] luaPackages.fzf-lua: 0.0.2786-1 -> 0.0.2792-1
+Date: Mon, 14 Dec 2026 17:03:20 +0000
+Message-ID: <602399.patch.4f31c438eb0a@nixpkgs.nixlore.dev>
 In-Reply-To: <602399@nixpkgs.nixlore.dev>
 References: <602399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602399/commits/98bdc6f256870189a19a45f91b76c9dde99f0613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602399/commits/4f31c438eb0ace10a35f19288057fd8771a4d9b0
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lua-modules/generated-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index e612786eb305..5b89a379f628 100644
+index 5b89a379f628..054909f64031 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -936,7 +936,7 @@ final: prev: {
-       src = fetchFromGitHub {
-         owner = "NTBBloodbath";
-         repo = "fallo";
--        rev = "8bbbcd6b3db8c10ed68f51c2c6d79af99e5feed7";
-+        tag = "v2.3.0";
-         hash = "sha256-KW3vzjAd68Q13v2OZoQIzNUj9/qhYh1Ve5dBIG+yuV0=";
+@@ -1140,15 +1140,15 @@ final: prev: {
+     }:
+     buildLuarocksPackage {
+       pname = "fzf-lua";
+-      version = "0.0.2786-1";
++      version = "0.0.2792-1";
+       knownRockspec =
+         (fetchurl {
+-          url = "mirror://luarocks/fzf-lua-0.0.2786-1.rockspec";
+-          sha256 = "1l9b90v62vlc78w58vdf9gcz8saxbp6dmp6s8zwwgqlx9p8x8hbz";
++          url = "mirror://luarocks/fzf-lua-0.0.2792-1.rockspec";
++          sha256 = "1id27a2l35rilqdf6wm60xsbz1i23s2rlj1vhy15990j89zkh587";
+         }).outPath;
+       src = fetchzip {
+-        url = "https://github.com/ibhagwan/fzf-lua/archive/ab9617d6f61075aec53d648416d61aa9c0b1f8cf.zip";
+-        sha256 = "04n5m10nc6xcijpqvr31p5p858wdl2wpa81lq6cy87rmczn6si2i";
++        url = "https://github.com/ibhagwan/fzf-lua/archive/eabc3960f3b6748f4d799ab7d5774538b5150f4c.zip";
++        sha256 = "1fzx43989j7r3avy2llhl695x21p3pd2j42d8is3ac3mqhk5lpdg";
        };
  
+       disabled = luaOlder "5.1";
