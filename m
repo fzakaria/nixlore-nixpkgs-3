@@ -1,15 +1,18 @@
-From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/teams: add xr team
-Date: Mon, 14 Dec 2026 14:48:36 +0000
-Message-ID: <602120.c7702968952@nixpkgs.nixlore.dev>
-In-Reply-To: <602120@nixpkgs.nixlore.dev>
-References: <602120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh: fix sshd under jemalloc on aarch64
+Date: Mon, 14 Dec 2026 14:49:18 +0000
+Message-ID: <590565.c7702989005@nixpkgs.nixlore.dev>
+In-Reply-To: <590565@nixpkgs.nixlore.dev>
+References: <590565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602120#issuecomment-7702968952
-X-GitHub-Login: ShyAssassin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590565#issuecomment-7702989005
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would also be more than happy to join and help out :3
+Upstream PR was merged, so taking it's patch.
+Had to inline it due to a minor conflict though.
+
+Also added `mimalloc` test variants as well.
