@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ejson2env: 2.0.10 -> 2.1.0
-Date: Mon, 14 Dec 2026 16:34:23 +0000
-Message-ID: <602387.patch.44e53d2c438d@nixpkgs.nixlore.dev>
-In-Reply-To: <602387@nixpkgs.nixlore.dev>
-References: <602387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] headplane: move release notes to correct file
+Date: Mon, 14 Dec 2026 16:34:48 +0000
+Message-ID: <602388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602387/commits/44e53d2c438ddd2bd6eebd4709c312e95dfab363
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602388
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ej/ejson2env/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+quick correction after https://github.com/NixOS/nixpkgs/pull/555876#pullrequestreview-6313916433
 
-diff --git a/pkgs/by-name/ej/ejson2env/package.nix b/pkgs/by-name/ej/ejson2env/package.nix
-index a505aa436705..9cad5523e895 100644
---- a/pkgs/by-name/ej/ejson2env/package.nix
-+++ b/pkgs/by-name/ej/ejson2env/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ejson2env";
--  version = "2.0.10";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "Shopify";
-     repo = "ejson2env";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-I6G8qeelFni2wzBRLXPdx2M5pNjzgRrDUoM1O1e4d5E=";
-+    sha256 = "sha256-52BVkGrFVs5sCvuu6gjUfEtVtslLZxtqwABzmB5Lzjk=";
-   };
- 
--  vendorHash = "sha256-D10uyFIN/gMOIri2Z0FjQiqoW9hBdEOTOzA1JxMCG6M=";
-+  vendorHash = "sha256-UtU+yv+Zrbk7e5gHG6I4MEWrR9Rmw2XrqLsxyYXMVkg=";
- 
-   ldflags = [
-     "-s"
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602388
+base-commit: 773e32c7a314cb9416df21d49eeb61b67d766998
