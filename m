@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] merve: 1.2.2 -> 1.2.3
-Date: Mon, 14 Dec 2026 18:04:02 +0000
-Message-ID: <602416.patch.f3a311fceeed@nixpkgs.nixlore.dev>
-In-Reply-To: <602416@nixpkgs.nixlore.dev>
-References: <602416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sccache: 0.19.0 -> 0.21.0, enable tests, modernize
+Date: Mon, 14 Dec 2026 18:04:16 +0000
+Message-ID: <601084.c7708900591@nixpkgs.nixlore.dev>
+In-Reply-To: <601084@nixpkgs.nixlore.dev>
+References: <601084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602416/commits/f3a311fceeed377f7314362b105106ad5178e8b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601084#issuecomment-7708900591
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/merve/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > PGO reproducibly
+> 
+> What is that?
 
-diff --git a/pkgs/by-name/me/merve/package.nix b/pkgs/by-name/me/merve/package.nix
-index 08a38426257f..18dfe6b7c244 100644
---- a/pkgs/by-name/me/merve/package.nix
-+++ b/pkgs/by-name/me/merve/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "merve";
--  version = "1.2.2";
-+  version = "1.2.3";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "nodejs";
-     repo = "merve";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CrdQNAAUbV9k15IFEQjYiMpwbj3iE7imjnN6HloTk40=";
-+    hash = "sha256-M8GDrUp4kPepX9VR8VdMmJusKKQl7sGx2L64IFtv5nM=";
-   };
- 
-   doCheck = true;
+Since 0.20.0, upstream produces its release binaries with [a script](https://github.com/mozilla/sccache/blob/main/docs/PGO.md) that runs an instrumented version of sccache on the test suite, and then rebuilds sccache optimized for that profile. It isn't reproducible because the training run is multithreaded, uses `HashMap`, etc.
