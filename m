@@ -1,20 +1,19 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkShell needs more documentation in the manual
-Date: Wed, 23 Sep 2026 12:13:05 +0000
-Message-ID: <58624.c5794582264@nixpkgs.nixlore.dev>
-In-Reply-To: <58624@nixpkgs.nixlore.dev>
-References: <58624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nip4: init at 9.2.3
+Date: Mon, 14 Dec 2026 09:55:56 +0000
+Message-ID: <597477.r6328215950@nixpkgs.nixlore.dev>
+In-Reply-To: <597477@nixpkgs.nixlore.dev>
+References: <597477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58624#issuecomment-5794582264
-X-GitHub-Login: truh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597477#pullrequestreview-6328215950
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would certainly be good to have a setence/paragraph explaining what it is for.
+Approved.
 
-> `pkgs.mkShell` is a specialized `stdenv.mkDerivation` that removes some
-repetition when using it with `nix-shell` (or `nix develop`).
+Thanks Phani. Looks good.
 
-Feels like a setence that is only written for people that are too familiar with nix to look at the manual anyway.
+Reviewed-by: imincik <imincik@users.noreply.github.com>
