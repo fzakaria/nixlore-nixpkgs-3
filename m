@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sail: 0.7.3 -> 0.8.0
-Date: Mon, 14 Dec 2026 11:34:36 +0000
-Message-ID: <599785.c7697403144@nixpkgs.nixlore.dev>
-In-Reply-To: <599785@nixpkgs.nixlore.dev>
-References: <599785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etherpad-lite: 3.3.24 -> 3.3.25
+Date: Mon, 14 Dec 2026 11:34:37 +0000
+Message-ID: <600615.c7697403582@nixpkgs.nixlore.dev>
+In-Reply-To: <600615@nixpkgs.nixlore.dev>
+References: <600615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599785#issuecomment-7697403144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600615#issuecomment-7697403582
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidlghellin wants to merge this PR.
+@f2k1de wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: davidlghellin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: davidlghellin is a maintainer of all touched packages on the master branch.
+- :white_check_mark: f2k1de is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: f2k1de is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
