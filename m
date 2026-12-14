@@ -1,27 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/openssh: default to post-quantum key exchange and ECDSA host keys
-Date: Mon, 14 Dec 2026 12:42:05 +0000
-Message-ID: <602306.r6330740594@nixpkgs.nixlore.dev>
-In-Reply-To: <602306@nixpkgs.nixlore.dev>
-References: <602306@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 12:45:10 +0000
+Message-ID: <602306.rc4913158344@nixpkgs.nixlore.dev>
+In-Reply-To: <602306.patch.970745da6422@nixpkgs.nixlore.dev>
+References: <602306@nixpkgs.nixlore.dev> <602306.patch.970745da6422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306#pullrequestreview-6330740594
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306#discussion_r4913158344
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214124205.ELT03t7YWlOZS62n3_0Yi-bdePUBx8VXFpYh0oEvUmA@z>
+Message-ID: <20261214124510.BofEHpFdxlLfyz3vHg_YC8qcciUhVax-FivIqGUBgvA@z>
 
-Thanks for contributing to the documentation.
+> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+FWIW when the next OpenSSH version is released, I'd switch this to `ssh-mldsa87-p384`, [added recently to master](https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94).
