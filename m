@@ -1,18 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] single-file-cli: 1.1.49 -> 2.39.0
-Date: Wed, 09 Dec 2026 03:19:13 +0000
-Message-ID: <597638.c7539129010@nixpkgs.nixlore.dev>
-In-Reply-To: <597638@nixpkgs.nixlore.dev>
-References: <597638@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 09:30:33 +0000
+Message-ID: <597638.rc4910752850@nixpkgs.nixlore.dev>
+In-Reply-To: <597638.patch.4726c33cae97@nixpkgs.nixlore.dev>
+References: <597638@nixpkgs.nixlore.dev> <597638.patch.4726c33cae97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597638#issuecomment-7539129010
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597638#discussion_r4910752850
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209031913.3vHcPj3Is9D9Jc72PD0VOWS6IDRFWh0ZhzIzTdw9dOE@z>
+Message-ID: <20261214093033.X0fYQV_3R6kubxi-80sdZVXy7fNhQuQvQeLKr4urCz4@z>
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/si/single-file-cli/package.nix b/pkgs/by-name/si/single-file-cli/package.nix
+> @@ -5,50 +5,59 @@
+> [...]
+>  
+> +  passthru.updateScript = nix-update-script { };
+> +
+>    meta = {
+>      description = "CLI tool for saving a faithful copy of a complete web page in a single HTML file";
+>      homepage = "https://github.com/gildas-lormeau/single-file-cli";
+> -    license = lib.licenses.agpl3Only;
+> +    changelog = "https://github.com/gildas-lormeau/single-file-cli/releases/tag/v${finalAttrs.version}";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8149
+```suggestion
+    changelog = "https://github.com/gildas-lormeau/single-file-cli/releases/tag/${finalAttrs.src.tag}";
+```
