@@ -1,15 +1,15 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustPackage fails for projects with no dependencies in Cargo.toml
-Date: Mon, 07 Dec 2026 23:21:48 +0000
-Message-ID: <22737.closed.1796685708@nixpkgs.nixlore.dev>
-In-Reply-To: <22737@nixpkgs.nixlore.dev>
-References: <22737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/teams: add xr team
+Date: Mon, 14 Dec 2026 16:51:25 +0000
+Message-ID: <602120.c7706779900@nixpkgs.nixlore.dev>
+In-Reply-To: <602120@nixpkgs.nixlore.dev>
+References: <602120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22737
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602120#issuecomment-7706779900
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+i'd like to join!
