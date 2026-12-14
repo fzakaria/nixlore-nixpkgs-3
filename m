@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] paratest: 7.30.0 -> 7.31.0
-Date: Mon, 14 Dec 2026 21:24:56 +0000
-Message-ID: <602332.merged.1797283496@nixpkgs.nixlore.dev>
-In-Reply-To: <602332@nixpkgs.nixlore.dev>
-References: <602332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olympus-unwrapped: 26.12.01.03 -> 26.12.14.03
+Date: Mon, 14 Dec 2026 21:25:43 +0000
+Message-ID: <602493.merged.1797283543@nixpkgs.nixlore.dev>
+In-Reply-To: <602493@nixpkgs.nixlore.dev>
+References: <602493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602493
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as bfcb796a455b1ef732bd158112b2e201232ce2e3.
+Merged into master as 7f596ba388339a6b2a2625679a5dcad76bf5b45f.
