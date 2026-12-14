@@ -1,33 +1,17 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "mstarzyk" <mstarzyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cutter: fix file picker crash with GTK
-Date: Sat, 12 Dec 2026 23:45:36 +0000
-Message-ID: <532917.rc4901300693@nixpkgs.nixlore.dev>
-In-Reply-To: <532917.patch.f82283f09f30@nixpkgs.nixlore.dev>
-References: <532917@nixpkgs.nixlore.dev> <532917.patch.f82283f09f30@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miller: 6.22.0 -> 6.24.0
+Date: Mon, 14 Dec 2026 17:42:33 +0000
+Message-ID: <591927.r6336209220@nixpkgs.nixlore.dev>
+In-Reply-To: <591927@nixpkgs.nixlore.dev>
+References: <591927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532917#discussion_r4901300693
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591927#pullrequestreview-6336209220
+X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212234536.ozlVX-bgDmnaFwvTH3sYBwKlAQt5YQizzPfmIk1zM8U@z>
 
-> diff --git a/pkgs/by-name/cu/cutter/package.nix b/pkgs/by-name/cu/cutter/package.nix
+Approved.
 
-Welcome to nixpkgs!
-
-please pass `gappsWrapperArgs` to `qtWrapperArgs` to avoid double wrapping
-
-see https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/gnome.section.md?plain=1#L191
-
-```suggestion
-    preBuild = ''
-      qtWrapperArgs+=(--prefix PYTHONPATH : "$PYTHONPATH")
-    '';
-
-    dontWrapGApps = true;
-    preFixup = ''
-      qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
-    '';
-```
+Reviewed-by: mstarzyk <mstarzyk@users.noreply.github.com>
