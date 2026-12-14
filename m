@@ -1,54 +1,41 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] umbriel: 1.0.0 -> 1.1.0
-Date: Mon, 14 Dec 2026 16:49:59 +0000
-Message-ID: <602393.patch.6a209282f92c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] xdg-desktop-portal-umbriel: 1.0.0 -> 1.1.0
+Date: Mon, 14 Dec 2026 16:50:00 +0000
+Message-ID: <602393.patch.0377e4be5f78@nixpkgs.nixlore.dev>
 In-Reply-To: <602393@nixpkgs.nixlore.dev>
 References: <602393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602393/commits/6a209282f92cd7e54489631757bcfbb4a03b7655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602393/commits/0377e4be5f78c54a4f7746fa1954395ba3b437b9
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://noctalia.dev/changelogs/umbriel/v1.1.0
+https://github.com/noctalia-dev/xdg-desktop-portal-umbriel/releases/tag/v1.1.0
 ---
- pkgs/by-name/um/umbriel/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/um/umbriel/package.nix b/pkgs/by-name/um/umbriel/package.nix
-index 29908a2dc8ed..99fb31f0ac39 100644
---- a/pkgs/by-name/um/umbriel/package.nix
-+++ b/pkgs/by-name/um/umbriel/package.nix
-@@ -31,11 +31,12 @@
-   installShellFiles,
-   makeBinaryWrapper,
-   versionCheckHook,
-+  writableTmpDirAsHomeHook,
-   nix-update-script,
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix
+index 5c42bb401a0e..85f9c20e5b1d 100644
+--- a/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix
++++ b/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix
+@@ -31,7 +31,7 @@
  }:
  stdenv.mkDerivation (finalAttrs: {
-   pname = "umbriel";
+   pname = "xdg-desktop-portal-umbriel";
 -  version = "1.0.0";
 +  version = "1.1.0";
  
    strictDeps = true;
    __structuredAttrs = true;
-@@ -44,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "noctalia-dev";
-     repo = "umbriel";
+     repo = "xdg-desktop-portal-umbriel";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-0/aLp/l3SK/QhtxaOtSSCa1pwCbmDiZQZPasCSR9QsI=";
-+    hash = "sha256-4lknZohnqxrnUgMvnxrdS9t2eUaJhp6aNgzhd8441Jo=";
+-    hash = "sha256-j74BuybejIxsnURWtjN0Ja6hZTaa3dRNfVlPfgvVl0g=";
++    hash = "sha256-fjZHuFWqEYe0ZxqZ+L/wP+nWKnvlpijvjmOw/y0ap7E=";
    };
  
    nativeBuildInputs = [
-@@ -55,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-     wayland-scanner
-     bashInteractive
-     installShellFiles
-+    writableTmpDirAsHomeHook
-   ];
- 
-   buildInputs = [
