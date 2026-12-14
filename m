@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Borgvall" <Borgvall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.waveform: 1.8.1 -> 1.9.1
-Date: Mon, 14 Dec 2026 14:19:22 +0000
-Message-ID: <602196.merged.1797257962@nixpkgs.nixlore.dev>
-In-Reply-To: <602196@nixpkgs.nixlore.dev>
-References: <602196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: migrate `fetchgit`-constructed FODs using `fetchTags` or `deepClone` from `postFetch` to `postCheckout` and don't leave `.git`
+Date: Mon, 14 Dec 2026 14:19:43 +0000
+Message-ID: <598551.r6332361239@nixpkgs.nixlore.dev>
+In-Reply-To: <598551@nixpkgs.nixlore.dev>
+References: <598551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602196
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598551#pullrequestreview-6332361239
+X-GitHub-Login: Borgvall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4e2db02ae7b92177fcf100e66fabde37c3bef63.
+LGTM. I have only checked the `vkd3d-proton` part.
