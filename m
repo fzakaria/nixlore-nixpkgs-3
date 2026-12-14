@@ -1,55 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "samirbgno" <samirbgno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastcore: 2.3.19 -> 2.3.20
-Date: Mon, 14 Dec 2026 19:11:02 +0000
-Message-ID: <602249.c7710774008@nixpkgs.nixlore.dev>
-In-Reply-To: <602249@nixpkgs.nixlore.dev>
-References: <602249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdelta: 3.2.2 -> 3.3.0
+Date: Mon, 14 Dec 2026 19:11:14 +0000
+Message-ID: <602250.r6337750165@nixpkgs.nixlore.dev>
+In-Reply-To: <602250@nixpkgs.nixlore.dev>
+References: <602250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602249#issuecomment-7710774008
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602250#pullrequestreview-6337750165
+X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tested on x86_64-linux, xdelta and its dependents build fine and the binary works. No breaking changes in the changelog, lgtm
 
-Command: `nixpkgs-review pr 602249`
-Commit: `600d35e7ca059b10f0dd6ae94512f21741df54c1`
+@NixOS/nixpkgs-merge-bot merge
 
----
-### `x86_64-linux`
-
-  ✅ 29 packages built:
-
-- python313Packages.fastcore
-- python313Packages.fastgit
-- python314Packages.apswutils
-- python314Packages.fastcore
-- python313Packages.apswutils
-- python314Packages.fastgit
-- python313Packages.fastlite
-- python314Packages.execnb
-- python313Packages.fasttransform
-- python314Packages.fastlite
-- ghdorker
-- python314Packages.ghapi
-- python313Packages.execnb
-- python314Packages.fastspec
-- python313Packages.fasttransport
-- python313Packages.fastspec
-- python314Packages.fasttransport
-- python313Packages.ghapi
-- python314Packages.nbdev
-- python314Packages.fasttransform
-- python314Packages.python-fasthtml
-- python314Packages.fastprogress
-- python314Packages.fastdownload
-- python313Packages.python-fasthtml
-- python313Packages.fastprogress
-- python313Packages.fastdownload
-- python313Packages.nbdev
-- python314Packages.fastai
-- python313Packages.fastai
+Reviewed-by: samirbgno <samirbgno@users.noreply.github.com>
