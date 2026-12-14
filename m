@@ -1,50 +1,44 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] phosh: add many new programs
-Date: Mon, 14 Dec 2026 21:28:51 +0000
-Message-ID: <602501@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/17] nixos/xdg: set XDG_DATA_DIRS for xdg-desktop-portal user service
+Date: Mon, 14 Dec 2026 21:29:06 +0000
+Message-ID: <602501.patch.8bc956d7d40e@nixpkgs.nixlore.dev>
+In-Reply-To: <602501@nixpkgs.nixlore.dev>
+References: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/8bc956d7d40e797d5b583839331645795fb4e674
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214212851.WKUWD1Kt_TK_jtg7E9kK-NRsu8lX19xb_lcsBCiheD0@z>
 
-## Things done
+This is required for xdg-desktop-portal-phosh, as it defaults to the
+GNOME portal otherwise.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602501
-base-commit: 1e6b2439584ce5c58013e1cfb61f706c1b0af952
+ nixos/modules/config/xdg/portal.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/config/xdg/portal.nix b/nixos/modules/config/xdg/portal.nix
+index fba32aba67dd..37fcdda08b8e 100644
+--- a/nixos/modules/config/xdg/portal.nix
++++ b/nixos/modules/config/xdg/portal.nix
+@@ -143,7 +143,16 @@ in
+       ];
+ 
+       services.dbus.packages = packages;
+-      systemd.packages = packages;
++      systemd = {
++        packages = packages;
++        user.services = {
++          xdg-desktop-portal = {
++            environment = {
++              XDG_DATA_DIRS = "${config.system.path}/share";
++            };
++          };
++        };
++      };
+ 
+       environment = {
+         systemPackages = packages ++ cfg.configPackages;
