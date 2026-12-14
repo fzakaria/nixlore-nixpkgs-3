@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paho-mqtt-c: 1.3.16 -> 1.3.17
-Date: Mon, 14 Dec 2026 19:57:25 +0000
-Message-ID: <602454.patch.950bfa349c06@nixpkgs.nixlore.dev>
-In-Reply-To: <602454@nixpkgs.nixlore.dev>
-References: <602454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinxcontrib-mscgen: 0.6 -> 0.6-unstable-2025-03-08
+Date: Mon, 14 Dec 2026 19:57:39 +0000
+Message-ID: <602447.c7712038682@nixpkgs.nixlore.dev>
+In-Reply-To: <602447@nixpkgs.nixlore.dev>
+References: <602447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602454/commits/950bfa349c06c60c38ec84177db7fbe2c99cf37e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602447#issuecomment-7712038682
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paho-mqtt-c/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/paho-mqtt-c/package.nix b/pkgs/by-name/pa/paho-mqtt-c/package.nix
-index f69de9596191..ef6444c9ea93 100644
---- a/pkgs/by-name/pa/paho-mqtt-c/package.nix
-+++ b/pkgs/by-name/pa/paho-mqtt-c/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "paho.mqtt.c";
--  version = "1.3.16";
-+  version = "1.3.17";
- 
-   src = fetchFromGitHub {
-     owner = "eclipse-paho";
-     repo = "paho.mqtt.c";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ETSx3dvGP9Kjf7v8zglnUvMK6nOcgUnryJ5QUVvEgT4=";
-+    hash = "sha256-RmH4txCRtTNpyWYF1qL4m5clDkClF6JrDV7Qr1tF5Co=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 602447`
+Commit: [`2683df708145a7c7da434c1eddac19bd0a4a9b2b`](https://github.com/NixOS/nixpkgs/commit/2683df708145a7c7da434c1eddac19bd0a4a9b2b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2683df708145a7c7da434c1eddac19bd0a4a9b2b..pull/602447/head))
+Merge: [`d713bfe11e63762f10c1695dae8334c96466c0ff`](https://github.com/NixOS/nixpkgs/commit/d713bfe11e63762f10c1695dae8334c96466c0ff)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/49377915733/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.sphinxcontrib-mscgen
+- python313Packages.sphinxcontrib-mscgen
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.sphinxcontrib-mscgen
+- python314Packages.sphinxcontrib-mscgen
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.sphinxcontrib-mscgen
+- python314Packages.sphinxcontrib-mscgen
