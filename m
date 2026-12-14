@@ -1,15 +1,15 @@
-From: "fooker" <fooker@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softflowd: 1.1.1 -> 2.0.0
-Date: Mon, 14 Dec 2026 19:21:07 +0000
-Message-ID: <602208.c7711052808@nixpkgs.nixlore.dev>
-In-Reply-To: <602208@nixpkgs.nixlore.dev>
-References: <602208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchGoModules: init, add consumer
+Date: Mon, 14 Dec 2026 19:21:27 +0000
+Message-ID: <578640.c7711061730@nixpkgs.nixlore.dev>
+In-Reply-To: <578640@nixpkgs.nixlore.dev>
+References: <578640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602208#issuecomment-7711052808
-X-GitHub-Login: fooker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578640#issuecomment-7711061730
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Considering that version bumps of packages whose hashes are changed here would cause merge conflicts, it would be a good idea to merge it early.
