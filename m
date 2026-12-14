@@ -1,21 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "maeng22" <maeng22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2026-12-12
-Date: Mon, 14 Dec 2026 19:43:01 +0000
-Message-ID: <601400.c7711646118@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pianoteq: copy LV2 binaries to /lib/lv2
+Date: Mon, 14 Dec 2026 19:43:11 +0000
+Message-ID: <601952.c7711650825@nixpkgs.nixlore.dev>
+In-Reply-To: <601952@nixpkgs.nixlore.dev>
+References: <601952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400#issuecomment-7711646118
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601952#issuecomment-7711650825
+X-GitHub-Login: maeng22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * [ ]  `python3Packages.python-discovery` fails on darwin
->       https://hydra.nixos.org/build/357316327#tabs-buildsteps
->       It got updated since the last success: [e928d99](https://github.com/NixOS/nixpkgs/commit/e928d991eea21f2edb70af6265f64e2be898146a)
->       Report says ~4.3k jobs get blocked by this.
->       Maintainers: [@GaetanLepage](https://github.com/GaetanLepage)
-
-I opened #602444.
+Tested and works as well. Maybe the same change can be made to support VST3 as well, but this is not a trivial job because VST3 support has only started from Pianoteq 9 and prior versions doesn't have VST3 binaries. I'll leave that for another contributors.
