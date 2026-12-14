@@ -1,34 +1,19 @@
-From: "JuanQ" <87898162+juanqp07@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/20] nori: format architecture-specific Skia selection
-Date: Mon, 09 Nov 2026 19:17:10 +0000
-Message-ID: <585652.patch.f1e44a73986a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] nori, nori-cli: init at 1.3.5
+Date: Mon, 14 Dec 2026 22:04:18 +0000
+Message-ID: <585652.c7715408538@nixpkgs.nixlore.dev>
 In-Reply-To: <585652@nixpkgs.nixlore.dev>
 References: <585652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652/commits/f1e44a73986aaf43dbde2c86170f6e3b22d3f4f9
-X-GitHub-Login: juanqp07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#issuecomment-7715408538
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214220418.4Ar87E0pWBz71INlF_t_oAVWP9kUJhBU3huGCvPXXoo@z>
 
----
- pkgs/by-name/no/nori/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+There are newer versions and also source-build nix packages in the repos flake now. 
 
-diff --git a/pkgs/by-name/no/nori/package.nix b/pkgs/by-name/no/nori/package.nix
-index 76839f1b75aa..9699cc2a4e07 100644
---- a/pkgs/by-name/no/nori/package.nix
-+++ b/pkgs/by-name/no/nori/package.nix
-@@ -62,8 +62,9 @@ let
-     };
-   };
- 
--  skia = skiaBinaries.${stdenv.hostPlatform.system} or
--    (throw "nori has no prebuilt Skia archive for ${stdenv.hostPlatform.system}");
-+  skia =
-+    skiaBinaries.${stdenv.hostPlatform.system}
-+      or (throw "nori has no prebuilt Skia archive for ${stdenv.hostPlatform.system}");
- 
-   skiaTarball = fetchurl {
-     url = "https://github.com/rust-skia/skia-binaries/releases/download/${skiaVersion}/skia-binaries-${skia.key}.tar.gz";
+So if possible, i would love to see this PR updated to the latest version and built from source instead of using the appimage.
+This also likely removes the need for a FHS environment.
