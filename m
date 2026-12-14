@@ -1,15 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.11] ocamlPackages.ocsigen-dune-rules: fix source hash
-Date: Mon, 14 Dec 2026 08:22:36 +0000
-Message-ID: <602211.merged.1797236556@nixpkgs.nixlore.dev>
-In-Reply-To: <602211@nixpkgs.nixlore.dev>
-References: <602211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jfmt-java: limit platforms to linux x86_64
+Date: Mon, 14 Dec 2026 08:23:04 +0000
+Message-ID: <600616.c7692210510@nixpkgs.nixlore.dev>
+In-Reply-To: <600616@nixpkgs.nixlore.dev>
+References: <600616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602211
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600616#issuecomment-7692210510
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 4a60d38f3263c372471bc510a10840ca290bc584.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600616`
+Commit: `b80c12053b6e1dc7600de7f688f82b24681836a1`
