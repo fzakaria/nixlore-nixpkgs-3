@@ -1,51 +1,54 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "jaredmontoya" <49511278+jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.onnx-asr: 0.12.0 -> 0.13.0
-Date: Mon, 14 Dec 2026 13:32:59 +0000
-Message-ID: <602323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.onnx-asr: 0.12.0 -> 0.13.0
+Date: Mon, 14 Dec 2026 13:33:00 +0000
+Message-ID: <602323.patch.6b28a7e91727@nixpkgs.nixlore.dev>
+In-Reply-To: <602323@nixpkgs.nixlore.dev>
+References: <602323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602323/commits/6b28a7e9172743f23db178ead8830a2a6037e05e
 X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/istupakov/onnx-asr/compare/v0.12.0...v0.13.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602323
-base-commit: f2557280ac29beb08fcfc91c3431ee939f198f34
+ pkgs/development/python-modules/onnx-asr/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/onnx-asr/default.nix b/pkgs/development/python-modules/onnx-asr/default.nix
+index ea3f8bdf6dac..011fc215eb1a 100644
+--- a/pkgs/development/python-modules/onnx-asr/default.nix
++++ b/pkgs/development/python-modules/onnx-asr/default.nix
+@@ -10,7 +10,6 @@
+ 
+   # build-time deps for the custom hatch build hook that generates
+   # ONNX preprocessor models (listed in pyproject.toml [dependency-groups] build)
+-  ml-dtypes,
+   numpy,
+   onnxscript,
+ 
+@@ -23,20 +22,19 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "onnx-asr";
+-  version = "0.12.0";
++  version = "0.13.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "istupakov";
+     repo = "onnx-asr";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PUlGF8ICXWwSpeWufduJL7wLsIcI+bmoHrj9ZHrgX3U=";
++    hash = "sha256-pu8u+MuuPaHZQDX/0mEe6rbNa7Tg6s+2RsYRi0UjmUs=";
+   };
+ 
+   build-system = [
+     hatch-vcs
+     hatchling
+-    ml-dtypes
+     numpy
+     onnxscript
+   ];
