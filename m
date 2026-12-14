@@ -1,43 +1,108 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.libvalkey: 4.1.0 -> 4.2.1
-Date: Mon, 14 Dec 2026 18:56:10 +0000
-Message-ID: <602428.patch.b03656dfdfa5@nixpkgs.nixlore.dev>
-In-Reply-To: <602428@nixpkgs.nixlore.dev>
-References: <602428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zigbee2mqtt: support multiple instances
+Date: Mon, 14 Dec 2026 18:56:15 +0000
+Message-ID: <602356.c7710363014@nixpkgs.nixlore.dev>
+In-Reply-To: <602356@nixpkgs.nixlore.dev>
+References: <602356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602428/commits/b03656dfdfa55b7882df49017c2f907d5c64fcd4
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602356#issuecomment-7710363014
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/valkey-io/libvalkey-py/releases/tag/v4.2.1
+tested on real hardware, two zigbee coordinators with two zigbee2mqtt instances
+```nix
+    zigbee2mqtt-module.url = "github:matdibu/nixpkgs/zigbee2mqtt-multi-instance";
+```
+```json
+    "zigbee2mqtt-module": {
+      "locked": {
+        "lastModified": 1797262156,
+        "narHash": "sha256-zEXNyWDvtmcdnaJOg5bNxU/iyY+JXoBGBY+J8PtYNjE=",
+        "owner": "matdibu",
+        "repo": "nixpkgs",
+        "rev": "d4e666f740bde8aff82c9615b29a0ef328426a6c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "matdibu",
+        "ref": "zigbee2mqtt-multi-instance",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    }
+```
+```nix
+{
+  inputs,
+  config,
+  ...
+}:
+{
+  disabledModules = [ "services/home-automation/zigbee2mqtt.nix" ];
 
-diff: https://github.com/valkey-io/libvalkey-py/compare/v4.1.0...v4.2.1
----
- pkgs/development/python-modules/libvalkey/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  imports = [ "${inputs.zigbee2mqtt-module}/nixos/modules/services/home-automation/zigbee2mqtt.nix" ];
 
-diff --git a/pkgs/development/python-modules/libvalkey/default.nix b/pkgs/development/python-modules/libvalkey/default.nix
-index 20ccf0cbfa98..ec2c9a233742 100644
---- a/pkgs/development/python-modules/libvalkey/default.nix
-+++ b/pkgs/development/python-modules/libvalkey/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "libvalkey";
--  version = "4.1.0";
-+  version = "4.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
-     repo = "libvalkey-py";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-L8qbJxMbYL/0fujzm5aRQAD/gm8UO8USgiwsLeMs6Ag=";
-+    hash = "sha256-stIm8+RN/qO2NB9QQg4jw6zMvpwGwg9DN5VKIoRzbrg=";
-   };
- 
-   build-system = [ setuptools ];
+  services = {
+    zigbee2mqtt = {
+      instances = {
+        slzb-mr4u-up = {
+          enable = true;
+          settings = {
+            frontend = {
+              enabled = true;
+              port = 8080;
+            };
+            serial = {
+              port = "tcp://slzb-mr4u-up.internal:7638";
+              baudrate = 115200;
+              adapter = "zstack";
+              disable_led = false;
+            };
+            advanced = {
+              transmit_power = 20;
+            };
+            mqtt = {
+              server = "mqtt://127.0.0.1:1883";
+              user = "slzb-mr4u-up";
+              password = "<REDACTED>";
+              base_topic = "zigbee2mqtt/slzb-mr4u-up";
+            };
+          };
+        };
+        slzb-mr4u-down = {
+          enable = true;
+          settings = {
+            frontend = {
+              enabled = true;
+              port = 8081;
+            };
+            serial = {
+              port = "tcp://slzb-mr4u-down.internal:7638";
+              baudrate = 115200;
+              adapter = "zstack";
+              disable_led = false;
+            };
+            advanced = {
+              transmit_power = 20;
+            };
+            mqtt = {
+              server = "mqtt://127.0.0.1:1883";
+              user = "slzb-mr4u-down";
+              password = "<REDACTED>";
+              base_topic = "zigbee2mqtt/slzb-mr4u-down";
+            };
+          };
+        };
+      };
+    };
+  };
+
+  networking.firewall.allowedTCPPorts = [
+    config.services.zigbee2mqtt.instances.slzb-mr4u-up.settings.frontend.port
+    config.services.zigbee2mqtt.instances.slzb-mr4u-down.settings.frontend.port
+  ];
+}
+```
