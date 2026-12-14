@@ -1,307 +1,314 @@
 From: "Aleksander Zien" <Aleks@nderZien.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] wpewebkit: init at 2.54.5
-Date: Mon, 14 Dec 2026 13:30:56 +0000
-Message-ID: <602322.patch.5b8e208e2694@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nimbra: init at 0.1.87
+Date: Mon, 14 Dec 2026 13:30:57 +0000
+Message-ID: <602322.patch.8f988e3f160a@nixpkgs.nixlore.dev>
 In-Reply-To: <602322@nixpkgs.nixlore.dev>
 References: <602322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602322/commits/5b8e208e2694cba412203a18781494598afb109f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602322/commits/8f988e3f160afa22053cde8579d8f84a2c15d6b9
 X-GitHub-Login: m1m3-50
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WebKit port for the WPE Platform API, for applications that composite
-web content themselves (headless platform only, media support
-disabled).
-
-Based on the packaging by amz-x, carried into this PR with their
-consent (NixOS/nixpkgs#602322).
-
-Co-authored-by: amz-x <18249234+amz-x@users.noreply.github.com>
 Assisted-by: pi coding agent (primary model: GLM 5.3)
 ---
- .../wp/wpewebkit/fix-bubblewrap-paths.patch   |  17 ++
- .../wpewebkit/fix-sandbox-etc-symlinks.patch  |  34 +++
- pkgs/by-name/wp/wpewebkit/package.nix         | 206 ++++++++++++++++++
- 3 files changed, 257 insertions(+)
- create mode 100644 pkgs/by-name/wp/wpewebkit/fix-bubblewrap-paths.patch
- create mode 100644 pkgs/by-name/wp/wpewebkit/fix-sandbox-etc-symlinks.patch
- create mode 100644 pkgs/by-name/wp/wpewebkit/package.nix
+ pkgs/by-name/ni/nimbra/package.nix | 288 +++++++++++++++++++++++++++++
+ 1 file changed, 288 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nimbra/package.nix
 
-diff --git a/pkgs/by-name/wp/wpewebkit/fix-bubblewrap-paths.patch b/pkgs/by-name/wp/wpewebkit/fix-bubblewrap-paths.patch
+diff --git a/pkgs/by-name/ni/nimbra/package.nix b/pkgs/by-name/ni/nimbra/package.nix
 new file mode 100644
-index 000000000000..9be2d74af1bd
+index 000000000000..891b7e4249f2
 --- /dev/null
-+++ b/pkgs/by-name/wp/wpewebkit/fix-bubblewrap-paths.patch
-@@ -0,0 +1,17 @@
-+diff --git a/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp b/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp
-+index 0a201fe176..fa3690c12a 100644
-+--- a/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp
-++++ b/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp
-+@@ -819,6 +819,12 @@ GRefPtr<GSubprocess> bubblewrapSpawn(GSubprocessLauncher* launcher, const Proces
-+         sandboxArgs.append("--unshare-ipc");
-+     }
-+ 
-++    // Nix Directories
-++    sandboxArgs.appendVector(Vector<CString>({ "--ro-bind", "@storeDir@", "@storeDir@" }));
-++    sandboxArgs.appendVector(Vector<CString>({ "--ro-bind-try", "/run/current-system", "/run/current-system" }));
-++    sandboxArgs.appendVector(Vector<CString>({ "--ro-bind-try", "@driverLink@/lib", "@driverLink@/lib" }));
-++    sandboxArgs.appendVector(Vector<CString>({ "--ro-bind-try", "@driverLink@/share", "@driverLink@/share" }));
-++
-+ #if ENABLE(DEVELOPER_MODE)
-+     const char* execDirectory = g_getenv("WEBKIT_EXEC_PATH");
-+     if (execDirectory) {
-diff --git a/pkgs/by-name/wp/wpewebkit/fix-sandbox-etc-symlinks.patch b/pkgs/by-name/wp/wpewebkit/fix-sandbox-etc-symlinks.patch
-new file mode 100644
-index 000000000000..1a21aee8f4d0
---- /dev/null
-+++ b/pkgs/by-name/wp/wpewebkit/fix-sandbox-etc-symlinks.patch
-@@ -0,0 +1,34 @@
-+--- a/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp
-++++ b/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp
-+@@ -202,6 +202,21 @@
-+     }
-+ }
-+ 
-++// A file in /etc that is a symbolic link out of it, to a folder the sandbox does not have
-++// (/etc/fonts -> /.host-etc/fonts, in a container with the host's /etc mounted elsewhere),
-++// dangles there: /etc and the store are all it binds. Its first target gets what it
-++// resolves to.
-++static void bindEtcSymlinkTarget(Vector<CString>& args, const char* path)
-++{
-++    GUniquePtr<char> target(g_file_read_link(path, nullptr));
-++    if (!target || !g_path_is_absolute(target.get()) || g_str_has_prefix(target.get(), "/etc/"))
-++        return;
-++    auto realPath = FileSystem::realPath(String::fromUTF8(path));
-++    if (realPath.isEmpty() || realPath == String::fromUTF8(target.get()) || !g_file_test(realPath.utf8().data(), G_FILE_TEST_EXISTS))
-++        return;
-++    args.appendList<CString>({ "--ro-bind-try", realPath.utf8(), target.get() });
-++}
-++
-+ static void bindIfExists(Vector<CString>& args, const CStringView& path, BindFlags bindFlags = BindFlags::ReadOnly)
-+ {
-+     const ASCIILiteral bindType = [&] () {
-+@@ -906,6 +921,9 @@
-+ 
-+     bindSymlinksRealPath(sandboxArgs, "/etc/resolv.conf"_s);
-+     bindSymlinksRealPath(sandboxArgs, "/etc/localtime"_s);
-++    bindEtcSymlinkTarget(sandboxArgs, "/etc/resolv.conf");
-++    bindEtcSymlinkTarget(sandboxArgs, "/etc/localtime");
-++    bindEtcSymlinkTarget(sandboxArgs, "/etc/fonts");
-+ 
-+     // xdg-desktop-portal defaults to assuming you are host application with
-+     // full permissions unless it can identify you as a snap or flatpak.
-diff --git a/pkgs/by-name/wp/wpewebkit/package.nix b/pkgs/by-name/wp/wpewebkit/package.nix
-new file mode 100644
-index 000000000000..ae114cfd4c7e
---- /dev/null
-+++ b/pkgs/by-name/wp/wpewebkit/package.nix
-@@ -0,0 +1,206 @@
++++ b/pkgs/by-name/ni/nimbra/package.nix
+@@ -0,0 +1,288 @@
 +{
 +  lib,
-+  clangStdenv,
++  stdenv,
++  rustPackages_1_100,
++  fetchFromGitHub,
 +  fetchurl,
-+  replaceVars,
-+  addDriverRunpath,
-+  perl,
-+  python3,
-+  ruby,
-+  bison,
-+  gperf,
-+  cmake,
-+  ninja,
++  git,
 +  pkg-config,
-+  gettext,
-+  glib,
-+  unifdef,
-+  at-spi2-core,
++  aws-lc,
 +  bubblewrap,
-+  enchant,
-+  expat,
-+  freetype,
++  cairo,
 +  fontconfig,
-+  harfbuzzFull,
-+  icu,
-+  lcms2,
-+  libavif,
-+  libdrm,
-+  libepoxy,
-+  libgbm,
-+  libgcrypt,
-+  libgpg-error,
-+  libjpeg,
-+  libpng,
-+  libseccomp,
-+  libsoup_3,
-+  libtasn1,
-+  libwebp,
++  freetype,
++  glib,
++  glib-networking,
++  gsettings-desktop-schemas,
++  libGL,
++  libx11,
++  libxcursor,
++  libxi,
 +  libxkbcommon,
-+  libxml2,
-+  sqlite,
-+  woff2,
++  libxrandr,
++  mesa,
++  openssl,
++  sqlcipher,
++  tzdata,
++  versionCheckHook,
++  vulkan-loader,
++  wayland,
++  wpewebkit,
++  wrapGAppsNoGuiHook,
 +  xdg-dbus-proxy,
-+  zlib,
-+  testers,
-+  directoryListingUpdater,
 +}:
 +
-+# The WPE port of WebKit with the WPE Platform API (wpe-webkit-2.0, wpe-platform-2.0),
-+# headless platform only, and without media (GStreamer). This is the WPE backend for
-+# applications that composite web content themselves, such as nimbra. A full-featured
-+# variant can be provided as an override later.
-+clangStdenv.mkDerivation (finalAttrs: {
-+  pname = "wpewebkit";
-+  version = "2.54.5";
++let
++  # Cargo.toml pins `rust-version = "1.100"`, so pin the Rust 1.100 toolchain here
++  # instead of relying on the default `rustc` staying compatible.
++  inherit (rustPackages_1_100) rustPlatform;
++
++  version = "0.1.87";
++
++  # `[patch.crates-io]` in Cargo.toml points at `third_party/gpui/<crate>`, which is not in
++  # the release tarball: upstream makes it in scripts/gpui-patch.sh from the published GPUI
++  # crates (plus the AccessKit AT-SPI crates and cosmic-text) and patches/gpui.patch. Do the
++  # same here, so that the path dependencies (and therefore `cargoDeps`) see the patched
++  # crates. The versions and hashes are the crates.io checksums gpui-patch.sh verifies.
++  # On version update, re-check these versions and hashes against upstream's
++  # scripts/gpui-patch.sh.
++  gpuiCrates = {
++    gpui = {
++      version = "0.3.0";
++      hash = "sha256-ksiSFijjmCE4BIo/dZ0VYECkQMopnJmXeoRy5MMRA1w=";
++    };
++    gpui_platform_apple = {
++      version = "0.3.0";
++      hash = "sha256-QMZuXHYe3UcK8ABrKAZnFlvGYHZ+S68fQm7tYxXufFI=";
++    };
++    gpui_platform_linux = {
++      version = "0.3.0";
++      hash = "sha256-Zh8d28Pdd48IP0vf/JMd/BOtAsbUwba0NMS4XbzxL1E=";
++    };
++    gpui_platform_macos = {
++      version = "0.3.0";
++      hash = "sha256-yCSurbfXGNZAfHy2GRKESonpSAhUGURrZBr3N2V9Ov0=";
++    };
++    gpui_platform_windows = {
++      version = "0.3.0";
++      hash = "sha256-lSh6ioQUZ5f3gqNB+rtZZQy0M8skxbAnEUBsOlswtwA=";
++    };
++    gpui_renderer_d3d11 = {
++      version = "0.3.0";
++      hash = "sha256-RdF3qbtRss6OxAIJuJvuRj2VceTLaERUbuhFVRLgdEc=";
++    };
++    gpui_renderer_wgpu = {
++      version = "0.3.0";
++      hash = "sha256-ThjGHtb8jFh4ihTYRxOKYB+A41KYx6UcA+UGNiSrGmA=";
++    };
++    accesskit_unix = {
++      version = "0.22.1";
++      hash = "sha256-A+FW7TgC417v6JTvJnG8bIiTA9in4RC14bSPUEuRNi8=";
++    };
++    accesskit_atspi_common = {
++      version = "0.19.1";
++      hash = "sha256-Aj2g5Ql/Rt9wktUoCwLvubv42TKY2uztQmUkY+NX1jY=";
++    };
++    cosmic-text = {
++      version = "0.19.0";
++      hash = "sha256-vhe2iFENk0zhP0iivrpwDhFYPigeD9qZwiuyVqFO2nM=";
++    };
++  };
++
++  patchedSrc = stdenv.mkDerivation {
++    pname = "nimbra-source";
++    inherit version;
++
++    __structuredAttrs = true;
++    strictDeps = true;
++
++    src = fetchFromGitHub {
++      owner = "nimbra-mail";
++      repo = "desktop";
++      tag = "v${version}";
++      hash = "sha256-xFM+awWXZwF5jBTsz1vVqvB7MFF2mPI05+EUA+R/Bas=";
++    };
++
++    nativeBuildInputs = [ git ];
++
++    dontUnpack = true;
++    # The tree holds upstream's scripts, whose shebangs must stay as they are: patching them
++    # would make this fixed-output derivation reference the store.
++    dontFixup = true;
++
++    outputHashMode = "recursive";
++    outputHash = "sha256-Drexp0E+5NOGy6Dw52bRvzHWLzBjE/Mqud8fbeAzGaU=";
++
++    buildPhase = ''
++      runHook preBuild
++
++      cp -r --no-preserve=mode,ownership $src source
++      mkdir -p source/third_party/gpui
++      unpack_gpui_crate() {
++        tar -xzf "$1" -C source/third_party/gpui
++        mv "source/third_party/gpui/$2-$3" "source/third_party/gpui/$2"
++        rm -f "source/third_party/gpui/$2/.cargo_vcs_info.json"
++      }
++      ${lib.concatStringsSep "\n" (
++        lib.mapAttrsToList (
++          name: crate:
++          "unpack_gpui_crate ${
++            fetchurl {
++              url = "https://static.crates.io/crates/${name}/${name}-${crate.version}.crate";
++              inherit (crate) hash;
++            }
++          } ${name} ${crate.version}"
++        ) gpuiCrates
++      )}
++
++      cd source
++      git init --quiet
++      git apply --whitespace=nowarn patches/gpui.patch
++      rm -rf .git
++      cd ..
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out
++      cp -r source/. $out
++
++      runHook postInstall
++    '';
++  };
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nimbra";
++  inherit version;
 +
 +  __structuredAttrs = true;
-+  strictDeps = true;
 +
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
++  # The test suite reads GPUI's debug selectors and bounds, which GPUI only records in
++  # debug builds. Upstream runs `cargo test` in the debug profile as well.
++  checkType = "debug";
 +
-+  # https://github.com/NixOS/nixpkgs/issues/153528
-+  separateDebugInfo = !clangStdenv.hostPlatform.is32bit;
++  src = patchedSrc;
 +
-+  src = fetchurl {
-+    url = "https://wpewebkit.org/releases/wpewebkit-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-+bi60Z0oc6WkM7LWmHcxmtHZEMsQ/OfTXirorEL293w=";
-+  };
++  cargoHash = "sha256-+hjWWNH99Ag2z+cIZABUf+NrPRKahaAH8tfdG5E51e0=";
 +
-+  patches = [
-+    (replaceVars ./fix-bubblewrap-paths.patch {
-+      inherit (builtins) storeDir;
-+      inherit (addDriverRunpath) driverLink;
-+    })
-+    # Links in /etc to outside it (/etc/fonts -> /.host-etc/fonts in some containers) dangle
-+    # in the web process's sandbox, which binds only /etc and the store: no fonts config.
-+    ./fix-sandbox-etc-symlinks.patch
-+  ];
++  nativeCheckInputs = [ tzdata ];
++
++  # nimbra has no --version flag and starts its window instead; nimbra-mcp prints the
++  # version and exits before it needs a display or a home directory.
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++  versionCheckProgram = "${placeholder "out"}/bin/nimbra-mcp";
++  versionCheckProgramArg = "--version";
++
++  # A test resolves an IANA zone (America/New_York) through jiff, which reads the time zone
++  # database from TZDIR; there is no /usr/share/zoneinfo in the build sandbox.
++  env.TZDIR = "${tzdata}/share/zoneinfo";
++
++  # build.rs prepends $NIMBRA_WPE_DIR/lib/pkgconfig to the pkg-config search and fails the
++  # build if WPE WebKit is still not found; it is a hard requirement signal, not a fallback.
++  env.NIMBRA_WPE_DIR = "${lib.getDev wpewebkit}";
 +
 +  nativeBuildInputs = [
-+    bison
-+    cmake
-+    gettext
-+    gperf
-+    ninja
-+    perl
-+    perl.pkgs.FileCopyRecursive
 +    pkg-config
-+    python3
-+    ruby
-+    glib # for gdbus-codegen
-+    unifdef
++    wrapGAppsNoGuiHook
 +  ];
 +
++  # Upstream renders HTML email through WPE WebKit: build.rs pkg-configs
++  # wpe-webkit-2.0, wpe-platform-2.0 and wpe-platform-headless-2.0 and
++  # compiles its WPE glue library when they are found. nixpkgs provides
++  # them through wpewebkit, so this build includes embedded web views.
 +  buildInputs = [
-+    at-spi2-core
-+    enchant
-+    expat
++    aws-lc
++    # Not linked directly; kept because its propagated libxcb dev output is
++    # needed at link time (removing it fails with: cannot find -lxcb).
++    cairo
 +    fontconfig
 +    freetype
-+    harfbuzzFull
-+    icu
-+    lcms2
-+    libavif
-+    libdrm
-+    libepoxy
-+    libgbm
-+    libgcrypt
-+    libgpg-error
-+    libjpeg
-+    libpng
-+    libseccomp
-+    libtasn1
-+    libwebp
-+    libxkbcommon
-+    libxml2
-+    sqlite
-+    woff2
-+    zlib
-+  ];
-+
-+  propagatedBuildInputs = [
 +    glib
-+    libsoup_3
++    glib-networking
++    gsettings-desktop-schemas
++    libGL
++    mesa
++    libx11
++    libxkbcommon
++    libxcursor
++    libxi
++    libxrandr
++    openssl
++    # nimbra-core builds rusqlite with the bundled-sqlcipher feature; the cargo setup
++    # hook sets LIBSQLITE3_SYS_USE_PKG_CONFIG, so the system SQLCipher is linked instead.
++    sqlcipher
++    vulkan-loader
++    # gpui's Wayland backend and wgpu renderer dlopen libwayland-client.so.0, libvulkan.so.1
++    # and libEGL.so.1 at runtime; they must be in the closure's RUNPATH.
++    wayland
++    wpewebkit
 +  ];
 +
-+  cmakeFlags = [
-+    (lib.cmakeFeature "PORT" "WPE")
-+
-+    # Headless platform only: applications composite the rendered content themselves.
-+    (lib.cmakeBool "ENABLE_WPE_PLATFORM" true)
-+    (lib.cmakeBool "ENABLE_WPE_PLATFORM_HEADLESS" true)
-+    (lib.cmakeBool "ENABLE_WPE_PLATFORM_DRM" false)
-+    (lib.cmakeBool "ENABLE_WPE_PLATFORM_WAYLAND" false)
-+    (lib.cmakeBool "ENABLE_WPE_LEGACY_API" false)
-+    (lib.cmakeBool "ENABLE_WPE_QT_API" false)
-+    (lib.cmakeBool "ENABLE_WPE_1_1_API" false)
-+    (lib.cmakeBool "USE_GBM" true)
-+    (lib.cmakeBool "USE_LIBDRM" true)
-+
-+    (lib.cmakeBool "ENABLE_SPELLCHECK" true)
-+    (lib.cmakeBool "USE_ATK" true)
-+    (lib.cmakeBool "USE_AVIF" true)
-+    (lib.cmakeBool "USE_WOFF2" true)
-+    (lib.cmakeBool "USE_LCMS" true)
-+
-+    # No GStreamer: media playback is not needed by the headless backend.
-+    (lib.cmakeBool "USE_GSTREAMER" false)
-+    (lib.cmakeBool "ENABLE_VIDEO" false)
-+    (lib.cmakeBool "ENABLE_WEB_AUDIO" false)
-+    (lib.cmakeBool "ENABLE_MEDIA_STREAM" false)
-+    (lib.cmakeBool "ENABLE_MEDIA_RECORDER" false)
-+    (lib.cmakeBool "ENABLE_WEB_RTC" false)
-+    (lib.cmakeBool "ENABLE_WEB_CODECS" false)
-+    (lib.cmakeBool "ENABLE_ENCRYPTED_MEDIA" false)
-+    (lib.cmakeBool "ENABLE_SPEECH_SYNTHESIS" false)
-+    (lib.cmakeBool "USE_FLITE" false)
-+
-+    (lib.cmakeBool "ENABLE_GAMEPAD" false)
-+    (lib.cmakeBool "ENABLE_WEBDRIVER" false)
-+    (lib.cmakeBool "ENABLE_PDFJS" false)
-+    (lib.cmakeBool "ENABLE_XSLT" false)
-+    (lib.cmakeBool "ENABLE_MINIBROWSER" false)
-+    (lib.cmakeBool "ENABLE_COG" false)
-+    (lib.cmakeBool "ENABLE_DOCUMENTATION" false)
-+    (lib.cmakeBool "ENABLE_INTROSPECTION" false)
-+    (lib.cmakeBool "ENABLE_JOURNALD_LOG" false)
-+    (lib.cmakeBool "ENABLE_API_TESTS" false)
-+    (lib.cmakeBool "USE_JPEGXL" false)
-+    (lib.cmakeBool "USE_LIBHYPHEN" false)
-+    (lib.cmakeBool "USE_LIBBACKTRACE" false)
-+    (lib.cmakeBool "USE_SYSPROF_CAPTURE" false)
-+
-+    (lib.cmakeBool "ENABLE_BUBBLEWRAP_SANDBOX" true)
-+    (lib.cmakeFeature "BWRAP_EXECUTABLE" (lib.getExe bubblewrap))
-+    (lib.cmakeFeature "DBUS_PROXY_EXECUTABLE" (lib.getExe xdg-dbus-proxy))
-+  ];
-+
++  # upstream's WPE sandbox hardcodes host paths for bubblewrap and xdg-dbus-proxy
 +  postPatch = ''
-+    patchShebangs .
++    substituteInPlace src/webview/wpe/sandbox.rs \
++      --replace-fail /usr/bin/bwrap ${lib.getExe bubblewrap} \
++      --replace-fail /usr/bin/xdg-dbus-proxy ${lib.getExe xdg-dbus-proxy}
 +  '';
 +
-+  requiredSystemFeatures = [ "big-parallel" ];
++  # The app hardcodes its own app id: ~/.local/share/applications/com.riangle.nimbra.desktop
++  # is how it registers as the mail handler, opens at login and shows notifications, so it
++  # ships the desktop file, the AppStream metainfo and the icons upstream keeps in linux/.
++  # Lay them out the way scripts/bundle-linux.sh does.
++  postInstall = ''
++    appId=com.riangle.nimbra
++    install -Dm644 "linux/$appId.desktop" "$out/share/applications/$appId.desktop"
++    install -Dm644 "linux/$appId.metainfo.xml" "$out/share/metainfo/$appId.metainfo.xml"
++    for icon in linux/icons/*/"$appId.png"; do
++      size=$(basename "$(dirname "$icon")")
++      install -Dm644 "$icon" "$out/share/icons/hicolor/$size/apps/$appId.png"
++    done
++    # build.rs compiles the WPE glue into libnimbra_wpe.so beside the program; relative to
++    # the wrapped binary, the loader looks for it in $out/lib/nimbra first (as
++    # scripts/bundle-linux.sh lays it out). Select the release artifact, not a debug copy
++    # left by the check phase.
++    install -Dm755 "$(find target -path '*release*' -name 'libnimbra_wpe.so' -type f -print -quit)" "$out/lib/nimbra/libnimbra_wpe.so"
++    # cargoInstallHook also sweeps built libraries into $out/lib; that stray copy has an
++    # unresolvable rpath and sits where the loader never looks.
++    rm -f "$out/lib/libnimbra_wpe.so"
++  '';
 +
-+  passthru = {
-+    # Intentional: the package ships .pc files, so test pkg-config resolution.
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+    updateScript = directoryListingUpdater { };
-+  };
++  # fixupPhase's patchelf --shrink-rpath drops RUNPATH entries that are not direct
++  # DT_NEEDED dependencies, so re-add the dlopened library paths after it runs. The
++  # GApps wrapper has moved the real binary to .nimbra-wrapped by now.
++  postFixup = ''
++    patchelf --add-rpath ${
++      lib.makeLibraryPath [
++        libGL
++        mesa
++        vulkan-loader
++        wayland
++      ]
++    } $out/bin/.nimbra-wrapped
++    # The glue is dlopened, so fixupPhase does not see its DT_NEEDED (WPE WebKit, GLib,
++    # GObject and GIO); give it an explicit RUNPATH to resolve them.
++    patchelf --set-rpath ${
++      lib.makeLibraryPath [
++        wpewebkit
++        glib
++      ]
++    } $out/lib/nimbra/libnimbra_wpe.so
++  '';
 +
 +  meta = {
-+    description = "Web content rendering engine, WPE port with the WPE Platform API";
-+    homepage = "https://wpewebkit.org";
-+    license = lib.licenses.bsd2;
-+    pkgConfigModules = [
-+      "wpe-webkit-2.0"
-+      "wpe-platform-2.0"
-+      "wpe-platform-headless-2.0"
-+    ];
++    changelog = "https://github.com/nimbra-mail/desktop/releases/tag/v${finalAttrs.version}";
++    description = "Desktop email client";
++    homepage = "https://github.com/nimbra-mail/desktop";
++    # Upstream ships APP_STORE_EXCEPTION.md (a GPLv3 section 7 additional permission)
++    # which nixpkgs does not model, so gpl3Plus is the conventional approximation.
++    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ m1m3-50 ];
++    # Upstream also builds for macOS and Windows.
 +    platforms = lib.platforms.linux;
++    mainProgram = "nimbra";
 +  };
 +})
