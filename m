@@ -1,17 +1,16 @@
-From: "bandithedoge" <bandithedoge@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sandbox-runtime: build apply-seccomp on linux
-Date: Mon, 14 Dec 2026 21:44:46 +0000
-Message-ID: <602505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libwacom: 2.20.0 -> 2.20.1
+Date: Mon, 14 Dec 2026 22:14:25 +0000
+Message-ID: <602515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602505
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602515
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214214446.RzTXiAk7ItRs6PgKgDy3yNVmHgHJy4WL3Gybu-2oTIQ@z>
 
-Needed for users of the Node module, eg. https://github.com/wynainfo/pi-permission-modes
+Changes: https://github.com/linuxwacom/libwacom/blob/libwacom-2.20.1/NEWS
 
 ## Things done
 
@@ -22,8 +21,8 @@ Needed for users of the Node module, eg. https://github.com/wynainfo/pi-permissi
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +47,5 @@ Needed for users of the Node module, eg. https://github.com/wynainfo/pi-permissi
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602505
-base-commit: d8d9f0825e5ebf02e056243fb16a4d0f2e02a446
+GitHub: https://github.com/NixOS/nixpkgs/pull/602515
+base-commit: 65bb5b08c770f9fd6a70b9e66e526b8766eb7a43
