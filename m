@@ -1,16 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "chipshort" <chipshort@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiftool: 13.60 -> 13.68
-Date: Tue, 15 Dec 2026 21:15:19 +0000
-Message-ID: <602930.c7750059616@nixpkgs.nixlore.dev>
-In-Reply-To: <602930@nixpkgs.nixlore.dev>
-References: <602930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] musescore: enable MUSE_MODULE_NETWORK_WEBSOCKET
+Date: Mon, 14 Dec 2026 10:00:48 +0000
+Message-ID: <602260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602930#issuecomment-7750059616
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602260
+X-GitHub-Login: chipshort
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214100048.2Z-GCB8kRFIEo4CeS60JpgfWoOYHAZQtILPHXVUn5xc@z>
 
-Successfully created backport PR for `release-26.11`:
-- #602959
+Enable `MUSE_MODULE_NETWORK_WEBSOCKET` and add `qt6.qtwebsockets`. Tested on x86_64-linux with `nixpkgs-review` and the [mcp-musescore](https://github.com/ghchen99/mcp-musescore) bridge.
+
+Prepared with OpenCode (DeepSeek V4.1 Flash).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602260
+base-commit: 09dc63daaa2c3f5e96acefafb2203d287b7b958b
