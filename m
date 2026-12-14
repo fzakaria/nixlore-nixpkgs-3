@@ -1,62 +1,24 @@
-From: "SkohTV" <contact@skoh.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bpfilter: 0.7.0 -> 0.8.0
-Date: Mon, 14 Dec 2026 10:48:21 +0000
-Message-ID: <602273.patch.95444786c55c@nixpkgs.nixlore.dev>
-In-Reply-To: <602273@nixpkgs.nixlore.dev>
-References: <602273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-nixos-26.11] grub2: add patch for CVE-2026-92728
+Date: Mon, 14 Dec 2026 10:48:55 +0000
+Message-ID: <602274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602273/commits/95444786c55c323be99e526a14d5f401a4863706
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602274
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bp/bpfilter/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Bot-based backport to `staging-nixos-26.11`, triggered by a label in #600231.
 
-diff --git a/pkgs/by-name/bp/bpfilter/package.nix b/pkgs/by-name/bp/bpfilter/package.nix
-index 2d9d18f7be47..a90672b9d0e6 100644
---- a/pkgs/by-name/bp/bpfilter/package.nix
-+++ b/pkgs/by-name/bp/bpfilter/package.nix
-@@ -1,6 +1,7 @@
- {
-   bison,
-   clangStdenv,
-+  clang-tools,
-   cmake,
-   cmocka,
-   doxygen,
-@@ -20,17 +21,18 @@
- 
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "bpfilter";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "meta";
-     repo = "bpfilter";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7WEPyfaB7WRlSrlgqbt/T/2H62mN+o/5Fm80Z0C0ztk=";
-+    hash = "sha256-Kd9HTqlusQOgWMW4k3ADqbmFgrmrwZgXt/KJHh2CsAY=";
-   };
- 
-   nativeBuildInputs = [
-     bison
-+    clang-tools
-     cmake
-     cmocka
-     doxygen
-@@ -50,9 +52,7 @@ clangStdenv.mkDerivation (finalAttrs: {
- 
-   cmakeFlags = [
-     "-DDEFAULT_PROJECT_VERSION=${finalAttrs.version}"
--    "-DNO_TESTS=1" # tries to clone nftables
--    "-DNO_CHECKS=1"
--    "-DNO_BENCHMARKS=1"
-+    "-DWITH_TESTS=OFF"
-   ];
- 
-   outputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602274
+base-commit: 25f3e35e15de8d5db5423765ef55ce18381efa53
