@@ -1,39 +1,39 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] vimPlugins.diffview-plus-nvim: 0.39 -> 0.40
-Date: Mon, 14 Dec 2026 17:16:00 +0000
-Message-ID: <602402.patch.efb8f6564229@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] vimPlugins.jj-nvim: 0.8.1 -> 0.9.0
+Date: Mon, 14 Dec 2026 17:16:01 +0000
+Message-ID: <602402.patch.2231ff5f87e2@nixpkgs.nixlore.dev>
 In-Reply-To: <602402@nixpkgs.nixlore.dev>
 References: <602402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602402/commits/efb8f656422900ac605132fef4239bee9b9a257a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602402/commits/2231ff5f87e2f6c15a643e71e2d27508de497693
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dlyongemallo/diffview-plus.nvim/releases/tag/v0.40
+https://github.com/NicolasGB/jj.nvim/releases/tag/v0.9.0
 ---
  pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index dfb8d68f7b5a..0741ba043a5a 100644
+index 0741ba043a5a..c786a0f0448e 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -5364,12 +5364,12 @@ final: prev: {
+@@ -8379,12 +8379,12 @@ final: prev: {
  
-   diffview-plus-nvim = buildVimPlugin {
-     pname = "diffview-plus.nvim";
--    version = "0.39";
-+    version = "0.40";
+   jj-nvim = buildVimPlugin {
+     pname = "jj.nvim";
+-    version = "0.8.1";
++    version = "0.9.0";
      src = fetchFromGitHub {
-       owner = "dlyongemallo";
-       repo = "diffview-plus.nvim";
--      tag = "v0.39";
--      hash = "sha256-0Zu2HPU9rzsyIOVLPWB9ABmfu5UffYkJtkIQUtBLVOs=";
-+      tag = "v0.40";
-+      hash = "sha256-a4nSIrWfuC+Pzp5EirX5DtEQgoL8eo5nIXq91U3hr14=";
+       owner = "NicolasGB";
+       repo = "jj.nvim";
+-      tag = "v0.8.1";
+-      hash = "sha256-RDubGBSchaq8wWY063wlGu8wLPZDiZGPKCvplJJAzak=";
++      tag = "v0.9.0";
++      hash = "sha256-lAK72DvXKrLu2PImNel6NJ+dr2a7hYi6NQfo5d/zfe0=";
      };
-     meta.homepage = "https://github.com/dlyongemallo/diffview-plus.nvim/";
-     meta.license = unfree;
+     meta.homepage = "https://github.com/NicolasGB/jj.nvim/";
+     meta.license = getLicenseFromSpdxId "MIT";
