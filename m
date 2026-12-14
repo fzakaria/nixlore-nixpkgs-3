@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdelta: 3.2.2 -> 3.3.0
-Date: Mon, 14 Dec 2026 09:38:57 +0000
-Message-ID: <602250.patch.b9726a798375@nixpkgs.nixlore.dev>
-In-Reply-To: <602250@nixpkgs.nixlore.dev>
-References: <602250@nixpkgs.nixlore.dev>
+Subject: Re: CI: PRs with `Assisted-by:` commits are (wrongly) labelled `llm-assisted`
+Date: Mon, 14 Dec 2026 09:39:10 +0000
+Message-ID: <602126.c7694119445@nixpkgs.nixlore.dev>
+In-Reply-To: <602126@nixpkgs.nixlore.dev>
+References: <602126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602250/commits/b9726a7983757cc34fbfb803b70ca5fd6cc8645a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602126#issuecomment-7694119445
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xd/xdelta/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Or alternatively, imho the most practical approach: Just change the contribution guidelines to *only* use `Assisted-by` with LLMs/AI and not deterministic automation. After all, the label is the most useful signal we're getting from these trailers, so it seems wrong to dilute that.
 
-diff --git a/pkgs/by-name/xd/xdelta/package.nix b/pkgs/by-name/xd/xdelta/package.nix
-index 7ad8fda149e4..ac37342e02a2 100644
---- a/pkgs/by-name/xd/xdelta/package.nix
-+++ b/pkgs/by-name/xd/xdelta/package.nix
-@@ -12,13 +12,13 @@ assert lzmaSupport -> xz != null;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xdelta";
--  version = "3.2.2";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "jmacd";
-     repo = "xdelta";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-flIXs6a9vU/x4ElNhYTEaunAIltRTCeVdgU1dPRNPcQ=";
-+    hash = "sha256-0VMkx5u0qq/uP7sCCo++KbtY39Ilv8ZCVh/JZ10ixH0=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/xdelta3";
+Just grepped the git log for master and of the 5640 commits that have one, 28 have `nix-init` and 1 has `tyce-darwin-maintainer-updates (GitHub Actions)`. All others have some kind of LLM. I think it's entirely fine to change the policy accordingly.
+
+Note that the 28 `nix-init` have been added automatically by `nix-init` itself, see https://github.com/nix-community/nix-init/pull/784. The PR also mentions that rewording this trailer is also a possibility.
