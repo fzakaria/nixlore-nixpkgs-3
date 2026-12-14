@@ -1,15 +1,31 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix package fails tests on Darwin
-Date: Mon, 07 Dec 2026 13:49:27 +0000
-Message-ID: <57983.closed.1796651367@nixpkgs.nixlore.dev>
-In-Reply-To: <57983@nixpkgs.nixlore.dev>
-References: <57983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustpbx: init at 0.5.2-rc
+Date: Mon, 14 Dec 2026 09:55:40 +0000
+Message-ID: <599123.rc4911114842@nixpkgs.nixlore.dev>
+In-Reply-To: <599123.patch.ef7cc0990dd5@nixpkgs.nixlore.dev>
+References: <599123@nixpkgs.nixlore.dev> <599123.patch.ef7cc0990dd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57983
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599123#discussion_r4911114842
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/pkgs/by-name/ru/rustpbx/package.nix b/pkgs/by-name/ru/rustpbx/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +  sqlite,
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "rustpbx";
+> +  version = "0.5.2-rc";
+
+```suggestion
+  version = "0.5.2";
+```
+
+A recent release, https://github.com/restsend/rustpbx/releases/tag/0.5.2, has been made available.
