@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aprutils: enable strictDeps, structuredAttrs, modernize
-Date: Mon, 14 Dec 2026 22:24:15 +0000
-Message-ID: <602513.closed.1797287055@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 22:24:16 +0000
+Message-ID: <602513.reopened.1797287056@nixpkgs.nixlore.dev>
 In-Reply-To: <602513@nixpkgs.nixlore.dev>
 References: <602513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
