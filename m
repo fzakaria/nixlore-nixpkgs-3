@@ -1,63 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcitx5-vinput: 2.5.0 -> 3.0.1
-Date: Mon, 14 Dec 2026 03:45:01 +0000
-Message-ID: <602165.c7686861038@nixpkgs.nixlore.dev>
-In-Reply-To: <602165@nixpkgs.nixlore.dev>
-References: <602165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zigbee2mqtt: support multiple instances
+Date: Mon, 14 Dec 2026 15:10:02 +0000
+Message-ID: <602356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602165#issuecomment-7686861038
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602356
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214034501.xEAE95TqNb9VyFWZVXXiVrCarArumFCr3qSaJc0wpz8@z>
+Message-ID: <20261214151002.GDF3vMY_qsbHVorUiX3MP-FVHlbzY_t7nUQ732sSVvg@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Adds multi-instance support to `services.zigbee2mqtt`, for users who have more than one zigbee coordinator.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+The alternative would have been to define another systemd instance from scratch, without all the structure/checks/hardening of the official one.
 
-Command: `nixpkgs-review pr 602165`
-Commit: [`eb070eb277e60056c0e107c700f93c6d251957ce`](https://github.com/NixOS/nixpkgs/commit/eb070eb277e60056c0e107c700f93c6d251957ce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb070eb277e60056c0e107c700f93c6d251957ce..pull/602165/head))
-Merge: [`7f65ac0f3249754c164af858612db7f875704cda`](https://github.com/NixOS/nixpkgs/commit/7f65ac0f3249754c164af858612db7f875704cda)
+## Things done
 
-Triggered by @mtul0729 (52401682)
-Logs: https://github.com/mtul0729/nixpkgs-review-gha/actions/runs/49205927485/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Download packages from cache:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://mtul.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    mtul.cachix.org-1:WEuapLtfyNPLkcCbwQh3jLxVwEwQNcDXhru9lbuhDlo=
-  ' \
-  /nix/store/jm5j2q7dhmvhvw9ajz65fwnga5rmzx3v-fcitx5-vinput-lite-3.0.1 \
-  /nix/store/64wlymg4x69xpd3qm51clpac5yp6f7zf-fcitx5-vinput-3.0.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://mtul.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    mtul.cachix.org-1:WEuapLtfyNPLkcCbwQh3jLxVwEwQNcDXhru9lbuhDlo=
-  ' \
-  /nix/store/gxarv1gkfzhr783jablsqjx9xql8da3k-fcitx5-vinput-lite-3.0.1 \
-  /nix/store/mfffqmf9wahpgvc77syybhmlmn8d3fj2-fcitx5-vinput-3.0.1
-```
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- fcitx5-vinput-lite
-- fcitx5-vinput
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- fcitx5-vinput-lite
-- fcitx5-vinput
+GitHub: https://github.com/NixOS/nixpkgs/pull/602356
+base-commit: ab099c96daef4e8da02084d45a13f89c5cd65d4b
