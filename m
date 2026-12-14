@@ -1,33 +1,24 @@
-From: "Clara Engler" <cve@cve.cx>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] linux_6_1: 6.1.194 -> 6.1.195
-Date: Mon, 14 Dec 2026 16:24:08 +0000
-Message-ID: <602379.patch.0cf718c69a71@nixpkgs.nixlore.dev>
-In-Reply-To: <602379@nixpkgs.nixlore.dev>
-References: <602379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-26.11] python3Packages.devpi-*: updates & broken test
+Date: Mon, 14 Dec 2026 16:25:56 +0000
+Message-ID: <602380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602379/commits/0cf718c69a715b537e4bf90817c28109adcddfa4
-X-GitHub-Login: cvengler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602380
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #584100.
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 4ac73d93f9e4..e930e132d529 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -5,8 +5,8 @@
-         "lts": false
-     },
-     "6.1": {
--        "version": "6.1.194",
--        "hash": "sha256-2Job3lu1W9FcsqJUA7cbFvNN8TcQgoBGnGkyO6OrFVs=",
-+        "version": "6.1.195",
-+        "hash": "sha256-sBmXNuBkV9jSVZVt31enWFzIdexNRHRcZmWiq5q2GoY=",
-         "lts": true
-     },
-     "6.6": {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602380
+base-commit: b001a094963ba87033c007e451d0de51a7f19e50
