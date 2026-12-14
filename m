@@ -1,17 +1,52 @@
-From: "damhiya" <damhiya@users.noreply.github.com>
+From: "justDeeevin" <justDeeevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocqPackages.MenhirLib: enable for Rocq 9.3
-Date: Thu, 17 Dec 2026 16:06:07 +0000
-Message-ID: <602005.c7812055819@nixpkgs.nixlore.dev>
-In-Reply-To: <602005@nixpkgs.nixlore.dev>
-References: <602005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grimoire-deadlock: 1.35.1 -> 1.36.0
+Date: Mon, 14 Dec 2026 13:37:02 +0000
+Message-ID: <602324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602005#issuecomment-7812055819
-X-GitHub-Login: damhiya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602324
+X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214133702.A812MSiAcvOfc-IEXLtQPfu5TndoFrg5jz6mLnx8dAA@z>
 
-This is a correct fix, but the patch is not yet released by the upstream. Rocq opam archive explicitly marked coq-menhirlib 20260203 as incompatible with rocq 9.3: https://github.com/rocq-prover/opam/commit/65cb9314fdd9a83db1f0f7a872caeb1cc1723377.
+In this update, they merged the sister `grimoire-social` repo, which simplifies a few things about the derivation.
 
-Is there a consensus on applying unreleased patch to rocq libraries? If not, I'm weakly against merging this.
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602324
+base-commit: 7b0845712c250e5ccd6819ce62df59f2c427f51c
