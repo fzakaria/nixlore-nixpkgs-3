@@ -1,34 +1,54 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] home-assistant: 2026.12.1 -> 2026.12.2
-Date: Mon, 14 Dec 2026 14:33:58 +0000
-Message-ID: <600547.c7702536222@nixpkgs.nixlore.dev>
-In-Reply-To: <600547@nixpkgs.nixlore.dev>
-References: <600547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zigbee2mqtt: support multiple instances
+Date: Mon, 14 Dec 2026 15:10:02 +0000
+Message-ID: <602356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600547#issuecomment-7702536222
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602356
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214143358.g27eZeo_odE3PwivG2UObQeyWPd_jrbrspO9plLckmE@z>
+Message-ID: <20261214151002.C0qi6hiMGlyPP8z8HkbNqEvPLITmUmp_VLBYldctmVg@z>
 
-We've fixed the security issue around orjson for 26.11 and if you depend on the `cloud` integration the only suggestion we'll support is to [track home-assistant from unstable](https://wiki.nixos.org/wiki/Home_Assistant#Tracking_the_latest_release). Many people on the [NixOS Homeautomation](https://matrix.to/#/%23homeautomation:nixos.org) room on Matrix run with that setup successfully. It also ensures your integrations keep working with most online services, when they inevitably change.
+Adds multi-instance support to `services.zigbee2mqtt`, for users who have more than one zigbee coordinator.
+
+The alternative would have been to define another systemd instance from scratch, without all the structure/checks/hardening of the official one.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-> Um what? A CVE fix will not be backported to a supported release that came out just this month? Excuse me?
-
-The CVE is for orjson, not for Home Assistant.
-
-> That is correct but Home Assistant should be updated, this same thing happened with Immich, I disagreed with the process then and I'll disagree with the process this time as well.
-
-Can't, won't. Too much breakage. Immich by comparison is fairly self-contained.
-
-> Failing to backport this to 26.11 is going to cause a lot of people to lose remote access:
-
-Selectively [tracking home-assistant from nixos-unstable](https://wiki.nixos.org/wiki/Home_Assistant#Tracking_the_latest_release) is the only way you're going to get the latest Home Assistant releases.
-
-> Why does this PR add meteorjson and meteorjson-orjson alongside the original orjson package? Shouldn't they replace orjson (especially the latter)?
-
-We added meteorjson here for compat with Home Assistant. We've dealt with orjson in #600461 and #601514 respectively.
+GitHub: https://github.com/NixOS/nixpkgs/pull/602356
+base-commit: ab099c96daef4e8da02084d45a13f89c5cd65d4b
