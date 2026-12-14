@@ -1,15 +1,19 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trimmomatic: 0.40 -> 0.42
-Date: Mon, 14 Dec 2026 20:54:16 +0000
-Message-ID: <602234.c7713572106@nixpkgs.nixlore.dev>
-In-Reply-To: <602234@nixpkgs.nixlore.dev>
-References: <602234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptpad: 2025.9.0 -> 2026.10.0
+Date: Mon, 14 Dec 2026 20:54:19 +0000
+Message-ID: <511890.r6339401862@nixpkgs.nixlore.dev>
+In-Reply-To: <511890@nixpkgs.nixlore.dev>
+References: <511890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602234#issuecomment-7713572106
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511890#pullrequestreview-6339401862
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tried building it  on Darwin? I can't check it with github actions, because darwin runners are timing out. But last time it failed with a test. If that's the case, it could be solved by adding `doCheck = ! stdenv.hostPlatform.isDarwin;` or something similar. It would be OK to skip the test, as it's checked on Linux builds. Do you have a way to test this?
+Changes requested.
+
+marking as request change just to make it clear this PR is broken right now and it'd be harmful to merge (haven't had time to look at it since my previous comment in https://github.com/NixOS/nixpkgs/pull/511890#issuecomment-6681039819 and the service doesn't work + adding a comment as Sandro requested + new minor version to roll in)
+
+I'm sorry for the lack of progress, really no time for OSS/personal projects lately and I'm not actively using cryptpad anywhere so the incentive is pretty low.. I still have this in my backlog but any help with the issues I listed would be appreciated!
