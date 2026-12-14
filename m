@@ -1,17 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terrascope: init at 1.1.0
-Date: Mon, 14 Dec 2026 12:21:54 +0000
-Message-ID: <573419.r6330434750@nixpkgs.nixlore.dev>
-In-Reply-To: <573419@nixpkgs.nixlore.dev>
-References: <573419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/firewalld: Fix zones not allowing for target=default
+Date: Mon, 14 Dec 2026 12:22:49 +0000
+Message-ID: <600389.c7698727889@nixpkgs.nixlore.dev>
+In-Reply-To: <600389@nixpkgs.nixlore.dev>
+References: <600389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573419#pullrequestreview-6330434750
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600389#issuecomment-7698727889
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
+This actually changes the default behavior so maybe we should guard this with stateVersion?
