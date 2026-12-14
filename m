@@ -1,19 +1,27 @@
-From: "domWalters" <domWalters@users.noreply.github.com>
+From: "benmccann" <benmccann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord: fails to launch when `withOpenASAR = true;` on aarch64-darwin
-Date: Mon, 14 Dec 2026 17:25:25 +0000
-Message-ID: <576232.c7707790409@nixpkgs.nixlore.dev>
-In-Reply-To: <576232@nixpkgs.nixlore.dev>
-References: <576232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{mcap,mcap-protobuf-support}: init
+Date: Mon, 14 Dec 2026 17:25:36 +0000
+Message-ID: <560364.rc4917209342@nixpkgs.nixlore.dev>
+In-Reply-To: <560364.patch.e27383dcdd30@nixpkgs.nixlore.dev>
+References: <560364@nixpkgs.nixlore.dev> <560364.patch.e27383dcdd30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576232#issuecomment-7707790409
-X-GitHub-Login: domWalters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364#discussion_r4917209342
+X-GitHub-Login: benmccann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just updated to 26.11 on x86 NixOS and have started getting this issue.
+> diff --git a/pkgs/development/python-modules/mcap-protobuf-support/default.nix b/pkgs/development/python-modules/mcap-protobuf-support/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  protobuf,
+> +  pytestCheckHook,
+> +  setuptools,
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "mcap-protobuf-support";
+> +  version = "0.5.4";
 
-Rebooting didn't fix. Re-running nixos-build didn't fix.
-
-I have no overrides or custom config for discord.
+latest is 0.6.0
