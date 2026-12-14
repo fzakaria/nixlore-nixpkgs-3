@@ -1,89 +1,49 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] cameractrl: init at 1.0
-Date: Mon, 14 Dec 2026 21:29:00 +0000
-Message-ID: <602501.patch.9f2e11b48bbb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] phosh: add many new programs
+Date: Mon, 14 Dec 2026 21:43:10 +0000
+Message-ID: <602501.c7714866978@nixpkgs.nixlore.dev>
 In-Reply-To: <602501@nixpkgs.nixlore.dev>
 References: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/9f2e11b48bbb54d0e0529d179c3a8e4f15062a3b
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501#issuecomment-7714866978
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214214310.PxzZegYkMZyCI1bmsNNiQ98ivBpzWLwAAq92a0TRZkk@z>
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 602501`
+Commit: [`09b0f9337ec95e1530d2ada12752cb23ba45d949`](https://github.com/NixOS/nixpkgs/commit/09b0f9337ec95e1530d2ada12752cb23ba45d949) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/09b0f9337ec95e1530d2ada12752cb23ba45d949..pull/602501/head))
+Merge: [`ee9f2830723b54dd63c2599c78f8a53a91b93a2c`](https://github.com/NixOS/nixpkgs/commit/ee9f2830723b54dd63c2599c78f8a53a91b93a2c)
+
+Triggered by @ungeskriptet (40729975)
+Logs: https://github.com/ungeskriptet/nixpkgs-review-gha/actions/runs/49397577885/attempts/1
+
 ---
- pkgs/by-name/ca/cameractrl/package.nix | 63 ++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/ca/cameractrl/package.nix
+### `x86_64-linux`
+:white_check_mark: 7 packages built:
 
-diff --git a/pkgs/by-name/ca/cameractrl/package.nix b/pkgs/by-name/ca/cameractrl/package.nix
-new file mode 100644
-index 000000000000..d4efbb757535
---- /dev/null
-+++ b/pkgs/by-name/ca/cameractrl/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  wrapGAppsHook4,
-+  appstream,
-+  blueprint-compiler,
-+  desktop-file-utils,
-+  gettext,
-+  glib,
-+  gtk4,
-+  gtk4-layer-shell,
-+  libadwaita,
-+  libgudev,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  vala,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "cameractrl";
-+  version = "1.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "NekoCWD";
-+    repo = "cameractrl";
-+    tag = finalAttrs.version;
-+    hash = "sha256-a+r4zmTMbBrhAB3WRHHXk1iz4ER/DNvH7XeDxxXbryI=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    appstream
-+    blueprint-compiler
-+    desktop-file-utils
-+    gettext
-+    glib
-+    gtk4
-+    meson
-+    ninja
-+    pkg-config
-+    vala
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    gtk4
-+    gtk4-layer-shell
-+    libadwaita
-+    libgudev
-+  ];
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Manual focus control overlay for Phosh";
-+    homepage = "https://gitlab.com/NekoCWD/cameractrl";
-+    license = with lib.licenses; [ gpl3Plus ];
-+    maintainers = with lib.maintainers; [ ungeskriptet ];
-+    mainProgram = "cameractrl";
-+  };
-+})
+- cellbroadcastd
+- phosh-session-services
+- phosh-file-selector
+- vvmd
+- phosh-antispam
+- phosh-wifi-qr-connect
+- vvmplayer
+
+---
+### `aarch64-linux`
+:white_check_mark: 7 packages built:
+
+- cellbroadcastd
+- phosh-session-services
+- phosh-file-selector
+- vvmd
+- phosh-antispam
+- phosh-wifi-qr-connect
+- vvmplayer
