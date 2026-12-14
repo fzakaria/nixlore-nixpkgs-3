@@ -1,28 +1,27 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nmrs-gui: init at 2.3.0
-Date: Mon, 14 Dec 2026 03:17:46 +0000
-Message-ID: <601343.rc4907957957@nixpkgs.nixlore.dev>
-In-Reply-To: <601343.patch.8809c509e38f@nixpkgs.nixlore.dev>
-References: <601343@nixpkgs.nixlore.dev> <601343.patch.8809c509e38f@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 06:51:20 +0000
+Message-ID: <601343.rc4909274413@nixpkgs.nixlore.dev>
+In-Reply-To: <601343.rc4901804239@nixpkgs.nixlore.dev>
+References: <601343@nixpkgs.nixlore.dev> <601343.rc4901804239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601343#discussion_r4907957957
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601343#discussion_r4909274413
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214031746.hQgr644_9ky6OD5lLZgGG02hVNm4tKjdFJ03ORxt8gk@z>
 
 > diff --git a/pkgs/by-name/nm/nmrs-gui/package.nix b/pkgs/by-name/nm/nmrs-gui/package.nix
-> @@ -0,0 +1,79 @@
+> @@ -0,0 +1,80 @@
 > [...]
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-8zk6Okdhj5q5B6OB7Q1qH835f/BVsJCuIOz8Rx59nh8=";
-> +  };
+> +    install -Dm644 nmrs.desktop -t $out/share/applications
+> +    install -Dm644 assets/nmrs.svg -t $out/share/icons/hicolor/scalable/apps
+> +    install -Dm644 nmrs-tray.service -t $out/lib/systemd/user
+> +    substituteInPlace $out/lib/systemd/user/nmrs-tray.service \
+> +      --replace-fail /usr/bin/nmrs-gui $out/bin/nmrs-gui
+> +  '';
 > +
-> +  cargoHash = "sha256-8YdnwWUWxKY8rT3Pje12AsXjDGKSPNTYTKbZPjMugLw=";
-> +
-> +  postPatch = ''
-> +    rm rust-toolchain.toml
+> +  # These are dlopen()ed at runtime
 
-Why are you removing this? Does it conflict with the buildRustPackage settings? (Rust is not really my thing)
+Yep, done.
