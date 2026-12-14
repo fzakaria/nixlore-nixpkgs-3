@@ -1,42 +1,57 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "Malpiszonekx4" <Malpiszonekx4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] gnutls: nettle -> nettle_4
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.40c8cc6b597b@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] kilo: 7.8.27 -> 7.8.40, fix build
+Date: Mon, 14 Dec 2026 18:13:25 +0000
+Message-ID: <602420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/40c8cc6b597b58233c0bfae1b0bc0141efa7dc68
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602420
+X-GitHub-Login: Malpiszonekx4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214181325.6Dm53j-CGgLBCsXHC-S5SCVRLUknYpzke_ytlOPAe6s@z>
 
-Nettle 4 gets found by configure and satisfies the dependency requirements.
-`ldd $out/lib/libgnutls.so` confirms `nettle_4` is linked into gnutls.
+Updates Kilo CLI from version 7.8.27 to 7.8.40.
+[All changes](https://github.com/Kilo-Org/kilocode/compare/v7.8.27...v7.8.40)
+
+Disables Bun version check that runs during build and fails because unstable provides a newer version of Bun with security fixes the version check is meant to enforce.
+
+Closes #602214
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/gn/gnutls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gn/gnutls/package.nix b/pkgs/by-name/gn/gnutls/package.nix
-index df21d5943035..263751d022f6 100644
---- a/pkgs/by-name/gn/gnutls/package.nix
-+++ b/pkgs/by-name/gn/gnutls/package.nix
-@@ -4,7 +4,7 @@
-   fetchurl,
-   zlib,
-   libtasn1,
--  nettle,
-+  nettle_4,
-   pkg-config,
-   perl,
-   gmp,
-@@ -171,7 +171,7 @@ stdenv.mkDerivation (finalAttrs: {
-     util-linux
-   ];
- 
--  propagatedBuildInputs = [ nettle ];
-+  propagatedBuildInputs = [ nettle_4 ];
- 
-   strictDeps = true;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/602420
+base-commit: d8d9f0825e5ebf02e056243fb16a4d0f2e02a446
