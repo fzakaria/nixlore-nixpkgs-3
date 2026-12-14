@@ -1,17 +1,31 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 2.19.3 -> 3.1.0
-Date: Mon, 14 Dec 2026 18:14:43 +0000
-Message-ID: <600960.c7709206001@nixpkgs.nixlore.dev>
-In-Reply-To: <600960@nixpkgs.nixlore.dev>
-References: <600960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add new platforms
+Date: Mon, 14 Dec 2026 18:13:25 +0000
+Message-ID: <602133.rc4917912372@nixpkgs.nixlore.dev>
+In-Reply-To: <602133.patch.640d8364a63d@nixpkgs.nixlore.dev>
+References: <602133@nixpkgs.nixlore.dev> <602133.patch.640d8364a63d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#issuecomment-7709206001
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4917912372
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fyi: test failure is new. Last time I ran them,  it passed with 2.19.x update [1]. 
+> diff --git a/pkgs/by-name/op/optee-test/package.nix b/pkgs/by-name/op/optee-test/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  __structuredAttrs = true;
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  nativeBuildInputs = [ pythonWithPackages ];
+> +  buildInputs = [
+> +    openssl
+> +    optee-client.lib
 
-[1] https://github.com/NixOS/nixpkgs/pull/588893#issuecomment-7115598461
+shouldn't this be without the explicit output?
+
+```suggestion
+    optee-client
+```
