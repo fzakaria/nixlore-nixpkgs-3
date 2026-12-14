@@ -1,28 +1,28 @@
 From: "benmccann" <benmccann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
-Date: Mon, 14 Dec 2026 17:30:50 +0000
-Message-ID: <520196.rc4917289451@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 17:32:28 +0000
+Message-ID: <520196.rc4917313569@nixpkgs.nixlore.dev>
 In-Reply-To: <520196.patch.fa4919ecad2e@nixpkgs.nixlore.dev>
 References: <520196@nixpkgs.nixlore.dev> <520196.patch.fa4919ecad2e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4917289451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4917313569
 X-GitHub-Login: benmccann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214173050.-_Oe6znxdQribtMDUIzMlNy7rXHrPrM5IrjXHPsrMxM@z>
+Message-ID: <20261214173228.4F_Pjif83F1RbRxFWTghy2up2Y3sfYw9xj3x_sJYz4w@z>
 
 > diff --git a/pkgs/development/python-modules/mcap-ros2-support/default.nix b/pkgs/development/python-modules/mcap-ros2-support/default.nix
 > @@ -0,0 +1,46 @@
 > [...]
-> +    owner = "foxglove";
-> +    repo = "mcap";
-> +    tag = "releases/python/mcap-ros2-support/v${finalAttrs.version}";
-> +    hash = "sha256-DzXce7PP/4qL/wY7Mn6JOsb28TAOcoLulSLnO8c+djw=";
 > +    fetchLFS = true;
 > +  };
 > +
 > +  sourceRoot = "source/python/mcap-ros2-support";
+> +
+> +  build-system = [
+> +    setuptools
+> +    setuptools-scm
 
- Use sourceRoot = "${finalAttrs.src.name}/python/mcap"; instead of  source/
+setuptools-scm isn't needed: upstream's pyproject.toml requires  only setuptools and wheel. Remove it here and from the arguments
