@@ -1,10 +1,12 @@
-From: "Myzel394" <Myzel394@users.noreply.github.com>
+From: "Myzel394" <50424412+Myzel394@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] there: 2.0.0 -> 2.1.2
-Date: Mon, 14 Dec 2026 09:47:13 +0000
-Message-ID: <602255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] there: 2.0.0 -> 2.1.2
+Date: Mon, 14 Dec 2026 09:47:14 +0000
+Message-ID: <602255.patch.ac90d54b2ef9@nixpkgs.nixlore.dev>
+In-Reply-To: <602255@nixpkgs.nixlore.dev>
+References: <602255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602255/commits/ac90d54b2ef997437bcbf7566397f5b8de8afbd4
 X-GitHub-Login: Myzel394
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,25 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/dena-sohrabi/There/compare/v2.0.0...v2.1.2
 
 Changelog: https://github.com/dena-sohrabi/There/releases/tag/v2.1.2
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602255
-base-commit: 144b6efe373af60a0fd00b7c94915092f999335c
+ pkgs/by-name/th/there/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/th/there/package.nix b/pkgs/by-name/th/there/package.nix
+index b5e587fd310e..aa7ed859f232 100644
+--- a/pkgs/by-name/th/there/package.nix
++++ b/pkgs/by-name/th/there/package.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "there";
+-  version = "2.0.0";
++  version = "2.1.2";
+ 
+   src = fetchzip {
+     url = "https://github.com/dena-sohrabi/There/releases/download/v${finalAttrs.version}/There.zip";
+-    hash = "sha256-p7AK9FfeycUgDfVk8HlKkjLBdOoTWAK/oGxlWSFykOc=";
++    hash = "sha256-dqJQ/aNLBVBoBR08K7PnKG6Jn6zwe2jaSnVNx/A2r2s=";
+     stripRoot = false;
+   };
+ 
