@@ -1,243 +1,572 @@
-From: "dimitrijer" <dimitrijer@users.noreply.github.com>
+From: =?utf-8?q?Dimitrije_Radojevi=C4=87?= <me@dimitrije.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages_oxcaml: init with Jane Street packages at 0.18 prerelease
-Date: Mon, 14 Dec 2026 00:44:17 +0000
-Message-ID: <602140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages_oxcaml: init
+Date: Mon, 14 Dec 2026 00:44:18 +0000
+Message-ID: <602140.patch.ce5a99618eb1@nixpkgs.nixlore.dev>
+In-Reply-To: <602140@nixpkgs.nixlore.dev>
+References: <602140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602140/commits/ce5a99618eb1065d45ddca80f0e29de5c92677a5
 X-GitHub-Login: dimitrijer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214004417.kZBrQnbOfpzx8v2wk9P6ycQx2Gd-rvZ3e4SGBdDRQt8@z>
 
-Add OxCaml package scope that compiles with OxCaml complier from #602105, similar to existing `ocamlPackages` scope. The new scope also includes the latest pre-release version of Jane Street libraries (v0.18).
+Adds oxcamlPackages, an OCaml package scope built against OxCaml. All
+OxCaml-specific changes live in one overrideScope (oxcaml/overrides.nix),
+so the existing ocamlPackages_* sets are unaffected.
 
-~Should be rebased after #602105 is merged.~
+The scope is wrapped with `dontRecurseIntoAttrs`, since many OCaml packages do
+not build with OxCaml yet. See the README for what is supported.
 
-The OxCaml package scope intentionally omits `recurseIntoAttrs` because I only confirmed ~170 packages build with the OxCaml compiler, and because v0.18 hasn't been released yet. We should keep it like that at least until v0.18 is released, and I can confirm that ~most packages in the new scope build.
-
-Because the new top-level attribute lacks `recurseIntoAttrs`, I ran `nixpkgs-review` by manually supplying all libraries that I know build with `-p` flags.
-
-Generated with Opus 5.5, with my guidance and code review. I gave the least amount of scrutiny to `update.py`, the script that generates pinned files. It worked nicely in this case, and I felt like it would be useful to have for next version bump so I checked it in.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review --package oxcamlPackages.stdio --package oxcamlPackages.ppx_template --package oxcamlPackages.versioned_polling_state_rpc --package oxcamlPackages.core_extended --package oxcamlPackages.testable_timeout --package oxcamlPackages.bonsai_web --package oxcamlPackages.variantslib --package oxcamlPackages.textutils_kernel --package oxcamlPackages.pipe_with_writer_error --package oxcamlPackages.ppxlib_jane --package oxcamlPackages.ppx_assert --package oxcamlPackages.incr_select --package oxcamlPackages.topkg --package oxcamlPackages.jane-street-headers --package oxcamlPackages.ocaml_intrinsics_kernel --package oxcamlPackages.async_rpc_kernel --package oxcamlPackages.core --package oxcamlPackages.portable_lockfree_htbl --package oxcamlPackages.ppx_here --package oxcamlPackages.ppx_diff --package oxcamlPackages.ppx_inline_test --package oxcamlPackages.ppx_optcomp --package oxcamlPackages.float_array --package oxcamlPackages.angstrom --package oxcamlPackages.filesystem --package oxcamlPackages.ppx_pipebang --package oxcamlPackages.ppx_builtin --package oxcamlPackages.faraday --package oxcamlPackages.base --package oxcamlPackages.parsexp --package oxcamlPackages.ppx_bench --package oxcamlPackages.ppx_hash --package oxcamlPackages.virtual_dom --package oxcamlPackages.ppx_box --package oxcamlPackages.ppx_enumerate --package oxcamlPackages.basement --package oxcamlPackages.bignum --package oxcamlPackages.nonempty_list_type --package oxcamlPackages.ppx_expect --package oxcamlPackages.ppx_variants_conv --package oxcamlPackages.record_builder --package oxcamlPackages.streamable --package oxcamlPackages.file_path --package oxcamlPackages.qcheck-core --package oxcamlPackages.janestreet_lru_cache --package oxcamlPackages.incr_dom --package oxcamlPackages.unique --package oxcamlPackages.async_durable --package oxcamlPackages.js_of_ocaml-ppx --package oxcamlPackages.sexp_type --package oxcamlPackages.base_bigstring --package oxcamlPackages.uutf --package oxcamlPackages.unboxed_datatypes --package oxcamlPackages.textutils --package oxcamlPackages.ppx_debug_assert --package oxcamlPackages.ppx_base --package oxcamlPackages.bonsai --package oxcamlPackages.ppx_string_conv --package oxcamlPackages.yojson --package oxcamlPackages.ppx_helpers --package oxcamlPackages.ppx_string --package oxcamlPackages.ocamlbuild --package oxcamlPackages.sexp_pretty --package oxcamlPackages.ojs --package oxcamlPackages.ppx_stable_witness --package oxcamlPackages.small_numbers_shim --package oxcamlPackages.ppx_shorthand --package oxcamlPackages.splittable_random --package oxcamlPackages.fastdom --package oxcamlPackages.ppx_pattern_bind --package oxcamlPackages.bin_prot --package oxcamlPackages.ppx_int63_literal --package oxcamlPackages.ppx_optional --package oxcamlPackages.core_unix --package oxcamlPackages.ppx_var_name --package oxcamlPackages.ppx_sexp_value --package oxcamlPackages.flexible_sexp --package oxcamlPackages.js_of_ocaml-compiler --package oxcamlPackages.ppx_sexp_message --package oxcamlPackages.capitalization --package oxcamlPackages.ppx_fixed_literal --package oxcamlPackages.ppx_stable --package oxcamlPackages.ppxlib --package oxcamlPackages.bonsai_concrete --package oxcamlPackages.ppx_disable_unused_warnings --package oxcamlPackages.zarith --package oxcamlPackages.ppx_jane --package oxcamlPackages.abstract_algebra --package oxcamlPackages.of_json --package oxcamlPackages.jst-config --package oxcamlPackages.ppx_module_timer --package oxcamlPackages.ppx_css --package oxcamlPackages.stored_reversed --package oxcamlPackages.capsule0 --package oxcamlPackages.spawn --package oxcamlPackages.babel --package oxcamlPackages.gen_js_api --package oxcamlPackages.async --package oxcamlPackages.js_of_ocaml-runtime --package oxcamlPackages.univ_map --package oxcamlPackages.js_of_ocaml --package oxcamlPackages.ocaml-compiler-libs --package oxcamlPackages.expect_test_helpers_core --package oxcamlPackages.async_js --package oxcamlPackages.int_repr --package oxcamlPackages.ppx_fields_conv --package oxcamlPackages.findlib --package oxcamlPackages.ppx_embed_file --package oxcamlPackages.ppx_sexp_conv --package oxcamlPackages.async_unix --package oxcamlPackages.ppx_custom_printf --package oxcamlPackages.re --package oxcamlPackages.tilde_f --package oxcamlPackages.sexplib0 --package oxcamlPackages.typerep --package oxcamlPackages.ocaml-embed-file --package oxcamlPackages.notty_async --package oxcamlPackages.portable --package oxcamlPackages.capsule --package oxcamlPackages.notty-community --package oxcamlPackages.ppx_array_base --package oxcamlPackages.sedlex --package oxcamlPackages.ppx_bin_prot --package oxcamlPackages.qcheck-ounit --package oxcamlPackages.ppx_js_style --package oxcamlPackages.ppx_typerep_conv --package oxcamlPackages.ppx_ignore_instrumentation --package oxcamlPackages.ppx_tydi --package oxcamlPackages.browser --package oxcamlPackages.base_stubs --package oxcamlPackages.portable_intrusive_stack --package oxcamlPackages.protocol_version_header --package oxcamlPackages.async_log --package oxcamlPackages.ppx_let --package oxcamlPackages.ppx_compare --package oxcamlPackages.legacy_diffable --package oxcamlPackages.ppx_fuelproof --package oxcamlPackages.ppx_globalize --package oxcamlPackages.string_dict --package oxcamlPackages.polling_state_rpc --package oxcamlPackages.alcotest --package oxcamlPackages.jsonaf --package oxcamlPackages.async_kernel --package oxcamlPackages.css_values --package oxcamlPackages.uopt --package oxcamlPackages.incr_map --package oxcamlPackages.sexplib --package oxcamlPackages.incremental --package oxcamlPackages.am_running_how_js --package oxcamlPackages.unboxed --package oxcamlPackages.lwt --package oxcamlPackages.ppx_portable --package oxcamlPackages.zarith_stubs_js --package oxcamlPackages.toplayer --package oxcamlPackages.pending_or_error --package oxcamlPackages.ppx_jsonaf_conv --package oxcamlPackages.base_quickcheck --package oxcamlPackages.am_running_test --package oxcamlPackages.base_internalhash_types --package oxcamlPackages.bonsai_term --package oxcamlPackages.time_now --package oxcamlPackages.core_kernel --package oxcamlPackages.ppx_log --package oxcamlPackages.fieldslib --package oxcamlPackages.bigstringaf --package oxcamlPackages.ppxlib_ast --package oxcamlPackages.qcheck --package oxcamlPackages.ocaml_intrinsics --package oxcamlPackages.ppx_typed_fields --package oxcamlPackages.expect_test_helpers_base`
-Commit: `c416aa74fad71d3106d41adb6d38174957f4488e`
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-### `x86_64-linux`
+ .../ocaml-modules/oxcaml/README.md            |  24 ++
+ .../ocaml-modules/oxcaml/opam-repository.nix  |  16 +
+ .../ocaml-modules/oxcaml/overrides.nix        |  92 +++++
+ .../ocaml-modules/oxcaml/patch-sets.nix       | 350 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   3 +
+ pkgs/top-level/ocaml-packages.nix             |   6 +
+ 6 files changed, 491 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/oxcaml/README.md
+ create mode 100644 pkgs/development/ocaml-modules/oxcaml/opam-repository.nix
+ create mode 100644 pkgs/development/ocaml-modules/oxcaml/overrides.nix
+ create mode 100644 pkgs/development/ocaml-modules/oxcaml/patch-sets.nix
 
-  ✅ 170 packages built:
-
-- oxcamlPackages.abstract_algebra
-- oxcamlPackages.am_running_test
-- oxcamlPackages.angstrom
-- oxcamlPackages.async
-- oxcamlPackages.async_durable
-- oxcamlPackages.async_js
-- oxcamlPackages.async_kernel
-- oxcamlPackages.async_log
-- oxcamlPackages.async_rpc_kernel
-- oxcamlPackages.async_unix
-- oxcamlPackages.babel
-- oxcamlPackages.base
-- oxcamlPackages.base_bigstring
-- oxcamlPackages.base_internalhash_types
-- oxcamlPackages.base_quickcheck
-- oxcamlPackages.base_stubs
-- oxcamlPackages.basement
-- oxcamlPackages.bignum
-- oxcamlPackages.bigstringaf
-- oxcamlPackages.bin_prot
-- oxcamlPackages.bonsai
-- oxcamlPackages.bonsai_concrete
-- oxcamlPackages.am_running_how_js
-- oxcamlPackages.alcotest
-- oxcamlPackages.bonsai_term
-- oxcamlPackages.capitalization
-- oxcamlPackages.capsule
-- oxcamlPackages.capsule0
-- oxcamlPackages.core
-- oxcamlPackages.core_extended
-- oxcamlPackages.core_kernel
-- oxcamlPackages.core_unix
-- oxcamlPackages.css_values
-- oxcamlPackages.expect_test_helpers_base
-- oxcamlPackages.expect_test_helpers_core
-- oxcamlPackages.faraday
-- oxcamlPackages.fastdom
-- oxcamlPackages.fieldslib
-- oxcamlPackages.file_path
-- oxcamlPackages.filesystem
-- oxcamlPackages.findlib
-- oxcamlPackages.flexible_sexp
-- oxcamlPackages.float_array
-- oxcamlPackages.gen_js_api
-- oxcamlPackages.incr_dom
-- oxcamlPackages.incr_map
-- oxcamlPackages.incr_select
-- oxcamlPackages.incremental
-- oxcamlPackages.int_repr
-- oxcamlPackages.jane-street-headers
-- oxcamlPackages.janestreet_lru_cache
-- oxcamlPackages.js_of_ocaml
-- oxcamlPackages.js_of_ocaml-compiler
-- oxcamlPackages.js_of_ocaml-ppx
-- oxcamlPackages.js_of_ocaml-runtime
-- oxcamlPackages.jsonaf
-- oxcamlPackages.jst-config
-- oxcamlPackages.legacy_diffable
-- oxcamlPackages.lwt
-- oxcamlPackages.nonempty_list_type
-- oxcamlPackages.notty-community
-- oxcamlPackages.notty_async
-- oxcamlPackages.ocaml-compiler-libs
-- oxcamlPackages.ocaml-embed-file
-- oxcamlPackages.ocaml_intrinsics
-- oxcamlPackages.ocaml_intrinsics_kernel
-- oxcamlPackages.ocamlbuild
-- oxcamlPackages.of_json
-- oxcamlPackages.ojs
-- oxcamlPackages.parsexp
-- oxcamlPackages.pending_or_error
-- oxcamlPackages.pipe_with_writer_error
-- oxcamlPackages.polling_state_rpc
-- oxcamlPackages.portable
-- oxcamlPackages.portable_intrusive_stack
-- oxcamlPackages.portable_lockfree_htbl
-- oxcamlPackages.ppx_array_base
-- oxcamlPackages.ppx_assert
-- oxcamlPackages.ppx_base
-- oxcamlPackages.ppx_bench
-- oxcamlPackages.ppx_bin_prot
-- oxcamlPackages.ppx_box
-- oxcamlPackages.ppx_builtin
-- oxcamlPackages.ppx_compare
-- oxcamlPackages.ppx_css
-- oxcamlPackages.ppx_custom_printf
-- oxcamlPackages.ppx_debug_assert
-- oxcamlPackages.ppx_diff
-- oxcamlPackages.ppx_disable_unused_warnings
-- oxcamlPackages.ppx_embed_file
-- oxcamlPackages.ppx_enumerate
-- oxcamlPackages.ppx_expect
-- oxcamlPackages.ppx_fields_conv
-- oxcamlPackages.ppx_fixed_literal
-- oxcamlPackages.ppx_fuelproof
-- oxcamlPackages.ppx_globalize
-- oxcamlPackages.ppx_hash
-- oxcamlPackages.ppx_helpers
-- oxcamlPackages.ppx_here
-- oxcamlPackages.ppx_ignore_instrumentation
-- oxcamlPackages.ppx_inline_test
-- oxcamlPackages.ppx_int63_literal
-- oxcamlPackages.ppx_jane
-- oxcamlPackages.ppx_js_style
-- oxcamlPackages.ppx_jsonaf_conv
-- oxcamlPackages.ppx_let
-- oxcamlPackages.ppx_log
-- oxcamlPackages.ppx_module_timer
-- oxcamlPackages.ppx_optcomp
-- oxcamlPackages.ppx_optional
-- oxcamlPackages.ppx_pattern_bind
-- oxcamlPackages.ppx_pipebang
-- oxcamlPackages.ppx_portable
-- oxcamlPackages.ppx_sexp_conv
-- oxcamlPackages.ppx_sexp_message
-- oxcamlPackages.ppx_sexp_value
-- oxcamlPackages.ppx_shorthand
-- oxcamlPackages.ppx_stable
-- oxcamlPackages.ppx_stable_witness
-- oxcamlPackages.ppx_string
-- oxcamlPackages.ppx_string_conv
-- oxcamlPackages.ppx_template
-- oxcamlPackages.ppx_tydi
-- oxcamlPackages.ppx_typed_fields
-- oxcamlPackages.ppx_typerep_conv
-- oxcamlPackages.ppx_var_name
-- oxcamlPackages.ppx_variants_conv
-- oxcamlPackages.ppxlib
-- oxcamlPackages.ppxlib_ast
-- oxcamlPackages.ppxlib_jane
-- oxcamlPackages.protocol_version_header
-- oxcamlPackages.qcheck
-- oxcamlPackages.qcheck-core
-- oxcamlPackages.qcheck-ounit
-- oxcamlPackages.re
-- oxcamlPackages.record_builder
-- oxcamlPackages.sedlex
-- oxcamlPackages.sexp_pretty
-- oxcamlPackages.sexp_type
-- oxcamlPackages.sexplib
-- oxcamlPackages.sexplib0
-- oxcamlPackages.small_numbers_shim
-- oxcamlPackages.spawn
-- oxcamlPackages.splittable_random
-- oxcamlPackages.stdio
-- oxcamlPackages.stored_reversed
-- oxcamlPackages.streamable
-- oxcamlPackages.string_dict
-- oxcamlPackages.testable_timeout
-- oxcamlPackages.textutils
-- oxcamlPackages.textutils_kernel
-- oxcamlPackages.tilde_f
-- oxcamlPackages.time_now
-- oxcamlPackages.topkg
-- oxcamlPackages.toplayer
-- oxcamlPackages.typerep
-- oxcamlPackages.unboxed
-- oxcamlPackages.unboxed_datatypes
-- oxcamlPackages.unique
-- oxcamlPackages.univ_map
-- oxcamlPackages.uopt
-- oxcamlPackages.uutf
-- oxcamlPackages.variantslib
-- oxcamlPackages.versioned_polling_state_rpc
-- oxcamlPackages.virtual_dom
-- oxcamlPackages.yojson
-- oxcamlPackages.zarith
-- oxcamlPackages.zarith_stubs_js
-- oxcamlPackages.bonsai_web
-- oxcamlPackages.browser
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/602140
-base-commit: f1e39645a0537d2eaec524823d68b816b54a79a6
+diff --git a/pkgs/development/ocaml-modules/oxcaml/README.md b/pkgs/development/ocaml-modules/oxcaml/README.md
+new file mode 100644
+index 000000000000..260370905a92
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/oxcaml/README.md
+@@ -0,0 +1,24 @@
++# OxCaml package scope
++
++`oxcamlPackages` is a `mkOcamlPackages` scope built against
++[OxCaml](https://oxcaml.org). OxCaml's mode system and extended Parsetree break
++a number of libraries, so only these packages are known to build: every
++package defined in `./overrides.nix`, plus `dune_3`.
++
++The scope is not `recurseIntoAttrs`, so these packages are not in the binary
++cache. `merlin` does not build: OxCaml needs its own.
++
++## Patches
++
++The OxCaml compatibility patches come from
++[oxcaml/opam-repository](https://github.com/oxcaml/opam-repository), pinned in
++`./opam-repository.nix`, and are applied exactly as its recipes list them
++(`./patch-sets.nix`). Each recipe used is the newest that accepts the packaged
++`oxcaml`.
++
++## Adding a package
++
++Prefer `prev.<pkg>.overrideAttrs` with the oxopam patches (`withPatches`) over
++redefining it. Propagate every library its dune files name: dune records the
++full library closure, so a missing one fails downstream as
++`Library "X" not found`.
+diff --git a/pkgs/development/ocaml-modules/oxcaml/opam-repository.nix b/pkgs/development/ocaml-modules/oxcaml/opam-repository.nix
+new file mode 100644
+index 000000000000..44cbf7213205
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/oxcaml/opam-repository.nix
+@@ -0,0 +1,16 @@
++# The OxCaml compatibility patches live in oxcaml/opam-repository; they are
++# referenced by path rather than vendored.
++{ fetchFromGitHub }:
++
++let
++  src = fetchFromGitHub {
++    owner = "oxcaml";
++    repo = "opam-repository";
++    rev = "5ff118a6d20fc726ca45ec51f8b2d72428c096dd";
++    hash = "sha256-r3HA9NswAxEwEylQvdIDz5foEoWAVqieu57zbHoD19Q=";
++  };
++in
++{
++  inherit src;
++  patchesFor = { dir, patches }: map (name: "${src}/packages/${dir}/files/${name}") patches;
++}
+diff --git a/pkgs/development/ocaml-modules/oxcaml/overrides.nix b/pkgs/development/ocaml-modules/oxcaml/overrides.nix
+new file mode 100644
+index 000000000000..b91a45d85d83
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/oxcaml/overrides.nix
+@@ -0,0 +1,92 @@
++# OxCaml-specific changes to the OCaml package scope. See ./README.md.
++{ fetchFromGitHub }:
++
++final: prev:
++
++let
++  oxOpam = import ./opam-repository.nix { inherit fetchFromGitHub; };
++  inherit (oxOpam) patchesFor;
++  patchSets = import ./patch-sets.nix;
++
++  withPatches =
++    pkg: set:
++    pkg.overrideAttrs (old: {
++      patches = (old.patches or [ ]) ++ patchesFor set;
++    });
++
++  # Fetches one directory under external/ in the OxCaml repository. Non-cone
++  # mode leaves out the top-level files, which dune would take as the project.
++  oxcamlSubtree =
++    {
++      rev,
++      dir,
++      hash,
++    }:
++    fetchFromGitHub {
++      owner = "oxcaml";
++      repo = "oxcaml";
++      inherit rev hash;
++      sparseCheckout = [ "/${dir}/" ];
++      nonConeMode = true;
++    };
++in
++
++{
++  re = final.buildDunePackage {
++    pname = "re";
++    version = "1.14.0+ox1";
++    src = fetchFromGitHub {
++      owner = "ocaml";
++      repo = "ocaml-re";
++      rev = "cb63cdf6d355d7eff97c88c0cf90dd567a0faf06";
++      hash = "sha256-xE2ZDEvXXxgNTzFNmh+fEGgz/xir8bnPfF+CnuAgibQ=";
++    };
++    patches = patchesFor patchSets.re;
++    doCheck = false; # requires ounit2, not in the dune -p closure
++    propagatedBuildInputs = [ final.seq ];
++  };
++
++  # OxCaml keeps its own ocaml-compiler-libs, matching its compiler-libs.
++  ocaml-compiler-libs = prev.ocaml-compiler-libs.overrideAttrs (
++    old:
++    let
++      src = oxcamlSubtree {
++        rev = "9ef2add23e96c4bac737844a8f087c8e622ec2dc";
++        dir = "external/ocaml-compiler-libs";
++        hash = "sha256-aixODIN3qJTtv7vvSHSq1Itbi1OvRZ5cLZoQ5Xt1n2s=";
++      };
++    in
++    {
++      version = "0.17.0+ox1";
++      inherit src;
++      sourceRoot = "${src.name}/external/ocaml-compiler-libs";
++      patches = patchesFor patchSets.ocaml_compiler_libs;
++    }
++  );
++
++  uutf = withPatches prev.uutf patchSets.uutf;
++  zarith = withPatches prev.zarith patchSets.zarith;
++  findlib = withPatches prev.findlib patchSets.findlib;
++  ocamlbuild = withPatches prev.ocamlbuild patchSets.ocamlbuild;
++  topkg = withPatches prev.topkg patchSets.topkg;
++
++  # js_of_ocaml-compiler requires yojson < 3.0.0.
++  yojson = withPatches (prev.yojson.overrideAttrs {
++    version = "2.2.2";
++    __intentionallyOverridingVersion = true;
++  }) patchSets.yojson;
++
++  # The libev stubs do not build against OxCaml's headers.
++  lwt = withPatches (prev.lwt.override { libev = null; }) patchSets.lwt;
++
++  bigstringaf = withPatches prev.bigstringaf patchSets.bigstringaf;
++  faraday = withPatches prev.faraday patchSets.faraday;
++
++  # The group-domains test needs an OxCaml built with multidomain.
++  alcotest = prev.alcotest.overrideAttrs {
++    doCheck = final.ocaml.multidomain or false;
++  };
++
++  # The tests partially apply functions, which local_ mode rejects.
++  qcheck-core = prev.qcheck-core.overrideAttrs { doCheck = false; };
++}
+diff --git a/pkgs/development/ocaml-modules/oxcaml/patch-sets.nix b/pkgs/development/ocaml-modules/oxcaml/patch-sets.nix
+new file mode 100644
+index 000000000000..6fe5cb354ac9
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/oxcaml/patch-sets.nix
+@@ -0,0 +1,350 @@
++# oxcaml/opam-repository patches, one entry per recipe, generated from its opam files.
++{
++  ppxlib_ast = {
++    dir = "ppxlib_ast/ppxlib_ast.0.39.0+ox";
++    patches = [
++      "dune.patch"
++      "location_check.ml.patch"
++      "ppxlib+ast+ast.ml.patch"
++      "ppxlib+ast+ast_helper_lite.ml.patch"
++      "ppxlib+ast+ast_helper_lite.mli.patch"
++      "ppxlib+ast+location_error.ml.patch"
++      "ppxlib+ast+location_error.mli.patch"
++      "ppxlib+ast+supported_version+supported_version.ml.patch"
++      "ppxlib+ast+versions.ml.patch"
++      "ppxlib+ast+versions.mli.patch"
++      "ppxlib+astlib+ast_414.ml.patch"
++      "ppxlib+astlib+ast_500.ml.patch"
++      "ppxlib+astlib+ast_999.ml.patch"
++      "ppxlib+astlib+ast_metadata.mli.patch"
++      "ppxlib+astlib+astlib.ml.patch"
++      "ppxlib+astlib+cinaps+astlib_cinaps_helpers.ml.patch"
++      "ppxlib+astlib+config+gen.ml.patch"
++      "ppxlib+astlib+keyword.ml.patch"
++      "ppxlib+astlib+keyword.mli.patch"
++      "ppxlib+astlib+location.ml.patch"
++      "ppxlib+astlib+longident.ml.patch"
++      "ppxlib+astlib+longident.mli.patch"
++      "ppxlib+astlib+longident_504.ml.patch"
++      "ppxlib+astlib+longident_504.mli.patch"
++      "ppxlib+astlib+migrate_500_999.ml.patch"
++      "ppxlib+astlib+migrate_999_500.ml.patch"
++      "ppxlib+astlib+parse.mli.patch"
++      "ppxlib+astlib+pprintast.ml.patch"
++      "ppxlib+astlib+pprintast.mli.patch"
++      "ppxlib+astlib+stdlib0.ml.patch"
++      "ppxlib+doc+writing-ppxs.mld.patch"
++      "ppxlib+metaquot+ppxlib_metaquot.ml.patch"
++      "ppxlib+runner_as_ppx+ppxlib_runner_as_ppx.ml.patch"
++      "ppxlib+src+ast_builder.ml.patch"
++      "ppxlib+src+ast_builder.mli.patch"
++      "ppxlib+src+ast_builder_intf.ml.patch"
++      "ppxlib+src+ast_pattern.ml.patch"
++      "ppxlib+src+ast_pattern.mli.patch"
++      "ppxlib+src+ast_traverse.ml.patch"
++      "ppxlib+src+attribute.ml.patch"
++      "ppxlib+src+attribute.mli.patch"
++      "ppxlib+src+cinaps+ppxlib_cinaps_helpers.ml.patch"
++      "ppxlib+src+code_matcher.ml.patch"
++      "ppxlib+src+code_matcher.mli.patch"
++      "ppxlib+src+common.ml.patch"
++      "ppxlib+src+common.mli.patch"
++      "ppxlib+src+context_free.ml.patch"
++      "ppxlib+src+context_free.mli.patch"
++      "ppxlib+src+deriving.ml.patch"
++      "ppxlib+src+deriving.mli.patch"
++      "ppxlib+src+driver.ml.patch"
++      "ppxlib+src+driver.mli.patch"
++      "ppxlib+src+extension.ml.patch"
++      "ppxlib+src+gen+gen_ast_builder.ml.patch"
++      "ppxlib+src+gen+gen_ast_pattern.ml.patch"
++      "ppxlib+src+gen+import.ml.patch"
++      "ppxlib+src+ignore_unused_warning.ml.patch"
++      "ppxlib+src+location.ml.patch"
++      "ppxlib+src+location.mli.patch"
++      "ppxlib+src+longident.ml.patch"
++      "ppxlib+src+longident.mli.patch"
++      "ppxlib+src+name.ml.patch"
++      "ppxlib+src+ppxlib.ml.patch"
++      "ppxlib+src+utils.mli.patch"
++      "ppxlib+stdppx+stdppx.ml.patch"
++      "ppxlib+traverse+ppxlib_traverse.ml.patch"
++      "utils.ml.patch"
++    ];
++  };
++  ppxlib = {
++    dir = "ppxlib/ppxlib.0.39.0+ox";
++    patches = [
++      "dune.patch"
++      "location_check.ml.patch"
++      "ppxlib+ast+ast.ml.patch"
++      "ppxlib+ast+ast_helper_lite.ml.patch"
++      "ppxlib+ast+ast_helper_lite.mli.patch"
++      "ppxlib+ast+location_error.ml.patch"
++      "ppxlib+ast+location_error.mli.patch"
++      "ppxlib+ast+supported_version+supported_version.ml.patch"
++      "ppxlib+ast+versions.ml.patch"
++      "ppxlib+ast+versions.mli.patch"
++      "ppxlib+astlib+ast_414.ml.patch"
++      "ppxlib+astlib+ast_500.ml.patch"
++      "ppxlib+astlib+ast_999.ml.patch"
++      "ppxlib+astlib+ast_metadata.mli.patch"
++      "ppxlib+astlib+astlib.ml.patch"
++      "ppxlib+astlib+cinaps+astlib_cinaps_helpers.ml.patch"
++      "ppxlib+astlib+config+gen.ml.patch"
++      "ppxlib+astlib+keyword.ml.patch"
++      "ppxlib+astlib+keyword.mli.patch"
++      "ppxlib+astlib+location.ml.patch"
++      "ppxlib+astlib+longident.ml.patch"
++      "ppxlib+astlib+longident.mli.patch"
++      "ppxlib+astlib+longident_504.ml.patch"
++      "ppxlib+astlib+longident_504.mli.patch"
++      "ppxlib+astlib+migrate_500_999.ml.patch"
++      "ppxlib+astlib+migrate_999_500.ml.patch"
++      "ppxlib+astlib+parse.mli.patch"
++      "ppxlib+astlib+pprintast.ml.patch"
++      "ppxlib+astlib+pprintast.mli.patch"
++      "ppxlib+astlib+stdlib0.ml.patch"
++      "ppxlib+doc+writing-ppxs.mld.patch"
++      "ppxlib+metaquot+ppxlib_metaquot.ml.patch"
++      "ppxlib+runner_as_ppx+ppxlib_runner_as_ppx.ml.patch"
++      "ppxlib+src+ast_builder.ml.patch"
++      "ppxlib+src+ast_builder.mli.patch"
++      "ppxlib+src+ast_builder_intf.ml.patch"
++      "ppxlib+src+ast_pattern.ml.patch"
++      "ppxlib+src+ast_pattern.mli.patch"
++      "ppxlib+src+ast_traverse.ml.patch"
++      "ppxlib+src+attribute.ml.patch"
++      "ppxlib+src+attribute.mli.patch"
++      "ppxlib+src+cinaps+ppxlib_cinaps_helpers.ml.patch"
++      "ppxlib+src+code_matcher.ml.patch"
++      "ppxlib+src+code_matcher.mli.patch"
++      "ppxlib+src+common.ml.patch"
++      "ppxlib+src+common.mli.patch"
++      "ppxlib+src+context_free.ml.patch"
++      "ppxlib+src+context_free.mli.patch"
++      "ppxlib+src+deriving.ml.patch"
++      "ppxlib+src+deriving.mli.patch"
++      "ppxlib+src+driver.ml.patch"
++      "ppxlib+src+driver.mli.patch"
++      "ppxlib+src+extension.ml.patch"
++      "ppxlib+src+gen+gen_ast_builder.ml.patch"
++      "ppxlib+src+gen+gen_ast_pattern.ml.patch"
++      "ppxlib+src+gen+import.ml.patch"
++      "ppxlib+src+ignore_unused_warning.ml.patch"
++      "ppxlib+src+location.ml.patch"
++      "ppxlib+src+location.mli.patch"
++      "ppxlib+src+longident.ml.patch"
++      "ppxlib+src+longident.mli.patch"
++      "ppxlib+src+name.ml.patch"
++      "ppxlib+src+ppxlib.ml.patch"
++      "ppxlib+src+utils.mli.patch"
++      "ppxlib+stdppx+stdppx.ml.patch"
++      "ppxlib+traverse+ppxlib_traverse.ml.patch"
++      "utils.ml.patch"
++    ];
++  };
++  re = {
++    dir = "re/re.1.14.0+ox1";
++    patches = [
++      "re+lib+ast.ml.patch"
++      "re+lib+ast.mli.patch"
++      "re+lib+automata.ml.patch"
++      "re+lib+automata.mli.patch"
++      "re+lib+bit_vector.mli.patch"
++      "re+lib+category.mli.patch"
++      "re+lib+color_map.mli.patch"
++      "re+lib+compile.ml.patch"
++      "re+lib+compile.mli.patch"
++      "re+lib+core.mli.patch"
++      "re+lib+cset.ml.patch"
++      "re+lib+cset.mli.patch"
++      "re+lib+dense_map.ml.patch"
++      "re+lib+dense_map.mli.patch"
++      "re+lib+emacs.mli.patch"
++      "re+lib+fmt.mli.patch"
++      "re+lib+glob.mli.patch"
++      "re+lib+group.mli.patch"
++      "re+lib+hash_set.ml.patch"
++      "re+lib+hash_set.mli.patch"
++      "re+lib+iarray.ml.patch"
++      "re+lib+import.ml.patch"
++      "re+lib+mark_infos.ml.patch"
++      "re+lib+mark_infos.mli.patch"
++      "re+lib+parse_buffer.mli.patch"
++      "re+lib+pcre.ml.patch"
++      "re+lib+pcre.mli.patch"
++      "re+lib+perl.mli.patch"
++      "re+lib+pmark.ml.patch"
++      "re+lib+pmark.mli.patch"
++      "re+lib+posix.mli.patch"
++      "re+lib+posix_class.mli.patch"
++      "re+lib+re.ml.patch"
++      "re+lib+replace.mli.patch"
++      "re+lib+slice.mli.patch"
++      "re+lib+view.mli.patch"
++      "re+lib_test+expect+re_tests.ml.patch"
++      "re+lib_test+expect+test_partial.ml.patch"
++      "re+lib_test+expect+test_pcre.ml.patch"
++      "re+lib_test+expect+test_pcre_split.ml.patch"
++      "re+lib_test+expect+test_re.ml.patch"
++      "re+lib_test+re_private.ml.patch"
++    ];
++  };
++  js_of_ocaml_compiler = {
++    dir = "js_of_ocaml-compiler/js_of_ocaml-compiler.6.4.1+ox";
++    patches = [
++      "runtime-compat.patch"
++    ];
++  };
++  gen_js_api = {
++    dir = "gen_js_api/gen_js_api.1.1.7+ox";
++    patches = [
++      "gen-js-api+ppx-driver+gen_js_api_ppx_driver.ml.patch"
++      "gen-js-api+ppx-lib+gen_js_api_ppx.ml.patch"
++      "gen-js-api+unsafe_multidomain_alert.patch"
++      "gen-js-api-ast.patch"
++      "dune.patch"
++    ];
++  };
++  ojs = {
++    dir = "ojs/ojs.1.1.7+ox";
++    patches = [
++      "gen-js-api+ppx-driver+gen_js_api_ppx_driver.ml.patch"
++      "gen-js-api+ppx-lib+gen_js_api_ppx.ml.patch"
++      "gen-js-api+unsafe_multidomain_alert.patch"
++      "gen-js-api-ast.patch"
++      "dune.patch"
++    ];
++  };
++  sedlex = {
++    dir = "sedlex/sedlex.3.7+ox";
++    patches = [
++      "sedlex+syntax+ppx_sedlex.ml.patch"
++    ];
++  };
++  notty_community = {
++    dir = "notty-community/notty-community.0.2.4+ox3";
++    patches = [
++      "notty-disable_unsafe_multidomain.patch"
++      "notty-use_correct_newline_escape_code_and_stop_clearing_the_last_text_element_of_a_line.patch"
++      "notty-different_kinds_of_cursors.patch"
++      "notty-use_newline_instead_of_cursor_nextline_for_emacs_support.patch"
++      "notty-expose_fast_tty_width.patch"
++      "notty-do_not_send_clear_eol_on_full_lines.patch"
++      "notty-ctrl_backspace.patch"
++      "notty-reset-cursor-on-release.patch"
++      "notty-line_based_diffing_and_patching.patch"
++      "notty-defensively-ignore-corrupted-x10-vscode-mouse-codes.patch"
++      "notty-portabilize_notty_unix.patch"
++      "notty-add_href_support.patch"
++      "notty-default_color.patch"
++      "notty-set_save_and_restore_title.patch"
++      "notty-synchronized_output.patch"
++      "notty-expose-Text.graphemes.patch"
++      "notty-vs16_makes_characters_look_like_emojis.patch"
++      "notty-expose_operation_intermediate_representation.patch"
++      "notty-dynamic_mouse_reporting.patch"
++      "notty-hover_events.patch"
++      "notty-tail_recursive_concatm.patch"
++      "dune.patch"
++      "lwt.patch"
++    ];
++  };
++  uutf = {
++    dir = "uutf/uutf.1.0.4+ox";
++    patches = [
++      "uutf-locals.patch"
++      "uutf-portable.patch"
++    ];
++  };
++  zarith = {
++    dir = "zarith/zarith.1.14+ox1";
++    patches = [
++      "zarith+src+q.ml.patch"
++      "zarith+src+q.mli.patch"
++      "zarith+src+z.ml.patch"
++      "zarith+src+z.mli.patch"
++    ];
++  };
++  findlib = {
++    dir = "ocamlfind/ocamlfind.1.9.8+ox";
++    patches = [
++      "oxcaml-ocamlfind.patch"
++    ];
++  };
++  ocamlbuild = {
++    dir = "ocamlbuild/ocamlbuild.0.16.1+ox";
++    patches = [
++      "flambda2.patch"
++    ];
++  };
++  ocaml_compiler_libs = {
++    dir = "ocaml-compiler-libs/ocaml-compiler-libs.v0.17.0+ox1";
++    patches = [
++      "version.patch"
++    ];
++  };
++  yojson = {
++    dir = "yojson/yojson.2.2.2+ox";
++    patches = [
++      "oxcaml-yojson.patch"
++    ];
++  };
++  lwt = {
++    dir = "lwt/lwt.6.0.0+ox";
++    patches = [
++      "oxcaml.patch"
++    ];
++  };
++  topkg = {
++    dir = "topkg/topkg.1.1.1+ox";
++    patches = [
++      "topkg_string.patch"
++    ];
++  };
++  spawn = {
++    dir = "spawn/spawn.v0.17.0+ox";
++    patches = [
++      "spawn+src+spawn.ml.patch"
++      "spawn+src+spawn.mli.patch"
++    ];
++  };
++  angstrom = {
++    dir = "angstrom/angstrom.0.16.1+ox1";
++    patches = [
++      "angstrom.patch"
++      "angstrom-portability.patch"
++      "angstrom-local-args.patch"
++      "dune.patch"
++      "test.patch"
++    ];
++  };
++  bigstringaf = {
++    dir = "bigstringaf/bigstringaf.0.10.0+ox";
++    patches = [
++      "bigstringaf.patch"
++      "test.patch"
++    ];
++  };
++  faraday = {
++    dir = "faraday/faraday.0.8.2+ox1";
++    patches = [
++      "faraday-0.patch"
++      "faraday-1.patch"
++      "faraday-2.patch"
++    ];
++  };
++  basement = {
++    dir = "basement/basement.v0.18~preview.133.03+642";
++    patches = [
++      "fix-macos-include-order.patch"
++    ];
++  };
++  incremental = {
++    dir = "incremental/incremental.v0.18~preview.133.03+642";
++    patches = [
++      "macos.patch"
++    ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 399c3cb87b32..49888213cb98 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3582,6 +3582,9 @@ with pkgs;
+   ocamlPackages = recurseIntoAttrs ocaml-ng.ocamlPackages;
+   ocamlPackages_latest = recurseIntoAttrs ocaml-ng.ocamlPackages_latest;
+ 
++  # Not recurseIntoAttrs: most of this scope does not build against OxCaml.
++  oxcamlPackages = lib.dontRecurseIntoAttrs ocaml-ng.ocamlPackages_oxcaml;
++
+   ocaml-crunch = ocamlPackages.crunch;
+ 
+   inherit (ocaml-ng.ocamlPackages_4_14)
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index b5ca0453d7a3..9deb14634f40 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -2494,6 +2494,12 @@ rec {
+       unsafeStringSupport = true;
+     }
+   );
++
++  ocamlPackages_oxcaml = (mkOcamlPackages pkgs.oxcaml).overrideScope (
++    import ../development/ocaml-modules/oxcaml/overrides.nix {
++      inherit (pkgs) fetchFromGitHub;
++    }
++  );
+ }
+ // lib.optionalAttrs config.allowAliases {
+   ocamlPackages_4_00_1 = throw "ocamlPackages_4_00_1 has been removed. Please use a newer version of OCaml.";
