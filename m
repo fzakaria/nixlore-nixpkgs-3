@@ -1,23 +1,15 @@
-From: "Eschguy" <Eschguy@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 2.19.3 -> 3.1.0
-Date: Mon, 14 Dec 2026 14:51:21 +0000
-Message-ID: <600960.rc4914871952@nixpkgs.nixlore.dev>
-In-Reply-To: <600960.rc4914426779@nixpkgs.nixlore.dev>
-References: <600960@nixpkgs.nixlore.dev> <600960.rc4914426779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] maa-assistant-arknights: 5.24.2 -> 6.22.0
+Date: Mon, 14 Dec 2026 14:51:31 +0000
+Message-ID: <575756.c7703053365@nixpkgs.nixlore.dev>
+In-Reply-To: <575756@nixpkgs.nixlore.dev>
+References: <575756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#discussion_r4914871952
-X-GitHub-Login: Eschguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575756#issuecomment-7703053365
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
-> @@ -4,7 +4,7 @@
->    buildGoModule,
->    stdenvNoCC,
->    nodejs,
-> -  pnpm_11,
-> +  pnpm,
-
-I couldn't get it to build on 11, but it builds with the 12.9 that pnpm defaults to with nixpkgs.
+I tested and Keenan suggestion fixes the darwin build. latest is 6.23.4 now, why not bump it while at it?
