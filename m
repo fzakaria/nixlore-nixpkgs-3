@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] _010editor: 17.0.1 -> 17.0.3
-Date: Mon, 14 Dec 2026 07:36:35 +0000
-Message-ID: <602230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] _010editor: 17.0.1 -> 17.0.3
+Date: Mon, 14 Dec 2026 07:36:36 +0000
+Message-ID: <602230.patch.7d0cf095627e@nixpkgs.nixlore.dev>
+In-Reply-To: <602230@nixpkgs.nixlore.dev>
+References: <602230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602230/commits/7d0cf095627e23b7a86fc62bae1c958dc54394cb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #592320.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9a7a30669ee077fc453e289f912cac8527be26a4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602230
-base-commit: dd5e381abcf47f5439068b624ac16a36dbefcbcf
+ pkgs/by-name/_0/_010editor/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/_0/_010editor/package.nix b/pkgs/by-name/_0/_010editor/package.nix
+index 1855136336ca..91349689a1ce 100644
+--- a/pkgs/by-name/_0/_010editor/package.nix
++++ b/pkgs/by-name/_0/_010editor/package.nix
+@@ -16,7 +16,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "010editor";
+-  version = "17.0.1";
++  version = "17.0.3";
+ 
+   src = finalAttrs.passthru.srcs.${stdenv.hostPlatform.system};
+ 
+@@ -88,12 +88,12 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.srcs = {
+     x86_64-linux = fetchzip {
+       url = "https://download.sweetscape.com/010EditorLinux64Installer${finalAttrs.version}.tar.gz";
+-      hash = "sha256-eJvgw4+ItCYC4unu5C3khi4zrsKuOoEkS4oOCv6uU9w=";
++      hash = "sha256-mY8yBfmTDTXZ771wHvo9JDNVv/emxDa1zqJyOnHQwZo=";
+     };
+ 
+     aarch64-darwin = fetchurl {
+       url = "https://download.sweetscape.com/010EditorMacARM64Installer${finalAttrs.version}.dmg";
+-      hash = "sha256-YUTKyDpvTFq4GpOR8gdIBORyCYpoaSXeetIIW/R6fIo=";
++      hash = "sha256-LiRdqYGNUjt0BVz5VMvSkefFT806UE1Hb4XL+A8WOno=";
+     };
+   };
+ 
