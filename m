@@ -1,8 +1,8 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.datalab-platform: 1.4.1 -> 1.4.3
-Date: Mon, 14 Dec 2026 16:43:17 +0000
-Message-ID: <599695.closed.1797266597@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 16:43:22 +0000
+Message-ID: <599695.reopened.1797266602@nixpkgs.nixlore.dev>
 In-Reply-To: <599695@nixpkgs.nixlore.dev>
 References: <599695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -11,6 +11,6 @@ X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214164317.f2HbKjOp3myWBloG5PYNk5xghZaCvIrTrm89N_lZxrk@z>
+Message-ID: <20261214164322.gF3JixbxY-xOzRZjGDQMAogbZRECjLq4wuAxdOYfR3o@z>
 
-Closed without merging.
+Reopened.
