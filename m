@@ -1,30 +1,24 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] isabelle: 2025-2 -> 2026
-Date: Mon, 14 Dec 2026 22:33:26 +0000
-Message-ID: <596822.c7716145949@nixpkgs.nixlore.dev>
-In-Reply-To: <596822@nixpkgs.nixlore.dev>
-References: <596822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] maintainers: remove xnaveira
+Date: Mon, 14 Dec 2026 22:33:41 +0000
+Message-ID: <602523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596822#issuecomment-7716145949
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602523
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #598839.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 596822`
-Commit: `27bc9a82d09bb348d921eeafc1a64e9c598dce01`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- verit
-- isabelle
-- tlaps
-- isabelle-components.isabelle-linter
+GitHub: https://github.com/NixOS/nixpkgs/pull/602523
+base-commit: 3ccbf3e4b15cdf7bbb764eb211fe8d9e7545cdfc
