@@ -1,31 +1,69 @@
-From: "sochotnicky" <sochotnicky@users.noreply.github.com>
+From: "BlitDev" <BlitDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: microsoft-identity-broker: interactive sign-in fails outside GNOME (no TLS backend for WebKit; blank page on Wayland)
-Date: Mon, 14 Dec 2026 16:30:44 +0000
-Message-ID: <602382.c7706157844@nixpkgs.nixlore.dev>
-In-Reply-To: <602382@nixpkgs.nixlore.dev>
-References: <602382@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gnupg=5F25=5Fexperimental_2.5.24_=E2=86=92_2.5.?= =?utf-8?q?25?=
+Date: Mon, 14 Dec 2026 16:28:46 +0000
+Message-ID: <602381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602382#issuecomment-7706157844
-X-GitHub-Login: sochotnicky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602381
+X-GitHub-Login: BlitDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214162846.3o9Bg7qmWmGPNMFwEmZtXL-KsmUkjC7q0cVw3s3wHWU@z>
 
-Until the package is fixed, this overlay wraps the broker:
-```
-    nixpkgs.overlays = [
-      (final: prev: {
-        microsoft-identity-broker = prev.microsoft-identity-broker.overrideAttrs (old: {
-          nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ prev.makeWrapper ];
-          postInstall = (old.postInstall or "") + ''
-            wrapProgram $out/bin/microsoft-identity-broker \
-              --set GDK_BACKEND x11 \
-              --prefix GIO_EXTRA_MODULES : ${prev.glib-networking}/lib/gio/modules
-          '';
-        });
-      })
-    ];
-```
+### Nixpkgs version
 
-After switching, stop any running user broker so D-Bus starts the wrapped one: `systemctl --user stop 'dbus-:1.2-com.microsoft.identity.broker1@*'`
+- Unstable (27.05)
+
+### Package name
+
+gnupg_25_experimental
+
+### Upstream version
+
+2.5.25
+
+### Nixpkgs version
+
+2.5.24
+
+### Changelog
+
+https://github.com/gpg/gnupg/blob/master/NEWS
+
+### Additional context
+
+#515601 @OneDeuxTriSeiGo 
+
+Why it would be great to have this update:
+1. It adds support for ML-DSA PQC signatures
+2. It also greatly improves smart card support (YubiKey, Nitrokey, etc.) by allowing storage of RSA-4096 keys in the PIV applet (for cryptographic diversity in manual hybrid setups, like P-521 + RSA-4096)
+3. And some security fixes
+
+Also, since this package is marked as experimental anyway, I think it would make sense to backport it to 26.11 (if there are no conflicts with NixOS options)
+
+### Notify maintainers
+
+@fpletz @stigtsp @dstremur @balsoft @andir @pyrox0
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/602381
