@@ -1,17 +1,16 @@
 From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.beautils: fix build
-Date: Tue, 08 Dec 2026 09:39:52 +0000
-Message-ID: <599138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages: fix UTF-8 locale builds
+Date: Mon, 14 Dec 2026 19:59:13 +0000
+Message-ID: <602455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602455
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208093952.ITpCt_TinCJqTObSSvQXAALH2GGhsXWWUFeYaOTitWo@z>
 
-see https://github.com/NixOS/nixpkgs/pull/598093
+See: https://github.com/NixOS/nixpkgs/pull/598093
 
 ## Things done
 
@@ -48,5 +47,5 @@ see https://github.com/NixOS/nixpkgs/pull/598093
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599138
+GitHub: https://github.com/NixOS/nixpkgs/pull/602455
 base-commit: 4b6db30c06e5923e2aa1f89d9e4f72a6a7e9c8b1
