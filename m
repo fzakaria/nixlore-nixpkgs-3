@@ -1,28 +1,28 @@
 From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nmrs-gui: init at 2.3.0
-Date: Sun, 13 Dec 2026 02:14:42 +0000
-Message-ID: <601343.rc4901812679@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 03:17:46 +0000
+Message-ID: <601343.rc4907957957@nixpkgs.nixlore.dev>
 In-Reply-To: <601343.patch.1cc85d52cbe4@nixpkgs.nixlore.dev>
 References: <601343@nixpkgs.nixlore.dev> <601343.patch.1cc85d52cbe4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601343#discussion_r4901812679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601343#discussion_r4907957957
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213021442.EG51dz_5IGHCNfqaSvUv1F-8JNQzCmtskWA_INI2gMo@z>
+Message-ID: <20261214031746.D80FoST2cNe-1RNbdZ7a1xJkXTueaOOsJ7apAVdYCDM@z>
 
 > diff --git a/pkgs/by-name/nm/nmrs-gui/package.nix b/pkgs/by-name/nm/nmrs-gui/package.nix
-> @@ -0,0 +1,80 @@
+> @@ -0,0 +1,79 @@
 > [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-8zk6Okdhj5q5B6OB7Q1qH835f/BVsJCuIOz8Rx59nh8=";
+> +  };
 > +
-> +  meta = {
-> +    description = "Wayland friendly Rust frontend for NetworkManager";
-> +    homepage = "https://github.com/freedesktop-rs/nmrs-gui";
-> +    changelog = "https://github.com/freedesktop-rs/nmrs-gui/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.mit;
-> +    platforms = lib.platforms.linux;
-> +    maintainers = with lib.maintainers; [ johnrtitor ];
+> +  cargoHash = "sha256-8YdnwWUWxKY8rT3Pje12AsXjDGKSPNTYTKbZPjMugLw=";
+> +
+> +  postPatch = ''
+> +    rm rust-toolchain.toml
 
-@joncorv do you want to co maintain this package
+Why are you removing this? Does it conflict with the buildRustPackage settings? (Rust is not really my thing)
