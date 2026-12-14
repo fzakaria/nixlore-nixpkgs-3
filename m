@@ -1,34 +1,19 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] entire: 0.13.6 -> 0.14.0
-Date: Mon, 14 Dec 2026 18:57:10 +0000
-Message-ID: <600904.rc4918504375@nixpkgs.nixlore.dev>
-In-Reply-To: <600904.rc4896170563@nixpkgs.nixlore.dev>
-References: <600904@nixpkgs.nixlore.dev> <600904.rc4896170563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.135 -> 3.16.137
+Date: Mon, 14 Dec 2026 18:57:20 +0000
+Message-ID: <602294.r6337515605@nixpkgs.nixlore.dev>
+In-Reply-To: <602294@nixpkgs.nixlore.dev>
+References: <602294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600904#discussion_r4918504375
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602294#pullrequestreview-6337515605
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/entire/package.nix b/pkgs/by-name/en/entire/package.nix
-> @@ -2,27 +2,45 @@
-> [...]
->    stdenv,
->    writableTmpDirAsHomeHook,
->    nix-update-script,
->  }:
->  
-> -buildGo127Module (finalAttrs: {
-> +let
-> +  # Entire requires Go 1.27.5 or newer.
+Approved.
 
-> I thought all changes should go through master to staging-next to staging
+LGTM
 
-mass rebuilds go into `staging` directly, that is the case of #599489, which is a required change for this bump. and that will eventually be merge back into master.
-
----
-
-but that pr is already on staging-next, so we may just wait a bit for it to get to master before merging this
-https://nixpkgs-tracker.ocfox.me/?pr=599489
+Reviewed-by: Frontear <Frontear@users.noreply.github.com>
