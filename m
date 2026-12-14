@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.datalab-platform: 1.4.1 -> 1.4.3
-Date: Mon, 14 Dec 2026 17:07:07 +0000
-Message-ID: <599695.c7707241558@nixpkgs.nixlore.dev>
-In-Reply-To: <599695@nixpkgs.nixlore.dev>
-References: <599695@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: home-assistant: 2026.12.1 -> 2026.12.2
+Date: Mon, 14 Dec 2026 17:07:25 +0000
+Message-ID: <602397.c7707250068@nixpkgs.nixlore.dev>
+In-Reply-To: <602397@nixpkgs.nixlore.dev>
+References: <602397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599695#issuecomment-7707241558
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602397#issuecomment-7707250068
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar #591727 will fix the existing failing build on darwin once it is merged. It is fine merge this pr independent of it because the current build is failing on master for a while for darwin users.
+Rationale explained in https://github.com/NixOS/nixpkgs/pull/600547#issuecomment-7702536222, your insistence is not helping.
