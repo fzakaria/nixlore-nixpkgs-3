@@ -1,66 +1,54 @@
 From: "confus" <con-f-use@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] devpi-client: 7.2.1 -> 7.3.0
-Date: Mon, 14 Dec 2026 16:26:01 +0000
-Message-ID: <602380.patch.4711004d14b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.devpi-ldap: 2.1.1-unstable-2026-01-22 -> 2.2.0
+Date: Mon, 14 Dec 2026 16:26:02 +0000
+Message-ID: <602380.patch.91ba8c8c417e@nixpkgs.nixlore.dev>
 In-Reply-To: <602380@nixpkgs.nixlore.dev>
 References: <602380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602380/commits/4711004d14b159358bdc24ea4b87892a9fe15ebf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602380/commits/91ba8c8c417ee444e6c2ed65812ddff728472e3a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 47981bd86a8032976f55375a6d41ff7345ce4640)
----
- pkgs/by-name/de/devpi-client/package.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+Switch back to tagged releases, the bulk update has the correct behavior
+now.
+Credit to sarahec for the review and suggestions.
 
-diff --git a/pkgs/by-name/de/devpi-client/package.nix b/pkgs/by-name/de/devpi-client/package.nix
-index 53a5aa3efc43..166788380da1 100644
---- a/pkgs/by-name/de/devpi-client/package.nix
-+++ b/pkgs/by-name/de/devpi-client/package.nix
-@@ -11,14 +11,14 @@
+(cherry picked from commit c34f213738c1b2a98cdf0aef139e09914415234f)
+---
+ pkgs/development/python-modules/devpi-ldap/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/devpi-ldap/default.nix b/pkgs/development/python-modules/devpi-ldap/default.nix
+index b70a21907067..ce33fb20b6ac 100644
+--- a/pkgs/development/python-modules/devpi-ldap/default.nix
++++ b/pkgs/development/python-modules/devpi-ldap/default.nix
+@@ -21,14 +21,14 @@
  
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "devpi-client";
--  version = "7.2.1";
-+  version = "7.3.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "devpi-ldap";
+-  version = "2.1.1-unstable-2026-01-22";
++  version = "2.2.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "devpi";
-     repo = "devpi";
-     tag = "client-${finalAttrs.version}";
--    hash = "sha256-rAku3oHcmzFNA/MP/64382gCTgqopwjjy4S4HTEFZiY=";
-+    hash = "sha256-7uYHkrACVRaSqhCflbN3TrGtAnw7ifdkiiLnuGd8bnw=";
+     repo = "devpi-ldap";
+-    rev = "5846e66a9206079c16321bd0f65c565ebe32be5f";
+-    hash = "sha256-2LpreWmG6WMRrc5L7ylSej5Ce6VhfNDAW2eoJ76D49o=";
++    tag = finalAttrs.version;
++    hash = "sha256-N9N6ipG05mUBuIi89t41FDJIi7KQ9fUigU/XsAnI1Rs=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/client";
-@@ -36,8 +36,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     devpi-common
-     iniconfig
-     pkginfo
--    pluggy
-     platformdirs
-+    pluggy
-     requests
-   ];
+   postPatch = ''
+@@ -56,8 +56,6 @@ buildPythonPackage (finalAttrs: {
  
-@@ -69,7 +69,14 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pythonImportsCheck = [ "devpi_ldap" ];
  
-   pythonImportsCheck = [ "devpi" ];
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.skipBulkUpdate = true;
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "client-[0-9.]+"
-+    ];
-+  };
- 
+-  passthru.skipBulkUpdate = true; # avoid reversion to previous stable version
+-
    meta = {
-     description = "Client for devpi, a pypi index server and packaging meta tool";
+     description = "LDAP authentication for devpi-server";
+     homepage = "https://github.com/devpi/devpi-ldap";
