@@ -1,19 +1,14 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hostname-debian: enable strictDeps, enable structuredAttrs
-Date: Wed, 09 Dec 2026 23:12:38 +0000
-Message-ID: <600084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cisa: set passthru.cmake-config
+Date: Mon, 14 Dec 2026 22:49:37 +0000
+Message-ID: <602534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600084
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602534
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209231238.cDpvtutDLwlLhZ2dMO_5i_QV6hcsGVh2KpyjDAMSQbI@z>
-
-No change in CA hashes of the outputs.
-
-#178468
 
 ## Things done
 
@@ -50,5 +45,5 @@ No change in CA hashes of the outputs.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600084
-base-commit: 2e5a88fa462d31568003609da069467df5ab1cce
+GitHub: https://github.com/NixOS/nixpkgs/pull/602534
+base-commit: 89e103f5630b01a4ab182e209dbbcf3a10386851
