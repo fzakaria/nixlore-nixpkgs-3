@@ -1,41 +1,26 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.gdscloud: add missing build inputs
-Date: Mon, 14 Dec 2026 21:15:43 +0000
-Message-ID: <602494.patch.d792f8ae93f1@nixpkgs.nixlore.dev>
-In-Reply-To: <602494@nixpkgs.nixlore.dev>
-References: <602494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flutter350: 3.50.1 -> 3.50.3; dart: 3.14.1 -> 3.14.3
+Date: Mon, 14 Dec 2026 21:16:20 +0000
+Message-ID: <599480.c7714161193@nixpkgs.nixlore.dev>
+In-Reply-To: <599480@nixpkgs.nixlore.dev>
+References: <599480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602494/commits/d792f8ae93f16d8282c282d89079bdbe402ffb19
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599480#issuecomment-7714161193
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> ## esult
+> 
+> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> 
+> Command: `nixpkgs-review pr 599480` Commit: `a03f9b7793d56bb05a4db79dc546913fa4e9c53a`
+> ### `aarch64-linux`
+> ⏩ 1 package marked as broken and skipped:
+> 
+> 
+> ❌ 4 packages failed to build:
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index f992bde43a71..770b969f364a 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -797,6 +797,7 @@ let
-       pkg-config
-       gdal # for gdal-config
-     ];
-+    gdscloud = [ pkgs.curl ];
-     gdtools = [ pkgs.pkg-config ];
-     gert = [ pkgs.pkg-config ];
-     gglinedensity = [ pkgs.cargo ];
-@@ -1603,6 +1604,10 @@ let
-       sqlite
-     ];
-     gdalraster = [ pkgs.proj ];
-+    gdscloud = with pkgs; [
-+      curl
-+      openssl
-+    ];
-     gdtools =
-       with pkgs;
-       [
+Are those failures related to this PR, or present on master?
