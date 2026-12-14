@@ -1,15 +1,15 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paratest: 7.30.0 -> 7.31.0
-Date: Mon, 14 Dec 2026 10:57:33 +0000
-Message-ID: <602189.c7696287577@nixpkgs.nixlore.dev>
-In-Reply-To: <602189@nixpkgs.nixlore.dev>
-References: <602189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] mysql-workbench: 8.0.46 -> 8.0.47
+Date: Mon, 14 Dec 2026 10:57:46 +0000
+Message-ID: <600399.merged.1797245866@nixpkgs.nixlore.dev>
+In-Reply-To: <600399@nixpkgs.nixlore.dev>
+References: <600399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602189#issuecomment-7696287577
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600399
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.11 as 1f34a899c8a2ab8d59d804d9b0bd9bce2c3b8c6c.
