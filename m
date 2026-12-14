@@ -1,24 +1,77 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] maintainers: remove xnaveira
-Date: Mon, 14 Dec 2026 22:33:51 +0000
-Message-ID: <602524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove xnaveira
+Date: Mon, 14 Dec 2026 22:33:52 +0000
+Message-ID: <602524.patch.f8435f2343c2@nixpkgs.nixlore.dev>
+In-Reply-To: <602524@nixpkgs.nixlore.dev>
+References: <602524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602524/commits/f8435f2343c2adfbd7dd078de13ce7a3f493ca54
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #598839.
+Not an org member, and apparently inactive.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 71d69af6b2d922a2a42e55b78193864287d18848)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602524
-base-commit: feaffad8963f1b3d255296cacafaf2bfb0e05833
+ maintainers/maintainer-list.nix                        | 6 ------
+ pkgs/development/python-modules/junos-eznc/default.nix | 2 +-
+ pkgs/development/python-modules/ncclient/default.nix   | 2 +-
+ pkgs/development/python-modules/scp/default.nix        | 2 +-
+ 4 files changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0f1745c38799..fa3ad6bde373 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -32687,12 +32687,6 @@
+     githubId = 63904972;
+     email = "lemmeq9+nixos@gmail.com";
+   };
+-  xnaveira = {
+-    email = "xnaveira@gmail.com";
+-    github = "xnaveira";
+-    githubId = 2534411;
+-    name = "Xavier Naveira";
+-  };
+   xnwdd = {
+     email = "nwdd+nixos@no.team";
+     github = "xNWDD";
+diff --git a/pkgs/development/python-modules/junos-eznc/default.nix b/pkgs/development/python-modules/junos-eznc/default.nix
+index d440d15fd188..409a1565eb95 100644
+--- a/pkgs/development/python-modules/junos-eznc/default.nix
++++ b/pkgs/development/python-modules/junos-eznc/default.nix
+@@ -79,6 +79,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/Juniper/py-junos-eznc";
+     changelog = "https://github.com/Juniper/py-junos-eznc/releases/tag/${src.tag}";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ xnaveira ];
++    maintainers = [ ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/ncclient/default.nix b/pkgs/development/python-modules/ncclient/default.nix
+index 1b947ee117cd..6537e3f3fdd8 100644
+--- a/pkgs/development/python-modules/ncclient/default.nix
++++ b/pkgs/development/python-modules/ncclient/default.nix
+@@ -48,6 +48,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/ncclient/ncclient";
+     changelog = "https://github.com/ncclient/ncclient/releases/tag/${src.tag}";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ xnaveira ];
++    maintainers = [ ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/scp/default.nix b/pkgs/development/python-modules/scp/default.nix
+index b3873b670685..513c9f0a0c83 100644
+--- a/pkgs/development/python-modules/scp/default.nix
++++ b/pkgs/development/python-modules/scp/default.nix
+@@ -31,6 +31,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/jbardin/scp.py";
+     description = "SCP module for paramiko";
+     license = lib.licenses.lgpl21Only;
+-    maintainers = with lib.maintainers; [ xnaveira ];
++    maintainers = [ ];
+   };
+ }
