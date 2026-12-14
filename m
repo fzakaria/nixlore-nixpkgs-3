@@ -1,36 +1,15 @@
-From: "Polyfloyd" <floyd@polyfloyd.nl>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/doc/rl-2705: mention zitadel 4 upgrade
-Date: Mon, 14 Dec 2026 23:16:05 +0000
-Message-ID: <602551.patch.70e19bb0235f@nixpkgs.nixlore.dev>
-In-Reply-To: <602551@nixpkgs.nixlore.dev>
-References: <602551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] merve: 1.2.2 -> 1.2.3
+Date: Mon, 14 Dec 2026 23:16:42 +0000
+Message-ID: <602461.merged.1797290202@nixpkgs.nixlore.dev>
+In-Reply-To: <602461@nixpkgs.nixlore.dev>
+References: <602461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602551/commits/70e19bb0235fa97b8e0bd692d35f74ef57291977
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602461
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- nixos/doc/manual/release-notes/rl-2705.section.md | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index f32619527df7..6d3946ba4b58 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -24,6 +24,12 @@
- 
- - The `boot.loader.refind` module and the `refind` package have been removed because upstream rEFInd was unmaintained.
- 
-+- `zitadel` was updated from 2.71.7 to 4.22.0. Back up the database before upgrading: the service migrates it at startup, and going back to 2.71.7 requires restoring the backup. See the [3.0.0](https://github.com/zitadel/zitadel/releases/tag/v3.0.0) and [4.0.0](https://github.com/zitadel/zitadel/releases/tag/v4.0.0) release notes for all breaking changes. The most relevant ones:
-+  - CockroachDB is no longer supported. Migrate to PostgreSQL with [`zitadel mirror`](https://zitadel.com/docs/self-hosting/manage/cli/mirror) before upgrading.
-+  - ZITADEL is now licensed under the AGPL-3.0-only.
-+  - New instances use the separate Login V2 application by default, which is not packaged. The module therefore keeps new instances on the built-in Login V1 by setting `DefaultInstance.Features.LoginV2.Required` in [](#opt-services.zitadel.settings) to `false`. Existing instances keep their login.
-+  - ZITADEL now sends anonymized usage data to `zitadel.com` by default. The module turns this off by setting `ServicePing.Enabled` in [](#opt-services.zitadel.settings) to `false`. Set it to `true` to send the data.
-+
- - `runc` was removed from the default runtime list of `podman`. To keep the previous behavior, set `virtualisation.podman.extraRuntimes = [ pkgs.runc ]`.
- 
- - `services.prosody.muc.*.roomDefaultPublic` now defaults to `false` instead of `true` to match the upstream Prosody default (`muc_room_default_public`).
+Merged into staging-26.05 as 251b91a28bbcfa9a7859c179e05bcb1b3026811e.
