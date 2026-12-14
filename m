@@ -1,40 +1,26 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.johnnycanencrypt: pin to nettle_3
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.aea283a6834e@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix(doc): wrong url in the manual header to redirect to nixpkgs
+Date: Mon, 14 Dec 2026 12:56:09 +0000
+Message-ID: <602313.r6330950856@nixpkgs.nixlore.dev>
+In-Reply-To: <602313@nixpkgs.nixlore.dev>
+References: <602313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/aea283a6834e1555b89f86bcea62099eea633f04
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602313#pullrequestreview-6330950856
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/johnnycanencrypt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/development/python-modules/johnnycanencrypt/default.nix b/pkgs/development/python-modules/johnnycanencrypt/default.nix
-index 17348ed902ac..8fd0b2fcc434 100644
---- a/pkgs/development/python-modules/johnnycanencrypt/default.nix
-+++ b/pkgs/development/python-modules/johnnycanencrypt/default.nix
-@@ -5,7 +5,7 @@
-   fetchFromGitHub,
-   httpx,
-   libiconv,
--  nettle,
-+  nettle_3,
-   pcsclite,
-   pkg-config,
-   pytestCheckHook,
-@@ -47,7 +47,7 @@ buildPythonPackage rec {
-   ]);
- 
-   buildInputs = [
--    nettle
-+    nettle_3 # needed for sequoia-openpgp crate, which uses nettle backend by default and does not yet support nettle 4.x
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [ pcsclite ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
