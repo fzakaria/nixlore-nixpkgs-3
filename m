@@ -1,55 +1,76 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop simonvandel
-Date: Mon, 14 Dec 2026 13:21:58 +0000
-Message-ID: <602319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop simonvandel
+Date: Mon, 14 Dec 2026 13:21:59 +0000
+Message-ID: <602319.patch.12b78805d795@nixpkgs.nixlore.dev>
+In-Reply-To: <602319@nixpkgs.nixlore.dev>
+References: <602319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602319/commits/12b78805d795c464709be8e78e2d778f5253ce8d
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Inactive since 2024 and no longer a member of the GitHub org.
-
-Part of #576595
-
-@simonvandel if you'd like to remain a Nixpkgs maintainer, please comment here within a week (before 22 December).  Even if this goes through, you're welcome back any time.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602319
-base-commit: 7e5df516271680925b429fa8d2e918de6ac135f0
+ maintainers/maintainer-list.nix             | 6 ------
+ pkgs/by-name/ar/arc-theme/package.nix       | 1 -
+ pkgs/by-name/su/sundtek/package.nix         | 2 +-
+ pkgs/os-specific/linux/mba6x_bl/default.nix | 2 +-
+ 4 files changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 08b3d76dc05e..7ee8b9a7d461 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -27938,12 +27938,6 @@
+     githubId = 254799;
+     name = "Simon Kämpe";
+   };
+-  simonvandel = {
+-    email = "simon.vandel@gmail.com";
+-    github = "simonvandel";
+-    githubId = 2770647;
+-    name = "Simon Vandel Sillesen";
+-  };
+   sinanmohd = {
+     name = "Sinan Mohd";
+     email = "sinan@sinanmohd.com";
+diff --git a/pkgs/by-name/ar/arc-theme/package.nix b/pkgs/by-name/ar/arc-theme/package.nix
+index b8382bcee0e2..27174d92ccfe 100644
+--- a/pkgs/by-name/ar/arc-theme/package.nix
++++ b/pkgs/by-name/ar/arc-theme/package.nix
+@@ -81,7 +81,6 @@ stdenv.mkDerivation {
+     maintainers = with lib.maintainers; [
+       kira-bruneau
+       romildo
+-      simonvandel
+     ];
+   };
+ }
+diff --git a/pkgs/by-name/su/sundtek/package.nix b/pkgs/by-name/su/sundtek/package.nix
+index f25a5fbf76e1..de9f5499c45b 100644
+--- a/pkgs/by-name/su/sundtek/package.nix
++++ b/pkgs/by-name/su/sundtek/package.nix
+@@ -53,7 +53,7 @@ stdenv.mkDerivation {
+ 
+   meta = {
+     description = "Sundtek MediaTV driver";
+-    maintainers = [ lib.maintainers.simonvandel ];
++    maintainers = [ ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     platforms = lib.platforms.unix;
+     license = lib.licenses.unfree;
+diff --git a/pkgs/os-specific/linux/mba6x_bl/default.nix b/pkgs/os-specific/linux/mba6x_bl/default.nix
+index 977bc6d16bf4..859625e716d8 100644
+--- a/pkgs/os-specific/linux/mba6x_bl/default.nix
++++ b/pkgs/os-specific/linux/mba6x_bl/default.nix
+@@ -37,6 +37,6 @@ stdenv.mkDerivation {
+     # API removal: https://github.com/torvalds/linux/commit/77ab9d4d44cd235322d2f30b1c4026302c3ce8c6
+     broken = kernel.kernelAtLeast "6.1";
+     platforms = lib.platforms.linux;
+-    maintainers = [ lib.maintainers.simonvandel ];
++    maintainers = [ ];
+   };
+ }
