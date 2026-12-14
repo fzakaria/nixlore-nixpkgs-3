@@ -1,66 +1,60 @@
 From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] phosh-wifi-qr-connect: init at 0-unstable-2026-12-02
-Date: Mon, 14 Dec 2026 21:28:57 +0000
-Message-ID: <602501.patch.cf4811c9a5b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] phosh-file-selector: init at 0.2.1
+Date: Mon, 14 Dec 2026 21:28:58 +0000
+Message-ID: <602501.patch.3b224a6a591f@nixpkgs.nixlore.dev>
 In-Reply-To: <602501@nixpkgs.nixlore.dev>
 References: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/cf4811c9a5b793e249a563dfbba7dbe3427350c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/3b224a6a591f41dc7d552693bd0da148b0c84fd1
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214212857.xWcB7A1MuZcw55lTOkm0qHuc-siFheFEBW18aeRWWFw@z>
+Message-ID: <20261214212858.5OMUl-5dJRzq5SXDkcHpk1XGpIcGRj04IvhO5gjGu8E@z>
 
 Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
- .../ph/phosh-wifi-qr-connect/package.nix      | 72 +++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/ph/phosh-wifi-qr-connect/package.nix
+ .../ph/phosh-file-selector/package.nix        | 68 +++++++++++++++++++
+ pkgs/by-name/ph/phosh-file-selector/update.sh |  7 ++
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/by-name/ph/phosh-file-selector/package.nix
+ create mode 100644 pkgs/by-name/ph/phosh-file-selector/update.sh
 
-diff --git a/pkgs/by-name/ph/phosh-wifi-qr-connect/package.nix b/pkgs/by-name/ph/phosh-wifi-qr-connect/package.nix
+diff --git a/pkgs/by-name/ph/phosh-file-selector/package.nix b/pkgs/by-name/ph/phosh-file-selector/package.nix
 new file mode 100644
-index 000000000000..d2a32e9b7c2b
+index 000000000000..b97c97ab416f
 --- /dev/null
-+++ b/pkgs/by-name/ph/phosh-wifi-qr-connect/package.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/by-name/ph/phosh-file-selector/package.nix
+@@ -0,0 +1,68 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitLab,
++  fetchurl,
 +  rustPlatform,
-+  cairo,
 +  cargo,
 +  desktop-file-utils,
-+  gdk-pixbuf,
 +  gettext,
 +  glib,
-+  graphene,
 +  gtk4,
 +  libadwaita,
 +  meson,
 +  ninja,
-+  pango,
 +  pkg-config,
 +  rustc,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "phosh-wifi-qr-connect";
-+  version = "0-unstable-2026-12-02";
++  pname = "phosh-file-selector";
++  version = "0.2.1";
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    group = "World";
-+    owner = "Phosh";
-+    repo = "phosh-wifi-qr-connect";
-+    rev = "117927c92a57c932c20b37757dd35409d1763136";
-+    hash = "sha256-0RIAm3S2y7X8W3KRGVJU4U5mw4Ni4fvQ1X5gCZcEY58=";
++  src = fetchurl {
++    url = "https://sources.phosh.mobi/releases/PhoshFileSelector/PhoshFileSelector-${finalAttrs.version}.tar.xz";
++    hash = "sha256-uSlBVZUdhXjmy7e7DTgwwhRPMQbShsQr18Mev+RJ0a0=";
 +  };
 +
 +  cargoDeps = rustPlatform.fetchCargoVendor {
 +    inherit (finalAttrs) pname version src;
-+    hash = "sha256-BHzECHtk5kWy/YoWvDMrhUR/CWkpkGlhyyY7+qjPbBE=";
++    hash = "sha256-ISDPLdElUxKC6hwaODX/NpX6SbYLKpNAWn2WX5BZpJ4=";
 +  };
 +
 +  strictDeps = true;
@@ -70,6 +64,7 @@ index 000000000000..d2a32e9b7c2b
 +    desktop-file-utils
 +    gettext
 +    glib
++    gtk4
 +    meson
 +    ninja
 +    pkg-config
@@ -78,22 +73,38 @@ index 000000000000..d2a32e9b7c2b
 +  ];
 +
 +  buildInputs = [
-+    cairo
-+    gdk-pixbuf
-+    glib
-+    graphene
 +    gtk4
 +    libadwaita
-+    pango
 +  ];
++
++  mesonFlags = [
++    (lib.mesonOption "systemd_user_unit_dir" "${placeholder "out"}/lib/systemd/user")
++  ];
++
++  passthru = {
++    updateScript = ./update.sh;
++  };
 +
 +  __structuredAttrs = true;
 +
 +  meta = {
-+    description = "Connect to Wi-Fi networks from QR codes";
-+    homepage = "https://gitlab.gnome.org/World/Phosh/phosh-wifi-qr-connect";
++    description = "File chooser widget for Phosh";
++    homepage = "https://gitlab.gnome.org/World/Phosh/pfs";
 +    license = with lib.licenses; [ gpl3Plus ];
 +    maintainers = with lib.maintainers; [ ungeskriptet ];
-+    mainProgram = "phosh-wifi-qr-connect";
++    mainProgram = "pfs-open";
 +  };
 +})
+diff --git a/pkgs/by-name/ph/phosh-file-selector/update.sh b/pkgs/by-name/ph/phosh-file-selector/update.sh
+new file mode 100644
+index 000000000000..f0b8227f837b
+--- /dev/null
++++ b/pkgs/by-name/ph/phosh-file-selector/update.sh
+@@ -0,0 +1,7 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p common-updater-scripts git nix-update
++set -euo pipefail
++latest_tag=$(list-git-tags --url="https://gitlab.gnome.org/World/Phosh/pfs.git" | sort -V | tail -n1)
++latest_tag=${latest_tag##v}
++cd "$(git rev-parse --show-toplevel)"
++nix-update --version "$latest_tag" phosh-file-selector
