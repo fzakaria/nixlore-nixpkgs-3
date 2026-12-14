@@ -1,19 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] maa-assistant-arknights: 5.24.2 -> 6.23.4
-Date: Mon, 14 Dec 2026 18:36:33 +0000
-Message-ID: <575756.r6337183801@nixpkgs.nixlore.dev>
-In-Reply-To: <575756@nixpkgs.nixlore.dev>
-References: <575756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add new platforms
+Date: Mon, 14 Dec 2026 18:36:40 +0000
+Message-ID: <602133.rc4918230475@nixpkgs.nixlore.dev>
+In-Reply-To: <602133.patch.a456ad3dfb2c@nixpkgs.nixlore.dev>
+References: <602133@nixpkgs.nixlore.dev> <602133.patch.a456ad3dfb2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575756#pullrequestreview-6337183801
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4918230475
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sc/scp-firmware/package.nix b/pkgs/by-name/sc/scp-firmware/package.nix
 
-Looks good. Thanks.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+should this be called something like `scp-firmware-source` since nothing is being built here?
