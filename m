@@ -1,39 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "motoki317" <motoki317@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.onnx-asr: 0.12.0 -> 0.13.0
-Date: Mon, 14 Dec 2026 05:20:12 +0000
-Message-ID: <602188.patch.a7b63de73f8b@nixpkgs.nixlore.dev>
-In-Reply-To: <602188@nixpkgs.nixlore.dev>
-References: <602188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.google-genai: 2.33.0 -> 3.9.0
+Date: Mon, 14 Dec 2026 05:13:09 +0000
+Message-ID: <602187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602188/commits/a7b63de73f8b8ae44821d6a6e09a050955abb864
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602187
+X-GitHub-Login: motoki317
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214051309.MnFBxRQtSg4ZT06rnph7mlKy9ugW-rbBbj9AzobZvCU@z>
+
+This pull request updates google-genai python package to v3 (a major upgrade) with new required dependencies.
+Automatic upgrade seems to have been down due to a missing package (httpx2): https://nixpkgs-update-logs.nixos.org/python3Packages.google-genai/2026-12-09.log
+
+google-genai v3 changelog: https://github.com/googleapis/js-genai/releases/tag/v3.0.0
+- Default Gemini Developer API version is now `v1` (stable one) instead of `v1beta` (including newer features)
+- Minimum Node.js version is now 22 (was 20)
+- Other type changes (`CodeExecutionResultStep.result`)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/onnx-asr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/onnx-asr/default.nix b/pkgs/development/python-modules/onnx-asr/default.nix
-index ea3f8bdf6dac..2bf5317a0793 100644
---- a/pkgs/development/python-modules/onnx-asr/default.nix
-+++ b/pkgs/development/python-modules/onnx-asr/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "onnx-asr";
--  version = "0.12.0";
-+  version = "0.13.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "istupakov";
-     repo = "onnx-asr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PUlGF8ICXWwSpeWufduJL7wLsIcI+bmoHrj9ZHrgX3U=";
-+    hash = "sha256-pu8u+MuuPaHZQDX/0mEe6rbNa7Tg6s+2RsYRi0UjmUs=";
-   };
- 
-   build-system = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/602187
+base-commit: f56b7191d809249788d7f197f635b2526b860bca
