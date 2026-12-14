@@ -1,15 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi-emoji: 4.1.0 -> 4.2.0
-Date: Mon, 14 Dec 2026 19:40:21 +0000
-Message-ID: <600768.merged.1797277221@nixpkgs.nixlore.dev>
-In-Reply-To: <600768@nixpkgs.nixlore.dev>
-References: <600768@nixpkgs.nixlore.dev>
+Subject: Re: godot-mono: Ships incorrect dotnet-sdk version
+Date: Mon, 14 Dec 2026 19:40:34 +0000
+Message-ID: <463831.c7711580580@nixpkgs.nixlore.dev>
+In-Reply-To: <463831@nixpkgs.nixlore.dev>
+References: <463831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600768
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463831#issuecomment-7711580580
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e0020c27c81ee6287c21b759e38bc7bdab3e98b.
+not sure but wasn't this resolved in https://github.com/NixOS/nixpkgs/pull/563053?
+
+e.g. `godot-mono.override { useDotnetFromEnv = true; }` with `dotnet-sdk_9` in the environment
