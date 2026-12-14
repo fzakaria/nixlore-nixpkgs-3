@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omnictl: 1.14.1 -> 1.14.2
-Date: Mon, 14 Dec 2026 05:55:17 +0000
-Message-ID: <602195.patch.dc847ae6df13@nixpkgs.nixlore.dev>
-In-Reply-To: <602195@nixpkgs.nixlore.dev>
-References: <602195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqb: enable strictDeps, structuredAttrs, modernize
+Date: Mon, 14 Dec 2026 05:55:23 +0000
+Message-ID: <600071.r6325359019@nixpkgs.nixlore.dev>
+In-Reply-To: <600071@nixpkgs.nixlore.dev>
+References: <600071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602195/commits/dc847ae6df13b02bfa79872f1162279d9232c706
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600071#pullrequestreview-6325359019
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/om/omnictl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/om/omnictl/package.nix b/pkgs/by-name/om/omnictl/package.nix
-index 125ae3691636..7a1ad69d2cad 100644
---- a/pkgs/by-name/om/omnictl/package.nix
-+++ b/pkgs/by-name/om/omnictl/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGo127Module rec {
-   pname = "omnictl";
--  version = "1.14.1";
-+  version = "1.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "siderolabs";
-     repo = "omni";
-     rev = "v${version}";
--    hash = "sha256-VujlbmaH6jb3YzrD6jPDOxgWRj4Bl82t0eoEdRpMQ4w=";
-+    hash = "sha256-yiTiJufsZpohowJ2yMyIRK3dHPpYXUuYAl42zbH+tPI=";
-   };
- 
--  vendorHash = "sha256-8bNNbH2+R4gbrFIXrnEFCw4IrF1LONoh6pkBaFNynmU=";
-+  vendorHash = "sha256-itb71Wygd+iRODSkMadN+3HznufnivRyMx79TPXZYSI=";
- 
-   ldflags = [
-     "-s"
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
