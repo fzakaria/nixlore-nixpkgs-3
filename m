@@ -1,39 +1,39 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] vimPlugins.codecompanion-nvim: 20.5.0 -> 20.6.0
-Date: Mon, 14 Dec 2026 17:15:56 +0000
-Message-ID: <602402.patch.b11bd9547ddb@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] vimPlugins.coerce-nvim: 5.1.1 -> 6.0.1
+Date: Mon, 14 Dec 2026 17:15:57 +0000
+Message-ID: <602402.patch.793e30cc8c5c@nixpkgs.nixlore.dev>
 In-Reply-To: <602402@nixpkgs.nixlore.dev>
 References: <602402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602402/commits/b11bd9547ddbc609ef67621ca9fe6eb2afb0c71b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602402/commits/793e30cc8c5cf7acd2d91b9f76b7da210fff952e
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/olimorris/codecompanion.nvim/releases/tag/v20.6.0
+https://github.com/gregorias/coerce.nvim/tree/v6.0.1
 ---
  pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 960f80646b76..b1e2a9bb2862 100644
+index b1e2a9bb2862..dfdae076dbfc 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -3653,12 +3653,12 @@ final: prev: {
+@@ -3723,12 +3723,12 @@ final: prev: {
  
-   codecompanion-nvim = buildVimPlugin {
-     pname = "codecompanion.nvim";
--    version = "20.5.0";
-+    version = "20.6.0";
+   coerce-nvim = buildVimPlugin {
+     pname = "coerce.nvim";
+-    version = "5.1.1";
++    version = "6.0.1";
      src = fetchFromGitHub {
-       owner = "olimorris";
-       repo = "codecompanion.nvim";
--      tag = "v20.5.0";
--      hash = "sha256-0I/ejap4J5Y6aBFbIsPUpQTdrAg8Q6aXOayYk/82SmQ=";
-+      tag = "v20.6.0";
-+      hash = "sha256-hB86aPFbKRnE6zyjB7De2lKWlJqzuOR1pM8Re0M+Iq0=";
+       owner = "gregorias";
+       repo = "coerce.nvim";
+-      tag = "v5.1.1";
+-      hash = "sha256-FcLTf48sk6i1dZjS6kRsUXM8oP43Y1Ch8L83BqYERxE=";
++      tag = "v6.0.1";
++      hash = "sha256-KzCvXu6H745Xll2KbrX1uvSo/PdDawJvqOAkPSy4RG8=";
      };
-     meta.homepage = "https://github.com/olimorris/codecompanion.nvim/";
-     meta.license = getLicenseFromSpdxId "Apache-2.0";
+     meta.homepage = "https://github.com/gregorias/coerce.nvim/";
+     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
