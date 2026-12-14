@@ -1,16 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rusty-path-of-building: 0.3.6 -> 0.3.7
-Date: Mon, 14 Dec 2026 15:25:11 +0000
-Message-ID: <602351.c7704090017@nixpkgs.nixlore.dev>
-In-Reply-To: <602351@nixpkgs.nixlore.dev>
-References: <602351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.citus: 14.2.0 -> 14.4.1
+Date: Mon, 14 Dec 2026 15:28:36 +0000
+Message-ID: <598857.merged.1797262116@nixpkgs.nixlore.dev>
+In-Reply-To: <598857@nixpkgs.nixlore.dev>
+References: <598857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602351#issuecomment-7704090017
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598857
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214152511.yXvPvDh5bSrSXiKelzO1BQpHSCWkaZN0b6Q4KTLTGL8@z>
 
-Yeah, no problem, just force push.
+Merged into master as d0971b006d9cc89550f9b96749e3884538150b3c.
