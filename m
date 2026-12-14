@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] odamex: 12.3.0 -> 12.4.0
-Date: Mon, 14 Dec 2026 06:04:56 +0000
-Message-ID: <602199.patch.ab3f43299421@nixpkgs.nixlore.dev>
-In-Reply-To: <602199@nixpkgs.nixlore.dev>
-References: <602199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] odamex: 12.3.0 -> 12.4.0
+Date: Mon, 14 Dec 2026 06:05:02 +0000
+Message-ID: <602200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602199/commits/ab3f43299421affd33789ac3ce9bd0be1aacd976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602200
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9136f3709202fae113653a4f689c3b451c0cbcc6)
----
- pkgs/by-name/od/odamex/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #599885.
 
-diff --git a/pkgs/by-name/od/odamex/package.nix b/pkgs/by-name/od/odamex/package.nix
-index 972b7a209065..7d1a2d0689f2 100644
---- a/pkgs/by-name/od/odamex/package.nix
-+++ b/pkgs/by-name/od/odamex/package.nix
-@@ -43,13 +43,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "odamex";
--  version = "12.3.0";
-+  version = "12.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "odamex";
-     repo = "odamex";
-     tag = finalAttrs.version;
--    hash = "sha256-JT8flyIEHfCejJnRd+bpUGKNAM746i51EuTItLho5WE=";
-+    hash = "sha256-vIcU/7nCpxZCooU76TTteQffAtjatX2QMDZvc/isGIY=";
-     fetchSubmodules = true;
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602200
+base-commit: ca529737804636db054bc392df29def8d2b79cf2
