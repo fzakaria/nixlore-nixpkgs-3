@@ -1,82 +1,21 @@
-From: "Michael Hoang" <enzime@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lume: init at 0.11.0
-Date: Mon, 14 Dec 2026 15:37:35 +0000
-Message-ID: <602366.patch.5d53d13ac60b@nixpkgs.nixlore.dev>
-In-Reply-To: <602366@nixpkgs.nixlore.dev>
-References: <602366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] home-assistant: 2026.12.1 -> 2026.12.2
+Date: Mon, 14 Dec 2026 15:38:26 +0000
+Message-ID: <600547.c7704499170@nixpkgs.nixlore.dev>
+In-Reply-To: <600547@nixpkgs.nixlore.dev>
+References: <600547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602366/commits/5d53d13ac60b372a6add24e74eee767ca47d51b1
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600547#issuecomment-7704499170
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: omp (Opus 5.5)
----
- pkgs/by-name/lu/lume/package.nix | 56 ++++++++++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/lu/lume/package.nix
+> Failing to backport this to 26.11 is going to cause a lot of people to lose remote access:
+> 
+> https://www.nabucasa.com/news/2026-12-10-remote-access-security-update/
 
-diff --git a/pkgs/by-name/lu/lume/package.nix b/pkgs/by-name/lu/lume/package.nix
-new file mode 100644
-index 000000000000..98660cb8ee60
---- /dev/null
-+++ b/pkgs/by-name/lu/lume/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  makeWrapper,
-+  nix-update-script,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "lume";
-+  version = "0.11.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/trycua/cua/releases/download/lume-v${finalAttrs.version}/lume-${finalAttrs.version}-darwin-arm64.tar.gz";
-+    hash = "sha256-v8l89KWFtpJnR/1P1uT8enhDeFWm/XGAvxBR7I2kXZE=";
-+  };
-+
-+  sourceRoot = ".";
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  # The `com.apple.vm.networking` entitlement is only valid with upstream's
-+  # signature and provisioning profile, so the bundle must stay untouched
-+  dontFixup = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    # Lume is a CLI that's only bundled for its provisioning profile, so install
-+    # it to `share/lume` like upstream's `.pkg` (`/usr/local/share/lume/lume.app`)
-+    # instead of `Applications`, which would put it in Spotlight
-+    mkdir -p $out/share/lume
-+    cp -R lume.app $out/share/lume/
-+
-+    # Stop `lume update --apply` from reinstalling Lume outside of Nix
-+    makeWrapper $out/share/lume/lume.app/Contents/MacOS/lume $out/bin/lume \
-+      --set-default LUME_UPDATE_CHECK 0
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version-regex=lume-v(.*)" ];
-+  };
-+
-+  meta = {
-+    description = "Create and run macOS and Linux VMs on Apple silicon from the CLI, a local HTTP API or MCP";
-+    homepage = "https://cua.ai/docs/lume";
-+    changelog = "https://github.com/trycua/cua/blob/lume-v${finalAttrs.version}/libs/lume/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    mainProgram = "lume";
-+    maintainers = with lib.maintainers; [ Enzime ];
-+    platforms = [ "aarch64-darwin" ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+})
+Agreed. This is really sad news and I guess it is better to use HAOS instead.
+
+At this point I'm really thinking of just going with a different distro and using Docker so that software can be up to date and secure on a stable OS.
