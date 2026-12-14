@@ -1,108 +1,58 @@
-From: "whispers" <vcs@whispers.systems>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.clang: update for clang 23
-Date: Mon, 14 Dec 2026 16:05:56 +0000
-Message-ID: <602370.patch.71fb42a12c52@nixpkgs.nixlore.dev>
-In-Reply-To: <602370@nixpkgs.nixlore.dev>
-References: <602370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.datalab-platform: 1.4.1 -> 1.4.3
+Date: Mon, 14 Dec 2026 16:11:59 +0000
+Message-ID: <599695.c7705560307@nixpkgs.nixlore.dev>
+In-Reply-To: <599695@nixpkgs.nixlore.dev>
+References: <599695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602370/commits/71fb42a12c52dc11d1dac2131e847738675005f5
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599695#issuecomment-7705560307
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214161159.X5QGZEPQdypcLEjcJ8uO32Gdl610kthMeShPeBnNOY8@z>
 
-notably, the tests rely on the count of warning log lines emitted by
-unittest, unlike the number that pytest would. other than that, fairly
-standard changes given upstream's switch to their own pyproject.toml +
-hatchling.
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f69e9dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/f69e9dd3a835f490ecfe1c2a41b936d5c637113c))
+
+Command: `nixpkgs-review pr 599695 -a datalab.tests`
+Commit: [`c0c9d92453351b5235d2bbcab915cc63ab229987`](https://github.com/NixOS/nixpkgs/commit/c0c9d92453351b5235d2bbcab915cc63ab229987) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c0c9d92453351b5235d2bbcab915cc63ab229987..pull/599695/head))
+Merge: [`10f201343509b0cdd706a6f6123c03b5dc6a5598`](https://github.com/NixOS/nixpkgs/commit/10f201343509b0cdd706a6f6123c03b5dc6a5598)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/49329986298/attempts/1
+
 ---
- .../python-modules/clang/default.nix          | 59 ++++++-------------
- 1 file changed, 19 insertions(+), 40 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/clang/default.nix b/pkgs/development/python-modules/clang/default.nix
-index 58f054c893e3..726d752371d9 100644
---- a/pkgs/development/python-modules/clang/default.nix
-+++ b/pkgs/development/python-modules/clang/default.nix
-@@ -2,62 +2,41 @@
-   lib,
-   buildPythonPackage,
-   llvmPackages,
--  setuptools,
--  writeText,
--  pytestCheckHook,
-+  hatchling,
-+  hatch-vcs,
-+  unittestCheckHook,
- }:
--
- let
--  libclang = llvmPackages.libclang;
--
--  pyproject_toml = writeText "pyproject.toml" ''
--    [build-system]
--    requires = ["setuptools>=42", "wheel"]
--    build-backend = "setuptools.build_meta"
--  '';
--
--  setup_cfg = writeText "setup.cfg" ''
--    [metadata]
--    name = clang
--    version = ${libclang.version}
--
--    [options]
--    packages = clang
--  '';
-+  inherit (llvmPackages) libclang;
- in
--buildPythonPackage {
-+buildPythonPackage (finalAttrs: {
-   pname = "clang";
-   pyproject = true;
- 
-   inherit (libclang) version src;
- 
--  buildInputs = [ setuptools ];
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
- 
--  postUnpack = ''
--    # set source root to python bindings
--    if [ -e "$sourceRoot/clang/bindings/python" ]; then
--      # LLVM 13+ puts clang sources in subdirectory instead of plain tarball
--      sourceRoot="$sourceRoot/clang/bindings/python"
--    else
--      sourceRoot="$sourceRoot/bindings/python"
--    fi
--  '';
-+  sourceRoot = "${finalAttrs.src.name}/clang/bindings/python";
- 
-   postPatch = ''
--    # link in our own build info to build as a python package
--    ln -s ${pyproject_toml} ./pyproject.toml
--    ln -s ${setup_cfg} ./setup.cfg
--
--    # set passed libclang for runtime
--    echo 'Config.set_library_path("${lib.getLib libclang}/lib")' >>./clang/cindex.py
-+    substituteInPlace clang/cindex.py --replace-fail \
-+      'os.environ.get("LIBCLANG_LIBRARY_PATH")' \
-+      'os.environ.get("LIBCLANG_LIBRARY_PATH", "${lib.getLib libclang}/lib")'
-   '';
- 
--  nativeCheckInputs = [
--    pytestCheckHook
-+  nativeCheckInputs = [ unittestCheckHook ];
-+  unittestFlags = [
-+    "-s"
-+    "tests"
-+    "-v"
-   ];
- 
-   meta = libclang.meta // {
-     description = "Python bindings for the C language family frontend for LLVM";
-     maintainers = [ ];
-   };
--}
-+})
+  :x: 6 packages failed to build:
+
+- datalab.tests.full
+- datalab
+- python313Packages.datalab-platform
+- python314Packages.datalab-platform
+- python314Packages.sigimax
+- python313Packages.sigimax
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.sigima
+- python313Packages.sigima
+
+---
+### `aarch64-linux`
+
+  :x: 6 packages failed to build:
+
+- python313Packages.datalab-platform
+- python313Packages.sigimax
+- datalab.tests.full
+- python314Packages.sigimax
+- datalab
+- python314Packages.datalab-platform
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.sigima
+- python314Packages.sigima
