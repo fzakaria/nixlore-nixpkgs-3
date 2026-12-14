@@ -1,29 +1,23 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawiki-mcp-server: init at 0.25.0
-Date: Mon, 14 Dec 2026 14:20:47 +0000
-Message-ID: <575651.rc4914418456@nixpkgs.nixlore.dev>
-In-Reply-To: <575651.rc4914382813@nixpkgs.nixlore.dev>
-References: <575651@nixpkgs.nixlore.dev> <575651.rc4914382813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 2.19.3 -> 3.1.0
+Date: Mon, 14 Dec 2026 14:21:18 +0000
+Message-ID: <600960.rc4914426779@nixpkgs.nixlore.dev>
+In-Reply-To: <600960.patch.ac72fc0e2b05@nixpkgs.nixlore.dev>
+References: <600960@nixpkgs.nixlore.dev> <600960.patch.ac72fc0e2b05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575651#discussion_r4914418456
-X-GitHub-Login: malikwirin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#discussion_r4914426779
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mediawiki-mcp-server/package.nix b/pkgs/by-name/me/mediawiki-mcp-server/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  npmBuildScript = "build";
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Model Context Protocol server for MediaWiki";
-> +    homepage = "https://github.com/ProfessionalWiki/MediaWiki-MCP-Server";
-> +    changelog = "https://github.com/ProfessionalWiki/MediaWiki-MCP-Server/blob/${finalAttrs.version}/CHANGELOG.md";
+> diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
+> @@ -4,7 +4,7 @@
+>    buildGoModule,
+>    stdenvNoCC,
+>    nodejs,
+> -  pnpm_11,
+> +  pnpm,
 
-@faukah thanks for your review
-
-are you sure about that?
+Why unpin pnpm? [Upstream still appears to use pnpm 11](https://github.com/pocket-id/pocket-id/blob/v3.1.0/package.json#L19)
