@@ -1,31 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-phoenix{,-canary,-development,-ptb,-stable}: init
-Date: Mon, 14 Dec 2026 23:38:10 +0000
-Message-ID: <600743.c7717637905@nixpkgs.nixlore.dev>
-In-Reply-To: <600743@nixpkgs.nixlore.dev>
-References: <600743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libclipboard: set passthru.tests.pkg-config
+Date: Mon, 14 Dec 2026 23:38:19 +0000
+Message-ID: <602559.r6341626740@nixpkgs.nixlore.dev>
+In-Reply-To: <602559@nixpkgs.nixlore.dev>
+References: <602559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7717637905
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602559#pullrequestreview-6341626740
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600743 --package discord-phoenix-ptb --package discord-phoenix-development --package discord-phoenix-stable --package discord-phoenix --package discord-phoenix-canary`
-Commit: `48984520cc0de1e0e14b2a598588c853f38cd891`
-
----
-### `aarch64-darwin`
-
-  ✅ 5 packages built:
-
-- discord-phoenix
-- discord-phoenix-canary
-- discord-phoenix-development
-- discord-phoenix-ptb
-- discord-phoenix-stable
+Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>
