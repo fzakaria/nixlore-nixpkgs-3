@@ -1,55 +1,35 @@
-From: "Cheng Xu" <git@xuc.me>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-zigbuild: 0.23.4 -> 0.25.0
-Date: Mon, 14 Dec 2026 19:33:28 +0000
-Message-ID: <602436.patch.9beb8a2ab432@nixpkgs.nixlore.dev>
-In-Reply-To: <602436@nixpkgs.nixlore.dev>
-References: <602436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-emoji: 4.1.0 -> 4.2.0
+Date: Mon, 14 Dec 2026 19:33:31 +0000
+Message-ID: <600768.r6338103844@nixpkgs.nixlore.dev>
+In-Reply-To: <600768@nixpkgs.nixlore.dev>
+References: <600768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602436/commits/9beb8a2ab432e0a62fbeed2c41fa764106d252e0
-X-GitHub-Login: xu-cheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600768#pullrequestreview-6338103844
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-zigbuild/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ca/cargo-zigbuild/package.nix b/pkgs/by-name/ca/cargo-zigbuild/package.nix
-index 4b590293e41b..11bd7682b537 100644
---- a/pkgs/by-name/ca/cargo-zigbuild/package.nix
-+++ b/pkgs/by-name/ca/cargo-zigbuild/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-zigbuild";
--  version = "0.23.4";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "rust-cross";
-     repo = "cargo-zigbuild";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vJLRjqcakU8E2aL3SAyi0twLZ765BYS/nVKDKYQ6eWo=";
-+    hash = "sha256-cD7Iik4mgZyFG8Q2pj2ZGEqNlyx2DiohEd4+nwqLJxs=";
-   };
- 
--  cargoHash = "sha256-ARFcXDd2uv8e7rO01wfWONOFT3eN2SCGd1g727tgn8s=";
-+  cargoHash = "sha256-Dm02OyrNEfmCMtcHSvhZEWSFi1pMtkgncaB31S27xQA=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
-@@ -28,6 +28,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --prefix PATH : ${zig}/bin
-   '';
- 
-+  nativeCheckInputs = [ zig ];
-+  preCheck = ''
-+    export CARGO_ZIGBUILD_CACHE_DIR="$TMPDIR/cargo-zigbuild-cache"
-+    export ZIG_GLOBAL_CACHE_DIR="$TMPDIR/zig-cache"
-+  '';
-+
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "--version";
+Thanks!
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600768`
+Commit: `b96822792efc8397027ba3e3e021bfdb17c906b8`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- rofi-emoji
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
