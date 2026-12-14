@@ -1,86 +1,81 @@
 From: "Arsenii Zorin" <me@wrb.bz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] telepresence2: 2.33.3 -> 2.35.1
-Date: Mon, 14 Dec 2026 10:59:24 +0000
-Message-ID: <602280.patch.f3f80b59d7ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] telepresence2: add update script
+Date: Mon, 14 Dec 2026 10:59:25 +0000
+Message-ID: <602280.patch.6f6070db2338@nixpkgs.nixlore.dev>
 In-Reply-To: <602280@nixpkgs.nixlore.dev>
 References: <602280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602280/commits/f3f80b59d7abe63db53fae02fa8d05a80708a042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602280/commits/6f6070db2338c70ae0893ddfca344f35b894b267
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/telepresenceio/telepresence/releases/tag/v2.35.1
-Diff: https://github.com/telepresenceio/telepresence/compare/v2.33.3...v2.35.1
+The helm chart schema is generated from the kubernetes JSON schema
+matching the k8s.io/client-go version in go.mod. The generic updater
+does not know about it, so every release that bumps client-go failed
+the k8s-version-matches test and had to be fixed up by hand.
 
-Also bump the kubernetes JSON schema to v1.37.2 to match the
-k8s.io/client-go version in go.mod, and fix the build-aux/main.mk
-references in the comments, which pointed at the wrong lines.
-
-Assisted-by: Claude Code (Claude Fable 5.2, Claude Opus 5.5)
+Assisted-by: Claude Code (Claude Fable 5.2)
 ---
- pkgs/by-name/te/telepresence2/package.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/by-name/te/telepresence2/package.nix |  3 ++
+ pkgs/by-name/te/telepresence2/update.sh   | 35 +++++++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+ create mode 100755 pkgs/by-name/te/telepresence2/update.sh
 
 diff --git a/pkgs/by-name/te/telepresence2/package.nix b/pkgs/by-name/te/telepresence2/package.nix
-index f325be81d938..d3cac409801f 100644
+index d3cac409801f..b82a2acfe333 100644
 --- a/pkgs/by-name/te/telepresence2/package.nix
 +++ b/pkgs/by-name/te/telepresence2/package.nix
-@@ -14,15 +14,15 @@
- }:
+@@ -83,6 +83,9 @@ buildGoModule rec {
  
- let
--  k8sVersion = "v1.36.2";
-+  k8sVersion = "v1.37.2";
-   k8sDefsJson = fetchurl {
-     url = "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/${k8sVersion}-standalone/_definitions.json";
--    hash = "sha256-qemM3GqwmYDyO16Yel8R0OwfyDgYfvuS80fM847Y/WU=";
-+    hash = "sha256-4dIv1KJGlqSO1iy8X6zTmz/2QpP4YFsNxuffDzLtDEA=";
-   };
- in
- buildGoModule rec {
-   pname = "telepresence2";
--  version = "2.33.3";
-+  version = "2.35.1";
+   subPackages = [ "cmd/telepresence" ];
  
-   __structuredAttrs = true;
- 
-@@ -30,7 +30,7 @@ buildGoModule rec {
-     owner = "telepresenceio";
-     repo = "telepresence";
-     rev = "v${version}";
--    hash = "sha256-ycOD+b2eCVux5vsYLgAdqsuQ5cs54+5LB2bj8pmMchg=";
-+    hash = "sha256-DIqipDvp2ELx264n3sOVxOtZIZcxp/V/1pLcO9rs9J4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -38,7 +38,7 @@ buildGoModule rec {
-   ];
- 
-   # the fuseftp file system is linked into the binary and requires CGO (libfuse)
--  # ref: https://github.com/telepresenceio/telepresence/blob/v2.33.3/build-aux/main.mk#L38-L43
-+  # ref: https://github.com/telepresenceio/telepresence/blob/v2.35.1/build-aux/main.mk#L37-L42
-   buildInputs = [
-     # cgofuse uses the fuse2 header locations on darwin
-     (if stdenv.hostPlatform.isDarwin then (macfuse-stubs.override { isFuse3 = false; }) else fuse3)
-@@ -53,15 +53,14 @@ buildGoModule rec {
-     cp ${k8sDefsJson} charts/telepresence-oss/k8s-defs.json
-   '';
- 
--  vendorHash = "sha256-be6WFY/kB1thjEWMl/N27BiNFY0BLVhgmfld8nMlEqg=";
-+  vendorHash = "sha256-K6VKr1wF6ZYUl2GXYw9Jt7IS+HHiqiDI0PiL4qCxegw=";
- 
-   # required for the encoding/json/v2 and encoding/json/jsontext imports,
--  # which are still experimental in Go 1.26
--  # ref: https://github.com/telepresenceio/telepresence/blob/v2.33.3/build-aux/main.mk#L33
-+  # which are still behind the jsonv2 experiment in Go 1.27
-   env.GOEXPERIMENT = "jsonv2";
- 
-   # ldflags copied from Makefile
--  # ref: https://github.com/telepresenceio/telepresence/blob/v2.33.3/build-aux/main.mk#L240-L243
-+  # ref: https://github.com/telepresenceio/telepresence/blob/v2.35.1/build-aux/main.mk#L253
-   ldflags = [
-     "-s"
-     "-w"
++  # also updates k8sVersion and the hash of k8sDefsJson
++  passthru.updateScript = ./update.sh;
++
+   passthru.tests = {
+     k8s-version-matches =
+       runCommand "telepresence2-k8s-version-test"
+diff --git a/pkgs/by-name/te/telepresence2/update.sh b/pkgs/by-name/te/telepresence2/update.sh
+new file mode 100755
+index 000000000000..3b69163f9d4c
+--- /dev/null
++++ b/pkgs/by-name/te/telepresence2/update.sh
+@@ -0,0 +1,35 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p nix-update nix gnused gawk
++
++set -euo pipefail
++
++attr=telepresence2
++file=pkgs/by-name/te/telepresence2/package.nix
++
++oldVersion=$(nix-instantiate --eval --raw -A "$attr.version")
++
++nix-update "$attr" "$@"
++
++newVersion=$(nix-instantiate --eval --raw -A "$attr.version")
++
++# keep the upstream source references in the comments in sync
++sed -i -e "s|/blob/v$oldVersion/|/blob/v$newVersion/|g" "$file"
++
++# The helm chart schema is generated from the kubernetes JSON schema matching
++# the k8s.io/client-go version in go.mod
++# ref: https://github.com/telepresenceio/telepresence/blob/7a2b9f553fb51ef252df957916c7b831bd65c1ce/build-aux/main.mk#L545
++src=$(nix-build --no-out-link -A "$attr.src")
++k8sVersion=$(awk '$1 == "k8s.io/client-go" { print $2 }' "$src/go.mod" | sed -e 's/^v0\./v1./')
++
++if [[ ! $k8sVersion =~ ^v1\.[0-9]+\.[0-9]+$ ]]; then
++  echo "could not determine the k8s version from go.mod, got: '$k8sVersion'" >&2
++  exit 1
++fi
++
++url="https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/$k8sVersion-standalone/_definitions.json"
++k8sDefsHash=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url "$url")")
++
++sed -i \
++  -e "s|k8sVersion = \"[^\"]*\";|k8sVersion = \"$k8sVersion\";|" \
++  -e "/k8sDefsJson = fetchurl {/,/};/ s|hash = \"[^\"]*\";|hash = \"$k8sDefsHash\";|" \
++  "$file"
