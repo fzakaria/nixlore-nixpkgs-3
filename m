@@ -1,12 +1,12 @@
 From: "Dmitry Alekhine" <dmfr2021y@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] optee-os: 4.7.0 -> 4.11.0
-Date: Mon, 14 Dec 2026 00:27:35 +0000
-Message-ID: <602133.patch.0567d68411be@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] optee-test: init at 4.11.0
+Date: Mon, 14 Dec 2026 00:27:36 +0000
+Message-ID: <602133.patch.dbcb63ce61b3@nixpkgs.nixlore.dev>
 In-Reply-To: <602133@nixpkgs.nixlore.dev>
 References: <602133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133/commits/0567d68411be8c61d9a25a44e61a43b2e1f9a4d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133/commits/dbcb63ce61b3784750065bcf6ada224984fe8cff
 X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,51 +14,98 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Dmitry Alekhine <dmfr2021y@gmail.com>
 ---
- pkgs/misc/optee-os/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/op/optee-test/package.nix | 85 ++++++++++++++++++++++++++
+ 1 file changed, 85 insertions(+)
+ create mode 100644 pkgs/by-name/op/optee-test/package.nix
 
-diff --git a/pkgs/misc/optee-os/default.nix b/pkgs/misc/optee-os/default.nix
-index 416e87b3dd46..8cd73cd071c0 100644
---- a/pkgs/misc/optee-os/default.nix
-+++ b/pkgs/misc/optee-os/default.nix
-@@ -2,19 +2,20 @@
-   dtc,
-   fetchFromGitHub,
-   lib,
+diff --git a/pkgs/by-name/op/optee-test/package.nix b/pkgs/by-name/op/optee-test/package.nix
+new file mode 100644
+index 000000000000..f8de4e1c0b56
+--- /dev/null
++++ b/pkgs/by-name/op/optee-test/package.nix
+@@ -0,0 +1,85 @@
++{
++  fetchFromGitHub,
++  isNixOS ? true,
++  lib,
 +  nix-update-script,
-   nukeReferences,
-   pkgsBuildBuild,
-   stdenv,
- }:
- 
- let
--  defaultVersion = "4.7.0";
-+  defaultVersion = "4.11.0";
- 
-   defaultSrc = fetchFromGitHub {
-     owner = "OP-TEE";
-     repo = "optee_os";
--    rev = defaultVersion;
--    hash = "sha256-kvp3GDBZtKlephyW+oxHmXnqvCe1jL+PN1i/MCw6SX0=";
-+    tag = defaultVersion;
-+    hash = "sha256-d/E1FaP7NmSRQyWx9Gly3QjCW31H+xkiB5Ih8u5n00o=";
-   };
- 
-   buildOptee = lib.makeOverridable (
-@@ -108,6 +109,8 @@ let
-         outputDev = "devkit";
-         outputLib = "devkit";
- 
-+        passthru.updateScript = nix-update-script { };
++  openssl,
++  optee-client,
++  opteeQemuAarch64,
++  pkgsBuildBuild,
++  stdenv,
++  symlinkJoin,
++  taDevKit ? opteeQemuAarch64.devkit,
++}:
 +
-         meta = {
-           description = "Trusted Execution Environment for ARM";
-           homepage = "https://github.com/OP-TEE/optee_os";
-@@ -116,6 +119,7 @@ let
-           maintainers = [
-             lib.maintainers.jmbaur
-             lib.maintainers.tomfitzhenry
-+            lib.maintainers.dmfrpro
-           ];
-         }
-         // extraMeta;
++let
++  pythonWithPackages = pkgsBuildBuild.python3.withPackages (
++    p: with p; [
++      cryptography
++      pyelftools
++    ]
++  );
++
++  opteeClientExport = symlinkJoin {
++    name = "optee-client-export";
++    paths = [
++      optee-client
++      optee-client.lib
++      optee-client.dev
++    ];
++  };
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "optee-test";
++  version = "4.11.0";
++
++  src = fetchFromGitHub {
++    owner = "OP-TEE";
++    repo = "optee_test";
++    tag = finalAttrs.version;
++    hash = "sha256-iAKs1jlKHWp2GJuuYtZPeJJd1coSpPfbtItWwUD5cYk=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  enableParallelBuilding = true;
++
++  nativeBuildInputs = [ pythonWithPackages ];
++  buildInputs = [
++    openssl
++    optee-client
++  ];
++
++  postPatch = ''
++    patchShebangs .
++  '';
++
++  makeFlags = [
++    "O=$(NIX_BUILD_TOP)/optee-test-out"
++    "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
++    "OPTEE_CLIENT_EXPORT=${opteeClientExport}"
++    "TA_DEV_KIT_DIR=${taDevKit}"
++    "DESTDIR=$(out)"
++    "TA_DIR=${if isNixOS then "/run/current-system/sw/lib/optee_armtz" else "/lib/optee_armtz"}"
++    "CFG_TEE_PLUGIN_LOAD_PATH=/lib/tee-supplicant/plugins"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "OP-TEE sanity test suite";
++    homepage = "https://github.com/OP-TEE/optee_test";
++    changelog = "https://github.com/OP-TEE/optee_test/releases/tag/${finalAttrs.version}";
++    license = [
++      lib.licenses.gpl2Only
++      lib.licenses.bsd2
++    ];
++    maintainers = [
++      lib.maintainers.jmbaur
++      lib.maintainers.dmfrpro
++    ];
++    platforms = [ "aarch64-linux" ];
++    mainProgram = "xtest";
++  };
++})
