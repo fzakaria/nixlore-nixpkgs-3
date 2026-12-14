@@ -1,27 +1,29 @@
-From: "Myzel394" <Myzel394@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] there: 2.0.0 -> 2.1.2
-Date: Mon, 14 Dec 2026 10:18:05 +0000
-Message-ID: <602255.c7695204716@nixpkgs.nixlore.dev>
-In-Reply-To: <602255@nixpkgs.nixlore.dev>
-References: <602255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustpbx: init at 0.5.2-rc
+Date: Mon, 14 Dec 2026 10:19:01 +0000
+Message-ID: <599123.rc4911412240@nixpkgs.nixlore.dev>
+In-Reply-To: <599123.rc4911115799@nixpkgs.nixlore.dev>
+References: <599123@nixpkgs.nixlore.dev> <599123.rc4911115799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602255#issuecomment-7695204716
-X-GitHub-Login: Myzel394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599123#discussion_r4911412240
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ru/rustpbx/package.nix b/pkgs/by-name/ru/rustpbx/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "restsend";
+> +    repo = "rustpbx";
+> +    rev = "d29013bf1b4020bdf320bd90aa00157b80ebbcbe";
+> +    hash = "sha256-QBXSgjAddv2SfOdxBD/PEpCbnMUEg+bUT6YTgZiOwHA=";
+> +  };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> \# The common `v` prefix is not used in the upstream project.
 
-Command: `nixpkgs-review pr 602255`
-Commit: `ac90d54b2ef997437bcbf7566397f5b8de8afbd4`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- there
+no need for this.
