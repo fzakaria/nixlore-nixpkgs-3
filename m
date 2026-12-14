@@ -1,37 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crystalline: 0.20.0 -> 0.20.1
-Date: Sat, 26 Dec 2026 00:25:12 +0000
-Message-ID: <607454.patch.d9761a384a4b@nixpkgs.nixlore.dev>
-In-Reply-To: <607454@nixpkgs.nixlore.dev>
-References: <607454@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] phosh: add many new programs
+Date: Mon, 14 Dec 2026 21:28:51 +0000
+Message-ID: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607454/commits/d9761a384a4b4e22893ead203f6867d812c6deea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214212851.7SzC3IN10gRPqwQ43mZeV59wEwTWS9aLQNokuLhYSlk@z>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../tools/language-servers/crystalline/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/language-servers/crystalline/default.nix b/pkgs/development/tools/language-servers/crystalline/default.nix
-index 92d348d4479f..b37ae546c98d 100644
---- a/pkgs/development/tools/language-servers/crystalline/default.nix
-+++ b/pkgs/development/tools/language-servers/crystalline/default.nix
-@@ -8,12 +8,12 @@
- }:
- 
- let
--  version = "0.20.0";
-+  version = "0.20.1";
-   src = fetchFromGitHub {
-     owner = "elbywan";
-     repo = "crystalline";
-     tag = "v${version}";
--    hash = "sha256-YT7CPTPUf5OyidRwX5o9ywb/X0lR+ORR6emLAvjhkAY=";
-+    hash = "sha256-HDzWcFdUUfKOatFfoqea8Qe404TfVr5nj/a9Ozpcrac=";
-   };
- in
- crystal.buildCrystalPackage {
+GitHub: https://github.com/NixOS/nixpkgs/pull/602501
+base-commit: c64f04833c03069c6b71aaf512e5e27cca18fbb1
