@@ -1,54 +1,124 @@
-From: "dwoffinden" <dwoffinden@users.noreply.github.com>
+From: "Daniel Woffinden" <daw@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] kbfs: migrate to fuse3
-Date: Mon, 14 Dec 2026 00:04:55 +0000
-Message-ID: <602129@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/tests: add kbfs test
+Date: Mon, 14 Dec 2026 00:05:00 +0000
+Message-ID: <602129.patch.932d295f5a8d@nixpkgs.nixlore.dev>
+In-Reply-To: <602129@nixpkgs.nixlore.dev>
+References: <602129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602129/commits/932d295f5a8d9efbcd32ec98c19bebe79cf1cf6c
 X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214000455.WPc5E4UC0_lr9OC9Qy-SPgcyCHZMnfMvpkoBTZywXVg@z>
+Message-ID: <20261214000500.px8B4DmilIh7_mFPGx3SbJb9A7rjShc4zRveWRW1aUw@z>
 
-- Migrate kbfs and its vendored deps from the recently-removed fuse2 (fusermount) to fuse3 (fusermount3).
-- Explicitly enable fuse when the nixos kbfs module is enabled.
-- Remove `PrivateTmp` from the kbfs systemd user service; it was a no-op when added, but a more recent systemd release caused it to actually break the privilege escalation that the setuid fusermount relies on.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Gemini 4 Carbon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602129
-base-commit: a7c2154d870124554730f7aa94ae4ffe0cd0a0a3
+ nixos/tests/all-tests.nix        |  1 +
+ nixos/tests/kbfs.nix             | 60 ++++++++++++++++++++++++++++++++
+ pkgs/by-name/kb/kbfs/package.nix |  5 +++
+ 3 files changed, 66 insertions(+)
+ create mode 100644 nixos/tests/kbfs.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 481e356ce582..e5becaa31676 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -961,6 +961,7 @@ in
+   kavita = runTest ./kavita.nix;
+   kbd-setfont-decompress = runTest ./kbd-setfont-decompress.nix;
+   kbd-update-search-paths-patch = runTest ./kbd-update-search-paths-patch.nix;
++  kbfs = runTest ./kbfs.nix;
+   kea = runTest ./kea.nix;
+   keepalived = discoverTests (import ./keepalived.nix);
+   keepassxc = runTest ./keepassxc.nix;
+diff --git a/nixos/tests/kbfs.nix b/nixos/tests/kbfs.nix
+new file mode 100644
+index 000000000000..69ee5a4cbcc7
+--- /dev/null
++++ b/nixos/tests/kbfs.nix
+@@ -0,0 +1,60 @@
++{ pkgs, ... }:
++{
++  name = "kbfs";
++  meta.maintainers = pkgs.kbfs.meta.maintainers;
++
++  nodes.machine = {
++    imports = [ ./common/user-account.nix ];
++
++    services.kbfs = {
++      enable = true;
++      enableRedirector = true;
++    };
++  };
++
++  testScript =
++    { nodes, ... }:
++    let
++      uid = toString nodes.machine.users.users.alice.uid;
++    in
++    ''
++      import json
++
++      machine.start()
++
++      machine.succeed("loginctl enable-linger alice")
++      machine.wait_for_unit("user@${uid}.service")
++
++      machine.wait_for_unit("keybase.service", "alice")
++      machine.wait_for_open_unix_socket("/run/user/${uid}/keybase/keybased.sock")
++      machine.wait_for_unit("kbfs.service", "alice")
++      machine.wait_for_unit("keybase-redirector.service", "alice")
++
++      with subtest("keybase daemon answers status"):
++          machine.succeed("su - alice -c 'XDG_RUNTIME_DIR=/run/user/${uid} keybase status'")
++
++      with subtest("kbfsfuse mounts ~/keybase and serves virtual status files"):
++          machine.wait_until_succeeds("findmnt /home/alice/keybase")
++          status = json.loads(
++              machine.succeed("su - alice -c 'cat /home/alice/keybase/.kbfs_status'")
++          )
++          assert "IsConnected" in status, f"unexpected .kbfs_status: {status}"
++
++      with subtest("keybase-redirector routes /keybase per caller UID"):
++          machine.wait_until_succeeds("findmnt /keybase")
++          alice_entries = machine.succeed("su - alice -c 'ls /keybase'").split()
++          for expected in ["private", "public", "team"]:
++              assert expected in alice_entries, f"{expected} missing from /keybase: {alice_entries}"
++          redir_status = json.loads(
++              machine.succeed("su - alice -c 'cat /keybase/.kbfs_status'")
++          )
++          assert "IsConnected" in redir_status, f"unexpected /keybase/.kbfs_status: {redir_status}"
++
++          bob_entries = machine.succeed("su - bob -c 'ls /keybase'").split()
++          assert bob_entries == ["KBFS_NOT_RUNNING"], f"unexpected /keybase for bob: {bob_entries}"
++
++      with subtest("stopping kbfs.service cleanly unmounts ~/keybase via fusermount3"):
++          machine.systemctl("stop kbfs.service", "alice")
++          machine.wait_until_fails("findmnt /home/alice/keybase")
++    '';
++}
+diff --git a/pkgs/by-name/kb/kbfs/package.nix b/pkgs/by-name/kb/kbfs/package.nix
+index 2cee663a3c1b..32156fa2b606 100644
+--- a/pkgs/by-name/kb/kbfs/package.nix
++++ b/pkgs/by-name/kb/kbfs/package.nix
+@@ -5,6 +5,7 @@
+   fuse3,
+   keybase,
+   makeBinaryWrapper,
++  nixosTests,
+ }:
+ 
+ buildGoModule {
+@@ -46,6 +47,10 @@ buildGoModule {
+     "-w"
+   ];
+ 
++  passthru.tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
++    inherit (nixosTests) kbfs;
++  };
++
+   meta = {
+     homepage = "https://keybase.io/docs/kbfs";
+     description = "Keybase filesystem";
