@@ -1,28 +1,28 @@
 From: "benmccann" <benmccann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python314Packages.mcap: init at 1.7.0;python314Packages.mcap-ros2-support: init at 0.6.0; python314Packages.rosbag-resurrector: init at 0.9.0;
-Date: Mon, 14 Dec 2026 17:23:23 +0000
-Message-ID: <520196.rc4917172358@nixpkgs.nixlore.dev>
-In-Reply-To: <520196.patch.0500961d78d5@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev> <520196.patch.0500961d78d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{mcap,mcap-protobuf-support}: init
+Date: Mon, 14 Dec 2026 17:25:36 +0000
+Message-ID: <560364.rc4917209342@nixpkgs.nixlore.dev>
+In-Reply-To: <560364.patch.53aba7edf5c8@nixpkgs.nixlore.dev>
+References: <560364@nixpkgs.nixlore.dev> <560364.patch.53aba7edf5c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4917172358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364#discussion_r4917209342
 X-GitHub-Login: benmccann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214172323.hudqll7tO0c6nitwFfytyuoulNioLkD2ykOT8-s5X10@z>
+Message-ID: <20261214172536.8tJ_dBwL55wnl-gj0mmMJLrlXlH4uksuthSPCQ0avCA@z>
 
-> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
-> @@ -0,0 +1,77 @@
+> diff --git a/pkgs/development/python-modules/mcap-protobuf-support/default.nix b/pkgs/development/python-modules/mcap-protobuf-support/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +  httpx,
-> +  pillow,
-> +  psutil,
-> +  pytest-asyncio,
+> +  protobuf,
 > +  pytestCheckHook,
+> +  setuptools,
 > +}:
 > +
 > +buildPythonPackage (finalAttrs: {
+> +  pname = "mcap-protobuf-support";
+> +  version = "0.5.4";
 
-rosbag-resurrector is broken. Its build fails the runtime dependency check with websockets not installed. Upstream's 0.9.0 lists websockets, httpx and Pillow as runtime dependencies. The PR leaves out websockets and puts the other two only in the test inputs. The PR's green checks don't build packages, which is how this slipped through.
+latest is 0.6.0
