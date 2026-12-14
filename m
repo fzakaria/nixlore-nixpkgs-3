@@ -1,25 +1,51 @@
-From: "ikv-ops" <ikv-ops@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] home-assistant: 2026.12.1 -> 2026.12.2
-Date: Mon, 14 Dec 2026 09:52:15 +0000
-Message-ID: <600547.c7694472898@nixpkgs.nixlore.dev>
-In-Reply-To: <600547@nixpkgs.nixlore.dev>
-References: <600547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] hydra: 0-unstable-2026-12-03 -> 0-unstable-2026-12-10
+Date: Mon, 14 Dec 2026 09:53:33 +0000
+Message-ID: <602251.c7694506974@nixpkgs.nixlore.dev>
+In-Reply-To: <602251@nixpkgs.nixlore.dev>
+References: <602251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600547#issuecomment-7694472898
-X-GitHub-Login: ikv-ops
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602251#issuecomment-7694506974
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/126326#issuecomment-860208526:
+## `nixpkgs-review` result
 
->This package is outdated and not even compatible with the target release anymore.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
->Our update automation for Home Assistant prints a list of outdated dependencies, so this package will surely be updated in Nixpkgs when Home Assistant is.
+Command: `nixpkgs-review pr 602251`
+Commit: `c0affc549510c36ef6c882756914e9990bda1e8a`
 
-Well well well
+---
+### `x86_64-linux`
 
+  ✅ 6 packages built:
 
-Vindicated? https://github.com/NixOS/nixpkgs/pull/126326#issuecomment-860043468
-:smile:
+- hydra
+- hydra-ad-hoc
+- hydra-builder
+- hydra-evaluator
+- hydra-queue-runner
+- hydra-ws
+
+---
+### `aarch64-linux`
+
+  ✅ 6 packages built:
+
+- hydra
+- hydra-ad-hoc
+- hydra-builder
+- hydra-evaluator
+- hydra-queue-runner
+- hydra-ws
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- hydra-builder
