@@ -1,27 +1,27 @@
 From: "benmccann" <benmccann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python314Packages.rosbag-resurrector: init at 0.9.0; python314Packages.mcap: init at 0.6.0; python314Packages.mcap-ros2-support: init at 1.6.0
-Date: Mon, 14 Dec 2026 17:33:50 +0000
-Message-ID: <520196.rc4917333520@nixpkgs.nixlore.dev>
-In-Reply-To: <520196.patch.e23b5da33fd2@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev> <520196.patch.e23b5da33fd2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{mcap,mcap-protobuf-support}: init
+Date: Mon, 14 Dec 2026 17:35:16 +0000
+Message-ID: <560364.rc4917355468@nixpkgs.nixlore.dev>
+In-Reply-To: <560364.patch.0c6db4839cd1@nixpkgs.nixlore.dev>
+References: <560364@nixpkgs.nixlore.dev> <560364.patch.0c6db4839cd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4917333520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364#discussion_r4917355468
 X-GitHub-Login: benmccann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/mcap/default.nix b/pkgs/development/python-modules/mcap/default.nix
-> @@ -0,0 +1,50 @@
+> @@ -0,0 +1,75 @@
 > [...]
-> +  nativeCheckInputs = [ pytestCheckHook ];
+> +  pytestCheckHook,
+> +  setuptools,
+> +  zstandard,
+> +}:
 > +
-> +  doCheck = true;
-> +  pythonImportsCheck = [ "mcap" ];
-> +
-> +  meta = {
-> +    description = "MCAP Python library";
-> +    changelog = "https://github.com/foxglove/mcap/releases/tag/releases/python/mcap/v${finalAttrs.version}";
+> +let
+> +  version = "1.4.0";
+> +  fixturesRef = "refs/tags/releases/python/mcap/v${version}";
 
- Once tag = is used, the changelog can be "https://github.com/foxglove/mcap/releases/tag/${finalAttrs.src.tag}",
+ fixturesRef uses the let binding version, not finalAttrs.version. An override of the version won't update it or the changelog on line 71.
