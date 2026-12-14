@@ -1,19 +1,24 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.waveform: 1.8.1 -> 1.9.1
-Date: Mon, 14 Dec 2026 10:58:24 +0000
-Message-ID: <602196.r6329219164@nixpkgs.nixlore.dev>
-In-Reply-To: <602196@nixpkgs.nixlore.dev>
-References: <602196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] dms: 1.8.0 -> 1.9.0
+Date: Mon, 14 Dec 2026 10:58:42 +0000
+Message-ID: <602279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602196#pullrequestreview-6329219164
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602279
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.11`, triggered by a label in #594992.
 
-LGTM, thanks!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602279
+base-commit: 1f34a899c8a2ab8d59d804d9b0bd9bce2c3b8c6c
