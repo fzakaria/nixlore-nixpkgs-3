@@ -1,47 +1,54 @@
-From: "NotAShelf" <raf@notashelf.dev>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pappl: test resource generation in install check
-Date: Tue, 15 Dec 2026 07:26:13 +0000
-Message-ID: <602664.patch.7d5f07bb461c@nixpkgs.nixlore.dev>
-In-Reply-To: <602664@nixpkgs.nixlore.dev>
-References: <602664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pixelfed: fix CVE-2026-144668
+Date: Mon, 14 Dec 2026 08:26:46 +0000
+Message-ID: <602236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602664/commits/7d5f07bb461c74f1bf4a92a5310beb29538574ad
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602236
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214082646.DJIyOiXEZDiOKuEISi2VYIkLmt36D0Va4cfAJEJQdTk@z>
 
-Looks like the previous `--help` test was misleading because the script
-we're testing *doesn't* implement a `--help` flag. It was passed to the
-underlying `sed` command verbatim, which displayed its own help text.
-That doesn't work the way we expect on Darwin, so we replace the install
-check with something that exercises resource generation.
+Closes: https://github.com/NixOS/nixpkgs/issues/599352
 
-Signed-off-by: NotAShelf <raf@notashelf.dev>
-Change-Id: I8fc32622f3b4e8f5522d01e22f69c8576a6a6964
-(cherry picked from commit 27e3d0a56119a7462f4098fa4be144e94ca4bc31)
+Assisted-By: `DeepSeek V4.1 Flash 1017` in testing the fix in [this gist](https://gist.github.com/eljamm/53b2275f27bcb6b9c3aedb4646bc8cf8).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/pa/pappl/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/pa/pappl/package.nix b/pkgs/by-name/pa/pappl/package.nix
-index 585da56cc9ca..05d85b22675e 100644
---- a/pkgs/by-name/pa/pappl/package.nix
-+++ b/pkgs/by-name/pa/pappl/package.nix
-@@ -84,7 +84,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doInstallCheck = true;
-   installCheckPhase = ''
--    $out/bin/pappl-makeresheader --help
-+    # pappl-makeresheader takes filenames, not --help.
-+    printf 'PAPPL resource\n' > install-check.txt
-+    "$out/bin/pappl-makeresheader" install-check.txt > install-check.h
-+    printf '%s\n' \
-+      '/* install-check.txt */' \
-+      'static const char * const install_check_txt =' \
-+      '"PAPPL resource\n"' \
-+      ';' | diff -u - install-check.h
-   '';
- 
-   enableParallelBuilding = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/602236
+base-commit: 4a5eebe10a33d62027835b46d5323c62e2b3e063
