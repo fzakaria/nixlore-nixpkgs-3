@@ -1,25 +1,61 @@
-From: "thadguidry" <thadguidry@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to handle cache files in environments such as gschemas.compiled
-Date: Sat, 14 Nov 2026 07:12:56 +0000
-Message-ID: <1455.c6873631568@nixpkgs.nixlore.dev>
-In-Reply-To: <1455@nixpkgs.nixlore.dev>
-References: <1455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paho-mqtt-c: 1.3.16 -> 1.3.17
+Date: Mon, 14 Dec 2026 20:58:49 +0000
+Message-ID: <602454.c7713695841@nixpkgs.nixlore.dev>
+In-Reply-To: <602454@nixpkgs.nixlore.dev>
+References: <602454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1455#issuecomment-6873631568
-X-GitHub-Login: thadguidry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602454#issuecomment-7713695841
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most of the past 13 years of Gnome, Glib, Gtk workarounds have already been documented from what I found reading through this stale issue to get it closed.
+## :white_check_mark: `nixpkgs-review` result
 
-Great job DOCS team!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-I took 15 mins to throughly read through the Gnome section docs, where I think the existing documentation now makes it clear how to handle the problems folks have mentioned in this issue:
+Command: `nixpkgs-review pr 602454`
+Commit: [`950bfa349c06c60c38ec84177db7fbe2c99cf37e`](https://github.com/NixOS/nixpkgs/commit/950bfa349c06c60c38ec84177db7fbe2c99cf37e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/950bfa349c06c60c38ec84177db7fbe2c99cf37e..pull/602454/head))
+Merge: [`45113f6e7eca13a8855950667cf5b7e0d1d9d82a`](https://github.com/NixOS/nixpkgs/commit/45113f6e7eca13a8855950667cf5b7e0d1d9d82a)
 
-https://github.com/NixOS/nixpkgs/blob/master/doc%2Flanguages-frameworks%2Fgnome.section.md
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/49389550045/attempts/1
 
-Anything unclear or needing extra documentation in that Gnome section?
+---
+### `x86_64-linux`
+:white_check_mark: 10 packages built:
 
-Any down votes with replies on closing this issue now that we have this documented after 13 years?
+- paho-mqtt-c
+- paho-mqtt-cpp
+- gvm-libs
+- postgresql15Packages.pg-gvm
+- postgresql17Packages.pg-gvm
+- postgresqlPackages.pg-gvm (postgresql18Packages.pg-gvm)
+- postgresql16Packages.pg-gvm
+- postgresql19Packages.pg-gvm
+- openvas-scanner
+- syslogng
+
+---
+### `aarch64-linux`
+:white_check_mark: 10 packages built:
+
+- paho-mqtt-c
+- paho-mqtt-cpp
+- gvm-libs
+- postgresql15Packages.pg-gvm
+- postgresql17Packages.pg-gvm
+- postgresqlPackages.pg-gvm (postgresql18Packages.pg-gvm)
+- postgresql19Packages.pg-gvm
+- postgresql16Packages.pg-gvm
+- openvas-scanner
+- syslogng
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- paho-mqtt-c
+- paho-mqtt-cpp
