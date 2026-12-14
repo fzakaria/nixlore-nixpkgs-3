@@ -1,40 +1,15 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] wslay: pin to nettle_3
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.e030f0e1debc@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-cte: fix build with flit-core 4
+Date: Mon, 14 Dec 2026 16:54:50 +0000
+Message-ID: <602386.merged.1797267290@nixpkgs.nixlore.dev>
+In-Reply-To: <602386@nixpkgs.nixlore.dev>
+References: <602386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e030f0e1debc5803e1239461590ad3aa83f15feb
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602386
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ws/wslay/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ws/wslay/package.nix b/pkgs/by-name/ws/wslay/package.nix
-index 229d1e335859..6d4a29c432c8 100644
---- a/pkgs/by-name/ws/wslay/package.nix
-+++ b/pkgs/by-name/ws/wslay/package.nix
-@@ -6,7 +6,7 @@
-   cunit,
-   sphinx,
-   autoreconfHook,
--  nettle,
-+  nettle_3,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-     sphinx
-   ];
- 
--  buildInputs = [ nettle ];
-+  buildInputs = [ nettle_3 ];
- 
-   doCheck = true;
- 
+Merged into staging-next as a8d7aaefc21a6cfc04fb780617360240e1fd8874.
