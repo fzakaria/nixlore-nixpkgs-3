@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-mcp: 3.4.1 -> 3.7.1
-Date: Mon, 14 Dec 2026 14:29:07 +0000
-Message-ID: <595894.c7702389028@nixpkgs.nixlore.dev>
-In-Reply-To: <595894@nixpkgs.nixlore.dev>
-References: <595894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seconlay: 0-unstable-2026-11-14 -> 0-unstable-2026-12-09
+Date: Mon, 14 Dec 2026 14:29:08 +0000
+Message-ID: <599995.c7702389670@nixpkgs.nixlore.dev>
+In-Reply-To: <599995@nixpkgs.nixlore.dev>
+References: <599995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595894#issuecomment-7702389028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599995#issuecomment-7702389670
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
