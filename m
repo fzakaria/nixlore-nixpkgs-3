@@ -1,15 +1,27 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "benmccann" <benmccann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpfilter: 0.7.0 -> 0.8.0
-Date: Mon, 14 Dec 2026 17:35:44 +0000
-Message-ID: <602273.merged.1797269744@nixpkgs.nixlore.dev>
-In-Reply-To: <602273@nixpkgs.nixlore.dev>
-References: <602273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{mcap,mcap-protobuf-support}: init
+Date: Mon, 14 Dec 2026 17:35:45 +0000
+Message-ID: <560364.rc4917362878@nixpkgs.nixlore.dev>
+In-Reply-To: <560364.patch.0c6db4839cd1@nixpkgs.nixlore.dev>
+References: <560364@nixpkgs.nixlore.dev> <560364.patch.0c6db4839cd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602273
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364#discussion_r4917362878
+X-GitHub-Login: benmccann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dff065541c290913ab87d8d35c0781727e23fb8f.
+> diff --git a/pkgs/development/python-modules/mcap/default.nix b/pkgs/development/python-modules/mcap/default.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [ "mcap" ];
+> +
+> +  passthru.tests = {
+> +    # the whole suite, with the fixtures placed where the tests expect them
+> +    # relative to their monorepo home at python/mcap/tests
+> +    full = finalAttrs.finalPackage.overrideAttrs (old: {
+
+ passthru.tests.full builds with the same name as the package (python3.14-mcap-1.4.0), which makes nixpkgs-review output confusing. Give it a distinct name.
