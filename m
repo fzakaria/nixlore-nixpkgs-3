@@ -1,136 +1,179 @@
 From: "Jairo Llopis" <jairo@moduon.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/nix-builder: use an ECDSA P-521 host key
-Date: Mon, 14 Dec 2026 12:41:22 +0000
-Message-ID: <602306.patch.1b06596f8d3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/openssh: default to post-quantum key exchange and ECDSA host keys
+Date: Mon, 14 Dec 2026 12:41:23 +0000
+Message-ID: <602306.patch.e544ae4d1c47@nixpkgs.nixlore.dev>
 In-Reply-To: <602306@nixpkgs.nixlore.dev>
 References: <602306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306/commits/1b06596f8d3ccef3afdfaf91ddc058674d6c3015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306/commits/e544ae4d1c47bc65dc362329ba3c0e856ccd02cc
 X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ed25519 is not recommended anymore for new keys, and the profile only
-shipped a fixed Ed25519 host key. Replace it with a fixed ECDSA P-521
-one, the first choice of the CNSA 1.0 order of preference.
+Traffic captured today can be decrypted later by a quantum computer, so
+the default key exchanges must all have a post-quantum component. Drop
+the classical-only ones and keep the hybrid mlkem768x25519 and
+sntrup761x25519 ones.
 
-Mark the host key list with mkDefault so that users defining their own
-hostKeys replace it instead of adding to it.
+Ed25519 and P-256 are no longer advised for authentication. Replace the
+default Ed25519 host key with ECDSA P-521, the first choice of the
+CNSA 1.0 order of preference, and keep RSA 4096 as a fallback.
 
 MT-17429
 
 Assisted-by: Goose + Claude Sonnet 5.5
 ---
- .../doc/manual/release-notes/rl-2705.section.md |  2 ++
- nixos/modules/profiles/keys/ssh_host_ecdsa_key  | 12 ++++++++++++
- .../profiles/keys/ssh_host_ecdsa_key.pub        |  1 +
- .../modules/profiles/keys/ssh_host_ed25519_key  |  7 -------
- .../profiles/keys/ssh_host_ed25519_key.pub      |  1 -
- nixos/modules/profiles/nix-builder.nix          | 17 +++++++++++++----
- 6 files changed, 28 insertions(+), 12 deletions(-)
- create mode 100644 nixos/modules/profiles/keys/ssh_host_ecdsa_key
- create mode 100644 nixos/modules/profiles/keys/ssh_host_ecdsa_key.pub
- delete mode 100644 nixos/modules/profiles/keys/ssh_host_ed25519_key
- delete mode 100644 nixos/modules/profiles/keys/ssh_host_ed25519_key.pub
+ .../manual/release-notes/rl-2705.section.md   | 19 +++++++++++++++++++
+ .../modules/services/networking/ssh/sshd.nix  | 16 ++++++----------
+ nixos/tests/openssh.nix                       |  4 ++--
+ nixos/tests/selinux/default.nix               |  6 +++---
+ nixos/tests/ssh-audit.nix                     | 16 +++++++++++++++-
+ 5 files changed, 45 insertions(+), 16 deletions(-)
 
 diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index f32619527df7..40976e479d68 100644
+index 40976e479d68..249805044c9b 100644
 --- a/nixos/doc/manual/release-notes/rl-2705.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -37,6 +37,8 @@
+@@ -37,6 +37,25 @@
  
  - `shellhub-agent` was updated to 0.32.0. The agent now refuses a plain `http://` value for [](#opt-services.shellhub-agent.server) on a host that is not loopback. To keep a plain HTTP server, set `systemd.services.shellhub-agent.environment.SHELLHUB_ALLOW_INSECURE_SERVER = "true"`. SFTP for accounts with a restricted shell (for example `nologin` or `git-shell`) now needs `SHELLHUB_SFTP_ALLOW_RESTRICTED_SHELLS = "true"` in the same place.
  
-+- The `nix-builder` profile uses a fixed ECDSA P-521 host key instead of the fixed Ed25519 one. Update pinned host keys, for example `nix.buildMachines.*.publicHostKey`, to the key in `nixos/modules/profiles/keys/ssh_host_ecdsa_key.pub`.
++- [](#opt-services.openssh.settings.KexAlgorithms) allows only hybrid post-quantum key exchanges by default: `mlkem768x25519-sha256`, `sntrup761x25519-sha512` and `sntrup761x25519-sha512@openssh.com`. Clients older than OpenSSH 8.5 cannot connect. To allow classical key exchanges again, set:
 +
++  ```nix
++  { services.openssh.settings.KexAlgorithms = null; }
++  ```
++
++- The default [](#opt-services.openssh.hostKeys) replaces the Ed25519 key with an ECDSA P-521 key (`/etc/ssh/ssh_host_ecdsa_key`). The RSA 4096 and `mldsa44-ed25519` keys stay. Clients warn about a changed host key on existing hosts. To keep serving the Ed25519 key, add it to the list:
++
++  ```nix
++  {
++    services.openssh.hostKeys = [
++      {
++        type = "ed25519";
++        path = "/etc/ssh/ssh_host_ed25519_key";
++      }
++    ];
++  }
++  ```
++
+ - The `nix-builder` profile uses a fixed ECDSA P-521 host key instead of the fixed Ed25519 one. Update pinned host keys, for example `nix.buildMachines.*.publicHostKey`, to the key in `nixos/modules/profiles/keys/ssh_host_ecdsa_key.pub`.
+ 
  ## Other Notable Changes {#sec-release-27.05-notable-changes}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/nixos/modules/profiles/keys/ssh_host_ecdsa_key b/nixos/modules/profiles/keys/ssh_host_ecdsa_key
-new file mode 100644
-index 000000000000..1f89c25de938
---- /dev/null
-+++ b/nixos/modules/profiles/keys/ssh_host_ecdsa_key
-@@ -0,0 +1,12 @@
-+-----BEGIN OPENSSH PRIVATE KEY-----
-+b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAArAAAABNlY2RzYS
-+1zaGEyLW5pc3RwNTIxAAAACG5pc3RwNTIxAAAAhQQAWyGf3XsFyoGUMWnbyS1uxjaPkuOZ
-+K0IXwwEhENWUTxT31tMfM0Ubindm9DizhNhHAM+Wp8/imRBDjMgwNfvr8mkBNvazSMnMiG
-+iUEGxYn68YXFGRbP5yXyCnxg6D4qgMrIUVWRXAG8ElC6uzi2cVdavagWZLRTyCsCxsCy5J
-+CQDV4BMAAAEIOinb2Top29kAAAATZWNkc2Etc2hhMi1uaXN0cDUyMQAAAAhuaXN0cDUyMQ
-+AAAIUEAFshn917BcqBlDFp28ktbsY2j5LjmStCF8MBIRDVlE8U99bTHzNFG4p3ZvQ4s4TY
-+RwDPlqfP4pkQQ4zIMDX76/JpATb2s0jJzIholBBsWJ+vGFxRkWz+cl8gp8YOg+KoDKyFFV
-+kVwBvBJQurs4tnFXWr2oFmS0U8grAsbAsuSQkA1eATAAAAQgGoHssOqhbzN6PdMbBG3o6U
-+kzQLcdNLwz4Q9DCEqdUEwSnbIAufeuFSfHHlHyffdp3VuXbvo3EOQpVqc1pW6/vl+AAAAA
-+pyb290QG5peG9z
-+-----END OPENSSH PRIVATE KEY-----
-diff --git a/nixos/modules/profiles/keys/ssh_host_ecdsa_key.pub b/nixos/modules/profiles/keys/ssh_host_ecdsa_key.pub
-new file mode 100644
-index 000000000000..8ee3b02f91a3
---- /dev/null
-+++ b/nixos/modules/profiles/keys/ssh_host_ecdsa_key.pub
-@@ -0,0 +1 @@
-+ecdsa-sha2-nistp521 AAAAE2VjZHNhLXNoYTItbmlzdHA1MjEAAAAIbmlzdHA1MjEAAACFBABbIZ/dewXKgZQxadvJLW7GNo+S45krQhfDASEQ1ZRPFPfW0x8zRRuKd2b0OLOE2EcAz5anz+KZEEOMyDA1++vyaQE29rNIycyIaJQQbFifrxhcUZFs/nJfIKfGDoPiqAyshRVZFcAbwSULq7OLZxV1q9qBZktFPIKwLGwLLkkJANXgEw== root@nixos
-diff --git a/nixos/modules/profiles/keys/ssh_host_ed25519_key b/nixos/modules/profiles/keys/ssh_host_ed25519_key
-deleted file mode 100644
-index b18489795369..000000000000
---- a/nixos/modules/profiles/keys/ssh_host_ed25519_key
-+++ /dev/null
-@@ -1,7 +0,0 @@
-------BEGIN OPENSSH PRIVATE KEY-----
--b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
--QyNTUxOQAAACCQVnMW/wZWqrdWrjrRPhfEFFq1KLYguagSflLhFnVQmwAAAJASuMMnErjD
--JwAAAAtzc2gtZWQyNTUxOQAAACCQVnMW/wZWqrdWrjrRPhfEFFq1KLYguagSflLhFnVQmw
--AAAEDIN2VWFyggtoSPXcAFy8dtG1uAig8sCuyE21eMDt2GgJBWcxb/Blaqt1auOtE+F8QU
--WrUotiC5qBJ+UuEWdVCbAAAACnJvb3RAbml4b3MBAgM=
-------END OPENSSH PRIVATE KEY-----
-diff --git a/nixos/modules/profiles/keys/ssh_host_ed25519_key.pub b/nixos/modules/profiles/keys/ssh_host_ed25519_key.pub
-deleted file mode 100644
-index 2c45826715fc..000000000000
---- a/nixos/modules/profiles/keys/ssh_host_ed25519_key.pub
-+++ /dev/null
-@@ -1 +0,0 @@
--ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJBWcxb/Blaqt1auOtE+F8QUWrUotiC5qBJ+UuEWdVCb root@nixos
-diff --git a/nixos/modules/profiles/nix-builder.nix b/nixos/modules/profiles/nix-builder.nix
-index 377ca093f460..e5df6d980af4 100644
---- a/nixos/modules/profiles/nix-builder.nix
-+++ b/nixos/modules/profiles/nix-builder.nix
-@@ -102,16 +102,17 @@ in
-     documentation.enable = false;
- 
-     environment.etc = {
--      "ssh/ssh_host_ed25519_key" = {
-+      # Test-only key, public on purpose: never use it on a real host.
-+      "ssh/ssh_host_ecdsa_key" = {
-         mode = "0600";
- 
--        source = ./keys/ssh_host_ed25519_key;
-+        source = ./keys/ssh_host_ecdsa_key;
-       };
- 
--      "ssh/ssh_host_ed25519_key.pub" = {
-+      "ssh/ssh_host_ecdsa_key.pub" = {
-         mode = "0644";
- 
--        source = ./keys/ssh_host_ed25519_key.pub;
-+        source = ./keys/ssh_host_ecdsa_key.pub;
-       };
-     };
- 
-@@ -159,6 +160,14 @@ in
-         enable = true;
- 
-         authorizedKeysFiles = [ "${keysDirectory}/%u_${keyType}.pub" ];
-+
-+        hostKeys = lib.mkDefault [
-+          {
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index 33ff36f47ca0..449ab98751b1 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -377,8 +377,9 @@ in
+             path = "/etc/ssh/ssh_host_rsa_key";
+           }
+           {
+-            type = "ed25519";
+-            path = "/etc/ssh/ssh_host_ed25519_key";
 +            type = "ecdsa";
 +            bits = 521;
 +            path = "/etc/ssh/ssh_host_ecdsa_key";
+           }
+           {
+             type = "mldsa44-ed25519";
+@@ -393,8 +394,9 @@ in
+             openSSHFormat = true;
+           }
+           {
+-            type = "ed25519";
+-            path = "/etc/ssh/ssh_host_ed25519_key";
++            type = "ecdsa";
++            bits = 521;
++            path = "/etc/ssh/ssh_host_ecdsa_key";
+             comment = "key comment";
+           }
+         ];
+@@ -594,9 +596,6 @@ in
+                       "mlkem768x25519-sha256"
+                       "sntrup761x25519-sha512"
+                       "sntrup761x25519-sha512@openssh.com"
+-                      "curve25519-sha256"
+-                      "curve25519-sha256@libssh.org"
+-                      "diffie-hellman-group-exchange-sha256"
+                     ]
+                   else
+                     null;
+@@ -606,9 +605,6 @@ in
+                       "mlkem768x25519-sha256"
+                       "sntrup761x25519-sha512"
+                       "sntrup761x25519-sha512@openssh.com"
+-                      "curve25519-sha256"
+-                      "curve25519-sha256@libssh.org"
+-                      "diffie-hellman-group-exchange-sha256"
+                     ]
+                   else
+                     null;
+diff --git a/nixos/tests/openssh.nix b/nixos/tests/openssh.nix
+index 161191b6350c..04490171843d 100644
+--- a/nixos/tests/openssh.nix
++++ b/nixos/tests/openssh.nix
+@@ -499,8 +499,8 @@ in
+             "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil root@server-no-sshd-with-key true",
+             timeout=30
+         )
+-        server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_ed25519_key")
+-        server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_ed25519_key.pub")
++        server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_ecdsa_key")
++        server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_ecdsa_key.pub")
+         server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_mldsa44_ed25519_key")
+         server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_mldsa44_ed25519_key.pub")
+         server_no_sshd_with_key.fail("pgrep sshd")
+diff --git a/nixos/tests/selinux/default.nix b/nixos/tests/selinux/default.nix
+index 547415d8003a..324e0f603d21 100644
+--- a/nixos/tests/selinux/default.nix
++++ b/nixos/tests/selinux/default.nix
+@@ -105,7 +105,7 @@ in
+           ExecStart = pkgs.writeShellScript "confined-secret-read" ''
+             set -euo pipefail
+             test "$(id -u)" -eq 0
+-            cat /etc/ssh/ssh_host_ed25519_key
++            cat /etc/ssh/ssh_host_ecdsa_key
+           '';
+         };
+       };
+@@ -132,9 +132,9 @@ in
+             "setfilecon system_u:object_r:secret_t /var/lib/selinux-test/secret.txt"
+         )
+         machine.succeed(
+-            "setfilecon system_u:object_r:secret_t /etc/ssh/ssh_host_ed25519_key"
++            "setfilecon system_u:object_r:secret_t /etc/ssh/ssh_host_ecdsa_key"
+         )
+-        label = machine.succeed("getfilecon /etc/ssh/ssh_host_ed25519_key").split()[-1]
++        label = machine.succeed("getfilecon /etc/ssh/ssh_host_ecdsa_key").split()[-1]
+         assert label == "system_u:object_r:secret_t", f"unexpected xattr label: {label}"
+ 
+     with subtest("systemd SELinuxContext= blocks root from reading SSH host key"):
+diff --git a/nixos/tests/ssh-audit.nix b/nixos/tests/ssh-audit.nix
+index 88232a9010d3..d340c88fc1b0 100644
+--- a/nixos/tests/ssh-audit.nix
++++ b/nixos/tests/ssh-audit.nix
+@@ -14,7 +14,21 @@ in
+       networking.firewall.allowedTCPPorts = [
+         sshAuditPort
+       ];
+-      services.openssh.enable = true;
++      services.openssh = {
++        enable = true;
++        # ssh-audit fails NIST curves, so skip the default ECDSA host key
++        hostKeys = [
++          {
++            type = "rsa";
++            bits = 4096;
++            path = "/etc/ssh/ssh_host_rsa_key";
++          }
++          {
++            type = "mldsa44-ed25519";
++            path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
 +          }
 +        ];
-       };
-     };
- 
++      };
+       users.users."${sshUsername}" = {
+         isNormalUser = true;
+         openssh.authorizedKeys.keys = [
