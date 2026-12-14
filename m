@@ -1,92 +1,60 @@
-From: "Skye Soss" <skye@soss.website>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sequoia-keystore: init at 0.2.1
-Date: Mon, 14 Dec 2026 05:34:42 +0000
-Message-ID: <602191.patch.7bf2b43d6e0f@nixpkgs.nixlore.dev>
-In-Reply-To: <602191@nixpkgs.nixlore.dev>
-References: <602191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/river: init; nixos/river-classic: river -> river-classic
+Date: Mon, 14 Dec 2026 04:57:51 +0000
+Message-ID: <602184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602191/commits/7bf2b43d6e0f763829828e98318bffe83b43a7e3
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602184
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214045751.gS1Jf3byznOIBajbksid1nTTmxmaDQ8pJMvYoAMZUQo@z>
+
+Since rill got merged into nixpkgs in #575637 and the other PR adding a river module #550395 was closed, I thought I might try my hand at making my nixos module for river.
+
+The goal is to have a single nixos module for the river compositor and allow configuring the module to launch [a river compatible window manager](https://codeberg.org/river/wiki/src/branch/main/pages/wm-list.md).
+
+This means any river compatible WM doesn't need its own module.
+
+I am going for a minimal module right now, and then I'll add stuff later (ie: `extraSessionCommands`, `xwayland`, etc.)
+
+I've confirmed this module launches rhine.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/se/sequoia-keystore/package.nix | 67 ++++++++++++++++++++
- 1 file changed, 67 insertions(+)
- create mode 100644 pkgs/by-name/se/sequoia-keystore/package.nix
-
-diff --git a/pkgs/by-name/se/sequoia-keystore/package.nix b/pkgs/by-name/se/sequoia-keystore/package.nix
-new file mode 100644
-index 000000000000..c1894a49c289
---- /dev/null
-+++ b/pkgs/by-name/se/sequoia-keystore/package.nix
-@@ -0,0 +1,67 @@
-+{
-+  lib,
-+  fetchFromGitLab,
-+  rustPlatform,
-+  pkg-config,
-+  pcsclite,
-+  tpm2-tss,
-+  nettle,
-+  capnproto,
-+  nix-update-script,
-+  sequoia-chameleon-gnupg,
-+  versionCheckHook,
-+  withTpm ? true,
-+  withPcsc ? true,
-+  withPkcs11 ? true,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "sequoia-keystore";
-+  version = "0.2.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitLab {
-+    owner = "sequoia-pgp";
-+    repo = "sequoia-keystore";
-+    tag = "server/v${finalAttrs.version}";
-+    hash = "sha256-wZJZH7Ki+7ONdvFk4sBhetdX9d3CychOcgXINNoYHmg=";
-+  };
-+
-+  cargoHash = "sha256-ysb1OZp3zPvkRLiielrEcjVxDDt0LCIqpKvuOMgkDGg=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.bindgenHook
-+    capnproto
-+  ];
-+  buildInputs = [
-+    nettle
-+  ]
-+  ++ lib.optionals withTpm [ tpm2-tss ]
-+  ++ lib.optionals withPcsc [ pcsclite ];
-+
-+  cargoBuildFlags = [ "--bin=sequoia-keystore" ];
-+  cargoTestFlags = [ "--workspace" ];
-+
-+  buildFeatures =
-+    lib.optionals withTpm [ "tpm" ]
-+    ++ lib.optionals withPcsc [ "openpgp-card" ]
-+    ++ lib.optionals withPkcs11 [ "cryptoki" ];
-+  checkFeatures = finalAttrs.buildFeatures;
-+
-+  nativeCheckInputs = [ sequoia-chameleon-gnupg ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version-regex=server/v([0-9.]+)$" ];
-+  };
-+
-+  meta = {
-+    description = "Private key store for Sequoia";
-+    homepage = "https://gitlab.com/sequoia-pgp/sequoia-keystore";
-+    license = lib.licenses.lgpl2Plus;
-+    maintainers = [ lib.maintainers.skyesoss ];
-+    mainProgram = "sequoia-keystore";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/602184
+base-commit: f56b7191d809249788d7f197f635b2526b860bca
