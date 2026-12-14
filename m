@@ -1,29 +1,24 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add new platforms
-Date: Mon, 14 Dec 2026 22:30:55 +0000
-Message-ID: <602133.rc4921243586@nixpkgs.nixlore.dev>
-In-Reply-To: <602133.rc4918037698@nixpkgs.nixlore.dev>
-References: <602133@nixpkgs.nixlore.dev> <602133.rc4918037698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] maintainers: remove servalcatty
+Date: Mon, 14 Dec 2026 22:31:04 +0000
+Message-ID: <602521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4921243586
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602521
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scp-firmware-source/package.nix b/pkgs/by-name/sc/scp-firmware-source/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  pname = "scp-firmware";
-> +  version = "0-unstable-2025-05-13";
-> +
-> +  src = fetchFromGitLab {
-> +    domain = "git.gitlab.arm.com";
-> +    owner = "firmware";
-> +    repo = "SCP-firmware";
-> +    rev = "0d48080449e3bd3e5218a31c5f24a6068004c5af";
+Bot-based backport to `release-26.11`, triggered by a label in #598830.
 
-> It probably makes sense to exclude that build for now. An end user can always build it themselves in the meantime.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I can exclude targets which are excluded in linaro CI for 4.11 (including broken one with .patch)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602521
+base-commit: feaffad8963f1b3d255296cacafaf2bfb0e05833
