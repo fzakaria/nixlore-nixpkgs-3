@@ -1,33 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] home-assistant: 2026.12.1 -> 2026.12.2
-Date: Mon, 14 Dec 2026 14:33:58 +0000
-Message-ID: <600547.c7702536222@nixpkgs.nixlore.dev>
-In-Reply-To: <600547@nixpkgs.nixlore.dev>
-References: <600547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gonic: patch CVE-2026-142316
+Date: Mon, 14 Dec 2026 14:34:36 +0000
+Message-ID: <602217.c7702554926@nixpkgs.nixlore.dev>
+In-Reply-To: <602217@nixpkgs.nixlore.dev>
+References: <602217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600547#issuecomment-7702536222
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602217#issuecomment-7702554926
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We've fixed the security issue around orjson for 26.11 and if you depend on the `cloud` integration the only suggestion we'll support is to [track home-assistant from unstable](https://wiki.nixos.org/wiki/Home_Assistant#Tracking_the_latest_release). Many people on the [NixOS Homeautomation](https://matrix.to/#/%23homeautomation:nixos.org) room on Matrix do that successfully. It also ensures your integrations keep working with most online services, when they inevitably change.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 602217`
+Commit: [`be9112810a1956d813528f2e4c8f6aae2186a990`](https://github.com/NixOS/nixpkgs/commit/be9112810a1956d813528f2e4c8f6aae2186a990) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/be9112810a1956d813528f2e4c8f6aae2186a990..pull/602217/head))
+Merge: [`c7ab46537f79354c343aaef2b9843e552f5c288e`](https://github.com/NixOS/nixpkgs/commit/c7ab46537f79354c343aaef2b9843e552f5c288e)
+
+Triggered by @autrimpo (5968483)
+Logs: https://github.com/autrimpo/nixpkgs-review-gha/actions/runs/49309609273/attempts/1
 
 ---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-> Um what? A CVE fix will not be backported to a supported release that came out just this month? Excuse me?
+- gonic
 
-The CVE is for orjson, not for Home Assistant.
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-> That is correct but Home Assistant should be updated, this same thing happened with Immich, I disagreed with the process then and I'll disagree with the process this time as well.
-
-Can't, won't. Too much breakage. Immich by comparison is fairly self-contained.
-
-> Failing to backport this to 26.11 is going to cause a lot of people to lose remote access:
-
-Selectively [tracking home-assistant from nixos-unstable](https://wiki.nixos.org/wiki/Home_Assistant#Tracking_the_latest_release) is the only way you're going to get the latest Home Assistant releases.
-
-> Why does this PR add meteorjson and meteorjson-orjson alongside the original orjson package? Shouldn't they replace orjson (especially the latter)?
-
-We add meteorjson here for compat with Home Assistant. We've dealt with orjson in #600461 and #601514 respectively.
+- gonic
