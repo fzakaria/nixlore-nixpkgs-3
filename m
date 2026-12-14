@@ -1,55 +1,17 @@
-From: "Malpiszonekx4" <55206564+Malpiszonekx4@users.noreply.github.com>
+From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kilo: reduce size of node_modules derivation
-Date: Mon, 14 Dec 2026 18:13:28 +0000
-Message-ID: <602420.patch.dd2feda6f27f@nixpkgs.nixlore.dev>
-In-Reply-To: <602420@nixpkgs.nixlore.dev>
-References: <602420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vertical-canvas: 1.6.8 -> 1.6.9
+Date: Mon, 14 Dec 2026 21:24:08 +0000
+Message-ID: <602485.r6339847738@nixpkgs.nixlore.dev>
+In-Reply-To: <602485@nixpkgs.nixlore.dev>
+References: <602485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602420/commits/dd2feda6f27f5260ba3c838353725e4ed8d4acab
-X-GitHub-Login: Malpiszonekx4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602485#pullrequestreview-6339847738
+X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-install dependencies only for required packages and target platform
----
- pkgs/by-name/ki/kilo/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ki/kilo/package.nix b/pkgs/by-name/ki/kilo/package.nix
-index 528c7db32100..d91480bfecd4 100644
---- a/pkgs/by-name/ki/kilo/package.nix
-+++ b/pkgs/by-name/ki/kilo/package.nix
-@@ -47,11 +47,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-       export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
-       bun install \
--        --cpu="*" \
-+        --cpu="${if stdenvNoCC.hostPlatform.isAarch64 then "arm64" else "x64"}" \
-+        --filter './' \
-+        --filter './packages/opencode' \
-+        --filter './packages/kilo-console' \
-         --frozen-lockfile \
-         --ignore-scripts \
-         --no-progress \
--        --os="*"
-+        --os="${if stdenvNoCC.hostPlatform.isLinux then "linux" else "darwin"}"
- 
-       bun --bun ./nix/scripts/canonicalize-node-modules.ts
-       bun --bun ./nix/scripts/normalize-bun-binaries.ts
-@@ -70,7 +73,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-     dontFixup = true;
- 
--    outputHash = "sha256-MKbMWpCK69dgTPz4pMDQ9SwBAkEBlJc+30ufrK73dhg=";
-+    outputHash =
-+      {
-+        x86_64-linux = "sha256-hv/Rp3MI3qOedIc2sz1V6FjrO/74KZjmMPB4+EQyENE=";
-+        aarch64-linux = "sha256-HFJXDhec+RA93+8rRFUXg79+OlIgWoUSRHGCcGIdHm8=";
-+        aarch64-darwin = "sha256-UwpiZIGfxph83/01fZKIGFunilx8KpbfiKdAWS1QFmI=";
-+      }
-+      .${stdenvNoCC.hostPlatform.system} or (throw "unsupported system ${stdenvNoCC.hostPlatform.system}");
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
-   };
+Reviewed-by: flexiondotorg <flexiondotorg@users.noreply.github.com>
