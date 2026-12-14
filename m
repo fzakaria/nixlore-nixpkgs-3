@@ -1,32 +1,19 @@
-From: "JuanQ" <87898162+juanqp07@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] nori: set verified source hash
-Date: Mon, 09 Nov 2026 19:17:08 +0000
-Message-ID: <585652.patch.b84c02630a96@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nori, nori-cli: init at 0.8.0
+Date: Mon, 14 Dec 2026 22:04:18 +0000
+Message-ID: <585652.c7715408538@nixpkgs.nixlore.dev>
 In-Reply-To: <585652@nixpkgs.nixlore.dev>
 References: <585652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652/commits/b84c02630a9601aee07bdafc623a8cbe678141a8
-X-GitHub-Login: juanqp07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#issuecomment-7715408538
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214220418.aOP-LNZf99Slne3ZEaKXYB5QAnwjdDmpZoPuqtsWwww@z>
 
-Assisted-by: ChatGPT (OpenAI GPT-6)
----
- pkgs/by-name/no/nori-cli/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+There are newer versions and also source-build nix packages in the repos flake now. 
 
-diff --git a/pkgs/by-name/no/nori-cli/common.nix b/pkgs/by-name/no/nori-cli/common.nix
-index cd2c2d1abd3d..8f445d32437f 100644
---- a/pkgs/by-name/no/nori-cli/common.nix
-+++ b/pkgs/by-name/no/nori-cli/common.nix
-@@ -10,7 +10,7 @@ in
-     owner = "norifm";
-     repo = "nori";
-     rev = "v${version}";
--    hash = lib.fakeHash;
-+    hash = "sha256-1Qyk6d/5Ty4Dbx/kFbUcY+x6nC4ZKmeVz6uUK7PFI/g=";
-   };
- 
-   cargoLock = {
+So if possible, i would love to see this PR updated to the latest version and built from source instead of using the appimage.
+This also likely removes the need for a FHS environment.
