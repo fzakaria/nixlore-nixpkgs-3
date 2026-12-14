@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Blank screen after choosing NixOS on LiveCD
-Date: Wed, 20 Nov 2024 07:58:45 +0000
-Message-ID: <5829.c2487812191@nixpkgs.nixlore.dev>
-In-Reply-To: <5829@nixpkgs.nixlore.dev>
-References: <5829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchGoModules: init, add consumer
+Date: Mon, 14 Dec 2026 20:04:36 +0000
+Message-ID: <578640.rc4919403033@nixpkgs.nixlore.dev>
+In-Reply-To: <578640.patch.bfd532044cd5@nixpkgs.nixlore.dev>
+References: <578640@nixpkgs.nixlore.dev> <578640.patch.bfd532044cd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5829#issuecomment-2487812191
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578640#discussion_r4919403033
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This stuff is rather hardware-dependent.  The original issue is about an old x86 Apple machine, so I'd also say that new issue(s) should be opened instead.
+> diff --git a/pkgs/build-support/go/fetchGoModules.nix b/pkgs/build-support/go/fetchGoModules.nix
+> @@ -0,0 +1,157 @@
+> [...]
+> +        if pname == null || version == null then
+> +          throw "fetchGoModules requires either a `name`, or both `pname` and `version`"
+> +        else if goSum == null then
+> +          "${pname}-${version}-go-modules"
+> +        else
+> +          # If "goSum" is supplied then it can cause the vendor directory to rebuild.
+> +          # Attach the hash name of the "go.sum" file so we can rebuild when it changes.
+> +          "${pname}-${version}-go-modules-${(lib.removeSuffix "-go.sum" (lib.removePrefix "${builtins.storeDir}/" goSum))}",
+
+Nit - these `removePrefix` calls should be moved to toplevel and partially applied. Lib functions should also be inherited.
