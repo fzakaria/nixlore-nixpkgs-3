@@ -1,49 +1,30 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tt-metal: 0.80.0 -> 0.83.0
-Date: Mon, 14 Dec 2026 12:27:57 +0000
-Message-ID: <602228.c7698873037@nixpkgs.nixlore.dev>
-In-Reply-To: <602228@nixpkgs.nixlore.dev>
-References: <602228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.25.72 -> 0.25.143
+Date: Mon, 14 Dec 2026 12:28:58 +0000
+Message-ID: <601268.c7698899939@nixpkgs.nixlore.dev>
+In-Reply-To: <601268@nixpkgs.nixlore.dev>
+References: <601268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602228#issuecomment-7698873037
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601268#issuecomment-7698899939
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@nyanloutre wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`62148db`](https://github.com/Defelo/nixpkgs-review-gha/commit/62148db44846a3a4705b803c294536a20baa0afb))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nyanloutre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: nyanloutre is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 602228`
-Commit: [`1bf8da1986eaf5bb41c9ae27f1b0363ac1d1bab4`](https://github.com/NixOS/nixpkgs/commit/1bf8da1986eaf5bb41c9ae27f1b0363ac1d1bab4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1bf8da1986eaf5bb41c9ae27f1b0363ac1d1bab4..pull/602228/head))
-Merge: [`63a38558d6aeb5b8ef4f0d510dfe568cd66fb5ca`](https://github.com/NixOS/nixpkgs/commit/63a38558d6aeb5b8ef4f0d510dfe568cd66fb5ca)
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/49250668502/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- tt-metal
-- python313Packages.ttnn
-- python314Packages.ttnn
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- tt-metal
-- python313Packages.ttnn
-- python314Packages.ttnn
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
