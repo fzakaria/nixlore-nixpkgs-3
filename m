@@ -1,42 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lookyloo-models: 0.5.0 -> 0.5.1
-Date: Mon, 14 Dec 2026 20:28:05 +0000
-Message-ID: <602472.patch.82ba9020ab3b@nixpkgs.nixlore.dev>
-In-Reply-To: <602472@nixpkgs.nixlore.dev>
-References: <602472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202612121 -> 0.1.202612141
+Date: Mon, 14 Dec 2026 20:28:15 +0000
+Message-ID: <602245.merged.1797280095@nixpkgs.nixlore.dev>
+In-Reply-To: <602245@nixpkgs.nixlore.dev>
+References: <602245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602472/commits/82ba9020ab3b80c9a74ed69c83dcd84ff1dafb28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602245
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Lookyloo/lookyloo-models/compare/v0.5.0...v0.5.1
-
-Changelog: https://github.com/Lookyloo/lookyloo-models/releases/tag/vv0.5.1
----
- pkgs/development/python-modules/lookyloo-models/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/lookyloo-models/default.nix b/pkgs/development/python-modules/lookyloo-models/default.nix
-index c639ba238183..d3d733065bdb 100644
---- a/pkgs/development/python-modules/lookyloo-models/default.nix
-+++ b/pkgs/development/python-modules/lookyloo-models/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "lookyloo-models";
--  version = "0.5.0";
-+  version = "0.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Lookyloo";
-     repo = "lookyloo-models";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JQJxGlwBMJpIHRbk5snxY0Y0WkE5suv/p7H7Z0qqK2s=";
-+    hash = "sha256-IIQSkLYTGxT5nIGHzN+O121UFmlQBIkEGnLnKWoAY/k=";
-   };
- 
-   postPatch = ''
+Merged into master as 4f60ef8eda85cf1be135d5cf3da258b44272b4d0.
