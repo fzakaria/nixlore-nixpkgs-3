@@ -1,15 +1,19 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.11] mastodon: 4.7.7 -> 4.7.8
-Date: Mon, 14 Dec 2026 19:10:09 +0000
-Message-ID: <602350.c7710749744@nixpkgs.nixlore.dev>
-In-Reply-To: <602350@nixpkgs.nixlore.dev>
-References: <602350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mago: 1.59.0 -> 1.66.2
+Date: Mon, 14 Dec 2026 19:10:13 +0000
+Message-ID: <588720.c7710751543@nixpkgs.nixlore.dev>
+In-Reply-To: <588720@nixpkgs.nixlore.dev>
+References: <588720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602350#issuecomment-7710749744
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588720#issuecomment-7710751543
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like new releases are out, do we want to bump to latest here?
+Rust 100 is on master just not the default (yet, staging-next merge PR is already open so it's probably going to take about a week?).
+
+https://github.com/NixOS/nixpkgs/blob/ca8e4358f204a2ef189284352d7a8cc7d6692183/pkgs/top-level/all-packages.nix#L3637
+
+Just use `rustPackages_1_100.rustPlatform`.
