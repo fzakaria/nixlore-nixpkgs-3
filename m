@@ -1,17 +1,15 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] teamviewer: update, fix teamviewerd startup
+Subject: Re: [PATCH 0/1] paseo: 0.21.1 -> 0.21.3
 Date: Mon, 14 Dec 2026 18:41:59 +0000
-Message-ID: <602385.r6337247618@nixpkgs.nixlore.dev>
-In-Reply-To: <602385@nixpkgs.nixlore.dev>
-References: <602385@nixpkgs.nixlore.dev>
+Message-ID: <602414.merged.1797273719@nixpkgs.nixlore.dev>
+In-Reply-To: <602414@nixpkgs.nixlore.dev>
+References: <602414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602385#pullrequestreview-6337247618
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602414
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-One last thing since you added `assertExecutable`, otherwise great thanks for fixing this.
+Merged into master as 9f71eb9a77a9da58741eb6bdb59960cfd73dd44f.
