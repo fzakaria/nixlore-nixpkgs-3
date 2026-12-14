@@ -1,15 +1,17 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "qrzbing" <qrzbing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide options for storing secrets outside the Nix store
-Date: Sat, 29 Aug 2026 23:01:00 +0000
-Message-ID: <24288.c5465383234@nixpkgs.nixlore.dev>
-In-Reply-To: <24288@nixpkgs.nixlore.dev>
-References: <24288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picgo: 3.0.5 -> 3.1.0
+Date: Mon, 14 Dec 2026 16:09:37 +0000
+Message-ID: <602268.r6334441427@nixpkgs.nixlore.dev>
+In-Reply-To: <602268@nixpkgs.nixlore.dev>
+References: <602268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24288#issuecomment-5465383234
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602268#pullrequestreview-6334441427
+X-GitHub-Login: qrzbing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@corpix glad to see your PR, I've just been configuring a mosquitto bridge and was surprised to see no such option. Was able to try to write a PR myself and glad I searched first!
+Approved.
+
+Reviewed-by: qrzbing <qrzbing@users.noreply.github.com>
