@@ -1,55 +1,54 @@
-From: "whispers" <vcs@whispers.systems>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbsigntool: backport upstream patch for openssl providers
-Date: Mon, 14 Dec 2026 23:30:53 +0000
-Message-ID: <602562.patch.39c42227277b@nixpkgs.nixlore.dev>
-In-Reply-To: <602562@nixpkgs.nixlore.dev>
-References: <602562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libsv: set passthru.tests.pkg-config
+Date: Mon, 14 Dec 2026 23:34:57 +0000
+Message-ID: <602565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602562/commits/39c42227277b660a00d55a33a316f0cb603ecacd
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602565
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214233457.IQgGLXmYMwfYJ-pWYpEPJxBOOvNxp1wmvZMmYGpb6Lw@z>
 
-engines are removed in openssl 4, so the apis to handle them don't exist
-anymore. sbsigntool had some features which used them and thusly don't
-work. to fix this, pick the patch [1] the from the `next` branch [2] in
-order to use openssl 3+'s providers and build without engine support.
-arch applies this same patch [3].
+No change in CA hash of the output.
 
-[1]: https://git.kernel.org/pub/scm/linux/kernel/git/jejb/sbsigntools.git/commit/?id=53922bc1b084922a7434f634ca4a0715a12f65cc
-[2]: https://git.kernel.org/pub/scm/linux/kernel/git/jejb/sbsigntools.git/log/?h=next
-[3]: https://gitlab.archlinux.org/archlinux/packaging/packages/sbsigntools/-/blob/d09ec5363ebfc8ed43075440f944468d5ccd5772/PKGBUILD#L37
+last one!! That should be all for my packages ;)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/sb/sbsigntool/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/sb/sbsigntool/package.nix b/pkgs/by-name/sb/sbsigntool/package.nix
-index 03107b8a27bd..c53158b5e6fa 100644
---- a/pkgs/by-name/sb/sbsigntool/package.nix
-+++ b/pkgs/by-name/sb/sbsigntool/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchgit,
-+  fetchpatch,
-   autoconf,
-   automake,
-   pkg-config,
-@@ -27,7 +28,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-5DInWgl1gThjjfGOsts1H1s1GbMCkd0gjbmG3gA3Fhg=";
-   };
- 
--  patches = [ ./autoconf.patch ];
-+  patches = [
-+    ./autoconf.patch
-+    (fetchpatch {
-+      name = "add-support-for-openssl3-providers-and-building-without-engines.patch";
-+      url = "https://git.kernel.org/pub/scm/linux/kernel/git/jejb/sbsigntools.git/patch/?id=53922bc1b084922a7434f634ca4a0715a12f65cc";
-+      hash = "sha256-RAd9V3PW1VOUF3AntG6u21tZiYRRMS4g02gNgI5PSoQ=";
-+    })
-+  ];
- 
-   prePatch = "patchShebangs .";
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/602565
+base-commit: 4ff744ffbf5fd38975f48773e0830365847eaa71
