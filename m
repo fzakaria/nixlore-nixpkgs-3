@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "utopiatopia" <utopiatopia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.google-genai: 2.33.0 -> 3.9.0
-Date: Mon, 14 Dec 2026 05:24:39 +0000
-Message-ID: <602187.r6325122072@nixpkgs.nixlore.dev>
-In-Reply-To: <602187@nixpkgs.nixlore.dev>
-References: <602187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-editor: 31.11.0 -> 31.12.0
+Date: Mon, 14 Dec 2026 05:26:59 +0000
+Message-ID: <602100.c7688616062@nixpkgs.nixlore.dev>
+In-Reply-To: <602100@nixpkgs.nixlore.dev>
+References: <602100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602187#pullrequestreview-6325122072
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602100#issuecomment-7688616062
+X-GitHub-Login: utopiatopia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 602100`
+Commit: `418971118be85e94ddef487e33d6897c59e089a0`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- auto-editor
