@@ -1,27 +1,28 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zigbee2mqtt: support multiple instances
-Date: Mon, 14 Dec 2026 15:10:02 +0000
-Message-ID: <602356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.lightgbm: fix package imports
+Date: Mon, 14 Dec 2026 15:22:53 +0000
+Message-ID: <602360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602356
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602360
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214151002.GDF3vMY_qsbHVorUiX3MP-FVHlbzY_t7nUQ732sSVvg@z>
 
-Adds multi-instance support to `services.zigbee2mqtt`, for users who have more than one zigbee coordinator.
+In https://github.com/NixOS/nixpkgs/pull/564546 we switched to using lightgbm.src for sources instead of the pypi sdist, but forgot to also move the python sources into the right place for them to be picked up.
 
-The alternative would have been to define another systemd instance from scratch, without all the structure/checks/hardening of the official one.
+Also move them into place, and extend pythonImportsCheck to try importing lightgbm.basic, to serve as a regression test.
+
+Fixes #601368
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [ ] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
@@ -50,5 +51,5 @@ The alternative would have been to define another systemd instance from scratch,
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602356
+GitHub: https://github.com/NixOS/nixpkgs/pull/602360
 base-commit: ab099c96daef4e8da02084d45a13f89c5cd65d4b
