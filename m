@@ -1,58 +1,28 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "benmccann" <benmccann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mago: 1.59.0 -> 1.66.2
-Date: Sun, 15 Nov 2026 19:59:38 +0000
-Message-ID: <588720.patch.1ecbd7eaf808@nixpkgs.nixlore.dev>
-In-Reply-To: <588720@nixpkgs.nixlore.dev>
-References: <588720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{mcap,mcap-protobuf-support}: init
+Date: Mon, 14 Dec 2026 17:25:36 +0000
+Message-ID: <560364.rc4917209342@nixpkgs.nixlore.dev>
+In-Reply-To: <560364.patch.f7f9aaa48d78@nixpkgs.nixlore.dev>
+References: <560364@nixpkgs.nixlore.dev> <560364.patch.f7f9aaa48d78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588720/commits/1ecbd7eaf808cd789853c43ebb635881226b7c54
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364#discussion_r4917209342
+X-GitHub-Login: benmccann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214172536.4wszZ9Luou_SXQ-6dwQa9ga-XrNO0ac0DnqVJtL6xWk@z>
 
-Diff: https://github.com/carthage-software/mago/compare/1.59.0...1.66.2
+> diff --git a/pkgs/development/python-modules/mcap-protobuf-support/default.nix b/pkgs/development/python-modules/mcap-protobuf-support/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  protobuf,
+> +  pytestCheckHook,
+> +  setuptools,
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "mcap-protobuf-support";
+> +  version = "0.5.4";
 
-Changelog: https://github.com/carthage-software/mago/releases/tag/1.66.2
----
- pkgs/by-name/ma/mago/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
-index 5efb04a4e285..49b3d56ee319 100644
---- a/pkgs/by-name/ma/mago/package.nix
-+++ b/pkgs/by-name/ma/mago/package.nix
-@@ -1,7 +1,7 @@
- {
-   stdenv,
-   lib,
--  rustPlatform,
-+  rustPlatform_1_100,
-   fetchFromGitHub,
-   installShellFiles,
-   pkg-config,
-@@ -10,19 +10,19 @@
-   versionCheckHook,
- }:
- 
--rustPlatform.buildRustPackage (finalAttrs: {
-+rustPlatform_1_100.buildRustPackage (finalAttrs: {
-   pname = "mago";
--  version = "1.59.0";
-+  version = "1.66.2";
- 
-   src = fetchFromGitHub {
-     owner = "carthage-software";
-     repo = "mago";
-     tag = finalAttrs.version;
--    hash = "sha256-AuXjk3JYfKSAH0Uk+xXbfXdkavbWxngAMA6xNqXMBxY=";
-+    hash = "sha256-PejtgVG3xRRibHf0qBYT1srIwidOgiXmXHKIIrwL7Y0=";
-     forceFetchGit = true; # Does not download all files otherwise
-   };
- 
--  cargoHash = "sha256-+5reFCiasGbfzXjgisVs20asK8VWNTVNJGBgp02FT/w=";
-+  cargoHash = "sha256-VkYUU+iHas7b1qPVWswh/TAOrxOyXxvkMuSh6jd9bKo=";
- 
-   env = {
-     # Get openssl-sys to use pkg-config
+latest is 0.6.0
