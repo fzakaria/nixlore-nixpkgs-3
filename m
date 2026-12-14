@@ -1,40 +1,45 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] luaPackages.ldbus: Lua 5.1-5.4 -> Lua 5.1-5.5
-Date: Mon, 14 Dec 2026 17:03:21 +0000
-Message-ID: <602399.patch.b715a3aedce8@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] luaPackages.lua-resty-session: 4.5.0-1 -> 4.5.1-1
+Date: Mon, 14 Dec 2026 17:03:22 +0000
+Message-ID: <602399.patch.522cce4280af@nixpkgs.nixlore.dev>
 In-Reply-To: <602399@nixpkgs.nixlore.dev>
 References: <602399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602399/commits/b715a3aedce869e9bfc90997b02d540e38a78c96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602399/commits/522cce4280afc421bd7e2d4e34c247d1afab48f1
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lua-modules/generated-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 054909f64031..b342ce8e81c1 100644
+index b342ce8e81c1..7c75dd2b52f9 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -1455,7 +1455,7 @@ final: prev: {
+@@ -2629,17 +2629,17 @@ final: prev: {
+     }:
+     buildLuarocksPackage {
+       pname = "lua-resty-session";
+-      version = "4.5.0-1";
++      version = "4.5.1-1";
        knownRockspec =
          (fetchurl {
-           url = "mirror://luarocks/ldbus-scm-0.rockspec";
--          sha256 = "1c0h6fx7avzh89hl17v6simy1p4mjg8bimlsbjybks0zxznd8rbm";
-+          sha256 = "1h2w58g9zznw6hs5cal5k5qwabcpzrb5ir3kaxxmmidb3kv65vsg";
+-          url = "mirror://luarocks/lua-resty-session-4.5.0-1.rockspec";
+-          sha256 = "1bb9ij6qgwmymiiydj43nsn2x35hchhi1n801wc4ncaxiyv5fhda";
++          url = "mirror://luarocks/lua-resty-session-4.5.1-1.rockspec";
++          sha256 = "1c2m63rpmph76wisfg0mfkwmzicr4iklh88dxrrwv9k6xjmijh70";
          }).outPath;
        src = fetchFromGitHub {
-         owner = "daurnimator";
-@@ -1464,7 +1464,7 @@ final: prev: {
-         hash = "sha256-K7sijzogLsPJUV6n5gmr1aFwEHTScwVWLVEZ6ejy6zo=";
+         owner = "bungle";
+         repo = "lua-resty-session";
+-        tag = "v4.5.0";
+-        hash = "sha256-nmPMpmFYE+H3FssRHFan25fKAomM/KSHno6fmrzi+XA=";
++        tag = "v4.5.1";
++        hash = "sha256-/Y/66gy1BhyQCxwsPBTLjwEN4mDXcVxNpFVH3gnYYUk=";
        };
  
--      disabled = luaOlder "5.1" || luaAtLeast "5.5";
-+      disabled = luaOlder "5.1" || luaAtLeast "5.6";
- 
-       meta = {
-         homepage = "https://github.com/daurnimator/ldbus";
+       disabled = luaOlder "5.1";
