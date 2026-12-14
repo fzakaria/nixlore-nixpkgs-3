@@ -1,41 +1,36 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libarchive: fix build on NetBSD
-Date: Mon, 14 Dec 2026 14:47:09 +0000
-Message-ID: <602347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libarchive: fix build on NetBSD
+Date: Mon, 14 Dec 2026 14:47:10 +0000
+Message-ID: <602347.patch.f2fa2a25f4ed@nixpkgs.nixlore.dev>
+In-Reply-To: <602347@nixpkgs.nixlore.dev>
+References: <602347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602347/commits/f2fa2a25f4ed72c6ae964476cb29c2b4d381ec17
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can be tested with `pkgsCross.x86_64-netbsd.libarchive` - fails to build before, passes after.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-  - [x] x86_64-netbsd (cross from linux)
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602347
-base-commit: 2730df3c43219b4e2c563443fb7a39a5d5ee6c7c
+ pkgs/by-name/li/libarchive/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/li/libarchive/package.nix b/pkgs/by-name/li/libarchive/package.nix
+index d15d1f944852..7e2ef8f4f2ab 100644
+--- a/pkgs/by-name/li/libarchive/package.nix
++++ b/pkgs/by-name/li/libarchive/package.nix
+@@ -58,6 +58,13 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/libarchive/libarchive/commit/032c0ddead2f7acb5be56a0577159e03b3d4dc69.patch";
+       hash = "sha256-KM4/R15uwNT7A0qhwrxfpMzYulxLFkuicVnvN7EnFbs=";
+     })
++
++    # Fixes build on NetBSD. Unclear why it is on master, but not released.
++    # https://github.com/libarchive/libarchive/pull/3173
++    (fetchpatch {
++      url = "https://github.com/libarchive/libarchive/commit/ca1e27dd6a194b0d9524cc6842cc120cf1ebd26d.patch";
++      hash = "sha256-pYbe8Cbb4PZjDETZblsKIf0vyf/F1I5YC0PTQsZMug4=";
++    })
+   ];
+ 
+   outputs = [
