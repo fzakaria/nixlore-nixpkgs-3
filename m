@@ -1,39 +1,27 @@
-From: "justpranavrs" <185223721+justpranavrs@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tmp: fix misleading documentation in boot.tmp.tmpfsSize
-Date: Mon, 14 Dec 2026 17:35:35 +0000
-Message-ID: <602404.patch.403b08e38356@nixpkgs.nixlore.dev>
-In-Reply-To: <602404@nixpkgs.nixlore.dev>
-References: <602404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] teamviewer: update, fix teamviewerd startup
+Date: Mon, 14 Dec 2026 17:36:45 +0000
+Message-ID: <602385.rc4917378063@nixpkgs.nixlore.dev>
+In-Reply-To: <602385.patch.382e5752fddf@nixpkgs.nixlore.dev>
+References: <602385@nixpkgs.nixlore.dev> <602385.patch.382e5752fddf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602404/commits/403b08e383560daa78605f37b41048a95f1432c4
-X-GitHub-Login: justpranavrs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602385#discussion_r4917378063
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/tmp.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/te/teamviewer/package.nix b/pkgs/by-name/te/teamviewer/package.nix
+> @@ -76,12 +94,19 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>        $out/share/teamviewer/tv_bin/script/{teamviewer_setup,teamviewerd.sysv,teamviewerd.service,teamviewerd.*.conf,tv-delayed-start.sh}
+>  
+> +    # wrapstdc++ derives the executable name from $0, which wrapProgram changes.
+> +    # Link directly to the binaries (also used by tvw_libcheck) and let
+> +    # autoPatchelfHook resolve the C++ runtime from Nixpkgs.
+> +    find "$out/share/teamviewer/tv_bin" -lname '*/wrapstdc++' | while IFS= read -r launcher; do
+> +      ln -sfn "_$(basename "$launcher")" "$launcher"
+> +      test -x "$launcher"
 
-diff --git a/nixos/modules/system/boot/tmp.nix b/nixos/modules/system/boot/tmp.nix
-index c8286979ff41..7b3a6ae57fdb 100644
---- a/nixos/modules/system/boot/tmp.nix
-+++ b/nixos/modules/system/boot/tmp.nix
-@@ -26,8 +26,14 @@ in
-         ];
-         default = "50%";
-         description = ''
--          Size of tmpfs in percentage.
--          Percentage is defined by systemd.
-+          The Maximum limit of allocated space for tmpfs instance.
-+          Accepts a suffix of K, M or G for kilo, mega and giga.
-+          Also accepts a suffix "%" to limit tmpfs based on the size of RAM.
-+          If no unit is specified, the value is treated in the number of bytes.
-+
-+          ::: {.note}
-+          The allocated size is rounded off to a multiple of PAGE_SIZE.
-+          :::
-         '';
-       };
- 
+I think using `assertExecutable` here would be a better fit.
