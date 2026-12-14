@@ -1,22 +1,15 @@
-From: "domWalters" <domWalters@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord: fails to launch when `withOpenASAR = true;` on aarch64-darwin
-Date: Mon, 14 Dec 2026 17:25:25 +0000
-Message-ID: <576232.c7707790409@nixpkgs.nixlore.dev>
-In-Reply-To: <576232@nixpkgs.nixlore.dev>
-References: <576232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.datalab-platform: 1.4.1 -> 1.4.3
+Date: Mon, 14 Dec 2026 17:27:17 +0000
+Message-ID: <599695.merged.1797269237@nixpkgs.nixlore.dev>
+In-Reply-To: <599695@nixpkgs.nixlore.dev>
+References: <599695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/576232#issuecomment-7707790409
-X-GitHub-Login: domWalters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599695
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214172525.Hg0fhbuaim_L4MjQbAz3oLry2uCPbJM247JOR2fKS68@z>
 
-I just updated to 26.11 on x86 NixOS and have started getting this issue.
-
-Rebooting didn't fix. Re-running nixos-build didn't fix.
-
-I have no overrides or custom config for discord.
-
-https://github.com/user-attachments/assets/c33f0ef5-5a68-4c18-9f18-3fa905f5fe59
+Merged into master as b0c4974fab0fa5802f03a4111f5248d70aa196bb.
