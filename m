@@ -1,29 +1,15 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawiki-mcp-server: init at 0.25.0
-Date: Mon, 14 Dec 2026 14:18:27 +0000
-Message-ID: <575651.rc4914382813@nixpkgs.nixlore.dev>
-In-Reply-To: <575651.patch.5410712f1daf@nixpkgs.nixlore.dev>
-References: <575651@nixpkgs.nixlore.dev> <575651.patch.5410712f1daf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.waveform: 1.8.1 -> 1.9.1
+Date: Mon, 14 Dec 2026 14:19:22 +0000
+Message-ID: <602196.merged.1797257962@nixpkgs.nixlore.dev>
+In-Reply-To: <602196@nixpkgs.nixlore.dev>
+References: <602196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575651#discussion_r4914382813
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602196
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mediawiki-mcp-server/package.nix b/pkgs/by-name/me/mediawiki-mcp-server/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  npmBuildScript = "build";
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Model Context Protocol server for MediaWiki";
-> +    homepage = "https://github.com/ProfessionalWiki/MediaWiki-MCP-Server";
-> +    changelog = "https://github.com/ProfessionalWiki/MediaWiki-MCP-Server/blob/${finalAttrs.version}/CHANGELOG.md";
-
-```suggestion
-    changelog = "https://github.com/ProfessionalWiki/MediaWiki-MCP-Server/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-```
+Merged into master as c4e2db02ae7b92177fcf100e66fabde37c3bef63.
