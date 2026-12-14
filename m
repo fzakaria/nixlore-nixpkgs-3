@@ -1,15 +1,30 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.shiny: pass pytest -o options as single arguments
-Date: Mon, 14 Dec 2026 22:01:26 +0000
-Message-ID: <601678.c7715335901@nixpkgs.nixlore.dev>
-In-Reply-To: <601678@nixpkgs.nixlore.dev>
-References: <601678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stash: 0.32.0 -> 0.32.1
+Date: Mon, 14 Dec 2026 22:01:28 +0000
+Message-ID: <601903.c7715336542@nixpkgs.nixlore.dev>
+In-Reply-To: <601903@nixpkgs.nixlore.dev>
+References: <601903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601678#issuecomment-7715335901
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601903#issuecomment-7715336542
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yzhou216 Why are they all closed ..?
+@a4blue wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: a4blue is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: a4blue is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
