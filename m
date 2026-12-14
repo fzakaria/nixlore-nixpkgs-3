@@ -1,33 +1,27 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 2.19.3 -> 3.1.0
-Date: Mon, 14 Dec 2026 18:20:52 +0000
-Message-ID: <600960.rc4918022378@nixpkgs.nixlore.dev>
-In-Reply-To: <600960.patch.ac72fc0e2b05@nixpkgs.nixlore.dev>
-References: <600960@nixpkgs.nixlore.dev> <600960.patch.ac72fc0e2b05@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add new platforms
+Date: Mon, 14 Dec 2026 18:21:58 +0000
+Message-ID: <602133.rc4918037698@nixpkgs.nixlore.dev>
+In-Reply-To: <602133.patch.a456ad3dfb2c@nixpkgs.nixlore.dev>
+References: <602133@nixpkgs.nixlore.dev> <602133.patch.a456ad3dfb2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#discussion_r4918022378
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4918037698
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
-> @@ -4,7 +4,7 @@
->    buildGoModule,
->    stdenvNoCC,
->    nodejs,
-> -  pnpm_11,
-> +  pnpm,
+> diff --git a/pkgs/by-name/sc/scp-firmware/package.nix b/pkgs/by-name/sc/scp-firmware/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  pname = "scp-firmware";
+> +  version = "0-unstable-2025-05-13";
+> +
+> +  src = fetchFromGitLab {
+> +    domain = "git.gitlab.arm.com";
+> +    owner = "firmware";
+> +    repo = "SCP-firmware";
+> +    rev = "0d48080449e3bd3e5218a31c5f24a6068004c5af";
 
-```suggestion
-  pnpm_12,
-```
-
-Then for a cleaner diff, define `let … in` on module:
-
-```
-let
-  pnpm = pnpm_12;
-in
-```
+why not v2.16.0?
