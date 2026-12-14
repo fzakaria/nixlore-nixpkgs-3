@@ -1,90 +1,80 @@
 From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] cameractrl: init at 1.0
-Date: Mon, 14 Dec 2026 21:29:00 +0000
-Message-ID: <602501.patch.9f2e11b48bbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] stevia: use fetchurl to download source & fix systemd user dir
+Date: Mon, 14 Dec 2026 21:29:01 +0000
+Message-ID: <602501.patch.4ef5e72ecc70@nixpkgs.nixlore.dev>
 In-Reply-To: <602501@nixpkgs.nixlore.dev>
 References: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/9f2e11b48bbb54d0e0529d179c3a8e4f15062a3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/4ef5e72ecc7023a1662f68fd546b2b9d27ad9d7a
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214212900.NNziTgr2j6bBstwdhV_SgUDcNvIHv4LR0IkQ4Bt6jR0@z>
+
+NixOS puts systemd user units in ./share by default.
 
 Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
- pkgs/by-name/ca/cameractrl/package.nix | 63 ++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/ca/cameractrl/package.nix
+ pkgs/by-name/st/stevia/package.nix | 23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cameractrl/package.nix b/pkgs/by-name/ca/cameractrl/package.nix
-new file mode 100644
-index 000000000000..d4efbb757535
---- /dev/null
-+++ b/pkgs/by-name/ca/cameractrl/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  wrapGAppsHook4,
-+  appstream,
-+  blueprint-compiler,
-+  desktop-file-utils,
-+  gettext,
-+  glib,
-+  gtk4,
-+  gtk4-layer-shell,
-+  libadwaita,
-+  libgudev,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  vala,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "cameractrl";
-+  version = "1.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "NekoCWD";
-+    repo = "cameractrl";
-+    tag = finalAttrs.version;
-+    hash = "sha256-a+r4zmTMbBrhAB3WRHHXk1iz4ER/DNvH7XeDxxXbryI=";
+diff --git a/pkgs/by-name/st/stevia/package.nix b/pkgs/by-name/st/stevia/package.nix
+index e68b765e2543..3a6e57bf83b7 100644
+--- a/pkgs/by-name/st/stevia/package.nix
++++ b/pkgs/by-name/st/stevia/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchFromGitLab,
++  fetchurl,
+   meson,
+   ninja,
+   pkg-config,
+@@ -24,27 +24,22 @@
+   libhandy,
+   libxkbcommon,
+   systemdLibs,
+-  nix-update-script,
++  directoryListingUpdater,
+   dconf,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "stevia";
+   version = "0.59.0";
+ 
+-  src = fetchFromGitLab {
+-    domain = "gitlab.gnome.org";
+-    owner = "World/Phosh";
+-    repo = "stevia";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-/yaXYxAQvpaoJqoMI2kP0VnonUpogz4D+eQ7jWAa3gQ=";
+-    # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
+-    forceFetchGit = true;
++  src = fetchurl {
++    url = "https://sources.phosh.mobi/releases/phosh-osk-stevia/phosh-osk-stevia-${finalAttrs.version}.tar.xz";
++    hash = "sha256-l/nUAgG6dY9O9s6mnjb+fJvef7lCukMeLNHWRAxkY48=";
+   };
+ 
+   mesonFlags = [
+     "-Dgovarnam=disabled" # Isn't packaged as of now
+     "-Dc_args=-I${glib.dev}/include/gio-unix-2.0"
+-    "-Dsystemd_user_unit_dir=${placeholder "out"}/lib/systemd/user"
++    "-Dsystemd_user_unit_dir=${placeholder "out"}/share/systemd/user"
+   ];
+ 
+   postPatch = ''
+@@ -82,7 +77,11 @@ stdenv.mkDerivation (finalAttrs: {
+     dconf
+   ];
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    updateScript = directoryListingUpdater {
++      pname = "phosh-osk-stevia";
++    };
 +  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    appstream
-+    blueprint-compiler
-+    desktop-file-utils
-+    gettext
-+    glib
-+    gtk4
-+    meson
-+    ninja
-+    pkg-config
-+    vala
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    gtk4
-+    gtk4-layer-shell
-+    libadwaita
-+    libgudev
-+  ];
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Manual focus control overlay for Phosh";
-+    homepage = "https://gitlab.com/NekoCWD/cameractrl";
-+    license = with lib.licenses; [ gpl3Plus ];
-+    maintainers = with lib.maintainers; [ ungeskriptet ];
-+    mainProgram = "cameractrl";
-+  };
-+})
+ 
+   meta = {
+     description = "User friendly on screen keyboard for Phosh";
