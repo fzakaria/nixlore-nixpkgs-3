@@ -1,30 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-cpp: 2.44.0 -> 3.14.2
-Date: Mon, 14 Dec 2026 13:21:20 +0000
-Message-ID: <492506.rc4913604682@nixpkgs.nixlore.dev>
-In-Reply-To: <492506.rc4900290343@nixpkgs.nixlore.dev>
-References: <492506@nixpkgs.nixlore.dev> <492506.rc4900290343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] servarr-ffmpeg: drop
+Date: Mon, 14 Dec 2026 13:24:55 +0000
+Message-ID: <598761.merged.1797254695@nixpkgs.nixlore.dev>
+In-Reply-To: <598761@nixpkgs.nixlore.dev>
+References: <598761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492506#discussion_r4913604682
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598761
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214132120.CQ_Z7iwq1_BtD02xDjyHPHKlTMp-nbj8NapD-XPqnAU@z>
 
-> diff --git a/pkgs/by-name/go/google-cloud-cpp/package.nix b/pkgs/by-name/go/google-cloud-cpp/package.nix
-> @@ -74,14 +61,19 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    abseil-cpp
->      crc32c
->      (curl.override { inherit openssl; })
->      grpc
-> +    gtest
-
-gtest is here because google-cloud-cpp installs and exports its mock target: https://github.com/googleapis/google-cloud-cpp/blob/v3.14.2/google/cloud/google_cloud_cpp_common.cmake#L288-L290
-
-gbenchmark is in `buildInputs` because we always build the tests and benchmarks, even when `doCheck = false;`. We do that to catch compile / link errors.
+Merged into master as 0feae41b00ace61e1d7548c516e5e7c1a38d9248.
