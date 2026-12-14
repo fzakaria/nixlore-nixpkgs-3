@@ -1,47 +1,30 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yaziPlugins: update on 2026-12-14
-Date: Mon, 14 Dec 2026 15:44:17 +0000
-Message-ID: <602368.c7704677010@nixpkgs.nixlore.dev>
-In-Reply-To: <602368@nixpkgs.nixlore.dev>
-References: <602368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linearmouse: fix code signature and upgrade to 0.13.0
+Date: Mon, 14 Dec 2026 15:44:44 +0000
+Message-ID: <599877.rc4915690583@nixpkgs.nixlore.dev>
+In-Reply-To: <599877.patch.b6a2c39f2838@nixpkgs.nixlore.dev>
+References: <599877@nixpkgs.nixlore.dev> <599877.patch.b6a2c39f2838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602368#issuecomment-7704677010
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599877#discussion_r4915690583
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/linearmouse/package.nix b/pkgs/by-name/li/linearmouse/package.nix
+> @@ -10,16 +10,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+> -    hash = "sha256-r/UPPIGM7VpOIqYXTIcuMiN5fUMmP+ZH1/lV+b4Pzzw=";
+> +    hash = "sha256-YJJ21dt5h0A0yUaaTrVszebtb9AcUkBPQf1LSTBCeJs=";
+>    };
+>  
+>    # linearmouse is apfs for some reason and undmg doesnt support that lol
+>    nativeBuildInputs = [ _7zz ];
+> -  unpackCmd = "7zz x $curSrc";
+> +  unpackCmd = "7zz x '-xr!*:com.apple.*' $curSrc";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+```
 
-Command: `nixpkgs-review`
-Commit: `caf6bc7b2f9a0ee2e0b05975e2718bab3d21b39d`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- yaziPlugins.kanagawa
-- yaziPlugins.dupes
-- yaziPlugins.starship
-
----
-### `aarch64-linux`
-
-  ✅ 3 packages built:
-
-- yaziPlugins.dupes
-- yaziPlugins.kanagawa
-- yaziPlugins.starship
-
----
-### `aarch64-darwin`
-
-  ✅ 3 packages built:
-
-- yaziPlugins.kanagawa
-- yaziPlugins.starship
-- yaziPlugins.dupes
+You can just drop this line and the `_7zz` setup hook will take care of it as of https://github.com/NixOS/nixpkgs/pull/562093
