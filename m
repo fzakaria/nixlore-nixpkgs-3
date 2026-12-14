@@ -1,15 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filesender: 3.15 -> 3.16
-Date: Mon, 14 Dec 2026 08:46:11 +0000
-Message-ID: <600040.c7692744020@nixpkgs.nixlore.dev>
-In-Reply-To: <600040@nixpkgs.nixlore.dev>
-References: <600040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] various: fix version date
+Date: Mon, 14 Dec 2026 08:46:16 +0000
+Message-ID: <550063.merged.1797237976@nixpkgs.nixlore.dev>
+In-Reply-To: <550063@nixpkgs.nixlore.dev>
+References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600040#issuecomment-7692744020
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into staging as 006ea1b547964631c22a44549d29e3ef5484ba5e.
