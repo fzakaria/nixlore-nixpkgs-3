@@ -1,28 +1,15 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.options: add `optionToDoc`
-Date: Mon, 16 Nov 2026 23:52:54 +0000
-Message-ID: <553364.rc4593343387@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4585443251@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4585443251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] execline: prepend target triple to pkg-config calls when cross
+Date: Mon, 14 Dec 2026 16:51:53 +0000
+Message-ID: <560025.c7706793337@nixpkgs.nixlore.dev>
+In-Reply-To: <560025@nixpkgs.nixlore.dev>
+References: <560025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4593343387
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560025#issuecomment-7706793337
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261116235254.ZE-jeGLS0lkatRI98xzJTgMq8cn-yOOleD8aS-3bnoY@z>
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -564,66 +575,480 @@ rec {
-> [...]
-> +    seen: type: subDocs:
-> +    let
-> +      name = toLower (type.name or "");
-> +      desc = type.description or (type.name or "");
-> +      nested = type.nestedTypes or { };
-> +      mkRef = desc: {
-> +        schema = {
-> +          "$ref" = "#/$defs/${escapeJsonPointer desc}";
-
-You mean if distinct options with identical generic descriptions collide in `$defs`, namespacing them by option path like `#/$defs/services.foo.submodule` ?
+@telent do you plan to progress this PR?
