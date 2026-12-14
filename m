@@ -1,15 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [nixos] Login prompt appears over the status text while loading
-Date: Fri, 04 Apr 2014 01:42:23 +0000
-Message-ID: <1074.closed.1396575743@nixpkgs.nixlore.dev>
-In-Reply-To: <1074@nixpkgs.nixlore.dev>
-References: <1074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] buildEnv: enable strictDeps
+Date: Mon, 14 Dec 2026 20:59:42 +0000
+Message-ID: <555734.c7713717995@nixpkgs.nixlore.dev>
+In-Reply-To: <555734@nixpkgs.nixlore.dev>
+References: <555734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1074
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555734#issuecomment-7713717995
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214205942.3UlSIJDr62CaRJy78nOlFlTZlaPeGTsVAJO4lPQQx7U@z>
 
-Closed.
+@rntpts With the ibus-with-plugins fix included in this PR, is it now ready to go, or did I miss something?
+@RoGreat What exactly did you want changed still? I'm not sure what you meant.
