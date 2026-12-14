@@ -1,39 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mammoth: 1.13.0 -> 1.13.1
+Subject: [PATCH 1/1] fzf: 0.75.0 -> 0.76.0
 Date: Mon, 14 Dec 2026 14:56:07 +0000
-Message-ID: <602348.patch.1a1f4d087d11@nixpkgs.nixlore.dev>
-In-Reply-To: <602348@nixpkgs.nixlore.dev>
-References: <602348@nixpkgs.nixlore.dev>
+Message-ID: <602349.patch.c68602720daa@nixpkgs.nixlore.dev>
+In-Reply-To: <602349@nixpkgs.nixlore.dev>
+References: <602349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602348/commits/1a1f4d087d1103036bdf3edee1d037116366c4ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602349/commits/c68602720daa0a9c6fd4d2c5ed3766133e3d6272
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mammoth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fz/fzf/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mammoth/default.nix b/pkgs/development/python-modules/mammoth/default.nix
-index 98d709417f49..034b7ca31744 100644
---- a/pkgs/development/python-modules/mammoth/default.nix
-+++ b/pkgs/development/python-modules/mammoth/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/by-name/fz/fzf/package.nix b/pkgs/by-name/fz/fzf/package.nix
+index c34e42a1fdd6..07809fc53254 100644
+--- a/pkgs/by-name/fz/fzf/package.nix
++++ b/pkgs/by-name/fz/fzf/package.nix
+@@ -11,7 +11,7 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "mammoth";
--  version = "1.13.0";
-+  version = "1.13.1";
-   pyproject = true;
+ buildGoModule (finalAttrs: {
+   pname = "fzf";
+-  version = "0.75.0";
++  version = "0.76.0";
  
-   src = fetchFromGitHub {
-     owner = "mwilliamson";
-     repo = "python-mammoth";
-     tag = finalAttrs.version;
--    hash = "sha256-F8lgtxlvM44qvHTv5wK6CKGepV6Jh+SWUoWEzdnLkEI=";
-+    hash = "sha256-a0L8ZOYoriqdmXDbTTTioLKMJMxOxBKFcqy9g5iJ6RM=";
+   __structuredAttrs = true;
+ 
+@@ -19,10 +19,10 @@ buildGoModule (finalAttrs: {
+     owner = "junegunn";
+     repo = "fzf";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-EPdLgDjca139SE99l7UX2L/OEV+0THAWsTgthv1A4JM=";
++    hash = "sha256-BGcNH3VTWGtjpiGo7L3gD3L9uZlHu7L4FTTYxtq9UzM=";
    };
  
-   postPatch = ''
+-  vendorHash = "sha256-NojjUf/3c4q4B96eQ/qcI+GdRvHakHUyMRaQ6/IZpEw=";
++  vendorHash = "sha256-uzqrhBQRMzBdjuY+dWjVWkJDWqFSf57DhoU3W3amjCY=";
+ 
+   env.CGO_ENABLED = 0;
+ 
