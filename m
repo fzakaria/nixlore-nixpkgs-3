@@ -1,24 +1,51 @@
-From: "cbaconnier" <cbaconnier@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] filen-desktop: 3.0.53 -> 3.0.55, fix runtime issues
-Date: Mon, 14 Dec 2026 10:25:28 +0000
-Message-ID: <599058.c7695432786@nixpkgs.nixlore.dev>
-In-Reply-To: <599058@nixpkgs.nixlore.dev>
-References: <599058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proxy-switchboard-server/client: init at 0.3.1
+Date: Mon, 14 Dec 2026 10:25:33 +0000
+Message-ID: <595568.c7695435594@nixpkgs.nixlore.dev>
+In-Reply-To: <595568@nixpkgs.nixlore.dev>
+References: <595568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599058#issuecomment-7695432786
-X-GitHub-Login: cbaconnier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595568#issuecomment-7695435594
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also fixes a sync worker crash that blocked my syncs.
-```
-ENOTDIR: not a directory, lstat '[redacted]/.filen.trash.local/<uuid>/<uuid>''
-    at lstatSync (node:fs:1770:25)
-    at #onFolderEvent (node:internal/fs/recursive_watch:268:21)
-Worker exited with code 1.
-```
-https://github.com/FilenCloudDienste/filen-desktop/commit/86398f648510fff0f73d5361ead1dd70f7704591
+## :white_check_mark: `nixpkgs-review` result
 
-Tested on NixOS (x86_64-linux)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 595568`
+Commit: [`387461cc0b263c622d94f29a73ca34a1d7699de8`](https://github.com/NixOS/nixpkgs/commit/387461cc0b263c622d94f29a73ca34a1d7699de8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/387461cc0b263c622d94f29a73ca34a1d7699de8..pull/595568/head))
+Merge: [`57c7ca3cd2c551851a30d3b3d86234893e836254`](https://github.com/NixOS/nixpkgs/commit/57c7ca3cd2c551851a30d3b3d86234893e836254)
+
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/49263784924/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- proxy-switchboard-server
+- proxy-switchboard-client
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- proxy-switchboard-client
+- proxy-switchboard-server
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- proxy-switchboard-client
+- proxy-switchboard-server
