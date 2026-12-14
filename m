@@ -1,50 +1,61 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] phosh: add many new programs
-Date: Mon, 14 Dec 2026 21:28:51 +0000
-Message-ID: <602501@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] phosh: add glycin to buildInputs
+Date: Mon, 14 Dec 2026 21:29:02 +0000
+Message-ID: <602501.patch.b5cc81203643@nixpkgs.nixlore.dev>
+In-Reply-To: <602501@nixpkgs.nixlore.dev>
+References: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/b5cc8120364363135821b3f27327540f6a5b828f
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214212851.XCbSpGd7TD2VjlFxF1Zx_NJs5t2DUu8wq376yvVlhHY@z>
 
-## Things done
+Fixes JPEG XL wallpapers not working:
+```
+phosh[1895]: '/run/current-system/sw/share/backgrounds/gnome/blendpills-d.jxl' not found in cache
+phosh[1895]: Failed to load background image: Unrecognized image file format
+```
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602501
-base-commit: 86944541398d7c66f28d1a826037a84b9314fe63
+ pkgs/by-name/ph/phosh/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/ph/phosh/package.nix b/pkgs/by-name/ph/phosh/package.nix
+index 4c1c8d8caac5..22e19f2436c0 100644
+--- a/pkgs/by-name/ph/phosh/package.nix
++++ b/pkgs/by-name/ph/phosh/package.nix
+@@ -11,6 +11,7 @@
+   gcr_3,
+   gi-docgen,
+   glib,
++  glycin-loaders,
+   gmobile,
+   gnome-bluetooth,
+   gnome-control-center,
+@@ -21,6 +22,7 @@
+   gtk4,
+   lib,
+   libadwaita,
++  libglycin,
+   libgudev,
+   libhandy,
+   libsecret,
+@@ -101,6 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
+     evolution-data-server
+     feedbackd
+     gcr_3
++    glycin-loaders
+     gmobile
+     gnome-bluetooth
+     gnome-control-center
+@@ -108,6 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gnome-session
+     gobject-introspection
+     gtk4
++    libglycin
+     libgudev
+     libhandy
+     libsecret
