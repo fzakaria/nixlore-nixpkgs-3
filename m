@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchGoModules: init, add consumer
+Subject: Re: [PATCH 0/1] bpfilter: 0.7.0 -> 0.8.0
 Date: Mon, 14 Dec 2026 17:35:44 +0000
-Message-ID: <578640.c7708091872@nixpkgs.nixlore.dev>
-In-Reply-To: <578640@nixpkgs.nixlore.dev>
-References: <578640@nixpkgs.nixlore.dev>
+Message-ID: <602273.merged.1797269744@nixpkgs.nixlore.dev>
+In-Reply-To: <602273@nixpkgs.nixlore.dev>
+References: <602273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578640#issuecomment-7708091872
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602273
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd really like this in for some personal use cases, so I'll wait until tonight then merge. I'm happy to address any performance tweaks in a follow up PR, but I don't think they're necessarily worth blocking for in the short term.
+Merged into master as dff065541c290913ab87d8d35c0781727e23fb8f.
