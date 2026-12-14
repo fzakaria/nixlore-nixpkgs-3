@@ -1,48 +1,38 @@
 From: "Malpiszonekx4" <55206564+Malpiszonekx4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] kilo: 7.8.27 -> 7.8.40
-Date: Mon, 14 Dec 2026 18:13:26 +0000
-Message-ID: <602420.patch.ead280b3f7ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] kilo: fix build
+Date: Mon, 14 Dec 2026 18:13:27 +0000
+Message-ID: <602420.patch.a97e1a0cdb9c@nixpkgs.nixlore.dev>
 In-Reply-To: <602420@nixpkgs.nixlore.dev>
 References: <602420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602420/commits/ead280b3f7ff8b2fede7fa8f9fff05f1ed28a44e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602420/commits/a97e1a0cdb9c954c7d4e4c9abf415b249a385124
 X-GitHub-Login: Malpiszonekx4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214181326.mz3U6lZ1FwkUBBjH6tturnxn-IpGajwy62S1KeTGj94@z>
+Message-ID: <20261214181327.W1e87DpGF_rgRy0jOl7sSHp-KDxy4coU4-BalvTQeXA@z>
 
+Skips pinned version check of Bun introduced to mitigate the eMudhra
+cert issue. Nixpkgs unstable ships a newer version of Bun so the check
+fails.
 ---
- pkgs/by-name/ki/kilo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ki/kilo/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/ki/kilo/package.nix b/pkgs/by-name/ki/kilo/package.nix
-index b9830e59847e..228bb8005ba9 100644
+index 228bb8005ba9..528c7db32100 100644
 --- a/pkgs/by-name/ki/kilo/package.nix
 +++ b/pkgs/by-name/ki/kilo/package.nix
-@@ -17,13 +17,13 @@
+@@ -95,6 +95,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     substituteInPlace packages/opencode/script/build.ts \
+       --replace-fail 'await $`patchelf --set-interpreter ''${interpreter} dist/''${name}/bin/kilo`' \
+                      'await $`true`'
++
++    # Skip pinned Bun version check. May need to be changed if https://github.com/Kilo-Org/kilocode/pull/16539 gets merged.
++    substituteInPlace packages/opencode/script/build.ts \
++      --replace-warn 'if (Bun.revision !== KiloBun.pin.revision) {' \
++                     'if (false) {'
+   '';
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "kilo";
--  version = "7.8.27";
-+  version = "7.8.40";
- 
-   src = fetchFromGitHub {
-     owner = "Kilo-Org";
-     repo = "kilocode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xbCJNC8hLrX4lX+ECoTvdew7C+xONxhHVQdE6b3lxKM=";
-+    hash = "sha256-qEnWdW77ZzZy/2O2R/bFQNKAuSN6j73zC7/Buq2PmqE=";
-   };
- 
-   node_modules = stdenvNoCC.mkDerivation {
-@@ -70,7 +70,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-     dontFixup = true;
- 
--    outputHash = "sha256-Xhpd7CEUEzYm+A6oadupBflk1Lh72RGzAAxTPiiqcmE=";
-+    outputHash = "sha256-MKbMWpCK69dgTPz4pMDQ9SwBAkEBlJc+30ufrK73dhg=";
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
-   };
+   configurePhase = ''
