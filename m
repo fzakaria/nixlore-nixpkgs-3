@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Matteo Pacini" <m+github@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-nixos-26.11] grub2: add patch for CVE-2026-92728
-Date: Mon, 14 Dec 2026 10:48:55 +0000
-Message-ID: <602274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grub2: add patch for CVE-2026-92728
+Date: Mon, 14 Dec 2026 10:48:56 +0000
+Message-ID: <602274.patch.bc857f40759c@nixpkgs.nixlore.dev>
+In-Reply-To: <602274@nixpkgs.nixlore.dev>
+References: <602274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602274/commits/bc857f40759cfd813db1a6e3f21972ca45fa06f7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-nixos-26.11`, triggered by a label in #600231.
+https://nvd.nist.gov/vuln/detail/CVE-2026-92728
+https://gitlab.freedesktop.org/gnu-grub/grub/-/commit/9ed762f4d7d9b184dca478f7a16fc0c0eed501d0
+Fixes #599405
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit 67b5efb23cf0282514f1f9509487621795eb8957)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602274
-base-commit: 25f3e35e15de8d5db5423765ef55ce18381efa53
+ pkgs/by-name/gr/grub2/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/gr/grub2/package.nix b/pkgs/by-name/gr/grub2/package.nix
+index b6843569ccfa..604583aa14d4 100644
+--- a/pkgs/by-name/gr/grub2/package.nix
++++ b/pkgs/by-name/gr/grub2/package.nix
+@@ -168,6 +168,12 @@ stdenv.mkDerivation rec {
+         url = grubPatch "9922ed133c2c754ec9f37198da2b3e3e8a4fd5ff";
+         hash = "sha256-V2vffDxL/qQ14YN5scc3CFPBFBWvkh57dc5/hWd/6F4=";
+       })
++
++      (fetchpatch {
++        name = "CVE-2026-92728.patch";
++        url = grubPatch "9ed762f4d7d9b184dca478f7a16fc0c0eed501d0";
++        hash = "sha256-Afoc5ZILLnpvzWGR0SnprhP/ShfKL2hC25mWrcShaWc=";
++      })
+     ];
+ 
+   postPatch = ''
