@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.citus: 14.2.0 -> 14.4.1
+Subject: Re: [PATCH 0/1] proxyman: 26.3.0 -> 26.4.0
 Date: Mon, 14 Dec 2026 15:28:36 +0000
-Message-ID: <598857.merged.1797262116@nixpkgs.nixlore.dev>
-In-Reply-To: <598857@nixpkgs.nixlore.dev>
-References: <598857@nixpkgs.nixlore.dev>
+Message-ID: <601955.merged.1797262116@nixpkgs.nixlore.dev>
+In-Reply-To: <601955@nixpkgs.nixlore.dev>
+References: <601955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598857
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601955
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0971b006d9cc89550f9b96749e3884538150b3c.
+Merged into master as 26079cac8f17e2aa9061db904042a0448399f631.
