@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] litestream: 0.5.19 -> 0.5.20
-Date: Mon, 14 Dec 2026 16:35:21 +0000
-Message-ID: <602383.c7706297324@nixpkgs.nixlore.dev>
-In-Reply-To: <602383@nixpkgs.nixlore.dev>
-References: <602383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] headplane: allow freeformType in settings
+Date: Mon, 14 Dec 2026 16:35:34 +0000
+Message-ID: <555876.rc4916466235@nixpkgs.nixlore.dev>
+In-Reply-To: <555876.rc4899315551@nixpkgs.nixlore.dev>
+References: <555876@nixpkgs.nixlore.dev> <555876.rc4899315551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602383#issuecomment-7706297324
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555876#discussion_r4916466235
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8183
+ah, yes, apologies. I put on a follow-up
