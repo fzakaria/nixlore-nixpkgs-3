@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust Cross-Compiler doesn't build
-Date: Wed, 14 Oct 2026 14:36:39 +0000
-Message-ID: <68804.closed.1791988599@nixpkgs.nixlore.dev>
-In-Reply-To: <68804@nixpkgs.nixlore.dev>
-References: <68804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldap-manager: 1.9.0 -> 1.9.1
+Date: Mon, 14 Dec 2026 07:58:00 +0000
+Message-ID: <602220.merged.1797235080@nixpkgs.nixlore.dev>
+In-Reply-To: <602220@nixpkgs.nixlore.dev>
+References: <602220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68804
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602220
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as e1488a905d7907f4f93bae3a75dc8b5863e3fddc.
