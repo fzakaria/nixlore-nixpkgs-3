@@ -1,58 +1,64 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] proxsuite: 0.8.2 -> 0.8.4
-Date: Mon, 14 Dec 2026 23:35:03 +0000
-Message-ID: <602566@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] proxsuite: add testers.hasCmakeConfigModules
+Date: Mon, 14 Dec 2026 23:35:05 +0000
+Message-ID: <602566.patch.f2024c0144d0@nixpkgs.nixlore.dev>
+In-Reply-To: <602566@nixpkgs.nixlore.dev>
+References: <602566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602566/commits/f2024c0144d07333652ef00fd863cf77deccd1c7
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214233503.cM9RsvMolk3PTvRgUe_XIayRevLlv4rxTkWpisZG7Aw@z>
-
-Diff: https://github.com/simple-robotics/proxsuite/compare/v0.8.2...v0.8.4
-
-Changelog: https://github.com/Simple-Robotics/proxsuite/blob/v0.8.4/CHANGELOG.md
-
-the bot somehow failed this, not sure why: https://nixpkgs-update-logs.nixos.org/proxsuite/2026-12-14.log
-
-while here, add testers.hasCmakeConfigModules.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602566
-base-commit: 77a4d7c2bae12e5c5eab203393129af9c8c362d5
+ pkgs/by-name/pr/proxsuite/package.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pr/proxsuite/package.nix b/pkgs/by-name/pr/proxsuite/package.nix
+index 694c05b9e928..2b7bdf366d1c 100644
+--- a/pkgs/by-name/pr/proxsuite/package.nix
++++ b/pkgs/by-name/pr/proxsuite/package.nix
+@@ -22,7 +22,7 @@
+   # checkInputs
+   catch2_3,
+   matio,
+-
++  testers,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "proxsuite";
+@@ -36,8 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   outputs = [
+-    "doc"
+     "out"
++    "doc"
+   ];
+ 
+   cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
+@@ -91,7 +91,14 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = true;
+   pythonImportsCheck = [ "proxsuite" ];
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    updateScript = nix-update-script { };
++    tests = {
++      cmake-config = testers.hasCmakeConfigModules {
++        package = finalAttrs.finalPackage;
++      };
++    };
++  };
+ 
+   meta = {
+     changelog = "https://github.com/Simple-Robotics/proxsuite/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+@@ -100,5 +107,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [ nim65s ];
+     platforms = lib.platforms.unix ++ lib.platforms.windows;
++    cmakeConfigModules = [ "proxsuite" ];
+   };
+ })
