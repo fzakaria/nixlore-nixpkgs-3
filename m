@@ -1,43 +1,37 @@
-From: "dfjay" <dfjay@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svelte-language-server: 0.18.8 -> 0.19.1
-Date: Sun, 13 Dec 2026 12:00:23 +0000
-Message-ID: <601814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svelte-language-server: 0.18.8 -> 0.19.1
+Date: Mon, 14 Dec 2026 21:16:54 +0000
+Message-ID: <601814.c7714176525@nixpkgs.nixlore.dev>
+In-Reply-To: <601814@nixpkgs.nixlore.dev>
+References: <601814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601814
-X-GitHub-Login: dfjay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601814#issuecomment-7714176525
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213120023.tRlX_iGDHlt2wOvLC08aOm5dLxHU5VQJ_6lfp0VxLJc@z>
+Message-ID: <20261214211654.yXLgETTS37k6SrDprQQTxOuDkliuwyJfZo-g-M1gI54@z>
 
-Changelog: https://github.com/sveltejs/language-tools/releases/tag/svelte-language-server%400.19.0
-Changelog: https://github.com/sveltejs/language-tools/releases/tag/svelte-language-server%400.19.1
+## :white_check_mark: `nixpkgs-review` result
 
-The package builds successfully, but svelteserver fails at startup with: Cannot find module 'svelte/compiler'.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-Tested on aarch64-darwin with both Svelte 4 and 5 projects.
+Command: `nixpkgs-review pr 601814`
+Commit: [`805b83940a6ac80e8e439be435fedcc1d3289243`](https://github.com/NixOS/nixpkgs/commit/805b83940a6ac80e8e439be435fedcc1d3289243) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/805b83940a6ac80e8e439be435fedcc1d3289243..pull/601814/head))
+Merge: [`98ceaef98f077ca3fd033770dca0e0112f324467`](https://github.com/NixOS/nixpkgs/commit/98ceaef98f077ca3fd033770dca0e0112f324467)
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Triggered by @dfjay (41841630)
+Logs: https://github.com/dfjay/nixpkgs-review-gha/actions/runs/49394371900/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601814
-base-commit: 74c0a847f19c5ee611ef607db2bb680692362861
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- svelte-language-server
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- svelte-language-server
