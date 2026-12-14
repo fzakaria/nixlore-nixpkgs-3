@@ -1,100 +1,337 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "Polyfloyd" <floyd@polyfloyd.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] zitadel: 2.71.7 -> 4.22.0
-Date: Mon, 14 Dec 2026 23:16:02 +0000
-Message-ID: <602551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] zitadel: 2.71.7 -> 4.22.0 (#596648, #596646, #580843, #570425, #563479, #542115, #431585)
+Date: Mon, 14 Dec 2026 23:16:03 +0000
+Message-ID: <602551.patch.af8c10f71745@nixpkgs.nixlore.dev>
+In-Reply-To: <602551@nixpkgs.nixlore.dev>
+References: <602551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602551/commits/af8c10f71745f3c3110d774f4add5c58d6806af9
 X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214231602.cwhs-J4o0dS9fKr5OA3cbfDc75mdVf6Iv0O8eMvWJfM@z>
 
-Zitadel has a whole bag of vulnerabilities (#596648, #596646, #580843, #570425, #563479, #542115, #431585), some of which look really severe.
-
-Zitadel has a new UI which is referred to as `Login V2` and runs as a whole separate service. The old interface is still packaged and I included a default setting to keep using it. This way we can focus on the service itself on this PR. zitadel-login can come later.
-
-It also phones home telemetry now by default, I also disabled that as well.
-
-A patch (https://github.com/zitadel/zitadel/pull/13040) is included to facilitate upgrading from 2.71.x. It is not merged upstream but makes it possible to have a full upgrade path from the currently packaged version.
-
-Report of automated Testing by an LLM (x86_64-linux)
-#### Build
-  - `nix-build -A zitadel` succeeds, including the console and the generated protobuf code.
-  - `versionCheckHook`: `zitadel --version` prints `4.22.0`.
-  - `nixpkgs-review rev` on the package commit: 1 package built (`zitadel`), 0 failed. Nothing else depends on it. The module and release-notes commits change no packages.
-
-  #### Smoke test, fresh install
-  Throwaway PostgreSQL 17, `zitadel start-from-init --tlsMode disabled` with an admin user and a machine user with a PAT. Same test against 2.71.7 from `master` for comparison.
-
-  | Check | 2.71.7 | 4.22.0 |
-  |---|---|---|
-  | health, OIDC discovery | ✅ | ✅ |
-  | console page and main JS bundle | ✅ | ✅ |
-  | Login V1 page and CSS | ✅ | ✅ |
-  | OIDC `userinfo` with the PAT | ✅ | ✅ |
-  | v2 `UserService/ListUsers` (Connect) with the PAT | Not Found | ✅ both users |
-  | errors in the log | 0 | 0 |
-
-  #### Upgrade from 2.71.7
-  Database created with 2.71.7, then 4.22.0 started on it:
-  - Without the patch, setup fails at step 64 with `type eventstore.command2[] does not exist` (zitadel/zitadel#13039).
-  - With the patch (zitadel/zitadel#13040), setup completes with no errors. The existing PAT still works, the users are kept, the console loads, and the instance stays on Login V1.
-
-  #### Module defaults
-  - On a fresh 4.22.0 instance, an OIDC authorize request for the console client redirects to `/ui/v2/login/login` with upstream defaults, and to `/ui/login/login` with
-  `DefaultInstance.Features.LoginV2.Required: false`.
-  - Evaluated the module: both new settings default to `false`, and an explicit value overrides them. The generated `config.yaml` contains them, and 4.22.0 starts with exactly those values
-  with no errors.
-  - `ServicePing.Enabled: false` checked in the source only: zitadel then neither registers the report worker nor schedules the report job.
-  - The NixOS manual builds with the release-notes entry.
-
-  #### Not tested
-  - Darwin and aarch64.
-  - The module in a NixOS VM (it has no VM test).
-  - A full browser login.
-  - Upgrading a database that already ran step 64 (3.4.x and later 4.x).
-  - Login V2 with the separate app.
-
-I also did some manual testing by logging in and clicking around.
-
-Made with the help of an LLM.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602551
-base-commit: f35206379ec9d7a6e049248d1c005528988c74be
+ .../console-use-local-protobuf-plugins.patch  | 21 ------
+ pkgs/by-name/zi/zitadel/console.nix           | 70 ++++++++++++++----
+ pkgs/by-name/zi/zitadel/package.nix           | 73 +++++++++++--------
+ 3 files changed, 99 insertions(+), 65 deletions(-)
+ delete mode 100644 pkgs/by-name/zi/zitadel/console-use-local-protobuf-plugins.patch
+
+diff --git a/pkgs/by-name/zi/zitadel/console-use-local-protobuf-plugins.patch b/pkgs/by-name/zi/zitadel/console-use-local-protobuf-plugins.patch
+deleted file mode 100644
+index 4babb92b25f9..000000000000
+--- a/pkgs/by-name/zi/zitadel/console-use-local-protobuf-plugins.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff --git a/console/buf.gen.yaml b/console/buf.gen.yaml
+-index 1737c2ded..d6affa8bc 100644
+---- a/console/buf.gen.yaml
+-+++ b/console/buf.gen.yaml
+-@@ -3,12 +3,12 @@ version: v1
+- managed:
+-   enabled: true
+- plugins:
+--  - plugin: buf.build/protocolbuffers/js
+-+  - plugin: js
+-     out: src/app/proto/generated
+-     opt: import_style=commonjs,binary
+--  - plugin: buf.build/grpc/web
+-+  - plugin: grpc-web
+-     out: src/app/proto/generated
+-     opt: import_style=typescript,mode=grpcweb
+--  - plugin: buf.build/grpc-ecosystem/openapiv2
+-+  - plugin: openapiv2
+-     out: src/app/proto/generated
+-     opt: allow_delete_body
+-\ No newline at end of file
+diff --git a/pkgs/by-name/zi/zitadel/console.nix b/pkgs/by-name/zi/zitadel/console.nix
+index 46b62a41c40e..083bb7642880 100644
+--- a/pkgs/by-name/zi/zitadel/console.nix
++++ b/pkgs/by-name/zi/zitadel/console.nix
+@@ -6,17 +6,21 @@
+ 
+ {
+   stdenv,
+-  fetchYarnDeps,
+-  yarnConfigHook,
+-  yarnBuildHook,
++  fetchPnpmDeps,
++  pnpmConfigHook,
++  pnpm_10,
+   nodejs,
+ 
+   grpc-gateway,
++  protoc-gen-es,
+   protoc-gen-grpc-web,
+   protoc-gen-js,
+ }:
+ 
+ let
++  pnpm = pnpm_10;
++
++  # Generated code for the API v1 endpoints, used by the console directly.
+   protobufGenerated = generateProtobufCode {
+     pname = "zitadel-console";
+     inherit version;
+@@ -28,35 +32,71 @@ let
+     workDir = "console";
+     bufArgs = "../proto --include-imports --include-wkt";
+     outputPath = "src/app/proto";
+-    hash = "sha256-UzmwUUYg0my3noAQNtlUEBQ+K6GVnBSkWj4CzoaoLKw=";
++    hash = "sha256-rKUvvJU/edaAtlTGYD11YXZ+//0f6BEeyUHNbZ8aZFI=";
++  };
++
++  # Generated code for the @zitadel/proto workspace package, used by the
++  # console through @zitadel/client.
++  protobufGeneratedEs = generateProtobufCode {
++    pname = "zitadel-proto-es";
++    inherit version;
++    nativeBuildInputs = [ protoc-gen-es ];
++    workDir = "packages/zitadel-proto";
++    bufArgs = "../../proto";
++    installPhase = ''
++      mkdir $out
++      cp -r cjs es types $out
++    '';
++    hash = "sha256-wqi93eg0rG01kvKV84XeZ7og+L74NTHpLsw7bw47LwY=";
+   };
+ in
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "zitadel-console";
+   inherit version;
+ 
+   src = zitadelRepo;
+ 
+-  sourceRoot = "${zitadelRepo.name}/console";
++  pnpmWorkspaces = [ "@zitadel/console..." ];
+ 
+-  offlineCache = fetchYarnDeps {
+-    yarnLock = "${zitadelRepo}/console/yarn.lock";
+-    hash = "sha256-ekgLd5DTOBZWuT63QnTjx40ZYvLKZh+FXCn+h5vj9qQ=";
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      pnpmWorkspaces
++      ;
++    inherit pnpm;
++    fetcherVersion = 3;
++    hash = "sha256-HD7xb5P1Kii79SCLsGBYuJVV1zG9AEBuVML4ytvWt4k=";
+   };
+ 
+   nativeBuildInputs = [
+-    yarnConfigHook
+-    yarnBuildHook
+     nodejs
++    pnpm
++    pnpmConfigHook
+   ];
+ 
+-  preBuild = ''
+-    cp -r ${protobufGenerated} src/app/proto
++  env = {
++    CI = true;
++    NG_CLI_ANALYTICS = "false";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++
++    cp -r ${protobufGenerated} console/src/app/proto
++    cp -r ${protobufGeneratedEs}/* packages/zitadel-proto/
++    chmod -R u+w console/src/app/proto packages/zitadel-proto
++
++    pnpm --filter @zitadel/client build
++    pnpm --filter @zitadel/console build
++
++    runHook postBuild
+   '';
+ 
+   installPhase = ''
+     runHook preInstall
+-    cp -r dist/console "$out"
++    cp -r console/dist/console "$out"
+     runHook postInstall
+   '';
+-}
++})
+diff --git a/pkgs/by-name/zi/zitadel/package.nix b/pkgs/by-name/zi/zitadel/package.nix
+index 0caeffbb724c..493e2a1e7e22 100644
+--- a/pkgs/by-name/zi/zitadel/package.nix
++++ b/pkgs/by-name/zi/zitadel/package.nix
+@@ -3,27 +3,30 @@
+   buildGoModule,
+   callPackage,
+   fetchFromGitHub,
++  fetchpatch2,
+   lib,
+ 
+   buf,
+   cacert,
+   grpc-gateway,
++  protoc-gen-connect-go,
+   protoc-gen-go,
+   protoc-gen-go-grpc,
+   protoc-gen-validate,
+   sass,
+   statik,
++  versionCheckHook,
+ }:
+ 
+ let
+-  version = "2.71.7";
++  version = "4.22.0";
+   zitadelRepo = fetchFromGitHub {
+     owner = "zitadel";
+     repo = "zitadel";
+-    rev = "v${version}";
+-    hash = "sha256-0ZOiwJ/ehDBkbd7iTTyVJzLj6Etph5/oxrDrck30ZL8=";
++    tag = "v${version}";
++    hash = "sha256-NaXwu+s+X1WpIKbQAtbizyA1rMEpJ2BPJs2KGn5kvo4=";
+   };
+-  goModulesHash = "sha256-iZCjHSpQ7Gy41Dd4svRLbyEh1N8VE8U0uCOlN9rfJQU=";
++  goModulesHash = "sha256-I06cv6p8YkEiYEAVUS+Ad6LBL7YQNiHsbg3DwDNY5vY=";
+ 
+   buildZitadelProtocGen =
+     name:
+@@ -59,7 +62,10 @@ let
+       nativeBuildInputs ? [ ],
+       bufArgs ? "",
+       workDir ? ".",
+-      outputPath,
++      outputPath ? null,
++      installPhase ? ''
++        cp -r ${outputPath} $out
++      '',
+       hash,
+     }:
+     stdenv.mkDerivation {
+@@ -67,7 +73,6 @@ let
+       inherit version;
+ 
+       src = zitadelRepo;
+-      patches = [ ./console-use-local-protobuf-plugins.patch ];
+ 
+       nativeBuildInputs = nativeBuildInputs ++ [
+         buf
+@@ -79,9 +84,7 @@ let
+         HOME=$TMPDIR buf generate ${bufArgs}
+       '';
+ 
+-      installPhase = ''
+-        cp -r ${outputPath} $out
+-      '';
++      inherit installPhase;
+ 
+       outputHashMode = "recursive";
+       outputHashAlgo = "sha256";
+@@ -94,13 +97,14 @@ let
+     nativeBuildInputs = [
+       grpc-gateway
+       protoc-gen-authoption
++      protoc-gen-connect-go
+       protoc-gen-go
+       protoc-gen-go-grpc
+       protoc-gen-validate
+       protoc-gen-zitadel
+     ];
+     outputPath = ".artifacts";
+-    hash = "sha256-rc5A2bQ2iWkybprQ7IWsQ/LLAQxPqhlxzVvPn8Ec56E=";
++    hash = "sha256-zmPiMOg+WXzIC1gmaeFZjOSk+hLgNiLrNPF5GxNCZGw=";
+   };
+ in
+ buildGoModule rec {
+@@ -109,6 +113,17 @@ buildGoModule rec {
+ 
+   src = zitadelRepo;
+ 
++  patches = [
++    # Fix setup of databases created by 2.71.x, which fails at step 64 with
++    # "type eventstore.command2[] does not exist".
++    # https://github.com/zitadel/zitadel/issues/13039
++    (fetchpatch2 {
++      name = "zitadel-setup-create-command2-type.patch";
++      url = "https://github.com/zitadel/zitadel/commit/c4ac8a10324a6f4fcbaaf44b5aa4c97ceb2411df.patch?full_index=1";
++      hash = "sha256-/ptaQgaCIVElv1xpEjd+HEr761FtnV9mheNW+mnqyZU=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     sass
+     statik
+@@ -116,10 +131,16 @@ buildGoModule rec {
+ 
+   proxyVendor = true;
+   vendorHash = goModulesHash;
++  subPackages = [ "." ];
+   ldflags = [ "-X 'github.com/zitadel/zitadel/cmd/build.version=${version}'" ];
+ 
+   # Adapted from Makefile in repo, with dependency fetching and protobuf codegen
+   # bits removed
++  postPatch = ''
++    substituteInPlace internal/api/ui/login/static/resources/generate.go \
++      --replace-fail "go:generate pnpm sass" "go:generate sass"
++  '';
++
+   preBuild = ''
+     mkdir -p pkg/grpc
+     cp -r ${protobufGenerated}/grpc/github.com/zitadel/zitadel/pkg/grpc/* pkg/grpc
+@@ -131,8 +152,8 @@ buildGoModule rec {
+     go generate internal/notification/statik/generate.go
+     go generate internal/statik/generate.go
+ 
+-    mkdir -p docs/apis/assets
+-    go run internal/api/assets/generator/asset_generator.go -directory=internal/api/assets/generator/ -assets=docs/apis/assets/assets.md
++    mkdir -p apps/docs/content/apis/assets
++    go run internal/api/assets/generator/asset_generator.go -directory=internal/api/assets/generator/ -assets=apps/docs/content/apis/assets/assets.mdx
+ 
+     cp -r ${passthru.console}/* internal/api/ui/console/static
+   '';
+@@ -144,6 +165,9 @@ buildGoModule rec {
+     install -Dm755 $GOPATH/bin/zitadel $out/bin/
+   '';
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
+   passthru = {
+     console = callPackage (import ./console.nix {
+       inherit generateProtobufCode version zitadelRepo;
+@@ -155,24 +179,15 @@ buildGoModule rec {
+     homepage = "https://zitadel.com/";
+     downloadPage = "https://github.com/zitadel/zitadel/releases";
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+-    license = lib.licenses.asl20;
++    license = [
++      lib.licenses.agpl3Only
++      # apps/docs, proto
++      lib.licenses.asl20
++      # packages/zitadel-client, packages/zitadel-proto (bundled into the console)
++      lib.licenses.mit
++    ];
+     sourceProvenance = [ lib.sourceTypes.fromSource ];
+     maintainers = [ lib.maintainers.nrabulinski ];
+-    knownVulnerabilities = [
+-      "CVE-2026-27840: truncated opaque tokens are still valid"
+-      "CVE-2026-27945: potential SSRF via Actions"
+-      "CVE-2026-27946: users can self-verify email/phone via UpdateHumanUser API"
+-      "CVE-2026-33132: missing enforcement of organization scopes"
+-      "CVE-2026-54693: users can self-verify email/phone via API"
+-      "CVE-2026-55669: missing token audience (aud) validation in JWT IdP provider"
+-      "CVE-2026-55670: cross-tenant user leakage via recycled identifiers"
+-      "CVE-2026-55672: missing client_id binding in OIDC code exchange and refresh token flows"
+-      "CVE-2026-56664: missing token lifecycle (exp and iat) validation in JWT IdP provider"
+-      "CVE-2026-56666: email auto-linking does not check IdP-side email verification"
+-      "CVE-2026-56668: unauthorized token privilege escalation in OAuth2 token exchange"
+-      "CVE-2026-76081: improper role revocation on granted projects during multiple role deletions"
+-      "CVE-2026-105214: SSRF via organization domain HTTP verification"
+-      "CVE-2026-105215: account pre-hijacking via forged external IdP callback"
+-    ];
++    mainProgram = "zitadel";
+   };
+ }
