@@ -1,28 +1,27 @@
-From: "benmccann" <benmccann@users.noreply.github.com>
+From: "joe-saronic" <joe-saronic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.{mcap,mcap-protobuf-support}: init
-Date: Mon, 14 Dec 2026 17:35:45 +0000
-Message-ID: <560364.rc4917362878@nixpkgs.nixlore.dev>
-In-Reply-To: <560364.patch.c5583aed6b23@nixpkgs.nixlore.dev>
-References: <560364@nixpkgs.nixlore.dev> <560364.patch.c5583aed6b23@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 20:34:33 +0000
+Message-ID: <560364.rc4919818876@nixpkgs.nixlore.dev>
+In-Reply-To: <560364.rc4917209342@nixpkgs.nixlore.dev>
+References: <560364@nixpkgs.nixlore.dev> <560364.rc4917209342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364#discussion_r4917362878
-X-GitHub-Login: benmccann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364#discussion_r4919818876
+X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214173545.T5vK1Ja08SKIrSieejjkcPLU5CYwYOka8zMEE0dNYto@z>
 
-> diff --git a/pkgs/development/python-modules/mcap/default.nix b/pkgs/development/python-modules/mcap/default.nix
-> @@ -0,0 +1,75 @@
+> diff --git a/pkgs/development/python-modules/mcap-protobuf-support/default.nix b/pkgs/development/python-modules/mcap-protobuf-support/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +  ];
+> +  protobuf,
+> +  pytestCheckHook,
+> +  setuptools,
+> +}:
 > +
-> +  pythonImportsCheck = [ "mcap" ];
-> +
-> +  passthru.tests = {
-> +    # the whole suite, with the fixtures placed where the tests expect them
-> +    # relative to their monorepo home at python/mcap/tests
-> +    full = finalAttrs.finalPackage.overrideAttrs (old: {
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "mcap-protobuf-support";
+> +  version = "0.5.4";
 
- passthru.tests.full builds with the same name as the package (python3.14-mcap-1.4.0), which makes nixpkgs-review output confusing. Give it a distinct name.
+Updated
