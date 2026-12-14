@@ -1,29 +1,56 @@
-From: "mtul0729" <mtul0729@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherpa-onnx: 1.13.8 -> 2.0.4
-Date: Mon, 14 Dec 2026 08:13:30 +0000
-Message-ID: <594460.rc4909951808@nixpkgs.nixlore.dev>
-In-Reply-To: <594460.rc4900773699@nixpkgs.nixlore.dev>
-References: <594460@nixpkgs.nixlore.dev> <594460.rc4900773699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trimmomatic: 0.40 -> 0.42
+Date: Mon, 14 Dec 2026 08:12:40 +0000
+Message-ID: <602234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594460#discussion_r4909951808
-X-GitHub-Login: mtul0729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602234
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214081240.SXWD0xyp-1uA7zhrjMFQDBfXOAqpfXecnkpdQg8dLFE@z>
 
-> diff --git a/pkgs/by-name/sh/sherpa-onnx/package.nix b/pkgs/by-name/sh/sherpa-onnx/package.nix
-> @@ -30,59 +30,59 @@ let
-> [...]
-> -        hash = "sha256-3bolvTXpxsdbxwbBJgAbjOjghNQO83BQ5qppY+g264s=";
-> +        url = "https://github.com/k2-fsa/kaldi-decoder/archive/refs/tags/v0.6.5.tar.gz";
-> +        hash = "sha256-Bf9LA1Drbhj2cNDHiQOzxdq0NuQyHf/ZDvFPJuptfIU=";
->        };
->      }
->      {
-> -      name = "piper-phonemize-f3ff95afc03640bc1399e113e83361192a2fafb4.zip";
-> +      name = "utf8proc-2.12.0.tar.gz";
+The last maven update we did in https://github.com/NixOS/nixpkgs/pull/592019 left
+trimmomatic with an outdated mvnHash. This was because build for version 0.40 failed
+due to a dependency no longer being available in one of the remote repositories.
+This PR updates trimmomatic to the latest version 0.42, which also requires building
+it with JDK 25.
 
-Done in 2605b86. `utf8proc` is now a package input, its source is passed through `FETCHCONTENT_SOURCE_DIR_UTF8PROC`, and the extra `fetchurl` entry is gone. nixpkgs' utf8proc is 2.12.0, the same version upstream pins. On the fork branch the cache list is generated, and the generator skips every dependency named by a `FETCHCONTENT_SOURCE_DIR_*` flag, so a future update will not re-add the tarball. nixpkgs-review is green on 2605b86.
+## Things done
 
-Prepared with Codex CLI 0.174.0 (model auto/deepseek-v4.1-flash); reviewed before submission.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602234
+base-commit: f1507a4cee1209339b00652cf7fd52c626eb4550
