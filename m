@@ -1,59 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aurralPlugins.metadata: 0.2.0 -> 0.2.1
-Date: Mon, 14 Dec 2026 10:56:15 +0000
-Message-ID: <602277.patch.3b92ea43ce27@nixpkgs.nixlore.dev>
-In-Reply-To: <602277@nixpkgs.nixlore.dev>
-References: <602277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.waveform: 1.8.1 -> 1.9.1
+Date: Mon, 14 Dec 2026 10:56:41 +0000
+Message-ID: <602196.c7696259421@nixpkgs.nixlore.dev>
+In-Reply-To: <602196@nixpkgs.nixlore.dev>
+References: <602196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602277/commits/3b92ea43ce2775fc93450a19fc02a45ba3e9de57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602196#issuecomment-7696259421
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/aurral/plugins.json | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/au/aurral/plugins.json b/pkgs/by-name/au/aurral/plugins.json
-index 63120b6bbbfa..ef31a9629cc4 100644
---- a/pkgs/by-name/au/aurral/plugins.json
-+++ b/pkgs/by-name/au/aurral/plugins.json
-@@ -1,17 +1,32 @@
- {
--  "tag": "2026-11-20",
--  "hash": "sha256-lWLLecrk9nvtW3yTEPeFULn2DGUnHFJDsFin3RXDR4s=",
-+  "tag": "2026-12-13",
-+  "hash": "sha256-2tpyqTwKv1HHP90LDJc+Bhpvmtp4kxsGpCRkBWVDeIo=",
-   "plugins": {
-+    "deezer": {
-+      "name": "Deezer playlists",
-+      "version": "0.1.0",
-+      "description": "Import public Deezer playlists and keep them in sync."
-+    },
-     "lidarr": {
-       "name": "Lidarr",
--      "version": "0.3.0",
-+      "version": "0.4.1",
-       "description": "Downloads albums through Lidarr. Lidarr grabs and files each album in its own folder, and Aurral plays it from there."
-     },
-     "metadata": {
-       "name": "Metadata",
--      "version": "0.2.0",
-+      "version": "0.2.1",
-       "description": "Finishes the tags on new downloads and on albums you choose: embeds the cover, saves lyrics, adds release details from MusicBrainz, cleans out junk tags, and adds ReplayGain."
-     },
-+    "news": {
-+      "name": "Artist news",
-+      "version": "0.1.0",
-+      "description": "Find recent stories about a Library artist from music publications or your own RSS and Atom feeds."
-+    },
-+    "organizer": {
-+      "name": "Organizer",
-+      "version": "0.1.0",
-+      "description": "Moves finished downloads out of the Library folder into a folder of your own, named the way you name your music."
-+    },
-     "road-trip": {
-       "name": "Road Trip",
-       "version": "0.2.1",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 602196`
+Commit: [`05fb1e17ce1830dde3d88218579aea9b0dffa334`](https://github.com/NixOS/nixpkgs/commit/05fb1e17ce1830dde3d88218579aea9b0dffa334) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/05fb1e17ce1830dde3d88218579aea9b0dffa334..pull/602196/head))
+Merge: [`179f5188cbe2a275193b5f0be8b8b1c18dabd8ee`](https://github.com/NixOS/nixpkgs/commit/179f5188cbe2a275193b5f0be8b8b1c18dabd8ee)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/49269501794/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- obs-studio-plugins.waveform
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- obs-studio-plugins.waveform
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
