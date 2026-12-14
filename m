@@ -1,15 +1,15 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skills: 1.10.1 -> 1.11.0
-Date: Mon, 14 Dec 2026 14:42:21 +0000
-Message-ID: <602304.c7702784060@nixpkgs.nixlore.dev>
-In-Reply-To: <602304@nixpkgs.nixlore.dev>
-References: <602304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quiver-launcher-unwrapped: 4.2.1 -> 4.3.0
+Date: Mon, 14 Dec 2026 14:43:18 +0000
+Message-ID: <601878.merged.1797259398@nixpkgs.nixlore.dev>
+In-Reply-To: <601878@nixpkgs.nixlore.dev>
+References: <601878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602304#issuecomment-7702784060
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601878
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 2730df3c43219b4e2c563443fb7a39a5d5ee6c7c.
