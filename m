@@ -1,90 +1,72 @@
 From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] cameractrl: init at 1.0
-Date: Mon, 14 Dec 2026 21:29:00 +0000
-Message-ID: <602501.patch.a58f5e9a0678@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] stevia: download source from sources.phosh.mobi
+Date: Mon, 14 Dec 2026 21:29:01 +0000
+Message-ID: <602501.patch.468c55c95d4a@nixpkgs.nixlore.dev>
 In-Reply-To: <602501@nixpkgs.nixlore.dev>
 References: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/a58f5e9a0678783ea9601625df0ba8d6056b842f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/468c55c95d4a5edfa0fb9316cdc3558866d26f5a
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214212900.41v1Uz8U4mZJmwX-bEdEMny4CqEfmWX9Flzypjb7RFc@z>
+Message-ID: <20261214212901.yogh6lKfGbgDYalDomfZ6cmdlvCSYQSoBezPzZC-6mI@z>
 
 Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
- pkgs/by-name/ca/cameractrl/package.nix | 63 ++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/ca/cameractrl/package.nix
+ pkgs/by-name/st/stevia/package.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cameractrl/package.nix b/pkgs/by-name/ca/cameractrl/package.nix
-new file mode 100644
-index 000000000000..d4efbb757535
---- /dev/null
-+++ b/pkgs/by-name/ca/cameractrl/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  wrapGAppsHook4,
-+  appstream,
-+  blueprint-compiler,
-+  desktop-file-utils,
-+  gettext,
-+  glib,
-+  gtk4,
-+  gtk4-layer-shell,
-+  libadwaita,
-+  libgudev,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  vala,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "cameractrl";
-+  version = "1.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "NekoCWD";
-+    repo = "cameractrl";
-+    tag = finalAttrs.version;
-+    hash = "sha256-a+r4zmTMbBrhAB3WRHHXk1iz4ER/DNvH7XeDxxXbryI=";
+diff --git a/pkgs/by-name/st/stevia/package.nix b/pkgs/by-name/st/stevia/package.nix
+index e68b765e2543..5c599cfe5a7a 100644
+--- a/pkgs/by-name/st/stevia/package.nix
++++ b/pkgs/by-name/st/stevia/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchFromGitLab,
++  fetchurl,
+   meson,
+   ninja,
+   pkg-config,
+@@ -24,21 +24,16 @@
+   libhandy,
+   libxkbcommon,
+   systemdLibs,
+-  nix-update-script,
++  directoryListingUpdater,
+   dconf,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "stevia";
+   version = "0.59.0";
+ 
+-  src = fetchFromGitLab {
+-    domain = "gitlab.gnome.org";
+-    owner = "World/Phosh";
+-    repo = "stevia";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-/yaXYxAQvpaoJqoMI2kP0VnonUpogz4D+eQ7jWAa3gQ=";
+-    # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
+-    forceFetchGit = true;
++  src = fetchurl {
++    url = "https://sources.phosh.mobi/releases/phosh-osk-stevia/phosh-osk-stevia-${finalAttrs.version}.tar.xz";
++    hash = "sha256-l/nUAgG6dY9O9s6mnjb+fJvef7lCukMeLNHWRAxkY48=";
+   };
+ 
+   mesonFlags = [
+@@ -82,7 +77,11 @@ stdenv.mkDerivation (finalAttrs: {
+     dconf
+   ];
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    updateScript = directoryListingUpdater {
++      pname = "phosh-osk-stevia";
++    };
 +  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    appstream
-+    blueprint-compiler
-+    desktop-file-utils
-+    gettext
-+    glib
-+    gtk4
-+    meson
-+    ninja
-+    pkg-config
-+    vala
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    gtk4
-+    gtk4-layer-shell
-+    libadwaita
-+    libgudev
-+  ];
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Manual focus control overlay for Phosh";
-+    homepage = "https://gitlab.com/NekoCWD/cameractrl";
-+    license = with lib.licenses; [ gpl3Plus ];
-+    maintainers = with lib.maintainers; [ ungeskriptet ];
-+    mainProgram = "cameractrl";
-+  };
-+})
+ 
+   meta = {
+     description = "User friendly on screen keyboard for Phosh";
