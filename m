@@ -1,68 +1,56 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "Letgamer" <alexstephan005@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] webkitgtk_{4_1,6_0}: remove unused gnutls, add glib-network
-Date: Mon, 14 Dec 2026 16:45:58 +0000
-Message-ID: <602390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] chromium: remove unused libgcrypt dependency
+Date: Mon, 14 Dec 2026 16:45:59 +0000
+Message-ID: <602390.patch.1c7a6f1d40d8@nixpkgs.nixlore.dev>
+In-Reply-To: <602390@nixpkgs.nixlore.dev>
+References: <602390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602390/commits/1c7a6f1d40d8ff6cfe1238850216c16f064e841b
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-webkitgtk currently has gnutls as a direct dependency although I couldn't find any gnutls function call in the webkitgtk source code.
-
-I also stumble onto the following blogpost:
-https://blogs.gnome.org/mcatanzaro/2018/11/11/the-gnome-and-webkitgtk-networking-stack/
-
-> So if you’re using desktop Linux and point WebKitGTK+ at an HTTPS address, then GLib is going to load a GIO extension point called glib-networking, which implements all of GIO’s TLS APIs — notably GTlsConnection and GTlsCertificate — using GnuTLS.
-
-Currently webkitgtk uses glib-networking via the following chain:
-```
-webkitgtk
-  └── buildInputs
-        └── geoclue2
-              └── propagatedBuildInputs
-                    └── glib-networking
-```
-and the GIO_EXTRA_MODULES is set automatically via the wrap-gapps-hook.
-
-So we can add glib-networking and wrapGAppsNoGuiHook to the webkitgtk package to make the dependency more explicit
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+The libgcrypt library is nolonger used in chromium. This upstream issue confirms that it is not used anymore: https://issues.chromium.org/issues/40090583.
+CUPS also doesn't use libgcrypt anymore: https://github.com/OpenPrinting/cups/commit/0728c89bcf3d3f32f588aaa645eac3cfbc7e02e2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602390
-base-commit: d8d30bf83094caf0d02edfd9fa5a214705007b4c
+ .../networking/browsers/chromium/common.nix           | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index f4312e715e2c..eb14bacaf473 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -102,7 +102,6 @@
+   ungoogled ? false,
+   ungoogled-chromium,
+   # Optional dependencies:
+-  libgcrypt ? null, # cupsSupport
+   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
+   systemdLibs,
+ }:
+@@ -564,10 +563,7 @@ let
+       libevdev
+     ]
+     ++ lib.optional systemdSupport systemdLibs
+-    ++ lib.optionals cupsSupport [
+-      libgcrypt
+-      cups
+-    ]
++    ++ lib.optional cupsSupport cups
+     ++ [
+       libpulseaudio
+     ];
+@@ -626,10 +622,7 @@ let
+       libevdev
+     ]
+     ++ lib.optional systemdSupport systemdLibs
+-    ++ lib.optionals cupsSupport [
+-      libgcrypt
+-      cups
+-    ]
++    ++ lib.optional cupsSupport cups
+     ++ [
+       libpulseaudio
+     ];
