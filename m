@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stevenblack-blocklist: 3.16.135 -> 3.16.137
-Date: Mon, 14 Dec 2026 11:54:11 +0000
-Message-ID: <602294.patch.4728a4629d57@nixpkgs.nixlore.dev>
-In-Reply-To: <602294@nixpkgs.nixlore.dev>
-References: <602294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse-lts: 26.8.53.10-lts -> 26.8.64.6-lts
+Date: Mon, 14 Dec 2026 11:54:18 +0000
+Message-ID: <602166.c7697894121@nixpkgs.nixlore.dev>
+In-Reply-To: <602166@nixpkgs.nixlore.dev>
+References: <602166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602294/commits/4728a4629d57156abcb3c93f46263364eafd1a63
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602166#issuecomment-7697894121
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stevenblack-blocklist/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@thevar1able wants to merge this PR.
 
-diff --git a/pkgs/by-name/st/stevenblack-blocklist/package.nix b/pkgs/by-name/st/stevenblack-blocklist/package.nix
-index 5f45b2123361..5275f7e04d1f 100644
---- a/pkgs/by-name/st/stevenblack-blocklist/package.nix
-+++ b/pkgs/by-name/st/stevenblack-blocklist/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "stevenblack-blocklist";
--  version = "3.16.135";
-+  version = "3.16.137";
- 
-   src = fetchFromGitHub {
-     owner = "StevenBlack";
-     repo = "hosts";
-     tag = finalAttrs.version;
--    hash = "sha256-l/0dd1xg2hvfuDTlDADTnvsrXa3W9T9NZFAUM53H2r4=";
-+    hash = "sha256-AskZpshhBtBwjvoHO3nj2y+ErX2qiM/ASfJP/u8ycTQ=";
-   };
- 
-   outputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: thevar1able is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: thevar1able is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
