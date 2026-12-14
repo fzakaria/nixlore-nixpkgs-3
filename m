@@ -1,15 +1,17 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "ETCaton" <ETCaton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: 0.1.66 -> 0.1.68
-Date: Mon, 14 Dec 2026 11:54:35 +0000
-Message-ID: <602291.c7697901336@nixpkgs.nixlore.dev>
-In-Reply-To: <602291@nixpkgs.nixlore.dev>
-References: <602291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] isabelle: 2025-2 -> 2026
+Date: Mon, 14 Dec 2026 11:55:09 +0000
+Message-ID: <596822.c7697915473@nixpkgs.nixlore.dev>
+In-Reply-To: <596822@nixpkgs.nixlore.dev>
+References: <596822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602291#issuecomment-7697901336
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596822#issuecomment-7697915473
+X-GitHub-Login: ETCaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+All good; I picked it up only because we needed to fix the cvc5 anyway and I thought two birds one stone.
+
+Then I was left with a stone but only one bird leftover after #598546
