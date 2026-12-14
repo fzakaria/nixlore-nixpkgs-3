@@ -1,54 +1,228 @@
-From: "m1m3-50" <m1m3-50@users.noreply.github.com>
+From: "Aleksander Zien" <Aleks@nderZien.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nimbra: init at 0.1.70
-Date: Mon, 14 Dec 2026 13:30:54 +0000
-Message-ID: <602322@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nimbra: init at 0.1.70
+Date: Mon, 14 Dec 2026 13:30:56 +0000
+Message-ID: <602322.patch.fade373aecf7@nixpkgs.nixlore.dev>
+In-Reply-To: <602322@nixpkgs.nixlore.dev>
+References: <602322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602322/commits/fade373aecf7438dcbb2745dc50d2eb27cbe2137
 X-GitHub-Login: m1m3-50
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214133054.PH8YnpxUEwvcH2Za38UWuHOWxeScMQUvwruhkTTih7Y@z>
-
-Adding [Nimbra](https://github.com/nimbra-mail/desktop).
-
-Blazing fast mail. No bloat. A native email client written in Rust.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602322
-base-commit: dd3a0b53abd9e4269845a7c130defa7e3610561f
+ pkgs/by-name/ni/nimbra/package.nix | 203 +++++++++++++++++++++++++++++
+ 1 file changed, 203 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nimbra/package.nix
+
+diff --git a/pkgs/by-name/ni/nimbra/package.nix b/pkgs/by-name/ni/nimbra/package.nix
+new file mode 100644
+index 000000000000..36c941fc6ba9
+--- /dev/null
++++ b/pkgs/by-name/ni/nimbra/package.nix
+@@ -0,0 +1,203 @@
++{
++  lib,
++  stdenv,
++  rustPackages_1_100,
++  fetchFromGitHub,
++  fetchurl,
++  git,
++  pkg-config,
++  aws-lc,
++  cairo,
++  fontconfig,
++  freetype,
++  gdk-pixbuf,
++  glib,
++  gtk3,
++  libGL,
++  libsoup_3,
++  libx11,
++  libxcursor,
++  libxi,
++  libxkbcommon,
++  libxrandr,
++  mesa,
++  openssl,
++  pango,
++  sqlcipher,
++  tzdata,
++  vulkan-loader,
++  webkitgtk_4_1,
++  wayland,
++}:
++
++let
++  # Cargo.toml pins `rust-version = "1.100"`, one minor release ahead of the default
++  # `rustc` in nixpkgs, so build with the Rust 1.100 toolchain rather than forcing the
++  # build through with `--ignore-rust-version`.
++  inherit (rustPackages_1_100) rustPlatform;
++
++  version = "0.1.70";
++  gpuiVersion = "0.3.0";
++
++  # `[patch.crates-io]` in Cargo.toml points at `third_party/gpui/<crate>`, which is not in
++  # the release tarball: upstream makes it in scripts/gpui-patch.sh from the published GPUI
++  # crates plus patches/gpui.patch. Do the same here, so that the path dependencies (and
++  # therefore `cargoDeps`) see the patched crates. The hashes are the crates.io checksums
++  # gpui-patch.sh verifies.
++  # On version update, re-check `gpuiVersion` and these six crate hashes against upstream's
++  # scripts/gpui-patch.sh.
++  gpuiCrateHashes = {
++    gpui = "sha256-ksiSFijjmCE4BIo/dZ0VYECkQMopnJmXeoRy5MMRA1w=";
++    gpui_platform_apple = "sha256-QMZuXHYe3UcK8ABrKAZnFlvGYHZ+S68fQm7tYxXufFI=";
++    gpui_platform_linux = "sha256-Zh8d28Pdd48IP0vf/JMd/BOtAsbUwba0NMS4XbzxL1E=";
++    gpui_platform_macos = "sha256-yCSurbfXGNZAfHy2GRKESonpSAhUGURrZBr3N2V9Ov0=";
++    gpui_platform_windows = "sha256-lSh6ioQUZ5f3gqNB+rtZZQy0M8skxbAnEUBsOlswtwA=";
++    gpui_renderer_d3d11 = "sha256-RdF3qbtRss6OxAIJuJvuRj2VceTLaERUbuhFVRLgdEc=";
++  };
++
++  patchedSrc = stdenv.mkDerivation {
++    pname = "nimbra-source";
++    inherit version;
++
++    src = fetchFromGitHub {
++      owner = "nimbra-mail";
++      repo = "desktop";
++      tag = "v${version}";
++      hash = "sha256-q4dawddlVP0nEhjjiF2CUFQExLmXwaVklviYsPiK8U8=";
++    };
++
++    nativeBuildInputs = [ git ];
++
++    dontUnpack = true;
++    # The tree holds upstream's scripts, whose shebangs must stay as they are: patching them
++    # would make this fixed-output derivation reference the store.
++    dontFixup = true;
++
++    outputHashMode = "recursive";
++    outputHash = "sha256-sO1XbAW+L0wbcvJNkbuX4QpPGmY5n1dFqv7qMcQTAQU=";
++
++    buildPhase = ''
++      runHook preBuild
++
++      cp -r --no-preserve=mode,ownership $src source
++      mkdir -p source/third_party/gpui
++      unpack_gpui_crate() {
++        tar -xzf "$1" -C source/third_party/gpui
++        mv "source/third_party/gpui/$2-${gpuiVersion}" "source/third_party/gpui/$2"
++        rm -f "source/third_party/gpui/$2/.cargo_vcs_info.json"
++      }
++      ${lib.concatStringsSep "\n" (
++        lib.mapAttrsToList (
++          name: hash:
++          "unpack_gpui_crate ${
++            fetchurl {
++              url = "https://static.crates.io/crates/${name}/${name}-${gpuiVersion}.crate";
++              inherit hash;
++            }
++          } ${name}"
++        ) gpuiCrateHashes
++      )}
++
++      cd source
++      git init --quiet
++      git apply --whitespace=nowarn patches/gpui.patch
++      rm -rf .git
++      cd ..
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out
++      cp -r source/. $out
++
++      runHook postInstall
++    '';
++  };
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nimbra";
++  inherit version;
++
++  __structuredAttrs = true;
++
++  src = patchedSrc;
++
++  cargoHash = "sha256-Kxb9L92AlgfXPID+UnhagSJOF+0v8Qgu35E1O/7GAD4=";
++
++  nativeCheckInputs = [ tzdata ];
++
++  # A test resolves an IANA zone (America/New_York) through jiff, which reads the time zone
++  # database from TZDIR; there is no /usr/share/zoneinfo in the build sandbox.
++  env.TZDIR = "${tzdata}/share/zoneinfo";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    aws-lc
++    cairo
++    fontconfig
++    freetype
++    gdk-pixbuf
++    glib
++    gtk3
++    libGL
++    mesa
++    libsoup_3
++    libx11
++    libxkbcommon
++    libxcursor
++    libxi
++    libxrandr
++    openssl
++    pango
++    # nimbra-core builds rusqlite with the bundled-sqlcipher feature; the cargo setup
++    # hook sets LIBSQLITE3_SYS_USE_PKG_CONFIG, so the system SQLCipher is linked instead.
++    sqlcipher
++    vulkan-loader
++    webkitgtk_4_1
++    # gpui's Wayland backend and wgpu renderer dlopen libwayland-client.so.0, libvulkan.so.1
++    # and libEGL.so.1 at runtime; they must be in the closure's RUNPATH.
++    wayland
++  ];
++
++  # The app hardcodes its own app id: ~/.local/share/applications/com.riangle.nimbra.desktop
++  # is how it registers as the mail handler, opens at login and shows notifications, so it
++  # ships the desktop file, the AppStream metainfo and the icons upstream keeps in linux/.
++  # Lay them out the way scripts/bundle-linux.sh does.
++  postInstall = ''
++    appId=com.riangle.nimbra
++    install -Dm644 "linux/$appId.desktop" "$out/share/applications/$appId.desktop"
++    install -Dm644 "linux/$appId.metainfo.xml" "$out/share/metainfo/$appId.metainfo.xml"
++    for icon in linux/icons/*/"$appId.png"; do
++      size=$(basename "$(dirname "$icon")")
++      install -Dm644 "$icon" "$out/share/icons/hicolor/$size/apps/$appId.png"
++    done
++  '';
++
++  # fixupPhase's patchelf --shrink-rpath drops RUNPATH entries that are not direct
++  # DT_NEEDED dependencies, so re-add the dlopened library paths after it runs.
++  postFixup = ''
++    patchelf --add-rpath ${
++      lib.makeLibraryPath [
++        libGL
++        mesa
++        vulkan-loader
++        wayland
++      ]
++    } $out/bin/nimbra
++  '';
++
++  meta = {
++    changelog = "https://github.com/nimbra-mail/desktop/releases/tag/v${finalAttrs.version}";
++    description = "A calm, fast email client";
++    homepage = "https://github.com/nimbra-mail/desktop";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ m1m3-50 ];
++    # Upstream also builds for macOS and Windows; WebKitGTK is Linux's web view.
++    platforms = lib.platforms.linux;
++    mainProgram = "nimbra";
++  };
++})
