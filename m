@@ -1,15 +1,19 @@
-From: "kaypes" <kaypes@users.noreply.github.com>
+From: "iv-nn" <iv-nn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] mysql-workbench: 8.0.46 -> 8.0.47
-Date: Mon, 14 Dec 2026 10:40:29 +0000
-Message-ID: <600399.c7695838830@nixpkgs.nixlore.dev>
-In-Reply-To: <600399@nixpkgs.nixlore.dev>
-References: <600399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bookorbit: drop nonexistent @chmod syscall group
+Date: Mon, 14 Dec 2026 10:40:46 +0000
+Message-ID: <601546.r6328944080@nixpkgs.nixlore.dev>
+In-Reply-To: <601546@nixpkgs.nixlore.dev>
+References: <601546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600399#issuecomment-7695838830
-X-GitHub-Login: kaypes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601546#pullrequestreview-6328944080
+X-GitHub-Login: iv-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TomaSajt Could you take a look when you get a chance? Thanks!
+Approved.
+
+Nice catch, thank you.
+
+Reviewed-by: iv-nn <iv-nn@users.noreply.github.com>
