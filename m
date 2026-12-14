@@ -1,12 +1,12 @@
 From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] vvmd: init at 1.1-unstable-2026-02-10
-Date: Mon, 14 Dec 2026 21:28:54 +0000
-Message-ID: <602501.patch.bd28476ca00b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] vvmplayer: init at 2.6
+Date: Mon, 14 Dec 2026 21:28:55 +0000
+Message-ID: <602501.patch.22d3efa6b3f5@nixpkgs.nixlore.dev>
 In-Reply-To: <602501@nixpkgs.nixlore.dev>
 References: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/bd28476ca00b037f32960af20746588ecb0d3b05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/22d3efa6b3f5df71bfe78828bd2ffe0c160bca1a
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,73 +14,112 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
- pkgs/by-name/vv/vvmd/package.nix | 60 ++++++++++++++++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/vv/vvmd/package.nix
+ pkgs/by-name/vv/vvmplayer/eds3.60.patch | 26 ++++++++++
+ pkgs/by-name/vv/vvmplayer/package.nix   | 65 +++++++++++++++++++++++++
+ 2 files changed, 91 insertions(+)
+ create mode 100644 pkgs/by-name/vv/vvmplayer/eds3.60.patch
+ create mode 100644 pkgs/by-name/vv/vvmplayer/package.nix
 
-diff --git a/pkgs/by-name/vv/vvmd/package.nix b/pkgs/by-name/vv/vvmd/package.nix
+diff --git a/pkgs/by-name/vv/vvmplayer/eds3.60.patch b/pkgs/by-name/vv/vvmplayer/eds3.60.patch
 new file mode 100644
-index 000000000000..e8dc6b34c038
+index 000000000000..21ae39caaba9
 --- /dev/null
-+++ b/pkgs/by-name/vv/vvmd/package.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/by-name/vv/vvmplayer/eds3.60.patch
+@@ -0,0 +1,26 @@
++diff --git a/src/vvmplayer-contact-provider.c b/src/vvmplayer-contact-provider.c
++index 5896b291abed..610c7bd42d2b 100644
++--- a/src/vvmplayer-contact-provider.c
+++++ b/src/vvmplayer-contact-provider.c
++@@ -111,13 +111,18 @@ vvm_eds_load_contact (VvmEds       *self,
++   g_assert (E_IS_CONTACT (contact));
++ 
++   /* Only container should be freed, attribute is freed in VvmContact */
+++#if EDS_CHECK_VERSION(3, 59, 1)
+++  attributes = e_vcard_get_attributes_by_name (E_VCARD (contact), e_contact_field_name (field_id));
+++#else
++   attributes = e_contact_get_attributes (contact, field_id);
+++#endif
++ 
++   for (GSList *l = (GSList *)attributes; l != NULL; l = l->next)
++     {
+++      EVCardAttribute *attr = l->data;
++       g_autofree char *value = NULL;
++ 
++-      value = e_vcard_attribute_get_value (l->data);
+++      value = e_vcard_attribute_get_value (attr);
++ 
++       if (value && *value)
++         g_ptr_array_add (self->contacts_array,
++
++
+diff --git a/pkgs/by-name/vv/vvmplayer/package.nix b/pkgs/by-name/vv/vvmplayer/package.nix
+new file mode 100644
+index 000000000000..eb7f3a9e41a7
+--- /dev/null
++++ b/pkgs/by-name/vv/vvmplayer/package.nix
+@@ -0,0 +1,65 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitLab,
-+  c-ares,
-+  curl,
++  appstream-glib,
++  callaudiod,
++  desktop-file-utils,
++  evolution-data-server-gtk4,
++  gettext,
 +  glib,
-+  libphonenumber,
++  gst_all_1,
++  gtk4,
++  libadwaita,
 +  meson,
-+  mobile-broadband-provider-info,
-+  modemmanager,
 +  ninja,
 +  pkg-config,
-+  protobuf,
++  wrapGAppsHook4,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "vvmd";
-+  # Unstable includes systemd user units
-+  version = "1.1-unstable-2026-02-10";
++  pname = "vvmplayer";
++  version = "2.6";
 +
 +  src = fetchFromGitLab {
 +    owner = "kop316";
-+    repo = "vvmd";
-+    rev = "066f88db28a8268981e9739fd01227bae233a89b";
-+    hash = "sha256-00ajwk8RveGPw6yuqD2bK43/ObvOteGpJ9yHcX+oBr8=";
++    repo = "vvmplayer";
++    tag = finalAttrs.version;
++    hash = "sha256-eSEXemihUDd3I3uxtIyfZJ5S5j9dXdv7w/D65TmNs6g=";
 +  };
 +
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [
++    appstream-glib
++    desktop-file-utils
++    gettext
++    gtk4
 +    meson
 +    ninja
 +    pkg-config
++    wrapGAppsHook4
 +  ];
 +
 +  buildInputs = [
-+    c-ares
-+    curl
++    callaudiod
++    evolution-data-server-gtk4
 +    glib
-+    libphonenumber
-+    mobile-broadband-provider-info
-+    modemmanager
-+    protobuf
++    gst_all_1.gst-plugins-base
++    gst_all_1.gstreamer
++    libadwaita
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace "data/meson.build" --replace-fail \
-+      "prefix / libdir / 'systemd/user'" "'${placeholder "out"}/share/systemd/user'"
-+  '';
++  patches = [
++    ./eds3.60.patch
++  ];
 +
 +  __structuredAttrs = true;
 +
 +  meta = {
-+    description = "Visual Voicemail Daemon";
-+    homepage = "https://gitlab.com/kop316/vvmd";
-+    mainProgram = "vvmd";
-+    license = with lib.licenses; [ gpl2Plus ];
++    description = "Visual Voicemail Player";
++    homepage = "https://gitlab.com/kop316/vvmplayer";
++    mainProgram = "vvmplayer";
++    license = with lib.licenses; [ gpl3Plus ];
 +    maintainers = with lib.maintainers; [ ungeskriptet ];
 +  };
 +})
