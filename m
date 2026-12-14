@@ -1,18 +1,28 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neverball: update to 1.7.0-alpha.3 and add Darwin support
-Date: Mon, 14 Dec 2026 14:08:41 +0000
-Message-ID: <521749.r6332147504@nixpkgs.nixlore.dev>
-In-Reply-To: <521749@nixpkgs.nixlore.dev>
-References: <521749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.225 -> 3.1.226
+Date: Mon, 14 Dec 2026 20:17:12 +0000
+Message-ID: <602246.c7712573206@nixpkgs.nixlore.dev>
+In-Reply-To: <602246@nixpkgs.nixlore.dev>
+References: <602246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521749#pullrequestreview-6332147504
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602246#issuecomment-7712573206
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214140841.PhuuhJaDsbyHo0cJmVJn3eU58ug-vXgIS2rwE1f-MAs@z>
 
-Changes requested.
+## `nixpkgs-review` result
 
-Looks like there's a few new tags upstream. Please update.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602246`
+Commit: `e331cb5313c61e9291aca5882dc287f346c515ae`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.tencentcloud-sdk-python
+- python314Packages.tencentcloud-sdk-python
