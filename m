@@ -1,17 +1,15 @@
-From: "fabianhm-cicada" <fabianhm-cicada@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3: omit debug info in stripped Darwin LTO builds
-Date: Mon, 14 Dec 2026 15:40:20 +0000
-Message-ID: <601154.r6333899009@nixpkgs.nixlore.dev>
-In-Reply-To: <601154@nixpkgs.nixlore.dev>
-References: <601154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3: remap Darwin libpython debug paths to reduce closure size
+Date: Mon, 14 Dec 2026 15:41:01 +0000
+Message-ID: <599884.c7704577732@nixpkgs.nixlore.dev>
+In-Reply-To: <599884@nixpkgs.nixlore.dev>
+References: <599884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601154#pullrequestreview-6333899009
-X-GitHub-Login: fabianhm-cicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599884#issuecomment-7704577732
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fabianhm-cicada <fabianhm-cicada@users.noreply.github.com>
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/601154
