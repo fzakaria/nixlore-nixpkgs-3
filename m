@@ -1,15 +1,19 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brmodelo: fix order of hooks in buildPhase
-Date: Mon, 14 Dec 2026 14:14:14 +0000
-Message-ID: <602337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wordwarvi: 1.0.4-unstable-2025-08-25 -> 1.0.4-unstable-2026-11-24
+Date: Mon, 14 Dec 2026 14:15:15 +0000
+Message-ID: <602338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602337
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602338
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214141414.P0c1eYkFWs_di2hIaoGnI8IeclguxODH7Hu1VMhkowQ@z>
+
+Update bot log: https://nixpkgs-update-logs.nixos.org/wordwarvi/2026-12-07.log
+
+Upstream ported the game to `SDL2` so the update bot was unable to bump it.
+Also fixes meta (it was supposed to be limited to linux, but lib.platforms was outside meta. darwin is supported and works, so let's keep it) and updateScript so it skips unrelated tags.
 
 ## Things done
 
@@ -17,11 +21,11 @@ Message-ID: <20261214141414.P0c1eYkFWs_di2hIaoGnI8IeclguxODH7Hu1VMhkowQ@z>
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -46,5 +50,5 @@ Message-ID: <20261214141414.P0c1eYkFWs_di2hIaoGnI8IeclguxODH7Hu1VMhkowQ@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602337
+GitHub: https://github.com/NixOS/nixpkgs/pull/602338
 base-commit: 898d20eb25585b8c1943adfe41b3da52a14f4575
