@@ -1,51 +1,39 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] athens: 0.19.2 -> 0.20.0
-Date: Mon, 14 Dec 2026 09:18:23 +0000
-Message-ID: <601250.c7693550971@nixpkgs.nixlore.dev>
-In-Reply-To: <601250@nixpkgs.nixlore.dev>
-References: <601250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Servarr additional systemd hardening
+Date: Mon, 14 Dec 2026 09:19:06 +0000
+Message-ID: <594773.c7693569579@nixpkgs.nixlore.dev>
+In-Reply-To: <594773@nixpkgs.nixlore.dev>
+References: <594773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601250#issuecomment-7693550971
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594773#issuecomment-7693569579
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can't just rely on nix-update, it won't work in many cases. Here is the correct patch:
+## :white_check_mark: `nixpkgs-review` result
 
-```patch
-diff --git a/pkgs/by-name/at/athens/package.nix b/pkgs/by-name/at/athens/package.nix
-index fb01fa56bb08..f570240dca73 100644
---- a/pkgs/by-name/at/athens/package.nix
-+++ b/pkgs/by-name/at/athens/package.nix
-@@ -9,14 +9,14 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "athens";
--  version = "0.19.2";
-+  version = "0.20.0";
- 
-   src = applyPatches {
-     src = fetchFromGitHub {
-       owner = "gomods";
-       repo = "athens";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-e1vV3foK9fiJeTcYcgrNUnXB3Zo6XRq9HwVnY3OuIe0=";
-+      hash = "sha256-iUoe042dOt6XePKS5E12nA+9+HzFH3oZM7FSK9Qioi0=";
-     };
-     # Trim the patch version, not needed anyway.
-     postPatch = ''
-@@ -24,7 +24,7 @@ buildGoModule (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-v1uJXiOeU4OtVHPFUgI7Lhu/AQqRcrSAH1VYo1d6EIQ=";
-+  vendorHash = "sha256-yWJKaYWQg1MTms9I2iPp8xfvB4Dh7EAZutz1mxIxKY4=";
- 
-   env.CGO_ENABLED = "0";
-   ldflags = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-```
+Command: `nixpkgs-review pr 594773 --package nixosTests.lidarr --package nixosTests.seerr`
+Commit: [`2ebbc215f33408dbfb22a3480f705db07a437084`](https://github.com/NixOS/nixpkgs/commit/2ebbc215f33408dbfb22a3480f705db07a437084) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2ebbc215f33408dbfb22a3480f705db07a437084..pull/594773/head))
+Merge: [`b003919f57071a5265598d4fbf5e72f91634ae1f`](https://github.com/NixOS/nixpkgs/commit/b003919f57071a5265598d4fbf5e72f91634ae1f)
 
-The reason nix-update won't work here is `applyPatches`, the update must happen on `athens.src.src`, might be worth adding support for that in nix-update if that is of interest for you.
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/49252322288/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.seerr
+- nixosTests.lidarr
+
+---
+### `aarch64-linux`
+
+  :grey_question: 2 packages not supported on this runner:
+
+- nixosTests.seerr
+- nixosTests.lidarr
