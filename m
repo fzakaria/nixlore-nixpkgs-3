@@ -1,115 +1,85 @@
 From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/16] phosh-session-services: init at 0.3.0
-Date: Mon, 14 Dec 2026 21:28:52 +0000
-Message-ID: <602501.patch.8d2ccdeec577@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/16] phosh-antispam: init at 3.5
+Date: Mon, 14 Dec 2026 21:28:53 +0000
+Message-ID: <602501.patch.ed778a815964@nixpkgs.nixlore.dev>
 In-Reply-To: <602501@nixpkgs.nixlore.dev>
 References: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/8d2ccdeec577e2c336c57421915e04c4acc80421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/ed778a8159640ea143a68eccfc380ac097589403
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214212852.uxuPdvHv24fkUq_AEHKv_tc8LInr9dXWAifvCGaNWQk@z>
+Message-ID: <20261214212853.4nTLOh-4kU27SyM4ZWyipuVEFm3dCfECpkNweZjvtWM@z>
 
 Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
- .../ph/phosh-session-services/package.nix     | 89 +++++++++++++++++++
- 1 file changed, 89 insertions(+)
- create mode 100644 pkgs/by-name/ph/phosh-session-services/package.nix
+ pkgs/by-name/ph/phosh-antispam/package.nix | 59 ++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/ph/phosh-antispam/package.nix
 
-diff --git a/pkgs/by-name/ph/phosh-session-services/package.nix b/pkgs/by-name/ph/phosh-session-services/package.nix
+diff --git a/pkgs/by-name/ph/phosh-antispam/package.nix b/pkgs/by-name/ph/phosh-antispam/package.nix
 new file mode 100644
-index 000000000000..891a4ac9c8a5
+index 000000000000..5a99e5368d33
 --- /dev/null
-+++ b/pkgs/by-name/ph/phosh-session-services/package.nix
-@@ -0,0 +1,89 @@
++++ b/pkgs/by-name/ph/phosh-antispam/package.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchurl,
-+  rustPlatform,
-+  aws-lc,
-+  cargo,
-+  common-updater-scripts,
++  fetchFromGitLab,
++  appstream-glib,
 +  desktop-file-utils,
-+  directoryListingUpdater,
-+  _experimental-update-script-combinators,
 +  gettext,
++  glib,
 +  gtk4,
++  libadwaita,
 +  meson,
 +  ninja,
++  nix-update-script,
 +  pkg-config,
-+  rustc,
++  wrapGAppsHook4,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "phosh-session-services";
-+  version = "0.3.0";
++  pname = "phosh-antispam";
++  version = "3.5";
 +
-+  src = fetchurl {
-+    url = "https://sources.phosh.mobi/releases/phosh-session-services/phosh-session-services-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-lgJrN40ojeFsJDKY7p7bGzBoBpRQZjpEEy+AewNTeq0=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-fpLSZFRIN3Ch2JojcR1XBBBmR4M6eylS0rAlUCvmVPw=";
++  src = fetchFromGitLab {
++    owner = "kop316";
++    repo = "phosh-antispam";
++    tag = finalAttrs.version;
++    hash = "sha256-tyhOmgWDXXZHmGbaGcRLjVdsXITBpRVJ2GoAMJR8mss=";
 +  };
 +
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [
-+    cargo
++    appstream-glib
 +    desktop-file-utils
 +    gettext
 +    gtk4
 +    meson
 +    ninja
 +    pkg-config
-+    rustc
-+    rustPlatform.cargoSetupHook
++    wrapGAppsHook4
 +  ];
 +
 +  buildInputs = [
-+    aws-lc
++    glib
++    gtk4
++    libadwaita
 +  ];
-+
-+  mesonFlags = [
-+    (lib.mesonOption "systemd_user_unit_dir" "${placeholder "out"}/lib/systemd/user")
-+  ];
-+
-+  passthru = {
-+    updateScript = _experimental-update-script-combinators.sequence [
-+      (directoryListingUpdater {
-+        pname = "phosh-session-services";
-+      })
-+      {
-+        command = [
-+          "sh"
-+          "-c"
-+          ''
-+            PATH=${
-+              lib.makeBinPath [
-+                common-updater-scripts
-+              ]
-+            }
-+            update-source-version phosh-session-services \
-+              --ignore-same-version \
-+              --source-key=cargoDeps.vendorStaging > /dev/null
-+          ''
-+        ];
-+        supportedFeatures = [ "silent" ];
-+      }
-+    ];
-+  };
 +
 +  __structuredAttrs = true;
 +
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
 +  meta = {
-+    description = "Various Rust based services for Phosh's session";
-+    homepage = "https://gitlab.gnome.org/World/Phosh/phosh-session-services";
-+    changelog = "https://gitlab.gnome.org/World/Phosh/phosh-session-services/-/releases/v${finalAttrs.version}";
++    description = "Anti-spam program designed to work with Phosh";
++    homepage = "https://gitlab.com/kop316/phosh-antispam";
 +    license = with lib.licenses; [ gpl3Plus ];
 +    maintainers = with lib.maintainers; [ ungeskriptet ];
 +  };
