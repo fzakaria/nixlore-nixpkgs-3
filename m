@@ -1,67 +1,44 @@
-From: "NullString1" <kernd2005@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasticity: fix startup crash on 26.2.x
-Date: Mon, 14 Dec 2026 12:20:27 +0000
-Message-ID: <602300.patch.a197e4e3854d@nixpkgs.nixlore.dev>
-In-Reply-To: <602300@nixpkgs.nixlore.dev>
-References: <602300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiny-wii-backup-manager: 6.2.0 -> 6.3.0
+Date: Mon, 14 Dec 2026 12:20:33 +0000
+Message-ID: <602296.c7698653933@nixpkgs.nixlore.dev>
+In-Reply-To: <602296@nixpkgs.nixlore.dev>
+References: <602296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602300/commits/a197e4e3854d0e427da1ec986a75fe88886a7e9c
-X-GitHub-Login: NullString1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602296#issuecomment-7698653933
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Plasticity 26.2.x fails to start for two reasons:
+## :white_check_mark: `nixpkgs-review` result
 
-1. resources/app.asar.unpacked/.webpack/renderer/pk.node is protected
-   with VMProtect and checks its own on-disk integrity at startup.
-   Patching it via autoPatchelfHook modifies its ELF headers and causes
-   the renderer process to crash immediately with SIGSEGV (exit code 139).
-   Skip autoPatchelf and stripping on pk.node, and provide its runtime
-   library search path via LD_LIBRARY_PATH in gappsWrapperArgs.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-2. ANGLE's libGLESv2.so fails to dlopen libEGL.so.1 because DT_RUNPATH
-   on the main Plasticity binary is not transitive to shared libraries.
-   Adding libglvnd to LD_LIBRARY_PATH resolves the GPU process failure.
+Command: `nixpkgs-review pr 602296`
+Commit: [`e6dee1142dd612e248d0bfd4c37df428a2b50324`](https://github.com/NixOS/nixpkgs/commit/e6dee1142dd612e248d0bfd4c37df428a2b50324) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e6dee1142dd612e248d0bfd4c37df428a2b50324..pull/602296/head))
+Merge: [`525f7a78b986bff1b29ca63c75d4948e579a704c`](https://github.com/NixOS/nixpkgs/commit/525f7a78b986bff1b29ca63c75d4948e579a704c)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/49282612297/attempts/1
+
 ---
- pkgs/by-name/pl/plasticity/package.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/pl/plasticity/package.nix b/pkgs/by-name/pl/plasticity/package.nix
-index 909545755f37..5ea930913d75 100644
---- a/pkgs/by-name/pl/plasticity/package.nix
-+++ b/pkgs/by-name/pl/plasticity/package.nix
-@@ -96,6 +96,8 @@ stdenv.mkDerivation rec {
-   ];
- 
-   dontUnpack = true;
-+  dontAutoPatchelf = true;
-+  dontStrip = true;
- 
-   # can't find anything on the internet about these files, no clue what they do
-   autoPatchelfIgnoreMissingDeps = [
-@@ -134,6 +136,23 @@ stdenv.mkDerivation rec {
- 
-     rm "$out/lib/Plasticity/libvulkan.so.1"
-     ln -s -t "$out/lib/Plasticity" "${lib.getLib vulkan-loader}/lib/libvulkan.so.1"
-+
-+    gappsWrapperArgs+=(
-+      --prefix LD_LIBRARY_PATH : "${
-+        lib.makeLibraryPath [
-+          libglvnd
-+          (lib.getLib stdenv.cc.cc)
-+        ]
-+      }:$out/lib/Plasticity/resources/app.asar.unpacked/.webpack/renderer"
-+    )
-+  '';
-+
-+  postFixup = ''
-+    # pk.node is protected with VMProtect and verifies its own on-disk integrity
-+    # at startup; modifying it with patchelf triggers SIGSEGV (exit code 139).
-+    mv "$out/lib/Plasticity/resources/app.asar.unpacked/.webpack/renderer/pk.node" "$TMPDIR/pk.node"
-+    autoPatchelf -- "$out"
-+    mv "$TMPDIR/pk.node" "$out/lib/Plasticity/resources/app.asar.unpacked/.webpack/renderer/pk.node"
-   '';
- 
-   meta = {
+- tiny-wii-backup-manager
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- tiny-wii-backup-manager
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
