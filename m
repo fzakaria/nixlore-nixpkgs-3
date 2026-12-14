@@ -1,38 +1,23 @@
-From: "Kenji Berthold" <aks.kenji@protonmail.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] cosmic-screenshot: remove pkg-config
-Date: Mon, 14 Dec 2026 17:54:42 +0000
-Message-ID: <602412.patch.76d0883d88fb@nixpkgs.nixlore.dev>
-In-Reply-To: <602412@nixpkgs.nixlore.dev>
-References: <602412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apify-cli: 1.14.0 -> 1.15.0
+Date: Mon, 14 Dec 2026 17:58:23 +0000
+Message-ID: <601261.r6336480502@nixpkgs.nixlore.dev>
+In-Reply-To: <601261@nixpkgs.nixlore.dev>
+References: <601261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602412/commits/76d0883d88fb4c757c3409dd013fe762fbbc0a40
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601261#pullrequestreview-6336480502
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-screenshot/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/co/cosmic-screenshot/package.nix b/pkgs/by-name/co/cosmic-screenshot/package.nix
-index 95638fa6bb30..2597de00df25 100644
---- a/pkgs/by-name/co/cosmic-screenshot/package.nix
-+++ b/pkgs/by-name/co/cosmic-screenshot/package.nix
-@@ -4,7 +4,6 @@
-   fetchFromGitHub,
-   rustPlatform,
-   just,
--  pkg-config,
-   nixosTests,
-   nix-update-script,
- }:
-@@ -28,7 +27,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [
-     just
--    pkg-config
-   ];
- 
-   dontUseJustBuild = true;
+- builds
+- commands display --help correctly
+- nothing notable in changelog
+
+lgtm
+
+Reviewed-by: rhelmot <rhelmot@users.noreply.github.com>
