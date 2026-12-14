@@ -1,82 +1,28 @@
-From: "Joseph Fox-Rabinovitz" <joseph.fox-rabinovitz@saronic.com>
+From: "benmccann" <benmccann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.mcap-protobuf-support: init at 0.6.0
-Date: Sun, 06 Sep 2026 00:15:58 +0000
-Message-ID: <560364.patch.53aba7edf5c8@nixpkgs.nixlore.dev>
-In-Reply-To: <560364@nixpkgs.nixlore.dev>
-References: <560364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python314Packages.mcap: init at 1.7.0;python314Packages.mcap-ros2-support: init at 0.6.0; python314Packages.rosbag-resurrector: init at 0.9.0;
+Date: Mon, 14 Dec 2026 17:23:23 +0000
+Message-ID: <520196.rc4917172358@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.patch.0500961d78d5@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.patch.0500961d78d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364/commits/53aba7edf5c8d0607c525f929229d1136f3cc256
-X-GitHub-Login: joe-saronic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4917172358
+X-GitHub-Login: benmccann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214172323.hudqll7tO0c6nitwFfytyuoulNioLkD2ykOT8-s5X10@z>
 
----
- .../mcap-protobuf-support/default.nix         | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/mcap-protobuf-support/default.nix
+> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  httpx,
+> +  pillow,
+> +  psutil,
+> +  pytest-asyncio,
+> +  pytestCheckHook,
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
 
-diff --git a/pkgs/development/python-modules/mcap-protobuf-support/default.nix b/pkgs/development/python-modules/mcap-protobuf-support/default.nix
-new file mode 100644
-index 000000000000..d57f4ee30a24
---- /dev/null
-+++ b/pkgs/development/python-modules/mcap-protobuf-support/default.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  mcap,
-+  protobuf,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "mcap-protobuf-support";
-+  version = "0.6.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "foxglove";
-+    repo = "mcap";
-+    tag = "releases/python/mcap-protobuf-support/v${finalAttrs.version}";
-+    hash = "sha256-D1WnOa0eMZB+oX+Zj/kICPcPLHMoxWj6kxODYgCaE+A=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/python/mcap-protobuf-support";
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    mcap
-+    protobuf
-+  ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "mcap_protobuf" ];
-+
-+  meta = {
-+    description = "Protobuf support for the Python MCAP library";
-+    homepage = "https://github.com/foxglove/mcap";
-+    changelog = "https://github.com/foxglove/mcap/releases/tag/releases%2Fpython%2Fmcap-protobuf-support%2Fv${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ jfr ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5db634849693..3ac1c9250f5e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10877,6 +10877,8 @@ self: super: with self; {
- 
-   mcap = callPackage ../development/python-modules/mcap { };
- 
-+  mcap-protobuf-support = callPackage ../development/python-modules/mcap-protobuf-support { };
-+
-   mccabe = callPackage ../development/python-modules/mccabe { };
- 
-   mcdreforged = callPackage ../development/python-modules/mcdreforged { };
+rosbag-resurrector is broken. Its build fails the runtime dependency check with websockets not installed. Upstream's 0.9.0 lists websockets, httpx and Pillow as runtime dependencies. The PR leaves out websockets and puts the other two only in the test inputs. The PR's green checks don't build packages, which is how this slipped through.
