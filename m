@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Clara Engler" <cve@cve.cx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-26.05] kernel updates for 2026-12-14
-Date: Mon, 14 Dec 2026 22:18:36 +0000
-Message-ID: <602517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] linux_7_3: 7.3.8 -> 7.3.9
+Date: Mon, 14 Dec 2026 22:18:37 +0000
+Message-ID: <602517.patch.d7ca2f1d8fc2@nixpkgs.nixlore.dev>
+In-Reply-To: <602517@nixpkgs.nixlore.dev>
+References: <602517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602517/commits/d7ca2f1d8fc2123d6ef753cd9c89efb47271bb9d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #602379.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6ee96028bbf3ec0f1b5d39439aabefbcd4bca3fa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602517
-base-commit: 5c102e9b883c9c1663fcdc43a102c391b659afe8
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 836123484656..984a79046c15 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -25,8 +25,8 @@
+         "lts": true
+     },
+     "7.3": {
+-        "version": "7.3.8",
+-        "hash": "sha256-kuEY837JlxuyD5EUTMWQf6xK94mfYBCWgc4kYuDiLuw=",
++        "version": "7.3.9",
++        "hash": "sha256-C042r/po3P6F/uRXXhdgBg+/XUexeU1j+VCcGl3MNK4=",
+         "lts": false
+     }
+ }
