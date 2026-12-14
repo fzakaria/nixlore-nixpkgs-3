@@ -1,269 +1,40 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] luaPackages: update on 2026-12-14
+Subject: [PATCH 4/9] luaPackages.ldbus: Lua 5.1-5.4 -> Lua 5.1-5.5
 Date: Mon, 14 Dec 2026 17:03:21 +0000
-Message-ID: <602399.c7707128939@nixpkgs.nixlore.dev>
+Message-ID: <602399.patch.9067b182bbe0@nixpkgs.nixlore.dev>
 In-Reply-To: <602399@nixpkgs.nixlore.dev>
 References: <602399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602399#issuecomment-7707128939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602399/commits/9067b182bbe08ffb7a05a845a98afc19bd85c81b
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214170321.-p-E33eCTv8-ScQ2gOPf8sPxuRRvSQs33OP8cIA3y9s@z>
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `9fcebfb42407c2a10b99a4b5c8778ee5a21b2735`
 
 ---
-### `x86_64-linux`
+ pkgs/development/lua-modules/generated-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  ⏩ 16 packages marked as broken and skipped:
-
-- lua52Packages.lz-n
-- lua52Packages.lzn-auto-require
-- lua52Packages.rocks-lazy-nvim
-- lua52Packages.rustaceanvim
-- lua53Packages.lz-n
-- lua53Packages.lzn-auto-require
-- lua53Packages.rocks-lazy-nvim
-- lua53Packages.rustaceanvim
-- lua54Packages.lz-n
-- lua54Packages.lzn-auto-require
-- lua54Packages.rocks-lazy-nvim
-- lua54Packages.rustaceanvim
-- lua55Packages.lz-n
-- lua55Packages.lzn-auto-require
-- lua55Packages.rocks-lazy-nvim
-- lua55Packages.rustaceanvim
-
-  ✅ 58 packages built:
-
-- lua51Packages.coop-nvim
-- lua51Packages.fzf-lua
-- lua51Packages.lz-n
-- lua51Packages.lze
-- lua51Packages.lzn-auto-require
-- lua51Packages.rocks-lazy-nvim
-- lua51Packages.rustaceanvim
-- lua52Packages.coop-nvim
-- lua52Packages.fzf-lua
-- lua52Packages.lze
-- lua53Packages.coop-nvim
-- lua53Packages.fzf-lua
-- lua53Packages.lze
-- lua54Packages.coop-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.lze
-- lua55Packages.coop-nvim
-- lua55Packages.fzf-lua
-- lua55Packages.lze
-- luajitPackages.coop-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.lz-n
-- luajitPackages.lze
-- luajitPackages.lzn-auto-require
-- luajitPackages.rocks-lazy-nvim
-- luajitPackages.rustaceanvim
-- vimPlugins.CopilotChat-nvim
-- vimPlugins.advanced-git-search-nvim
-- vimPlugins.aerial-nvim
-- vimPlugins.atlas-nvim
-- vimPlugins.claude-fzf-history-nvim
-- vimPlugins.claude-fzf-nvim
-- vimPlugins.codecompanion-history-nvim
-- vimPlugins.codecompanion-nvim
-- vimPlugins.coerce-nvim
-- vimPlugins.coop-nvim
-- vimPlugins.easy-dotnet-nvim
-- vimPlugins.fzf-lua
-- vimPlugins.himalaya-vim9
-- vimPlugins.just-nvim
-- vimPlugins.live-preview-nvim
-- vimPlugins.lz-n
-- vimPlugins.lze
-- vimPlugins.lzn-auto-require
-- vimPlugins.nvim-neoclip-lua
-- vimPlugins.nvim-notify
-- vimPlugins.nvim-scissors
-- vimPlugins.obsidian-nvim
-- vimPlugins.octo-nvim
-- vimPlugins.perfanno-nvim
-- vimPlugins.rocks-lazy-nvim
-- vimPlugins.rustaceanvim
-- vimPlugins.solarized-osaka-nvim
-- vimPlugins.tokyonight-nvim
-- vimPlugins.vimtex
-- vimPlugins.wiki-vim
-- vimPlugins.zk-nvim
-- vimPlugins.vectorcode-nvim
-
----
-### `aarch64-linux`
-
-  ⏩ 16 packages marked as broken and skipped:
-
-- lua52Packages.lz-n
-- lua52Packages.lzn-auto-require
-- lua52Packages.rocks-lazy-nvim
-- lua52Packages.rustaceanvim
-- lua53Packages.lz-n
-- lua53Packages.lzn-auto-require
-- lua53Packages.rocks-lazy-nvim
-- lua53Packages.rustaceanvim
-- lua54Packages.lz-n
-- lua54Packages.lzn-auto-require
-- lua54Packages.rocks-lazy-nvim
-- lua54Packages.rustaceanvim
-- lua55Packages.lz-n
-- lua55Packages.lzn-auto-require
-- lua55Packages.rocks-lazy-nvim
-- lua55Packages.rustaceanvim
-
-  ✅ 57 packages built:
-
-- lua51Packages.coop-nvim
-- lua51Packages.fzf-lua
-- lua51Packages.lz-n
-- lua51Packages.lze
-- lua51Packages.lzn-auto-require
-- lua51Packages.rocks-lazy-nvim
-- lua51Packages.rustaceanvim
-- lua52Packages.coop-nvim
-- lua52Packages.fzf-lua
-- lua52Packages.lze
-- lua53Packages.coop-nvim
-- lua53Packages.fzf-lua
-- lua53Packages.lze
-- lua54Packages.coop-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.lze
-- lua55Packages.coop-nvim
-- lua55Packages.fzf-lua
-- lua55Packages.lze
-- luajitPackages.coop-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.lz-n
-- luajitPackages.lze
-- luajitPackages.lzn-auto-require
-- luajitPackages.rocks-lazy-nvim
-- luajitPackages.rustaceanvim
-- vimPlugins.CopilotChat-nvim
-- vimPlugins.advanced-git-search-nvim
-- vimPlugins.aerial-nvim
-- vimPlugins.atlas-nvim
-- vimPlugins.claude-fzf-history-nvim
-- vimPlugins.claude-fzf-nvim
-- vimPlugins.codecompanion-history-nvim
-- vimPlugins.codecompanion-nvim
-- vimPlugins.coerce-nvim
-- vimPlugins.coop-nvim
-- vimPlugins.easy-dotnet-nvim
-- vimPlugins.fzf-lua
-- vimPlugins.himalaya-vim9
-- vimPlugins.just-nvim
-- vimPlugins.live-preview-nvim
-- vimPlugins.lz-n
-- vimPlugins.lze
-- vimPlugins.lzn-auto-require
-- vimPlugins.nvim-neoclip-lua
-- vimPlugins.nvim-notify
-- vimPlugins.nvim-scissors
-- vimPlugins.obsidian-nvim
-- vimPlugins.octo-nvim
-- vimPlugins.perfanno-nvim
-- vimPlugins.rocks-lazy-nvim
-- vimPlugins.rustaceanvim
-- vimPlugins.solarized-osaka-nvim
-- vimPlugins.tokyonight-nvim
-- vimPlugins.vimtex
-- vimPlugins.wiki-vim
-- vimPlugins.zk-nvim
-
----
-### `aarch64-darwin`
-
-  ⏩ 16 packages marked as broken and skipped:
-
-- lua52Packages.lz-n
-- lua52Packages.lzn-auto-require
-- lua52Packages.rocks-lazy-nvim
-- lua52Packages.rustaceanvim
-- lua53Packages.lz-n
-- lua53Packages.lzn-auto-require
-- lua53Packages.rocks-lazy-nvim
-- lua53Packages.rustaceanvim
-- lua54Packages.lz-n
-- lua54Packages.lzn-auto-require
-- lua54Packages.rocks-lazy-nvim
-- lua54Packages.rustaceanvim
-- lua55Packages.lz-n
-- lua55Packages.lzn-auto-require
-- lua55Packages.rocks-lazy-nvim
-- lua55Packages.rustaceanvim
-
-  ✅ 58 packages built:
-
-- lua51Packages.coop-nvim
-- lua51Packages.lz-n
-- lua51Packages.lze
-- lua51Packages.lzn-auto-require
-- lua51Packages.rocks-lazy-nvim
-- lua51Packages.rustaceanvim
-- lua52Packages.coop-nvim
-- lua52Packages.fzf-lua
-- lua52Packages.lze
-- lua53Packages.coop-nvim
-- lua53Packages.fzf-lua
-- lua53Packages.lze
-- lua54Packages.coop-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.lze
-- lua55Packages.coop-nvim
-- lua55Packages.fzf-lua
-- lua55Packages.lze
-- luajitPackages.coop-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.lz-n
-- luajitPackages.lze
-- luajitPackages.lzn-auto-require
-- luajitPackages.rocks-lazy-nvim
-- luajitPackages.rustaceanvim
-- vimPlugins.CopilotChat-nvim
-- vimPlugins.advanced-git-search-nvim
-- vimPlugins.aerial-nvim
-- vimPlugins.atlas-nvim
-- vimPlugins.claude-fzf-history-nvim
-- vimPlugins.claude-fzf-nvim
-- lua51Packages.fzf-lua
-- vimPlugins.codecompanion-history-nvim
-- vimPlugins.coerce-nvim
-- vimPlugins.coop-nvim
-- vimPlugins.easy-dotnet-nvim
-- vimPlugins.fzf-lua
-- vimPlugins.himalaya-vim9
-- vimPlugins.just-nvim
-- vimPlugins.live-preview-nvim
-- vimPlugins.lz-n
-- vimPlugins.lze
-- vimPlugins.lzn-auto-require
-- vimPlugins.nvim-neoclip-lua
-- vimPlugins.nvim-notify
-- vimPlugins.codecompanion-nvim
-- vimPlugins.nvim-scissors
-- vimPlugins.obsidian-nvim
-- vimPlugins.octo-nvim
-- vimPlugins.perfanno-nvim
-- vimPlugins.rocks-lazy-nvim
-- vimPlugins.solarized-osaka-nvim
-- vimPlugins.tokyonight-nvim
-- vimPlugins.rustaceanvim
-- vimPlugins.vimtex
-- vimPlugins.wiki-vim
-- vimPlugins.zk-nvim
-- vimPlugins.vectorcode-nvim
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 054909f64031..b342ce8e81c1 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -1455,7 +1455,7 @@ final: prev: {
+       knownRockspec =
+         (fetchurl {
+           url = "mirror://luarocks/ldbus-scm-0.rockspec";
+-          sha256 = "1c0h6fx7avzh89hl17v6simy1p4mjg8bimlsbjybks0zxznd8rbm";
++          sha256 = "1h2w58g9zznw6hs5cal5k5qwabcpzrb5ir3kaxxmmidb3kv65vsg";
+         }).outPath;
+       src = fetchFromGitHub {
+         owner = "daurnimator";
+@@ -1464,7 +1464,7 @@ final: prev: {
+         hash = "sha256-K7sijzogLsPJUV6n5gmr1aFwEHTScwVWLVEZ6ejy6zo=";
+       };
+ 
+-      disabled = luaOlder "5.1" || luaAtLeast "5.5";
++      disabled = luaOlder "5.1" || luaAtLeast "5.6";
+ 
+       meta = {
+         homepage = "https://github.com/daurnimator/ldbus";
