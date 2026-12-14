@@ -1,17 +1,15 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add new platforms
-Date: Mon, 14 Dec 2026 22:29:47 +0000
-Message-ID: <602133.rc4921231254@nixpkgs.nixlore.dev>
-In-Reply-To: <602133.rc4918230475@nixpkgs.nixlore.dev>
-References: <602133@nixpkgs.nixlore.dev> <602133.rc4918230475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove servalcatty
+Date: Mon, 14 Dec 2026 22:30:08 +0000
+Message-ID: <598830.merged.1797287408@nixpkgs.nixlore.dev>
+In-Reply-To: <598830@nixpkgs.nixlore.dev>
+References: <598830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4921231254
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598830
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scp-firmware-source/package.nix b/pkgs/by-name/sc/scp-firmware-source/package.nix
-
-renamed
+Merged into master as 63df4301d94b939a851131ba574e2b2a37494f38.
