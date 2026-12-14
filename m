@@ -1,54 +1,46 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wordwarvi: 1.0.4-unstable-2025-08-25 -> 1.0.4-unstable-2026-11-24
-Date: Mon, 14 Dec 2026 14:15:15 +0000
-Message-ID: <602338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wordwarvi: fix meta and updateScript
+Date: Mon, 14 Dec 2026 14:15:16 +0000
+Message-ID: <602338.patch.7dbe9c2cafe0@nixpkgs.nixlore.dev>
+In-Reply-To: <602338@nixpkgs.nixlore.dev>
+References: <602338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602338/commits/7dbe9c2cafe04eae4625a5290078f0dd812df03d
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/wordwarvi/2026-12-07.log
-
-Upstream ported the game to `SDL2` so the update bot was unable to bump it.
-Also fixes meta (it was supposed to be limited to linux, but lib.platforms was outside meta. darwin is supported and works, so let's keep it) and updateScript so it skips unrelated tags.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602338
-base-commit: 898d20eb25585b8c1943adfe41b3da52a14f4575
+ pkgs/by-name/wo/wordwarvi/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wo/wordwarvi/package.nix b/pkgs/by-name/wo/wordwarvi/package.nix
+index 760299f0343c..bf7d63a3fdc5 100644
+--- a/pkgs/by-name/wo/wordwarvi/package.nix
++++ b/pkgs/by-name/wo/wordwarvi/package.nix
+@@ -53,7 +53,11 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   passthru.updateScript = nix-update-script {
+-    extraArgs = [ "--version=branch" ];
++    extraArgs = [
++      "--version=branch"
++      # base the version on release tags (v1.0.4), not other tags
++      "--version-regex=v(.*)"
++    ];
+   };
+ 
+   meta = {
+@@ -69,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
+         cc-by-30
+         cc-by-sa-30
+       ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    mainProgram = "wordwarvi";
+   };
+-  platforms = lib.platforms.linux;
+-  mainProgram = "wordwarvi";
+ })
