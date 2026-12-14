@@ -1,75 +1,44 @@
 From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] clampazzo: init at 0.2.0-unstable-2026-12-11
-Date: Mon, 14 Dec 2026 21:29:04 +0000
-Message-ID: <602501.patch.2558522283dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] nixos/xdg: set XDG_DATA_DIRS for xdg-desktop-portal user service
+Date: Mon, 14 Dec 2026 21:29:05 +0000
+Message-ID: <602501.patch.48b18e78e905@nixpkgs.nixlore.dev>
 In-Reply-To: <602501@nixpkgs.nixlore.dev>
 References: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/2558522283dcedc90aa20b0979734c72c00bd5c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/48b18e78e905c35557cad4bee96db1dbba909967
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is required for xdg-desktop-portal-phosh, as it defaults to the
+GNOME portal otherwise.
+
 Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
- pkgs/by-name/cl/clampazzo/package.nix | 49 +++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/cl/clampazzo/package.nix
+ nixos/modules/config/xdg/portal.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/cl/clampazzo/package.nix b/pkgs/by-name/cl/clampazzo/package.nix
-new file mode 100644
-index 000000000000..25df2767111f
---- /dev/null
-+++ b/pkgs/by-name/cl/clampazzo/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitLab,
-+  just,
-+  nix-update-script,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "clampazzo";
-+  # Use unstable for fixed systemd service
-+  version = "0.2.0-unstable-2026-12-11";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.nura.eco";
-+    owner = "nura";
-+    repo = "clampazzo";
-+    rev = "8b55655eb71ecd4ec2a5dfb95111f4a630d81e57";
-+    hash = "sha256-lXYdXoxLq0aXuSKf3zHuXUm8OEUoAIyKJInm0eoUEus=";
-+  };
-+
-+  cargoHash = "sha256-kzhB5QXoTdwrIAniJiupRKwCpgtCesqgy3M0+4rQsAg=";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    just
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    PREFIX="$out" just install
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Deamon for increasing UI responsiveness";
-+    homepage = "https://gitlab.nura.eco/nura/clampazzo";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ ungeskriptet ];
-+    mainProgram = "clampazzo";
-+  };
-+})
+diff --git a/nixos/modules/config/xdg/portal.nix b/nixos/modules/config/xdg/portal.nix
+index fba32aba67dd..37fcdda08b8e 100644
+--- a/nixos/modules/config/xdg/portal.nix
++++ b/nixos/modules/config/xdg/portal.nix
+@@ -143,7 +143,16 @@ in
+       ];
+ 
+       services.dbus.packages = packages;
+-      systemd.packages = packages;
++      systemd = {
++        packages = packages;
++        user.services = {
++          xdg-desktop-portal = {
++            environment = {
++              XDG_DATA_DIRS = "${config.system.path}/share";
++            };
++          };
++        };
++      };
+ 
+       environment = {
+         systemPackages = packages ++ cfg.configPackages;
