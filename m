@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnuradio: blocked by pyqtgraph build failure
-Date: Mon, 14 Dec 2026 12:26:29 +0000
-Message-ID: <600665.closed.1797251189@nixpkgs.nixlore.dev>
-In-Reply-To: <600665@nixpkgs.nixlore.dev>
-References: <600665@nixpkgs.nixlore.dev>
+Subject: Re: jellyfin: security issues < 12.0
+Date: Mon, 14 Dec 2026 12:26:35 +0000
+Message-ID: <581350.c7698837115@nixpkgs.nixlore.dev>
+In-Reply-To: <581350@nixpkgs.nixlore.dev>
+References: <581350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/600665
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581350#issuecomment-7698837115
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Fixed in v12.0 according to the GitHub
