@@ -1,37 +1,16 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux_xanmod: 6.18.67 -> 6.18.68
-Date: Mon, 14 Dec 2026 21:20:01 +0000
-Message-ID: <602496.patch.efd72d758937@nixpkgs.nixlore.dev>
-In-Reply-To: <602496@nixpkgs.nixlore.dev>
-References: <602496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-12-14
+Date: Mon, 14 Dec 2026 21:20:02 +0000
+Message-ID: <602427.c7714259997@nixpkgs.nixlore.dev>
+In-Reply-To: <602427@nixpkgs.nixlore.dev>
+References: <602427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602496/commits/efd72d758937d0eb7ea0375f49a89886ed8fc45e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602427#issuecomment-7714259997
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://dl.xanmod.org/changelog/6.18/ChangeLog-6.18.68-xanmod1.gz
-- Diff: https://gitlab.com/xanmod/linux/-/compare/6.18.67-xanmod1..6.18.68-xanmod1?from_project_id=51590166
-
-(cherry picked from commit 71359b68101c0abfd7218f6531f452c19cb5761c)
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index a39dd44ca309..3ca189ecc8d2 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -15,8 +15,8 @@ let
-   variants = {
-     # ./update-xanmod.sh lts
-     lts = {
--      version = "6.18.67";
--      hash = "sha256-QlUEcg5gtFUfJF2C3Pd0SYq7JaE2auVBjh8C+1rL5xE=";
-+      version = "6.18.68";
-+      hash = "sha256-yxuYgdOHVpZXDKVHWHMSzXB3nvp8dnGC3oDyx6yUOLY=";
-       isLTS = true;
-     };
-     # ./update-xanmod.sh main
+Successfully created backport PR for `release-26.05`:
+- #602496
