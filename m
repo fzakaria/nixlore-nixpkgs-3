@@ -1,77 +1,77 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "Jairo Llopis" <jairo@moduon.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/openssh: default to post-quantum key exchange and ECDSA host keys
-Date: Mon, 14 Dec 2026 12:41:21 +0000
-Message-ID: <602306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/openssh: default to post-quantum key exchange
+Date: Mon, 14 Dec 2026 12:41:22 +0000
+Message-ID: <602306.patch.53b7ee304ebd@nixpkgs.nixlore.dev>
+In-Reply-To: <602306@nixpkgs.nixlore.dev>
+References: <602306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306/commits/53b7ee304ebd02d857fff919fd0ac12c0a706018
 X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214124121.KavWiK_HBCOecM5EPTAOPQIAsoCac3O41AmwGayAJAU@z>
 
-Follow recent recommendations about weak encryption algorithms.
-
-Some upstream projects are already stopping to recommend Ed25519. No official exploit exists AFAIK, but I think these links are enough to prove we better turn it off by default:
-- https://github.com/github/docs/commit/fc210608563fa9aa1a5a0d46d64148116291baf9
-- https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8
-- https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF
-- https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/
-
-Current recommendations are:
-- PQC algorithms (ML-KEM and ML-DSA)
-- For backwards, compatibility: 
-  - ECDSA >= P-384. Here I use P-521 just to be extra careful.
-  - RSA >= 3072. We already had 4096 by default, so it stays.
-
-## Breaking changes
-
-- `services.openssh.settings.KexAlgorithms` no longer allows classical-only key exchanges. Clients older than OpenSSH 8.5 cannot connect. Set it to `null` to restore the previous behavior.
-- The default host key is now ECDSA P-521 instead of Ed25519, so existing hosts present a new key and clients warn about it. Add the Ed25519 key back to `services.openssh.hostKeys` to keep it.
-- The `nix-builder` profile ships a new fixed host key. Pinned keys, for example `nix.buildMachines.*.publicHostKey`, must point to `nixos/modules/profiles/keys/ssh_host_ecdsa_key.pub`.
-
-## Testing
-
-- `nixosTests.ssh-audit`, `nixosTests.selinux` and `nixosTests.systemd-initrd-networkd-ssh` pass on x86_64-linux.
-- `nixosTests.openssh` could not be verified: it times out waiting for `sshd` to start while 14 VMs boot on a 4 CPU builder. The VMs do generate the new ECDSA 521 host key before the timeout.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Traffic captured today can be decrypted later by a quantum computer, so
+the default key exchanges must all have a post-quantum component. Drop
+the classical-only ones and keep the hybrid mlkem768x25519 and
+sntrup761x25519 ones.
 
 Assisted-by: Goose + Claude Sonnet 5.5
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602306
-base-commit: 537e4f88009495271aeac2009473f51193d65808
+ nixos/doc/manual/release-notes/rl-2705.section.md |  6 ++++++
+ nixos/modules/services/networking/ssh/sshd.nix    | 10 +++-------
+ 2 files changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 827c6945e3ca..09a6d6594b33 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -24,6 +24,12 @@
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
++- [](#opt-services.openssh.settings.KexAlgorithms) allows only hybrid post-quantum key exchanges by default: `mlkem768x25519-sha256`, `sntrup761x25519-sha512` and `sntrup761x25519-sha512@openssh.com`. Clients older than OpenSSH 8.5 cannot connect. To allow classical key exchanges again, set:
++
++  ```nix
++  { services.openssh.settings.KexAlgorithms = null; }
++  ```
++
+ - The `boot.loader.refind` module and the `refind` package have been removed because upstream rEFInd was unmaintained.
+ 
+ - `bridge-utils` has been removed. Replace calls to the deprecated `brctl` command with `ip` and `bridge` from `iproute2`.
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index fe8d1ecac28a..adfe56adde7e 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -599,9 +599,6 @@ in
+                       "mlkem768x25519-sha256"
+                       "sntrup761x25519-sha512"
+                       "sntrup761x25519-sha512@openssh.com"
+-                      "curve25519-sha256"
+-                      "curve25519-sha256@libssh.org"
+-                      "diffie-hellman-group-exchange-sha256"
+                     ]
+                   else
+                     null;
+@@ -611,9 +608,6 @@ in
+                       "mlkem768x25519-sha256"
+                       "sntrup761x25519-sha512"
+                       "sntrup761x25519-sha512@openssh.com"
+-                      "curve25519-sha256"
+-                      "curve25519-sha256@libssh.org"
+-                      "diffie-hellman-group-exchange-sha256"
+                     ]
+                   else
+                     null;
+@@ -621,7 +615,9 @@ in
+                 description = ''
+                   Allowed key exchange algorithms
+ 
+-                  Defaults to a curated set of algorithms.
++                  Defaults to hybrid post-quantum algorithms only: `mlkem768x25519-sha256`
++                  and, for clients older than OpenSSH 9.9, `sntrup761x25519-sha512`.
++                  Classical-only key exchanges are not allowed.
+                   Set enableRecommendedAlgorithms to false to use upstream's defaults.
+                 '';
+               };
