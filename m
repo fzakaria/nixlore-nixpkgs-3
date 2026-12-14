@@ -1,16 +1,16 @@
-From: "DaRacci" <DaRacci@users.noreply.github.com>
+From: "witchof0x20" <witchof0x20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] discord-phoenix{,-canary,-development,-ptb,-stable}: init
-Date: Mon, 14 Dec 2026 03:10:56 +0000
-Message-ID: <600743.c7686281654@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 22:24:28 +0000
+Message-ID: <600743.c7715926367@nixpkgs.nixlore.dev>
 In-Reply-To: <600743@nixpkgs.nixlore.dev>
 References: <600743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7686281654
-X-GitHub-Login: DaRacci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7715926367
+X-GitHub-Login: witchof0x20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214031056.Cx06Pzt16PjlfdjZ7iasXgmpiRPsbjXpQGCfr4-u7i8@z>
+Message-ID: <20261214222428.h4PoAF74AC21uhXKuOeZUflRONMw-7kEzNWSWnNWndg@z>
 
-Tested the build builds and launches though apparently you have to be a special selected user to even login to it. Tray icon and options seem functional as far as i can tell.
+bwrap on the fhs version should probably pass through /etc/localtime. Testing this, I get a bug where the TZ defaults to America/New_York
