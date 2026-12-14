@@ -1,86 +1,87 @@
 From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] phosh-antispam: init at 3.5
-Date: Mon, 14 Dec 2026 21:28:53 +0000
-Message-ID: <602501.patch.ed778a815964@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] vvmd: init at 1.1-unstable-2026-02-10
+Date: Mon, 14 Dec 2026 21:28:54 +0000
+Message-ID: <602501.patch.90c72891b72d@nixpkgs.nixlore.dev>
 In-Reply-To: <602501@nixpkgs.nixlore.dev>
 References: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/ed778a8159640ea143a68eccfc380ac097589403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/90c72891b72d7f2d41811a76b11b31f681d9d5cd
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214212853.4nTLOh-4kU27SyM4ZWyipuVEFm3dCfECpkNweZjvtWM@z>
+Message-ID: <20261214212854.gLa6pRqOEZzsTWzqfCXsnaSfLBxLal7soRldW-V-6Qg@z>
 
 Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
- pkgs/by-name/ph/phosh-antispam/package.nix | 59 ++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/ph/phosh-antispam/package.nix
+ pkgs/by-name/vv/vvmd/package.nix | 60 ++++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/vv/vvmd/package.nix
 
-diff --git a/pkgs/by-name/ph/phosh-antispam/package.nix b/pkgs/by-name/ph/phosh-antispam/package.nix
+diff --git a/pkgs/by-name/vv/vvmd/package.nix b/pkgs/by-name/vv/vvmd/package.nix
 new file mode 100644
-index 000000000000..5a99e5368d33
+index 000000000000..073bde71eae6
 --- /dev/null
-+++ b/pkgs/by-name/ph/phosh-antispam/package.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/by-name/vv/vvmd/package.nix
+@@ -0,0 +1,60 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitLab,
-+  appstream-glib,
-+  desktop-file-utils,
-+  gettext,
++  c-ares,
++  curl,
 +  glib,
-+  gtk4,
-+  libadwaita,
++  libphonenumber,
 +  meson,
++  mobile-broadband-provider-info,
++  modemmanager,
 +  ninja,
-+  nix-update-script,
 +  pkg-config,
-+  wrapGAppsHook4,
++  protobuf,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "phosh-antispam";
-+  version = "3.5";
++  pname = "vvmd";
++  # Unstable includes systemd user units
++  version = "1.1-unstable-2026-02-10";
 +
 +  src = fetchFromGitLab {
 +    owner = "kop316";
-+    repo = "phosh-antispam";
-+    tag = finalAttrs.version;
-+    hash = "sha256-tyhOmgWDXXZHmGbaGcRLjVdsXITBpRVJ2GoAMJR8mss=";
++    repo = "vvmd";
++    rev = "066f88db28a8268981e9739fd01227bae233a89b";
++    hash = "sha256-00ajwk8RveGPw6yuqD2bK43/ObvOteGpJ9yHcX+oBr8=";
 +  };
 +
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [
-+    appstream-glib
-+    desktop-file-utils
-+    gettext
-+    gtk4
 +    meson
 +    ninja
 +    pkg-config
-+    wrapGAppsHook4
 +  ];
 +
 +  buildInputs = [
++    c-ares
++    curl
 +    glib
-+    gtk4
-+    libadwaita
++    libphonenumber
++    mobile-broadband-provider-info
++    modemmanager
++    protobuf
 +  ];
++
++  postPatch = ''
++    substituteInPlace "data/meson.build" --replace-fail \
++      "prefix / libdir / 'systemd/user'" "'${placeholder "out"}/lib/systemd/user'"
++  '';
 +
 +  __structuredAttrs = true;
 +
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
 +  meta = {
-+    description = "Anti-spam program designed to work with Phosh";
-+    homepage = "https://gitlab.com/kop316/phosh-antispam";
-+    license = with lib.licenses; [ gpl3Plus ];
++    description = "Visual Voicemail Daemon";
++    homepage = "https://gitlab.com/kop316/vvmd";
++    mainProgram = "vvmd";
++    license = with lib.licenses; [ gpl2Plus ];
 +    maintainers = with lib.maintainers; [ ungeskriptet ];
 +  };
 +})
