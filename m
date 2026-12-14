@@ -1,112 +1,22 @@
-From: "Fiona Behrens" <me@kloenk.dev>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextpnr-openxc7: init at 1.0.0
-Date: Mon, 14 Dec 2026 19:32:17 +0000
-Message-ID: <602435.patch.e4b471ac7bad@nixpkgs.nixlore.dev>
-In-Reply-To: <602435@nixpkgs.nixlore.dev>
-References: <602435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gradle: make Java use the IPv4 stack on darwin
+Date: Mon, 14 Dec 2026 19:35:55 +0000
+Message-ID: <602002.rc4919019925@nixpkgs.nixlore.dev>
+In-Reply-To: <602002.rc4909998051@nixpkgs.nixlore.dev>
+References: <602002@nixpkgs.nixlore.dev> <602002.rc4909998051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602435/commits/e4b471ac7bad17ffa666bce884aab40d68f6bd15
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602002#discussion_r4919019925
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nextpnr-openxc7/package.nix | 87 +++++++++++++++++++++
- 1 file changed, 87 insertions(+)
- create mode 100644 pkgs/by-name/ne/nextpnr-openxc7/package.nix
+> diff --git a/pkgs/by-name/ja/java-hamcrest/package.nix b/pkgs/by-name/ja/java-hamcrest/package.nix
+> @@ -32,6 +32,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>      runHook postInstall
+>    '';
+>  
+> +  __darwinAllowLocalNetworking = true;
 
-diff --git a/pkgs/by-name/ne/nextpnr-openxc7/package.nix b/pkgs/by-name/ne/nextpnr-openxc7/package.nix
-new file mode 100644
-index 000000000000..71a88849ee33
---- /dev/null
-+++ b/pkgs/by-name/ne/nextpnr-openxc7/package.nix
-@@ -0,0 +1,87 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  nextpnr,
-+
-+  enableGui ? false,
-+
-+  architectures ? [
-+    # The following uarchitectures are under the himbaechel architecture
-+    "xilinx"
-+  ],
-+
-+  xilinx-devices ? null,
-+}:
-+let
-+  prjxray-db = fetchFromGitHub {
-+    owner = "openxc7";
-+    repo = "prjxray-db";
-+    rev = "8a0a5e656e49d292fd845bceab11401158aa2559";
-+    hash = "sha256-cqWi34lE5z0hfEib9YrQg8bTgupli43Su80Pkh56s4g=";
-+  };
-+
-+  uArches = [
-+    "gowin"
-+    "ng-ultra"
-+    "gatemate"
-+    "example"
-+    "xilinx"
-+  ];
-+  selectedUArches = lib.intersectLists uArches architectures;
-+
-+  majorArches = [
-+    "ice40"
-+    "ecp5"
-+    "nexus"
-+    "generic"
-+    "himbaechel"
-+  ];
-+  selectedArches = lib.intersectLists majorArches (
-+    architectures ++ lib.optional (selectedUArches != [ ]) "himbaechel"
-+  );
-+
-+  hasArch = arch: output: lib.optionals (lib.elem arch selectedArches) output;
-+  hasUArch = arch: output: lib.optionals (lib.elem arch selectedUArches) output;
-+in
-+(nextpnr.override { inherit enableGui; architectures = selectedArches; }).overrideAttrs (finalAttrs: oldAttrs: {
-+  pname = "nextpnr-openxc7";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "openxc7";
-+    repo = "nextpnr";
-+    tag = finalAttrs.version;
-+    hash = "sha256-jcxkUkJ7jer7ydXZaqllvkcihqPvaJNXf1pPhChfs0g=";
-+    fetchSubmodules = true;
-+    leaveDotGit = true;
-+    postFetch = "rm -rf $out/.git";
-+  };
-+
-+  checkValidArch = if selectedArches == [ ] then
-+      lib.throw ''
-+        No valid architecture selected! Please enable at least one of the following
-+          [ ice40 ecp5 nexus generic gowin ng-ultra gatemate example xilinx ]
-+      ''
-+    else
-+      "";
-+
-+  cmakeFlags = oldAttrs.cmakeFlags ++ [
-+    (lib.cmakeFeature "ARCH" (lib.strings.concatStringsSep ";" selectedArches))
-+  ] ++ hasArch "himbaechel" [
-+    (lib.cmakeFeature "HIMBAECHEL_UARCH" (lib.strings.concatStringsSep ";" selectedUArches))
-+  ] ++ hasUArch "xilinx" [
-+    (lib.cmakeFeature "HIMBAECHEL_PRJXRAY_DB" prjxray-db.outPath)
-+  ] ++ (lib.optional (xilinx-devices != null) (lib.cmakeFeature "HIMBAECHEL_XILINX_DEVICES" (lib.strings.concatStringsSep ";" xilinx-devices)));
-+
-+  passthru = {
-+    inherit prjxray-db;
-+  };
-+
-+  meta = nextpnr.meta // {
-+    description = "openXC7 for of nextpnr";
-+    homepage = "https://github.com/openXC7/nextpnr";
-+    maintainers = with lib.maintainers; [
-+      kloenk rcoeurjoly
-+    ];
-+  };
-+})
+The normal Gradle daemon still needs to work with the loopback interface.
