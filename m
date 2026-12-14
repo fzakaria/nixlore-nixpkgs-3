@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pydivsufsort: 0.0.20 -> 0.0.23
-Date: Mon, 14 Dec 2026 18:07:47 +0000
-Message-ID: <602419.patch.6a35ae73711b@nixpkgs.nixlore.dev>
-In-Reply-To: <602419@nixpkgs.nixlore.dev>
-References: <602419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsCross.x86_64-netbsd.buildPackages.gcc: fix build
+Date: Mon, 14 Dec 2026 18:07:53 +0000
+Message-ID: <601843.c7709007120@nixpkgs.nixlore.dev>
+In-Reply-To: <601843@nixpkgs.nixlore.dev>
+References: <601843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602419/commits/6a35ae73711b3e2c8c984051076fe02b3cfe260b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601843#issuecomment-7709007120
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydivsufsort/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Sure, I'd just like to get a sanity check first. I have never done anything on neither GCC nor NetBSD. I might be missing something, where it's just Nixpkgs that's wrong or so.
 
-diff --git a/pkgs/development/python-modules/pydivsufsort/default.nix b/pkgs/development/python-modules/pydivsufsort/default.nix
-index 61c0036f2697..b358e811c000 100644
---- a/pkgs/development/python-modules/pydivsufsort/default.nix
-+++ b/pkgs/development/python-modules/pydivsufsort/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pydivsufsort";
--  version = "0.0.20";
-+  version = "0.0.23";
- 
-   pyproject = true;
- 
-@@ -19,7 +19,7 @@ buildPythonPackage (finalAttrs: {
-   # https://github.com/louisabraham/pydivsufsort/issues/52
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-aFpXkfrl4gDOi3pOXVFbYVP/3nF1MxvQ34GkIRCK1N8=";
-+    hash = "sha256-cIf1hgRdj5Bn7ZykSrh8ZthSrTyWdDF9LDs8ac4+pe0=";
-   };
- 
-   patches = [
+Also, while I do have a fix, I still have no idea why this even is an issue for NetBSD, but not anywhere else.
