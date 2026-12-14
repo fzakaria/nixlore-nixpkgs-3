@@ -1,24 +1,16 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lk-jwt-service: 0.10.1 -> 0.11.0
-Date: Thu, 10 Dec 2026 01:04:04 +0000
-Message-ID: <600114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lidarr: fix connections to Jellyfin 12+
+Date: Mon, 14 Dec 2026 23:09:23 +0000
+Message-ID: <602548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600114
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602548
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210010404.LCwc4E2JNGf9EImkPpOQpOKf2n6ckmOEmTHT9gCkG6U@z>
 
-I want to land https://github.com/NixOS/nixpkgs/pull/599899 and https://github.com/NixOS/nixpkgs/pull/597271 before this one. The former to backport to stable, the latter because the breaking changes in this release would require module changes otherwise.
-Also needs to wait for https://github.com/NixOS/nixpkgs/pull/599576.
-
-This will need a fix for the nixos test (waiting for the module PR).
-
-Diff: https://github.com/element-hq/lk-jwt-service/compare/v0.10.1...v0.11.0
-
-Changelog: https://github.com/element-hq/lk-jwt-service/releases/tag/v0.11.0
+Jellyfin 12 dropped the /mediabrowser prefix and the X-MediaBrowser-Token header.
 
 ## Things done
 
@@ -55,5 +47,5 @@ Changelog: https://github.com/element-hq/lk-jwt-service/releases/tag/v0.11.0
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600114
-base-commit: d1752f5a36377292b9f760d3497e117a65e49fa6
+GitHub: https://github.com/NixOS/nixpkgs/pull/602548
+base-commit: 3a9ca2b9aa2bf634a78a9a671e09fabb076fca90
