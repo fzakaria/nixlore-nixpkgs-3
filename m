@@ -1,53 +1,92 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkGoDerivation: compose buildGoModule for tests internally
-Date: Mon, 14 Dec 2026 07:36:23 +0000
-Message-ID: <602229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkGoDerivation: compose buildGoModule for tests internally
+Date: Mon, 14 Dec 2026 07:36:24 +0000
+Message-ID: <602229.patch.7b73257ede90@nixpkgs.nixlore.dev>
+In-Reply-To: <602229@nixpkgs.nixlore.dev>
+References: <602229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602229/commits/7b73257ede90297a18c1a4e09154f87ca7a1155c
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is at least more clear, and possibly more correct as well. In truth, though, I mainly want this to simplify adding bootstrap-only compilers in the future (should we desire to).
-
-Should be no rebuilds.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602229
-base-commit: e7681da520cd720b7825dbb784100393fd3a2dfe
+ pkgs/development/compilers/go/1.26.nix    | 2 --
+ pkgs/development/compilers/go/1.27.nix    | 2 --
+ pkgs/development/compilers/go/generic.nix | 7 ++++---
+ 3 files changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.26.nix b/pkgs/development/compilers/go/1.26.nix
+index ac65f1af9d1f..4fd8f9d7129d 100644
+--- a/pkgs/development/compilers/go/1.26.nix
++++ b/pkgs/development/compilers/go/1.26.nix
+@@ -1,5 +1,4 @@
+ {
+-  buildGo126Module,
+   callPackage,
+   fetchurl,
+ }:
+@@ -18,7 +17,6 @@ mkGoDerivation (finalAttrs: {
+     # gomod2nix. ref. https://github.com/NixOS/nixpkgs/pull/109127 (patchfile in PR has more context)
+     ./go_no_vendor_checks-1.26.patch
+   ];
+-  buildGoModule = buildGo126Module;
+   internalPIESupport = {
+     android = [ "arm64" ];
+     darwin = [
+diff --git a/pkgs/development/compilers/go/1.27.nix b/pkgs/development/compilers/go/1.27.nix
+index 3e398bef7a3e..49146b01cf06 100644
+--- a/pkgs/development/compilers/go/1.27.nix
++++ b/pkgs/development/compilers/go/1.27.nix
+@@ -1,5 +1,4 @@
+ {
+-  buildGo127Module,
+   callPackage,
+   fetchurl,
+ }:
+@@ -18,7 +17,6 @@ mkGoDerivation (finalAttrs: {
+     # gomod2nix. ref. https://github.com/NixOS/nixpkgs/pull/109127 (patchfile in PR has more context)
+     ./go_no_vendor_checks-1.27.patch
+   ];
+-  buildGoModule = buildGo127Module;
+   internalPIESupport = {
+     android = [ "arm64" ];
+     darwin = [
+diff --git a/pkgs/development/compilers/go/generic.nix b/pkgs/development/compilers/go/generic.nix
+index 3dfc314404ce..96e1615a2b7e 100644
+--- a/pkgs/development/compilers/go/generic.nix
++++ b/pkgs/development/compilers/go/generic.nix
+@@ -9,19 +9,18 @@
+   targetPackages,
+   # for testing
+   callPackage,
++  buildGoModule,
+ }:
+ 
+ lib.extendMkDerivation {
+   constructDrv = stdenv.mkDerivation;
+   excludeDrvArgNames = [
+-    "buildGoModule"
+     "internalPIESupport"
+   ];
+   extendDrvArgs =
+     finalAttrs:
+     {
+       patches ? [ ],
+-      buildGoModule,
+       # An attrset representing the platforms the toolchain supports
+       # PIE with internal linking for. The key is the GOOS; the value
+       # is a list of GOARCHes.
+@@ -182,7 +181,9 @@ lib.extendMkDerivation {
+         inherit goBootstrap;
+         tests = callPackage ./tests.nix {
+           go = finalAttrs.finalPackage;
+-          inherit buildGoModule;
++          buildGoModule = buildGoModule.override {
++            go = finalAttrs.finalPackage;
++          };
+         };
+ 
+         # Tests whether this version of Go supports PIE when internally linking.
