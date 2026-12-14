@@ -1,17 +1,16 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libnxml: set __structuredAttrs, strictDeps, passthru.tests.pkg-config
-Date: Mon, 14 Dec 2026 23:02:22 +0000
-Message-ID: <602543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos-render-docs: add a helper command for bulk-updating the redirects file
+Date: Mon, 14 Dec 2026 23:03:24 +0000
+Message-ID: <602544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602543
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602544
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214230222.bUEt7I2a4xsJy82pJFifZ8xUITP3aXbCPhi_qp11U2k@z>
 
-No change in CA hash of the output.
+This is one of the last steps before splitting the manual according to the JSON outline.
 
 ## Things done
 
@@ -22,7 +21,7 @@ No change in CA hash of the output.
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -48,5 +47,5 @@ No change in CA hash of the output.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602543
+GitHub: https://github.com/NixOS/nixpkgs/pull/602544
 base-commit: 8be9c46862499905f4fc1c296ab9cc101be976bc
