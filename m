@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wordwarvi: fix meta and updateScript
-Date: Mon, 14 Dec 2026 14:15:16 +0000
-Message-ID: <602338.patch.7dbe9c2cafe0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wordwarvi: 1.0.4-unstable-2025-08-25 -> 1.0.4-unstable-2026-11-24
+Date: Mon, 14 Dec 2026 14:15:17 +0000
+Message-ID: <602338.patch.1f81aae1f6bb@nixpkgs.nixlore.dev>
 In-Reply-To: <602338@nixpkgs.nixlore.dev>
 References: <602338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602338/commits/7dbe9c2cafe04eae4625a5290078f0dd812df03d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602338/commits/1f81aae1f6bb1cbffe5d3dafe98acbee32610eb1
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,61 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/wo/wordwarvi/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/wo/wordwarvi/package.nix | 23 +++++------------------
+ 1 file changed, 5 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/by-name/wo/wordwarvi/package.nix b/pkgs/by-name/wo/wordwarvi/package.nix
-index 760299f0343c..bf7d63a3fdc5 100644
+index bf7d63a3fdc5..6b847cc71d9c 100644
 --- a/pkgs/by-name/wo/wordwarvi/package.nix
 +++ b/pkgs/by-name/wo/wordwarvi/package.nix
-@@ -53,7 +53,11 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -2,35 +2,23 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
+-  fetchDebianPatch,
+   pkg-config,
+-  portaudio,
+   libvorbis,
+-  gtk3,
++  SDL2,
+   nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wordwarvi";
+-  version = "1.0.4-unstable-2025-08-25";
++  version = "1.0.4-unstable-2026-11-24";
+ 
+   src = fetchFromGitHub {
+     owner = "smcameron";
+     repo = "wordwarvi";
+-    rev = "3611fca0158b20610daa0e5ce9ed86e197660c37";
+-    hash = "sha256-6mwB54FHcneCf9CmwRMRrORwhhCrkxZTfQ97/c49uMo=";
++    rev = "b3899383d239db3b300fb5a5e43956f35e74f922";
++    hash = "sha256-EF7R2PlfRG/b0pKm3QeJ1E5kys4tlNSKBgXRSj8YBlg=";
+   };
+ 
+-  patches = [
+-    (fetchDebianPatch {
+-      inherit (finalAttrs) pname;
+-      version = "1.0.4";
+-      debianRevision = "3";
+-      patch = "Port-to-GTK-3.patch";
+-      hash = "sha256-x68mXETSklcwCi/3IaQTXNWW1q/RYeAwcxQ7U9oFaLw=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace Makefile --replace-fail '/bin/rm' 'rm'
+   '';
+@@ -42,9 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [
+-    portaudio
+     libvorbis
+-    gtk3
++    SDL2
    ];
  
-   passthru.updateScript = nix-update-script {
--    extraArgs = [ "--version=branch" ];
-+    extraArgs = [
-+      "--version=branch"
-+      # base the version on release tags (v1.0.4), not other tags
-+      "--version-regex=v(.*)"
-+    ];
-   };
- 
-   meta = {
-@@ -69,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
-         cc-by-30
-         cc-by-sa-30
-       ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    mainProgram = "wordwarvi";
-   };
--  platforms = lib.platforms.linux;
--  mainProgram = "wordwarvi";
- })
+   makeFlags = [
