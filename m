@@ -1,26 +1,28 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "benmccann" <benmccann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rosbag-resurrector: init at 0.9.0
-Date: Thu, 14 May 2026 20:29:28 +0000
-Message-ID: <520196.patch.b8bf0fe8c2ba@nixpkgs.nixlore.dev>
-In-Reply-To: <520196@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mcap-ros2-support: init at 0.6.0; python3Packages.rosbag-resurrector: init at 0.9.0; rosbag-resurrector: init at 0.9.0
+Date: Mon, 14 Dec 2026 17:23:23 +0000
+Message-ID: <520196.rc4917172358@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.patch.155e2b057c0a@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.patch.155e2b057c0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196/commits/b8bf0fe8c2ba1b72d9f1cd901013223939a9d211
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4917172358
+X-GitHub-Login: benmccann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214172323.guQt1qz8byHbFEAwiXwSdQ54mneC6XsMFRz3qFZpzC4@z>
 
----
- pkgs/by-name/ro/rosbag-resurrector/package.nix | 1 +
- 1 file changed, 1 insertion(+)
- create mode 100644 pkgs/by-name/ro/rosbag-resurrector/package.nix
+> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  httpx,
+> +  pillow,
+> +  psutil,
+> +  pytest-asyncio,
+> +  pytestCheckHook,
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
 
-diff --git a/pkgs/by-name/ro/rosbag-resurrector/package.nix b/pkgs/by-name/ro/rosbag-resurrector/package.nix
-new file mode 100644
-index 000000000000..629ebd6a5df5
---- /dev/null
-+++ b/pkgs/by-name/ro/rosbag-resurrector/package.nix
-@@ -0,0 +1 @@
-+{ python3Packages }: python3Packages.toPythonApplication python3Packages.rosbag-resurrector
+rosbag-resurrector is broken. Its build fails the runtime dependency check with websockets not installed. Upstream's 0.9.0 lists websockets, httpx and Pillow as runtime dependencies. The PR leaves out websockets and puts the other two only in the test inputs. The PR's green checks don't build packages, which is how this slipped through.
