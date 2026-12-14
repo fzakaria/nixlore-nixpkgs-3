@@ -1,47 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picgo: 3.0.5 -> 3.1.0
-Date: Mon, 14 Dec 2026 10:36:08 +0000
-Message-ID: <602268.patch.8251b5b7d889@nixpkgs.nixlore.dev>
-In-Reply-To: <602268@nixpkgs.nixlore.dev>
-References: <602268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] linux: disable ACPI_TINY_POWER_BUTTON
+Date: Mon, 14 Dec 2026 10:36:20 +0000
+Message-ID: <602114.r6328877228@nixpkgs.nixlore.dev>
+In-Reply-To: <602114@nixpkgs.nixlore.dev>
+References: <602114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602268/commits/8251b5b7d889b902f69b7029b5aa25d6db5607a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602114#pullrequestreview-6328877228
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/picgo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/pi/picgo/package.nix b/pkgs/by-name/pi/picgo/package.nix
-index 1f2518d8de53..1df8364bc944 100644
---- a/pkgs/by-name/pi/picgo/package.nix
-+++ b/pkgs/by-name/pi/picgo/package.nix
-@@ -17,7 +17,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "picgo";
--  version = "3.0.5";
-+  version = "3.1.0";
- 
-   strictDeps = true;
- 
-@@ -25,13 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "Molunerfinn";
-     repo = "PicGo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8n3Xg6ddFBeBPBfpAHMp7NmuV62utHRf9DLU53d0VE4=";
-+    hash = "sha256-faZlxy8rzvDPREJ/8LTlJ+dNn4klPiP9k3v8ZWyn33g=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
--    hash = "sha256-Lh4Goa7zeV53UqvA2a4hrrnHaJ2LxWt+G7+K/YsMDdo=";
-+    hash = "sha256-oatxhcNf5z9KS3u6ep/CW+xFszY50xtlKdykc383Fzg=";
-     fetcherVersion = 5;
-   };
- 
+The PR's base branch is set to `staging-nixos`, but this PR causes 75980 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
