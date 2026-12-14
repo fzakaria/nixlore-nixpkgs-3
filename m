@@ -1,94 +1,59 @@
-From: "chipshort" <chipshort@users.noreply.github.com>
+From: "Christoph Otter" <chipshort@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] musescore: enable MUSE_MODULE_NETWORK_WEBSOCKET
-Date: Mon, 14 Dec 2026 10:00:48 +0000
-Message-ID: <602260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] musescore: enable MUSE_MODULE_NETWORK_WEBSOCKET
+Date: Mon, 14 Dec 2026 10:00:49 +0000
+Message-ID: <602260.patch.70d77b214242@nixpkgs.nixlore.dev>
+In-Reply-To: <602260@nixpkgs.nixlore.dev>
+References: <602260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602260/commits/70d77b214242b46eb744877bb58a003fd41e0420
 X-GitHub-Login: chipshort
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Upstream only builds the plugin WebSocket API (`MuseApi.Websocket`) when
+`MUSE_MODULE_NETWORK_WEBSOCKET` is set: `CMakeLists.txt` defaults
+`QT_ADD_WEBSOCKET` to OFF, and `SetupConfigure.cmake` turns it on only
+under that define, which also adds the `Qt::WebSockets` dependency.
 
-Build MuseScore with `MUSE_MODULE_NETWORK_WEBSOCKET=ON` and add `qt6.qtwebsockets`, so the plugin WebSocket API (`MuseApi.Websocket`) is available, as it is in official MuseScore binaries.
+Their release CI sets `MUSESCORE_BUILD_WEBSOCKET=ON` for the binaries
+they publish, but nixpkgs calls `cmake` directly, so the module was off.
+Plugins that talk to external tools over WebSocket then fail at runtime
+with `not registered creator for api: MuseApi.Websocket`; for example
+the mcp-musescore bridge never connects.
 
-Upstream keeps the module off unless the build requests it:
+This is independent of the MuseScore version: 4.7.8 and current `main`
+still default it to off, so a version bump alone would not fix it.
 
-- `CMakeLists.txt`: `set(QT_ADD_WEBSOCKET OFF)`
-- `SetupConfigure.cmake`: `if (MUSE_MODULE_NETWORK_WEBSOCKET) set(QT_ADD_WEBSOCKET ON) endif()`
-- `src/framework/network/CMakeLists.txt`: compiles `api/websocketapi.cpp` and links `Qt::WebSockets` only under that define
-- `src/framework/network/networkmodule.cpp`: registers `MuseApi.Websocket` only under that define
-- `ninja_build.sh` defaults `MUSESCORE_BUILD_WEBSOCKET` to `OFF`
-- their release CI (`buildscripts/ci/linux/build.sh`) sets `MUSESCORE_BUILD_WEBSOCKET="ON"` for the published AppImages
+Add `qt6.qtwebsockets` for the new link dependency.
 
-nixpkgs calls `cmake` directly, so the module was off, and plugins that use the WebSocket API fail at runtime with `not registered creator for api: MuseApi.Websocket`.
-
-This is not fixed by a version bump: 4.7.8 and current `main` still default it to off.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-## Verification
-
-Built the package from this branch on x86_64-linux; the result links Qt WebSockets, which the unpatched package does not:
-
-```console
-$ ldd $(readlink -f result/libexec/mscore) | grep -i webSocket
-	libQt6WebSockets.so.6 => /nix/store/9lbniacdqgamb154azxjpw5xyvq1f77i-qtwebsockets-6.12.1/lib/libQt6WebSockets.so.6
-
-$ ldd $(readlink -f $(command -v mscore)) | grep -i webSocket    # unpatched
-# (no output)
-```
-
-Runtime check with [mcp-musescore](https://github.com/ghchen99/mcp-musescore), a plugin that bridges an MCP server to MuseScore over WebSocket. Running the plugin in a throwaway MuseScore profile against its local broker:
-
-- patched build: the plugin connects and registers its score, e.g.
-  `{"instances":[{"name":"input","title":"Untitled score","numMeasures":8,"nstaves":2,...}],"count":1}`
-- unpatched build: every attempt fails with `not registered creator for api: MuseApi.Websocket` and no instance appears
-
-The plugin's own headless test suite passes against the patched binary:
-`pytest tests/test_plugin_headless.py tests/test_mscz.py` → `91 passed, 1 xfailed`.
-
-`nixpkgs-review` on the branch (before opening this PR): one package updated and built (`musescore`), no reverse-dependency rebuilds, no failures.
-
-Not tested: aarch64-linux, aarch64-darwin.
-
-## AI assistance disclosure
-
-This change and the local verification above were prepared with an AI coding agent: **OpenCode**, model **DeepSeek V4.1 Flash**. It is recorded in the commit's `Assisted-by:` trailer, as required by the [automation/AI policy].
-
-The verification tooling was also prepared with the agent and run locally: a custom probe plugin that reports `typeof api.websocket` in converter mode, a variant of the mcp-musescore plugin that starts the bridge automatically in a throwaway profile, the project's own broker, and the mcp-musescore test suite against the patched binary. The submitter has reviewed the diff, the test results and this description, and is responsible for the contribution.
-
+Assisted-by: OpenCode (DeepSeek V4.1 Flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602260
-base-commit: 881c887dc294a8a6818e007410615733f3ab035b
+ pkgs/by-name/mu/musescore/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/mu/musescore/package.nix b/pkgs/by-name/mu/musescore/package.nix
+index 54d4d065c1b0..268460a9fe7c 100644
+--- a/pkgs/by-name/mu/musescore/package.nix
++++ b/pkgs/by-name/mu/musescore/package.nix
+@@ -69,6 +69,11 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT" false)
+     # Don't build unit tests unless we are going to run them.
+     (lib.cmakeBool "MUSE_ENABLE_UNIT_TESTS" finalAttrs.finalPackage.doCheck)
++    # Also enables QT_ADD_WEBSOCKET in SetupConfigure.cmake. Upstream's release
++    # CI sets this for their binaries, and MuseScore only builds the plugin
++    # WebSocket API (`MuseApi.Websocket`) with it; plugins that talk to external
++    # tools over WebSocket need that API.
++    (lib.cmakeBool "MUSE_MODULE_NETWORK_WEBSOCKET" true)
+     # Upstream defaults this to OFF outside their CI builds
+     (lib.cmakeBool "MUSE_MODULE_AUDIO_PIPEWIRE" stdenv.hostPlatform.isLinux)
+   ]
+@@ -132,6 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
+     qt6.qtnetworkauth
+     qt6.qtscxml
+     qt6.qtsvg
++    qt6.qtwebsockets
+     lame
+     libogg
+     libopus
