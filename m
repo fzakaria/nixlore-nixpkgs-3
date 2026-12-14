@@ -1,22 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gradle: make Java use the IPv4 stack on darwin
-Date: Mon, 14 Dec 2026 19:35:55 +0000
-Message-ID: <602002.rc4919019925@nixpkgs.nixlore.dev>
-In-Reply-To: <602002.rc4909998051@nixpkgs.nixlore.dev>
-References: <602002@nixpkgs.nixlore.dev> <602002.rc4909998051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt.lxqt-clip: init at 2.5.0
+Date: Mon, 14 Dec 2026 19:37:13 +0000
+Message-ID: <599953.merged.1797277033@nixpkgs.nixlore.dev>
+In-Reply-To: <599953@nixpkgs.nixlore.dev>
+References: <599953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602002#discussion_r4919019925
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599953
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ja/java-hamcrest/package.nix b/pkgs/by-name/ja/java-hamcrest/package.nix
-> @@ -32,6 +32,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->      runHook postInstall
->    '';
->  
-> +  __darwinAllowLocalNetworking = true;
-
-The normal Gradle daemon still needs to work with the loopback interface.
+Merged into master as 3299cf25778fcf79241cfa6208d9263dc41434a5.
