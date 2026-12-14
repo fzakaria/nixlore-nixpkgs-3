@@ -1,83 +1,30 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xsnow: fix build on aarch64-linux and darwin
-Date: Mon, 14 Dec 2026 16:22:16 +0000
-Message-ID: <602377.patch.13b1589102e5@nixpkgs.nixlore.dev>
-In-Reply-To: <602377@nixpkgs.nixlore.dev>
-References: <602377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime_48: 48.0.10 -> 48.0.11
+Date: Mon, 14 Dec 2026 16:22:39 +0000
+Message-ID: <600537.c7705921331@nixpkgs.nixlore.dev>
+In-Reply-To: <600537@nixpkgs.nixlore.dev>
+References: <600537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602377/commits/13b1589102e56c3b172fdc7ec9eba9ac7459981d
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600537#issuecomment-7705921331
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/xs/xsnow/package.nix | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+@ereslibre wants to merge this PR.
 
-diff --git a/pkgs/by-name/xs/xsnow/package.nix b/pkgs/by-name/xs/xsnow/package.nix
-index ca468160b865..1642ab04f35a 100644
---- a/pkgs/by-name/xs/xsnow/package.nix
-+++ b/pkgs/by-name/xs/xsnow/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  buildPackages,
-   fetchurl,
-   pkg-config,
-   libxml2,
-@@ -10,6 +11,9 @@
-   libxtst,
-   libxpm,
-   libx11,
-+  libxext,
-+  libxinerama,
-+  xorgproto,
-   libxkbcommon,
-   gsl,
- }:
-@@ -22,9 +26,14 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-f8X21xtdN6qbiDAeZJzNW73yJrQi/6dkHz4vbInwCiE=";
-   };
- 
-+  # configure's AX_PROG_CC_FOR_BUILD otherwise picks an unwrapped
-+  # <system>-gcc on aarch64-linux that cannot link
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+
-   nativeBuildInputs = [
-     pkg-config
--    wrapGAppsHook3
-+    # The default gtk3 on darwin has no X11 backend
-+    (wrapGAppsHook3.override { gtk3 = gtk3-x11; })
-   ];
-   buildInputs = [
-     gtk3-x11
-@@ -32,19 +41,22 @@ stdenv.mkDerivation (finalAttrs: {
-     libxml2
-     gsl
-     libx11
-+    libxext
-+    libxinerama
-     libxpm
-     libxt
-     libxtst
-+    xorgproto
-   ];
- 
-+  # The bundled xdo.c sets _XOPEN_SOURCE, which hides strdup on darwin
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-D_DARWIN_C_SOURCE";
-+
-   makeFlags = [ "gamesdir=$(out)/bin" ];
- 
-   enableParallelBuilding = true;
- 
-   meta = {
--    # last successful hydra build on darwin and aarch64-linux were in 2024
--    broken =
--      stdenv.hostPlatform.isDarwin || (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
-     description = "X-windows application that will let it snow on the root, in between and on windows";
-     mainProgram = "xsnow";
-     homepage = "https://ratrabbit.nl/ratrabbit/xsnow/";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ereslibre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ereslibre is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
