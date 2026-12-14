@@ -1,42 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "imikado" <imikado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.validate-pyproject-schema-store: 2026.12.12 -> 2026.12.13
-Date: Mon, 14 Dec 2026 20:27:08 +0000
-Message-ID: <602467.patch.60edcf1e0657@nixpkgs.nixlore.dev>
-In-Reply-To: <602467@nixpkgs.nixlore.dev>
-References: <602467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] godot_4_8: init at 4.8-stable
+Date: Mon, 14 Dec 2026 20:27:14 +0000
+Message-ID: <601314.rc4919726896@nixpkgs.nixlore.dev>
+In-Reply-To: <601314.rc4913427116@nixpkgs.nixlore.dev>
+References: <601314@nixpkgs.nixlore.dev> <601314.rc4913427116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602467/commits/60edcf1e0657e387752b99075ffdf8f6860e387a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601314#discussion_r4919726896
+X-GitHub-Login: imikado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/henryiii/validate-pyproject-schema-store/compare/2026.12.12...2026.12.13
+> diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
+> @@ -325,6 +337,14 @@ let
+>                      nativeBuildInputs =
+>                        prev.nativeBuildInputs or [ ] ++ lib.optional stdenv.hostPlatform.isElf autoPatchelfHook;
+>  
+> +                    # libraries listed in the templates' .note.dlopen section
+> +                    buildInputs =
+> +                      prev.buildInputs or [ ]
+> +                      ++ lib.optionals stdenv.hostPlatform.isLinux [
 
-Changelog: https://github.com/henryiii/validate-pyproject-schema-store/releases/tag/2026.12.13
----
- .../validate-pyproject-schema-store/default.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/validate-pyproject-schema-store/default.nix b/pkgs/development/python-modules/validate-pyproject-schema-store/default.nix
-index 517cf45c1c5b..353a84e63100 100644
---- a/pkgs/development/python-modules/validate-pyproject-schema-store/default.nix
-+++ b/pkgs/development/python-modules/validate-pyproject-schema-store/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "validate-pyproject-schema-store";
--  version = "2026.12.12";
-+  version = "2026.12.13";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "henryiii";
-     repo = "validate-pyproject-schema-store";
-     tag = finalAttrs.version;
--    hash = "sha256-OWTGMhXdAxpDbterEYeSRMTqHT97p+iUUegkMgzeliM=";
-+    hash = "sha256-zmtzCfmvJ01deyvSYuNPS9Nj39CmcHf+4+8wi4dVo4k=";
-   };
- 
-   build-system = [ hatchling ];
+i got this output:
+`
+searching for dependencies of .../godot-export-templates-bin-4.8-stable-export/bin/test
+    libdbus-1.so.3 -> not found!
+    any(libudev.so.1, libudev.so.1, libudev.so.0) -> not found!
+auto-patchelf: 2 dependencies could not be satisfied
+error: auto-patchelf could not satisfy dependency libdbus-1.so.3 wanted by .../bin/test
+error: auto-patchelf could not satisfy dependency any(libudev.so.1, libudev.so.1, libudev.so.0) wanted by .../bin/test`
