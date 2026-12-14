@@ -1,46 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alden" <alden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skills: 1.10.1 -> 1.11.0
-Date: Mon, 14 Dec 2026 12:32:36 +0000
-Message-ID: <602304.patch.9583cdb4361c@nixpkgs.nixlore.dev>
-In-Reply-To: <602304@nixpkgs.nixlore.dev>
-References: <602304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fooyin: 0.16.1 -> 0.16.2
+Date: Mon, 14 Dec 2026 12:33:52 +0000
+Message-ID: <602152.r6330616959@nixpkgs.nixlore.dev>
+In-Reply-To: <602152@nixpkgs.nixlore.dev>
+References: <602152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602304/commits/9583cdb4361cb5107e9c6a4a50e3c7eda3c221b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602152#pullrequestreview-6330616959
+X-GitHub-Login: alden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sk/skills/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sk/skills/package.nix b/pkgs/by-name/sk/skills/package.nix
-index 42f7b586e521..36b534969880 100644
---- a/pkgs/by-name/sk/skills/package.nix
-+++ b/pkgs/by-name/sk/skills/package.nix
-@@ -14,20 +14,20 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "skills";
--  version = "1.10.1";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "vercel-labs";
-     repo = "skills";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OE85DVorVd1lBySKZRdpucMp06Y913iPmAyAVjVXe5Y=";
-+    hash = "sha256-47CkmTmZz4y48XY4RCTQylELMxalOEHh9jiK1UDfI70=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     fetcherVersion = 3;
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
--    hash = "sha256-I8d+gUM6rNIzEXwdXzjGx6/LiZmTxPjJGNtcI9EVYB0=";
-+    hash = "sha256-iCg3rsW6SYgbcAF+bu8pHak/gj8HRJkkpQtnntbNHxQ=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: alden <alden@users.noreply.github.com>
