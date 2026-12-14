@@ -1,51 +1,41 @@
 From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] nixos/gnome: add option to override default xdg.portal.extraPortals
-Date: Mon, 14 Dec 2026 21:29:07 +0000
-Message-ID: <602501.patch.befbd35a93a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] nixos/phosh: replace GNOME portal with wlroots portal
+Date: Mon, 14 Dec 2026 21:29:08 +0000
+Message-ID: <602501.patch.ab9998aa79b0@nixpkgs.nixlore.dev>
 In-Reply-To: <602501@nixpkgs.nixlore.dev>
 References: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/befbd35a93a7437dc04fd74ec33ab0bbbabbf893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/ab9998aa79b0580287540a1c10e2bee328304b9e
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+According to ${pkgs.phosh}/share/xdg-desktop-portal/phosh-portals.conf,
+Phosh depends on the wlroots portal instead of the GNOME portal.
+
 Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
- nixos/modules/services/desktop-managers/gnome.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ nixos/modules/services/desktop-managers/phosh.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/desktop-managers/gnome.nix b/nixos/modules/services/desktop-managers/gnome.nix
-index 15e95b8346ef..cc03f0dc0a5d 100644
---- a/nixos/modules/services/desktop-managers/gnome.nix
-+++ b/nixos/modules/services/desktop-managers/gnome.nix
-@@ -181,6 +181,15 @@ in
+diff --git a/nixos/modules/services/desktop-managers/phosh.nix b/nixos/modules/services/desktop-managers/phosh.nix
+index 84776d0792f5..c21eab9979c7 100644
+--- a/nixos/modules/services/desktop-managers/phosh.nix
++++ b/nixos/modules/services/desktop-managers/phosh.nix
+@@ -221,11 +221,13 @@ in
+       };
+     };
  
-       debug = mkEnableOption "pkgs.gnome-session debug messages";
- 
-+      portals = mkOption {
-+        default = [
-+          pkgs.xdg-desktop-portal-gnome
-+          pkgs.xdg-desktop-portal-gtk
-+        ];
-+        type = types.listOf types.package;
-+        description = "List of XDG Desktop Portal packages";
-+      };
-+
-       flashback = {
-         enableMetacity = mkEnableOption "the standard GNOME Flashback session with Metacity";
- 
-@@ -353,10 +362,7 @@ in
-       xdg.icons.enable = true;
- 
-       xdg.portal.enable = true;
--      xdg.portal.extraPortals = [
++    # Disable portals enabled by services.gnome.core-os-services
++    services.desktopManager.gnome.portals = [ ];
+     xdg.portal = {
+       enable = true;
+       extraPortals = [
+         pkgs.xdg-desktop-portal-phosh
 -        pkgs.xdg-desktop-portal-gnome
--        pkgs.xdg-desktop-portal-gtk
--      ];
-+      xdg.portal.extraPortals = cfg.portals;
-       xdg.portal.configPackages = mkDefault [ pkgs.gnome-session ];
- 
-       networking.networkmanager.enable = mkDefault true;
++        pkgs.xdg-desktop-portal-wlr
+         pkgs.xdg-desktop-portal-gtk
+       ];
+       configPackages = lib.mkDefault [ pkgs.phosh ];
