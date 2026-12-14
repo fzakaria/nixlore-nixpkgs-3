@@ -1,84 +1,161 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "Jairo Llopis" <jairo@moduon.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/openssh: default to post-quantum key exchange and ECDSA host keys
-Date: Mon, 14 Dec 2026 12:41:21 +0000
-Message-ID: <602306@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/openssh: serve an ECDSA NIST P-521 host key by default
+Date: Mon, 14 Dec 2026 12:41:24 +0000
+Message-ID: <602306.patch.462313b74c80@nixpkgs.nixlore.dev>
+In-Reply-To: <602306@nixpkgs.nixlore.dev>
+References: <602306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306/commits/462313b74c80e9cf5b83855e7996de374c90f09f
 X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214124121.3ZBZLc8r6wB7EdfQJwtLPAI5RwiB0J8R7Fag_3PLj7k@z>
 
-Follow recent recommendations about weak encryption algorithms.
+Drop the Ed25519 host key from the defaults. Ed25519 is not a NIST
+approved curve, and the fallback order for post-quantum capable
+deployments is the CNSA suite: ECDSA P-521, ECDSA P-384, RSA 4096 and
+RSA 3072.
 
-Some upstream projects are already stopping to recommend Ed25519. No official exploit exists AFAIK, but I think these links are enough to prove we better turn it off by default:
-- https://github.com/github/docs/commit/fc210608563fa9aa1a5a0d46d64148116291baf9
-- https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8
-- https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF
-- https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/
+Generate an ECDSA NIST P-521 key at
+/etc/ssh/ssh_host_ecdsa_nistp521_key instead, which also supersedes the
+ECDSA NIST P-384 key added earlier in this release cycle. Keep the RSA
+4096 and ML-DSA-44 keys. Host keys are not protected by hybrid key
+exchange, so the strongest classical curve is the one to ship.
 
-Current recommendations are:
-- PQC algorithms (ML-KEM and ML-DSA)
-- For backwards, compatibility: 
-  - ECDSA >= P-384. Here I use P-521 just to be extra careful.
-  - RSA >= 3072. We already had 4096 by default, so it stays.
+Existing hosts warn about the changed host key, and pinned keys in
+known_hosts or nix.buildMachines need updating.
 
-Commits:
-
-1. `nixos/openssh`: the default `KexAlgorithms` keeps only hybrid post-quantum key exchanges (`mlkem768x25519-sha256`, `sntrup761x25519-sha512` and `sntrup761x25519-sha512@openssh.com`). `sntrup761x25519` stays for clients older than OpenSSH 9.9, and it is not insecure on its own.
-2. `nixos/openssh`: the default `hostKeys` drops Ed25519 and serves an ECDSA NIST P-521 key, which also supersedes the P-384 key from #598101.
-3. `nixos/nix-builder`: the profile ships a fixed ECDSA NIST P-521 host key instead of the fixed Ed25519 one.
-4. Docs and option examples stop recommending Ed25519 and classical-only key exchange.
-
-## Breaking changes
-
-- `services.openssh.settings.KexAlgorithms` no longer allows classical-only key exchanges. Clients older than OpenSSH 8.5 cannot connect. Set it to `null` to restore the previous behavior.
-- The default host key is now ECDSA P-521 instead of Ed25519, so existing hosts present a new key and clients warn about it. Add the Ed25519 key back to `services.openssh.hostKeys` to keep serving it.
-- The `nix-builder` profile ships a new fixed host key. Pinned keys, for example `nix.buildMachines.*.publicHostKey`, must point to `nixos/modules/profiles/keys/ssh_host_ecdsa_nistp521_key.pub`.
-
-## Testing
-
-- `nixosTests.openssh`, `nixosTests.ssh-audit` and `nixosTests.selinux` pass on x86_64-linux.
-- `nixosTests.ssh-audit` is red on master before this change: ssh-audit 3.9.0 flags `ecdsa-sha2-nistp384` as `[fail]`, and that host key entered the defaults in #598101. ssh-audit flags every NIST curve and does not know `ssh-mldsa44-ed25519`, so the test server now serves only an RSA 4096 host key. The test still audits key exchange, ciphers and MACs on both sides.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+This keeps nixosTests.ssh-audit red, as it already is on master:
+ssh-audit 3.9.0 flags every NIST curve as backdoored and does not know
+the ML-DSA keys yet. Upstream dropped the first claim in 471930e, after
+the seed values of the curves were reverse engineered, and 3.9.1 brings
+both fixes, so the test goes green with the package bump.
 
 Assisted-by: Goose (Claude Sonnet 5.5)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602306
-base-commit: e10367cb75036e89858574327b0cadf0cb097e9f
+ nixos/doc/manual/release-notes/rl-2705.section.md | 15 ++++++++++++++-
+ nixos/modules/services/networking/ssh/sshd.nix    | 13 +++++--------
+ nixos/tests/openssh.nix                           |  8 +++-----
+ nixos/tests/selinux/default.nix                   |  6 +++---
+ 4 files changed, 25 insertions(+), 17 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index af0a2b1601aa..5e1c578841ad 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -102,6 +102,19 @@
+   { services.openssh.settings.KexAlgorithms = null; }
+   ```
+ 
++- The default [](#opt-services.openssh.hostKeys) replaces the Ed25519 key and the ECDSA NIST P-384 one with an ECDSA NIST P-521 key. Ed25519 is not a NIST approved curve, and P-521 is the strongest curve of the CNSA suite. Clients warn about a changed host key on existing hosts. To keep serving the Ed25519 key, add it to the list:
++
++  ```nix
++  {
++    services.openssh.hostKeys = [
++      {
++        type = "ed25519";
++        path = "/etc/ssh/ssh_host_ed25519_key";
++      }
++    ];
++  }
++  ```
++
+ ## Other Notable Changes {#sec-release-27.05-notable-changes}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+@@ -117,7 +130,7 @@
+ 
+ - `limine-install-ng`, a Rust rewrite of the Limine bootloader installer, is available for testing. It removes Python from the installer closure and can be enabled with {option}`boot.loader.limine.enableNg`. Unlike the Python installer, it fails the installation when `limine bios-install`, `limine enroll-config` or `sbctl` fail instead of ignoring the error. The Python installer is deprecated and is planned to be replaced by `limine-install-ng` in a future release, so please report any issues.
+ 
+-- `services.openssh` now generates an ECDSA NIST P-384 host key at {file}`/etc/ssh/ssh_host_ecdsa_nistp384_key` by default.
++- `services.openssh` now generates an ECDSA NIST P-521 host key at {file}`/etc/ssh/ssh_host_ecdsa_nistp521_key` by default.
+ 
+ - `services.hister` was renamed to `services.nogon`, existing data at `/var/lib/hister` should continue working till nixos 27.11.
+ 
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index adfe56adde7e..5c9faa53c482 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -376,18 +376,14 @@ in
+             bits = 4096;
+             path = "/etc/ssh/ssh_host_rsa_key";
+           }
+-          {
+-            type = "ed25519";
+-            path = "/etc/ssh/ssh_host_ed25519_key";
+-          }
+           {
+             type = "mldsa44-ed25519";
+             path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
+           }
+           {
+             type = "ecdsa";
+-            bits = 384;
+-            path = "/etc/ssh/ssh_host_ecdsa_nistp384_key";
++            bits = 521;
++            path = "/etc/ssh/ssh_host_ecdsa_nistp521_key";
+           }
+         ];
+         example = [
+@@ -398,8 +394,9 @@ in
+             openSSHFormat = true;
+           }
+           {
+-            type = "ed25519";
+-            path = "/etc/ssh/ssh_host_ed25519_key";
++            type = "ecdsa";
++            bits = 521;
++            path = "/etc/ssh/ssh_host_ecdsa_key";
+             comment = "key comment";
+           }
+         ];
+diff --git a/nixos/tests/openssh.nix b/nixos/tests/openssh.nix
+index 66791a8d63eb..82aef4244132 100644
+--- a/nixos/tests/openssh.nix
++++ b/nixos/tests/openssh.nix
+@@ -499,16 +499,14 @@ in
+             "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil root@server-no-sshd-with-key true",
+             timeout=30
+         )
+-        server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_ed25519_key")
+-        server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_ed25519_key.pub")
+         server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_mldsa44_ed25519_key")
+         server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_mldsa44_ed25519_key.pub")
+-        server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_ecdsa_nistp384_key")
+-        server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_ecdsa_nistp384_key.pub")
++        server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_ecdsa_nistp521_key")
++        server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_ecdsa_nistp521_key.pub")
+         server_no_sshd_with_key.fail("pgrep sshd")
+ 
+         # Verify sshd serves the generated host keys.
+-        for alg in ("ssh-mldsa44-ed25519", "ecdsa-sha2-nistp384"):
++        for alg in ("ssh-mldsa44-ed25519", "ecdsa-sha2-nistp521"):
+             client.succeed(
+                 f"ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o HostKeyAlgorithms={alg} -i privkey.snakeoil root@server true",
+                 timeout=30,
+diff --git a/nixos/tests/selinux/default.nix b/nixos/tests/selinux/default.nix
+index 547415d8003a..a417df58b9d7 100644
+--- a/nixos/tests/selinux/default.nix
++++ b/nixos/tests/selinux/default.nix
+@@ -105,7 +105,7 @@ in
+           ExecStart = pkgs.writeShellScript "confined-secret-read" ''
+             set -euo pipefail
+             test "$(id -u)" -eq 0
+-            cat /etc/ssh/ssh_host_ed25519_key
++            cat /etc/ssh/ssh_host_ecdsa_nistp521_key
+           '';
+         };
+       };
+@@ -132,9 +132,9 @@ in
+             "setfilecon system_u:object_r:secret_t /var/lib/selinux-test/secret.txt"
+         )
+         machine.succeed(
+-            "setfilecon system_u:object_r:secret_t /etc/ssh/ssh_host_ed25519_key"
++            "setfilecon system_u:object_r:secret_t /etc/ssh/ssh_host_ecdsa_nistp521_key"
+         )
+-        label = machine.succeed("getfilecon /etc/ssh/ssh_host_ed25519_key").split()[-1]
++        label = machine.succeed("getfilecon /etc/ssh/ssh_host_ecdsa_nistp521_key").split()[-1]
+         assert label == "system_u:object_r:secret_t", f"unexpected xattr label: {label}"
+ 
+     with subtest("systemd SELinuxContext= blocks root from reading SSH host key"):
