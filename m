@@ -1,17 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsCross.x86_64-netbsd.buildPackages.gcc: fix build
-Date: Mon, 14 Dec 2026 18:07:53 +0000
-Message-ID: <601843.c7709007120@nixpkgs.nixlore.dev>
-In-Reply-To: <601843@nixpkgs.nixlore.dev>
-References: <601843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicity: 3.0.7 -> 3.2.2
+Date: Mon, 14 Dec 2026 18:09:05 +0000
+Message-ID: <586336.c7709041993@nixpkgs.nixlore.dev>
+In-Reply-To: <586336@nixpkgs.nixlore.dev>
+References: <586336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601843#issuecomment-7709007120
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586336#issuecomment-7709041993
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, I'd just like to get a sanity check first. I have never done anything on neither GCC nor NetBSD. I might be missing something, where it's just Nixpkgs that's wrong or so.
+## `nixpkgs-review` result
 
-Also, while I do have a fix, I still have no idea why this even is an issue for NetBSD, but not anywhere else.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586336`
+Commit: `6d9c9a0c5c2bd8b54443219ecd5c9b4eb82b8d28`
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- duplicity
+- duply
