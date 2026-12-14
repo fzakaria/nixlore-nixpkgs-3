@@ -1,72 +1,32 @@
-From: "joonhoekim" <joonhoekim@users.noreply.github.com>
+From: "Joonhoe Kim" <26rote@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lefthook: only build the main package
-Date: Mon, 14 Dec 2026 06:09:43 +0000
-Message-ID: <602202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lefthook: only build the main package
+Date: Mon, 14 Dec 2026 06:09:44 +0000
+Message-ID: <602202.patch.b8a8ffd21e16@nixpkgs.nixlore.dev>
+In-Reply-To: <602202@nixpkgs.nixlore.dev>
+References: <602202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602202/commits/b8a8ffd21e166d4df6f6e1cd147e062f76b2b91b
 X-GitHub-Login: joonhoekim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Found: while building a profile, a `bin/gen` conflict made it fail:
-
-   ```
-   pkgs.buildEnv error: two given paths contain a conflicting subpath:
-     `/nix/store/...-mailpit-1.34.1/bin/gen' and
-     `/nix/store/...-lefthook-2.2.4/bin/gen'
-   ```
-2. `$out/bin/gen` is not a command users run; it is a developer CLI (`gen/jsonschema.go`, which prints the JSON schema of the lefthook config).
-3. Fix: set `subPackages = [ "." ]` so that only `lefthook` is built and `bin/gen` is no longer installed. On its own this is usually harmless, but at least mailpit has the same problem (#602201), and when two such packages are installed together their files conflict and the build fails.
-
-   `$out/bin` before: `gen`, `lefthook` / after: `lefthook`
-
-Side note: a check for whether a `bin/gen` like this is really meant to be installed could be useful, especially for Go packages.
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
+ pkgs/by-name/le/lefthook/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Original (Korean); the text above was machine-translated from it
-1. 문제의 발견: 프로필을 빌드하는 중 `bin/gen` 충돌이 발견되어 실패했다.
-2. `$out/bin/gen` 은 실제 사용되는 명령어가 아니라 개발 도구 CLI(`gen/jsonschema.go`, lefthook 설정의 JSON 스키마 생성기)이다.
-3. 해결: `subPackages = [ "." ]` 로 `lefthook` 만 빌드해 `bin/gen` 이 설치되지 않게 한다. 일반적으로 이 자체가 문제가 되지는 않지만, 적어도 mailpit 이 같은 문제를 갖고 있고(#602201), 이런 패키지 둘을 같이 설치하면 파일 간 충돌로 빌드가 실패한다.
-
-참고: `bin/gen` 같은 것이 정말 설치되어야 하는 것인지 검사하는 과정이 유용할 수 있다. 특히 Go 에 대해.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/602202
-base-commit: aed9f7d33327f51a075568af8aaf51921d9741da
+diff --git a/pkgs/by-name/le/lefthook/package.nix b/pkgs/by-name/le/lefthook/package.nix
+index 0b166a8acd88..a738f0beb7b0 100644
+--- a/pkgs/by-name/le/lefthook/package.nix
++++ b/pkgs/by-name/le/lefthook/package.nix
+@@ -19,6 +19,8 @@ buildGo127Module (finalAttrs: {
+ 
+   vendorHash = "sha256-lDcj2IxAN26+KFLyCinfqvdIr96X9OBU7UsRdf6mQ7w=";
+ 
++  subPackages = [ "." ];
++
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   ldflags = [
