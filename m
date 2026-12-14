@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.ppx=5Fderiving:_6.1.1_=E2=86=92_6?= =?utf-8?q?.2.0?=
-Date: Mon, 14 Dec 2026 22:40:01 +0000
-Message-ID: <602474.r6340920924@nixpkgs.nixlore.dev>
-In-Reply-To: <602474@nixpkgs.nixlore.dev>
-References: <602474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3: omit debug info in stripped Darwin LTO builds
+Date: Mon, 14 Dec 2026 22:40:14 +0000
+Message-ID: <601154.merged.1797288014@nixpkgs.nixlore.dev>
+In-Reply-To: <601154@nixpkgs.nixlore.dev>
+References: <601154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602474#pullrequestreview-6340920924
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601154
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into staging as 2bf96bfc8add2fdccc022268be4e136375a6da6d.
