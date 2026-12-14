@@ -1,17 +1,17 @@
 From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] optee: 4.7.0 -> 4.11.0, add riscv support
-Date: Mon, 14 Dec 2026 00:32:18 +0000
-Message-ID: <602133.rc4907132680@nixpkgs.nixlore.dev>
-In-Reply-To: <602133.patch.ba9e78f4bb2d@nixpkgs.nixlore.dev>
-References: <602133@nixpkgs.nixlore.dev> <602133.patch.ba9e78f4bb2d@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 00:44:43 +0000
+Message-ID: <602133.rc4907189131@nixpkgs.nixlore.dev>
+In-Reply-To: <602133.rc4907132680@nixpkgs.nixlore.dev>
+References: <602133@nixpkgs.nixlore.dev> <602133.rc4907132680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4907132680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4907189131
 X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214003218.F2o8XLHuE0rfHvHA0-B_clk5sNMSrvJtRpYWjLopvhI@z>
+Message-ID: <20261214004443.UzhXJ22IYaJ4wXJUPFa9HzvO4-WDEw1PSAFH5l5cwMs@z>
 
 > diff --git a/pkgs/misc/optee-os/default.nix b/pkgs/misc/optee-os/default.nix
 > @@ -120,28 +155,157 @@ let
@@ -25,4 +25,4 @@ Message-ID: <20261214003218.F2o8XLHuE0rfHvHA0-B_clk5sNMSrvJtRpYWjLopvhI@z>
 > +    platform = "automotive_rd";
 > +    patches = [ ./rd1ae-max-pe-per-cpu.patch ];
 
-OP-TEE core team disables this platform on CI build so I caught a build failure. Since patch file is trivial, let's keep it here, I will send a PR to optee_os
+https://github.com/OP-TEE/optee_os/pull/8381
