@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] mochi: 26.11.2 -> 26.12.1
-Date: Mon, 14 Dec 2026 14:16:52 +0000
-Message-ID: <602262.merged.1797257812@nixpkgs.nixlore.dev>
-In-Reply-To: <602262@nixpkgs.nixlore.dev>
-References: <602262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.willow: unpin flit-core
+Date: Mon, 14 Dec 2026 14:16:54 +0000
+Message-ID: <602135.c7701942596@nixpkgs.nixlore.dev>
+In-Reply-To: <602135@nixpkgs.nixlore.dev>
+References: <602135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602262
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602135#issuecomment-7701942596
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 72cb5afb025b89cc5047f5d03f1de68bc238366a.
+Check the staging-next branch.
