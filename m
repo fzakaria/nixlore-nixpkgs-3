@@ -1,27 +1,34 @@
-From: "joe-saronic" <joe-saronic@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{mcap,mcap-protobuf-support}: init
-Date: Mon, 14 Dec 2026 20:35:42 +0000
-Message-ID: <560364.rc4919833191@nixpkgs.nixlore.dev>
-In-Reply-To: <560364.rc4917355468@nixpkgs.nixlore.dev>
-References: <560364@nixpkgs.nixlore.dev> <560364.rc4917355468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dedalus: init at 3.0.5
+Date: Mon, 14 Dec 2026 20:21:26 +0000
+Message-ID: <600199.rc4919650765@nixpkgs.nixlore.dev>
+In-Reply-To: <600199.patch.e5afff11c120@nixpkgs.nixlore.dev>
+References: <600199@nixpkgs.nixlore.dev> <600199.patch.e5afff11c120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364#discussion_r4919833191
-X-GitHub-Login: joe-saronic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600199#discussion_r4919650765
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mcap/default.nix b/pkgs/development/python-modules/mcap/default.nix
-> @@ -0,0 +1,75 @@
+> diff --git a/pkgs/development/python-modules/dedalus/default.nix b/pkgs/development/python-modules/dedalus/default.nix
+> @@ -0,0 +1,115 @@
 > [...]
-> +  pytestCheckHook,
-> +  setuptools,
-> +  zstandard,
-> +}:
+> +    "py"
+> +    "pytest"
+> +    "pytest-benchmark"
+> +    "pytest-cov"
+> +    "pytest-xdist"
+> +  ];
 > +
-> +let
-> +  version = "1.4.0";
-> +  fixturesRef = "refs/tags/releases/python/mcap/v${version}";
+> +  nativeCheckInputs = [ pytestCheckHook ];
 
-Made this into a proper function
+```suggestion
+  nativeCheckInputs = [
+    pytestCheckHook
+    pytest-xdist
+  ];
+```
+
+I'd add pytest-xdist back, otherwise tests are extremely slow. (pytest-xdist has a setup hook to pass `--numprocesses` to pytest.)
