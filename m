@@ -1,36 +1,55 @@
-From: "Joonhoe Kim" <26rote@gmail.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailpit: only build mailpit and sendmail
-Date: Mon, 14 Dec 2026 17:44:17 +0000
-Message-ID: <602409.patch.1d8ec9d10d08@nixpkgs.nixlore.dev>
-In-Reply-To: <602409@nixpkgs.nixlore.dev>
-References: <602409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 2.19.3 -> 3.1.0
+Date: Mon, 14 Dec 2026 17:44:59 +0000
+Message-ID: <600960.c7708352659@nixpkgs.nixlore.dev>
+In-Reply-To: <600960@nixpkgs.nixlore.dev>
+References: <600960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602409/commits/1d8ec9d10d08a06b3a8784ae5cbc1c001bd2cb55
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#issuecomment-7708352659
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
-(cherry picked from commit e88b2c0be804dd92cb316749ddfba332606a116f)
----
- pkgs/by-name/ma/mailpit/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mailpit/package.nix b/pkgs/by-name/ma/mailpit/package.nix
-index 4af3b4aa66d8..65805304738a 100644
---- a/pkgs/by-name/ma/mailpit/package.nix
-+++ b/pkgs/by-name/ma/mailpit/package.nix
-@@ -70,6 +70,11 @@ buildGoModule (finalAttrs: {
-   pname = "mailpit";
-   inherit src version vendorHash;
- 
-+  subPackages = [
-+    "."
-+    "sendmail"
-+  ];
-+
-   env.CGO_ENABLED = 0;
- 
-   ldflags = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600960 --tests`
+Commit: `ac72fc0e2b05adca1e0264de7dc61182e270bca6`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- pocket-id.tests.pocket-id
+
+  ✅ 1 package built:
+
+- pocket-id
+
+---
+
+pocket-id.tests.pocket-id
+<pre>machineSqlite # qemu-system-x86_64: terminating on signal 15 from pid 45 (/nix/store/phzh0ymkfypfmmcgcdmj6rhd73iypiax-python3-3.14.10/bin/python3.14)
+machineSqlite # [2026-12-14T17:42:18Z INFO  virtiofsd] Client disconnected, shutting down
+machineSqlite # [2026-12-14T17:42:18Z INFO  virtiofsd] Client disconnected, shutting down
+machineSqlite # [2026-12-14T17:42:18Z INFO  virtiofsd] Client disconnected, shutting down
+[7.54s] (finished: cleanup, in 0.05 seconds)
+Traceback (most recent call last):
+  File &quot;/nix/store/drcmvvdmym85fp5s07x21rca7kwdbg4q-nixos-test-driver-1.1/bin/.nixos-test-driver-wrapped&quot;, line 9, in &lt;module&gt;
+    sys.exit(main())
+             ~~~~^^
+  File &quot;/nix/store/drcmvvdmym85fp5s07x21rca7kwdbg4q-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/__init__.py&quot;, line 196, in main
+    driver.run_tests()
+    ~~~~~~~~~~~~~~~~^^
+  File &quot;/nix/store/drcmvvdmym85fp5s07x21rca7kwdbg4q-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/driver.py&quot;, line 466, in run_tests
+    self.test_script()
+    ~~~~~~~~~~~~~~~~^^
+  File &quot;/nix/store/drcmvvdmym85fp5s07x21rca7kwdbg4q-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/driver.py&quot;, line 424, in test_script
+    exec(self.tests, symbols, None)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;string&gt;&quot;, line 5, in &lt;module&gt;
+AssertionError</pre>
