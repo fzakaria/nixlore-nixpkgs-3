@@ -1,35 +1,25 @@
-From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pcloud: add nadir-ishiguro to maintainers
-Date: Sat, 12 Dec 2026 14:26:21 +0000
-Message-ID: <601373.patch.bce4bcc43b3a@nixpkgs.nixlore.dev>
-In-Reply-To: <601373@nixpkgs.nixlore.dev>
-References: <601373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] c-blosc2: 3.5.0 -> 3.7.0, python3Packages.blosc2: 4.14.1 -> 4.16.0
+Date: Mon, 14 Dec 2026 19:28:28 +0000
+Message-ID: <591727.rc4918924491@nixpkgs.nixlore.dev>
+In-Reply-To: <591727.rc4916769712@nixpkgs.nixlore.dev>
+References: <591727@nixpkgs.nixlore.dev> <591727.rc4916769712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601373/commits/bce4bcc43b3a87c2f1edc7d7241ae15f1814ad33
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591727#discussion_r4918924491
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212142621.teqkqxP-njBZiWvG_GdycAsOOs2DTXZHD-Fjm6mnuTo@z>
 
----
- pkgs/by-name/pc/pcloud/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/c-/c-blosc2/package.nix b/pkgs/by-name/c-/c-blosc2/package.nix
+> @@ -25,6 +25,12 @@ stdenv.mkDerivation (finalAttrs: {
+>      sha256 = "sha256-nNwCWOgE+W/RQ+ms/Ov6EQp7DnZXlnYOHJZZWizzWew=";
+>    };
+>  
+> +  patches = [
+> +    # Fix heap buffer overflow in the ZFP compressors when the compressed
+> +    # stream is smaller than the input but larger than the output buffer
+> +    ./zfp-check-output-size.patch
 
-diff --git a/pkgs/by-name/pc/pcloud/package.nix b/pkgs/by-name/pc/pcloud/package.nix
-index 1f1eebf3ed3f..e957f7e8bc0b 100644
---- a/pkgs/by-name/pc/pcloud/package.nix
-+++ b/pkgs/by-name/pc/pcloud/package.nix
-@@ -132,7 +132,10 @@ stdenv.mkDerivation {
-     downloadPage = "https://www.pcloud.com/release-notes/linux.html";
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     license = lib.licenses.unfree;
--    maintainers = with lib.maintainers; [ patryk27 ];
-+    maintainers = with lib.maintainers; [
-+      patryk27
-+      nadir-ishiguro
-+    ];
-     platforms = [ "x86_64-linux" ];
-     mainProgram = "pcloud";
-   };
+That isn't mine, I took it from #591157 - but I see the corresponding upstream PR https://github.com/Blosc/c-blosc2/pull/888 is now merged and included in 3.8.0+, however I definitely don't have the time to do another \nixpkgs-review` for a re-bump. If someone else wants to push another bump onto this branch, be my guest.
