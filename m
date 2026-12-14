@@ -1,124 +1,88 @@
 From: "axodentally" <24368475+Axolord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] teamviewer: reduce runtime closure size
-Date: Mon, 14 Dec 2026 16:32:35 +0000
-Message-ID: <602385.patch.1296aaac94cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] teamviewer: add daemon startup regression test
+Date: Mon, 14 Dec 2026 16:32:36 +0000
+Message-ID: <602385.patch.8fe33f469f38@nixpkgs.nixlore.dev>
 In-Reply-To: <602385@nixpkgs.nixlore.dev>
 References: <602385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602385/commits/1296aaac94cfaf378734766b02bb34f192d6e276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602385/commits/8fe33f469f385b6860808a02a2b79fccf0fabf7e
 X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strip debug sections from the bundled Qt 6 QML plugins.
-Remove the Qt 5 wrapper hook, since that is not needed anymore. Instead,
-declare the shared libraries needed by bundled Qt directly.
-
 Assisted-By: GPT-6.2-sol
 ---
- pkgs/by-name/te/teamviewer/package.nix | 49 ++++++++++++++++++--------
- 1 file changed, 34 insertions(+), 15 deletions(-)
+ nixos/tests/all-tests.nix              |  1 +
+ nixos/tests/teamviewer.nix             | 28 ++++++++++++++++++++++++++
+ pkgs/by-name/te/teamviewer/package.nix |  2 ++
+ 3 files changed, 31 insertions(+)
+ create mode 100644 nixos/tests/teamviewer.nix
 
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 20e00e396f2c..71eae710f574 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1907,6 +1907,7 @@ in
+   taskserver = runTest ./taskserver.nix;
+   tayga = runTest ./tayga.nix;
+   tdarr = runTest ./tdarr.nix;
++  teamviewer = runTestOn [ "aarch64-linux" "x86_64-linux" ] ./teamviewer.nix;
+   technitium-dns-server = runTest ./technitium-dns-server.nix;
+   teeworlds = runTest ./teeworlds.nix;
+   telegraf = runTest ./telegraf.nix;
+diff --git a/nixos/tests/teamviewer.nix b/nixos/tests/teamviewer.nix
+new file mode 100644
+index 000000000000..5684fe8d62fe
+--- /dev/null
++++ b/nixos/tests/teamviewer.nix
+@@ -0,0 +1,28 @@
++{
++  name = "teamviewer";
++
++  node.pkgsReadOnly = false;
++  nodes.machine = {
++    nixpkgs.config.allowUnfreePackages = [ "teamviewer" ];
++    services.teamviewer.enable = true;
++  };
++
++  testScript = ''
++    from datetime import timedelta
++
++    timeout = timedelta(seconds=30)
++    get_owner = (
++        "busctl --system call org.freedesktop.DBus /org/freedesktop/DBus "
++        "org.freedesktop.DBus GetNameOwner s com.teamviewer.TeamViewer.Daemon"
++    )
++
++    machine.wait_for_unit("multi-user.target")
++    machine.wait_for_unit("teamviewerd.service", timeout=timeout)
++    old_owner = machine.wait_until_succeeds(get_owner, timeout=timeout).strip()
++
++    machine.succeed("systemctl restart teamviewerd.service")
++    machine.wait_for_unit("teamviewerd.service", timeout=timeout)
++    new_owner = machine.wait_until_succeeds(get_owner, timeout=timeout).strip()
++    t.assertNotEqual(old_owner, new_owner, "teamviewerd reused its D-Bus connection after restart")
++  '';
++}
 diff --git a/pkgs/by-name/te/teamviewer/package.nix b/pkgs/by-name/te/teamviewer/package.nix
-index 8d476c91442e..d53ca233ef0b 100644
+index d53ca233ef0b..f0b79a20f269 100644
 --- a/pkgs/by-name/te/teamviewer/package.nix
 +++ b/pkgs/by-name/te/teamviewer/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   fetchurl,
-   autoPatchelfHook,
--  makeWrapper,
-+  makeBinaryWrapper,
-   xdg-utils,
-   dbus,
-   getconf,
-@@ -17,11 +17,17 @@
-   libxfixes,
-   libxkbfile,
-   libxshmfence,
-+  libxi,
-+  libice,
-+  libglvnd,
-+  wayland,
-+  glib,
-+  expat,
-+  fontconfig,
-+  freetype,
-   coreutils,
--  libsForQt5,
+@@ -29,6 +29,7 @@
    icu63,
    nss,
--  minizip,
    pipewire,
++  nixosTests,
  }:
  
-@@ -57,16 +63,26 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     autoPatchelfHook
--    makeWrapper
--    libsForQt5.wrapQtAppsHook
-+    makeBinaryWrapper
-   ];
-   buildInputs = [
-     stdenv.cc.cc.lib
--    minizip
-     icu63
-     nss
-+    # Libraries needed by TeamViewer's bundled Qt 6.
-+    dbus
-+    expat
-+    fontconfig
-+    freetype
-+    glib
-+    libglvnd
-+    libice
-+    libsm
-+    libxext
-+    libxi
-     libxkbfile
-     libxshmfence
-+    wayland
-   ];
- 
-   installPhase = ''
-@@ -91,9 +107,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # The legacy wl-shell plugin needs libQt6WlShellIntegration.so.6, which TeamViewer omits.
-     rm "$out/share/teamviewer/tv_bin/RTlib/qt/plugins/wayland-shell-integration/libwl-shell-plugin.so"
- 
--    # Teamviewer packages its own qt library files. So do not use nixpkgs qt files. These will cause issues
--    # See https://github.com/NixOS/nixpkgs/issues/321333
--
-     ln -s $out/share/teamviewer/tv_bin/script/teamviewer $out/bin
-     ln -s $out/share/teamviewer/tv_bin/teamviewerd $out/bin
-     ln -s $out/share/teamviewer/tv_bin/desktop/com.teamviewer.*.desktop $out/share/applications
-@@ -161,15 +174,21 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   postFixup = ''
--    wrapProgram $out/share/teamviewer/tv_bin/teamviewerd ''${makeWrapperArgs[@]}
-+    concatTo wrapperArgs makeWrapperArgs
-+    wrapProgram "$out/share/teamviewer/tv_bin/teamviewerd" "''${wrapperArgs[@]}"
-+
-+    # Use TeamViewer's bundled Qt and keep its desktop data on the search path.
-+    wrapperArgs+=(--prefix XDG_DATA_DIRS : "$out/share")
-+
-     # tv_bin/script/teamviewer runs tvw_main which runs tv_bin/TeamViewer
--    wrapProgram $out/share/teamviewer/tv_bin/script/teamviewer ''${makeWrapperArgs[@]} ''${qtWrapperArgs[@]}
--    wrapProgram $out/share/teamviewer/tv_bin/teamviewer-config ''${makeWrapperArgs[@]} ''${qtWrapperArgs[@]}
--    wrapProgram $out/share/teamviewer/tv_bin/TeamViewer_Desktop ''${makeWrapperArgs[@]} ''${qtWrapperArgs[@]}
-+    wrapProgram "$out/share/teamviewer/tv_bin/script/teamviewer" "''${wrapperArgs[@]}"
-+    wrapProgram "$out/share/teamviewer/tv_bin/teamviewer-config" "''${wrapperArgs[@]}"
-+    wrapProgram "$out/share/teamviewer/tv_bin/TeamViewer_Desktop" "''${wrapperArgs[@]}"
-   '';
- 
--  dontStrip = true;
--  dontWrapQtApps = true;
-+  # The bundled QML plugins are outside stdenv's default strip directories.
-+  stripDebugList = [ "share/teamviewer/tv_bin/RTlib/qt/qml" ];
-+
+ stdenv.mkDerivation (finalAttrs: {
+@@ -192,6 +193,7 @@ stdenv.mkDerivation (finalAttrs: {
    preferLocalBuild = true;
  
    passthru.updateScript = ./update-teamviewer.sh;
++  passthru.tests.daemon = nixosTests.teamviewer;
+ 
+   meta = {
+     homepage = "https://www.teamviewer.com";
