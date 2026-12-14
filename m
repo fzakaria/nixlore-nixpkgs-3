@@ -1,27 +1,36 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] optee: 4.7.0 -> 4.11.0, add new platforms
-Date: Mon, 14 Dec 2026 18:21:58 +0000
-Message-ID: <602133.rc4918037698@nixpkgs.nixlore.dev>
-In-Reply-To: <602133.patch.a456ad3dfb2c@nixpkgs.nixlore.dev>
-References: <602133@nixpkgs.nixlore.dev> <602133.patch.a456ad3dfb2c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-26.11] python3Packages.devpi-*: updates & broken test
+Date: Mon, 14 Dec 2026 18:22:40 +0000
+Message-ID: <602380.c7709434192@nixpkgs.nixlore.dev>
+In-Reply-To: <602380@nixpkgs.nixlore.dev>
+References: <602380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4918037698
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602380#issuecomment-7709434192
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scp-firmware/package.nix b/pkgs/by-name/sc/scp-firmware/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  pname = "scp-firmware";
-> +  version = "0-unstable-2025-05-13";
-> +
-> +  src = fetchFromGitLab {
-> +    domain = "git.gitlab.arm.com";
-> +    owner = "firmware";
-> +    repo = "SCP-firmware";
-> +    rev = "0d48080449e3bd3e5218a31c5f24a6068004c5af";
+## `nixpkgs-review` result
 
-why not v2.16.0?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602380`
+Commit: `91ba8c8c417ee444e6c2ed65812ddff728472e3a`
+
+---
+### `x86_64-linux`
+
+  ✅ 10 packages built:
+
+- python314Packages.devpi-common
+- python313Packages.devpi-common
+- devpi-server
+- python314Packages.devpi-ldap
+- python314Packages.devpi-server
+- python314Packages.devpi-web
+- python313Packages.devpi-web
+- python313Packages.devpi-ldap
+- devpi-client
+- python313Packages.devpi-server
