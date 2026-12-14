@@ -1,15 +1,27 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "benmccann" <benmccann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todds: mark aarch64-linux as broken
-Date: Mon, 14 Dec 2026 17:22:49 +0000
-Message-ID: <601931.c7707709876@nixpkgs.nixlore.dev>
-In-Reply-To: <601931@nixpkgs.nixlore.dev>
-References: <601931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python314Packages.rosbag-resurrector: init at 0.9.0; python314Packages.mcap: init at 0.6.0; python314Packages.mcap-ros2-support: init at 1.6.0
+Date: Mon, 14 Dec 2026 17:23:23 +0000
+Message-ID: <520196.rc4917172358@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.patch.25166a329329@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.patch.25166a329329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601931#issuecomment-7707709876
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4917172358
+X-GitHub-Login: benmccann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I knew about it, but never actually used it like this. You are right that it might be easier than working locally and then checking the results by pushing to a test branch and running the action. Thanks for the tip.
+> diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  httpx,
+> +  pillow,
+> +  psutil,
+> +  pytest-asyncio,
+> +  pytestCheckHook,
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
+
+rosbag-resurrector is broken. Its build fails the runtime dependency check with websockets not installed. Upstream's 0.9.0 lists websockets, httpx and Pillow as runtime dependencies. The PR leaves out websockets and puts the other two only in the test inputs. The PR's green checks don't build packages, which is how this slipped through.
