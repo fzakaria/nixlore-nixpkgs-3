@@ -1,17 +1,16 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nmrs-gui: init at 2.3.0
-Date: Mon, 14 Dec 2026 03:17:46 +0000
-Message-ID: <601343.rc4907957957@nixpkgs.nixlore.dev>
-In-Reply-To: <601343.patch.1cc85d52cbe4@nixpkgs.nixlore.dev>
-References: <601343@nixpkgs.nixlore.dev> <601343.patch.1cc85d52cbe4@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 06:24:14 +0000
+Message-ID: <601343.rc4909068248@nixpkgs.nixlore.dev>
+In-Reply-To: <601343.rc4907957957@nixpkgs.nixlore.dev>
+References: <601343@nixpkgs.nixlore.dev> <601343.rc4907957957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601343#discussion_r4907957957
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601343#discussion_r4909068248
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214031746.D80FoST2cNe-1RNbdZ7a1xJkXTueaOOsJ7apAVdYCDM@z>
 
 > diff --git a/pkgs/by-name/nm/nmrs-gui/package.nix b/pkgs/by-name/nm/nmrs-gui/package.nix
 > @@ -0,0 +1,79 @@
@@ -25,4 +24,4 @@ Message-ID: <20261214031746.D80FoST2cNe-1RNbdZ7a1xJkXTueaOOsJ7apAVdYCDM@z>
 > +  postPatch = ''
 > +    rm rust-toolchain.toml
 
-Why are you removing this? Does it conflict with the buildRustPackage settings? (Rust is not really my thing)
+Yeah, this isn't needed.
