@@ -1,34 +1,39 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] vimPlugins.nvchad-ui: skip nvchad.au in the require check
-Date: Mon, 14 Dec 2026 17:15:53 +0000
-Message-ID: <602402.patch.152e8235df97@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] vimPlugins.atlas-nvim: 0.8.20 -> 0.9.0
+Date: Mon, 14 Dec 2026 17:15:54 +0000
+Message-ID: <602402.patch.48a6cb0ee91c@nixpkgs.nixlore.dev>
 In-Reply-To: <602402@nixpkgs.nixlore.dev>
 References: <602402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602402/commits/152e8235df97c2eeeda8e59a79951aa3a86a008a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602402/commits/48a6cb0ee91c35459bbf9d6362e86bad7a03de64
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The BufWritePost autocmd takes its patterns from the user’s Lua config
-files. In the empty check environment Neovim rejects the empty list:
-
-    nvchad/au.lua:35: No non-empty patterns specified
+https://github.com/emrearmagan/atlas.nvim/releases/tag/0.9.0
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index b2b44697fa5a..a277f9ca3aa8 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -3258,6 +3258,7 @@ assertNoAdditions {
-       "nvchad.cheatsheet.grid"
-       "nvchad.cheatsheet.simple"
-       "nvchad.blink.config"
-+      "nvchad.au"
-       # Circular dependency with base46
-       "nvchad.utils"
-       "nvchad.themes.api"
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 5f7891853c40..675404fe1586 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -1289,12 +1289,12 @@ final: prev: {
+ 
+   atlas-nvim = buildVimPlugin {
+     pname = "atlas.nvim";
+-    version = "0.8.20";
++    version = "0.9.0";
+     src = fetchFromGitHub {
+       owner = "emrearmagan";
+       repo = "atlas.nvim";
+-      tag = "0.8.20";
+-      hash = "sha256-4wdiYzz4QsRpKYaK8Afqoq6PpPRWgVlbkg5rrrzFrMM=";
++      tag = "0.9.0";
++      hash = "sha256-G5eHOi0DOyMjvGK2czJmU1zFnuKhOJ0oWTVU3/0KgS8=";
+     };
+     meta.homepage = "https://github.com/emrearmagan/atlas.nvim/";
+     meta.license = getLicenseFromSpdxId "MIT";
