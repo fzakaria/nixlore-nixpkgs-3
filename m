@@ -1,75 +1,53 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nicolonic" <nicolonic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyrus_sasl: enable strictDeps, structuredAttrs, modernize
-Date: Mon, 14 Dec 2026 22:48:50 +0000
-Message-ID: <602532.patch.2bb39adbb1ad@nixpkgs.nixlore.dev>
-In-Reply-To: <602532@nixpkgs.nixlore.dev>
-References: <602532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] autotouch: init at 0.2.0
+Date: Mon, 14 Dec 2026 22:49:13 +0000
+Message-ID: <602533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602532/commits/2bb39adbb1ad9ac13218dfe6c3e20241eda19263
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602533
+X-GitHub-Login: nicolonic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cyrus_sasl/package.nix | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+Adds `autotouch` 0.2.0, the command-line interface for the Autotouch AI REST API (`https://www.autotouch.ai`), built from the pure Go standard-library module at https://github.com/Autotouch-AI/autotouch-go (`vendorHash = null`).
 
-diff --git a/pkgs/by-name/cy/cyrus_sasl/package.nix b/pkgs/by-name/cy/cyrus_sasl/package.nix
-index b615a4ecdde3..4d7c01ce519a 100644
---- a/pkgs/by-name/cy/cyrus_sasl/package.nix
-+++ b/pkgs/by-name/cy/cyrus_sasl/package.nix
-@@ -18,19 +18,20 @@
-   buildPackages,
-   pruneLibtoolFiles,
-   nixosTests,
-+  testers,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "cyrus-sasl";
-   version = "2.1.28";
- 
-   src = fetchurl {
-     urls = [
--      "https://github.com/cyrusimap/${pname}/releases/download/${pname}-${version}/${pname}-${version}.tar.gz"
--      "http://www.cyrusimap.org/releases/${pname}-${version}.tar.gz"
--      "http://www.cyrusimap.org/releases/old/${pname}-${version}.tar.gz"
-+      "https://github.com/cyrusimap/cyrus-sasl/releases/download/cyrus-sasl-${finalAttrs.version}/cyrus-sasl-${finalAttrs.version}.tar.gz"
-+      "http://www.cyrusimap.org/releases/cyrus-sasl-${finalAttrs.version}.tar.gz"
-+      "http://www.cyrusimap.org/releases/old/cyrus-sasl-${finalAttrs.version}.tar.gz"
-     ];
--    sha256 = "sha256-fM/Gq9Ae1nwaCSSzU+Um8bdmsh9C1FYu5jWo6/xbs4w=";
-+    hash = "sha256-fM/Gq9Ae1nwaCSSzU+Um8bdmsh9C1FYu5jWo6/xbs4w=";
-   };
- 
-   patches = [
-@@ -73,6 +74,8 @@ stdenv.mkDerivation rec {
-   ++ lib.optional enableMySQL libmysqlclient
-   ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform pam) pam;
- 
-+  strictDeps = true;
-+
-   configureFlags = [
-     "--with-openssl=${openssl.dev}"
-     "--with-plugindir=${placeholder "out"}/lib/sasl2"
-@@ -106,12 +109,16 @@ stdenv.mkDerivation rec {
- 
-   passthru.tests = {
-     inherit (nixosTests) parsedmarc postfix;
-+    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://www.cyrusimap.org/sasl";
-     description = "Library for adding authentication support to connection-based protocols";
-     platforms = lib.platforms.unix;
-     license = lib.licenses.bsdOriginal;
-+    pkgConfigModules = [ "libsasl2" ];
-   };
--}
-+})
+Also adds `nicolonic` to `maintainers/maintainer-list.nix` in a separate first commit (`maintainers: add nicolonic`).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602533
+base-commit: 89e103f5630b01a4ab182e209dbbcf3a10386851
