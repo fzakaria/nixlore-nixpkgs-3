@@ -1,15 +1,17 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] statix: 0.6.0-unstable-2026-11-20 -> push-unstable-2026-12-11
-Date: Mon, 14 Dec 2026 13:12:42 +0000
-Message-ID: <601414.c7700054369@nixpkgs.nixlore.dev>
-In-Reply-To: <601414@nixpkgs.nixlore.dev>
-References: <601414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evelens: init at 1.5.5
+Date: Mon, 14 Dec 2026 13:13:00 +0000
+Message-ID: <601820.r6331216664@nixpkgs.nixlore.dev>
+In-Reply-To: <601820@nixpkgs.nixlore.dev>
+References: <601820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601414#issuecomment-7700054369
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601820#pullrequestreview-6331216664
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, darn. I must have misstyped and created a tag `push`. Well, it's now deleted.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
