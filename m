@@ -1,44 +1,53 @@
-From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchGoModules: Add GOPRIVATE impureEnv support
-Date: Wed, 16 Dec 2026 07:16:49 +0000
-Message-ID: <603089.c7762526840@nixpkgs.nixlore.dev>
-In-Reply-To: <603089@nixpkgs.nixlore.dev>
-References: <603089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.crewai-{core,cli}: 1.15.45 -> 1.15.52
+Date: Mon, 14 Dec 2026 13:51:23 +0000
+Message-ID: <602330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603089#issuecomment-7762526840
-X-GitHub-Login: FriedrichAltheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602330
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214135123.QdYl2k_0-i_SF14_8XU8jbfftvEKquqqdUhf2qDvRjc@z>
 
-## `nixpkgs-review` result
+Diff : https://github.com/crewAIInc/crewAI/compare/1.15.45...1.15.52
+Changelog : https://github.com/crewAIInc/crewAI/releases/tag/1.15.52
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 603089 --tests`
-Commit: `956a7ccdb435d5b5fdce2255d8f6ad3198c73e9a`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 18 packages built:
-
-- tests.fetchFromHuggingFace.rootDir
-- tests.fetchFromHuggingFace.simple
-- tests.fetchgit.prefetch-git-no-add-path
-- tests.fetchtorrent.http-link-rqbit-flattened
-- tests.fetchtorrent.magnet-link-rqbit-flattened
-- tests.go.goModules.deleteVendor
-- tests.go.goModules.env
-- tests.go.goModules.modPostBuild
-- tests.go.goModules.modRoot
-- tests.go.goModules.overrideModAttrs
-- tests.go.goModules.patches
-- tests.go.goModules.proxyVendor
-- tests.go.goModules.proxyVendor-modRoot
-- tests.pnpm.pnpm-workspaces.legacy
-- tests.pnpm.pnpm_12_v5
-- tests.pnpm.pnpm-workspaces.structured
-- tests.pnpm.pnpm_12_v4
-- tests.pnpm.pnpm_12_v5_gvs
+GitHub: https://github.com/NixOS/nixpkgs/pull/602330
+base-commit: dab4bb3309c761dbe4c8fec6626053983fe8159c
