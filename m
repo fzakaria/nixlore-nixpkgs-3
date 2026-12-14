@@ -1,65 +1,42 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ponyc: fix linking on non-x86_64 systems
-Date: Mon, 14 Dec 2026 23:27:12 +0000
-Message-ID: <602558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptpad: 2025.9.0 -> 2026.10.0
+Date: Mon, 14 Dec 2026 23:27:40 +0000
+Message-ID: <511890.c7717408857@nixpkgs.nixlore.dev>
+In-Reply-To: <511890@nixpkgs.nixlore.dev>
+References: <511890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602558
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511890#issuecomment-7717408857
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214232712.2a-xFImQUEgvvg-tD31DZk-6fxLCZpHsLncJ0oYRybc@z>
 
-from hydra: https://hydra.nixos.org/build/357074065/step/1/log/tail
+> Christmas holidays is a busy period but I'm motivated to work on this in my spare time, I would love some guidance on where to start.
+
+Thank you!
+I listed the current blockers I know about in the comment I linked at just now ( https://github.com/NixOS/nixpkgs/pull/511890#issuecomment-6681039819 ) - basically the upgrade was a big rework and config items changed quite widely, so there's work to do to make the service run as we expect it to, mostly around the configuration.
+
+To start with you should setup something so you can run the service if you haven't already - either nixosTests.cryptpad with `interactive.sshBackdoor.enable = true;` added or your own machine somewhere running the real service.
+
+Then the server does start with the following diff applied to this branch (that fixes the type error on maxWorkers that is now a dict), but we'd want to add an equivalent option with the new syntax and some error at the nixos level if the option is set perhaps? And then there's all the other options, I didn't check thoroughly but basically read through the old config, both new configs and see what needs to move and what can stay...
 ```
-/build/source/build/libs/lib64/libgtest.a(gtest-all.cc.o): in function `testing::internal::StackLowerThanAddress(void const*, bool*)':
-gtest-all.cc:(.text+0x18): relocation truncated to fit: R_AARCH64_LD64_GOTPAGE_LO15 against symbol `__stack_chk_guard@@GLIBC_2.17' defined in .data.rel.ro section in /nix/store/amkplj84nzrafnrxdczmffbk89pw8h8r-glibc-2.44-79/lib/ld-linux-aarch64.so.1
-/nix/store/02i8fyv4bvj9w8m6lh5qqwxi2zg3n5lf-binutils-2.46/bin/ld.bfd: gtest-all.cc:(.text+0x18): warning: too many GOT entries for -fpic, please recompile with -fPIC
-/nix/store/02i8fyv4bvj9w8m6lh5qqwxi2zg3n5lf-binutils-2.46/bin/ld.bfd: final link failed
-collect2: error: ld returned 1 exit status
+diff --git a/nixos/modules/services/web-apps/cryptpad.nix b/nixos/modules/services/web-apps/cryptpad.nix
+index ddb7ad88119a..345c547b47d2 100644
+--- a/nixos/modules/services/web-apps/cryptpad.nix
++++ b/nixos/modules/services/web-apps/cryptpad.nix
+@@ -84,11 +84,6 @@ in
+             default = 3003;
+             description = "Port for the websocket that needs to be separate";
+           };
+-          maxWorkers = mkOption {
+-            type = types.nullOr types.int;
+-            default = null;
+-            description = "Number of child processes, defaults to number of cores available";
+-          };
+           adminKeys = mkOption {
+             type = types.listOf types.str;
+             default = [ ];
 ```
-not gonna try building this right now due to hydra's advertised >5 hour build time before this error - might do that later if required / helpful
 
-this change matches what's said by:
-- the error above
-- the GCC manpage (locked this behind non-x86 systems, even though it shouldn't have an effect on those)
-- pony's docs on installing this on 64-bit raspberry pis (I'm guessing it won't hurt on other aarch64 systems)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/602558
-base-commit: fd8bbddbb962a45fbe7e85b05bd275eb5b1a1d66
+Thanks again, I don't have much time but don't hesitate to ping me if you need help with anything concrete.
