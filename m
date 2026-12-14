@@ -1,41 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.cgi: 4.59 -> 5.02
-Date: Mon, 14 Dec 2026 06:13:33 +0000
-Message-ID: <588958.r6325525768@nixpkgs.nixlore.dev>
-In-Reply-To: <588958@nixpkgs.nixlore.dev>
-References: <588958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] nanomsg: 1.1.5 -> 1.3.0
+Date: Mon, 14 Dec 2026 06:13:48 +0000
+Message-ID: <602205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588958#pullrequestreview-6325525768
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602205
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #601422.
 
-Rebuild a few of the downstream consumers, seems fine.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-## `nixpkgs-review` result
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review --package perlPackages.CGIFast --package perlPackages.TestWWWMechanizeCGI --package perlPackages.WWWMechanize --package perlPackages.TemplateToolkit --package perlPackages.CGIEmulatePSGI --package perlPackages.HTMLMason --package perlPackages.CGICompile --package git --package perlPackages.CGI`
-Commit: `b70bf9dae87d06c16f151c2d25007394257cd0f6`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  ✅ 9 packages built:
-
-- git
-- perlPackages.CGI
-- perlPackages.CGICompile
-- perlPackages.CGIEmulatePSGI
-- perlPackages.CGIFast
-- perlPackages.HTMLMason
-- perlPackages.TemplateToolkit
-- perlPackages.TestWWWMechanizeCGI
-- perlPackages.WWWMechanize
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/602205
+base-commit: b0fd7ffe9e02e9d021d670bdec6751c68ae32289
