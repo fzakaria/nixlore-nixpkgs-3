@@ -1,151 +1,24 @@
-From: "81reap" <81reap@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] accountsservice: add support for immutable users + sandboxing
-Date: Tue, 24 Nov 2026 16:11:33 +0000
-Message-ID: <592634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] rocqPackages.mathcomp-word: use Coq
+Date: Mon, 14 Dec 2026 06:48:06 +0000
+Message-ID: <602222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592634
-X-GitHub-Login: 81reap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602222
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261124161133.8InK50fAqX5qtVEo50TZiuD9ft0kXe3mKWXwVEZHMvs@z>
 
-## Issue
+Bot-based backport to `release-26.11`, triggered by a label in #601032.
 
-I found a crash in accounts-daemon that only affects NixOS systems with `users.mutableUsers = false`. It is caused by a nixpkgs patch.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-### Who is impacted?
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-NixOS systems with `users.mutableUsers = false` and `services.accounts-daemon.enable = true`. GNOME, COSMIC, Cinnamon, Pantheon and LightDM enable the daemon.
-
-### Reproudction
-```accountservice-crash.nix
-{
-  nixpkgs ? ./.,
-}:
-let
-  pkgs = import nixpkgs { };
-in
-pkgs.testers.runNixOSTest {
-  name = "as-crash";
-  nodes.immutable = {
-    services.accounts-daemon.enable = true;
-    security.polkit.enable = true;
-    users.mutableUsers = false;
-    users.allowNoPasswordLogin = true;
-    users.users.alice = {
-      isNormalUser = true;
-    };
-  };
-  testScript = ''
-    immutable.start_job("accounts-daemon.service")
-    immutable.wait_for_unit("accounts-daemon.service")
-    pid = immutable.succeed("systemctl show -p MainPID --value accounts-daemon").strip()
-    for method in ["SetRealName s Eve", "SetShell s /bin/sh", "SetPassword ss x y"]:
-        print("### alice " + method + ": " + immutable.execute(f"su - alice -c 'busctl call -- org.freedesktop.Accounts /org/freedesktop/Accounts/User1000 org.freedesktop.Accounts.User {method}' 2>&1")[1])
-        immutable.sleep(2)
-        print("### MainPID " + immutable.execute("systemctl show -p MainPID -p NRestarts -p ActiveState accounts-daemon | tr '\\n' ' '")[1])
-    print("### coredumps: " + immutable.execute("coredumpctl list --no-pager 2>&1 | tail -n +2 | wc -l")[1])
-    print("### start pid " + pid)
-  '';
-}
-```
-```bash
-$ nix-build accountsservice-crash.nix --arg nixpkgs 'fetchTarball "https://github.com/NixOS/nixpkgs/archive/9861f4a9fe3d.tar.gz"' --no-out-link
-unpacking 'https://github.com/NixOS/nixpkgs/archive/9861f4a9fe3d.tar.gz' into the Git cache...
-/nix/store/g59by66pggn0fr816vc53nj8mchsv7az-vm-test-run-as-crash
-
-$ nix log $(nix-instantiate accountsservice-crash.nix --arg nixpkgs 'fetchTarball "https://github.com/NixOS/nixpkgs/archive/9861f4a9fe3d.tar.gz"') | grep -E '^### |segfault'
-warning: you did not specify '--add-root'; the result might be removed by the garbage collector
-immutable # [   19.813624] accounts-daemon[614]: segfault at 5fa943936f5f ip 000071c42913bdcd sp 00007ffc87b47a18 error 4 in libgobject-2.0.so.0.9000.1[41dcd,71c42910b000+3a000] likely on CPU 0 (core 0, socket 0)
-### alice SetRealName s Eve: Call failed: Modifying users not supported without users.mutableUsers
-### MainPID ActiveState=active MainPID=614 NRestarts=0 
-### alice SetShell s /bin/sh: Call failed: Remote peer disconnected
-### MainPID ActiveState=failed MainPID=0 NRestarts=0 
-immutable # [   24.530658] accounts-daemon[823]: segfault at 5d4b6cc6b89d ip 00007444d4036dcd sp 00007ffd6b631dc8 error 4 in libgobject-2.0.so.0.9000.1[41dcd,7444d4006000+3a000] likely on CPU 0 (core 0, socket 0)
-### alice SetPassword ss x y: Call failed: Modifying users not supported without users.mutableUsers
-### MainPID ActiveState=failed MainPID=0 NRestarts=0 
-### coredumps: 2
-### start pid 614
-```
-## Commits
-
-- **accountsservice: return TRUE from methods disabled for immutable users**
-> The D-Bus method handlers return gboolean, but the guards in Disable-methods-that-change-files-in-etc.patch end with a bare return. GDBus then gets an undefined value after the error reply is sent.
->
-> With `users.mutableUsers = false`, a call such as `SetRealName` on one's own account crashes accounts-daemon in `g_object_unref`. GCC 14 reports this as an error, and `-Wno-error=return-mismatch` hid it.
->
-> Drop that flag, so the compiler catches this mistake again.
-
-- **accountsservice: drop unneeded GCC 14 workarounds**
-> accountsservice 26.27.3 builds with GCC 14 without `-Wno-error=deprecated-declarations` and `-Wno-error=implicit-function-declaration`.
-
-- **accountsservice: reject account type, expiration and auto-login changes when users are immutable**
-> SetAccountType runs usermod, SetPasswordExpirationPolicy and SetUserExpirationPolicy run chage, and SetAutomaticLogin writes the display manager config. With `users.mutableUsers = false`, activation overwrites these changes. SetPasswordExpirationPolicy also lets users change the password aging of their own account without admin rights ([accountsservice!190](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/merge_requests/190)).
->
-> Return the same NotSupported error as the other disabled methods.
-
-- **nixos/accountsservice: sandbox accounts-daemon when users are immutable**
-> The upstream unit gives the daemon write access to `/etc` and the home folders, and every capability, for the shadow tools it runs. With `users.mutableUsers = false`, our patch rejects every method that runs these tools.
->
-> Now we remove write access to `/etc` and the home folders, keep only `CAP_SETUID` and `CAP_SETGID` for reading icons as the caller, and add `NoNewPrivileges`, a system call filter and protection for the clock, hostname and kernel logs.
->
-> The score in `systemd-analyze security` drops from 5.5 MEDIUM to 1.7 OK. Systems with mutable users are unchanged.
-
-- **nixos/tests/accountsservice: test immutable users**
-> Add a node with `users.mutableUsers = false`. Check that users are still listed for the greeter, that they can still set their icon, email and language, that every method that changes users is rejected, that `/etc/passwd`, `/etc/shadow` and `/etc/group` do not change, and that the daemon cannot write to `/etc` or home folders. Check that users can still be created, renamed and deleted on the node with mutable users.
-
-Assisted-By: Claude Code Opus 5.5
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-```bash
-$ for n in machine immutable; do U=$(nix-build -A nixosTests.accountsservice.nodes.$n.system.build.toplevel --no-out-link); echo -n "$n: "; systemd-analyze security --offline=true --root=$U $U/etc/systemd/system/accounts-daemon.service | tail -1; done
-machine: → Overall exposure level for accounts-daemon.service: 5.5 MEDIUM 😐
-immutable: → Overall exposure level for accounts-daemon.service: 1.7 OK 🙂
-→ Overall exposure level for accounts-daemon.service: 1.7 OK 🙂
-```
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-```bash
-$ $(nix-build -A accountsservice --no-out-link)/libexec/accounts-daemon --version
-accounts-daemon 26.27.3
-```
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-```bash
-$ nix-build -A nixosTests.accountsservice --no-out-link
-/nix/store/95h02vhx01l8c2fw4z5vp757dmcq3b95-vm-test-run-accountsservice
-```
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592634
-base-commit: 23f814119ad78e2259748d44dc985ee0adda6f79
+GitHub: https://github.com/NixOS/nixpkgs/pull/602222
+base-commit: ca529737804636db054bc392df29def8d2b79cf2
