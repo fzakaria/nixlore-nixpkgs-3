@@ -1,137 +1,103 @@
 From: "Jairo Llopis" <jairo@moduon.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/nix-builder: use a fixed ECDSA NIST P-521 host key
-Date: Mon, 14 Dec 2026 12:41:22 +0000
-Message-ID: <602306.patch.4f21677839d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/openssh: allow only hybrid post-quantum key exchanges
+Date: Mon, 14 Dec 2026 12:41:23 +0000
+Message-ID: <602306.patch.ab74c2bef7e2@nixpkgs.nixlore.dev>
 In-Reply-To: <602306@nixpkgs.nixlore.dev>
 References: <602306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306/commits/4f21677839d7f75b8d43e4912ddc291f65cca6b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306/commits/ab74c2bef7e2483710ccdb56eb013af88fe73df6
 X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The profile shipped a fixed Ed25519 host key. Ed25519 is not a
-NIST/CNSA approved curve, and the profile is meant for CI builders that
-should not rely on it.
+Classical key exchange is vulnerable to harvest-now-decrypt-later
+attacks: traffic recorded today can be decrypted once a quantum
+computer exists. Remove the classical-only algorithms from the
+curated set: curve25519-sha256, curve25519-sha256@libssh.org and
+diffie-hellman-group-exchange-sha256.
 
-Ship a fixed ECDSA NIST P-521 host key instead. P-521 is the highest
-priority fallback in the CNSA suite. The key is public on purpose and
-must never be used on a real host.
+Keep mlkem768x25519-sha256, and sntrup761x25519-sha512 plus
+sntrup761x25519-sha512@openssh.com so that clients older than
+OpenSSH 9.9 can still connect. Both are hybrids with a classical
+half, so they stay safe if ML-KEM or NTRU Prime ever breaks.
 
-The host key is defined with mkDefault so users can still override it.
+The client audited by the ssh-audit test uses the same algorithms.
 
 Assisted-by: Goose (Claude Sonnet 5.5)
 ---
- .../doc/manual/release-notes/rl-2705.section.md |  2 ++
- .../profiles/keys/ssh_host_ecdsa_nistp521_key   | 12 ++++++++++++
- .../keys/ssh_host_ecdsa_nistp521_key.pub        |  1 +
- .../modules/profiles/keys/ssh_host_ed25519_key  |  7 -------
- .../profiles/keys/ssh_host_ed25519_key.pub      |  1 -
- nixos/modules/profiles/nix-builder.nix          | 17 +++++++++++++----
- 6 files changed, 28 insertions(+), 12 deletions(-)
- create mode 100644 nixos/modules/profiles/keys/ssh_host_ecdsa_nistp521_key
- create mode 100644 nixos/modules/profiles/keys/ssh_host_ecdsa_nistp521_key.pub
- delete mode 100644 nixos/modules/profiles/keys/ssh_host_ed25519_key
- delete mode 100644 nixos/modules/profiles/keys/ssh_host_ed25519_key.pub
+ nixos/doc/manual/release-notes/rl-2705.section.md |  6 ++++++
+ nixos/modules/services/networking/ssh/sshd.nix    | 10 +++-------
+ nixos/tests/ssh-audit.nix                         |  6 +-----
+ 3 files changed, 10 insertions(+), 12 deletions(-)
 
 diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 827c6945e3ca..d825d39366d4 100644
+index d825d39366d4..af0a2b1601aa 100644
 --- a/nixos/doc/manual/release-notes/rl-2705.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -94,6 +94,8 @@
+@@ -96,6 +96,12 @@
  
- - `komodo` is now 2.4.0. Komodo 2.4.0 removes Periphery passkey authentication, and `services.komodo-periphery.passkeyFiles` is removed. Set [](#opt-services.komodo-periphery.auth.corePublicKeys) before upgrading: without it, Periphery trusts the first Core that connects. Back up the Core database and the private key files before upgrading, because Komodo 2.3 cannot read them after the first start of 2.4. See the [upstream release notes](https://github.com/moghtech/komodo/releases/tag/v2.4.0) for all breaking changes.
+ - The `nix-builder` profile uses a fixed ECDSA NIST P-521 host key instead of the fixed Ed25519 one. Update pinned host keys, for example `nix.buildMachines.*.publicHostKey`, to the key in `nixos/modules/profiles/keys/ssh_host_ecdsa_nistp521_key.pub`.
  
-+- The `nix-builder` profile uses a fixed ECDSA NIST P-521 host key instead of the fixed Ed25519 one. Update pinned host keys, for example `nix.buildMachines.*.publicHostKey`, to the key in `nixos/modules/profiles/keys/ssh_host_ecdsa_nistp521_key.pub`.
++- [](#opt-services.openssh.settings.KexAlgorithms) allows only hybrid post-quantum key exchanges by default: `mlkem768x25519-sha256`, `sntrup761x25519-sha512` and `sntrup761x25519-sha512@openssh.com`. Sessions protected only by classical key exchange can be decrypted later, once a quantum computer exists. Clients older than OpenSSH 8.5 cannot connect. To allow classical key exchanges again, set:
++
++  ```nix
++  { services.openssh.settings.KexAlgorithms = null; }
++  ```
 +
  ## Other Notable Changes {#sec-release-27.05-notable-changes}
  
  <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/nixos/modules/profiles/keys/ssh_host_ecdsa_nistp521_key b/nixos/modules/profiles/keys/ssh_host_ecdsa_nistp521_key
-new file mode 100644
-index 000000000000..ef7aab505947
---- /dev/null
-+++ b/nixos/modules/profiles/keys/ssh_host_ecdsa_nistp521_key
-@@ -0,0 +1,12 @@
-+-----BEGIN OPENSSH PRIVATE KEY-----
-+b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAArAAAABNlY2RzYS
-+1zaGEyLW5pc3RwNTIxAAAACG5pc3RwNTIxAAAAhQQACbo8fVOd4486KIGe4aYedhz3TqKJ
-+9pVmn0laYVLYvYimsU1y5MP/YVGhB4ke8SibYgCt8NI4BG/3A1ntrE0KVnIBunVC2+ijXf
-+JWv/LuchWbkP+HX28L4L211Eij3Q0pLOIjHo0jTLnkBvNLX1vAgIhm/+EbsR8RMK8wKfid
-+FQxywhEAAAEIbSyke20spHsAAAATZWNkc2Etc2hhMi1uaXN0cDUyMQAAAAhuaXN0cDUyMQ
-+AAAIUEAAm6PH1TneOPOiiBnuGmHnYc906iifaVZp9JWmFS2L2IprFNcuTD/2FRoQeJHvEo
-+m2IArfDSOARv9wNZ7axNClZyAbp1Qtvoo13yVr/y7nIVm5D/h19vC+C9tdRIo90NKSziIx
-+6NI0y55AbzS19bwICIZv/hG7EfETCvMCn4nRUMcsIRAAAAQgGaRQo3jPBhqtapRFXvDKut
-+aAFLRpGacM8LaFtXR8nXaO+B09/gITe0GyhPyjxAx5+ssjrS0yuzDTgBBaWmywmTbQAAAA
-+pyb290QG5peG9z
-+-----END OPENSSH PRIVATE KEY-----
-diff --git a/nixos/modules/profiles/keys/ssh_host_ecdsa_nistp521_key.pub b/nixos/modules/profiles/keys/ssh_host_ecdsa_nistp521_key.pub
-new file mode 100644
-index 000000000000..6adbe81e3619
---- /dev/null
-+++ b/nixos/modules/profiles/keys/ssh_host_ecdsa_nistp521_key.pub
-@@ -0,0 +1 @@
-+ecdsa-sha2-nistp521 AAAAE2VjZHNhLXNoYTItbmlzdHA1MjEAAAAIbmlzdHA1MjEAAACFBAAJujx9U53jjzoogZ7hph52HPdOoon2lWafSVphUti9iKaxTXLkw/9hUaEHiR7xKJtiAK3w0jgEb/cDWe2sTQpWcgG6dULb6KNd8la/8u5yFZuQ/4dfbwvgvbXUSKPdDSks4iMejSNMueQG80tfW8CAiGb/4RuxHxEwrzAp+J0VDHLCEQ== root@nixos
-diff --git a/nixos/modules/profiles/keys/ssh_host_ed25519_key b/nixos/modules/profiles/keys/ssh_host_ed25519_key
-deleted file mode 100644
-index b18489795369..000000000000
---- a/nixos/modules/profiles/keys/ssh_host_ed25519_key
-+++ /dev/null
-@@ -1,7 +0,0 @@
-------BEGIN OPENSSH PRIVATE KEY-----
--b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
--QyNTUxOQAAACCQVnMW/wZWqrdWrjrRPhfEFFq1KLYguagSflLhFnVQmwAAAJASuMMnErjD
--JwAAAAtzc2gtZWQyNTUxOQAAACCQVnMW/wZWqrdWrjrRPhfEFFq1KLYguagSflLhFnVQmw
--AAAEDIN2VWFyggtoSPXcAFy8dtG1uAig8sCuyE21eMDt2GgJBWcxb/Blaqt1auOtE+F8QU
--WrUotiC5qBJ+UuEWdVCbAAAACnJvb3RAbml4b3MBAgM=
-------END OPENSSH PRIVATE KEY-----
-diff --git a/nixos/modules/profiles/keys/ssh_host_ed25519_key.pub b/nixos/modules/profiles/keys/ssh_host_ed25519_key.pub
-deleted file mode 100644
-index 2c45826715fc..000000000000
---- a/nixos/modules/profiles/keys/ssh_host_ed25519_key.pub
-+++ /dev/null
-@@ -1 +0,0 @@
--ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJBWcxb/Blaqt1auOtE+F8QUWrUotiC5qBJ+UuEWdVCb root@nixos
-diff --git a/nixos/modules/profiles/nix-builder.nix b/nixos/modules/profiles/nix-builder.nix
-index 377ca093f460..3e5b89ee2400 100644
---- a/nixos/modules/profiles/nix-builder.nix
-+++ b/nixos/modules/profiles/nix-builder.nix
-@@ -102,16 +102,17 @@ in
-     documentation.enable = false;
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index fe8d1ecac28a..adfe56adde7e 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -599,9 +599,6 @@ in
+                       "mlkem768x25519-sha256"
+                       "sntrup761x25519-sha512"
+                       "sntrup761x25519-sha512@openssh.com"
+-                      "curve25519-sha256"
+-                      "curve25519-sha256@libssh.org"
+-                      "diffie-hellman-group-exchange-sha256"
+                     ]
+                   else
+                     null;
+@@ -611,9 +608,6 @@ in
+                       "mlkem768x25519-sha256"
+                       "sntrup761x25519-sha512"
+                       "sntrup761x25519-sha512@openssh.com"
+-                      "curve25519-sha256"
+-                      "curve25519-sha256@libssh.org"
+-                      "diffie-hellman-group-exchange-sha256"
+                     ]
+                   else
+                     null;
+@@ -621,7 +615,9 @@ in
+                 description = ''
+                   Allowed key exchange algorithms
  
-     environment.etc = {
--      "ssh/ssh_host_ed25519_key" = {
-+      # Test-only key, public on purpose: never use it on a real host.
-+      "ssh/ssh_host_ecdsa_nistp521_key" = {
-         mode = "0600";
- 
--        source = ./keys/ssh_host_ed25519_key;
-+        source = ./keys/ssh_host_ecdsa_nistp521_key;
-       };
- 
--      "ssh/ssh_host_ed25519_key.pub" = {
-+      "ssh/ssh_host_ecdsa_nistp521_key.pub" = {
-         mode = "0644";
- 
--        source = ./keys/ssh_host_ed25519_key.pub;
-+        source = ./keys/ssh_host_ecdsa_nistp521_key.pub;
-       };
-     };
- 
-@@ -159,6 +160,14 @@ in
-         enable = true;
- 
-         authorizedKeysFiles = [ "${keysDirectory}/%u_${keyType}.pub" ];
-+
-+        hostKeys = lib.mkDefault [
-+          {
-+            type = "ecdsa";
-+            bits = 521;
-+            path = "/etc/ssh/ssh_host_ecdsa_nistp521_key";
-+          }
-+        ];
-       };
-     };
- 
+-                  Defaults to a curated set of algorithms.
++                  Defaults to hybrid post-quantum algorithms only: `mlkem768x25519-sha256`
++                  and, for clients older than OpenSSH 9.9, `sntrup761x25519-sha512`.
++                  Classical-only key exchanges are not allowed.
+                   Set enableRecommendedAlgorithms to false to use upstream's defaults.
+                 '';
+               };
+diff --git a/nixos/tests/ssh-audit.nix b/nixos/tests/ssh-audit.nix
+index 413db680eeb3..b2f163952eea 100644
+--- a/nixos/tests/ssh-audit.nix
++++ b/nixos/tests/ssh-audit.nix
+@@ -46,11 +46,7 @@ in
+           "ssh-ed25519-cert-v01@openssh.com"
+         ];
+         kexAlgorithms = [
+-          "curve25519-sha256"
+-          "curve25519-sha256@libssh.org"
+-          "diffie-hellman-group-exchange-sha256"
+-          "diffie-hellman-group16-sha512"
+-          "diffie-hellman-group18-sha512"
++          "mlkem768x25519-sha256"
+           "sntrup761x25519-sha512@openssh.com"
+         ];
+         macs = [
