@@ -1,56 +1,77 @@
 From: "Letgamer" <alexstephan005@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] chromium: remove unused libgcrypt dependency
-Date: Mon, 14 Dec 2026 16:45:59 +0000
-Message-ID: <602390.patch.1c7a6f1d40d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] chromium: unvendor libxslt again, now that our libxslt is no longer vulnerable thanks to df8291e
+Date: Mon, 14 Dec 2026 16:46:00 +0000
+Message-ID: <602390.patch.135fa7342cbe@nixpkgs.nixlore.dev>
 In-Reply-To: <602390@nixpkgs.nixlore.dev>
 References: <602390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602390/commits/1c7a6f1d40d8ff6cfe1238850216c16f064e841b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602390/commits/135fa7342cbe61bf85789b26fab3e6716cd83074
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The libgcrypt library is nolonger used in chromium. This upstream issue confirms that it is not used anymore: https://issues.chromium.org/issues/40090583.
-CUPS also doesn't use libgcrypt anymore: https://github.com/OpenPrinting/cups/commit/0728c89bcf3d3f32f588aaa645eac3cfbc7e02e2
+This reverts commit 27bbdf453d73770f3739cd1e4951bdf9bc66546f.
 ---
- .../networking/browsers/chromium/common.nix           | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ .../networking/browsers/chromium/common.nix   | 20 -------------------
+ 1 file changed, 20 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index f4312e715e2c..eb14bacaf473 100644
+index eb14bacaf473..64c200657925 100644
 --- a/pkgs/applications/networking/browsers/chromium/common.nix
 +++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -102,7 +102,6 @@
-   ungoogled ? false,
-   ungoogled-chromium,
-   # Optional dependencies:
--  libgcrypt ? null, # cupsSupport
-   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
-   systemdLibs,
- }:
-@@ -564,10 +563,7 @@ let
-       libevdev
-     ]
-     ++ lib.optional systemdSupport systemdLibs
--    ++ lib.optionals cupsSupport [
--      libgcrypt
--      cups
+@@ -156,14 +156,6 @@ let
+     in
+     attrs: lib.concatStringsSep " " (lib.attrValues (lib.mapAttrs toFlag attrs));
+ 
+-  # Our libxslt is vulnerable to [CVE-2026-125350] (zero-day) and other CVEs the vendored
+-  # version in chromium carries [patches] for. Exclude electron for now to spare us some
+-  # rebuilds and because electon did not backport and release the fix for CVE-2026-125350 yet.
+-  #
+-  # [CVE-2026-125350]: https://chromium-review.googlesource.com/c/chromium/src/+/8762073
+-  # [patches]: https://chromium.googlesource.com/chromium/src/+/refs/tags/157.0.8103.50/third_party/libxslt/chromium/
+-  withSystemXslt = isElectron;
+-
+   # https://source.chromium.org/chromium/chromium/src/+/master:build/linux/unbundle/replace_gn_files.py
+   gnSystemLibraries = [
+     # TODO:
+@@ -177,12 +169,8 @@ let
+     # //third_party/libavif:libavif_enc(//build/toolchain/linux/unbundle:default)
+     #   needs //third_party/libwebp:libwebp_sharpyuv(//build/toolchain/linux/unbundle:default)
+     # "libwebp"
+-  ]
+-  ++ lib.optionals withSystemXslt [
+     "libxml"
+     "libxslt" # depends on libxml, always remove or re-add as a pair
+-  ]
+-  ++ [
+     # "opus"
+   ];
+ 
+@@ -525,12 +513,8 @@ let
+       libusb1
+       re2
+       ffmpeg
 -    ]
-+    ++ lib.optional cupsSupport cups
-     ++ [
-       libpulseaudio
-     ];
-@@ -626,10 +622,7 @@ let
-       libevdev
-     ]
-     ++ lib.optional systemdSupport systemdLibs
--    ++ lib.optionals cupsSupport [
--      libgcrypt
--      cups
+-    ++ lib.optionals withSystemXslt [
+       libxslt
+       libxml2
 -    ]
-+    ++ lib.optional cupsSupport cups
-     ++ [
-       libpulseaudio
-     ];
+-    ++ [
+       nasm
+       nspr
+       nss
+@@ -583,12 +567,8 @@ let
+       libusb1
+       re2
+       ffmpeg
+-    ]
+-    ++ lib.optionals withSystemXslt [
+       libxslt
+       libxml2
+-    ]
+-    ++ [
+       nasm
+       nspr
+       nss
