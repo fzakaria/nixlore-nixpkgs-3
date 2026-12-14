@@ -1,47 +1,30 @@
 From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rustpbx: init at 0.5.2-rc
-Date: Mon, 14 Dec 2026 09:55:44 +0000
-Message-ID: <599123.rc4911115799@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 09:55:45 +0000
+Message-ID: <599123.rc4911116218@nixpkgs.nixlore.dev>
 In-Reply-To: <599123.patch.80e3549f8e17@nixpkgs.nixlore.dev>
 References: <599123@nixpkgs.nixlore.dev> <599123.patch.80e3549f8e17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599123#discussion_r4911115799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599123#discussion_r4911116218
 X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214095544.xZYR7uwKDcBf0_gko0nd7fd-URPKEFd1rlkzaNtLN_o@z>
+Message-ID: <20261214095545.El80AntayeE5yVFuoVGl7OkVn-pAgvyVSmF1Nqyrvys@z>
 
 > diff --git a/pkgs/by-name/ru/rustpbx/package.nix b/pkgs/by-name/ru/rustpbx/package.nix
 > @@ -0,0 +1,46 @@
 > [...]
-> +  doCheck = false;
+> +  preBuild = "unset AWS_LC_SYS_USE_SYSTEM;";
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "restsend";
-> +    repo = "rustpbx";
-> +    rev = "d29013bf1b4020bdf320bd90aa00157b80ebbcbe";
-> +    hash = "sha256-QBXSgjAddv2SfOdxBD/PEpCbnMUEg+bUT6YTgZiOwHA=";
-> +  };
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "A PBX written by rust";
+> +    homepage = "https://github.com/restsend/rustpbx";
+> +    changelog = "https://github.com/restsend/rustpbx/releases/tag/v${finalAttrs.version}";
 
 ```suggestion
-    rev = "68dc67b36f182653266c407511c811b732c8f1aa";
-    hash = "sha256-hKlCb/7kmvif9zyufdhftLlnEt012Tfk+hN/T8Nke5s=";
-    tag = "${finalAttrs.version}"; # The common `v` prefix is not used in the upstream project.
-  };
-```
-
-```console
-$ nix-shell --packages nix-prefetch-github \
-  --run 'nix-prefetch-github restsend rustpbx \
-    --rev 0.5.2 \
-    --fetch-submodules'
-{
-    "owner": "restsend",
-    "repo": "rustpbx",
-    "rev": "68dc67b36f182653266c407511c811b732c8f1aa",
-    "hash": "sha256-hKlCb/7kmvif9zyufdhftLlnEt012Tfk+hN/T8Nke5s=",
-    "fetchSubmodules": true
-}
+    changelog = "https://github.com/restsend/rustpbx/releases/tag/${finalAttrs.src.tag}";
 ```
