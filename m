@@ -1,23 +1,24 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 2.19.3 -> 3.1.0
-Date: Mon, 14 Dec 2026 14:21:18 +0000
-Message-ID: <600960.rc4914426779@nixpkgs.nixlore.dev>
-In-Reply-To: <600960.patch.ac72fc0e2b05@nixpkgs.nixlore.dev>
-References: <600960@nixpkgs.nixlore.dev> <600960.patch.ac72fc0e2b05@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] blackfire: 2026.11.1 -> 2026.12.1
+Date: Mon, 14 Dec 2026 14:21:29 +0000
+Message-ID: <602339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#discussion_r4914426779
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602339
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
-> @@ -4,7 +4,7 @@
->    buildGoModule,
->    stdenvNoCC,
->    nodejs,
-> -  pnpm_11,
-> +  pnpm,
+Bot-based backport to `release-26.11`, triggered by a label in #601793.
 
-Why unpin pnpm? [Upstream still appears to use pnpm 11](https://github.com/pocket-id/pocket-id/blob/v3.1.0/package.json#L19)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602339
+base-commit: 72cb5afb025b89cc5047f5d03f1de68bc238366a
