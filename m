@@ -1,19 +1,15 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "MishowHD" <MishowHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] isabelle: 2025-2 -> 2026
-Date: Mon, 14 Dec 2026 22:33:56 +0000
-Message-ID: <596822.r6340844547@nixpkgs.nixlore.dev>
-In-Reply-To: <596822@nixpkgs.nixlore.dev>
-References: <596822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyvex: build with bitstring 4
+Date: Mon, 14 Dec 2026 22:35:04 +0000
+Message-ID: <601396.c7716185448@nixpkgs.nixlore.dev>
+In-Reply-To: <601396@nixpkgs.nixlore.dev>
+References: <601396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596822#pullrequestreview-6340844547
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601396#issuecomment-7716185448
+X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thank you for picking this up and bearing with all the changes I requested.
-
-Reviewed-by: sempiternal-aurora <sempiternal-aurora@users.noreply.github.com>
+The build was fixed by Gaetan
