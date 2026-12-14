@@ -1,22 +1,15 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustpbx: init at 0.5.2-rc
-Date: Mon, 14 Dec 2026 10:00:35 +0000
-Message-ID: <599123.r6328210637@nixpkgs.nixlore.dev>
-In-Reply-To: <599123@nixpkgs.nixlore.dev>
-References: <599123@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.cascade:_1.2.1_=E2=86=92_1.3.0?=
+Date: Mon, 14 Dec 2026 10:04:40 +0000
+Message-ID: <598622.merged.1797242680@nixpkgs.nixlore.dev>
+In-Reply-To: <598622@nixpkgs.nixlore.dev>
+References: <598622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599123#pullrequestreview-6328210637
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598622
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214100035.hQQCUBVMgGK37T-Yc21uiBRCRZxRNEBlpkO7_1xlWFY@z>
 
-We also need to update the Cargo.lock file after upgrading to the more recent 0.5.2 release.
-
-```console
-nix shell nixpkgs#cargo --command \
-  cargo generate-lockfile \
-  --manifest-path "path/to/Cargo.toml"
-```
+Merged into master as 3b0779f6b00564ace03018468abc42ec4464f39b.
