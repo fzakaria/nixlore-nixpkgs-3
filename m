@@ -1,37 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lookyloo-models: 0.5.0 -> 0.5.1
-Date: Mon, 14 Dec 2026 22:18:33 +0000
-Message-ID: <602472.c7715778595@nixpkgs.nixlore.dev>
-In-Reply-To: <602472@nixpkgs.nixlore.dev>
-References: <602472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-26.05] kernel updates for 2026-12-14
+Date: Mon, 14 Dec 2026 22:18:36 +0000
+Message-ID: <602517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602472#issuecomment-7715778595
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602517
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #602379.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 602472`
-Commit: `82ba9020ab3b80c9a74ed69c83dcd84ff1dafb28`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 11 packages built:
-
-- python314Packages.lookyloo-models
-- python314Packages.pylacus
-- python313Packages.lookyloo-models
-- python313Packages.pylacus
-- python314Packages.pylookyloo
-- python313Packages.pylookyloo
-- python314Packages.playwrightcapture
-- python313Packages.playwrightcapture
-- python314Packages.lacuscore
-- lacus
-- python313Packages.lacuscore
+GitHub: https://github.com/NixOS/nixpkgs/pull/602517
+base-commit: 5c102e9b883c9c1663fcdc43a102c391b659afe8
