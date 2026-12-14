@@ -1,32 +1,57 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "Malpiszonekx4" <Malpiszonekx4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mmengine: disable test that tries to access /tmp directly
-Date: Fri, 11 Dec 2026 18:21:47 +0000
-Message-ID: <600944.patch.bde176c60dc9@nixpkgs.nixlore.dev>
-In-Reply-To: <600944@nixpkgs.nixlore.dev>
-References: <600944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] kilo: 7.8.27 -> 7.8.40, fix build
+Date: Mon, 14 Dec 2026 18:13:25 +0000
+Message-ID: <602420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600944/commits/bde176c60dc97a27631829e736aabe37289fa21f
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602420
+X-GitHub-Login: Malpiszonekx4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214181325.2L2KYiFbzl6dhqckNAyAzef_dKPr7VeZQ8CgWQ0PsR0@z>
+
+Updates Kilo CLI from version 7.8.27 to 7.8.40.
+[All changes](https://github.com/Kilo-Org/kilocode/compare/v7.8.27...v7.8.40)
+
+Disables Bun version check that runs during build and fails because unstable provides a newer version of Bun with security fixes the version check is meant to enforce.
+
+Closes #602214
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/mmengine/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/python-modules/mmengine/default.nix b/pkgs/development/python-modules/mmengine/default.nix
-index 0f3c77ebbb89..f44e8d18d5fb 100644
---- a/pkgs/development/python-modules/mmengine/default.nix
-+++ b/pkgs/development/python-modules/mmengine/default.nix
-@@ -124,6 +124,9 @@ buildPythonPackage (finalAttrs: {
- 
-     # AttributeError: type object 'MagicMock' has no attribute ...
-     "tests/test_fileio/test_backends/test_petrel_backend.py::TestPetrelBackend"
-+
-+    # FileNotFoundError: [Errno 2] No such file or directory: '/build/tmpmy8vhw43...
-+    "tests/test_runner/test_runner.py::TestRunner::test_test"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # RuntimeError: attempt to insert nil object from objects[1]
+GitHub: https://github.com/NixOS/nixpkgs/pull/602420
+base-commit: d91a1ac75a1cbfd9cd993a73e609c405935c6e2e
