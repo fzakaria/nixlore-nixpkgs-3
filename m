@@ -1,42 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stackit-cli: 0.78.1 -> 0.80.0
-Date: Mon, 14 Dec 2026 05:50:06 +0000
-Message-ID: <602194.patch.597289087e8f@nixpkgs.nixlore.dev>
-In-Reply-To: <602194@nixpkgs.nixlore.dev>
-References: <602194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/river: init; nixos/river-classic: river -> river-classic
+Date: Mon, 14 Dec 2026 04:57:51 +0000
+Message-ID: <602184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602194/commits/597289087e8f6d88bf7db7cff793ebe24639d698
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602184
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214045751.ZREVoKUWW5RaUslQBTu_HHBpFfEG3DL538H2N1x_GfU@z>
+
+Since rill got merged into nixpkgs in #575637 and the other PR adding a river module #550395 was closed, I thought I might try my hand at making my nixos module for river.
+
+The goal is to have a single nixos module for the river compositor and allow configuring the module to launch [a river compatible window manager](https://codeberg.org/river/wiki/src/branch/main/pages/wm-list.md).
+
+This means any river compatible WM doesn't need its own module.
+
+I am going for a minimal module right now, and then I'll add stuff later (ie: `extraSessionCommands`, `xwayland`, etc.)
+
+I've confirmed this module launches rill.
+
+@yzhou216: I don't  why your previous pr was close, but I think this is a better direction for the river module. Let me know if you would like be added to the maintainer list. Also I added you as a coauthor to every commit in this PR.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [X] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/st/stackit-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/st/stackit-cli/package.nix b/pkgs/by-name/st/stackit-cli/package.nix
-index 5a83269a9efe..ddc33787d027 100644
---- a/pkgs/by-name/st/stackit-cli/package.nix
-+++ b/pkgs/by-name/st/stackit-cli/package.nix
-@@ -12,16 +12,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "stackit-cli";
--  version = "0.78.1";
-+  version = "0.80.0";
- 
-   src = fetchFromGitHub {
-     owner = "stackitcloud";
-     repo = "stackit-cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-x2BU3PvnAOuHLMgC8LEkN1I+qqsSaa5lwCsgZ1AXYeY=";
-+    hash = "sha256-jKgIbiUvVjQgX9aztZq98I+ZauSukgzBGzQWtMW9Y4o=";
-   };
- 
--  vendorHash = "sha256-sq+Bqh6w9yPj732aXUPsf4hkb5IvvVUUF4DSQ+AXMyY=";
-+  vendorHash = "sha256-pBcViTrV0ZW0vFvODdcGuuEvjUfuRsxyhgvZCEmvNUM=";
- 
-   subPackages = [ "." ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/602184
+base-commit: 619da856dd394883fb606cb69d6ef89a9f50d50e
