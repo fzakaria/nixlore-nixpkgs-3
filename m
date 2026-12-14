@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] luaPackages.lua-resty-session: 4.5.0-1 -> 4.5.1-1
-Date: Mon, 14 Dec 2026 17:03:22 +0000
-Message-ID: <602399.patch.842daa6e2efb@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] luaPackages.lz-n: 3.2.0-1 -> 3.2.1-1
+Date: Mon, 14 Dec 2026 17:03:23 +0000
+Message-ID: <602399.patch.779a0b7aa8c5@nixpkgs.nixlore.dev>
 In-Reply-To: <602399@nixpkgs.nixlore.dev>
 References: <602399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602399/commits/842daa6e2efb976aa9966dcae95e2dd4e343afc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602399/commits/779a0b7aa8c58bc34ed66f62bada779bbc5a3989
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,29 +17,27 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index b342ce8e81c1..7c75dd2b52f9 100644
+index 7c75dd2b52f9..9c9db10ce6b5 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -2629,17 +2629,17 @@ final: prev: {
+@@ -4558,15 +4558,15 @@ final: prev: {
      }:
      buildLuarocksPackage {
-       pname = "lua-resty-session";
--      version = "4.5.0-1";
-+      version = "4.5.1-1";
+       pname = "lz.n";
+-      version = "3.2.0-1";
++      version = "3.2.1-1";
        knownRockspec =
          (fetchurl {
--          url = "mirror://luarocks/lua-resty-session-4.5.0-1.rockspec";
--          sha256 = "1bb9ij6qgwmymiiydj43nsn2x35hchhi1n801wc4ncaxiyv5fhda";
-+          url = "mirror://luarocks/lua-resty-session-4.5.1-1.rockspec";
-+          sha256 = "1c2m63rpmph76wisfg0mfkwmzicr4iklh88dxrrwv9k6xjmijh70";
+-          url = "mirror://luarocks/lz.n-3.2.0-1.rockspec";
+-          sha256 = "0zxnkzwy0jnvl4svl0196as7qj9wk48rx6g442qa3nzhbnjfpzd7";
++          url = "mirror://luarocks/lz.n-3.2.1-1.rockspec";
++          sha256 = "0gvfdi9q05g8jra3izd64c4bnqjijmg37s8hm51pxzgais90xbl1";
          }).outPath;
-       src = fetchFromGitHub {
-         owner = "bungle";
-         repo = "lua-resty-session";
--        tag = "v4.5.0";
--        hash = "sha256-nmPMpmFYE+H3FssRHFan25fKAomM/KSHno6fmrzi+XA=";
-+        tag = "v4.5.1";
-+        hash = "sha256-/Y/66gy1BhyQCxwsPBTLjwEN4mDXcVxNpFVH3gnYYUk=";
+       src = fetchzip {
+-        url = "https://github.com/lumen-oss/lz.n/archive/v3.2.0.zip";
+-        sha256 = "1j3xf4p0b0qcpzn5j6rfllcr97k1bq412pf97cb0r58jfwlnp22h";
++        url = "https://github.com/lumen-oss/lz.n/archive/v3.2.1.zip";
++        sha256 = "0a7bsy7fk101anbh0m2rrmpxd1g23hylb466s1bz7r0kfma522ar";
        };
  
-       disabled = luaOlder "5.1";
+       disabled = lua.luaversion != "5.1";
