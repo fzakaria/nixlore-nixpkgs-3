@@ -1,35 +1,27 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "Yoquec" <Yoquec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 7.3.8 -> 7.3.9
-Date: Mon, 14 Dec 2026 18:53:15 +0000
-Message-ID: <602427.patch.349e59e9cc7e@nixpkgs.nixlore.dev>
-In-Reply-To: <602427@nixpkgs.nixlore.dev>
-References: <602427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] smithy-language-server: 0.9.0 -> 0.10.0
+Date: Mon, 14 Dec 2026 18:54:11 +0000
+Message-ID: <599664.rc4918463382@nixpkgs.nixlore.dev>
+In-Reply-To: <599664.rc4865219245@nixpkgs.nixlore.dev>
+References: <599664@nixpkgs.nixlore.dev> <599664.rc4865219245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602427/commits/349e59e9cc7e5ba2eb556c7a2bbbd4581bff7461
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599664#discussion_r4918463382
+X-GitHub-Login: Yoquec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://dl.xanmod.org/changelog/7.3/ChangeLog-7.3.9-xanmod1.gz
-- Diff: https://gitlab.com/xanmod/linux/-/compare/7.3.8-xanmod1..7.3.9-xanmod1?from_project_id=51590166
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sm/smithy-language-server/package.nix b/pkgs/by-name/sm/smithy-language-server/package.nix
+> @@ -52,6 +60,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>      runHook postInstall
+>    '';
+>  
+> +  passthru.updateScript = writeShellScript "update-smithy-language-server" ''
+> +    ${lib.getExe nix-update} smithy-language-server
+> +    $(nix-build -A smithy-language-server.mitmCache.updateScript --no-out-link)
+> +  '';
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 332509dca7ca..2252b2211c0d 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -23,8 +23,8 @@ let
-     };
-     # ./update-xanmod.sh main
-     main = {
--      version = "7.3.8";
--      hash = "sha256-P9s2pL9sacjqmqm/tBePthjvDK6NWXWQH1yaVit5FrM=";
-+      version = "7.3.9";
-+      hash = "sha256-/Y0F4h3p886O5SXZWBtpUC8euTAVqtNOXVyer3F8i9c=";
-     };
-   };
- 
+Good point. I took this originally from the [Grimmory package](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/gr/grimmory/package.nix#L91-L94), but I don't remember if standalone `nix-update` also updated the Gradle hashes for the mitmCache.
+
+I tried running it again, but smithy v0.11.0 just got released, and its using Gradle 9.0 features that make the build fail. I don't have access to my personal laptop to take a deeper look, so I'll tackle it around EOW.
