@@ -1,40 +1,31 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] radsecproxy: nettle -> nettle_4
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.3d21daff8406@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-phoenix{,-canary,-development,-ptb,-stable}: init
+Date: Mon, 14 Dec 2026 23:38:10 +0000
+Message-ID: <600743.c7717637905@nixpkgs.nixlore.dev>
+In-Reply-To: <600743@nixpkgs.nixlore.dev>
+References: <600743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/3d21daff84065743f961ab3b61c9a75cea8e8e33
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7717637905
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/radsecproxy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/radsecproxy/package.nix b/pkgs/by-name/ra/radsecproxy/package.nix
-index e1d29c798c47..4642fde1b90f 100644
---- a/pkgs/by-name/ra/radsecproxy/package.nix
-+++ b/pkgs/by-name/ra/radsecproxy/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   openssl,
-   autoreconfHook,
--  nettle,
-+  nettle_4,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     openssl
--    nettle
-+    nettle_4
-   ];
- 
-   configureFlags = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600743 --package discord-phoenix-ptb --package discord-phoenix-development --package discord-phoenix-stable --package discord-phoenix --package discord-phoenix-canary`
+Commit: `48984520cc0de1e0e14b2a598588c853f38cd891`
+
+---
+### `aarch64-darwin`
+
+  ✅ 5 packages built:
+
+- discord-phoenix
+- discord-phoenix-canary
+- discord-phoenix-development
+- discord-phoenix-ptb
+- discord-phoenix-stable
