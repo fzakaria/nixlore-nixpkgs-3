@@ -1,15 +1,15 @@
-From: "f2k1de" <f2k1de@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etherpad-lite: 3.3.24 -> 3.3.25
-Date: Mon, 14 Dec 2026 11:32:01 +0000
-Message-ID: <600615.c7697337242@nixpkgs.nixlore.dev>
-In-Reply-To: <600615@nixpkgs.nixlore.dev>
-References: <600615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wifi-qr: 0.4 -> 0.5
+Date: Mon, 14 Dec 2026 11:32:02 +0000
+Message-ID: <602038.merged.1797247922@nixpkgs.nixlore.dev>
+In-Reply-To: <602038@nixpkgs.nixlore.dev>
+References: <602038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600615#issuecomment-7697337242
-X-GitHub-Login: f2k1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602038
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 00b7cc426c19f7cf76d548339e59db94c7189122.
