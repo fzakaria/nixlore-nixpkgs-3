@@ -1,32 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sandbox-runtime: build apply-seccomp on linux
-Date: Mon, 14 Dec 2026 22:37:02 +0000
-Message-ID: <602505.rc4921311573@nixpkgs.nixlore.dev>
-In-Reply-To: <602505.patch.c6c976bcb5cb@nixpkgs.nixlore.dev>
-References: <602505@nixpkgs.nixlore.dev> <602505.patch.c6c976bcb5cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libowlevelzs: set passthru.tests.cmake-config
+Date: Mon, 14 Dec 2026 23:15:21 +0000
+Message-ID: <602540.c7717129259@nixpkgs.nixlore.dev>
+In-Reply-To: <602540@nixpkgs.nixlore.dev>
+References: <602540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602505#discussion_r4921311573
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602540#issuecomment-7717129259
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214223702.kvM72j-SXSX9kjOFX0GzaL7DaLC8i7Pkaq6LxZsgZVM@z>
 
-> diff --git a/pkgs/by-name/sa/sandbox-runtime/package.nix b/pkgs/by-name/sa/sandbox-runtime/package.nix
-> @@ -31,6 +32,21 @@ buildNpmPackage (finalAttrs: {
-> [...]
-> +
-> +  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-> +    pkgsStatic.libseccomp
-> +    stdenv.cc.libc.static
-> +  ];
-> +
-> +  postBuild = lib.optionalString stdenv.hostPlatform.isLinux ''
-> +    # node can't resolve .ts from .js
+## `nixpkgs-review` result
 
-```suggestion
-  # node can't resolve .ts from .js
-  postBuild = lib.optionalString stdenv.hostPlatform.isLinux ''
-```
-Nit: don't put comments in Nix strings.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602540 --package libowlevelzs.tests --package libowlevelzs`
+Commit: `4fc406c676a79fdecbb9eb9636fa72240326be4f`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- libowlevelzs.tests.cmake-config
+
+  ✅ 1 package built:
+
+- libowlevelzs
