@@ -1,136 +1,103 @@
 From: "Jairo Llopis" <jairo@moduon.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/openssh: default to post-quantum key exchange and ECDSA host keys
-Date: Mon, 14 Dec 2026 12:41:23 +0000
-Message-ID: <602306.patch.e018f4d1f4f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos: stop recommending Ed25519 in option examples
+Date: Mon, 14 Dec 2026 12:41:24 +0000
+Message-ID: <602306.patch.e15d207d20ad@nixpkgs.nixlore.dev>
 In-Reply-To: <602306@nixpkgs.nixlore.dev>
 References: <602306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306/commits/e018f4d1f4f22d6e862a1ed218b7d58c46ccafe3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306/commits/e15d207d20add843d4d8e2b7ba024d29e5c463df
 X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Traffic captured today can be decrypted later by a quantum computer, so
-the default key exchanges must all have a post-quantum component. Drop
-the classical-only ones and keep the hybrid mlkem768x25519 and
-sntrup761x25519 ones.
-
-Ed25519 and P-256 are no longer advised for authentication. Replace the
-default Ed25519 host key with ECDSA P-521, the first choice of the
-CNSA 1.0 order of preference, and keep RSA 4096 as a fallback.
+Align the documentation examples of programs.ssh, boot.initrd.network.ssh
+and borgbackup with the new defaults of services.openssh. Only text
+changes, no behavior change.
 
 MT-17429
 
 Assisted-by: Goose + Claude Sonnet 5.5
 ---
- .../doc/manual/release-notes/rl-2705.section.md  |  4 ++++
- nixos/modules/services/networking/ssh/sshd.nix   | 16 ++++++----------
- nixos/tests/openssh.nix                          |  4 ++--
- nixos/tests/selinux/default.nix                  |  6 +++---
- 4 files changed, 15 insertions(+), 15 deletions(-)
+ nixos/modules/programs/ssh.nix               | 12 ++++++------
+ nixos/modules/services/backup/borgbackup.nix |  4 ++--
+ nixos/modules/system/boot/initrd-ssh.nix     |  6 +++---
+ 3 files changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index c821dfb9d440..486ec2d60b7e 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -37,6 +37,10 @@
- 
- - `shellhub-agent` was updated to 0.32.0. The agent now refuses a plain `http://` value for [](#opt-services.shellhub-agent.server) on a host that is not loopback. To keep a plain HTTP server, set `systemd.services.shellhub-agent.environment.SHELLHUB_ALLOW_INSECURE_SERVER = "true"`. SFTP for accounts with a restricted shell (for example `nologin` or `git-shell`) now needs `SHELLHUB_SFTP_ALLOW_RESTRICTED_SHELLS = "true"` in the same place.
- 
-+- [](#opt-services.openssh.settings.KexAlgorithms) now only allows hybrid post-quantum key exchanges (`mlkem768x25519-sha256`, `sntrup761x25519-sha512` and `sntrup761x25519-sha512@openssh.com`), so that no classical-only key exchange can be negotiated. Clients without any of them (older than OpenSSH 8.5) can no longer connect by default.
-+
-+- The default [](#opt-services.openssh.hostKeys) no longer includes an Ed25519 key and now includes an ECDSA P-521 one (`/etc/ssh/ssh_host_ecdsa_key`) instead, preferring the strongest classical algorithm allowed by CNSA 1.0 (the RSA 4096 key stays as a fallback). Existing hosts will present a new host key, so clients may warn about a changed host key. To keep the old key, set `services.openssh.hostKeys` explicitly.
-+
- - The `nix-builder` profile (used by the `darwin-builder`) now uses a fixed ECDSA P-521 host key instead of the fixed Ed25519 one. Clients that pin the old host key, for example through `nix.buildMachines.*.publicHostKey`, must be updated to the key in `nixos/modules/profiles/keys/ssh_host_ecdsa_key.pub`.
- 
- ## Other Notable Changes {#sec-release-27.05-notable-changes}
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index 33ff36f47ca0..449ab98751b1 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -377,8 +377,9 @@ in
-             path = "/etc/ssh/ssh_host_rsa_key";
-           }
-           {
--            type = "ed25519";
--            path = "/etc/ssh/ssh_host_ed25519_key";
-+            type = "ecdsa";
-+            bits = 521;
-+            path = "/etc/ssh/ssh_host_ecdsa_key";
-           }
-           {
-             type = "mldsa44-ed25519";
-@@ -393,8 +394,9 @@ in
-             openSSHFormat = true;
-           }
-           {
--            type = "ed25519";
--            path = "/etc/ssh/ssh_host_ed25519_key";
-+            type = "ecdsa";
-+            bits = 521;
-+            path = "/etc/ssh/ssh_host_ecdsa_key";
-             comment = "key comment";
-           }
+diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
+index 8fa7fc473066..7674421b399e 100644
+--- a/nixos/modules/programs/ssh.nix
++++ b/nixos/modules/programs/ssh.nix
+@@ -127,8 +127,8 @@ in
+         type = lib.types.listOf lib.types.str;
+         default = [ ];
+         example = [
+-          "ssh-ed25519"
+-          "ssh-rsa"
++          "ecdsa-sha2-nistp521"
++          "ecdsa-sha2-nistp384"
          ];
-@@ -594,9 +596,6 @@ in
-                       "mlkem768x25519-sha256"
-                       "sntrup761x25519-sha512"
-                       "sntrup761x25519-sha512@openssh.com"
--                      "curve25519-sha256"
--                      "curve25519-sha256@libssh.org"
--                      "diffie-hellman-group-exchange-sha256"
-                     ]
-                   else
-                     null;
-@@ -606,9 +605,6 @@ in
-                       "mlkem768x25519-sha256"
-                       "sntrup761x25519-sha512"
-                       "sntrup761x25519-sha512@openssh.com"
--                      "curve25519-sha256"
--                      "curve25519-sha256@libssh.org"
--                      "diffie-hellman-group-exchange-sha256"
-                     ]
-                   else
-                     null;
-diff --git a/nixos/tests/openssh.nix b/nixos/tests/openssh.nix
-index 161191b6350c..04490171843d 100644
---- a/nixos/tests/openssh.nix
-+++ b/nixos/tests/openssh.nix
-@@ -499,8 +499,8 @@ in
-             "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil root@server-no-sshd-with-key true",
-             timeout=30
-         )
--        server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_ed25519_key")
--        server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_ed25519_key.pub")
-+        server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_ecdsa_key")
-+        server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_ecdsa_key.pub")
-         server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_mldsa44_ed25519_key")
-         server_no_sshd_with_key.succeed("test -e /etc/ssh/ssh_host_mldsa44_ed25519_key.pub")
-         server_no_sshd_with_key.fail("pgrep sshd")
-diff --git a/nixos/tests/selinux/default.nix b/nixos/tests/selinux/default.nix
-index 547415d8003a..324e0f603d21 100644
---- a/nixos/tests/selinux/default.nix
-+++ b/nixos/tests/selinux/default.nix
-@@ -105,7 +105,7 @@ in
-           ExecStart = pkgs.writeShellScript "confined-secret-read" ''
-             set -euo pipefail
-             test "$(id -u)" -eq 0
--            cat /etc/ssh/ssh_host_ed25519_key
-+            cat /etc/ssh/ssh_host_ecdsa_key
-           '';
-         };
-       };
-@@ -132,9 +132,9 @@ in
-             "setfilecon system_u:object_r:secret_t /var/lib/selinux-test/secret.txt"
-         )
-         machine.succeed(
--            "setfilecon system_u:object_r:secret_t /etc/ssh/ssh_host_ed25519_key"
-+            "setfilecon system_u:object_r:secret_t /etc/ssh/ssh_host_ecdsa_key"
-         )
--        label = machine.succeed("getfilecon /etc/ssh/ssh_host_ed25519_key").split()[-1]
-+        label = machine.succeed("getfilecon /etc/ssh/ssh_host_ecdsa_key").split()[-1]
-         assert label == "system_u:object_r:secret_t", f"unexpected xattr label: {label}"
+         description = ''
+           Specifies the key lib.types that will be used for public key authentication.
+@@ -139,8 +139,8 @@ in
+         type = lib.types.listOf lib.types.str;
+         default = [ ];
+         example = [
+-          "ssh-ed25519"
+-          "ssh-rsa"
++          "ecdsa-sha2-nistp521"
++          "ecdsa-sha2-nistp384"
+         ];
+         description = ''
+           Specifies the host key algorithms that the client wants to use in order of preference.
+@@ -380,8 +380,8 @@ in
+         type = lib.types.nullOr (lib.types.listOf lib.types.str);
+         default = null;
+         example = [
+-          "curve25519-sha256@libssh.org"
+-          "diffie-hellman-group-exchange-sha256"
++          "mlkem768x25519-sha256"
++          "sntrup761x25519-sha512"
+         ];
+         description = ''
+           Specifies the available KEX (Key Exchange) algorithms.
+diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+index 5fe2694c513e..635cb7f62647 100644
+--- a/nixos/modules/services/backup/borgbackup.nix
++++ b/nixos/modules/services/backup/borgbackup.nix
+@@ -376,8 +376,8 @@ in
+           };
+         }
+         { # Root backing each day up to a remote backup server. We assume that you have
+-          #   * created a password less key: ssh-keygen -N "" -t ed25519 -f /path/to/ssh_key
+-          #     best practices are: use -t ed25519, /path/to = /run/keys
++          #   * created a password less key: ssh-keygen -N "" -t ecdsa -b 384 -f /path/to/ssh_key
++          #     best practices are: use -t ecdsa -b 384, /path/to = /run/keys
+           #   * the passphrase is in the file /run/keys/borgbackup_passphrase
+           #   * you have initialized the repository manually
+           paths = [ "/etc" "/home" ];
+diff --git a/nixos/modules/system/boot/initrd-ssh.nix b/nixos/modules/system/boot/initrd-ssh.nix
+index febd93d66f3c..76c677021f29 100644
+--- a/nixos/modules/system/boot/initrd-ssh.nix
++++ b/nixos/modules/system/boot/initrd-ssh.nix
+@@ -57,7 +57,7 @@ in
+       default = [ ];
+       example = [
+         "/etc/secrets/initrd/ssh_host_rsa_key"
+-        "/etc/secrets/initrd/ssh_host_ed25519_key"
++        "/etc/secrets/initrd/ssh_host_ecdsa_key"
+       ];
+       description = ''
+         Specify SSH host keys to import into the initrd.
+@@ -67,8 +67,8 @@ in
+         as root:
  
-     with subtest("systemd SELinuxContext= blocks root from reading SSH host key"):
+         ```
+-        ssh-keygen -t rsa -N "" -f /etc/secrets/initrd/ssh_host_rsa_key
+-        ssh-keygen -t ed25519 -N "" -f /etc/secrets/initrd/ssh_host_ed25519_key
++        ssh-keygen -t rsa -b 4096 -N "" -f /etc/secrets/initrd/ssh_host_rsa_key
++        ssh-keygen -t ecdsa -b 521 -N "" -f /etc/secrets/initrd/ssh_host_ecdsa_key
+         ```
+ 
+         ::: {.warning}
