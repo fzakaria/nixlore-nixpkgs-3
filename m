@@ -1,15 +1,15 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libtcod is missing a pkgconfig declaration
-Date: Mon, 07 Dec 2026 23:17:21 +0000
-Message-ID: <70926.closed.1796685441@nixpkgs.nixlore.dev>
-In-Reply-To: <70926@nixpkgs.nixlore.dev>
-References: <70926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20261101_a -> 20261201_a
+Date: Mon, 14 Dec 2026 07:48:37 +0000
+Message-ID: <602193.c7691437469@nixpkgs.nixlore.dev>
+In-Reply-To: <602193@nixpkgs.nixlore.dev>
+References: <602193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70926
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602193#issuecomment-7691437469
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Duplicate of #596058
