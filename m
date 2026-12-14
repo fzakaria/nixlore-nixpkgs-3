@@ -1,17 +1,35 @@
-From: "LittleWhole" <LittleWhole@users.noreply.github.com>
+From: "LittleWhole" <dsling@umd.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pairview: init at 0.3.1
-Date: Mon, 14 Dec 2026 23:33:39 +0000
-Message-ID: <602563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add littlewhole
+Date: Mon, 14 Dec 2026 23:33:40 +0000
+Message-ID: <602563.patch.7452ab3aa97a@nixpkgs.nixlore.dev>
+In-Reply-To: <602563@nixpkgs.nixlore.dev>
+References: <602563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602563/commits/7452ab3aa97aec9521f97546a5bb8b4839b9e30e
 X-GitHub-Login: LittleWhole
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pairview is an MIT-licensed local-first RAW+JPEG and general image viewer.\n\nRelease: https://github.com/LittleWhole/pairview/releases/tag/v0.3.1\n\n## Things done\n\n- Built package on x86_64-linux against current master (/nix/store/79ilp48m25j3dc71lyb84c7rp9ddnwck-pairview-0.3.1).\n- Formatted with nixfmt.\n- Added myself as maintainer in a separate commit.\n- Verified the tagged source and npm dependency hashes.\n- Runtime-tested the same release through the project Nix package.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602563
-base-commit: 4ff744ffbf5fd38975f48773e0830365847eaa71
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 86de3fc8b7d8..86eb187c6cbe 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17298,6 +17298,12 @@
+     githubId = 61109829;
+     name = "Litchi Pi";
+   };
++  littlewhole = {
++    email = "dsling@umd.edu";
++    github = "LittleWhole";
++    githubId = 23426503;
++    name = "LittleWhole";
++  };
+   livnev = {
+     email = "lev@liv.nev.org.uk";
+     github = "livnev";
