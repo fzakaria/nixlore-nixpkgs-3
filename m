@@ -1,36 +1,32 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/river: init; nixos/river-classic: river -> river-classic
-Date: Mon, 14 Dec 2026 04:57:51 +0000
-Message-ID: <602184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sequoia-keystore: init at 0.2.1
+Date: Mon, 14 Dec 2026 05:34:41 +0000
+Message-ID: <602191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602184
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602191
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214045751.gS1Jf3byznOIBajbksid1nTTmxmaDQ8pJMvYoAMZUQo@z>
+Message-ID: <20261214053441.F3fV1xoc78bUlODKPpLHaTCoSqA5wQPHIAnIFDXofus@z>
 
-Since rill got merged into nixpkgs in #575637 and the other PR adding a river module #550395 was closed, I thought I might try my hand at making my nixos module for river.
+[sequoia-keystore](https://gitlab.com/sequoia-pgp/sequoia-keystore) is a background program that can be used to do things like cache the password you use to decrypt your OpenPGP key.
 
-The goal is to have a single nixos module for the river compositor and allow configuring the module to launch [a river compatible window manager](https://codeberg.org/river/wiki/src/branch/main/pages/wm-list.md).
+It's possible to configure `sq` to automatically start `sequoia-keystore`, but I've just been running `sequoia-keystore` via a systemd user unit which works perfectly well.
 
-This means any river compatible WM doesn't need its own module.
-
-I am going for a minimal module right now, and then I'll add stuff later (ie: `extraSessionCommands`, `xwayland`, etc.)
-
-I've confirmed this module launches rhine.
+Replaces #519268
 
 ## Things done
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -56,5 +52,5 @@ I've confirmed this module launches rhine.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602184
-base-commit: f56b7191d809249788d7f197f635b2526b860bca
+GitHub: https://github.com/NixOS/nixpkgs/pull/602191
+base-commit: 444b71b310503fa2dff981cac6ec892930c3b7f5
