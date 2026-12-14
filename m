@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: allowUnfree in configuration.nix doesn't enable instantiating unfree packages
-Date: Thu, 18 Jun 2020 05:20:22 +0000
-Message-ID: <4766.c645779835@nixpkgs.nixlore.dev>
-In-Reply-To: <4766@nixpkgs.nixlore.dev>
-References: <4766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-26.11] python3Packages.devpi-*: updates & broken test
+Date: Mon, 14 Dec 2026 20:09:35 +0000
+Message-ID: <602380.c7712362663@nixpkgs.nixlore.dev>
+In-Reply-To: <602380@nixpkgs.nixlore.dev>
+References: <602380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4766#issuecomment-645779835
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602380#issuecomment-7712362663
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/unable-to-install-hp-printer-with-proprietary-driver-despite-setting-allowunfree-true-in-etc-nixos-configuration-nix/7741/1
+@NixOS/nixpkgs-merge-bot merge
