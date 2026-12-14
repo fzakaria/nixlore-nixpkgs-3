@@ -1,17 +1,17 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.51.1
-Date: Mon, 14 Dec 2026 12:35:32 +0000
-Message-ID: <584562.c7699074030@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 13:06:19 +0000
+Message-ID: <584562.c7699875562@nixpkgs.nixlore.dev>
 In-Reply-To: <584562@nixpkgs.nixlore.dev>
 References: <584562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562#issuecomment-7699074030
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562#issuecomment-7699875562
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214123532.bBxWbEG26cb8M4mC52guyYwPaJRkaoq_LorCuZdBdkA@z>
+Message-ID: <20261214130619.mmk5f-WuXw5sQctqLJ6EZELbF5wHS7p9QtFW1fGOtRk@z>
 
 ## :white_check_mark: `nixpkgs-review` result
 
@@ -21,55 +21,29 @@ Command: `nixpkgs-review pr 584562`
 Commit: [`f01971d5b12fa1b43179ce3341bc873e79cd1b2c`](https://github.com/NixOS/nixpkgs/commit/f01971d5b12fa1b43179ce3341bc873e79cd1b2c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f01971d5b12fa1b43179ce3341bc873e79cd1b2c..pull/584562/head))
 Merge: [`0cc6e4bef415fdceee132bce75114e87ac245207`](https://github.com/NixOS/nixpkgs/commit/0cc6e4bef415fdceee132bce75114e87ac245207)
 
-Triggered by @schembriaiden (81376423)
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/49274079119/attempts/1
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/49280271555/attempts/1
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://schembriaiden.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    schembriaiden.cachix.org-1:RZFUtz2M+lZMB92WeB1Sr7HuwEmE5AIKgswai7oG8is=
-  ' \
-  /nix/store/q22vapw51nanw6qii1fngksikcaxg652-ladybird-2026.50.2
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://schembriaiden.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    schembriaiden.cachix.org-1:RZFUtz2M+lZMB92WeB1Sr7HuwEmE5AIKgswai7oG8is=
-  ' \
-  /nix/store/khwgy5xb280c825a71yl6gyvkl8hpl7q-ladybird-2026.50.2
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://schembriaiden.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    schembriaiden.cachix.org-1:RZFUtz2M+lZMB92WeB1Sr7HuwEmE5AIKgswai7oG8is=
-  ' \
-  /nix/store/kgkyh7fzzanpj88myvv18mrnxkdqbvad-ladybird-2026.50.2
-```
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
+
+  :white_check_mark: 1 package built:
 
 - ladybird
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
+
+  :white_check_mark: 1 package built:
 
 - ladybird
 
 ---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+
+  :white_check_mark: 1 package built:
 
 - ladybird
