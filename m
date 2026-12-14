@@ -1,34 +1,34 @@
 From: "Clara Engler" <cve@cve.cx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/20] linux_6_6: 6.6.164 -> 6.6.165
-Date: Mon, 14 Dec 2026 21:11:15 +0000
-Message-ID: <602491.patch.0129f9f8698b@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/20] linux_6_1: 6.1.194 -> 6.1.195
+Date: Mon, 14 Dec 2026 21:11:16 +0000
+Message-ID: <602491.patch.7b8870d9e7ac@nixpkgs.nixlore.dev>
 In-Reply-To: <602491@nixpkgs.nixlore.dev>
 References: <602491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602491/commits/0129f9f8698bf15ad9e2102ed165d065bb629079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602491/commits/7b8870d9e7ac7a26380bec7610e480d5728a64bc
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a285a4feba5f6d196486d6e1d14e48437bab5706)
+(cherry picked from commit 46f9206bee2cbe64babbf91ff053dbbf30111fd3)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 753038c50abc..e5cbc2028c46 100644
+index e5cbc2028c46..55a9d3a96cf8 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -10,8 +10,8 @@
+@@ -5,8 +5,8 @@
+         "lts": false
+     },
+     "6.1": {
+-        "version": "6.1.194",
+-        "hash": "sha256-2Job3lu1W9FcsqJUA7cbFvNN8TcQgoBGnGkyO6OrFVs=",
++        "version": "6.1.195",
++        "hash": "sha256-sBmXNuBkV9jSVZVt31enWFzIdexNRHRcZmWiq5q2GoY=",
          "lts": true
      },
      "6.6": {
--        "version": "6.6.164",
--        "hash": "sha256-7DNv+jvqV1Y7bviA97LE+jSx7LPpmg+lxw4vUJERGqk=",
-+        "version": "6.6.165",
-+        "hash": "sha256-2EPnv4PdqVL9NjDz7KkBMImMlnJ6+IAerxK1sn1rTQg=",
-         "lts": true
-     },
-     "6.12": {
