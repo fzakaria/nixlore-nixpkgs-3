@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] linux: disable ACPI_TINY_POWER_BUTTON
-Date: Mon, 14 Dec 2026 10:23:49 +0000
-Message-ID: <602114.closed.1797243829@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 10:23:51 +0000
+Message-ID: <602114.reopened.1797243831@nixpkgs.nixlore.dev>
 In-Reply-To: <602114@nixpkgs.nixlore.dev>
 References: <602114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
