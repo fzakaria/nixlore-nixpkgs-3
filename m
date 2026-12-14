@@ -1,78 +1,35 @@
 From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] phosh: fix JPEG XL wallpapers
-Date: Mon, 14 Dec 2026 21:29:03 +0000
-Message-ID: <602501.patch.6b41c9690124@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] phosh: split outputs
+Date: Mon, 14 Dec 2026 21:29:04 +0000
+Message-ID: <602501.patch.38bda76b4e5d@nixpkgs.nixlore.dev>
 In-Reply-To: <602501@nixpkgs.nixlore.dev>
 References: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/6b41c96901248d084456f0cf99bf14983bda16fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501/commits/38bda76b4e5d73347331251276ef3329e2556737
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214212903.sa22QMTya0pFl4Iq98F6bIM4gM7bkrpfBjsmxEyNfAY@z>
-
-Fixes the following issue:
-```
-phosh[1895]: '/run/current-system/sw/share/backgrounds/gnome/blendpills-d.jxl' not found in cache
-phosh[1895]: Failed to load background image: Unrecognized image file format
-```
-
-Copied from the gnome-shell package.
 
 Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
- pkgs/by-name/ph/phosh/package.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/by-name/ph/phosh/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/ph/phosh/package.nix b/pkgs/by-name/ph/phosh/package.nix
-index 4c1c8d8caac5..1846ee111b0a 100644
+index 1846ee111b0a..3124b4679f0a 100644
 --- a/pkgs/by-name/ph/phosh/package.nix
 +++ b/pkgs/by-name/ph/phosh/package.nix
-@@ -12,6 +12,7 @@
-   gi-docgen,
-   glib,
-   gmobile,
-+  gnome,
-   gnome-bluetooth,
-   gnome-control-center,
-   gnome-desktop,
-@@ -23,6 +24,8 @@
-   libadwaita,
-   libgudev,
-   libhandy,
-+  libjxl,
-+  librsvg,
-   libsecret,
-   libxkbcommon,
-   meson,
-@@ -44,6 +47,7 @@
-   upower,
-   wayland,
-   wayland-scanner,
-+  webp-pixbuf-loader,
-   wrapGAppsHook4,
-   xvfb-run,
- }:
-@@ -158,6 +162,20 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postCheck
-   '';
+@@ -85,6 +85,11 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-C2vnZYaR7i3z+IRRuYD8XK9D0i2oEQF9P/gU+pJJ4/c=";
+   };
  
-+  postInstall = ''
-+    # Pull in WebP and JXL support for gnome-backgrounds.
-+    # In postInstall to run before gappsWrapperArgsHook.
-+    export GDK_PIXBUF_MODULE_FILE="${
-+      gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
-+        extraLoaders = [
-+          libjxl
-+          librsvg
-+          webp-pixbuf-loader
-+        ];
-+      }
-+    }"
-+  '';
++  outputs = [
++    "out"
++    "dev"
++  ];
 +
-   # Depends on GSettings schemas in gnome-shell
-   preFixup = ''
-     gappsWrapperArgs+=(
+   nativeBuildInputs = [
+     docutils
+     gi-docgen
