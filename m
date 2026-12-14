@@ -1,12 +1,12 @@
 From: "mtul0729" <mtul0729@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sherpa-onnx: 1.13.8 -> 2.0.4
-Date: Mon, 14 Dec 2026 08:13:24 +0000
-Message-ID: <594460.rc4909950995@nixpkgs.nixlore.dev>
-In-Reply-To: <594460.rc4900761424@nixpkgs.nixlore.dev>
-References: <594460@nixpkgs.nixlore.dev> <594460.rc4900761424@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 08:13:30 +0000
+Message-ID: <594460.rc4909951808@nixpkgs.nixlore.dev>
+In-Reply-To: <594460.rc4900773699@nixpkgs.nixlore.dev>
+References: <594460@nixpkgs.nixlore.dev> <594460.rc4900773699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594460#discussion_r4909950995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594460#discussion_r4909951808
 X-GitHub-Login: mtul0729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/sh/sherpa-onnx/package.nix b/pkgs/by-name/sh/sherpa-onnx/package.nix
 > @@ -30,59 +30,59 @@ let
 > [...]
-> -        hash = "sha256-kXbMZvx84e34XPNVsG4yDFfbYpffdCd/V1GDRoiTz2E=";
-> +        url = "https://github.com/csukuangfj/kaldi-hmm-gmm/archive/refs/tags/v1.4.0.tar.gz";
-> +        hash = "sha256-i/Di4T/p8qjSSsbMjsdLq6Ln2X2+ddprJzOwczsC1Zs=";
+> -        hash = "sha256-3bolvTXpxsdbxwbBJgAbjOjghNQO83BQ5qppY+g264s=";
+> +        url = "https://github.com/k2-fsa/kaldi-decoder/archive/refs/tags/v0.6.5.tar.gz";
+> +        hash = "sha256-Bf9LA1Drbhj2cNDHiQOzxdq0NuQyHf/ZDvFPJuptfIU=";
 >        };
 >      }
 >      {
-> -      name = "simple-sentencepiece-0.7.tar.gz";
-> +      name = "kaldi_native_io-1.23.2.tar.gz";
+> -      name = "piper-phonemize-f3ff95afc03640bc1399e113e83361192a2fafb4.zip";
+> +      name = "utf8proc-2.12.0.tar.gz";
 
-Done in 2605b86. `python3Packages.python` now sits in `nativeBuildInputs` unconditionally, so the `PYTHON_EXECUTABLE` fallback in `kaldi_native_io` finds an interpreter even with `pythonSupport = false`. I checked that `sherpa-onnx.override { pythonSupport = false; }` evaluates with import-from-derivation disabled; the default build and the Python variants are covered by nixpkgs-review on the current head.
+Done in 2605b86. `utf8proc` is now a package input, its source is passed through `FETCHCONTENT_SOURCE_DIR_UTF8PROC`, and the extra `fetchurl` entry is gone. nixpkgs' utf8proc is 2.12.0, the same version upstream pins. On the fork branch the cache list is generated, and the generator skips every dependency named by a `FETCHCONTENT_SOURCE_DIR_*` flag, so a future update will not re-add the tarball. nixpkgs-review is green on 2605b86.
 
 Prepared with Codex CLI 0.174.0 (model auto/deepseek-v4.1-flash); reviewed before submission.
