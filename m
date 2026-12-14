@@ -1,67 +1,54 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "m1m3-50" <m1m3-50@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.crewai-{core,cli}: 1.15.45 -> 1.15.52
-Date: Mon, 14 Dec 2026 13:51:24 +0000
-Message-ID: <602330.patch.9ae3b5558c87@nixpkgs.nixlore.dev>
-In-Reply-To: <602330@nixpkgs.nixlore.dev>
-References: <602330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nimbra: init at 0.1.62
+Date: Mon, 14 Dec 2026 13:30:54 +0000
+Message-ID: <602322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602330/commits/9ae3b5558c87136251dd375aeccfd00e55699264
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602322
+X-GitHub-Login: m1m3-50
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214133054.R9GjexZPKjRxi3ObLHRnIeAxGMt58pFrB10STTldv5c@z>
+
+Adding Nimbra.
+
+Blazing fast mail. No bloat. A native email client written in Rust.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/python-modules/crewai-cli/default.nix  | 2 +-
- pkgs/development/python-modules/crewai-core/default.nix | 4 ++--
- pkgs/development/python-modules/crewai/default.nix      | 2 +-
- 3 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/crewai-cli/default.nix b/pkgs/development/python-modules/crewai-cli/default.nix
-index 4105ea90d3f1..07f01d25adf4 100644
---- a/pkgs/development/python-modules/crewai-cli/default.nix
-+++ b/pkgs/development/python-modules/crewai-cli/default.nix
-@@ -41,7 +41,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "crewai-cli";
--  version = "1.15.45";
-+  version = "1.15.52";
-   pyproject = true;
- 
-   inherit (crewai-core) src;
-diff --git a/pkgs/development/python-modules/crewai-core/default.nix b/pkgs/development/python-modules/crewai-core/default.nix
-index 714b7579bd1e..a720ea79d41e 100644
---- a/pkgs/development/python-modules/crewai-core/default.nix
-+++ b/pkgs/development/python-modules/crewai-core/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "crewai-core";
--  version = "1.15.45";
-+  version = "1.15.52";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "crewAIInc";
-     repo = "crewAI";
-     tag = finalAttrs.version;
--    hash = "sha256-zrZLtQr/qV79tdx0evGUxmSaGa983xc+62zCk4XjmyI=";
-+    hash = "sha256-lyG3w2nvFkMFccnKIC+hprQ3gcxDcNxhE3nbd3HFgDk=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/lib/crewai-core";
-diff --git a/pkgs/development/python-modules/crewai/default.nix b/pkgs/development/python-modules/crewai/default.nix
-index 8d1f9a7a2b7e..0499f602c594 100644
---- a/pkgs/development/python-modules/crewai/default.nix
-+++ b/pkgs/development/python-modules/crewai/default.nix
-@@ -59,7 +59,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "crewai";
--  version = "1.15.45";
-+  version = "1.15.52";
-   pyproject = true;
- 
-   inherit (crewai-core) src;
+GitHub: https://github.com/NixOS/nixpkgs/pull/602322
+base-commit: 078e123e692a1670fd8e1869e1c7291a36052ff3
