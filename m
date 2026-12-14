@@ -1,145 +1,82 @@
-From: "Shelvacu" <git@shelvacu.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/43] nixos/bash: make init scripts work with nounset
-Date: Mon, 14 Dec 2026 21:10:45 +0000
-Message-ID: <602490.patch.dbbf1073a37d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/43] nixos/test-driver: wake on the notify thread when a container is ready
+Date: Mon, 14 Dec 2026 21:10:46 +0000
+Message-ID: <602490.patch.40327c1fcfa9@nixpkgs.nixlore.dev>
 In-Reply-To: <602490@nixpkgs.nixlore.dev>
 References: <602490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602490/commits/dbbf1073a37de2ccc44626a872136df5657c3968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602490/commits/40327c1fcfa9e09ef3cd2d4a1527fc1b047f2ed5
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Context:
-I like to run my interactive bash sessions with `set -u`, that way typing `rm -r /var/$typo` shows an error instead deleting /var.
-You might think I can just run `set -u` after nixos's code runs, but then the logout script is still an issue.
+Make the test driver call `notify_all` to cut wait cycles of increasing size.
 
-This is mostly a find-replace of the pattern `-n $FOO` to `-n ''${FOO-}`
-(also applies to `-z`)
+Assisted-by: Claude:claude-fable-5-2
 ---
- nixos/modules/programs/bash/bash.nix | 18 +++++++++---------
- nixos/tests/all-tests.nix            |  1 +
- nixos/tests/bash.nix                 | 25 +++++++++++++++++++++++++
- 3 files changed, 35 insertions(+), 9 deletions(-)
- create mode 100644 nixos/tests/bash.nix
+ .../src/test_driver/machine/__init__.py       | 22 +++++++++----------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
-index 526f89a00c6a..7a2dd745b903 100644
---- a/nixos/modules/programs/bash/bash.nix
-+++ b/nixos/modules/programs/bash/bash.nix
-@@ -77,10 +77,10 @@ in
-       promptInit = lib.mkOption {
-         default = ''
-           # Provide a nice prompt if the terminal supports it.
--          if [ "$TERM" != "dumb" ] || [ -n "$INSIDE_EMACS" ]; then
-+          if [ "''${TERM-}" != "dumb" ] || [ -n "''${INSIDE_EMACS-}" ]; then
-             PROMPT_COLOR="1;31m"
-             ((UID)) && PROMPT_COLOR="1;32m"
--            if [ -n "$INSIDE_EMACS" ]; then
-+            if [ -n "''${INSIDE_EMACS-}" ]; then
-               # Emacs term mode doesn't support xterm title escape sequence (\e]0;)
-               PS1="\n\[\033[$PROMPT_COLOR\][\u@\h:\w]\\$\[\033[0m\] "
-             else
-@@ -131,7 +131,7 @@ in
-       shellAliases = builtins.mapAttrs (name: lib.mkDefault) cfge.shellAliases;
+diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+index 54e35c7ecf38..9108cb157f4c 100644
+--- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
++++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+@@ -1825,7 +1825,7 @@ class NspawnMachine(BaseMachine):
+         self.notify_thread = None
+         # State maintained by the notify-socket drainer thread (see
+         # `_drain_notify_socket`). Guarded by `_notify_lock`.
+-        self._notify_lock = threading.Lock()
++        self._notify_lock = threading.Condition()
+         self._notify_ready = False
+         self._notify_leader_pid: int | None = None
  
-       shellInit = ''
--        if [ -z "$__NIXOS_SET_ENVIRONMENT_DONE" ]; then
-+        if [ -z "''${__NIXOS_SET_ENVIRONMENT_DONE-}" ]; then
-             . ${config.system.build.setEnvironment}
-         fi
+@@ -2011,6 +2011,7 @@ class NspawnMachine(BaseMachine):
+                         self._notify_ready = True
+                     if leader_pid is not None:
+                         self._notify_leader_pid = leader_pid
++                    self._notify_lock.notify_all()
  
-@@ -158,7 +158,7 @@ in
-       # This file is read for login shells.
+     @cached_property
+     def get_systemd_process(self) -> int:
+@@ -2024,22 +2025,14 @@ class NspawnMachine(BaseMachine):
  
-       # Only execute this file once per shell.
--      if [ -n "$__ETC_PROFILE_SOURCED" ]; then return; fi
-+      if [ -n "''${__ETC_PROFILE_SOURCED-}" ]; then return; fi
-       __ETC_PROFILE_SOURCED=1
+         start_time = time.monotonic()
+         last_warning = start_time
+-        delay = 0.01
+-        max_delay = 0.5
  
-       # Prevent this file from being sourced by interactive non-login child shells.
-@@ -172,7 +172,7 @@ in
-           . /etc/profile.local
-       fi
+-        # Poll the socket until we have the container leader PID
++        # Wait for the notify thread to record the container leader PID
+         while True:
+             if self.process.poll() is not None:
+                 raise MachineError(
+                     f"{self.name}: systemd-nspawn process exited unexpectedly"
+                 )
  
--      if [ -n "''${BASH_VERSION:-}" ]; then
-+      if [ -n "''${BASH_VERSION-}" ]; then
-           . /etc/bashrc
-       fi
-     '';
-@@ -181,18 +181,18 @@ in
-       # /etc/bashrc: DO NOT EDIT -- this file has been generated automatically.
+-            with self._notify_lock:
+-                is_ready = self._notify_ready
+-                container_pid = self._notify_leader_pid
+-            if is_ready and container_pid is not None:
+-                return container_pid
+-
+             # Print periodic warnings every 10s so the user knows we aren't deadlocked
+             now = time.monotonic()
+             if now - last_warning > 10.0:
+@@ -2048,8 +2041,13 @@ class NspawnMachine(BaseMachine):
+                 )
+                 last_warning = now
  
-       # Only execute this file once per shell.
--      if [ -n "$__ETC_BASHRC_SOURCED" ] || [ -n "$NOSYSBASHRC" ]; then return; fi
-+      if [ -n "''${__ETC_BASHRC_SOURCED-}" ] || [ -n "''${NOSYSBASHRC-}" ]; then return; fi
-       __ETC_BASHRC_SOURCED=1
+-            time.sleep(delay)
+-            delay = min(delay * 2, max_delay)
++            with self._notify_lock:
++                is_ready = self._notify_ready
++                container_pid = self._notify_leader_pid
++                if is_ready and container_pid is not None:
++                    return container_pid
++                # Wake on notify, keeping the exit check
++                self._notify_lock.wait(timeout=0.5)
  
-       # If the profile was not loaded in a parent process, source
-       # it.  But otherwise don't do it because we don't want to
-       # clobber overridden values of $PATH, etc.
--      if [ -z "$__ETC_PROFILE_DONE" ]; then
-+      if [ -z "''${__ETC_PROFILE_DONE-}" ]; then
-           . /etc/profile
-       fi
- 
-       # We are not always an interactive shell.
--      if [ -n "$PS1" ]; then
-+      if [ -n "''${PS1-}" ]; then
-           ${cfg.interactiveShellInit}
-       fi
- 
-@@ -206,7 +206,7 @@ in
-       # /etc/bash_logout: DO NOT EDIT -- this file has been generated automatically.
- 
-       # Only execute this file once per shell.
--      if [ -n "$__ETC_BASHLOGOUT_SOURCED" ] || [ -n "$NOSYSBASHLOGOUT" ]; then return; fi
-+      if [ -n "''${__ETC_BASHLOGOUT_SOURCED-}" ] || [ -n "''${NOSYSBASHLOGOUT-}" ]; then return; fi
-       __ETC_BASHLOGOUT_SOURCED=1
- 
-       ${cfg.logout}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 5f9d855cc42f..99e44f215cc2 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -327,6 +327,7 @@ in
-   ax25 = runTest ./ax25.nix;
-   ayatana-indicators = runTest ./ayatana-indicators.nix;
-   babeld = runTest ./babeld.nix;
-+  bash = runTest ./bash.nix;
-   bazarr = runTest ./bazarr.nix;
-   bcache = runTestOn [ "x86_64-linux" "aarch64-linux" ] ./bcache.nix;
-   bcachefs = runTestOn [ "x86_64-linux" "aarch64-linux" ] ./bcachefs.nix;
-diff --git a/nixos/tests/bash.nix b/nixos/tests/bash.nix
-new file mode 100644
-index 000000000000..157d250531ad
---- /dev/null
-+++ b/nixos/tests/bash.nix
-@@ -0,0 +1,25 @@
-+{
-+  name = "bash";
-+
-+  nodes.machine =
-+    { lib, ... }:
-+
-+    {
-+      programs.bash = {
-+        enable = true;
-+        logout = lib.mkAfter "echo do-you-see-me";
-+      };
-+
-+      # Avoid slow man cache build
-+      documentation.man.enable = false;
-+    };
-+
-+  testScript =
-+    #python
-+    ''
-+      start_all()
-+      output = machine.succeed("echo 'echo' | bash --login -u -i")
-+      t.assertIn("do-you-see-me", output)
-+      t.assertNotIn("unbound variable", output)
-+    '';
-+}
+     def _execute(
+         self,
