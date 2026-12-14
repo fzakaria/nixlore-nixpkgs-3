@@ -1,69 +1,60 @@
-From: "BlitDev" <BlitDev@users.noreply.github.com>
+From: "shimunn" <shimunn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_gnupg=5F25=5Fexperimental_2.5.24_=E2=86=92_2.5.?= =?utf-8?q?25?=
-Date: Mon, 14 Dec 2026 16:28:46 +0000
-Message-ID: <602381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] etebase-server: update to 0.15.1
+Date: Mon, 14 Dec 2026 18:42:07 +0000
+Message-ID: <602424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602381
-X-GitHub-Login: BlitDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602424
+X-GitHub-Login: shimunn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214162846.0tJMDgZu3ybPMNOwPYOYnBh9GW5eSmja4EzG7efFUww@z>
+Message-ID: <20261214184207.ZT91T4-bikSZ4Lge5wo-_6qnNxo_er34uIcSbhyD7n8@z>
 
-### Nixpkgs version
+Updated to 0.15.1 which fixed sync issues with the current Android App (version 2.8.0) and the currently packaged etebase-server(version 0.14.2)
 
-- Unstable (27.05)
+Symptoms:
 
-### Package name
+Server
+```
+... HTTP/1.1" 422 Unprocessable Content 
+```
+Android App:
+```
+com.etebase.client.exceptions.HttpException: HTTP error 422! Code: 'null'. Detail: 'null'
+```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-gnupg_25_experimental
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Upstream version
-
-2.5.25
-
-### Nixpkgs version
-
-2.5.24
-
-### Changelog
-
-https://github.com/gpg/gnupg/blob/master/NEWS
-
-### Additional context
-
-#515601 @OneDeuxTriSeiGo 
-
-Why it would be great to have this update:
-1. It adds support for ML-DSA PQC signatures
-2. It also greatly improves smart card support (YubiKey, Nitrokey, etc.) by allowing storage of RSA-4096 keys in the PIV applet (for cryptographic diversity in manual hybrid setups, like P-521 + RSA-4096)
-3. And some security fixes including fix of unencrypted ML-KEM key material storage
-
-Also, since this package is marked as experimental anyway, I think it would make sense to backport it to 26.11 (if there are no conflicts with NixOS options)
-
-### Notify maintainers
-
-@fpletz @stigtsp @dstremur @balsoft @andir @pyrox0
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/602381
+GitHub: https://github.com/NixOS/nixpkgs/pull/602424
+base-commit: a8129a08feece5089307905d92b471006d69a16e
