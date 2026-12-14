@@ -1,28 +1,32 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] optee: 4.7.0 -> 4.11.0, add new platforms
-Date: Mon, 14 Dec 2026 23:31:14 +0000
-Message-ID: <602133.c7717486412@nixpkgs.nixlore.dev>
-In-Reply-To: <602133@nixpkgs.nixlore.dev>
-References: <602133@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 23:32:27 +0000
+Message-ID: <602133.rc4921885209@nixpkgs.nixlore.dev>
+In-Reply-To: <602133.patch.ba9e78f4bb2d@nixpkgs.nixlore.dev>
+References: <602133@nixpkgs.nixlore.dev> <602133.patch.ba9e78f4bb2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#issuecomment-7717486412
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4921885209
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214233114.jimsRk-ium4WipeydqrZsd27ObqQs229aKSa-5MU5fs@z>
+Message-ID: <20261214233227.FQkIQpzPk99zxXP0R_oqZjLdoW4SYC348J7asSjdY3Y@z>
 
-> I'm glad to see support for RISC-V added here.
-> 
-> I'm a bit unclear over whether all 27 targets meet the bar for new packages, as described in https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package :
-> 
-> > How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small.
-> 
-> OP-TEE is already pretty niche (that I'm in!), do we know of many nixpkgs users of OP-TEE on automotive targets?
-> 
-> I think we can rely on users organically adding these targets as they need them.
-> 
-> The qemu targets are nice for testing.
+> diff --git a/pkgs/misc/optee-os/default.nix b/pkgs/misc/optee-os/default.nix
+> @@ -24,18 +26,44 @@ let
+> [...]
+>  
+>      let
+> -      inherit (stdenv.hostPlatform) is32bit is64bit;
+> +      inherit (stdenv.hostPlatform)
+> +        is64bit
+> +        isAarch32
+> +        isAarch64
+> +        isRiscV
 
-Thank you for review, I also think that adding platforms on-demand would fit here better, will remove rn
+Since this PR adds support for RISC-V, it would be nice if https://github.com/NixOS/nixpkgs/blob/master/nixos%2Ftests%2Foptee.nix was updated to cover RISC-V too.
+
+The op-tee test suite looks great, but it's https://github.com/NixOS/nixpkgs/blob/master/nixos%2Ftests%2Foptee.nix that's covering the integration.
+
+I'm not sure if op-tee has a suitable qemu target for RISC-V, however.
