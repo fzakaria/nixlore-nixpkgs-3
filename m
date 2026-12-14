@@ -1,15 +1,15 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra service fails to correctly set PostgreSQL configuration when services.postgresql.authentication is already set
-Date: Mon, 07 Dec 2026 15:48:11 +0000
-Message-ID: <32063.closed.1796658491@nixpkgs.nixlore.dev>
-In-Reply-To: <32063@nixpkgs.nixlore.dev>
-References: <32063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.345 -> 2.1.346
+Date: Mon, 14 Dec 2026 14:58:24 +0000
+Message-ID: <602219.merged.1797260304@nixpkgs.nixlore.dev>
+In-Reply-To: <602219@nixpkgs.nixlore.dev>
+References: <602219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32063
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602219
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Merged into master as 25d18b01d1872e72a08aa7bf66f3eef1441a6ecb.
