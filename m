@@ -1,15 +1,25 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextpnr-xilinx: passthru prjxrayDb
-Date: Mon, 14 Dec 2026 09:36:54 +0000
-Message-ID: <601944.c7694052068@nixpkgs.nixlore.dev>
-In-Reply-To: <601944@nixpkgs.nixlore.dev>
-References: <601944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] (Draft) NixOS vars
+Date: Mon, 14 Dec 2026 09:36:56 +0000
+Message-ID: <547171.c7694053236@nixpkgs.nixlore.dev>
+In-Reply-To: <547171@nixpkgs.nixlore.dev>
+References: <547171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601944#issuecomment-7694052068
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#issuecomment-7694053236
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, somehow missed that yesterday. Maybe something like nextpnr-xc7? Gotta try it later as this failed for me yesterday in routing softcores
+> Vars takes care of how to generate secrets while the contract takes care of how a service can ask for a secret.
+
+Hence my proposal to separate consumer concerns out of the vars (provider/generator). Today there is this `deploy` flag: https://github.com/NixOS/nixpkgs/pull/547171/changes#diff-4870f84bd934b1e77301dff37b236ac73093b5e4c28d29e776f1b2bda88ec735R38
+
+This duplicates the information a consumer edge already has.  If a services consumes it, the machine must get it. 
+
+In my zerotier example above, this leads to 2 problems:
+- jon must declare the identities of sara and bob to compute their IPs
+- If someone forgets deploy = false, jon receives the private keys of both machines.
+
+So I propose: Vars drops `deploy` (and potentially other consumer concerns) and fulfills only fileSecrets requests instead.
