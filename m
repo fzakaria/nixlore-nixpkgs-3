@@ -1,17 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raygui: set __structuredAttrs, strictDeps, passthru.tests.pkg-config
-Date: Mon, 14 Dec 2026 23:29:04 +0000
-Message-ID: <602554.r6341526894@nixpkgs.nixlore.dev>
-In-Reply-To: <602554@nixpkgs.nixlore.dev>
-References: <602554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spirit: 0.20.0 -> 0.21.0
+Date: Mon, 14 Dec 2026 23:29:18 +0000
+Message-ID: <602481.c7717444403@nixpkgs.nixlore.dev>
+In-Reply-To: <602481@nixpkgs.nixlore.dev>
+References: <602481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602554#pullrequestreview-6341526894
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602481#issuecomment-7717444403
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Gotta appease the linter before merging.
+@NixOS/nixpkgs-merge-bot merge
