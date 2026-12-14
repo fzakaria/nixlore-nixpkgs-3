@@ -1,40 +1,15 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] sequoia-chameleon-gnupg: pin nettle_3
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.91a3ea1abb9e@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filesender: 3.15 -> 3.16
+Date: Mon, 14 Dec 2026 09:00:19 +0000
+Message-ID: <600040.merged.1797238819@nixpkgs.nixlore.dev>
+In-Reply-To: <600040@nixpkgs.nixlore.dev>
+References: <600040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/91a3ea1abb9eabc78348c2231c004e617e7e4bda
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600040
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix b/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
-index 415feafc741f..3ac63cc8b917 100644
---- a/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
-+++ b/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitLab,
-   pkg-config,
-   makeWrapper,
--  nettle,
-+  nettle_3,
-   openssl,
-   sqlite,
-   gnupg,
-@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    nettle
-+    nettle_3
-     openssl
-     sqlite
-   ];
+Merged into master as 3f7c731552205728255c2c20dbc0e5afee4da65d.
