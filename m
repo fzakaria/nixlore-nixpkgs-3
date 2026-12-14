@@ -1,23 +1,15 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 2.19.3 -> 3.1.0
-Date: Mon, 14 Dec 2026 16:29:21 +0000
-Message-ID: <600960.rc4916375163@nixpkgs.nixlore.dev>
-In-Reply-To: <600960.rc4914426779@nixpkgs.nixlore.dev>
-References: <600960@nixpkgs.nixlore.dev> <600960.rc4914426779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homepage-dashboard: 2.9.1 -> 2.10.0
+Date: Mon, 14 Dec 2026 16:29:31 +0000
+Message-ID: <602267.merged.1797265771@nixpkgs.nixlore.dev>
+In-Reply-To: <602267@nixpkgs.nixlore.dev>
+References: <602267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#discussion_r4916375163
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602267
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
-> @@ -4,7 +4,7 @@
->    buildGoModule,
->    stdenvNoCC,
->    nodejs,
-> -  pnpm_11,
-> +  pnpm,
-
-Okay, can reproduce the build failure. I assume this is because something was added/fixed in 11.28.x that makes dependencies behave slightly differently.
+Merged into master as 350d26f49c3a3514661147a390c93f1d10d3d6cc.
