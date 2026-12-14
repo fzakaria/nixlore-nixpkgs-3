@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxigraph: 0.5.11 -> 0.5.14
-Date: Mon, 14 Dec 2026 22:58:26 +0000
-Message-ID: <602372.merged.1797289106@nixpkgs.nixlore.dev>
-In-Reply-To: <602372@nixpkgs.nixlore.dev>
-References: <602372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-phoenix: init at 2.0.101555
+Date: Mon, 14 Dec 2026 22:59:21 +0000
+Message-ID: <600743.c7716757249@nixpkgs.nixlore.dev>
+In-Reply-To: <600743@nixpkgs.nixlore.dev>
+References: <600743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602372
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7716757249
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8be9c46862499905f4fc1c296ab9cc101be976bc.
+> bwrap on the fhs version should probably pass through /etc/localtime. Testing this, I get a bug where the TZ defaults to America/New_York
+
+Should be fixed now
