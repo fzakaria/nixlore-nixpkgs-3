@@ -1,8 +1,8 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zsnes2: 2.2.2 -> 2.2.3
-Date: Mon, 14 Dec 2026 14:14:45 +0000
-Message-ID: <556754.closed.1797257685@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 14:14:48 +0000
+Message-ID: <556754.reopened.1797257688@nixpkgs.nixlore.dev>
 In-Reply-To: <556754@nixpkgs.nixlore.dev>
 References: <556754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
