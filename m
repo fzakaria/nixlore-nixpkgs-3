@@ -1,20 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fetchGoModules: init, add consumer
-Date: Mon, 14 Dec 2026 08:33:33 +0000
-Message-ID: <578640.rc4910140558@nixpkgs.nixlore.dev>
-In-Reply-To: <578640.patch.7b8bab4b5d77@nixpkgs.nixlore.dev>
-References: <578640@nixpkgs.nixlore.dev> <578640.patch.7b8bab4b5d77@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 08:34:39 +0000
+Message-ID: <578640.r6326799069@nixpkgs.nixlore.dev>
+In-Reply-To: <578640@nixpkgs.nixlore.dev>
+References: <578640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578640#discussion_r4910140558
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578640#pullrequestreview-6326799069
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6212,6 +6212,9 @@ with pkgs;
->    # the unversioned attributes should always point to the same go version
->    go = go_1_27;
+Changes requested.
 
-Would Go versions affect the output hash?
+Thank you for working on this! I did a color-moved and didn't see anything concerning. Just a few comments, only one of them blocking.
