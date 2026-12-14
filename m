@@ -1,29 +1,24 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_zen: 7.3.8 -> 7.3.9
-Date: Mon, 14 Dec 2026 15:18:13 +0000
-Message-ID: <602358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] yaziPlugins: update on 2026-12-14
+Date: Mon, 14 Dec 2026 15:44:12 +0000
+Message-ID: <602368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602358
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602368
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214151813.pXVcJO856gKRSFIo6vsCYEzyVc76y7W5UD5bcpv1qbI@z>
 
-## Changes
-
-- Changelog: https://github.com/zen-kernel/zen-kernel/releases/tag/v7.3.9-zen1
-- Diff: https://github.com/zen-kernel/zen-kernel/compare/v7.3.8-zen1...v7.3.9-zen1
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -51,5 +46,5 @@ Message-ID: <20261214151813.pXVcJO856gKRSFIo6vsCYEzyVc76y7W5UD5bcpv1qbI@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602358
-base-commit: ab099c96daef4e8da02084d45a13f89c5cd65d4b
+GitHub: https://github.com/NixOS/nixpkgs/pull/602368
+base-commit: d0971b006d9cc89550f9b96749e3884538150b3c
