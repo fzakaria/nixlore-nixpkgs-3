@@ -1,15 +1,15 @@
-From: "benmccann" <benmccann@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python314Packages.rosbag-resurrector: init at 0.9.0; python314Packages.mcap: init at 0.6.0; python314Packages.mcap-ros2-support: init at 1.6.0
+Subject: Re: [PATCH 0/1] [Backport release-26.11] nixos/frigate: resolve GHSA-mfpr-ww27-42p4
 Date: Mon, 14 Dec 2026 21:43:34 +0000
-Message-ID: <520196.c7714877627@nixpkgs.nixlore.dev>
-In-Reply-To: <520196@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev>
+Message-ID: <602475.merged.1797284614@nixpkgs.nixlore.dev>
+In-Reply-To: <602475@nixpkgs.nixlore.dev>
+References: <602475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#issuecomment-7714877627
-X-GitHub-Login: benmccann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602475
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/560364 may be a preferable solution
+Merged into release-26.11 as feaffad8963f1b3d255296cacafaf2bfb0e05833.
