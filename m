@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "davidlghellin" <davidlghellin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vrpn: 07.36 -> 07.40
-Date: Mon, 14 Dec 2026 11:19:53 +0000
-Message-ID: <602285.patch.2ece2693851c@nixpkgs.nixlore.dev>
-In-Reply-To: <602285@nixpkgs.nixlore.dev>
-References: <602285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sail: 0.7.3 -> 0.8.0
+Date: Mon, 14 Dec 2026 11:20:03 +0000
+Message-ID: <599785.c7697019627@nixpkgs.nixlore.dev>
+In-Reply-To: <599785@nixpkgs.nixlore.dev>
+References: <599785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602285/commits/2ece2693851c8ba31be4bbeff6af4f9a5f375079
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599785#issuecomment-7697019627
+X-GitHub-Login: davidlghellin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vr/vrpn/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vr/vrpn/package.nix b/pkgs/by-name/vr/vrpn/package.nix
-index 87c1837bec5e..79b9cc8fcbe6 100644
---- a/pkgs/by-name/vr/vrpn/package.nix
-+++ b/pkgs/by-name/vr/vrpn/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vrpn";
--  version = "07.36";
-+  version = "07.40";
- 
-   src = fetchFromGitHub {
-     owner = "vrpn";
-     repo = "vrpn";
-     rev = "version_${finalAttrs.version}";
--    hash = "sha256-eXmj9Wqm+ytsnypC+MrOLnJg9zlri5y0puavamZqFmY=";
-+    hash = "sha256-9b/cadxgpRInFk7coXjaXlSmVZaviwwuaWT5cAKCdgI=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599785`
+Commit: `37a936859f2b76c016872d8057aa285760461dee`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.pysail
+- python314Packages.pysail
+- sail
