@@ -1,26 +1,29 @@
-From: "PapayaJackal" <PapayaJackal@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rspamd: disable allow_file_and_shm_inputs for workers
-Date: Mon, 14 Dec 2026 20:26:08 +0000
-Message-ID: <602421.c7712817812@nixpkgs.nixlore.dev>
-In-Reply-To: <602421@nixpkgs.nixlore.dev>
-References: <602421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-vm-tools-headless: migrate override wrapper to by-name to reduce merge conflicts
+Date: Mon, 14 Dec 2026 20:43:18 +0000
+Message-ID: <592256.c7713279782@nixpkgs.nixlore.dev>
+In-Reply-To: <592256@nixpkgs.nixlore.dev>
+References: <592256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602421#issuecomment-7712817812
-X-GitHub-Login: PapayaJackal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592256#issuecomment-7713279782
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214202608.lDbL2NRWVhgZUJmqFN1OpOOOZ9Ln-j3EoIdW_rHlpt0@z>
 
-@LeSuisse 
+@kjeremy wants to merge this PR.
 
-I can't speak for every mailserver setup out there, but the way this is usually configured is that the MTA talks to the rspamd proxy worker over milter, which then passes the email to the controller worker via an HTTP request. With this change, the message is passed from proxy to controller in an HTTP POST body instead of a file path to shm - so rspamd does the right thing for them automatically.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kjeremy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
 
-Or have the worker listen on a unix socket instead of 127.0.0.1, in which case this option is ignored, and they get the old shm behavior regardless.
-
-Or use the postfix integration (`services.rspamd.postfix.enable`) which scans the message directly in the milter proxy process and does not touch the controller worker at all.
-
-Only things that submit mail directly to the controller worker over HTTP would break - I really don't think this is common.
-
-The security benefit is huge.
+:x: Pull Request could not be merged (#305350)
