@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.custom-brand-icons: 2026.12.0 -> 2026.12.1
-Date: Tue, 15 Dec 2026 17:27:11 +0000
-Message-ID: <602869.patch.157ae6962b60@nixpkgs.nixlore.dev>
-In-Reply-To: <602869@nixpkgs.nixlore.dev>
-References: <602869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] localsend: 1.19.0 -> 1.19.1
+Date: Mon, 14 Dec 2026 18:34:24 +0000
+Message-ID: <602422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602869/commits/157ae6962b60b6508c35f5f72e9eea093e0e6a79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602422
+X-GitHub-Login: sachin-sankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214183424.f5e-WnaotHsNBz__MO4_SVSX0srSfegjcjadbsBSIng@z>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../custom-lovelace-modules/custom-brand-icons/package.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
-index 8b2a4b8103bb..314fcb739d3d 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "custom-brand-icons";
--  version = "2026.12.0";
-+  version = "2026.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "elax46";
-     repo = "custom-brand-icons";
-     tag = finalAttrs.version;
--    hash = "sha256-xUQKSm2lHpPmyPrk8jbkQEDHXO0JBeXfwhwqgflDkhs=";
-+    hash = "sha256-htzfbyiVBtm2ZV9oyB3awtDpDxuDOSd0SWV2lG5jIsg=";
-   };
- 
--  npmDepsHash = "sha256-RIEX7kEpoMEEuESXJASHlKMVY+L+2n/JRWvoRbSEPjM=";
-+  npmDepsHash = "sha256-26rQxTc2hxYbmvd1dGjF52RqnKNEAn+JmbIA9XJCXQY=";
- 
-   buildPhase = ''
-     runHook preBuild
+GitHub: https://github.com/NixOS/nixpkgs/pull/602422
+base-commit: da7a4d3b2a32465ec6f76b61a6a2f6df30fcd616
