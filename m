@@ -1,28 +1,37 @@
 From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] optee: 4.7.0 -> 4.11.0, add riscv support
-Date: Mon, 14 Dec 2026 18:21:58 +0000
-Message-ID: <602133.rc4918037698@nixpkgs.nixlore.dev>
-In-Reply-To: <602133@nixpkgs.nixlore.dev>
-References: <602133@nixpkgs.nixlore.dev>
+Date: Mon, 14 Dec 2026 18:25:56 +0000
+Message-ID: <602133.rc4918091099@nixpkgs.nixlore.dev>
+In-Reply-To: <602133.patch.ba9e78f4bb2d@nixpkgs.nixlore.dev>
+References: <602133@nixpkgs.nixlore.dev> <602133.patch.ba9e78f4bb2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4918037698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4918091099
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214182158.vcVch1aa1_a5rUEVoONtsARnNzgP5c14ppOto6aVWFE@z>
+Message-ID: <20261214182556.r7GifEsNeaknLhXUJf6kk-sy7qIWhbS5-6nbjzsVdCc@z>
 
-> diff --git a/pkgs/by-name/sc/scp-firmware-source/package.nix b/pkgs/by-name/sc/scp-firmware-source/package.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/misc/optee-os/default.nix b/pkgs/misc/optee-os/default.nix
+> @@ -24,18 +26,46 @@ let
 > [...]
-> +  pname = "scp-firmware";
-> +  version = "0-unstable-2025-05-13";
+> +          "ta_rv${if is64bit then "64" else "32"}"
+> +        else
+> +          {
+> +            "arm" = "ta_arm32";
+> +            "arm64" = "ta_arm64";
+> +          }
+> +          .${stdenv.hostPlatform.linuxArch};
 > +
-> +  src = fetchFromGitLab {
-> +    domain = "git.gitlab.arm.com";
-> +    owner = "firmware";
-> +    repo = "SCP-firmware";
-> +    rev = "0d48080449e3bd3e5218a31c5f24a6068004c5af";
 
-why not v2.16.0?
+```suggestion
+          {
+            "arm" = "ta_arm32";
+            "aarch64" = "ta_arm64";
+            "riscv32" = "ta_rv32";
+            "riscv64" = "ta_rv64";
+          }
+          .${stdenv.hostPlatform.qemuArch};
+
+```
