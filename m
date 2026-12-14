@@ -1,32 +1,31 @@
-From: "kshg9" <kshg9@users.noreply.github.com>
+From: "sochotnicky" <sochotnicky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searxng: 0-unstable-2026-10-25 -> 0-unstable-2026-12-12
-Date: Mon, 14 Dec 2026 16:30:41 +0000
-Message-ID: <601973.c7706156673@nixpkgs.nixlore.dev>
-In-Reply-To: <601973@nixpkgs.nixlore.dev>
-References: <601973@nixpkgs.nixlore.dev>
+Subject: Re: microsoft-identity-broker: interactive sign-in fails outside GNOME (no TLS backend for WebKit; blank page on Wayland)
+Date: Mon, 14 Dec 2026 16:30:44 +0000
+Message-ID: <602382.c7706157844@nixpkgs.nixlore.dev>
+In-Reply-To: <602382@nixpkgs.nixlore.dev>
+References: <602382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601973#issuecomment-7706156673
-X-GitHub-Login: kshg9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602382#issuecomment-7706157844
+X-GitHub-Login: sochotnicky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Until the package is fixed, this overlay wraps the broker:
+```
+    nixpkgs.overlays = [
+      (final: prev: {
+        microsoft-identity-broker = prev.microsoft-identity-broker.overrideAttrs (old: {
+          nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ prev.makeWrapper ];
+          postInstall = (old.postInstall or "") + ''
+            wrapProgram $out/bin/microsoft-identity-broker \
+              --set GDK_BACKEND x11 \
+              --prefix GIO_EXTRA_MODULES : ${prev.glib-networking}/lib/gio/modules
+          '';
+        });
+      })
+    ];
+```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 601973 --tests`
-Commit: `6269564be6c9ddd8ee695d7054985a57104de469`
-
----
-### `x86_64-linux`
-
-  ❌ 2 packages failed to build:
-
-- searxng.tests.searxng.fancy
-- searxng.tests.searxng.basic
-
-  ✅ 1 package built:
-
-- searxng
+After switching, stop any running user broker so D-Bus starts the wrapped one: `systemctl --user stop 'dbus-:1.2-com.microsoft.identity.broker1@*'`
