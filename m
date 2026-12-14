@@ -1,48 +1,52 @@
-From: "Sergei Zimmerman" <sergei@zimmerman.foo>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/43] nix: use boost193
+Subject: [PATCH 12/14] ty: 1.3.0 -> 1.4.0
 Date: Mon, 14 Dec 2026 21:11:09 +0000
-Message-ID: <602490.patch.030a06ce8b80@nixpkgs.nixlore.dev>
-In-Reply-To: <602490@nixpkgs.nixlore.dev>
-References: <602490@nixpkgs.nixlore.dev>
+Message-ID: <602491.patch.f6de00a85e65@nixpkgs.nixlore.dev>
+In-Reply-To: <602491@nixpkgs.nixlore.dev>
+References: <602491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602490/commits/030a06ce8b80c2eb0d28f2985b10454d0783bd2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602491/commits/f6de00a85e65c0d18fa9ce3801b63e5e1c8e0058
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/astral-sh/ty/releases/tag/1.4.0
+Diff: https://github.com/astral-sh/ty/compare/1.3.0...1.4.0
+(cherry picked from commit 41088406e9347ad17a7d85b122df3c7ce4aa2b64)
 ---
- pkgs/tools/package-management/nix/default.nix      | 4 ++--
- pkgs/tools/package-management/nix/dependencies.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ty/ty/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index b8deee2d730b..2eedc7bcef6d 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -235,8 +235,8 @@ lib.makeExtensible (
-           inherit teams;
-           otherSplices = generateSplicesForNixComponents "nixComponents_git";
-           src = removeFunctionalTests commonDisabledTests src;
--        }).overrideScope
--          (_: _: { boost = pkgs.boost193; });
-+        }).appendPatches
-+          [ ];
+diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
+index 643618c9036f..2ccc313eedde 100644
+--- a/pkgs/by-name/ty/ty/package.nix
++++ b/pkgs/by-name/ty/ty/package.nix
+@@ -20,7 +20,7 @@
  
-       git = addTests "git" self.nixComponents_git.nix-everything;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ty";
+-  version = "1.3.0";
++  version = "1.4.0";
+   __structuredAttrs = true;
  
-diff --git a/pkgs/tools/package-management/nix/dependencies.nix b/pkgs/tools/package-management/nix/dependencies.nix
-index 4bd41e3618c2..89a322d9874a 100644
---- a/pkgs/tools/package-management/nix/dependencies.nix
-+++ b/pkgs/tools/package-management/nix/dependencies.nix
-@@ -19,7 +19,7 @@ regular@{
-       initialMarkStackSize = 1048576;
-     };
- 
--    # https://github.com/NixOS/nix/issues/16180
--    boost = pkgs.boost189;
-+    # Use newer boost for bugfixes.
-+    boost = pkgs.boost193;
+   src = fetchFromGitHub {
+@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     repo = "ty";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-hCUt4DM81wUYFnNItYPqRJ2S94hp2W1tLl+fY/e8Rnc=";
++    hash = "sha256-WVDjmwGIP687xPA2a93CEQUwJ+sOxjdjRU+vgmMzbdU=";
    };
- }
+ 
+   # For Darwin platforms, remove the integration test for file notifications,
+@@ -42,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoBuildFlags = [ "--package=ty" ];
+ 
+-  cargoHash = "sha256-gYEI9id7NhrMcPfYJgnGngM+U3cbpIqdiU6AiOgtgFg=";
++  cargoHash = "sha256-MVoTnZ84qyeQHFQ/vECP1yZ8GPzVGQ4QOT7MFxVe3cU=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
