@@ -1,12 +1,12 @@
 From: "Dmitry Alekhine" <dmfr2021y@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] mink-idl-compiler: init at 1.0.1
-Date: Mon, 14 Dec 2026 19:56:40 +0000
-Message-ID: <602453.patch.c4b679c7f93d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] minkipc: init at 1.3.0
+Date: Mon, 14 Dec 2026 19:56:41 +0000
+Message-ID: <602453.patch.fe25c5b88889@nixpkgs.nixlore.dev>
 In-Reply-To: <602453@nixpkgs.nixlore.dev>
 References: <602453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602453/commits/c4b679c7f93d54f1c70c08b3242ac30846a2d632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602453/commits/fe25c5b88889e16fa03480a37834b18198f910ca
 X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,53 +14,97 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Dmitry Alekhine <dmfr2021y@gmail.com>
 ---
- pkgs/by-name/mi/mink-idl-compiler/package.nix | 40 +++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/mi/mink-idl-compiler/package.nix
+ pkgs/by-name/mi/minkipc/package.nix | 84 +++++++++++++++++++++++++++++
+ 1 file changed, 84 insertions(+)
+ create mode 100644 pkgs/by-name/mi/minkipc/package.nix
 
-diff --git a/pkgs/by-name/mi/mink-idl-compiler/package.nix b/pkgs/by-name/mi/mink-idl-compiler/package.nix
+diff --git a/pkgs/by-name/mi/minkipc/package.nix b/pkgs/by-name/mi/minkipc/package.nix
 new file mode 100644
-index 000000000000..d20a21862dac
+index 000000000000..c36fa6bfb47a
 --- /dev/null
-+++ b/pkgs/by-name/mi/mink-idl-compiler/package.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/mi/minkipc/package.nix
+@@ -0,0 +1,84 @@
 +{
 +  lib,
-+  rustPlatform,
++  stdenv,
 +  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  glib,
++  linuxHeaders,
++  mink-idl-compiler,
++  openssl,
++  python3,
++  qcbor,
++  qcomtee,
 +  nix-update-script,
++  taDir ? "/run/current-system/sw/lib/qtee-tas",
 +}:
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "mink-idl-compiler";
-+  version = "1.0.1";
-+  __structuredAttrs = true;
++stdenv.mkDerivation (finalAttrs: {
++  pname = "minkipc";
++  version = "1.3.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "qualcomm";
-+    repo = "mink-idl-compiler";
++    repo = "minkipc";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-dPPSgI83XuiFOvmWfUkxsTXHjNNgJ+oknFI6+HlLkJM=";
++    fetchSubmodules = true;
++    hash = "sha256-K7Zo0go+s9T/eGUEuEjXkJH22xXc5C5XtIerKoAeIpU=";
 +  };
 +
-+  cargoHash = "sha256-6WHHyOEHMimOeeSfMPyIpEJ6Yv+kk5RUb9uGMNGBiO0=";
-+  cargoBuildFlags = [
-+    "--package"
-+    "idlc"
++  nativeBuildInputs = [
++    cmake
++    mink-idl-compiler
++    pkg-config
++    python3
 +  ];
 +
-+  doCheck = true;
-+  cargoTestFlags = [ "--workspace" ];
++  buildInputs = [
++    glib
++    linuxHeaders
++    openssl
++    qcbor
++    qcomtee
++  ];
++
++  postPatch = ''
++    patchShebangs qtee_supplicant/sfs_config.in
++  '';
++
++  cmakeFlags = [
++    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
++    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
++    (lib.cmakeBool "BUILD_UNITTEST" true)
++    (lib.cmakeBool "USE_GLIB" true)
++    (lib.cmakeFeature "MINKIDLC_BIN_DIR" "${mink-idl-compiler}/bin")
++    (lib.cmakeFeature "QCBOR_DIR_HINT" "${qcbor}")
++    (lib.cmakeFeature "QCOMTEE_DIR_HINT" "${qcomtee}")
++    (lib.cmakeFeature "SYSTEMD_UNIT_DIR" "${placeholder "out"}/lib/systemd/system")
++    (lib.cmakeFeature "UDEV_DIR" "${placeholder "out"}/lib/udev/rules.d")
++    (lib.cmakeFeature "TA_DIR" taDir)
++    (lib.cmakeFeature "DISTRO_GROUP" "qcomtee")
++  ];
++
++  strictDeps = true;
++  __structuredAttrs = true;
++  enableParallelBuilding = true;
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Compiler for Qualcomm Mink interface definitions";
-+    homepage = "https://github.com/qualcomm/mink-idl-compiler";
-+    changelog = "https://github.com/qualcomm/mink-idl-compiler/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.bsd3;
++    description = "Qualcomm Mink IPC libraries, QTEE supplicant, and listeners";
++    homepage = "https://github.com/qualcomm/minkipc";
++    changelog = "https://github.com/qualcomm/minkipc/releases/tag/${finalAttrs.src.tag}";
++    license = with lib.licenses; [
++      bsd2
++      bsd3
++    ];
 +    maintainers = with lib.maintainers; [ dmfrpro ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "idlc";
++    platforms = [
++      "aarch64-linux"
++      "armv7l-linux"
++    ];
++    mainProgram = "qtee_supplicant";
 +  };
 +})
