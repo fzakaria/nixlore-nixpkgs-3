@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.tankerkoenig-card: 1.11.0 -> 1.12.0
-Date: Mon, 14 Dec 2026 23:46:24 +0000
-Message-ID: <602569.patch.5ea99e6d9978@nixpkgs.nixlore.dev>
-In-Reply-To: <602569@nixpkgs.nixlore.dev>
-References: <602569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.githubkit: 0.17.1 -> 0.18.0
+Date: Mon, 14 Dec 2026 23:46:28 +0000
+Message-ID: <602568.r6341716168@nixpkgs.nixlore.dev>
+In-Reply-To: <602568@nixpkgs.nixlore.dev>
+References: <602568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602569/commits/5ea99e6d997879ada19392736087f7fc2bef6ea1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602568#pullrequestreview-6341716168
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/tankerkoenig-card/package.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/tankerkoenig-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/tankerkoenig-card/package.nix
-index e5a1c540ba50..dccca9c8af56 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/tankerkoenig-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/tankerkoenig-card/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "tankerkoenig-card";
--  version = "1.11.0";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "timmaurice";
-     repo = "lovelace-tankerkoenig-card";
-     tag = finalAttrs.version;
--    hash = "sha256-dj54kaZSJMSPP9GkCtkCVqWPNAAX0V7btnb1cGBT3Vs=";
-+    hash = "sha256-ZA+w8Txd1kOjTwxYMRkAhTo+heAUzlEj8BS1v/hXwIw=";
-   };
- 
--  npmDepsHash = "sha256-ZqoC3Y3j3VYzRR+M8t1aX1LlpaiYkX0pm2pm8ZGJP0o=";
-+  npmDepsHash = "sha256-aBR8of1WgRm6Xx6jBNa1oje5UO6lPNOP0cFNfbBk+Ts=";
- 
-   installPhase = ''
-     runHook preInstall
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
