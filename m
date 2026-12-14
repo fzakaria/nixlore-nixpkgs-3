@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.11] ocamlPackages.ocsigen-dune-rules: fix source hash
-Date: Mon, 14 Dec 2026 06:27:49 +0000
-Message-ID: <602211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ocamlPackages.ocsigen-dune-rules: fix source hash
+Date: Mon, 14 Dec 2026 06:27:50 +0000
+Message-ID: <602211.patch.7bbf3e778e2a@nixpkgs.nixlore.dev>
+In-Reply-To: <602211@nixpkgs.nixlore.dev>
+References: <602211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602211/commits/7bbf3e778e2aa91eec48fe8335578395c90f7fbb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #598631.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit dc5708ce11a18e8eb12682cae0b88d035a24407c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602211
-base-commit: ca529737804636db054bc392df29def8d2b79cf2
+ pkgs/development/ocaml-modules/ocsigen-dune-rules/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/ocsigen-dune-rules/default.nix b/pkgs/development/ocaml-modules/ocsigen-dune-rules/default.nix
+index 3e2018aa4bd5..2f85831075d4 100644
+--- a/pkgs/development/ocaml-modules/ocsigen-dune-rules/default.nix
++++ b/pkgs/development/ocaml-modules/ocsigen-dune-rules/default.nix
+@@ -13,7 +13,7 @@ buildDunePackage (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://github.com/ocsigen/ocsigen-dune-rules/releases/download/${finalAttrs.version}/ocsigen-dune-rules-${finalAttrs.version}.tbz";
+-    hash = "sha256-WxyHYSIESGHeqSOeut3X14kRFd2jz1o34qtBe9bI3bo=";
++    hash = "sha256-GZMvy5irs+36EkQdYKrO3GPcOwnc9c/E5RndzlKTdO4=";
+   };
+ 
+   buildInputs = [ cmdliner ];
