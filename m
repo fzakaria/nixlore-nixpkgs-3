@@ -1,27 +1,17 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] htb-toolkit: init at 1.0.0
-Date: Mon, 14 Dec 2026 17:03:28 +0000
-Message-ID: <571504.rc4916877090@nixpkgs.nixlore.dev>
-In-Reply-To: <571504.patch.a9ab6ed67204@nixpkgs.nixlore.dev>
-References: <571504@nixpkgs.nixlore.dev> <571504.patch.a9ab6ed67204@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: home-assistant: 2026.12.1 -> 2026.12.2
+Date: Mon, 14 Dec 2026 17:05:44 +0000
+Message-ID: <602397.c7707199991@nixpkgs.nixlore.dev>
+In-Reply-To: <602397@nixpkgs.nixlore.dev>
+References: <602397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571504#discussion_r4916877090
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602397#issuecomment-7707199991
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ht/htb-toolkit/package.nix b/pkgs/by-name/ht/htb-toolkit/package.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +
-> +  passthru.updateScript = unstableGitUpdater { };
-> +
-> +  meta = {
-> +    description = "Play Hack The Box directly on your system";
-> +    mainProgram = "htb-toolkit";
-> +    homepage = "https://github.com/Athena-OS/htb-toolkit";
-> +    maintainers = with lib.maintainers; [ d3vil0p3r ];
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-changelog is missing
+https://discourse.nixos.org/t/home-assistant-needs-urgently-an-update/81770/23
