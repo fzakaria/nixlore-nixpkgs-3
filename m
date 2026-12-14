@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] todds: mark aarch64-linux as broken
-Date: Mon, 14 Dec 2026 17:00:37 +0000
-Message-ID: <602396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] todds: mark aarch64-linux as broken
+Date: Mon, 14 Dec 2026 17:00:38 +0000
+Message-ID: <602396.patch.3d82797ef3d8@nixpkgs.nixlore.dev>
+In-Reply-To: <602396@nixpkgs.nixlore.dev>
+References: <602396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602396/commits/3d82797ef3d8b63e5ed44ecd3060fb6e1a77721a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #601931.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 34ad60e50d47f120ae3e075ea20041897afec46a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602396
-base-commit: b001a094963ba87033c007e451d0de51a7f19e50
+ pkgs/by-name/to/todds/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/to/todds/package.nix b/pkgs/by-name/to/todds/package.nix
+index 05d90549f37c..efb6f5bee3da 100644
+--- a/pkgs/by-name/to/todds/package.nix
++++ b/pkgs/by-name/to/todds/package.nix
+@@ -80,5 +80,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+     mainProgram = "todds";
+     platforms = lib.platforms.linux;
++    broken = stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64;
+   };
+ })
