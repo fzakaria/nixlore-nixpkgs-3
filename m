@@ -1,44 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pvetui: 1.4.5 -> 1.4.6
-Date: Tue, 15 Dec 2026 17:47:32 +0000
-Message-ID: <602879.patch.0c8bacbeda78@nixpkgs.nixlore.dev>
-In-Reply-To: <602879@nixpkgs.nixlore.dev>
-References: <602879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.11] ghc: 9.12.5-rc5 -> 9.12.5
+Date: Mon, 14 Dec 2026 14:25:00 +0000
+Message-ID: <602343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602879/commits/0c8bacbeda7829889622902e3befaba485136652
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602343
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261214142500.fKIKwonZQs4UaS_PYQEV9tVftVfV6kF1KytwJPVdnIc@z>
+
+Manual backport of #602258.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/pv/pvetui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pv/pvetui/package.nix b/pkgs/by-name/pv/pvetui/package.nix
-index 3537e0ad6f33..94acf1ffae60 100644
---- a/pkgs/by-name/pv/pvetui/package.nix
-+++ b/pkgs/by-name/pv/pvetui/package.nix
-@@ -7,7 +7,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pvetui";
--  version = "1.4.5";
-+  version = "1.4.6";
- 
-   __structuredAttrs = true;
- 
-@@ -15,10 +15,10 @@ buildGoModule (finalAttrs: {
-     owner = "devnullvoid";
-     repo = "pvetui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-A+1sDdO5Z/DqE1Vsvk4If4e6oOeHDV9HJqDO4Ko/aWc=";
-+    hash = "sha256-FW1UDh9k+fmvECRkSDhcYdCuEe4cC1cBXqb2S2laVEw=";
-   };
- 
--  vendorHash = "sha256-+gsHBGvn75fXwzphLKcu4DSgYppaPQiEZVAVFA21teU=";
-+  vendorHash = "sha256-ZnOmBBt8gDFh8Lg70GQz6VUT+MrdCHXY81wfccEP2Lk=";
- 
-   subPackages = [ "cmd/pvetui" ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/602343
+base-commit: 7d269f4a3a4bcb59eb01a9011308bb1a03affbb5
