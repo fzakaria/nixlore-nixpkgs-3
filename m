@@ -1,27 +1,50 @@
-From: "JuneStepp" <JuneStepp@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankiAddons.field-reporter: init
-Date: Mon, 21 Dec 2026 10:40:01 +0000
-Message-ID: <600636.rc4999958912@nixpkgs.nixlore.dev>
-In-Reply-To: <600636.r6438631054@nixpkgs.nixlore.dev>
-References: <600636@nixpkgs.nixlore.dev> <600636.r6438631054@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/15] phosh: add many new programs
+Date: Mon, 14 Dec 2026 21:28:51 +0000
+Message-ID: <602501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600636#discussion_r4999958912
-X-GitHub-Login: JuneStepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261221104001._F0avuqd5_muuUSiaZ7nwNKsTtnAqzN88lhBTV1lNSg@z>
+Message-ID: <20261214212851.HlZhgPgWX7yDU9tV0cWpvqFVIVe8PKQ4J80x55U5a2o@z>
 
-> diff --git a/pkgs/by-name/an/anki/addons/field-reporter/default.nix b/pkgs/by-name/an/anki/addons/field-reporter/default.nix
-> @@ -0,0 +1,32 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  anki-utils,
-> +  nix-update-script,
-> +}:
-> +anki-utils.buildAnkiAddon (finalAttrs: {
-> +  pname = "field-reporter";
+## Things done
 
-`pname` and the attribute name should be `fieldreporter`. See https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602501
+base-commit: bd5822a63326e1cdd226cca7836fec2627d1372e
