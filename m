@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtklock: 4.0.0 -> 5.0.0
-Date: Tue, 15 Dec 2026 10:24:50 +0000
-Message-ID: <579887.c7731618346@nixpkgs.nixlore.dev>
-In-Reply-To: <579887@nixpkgs.nixlore.dev>
-References: <579887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-authentication-service: 1.30.0 -> 1.31.0
+Date: Tue, 15 Dec 2026 10:25:27 +0000
+Message-ID: <601653.c7731633981@nixpkgs.nixlore.dev>
+In-Reply-To: <601653@nixpkgs.nixlore.dev>
+References: <601653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579887#issuecomment-7731618346
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601653#issuecomment-7731633981
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8187
+```
+error[E0658]: use of unstable library feature `result_option_map_or_default`
+   --> crates/spa/src/vite.rs:132:14
+    |
+132 |             .map_or_default(|i| format!(r#" integrity="{i}""#))
+    |              ^^^^^^^^^^^^^^
+    |
+    = note: see issue #138099 <https://github.com/rust-lang/rust/issues/138099> for more information
+```
