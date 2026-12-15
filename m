@@ -1,82 +1,44 @@
-From: "poz" <poz@poz.pet>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-support/dotnet: get rid of all uses of `rec`
-Date: Tue, 15 Dec 2026 15:13:02 +0000
-Message-ID: <602808.patch.1bae99e0dfda@nixpkgs.nixlore.dev>
-In-Reply-To: <602808@nixpkgs.nixlore.dev>
-References: <602808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] app-manager: init at 4.0.0-beta7
+Date: Tue, 15 Dec 2026 15:13:55 +0000
+Message-ID: <594228.c7739678488@nixpkgs.nixlore.dev>
+In-Reply-To: <594228@nixpkgs.nixlore.dev>
+References: <594228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602808/commits/1bae99e0dfdaaea1f6d182e528c66e6f30b9d90e
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594228#issuecomment-7739678488
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/dotnet/add-nuget-deps/default.nix      | 6 +++---
- pkgs/build-support/dotnet/build-dotnet-module/default.nix | 6 +++---
- pkgs/build-support/dotnet/fetch-nupkg/default.nix         | 2 +-
- 3 files changed, 7 insertions(+), 7 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-index 468c8c4565c7..1a68d0c50410 100644
---- a/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-+++ b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-@@ -63,7 +63,7 @@ attrs
-     // {
-       nugetDeps = deps;
-     }
--    // lib.optionalAttrs (nugetDeps == null || lib.isPath nugetDeps) rec {
-+    // lib.optionalAttrs (nugetDeps == null || lib.isPath nugetDeps) (lib.fix (self: {
-       fetch-drv =
-         let
-           pkg' = finalPackage.overrideAttrs (old: {
-@@ -81,7 +81,7 @@ attrs
-         pkg'.overrideAttrs overrideFetchAttrs;
-       fetch-deps =
-         let
--          drv = builtins.unsafeDiscardOutputDependency fetch-drv.drvPath;
-+          drv = builtins.unsafeDiscardOutputDependency self.fetch-drv.drvPath;
- 
-           innerScript = replaceVarsWith {
-             src = ./fetch-deps.sh;
-@@ -130,5 +130,5 @@ attrs
-           NIX_BUILD_SHELL=${lib.escapeShellArg runtimeShell} ${nix}/bin/nix-shell \
-             --pure --keep NUGET_HTTP_CACHE_PATH --run 'source '${lib.escapeShellArg innerScript}' '"''${depsFile@Q}" "${drv}"
-         '';
--    };
-+    }));
- }
-diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-index 352140e80311..43d97ab14350 100644
---- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-+++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-@@ -230,12 +230,12 @@ stdenvNoCC.mkDerivation (
-       inherit nugetDeps;
-       overrideFetchAttrs =
-         old:
--        lib.optionalAttrs ((args'.runtimeId or null) == null) rec {
-+        lib.optionalAttrs ((args'.runtimeId or null) == null) (lib.fix (self: {
-           dotnetRuntimeIds = map (system: dotnetCorePackages.systemToDotnetRid system) meta.platforms;
-           buildInputs =
-             old.buildInputs
--            ++ lib.concatLists (lib.attrValues (lib.getAttrs dotnetRuntimeIds dotnet-sdk.targetPackages));
--        };
-+            ++ lib.concatLists (lib.attrValues (lib.getAttrs self.dotnetRuntimeIds dotnet-sdk.targetPackages));
-+        }));
-     } args'' finalAttrs
-   else
-     args''
-diff --git a/pkgs/build-support/dotnet/fetch-nupkg/default.nix b/pkgs/build-support/dotnet/fetch-nupkg/default.nix
-index f0e53ccc751e..e7fceeea082f 100644
---- a/pkgs/build-support/dotnet/fetch-nupkg/default.nix
-+++ b/pkgs/build-support/dotnet/fetch-nupkg/default.nix
-@@ -20,7 +20,7 @@ lib.makeOverridable (
-     installable ? false,
-   }:
-   let
--    package = stdenvNoCC.mkDerivation rec {
-+    package = stdenvNoCC.mkDerivation {
-       inherit pname version;
- 
-       src = fetchurl {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 594228 --tests`
+Commit: [`6e6f384992f23a1301c62003ff06562b35603ea5`](https://github.com/NixOS/nixpkgs/commit/6e6f384992f23a1301c62003ff06562b35603ea5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6e6f384992f23a1301c62003ff06562b35603ea5..pull/594228/head))
+Merge: [`77085eaca4a20450a7de946bbb74ac803b3387e7`](https://github.com/NixOS/nixpkgs/commit/77085eaca4a20450a7de946bbb74ac803b3387e7)
+
+Triggered by @MuntasirSZN (161931072)
+Logs: https://github.com/MuntasirSZN/nixpkgs-review-gha/actions/runs/49483564339/attempts/3
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- app-manager
+:white_check_mark: 2 packages built:
+
+- zsync-rs
+- appimage-thumbnailer
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- app-manager
+:white_check_mark: 2 packages built:
+
+- appimage-thumbnailer
+- zsync-rs
