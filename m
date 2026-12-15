@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] circuit-artist: add darwin support
-Date: Tue, 15 Dec 2026 12:43:36 +0000
-Message-ID: <602756.patch.f42a467b4439@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] circuit-artist: add iedame to maintainers
+Date: Tue, 15 Dec 2026 12:43:37 +0000
+Message-ID: <602756.patch.00d5c175978f@nixpkgs.nixlore.dev>
 In-Reply-To: <602756@nixpkgs.nixlore.dev>
 References: <602756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602756/commits/f42a467b44390f9ca979a210183aa7a5feb967ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602756/commits/00d5c175978f0adbed78e6f81ad52b139e557127
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,93 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/ci/circuit-artist/package.nix | 34 ++++++++++++++++++----
- 1 file changed, 28 insertions(+), 6 deletions(-)
+ pkgs/by-name/ci/circuit-artist/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ci/circuit-artist/package.nix b/pkgs/by-name/ci/circuit-artist/package.nix
-index 9318e17f4472..81b2005c00b1 100644
+index 81b2005c00b1..381ed6cfbdc4 100644
 --- a/pkgs/by-name/ci/circuit-artist/package.nix
 +++ b/pkgs/by-name/ci/circuit-artist/package.nix
-@@ -6,6 +6,7 @@
-   pkg-config,
-   rapidjson,
-   buildPackages,
-+  makeShellWrapper,
-   makeDesktopItem,
-   copyDesktopItems,
-   unstableGitUpdater,
-@@ -34,26 +35,39 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cmake
-     pkg-config
--
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-     # override doesn't preserve splicing https://github.com/NixOS/nixpkgs/issues/132651
-     # Has to use `makeShellWrapper` from `buildPackages` even though `makeShellWrapper` from the inputs is spliced because `propagatedBuildInputs` would pick the wrong one because of a different offset.
-     (buildPackages.wrapGAppsHook3.override { makeWrapper = buildPackages.makeShellWrapper; })
-     copyDesktopItems
--  ];
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ makeShellWrapper ];
- 
-   buildInputs = [ rapidjson ];
- 
-+  cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    (lib.cmakeBool "MACOS_BUNDLE" true)
-+  ];
-+
-   installPhase = ''
-     runHook preInstall
- 
-     cd ..
- 
--    install -Dm755 -T "./build/ca" "$out/bin/circuit-artist"
-     install -Dm755 -T "./build/ca_cli" "$out/bin/circuit-artist-cli"
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+    install -Dm755 -T "./build/ca" "$out/bin/circuit-artist"
- 
-     install -Dm444 -T "./assets/imgs/icon2.png" "$out/share/icons/hicolor/16x16/apps/circuit-artist.png"
-     install -Dm444 -T "./assets/imgs/icon32.png" "$out/share/icons/hicolor/32x32/apps/circuit-artist.png"
--
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    mkdir -p "$out/Applications"
-+    mv "./build/ca.app" "$out/Applications/Circuit Artist.app"
-+  ''
-+  + ''
-     mkdir -p "$out/share/circuit-artist"
-     mv "./assets" "$out/share/circuit-artist"
- 
-@@ -64,12 +78,20 @@ stdenv.mkDerivation (finalAttrs: {
-   dontWrapGApps = true;
- 
-   postFixup = ''
--    wrapProgram "$out/bin/circuit-artist" \
-+    wrapProgram ${
-+      if stdenv.hostPlatform.isDarwin then
-+        ''"$out/Applications/Circuit Artist.app/Contents/MacOS/ca"''
-+      else
-+        ''"$out/bin/circuit-artist"''
-+    } \
-       "''${gappsWrapperArgs[@]}" \
-       --run "export CA_ASSET_DIR=\''${CA_ASSET_DIR:-"$out/share/circuit-artist/assets"}" \
-       --run 'export CA_DATA_DIR=''${CA_DATA_DIR:-''${XDG_DATA_HOME:-~/.local/share}/circuit-artist}'
-     wrapProgram "$out/bin/circuit-artist-cli" \
-       --set-default CA_ASSET_DIR "$out/share/circuit-artist/assets"
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    makeWrapper "$out/Applications/Circuit Artist.app/Contents/MacOS/ca" "$out/bin/circuit-artist"
-   '';
- 
-   desktopItems = [
-@@ -91,7 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Digital circuit drawing and simulation game";
+@@ -114,6 +114,9 @@ stdenv.mkDerivation (finalAttrs: {
      homepage = "https://github.com/lets-all-be-stupid-forever/circuit-artist";
      license = lib.licenses.gpl3Only;
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     maintainers = with lib.maintainers; [ _0xAdk ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+-    maintainers = with lib.maintainers; [ _0xAdk ];
++    maintainers = with lib.maintainers; [
++      _0xAdk
++      iedame
++    ];
    };
  })
