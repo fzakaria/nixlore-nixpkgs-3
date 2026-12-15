@@ -1,51 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devin-cli: 3000.14.30821 -> 3000.17.20
-Date: Sat, 05 Dec 2026 05:32:03 +0000
-Message-ID: <597809.patch.401c684745b3@nixpkgs.nixlore.dev>
-In-Reply-To: <597809@nixpkgs.nixlore.dev>
-References: <597809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cartes: init at 3-unstable-2026-12-08
+Date: Tue, 15 Dec 2026 20:17:05 +0000
+Message-ID: <602816.rc4936133531@nixpkgs.nixlore.dev>
+In-Reply-To: <602816.rc4935813151@nixpkgs.nixlore.dev>
+References: <602816@nixpkgs.nixlore.dev> <602816.rc4935813151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597809/commits/401c684745b3dfcc1d28357978f3b01586d376ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602816#discussion_r4936133531
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/devin-cli/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/ca/cartes/osmand-icons/default.nix b/pkgs/by-name/ca/cartes/osmand-icons/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +in
+> +
+> +stdenvNoCC.mkDerivation {
+> +  name = "cartes-osmand-icons";
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
+> +
+> +  src = fetchFromGitea {
 
-diff --git a/pkgs/by-name/de/devin-cli/package.nix b/pkgs/by-name/de/devin-cli/package.nix
-index 1a9a9a5feb5b..9e676d57b958 100644
---- a/pkgs/by-name/de/devin-cli/package.nix
-+++ b/pkgs/by-name/de/devin-cli/package.nix
-@@ -7,24 +7,24 @@
- }:
- 
- let
--  version = "3000.14.30821";
-+  version = "3000.17.20";
- 
-   throwSystem = throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}";
- 
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://static.devin.ai/cli/${version}/devin-${version}-x86_64-unknown-linux.tar.gz";
--      hash = "sha256-TcQ+PkOIus5g/iqoAQy7OZQC5ySJLXF1hFsc3vAOfds=";
-+      hash = "sha256-p4dDoUaRkvTXR6a9pLIHgbhtHHggpPhQEuzLDhHt7Bg=";
-     };
- 
-     aarch64-linux = fetchurl {
-       url = "https://static.devin.ai/cli/${version}/devin-${version}-aarch64-unknown-linux.tar.gz";
--      hash = "sha256-PeuK9rAmBg6XXtNxk24TmBgCDl3Fq7y6B83gOfRzpaU=";
-+      hash = "sha256-XQKcZroSyHswD7O1sWNZWaGv3kIfLnkl0oV893CmMSU=";
-     };
- 
-     aarch64-darwin = fetchurl {
-       url = "https://static.devin.ai/cli/${version}/devin-${version}-aarch64-apple-darwin.tar.gz";
--      hash = "sha256-Ru8addi9hRZlF54Ta345rVl9PXkTuV1n/SuI6civAGE=";
-+      hash = "sha256-PT1eMfEj6qMfhWzU7u+k6/kkZCzMWK0Zm6LcOdgze84=";
-     };
-   };
- in
+There's been no issues with it recently, the previous issues I have encountered on makemake with it were during their domain outages. I don't think it's necessary to use fetchgit now.
+
+`fechFromCodeberg` could diverge from `fetchFromGitea` with domain codeberg.org in the future, so I suggest to choose the appropriately named fetcher for this.
