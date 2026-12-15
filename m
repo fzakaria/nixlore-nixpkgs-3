@@ -1,42 +1,50 @@
-From: "klea" <klea@iwnp.org>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zram-generator: Use bashNonInteractive
-Date: Tue, 15 Dec 2026 12:04:41 +0000
-Message-ID: <602744.patch.9c6d2f4f4a04@nixpkgs.nixlore.dev>
-In-Reply-To: <602744@nixpkgs.nixlore.dev>
-References: <602744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zram-generator: Multiple fixes (unbinding systemd, bash{,nonInteractive})
+Date: Tue, 15 Dec 2026 12:04:39 +0000
+Message-ID: <602744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602744/commits/9c6d2f4f4a0413e611cfe3282c3fca3bfda30e41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602744
 X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215120439.fzBGBHlZEWHK5FB-u4GhGe4M0OvqSb3PxNQ4aW0jmFI@z>
 
-Given bash is being used for some kind of non interactive execution, use
-the correct one.
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/zr/zram-generator/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/zr/zram-generator/package.nix b/pkgs/by-name/zr/zram-generator/package.nix
-index 5d7863514c3a..a47395c3d1d8 100644
---- a/pkgs/by-name/zr/zram-generator/package.nix
-+++ b/pkgs/by-name/zr/zram-generator/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   rustPlatform,
-   pkg-config,
--  bash,
-+  bashNonInteractive,
-   ronn,
-   systemdLibs,
-   kmod,
-@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     substituteInPlace src/generator.rs \
-       --replace-fail 'Command::new("modprobe")' 'Command::new("${kmod}/bin/modprobe")'
-     substituteInPlace src/config.rs \
--      --replace-fail 'Command::new("/bin/sh")' 'Command::new("${bash}/bin/sh")'
-+      --replace-fail 'Command::new("/bin/sh")' 'Command::new("${bashNonInteractive}/bin/sh")'
-   '';
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/602744
+base-commit: bd34bc5f8024f95797aa596e89a0e26f48bb7cd5
