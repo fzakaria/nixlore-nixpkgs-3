@@ -1,20 +1,15 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/67] R,rPackages: R 4.6.1 -> 4.6.2 and bump CRAN/BioC
-Date: Thu, 10 Dec 2026 09:46:38 +0000
-Message-ID: <598093.r6277356934@nixpkgs.nixlore.dev>
-In-Reply-To: <598093@nixpkgs.nixlore.dev>
-References: <598093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libiec61883: enable strictDeps, enable structuredAttrs, modernize
+Date: Tue, 15 Dec 2026 22:17:56 +0000
+Message-ID: <600296.merged.1797373076@nixpkgs.nixlore.dev>
+In-Reply-To: <600296@nixpkgs.nixlore.dev>
+References: <600296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598093#pullrequestreview-6277356934
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600296
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210094638.gJYZZvuRRCm2VLtq-h1DTCm7KLgCmbO7e2eOmyqDx7s@z>
 
-Approved.
-
-It looks all rosy to me. ({gdscloud} fix merge pending)
-
-Reviewed-by: Kupac <Kupac@users.noreply.github.com>
+Merged into staging as 3a475600bf9fe3dc115b505670011087100bdbea.
