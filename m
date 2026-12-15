@@ -1,34 +1,28 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "0xAdk" <0xAdk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] circuit-artist: add iedame to maintainers
-Date: Tue, 15 Dec 2026 12:43:37 +0000
-Message-ID: <602756.patch.e5a64b828a72@nixpkgs.nixlore.dev>
-In-Reply-To: <602756@nixpkgs.nixlore.dev>
-References: <602756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] circuit-artist: 1.0.5-unstable-2026-07-07 -> 1.0.5-unstable-2026-12-13, add darwin support
+Date: Tue, 15 Dec 2026 13:54:44 +0000
+Message-ID: <602756.rc4930506304@nixpkgs.nixlore.dev>
+In-Reply-To: <602756.patch.e5a64b828a72@nixpkgs.nixlore.dev>
+References: <602756@nixpkgs.nixlore.dev> <602756.patch.e5a64b828a72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602756/commits/e5a64b828a72816f4b454e855c9039d85e4521b2
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602756#discussion_r4930506304
+X-GitHub-Login: 0xAdk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215135444.9pkrif4JuDGaEmFx42R1MJhVZlVQmhGyUsp9J6AMQUE@z>
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/ci/circuit-artist/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ci/circuit-artist/package.nix b/pkgs/by-name/ci/circuit-artist/package.nix
+> @@ -6,60 +6,94 @@
+> [...]
+> +  postFixup = ''
+> +    wrapProgram ${
+> +      if stdenv.hostPlatform.isDarwin then
+> +        ''"$out/Applications/Circuit Artist.app/Contents/MacOS/ca"''
+> +      else
+> +        ''"$out/bin/circuit-artist"''
+> +    } \
+> +      "''${gappsWrapperArgs[@]}" \
 
-diff --git a/pkgs/by-name/ci/circuit-artist/package.nix b/pkgs/by-name/ci/circuit-artist/package.nix
-index 5d9deb6acc91..25dfe3d50acd 100644
---- a/pkgs/by-name/ci/circuit-artist/package.nix
-+++ b/pkgs/by-name/ci/circuit-artist/package.nix
-@@ -113,6 +113,9 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/lets-all-be-stupid-forever/circuit-artist";
-     license = lib.licenses.gpl3Only;
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
--    maintainers = with lib.maintainers; [ _0xAdk ];
-+    maintainers = with lib.maintainers; [
-+      _0xAdk
-+      iedame
-+    ];
-   };
- })
+This is a bit messy. I think it would be better to split this into two separate `wrapProgram` calls. Also, am I correct that `gappsWrapperArgs` isn't actually used when building on darwin?
