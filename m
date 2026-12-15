@@ -1,34 +1,28 @@
-From: "JuanQ" <87898162+juanqp07@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/19] nori: address packaging review feedback
-Date: Mon, 09 Nov 2026 19:17:09 +0000
-Message-ID: <585652.patch.6c3a35f775fa@nixpkgs.nixlore.dev>
-In-Reply-To: <585652@nixpkgs.nixlore.dev>
-References: <585652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] nori, nori-cli: init at 1.3.5
+Date: Tue, 15 Dec 2026 21:15:12 +0000
+Message-ID: <585652.rc4936901723@nixpkgs.nixlore.dev>
+In-Reply-To: <585652.patch.6c3a35f775fa@nixpkgs.nixlore.dev>
+References: <585652@nixpkgs.nixlore.dev> <585652.patch.6c3a35f775fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652/commits/6c3a35f775fa5581345ae68a368277daa3313bde
-X-GitHub-Login: juanqp07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#discussion_r4936901723
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215211512.6xz8BR4y4_u0ndoMAoLnKlHQS5U6JIyI2bhBB2YfsPo@z>
 
----
- pkgs/by-name/no/nori-cli/Cargo.lock  | 11124 -------------------------
- pkgs/by-name/no/nori-cli/common.nix  |    22 -
- pkgs/by-name/no/nori-cli/package.nix |    35 +-
- pkgs/by-name/no/nori/common.nix      |    22 -
- pkgs/by-name/no/nori/package.nix     |    61 +-
- 5 files changed, 79 insertions(+), 11185 deletions(-)
- delete mode 100644 pkgs/by-name/no/nori-cli/Cargo.lock
- delete mode 100644 pkgs/by-name/no/nori-cli/common.nix
- delete mode 100644 pkgs/by-name/no/nori/common.nix
+> diff --git a/pkgs/by-name/no/nori-cli/package.nix b/pkgs/by-name/no/nori-cli/package.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "Terminal music player for Navidrome, Subsonic, YouTube Music, SoundCloud and local files";
+> +    homepage = "https://norifm.com";
+> +    changelog = "https://github.com/norifm/nori/blob/v${common.version}/CHANGELOG.md";
+> +    license = lib.licenses.agpl3Plus;
+> +    maintainers = with lib.maintainers; [ juanqp07 ];
 
-[nixlore: this patch is 282796 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/by-name/no/nori-cli/Cargo.lock b/pkgs/by-name/no/nori-cli/Cargo.lock
-diff --git a/pkgs/by-name/no/nori-cli/common.nix b/pkgs/by-name/no/nori-cli/common.nix
-diff --git a/pkgs/by-name/no/nori-cli/package.nix b/pkgs/by-name/no/nori-cli/package.nix
-diff --git a/pkgs/by-name/no/nori/common.nix b/pkgs/by-name/no/nori/common.nix
-diff --git a/pkgs/by-name/no/nori/package.nix b/pkgs/by-name/no/nori/package.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/6c3a35f775fa5581345ae68a368277daa3313bde.patch
+If you want a co-maintainer, feel free to add me to the list. I already maintain some packages.
