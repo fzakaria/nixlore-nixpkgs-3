@@ -1,50 +1,58 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "klea" <klea@iwnp.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zram-generator: Multiple fixes (unbinding systemd, bash{,nonInteractive})
-Date: Tue, 15 Dec 2026 12:04:39 +0000
-Message-ID: <602744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zram-generator: Late-bind systemd
+Date: Tue, 15 Dec 2026 12:04:40 +0000
+Message-ID: <602744.patch.01e855a5250a@nixpkgs.nixlore.dev>
+In-Reply-To: <602744@nixpkgs.nixlore.dev>
+References: <602744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602744/commits/01e855a5250a3df430612b7974a9112d3b9010be
 X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215120439.ed2BhcqnE35T0mcvBG2J8WWCsPEq-ZwjbxcXGqCMnbE@z>
 
-## Things done
+Replacing systemd with systemdLibs, and have it use a late-boud systemd
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+meow: you won't see this.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602744
-base-commit: 85c5b528588abae7d67f212e4282c935f909e0e3
+ pkgs/by-name/zr/zram-generator/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/zr/zram-generator/package.nix b/pkgs/by-name/zr/zram-generator/package.nix
+index 9952bcf85764..2d51cf30e7e2 100644
+--- a/pkgs/by-name/zr/zram-generator/package.nix
++++ b/pkgs/by-name/zr/zram-generator/package.nix
+@@ -6,7 +6,7 @@
+   pkg-config,
+   bash,
+   ronn,
+-  systemd,
++  systemdLibs,
+   kmod,
+   nixosTests,
+ }:
+@@ -31,7 +31,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     substituteInPlace Makefile \
+       --replace-fail 'target/$(BUILDTYPE)' 'target/${stdenv.hostPlatform.rust.rustcTargetSpec}/$(BUILDTYPE)'
+     substituteInPlace src/generator.rs \
+-      --replace-fail 'Command::new("systemd-detect-virt")' 'Command::new("${systemd}/bin/systemd-detect-virt")' \
+       --replace-fail 'Command::new("modprobe")' 'Command::new("${kmod}/bin/modprobe")'
+     substituteInPlace src/config.rs \
+       --replace-fail 'Command::new("/bin/sh")' 'Command::new("${bash}/bin/sh")'
+@@ -43,13 +42,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    systemd
++    systemdLibs
+   ];
+ 
+   preBuild = ''
+     # embedded into the binary at build time
+     # https://github.com/systemd/zram-generator/blob/v1.2.0/Makefile#LL11-L11C56
+-    export SYSTEMD_UTIL_DIR=$($PKG_CONFIG --variable=systemdutildir systemd)
++    export SYSTEMD_UTIL_DIR=/run/current-system/sw/lib/systemd
+   '';
+ 
+   # error[E0432]: unresolved import `self::consts`
