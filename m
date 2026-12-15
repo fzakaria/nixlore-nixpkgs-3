@@ -1,16 +1,18 @@
-From: "wanderer" <wanderer@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anytype-cli: 0.4.0 -> 0.5.4
-Date: Mon, 23 Nov 2026 14:29:46 +0000
-Message-ID: <584013.c7104086291@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 18:37:50 +0000
+Message-ID: <584013.r6357767486@nixpkgs.nixlore.dev>
 In-Reply-To: <584013@nixpkgs.nixlore.dev>
 References: <584013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584013#issuecomment-7104086291
-X-GitHub-Login: wanderer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584013#pullrequestreview-6357767486
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261123142946.HwEMdHQZHsU31qrRQY4Pp0PvfWuGyeipseCky-6oZRA@z>
+Message-ID: <20261215183750.Lq3d_vfIS15VPi0t6bw7vZCI5YYLEazbVmfKh4bcgsc@z>
 
-@Adda0 I don't no what going on with aarch64-darwin and i don't have access to darwin, which make this a bit difficult to debug.
+Changes requested.
+
+`anytype-cli` builds and runs fine on `aarch64-linux`, in the meantime [`v0.5.4`](https://github.com/anyproto/anytype-cli/releases/tag/v0.5.4) was released, would you mind updating to that?
