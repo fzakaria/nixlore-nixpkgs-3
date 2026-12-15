@@ -1,50 +1,58 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "stevelr" <stevelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdeltachat: 2.69.0 -> 2.70.0
-Date: Wed, 16 Dec 2026 00:24:05 +0000
-Message-ID: <603010.patch.912ae843536b@nixpkgs.nixlore.dev>
-In-Reply-To: <603010@nixpkgs.nixlore.dev>
-References: <603010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] extra-container: 1.0.1 -> 1.1.0 (security fix)
+Date: Tue, 15 Dec 2026 03:23:08 +0000
+Message-ID: <602624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603010/commits/912ae843536b356e82b8454cb419b25a1c972118
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602624
+X-GitHub-Login: stevelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215032308.IsCOEnemw7ynjmynJhI2DYHxArVK867e-LpJhFU5aJ8@z>
 
-Diff: https://github.com/chatmail/core/compare/v2.69.0...v2.70.0
 
-Changelog: https://github.com/chatmail/core/blob/v2.70.0/CHANGELOG.md
+[Changelog](https://github.com/extra-container/extra-container/blob/v1.1.0/CHANGELOG.md)
+
+## Security
+
+This release fixes a local privilege escalation that affects containers and their hosts. Please add the `security` label.
+
+From 0.5 through 1.0.1, a container with `extra.enableSSH = true` read its authorized root SSH key from the fixed path `/tmp/extra-container-ssh/key.pub` without checking that file's owner. A local user who created that path before the container is started could log in to the container as root over SSH. Unless the container sets `privateUsers`, root in the container is not isolated from the host, and if the uid on the host is trusted (for example,  in group wheel) the user could effectively become root on the host. Containers created with `--ssh` were not affected.
+
+No CVE or GHSA has been assigned.
+
+## Breaking changes
+
+- The `--ssh` key moved from `/tmp/extra-container-ssh` to `$XDG_RUNTIME_DIR/extra-container/ssh`, or to `/run/extra-container/ssh` if `$XDG_RUNTIME_DIR` is not owned by root. Both are root-owned with mode 700.
+- `extra.enableSSH = true` fails evaluation unless the environment variable `extraContainerSSHPubKey` has a path to a public key file.
+
+## Other changes in this PR
+
+- The flake pins nixos-26.11 instead of nixos-unstable.
+- Improved documentation accuracy and clarity
+- Added `e2fsprogs` to the wrapper's PATH. This is needed to provide `chattr` so `nixos-container destroy` can remove /var/empty directories.
+
+## Backport
+
+nixos-26.11 has v1.0.1, which has the security issue described above. I'd like reviewers' opinions on whether to submit a backport PR for 26.11 that requires a breaking change to fix the security issue.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [X] Package update: when the change is major or breaking.
+
 ---
- pkgs/by-name/li/libdeltachat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/li/libdeltachat/package.nix b/pkgs/by-name/li/libdeltachat/package.nix
-index a1ecbb00cb9e..3b517bb06a2c 100644
---- a/pkgs/by-name/li/libdeltachat/package.nix
-+++ b/pkgs/by-name/li/libdeltachat/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libdeltachat";
--  version = "2.69.0";
-+  version = "2.70.0";
- 
-   src = fetchFromGitHub {
-     owner = "chatmail";
-     repo = "core";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-clMsgJ0Qq4SI3hXwbl0mHMd7+lir9n624DR/ThteC9A=";
-+    hash = "sha256-ELtmq/i02DTt/0W3fE/nxUnKnjgwu6KLJWG9fFqKNk8=";
-   };
- 
-   patches = [
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     pname = "chatmail-core";
-     inherit (finalAttrs) version src;
--    hash = "sha256-g0V81l7FQFyQloHJ3hQAp3p+2QPjbIa/zBJEarrPU4g=";
-+    hash = "sha256-5ECm6y1wHNXaLiwUVoBqISbvNK6+rJ5duAp6aLDl8C4=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/602624
+base-commit: 40d7f60c8a6c20e0096f81f44b6940563a53ed70
