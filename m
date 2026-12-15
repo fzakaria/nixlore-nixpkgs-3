@@ -1,32 +1,24 @@
-From: "dwoffinden" <dwoffinden@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kbfs: migrate to fuse3
-Date: Tue, 15 Dec 2026 22:31:45 +0000
-Message-ID: <602129.c7752028831@nixpkgs.nixlore.dev>
-In-Reply-To: <602129@nixpkgs.nixlore.dev>
-References: <602129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] mprisence: 1.9.2 -> 1.10.0
+Date: Tue, 15 Dec 2026 22:33:33 +0000
+Message-ID: <602981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602129#issuecomment-7752028831
-X-GitHub-Login: dwoffinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602981
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #602742.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 602129`
-Commit: `932d295f5a8d9efbcd32ec98c19bebe79cf1cf6c`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  ✅ 1 package built:
-
-- kbfs
+GitHub: https://github.com/NixOS/nixpkgs/pull/602981
+base-commit: 3dadd32be872ef3461bd002bb857777e20b0274a
