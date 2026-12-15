@@ -1,56 +1,68 @@
-From: "DOCtorActoAntohich" <DOCtorActoAntohich@users.noreply.github.com>
+From: "DOCtorActoAntohich" <doctoractoantohich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xiu: 0.14.0 -> 0.17.0
-Date: Tue, 15 Dec 2026 12:42:27 +0000
-Message-ID: <602755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xiu: 0.14.0 -> 0.17.0
+Date: Tue, 15 Dec 2026 12:42:28 +0000
+Message-ID: <602755.patch.f4ef1e5638c1@nixpkgs.nixlore.dev>
+In-Reply-To: <602755@nixpkgs.nixlore.dev>
+References: <602755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602755/commits/f4ef1e5638c1a0d5e82377c389aab9cc3a080f67
 X-GitHub-Login: DOCtorActoAntohich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to update properly, i had to add a few fixes:
+added ffmpeg to nativeBuildInputs cos it's required for tests
 
-- some tests require `ffprobe` so i added `ffmpeg-headless`
-- one test relied on `target` dir layout so i patched it
-
-## Things done
-
-i only tested `result/bin/xiu` and not the other two binaries. it runs ok
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+patched a test that relies on target dir layout
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602755
-base-commit: 85c5b528588abae7d67f212e4282c935f909e0e3
+ pkgs/by-name/xi/xiu/package.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/xi/xiu/package.nix b/pkgs/by-name/xi/xiu/package.nix
+index 0bad1a5396c1..93e2f8d82c78 100644
+--- a/pkgs/by-name/xi/xiu/package.nix
++++ b/pkgs/by-name/xi/xiu/package.nix
+@@ -7,24 +7,26 @@
+   pkg-config,
+   rustPlatform,
+   stdenv,
++  ffmpeg-headless,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "xiu";
+-  version = "0.14.0";
++  version = "0.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "harlanc";
+     repo = "xiu";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-gaYXyPwiT0R6ssUWs6VPpqk39QR/gzEVROSk0UpTquY=";
++    hash = "sha256-pRumNWKAwxOmZ88X+B5xNC/LjNqvy4xoFcPdFNt0yok=";
+   };
+ 
+-  cargoHash = "sha256-hJV78hHptCAu7A8A0qCvwhPOIcxjffowrtJDjKHJ588=";
++  cargoHash = "sha256-9mQ2Uta8aZQsWUHsnjqAXseeRzzkr7ASdkLtDwhl5x0=";
+ 
+   nativeBuildInputs = [
+     cmake
+     pkg-config
++    ffmpeg-headless
+   ];
+ 
+   buildInputs = [
+@@ -34,6 +36,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     openssl
+   ];
+ 
++  # https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rust.section.md#tests-relying-on-the-structure-of-the-target-directory-tests-relying-on-the-structure-of-the-target-directory
++  postPatch = ''
++    substituteInPlace protocol/srt/tests/srt_tests.rs \
++      --replace-fail "target/debug" "target/${stdenv.hostPlatform.rust.rustcTarget}/release"
++  '';
++
+   env.OPENSSL_NO_VENDOR = 1;
+ 
+   meta = {
