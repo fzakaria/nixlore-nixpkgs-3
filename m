@@ -1,52 +1,45 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beadwork: fix tests on aarch64-linux
-Date: Tue, 15 Dec 2026 19:50:41 +0000
-Message-ID: <602925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beadwork: fix tests on aarch64-linux
+Date: Tue, 15 Dec 2026 19:50:42 +0000
+Message-ID: <602925.patch.d6237fd87822@nixpkgs.nixlore.dev>
+In-Reply-To: <602925@nixpkgs.nixlore.dev>
+References: <602925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602925/commits/d6237fd8782268d5ead597afda1ee7bc394bbf81
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215195041.IJZQqlfXDdJyJwm6-yhQFEN6Lgm88_hclMPU_30O52A@z>
-
-fixes https://hydra.nixos.org/build/356966386
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602925
-base-commit: e57e20f27c4eb9780e885e28fddffd5deeddc31b
+ pkgs/by-name/be/beadwork/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/be/beadwork/package.nix b/pkgs/by-name/be/beadwork/package.nix
+index 4ab4f1444691..e65868755140 100644
+--- a/pkgs/by-name/be/beadwork/package.nix
++++ b/pkgs/by-name/be/beadwork/package.nix
+@@ -5,6 +5,7 @@
+   gitMinimal,
+   nix-update-script,
+   versionCheckHook,
++  fetchpatch,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+@@ -20,6 +21,14 @@ buildGoModule (finalAttrs: {
+ 
+   vendorHash = "sha256-LjqZSI7F3C8GyNrPK/BwG9QTmNg89hFAvhUuBjmbHTU=";
+ 
++  patches = [
++    # TestFindAsset's fake release has no linux_arm64 asset
++    (fetchpatch {
++      url = "https://github.com/jallum/beadwork/commit/d018fa5b5d1a8220aa02224080174aa127214cf4.patch";
++      hash = "sha256-DEj+8JVrQp4SuvwIE5kvboEK9E582TGHAGIOZlbOmXA=";
++    })
++  ];
++
+   subPackages = [ "cmd/bw" ];
+ 
+   nativeCheckInputs = [
