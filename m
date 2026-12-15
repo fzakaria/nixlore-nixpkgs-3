@@ -1,36 +1,29 @@
-From: "alberand" <alberand@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update xfstests to 2026.11.10 and introduce test
-Date: Tue, 15 Dec 2026 16:21:20 +0000
-Message-ID: <602837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ucode: fix build on aarch64-linux
+Date: Tue, 15 Dec 2026 16:21:55 +0000
+Message-ID: <602838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602837
-X-GitHub-Login: alberand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602838
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215162120.C3Zx0CCaizOCciibSiZEbwdOKy4FWmJaOvcmRAA2UCc@z>
 
-This MR does a few things:
-
-- **xfstests: 2026.09.22 -> 2026.11.10**
-- **xfstests: refresh the package**
-- **nixos/tests/xfstests: introduce**
-
-Supersedes #596490
+https://hydra.nixos.org/build/357170630
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -54,5 +47,5 @@ Supersedes #596490
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602837
+GitHub: https://github.com/NixOS/nixpkgs/pull/602838
 base-commit: 3ba1df09c35a9a2285a30e47159f1af1a828f59b
