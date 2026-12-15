@@ -1,10 +1,12 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exiftool: 13.60 -> 13.68
-Date: Tue, 15 Dec 2026 20:03:43 +0000
-Message-ID: <602930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exiftool: 13.60 -> 13.68
+Date: Tue, 15 Dec 2026 20:03:44 +0000
+Message-ID: <602930.patch.97ce9b0fc569@nixpkgs.nixlore.dev>
+In-Reply-To: <602930@nixpkgs.nixlore.dev>
+References: <602930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602930/commits/97ce9b0fc5696a86e035e8ba0e768339c90c362a
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,27 @@ Content-Transfer-Encoding: 8bit
 https://metacpan.org/release/EXIFTOOL/Image-ExifTool-13.68/changes
 
 fixes CVE-2026-151084
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602930
-base-commit: 74c0a847f19c5ee611ef607db2bb680692362861
+ pkgs/development/perl-modules/ImageExifTool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/perl-modules/ImageExifTool/default.nix b/pkgs/development/perl-modules/ImageExifTool/default.nix
+index 1b771595d9d6..38c0dee189ba 100644
+--- a/pkgs/development/perl-modules/ImageExifTool/default.nix
++++ b/pkgs/development/perl-modules/ImageExifTool/default.nix
+@@ -12,13 +12,13 @@
+ 
+ buildPerlPackage rec {
+   pname = "Image-ExifTool";
+-  version = "13.60";
++  version = "13.68";
+ 
+   src = fetchFromGitHub {
+     owner = "exiftool";
+     repo = "exiftool";
+     tag = version;
+-    hash = "sha256-o2qO1pL+XFRC8Xvr1YKG29nFblhqZit1x0He5fv40zA=";
++    hash = "sha256-7p0L8QJQs2TiZOGU/F0nHqs+ATuyAiUug9Y7l8D3Whg=";
+   };
+ 
+   postPatch = ''
