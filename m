@@ -1,22 +1,26 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vinegar: update kombucha to 20261213220021
-Date: Tue, 15 Dec 2026 20:40:46 +0000
-Message-ID: <602877.rc4936446789@nixpkgs.nixlore.dev>
-In-Reply-To: <602877.rc4934325864@nixpkgs.nixlore.dev>
-References: <602877@nixpkgs.nixlore.dev> <602877.rc4934325864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: Refactor common writing code into writeImageStream
+Date: Tue, 15 Dec 2026 20:40:51 +0000
+Message-ID: <453923.r6359774845@nixpkgs.nixlore.dev>
+In-Reply-To: <453923@nixpkgs.nixlore.dev>
+References: <453923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602877#discussion_r4936446789
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453923#pullrequestreview-6359774845
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vinegar/package.nix b/pkgs/by-name/vi/vinegar/package.nix
-> @@ -125,7 +127,6 @@ buildGoModule (finalAttrs: {
->    ];
->  
->    postPatch = ''
-> -    substituteInPlace Makefile --replace-fail 'gtk-update-icon-cache' '${lib.getExe' gtk4 "gtk4-update-icon-cache"}'
+Thanks for contributing to the documentation.
 
-Nice catch! It used to be part of `make install` so it was necessary before.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
