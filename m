@@ -1,22 +1,55 @@
-From: "ChanningHe" <ChanningHe@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] komodo: 2.3.4 -> 2.4.0, nixos/komodo-periphery: remove passkeyFiles
-Date: Tue, 15 Dec 2026 04:43:00 +0000
-Message-ID: <602619.rc4924376342@nixpkgs.nixlore.dev>
-In-Reply-To: <602619.rc4924052326@nixpkgs.nixlore.dev>
-References: <602619@nixpkgs.nixlore.dev> <602619.rc4924052326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdfium: 8110 -> 8218
+Date: Tue, 15 Dec 2026 04:43:31 +0000
+Message-ID: <602631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602619#discussion_r4924376342
-X-GitHub-Login: ChanningHe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602631
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-> @@ -40,6 +40,8 @@
->  
->  - `shellhub-agent` was updated to 0.32.0. The agent now refuses a plain `http://` value for [](#opt-services.shellhub-agent.server) on a host that is not loopback. To keep a plain HTTP server, set `systemd.services.shellhub-agent.environment.SHELLHUB_ALLOW_INSECURE_SERVER = "true"`. SFTP for accounts with a restricted shell (for example `nologin` or `git-shell`) now needs `SHELLHUB_SFTP_ALLOW_RESTRICTED_SHELLS = "true"` in the same place.
->  
-> +- `komodo` is now 2.4.0. Komodo 2.4.0 removes Periphery passkey authentication, and `services.komodo-periphery.passkeyFiles` no longer has any effect. Configure `services.komodo-periphery.auth.corePublicKeys` instead. On first start, Core encrypts the data it stores in its database, and Core and Periphery add a post-quantum key to their private key files. Komodo 2.3 cannot read either change. Back up the database and the private key files before upgrading. To roll back to Komodo 2.3, restore both backups. See the [upstream release notes](https://github.com/moghtech/komodo/releases/tag/v2.4.0) for all breaking changes.
+PDFium now requires Rust at configure time and defaults to the Rust PNG
+codec. Build the codec as a static library with nixpkgs' Rust standard
+library.
 
-Thanks for the review! I originally planned to split the module and package updates into separate PRs, but bundling them together makes more sense. I've pushed the updates—PTAL!
+Use LLD on Linux to simplify the build.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602631
+base-commit: 5ba3ffc2b75f7fcc4a31b0ef563fe08363bf3cd3
