@@ -1,15 +1,17 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextpnr-openxc7: init at 1.0.0
-Date: Tue, 15 Dec 2026 15:29:52 +0000
-Message-ID: <602435.c7740168205@nixpkgs.nixlore.dev>
-In-Reply-To: <602435@nixpkgs.nixlore.dev>
-References: <602435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] c-blosc2: 3.5.0 -> 3.9.2, python3Packages.blosc2: 4.14.1 -> 4.17.0
+Date: Tue, 15 Dec 2026 15:30:22 +0000
+Message-ID: <591727.c7740184954@nixpkgs.nixlore.dev>
+In-Reply-To: <591727@nixpkgs.nixlore.dev>
+References: <591727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602435#issuecomment-7740168205
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591727#issuecomment-7740184954
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-suggestion(blocking): eval is failing on [x86_64-linux](https://github.com/NixOS/nixpkgs/actions/runs/49571428028/job/152638050393), [aarch64-linux](https://github.com/NixOS/nixpkgs/actions/runs/49571428028/job/152638050423), and [aarch64-darwin](https://github.com/NixOS/nixpkgs/actions/runs/49571428028/job/152638050472), the logs name the failing line, see [CI failed or got stuck on my PR](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#ci-failed-or-got-stuck-on-my-pr-what-do-i-do) for what to do next
+> The patch is obsolete, please have the file removed.
+
+Thanks. Instead of doing that, I just removed the commit that added the patch. The nixpkgs-review report that is about to be published was started when the PR was in the previous state with the patch file included, but that shouldn't matter.
