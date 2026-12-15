@@ -1,216 +1,43 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rusty-teams: init at 0.10.0
-Date: Tue, 15 Dec 2026 09:07:24 +0000
-Message-ID: <602699.patch.9004e380d5bd@nixpkgs.nixlore.dev>
-In-Reply-To: <602699@nixpkgs.nixlore.dev>
-References: <602699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] macdylibbundler: 1.0.4 -> 1.0.5, limit platforms to darwin
+Date: Tue, 15 Dec 2026 20:20:57 +0000
+Message-ID: <602932.c7748603868@nixpkgs.nixlore.dev>
+In-Reply-To: <602932@nixpkgs.nixlore.dev>
+References: <602932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602699/commits/9004e380d5bd3e36816e820d5d8eb716b935d6df
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602932#issuecomment-7748603868
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rusty-teams/package.nix | 191 ++++++++++++++++++++++++
- 1 file changed, 191 insertions(+)
- create mode 100644 pkgs/by-name/ru/rusty-teams/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rusty-teams/package.nix b/pkgs/by-name/ru/rusty-teams/package.nix
-new file mode 100644
-index 000000000000..4c94ffd583ba
---- /dev/null
-+++ b/pkgs/by-name/ru/rusty-teams/package.nix
-@@ -0,0 +1,191 @@
-+{
-+  lib,
-+  clangStdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  fetchzip,
-+  makeBinaryWrapper,
-+  pkg-config,
-+  alsa-lib,
-+  aws-lc,
-+  fontconfig,
-+  freetype,
-+  glib,
-+  libGL,
-+  libdrm,
-+  libgbm,
-+  libpulseaudio,
-+  libva,
-+  libx11,
-+  libxcb,
-+  libxcomposite,
-+  libxdamage,
-+  libxext,
-+  libxfixes,
-+  libxkbcommon,
-+  libxrandr,
-+  mpv-unwrapped,
-+  pipewire,
-+  sqlite,
-+  vulkan-loader,
-+  wayland,
-+  nix-update-script,
-+}:
-+
-+let
-+  # TODO: Switch back to nixpkgs' `livekit-libwebrtc` once
-+  # it is updated to WebRTC >= M144. That will
-+  # allow dropping these prebuilt archives, `sourceTypes.binaryNativeCode`, and the
-+  # `clangStdenv` / `CC_<target>` / `CXX_<target>` override.
-+  webrtcTag = "webrtc-89d790b";
-+
-+  libwebrtcSources = {
-+    x86_64-linux = {
-+      arch = "x64";
-+      hash = "sha256-qsjhLygyCqIJrk0PMxoP2aoUdd3DPvtFtYrlIOBLpx0=";
-+    };
-+    aarch64-linux = {
-+      arch = "arm64";
-+      hash = "sha256-NhYjT6W7Ae1VbrX3il2skUwr4u0MfXzJFf5CKloSI0M=";
-+    };
-+  };
-+
-+  libwebrtcSource =
-+    libwebrtcSources.${clangStdenv.hostPlatform.system}
-+      or (throw "Unsupported system: ${clangStdenv.hostPlatform.system}");
-+
-+  libwebrtc = fetchzip {
-+    url = "https://github.com/livekit/rust-sdks/releases/download/${webrtcTag}/webrtc-linux-${libwebrtcSource.arch}-release.zip";
-+    inherit (libwebrtcSource) hash;
-+  };
-+
-+  # Loaded via dlopen at runtime (windowing, WebRTC capture/audio/VA-API, libmpv video playback)
-+  runtimeLibraries = [
-+    alsa-lib
-+    fontconfig
-+    glib
-+    libGL
-+    libdrm
-+    libgbm
-+    libpulseaudio
-+    libva
-+    libx11
-+    libxcb
-+    libxcomposite
-+    libxdamage
-+    libxext
-+    libxfixes
-+    libxkbcommon
-+    libxrandr
-+    mpv-unwrapped
-+    pipewire
-+    vulkan-loader
-+    wayland
-+  ];
-+in
-+(rustPlatform.buildRustPackage.override { stdenv = clangStdenv; }) (finalAttrs: {
-+  pname = "rusty-teams";
-+  version = "0.10.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "danieldaeschle";
-+    repo = "rusty-teams";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Vu/L+JykMsbY4VYpntXjMHi393vW5qBr/5eDiXGE5CM=";
-+  };
-+
-+  cargoHash = "sha256-ai4Kp7w4wwUJaVQjdyRUDz7gv0KbRFfurU1sUybAgB4=";
-+
-+  postPatch = ''
-+    # Upstream hardcodes clang + mold in .cargo/config.toml, conflicting with nixpkgs' stdenv
-+    rm .cargo/config.toml
-+  '';
-+
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+    pkg-config
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+    freetype
-+    sqlite
-+  ]
-+  ++ runtimeLibraries;
-+
-+  cargoBuildFlags = [
-+    "-p"
-+    "app"
-+  ];
-+
-+  cargoTestFlags = [
-+    "-p"
-+    "app"
-+  ];
-+
-+  # GPUI debug_bounds selectors are disabled in release builds (cfg!(debug_assertions)),
-+  # so UI layout tests that query debug_bounds fail when checkType = "release".
-+  checkFlags = [
-+    "--skip=agents::agents_panel::tests::the_empty_state_wraps_in_a_narrow_panel"
-+    "--skip=layout_guard::frames::"
-+    "--skip=views::activity_panel::tests::row_sliding_under_a_resting_mouse_draws"
-+    "--skip=views::adaptive_card::picture_layout_tests::"
-+    "--skip=views::composer::tests::keys::ctrl_a_highlights_a_table_like_selected_text"
-+    "--skip=views::composer::tests::keys::the_language_picker_in_the_header_sets_the_whole_code_block"
-+    "--skip=views::popup_tooltip_tests::"
-+    "--skip=views::title_bar::tests::title_bar_controls_stay_out_of_the_caption"
-+  ];
-+
-+  env =
-+    let
-+      ccTarget = builtins.replaceStrings [ "-" ] [ "_" ] clangStdenv.hostPlatform.rust.rustcTarget;
-+    in
-+    {
-+      LK_CUSTOM_WEBRTC = libwebrtc;
-+      # The prebuilt libwebrtc archive uses Chromium's hermetic libc++, which requires clang >= 21.
-+      # cargoBuildHook exports HOST_CXX/CXX_<UPPER_TARGET> from the default gcc stdenv; cc-rs
-+      # gives higher precedence to lowercase target-qualified CC_<target>/CXX_<target>.
-+      "CC_${ccTarget}" = "${clangStdenv.cc}/bin/clang";
-+      "CXX_${ccTarget}" = "${clangStdenv.cc}/bin/clang++";
-+    };
-+
-+  postInstall = ''
-+    install -Dm644 packaging/linux/rusty-teams.desktop -t $out/share/applications
-+    mkdir -p $out/share/icons $out/share/metainfo
-+    cp -r packaging/linux/hicolor $out/share/icons/
-+    substitute packaging/linux/rusty-teams.metainfo.xml.in \
-+      $out/share/metainfo/io.github.danieldaeschle.RustyTeams.metainfo.xml \
-+      --replace-fail '@VERSION@' "${finalAttrs.version}" \
-+      --replace-fail ' date="@DATE@"' ""
-+  '';
-+
-+  postFixup = ''
-+    patchelf --add-rpath ${lib.makeLibraryPath runtimeLibraries} $out/bin/teams
-+    # Work around upstream's hide_system_color_emoji() replacing FONTCONFIG_FILE with a
-+    # dirs-only config scanned from XDG_DATA_DIRS/HOME, which drops NixOS's /etc/fonts/conf.d
-+    # system font directories and causes GPUI to panic when resolving fonts.
-+    wrapProgram $out/bin/teams \
-+      --set-default FONTCONFIG_FILE "${fontconfig.out}/etc/fonts/fonts.conf"
-+  '';
-+
-+  passthru = {
-+    inherit libwebrtc;
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Fast, native Microsoft Teams chat client";
-+    homepage = "https://github.com/danieldaeschle/rusty-teams";
-+    changelog = "https://github.com/danieldaeschle/rusty-teams/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "teams";
-+    platforms = builtins.attrNames libwebrtcSources;
-+    sourceProvenance = with lib.sourceTypes; [
-+      fromSource
-+      binaryNativeCode
-+    ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 602932`
+Commit: [`ac70a016de01a6987c31f7861935a49d9c349679`](https://github.com/NixOS/nixpkgs/commit/ac70a016de01a6987c31f7861935a49d9c349679) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac70a016de01a6987c31f7861935a49d9c349679..pull/602932/head))
+Merge: [`002f6dc2c776d7a62ffedbc784d0423147b149fe`](https://github.com/NixOS/nixpkgs/commit/002f6dc2c776d7a62ffedbc784d0423147b149fe)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/49635794085/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- freedv
+- macdylibbundler
