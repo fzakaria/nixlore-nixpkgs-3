@@ -1,19 +1,25 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresqlPackages.postgis: 3.6.4 -> 3.7.0
-Date: Tue, 15 Dec 2026 14:13:14 +0000
-Message-ID: <601126.r6352299608@nixpkgs.nixlore.dev>
-In-Reply-To: <601126@nixpkgs.nixlore.dev>
-References: <601126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ceph: add riscv64-linux support
+Date: Tue, 15 Dec 2026 14:13:46 +0000
+Message-ID: <560645.rc4930779331@nixpkgs.nixlore.dev>
+In-Reply-To: <560645.rc4195758064@nixpkgs.nixlore.dev>
+References: <560645@nixpkgs.nixlore.dev> <560645.rc4195758064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601126#pullrequestreview-6352299608
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560645#discussion_r4930779331
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+> @@ -138,6 +138,10 @@ buildPythonPackage (finalAttrs: {
+>      # RuntimeWarning: divide by zero encountered in det
+>      "test_array_notimpl_function_dask"
+>    ]
+> +  ++ lib.optionals stdenv.hostPlatform.isRiscV64 [
+> +    # RuntimeWarning: invalid value encountered in floor
+> +    "test_pandas_timestamp_overflow_pyarrow"
+> +  ]
 
-Some questions and little nits, but nothing preventing this to move forward in my opinion. Thanks!
-
-Reviewed-by: autra <autra@users.noreply.github.com>
+Any news on this?
