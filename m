@@ -1,41 +1,20 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] macdylibbundler: 1.0.4 -> 1.0.5
-Date: Tue, 15 Dec 2026 20:08:11 +0000
-Message-ID: <602932.patch.ac70a016de01@nixpkgs.nixlore.dev>
-In-Reply-To: <602932@nixpkgs.nixlore.dev>
-References: <602932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgit2: 1.9.7 -> 1.9.8
+Date: Tue, 15 Dec 2026 20:04:40 +0000
+Message-ID: <602870.r6359189140@nixpkgs.nixlore.dev>
+In-Reply-To: <602870@nixpkgs.nixlore.dev>
+References: <602870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602932/commits/ac70a016de01a6987c31f7861935a49d9c349679
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602870#pullrequestreview-6359189140
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215200440.HlmS4OhLLq-UhpVqf3hcpRqkwo2hkyXeRaCSzkCZ4Ew@z>
 
-Diff: https://github.com/auriamg/macdylibbundler/compare/1.0.4...1.0.5
+Approved.
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/ma/macdylibbundler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+seems fine. skimming the diff, no apparent breaking changes. changelog looks good, lots of security things. rebased onto staging-next (since the head of this pr is missing some changes that were on staging), built `libgit2` on all three major platforms and `libgit2.tests` on x86_64-linux just fine.
 
-diff --git a/pkgs/by-name/ma/macdylibbundler/package.nix b/pkgs/by-name/ma/macdylibbundler/package.nix
-index 803e13504c08..bfeaef9a6bbc 100644
---- a/pkgs/by-name/ma/macdylibbundler/package.nix
-+++ b/pkgs/by-name/ma/macdylibbundler/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "macdylibbundler";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "auriamg";
-     repo = "macdylibbundler";
-     rev = version;
--    sha256 = "0j4ij48jf5izgymzxxaakf6vc50w9q0761yir6nfj1n6qlnrlidf";
-+    hash = "sha256-bVNrgJlEHeF7XwOwg8DlOvSzn6m6dw9us8CSOJr/Ivc=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
