@@ -1,54 +1,40 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "dfjay" <dfjay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] libmemcached: add {cmake,pkg}ConfigModules and tests
-Date: Sun, 27 Dec 2026 10:34:18 +0000
-Message-ID: <607988.patch.c62d4ab8cbc8@nixpkgs.nixlore.dev>
-In-Reply-To: <607988@nixpkgs.nixlore.dev>
-References: <607988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-compose-language-service: 0.2.0 -> 1.0.0
+Date: Tue, 15 Dec 2026 21:56:12 +0000
+Message-ID: <602971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607988/commits/c62d4ab8cbc80901233cbc89a7aa47d19edac8cc
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602971
+X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215215612.IDe1C73Qb63K_cw3r-D-ZEJ5Bett2JqtHEjzRWaEwTE@z>
+
+Upstream has archived [microsoft/compose-language-service](https://github.com/microsoft/compose-language-service) and moved development to the [microsoft/vscode-containers](https://github.com/microsoft/vscode-containers/tree/main/packages/compose-language-service) monorepo
+
+[Changelog](https://github.com/microsoft/vscode-containers/blob/microsoft-compose-language-service-v1.0.0/packages/compose-language-service/CHANGELOG.md)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 ---
- pkgs/by-name/li/libmemcached/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/pkgs/by-name/li/libmemcached/package.nix b/pkgs/by-name/li/libmemcached/package.nix
-index f38d2e938a88..23d2f39d2cf6 100644
---- a/pkgs/by-name/li/libmemcached/package.nix
-+++ b/pkgs/by-name/li/libmemcached/package.nix
-@@ -10,6 +10,7 @@
-   libevent,
-   ctestCheckHook,
-   memcached,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -60,6 +61,15 @@ stdenv.mkDerivation (finalAttrs: {
-     "memcached_regression_lp583031"
-   ];
- 
-+  passthru.tests = {
-+    pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+    cmake-config = testers.hasCmakeConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+  };
-+
-   __structuredAttrs = true;
- 
-   meta = {
-@@ -68,5 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Open source C/C++ client library and tools for the memcached server";
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    pkgConfigModules = [ "libmemcached" ];
-+    cmakeConfigModules = [ "libmemcached" ];
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/602971
+base-commit: 180f566fb9c0e90614ab5d85fb0b1270267b9dfa
