@@ -1,15 +1,27 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffyml: 1.8.3 -> 1.8.5
-Date: Tue, 15 Dec 2026 03:28:15 +0000
-Message-ID: <601902.merged.1797305295@nixpkgs.nixlore.dev>
-In-Reply-To: <601902@nixpkgs.nixlore.dev>
-References: <601902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s3fs: 1.97 -> 1.98
+Date: Tue, 15 Dec 2026 03:29:16 +0000
+Message-ID: <601742.c7722339962@nixpkgs.nixlore.dev>
+In-Reply-To: <601742@nixpkgs.nixlore.dev>
+References: <601742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601902
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601742#issuecomment-7722339962
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9a1d83b6f19b04e4dc8435f1a1610b6318b2cc3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601742`
+Commit: `e0f411aec54feff29007fe7dbcbbd4b7683f51e1`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- s3fs
