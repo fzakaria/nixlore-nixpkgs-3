@@ -1,47 +1,28 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "0xAdk" <0xAdk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] circuit-artist: 1.0.5-unstable-2026-07-07 -> 1.0.5-unstable-2026-12-16, add darwin support
-Date: Tue, 15 Dec 2026 12:51:19 +0000
-Message-ID: <602756.c7735527137@nixpkgs.nixlore.dev>
-In-Reply-To: <602756@nixpkgs.nixlore.dev>
-References: <602756@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 13:54:44 +0000
+Message-ID: <602756.rc4930506304@nixpkgs.nixlore.dev>
+In-Reply-To: <602756.patch.7a1c5f402e4b@nixpkgs.nixlore.dev>
+References: <602756@nixpkgs.nixlore.dev> <602756.patch.7a1c5f402e4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602756#issuecomment-7735527137
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602756#discussion_r4930506304
+X-GitHub-Login: 0xAdk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215125119.YqoJUwATyNNcKVY0U9hfQRB9KMsdWJjx-ZcfcoeF0I0@z>
+Message-ID: <20261215135444.nX8JcIgCYKyiqZkUkrAgfrL8WLc9Kr95cqgX6eODnC0@z>
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ci/circuit-artist/package.nix b/pkgs/by-name/ci/circuit-artist/package.nix
+> @@ -6,60 +6,94 @@
+> [...]
+> +  postFixup = ''
+> +    wrapProgram ${
+> +      if stdenv.hostPlatform.isDarwin then
+> +        ''"$out/Applications/Circuit Artist.app/Contents/MacOS/ca"''
+> +      else
+> +        ''"$out/bin/circuit-artist"''
+> +    } \
+> +      "''${gappsWrapperArgs[@]}" \
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
-
-Command: `nixpkgs-review pr 602756`
-Commit: [`00d5c175978f0adbed78e6f81ad52b139e557127`](https://github.com/NixOS/nixpkgs/commit/00d5c175978f0adbed78e6f81ad52b139e557127) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/00d5c175978f0adbed78e6f81ad52b139e557127..pull/602756/head))
-Merge: [`433bff74eafbfa15643754a53be0f973c113adad`](https://github.com/NixOS/nixpkgs/commit/433bff74eafbfa15643754a53be0f973c113adad)
-
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/49542789730/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- circuit-artist
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- circuit-artist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- circuit-artist
+This is a bit messy. I think it would be better to split this into two separate `wrapProgram` calls. Also, am I correct that `gappsWrapperArgs` isn't actually used when building on darwin?
