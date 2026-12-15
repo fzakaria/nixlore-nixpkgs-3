@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcre2: 10.49 -> 10.50
-Date: Tue, 15 Dec 2026 11:57:00 +0000
-Message-ID: <602740.patch.725141ee83f3@nixpkgs.nixlore.dev>
-In-Reply-To: <602740@nixpkgs.nixlore.dev>
-References: <602740@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_syncthingtray:_2.1.7_=E2=86=92_2.1.10?=
+Date: Tue, 15 Dec 2026 11:57:10 +0000
+Message-ID: <601889.c7734054840@nixpkgs.nixlore.dev>
+In-Reply-To: <601889@nixpkgs.nixlore.dev>
+References: <601889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602740/commits/725141ee83f3262a3015c5a558e33bdae9792451
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601889#issuecomment-7734054840
+X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pc/pcre2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+this one looks larger than #601875 that was replaced by this.
 
-diff --git a/pkgs/by-name/pc/pcre2/package.nix b/pkgs/by-name/pc/pcre2/package.nix
-index 084cf6589734..5e87a95f4bf0 100644
---- a/pkgs/by-name/pc/pcre2/package.nix
-+++ b/pkgs/by-name/pc/pcre2/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pcre2";
--  version = "10.49";
-+  version = "10.50";
- 
-   src = fetchurl {
-     url = "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-${finalAttrs.version}/pcre2-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-U8FW4bpBaiDajmU5XaoTLaDYDnaRBCTKyj/Nrngx04Q=";
-+    hash = "sha256-f6sYTRfY8k9S3rTrN4KvdIRUGRPLx1KVxdKSsc+eGh0=";
-   };
- 
-   __structuredAttrs = true;
+can this one still be backported to fix #599673 on NixOS 26.11?
