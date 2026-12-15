@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] tesseract5: 5.5.4 -> 5.5.5
-Date: Tue, 15 Dec 2026 00:09:54 +0000
-Message-ID: <602579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tesseract5: 5.5.4 -> 5.5.5
+Date: Tue, 15 Dec 2026 00:09:55 +0000
+Message-ID: <602579.patch.0d7fc7426084@nixpkgs.nixlore.dev>
+In-Reply-To: <602579@nixpkgs.nixlore.dev>
+References: <602579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602579/commits/0d7fc7426084effd89a24e45c5bb8b3916b5446b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #594586.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 30372d44a5cbfa1d9576f13d45ff4c37d890edaa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602579
-base-commit: 3f9ec99a1672dd599da63f1d7ec99860254e157a
+ pkgs/applications/graphics/tesseract/tesseract5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/tesseract/tesseract5.nix b/pkgs/applications/graphics/tesseract/tesseract5.nix
+index 54006c1d55b3..30bc221c40a2 100644
+--- a/pkgs/applications/graphics/tesseract/tesseract5.nix
++++ b/pkgs/applications/graphics/tesseract/tesseract5.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tesseract";
+-  version = "5.5.4";
++  version = "5.5.5";
+ 
+   src = fetchFromGitHub {
+     owner = "tesseract-ocr";
+     repo = "tesseract";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-ZeQD4jipvKiiqgG3p9KWjl1QbTP0IEv8VMU1jVtBwA8=";
++    sha256 = "sha256-eK+BDUcwEay7Irev35Byl3YdDuGoYbyRHTe3hulT0H8=";
+   };
+ 
+   enableParallelBuilding = true;
