@@ -1,23 +1,23 @@
 From: "appsforartists" <appsforartists@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sure: 0.7.5-hotfix.2 -> 2026.12.9
-Date: Tue, 15 Dec 2026 06:00:25 +0000
-Message-ID: <602645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 19.5.10 -> 19.6.4
+Date: Tue, 15 Dec 2026 06:05:07 +0000
+Message-ID: <602647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602647
 X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215060025.LsZLThnfNoruBybMc7fX8EaVRl-cn0PQGiDhPTRgrB4@z>
 
 The presence of a Gemfile with a CVE can trigger automated security scanners, causing local copies of nixpkgs to alarm.
 
 Bumping to a version that clears the CVE.
 
-CVE-2026-126186 (GHSA-v924-7rp8-4mxh), CVE-2026-66066 (`activestorage` 8.1.3.1 -> 8.1.4.1)
+CVE-2026-126186 (GHSA-v924-7rp8-4mxh), CVE-2026-66066 (`activestorage` 7.2.3.1 -> 8.0.5.2)
+Sibling updates: `gitaly`, `gitlab-workhorse`, `gitlab-pages`, `gitlab-kas` -> `19.6.4`; `gitlab-shell` -> `14.61.0`; `gitlab-elasticsearch-indexer` -> `5.15.0`
 
-Changelog: https://github.com/we-promise/sure/releases/tag/v2026.12.9
+Changelog: https://gitlab.com/gitlab-org/gitlab/-/blob/v19.6.4-ee/CHANGELOG.md
 Assisted-by: Google Gemini 4
 
 ## Things done
@@ -25,13 +25,13 @@ Assisted-by: Google Gemini 4
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [x] x86_64-linux (`nix-build -A gitlab -A gitaly -A gitlab-workhorse -A gitlab-shell -A gitlab-pages -A gitlab-kas -A gitlab-elasticsearch-indexer`; `nix-instantiate` for `gitlab-ee`)
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (`./result/bin/rails --version` -> `Rails 8.1.4.1`; `Calver.new(File.read(".sure-version").strip).to_release_tag` -> `v2026.12.9`)
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`. (`nix-instantiate -A nixosTests.gitlab`; host lacks `/dev/kvm`)
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -55,5 +55,5 @@ Assisted-by: Google Gemini 4
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602645
+GitHub: https://github.com/NixOS/nixpkgs/pull/602647
 base-commit: da083e86715790bb8dee6daf0bb7330f803afde2
