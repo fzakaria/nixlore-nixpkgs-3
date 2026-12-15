@@ -1,59 +1,55 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faugus-launcher: 2.6.4 -> 2.6.5
-Date: Tue, 15 Dec 2026 22:23:18 +0000
-Message-ID: <602978.patch.1ad98e35350e@nixpkgs.nixlore.dev>
-In-Reply-To: <602978@nixpkgs.nixlore.dev>
-References: <602978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] lixPackageSets: remove conditionals for versions no longer in nixpkgs
+Date: Tue, 15 Dec 2026 22:23:33 +0000
+Message-ID: <602979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602978/commits/1ad98e35350e8129784d137f6b8596658f1249d1
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602979
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Faugus/faugus-launcher/compare/2.6.4...2.6.5
+the lix packaging code has a *ton* of handling for old versions that are no longer relevant to nixpkgs. this is a bit of cleanup to drop a bunch of those conditionals and handling where they're no longer particularly relevant. as far as we are aware, this should change no behavior, but it does cause rebuilds in some places where avoiding them would've just led to less-readable code.
 
-Changelog: https://github.com/Faugus/faugus-launcher/releases/tag/2.6.5
+the first N-2 commits are all broken up w.r.t. each conditional, such that each commit deals with one kind of conditional, and may include jumping across files. the last two "drop trivial conditionals" commits just knock out assorted ad-hoc `versionAtLeast`/`versionOlder` that should be easy to verify in isolation.
+
+feel free to nitpick or ask us to drop any change here; it's all very stylistic in nature and we're happy to make any adjustments. mostly we just found that dropping this old code made it easier for *us* to read this packaging code, but the maintainers being able to, well, maintain it is certainly higher priority.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/fa/faugus-launcher/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fa/faugus-launcher/package.nix b/pkgs/by-name/fa/faugus-launcher/package.nix
-index 64da0cda76f0..967367d3e1ad 100644
---- a/pkgs/by-name/fa/faugus-launcher/package.nix
-+++ b/pkgs/by-name/fa/faugus-launcher/package.nix
-@@ -7,6 +7,7 @@
-   glib-networking,
-   gnugrep,
-   gobject-introspection,
-+  gogdl,
-   gst_all_1,
-   icoextract,
-   legendary-gl,
-@@ -29,13 +30,13 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "faugus-launcher";
--  version = "2.6.4";
-+  version = "2.6.5";
- 
-   src = fetchFromGitHub {
-     owner = "Faugus";
-     repo = "faugus-launcher";
-     tag = finalAttrs.version;
--    hash = "sha256-3f62pHgV1rVjQs5fldXgAFg2I46Y1lMtlACh2v/MXEU=";
-+    hash = "sha256-KBe8JXKuhn5jMlKEDnZgvWcZXdnxgx2k+pIwcDdQDRw=";
-   };
- 
-   postPatch = ''
-@@ -44,7 +45,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-     substituteInPlace faugus/path_manager.py \
-       --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'" \
--      --replace-fail "PathManager.user_data('faugus-launcher/legendary')" "'${lib.getExe legendary-gl}'"
-+      --replace-fail "PathManager.user_data('faugus-launcher/legendary')" "'${lib.getExe legendary-gl}'" \
-+      --replace-fail "PathManager.user_data('faugus-launcher/gogdl')" "'${lib.getExe gogdl}'"
-   ''
-   + lib.optionalString lsfgSupport ''
-     substituteInPlace faugus/path_manager.py \
+GitHub: https://github.com/NixOS/nixpkgs/pull/602979
+base-commit: 0c903b320ec5a9fd16303b897e7a0b92a6b36ffd
