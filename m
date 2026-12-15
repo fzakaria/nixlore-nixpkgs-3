@@ -1,28 +1,24 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nori, nori-cli: init at 1.3.5
-Date: Tue, 15 Dec 2026 21:30:00 +0000
-Message-ID: <585652.rc4937101487@nixpkgs.nixlore.dev>
-In-Reply-To: <585652.patch.29339a31c3a9@nixpkgs.nixlore.dev>
-References: <585652@nixpkgs.nixlore.dev> <585652.patch.29339a31c3a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] texlyre: 0.14.1 -> 0.15.0
+Date: Tue, 15 Dec 2026 21:31:15 +0000
+Message-ID: <602963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#discussion_r4937101487
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602963
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nori/package.nix b/pkgs/by-name/no/nori/package.nix
-> @@ -0,0 +1,157 @@
-> [...]
-> +    description = "Desktop music player for Navidrome, Subsonic, YouTube Music, SoundCloud and local files";
-> +    homepage = "https://norifm.com";
-> +    changelog = "https://github.com/norifm/nori/blob/v${common.version}/CHANGELOG.md";
-> +    license = lib.licenses.agpl3Plus;
-> +    maintainers = with lib.maintainers; [ juanqp07 ];
-> +    mainProgram = "nori";
-> +    platforms = [ "x86_64-linux" ];
-> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+Bot-based backport to `release-26.11`, triggered by a label in #599692.
 
-I assume this was added for the Skia part that gets pulled in, if thats the case thats fine, but it also need the from source equivalent since the program itself is compiled by the package.
-Making a little comment behind each of these for what they apply to is good practice
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602963
+base-commit: d7d6dfc2185facf338d9caac7bac4180a83a7dbc
