@@ -1,15 +1,27 @@
-From: "stevelr" <stevelr@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extra-container: 1.0.1 -> 1.1.0 (security fix)
-Date: Tue, 15 Dec 2026 03:24:57 +0000
-Message-ID: <602616.c7722259758@nixpkgs.nixlore.dev>
-In-Reply-To: <602616@nixpkgs.nixlore.dev>
-References: <602616@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_labplot:_2.12.1_=E2=86=92_3.0.0?=
+Date: Tue, 15 Dec 2026 03:25:09 +0000
+Message-ID: <601838.c7722263836@nixpkgs.nixlore.dev>
+In-Reply-To: <601838@nixpkgs.nixlore.dev>
+References: <601838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602616#issuecomment-7722259758
-X-GitHub-Login: stevelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601838#issuecomment-7722263836
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closed by accident when I force-pushed to update commit message. Superseded by PR 602624
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601838`
+Commit: `08a7bd40024f357a8ec8321753c198df13e6f193`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- labplot
