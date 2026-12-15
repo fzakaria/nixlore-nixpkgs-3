@@ -1,58 +1,15 @@
-From: "Andrew Field" <27866671+andrew-field@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] init: quill-log 10.1.0
-Date: Tue, 15 Dec 2026 15:57:36 +0000
-Message-ID: <602827.patch.49d6610ca01e@nixpkgs.nixlore.dev>
-In-Reply-To: <602827@nixpkgs.nixlore.dev>
-References: <602827@nixpkgs.nixlore.dev>
+Subject: Re: Feature Request: boot.loader.systemd-boot.mirroredBoots
+Date: Tue, 15 Dec 2026 17:32:32 +0000
+Message-ID: <152155.c7743903453@nixpkgs.nixlore.dev>
+In-Reply-To: <152155@nixpkgs.nixlore.dev>
+References: <152155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602827/commits/49d6610ca01e58e066cd80d1d8d675dfd743d34a
-X-GitHub-Login: andrew-field
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152155#issuecomment-7743903453
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/quill-log_10/package.nix | 33 ++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/qu/quill-log_10/package.nix
-
-diff --git a/pkgs/by-name/qu/quill-log_10/package.nix b/pkgs/by-name/qu/quill-log_10/package.nix
-new file mode 100644
-index 000000000000..282871d71752
---- /dev/null
-+++ b/pkgs/by-name/qu/quill-log_10/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  cmake,
-+  fetchFromGitHub,
-+  lib,
-+  stdenv,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "quill-log_10";
-+  version = "10.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "odygrd";
-+    repo = "quill";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-nCU+7y2ssvV8VDxQ51fjG4d/vsmWRkHpWWoUaXNTQcQ=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  meta = {
-+    homepage = "https://github.com/odygrd/quill";
-+    changelog = "https://github.com/odygrd/quill/blob/master/CHANGELOG.md";
-+    downloadPage = "https://github.com/odygrd/quill";
-+    description = "Asynchronous Low Latency C++17 Logging Library";
-+    platforms = lib.platforms.all;
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.andrewfield ];
-+  };
-+})
+So we have mirroredBoots option for grub and lanzaboote. Why should we not also have it for systemd-boot?
