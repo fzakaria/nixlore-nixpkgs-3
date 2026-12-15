@@ -1,72 +1,25 @@
-From: "Florian RICHER" <florian.richer@protonmail.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librechat: 0.8.8 -> 0.8.9
-Date: Tue, 15 Dec 2026 09:30:37 +0000
-Message-ID: <602706.patch.46d4f767b2ae@nixpkgs.nixlore.dev>
-In-Reply-To: <602706@nixpkgs.nixlore.dev>
-References: <602706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.postgis: 3.6.4 -> 3.7.0
+Date: Tue, 15 Dec 2026 09:24:22 +0000
+Message-ID: <601126.rc4926953426@nixpkgs.nixlore.dev>
+In-Reply-To: <601126.patch.1ee111f67d96@nixpkgs.nixlore.dev>
+References: <601126@nixpkgs.nixlore.dev> <601126.patch.1ee111f67d96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602706/commits/46d4f767b2ae01c9b753587bd81ae32bbceff1ef
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601126#discussion_r4926953426
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix https://nixpkgs-update-logs.nixos.org/librechat/2026-12-10.log
----
- pkgs/by-name/li/librechat/0001-npm-pack.patch | 5 +++--
- pkgs/by-name/li/librechat/package.nix         | 6 +++---
- 2 files changed, 6 insertions(+), 5 deletions(-)
+> diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+> @@ -19,6 +19,12 @@
+>    It drops the configuration wizard, renames the per-second hook `on-<cycle>-running` to `on-<cycle>-tick`, and changes the JSON-RPC wire, so a running server must be restarted after upgrading.
+>    See the [release notes](https://github.com/pimalaya/comodoro/releases/tag/v3.0.0) and the [migration guide](https://github.com/pimalaya/comodoro/blob/v3.0.0/MIGRATION.md).
+> 
+> +- `postgresqlPackages.postgis` has been updated from 3.6.4 to [3.7.0](https://postgis.net/2026/10/PostGIS-3.7.0/).
+> +  PostGIS no longer bundles `address_standardizer`, `address_standardizer_data_us` or `postgis_tiger_geocoder`.
+> +  If your databases use these extensions, install them separately before upgrading.
+> +  Topology building functions now treat a tolerance of `0` as zero.
 
-diff --git a/pkgs/by-name/li/librechat/0001-npm-pack.patch b/pkgs/by-name/li/librechat/0001-npm-pack.patch
-index 3bb147622d70..89b4de56e5fb 100644
---- a/pkgs/by-name/li/librechat/0001-npm-pack.patch
-+++ b/pkgs/by-name/li/librechat/0001-npm-pack.patch
-@@ -2,7 +2,7 @@ diff --git a/package.json b/package.json
- index 2131951..91e4846 100644
- --- a/package.json
- +++ b/package.json
--@@ -114,5 +114,13 @@
-+@@ -114,5 +114,14 @@
-        "admin/",
-        "packages/"
-      ]
-@@ -10,7 +10,8 @@ index 2131951..91e4846 100644
- +  "files": [
- +    "api",
- +    "client/dist",
--+    "packages"
-++    "packages",
-++    "vendor/code"
- +  ],
- +  "bin": {
- +    "librechat-server": "api/server/index.js"
-diff --git a/pkgs/by-name/li/librechat/package.nix b/pkgs/by-name/li/librechat/package.nix
-index 85cdc474f651..45081dff0b2e 100644
---- a/pkgs/by-name/li/librechat/package.nix
-+++ b/pkgs/by-name/li/librechat/package.nix
-@@ -11,13 +11,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "librechat";
--  version = "0.8.8";
-+  version = "0.8.9";
- 
-   src = fetchFromGitHub {
-     owner = "LibreChat-AI";
-     repo = "LibreChat";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-y3qxc7RgxLWBodK8KXSMh4ZI0qjkbj/b+8xutsbuEjs=";
-+    hash = "sha256-39Q7q5cUwM991aF7ZAiydlYkbhH5x6pJxsPo9Be3Qwk=";
-   };
- 
-   patches = [
-@@ -34,7 +34,7 @@ buildNpmPackage (finalAttrs: {
-   ];
- 
-   npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-OZFR/tYVxIw9LrHnBNTakB5LLS9oTm1/wzEXSHTs5ls=";
-+  npmDepsHash = "sha256-Xc/XLe5H0LGjKCNVviJsPcylPZpyj4a2kMyBCgQFXCI=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Not sure this topology function change belongs to nixos release note. It's not a system-related issue.
