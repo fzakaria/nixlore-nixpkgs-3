@@ -1,58 +1,77 @@
-From: "stevelr" <stevelr@users.noreply.github.com>
+From: "stevelr" <stevelr.git@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] extra-container: 1.0.1 -> 1.1.0 (security fix)
-Date: Tue, 15 Dec 2026 03:23:08 +0000
-Message-ID: <602624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] extra-container: 1.0.1 -> 1.1.0
+Date: Tue, 15 Dec 2026 03:23:09 +0000
+Message-ID: <602624.patch.ef89b4103cff@nixpkgs.nixlore.dev>
+In-Reply-To: <602624@nixpkgs.nixlore.dev>
+References: <602624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602624/commits/ef89b4103cfff6dfcb1c3eeea49e237951348611
 X-GitHub-Login: stevelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215032308.GIKgs1jI-ddQWmizU_rOrV22w2Rc9E-u1rLi_SxZ42o@z>
-
-
-[Changelog](https://github.com/extra-container/extra-container/blob/v1.1.0/CHANGELOG.md)
-
-## Security
-
-This release fixes a local privilege escalation that affects containers and their hosts. Please add the `security` label.
-
-From 0.5 through 1.0.1, a container with `extra.enableSSH = true` read its authorized root SSH key from the fixed path `/tmp/extra-container-ssh/key.pub` without checking that file's owner. A local user who created that path before the container is started could log in to the container as root over SSH. Unless the container sets `privateUsers`, root in the container is not isolated from the host, and if the uid on the host is trusted (for example,  in group wheel) the user could effectively become root on the host. Containers created with `--ssh` were not affected.
-
-No CVE or GHSA has been assigned.
-
-## Breaking changes
-
-- The `--ssh` key moved from `/tmp/extra-container-ssh` to `$XDG_RUNTIME_DIR/extra-container/ssh`, or to `/run/extra-container/ssh` if `$XDG_RUNTIME_DIR` is not owned by root. Both are root-owned with mode 700.
-- `extra.enableSSH = true` fails evaluation unless the environment variable `extraContainerSSHPubKey` has a path to a public key file.
-
-## Other changes in this PR
-
-- The flake pins nixos-26.11 instead of nixos-unstable.
-- Improved documentation accuracy and clarity
-- Added `e2fsprogs` to the wrapper's PATH. This is needed to provide `chattr` so `nixos-container destroy` can remove /var/empty directories.
-
-## Backport
-
-nixos-26.11 has v1.0.1, which has the security issue described above. I'd like reviewers' opinions on whether to submit a backport PR for 26.11 that requires a breaking change to fix the security issue.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [X] Package update: when the change is major or breaking.
+Message-ID: <20261215032309.yO-xA3ol_QzqvIaspQA8hj_-A7O_ahLWMKhyHvFA2jk@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602624
-base-commit: 1b81a2f3faccf663bc2d11aeeb5f433aaaeeb4cc
+ nixos/doc/manual/release-notes/rl-2705.section.md |  2 ++
+ pkgs/by-name/ex/extra-container/package.nix       | 15 +++++++++++----
+ 2 files changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 007b6522bfe4..e5c767858f69 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -27,6 +27,8 @@
+ - `bridge-utils` has been removed. Replace calls to the deprecated `brctl` command with `ip` and `bridge` from `iproute2`.
+   For example, use `ip link add name br0 type bridge` instead of `brctl addbr br0`.
+ 
++- `extra-container` fixes a security issue: a local user could get their public key authorized for root SSH login to a container.
++
+ - `runc` was removed from the default runtime list of `podman`. To keep the previous behavior, set `virtualisation.podman.extraRuntimes = [ pkgs.runc ]`.
+ 
+ - `services.prosody.muc.*.roomDefaultPublic` now defaults to `false` instead of `true` to match the upstream Prosody default (`muc_room_default_public`).
+diff --git a/pkgs/by-name/ex/extra-container/package.nix b/pkgs/by-name/ex/extra-container/package.nix
+index b23246d8d7f4..1573a1a3a7b4 100644
+--- a/pkgs/by-name/ex/extra-container/package.nix
++++ b/pkgs/by-name/ex/extra-container/package.nix
+@@ -3,19 +3,20 @@
+   lib,
+   nixos-container,
+   openssh,
++  e2fsprogs,
+   glibcLocales,
+   fetchFromGitHub,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "extra-container";
+-  version = "1.0.1";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "extra-container";
+     repo = "extra-container";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-uzuNW98yVwhG7fFpM0n9kRj38MGb4lgxz70QBcpdQh0=";
++    hash = "sha256-8xehC5x3gbni+JaYGgA6s57ZekZBmM4JQjGikj8cwKo=";
+   };
+ 
+   buildCommand = ''
+@@ -24,8 +25,14 @@ stdenv.mkDerivation (finalAttrs: {
+     share=$out/share/extra-container
+     install $src/eval-config.nix -Dt $share
+ 
+-    # Use existing PATH for systemctl and machinectl
+-    scriptPath="export PATH=${lib.makeBinPath [ openssh ]}:\$PATH"
++    # Use existing PATH for systemctl and machinectl.
++    # e2fsprogs provides chattr, required by `nixos-container destroy`
++    scriptPath="export PATH=${
++      lib.makeBinPath [
++        openssh
++        e2fsprogs
++      ]
++    }:\$PATH"
+ 
+     sed -i "
+       s|evalConfig=.*|evalConfig=$share/eval-config.nix|
