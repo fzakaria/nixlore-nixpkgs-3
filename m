@@ -11,5 +11,12 @@ X-GitHub-Login: deckori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215180107.Qyj5RxqiU-26hakUBFzgxOW2SKP0JixYZJqxGb1gpdk@z>
 
-Setting  `PYTHONPATH="$(python -c 'import site; print(":".join(site.getsitepackages()))')"` fixes the missing modules in textual's python environment
+Setting  
+
+```bash
+PYTHONPATH="$(python -c 'import site; print(":".join(site.getsitepackages()))')"
+```
+
+fixes the missing modules in textual's python environment.
