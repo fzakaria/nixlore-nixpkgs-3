@@ -1,19 +1,37 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgit2: 1.9.7 -> 1.9.8
-Date: Tue, 15 Dec 2026 20:04:40 +0000
-Message-ID: <602870.r6359189140@nixpkgs.nixlore.dev>
-In-Reply-To: <602870@nixpkgs.nixlore.dev>
-References: <602870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] stremio-linux-shell: 1.3.0 -> 1.3.1
+Date: Tue, 15 Dec 2026 20:04:45 +0000
+Message-ID: <602919.c7748153606@nixpkgs.nixlore.dev>
+In-Reply-To: <602919@nixpkgs.nixlore.dev>
+References: <602919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602870#pullrequestreview-6359189140
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602919#issuecomment-7748153606
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result for [#602919](https://github.com/NixOS/nixpkgs/pull/602919)
 
-seems fine. skimming the diff, no apparent breaking changes. changelog looks good, lots of security things. rebased onto `staging-next` (since the head of this pr is missing some changes that were on staging), built `libgit2` on all three major platforms and `libgit2.tests` on x86_64-linux just fine.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+Command: `nixpkgs-review pr 602919`
+Commit: [`a9387082447b4f949349e7c0ea56a1f5fd740e24`](https://github.com/NixOS/nixpkgs/commit/a9387082447b4f949349e7c0ea56a1f5fd740e24) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a9387082447b4f949349e7c0ea56a1f5fd740e24..pull/602919/head))
+Merge: [`a29300b315ca34e01c1475df82000763f47b1cd4`](https://github.com/NixOS/nixpkgs/commit/a29300b315ca34e01c1475df82000763f47b1cd4)
+
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/49631719083/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stremio-linux-shell
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stremio-linux-shell
