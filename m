@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python3Packages.mypy-boto3-fms: 1.44.0 -> 1.45.0
-Date: Tue, 15 Dec 2026 10:10:02 +0000
-Message-ID: <602713.patch.7ce86868cc44@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python3Packages.mypy-boto3-forecast: 1.44.0 -> 1.45.0
+Date: Tue, 15 Dec 2026 10:10:03 +0000
+Message-ID: <602713.patch.c93c0bfae8b8@nixpkgs.nixlore.dev>
 In-Reply-To: <602713@nixpkgs.nixlore.dev>
 References: <602713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602713/commits/7ce86868cc448beec87370801a0de3bb571822dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602713/commits/c93c0bfae8b80cd3902e5042280e717befb6e325
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 2aa486948517..bd55e15bd799 100644
+index bd55e15bd799..bbade6e94f3b 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -539,8 +539,8 @@ in
-       "sha256-HH8F16UX/dgaX0ZPbcJfeoyR6k+gPF2FUseE8FsC2Mg=";
- 
-   mypy-boto3-fms =
--    buildMypyBoto3Package "fms" "1.44.0"
--      "sha256-Lc421qeNx7oncCZ1rauYsOwqnHVLfooNdzu3hZm3xuI=";
-+    buildMypyBoto3Package "fms" "1.45.0"
-+      "sha256-mdyyjrW+xjwldHDObtNOPfZ94WOKnFxtdrKE2YE29ak=";
+@@ -543,8 +543,8 @@ in
+       "sha256-mdyyjrW+xjwldHDObtNOPfZ94WOKnFxtdrKE2YE29ak=";
  
    mypy-boto3-forecast =
-     buildMypyBoto3Package "forecast" "1.44.0"
+-    buildMypyBoto3Package "forecast" "1.44.0"
+-      "sha256-qnBIjfKjwKIJuZq9RlEK2BA1iDtHyMSIwklsxIHIDlo=";
++    buildMypyBoto3Package "forecast" "1.45.0"
++      "sha256-rTBVaSlNB84EdniBhvK0Kri9z31E+vF9a1WxeFNZJpg=";
+ 
+   mypy-boto3-forecastquery =
+     buildMypyBoto3Package "forecastquery" "1.44.0"
