@@ -1,56 +1,36 @@
-From: "andrew-field" <andrew-field@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] init: quill-log_10
-Date: Tue, 15 Dec 2026 15:57:35 +0000
-Message-ID: <602827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ompl: 2.0.2 -> 2.0.3
+Date: Tue, 15 Dec 2026 15:58:45 +0000
+Message-ID: <602804.c7741080541@nixpkgs.nixlore.dev>
+In-Reply-To: <602804@nixpkgs.nixlore.dev>
+References: <602804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602827
-X-GitHub-Login: andrew-field
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602804#issuecomment-7741080541
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215155735.2kH3MFuHvGnCNlba-bAUUcy_RMNXrSRVAenpCuND9Q0@z>
 
-There is already the latest quill-log packaged at version 14 but I'm trying to update the iw4x-launcher package and that does not build with the latest quill-log (v14) but must use version 10.1.0. I hoping therefore that these two versions of the package can live along side each other.
+## :white_check_mark: `nixpkgs-review` result
 
-Please see #599227
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-Home page: https://github.com/odygrd/quill
+Command: `nixpkgs-review pr 602804`
+Commit: [`ac01b3a22a232d23ddb7e0db7d520aa25b4e2d40`](https://github.com/NixOS/nixpkgs/commit/ac01b3a22a232d23ddb7e0db7d520aa25b4e2d40) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac01b3a22a232d23ddb7e0db7d520aa25b4e2d40..pull/602804/head))
+Merge: [`c2b0edff084117e7d75d1fec0b17402bb875c48a`](https://github.com/NixOS/nixpkgs/commit/c2b0edff084117e7d75d1fec0b17402bb875c48a)
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/49581454466/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602827
-base-commit: 7cd98d60280a662ac98d0130c99fce38d04b3ecc
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- ompl
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ompl
