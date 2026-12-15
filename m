@@ -1,58 +1,42 @@
 From: "klea" <klea@iwnp.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zram-generator: Late-bind systemd
-Date: Tue, 15 Dec 2026 12:04:40 +0000
-Message-ID: <602744.patch.01e855a5250a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zram-generator: Use bashNonInteractive
+Date: Tue, 15 Dec 2026 12:04:41 +0000
+Message-ID: <602744.patch.9d3a4d818b8b@nixpkgs.nixlore.dev>
 In-Reply-To: <602744@nixpkgs.nixlore.dev>
 References: <602744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602744/commits/01e855a5250a3df430612b7974a9112d3b9010be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602744/commits/9d3a4d818b8b1ab5cce221a572facecbdcdcc87b
 X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replacing systemd with systemdLibs, and have it use a late-boud systemd
-
-meow: you won't see this.
+Given bash is being used for some kind of non interactive execution, use
+the correct one.
 ---
- pkgs/by-name/zr/zram-generator/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/by-name/zr/zram-generator/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/zr/zram-generator/package.nix b/pkgs/by-name/zr/zram-generator/package.nix
-index 9952bcf85764..2d51cf30e7e2 100644
+index 2d51cf30e7e2..935b5b73fbf1 100644
 --- a/pkgs/by-name/zr/zram-generator/package.nix
 +++ b/pkgs/by-name/zr/zram-generator/package.nix
-@@ -6,7 +6,7 @@
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   rustPlatform,
    pkg-config,
-   bash,
+-  bash,
++  bashNonInteractive,
    ronn,
--  systemd,
-+  systemdLibs,
+   systemdLibs,
    kmod,
-   nixosTests,
- }:
-@@ -31,7 +31,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     substituteInPlace Makefile \
-       --replace-fail 'target/$(BUILDTYPE)' 'target/${stdenv.hostPlatform.rust.rustcTargetSpec}/$(BUILDTYPE)'
+@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
      substituteInPlace src/generator.rs \
--      --replace-fail 'Command::new("systemd-detect-virt")' 'Command::new("${systemd}/bin/systemd-detect-virt")' \
        --replace-fail 'Command::new("modprobe")' 'Command::new("${kmod}/bin/modprobe")'
      substituteInPlace src/config.rs \
-       --replace-fail 'Command::new("/bin/sh")' 'Command::new("${bash}/bin/sh")'
-@@ -43,13 +42,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    systemd
-+    systemdLibs
-   ];
- 
-   preBuild = ''
-     # embedded into the binary at build time
-     # https://github.com/systemd/zram-generator/blob/v1.2.0/Makefile#LL11-L11C56
--    export SYSTEMD_UTIL_DIR=$($PKG_CONFIG --variable=systemdutildir systemd)
-+    export SYSTEMD_UTIL_DIR=/run/current-system/sw/lib/systemd
+-      --replace-fail 'Command::new("/bin/sh")' 'Command::new("${bash}/bin/sh")'
++      --replace-fail 'Command::new("/bin/sh")' 'Command::new("${bashNonInteractive}/bin/sh")'
    '';
  
-   # error[E0432]: unresolved import `self::consts`
+   nativeBuildInputs = [
