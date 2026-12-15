@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerva: 1.94.1 -> 1.94.2
-Date: Tue, 15 Dec 2026 12:12:39 +0000
-Message-ID: <602715.c7734496584@nixpkgs.nixlore.dev>
-In-Reply-To: <602715@nixpkgs.nixlore.dev>
-References: <602715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextflow: add updateScript to support automated updates
+Date: Tue, 15 Dec 2026 12:12:48 +0000
+Message-ID: <602728.r6350773182@nixpkgs.nixlore.dev>
+In-Reply-To: <602728@nixpkgs.nixlore.dev>
+References: <602728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602715#issuecomment-7734496584
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602728#pullrequestreview-6350773182
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 602715`
-Commit: `8a27b0c5779c41b43474304817fbb5fd2f2ddc28`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- nerva
+Reviewed-by: pjones <pjones@users.noreply.github.com>
