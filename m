@@ -1,66 +1,53 @@
-From: "Xitonight" <xitonight@gmail.com>
+From: "t-monaghan" <t-monaghan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sesh: 2.34.0 -> 2.38.0
-Date: Wed, 09 Dec 2026 23:23:25 +0000
-Message-ID: <600090.patch.864b10b7f1b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sesh: 2.34.0 -> 2.38.0
+Date: Tue, 15 Dec 2026 01:08:34 +0000
+Message-ID: <600090.c7719556747@nixpkgs.nixlore.dev>
 In-Reply-To: <600090@nixpkgs.nixlore.dev>
 References: <600090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600090/commits/864b10b7f1b56ed4482563e6d5cfd0a82e6ae5a2
-X-GitHub-Login: Xitonight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600090#issuecomment-7719556747
+X-GitHub-Login: t-monaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215010834.-t5qF7_lzXDmusBNAfc4LQh3fiTVnuaRGQzgWGsvIXU@z>
+
+Sorry, the below is from a build without a sandbox, and it picked up my installation of rex. I'll rerun with a sandboxed build.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600090`
+Commit: `d2664bf502d8b355120f24d5ff85a0d5d4190782`
 
 ---
- pkgs/by-name/se/sesh/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/se/sesh/package.nix b/pkgs/by-name/se/sesh/package.nix
-index bcf6d35c76ba..2caca641b5d0 100644
---- a/pkgs/by-name/se/sesh/package.nix
-+++ b/pkgs/by-name/se/sesh/package.nix
-@@ -8,7 +8,7 @@
- }:
- buildGo127Module (finalAttrs: {
-   pname = "sesh";
--  version = "2.34.0";
-+  version = "2.38.0";
-   __structuredAttrs = true;
- 
-   nativeBuildInputs = [
-@@ -20,7 +20,7 @@ buildGo127Module (finalAttrs: {
-     owner = "joshmedeski";
-     repo = "sesh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wuG+vcHrMXkHqUUBQrQ5F+DcpszfX/1c+0fHzYe8t/w=";
-+    hash = "sha256-mcZzY8fTAAZvb7v3Z6Qj5gmK5KLWLZfykTp1tM/KEMg=";
-   };
- 
-   # NOTE: prevent crash when getting vendor deps/hash
-@@ -32,7 +32,7 @@ buildGo127Module (finalAttrs: {
-     mockery
-   '';
- 
--  vendorHash = "sha256-8CMqOlq3rAXPpzABxd2pp2DhMOvKAN+jHVZ2bLZUN0w=";
-+  vendorHash = "sha256-l7q2N97OYcb8ycUzyt2R40Tg6DXE1SQwjydUOlOgRZo=";
- 
-   ldflags = [
-     "-s"
-@@ -45,7 +45,7 @@ buildGo127Module (finalAttrs: {
-   doInstallCheck = true;
- 
-   meta = {
--    description = "Smart session manager for the terminal";
-+    description = "Smart multiplexer session manager";
-     homepage = "https://github.com/joshmedeski/sesh";
-     changelog = "https://github.com/joshmedeski/sesh/releases/tag/${finalAttrs.src.rev}";
-     license = lib.licenses.mit;
-@@ -53,6 +53,7 @@ buildGo127Module (finalAttrs: {
-       gwg313
-       randomdude
-       t-monaghan
-+      xitonight
-     ];
-     mainProgram = "sesh";
-   };
+  ❌ 1 package failed to build:
+
+- sesh
+
+---
+
+sesh
+<pre>sync.(*Once).doSlow(0x100b09a45?, 0x2a325d4a6730?)
+	/nix/store/kv03fz2kv2wg3g3829mqrihds313qysg-go-1.27.4/share/go/src/sync/once.go:78 +0xdc
+sync.(*Once).Do(0x2a325d1c0b78?, 0x100aaff74?)
+	/nix/store/kv03fz2kv2wg3g3829mqrihds313qysg-go-1.27.4/share/go/src/sync/once.go:69 +0x24
+sync.OnceValue[...].func1()
+	/nix/store/kv03fz2kv2wg3g3829mqrihds313qysg-go-1.27.4/share/go/src/sync/oncefunc.go:58 +0x3c
+github.com/joshmedeski/sesh/v2/rex.(*Rex).at(0x2a325d3c93b0, {0x100af8846, 0xb})
+	/nix/var/nix/builds/nix-40666-486279154/source/rex/rex.go:126 +0x80
+github.com/joshmedeski/sesh/v2/rex.(*Rex).selectSession(0x2a325d3c93b0, {0x0, 0x0}, {0x100af8846?, 0x2a325d466580?})
+	/nix/var/nix/builds/nix-40666-486279154/source/rex/rex.go:311 +0x34
+github.com/joshmedeski/sesh/v2/rex.(*Rex).SwitchOrAttach(0x100d7f718?, {0x100af8846, 0xb}, {{0x2a325d3c9310, 0x100d4c201}, 0x8, 0x0, {0x6, 0x1000007f0}, {0x0, ...}})
+	/nix/var/nix/builds/nix-40666-486279154/source/rex/rex.go:421 +0x34
+github.com/joshmedeski/sesh/v2/rex.TestSwitchToRemoteSessionSelectsThroughHostWithAppLabel(0x2a325d3d7208)
+	/nix/var/nix/builds/nix-40666-486279154/source/rex/rex_test.go:269 +0x688
+testing.tRunner(0x2a325d3d7208, 0x100d7fa88)
+	/nix/store/kv03fz2kv2wg3g3829mqrihds313qysg-go-1.27.4/share/go/src/testing/testing.go:2195 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/nix/store/kv03fz2kv2wg3g3829mqrihds313qysg-go-1.27.4/share/go/src/testing/testing.go:2260 +0x3b8
+FAIL	github.com/joshmedeski/sesh/v2/rex	0.779s
+FAIL</pre>
