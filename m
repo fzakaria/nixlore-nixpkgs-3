@@ -1,99 +1,41 @@
-From: "Ghanta Venkata Gowri Varun Sai" <varunsaighanta@gmail.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add varchargvg
-Date: Tue, 15 Dec 2026 21:10:01 +0000
-Message-ID: <602957.patch.c2a9415aec14@nixpkgs.nixlore.dev>
-In-Reply-To: <602957@nixpkgs.nixlore.dev>
-References: <602957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.leanprover.lean4: 0.0.240 -> 0.0.246
+Date: Tue, 15 Dec 2026 22:11:59 +0000
+Message-ID: <592187.r6361157277@nixpkgs.nixlore.dev>
+In-Reply-To: <592187@nixpkgs.nixlore.dev>
+References: <592187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602957/commits/c2a9415aec14f504e641ae8eedff6b094094cfb1
-X-GitHub-Login: varchargvg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592187#pullrequestreview-6361157277
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix           |  6 +++
- pkgs/by-name/nm/nmcli-hotspot/package.nix | 56 +++++++++++++++++++++++
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/nm/nmcli-hotspot/package.nix
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 04f5fd45c6fa..4228750b1b20 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -31525,6 +31525,12 @@
-     githubId = 223833;
-     name = "Klaas van Schelven";
-   };
-+  varchargvg = {
-+    name = "Ghanta Venkata Gowri Varun Sai";
-+    email = "varunsaighanta@gmail.com";
-+    github = "varchargvg";
-+    githubId = 279515201;
-+  };
-   VarNepvius = {
-     name = "VarNepvius";
-     github = "VarNepvius";
-diff --git a/pkgs/by-name/nm/nmcli-hotspot/package.nix b/pkgs/by-name/nm/nmcli-hotspot/package.nix
-new file mode 100644
-index 000000000000..053d02c518dd
---- /dev/null
-+++ b/pkgs/by-name/nm/nmcli-hotspot/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  versionCheckHook,
-+  iw,
-+  iproute2,
-+  networkmanager,
-+  iptables,
-+  procps,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "nmcli-hotspot";
-+  version = "0.1.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "varchargvg";
-+    repo = "nmcli-hotspot";
-+    tag = finalAttrs.version;
-+    hash = "sha256-T+81GeJCd6m+rt2OO8XVW9wWVPlTHISNfLdS9r+i3zo=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/nmcli-hotspot \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          iw
-+          iproute2
-+          networkmanager
-+          iptables
-+          procps
-+        ]
-+      }
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  meta = {
-+    description = "NetworkManager-native virtual Wi-Fi AP manager for single-card hotspot sharing";
-+    homepage = "https://github.com/varchargvg/nmcli-hotspot";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ varchargvg ];
-+    mainProgram = "nmcli-hotspot";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+LGTM
+
+Checked the following:
+
+- Commit message follows the rules.
+- Release Notes:
+  - https://github.com/leanprover/vscode-lean4/releases/tag/v0.0.246
+  - https://github.com/leanprover/vscode-lean4/releases/tag/v0.0.244
+  - https://github.com/leanprover/vscode-lean4/releases/tag/v0.0.242
+- License still matches the upstream license.
+- The package builds on `x86_64-linux`.
+  ```shell
+  nix-build -A vscode-extensions.leanprover.lean4 https://github.com/r-ryantm/nixpkgs/archive/55ef334e2911c8915823e1eb5173ff11bd1ad1a6.tar.gz
+  ```
+- The extension runs (tested inside VSCode).
+  ```nix
+  (pkgs.vscode-with-extensions.override {
+    vscodeExtensions = [
+      pkgs.vscode-extensions.leanprover.lean4
+    ];
+  })
+  ```
+https://github.com/user-attachments/assets/15b41405-8eaa-469b-bf4e-a68b7c193561
+
+Reviewed-by: ameertaweel <ameertaweel@users.noreply.github.com>
