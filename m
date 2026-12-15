@@ -1,17 +1,17 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] corosync: enable strictDeps, structuredAttrs, modernize
-Date: Tue, 15 Dec 2026 14:04:43 +0000
-Message-ID: <602786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libnice: enable strictDeps, enable structuredAttrs
+Date: Tue, 15 Dec 2026 23:53:13 +0000
+Message-ID: <603000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603000
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215140443.wQUqASVwmxhAM4F8MxkxUlXyF248UOm31Z0as12YMIU@z>
+Message-ID: <20261215235313.vNpQnOfx6LXNg44ObmbQRR59s7MIITWJp6ylWD3E5zc@z>
 
-No change in CA hash of the output.
+No change in CA hashes of the outputs (when cherry-picked onto master).
 
 #178468
 
@@ -50,5 +50,5 @@ No change in CA hash of the output.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602786
-base-commit: 6d9d4a7c04d502a9c4ca6432f335b5f7bacbde90
+GitHub: https://github.com/NixOS/nixpkgs/pull/603000
+base-commit: 736bdae50f92dfd9307735eca34135770f4e7868
