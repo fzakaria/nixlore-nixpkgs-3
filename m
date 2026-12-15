@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] music-assistant: 2.10.15 -> 2.10.16
-Date: Tue, 15 Dec 2026 18:37:33 +0000
-Message-ID: <602863.merged.1797359853@nixpkgs.nixlore.dev>
-In-Reply-To: <602863@nixpkgs.nixlore.dev>
-References: <602863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype-cli: 0.4.0 -> 0.5.2
+Date: Tue, 15 Dec 2026 18:37:50 +0000
+Message-ID: <584013.r6357767486@nixpkgs.nixlore.dev>
+In-Reply-To: <584013@nixpkgs.nixlore.dev>
+References: <584013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602863
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584013#pullrequestreview-6357767486
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 820dcd48cee99412a5f36ea3861422daf6123ccb.
+Changes requested.
+
+`anytype-cli` builds and runs fine on `aarch64-linux`, in the meantime [`v0.5.4`](https://github.com/anyproto/anytype-cli/releases/tag/v0.5.4) was released, would you mind updating to that?
