@@ -1,36 +1,47 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] atlauncher: add iedame to maintainers
-Date: Tue, 15 Dec 2026 15:37:29 +0000
-Message-ID: <602818.patch.c26edeb6f684@nixpkgs.nixlore.dev>
-In-Reply-To: <602818@nixpkgs.nixlore.dev>
-References: <602818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aw-sync: init at 0.14.2
+Date: Tue, 15 Dec 2026 15:25:14 +0000
+Message-ID: <602812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602818/commits/c26edeb6f6841e191620d11879d473386bfe7c91
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602812
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215152514.Ouc2xXxo_Sl15yeWfArCV_APM7Ak1977XwvDkHBo_jE@z>
 
-Assisted-by: Claude Code (claude-opus-5-5)
-(cherry picked from commit 85af12b22c934061017656dd14b1702163e8b17d)
+[aw-sync](https://github.com/ActivityWatch/aw-server-rust/tree/master/aw-sync) · [ActivityWatch v0.14.2](https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.2) · ActivityWatch/aw-server-rust#876
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] `nix-build -A aw-sync`
+- [x] `cargo test` (222 passed, 0 failed)
+- [x] `aw-sync --version` → `aw-sync 0.14.2`
+- [x] `aw-sync sync --mode push --buckets test-a,test-b`
+- [x] `aw-sync sync --mode pull`
+- [x] `nixfmt --check`
+
+```text
+peers:    1 imported, 0 skipped, 0 failed
+events:   2 pulled, 0 pushed (2 total)
+```
+
+Assisted-by: OpenAI Codex GPT-6.3-astra (commit, tests, PR)
+
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
 ---
- pkgs/by-name/at/atlauncher/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/at/atlauncher/package.nix b/pkgs/by-name/at/atlauncher/package.nix
-index 10622189beff..fae4f984ea73 100644
---- a/pkgs/by-name/at/atlauncher/package.nix
-+++ b/pkgs/by-name/at/atlauncher/package.nix
-@@ -128,7 +128,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     homepage = "https://atlauncher.com";
-     license = lib.licenses.gpl3;
-     mainProgram = "atlauncher";
--    maintainers = with lib.maintainers; [ getpsyched ];
-+    maintainers = with lib.maintainers; [
-+      getpsyched
-+      iedame
-+    ];
-     platforms = lib.platforms.all;
-     sourceProvenance = with lib.sourceTypes; [
-       fromSource
+GitHub: https://github.com/NixOS/nixpkgs/pull/602812
+base-commit: d419ffa705b1411aac44148a493feaee23bc72ff
