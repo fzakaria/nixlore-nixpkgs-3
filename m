@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] libgit2: 1.9.7 -> 1.9.8
-Date: Tue, 15 Dec 2026 20:46:56 +0000
-Message-ID: <602950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgit2: 1.9.7 -> 1.9.8
+Date: Tue, 15 Dec 2026 20:46:57 +0000
+Message-ID: <602950.patch.b0bba6b9d5bb@nixpkgs.nixlore.dev>
+In-Reply-To: <602950@nixpkgs.nixlore.dev>
+References: <602950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602950/commits/b0bba6b9d5bb84f83417e55701c474d8a84c65c9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #602870.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 55788ad19425405caf071aad277cb06d81485aa8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602950
-base-commit: dcbfa0b2177aa9ce9cd478bef45721b7563d36a2
+ pkgs/by-name/li/libgit2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libgit2/package.nix b/pkgs/by-name/li/libgit2/package.nix
+index f05e36ed3068..e46cb4ad7917 100644
+--- a/pkgs/by-name/li/libgit2/package.nix
++++ b/pkgs/by-name/li/libgit2/package.nix
+@@ -23,7 +23,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libgit2";
+-  version = "1.9.7";
++  version = "1.9.8";
+   # also check the following packages for updates: python3Packages.pygit2 and libgit2-glib
+ 
+   strictDeps = true;
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libgit2";
+     repo = "libgit2";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-kBQqTxMIWMCZJA1SuxVb29Y7k+V1Y2qVR2EntoY4FUo=";
++    hash = "sha256-pDXdd2raiwBAxtG78WiuYn5nYw9FVkzjRLvZE5RtJCw=";
+   };
+ 
+   cmakeFlags = [
