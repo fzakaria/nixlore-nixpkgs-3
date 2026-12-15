@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "kaezrr" <kaezrr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapfast: 0.21.3 -> 0.22.1
-Date: Tue, 15 Dec 2026 04:05:37 +0000
-Message-ID: <601186.merged.1797307537@nixpkgs.nixlore.dev>
-In-Reply-To: <601186@nixpkgs.nixlore.dev>
-References: <601186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ytm-rs: init at 0-unstable-2026-12-07
+Date: Tue, 15 Dec 2026 04:07:47 +0000
+Message-ID: <598827.c7723054315@nixpkgs.nixlore.dev>
+In-Reply-To: <598827@nixpkgs.nixlore.dev>
+References: <598827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601186
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598827#issuecomment-7723054315
+X-GitHub-Login: kaezrr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73fd723222ee607d61b0a41d90274f60504f4499.
+sorry should have mentioning this earlier, but why are you using the version unstable-0-... instead of using the latest stable 0.4.2?
