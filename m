@@ -1,23 +1,35 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skytemple: Make it compatible with pillow 13.0.0
-Date: Tue, 15 Dec 2026 17:52:30 +0000
-Message-ID: <590094.c7744480704@nixpkgs.nixlore.dev>
-In-Reply-To: <590094@nixpkgs.nixlore.dev>
-References: <590094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nori, nori-cli: init at 1.3.5
+Date: Tue, 15 Dec 2026 17:52:54 +0000
+Message-ID: <585652.c7744491928@nixpkgs.nixlore.dev>
+In-Reply-To: <585652@nixpkgs.nixlore.dev>
+References: <585652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590094#issuecomment-7744480704
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#issuecomment-7744491928
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> your upstream PR [SkyTemple/skytemple#854](https://github.com/SkyTemple/skytemple/pull/854) is failing their checks and is still in draft. I don't think this PR should be marked as ready until at least their CI passes. Further, once the code quality issues are addressed, you should include these patch files directly since they're from your fork.
+## :white_check_mark: `nixpkgs-review` result
 
-Hi.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-CI fail due to CI having issue. I’ll try to fix that, but that will need adding (official) support for python 3.14, needing a new release of skytemple-rust before hand. I’ll try to work on that, but that’s irrelevant to nixpkgs.
+Command: `nixpkgs-review pr 585652`
+Commit: [`b84c02630a9601aee07bdafc623a8cbe678141a8`](https://github.com/NixOS/nixpkgs/commit/b84c02630a9601aee07bdafc623a8cbe678141a8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b84c02630a9601aee07bdafc623a8cbe678141a8..pull/585652/head))
+Merge: [`ba1ed0c8d1d8d98c727ae53ed8ce0b73504c64ea`](https://github.com/NixOS/nixpkgs/commit/ba1ed0c8d1d8d98c727ae53ed8ce0b73504c64ea)
 
-My changes worked fine, I tested the relevant part. (it also does actually work fine on python 3.14 if well configured. Which it is in Nixpkgs).
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/49601885110/attempts/1
 
-That being said, I included the patch in the PR directly.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nori-cli
+- nori
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
