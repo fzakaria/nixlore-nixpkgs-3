@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yarn-berry-fetcher: 1.3.2 -> 1.3.3
-Date: Tue, 15 Dec 2026 17:52:02 +0000
-Message-ID: <602872.merged.1797357122@nixpkgs.nixlore.dev>
-In-Reply-To: <602872@nixpkgs.nixlore.dev>
-References: <602872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 26.8.2 -> 26.8.3
+Date: Tue, 15 Dec 2026 17:52:08 +0000
+Message-ID: <602868.r6356996976@nixpkgs.nixlore.dev>
+In-Reply-To: <602868@nixpkgs.nixlore.dev>
+References: <602868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602872
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602868#pullrequestreview-6356996976
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f97837645ce7b10c7dc13c37c640d1c0595c265f.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
