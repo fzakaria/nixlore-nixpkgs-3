@@ -1,19 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aggregateModules: include certificates for modules overriding in-tree drivers
-Date: Tue, 15 Dec 2026 14:10:46 +0000
-Message-ID: <602787.r6352730394@nixpkgs.nixlore.dev>
-In-Reply-To: <602787@nixpkgs.nixlore.dev>
-References: <602787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wezterm: init
+Date: Tue, 15 Dec 2026 14:11:18 +0000
+Message-ID: <599780.c7737791006@nixpkgs.nixlore.dev>
+In-Reply-To: <599780@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602787#pullrequestreview-6352730394
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#issuecomment-7737791006
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8190
