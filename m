@@ -1,19 +1,15 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "stinmark" <stinmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mieru: 3.40.0 -> 3.41.0
-Date: Tue, 15 Dec 2026 16:22:54 +0000
-Message-ID: <602734.r6355352303@nixpkgs.nixlore.dev>
-In-Reply-To: <602734@nixpkgs.nixlore.dev>
-References: <602734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linktui: init at 2.0.0
+Date: Tue, 15 Dec 2026 16:22:58 +0000
+Message-ID: <597935.c7741817613@nixpkgs.nixlore.dev>
+In-Reply-To: <597935@nixpkgs.nixlore.dev>
+References: <597935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602734#pullrequestreview-6355352303
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597935#issuecomment-7741817613
+X-GitHub-Login: stinmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: oluceps <oluceps@users.noreply.github.com>
+Updated version to 2, used tag = "v${finalAttrs.version}", and split maintainer-list.nix into a separate first commit.
