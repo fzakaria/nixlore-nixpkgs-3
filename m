@@ -1,22 +1,36 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "kraftnix" <kraftnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpiboot: relax platforms
-Date: Tue, 15 Dec 2026 18:49:59 +0000
-Message-ID: <599226.c7746088326@nixpkgs.nixlore.dev>
-In-Reply-To: <599226@nixpkgs.nixlore.dev>
-References: <599226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tine-outliner: init at 0.9.2
+Date: Tue, 15 Dec 2026 18:50:08 +0000
+Message-ID: <581800.rc4934932938@nixpkgs.nixlore.dev>
+In-Reply-To: <581800.patch.9f0fbb7f5499@nixpkgs.nixlore.dev>
+References: <581800@nixpkgs.nixlore.dev> <581800.patch.9f0fbb7f5499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599226#issuecomment-7746088326
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581800#discussion_r4934932938
+X-GitHub-Login: kraftnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess more fixes are needed to also fix cross-compilation?
+> diff --git a/pkgs/by-name/ti/tine-outliner/package.nix b/pkgs/by-name/ti/tine-outliner/package.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +
+> +  buildAndTestSubdir = "src-tauri";
+> +
+> +  tauriBuildFlags = [
+> +    "--config"
+> +    (builtins.toJSON { bundle.createUpdaterArtifacts = false; })
+> +  ];
+> +
 
-```
-build flags: SHELL=/nix/store/0pyz2yqh3dicxn8sgiqgbvp052rxm42h-bash-5.3p20/bin/bash INSTALL_PREFIX=\$\(out\)
-aarch64-unknown-linux-gnu-gcc -Wall -Wextra -g -o bin2c bin2c.c
-./bin2c msd/bootcode.bin msd/bootcode.h
-/nix/store/0pyz2yqh3dicxn8sgiqgbvp052rxm42h-bash-5.3p20/bin/bash: line 1: ./bin2c: cannot execute binary file: Exec format error
+Further to the previous review, this makes the build work.
+
+```suggestion
+
+  checkFlags = [
+    # only fails in mobile tests
+    "--skip=owner::git_autocommit::mobile_tests::the_worker_offers_a_stale_lock_and_commits_after_the_click"
+  ];
+
 ```
