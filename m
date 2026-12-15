@@ -1,43 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searxng: 0-unstable-2026-10-25 -> 0-unstable-2026-12-12
-Date: Tue, 15 Dec 2026 09:50:34 +0000
-Message-ID: <601973.r6348369177@nixpkgs.nixlore.dev>
-In-Reply-To: <601973@nixpkgs.nixlore.dev>
-References: <601973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.reactivex: 6.1.1 -> 6.1.2
+Date: Tue, 15 Dec 2026 09:50:39 +0000
+Message-ID: <602473.r6348370669@nixpkgs.nixlore.dev>
+In-Reply-To: <602473@nixpkgs.nixlore.dev>
+References: <602473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601973#pullrequestreview-6348369177
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602473#pullrequestreview-6348370669
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Built, tested with `nixosTests.searx` and running interactively `nixosTests.searx.fancy` with the patch below. All looks good.
-```diff
-diff --git a/nixos/tests/searx.nix b/nixos/tests/searx.nix
-index ad2563f7f600..7c35ef3fffcb 100644
---- a/nixos/tests/searx.nix
-+++ b/nixos/tests/searx.nix
-@@ -61,9 +61,15 @@
-     name = "searx-fancy";
-     meta.maintainers = pkgs.searxng.meta.maintainers;
- 
--    containers.fancy =
-+    nodes.fancy =
-       { config, lib, ... }:
-       {
-+        networking.firewall.allowedTCPPorts = [ 80 ];
-+        virtualisation.forwardPorts = lib.singleton {
-+          from = "host";
-+          host.port = 80;
-+          guest.port = 80;
-+        };
-         services.searx = {
-           enable = true;
-           settings = {
+Change looks good to me.
 
-```
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
