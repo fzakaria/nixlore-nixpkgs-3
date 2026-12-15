@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.11] pappl: fix CVE-2026-144438; 1.4.12 -> 1.4.13 & enable Darwin
-Date: Tue, 15 Dec 2026 07:26:09 +0000
-Message-ID: <602664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pappl: 1.4.12 -> 1.4.13
+Date: Tue, 15 Dec 2026 07:26:10 +0000
+Message-ID: <602664.patch.1cae09deb0ca@nixpkgs.nixlore.dev>
+In-Reply-To: <602664@nixpkgs.nixlore.dev>
+References: <602664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602664/commits/1cae09deb0ca7b83d1d403b17f53143e5accd119
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #599528.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: NotAShelf <raf@notashelf.dev>
+Change-Id: Ied12aaf6089c04e0bb79f57bbbea6f966a6a6964
+(cherry picked from commit 22ec09c7cf5b389773c772ff1faafa008055e8af)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602664
-base-commit: cfd8813015976902996ca473cf3f58e55dd3c2f9
+ pkgs/by-name/pa/pappl/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pa/pappl/package.nix b/pkgs/by-name/pa/pappl/package.nix
+index 679a5b618465..5a07feaf2004 100644
+--- a/pkgs/by-name/pa/pappl/package.nix
++++ b/pkgs/by-name/pa/pappl/package.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pappl";
+-  version = "1.4.12";
++  version = "1.4.13";
+ 
+   src = fetchFromGitHub {
+     owner = "michaelrsweet";
+     repo = "pappl";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WDMw8uWmUTk7LBZJbBxP6dZblNyTY4Ykt+Ab9CEondE=";
++    hash = "sha256-ph3QiyVphcv6FRLXZ2uTXelOmzxDLtHGGYcJaDFNxiI=";
+   };
+ 
+   outputs = [
