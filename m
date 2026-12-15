@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skoda-public-api: 1.5.0 -> 1.6.0
-Date: Tue, 15 Dec 2026 09:46:35 +0000
-Message-ID: <602639.merged.1797327995@nixpkgs.nixlore.dev>
-In-Reply-To: <602639@nixpkgs.nixlore.dev>
-References: <602639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] various: migrate to fetchGoModules
+Date: Tue, 15 Dec 2026 09:47:51 +0000
+Message-ID: <602594.r6348318808@nixpkgs.nixlore.dev>
+In-Reply-To: <602594@nixpkgs.nixlore.dev>
+References: <602594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602639
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602594#pullrequestreview-6348318808
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f005378091aafb1c4201f38ec17603d26228b8f0.
+Approved.
+
+cdktn-cli changes look good.
+
+Reviewed-by: deejayem <deejayem@users.noreply.github.com>
