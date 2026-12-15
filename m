@@ -1,87 +1,56 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjfx*: enable strictDeps and structuredAttrs for all versions
-Date: Tue, 15 Dec 2026 12:37:40 +0000
-Message-ID: <597569.c7735167782@nixpkgs.nixlore.dev>
-In-Reply-To: <597569@nixpkgs.nixlore.dev>
-References: <597569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] circuit-artist: 1.0.5-unstable-2026-07-07 -> 1.0.5-unstable-2026-12-13, add darwin support
+Date: Tue, 15 Dec 2026 12:43:33 +0000
+Message-ID: <602756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597569#issuecomment-7735167782
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602756
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215123740.6gpjQgxKZDg61XsHRM3xcP5OScFlQpMPgkzG0RTD5hQ@z>
 
-## `nixpkgs-review` result
+Update bot log: https://nixpkgs-update-logs.nixos.org/circuit-artist/2026-12-06.log
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Updates to latest, fixing tinycthread build with glibc 2.44 that was stopping the update bot.
+Added darwin support, `ca_cli` as `circuit-artist-cli` and added myself as maintainer.
 
-Command: `nixpkgs-review pr 597569`
-Commit: `294863a2cc8b2acae70eb74066efeacbc2448ee0`
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- moneydance
-
-  ✅ 23 packages built:
-
-- ganttproject-bin
-- openjfx17 (javaPackages.openjfx17)
-- autopsy
-- greenfoot
-- bluej
-- davmail
-- mcaselector
-- maptool
-- minion
-- olvid
-- openjfx (openjfx21, javaPackages.openjfx21)
-- keyboard-layout-editor
-- pattypan
-- quark-goldleaf
-- scenebuilder
-- scenic-view
-- soapui
-- sportstracker
-- vatprism
-- openjfx25 (javaPackages.openjfx25)
-- pdfsam-basic
-- hmcl
-- jabref
-```
-error: Cannot build '/nix/store/997mvhpny162f3z6nl3hiry8p323pgb0-openjdk-25.0.5.1+2.drv'.
-       Reason: builder failed with exit code 2.
-       Output paths:
-         /nix/store/k5bnni32q6kg68dcpwgdkiqmyny1k9am-openjdk-25.0.5.1+2
-         /nix/store/y8f6a8b6k8nxz9414l8p93gqbw75fb6w-openjdk-25.0.5.1+2-debug
-       Last 25 log lines:
-       > Error occurred during initialization of boot layer
-       > java.lang.ExceptionInInitializerError
-       > Caused by: java.lang.IllegalArgumentException: duplicate element: jdk.jsobject
-       > make[3]: *** [modules/jdk.compiler/Gendata.gmk:60: /build/source/build/linux-x86_64-server-release/buildtools/create_symbols_javac/_the.COMPILE_CREATE_SYMBOLS_batch] Error 1
-       > make[2]: *** [make/Main.gmk:136: jdk.compiler-gendata] Error 2
-       > make[2]: *** Waiting for unfinished jobs....
-       >
-       > ERROR: Build failed for target 'images' in configuration 'linux-x86_64-server-release' (exit code 2)
-       > Stopping javac server
-       >
-       > === Output from failing command(s) repeated here ===
-       > * For target buildtools_create_symbols_javac__the.COMPILE_CREATE_SYMBOLS_batch:
-       > Error occurred during initialization of boot layer
-       > java.lang.ExceptionInInitializerError
-       > Caused by: java.lang.IllegalArgumentException: duplicate element: jdk.jsobject
-       >
-       > * All command lines available in /build/source/build/linux-x86_64-server-release/make-support/failure-logs.
-       > === End of repeated output ===
-       >
-       > No indication of failed target found.
-       > HELP: Try searching the build log for '] Error'.
-       > HELP: Run 'make doctor' to diagnose build problems.
-       >
-       > make[1]: *** [/build/source/make/Init.gmk:151: main] Error 2
-       > make: *** [/build/source/make/PreInit.gmk:165: images] Error 2
-```
+GitHub: https://github.com/NixOS/nixpkgs/pull/602756
+base-commit: 85c5b528588abae7d67f212e4282c935f909e0e3
