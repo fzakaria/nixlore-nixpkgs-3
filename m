@@ -1,49 +1,44 @@
-From: "hendrik-huels" <hendrik-huels@users.noreply.github.com>
+From: =?utf-8?q?Hendrik_H=C3=BCls?= <151649116+hendrik-huels@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.TypeScriptTeam.native-preview: init at 1.0.2
-Date: Tue, 15 Dec 2026 20:29:36 +0000
-Message-ID: <602942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.TypeScriptTeam.native-preview: init at 1.0.2
+Date: Tue, 15 Dec 2026 20:29:37 +0000
+Message-ID: <602942.patch.f821fe1dbc80@nixpkgs.nixlore.dev>
+In-Reply-To: <602942@nixpkgs.nixlore.dev>
+References: <602942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602942/commits/f821fe1dbc809ac9caf9d780ad49ffe170763680
 X-GitHub-Login: hendrik-huels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602942
-base-commit: 254ee68c13b71df0e3b729f727430d87a3b57574
+ .../editors/vscode/extensions/default.nix         | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 4a88f6cb3cb9..88de6a1c0a6f 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -4984,6 +4984,21 @@ let
+         };
+       };
+ 
++      TypeScriptTeam.native-preview = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "native-preview";
++          publisher = "TypeScriptTeam";
++          version = "1.0.2";
++          hash = "sha256-frJeuCme0y40nNdYKicanKRbs8WoQUtj4X8qMuPnPKc=";
++        };
++        meta = {
++          changelog = "https://github.com/grafana/vscode-alloy/releases";
++          description = "TypeScript and JavaScript language support powered by the native TypeScript language server.";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.native-preview&ssr=false";
++          license = lib.licenses.asl20;
++        };
++      };
++
+       tyriar.sort-lines = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "sort-lines";
