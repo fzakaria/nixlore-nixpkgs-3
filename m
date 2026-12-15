@@ -1,20 +1,51 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnet-sdk: add withWorkloads support
-Date: Tue, 15 Dec 2026 01:07:27 +0000
-Message-ID: <498033.c7719533090@nixpkgs.nixlore.dev>
-In-Reply-To: <498033@nixpkgs.nixlore.dev>
-References: <498033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] halloy: use upstream desktop file
+Date: Tue, 15 Dec 2026 01:09:53 +0000
+Message-ID: <602593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498033#issuecomment-7719533090
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602593
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215010727.DVfwPipXb6tiQGWolgQZ45Db-Lhg92Ps6hejPLzUnf8@z>
 
-hey, great work! thank you for these changes
+upstream provides a desktop file that has all of the things we do. let's just use their version of the file instead of reimplementing it ourselves, since that's fewer things for us to maintain.
 
-I'm trying to get [iceshrimp.net](https://iceshrimp.dev/) working on nixos (outside of docker) and it seems like I need a change introduced to `buildDotnetModule` (the ability to override its `addNuGetDeps` and `fetchNupkg` inside of that, check `ilspycmd`) that's already been merged but doesn't seem to be present on this branch (or at least not in a drop-in way)
+## Things done
 
-do you mind rebasing this on master?
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602593
+base-commit: 48ecf945996f9350430c5aa9eae65a32e91c104c
