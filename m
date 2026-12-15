@@ -1,50 +1,50 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "friedrich" <friedrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paseo: 0.21.3 -> 0.21.5
-Date: Tue, 15 Dec 2026 18:48:08 +0000
-Message-ID: <602900.patch.3cff1d2a2730@nixpkgs.nixlore.dev>
-In-Reply-To: <602900@nixpkgs.nixlore.dev>
-References: <602900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Hans 2.0
+Date: Tue, 15 Dec 2026 18:48:24 +0000
+Message-ID: <602901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602900/commits/3cff1d2a27306ac2910fe2b84f801d6be1a9d125
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901
+X-GitHub-Login: friedrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/getpaseo/paseo/compare/v0.21.3...v0.21.5
+[changelog](https://github.com/friedrich/hans/blob/v2.0.0/CHANGES)
 
-Changelog: https://github.com/getpaseo/paseo/blob/refs/tags/v0.21.5/CHANGELOG.md
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/pa/paseo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pa/paseo/package.nix b/pkgs/by-name/pa/paseo/package.nix
-index 30d9e36c9c05..19011317561b 100644
---- a/pkgs/by-name/pa/paseo/package.nix
-+++ b/pkgs/by-name/pa/paseo/package.nix
-@@ -14,7 +14,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "paseo";
--  version = "0.21.3";
-+  version = "0.21.5";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -23,13 +23,13 @@ buildNpmPackage (finalAttrs: {
-     owner = "getpaseo";
-     repo = "paseo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mFcIvPrga7uQy8DCYXMCYx5Cn5HBoZEaVPnbFikZza4=";
-+    hash = "sha256-O6hag4+NOuojLfLJRrsfEHB1w5drHLS7buCqeFNIKS0=";
-   };
- 
-   nodejs = nodejs_26;
- 
-   npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-49pKElP1j7KV/HbTSo6anLHRvrSGDEg1A3QyE6j8oEo=";
-+  npmDepsHash = "sha256-snh+Jb/hkyJs1s4T/QYcYvR8HoQQl9UGq/97jbAzpNQ=";
- 
-   npmRebuildFlags = [ "--ignore-scripts" ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/602901
+base-commit: dc7ce09aa3297d2a2d809f03494c40ad7e668fd4
