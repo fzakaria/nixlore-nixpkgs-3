@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] mprisence: 1.9.2 -> 1.10.0
-Date: Tue, 15 Dec 2026 22:58:17 +0000
-Message-ID: <602981.merged.1797375497@nixpkgs.nixlore.dev>
-In-Reply-To: <602981@nixpkgs.nixlore.dev>
-References: <602981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] bcachefs-tools: 1.39.7 -> 1.40.2
+Date: Tue, 15 Dec 2026 22:58:26 +0000
+Message-ID: <601905.rc4938147119@nixpkgs.nixlore.dev>
+In-Reply-To: <601905.rc4937058560@nixpkgs.nixlore.dev>
+References: <601905@nixpkgs.nixlore.dev> <601905.rc4937058560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602981
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905#discussion_r4938147119
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 59885d61700d767e4e10f23e629464ac45e543f9.
+> diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
+> @@ -86,19 +57,12 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    libuuid
+> +    util-linuxMinimal
+>      zstd
+>      zlib
+> -    attr
+> -    udev
+> -  ]
+> -  ++ lib.optional fuseSupport fuse3;
+
+if we just need libssytemd, can we not use systemdLibs?
