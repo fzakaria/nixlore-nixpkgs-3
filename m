@@ -1,48 +1,30 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 159.0.8154.58 -> 159.0.8154.107
-Date: Tue, 15 Dec 2026 22:50:57 +0000
-Message-ID: <602983.c7752482039@nixpkgs.nixlore.dev>
-In-Reply-To: <602983@nixpkgs.nixlore.dev>
-References: <602983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] mprisence: 1.9.2 -> 1.10.0
+Date: Tue, 15 Dec 2026 22:51:23 +0000
+Message-ID: <602981.c7752491764@nixpkgs.nixlore.dev>
+In-Reply-To: <602981@nixpkgs.nixlore.dev>
+References: <602981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602983#issuecomment-7752482039
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602981#issuecomment-7752491764
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 0c903b320ec5a9fd16303b897e7a0b92a6b36ffd → c6c8e94ce18dd6f8e9142a793026bfc87d3ffb4e
-```sh
-npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base 0c903b320ec5a9fd16303b897e7a0b92a6b36ffd --head 0c903b320ec5a9fd16303b897e7a0b92a6b36ffd --patch 0c903b320ec5a9fd16303b897e7a0b92a6b36ffd...c6c8e94ce18dd6f8e9142a793026bfc87d3ffb4e
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+@ToasterUwU wants to merge this PR.
 
-### `x86_64-linux`
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ToasterUwU is a maintainer of all touched packages on the release-26.11 branch.
 
-✅ → ✅ · 4 packages
-- `google-chrome.tests.nixos`
-- `google-chrome.tests.version`
-- `google-chrome`
-- `netflix`
-
-### `aarch64-linux`
-
-✅ → ✅ · 4 packages
-- `google-chrome.tests.nixos`
-- `google-chrome.tests.version`
-- `google-chrome`
-- `netflix`
-
-### `aarch64-darwin`
-
-✅ → ✅ · 3 packages
-- `google-chrome.tests.version`
-- `google-chrome`
-- `netflix`
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
