@@ -1,18 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/swap: allow using mkswap for swapfiles
-Date: Tue, 15 Dec 2026 13:14:04 +0000
-Message-ID: <589996.c7736152073@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 17:11:55 +0000
+Message-ID: <589996.r6356284792@nixpkgs.nixlore.dev>
 In-Reply-To: <589996@nixpkgs.nixlore.dev>
 References: <589996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#issuecomment-7736152073
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#pullrequestreview-6356284792
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215131404.QDx4edBvn8gV0GX3ZTdvHKjzLW5ByUtcULjMLeW5X6w@z>
+Message-ID: <20261215171155.3bNj421IpFZzXxjmCv-XafSuUdrTm0PDPMdy5Boqmz0@z>
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8189
+Reviewed-by: dmfrpro <dmfrpro@users.noreply.github.com>
