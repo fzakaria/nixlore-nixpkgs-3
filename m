@@ -2,11 +2,11 @@ From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: [PATCH 1/1] lightpanda: init at 1.0.8
 Date: Tue, 15 Dec 2026 06:39:06 +0000
-Message-ID: <602651.patch.884a2a2b2801@nixpkgs.nixlore.dev>
+Message-ID: <602651.patch.672167215bf8@nixpkgs.nixlore.dev>
 In-Reply-To: <602651@nixpkgs.nixlore.dev>
 References: <602651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602651/commits/884a2a2b2801c38012db2f8e951ec974c216c8fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602651/commits/672167215bf88ae864466df6678b047a4b875f50
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,10 +15,10 @@ Content-Transfer-Encoding: 8bit
 Assisted-by: Pi (GLM 5.3 Flash)
 ---
  .../li/lightpanda/macos-framework.patch       |  38 ++++++
- pkgs/by-name/li/lightpanda/package.nix        | 122 ++++++++++++++++++
- pkgs/by-name/li/lightpanda/update.sh          |  64 +++++++++
+ pkgs/by-name/li/lightpanda/package.nix        | 117 ++++++++++++++++++
+ pkgs/by-name/li/lightpanda/update.sh          |  67 ++++++++++
  pkgs/by-name/li/lightpanda/v8.nix             |  32 +++++
- 4 files changed, 256 insertions(+)
+ 4 files changed, 254 insertions(+)
  create mode 100644 pkgs/by-name/li/lightpanda/macos-framework.patch
  create mode 100644 pkgs/by-name/li/lightpanda/package.nix
  create mode 100755 pkgs/by-name/li/lightpanda/update.sh
@@ -70,10 +70,10 @@ index 000000000000..5f0305d0b668
 + 
 diff --git a/pkgs/by-name/li/lightpanda/package.nix b/pkgs/by-name/li/lightpanda/package.nix
 new file mode 100644
-index 000000000000..7501d753317d
+index 000000000000..25e0da695ab4
 --- /dev/null
 +++ b/pkgs/by-name/li/lightpanda/package.nix
-@@ -0,0 +1,122 @@
+@@ -0,0 +1,117 @@
 +{
 +  lib,
 +  stdenv,
@@ -85,8 +85,6 @@ index 000000000000..7501d753317d
 +  autoPatchelfHook,
 +  patchelf,
 +  versionCheckHook,
-+  nix-update-script,
-+  _experimental-update-script-combinators,
 +}:
 +
 +let
@@ -172,10 +170,7 @@ index 000000000000..7501d753317d
 +    ./zig-out/bin/lightpanda-snapshot-creator src/snapshot.bin
 +  '';
 +
-+  passthru.updateScript = _experimental-update-script-combinators.sequence [
-+    (nix-update-script { })
-+    ./update.sh
-+  ];
++  passthru.updateScript = ./update.sh;
 +
 +  nativeInstallCheckInputs = [ versionCheckHook ];
 +  doInstallCheck = true;
@@ -198,13 +193,16 @@ index 000000000000..7501d753317d
 +})
 diff --git a/pkgs/by-name/li/lightpanda/update.sh b/pkgs/by-name/li/lightpanda/update.sh
 new file mode 100755
-index 000000000000..cbaa74745ade
+index 000000000000..880c65a88e5c
 --- /dev/null
 +++ b/pkgs/by-name/li/lightpanda/update.sh
-@@ -0,0 +1,64 @@
+@@ -0,0 +1,67 @@
 +#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl gnugrep gnused yq
++#!nix-shell -i bash -p curl gnugrep gnused yq nix-update
 +set -eu -o pipefail
++
++# Step 1: bump version, src hash and cargoHash in package.nix.
++nix-update "${1:-lightpanda}"
 +
 +PACKAGE_DIR=$(dirname "$(readlink --canonicalize-existing "${BASH_SOURCE[0]}")")
 +OUTPUT_FILE="$PACKAGE_DIR/v8.nix"
