@@ -1,22 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] bcachefs-tools: 1.39.7 -> 1.40.1
-Date: Tue, 15 Dec 2026 21:30:18 +0000
-Message-ID: <601905.rc4937105096@nixpkgs.nixlore.dev>
-In-Reply-To: <601905.patch.6c1915dba7d3@nixpkgs.nixlore.dev>
-References: <601905@nixpkgs.nixlore.dev> <601905.patch.6c1915dba7d3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlyre: 0.14.1 -> 0.15.0
+Date: Tue, 15 Dec 2026 21:30:47 +0000
+Message-ID: <599692.merged.1797370247@nixpkgs.nixlore.dev>
+In-Reply-To: <599692@nixpkgs.nixlore.dev>
+References: <599692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905#discussion_r4937105096
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599692
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-> @@ -87,7 +87,6 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    env = {
->      CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
-> -    "CARGO_TARGET_${stdenv.hostPlatform.rust.cargoEnvVarTarget}_LINKER" = "${stdenv.cc.targetPrefix}cc";
-
-I remember this fixed cross compilation for aarch64-linux. https://github.com/NixOS/nixpkgs/pull/322483
+Merged into master as 8a6688aa10da215d10a7f5c6dd141cb25031cc99.
