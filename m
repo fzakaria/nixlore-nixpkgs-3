@@ -1,15 +1,46 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Seeker0472" <Seeker0472@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocq-core: 9.3.0 -> 9.3.1
-Date: Tue, 15 Dec 2026 14:04:52 +0000
-Message-ID: <602717.c7737603068@nixpkgs.nixlore.dev>
-In-Reply-To: <602717@nixpkgs.nixlore.dev>
-References: <602717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aggregateModules: include certificates for modules overriding in-tree drivers
+Date: Tue, 15 Dec 2026 14:04:54 +0000
+Message-ID: <602787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602717#issuecomment-7737603068
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602787
+X-GitHub-Login: Seeker0472
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. It would be nice to fix the version resolution once and forall, so as to avoid similar issues in the future.
+Fixes #585798
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] `nixfmt --check pkgs/os-specific/linux/kmod/aggregator.nix`
+  - [x] `git diff --check`
+  - [x] `nix build` · `aggregateModules` · [#585798](https://github.com/NixOS/nixpkgs/issues/585798)
+
+```text
+kernel   modules                           certs before   certs after   expected
+6.18.67  kernel only                            0             0           0
+6.18.67  acpi_call                              1             1           1
+6.18.67  it87                                   0             1           1
+6.18.67  nls_iso8859-1                          0             1           1
+6.18.67  it87 + nls_iso8859-1                   0             2           2
+6.18.67  it87 + nls_iso8859-1 + acpi_call       1             3           3
+6.18.68  it87 (master)                          0             1           1
+```
+
+Assisted-by: OpenAI Codex (GPT-6) · patch, Nix/Python tests, GitHub CLI
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602787
+base-commit: 6d9d4a7c04d502a9c4ca6432f335b5f7bacbde90
