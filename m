@@ -1,27 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] postgresqlPackages.postgis: 3.6.4 -> 3.7.0
-Date: Sat, 12 Dec 2026 01:50:47 +0000
-Message-ID: <601126.r6309532098@nixpkgs.nixlore.dev>
-In-Reply-To: <601126@nixpkgs.nixlore.dev>
-References: <601126@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 09:24:22 +0000
+Message-ID: <601126.rc4926953426@nixpkgs.nixlore.dev>
+In-Reply-To: <601126.patch.af3c2afc8412@nixpkgs.nixlore.dev>
+References: <601126@nixpkgs.nixlore.dev> <601126.patch.af3c2afc8412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601126#pullrequestreview-6309532098
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601126#discussion_r4926953426
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212015047.lbah7RLCBj0RDK8G7WdaNkf9hPw91Hmc74EWRxZbEaw@z>
+Message-ID: <20261215092422.pvuQ-yp42UJyfoCWBLKEKOdjY-9w7ID3sTZo5wghjpQ@z>
 
-Thanks for contributing to the documentation.
+> diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+> @@ -19,6 +19,12 @@
+>    It drops the configuration wizard, renames the per-second hook `on-<cycle>-running` to `on-<cycle>-tick`, and changes the JSON-RPC wire, so a running server must be restarted after upgrading.
+>    See the [release notes](https://github.com/pimalaya/comodoro/releases/tag/v3.0.0) and the [migration guide](https://github.com/pimalaya/comodoro/blob/v3.0.0/MIGRATION.md).
+> 
+> +- `postgresqlPackages.postgis` has been updated from 3.6.4 to [3.7.0](https://postgis.net/2026/10/PostGIS-3.7.0/).
+> +  PostGIS no longer bundles `address_standardizer`, `address_standardizer_data_us` or `postgis_tiger_geocoder`.
+> +  If your databases use these extensions, install them separately before upgrading.
+> +  Topology building functions now treat a tolerance of `0` as zero.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Not sure this topology function change belongs to nixos release note. It's not a system-related issue.
