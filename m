@@ -1,18 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] lean4: bundle external kernels
-Date: Fri, 27 Nov 2026 14:53:31 +0000
-Message-ID: <591796.rc4720820357@nixpkgs.nixlore.dev>
-In-Reply-To: <591796.patch.e1e5bf0d4866@nixpkgs.nixlore.dev>
-References: <591796@nixpkgs.nixlore.dev> <591796.patch.e1e5bf0d4866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtklock: 4.0.0 -> 5.0.0
+Date: Tue, 15 Dec 2026 20:10:56 +0000
+Message-ID: <579887.r6359286909@nixpkgs.nixlore.dev>
+In-Reply-To: <579887@nixpkgs.nixlore.dev>
+References: <579887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591796#discussion_r4720820357
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579887#pullrequestreview-6359286909
+X-GitHub-Login: sachin-sankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127145331.2j_PFbrQ7V_H2gQZ9AU5aGlbJMLg-O5Fy2OYUwXf6o8@z>
 
-> diff --git a/pkgs/by-name/na/nanoda-lib/package.nix b/pkgs/by-name/na/nanoda-lib/package.nix
+Approved.
 
-`nanoda-lib` is already in `nixpkgs`
+LGTM.
+
+Locked myself out trying to test it tho :)
+
+Reviewed-by: sachin-sankar <sachin-sankar@users.noreply.github.com>
