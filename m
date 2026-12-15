@@ -1,49 +1,48 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.{camlpdf,cpdf}:_2.9.3_=E2=86=92_2.9.4?=
-Date: Tue, 15 Dec 2026 20:23:01 +0000
-Message-ID: <602937@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_ocamlPackages.camlpdf:_2.9.3_=E2=86=92_2.9.4?=
+Date: Tue, 15 Dec 2026 20:23:02 +0000
+Message-ID: <602937.patch.86f524a16862@nixpkgs.nixlore.dev>
+In-Reply-To: <602937@nixpkgs.nixlore.dev>
+References: <602937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602937/commits/86f524a168621242495de406bfeba8c85673e432
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602937
-base-commit: 74c0a847f19c5ee611ef607db2bb680692362861
+ pkgs/development/ocaml-modules/camlpdf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/camlpdf/default.nix b/pkgs/development/ocaml-modules/camlpdf/default.nix
+index 5944a59c2484..743a73927a93 100644
+--- a/pkgs/development/ocaml-modules/camlpdf/default.nix
++++ b/pkgs/development/ocaml-modules/camlpdf/default.nix
+@@ -8,14 +8,14 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "2.9.3";
++  version = "2.9.4";
+   pname = "ocaml${ocaml.version}-camlpdf";
+ 
+   src = fetchFromGitHub {
+     owner = "johnwhitington";
+     repo = "camlpdf";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qXOHF0c+y10tSH6Ns9SqnpXryMfKCyUWWP3IqrcKOaU=";
++    hash = "sha256-9wLxd/DObCNdid0XoWHXk7mhebBQhAtDgAWYVBaVHHs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "OCaml library for reading, writing and modifying PDF files";
+     homepage = "https://github.com/johnwhitington/camlpdf";
+-    changelog = "https://github.com/johnwhitington/camlpdf/blob/${finalAttrs.src.rev}/Changes.txt";
++    changelog = "https://github.com/johnwhitington/camlpdf/blob/${finalAttrs.src.rev}/CHANGES.md";
+     license = lib.licenses.lgpl21Plus;
+     maintainers = with lib.maintainers; [ vbgl ];
+     teams = with lib.teams; [ ngi ];
