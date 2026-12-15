@@ -1,15 +1,15 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.charliermarsh.ruff: 2026.98.0 -> 2026.100.0
-Date: Tue, 15 Dec 2026 02:41:34 +0000
-Message-ID: <602613.patch.4386e0adc506@nixpkgs.nixlore.dev>
-In-Reply-To: <602613@nixpkgs.nixlore.dev>
-References: <602613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_xdg: fix manpage directory and build on aarch64
+Date: Tue, 15 Dec 2026 02:42:25 +0000
+Message-ID: <602553.merged.1797302545@nixpkgs.nixlore.dev>
+In-Reply-To: <602553@nixpkgs.nixlore.dev>
+References: <602553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602613/commits/4386e0adc506b6315b3daa39831a15e9c8059a71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602553
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4386e0adc506b6315b3daa39831a15e9c8059a71 is not available, so this message has no patch.]
+Merged into master as e9e74e83d678f04fec2496e86dda72e163c4f9d9.
