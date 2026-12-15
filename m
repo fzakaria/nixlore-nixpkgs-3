@@ -1,36 +1,216 @@
-From: "whispers" <vcs@whispers.systems>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libiscsi: set -Wno-error=unused-but-set-variable
-Date: Tue, 15 Dec 2026 20:19:29 +0000
-Message-ID: <602936.patch.67d82ab13cce@nixpkgs.nixlore.dev>
-In-Reply-To: <602936@nixpkgs.nixlore.dev>
-References: <602936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rusty-teams: init at 0.10.0
+Date: Tue, 15 Dec 2026 09:07:24 +0000
+Message-ID: <602699.patch.9004e380d5bd@nixpkgs.nixlore.dev>
+In-Reply-To: <602699@nixpkgs.nixlore.dev>
+References: <602699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602936/commits/67d82ab13cced5054eee67c6826e603d9aaa088f
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602699/commits/9004e380d5bd3e36816e820d5d8eb716b935d6df
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is currently failing on macos, as the code which uses some of these
-variables is conditional on the exact platform. "fixing" it with a patch
-would just increase code complexity unnecessarily. let's just make this
-warning non-fatal.
 ---
- pkgs/by-name/li/libiscsi/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/ru/rusty-teams/package.nix | 191 ++++++++++++++++++++++++
+ 1 file changed, 191 insertions(+)
+ create mode 100644 pkgs/by-name/ru/rusty-teams/package.nix
 
-diff --git a/pkgs/by-name/li/libiscsi/package.nix b/pkgs/by-name/li/libiscsi/package.nix
-index 05a41866112d..247f765fbbd7 100644
---- a/pkgs/by-name/li/libiscsi/package.nix
-+++ b/pkgs/by-name/li/libiscsi/package.nix
-@@ -30,6 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
-     "-Wno-error=deprecated-declarations"
-     # scsi-lowlevel.c:1244:11: error: cast from 'uint8_t *' (aka 'unsigned char *') to 'uint16_t *' (aka 'unsigned short *') increases required alignment from 1 to 2 [-Werror,-Wcast-align]
-     "-Wno-error=cast-align"
-+    # socket.c:82:17: error: variable 'iface_rr' set but not used [-Werror,-Wunused-but-set-global]
-+    # variables are used, but conditional on platform
-+    "-Wno-error=unused-but-set-variable"
-   ];
- 
-   meta = {
+diff --git a/pkgs/by-name/ru/rusty-teams/package.nix b/pkgs/by-name/ru/rusty-teams/package.nix
+new file mode 100644
+index 000000000000..4c94ffd583ba
+--- /dev/null
++++ b/pkgs/by-name/ru/rusty-teams/package.nix
+@@ -0,0 +1,191 @@
++{
++  lib,
++  clangStdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  fetchzip,
++  makeBinaryWrapper,
++  pkg-config,
++  alsa-lib,
++  aws-lc,
++  fontconfig,
++  freetype,
++  glib,
++  libGL,
++  libdrm,
++  libgbm,
++  libpulseaudio,
++  libva,
++  libx11,
++  libxcb,
++  libxcomposite,
++  libxdamage,
++  libxext,
++  libxfixes,
++  libxkbcommon,
++  libxrandr,
++  mpv-unwrapped,
++  pipewire,
++  sqlite,
++  vulkan-loader,
++  wayland,
++  nix-update-script,
++}:
++
++let
++  # TODO: Switch back to nixpkgs' `livekit-libwebrtc` once
++  # it is updated to WebRTC >= M144. That will
++  # allow dropping these prebuilt archives, `sourceTypes.binaryNativeCode`, and the
++  # `clangStdenv` / `CC_<target>` / `CXX_<target>` override.
++  webrtcTag = "webrtc-89d790b";
++
++  libwebrtcSources = {
++    x86_64-linux = {
++      arch = "x64";
++      hash = "sha256-qsjhLygyCqIJrk0PMxoP2aoUdd3DPvtFtYrlIOBLpx0=";
++    };
++    aarch64-linux = {
++      arch = "arm64";
++      hash = "sha256-NhYjT6W7Ae1VbrX3il2skUwr4u0MfXzJFf5CKloSI0M=";
++    };
++  };
++
++  libwebrtcSource =
++    libwebrtcSources.${clangStdenv.hostPlatform.system}
++      or (throw "Unsupported system: ${clangStdenv.hostPlatform.system}");
++
++  libwebrtc = fetchzip {
++    url = "https://github.com/livekit/rust-sdks/releases/download/${webrtcTag}/webrtc-linux-${libwebrtcSource.arch}-release.zip";
++    inherit (libwebrtcSource) hash;
++  };
++
++  # Loaded via dlopen at runtime (windowing, WebRTC capture/audio/VA-API, libmpv video playback)
++  runtimeLibraries = [
++    alsa-lib
++    fontconfig
++    glib
++    libGL
++    libdrm
++    libgbm
++    libpulseaudio
++    libva
++    libx11
++    libxcb
++    libxcomposite
++    libxdamage
++    libxext
++    libxfixes
++    libxkbcommon
++    libxrandr
++    mpv-unwrapped
++    pipewire
++    vulkan-loader
++    wayland
++  ];
++in
++(rustPlatform.buildRustPackage.override { stdenv = clangStdenv; }) (finalAttrs: {
++  pname = "rusty-teams";
++  version = "0.10.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "danieldaeschle";
++    repo = "rusty-teams";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Vu/L+JykMsbY4VYpntXjMHi393vW5qBr/5eDiXGE5CM=";
++  };
++
++  cargoHash = "sha256-ai4Kp7w4wwUJaVQjdyRUDz7gv0KbRFfurU1sUybAgB4=";
++
++  postPatch = ''
++    # Upstream hardcodes clang + mold in .cargo/config.toml, conflicting with nixpkgs' stdenv
++    rm .cargo/config.toml
++  '';
++
++  nativeBuildInputs = [
++    makeBinaryWrapper
++    pkg-config
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = [
++    aws-lc
++    freetype
++    sqlite
++  ]
++  ++ runtimeLibraries;
++
++  cargoBuildFlags = [
++    "-p"
++    "app"
++  ];
++
++  cargoTestFlags = [
++    "-p"
++    "app"
++  ];
++
++  # GPUI debug_bounds selectors are disabled in release builds (cfg!(debug_assertions)),
++  # so UI layout tests that query debug_bounds fail when checkType = "release".
++  checkFlags = [
++    "--skip=agents::agents_panel::tests::the_empty_state_wraps_in_a_narrow_panel"
++    "--skip=layout_guard::frames::"
++    "--skip=views::activity_panel::tests::row_sliding_under_a_resting_mouse_draws"
++    "--skip=views::adaptive_card::picture_layout_tests::"
++    "--skip=views::composer::tests::keys::ctrl_a_highlights_a_table_like_selected_text"
++    "--skip=views::composer::tests::keys::the_language_picker_in_the_header_sets_the_whole_code_block"
++    "--skip=views::popup_tooltip_tests::"
++    "--skip=views::title_bar::tests::title_bar_controls_stay_out_of_the_caption"
++  ];
++
++  env =
++    let
++      ccTarget = builtins.replaceStrings [ "-" ] [ "_" ] clangStdenv.hostPlatform.rust.rustcTarget;
++    in
++    {
++      LK_CUSTOM_WEBRTC = libwebrtc;
++      # The prebuilt libwebrtc archive uses Chromium's hermetic libc++, which requires clang >= 21.
++      # cargoBuildHook exports HOST_CXX/CXX_<UPPER_TARGET> from the default gcc stdenv; cc-rs
++      # gives higher precedence to lowercase target-qualified CC_<target>/CXX_<target>.
++      "CC_${ccTarget}" = "${clangStdenv.cc}/bin/clang";
++      "CXX_${ccTarget}" = "${clangStdenv.cc}/bin/clang++";
++    };
++
++  postInstall = ''
++    install -Dm644 packaging/linux/rusty-teams.desktop -t $out/share/applications
++    mkdir -p $out/share/icons $out/share/metainfo
++    cp -r packaging/linux/hicolor $out/share/icons/
++    substitute packaging/linux/rusty-teams.metainfo.xml.in \
++      $out/share/metainfo/io.github.danieldaeschle.RustyTeams.metainfo.xml \
++      --replace-fail '@VERSION@' "${finalAttrs.version}" \
++      --replace-fail ' date="@DATE@"' ""
++  '';
++
++  postFixup = ''
++    patchelf --add-rpath ${lib.makeLibraryPath runtimeLibraries} $out/bin/teams
++    # Work around upstream's hide_system_color_emoji() replacing FONTCONFIG_FILE with a
++    # dirs-only config scanned from XDG_DATA_DIRS/HOME, which drops NixOS's /etc/fonts/conf.d
++    # system font directories and causes GPUI to panic when resolving fonts.
++    wrapProgram $out/bin/teams \
++      --set-default FONTCONFIG_FILE "${fontconfig.out}/etc/fonts/fonts.conf"
++  '';
++
++  passthru = {
++    inherit libwebrtc;
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Fast, native Microsoft Teams chat client";
++    homepage = "https://github.com/danieldaeschle/rusty-teams";
++    changelog = "https://github.com/danieldaeschle/rusty-teams/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ drupol ];
++    mainProgram = "teams";
++    platforms = builtins.attrNames libwebrtcSources;
++    sourceProvenance = with lib.sourceTypes; [
++      fromSource
++      binaryNativeCode
++    ];
++  };
++})
