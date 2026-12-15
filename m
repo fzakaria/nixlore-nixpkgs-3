@@ -1,19 +1,15 @@
-From: "stevelr" <stevelr.git@pm.me>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] extra-container: 1.0.1 -> 1.1.0
-Date: Tue, 15 Dec 2026 03:03:44 +0000
-Message-ID: <602616.patch.f1417c886cb8@nixpkgs.nixlore.dev>
-In-Reply-To: <602616@nixpkgs.nixlore.dev>
-References: <602616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cyipopt: 1.7.0 -> 1.8.0
+Date: Tue, 15 Dec 2026 03:15:28 +0000
+Message-ID: <602345.merged.1797304528@nixpkgs.nixlore.dev>
+In-Reply-To: <602345@nixpkgs.nixlore.dev>
+References: <602345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602616/commits/f1417c886cb86204d404688f44255ae5869c12a4
-X-GitHub-Login: stevelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602345
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
----
-[nixlore: this commit changes 56319 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/f1417c886cb86204d404688f44255ae5869c12a4.patch
+Merged into master as fce0511724a56115d1e08a323da944f8b381304e.
