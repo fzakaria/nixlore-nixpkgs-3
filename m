@@ -1,35 +1,37 @@
-From: "beviu" <beviu@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] bcachefs-tools: 1.39.7 -> 1.40.1
-Date: Tue, 15 Dec 2026 22:18:42 +0000
-Message-ID: <601905.rc4937708288@nixpkgs.nixlore.dev>
-In-Reply-To: <601905.rc4937058560@nixpkgs.nixlore.dev>
-References: <601905@nixpkgs.nixlore.dev> <601905.rc4937058560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] mprisence: 1.9.2 -> 1.10.0
+Date: Tue, 15 Dec 2026 22:47:44 +0000
+Message-ID: <602981.c7752407847@nixpkgs.nixlore.dev>
+In-Reply-To: <602981@nixpkgs.nixlore.dev>
+References: <602981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905#discussion_r4937708288
-X-GitHub-Login: beviu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602981#issuecomment-7752407847
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215221842.XpD9bJRXXuxNiSfTHRrpc6QnarG8e__Bf0Qb7uUEfMk@z>
 
-> diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-> @@ -86,19 +57,12 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    libuuid
-> +    util-linuxMinimal
->      zstd
->      zlib
-> -    attr
-> -    udev
-> -  ]
-> -  ++ lib.optional fuseSupport fuse3;
+## :white_check_mark: `nixpkgs-review` result
 
-A pure-Rust implementation from the `fuser` crate is used since https://github.com/koverstreet/bcachefs-tools/commit/151acd95183a6145d8791018a79f8cc846d9ed5b. The changelog also confirms this: "The tools no longer depend on libuuid, libaio, libunwind, libudev, libfuse3, libkeyutils, libsodium or Python."
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-I've just tested the FUSE functionality and realized that it works but prints a warning:
-```
-warning: couldn't give the fuse daemon a systemd scope of its own (libsystemd.so.0 not found); it will exit with whatever scope ran the mount
-```
+Command: `nixpkgs-review pr 602981`
+Commit: [`9c07bb30df1c64973fc88f03c56790025f322ba2`](https://github.com/NixOS/nixpkgs/commit/9c07bb30df1c64973fc88f03c56790025f322ba2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9c07bb30df1c64973fc88f03c56790025f322ba2..pull/602981/head))
+Merge: [`f167c58924a1a18febea5d07e0a2f951ac3aea3d`](https://github.com/NixOS/nixpkgs/commit/f167c58924a1a18febea5d07e0a2f951ac3aea3d)
 
-I'm going to try adding a substitute of libsystemd.so.0 by its full path. Also, I just saw [this issue](https://github.com/NixOS/nixpkgs/issues/568707) that wants package not to use `systemdMinimal` so I'm going to change it to `systemd`.
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/49664465592/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mprisence
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mprisence
