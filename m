@@ -1,26 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: Refactor common writing code into writeImageStream
-Date: Tue, 15 Dec 2026 20:40:51 +0000
-Message-ID: <453923.r6359774845@nixpkgs.nixlore.dev>
-In-Reply-To: <453923@nixpkgs.nixlore.dev>
-References: <453923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmtpd: start service after network-online.target, not just network.target
+Date: Tue, 15 Dec 2026 20:40:54 +0000
+Message-ID: <401533.r6359775464@nixpkgs.nixlore.dev>
+In-Reply-To: <401533@nixpkgs.nixlore.dev>
+References: <401533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453923#pullrequestreview-6359774845
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401533#pullrequestreview-6359775464
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Thank you & sorry for the wait!
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+I had all but forgotten that I had worked around this exact issue in my config a while ago. While the concept of being "online" is a bit messy when considered private interfaces and such, that target is already there and it's at least a pragmatic step forward :)
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Reviewed-by: phaer <phaer@users.noreply.github.com>
