@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.cudnn-frontend: 1.34.0 -> 1.35.0
-Date: Tue, 15 Dec 2026 08:53:21 +0000
-Message-ID: <602695.patch.f59236683cc5@nixpkgs.nixlore.dev>
-In-Reply-To: <602695@nixpkgs.nixlore.dev>
-References: <602695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clouddrive2: 1.2.1 -> 1.2.3
+Date: Tue, 15 Dec 2026 08:53:51 +0000
+Message-ID: <601586.c7729191478@nixpkgs.nixlore.dev>
+In-Reply-To: <601586@nixpkgs.nixlore.dev>
+References: <601586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602695/commits/f59236683cc58da4ad8b24b9ea83e0d6dc7115cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601586#issuecomment-7729191478
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cuda-modules/packages/cudnn-frontend/package.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@L-Trump wants to merge this PR.
 
-diff --git a/pkgs/development/cuda-modules/packages/cudnn-frontend/package.nix b/pkgs/development/cuda-modules/packages/cudnn-frontend/package.nix
-index f29e81e8a8ae..87561a1d996b 100644
---- a/pkgs/development/cuda-modules/packages/cudnn-frontend/package.nix
-+++ b/pkgs/development/cuda-modules/packages/cudnn-frontend/package.nix
-@@ -35,13 +35,13 @@ backendStdenv.mkDerivation (finalAttrs: {
-   name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
- 
-   pname = "cudnn-frontend";
--  version = "1.34.0";
-+  version = "1.35.0";
- 
-   src = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "cudnn-frontend";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SSerRbEFy+f1Z5sMY3XOgwnjmtv1iOo0VIEiXSnSAyA=";
-+    hash = "sha256-JWxkTtUkGD27POWbOZZ9l4edtY1b6lgn6ATxuGcJYpo=";
-   };
- 
-   # nlohmann_json should be the only vendored dependency.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: L-Trump is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: L-Trump is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
