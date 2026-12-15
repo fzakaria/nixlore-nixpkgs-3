@@ -1,28 +1,14 @@
-From: "Seeker0472" <Seeker0472@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aggregateModules: include certificates for modules overriding in-tree drivers
-Date: Tue, 15 Dec 2026 14:04:54 +0000
-Message-ID: <602787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Netbird 0.85.1
+Date: Tue, 15 Dec 2026 14:07:05 +0000
+Message-ID: <602788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602787
-X-GitHub-Login: Seeker0472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602788
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215140454.5mwnH7uPtidNCcvnAsZameSkmGViUXyNaZUClN4TcoI@z>
-
-Fixes #585798
-```text
-kernel   modules                           certs before   certs after   expected
-6.18.67  kernel only                            0             0           0
-6.18.67  acpi_call                              1             1           1
-6.18.67  it87                                   0             1           1
-6.18.67  nls_iso8859-1                          0             1           1
-6.18.67  it87 + nls_iso8859-1                   0             2           2
-6.18.67  it87 + nls_iso8859-1 + acpi_call       1             3           3
-6.18.68  it87 (master)                          0             1           1
-```
-Assisted-by: OpenAI Codex (GPT-6) · patch, Nix/Python tests, GitHub CLI
 
 ## Things done
 
@@ -30,7 +16,7 @@ Assisted-by: OpenAI Codex (GPT-6) · patch, Nix/Python tests, GitHub CLI
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
@@ -38,9 +24,6 @@ Assisted-by: OpenAI Codex (GPT-6) · patch, Nix/Python tests, GitHub CLI
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-  - [x] `nixfmt --check pkgs/os-specific/linux/kmod/aggregator.nix`
-  - [x] `git diff --check`
-  - [x] `nix build` · `aggregateModules` · [#585798](https://github.com/NixOS/nixpkgs/issues/585798)
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
@@ -62,5 +45,5 @@ Assisted-by: OpenAI Codex (GPT-6) · patch, Nix/Python tests, GitHub CLI
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602787
+GitHub: https://github.com/NixOS/nixpkgs/pull/602788
 base-commit: 6d9d4a7c04d502a9c4ca6432f335b5f7bacbde90
