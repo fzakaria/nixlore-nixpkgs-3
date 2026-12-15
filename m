@@ -1,216 +1,49 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rusty-teams: init at 0.10.0
-Date: Tue, 15 Dec 2026 09:07:24 +0000
-Message-ID: <602699.patch.93d697329441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rusty-teams: init at 0.10.0
+Date: Tue, 15 Dec 2026 09:40:21 +0000
+Message-ID: <602699.c7730382315@nixpkgs.nixlore.dev>
 In-Reply-To: <602699@nixpkgs.nixlore.dev>
 References: <602699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602699/commits/93d697329441ae4c9618e60b5573d51d3c9e3d81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602699#issuecomment-7730382315
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215094021.1WEo3L0BpnHYqxY0Upx7XyYnWlFSMrEv3ygQgbd93Yc@z>
+
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 602699`
+Commit: [`04a361f082ae7c8c7472e3b9001d45fa1ab46964`](https://github.com/NixOS/nixpkgs/commit/04a361f082ae7c8c7472e3b9001d45fa1ab46964) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/04a361f082ae7c8c7472e3b9001d45fa1ab46964..pull/602699/head))
+Merge: [`9f842fd4bf984e7ffac42606d3d7c9048baa8a69`](https://github.com/NixOS/nixpkgs/commit/9f842fd4bf984e7ffac42606d3d7c9048baa8a69)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/49506778690/attempts/1
 
 ---
- pkgs/by-name/ru/rusty-teams/package.nix | 191 ++++++++++++++++++++++++
- 1 file changed, 191 insertions(+)
- create mode 100644 pkgs/by-name/ru/rusty-teams/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ru/rusty-teams/package.nix b/pkgs/by-name/ru/rusty-teams/package.nix
-new file mode 100644
-index 000000000000..e1be55cb67e5
---- /dev/null
-+++ b/pkgs/by-name/ru/rusty-teams/package.nix
-@@ -0,0 +1,191 @@
-+{
-+  lib,
-+  clangStdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  fetchzip,
-+  makeBinaryWrapper,
-+  pkg-config,
-+  alsa-lib,
-+  aws-lc,
-+  fontconfig,
-+  freetype,
-+  glib,
-+  libGL,
-+  libdrm,
-+  libgbm,
-+  libpulseaudio,
-+  libva,
-+  libx11,
-+  libxcb,
-+  libxcomposite,
-+  libxdamage,
-+  libxext,
-+  libxfixes,
-+  libxkbcommon,
-+  libxrandr,
-+  mpv-unwrapped,
-+  pipewire,
-+  sqlite,
-+  vulkan-loader,
-+  wayland,
-+  nix-update-script,
-+}:
-+
-+let
-+  # TODO: Switch back to nixpkgs' `livekit-libwebrtc` once
-+  # it is updated to WebRTC >= M144. That will
-+  # allow dropping these prebuilt archives, `sourceTypes.binaryNativeCode`, and the
-+  # `clangStdenv` / `CC_<target>` / `CXX_<target>` override.
-+  webrtcTag = "webrtc-89d790b";
-+
-+  libwebrtcSources = {
-+    x86_64-linux = {
-+      arch = "x64";
-+      hash = "sha256-qsjhLygyCqIJrk0PMxoP2aoUdd3DPvtFtYrlIOBLpx0=";
-+    };
-+    aarch64-linux = {
-+      arch = "arm64";
-+      hash = "sha256-NhYjT6W7Ae1VbrX3il2skUwr4u0MfXzJFf5CKloSI0M=";
-+    };
-+  };
-+
-+  libwebrtcSource =
-+    libwebrtcSources.${clangStdenv.hostPlatform.system}
-+      or (throw "Unsupported system: ${clangStdenv.hostPlatform.system}");
-+
-+  libwebrtc = fetchzip {
-+    url = "https://github.com/livekit/rust-sdks/releases/download/${webrtcTag}/webrtc-linux-${libwebrtcSource.arch}-release.zip";
-+    inherit (libwebrtcSource) hash;
-+  };
-+
-+  # Loaded via dlopen at runtime (windowing, WebRTC capture/audio/VA-API, libmpv video playback)
-+  runtimeLibraries = [
-+    alsa-lib
-+    fontconfig
-+    glib
-+    libGL
-+    libdrm
-+    libgbm
-+    libpulseaudio
-+    libva
-+    libx11
-+    libxcb
-+    libxcomposite
-+    libxdamage
-+    libxext
-+    libxfixes
-+    libxkbcommon
-+    libxrandr
-+    mpv-unwrapped
-+    pipewire
-+    vulkan-loader
-+    wayland
-+  ];
-+in
-+(rustPlatform.buildRustPackage.override { stdenv = clangStdenv; }) (finalAttrs: {
-+  pname = "rusty-teams";
-+  version = "0.10.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "danieldaeschle";
-+    repo = "rusty-teams";
-+    rev = "cd00fe0fa4b7b3e3b68cc0a2e02a7b8326938d6c";
-+    hash = "sha256-Vu/L+JykMsbY4VYpntXjMHi393vW5qBr/5eDiXGE5CM=";
-+  };
-+
-+  cargoHash = "sha256-ai4Kp7w4wwUJaVQjdyRUDz7gv0KbRFfurU1sUybAgB4=";
-+
-+  postPatch = ''
-+    # Upstream hardcodes clang + mold in .cargo/config.toml, conflicting with nixpkgs' stdenv
-+    rm .cargo/config.toml
-+  '';
-+
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+    pkg-config
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+    freetype
-+    sqlite
-+  ]
-+  ++ runtimeLibraries;
-+
-+  cargoBuildFlags = [
-+    "-p"
-+    "app"
-+  ];
-+
-+  cargoTestFlags = [
-+    "-p"
-+    "app"
-+  ];
-+
-+  # GPUI debug_bounds selectors are disabled in release builds (cfg!(debug_assertions)),
-+  # so UI layout tests that query debug_bounds fail when checkType = "release".
-+  checkFlags = [
-+    "--skip=agents::agents_panel::tests::the_empty_state_wraps_in_a_narrow_panel"
-+    "--skip=layout_guard::frames::"
-+    "--skip=views::activity_panel::tests::row_sliding_under_a_resting_mouse_draws"
-+    "--skip=views::adaptive_card::picture_layout_tests::"
-+    "--skip=views::composer::tests::keys::ctrl_a_highlights_a_table_like_selected_text"
-+    "--skip=views::composer::tests::keys::the_language_picker_in_the_header_sets_the_whole_code_block"
-+    "--skip=views::popup_tooltip_tests::"
-+    "--skip=views::title_bar::tests::title_bar_controls_stay_out_of_the_caption"
-+  ];
-+
-+  env =
-+    let
-+      ccTarget = builtins.replaceStrings [ "-" ] [ "_" ] clangStdenv.hostPlatform.rust.rustcTarget;
-+    in
-+    {
-+      LK_CUSTOM_WEBRTC = libwebrtc;
-+      # The prebuilt libwebrtc archive uses Chromium's hermetic libc++, which requires clang >= 21.
-+      # cargoBuildHook exports HOST_CXX/CXX_<UPPER_TARGET> from the default gcc stdenv; cc-rs
-+      # gives higher precedence to lowercase target-qualified CC_<target>/CXX_<target>.
-+      "CC_${ccTarget}" = "${clangStdenv.cc}/bin/clang";
-+      "CXX_${ccTarget}" = "${clangStdenv.cc}/bin/clang++";
-+    };
-+
-+  postInstall = ''
-+    install -Dm644 packaging/linux/rusty-teams.desktop -t $out/share/applications
-+    mkdir -p $out/share/icons $out/share/metainfo
-+    cp -r packaging/linux/hicolor $out/share/icons/
-+    substitute packaging/linux/rusty-teams.metainfo.xml.in \
-+      $out/share/metainfo/io.github.danieldaeschle.RustyTeams.metainfo.xml \
-+      --replace-fail '@VERSION@' "${finalAttrs.version}" \
-+      --replace-fail ' date="@DATE@"' ""
-+  '';
-+
-+  postFixup = ''
-+    patchelf --add-rpath ${lib.makeLibraryPath runtimeLibraries} $out/bin/teams
-+    # Work around upstream's hide_system_color_emoji() replacing FONTCONFIG_FILE with a
-+    # dirs-only config scanned from XDG_DATA_DIRS/HOME, which drops NixOS's /etc/fonts/conf.d
-+    # system font directories and causes GPUI to panic when resolving fonts.
-+    wrapProgram $out/bin/teams \
-+      --set-default FONTCONFIG_FILE "${fontconfig.out}/etc/fonts/fonts.conf"
-+  '';
-+
-+  passthru = {
-+    inherit libwebrtc;
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Fast, native Microsoft Teams chat client";
-+    homepage = "https://github.com/danieldaeschle/rusty-teams";
-+    changelog = "https://github.com/danieldaeschle/rusty-teams/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "teams";
-+    platforms = builtins.attrNames libwebrtcSources;
-+    sourceProvenance = with lib.sourceTypes; [
-+      fromSource
-+      binaryNativeCode
-+    ];
-+  };
-+})
+  :x: 1 package failed to build:
+
+- rusty-teams
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- rusty-teams
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- rusty-teams
