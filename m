@@ -1,40 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresqlPackages.postgis: 3.6.4 -> 3.7.0
-Date: Tue, 15 Dec 2026 10:02:37 +0000
-Message-ID: <601126.c7730980776@nixpkgs.nixlore.dev>
-In-Reply-To: <601126@nixpkgs.nixlore.dev>
-References: <601126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: 0.63.0 -> 0.64.0
+Date: Tue, 15 Dec 2026 10:56:00 +0000
+Message-ID: <602588.merged.1797332160@nixpkgs.nixlore.dev>
+In-Reply-To: <602588@nixpkgs.nixlore.dev>
+References: <602588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601126#issuecomment-7730980776
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602588
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215100237.JwIZ2SPCVoxnG8UXDjg_NcTj6amML9xMJ-upUxb6BZM@z>
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 601126`
-Commit: `1ee111f67d96240db139681daec41eebedc195d5`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 9 packages built:
-
-- fittrackee
-- froide
-- nixpkgs-manual
-- postgresql15Packages.postgis
-- postgresql16Packages.postgis
-- postgresql17Packages.postgis
-- postgresqlPackages.postgis (postgresql18Packages.postgis)
-- postgresql19Packages.postgis
-- umap
+Merged into master as 3cd26cac6274f40a3d0cae9816fccb45c6a42470.
