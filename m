@@ -1,49 +1,87 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.pytest-bdd: 7.1.2 -> 9.0.1
-Date: Tue, 15 Dec 2026 21:57:48 +0000
-Message-ID: <602972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.gherkin-official: init at 43.1.1
+Date: Tue, 15 Dec 2026 21:57:49 +0000
+Message-ID: <602972.patch.50a550bc36ca@nixpkgs.nixlore.dev>
+In-Reply-To: <602972@nixpkgs.nixlore.dev>
+References: <602972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602972/commits/50a550bc36cae1fe4fed525c8b74b1049659ca7f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602972
-base-commit: 87846102f226043fb543d7b6e3d7dba847da478f
+ .../gherkin-official/default.nix              | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gherkin-official/default.nix
+
+diff --git a/pkgs/development/python-modules/gherkin-official/default.nix b/pkgs/development/python-modules/gherkin-official/default.nix
+new file mode 100644
+index 000000000000..71415a570d5f
+--- /dev/null
++++ b/pkgs/development/python-modules/gherkin-official/default.nix
+@@ -0,0 +1,48 @@
++{
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++  pytestCheckHook,
++  typing-extensions,
++  uv-build,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "gherkin-official";
++  version = "43.1.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "cucumber";
++    repo = "gherkin";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-CIp8h1UAfZ1Tz7vY58zx/D0/fawjDI42yiNqsJE7aW4=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/python";
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'uv_build>=0.13.0,<0.14.0' uv_build
++  '';
++
++  build-system = [ uv-build ];
++
++  dependencies = [
++    typing-extensions
++  ];
++
++  pythonImportsCheck = [ "gherkin" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = {
++    changelog = "https://github.com/cucumber/gherkin/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    description = "Parser and compiler for the Gherkin language";
++    homepage = "https://github.com/cucumber/gherkin/tree/main/python";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.dotlambda ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 02eb2203c948..59f3bec31890 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7023,6 +7023,8 @@ self: super: with self; {
+ 
+   ghapi = callPackage ../development/python-modules/ghapi { };
+ 
++  gherkin-official = callPackage ../development/python-modules/gherkin-official { };
++
+   ghdiff = callPackage ../development/python-modules/ghdiff { };
+ 
+   ghmap = callPackage ../development/python-modules/ghmap { };
