@@ -1,16 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.numcodecs: 0.16.5 -> 0.17.1
-Date: Sun, 13 Dec 2026 12:22:37 +0000
-Message-ID: <601825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] krb5: 1.22.3 -> 1.22.5
+Date: Tue, 15 Dec 2026 00:47:59 +0000
+Message-ID: <602590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601825
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602590
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213122237.Nw1J6P9lD39H0t06fQvRbsMaYmGxg4yD-epd0DtOZw8@z>
+Message-ID: <20261215004759.guw_nehBsb7BcA7CBRJQo1tmRWKMyd9c8S5UY1vh_Us@z>
 
+announcement v1.22.4: https://mailman.mit.edu/pipermail/kerberos-announce/2026q4/000214.html
+announcement v1.22.5: https://mailman.mit.edu/pipermail/kerberos-announce/2026q4/000215.html
+diff: https://github.com/krb5/krb5/compare/krb5-1.22.3-final...krb5-1.22.5-final
+
+Fixes: CVE-2026-131917, CVE-2026-131918, CVE-2026-137717, CVE-2026-138338, CVE-2026-144713, CVE-2026-144714, CVE-2026-144716
 
 ## Things done
 
@@ -18,12 +23,12 @@ Message-ID: <20261213122237.Nw1J6P9lD39H0t06fQvRbsMaYmGxg4yD-epd0DtOZw8@z>
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [Package tests] at `passthru.tests`. (x86_64-linux)
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -47,5 +52,5 @@ Message-ID: <20261213122237.Nw1J6P9lD39H0t06fQvRbsMaYmGxg4yD-epd0DtOZw8@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601825
-base-commit: dd6af258c4466f729147bc7fb4d6600f49114e6a
+GitHub: https://github.com/NixOS/nixpkgs/pull/602590
+base-commit: b31a56bce3d8897347df9f6a5dde9c8e505e5458
