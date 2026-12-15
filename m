@@ -1,48 +1,31 @@
 From: =?utf-8?q?Th=C3=A9o_Barnouin?= <theo.barnouin@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bftools: add default maintainer
-Date: Tue, 15 Dec 2026 15:20:17 +0000
-Message-ID: <602810.patch.4ef5184aba3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] bftools: fix java pkg hash
+Date: Tue, 15 Dec 2026 15:20:18 +0000
+Message-ID: <602810.patch.0373a66b905d@nixpkgs.nixlore.dev>
 In-Reply-To: <602810@nixpkgs.nixlore.dev>
 References: <602810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602810/commits/4ef5184aba3de7233a3bcde1900edeb43b1ee604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602810/commits/0373a66b905db3725c4a59c11f45f5f71fcc644f
 X-GitHub-Login: technics3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix     | 6 ++++++
  pkgs/by-name/bf/bftools/package.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 86de3fc8b7d8..c5a397efdd69 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -29632,6 +29632,12 @@
-     githubId = 164197;
-     name = "techknowlogick";
-   };
-+  technics3 = {
-+    email = "theo.barnouin@france-bioimaging.org";
-+    name = "technics3";
-+    github = "technics3";
-+    githubId = 62108509;
-+  };
-   technobaboo = {
-     github = "technobaboo";
-     githubId = 4541968;
 diff --git a/pkgs/by-name/bf/bftools/package.nix b/pkgs/by-name/bf/bftools/package.nix
-index 67a5485652a2..cb6aaaca3e2d 100644
+index cb6aaaca3e2d..d95b8f6b6837 100644
 --- a/pkgs/by-name/bf/bftools/package.nix
 +++ b/pkgs/by-name/bf/bftools/package.nix
-@@ -44,6 +44,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl2;
-     platforms = lib.platforms.all;
-     homepage = "https://www.openmicroscopy.org/bio-formats/";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ technics3 ];
+@@ -12,7 +12,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchzip {
+     url = "http://downloads.openmicroscopy.org/bio-formats/${finalAttrs.version}/artifacts/bftools.zip";
+-    hash = "sha256-B6O7HT3oTaOnCWVaEAjLLZsZvsxbrUrkESYzrsk4BHg=";
++    hash = "sha256-5nFAUp9DYauYLHmVVcJ11b1wK6NumA2G4qjVMxDJSw0=";
    };
- })
+ 
+   installPhase = ''
