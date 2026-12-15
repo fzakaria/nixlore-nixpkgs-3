@@ -1,17 +1,36 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "hensoko" <hensoko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add fluffy-den
-Date: Tue, 15 Dec 2026 20:37:14 +0000
-Message-ID: <596805.c7749042063@nixpkgs.nixlore.dev>
-In-Reply-To: <596805@nixpkgs.nixlore.dev>
-References: <596805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bydhvs: init at 0.4.14
+Date: Tue, 15 Dec 2026 20:37:23 +0000
+Message-ID: <602940.c7749046260@nixpkgs.nixlore.dev>
+In-Reply-To: <602940@nixpkgs.nixlore.dev>
+References: <602940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596805#issuecomment-7749042063
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602940#issuecomment-7749046260
+X-GitHub-Login: hensoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also we typically like to see at least some amount of previous nixpkgs work.
+## `nixpkgs-review` result
 
-That’s nonsense. Usually, when you submit your first actual piece of Nix code via a pull request, you also add yourself as a maintainer right then and there.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602940`
+Commit: `f3bbbf5d91b8072ae5a89d7115c3c98d536596a0`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.bydhvs
+- python314Packages.bydhvs
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.bydhvs
+- python314Packages.bydhvs
