@@ -1,28 +1,17 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oelint-adv: 9.14.2 -> 9.15.0
-Date: Tue, 15 Dec 2026 09:10:50 +0000
-Message-ID: <602119.c7729615191@nixpkgs.nixlore.dev>
-In-Reply-To: <602119@nixpkgs.nixlore.dev>
-References: <602119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 11.6.8 -> 11.7.3
+Date: Tue, 15 Dec 2026 09:10:52 +0000
+Message-ID: <602687.c7729615896@nixpkgs.nixlore.dev>
+In-Reply-To: <602687@nixpkgs.nixlore.dev>
+References: <602687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602119#issuecomment-7729615191
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602687#issuecomment-7729615896
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The last automated update wen't well => https://nixpkgs-update-logs.nixos.org/croc/2026-12-05.log
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 602119`
-Commit: `ad513b3d285d47d4a6823964b36f9ffa017ffd94`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- oelint-adv
-- bitbake-language-server
+Closing this PR as we have less friction and wait time when it's opened by the rtmbot.
