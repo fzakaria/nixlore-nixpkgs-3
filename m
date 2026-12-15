@@ -1,28 +1,28 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python314Packages.mcap: init at 1.7.0;python314Packages.mcap-ros2-support: init at 0.6.0; python314Packages.rosbag-resurrector: init at 0.9.0;
-Date: Tue, 15 Dec 2026 10:47:44 +0000
-Message-ID: <520196.rc4928093994@nixpkgs.nixlore.dev>
-In-Reply-To: <520196.rc4917313569@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev> <520196.rc4917313569@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 10:47:56 +0000
+Message-ID: <520196.rc4928096444@nixpkgs.nixlore.dev>
+In-Reply-To: <520196.rc4917317709@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev> <520196.rc4917317709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4928093994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#discussion_r4928096444
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215104744.Xx0kPoFJEhwVMTbkChVvD__jPYleBlhIwGv1wycJsIc@z>
+Message-ID: <20261215104756.UlmNXOtBvtG9H4Vc-y4xGek3rIiuXvucN0tAYRNZUbM@z>
 
-> diff --git a/pkgs/development/python-modules/mcap-ros2-support/default.nix b/pkgs/development/python-modules/mcap-ros2-support/default.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/development/python-modules/mcap/default.nix b/pkgs/development/python-modules/mcap/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +    fetchLFS = true;
-> +  };
+> +  dependencies = [
+> +    lz4
+> +    zstandard
+> +  ];
 > +
-> +  sourceRoot = "source/python/mcap-ros2-support";
+> +  nativeCheckInputs = [ pytestCheckHook ];
 > +
-> +  build-system = [
-> +    setuptools
-> +    setuptools-scm
+> +  doCheck = true;
 
 done
