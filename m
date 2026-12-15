@@ -1,15 +1,17 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vertical-canvas: 1.6.8 -> 1.6.9
-Date: Tue, 15 Dec 2026 01:41:28 +0000
-Message-ID: <602485.c7720218688@nixpkgs.nixlore.dev>
-In-Reply-To: <602485@nixpkgs.nixlore.dev>
-References: <602485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chiaki, chiaki-ng: run the wrapped nanopb generator directly
+Date: Tue, 15 Dec 2026 01:44:04 +0000
+Message-ID: <599542.r6342874387@nixpkgs.nixlore.dev>
+In-Reply-To: <599542@nixpkgs.nixlore.dev>
+References: <599542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602485#issuecomment-7720218688
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599542#pullrequestreview-6342874387
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh right, I forgot I hadn't moved it yet
+Approved.
+
+Reviewed-by: devusb <devusb@users.noreply.github.com>
