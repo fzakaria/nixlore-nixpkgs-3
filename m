@@ -1,29 +1,29 @@
-From: "joshainglis" <joshainglis@users.noreply.github.com>
+From: "David-Moody" <David-Moody@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresqlPackages.postgis: 3.6.4 -> 3.7.0
-Date: Tue, 15 Dec 2026 11:29:01 +0000
-Message-ID: <601126.rc4928627725@nixpkgs.nixlore.dev>
-In-Reply-To: <601126.rc4926963075@nixpkgs.nixlore.dev>
-References: <601126@nixpkgs.nixlore.dev> <601126.rc4926963075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextflow: add updateScript to support automated updates
+Date: Tue, 15 Dec 2026 11:20:52 +0000
+Message-ID: <602728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601126#discussion_r4928627725
-X-GitHub-Login: joshainglis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602728
+X-GitHub-Login: David-Moody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215112052.ut6Qjh7z91pbDHZh1hkZOKyO1EyqdEY9_Evc_5BDZPM@z>
 
-> diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-> @@ -19,6 +19,12 @@
->    It drops the configuration wizard, renames the per-second hook `on-<cycle>-running` to `on-<cycle>-tick`, and changes the JSON-RPC wire, so a running server must be restarted after upgrading.
->    See the [release notes](https://github.com/pimalaya/comodoro/releases/tag/v3.0.0) and the [migration guide](https://github.com/pimalaya/comodoro/blob/v3.0.0/MIGRATION.md).
-> 
-> +- `postgresqlPackages.postgis` has been updated from 3.6.4 to [3.7.0](https://postgis.net/2026/10/PostGIS-3.7.0/).
-> +  PostGIS no longer bundles `address_standardizer`, `address_standardizer_data_us` or `postgis_tiger_geocoder`.
+I looked into why we got an automated PR for the latest update but not before that.
 
-Thanks for reviewing! I've removed the topology change from the release notes and packaged `address_standardizer` (including `address_standardizer_data_us`) and `postgis_tiger_geocoder` separately.
+Looking at the logs for the bot, https://nixpkgs-update-logs.nixos.org/nextflow/, we usually have a Gradle dependency change which breaks the build.
 
-I also found that the standalone address standardizer was missing upgrade paths from the bundled versions, so I've added those and regression tests covering upgrades from PostGIS 3.6.4.
+This script should be automatically picked up by the bot and update the Gradle deps.json using the mitmCache.
 
-Everything passed locally across PostgreSQL 15–19, with TIGER limited to 16+ as required by upstream. I've updated the release notes accordingly.
+I've tested this change by renaming deps.json, running `$(nix-build -A nextflow.updateScript)`, and diffing the new and old JSON to show no differences. nix-update ran but didn't do anything as there hasn't been a new Nextflow version.
 
-Assisted-by: OpenAI Codex (GPT-6)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602728
+base-commit: 3cd26cac6274f40a3d0cae9816fccb45c6a42470
