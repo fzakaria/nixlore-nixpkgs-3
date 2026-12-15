@@ -1,15 +1,15 @@
-From: "mohaids" <mohaids@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_flutter_3.50.1_=E2=86=92_3.50.2?=
-Date: Tue, 15 Dec 2026 19:01:22 +0000
-Message-ID: <599060.c7746403019@nixpkgs.nixlore.dev>
-In-Reply-To: <599060@nixpkgs.nixlore.dev>
-References: <599060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.dosbox-pure: 0-unstable-2026-12-04 -> 0-unstable-2026-12-05
+Date: Tue, 15 Dec 2026 19:01:44 +0000
+Message-ID: <602636.merged.1797361304@nixpkgs.nixlore.dev>
+In-Reply-To: <602636@nixpkgs.nixlore.dev>
+References: <602636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599060#issuecomment-7746403019
-X-GitHub-Login: mohaids
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602636
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The flutter update is in #599480, which bumps it to 3.50.3 instead.
+Merged into master as 2b210855a0de635140be80f7b95b9f166b28c9bd.
