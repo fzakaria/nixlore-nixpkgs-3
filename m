@@ -1,16 +1,26 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] irori-unwrapped: enable on darwin
-Date: Tue, 15 Dec 2026 05:04:08 +0000
-Message-ID: <602633.c7724179748@nixpkgs.nixlore.dev>
-In-Reply-To: <602633@nixpkgs.nixlore.dev>
-References: <602633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xterm: wrap UTF and KOI8R scripts properly
+Date: Tue, 15 Dec 2026 05:04:54 +0000
+Message-ID: <485982.rc4924534207@nixpkgs.nixlore.dev>
+In-Reply-To: <485982.rc4921754017@nixpkgs.nixlore.dev>
+References: <485982@nixpkgs.nixlore.dev> <485982.rc4921754017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602633#issuecomment-7724179748
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485982#discussion_r4924534207
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/c928d180-6d5f-4890-968b-c7ae1b914081
-https://github.com/user-attachments/assets/aa81ff0c-1234-4d11-a90e-07630021140a
+> diff --git a/pkgs/by-name/xt/xterm/package.nix b/pkgs/by-name/xt/xterm/package.nix
+> @@ -94,6 +110,15 @@ stdenv.mkDerivation (finalAttrs: {
+>    enableParallelBuilding = true;
+>  
+>    postInstall = ''
+> +    for wrapper in $out/bin/{u,koi8r}xterm; do
+> +      patsh -f $wrapper -s ${builtins.storeDir} --path "$HOST_PATH"
+> +      substituteInPlace $wrapper \
+> +        --replace-fail "XTERM_PROGRAM=xterm" "XTERM_PROGRAM=$out/bin/xterm" \
+> +      ${lib.optionalString stdenv.hostPlatform.isLinux ''
+
+yeah, just noticed that the scripts can operate without `locale` present
