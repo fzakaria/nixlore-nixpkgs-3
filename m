@@ -1,42 +1,37 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jrnl: 4.2 -> 4.6
-Date: Tue, 15 Dec 2026 21:57:51 +0000
-Message-ID: <602972.patch.4a0ad9a904d0@nixpkgs.nixlore.dev>
-In-Reply-To: <602972@nixpkgs.nixlore.dev>
-References: <602972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] altus: 5.8.5 -> 5.11.0
+Date: Tue, 15 Dec 2026 21:50:50 +0000
+Message-ID: <602970.patch.52e45530d866@nixpkgs.nixlore.dev>
+In-Reply-To: <602970@nixpkgs.nixlore.dev>
+References: <602970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602972/commits/4a0ad9a904d08ed8a36392382c3c07afe3a12a03
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602970/commits/52e45530d8667b35d6b8f412f2ffc9af91fd58b7
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215215050.2gJB3XtHzL3vhFQo2CKVfXKvX7H9bJjDBrSK1Ndxm1c@z>
 
-Diff: https://github.com/jrnl-org/jrnl/compare/v4.2...v4.6
-
-Changelog: https://github.com/jrnl-org/jrnl/releases/tag/v4.6
 ---
- pkgs/by-name/jr/jrnl/package.nix | 4 ++--
+ pkgs/by-name/al/altus/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/jr/jrnl/package.nix b/pkgs/by-name/jr/jrnl/package.nix
-index 03cbb92be203..1e213e25558a 100644
---- a/pkgs/by-name/jr/jrnl/package.nix
-+++ b/pkgs/by-name/jr/jrnl/package.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/by-name/al/altus/package.nix b/pkgs/by-name/al/altus/package.nix
+index a3323cab38b8..58d3e119363a 100644
+--- a/pkgs/by-name/al/altus/package.nix
++++ b/pkgs/by-name/al/altus/package.nix
+@@ -7,11 +7,11 @@
  
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "jrnl";
--  version = "4.2";
-+  version = "4.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jrnl-org";
-     repo = "jrnl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-x0JoYJzD6RnuHbRsQMgrhHsNW6nVEVeoDjtPop2eg+w=";
-+    hash = "sha256-g75/XY5ET09z87yogI2Jd3kRvexxBxulQdus+OjT0ck=";
+ appimageTools.wrapType2 (finalAttrs: {
+   pname = "altus";
+-  version = "5.8.5";
++  version = "5.11.0";
+   src = fetchurl {
+     name = "altus-${finalAttrs.version}.AppImage";
+     url = "https://github.com/amanharwara/altus/releases/download/${finalAttrs.version}/Altus-${finalAttrs.version}.AppImage";
+-    hash = "sha256-OwkFDNpoUvlgGIuf8qIZMjGBIgbJDCS7HZqPzcK83n8=";
++    hash = "sha256-DITaawm5zUYsv6wn1HYNvf8vJhe8Wf/uiG6z1VleDW0=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [ makeWrapper ];
