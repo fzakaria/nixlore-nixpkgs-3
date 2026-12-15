@@ -1,200 +1,251 @@
 From: =?utf-8?q?Friedrich_Sch=C3=B6ller?= <friedrich.schoeller@spacelike.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] hans: 1.1 -> 2.0.0
-Date: Tue, 15 Dec 2026 18:48:26 +0000
-Message-ID: <602901.patch.332e8f95211b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] nixos/hans: clean up the options
+Date: Tue, 15 Dec 2026 18:48:27 +0000
+Message-ID: <602901.patch.1317ab29ccfc@nixpkgs.nixlore.dev>
 In-Reply-To: <602901@nixpkgs.nixlore.dev>
 References: <602901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901/commits/332e8f95211b6439d1c87118dc24d59d2886d202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901/commits/1317ab29ccfc3896448a9b96910b9f5b2aef1ae5
 X-GitHub-Login: friedrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/friedrich/hans/blob/v2.0.0/CHANGES
+- Adds a package option.
+- Renames server.ip to server.network, as it refers to the allocated network,
+  not the server IP address.
+- Renames server.respondToSystemPings to server.respondToPings.
+- Moves away from taking additional command line arguments as a string in
+  server.extraConfig and clients.<name>.extraConfig. Takes them as a list of
+  strings in server.extraArgs and clients.<name>.extraArgs instead.
+
+The old options still work while emitting a warning.
 
 Assisted-by: pi 1.10.0 (claude-opus-5-5)
 ---
- nixos/modules/services/networking/hans.nix | 45 ++++++++++++---------
- pkgs/by-name/ha/hans/package.nix           | 47 +++++++++++-----------
- 2 files changed, 49 insertions(+), 43 deletions(-)
+ nixos/modules/services/networking/hans.nix | 137 +++++++++++++--------
+ 1 file changed, 87 insertions(+), 50 deletions(-)
 
 diff --git a/nixos/modules/services/networking/hans.nix b/nixos/modules/services/networking/hans.nix
-index a0445790ee38..c3690983e2fe 100644
+index c3690983e2fe..865c1d9e0de3 100644
 --- a/nixos/modules/services/networking/hans.nix
 +++ b/nixos/modules/services/networking/hans.nix
-@@ -1,4 +1,3 @@
--# NixOS module for hans, ip over icmp daemon
- {
-   config,
-   lib,
-@@ -7,16 +6,10 @@
- }:
+@@ -7,26 +7,64 @@
  let
    cfg = config.services.hans;
--
    hansUser = "hans";
--
++
++  extraArgsOption = lib.mkOption {
++    type = lib.types.listOf lib.types.str;
++    default = [ ];
++    description = ''
++      Additional command-line arguments for Hans, added after those set by the
++      module.
++    '';
++    example = [ "-v" ];
++  };
++
++  extraConfigOption = lib.mkOption {
++    type = lib.types.str;
++    default = "";
++    description = ''
++      Additional command-line arguments for Hans as a single string.
++      Deprecated, use `extraArgs` instead.
++    '';
++    example = "-v";
++  };
++
++  passwordFileOption = lib.mkOption {
++    type = lib.types.str;
++    example = "/run/secrets/hans";
++    description = "File that contains the passphrase shared by client and server";
++  };
++
++  deprecatedExtraConfig = path: "${path}.extraConfig is deprecated, use ${path}.extraArgs instead.";
  in
  {
--
--  ### configuration
--
++  imports = [
++    (lib.mkRenamedOptionModule
++      [ "services" "hans" "server" "ip" ]
++      [ "services" "hans" "server" "network" ]
++    )
++    (lib.mkRenamedOptionModule
++      [ "services" "hans" "server" "respondToSystemPings" ]
++      [ "services" "hans" "server" "respondToPings" ]
++    )
++  ];
++
    options = {
--
      services.hans = {
++      package = lib.mkPackageOption pkgs "hans" { };
++
        clients = lib.mkOption {
          default = { };
-@@ -55,10 +48,8 @@ in
- 
-               passwordFile = lib.mkOption {
+         description = ''
+-          Each attribute of this option defines a systemd service that
+-          runs hans. Many or none may be defined.
+-          The name of each service is
+-          `hans-«name»`
+-          where «name» is the name of the
+-          corresponding attribute name.
++          Hans clients. Each attribute defines a systemd service `hans-<name>`
++          that runs one client.
+         '';
+         example = lib.literalExpression ''
+           {
+-            foo = {
++            home = {
+               server = "192.0.2.1";
+-              extraConfig = "-v";
+-            }
++              passwordFile = "/run/secrets/hans";
++              extraArgs = [ "-v" ];
++            };
+           }
+         '';
+         type = lib.types.attrsOf (
+@@ -34,64 +72,61 @@ in
+             options = {
+               server = lib.mkOption {
                  type = lib.types.str;
 -                default = "";
-                 description = "File that contains password";
+-                description = "IP address of server running hans";
++                description = "Host name or IP address of the server running Hans";
+                 example = "192.0.2.1";
                };
+ 
+-              extraConfig = lib.mkOption {
+-                type = lib.types.str;
+-                default = "";
+-                description = "Additional command line parameters";
+-                example = "-v";
+-              };
 -
+-              passwordFile = lib.mkOption {
+-                type = lib.types.str;
+-                description = "File that contains password";
+-              };
++              extraArgs = extraArgsOption;
++              extraConfig = extraConfigOption;
++              passwordFile = passwordFileOption;
              };
            }
          );
-@@ -93,16 +84,12 @@ in
+       };
  
-         passwordFile = lib.mkOption {
+       server = {
+-        enable = lib.mkOption {
+-          type = lib.types.bool;
+-          default = false;
+-          description = "enable hans server";
+-        };
++        enable = lib.mkEnableOption "the Hans server";
+ 
+-        ip = lib.mkOption {
++        network = lib.mkOption {
            type = lib.types.str;
 -          default = "";
-           description = "File that contains password";
+-          description = "The assigned ip range";
++          description = ''
++            Network address of the tunnel, ending in .0. The network is a /24;
++            the server uses .1 and assigns clients addresses starting at .100.
++          '';
+           example = "198.51.100.0";
          };
-       };
+ 
+-        respondToSystemPings = lib.mkOption {
++        respondToPings = lib.mkOption {
+           type = lib.types.bool;
+           default = false;
+-          description = "Force hans respond to ordinary pings";
++          description = ''
++            Whether Hans answers ordinary pings in place of the kernel. The
++            kernel's echo replies are turned off.
++          '';
+         };
+ 
+-        extraConfig = lib.mkOption {
+-          type = lib.types.str;
+-          default = "";
+-          description = "Additional command line parameters";
+-          example = "-v";
+-        };
 -
+-        passwordFile = lib.mkOption {
+-          type = lib.types.str;
+-          description = "File that contains password";
+-        };
++        extraArgs = extraArgsOption;
++        extraConfig = extraConfigOption;
++        passwordFile = passwordFileOption;
+       };
      };
    };
  
--  ### implementation
--
    config = lib.mkIf (cfg.server.enable || cfg.clients != { }) {
-     boot.kernel.sysctl = lib.optionalAttrs cfg.server.respondToSystemPings {
+-    boot.kernel.sysctl = lib.optionalAttrs cfg.server.respondToSystemPings {
++    assertions = [
++      {
++        assertion = !cfg.server.enable || lib.hasSuffix ".0" cfg.server.network;
++        message = "services.hans.server.network must end in .0, like 198.51.100.0.";
++      }
++    ];
++
++    warnings =
++      lib.optional (cfg.server.extraConfig != "") (deprecatedExtraConfig "services.hans.server")
++      ++ lib.mapAttrsToList (name: _: deprecatedExtraConfig "services.hans.clients.${name}") (
++        lib.filterAttrs (_: client: client.extraConfig != "") cfg.clients
++      );
++
++    boot.kernel.sysctl = lib.optionalAttrs cfg.server.respondToPings {
        "net.ipv4.icmp_echo_ignore_all" = 1;
-@@ -116,9 +103,16 @@ in
-           description = "hans client - ${name}";
+     };
+ 
+@@ -100,11 +135,11 @@ in
+     systemd.services =
+       let
+         createHansClientService = name: cfg: {
+-          description = "hans client - ${name}";
++          description = "Hans client - ${name}";
            after = [ "network.target" ];
            wantedBy = [ "multi-user.target" ];
--          script = "${pkgs.hans}/bin/hans -f -u ${hansUser} ${cfg.extraConfig} -c ${cfg.server} ${
--            lib.optionalString (cfg.passwordFile != "") "-p $(cat \"${cfg.passwordFile}\")"
--          }";
-+          script = toString [
-+            "${pkgs.hans}/bin/hans"
-+            "-u"
-+            hansUser
-+            cfg.extraConfig
-+            "-c"
-+            cfg.server
-+            "--passphrase-file"
-+            (lib.escapeShellArg cfg.passwordFile)
-+          ];
+           script = toString [
+-            "${pkgs.hans}/bin/hans"
++            "${lib.getExe config.services.hans.package}"
+             "-u"
+             hansUser
+             cfg.extraConfig
+@@ -112,6 +147,7 @@ in
+             cfg.server
+             "--passphrase-file"
+             (lib.escapeShellArg cfg.passwordFile)
++            (lib.escapeShellArgs cfg.extraArgs)
+           ];
            serviceConfig = {
              RestartSec = "30s";
-             Restart = "always";
-@@ -135,9 +129,17 @@ in
-           description = "hans, ip over icmp server daemon";
+@@ -126,19 +162,20 @@ in
+       )
+       // {
+         hans = lib.mkIf (cfg.server.enable) {
+-          description = "hans, ip over icmp server daemon";
++          description = "Hans server";
            after = [ "network.target" ];
            wantedBy = [ "multi-user.target" ];
--          script = "${pkgs.hans}/bin/hans -f -u ${hansUser} ${cfg.server.extraConfig} -s ${cfg.server.ip} ${lib.optionalString cfg.server.respondToSystemPings "-r"} ${
--            lib.optionalString (cfg.server.passwordFile != "") "-p $(cat \"${cfg.server.passwordFile}\")"
--          }";
-+          script = toString [
-+            "${pkgs.hans}/bin/hans"
-+            "-u"
-+            hansUser
-+            cfg.server.extraConfig
-+            "-s"
-+            cfg.server.ip
-+            (lib.optionalString cfg.server.respondToSystemPings "-r")
-+            "--passphrase-file"
-+            (lib.escapeShellArg cfg.server.passwordFile)
-+          ];
+           script = toString [
+-            "${pkgs.hans}/bin/hans"
++            "${lib.getExe cfg.package}"
+             "-u"
+             hansUser
+             cfg.server.extraConfig
+             "-s"
+-            cfg.server.ip
+-            (lib.optionalString cfg.server.respondToSystemPings "-r")
++            cfg.server.network
++            (lib.optionalString cfg.server.respondToPings "-r")
+             "--passphrase-file"
+             (lib.escapeShellArg cfg.server.passwordFile)
++            (lib.escapeShellArgs cfg.server.extraArgs)
+           ];
          };
        };
- 
-@@ -147,5 +149,8 @@ in
-     };
-   };
- 
--  meta.maintainers = [ ];
-+  meta.maintainers = with lib.maintainers; [
-+    friedrich
-+    paumr
-+  ];
- }
-diff --git a/pkgs/by-name/ha/hans/package.nix b/pkgs/by-name/ha/hans/package.nix
-index b39eb61879d2..60377ff53a48 100644
---- a/pkgs/by-name/ha/hans/package.nix
-+++ b/pkgs/by-name/ha/hans/package.nix
-@@ -1,44 +1,45 @@
- {
-   lib,
--  stdenv,
-+  rustPlatform,
-   fetchFromGitHub,
--  net-tools,
-+  versionCheckHook,
-+  nix-update-script,
- }:
- 
--stdenv.mkDerivation (finalAttrs: {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hans";
--  version = "1.1";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
--    sha256 = "sha256-r6IDs8Seys94LBNnedcfVX5aW8x//ZN0Yh/DGTg8niA=";
--    rev = "v${finalAttrs.version}";
--    repo = "hans";
-     owner = "friedrich";
-+    repo = "hans";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-r1yL0rTHxdlhP0EF2gL0W6j5E0ESjafQfC9CZg4HVOo=";
-   };
- 
--  buildInputs = [ net-tools ];
--
--  postPatch = ''
--    substituteInPlace src/tun.cpp --replace "/sbin/" "${net-tools}/bin/"
--  '';
-+  cargoHash = "sha256-HnUK6Fz4W7EjHzNpInhgV1SPosJMpNjF7XBWHPw6/Xk=";
- 
--  enableParallelBuilding = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
- 
--  installPhase = ''
--    install -D -m0755 hans $out/bin/hans
--  '';
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = {
--    description = "Tunnel IPv4 over ICMP";
-+    description = "IP over ICMP tunnel";
-     longDescription = ''
--      Hans makes it possible to tunnel IPv4 through ICMP echo packets, so you
--      could call it a ping tunnel. This can be useful when you find yourself in
--      the situation that your Internet access is firewalled, but pings are
--      allowed.
-+      Hans is a ping tunnel that carries IPv4 traffic over ICMP echo packets.
-+      This can be useful when Internet access is restricted by a firewall but
-+      pings are allowed.
-     '';
-     homepage = "https://code.gerade.org/hans/";
--    license = lib.licenses.gpl3Plus;
--    platforms = lib.platforms.linux;
-+    changelog = "https://github.com/friedrich/hans/blob/v${finalAttrs.version}/CHANGES";
-+    license = lib.licenses.mit;
-+    platforms =
-+      lib.platforms.linux ++ lib.platforms.darwin ++ lib.platforms.freebsd ++ lib.platforms.openbsd;
-     mainProgram = "hans";
-+    maintainers = with lib.maintainers; [
-+      friedrich
-+      paumr
-+    ];
-   };
- })
