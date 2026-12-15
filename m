@@ -1,17 +1,18 @@
-From: "beviu" <beviu@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] bcachefs-tools: 1.39.7 -> 1.40.1
-Date: Tue, 15 Dec 2026 02:21:53 +0000
-Message-ID: <601905.c7721019770@nixpkgs.nixlore.dev>
-In-Reply-To: <601905@nixpkgs.nixlore.dev>
-References: <601905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: remove gold
+Date: Tue, 15 Dec 2026 02:23:09 +0000
+Message-ID: <597660.c7721046384@nixpkgs.nixlore.dev>
+In-Reply-To: <597660@nixpkgs.nixlore.dev>
+References: <597660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905#issuecomment-7721019770
-X-GitHub-Login: beviu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597660#issuecomment-7721046384
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added some other cleanup commits. I recommend reading commit by commit.
+This should be a pretty easy merge, now that almost all in-tree users are gone.
 
-Commits after the update commit can be moved to another PR if it makes the review easier.
+I have open PRs for all the stragglers, though they will all silently fall back to `ld.bfd` if this is merged first so they aren't dependencies of this PR.
+#600578, #600559, #600261
