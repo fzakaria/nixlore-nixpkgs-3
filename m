@@ -2,11 +2,11 @@ From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: [PATCH 1/1] lightpanda: init at 1.0.8
 Date: Tue, 15 Dec 2026 06:39:06 +0000
-Message-ID: <602651.patch.1f2beae9606a@nixpkgs.nixlore.dev>
+Message-ID: <602651.patch.884a2a2b2801@nixpkgs.nixlore.dev>
 In-Reply-To: <602651@nixpkgs.nixlore.dev>
 References: <602651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602651/commits/1f2beae9606a0412b1af8c517ec9d6e1d8366ed6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602651/commits/884a2a2b2801c38012db2f8e951ec974c216c8fa
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,10 +15,10 @@ Content-Transfer-Encoding: 8bit
 Assisted-by: Pi (GLM 5.3 Flash)
 ---
  .../li/lightpanda/macos-framework.patch       |  38 ++++++
- pkgs/by-name/li/lightpanda/package.nix        | 124 ++++++++++++++++++
+ pkgs/by-name/li/lightpanda/package.nix        | 122 ++++++++++++++++++
  pkgs/by-name/li/lightpanda/update.sh          |  64 +++++++++
  pkgs/by-name/li/lightpanda/v8.nix             |  32 +++++
- 4 files changed, 258 insertions(+)
+ 4 files changed, 256 insertions(+)
  create mode 100644 pkgs/by-name/li/lightpanda/macos-framework.patch
  create mode 100644 pkgs/by-name/li/lightpanda/package.nix
  create mode 100755 pkgs/by-name/li/lightpanda/update.sh
@@ -70,10 +70,10 @@ index 000000000000..5f0305d0b668
 + 
 diff --git a/pkgs/by-name/li/lightpanda/package.nix b/pkgs/by-name/li/lightpanda/package.nix
 new file mode 100644
-index 000000000000..d5ee53db126d
+index 000000000000..7501d753317d
 --- /dev/null
 +++ b/pkgs/by-name/li/lightpanda/package.nix
-@@ -0,0 +1,124 @@
+@@ -0,0 +1,122 @@
 +{
 +  lib,
 +  stdenv,
@@ -90,15 +90,13 @@ index 000000000000..d5ee53db126d
 +}:
 +
 +let
-+  version = "1.0.8";
-+
 +  # Prebuilt V8 static library; synced with lightpanda's pin by ./update.sh.
 +  v8 = callPackage ./v8.nix { };
 +in
 +
 +stdenv.mkDerivation (finalAttrs: {
 +  pname = "lightpanda";
-+  inherit version;
++  version = "1.0.8";
 +
 +  __structuredAttrs = true;
 +  strictDeps = true;
@@ -106,7 +104,7 @@ index 000000000000..d5ee53db126d
 +  src = fetchFromGitHub {
 +    owner = "lightpanda-io";
 +    repo = "browser";
-+    tag = version;
++    tag = finalAttrs.version;
 +    hash = "sha256-IACi/RB6Zfc/NMfaw+f1AVG+aFzOwMhitpDb06339fk=";
 +  };
 +
