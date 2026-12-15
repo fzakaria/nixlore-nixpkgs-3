@@ -1,27 +1,18 @@
-From: "0xAdk" <0xAdk@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] circuit-artist: 1.0.5-unstable-2026-07-07 -> 1.0.5-unstable-2026-12-13, add darwin support
-Date: Tue, 15 Dec 2026 13:56:26 +0000
-Message-ID: <602756.rc4930529913@nixpkgs.nixlore.dev>
-In-Reply-To: <602756.patch.00d5c175978f@nixpkgs.nixlore.dev>
-References: <602756@nixpkgs.nixlore.dev> <602756.patch.00d5c175978f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wezterm: init
+Date: Tue, 15 Dec 2026 14:05:03 +0000
+Message-ID: <599780.c7737608376@nixpkgs.nixlore.dev>
+In-Reply-To: <599780@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602756#discussion_r4930529913
-X-GitHub-Login: 0xAdk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#issuecomment-7737608376
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215140503.qtkHOMuA9PPQpxSkSfSu3OLLBnh-EuVFh5fMXeWfHdc@z>
 
-> diff --git a/pkgs/by-name/ci/circuit-artist/package.nix b/pkgs/by-name/ci/circuit-artist/package.nix
-> @@ -6,60 +6,94 @@
-> [...]
-> +  postFixup = ''
-> +    wrapProgram ${
-> +      if stdenv.hostPlatform.isDarwin then
-> +        ''"$out/Applications/Circuit Artist.app/Contents/MacOS/ca"''
-> +      else
-> +        ''"$out/bin/circuit-artist"''
-> +    } \
-> +      "''${gappsWrapperArgs[@]}" \
+> suggestion(blocking): first commit [8af9b90](https://github.com/NixOS/nixpkgs/commit/8af9b90ee83d6d89783a159412619edea36b69c7) says 'nixos/wetzterm: init', should be 'nixos/wezterm: init'
 
-This is a bit messy. I think it would be better to split this into two separate `wrapProgram` calls. Also, am I correct that `gappsWrapperArgs` isn't actually used when building on darwin?
+Is that all? This is the first time I’m submitting a program module that’s actually fully functional. Is my title appropriate? Are my commits in order?
