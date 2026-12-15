@@ -1,27 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xterm: wrap UTF and KOI8R scripts properly
-Date: Tue, 15 Dec 2026 10:36:36 +0000
-Message-ID: <485982.rc4927945255@nixpkgs.nixlore.dev>
-In-Reply-To: <485982.rc4924643505@nixpkgs.nixlore.dev>
-References: <485982@nixpkgs.nixlore.dev> <485982.rc4924643505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywebpush: 2.4.0 -> 2.5.0
+Date: Tue, 15 Dec 2026 10:36:54 +0000
+Message-ID: <551643.merged.1797331014@nixpkgs.nixlore.dev>
+In-Reply-To: <551643@nixpkgs.nixlore.dev>
+References: <551643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485982#discussion_r4927945255
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551643
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xt/xterm/package.nix b/pkgs/by-name/xt/xterm/package.nix
-> @@ -56,6 +63,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    # for `patchShebangs`
-> +    bashNonInteractive
-> +    # for patsh
-> +    gnused
-> +    gawk
-> +    xmessage
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isLinux [
-
-ah, here too. will push in the evening
+Merged into master as 077cce9178b7286dfa8b5411429fab6b428b86bc.
