@@ -1,31 +1,17 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antlr3_5: make code generation reproducible
-Date: Tue, 15 Dec 2026 18:21:49 +0000
-Message-ID: <582738.rc4934546531@nixpkgs.nixlore.dev>
-In-Reply-To: <582738.patch.60fadbe37fb8@nixpkgs.nixlore.dev>
-References: <582738@nixpkgs.nixlore.dev> <582738.patch.60fadbe37fb8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-26.11] python3Packages.devpi-*: updates & broken test
+Date: Tue, 15 Dec 2026 18:28:48 +0000
+Message-ID: <602380.c7745503898@nixpkgs.nixlore.dev>
+In-Reply-To: <602380@nixpkgs.nixlore.dev>
+References: <602380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582738#discussion_r4934546531
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602380#issuecomment-7745503898
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/antlr3_5/package.nix b/pkgs/by-name/an/antlr3_5/package.nix
-> @@ -4,16 +4,25 @@
-> [...]
-> +  jdk8,
->    jre,
-> +  runCommand,
-> +  temurin-bin-8,
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation (finalAttrs: rec {
+> Meh, that's what I thought, but it was worth a try.
 
-```suggestion
-stdenv.mkDerivation (finalAttrs: {
-```
-
-Would be nice to avoid `rec` completely
+We've all done it sometime.
