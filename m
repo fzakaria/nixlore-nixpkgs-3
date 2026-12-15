@@ -1,77 +1,52 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "andrew-field" <andrew-field@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: 5.14.2 -> 6.0.1
-Date: Thu, 26 Nov 2026 01:58:44 +0000
-Message-ID: <593211.c7180337501@nixpkgs.nixlore.dev>
-In-Reply-To: <593211@nixpkgs.nixlore.dev>
-References: <593211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libodb: 2.5 -> 2.6; libodb: init at 2.5
+Date: Tue, 15 Dec 2026 17:21:08 +0000
+Message-ID: <602865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593211#issuecomment-7180337501
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602865
+X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126015844.Fcm1CjFS2acy6XQUREj3SyoflVu1HBdrIjuS6MEwmvA@z>
+Message-ID: <20261215172108.98a4Q-0tj-nz_BkzJ96i_lkcjMUegwD5EKRTJeI0S1o@z>
 
-## :white_check_mark: `nixpkgs-review` result
+This updates the libodb package to 2.6. The bdep and bpkg package still strictly depend on version 2.5 so I'm hoping both versions of libodb can exist together. Apart from the usual upgrade, the iw4x-package upgrade specifically requires version 2.6. Please see related: #599227
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5fc0f89`](https://github.com/Defelo/nixpkgs-review-gha/commit/5fc0f8909cb9c0e4f23ff22fcc7139deb4ea2297))
+## Things done
 
-Command: `nixpkgs-review pr 593211`
-Commit: [`4e04ed924a7dd015ce032296dbbf60ef832bc215`](https://github.com/NixOS/nixpkgs/commit/4e04ed924a7dd015ce032296dbbf60ef832bc215) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e04ed924a7dd015ce032296dbbf60ef832bc215..pull/593211/head))
-Merge: [`3d12af5b31de541fce3eabef7150a91617dafff4`](https://github.com/NixOS/nixpkgs/commit/3d12af5b31de541fce3eabef7150a91617dafff4)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/45738589619/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/z0p1ydlsp3vifyl9br0cqxjybn8x5rw1-matomo-6.0.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/h0ps2nqn960phgazp4fa28jxbhdhvnn7-matomo-6.0.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/pqih0ixckf9w76v4mv0kqa72rrbk4qrc-matomo-6.0.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- matomo
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- matomo
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- matomo
+GitHub: https://github.com/NixOS/nixpkgs/pull/602865
+base-commit: 9164c30eb3ec7a24b0c70117f68fd8dc077ab07f
