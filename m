@@ -1,31 +1,17 @@
-From: "Christopher Kaster" <me@atomicptr.de>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] defold: fix hash for 1.14.2
-Date: Tue, 15 Dec 2026 13:12:24 +0000
-Message-ID: <602768.patch.10338477b377@nixpkgs.nixlore.dev>
-In-Reply-To: <602768@nixpkgs.nixlore.dev>
-References: <602768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/swap: Allow using fallocate for swapfiles
+Date: Tue, 15 Dec 2026 13:14:04 +0000
+Message-ID: <589996.c7736152073@nixpkgs.nixlore.dev>
+In-Reply-To: <589996@nixpkgs.nixlore.dev>
+References: <589996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602768/commits/10338477b377d7913c01fc8fa5637ba4eef018d1
-X-GitHub-Login: atomicptr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#issuecomment-7736152073
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/defold/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/de/defold/package.nix b/pkgs/by-name/de/defold/package.nix
-index b5832156b048..e32e058cfaa4 100644
---- a/pkgs/by-name/de/defold/package.nix
-+++ b/pkgs/by-name/de/defold/package.nix
-@@ -45,7 +45,7 @@ let
- 
-     src = fetchurl {
-       url = "https://github.com/defold/defold/releases/download/${version}/Defold-x86_64-linux.tar.gz";
--      hash = "sha256-WvId8rKxBg9J/Aqz00XYtuevRbpgSJxril/pXCObTxs=";
-+      hash = "sha256-PonhK3iN5A7WDMagAhGZYdAaBNoQ7EBXIPsNAMduFvM=";
-     };
- 
-     dontBuild = true;
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8189
