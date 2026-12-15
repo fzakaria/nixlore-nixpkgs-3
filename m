@@ -1,43 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ocrmypdf: 17.14.2 -> 17.15.1
-Date: Tue, 15 Dec 2026 00:08:50 +0000
-Message-ID: <602577.patch.4a0fd66bf3bb@nixpkgs.nixlore.dev>
-In-Reply-To: <602577@nixpkgs.nixlore.dev>
-References: <602577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procps-ng: add pkgConfigModules/testMetaPkgConfig
+Date: Tue, 15 Dec 2026 00:44:13 +0000
+Message-ID: <602482.merged.1797295453@nixpkgs.nixlore.dev>
+In-Reply-To: <602482@nixpkgs.nixlore.dev>
+References: <602482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602577/commits/4a0fd66bf3bb49ed6b0dba7841ca6653ebaf54c9
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602482
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ocrmypdf/OCRmyPDF/compare/v17.14.2...v17.15.1
-
-Changelog: https://github.com/ocrmypdf/OCRmyPDF/blob/v17.15.1/docs/releasenotes/version17.md
----
- pkgs/development/python-modules/ocrmypdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
-index 13667c627803..bef18ca228d1 100644
---- a/pkgs/development/python-modules/ocrmypdf/default.nix
-+++ b/pkgs/development/python-modules/ocrmypdf/default.nix
-@@ -39,7 +39,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ocrmypdf";
--  version = "17.14.2";
-+  version = "17.15.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -52,7 +52,7 @@ buildPythonPackage (finalAttrs: {
-     postFetch = ''
-       rm "$out/.git_archival.txt"
-     '';
--    hash = "sha256-5HGkwF98L7TnFP2WjJfowD4BCttMnBhCEjXWInbQwjU=";
-+    hash = "sha256-B2S8ZhECLowjdvXo+a/9buuc2kS5Hu1pJi9IWEE+NG4=";
-   };
- 
-   patches = [
+Merged into master as d46cb0ca063449475242717839de8c61ce3fbef1.
