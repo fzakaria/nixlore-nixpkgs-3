@@ -1,77 +1,53 @@
-From: "dfjay" <mail@dfjay.com>
+From: "Jerryx0709" <Jerryx0709@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svelte-language-server: 0.18.8 -> 0.19.1
-Date: Sun, 13 Dec 2026 12:00:24 +0000
-Message-ID: <601814.patch.675028aa334e@nixpkgs.nixlore.dev>
-In-Reply-To: <601814@nixpkgs.nixlore.dev>
-References: <601814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vinegar: update kombucha to 20261213220021
+Date: Tue, 15 Dec 2026 17:44:14 +0000
+Message-ID: <602877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601814/commits/675028aa334e98a7d125e208b87c6a64c19f1576
-X-GitHub-Login: dfjay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602877
+X-GitHub-Login: Jerryx0709
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215174414.tiPTUXwxaYSUB61rSfakbMpl_8iUHuesU1DLfNXa49w@z>
 
-Changelog: https://github.com/sveltejs/language-tools/releases/tag/svelte-language-server%400.19.1
-Assisted-by: Pi (OpenAI GPT-6.3 Astra)
+## Things done
+
+Updates kombucha to 20261213220021 and adds some changes including the ones from #601701
+The new kombucha build is based off the same commit as the previous one (Release commit for wine 11.22)
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../sv/svelte-language-server/package.nix     | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/sv/svelte-language-server/package.nix b/pkgs/by-name/sv/svelte-language-server/package.nix
-index 41be56538766..ec4e8f87ba15 100644
---- a/pkgs/by-name/sv/svelte-language-server/package.nix
-+++ b/pkgs/by-name/sv/svelte-language-server/package.nix
-@@ -14,13 +14,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "svelte-language-server";
--  version = "0.18.8";
-+  version = "0.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "sveltejs";
-     repo = "language-tools";
-     tag = "svelte-language-server@${finalAttrs.version}";
--    hash = "sha256-acqwp1WZ//ydZnA8tIn3e0upLsd8pkiGM2bKREUobsI=";
-+    hash = "sha256-fVeRmIRGShYiMtbu+L0N7EpQrG4NQa6Fw+ywnBu4kkI=";
-   };
- 
-   pnpmWorkspaces = [ "svelte-language-server..." ];
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-/sEHGim4bSlg77qUeOFAPbTjH88gncTXuMcJBABLwdM=";
-+    hash = "sha256-rBStJAWczdnVZ3MllJUQpg+ZxZpGo6gb9r/8l37dEcU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -56,7 +56,10 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook preInstall
- 
-     rm -rf node_modules packages/*/node_modules
--    pnpm install --filter=svelte-language-server... --prod --frozen-lockfile --offline --force --ignore-scripts
-+
-+    pnpm install --filter=svelte-language-server... --prod --frozen-lockfile --offline \
-+      --force --ignore-scripts --config.public-hoist-pattern=svelte
-+
-     mkdir -p $out/lib/node_modules/svelte-language-server/
-     mkdir -p $out/bin
- 
-@@ -69,6 +72,15 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    node -e "require('$out/lib/node_modules/svelte-language-server/packages/language-server')"
-+
-+    runHook postInstallCheck
-+  '';
-+
-   passthru.updateScript = nix-update-script {
-     extraArgs = [
-       "--use-github-releases"
+GitHub: https://github.com/NixOS/nixpkgs/pull/602877
+base-commit: 74c0a847f19c5ee611ef607db2bb680692362861
