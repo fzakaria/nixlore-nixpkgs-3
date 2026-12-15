@@ -1,44 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-spreed-signaling: 2.1.1 -> 2.2.0
-Date: Tue, 15 Dec 2026 06:40:34 +0000
-Message-ID: <602653.patch.7c7f5a898980@nixpkgs.nixlore.dev>
-In-Reply-To: <602653@nixpkgs.nixlore.dev>
-References: <602653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sure: 0.7.5-hotfix.2 -> 2026.12.9
+Date: Tue, 15 Dec 2026 06:41:12 +0000
+Message-ID: <602645.c7726201461@nixpkgs.nixlore.dev>
+In-Reply-To: <602645@nixpkgs.nixlore.dev>
+References: <602645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602653/commits/7c7f5a898980ca3dbb3747621a18a93fd8d15f0a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602645#issuecomment-7726201461
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cb6176da943cbf60bf00a849c43813991902d039)
----
- pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix b/pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix
-index bf80c02464a5..00ed4e5c2401 100644
---- a/pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix
-+++ b/pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix
-@@ -7,17 +7,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "nextcloud-spreed-signaling";
--  version = "2.1.1";
-+  version = "2.2.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "strukturag";
-     repo = "nextcloud-spreed-signaling";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-thXTIvaEufGOYWFMiqZxUcqhZbXRQgTj2FeZ2s/gqaI=";
-+    hash = "sha256-xQrfvy96tSe3hm2cYKSMSN23o+VQJ59V9Ighd1FqM30=";
-   };
- 
--  vendorHash = "sha256-qLyehDoZZBCzlc8X/il1+8gtX6M/nhjqUKccebuxLVE=";
-+  vendorHash = "sha256-U3V7RkyoKfdFlgIgkUi7nA1P9N1vXBgwHwCnC13RszQ=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 602645`
+Commit: [`8fe509ea5c85cb894d13315ca210cdaf129aad8c`](https://github.com/NixOS/nixpkgs/commit/8fe509ea5c85cb894d13315ca210cdaf129aad8c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8fe509ea5c85cb894d13315ca210cdaf129aad8c..pull/602645/head))
+Merge: [`7a4037fe3fa4e224ce59480ff8952609400b15a4`](https://github.com/NixOS/nixpkgs/commit/7a4037fe3fa4e224ce59480ff8952609400b15a4)
+
+Triggered by @74k1 (49000471)
+Logs: https://github.com/74k1/nixpkgs-review-gha/actions/runs/49480723364/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- sure
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- sure
