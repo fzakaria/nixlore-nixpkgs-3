@@ -1,18 +1,24 @@
-From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerospace: 0.21.3-Beta -> 0.22.2-Beta
-Date: Sun, 13 Dec 2026 23:10:04 +0000
-Message-ID: <601806.r6322814971@nixpkgs.nixlore.dev>
-In-Reply-To: <601806@nixpkgs.nixlore.dev>
-References: <601806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiftool: 13.60 -> 13.68
+Date: Tue, 15 Dec 2026 21:15:10 +0000
+Message-ID: <602930.c7750055573@nixpkgs.nixlore.dev>
+In-Reply-To: <602930@nixpkgs.nixlore.dev>
+References: <602930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601806#pullrequestreview-6322814971
-X-GitHub-Login: alexandru0-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602930#issuecomment-7750055573
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213231004.zaCYb5BKbPMLIOLF5lT2NBw9jHhtaR-fLAsAlJSDdps@z>
 
-Approved.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: alexandru0-dev <alexandru0-dev@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-602930-to-release-26.05 origin/release-26.05
+cd .worktree/backport-602930-to-release-26.05
+git switch --create backport-602930-to-release-26.05
+git cherry-pick -x 97ce9b0fc5696a86e035e8ba0e768339c90c362a
+```
