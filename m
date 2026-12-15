@@ -11,9 +11,10 @@ X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215010727.DVfwPipXb6tiQGWolgQZ45Db-Lhg92Ps6hejPLzUnf8@z>
 
 hey, great work! thank you for these changes
 
-I'm trying to get [iceshrimp.net](https://iceshrimp.dev/) working on nixos (outside of docker) and it seems like I need a change introduced to `buildDotnetModule` (the ability to override its `addNuGetDeps` and `fetchNupkg` inside of that, check `ilspycmd`) that's already been merged but this branch doesn't have it
+I'm trying to get [iceshrimp.net](https://iceshrimp.dev/) working on nixos (outside of docker) and it seems like I need a change introduced to `buildDotnetModule` (the ability to override its `addNuGetDeps` and `fetchNupkg` inside of that, check `ilspycmd`) that's already been merged but doesn't seem to be present on this branch (or at least not in a drop-in way)
 
 do you mind rebasing this on master?
