@@ -1,32 +1,24 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcpdump: enable strictDeps, structuredAttrs
-Date: Tue, 15 Dec 2026 13:38:58 +0000
-Message-ID: <602777.patch.85fe84b62865@nixpkgs.nixlore.dev>
-In-Reply-To: <602777@nixpkgs.nixlore.dev>
-References: <602777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] solidcraft: 0.51.2 -> 0.52.0
+Date: Tue, 15 Dec 2026 13:39:29 +0000
+Message-ID: <602778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602777/commits/85fe84b62865bcf47e8c782477d6f80b5779ac50
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602778
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tc/tcpdump/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #595081.
 
-diff --git a/pkgs/by-name/tc/tcpdump/package.nix b/pkgs/by-name/tc/tcpdump/package.nix
-index 16bd57a4b607..0dc7a54239c9 100644
---- a/pkgs/by-name/tc/tcpdump/package.nix
-+++ b/pkgs/by-name/tc/tcpdump/package.nix
-@@ -11,6 +11,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "tcpdump";
-   version = "4.99.7";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchurl {
-     url = "https://www.tcpdump.org/release/tcpdump-${finalAttrs.version}.tar.gz";
-     hash = "sha256-i+Nk4o07dF7xRZs4XNL0vA4eutel0uvfcAcdbJtbmlQ=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602778
+base-commit: 92499890eefc7e645adb40a187371900f98b2e8a
