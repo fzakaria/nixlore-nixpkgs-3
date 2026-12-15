@@ -1,56 +1,48 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "HugoMartel" <HugoMartel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mhcflurry: 2.5.40 -> 2.5.41
-Date: Tue, 15 Dec 2026 12:01:45 +0000
-Message-ID: <602741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocq-core: 9.3.0 -> 9.3.1
+Date: Tue, 15 Dec 2026 13:55:55 +0000
+Message-ID: <602717.c7737344529@nixpkgs.nixlore.dev>
+In-Reply-To: <602717@nixpkgs.nixlore.dev>
+References: <602717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602741
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602717#issuecomment-7737344529
+X-GitHub-Login: HugoMartel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215120145.qMQEbq_QxHrPPzg4l8ePH9XF6akxUcZU9peIvSMvjAc@z>
+Message-ID: <20261215135555.73YTL2njoeaO_Qd5FWGLIwIdGvj77c-0gvXEeLvCJcM@z>
 
+For the `rocqide-server` commit, nothing to say, lgtm. Building the derivation with both `rocq-core` 9.2 and 9.3 version work.
 
-Diff: https://github.com/openvax/mhcflurry/compare/2.5.40...2.5.41
-Changelog: https://github.com/openvax/mhcflurry/releases/tag/2.5.41
+Do we want to also do the same for the `rocqide` derivation? (or should I open another PR?)
+Since there doesn't seem to be new contributions to rocqide directly between 9.3 and 9.3.1, it's probably ok to do it in this PR?
 
-cc @samuela
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/602741
-base-commit: 0e38b80e89954d74990f056730ca713b6d95cdd6
+```patch
+diff --git a/pkgs/development/rocq-modules/rocqide/default.nix b/pkgs/development/rocq-modules/rocqide/default.nix
+index cce313e96ab6..ea7a356a8895 100644
+--- a/pkgs/development/rocq-modules/rocqide/default.nix
++++ b/pkgs/development/rocq-modules/rocqide/default.nix
+@@ -30,8 +30,8 @@ mkRocqDerivation {
+     in
+     with lib.versions;
+     lib.switch rocq-core.version [
+-      (case (isEq "9.3") "9.3.0")
+-      (case (isEq "9.2") "9.2.0")
++      (case (isEq "9.3") "9.3.1")
++      (case (isEq "9.2") "9.2.1")
+       (case (isEq "9.1") "9.1.1")
+       (case (isEq "9.0") "9.0.1")
+     ] null;
+@@ -43,8 +43,8 @@ mkRocqDerivation {
+   release = {
+     "9.0.1".sha256 = rocqPackages_9_0.rocq-core.src.hash;
+     "9.1.1".sha256 = rocqPackages_9_1.rocq-core.src.hash;
+-    "9.2.0".sha256 = rocqPackages_9_2.rocq-core.src.hash;
+-    "9.3.0".sha256 = rocqPackages_9_3.rocq-core.src.hash;
++    "9.2.1".sha256 = rocqPackages_9_2.rocq-core.src.hash;
++    "9.3.1".sha256 = rocqPackages_9_3.rocq-core.src.hash;
+   };
+ 
+   postPatch = ''
+````
