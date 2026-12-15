@@ -1,80 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.opentype-sanitizer: 9.1.0 -> 9.2.0
-Date: Tue, 15 Dec 2026 22:33:56 +0000
-Message-ID: <602982.patch.a7f247f0be8b@nixpkgs.nixlore.dev>
-In-Reply-To: <602982@nixpkgs.nixlore.dev>
-References: <602982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] cloudflare-warp: fetch sources from versioned download endpoint
+Date: Tue, 15 Dec 2026 22:39:38 +0000
+Message-ID: <602962.r6361519988@nixpkgs.nixlore.dev>
+In-Reply-To: <602962@nixpkgs.nixlore.dev>
+References: <602962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602982/commits/a7f247f0be8b442d9777df36203c6a7a1cdd6217
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602962#pullrequestreview-6361519988
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/googlefonts/ots-python/compare/v9.1.0...v9.2.0
+Approved.
 
-Changelog: https://github.com/googlefonts/ots-python/releases/tag/v9.2.0
----
- .../opentype-sanitizer/default.nix            | 28 +++++++++++++------
- 1 file changed, 19 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/python-modules/opentype-sanitizer/default.nix b/pkgs/development/python-modules/opentype-sanitizer/default.nix
-index da37b457f48e..bae5893b56b0 100644
---- a/pkgs/development/python-modules/opentype-sanitizer/default.nix
-+++ b/pkgs/development/python-modules/opentype-sanitizer/default.nix
-@@ -4,19 +4,22 @@
-   fetchPypi,
-   replaceVars,
-   opentype-sanitizer,
-+  meson,
-+  ninja,
-+  setuptools,
-   setuptools-scm,
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "opentype-sanitizer";
--  version = "9.1.0";
--  format = "setuptools";
-+  version = "9.2.0";
-+  pyproject = true;
- 
-   src = fetchPypi {
--    pname = "opentype-sanitizer";
--    inherit version;
--    hash = "sha256-1Zdd+eRECimZl8L8CCkm7pCjN0TafSsc5i2Y6/oH88I=";
-+    pname = "opentype_sanitizer";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-k7UdARGKA39dQpocNm0F2rrYTCDbFwuiuzNzYcAvZbQ=";
-   };
- 
-   patches = [
-@@ -28,15 +31,22 @@ buildPythonPackage rec {
-     })
-   ];
- 
--  propagatedBuildInputs = [ opentype-sanitizer ];
--  nativeBuildInputs = [ setuptools-scm ];
-+  build-system = [
-+    meson
-+    ninja
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  pythonImportsCheck = [ "ots" ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   meta = {
-+    changelog = "https://github.com/googlefonts/ots-python/releases/tag/v${finalAttrs.version}";
-     description = "Python wrapper for ots (OpenType Sanitizer)";
-     homepage = "https://github.com/googlefonts/ots-python";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ danc86 ];
-   };
--}
-+})
+Reviewed-by: ap-1 <ap-1@users.noreply.github.com>
