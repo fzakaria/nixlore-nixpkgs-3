@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python3Packages.mypy-boto3-es: 1.44.13 -> 1.45.0
-Date: Tue, 15 Dec 2026 10:09:58 +0000
-Message-ID: <602713.patch.6b76859584f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.mypy-boto3-events: 1.44.0 -> 1.45.0
+Date: Tue, 15 Dec 2026 10:09:59 +0000
+Message-ID: <602713.patch.27b800450677@nixpkgs.nixlore.dev>
 In-Reply-To: <602713@nixpkgs.nixlore.dev>
 References: <602713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602713/commits/6b76859584f4781b51963fb37c8b0ee56a798d20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602713/commits/27b80045067721c3d726528aa8c02bc1e7d9f4f0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 318e1f03f847..e22a6b27a862 100644
+index e22a6b27a862..000171e2a6ef 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -511,8 +511,8 @@ in
-       "sha256-EjGv8g1OVc2/rUs6r1waxTi4lAXtqTBA0YKoB+zU4i0=";
- 
-   mypy-boto3-es =
--    buildMypyBoto3Package "es" "1.44.13"
--      "sha256-W3SIA/S5ktIN7vVXnhf4sY2ng8+HTyTWPgFQPCH+460=";
-+    buildMypyBoto3Package "es" "1.45.0"
-+      "sha256-Lc3pclJw/NqXioOlV8B2pdMKZRsWobCU9GcoHI04scw=";
+@@ -515,8 +515,8 @@ in
+       "sha256-Lc3pclJw/NqXioOlV8B2pdMKZRsWobCU9GcoHI04scw=";
  
    mypy-boto3-events =
-     buildMypyBoto3Package "events" "1.44.0"
+-    buildMypyBoto3Package "events" "1.44.0"
+-      "sha256-nugl94CG6zVWyZ/wQVzlv3oj5ARjq7gCvyEhEnSnON4=";
++    buildMypyBoto3Package "events" "1.45.0"
++      "sha256-7FoJY4qTllQvii/b/f2NkbqRXghuNJ25NezGLQnitBo=";
+ 
+   mypy-boto3-evidently =
+     buildMypyBoto3Package "evidently" "1.42.35"
