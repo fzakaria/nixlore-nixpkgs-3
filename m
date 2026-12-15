@@ -1,26 +1,26 @@
-From: "codelif" <codelif@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pawbar: init at 0.1.2
+Subject: [PATCH 0/1] libinput: 1.32.0 -> 1.33.0
 Date: Tue, 15 Dec 2026 11:22:35 +0000
-Message-ID: <602729@nixpkgs.nixlore.dev>
+Message-ID: <602730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602729
-X-GitHub-Login: codelif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602730
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Repository link: https://github.com/nekorg/pawbar
+Diff: https://gitlab.freedesktop.org/libinput/libinput/-/compare/1.32.0...1.33.0
 
-pawbar is a status bar made entirely of kitty windows. It uses kitten panel functionality of kitty and hence requires kitty as a hard runtime dependency.
+Changelog: https://gitlab.freedesktop.org/libinput/libinput/-/releases/1.33.0
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]: yes, commits carry Assisted-By trailers (first time) and I am writing this PR by hand
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
@@ -49,5 +49,5 @@ pawbar is a status bar made entirely of kitty windows. It uses kitten panel func
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602729
+GitHub: https://github.com/NixOS/nixpkgs/pull/602730
 base-commit: 3cd26cac6274f40a3d0cae9816fccb45c6a42470
