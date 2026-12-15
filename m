@@ -1,36 +1,57 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "appsforartists" <appsforartists@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] far2l: Enable precise plugins selection
-Date: Tue, 15 Dec 2026 06:00:23 +0000
-Message-ID: <576158.c7725274806@nixpkgs.nixlore.dev>
-In-Reply-To: <576158@nixpkgs.nixlore.dev>
-References: <576158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sure: 0.7.5-hotfix.2 -> 2026.12.9
+Date: Tue, 15 Dec 2026 06:00:25 +0000
+Message-ID: <602645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576158#issuecomment-7725274806
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602645
+X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+The presence of a Gemfile with a CVE can trigger automated security scanners, causing local copies of nixpkgs to alarm.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Bumping to a version that clears the CVE.
 
-Command: `nixpkgs-review pr 576158 --tests`
-Commit: [`94e0b8f4615ccffc0ac59cee1564cc782ac6b5e7`](https://github.com/NixOS/nixpkgs/commit/94e0b8f4615ccffc0ac59cee1564cc782ac6b5e7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/94e0b8f4615ccffc0ac59cee1564cc782ac6b5e7..pull/576158/head))
-Merge: [`a969a92332f1904206ed5eeca4c47273ff2ad047`](https://github.com/NixOS/nixpkgs/commit/a969a92332f1904206ed5eeca4c47273ff2ad047)
+- CVE-2026-126186 (GHSA-v924-7rp8-4mxh), CVE-2026-66066 (`activestorage` 8.1.3.1 -> 8.1.4.1)
+- Changelog: https://github.com/we-promise/sure/releases/tag/v2026.12.9
+- Assisted-by: Google Gemini 4
 
-Triggered by @SeTSeR (12733495)
-Logs: https://github.com/SeTSeR/nixpkgs-review-gha/actions/runs/49474580296/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (`./result/bin/rails --version` -> `Rails 8.1.4.1`; `Calver.new(File.read(".sure-version").strip).to_release_tag` -> `v2026.12.9`)
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- far2l
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- far2l
+GitHub: https://github.com/NixOS/nixpkgs/pull/602645
+base-commit: da083e86715790bb8dee6daf0bb7330f803afde2
