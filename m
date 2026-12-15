@@ -1,19 +1,27 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys: 0.71 -> 0.72
-Date: Tue, 15 Dec 2026 16:02:08 +0000
-Message-ID: <602820.r6354964284@nixpkgs.nixlore.dev>
-In-Reply-To: <602820@nixpkgs.nixlore.dev>
-References: <602820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {make-tarball.nix,nixos/channel}: group similar files in the tarballs
+Date: Tue, 15 Dec 2026 16:02:15 +0000
+Message-ID: <599530.rc4932474153@nixpkgs.nixlore.dev>
+In-Reply-To: <599530.rc4925823128@nixpkgs.nixlore.dev>
+References: <599530@nixpkgs.nixlore.dev> <599530.rc4925823128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602820#pullrequestreview-6354964284
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599530#discussion_r4932474153
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/tarball-file-list.py b/pkgs/top-level/tarball-file-list.py
+> @@ -0,0 +1,48 @@
+> [...]
+> +    return (False, ext, name, path)
+> +
+> +
+> +def main() -> None:
+> +    dirs: list[str] = []
+> +    files: list[str] = []
+> +    for arg in sys.argv[1:]:
+> +        walk(arg, dirs, files)
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: gonsolo <gonsolo@users.noreply.github.com>
+even with `followlinks=True` ?
