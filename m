@@ -1,42 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Ironship" <Ironship@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.certbot: 5.10.0 -> 5.12.0
-Date: Tue, 15 Dec 2026 22:59:28 +0000
-Message-ID: <602991.patch.2faf1a9dd839@nixpkgs.nixlore.dev>
-In-Reply-To: <602991@nixpkgs.nixlore.dev>
-References: <602991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wordhunter: init at 1.1.6
+Date: Tue, 15 Dec 2026 23:00:00 +0000
+Message-ID: <543250.c7752688370@nixpkgs.nixlore.dev>
+In-Reply-To: <543250@nixpkgs.nixlore.dev>
+References: <543250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602991/commits/2faf1a9dd83921475372407ed0a04ec9df4d32ff
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543250#issuecomment-7752688370
+X-GitHub-Login: Ironship
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/certbot/certbot/compare/v5.10.0...v5.12.0
+Updated to 1.1.6, the latest stable upstream release (there is also a 1.2.0-rc.1 prerelease, but I kept this on the stable 1.1.6 as requested).
 
-Changelog: https://github.com/certbot/certbot/blob/v5.12.0/certbot/CHANGELOG.md
----
- pkgs/development/python-modules/certbot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Only `version` and `hash` changed in `pkgs/by-name/wo/wordhunter/package.nix`. I extracted the 1.1.6 AppImage first to make sure the pieces the package rewrites did not change since 1.1.0:
 
-diff --git a/pkgs/development/python-modules/certbot/default.nix b/pkgs/development/python-modules/certbot/default.nix
-index ab0e48974883..2bfc922735a4 100644
---- a/pkgs/development/python-modules/certbot/default.nix
-+++ b/pkgs/development/python-modules/certbot/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "certbot";
--  version = "5.10.0";
-+  version = "5.12.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "certbot";
-     repo = "certbot";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+XPoVRF/1RgeETGHNIzgrojMAl2JWrJQ4B+EZn3u/40=";
-+    hash = "sha256-x0DesrYsTuyGl5AwYdXUFndF1hmCx7pGfkY6DdPYut4=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/certbot";
+- desktop entry is still `usr/share/applications/Word Hunter.desktop` with `Exec=word-hunter-rustified`
+- AppStream metainfo is still `com.wordhunter.app.metainfo.xml`, still lists `<binary>word-hunter-rustified</binary>`, and its `launchable` already points at `com.wordhunter.app.desktop`
+- icons are still shipped under `usr/share/icons`
+
+**Verification** — built against current nixpkgs master (`769f2ab92`):
+```
+/nix/store/6lv06256w4sba8zqk697cm7l9zrli3w7-wordhunter-1.1.6
+bin/wordhunter
+Exec=wordhunter
+<binary>wordhunter</binary>
+<launchable type="desktop-id">com.wordhunter.app.desktop</launchable>
+9 hicolor icons installed, no bundled Syncthing binary
+```
+`nixfmt --check` passes on the changed file. I also updated the PR title to `wordhunter: init at 1.1.6`.
