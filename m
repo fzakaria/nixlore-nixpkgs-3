@@ -1,418 +1,65 @@
-From: "Polyfloyd" <floyd@polyfloyd.nl>
+From: "friedrich" <friedrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vnote: 3.20.1 -> 4.18.0 (#586721, #574278)
-Date: Tue, 15 Dec 2026 19:59:57 +0000
-Message-ID: <602929.patch.26e6ef3f4953@nixpkgs.nixlore.dev>
-In-Reply-To: <602929@nixpkgs.nixlore.dev>
-References: <602929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Update nixos/hans to version 2.0.0 and harden the module
+Date: Tue, 15 Dec 2026 18:48:24 +0000
+Message-ID: <602901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602929/commits/26e6ef3f49534429cb04f1f4a196e789dd1d78e5
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901
+X-GitHub-Login: friedrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215184824.S1qbfW0Q1_d0c-315NS6fCWWhYtD0rjC3BOdOvpXiOU@z>
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Updates [Hans](https://github.com//friedrich/hans) to the latest major version and makes several improvements to the module:
+
+* Updates Hans from version 1.1 to version 2.0.0: [CHANGES](https://github.com/friedrich/hans/blob/v2.0.0/CHANGES).
+  * Hans was rewritten in Rust, and the derivation was therefore adapted.
+  * Options `server.passwordFile`, `clients.<name>.passwordFile` are now required.
+* Cleaned up options:
+  * Added `package`.
+  * Renamed `server.ip` to `server.network`, as it refers to the allocated network, not the server IP address.
+  * Renamed `server.respondToSystemPings` to `server.respondToPings`.
+  * Moved away from taking additional command line arguments as a string in `server.extraConfig` and `clients.<name>.extraConfig`. Takes them as a list of strings in `server.extraArgs` and `clients.<name>.extraArgs` instead.
+  * The old options still work with a warning.
+* Runs the service sandboxed with only `CAP_NET_RAW` and `CAP_NET_ADMIN`.
+* Restarts the server when it exists, as the client already did.
+* Wait for the network to become online to start the client so that DNS resolution succeeds.
+* Change disabling kernel echo replies (`net.ipv4.icmp_echo_ignore_all=1`) to only be in effect while the server is running. Before it disabled replies already at boot with `boot.kernel.sysctl`.
+* Added a NixOS test.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/vn/vnote/package.nix             |  71 ++++-
- .../vn/vnote/qt-6.12-append-ambiguity.patch   |  22 ++
- .../vn/vnote/use-system-libraries.patch       | 251 ++++++++++++++++++
- 3 files changed, 337 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/by-name/vn/vnote/qt-6.12-append-ambiguity.patch
- create mode 100644 pkgs/by-name/vn/vnote/use-system-libraries.patch
-
-diff --git a/pkgs/by-name/vn/vnote/package.nix b/pkgs/by-name/vn/vnote/package.nix
-index 9813e92ec1ea..4db10e3b836d 100644
---- a/pkgs/by-name/vn/vnote/package.nix
-+++ b/pkgs/by-name/vn/vnote/package.nix
-@@ -2,32 +2,61 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-+  cargo,
-   cmake,
-+  curl,
-+  httplib,
-+  libsodium,
-+  openssl,
-+  pkg-config,
-+  pugixml,
-+  python3,
-   qt6,
-+  qt6Packages,
-+  rustc,
-+  rustPlatform,
-+  zlib,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vnote";
--  version = "3.20.1";
-+  version = "4.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "vnotex";
-     repo = "vnote";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-Ukik02qP7a86dgBTghD9wGKGpXkdGdxczg01APtcOAM=";
-+    hash = "sha256-k3ELYXr2gFqHoth9L3cbvd85noAdg7ZWOk/GLjhU3C8=";
-   };
- 
-   patches = [
--    (fetchpatch {
--      url = "https://github.com/vnotex/vnote/commit/7c59d0d061d30f8f1f57eab855b73d3b1f452df1.patch";
--      hash = "sha256-gt2JDO9kGR/bjTtqTaAdHDHm9UC3XMG6KgKeDdhhNNg=";
--    })
-+    # Qt 6.12 makes QList::append with a braced initializer ambiguous.
-+    ./qt-6.12-append-ambiguity.patch
-+    # Use curl, cpp-httplib, libsodium and pugixml from nixpkgs instead of FetchContent.
-+    ./use-system-libraries.patch
-   ];
- 
-+  # The bundled vtextedit editor builds its Typst backend with Cargo.
-+  cargoRoot = "libs/vtextedit/tools/typst-backend";
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      cargoRoot
-+      ;
-+    hash = "sha256-4VugFJpSHOScPFXWG9sOenJrQVGEd9MY4SKZoDYTuHE=";
-+  };
-+
-   nativeBuildInputs = [
-+    cargo
-     cmake
-+    pkg-config
-+    python3
-+    rustc
-+    rustPlatform.cargoSetupHook
-     qt6.wrapQtAppsHook
-   ];
- 
-@@ -38,8 +67,36 @@ stdenv.mkDerivation (finalAttrs: {
-     qt6.qttools
-     qt6.qt5compat
-     qt6.qtwayland
-+    qt6Packages.qtkeychain
-+    curl
-+    httplib
-+    libsodium
-+    openssl
-+    pugixml
-+    zlib
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "VNOTE_USE_FAST_LINKER" false)
-   ];
- 
-+  # The Typst license bundle is generated by a packaging step that needs cargo-about
-+  # and network access; skip installing it.
-+  postPatch = ''
-+    substituteInPlace src/Packaging.cmake \
-+      --replace-fail \
-+        'DESTINATION "''${CMAKE_INSTALL_DATADIR}/licenses/vnote/typst")' \
-+        'DESTINATION "''${CMAKE_INSTALL_DATADIR}/licenses/vnote/typst" OPTIONAL)'
-+  '';
-+
-+  # VNote includes <keychain.h>, but qtkeychain installs it under qt6keychain/.
-+  env.NIX_CFLAGS_COMPILE = "-isystem ${lib.getDev qt6Packages.qtkeychain}/include/qt6keychain";
-+
-+  # Drop the CLI and development files of the bundled cmark and vtextedit.
-+  postInstall = ''
-+    rm -r $out/bin/cmark $out/include $out/lib/libcmark.a $out/lib/cmake $out/lib/pkgconfig $out/share/man
-+  '';
-+
-   meta = {
-     homepage = "https://vnotex.github.io/vnote";
-     description = "Pleasant note-taking platform";
-diff --git a/pkgs/by-name/vn/vnote/qt-6.12-append-ambiguity.patch b/pkgs/by-name/vn/vnote/qt-6.12-append-ambiguity.patch
-new file mode 100644
-index 000000000000..bdbfc43e1647
---- /dev/null
-+++ b/pkgs/by-name/vn/vnote/qt-6.12-append-ambiguity.patch
-@@ -0,0 +1,22 @@
-+--- a/libs/vtextedit/src/markdowneditor/vmarkdowneditor.cpp
-++++ b/libs/vtextedit/src/markdowneditor/vmarkdowneditor.cpp
-+@@ -2932,7 +2932,7 @@
-+           valid = false;
-+           break;
-+         }
-+-        snapshot.m_runs.append({span.m_startPos, span.m_endPos, {}});
-++        snapshot.m_runs.append(TextDocumentLayout::ConcealRun{span.m_startPos, span.m_endPos, {}});
-+       }
-+       if (!valid) {
-+         snapshot.m_runs.resize(group.m_firstRun);
-+--- a/src/widgets/editors/imagesizeedits.cpp
-++++ b/src/widgets/editors/imagesizeedits.cpp
-+@@ -81,7 +81,7 @@
-+         // still swallows its separator.
-+         const int floor =
-+             attr.m_attrStart >= insertAt ? qMax(p_regionStart, insertAt) : p_regionStart;
-+-        edits.append({widenRemovalStart(p_content, floor, attr.m_attrStart), attr.m_attrEnd, {}});
-++        edits.append(SpanEdit{widenRemovalStart(p_content, floor, attr.m_attrStart), attr.m_attrEnd, {}});
-+       }
-+       first = false;
-+     }
-diff --git a/pkgs/by-name/vn/vnote/use-system-libraries.patch b/pkgs/by-name/vn/vnote/use-system-libraries.patch
-new file mode 100644
-index 000000000000..6e62e713235b
---- /dev/null
-+++ b/pkgs/by-name/vn/vnote/use-system-libraries.patch
-@@ -0,0 +1,251 @@
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -33,6 +33,9 @@
-+ set(QT_DEFAULT_MAJOR_VERSION 6)
-+ find_package(Qt6 6.9 REQUIRED COMPONENTS Core)
-+ 
-++# Use system libraries: their imported targets are consumed across directories.
-++set(CMAKE_FIND_PACKAGE_TARGETS_GLOBAL ON)
-++
-+ # Windows packages install FLAT: the release ZIP's single top-level directory IS
-+ # the install root, with vnote.exe and every DLL directly beneath it. An extra
-+ # "bin/" level would break that layout -- the packaging scripts, the published
-+--- a/libs/vxcore/third_party/CMakeLists.txt
-++++ b/libs/vxcore/third_party/CMakeLists.txt
-+@@ -90,163 +90,18 @@
-+   target_compile_options(libgit2package PRIVATE -w)
-+ endif()
-+ 
-+-# Function scope keeps sodium's options from changing other dependencies.
-+-function(vxcore_add_sodium)
-+-  include(FetchContent)
-+-  set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
-+-  set(BUILD_SHARED_LIBS OFF)
-+-  set(SODIUM_DISABLE_TESTS ON)
-+-  set(SODIUM_MINIMAL ON)
-+-  FetchContent_Declare(vxcore_sodium
-+-    GIT_REPOSITORY https://github.com/robinlinden/libsodium-cmake.git
-+-    GIT_TAG 9b2848dfc1b917a9410f0de9d81059b26cbfaa8d
-+-    # This adapter pins official libsodium at 93a7d0d41fe2e32409b5d00386946f491750b7de.
-+-    GIT_SUBMODULES_RECURSE TRUE
-+-  )
-+-  FetchContent_MakeAvailable(vxcore_sodium)
-+-  set_target_properties(sodium PROPERTIES
-+-    MSVC_RUNTIME_LIBRARY "${CMAKE_MSVC_RUNTIME_LIBRARY}"
-+-  )
-+-endfunction()
-++# Use system libsodium, libcurl and pugixml.
-++find_package(PkgConfig REQUIRED)
-++pkg_check_modules(VXCORE_SODIUM REQUIRED IMPORTED_TARGET GLOBAL libsodium)
-++add_library(sodium INTERFACE)
-++target_link_libraries(sodium INTERFACE PkgConfig::VXCORE_SODIUM)
-++
-++find_package(CURL REQUIRED)
-++add_library(vxcore_webdav_curl INTERFACE)
-++target_link_libraries(vxcore_webdav_curl INTERFACE CURL::libcurl)
-++# The system libcurl uses the OpenSSL backend, which the replacing certificate verifier needs.
-++find_package(OpenSSL REQUIRED COMPONENTS SSL Crypto)
-++target_compile_definitions(vxcore_webdav_curl INTERFACE VXCORE_SYNC_TLS_OPENSSL=1)
-++target_link_libraries(vxcore_webdav_curl INTERFACE OpenSSL::SSL OpenSSL::Crypto)
-+ 
-+-vxcore_add_sodium()
-+-
-+-
-+-# Keep WebDAV dependency options local, just like the sodium adapter above.
-+-function(vxcore_add_webdav_dependencies)
-+-  include(FetchContent)
-+-  set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
-+-  # Preserve normal variables when dependencies declare cache STRING options.
-+-  set(CMAKE_POLICY_DEFAULT_CMP0126 NEW)
-+-  if(POLICY CMP0135)
-+-    cmake_policy(SET CMP0135 NEW)
-+-  endif()
-+-  set(BUILD_SHARED_LIBS OFF)
-+-  set(BUILD_TESTING OFF)
-+-  set(BUILD_EXAMPLES OFF)
-+-
-+-  add_library(vxcore_webdav_curl INTERFACE)
-+-  if(APPLE AND NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
-+-    if(IS_DIRECTORY "${CMAKE_OSX_SYSROOT}")
-+-      set(_dav_sdk "${CMAKE_OSX_SYSROOT}")
-+-    else()
-+-      set(_dav_sdk_name "${CMAKE_OSX_SYSROOT}")
-+-      if(NOT _dav_sdk_name)
-+-        set(_dav_sdk_name macosx)
-+-      endif()
-+-      execute_process(COMMAND xcrun --sdk "${_dav_sdk_name}" --show-sdk-path
-+-        OUTPUT_VARIABLE _dav_sdk OUTPUT_STRIP_TRAILING_WHITESPACE
-+-        RESULT_VARIABLE _dav_sdk_result)
-+-      if(NOT _dav_sdk_result EQUAL 0)
-+-        message(FATAL_ERROR "WebDAV requires the active Apple SDK and its system libcurl headers")
-+-      endif()
-+-    endif()
-+-    find_path(_dav_curl_include curl/curl.h PATHS "${_dav_sdk}/usr/include" NO_DEFAULT_PATH REQUIRED)
-+-    find_library(_dav_curl_library NAMES curl PATHS "${_dav_sdk}/usr/lib" NO_DEFAULT_PATH REQUIRED)
-+-    file(STRINGS "${_dav_curl_include}/curl/curlver.h" _dav_version_line
-+-      REGEX "^#define LIBCURL_VERSION_NUM ")
-+-    string(REGEX MATCH "0x[0-9a-fA-F]+" _dav_version "${_dav_version_line}")
-+-    if(NOT _dav_version OR _dav_version LESS 0x074000)
-+-      message(FATAL_ERROR "WebDAV requires Apple SDK libcurl 7.64 or newer")
-+-    endif()
-+-    target_include_directories(vxcore_webdav_curl INTERFACE "${_dav_curl_include}")
-+-    target_link_libraries(vxcore_webdav_curl INTERFACE "${_dav_curl_library}")
-+-  else()
-+-    set(BUILD_STATIC_LIBS ON)
-+-    set(BUILD_CURL_EXE OFF)
-+-    set(BUILD_LIBCURL_DOCS OFF)
-+-    set(BUILD_MISC_DOCS OFF)
-+-    set(ENABLE_CURL_MANUAL OFF)
-+-    set(CURL_DISABLE_INSTALL ON)
-+-    set(CURL_ENABLE_EXPORT_TARGET OFF)
-+-    set(CURL_BUILD_EVERYTHING OFF)
-+-    set(ENABLE_DEBUG OFF)
-+-    set(ENABLE_ARES OFF)
-+-    set(ENABLE_THREADED_RESOLVER ON)
-+-    set(HTTP_ONLY ON)
-+-    set(CURL_ZLIB OFF)
-+-    set(CURL_BROTLI OFF)
-+-    set(CURL_ZSTD OFF)
-+-    set(USE_NGHTTP2 OFF)
-+-    set(USE_NGTCP2 OFF)
-+-    set(USE_QUICHE OFF)
-+-    set(CURL_USE_LIBPSL OFF)
-+-    set(CURL_USE_LIBSSH2 OFF)
-+-    set(CURL_USE_LIBSSH OFF)
-+-    set(CURL_USE_GSSAPI OFF)
-+-    set(CURL_USE_GSASL OFF)
-+-    set(CURL_DISABLE_BASIC_AUTH OFF)
-+-    set(CURL_DISABLE_DIGEST_AUTH OFF)
-+-    set(CURL_DISABLE_KERBEROS_AUTH ON)
-+-    set(CURL_DISABLE_NEGOTIATE_AUTH ON)
-+-    set(CURL_DISABLE_BEARER_AUTH ON)
-+-    set(CURL_DISABLE_AWS ON)
-+-    set(CURL_DISABLE_COOKIES ON)
-+-    set(CURL_DISABLE_NETRC ON)
-+-    set(CURL_DISABLE_DOH ON)
-+-    set(CURL_ENABLE_NTLM OFF)
-+-    set(CURL_ENABLE_SMB OFF)
-+-    set(CURL_STATIC_CRT OFF)
-+-    if(WIN32)
-+-      set(CURL_USE_SCHANNEL ON)
-+-      set(CURL_USE_OPENSSL OFF)
-+-      set(CURL_TARGET_WINDOWS_VERSION "0x0601")
-+-    else()
-+-      set(CURL_USE_OPENSSL ON)
-+-    endif()
-+-    # CMake 3.20 predates CMP0126; restore temporary cache overrides afterward.
-+-    if(CMAKE_VERSION VERSION_LESS 3.21)
-+-      set(_dav_string_options CURL_ZLIB CURL_BROTLI CURL_ZSTD)
-+-      if(WIN32)
-+-        list(APPEND _dav_string_options CURL_TARGET_WINDOWS_VERSION)
-+-      endif()
-+-      foreach(_option IN LISTS _dav_string_options)
-+-        get_property(_dav_had_${_option} CACHE ${_option} PROPERTY TYPE SET)
-+-        if(_dav_had_${_option})
-+-          get_property(_dav_value_${_option} CACHE ${_option} PROPERTY VALUE)
-+-          get_property(_dav_type_${_option} CACHE ${_option} PROPERTY TYPE)
-+-          get_property(_dav_help_${_option} CACHE ${_option} PROPERTY HELPSTRING)
-+-        endif()
-+-        set(${_option} "${${_option}}" CACHE STRING "WebDAV dependency option" FORCE)
-+-      endforeach()
-+-    endif()
-+-    FetchContent_Declare(vxcore_curl
-+-      URL https://github.com/curl/curl/releases/download/curl-8_22_0/curl-8.22.0.tar.gz
-+-      URL_HASH SHA256=d54dd598bf05927a726deb38df31c6a255ba83ff1de57c5d1464dac3ed8f44a1
-+-    )
-+-    FetchContent_MakeAvailable(vxcore_curl)
-+-    if(CMAKE_VERSION VERSION_LESS 3.21)
-+-      foreach(_option IN LISTS _dav_string_options)
-+-        if(_dav_had_${_option})
-+-          set(${_option} "${_dav_value_${_option}}" CACHE "${_dav_type_${_option}}"
-+-            "${_dav_help_${_option}}" FORCE)
-+-        else()
-+-          unset(${_option} CACHE)
-+-        endif()
-+-      endforeach()
-+-    endif()
-+-    set_target_properties(libcurl_static PROPERTIES
-+-      MSVC_RUNTIME_LIBRARY "${CMAKE_MSVC_RUNTIME_LIBRARY}")
-+-    target_link_libraries(vxcore_webdav_curl INTERFACE CURL::libcurl_static)
-+-    if(CURL_USE_OPENSSL)
-+-      # Only the bundled OpenSSL backend exposes the replacing certificate verifier.
-+-      # System Apple curl and Windows Schannel keep their existing platform defaults.
-+-      find_package(OpenSSL REQUIRED COMPONENTS SSL Crypto)
-+-      target_compile_definitions(vxcore_webdav_curl INTERFACE VXCORE_SYNC_TLS_OPENSSL=1)
-+-      target_link_libraries(vxcore_webdav_curl INTERFACE OpenSSL::SSL OpenSSL::Crypto)
-+-    endif()
-+-    set_property(TARGET vxcore_webdav_curl PROPERTY VXCORE_LICENSE_FILE "${vxcore_curl_SOURCE_DIR}/COPYING")
-+-  endif()
-+-
-+-  set(PUGIXML_BUILD_TESTS OFF)
-+-  set(PUGIXML_BUILD_SHARED_AND_STATIC_LIBS OFF)
-+-  set(PUGIXML_INSTALL OFF)
-+-  FetchContent_Declare(vxcore_pugixml
-+-    URL https://github.com/zeux/pugixml/releases/download/v1.16/pugixml-1.16.tar.gz
-+-    URL_HASH SHA256=4cee1ca4aad395170f4c7a07824f3bdd41f28316c6e1e1090a1425b278ec0b4b
-+-  )
-+-  FetchContent_MakeAvailable(vxcore_pugixml)
-+-  set_property(TARGET pugixml PROPERTY VXCORE_LICENSE_FILE "${vxcore_pugixml_SOURCE_DIR}/LICENSE.md")
-+-endfunction()
-+-
-+-vxcore_add_webdav_dependencies()
-++find_package(pugixml REQUIRED)
-+--- a/src/CMakeLists.txt
-++++ b/src/CMakeLists.txt
-+@@ -323,12 +323,6 @@
-+         RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-+     )
-+     install(FILES ${VX_EXTRA_RESOURCE_FILES_RCC} DESTINATION ${CMAKE_INSTALL_DATADIR})
-+-    install(FILES "${VX_SODIUM_SOURCE_DIR}/libsodium/LICENSE"
-+-        DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vnote RENAME LICENSE.libsodium)
-+-    install(FILES "${VX_SODIUM_SOURCE_DIR}/LICENSE"
-+-        DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vnote RENAME LICENSE.libsodium-cmake)
-+-    install(FILES "${VX_PUGIXML_LICENSE}" DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vnote RENAME LICENSE.pugixml)
-+-    install(FILES "${VX_CURL_LICENSE}" DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vnote RENAME LICENSE.curl)
-+     install(FILES "${PROJECT_SOURCE_DIR}/libs/m3/LICENSE"
-+         DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vnote RENAME LICENSE.m3)
-+     install(FILES "${PROJECT_SOURCE_DIR}/libs/m3/third_party/nlohmann/LICENSE.MIT"
-+@@ -337,8 +331,6 @@
-+         DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vnote RENAME LICENSE.m3-lucide)
-+     install(FILES "${PROJECT_SOURCE_DIR}/libs/m3/third_party/unicode/LICENSE"
-+         DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vnote RENAME LICENSE.m3-unicode)
-+-    install(FILES "${VX_HTTP_LICENSE}" DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vnote
-+-        RENAME LICENSE.cpp-httplib)
-+     install(FILES ${VX_QM_FILES} DESTINATION "${CMAKE_INSTALL_DATADIR}/translations" OPTIONAL)
-+ 
-+     set(desktop.path applications)
-+--- a/src/http/CMakeLists.txt
-++++ b/src/http/CMakeLists.txt
-+@@ -1,15 +1,7 @@
-+-include(FetchContent)
-+ find_package(Threads REQUIRED)
-+ 
-+-# Fetch only: do not run upstream's CMake (which probes/enables optional TLS and
-+-# compression libraries). Keep all dependency settings private to this target.
-+-FetchContent_Declare(vnote_cpp_httplib
-+-  GIT_REPOSITORY https://github.com/yhirose/cpp-httplib.git
-+-  GIT_TAG 24e58ce5b25d55045af4cd6f463e83a8082fbe6b # v0.64.0, MIT
-+-  GIT_SHALLOW FALSE
-+-  SOURCE_SUBDIR vnote-fetch-only
-+-)
-+-FetchContent_MakeAvailable(vnote_cpp_httplib)
-++# Use the system cpp-httplib header only; its CMake target would enable TLS support.
-++find_path(VNOTE_HTTPLIB_INCLUDE_DIR httplib.h REQUIRED)
-+ 
-+ add_library(vnote_http STATIC httpserver.cpp httpserver.h httptypes.h)
-+ target_compile_features(vnote_http PUBLIC cxx_std_17)
-+@@ -19,7 +11,7 @@
-+ endif()
-+ target_include_directories(vnote_http
-+   PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..
-+-  PRIVATE ${vnote_cpp_httplib_SOURCE_DIR}
-++  PRIVATE ${VNOTE_HTTPLIB_INCLUDE_DIR}
-+ )
-+ target_compile_definitions(vnote_http PRIVATE
-+   CPPHTTPLIB_REQUEST_URI_MAX_LENGTH=4096
-+@@ -29,5 +21,4 @@
-+ )
-+ set_target_properties(vnote_http PROPERTIES
-+   AUTOMOC OFF
-+-  VNOTE_HTTP_LICENSE_FILE "${vnote_cpp_httplib_SOURCE_DIR}/LICENSE"
-+ )
+GitHub: https://github.com/NixOS/nixpkgs/pull/602901
+base-commit: 09464099055edf8432f04ec6d2bb831a3477c598
