@@ -1,59 +1,46 @@
 From: "Vladyslav M." <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] broot: 1.61.0 -> 1.63.0
-Date: Tue, 15 Dec 2026 09:21:06 +0000
-Message-ID: <602704.patch.1fb31e31cf65@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] broot: drop libgit2, zlib and pkg-config
+Date: Tue, 15 Dec 2026 09:21:07 +0000
+Message-ID: <602704.patch.5d7f3eb0b2bb@nixpkgs.nixlore.dev>
 In-Reply-To: <602704@nixpkgs.nixlore.dev>
 References: <602704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602704/commits/1fb31e31cf651dd401d318577c8401c6789af5f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602704/commits/5d7f3eb0b2bbf8fd2f40f97ba146c2ffadd16b14
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Canop/broot/releases/tag/v1.63.0
-
-Set HOME to a temporary directory in preCheck: the new tilde_tokens
-test expands `~` only when $HOME exists, which /homeless-shelter
-does not.
+broot switched from git2 to gix and no longer links any native
+library
 ---
- pkgs/by-name/br/broot/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/by-name/br/broot/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
 diff --git a/pkgs/by-name/br/broot/package.nix b/pkgs/by-name/br/broot/package.nix
-index 9980ebd6db12..597c9acd5a08 100644
+index 597c9acd5a08..358fa717afa1 100644
 --- a/pkgs/by-name/br/broot/package.nix
 +++ b/pkgs/by-name/br/broot/package.nix
-@@ -16,16 +16,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "broot";
--  version = "1.61.0";
-+  version = "1.63.0";
- 
-   src = fetchFromGitHub {
-     owner = "Canop";
-     repo = "broot";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RZc2ZCXXvjc+AmLu6TzHNX4UvmL4U/Ds7kP+OfXHfaU=";
-+    hash = "sha256-2fwZV2dxcsSon8jBEKSTXbYlsio4Zz1/JahfYwK2CDE=";
-   };
- 
--  cargoHash = "sha256-Bci3ITSD2PFzZ50Ej6tedGBkopYDcQ4Yj8EuZFhIObo=";
-+  cargoHash = "sha256-s9RsLVDBgnzlkUSKhCjXoqWBNuwzunh/hpHVtE1koG0=";
- 
+@@ -5,9 +5,6 @@
+   fetchFromGitHub,
+   installShellFiles,
+   makeBinaryWrapper,
+-  pkg-config,
+-  libgit2,
+-  zlib,
+   buildPackages,
+   versionCheckHook,
+   nix-update-script,
+@@ -30,11 +27,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
    nativeBuildInputs = [
      installShellFiles
-@@ -44,6 +44,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail "#version" "${finalAttrs.version}"
-   '';
+     makeBinaryWrapper
+-    pkg-config
+   ];
  
-+  preCheck = ''
-+    # tilde_tokens test expands `~` only when $HOME exists
-+    export HOME=$(mktemp -d)
-+  '';
-+
-   postInstall =
-     lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
-       # Install shell function for bash.
+-  buildInputs = [ libgit2 ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ zlib ];
+-
+   buildFeatures = lib.optionals withClipboard [ "clipboard" ];
+ 
+   postPatch = ''
