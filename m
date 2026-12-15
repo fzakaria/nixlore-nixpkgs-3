@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpiboot: 20261103-150646 -> 20261202-080006
-Date: Tue, 15 Dec 2026 18:16:58 +0000
-Message-ID: <598675.c7745177155@nixpkgs.nixlore.dev>
-In-Reply-To: <598675@nixpkgs.nixlore.dev>
-References: <598675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] olivetin-3k: 3000.24.0 -> 3000.24.1
+Date: Tue, 15 Dec 2026 18:17:04 +0000
+Message-ID: <602852.merged.1797358624@nixpkgs.nixlore.dev>
+In-Reply-To: <602852@nixpkgs.nixlore.dev>
+References: <602852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598675#issuecomment-7745177155
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602852
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #602894
+Merged into release-26.11 as 4e415d3c473c8341ba3b1d8ffd1886c0078d4177.
