@@ -1,15 +1,19 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "DaRacci" <DaRacci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature Request: boot.loader.systemd-boot.mirroredBoots
-Date: Tue, 15 Dec 2026 12:51:57 +0000
-Message-ID: <152155.c7735544087@nixpkgs.nixlore.dev>
-In-Reply-To: <152155@nixpkgs.nixlore.dev>
-References: <152155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-phoenix{,-canary,-development,-ptb,-stable}: init
+Date: Tue, 15 Dec 2026 12:52:00 +0000
+Message-ID: <600743.c7735545735@nixpkgs.nixlore.dev>
+In-Reply-To: <600743@nixpkgs.nixlore.dev>
+References: <600743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152155#issuecomment-7735544087
-X-GitHub-Login: tmplt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7735545735
+X-GitHub-Login: DaRacci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am getting mixed messages in the linked issues (and the fact that this one is still open). Is this considered in-scope?
+> > Tested the build builds and launches though apparently you have to be a special selected user to even login to it. Tray icon and options seem functional as far as i can tell.
+> 
+> That's odd, can you try now _(If you have nitro)_? Discord Phoenix has been rolled out to anyone who has nitro
+
+Well theres the issue, dont have nitro; Bit of an odd thing to gate behind nitro but hey thats discord for you.
