@@ -1,27 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] extra-container: 1.0.1 -> 1.1.0 (security fix)
-Date: Tue, 15 Dec 2026 03:23:48 +0000
-Message-ID: <602624.r6343868864@nixpkgs.nixlore.dev>
-In-Reply-To: <602624@nixpkgs.nixlore.dev>
-References: <602624@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 07:23:24 +0000
+Message-ID: <602624.rc4925691686@nixpkgs.nixlore.dev>
+In-Reply-To: <602624.patch.86c6020406f1@nixpkgs.nixlore.dev>
+References: <602624@nixpkgs.nixlore.dev> <602624.patch.86c6020406f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602624#pullrequestreview-6343868864
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602624#discussion_r4925691686
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215032348.yc4sbP7RRbni7-i-zz0wa5EngP3vMacQg92ogavCSv4@z>
+Message-ID: <20261215072324.OkC8sd6YELTzkYSQKcQqt5w2UzNM0j75_ojqyH5OziM@z>
 
-Thanks for contributing to the documentation.
+> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+> @@ -27,6 +27,8 @@
+>  - `bridge-utils` has been removed. Replace calls to the deprecated `brctl` command with `ip` and `bridge` from `iproute2`.
+>    For example, use `ip link add name br0 type bridge` instead of `brctl addbr br0`.
+>  
+> +- `extra-container` fixes a security issue: a local user could get their public key authorized for root SSH login to a container.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+We usually do not add an entry note for "standard" security fixes in a package. Is there something specific here requiring an entry?
