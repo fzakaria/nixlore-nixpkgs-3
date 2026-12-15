@@ -1,30 +1,19 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] music-assistant: 2.10.15 -> 2.10.16
-Date: Tue, 15 Dec 2026 17:54:28 +0000
-Message-ID: <602863.c7744535957@nixpkgs.nixlore.dev>
-In-Reply-To: <602863@nixpkgs.nixlore.dev>
-References: <602863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] entroly: init at 1.0.93; python3Packages.entroly: init at 1.0.93; python3Packages.entroly-core: init at 1.0.93;
+Date: Tue, 15 Dec 2026 17:54:35 +0000
+Message-ID: <522675.r6357039571@nixpkgs.nixlore.dev>
+In-Reply-To: <522675@nixpkgs.nixlore.dev>
+References: <522675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602863#issuecomment-7744535957
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522675#pullrequestreview-6357039571
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
-
-Command: `nixpkgs-review pr 602863`
-Commit: [`faab7ac0146779022df12e259ca1b379bd167a7c`](https://github.com/NixOS/nixpkgs/commit/faab7ac0146779022df12e259ca1b379bd167a7c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/faab7ac0146779022df12e259ca1b379bd167a7c..pull/602863/head))
-Merge: [`e1fdcf57cad8df78cef2b32f8eab727841419773`](https://github.com/NixOS/nixpkgs/commit/e1fdcf57cad8df78cef2b32f8eab727841419773)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/49605641869/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- music-assistant
+The PR's base branch is set to `master`, but this PR causes 75991 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
