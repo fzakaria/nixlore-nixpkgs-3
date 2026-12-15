@@ -1,17 +1,15 @@
-From: "giggio" <giggio@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-spreed-signaling: 2.1.1 -> 2.2.0
-Date: Tue, 15 Dec 2026 07:05:50 +0000
-Message-ID: <585615.r6346129553@nixpkgs.nixlore.dev>
-In-Reply-To: <585615@nixpkgs.nixlore.dev>
-References: <585615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] boost193: 1.93.0-beta1 -> 1.93.0, boost{180,182,189}: drop, nix: use boost193, clean up nix reverse dependencies
+Date: Tue, 15 Dec 2026 07:06:00 +0000
+Message-ID: <601518.c7726725611@nixpkgs.nixlore.dev>
+In-Reply-To: <601518@nixpkgs.nixlore.dev>
+References: <601518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585615#pullrequestreview-6346129553
-X-GitHub-Login: giggio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601518#issuecomment-7726725611
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: giggio <giggio@users.noreply.github.com>
+Is there a plan to get these changes into `master` or `nixos-unstable`?
