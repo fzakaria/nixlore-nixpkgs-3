@@ -1,66 +1,52 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] k3s: update all packages
-Date: Tue, 15 Dec 2026 21:07:29 +0000
-Message-ID: <601924.r6360140793@nixpkgs.nixlore.dev>
-In-Reply-To: <601924@nixpkgs.nixlore.dev>
-References: <601924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [backport 26.05] nixos/discourse: tighten permission of mail-receiver service state directory
+Date: Tue, 15 Dec 2026 21:08:04 +0000
+Message-ID: <602955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601924#pullrequestreview-6360140793
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602955
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+backport of #601956
 
-Shouldn't the PR title be prefixed with `[Backport ...]`? CI doesn't seem to be complaining, but still...
+## Things done
 
-## `nixpkgs-review` result
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Command: `nixpkgs-review pr 601924 --tests`
-Commit: `5484047479d3649b21b7db5852e3220dbe631c4e`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+…entional commit prefixes (#544556)
 
 ---
-### `x86_64-linux`
-
-  ⏩ 7 packages marked as broken and skipped:
-
-- k3s_1_34
-- k3s_1_34.tests.configuration
-- k3s_1_34.tests.auto-deploy
-- k3s_1_34.tests.image-upgrade
-- k3s_1_34.tests.single-node
-- k3s_1_34.tests.multi-node
-- k3s_1_34.tests.etcd
-
-  ✅ 18 tests built:
-
-- k3s.tests.single-node (k3s_1_36.tests.single-node)
-- k3s_1_35.tests.auto-deploy
-- k3s.tests.etcd (k3s_1_36.tests.etcd)
-- k3s.tests.auto-deploy (k3s_1_36.tests.auto-deploy)
-- k3s_1_35.tests.single-node
-- k3s.tests.image-upgrade (k3s_1_36.tests.image-upgrade)
-- k3s.tests.multi-node (k3s_1_36.tests.multi-node)
-- k3s.tests.configuration (k3s_1_36.tests.configuration)
-- k3s_1_35.tests.configuration
-- k3s_1_35.tests.multi-node
-- k3s_1_35.tests.etcd
-- k3s_1_37.tests.auto-deploy
-- k3s_1_35.tests.image-upgrade
-- k3s_1_37.tests.single-node
-- k3s_1_37.tests.configuration
-- k3s_1_37.tests.etcd
-- k3s_1_37.tests.image-upgrade
-- k3s_1_37.tests.multi-node
-
-  ✅ 3 packages built:
-
-- k3s (k3s_1_36)
-- k3s_1_35
-- k3s_1_37
-
-Reviewed-by: maevii <maevii@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/602955
+base-commit: 291cb0214e35a95726da7c2305c6fe66afdacecb
