@@ -1,18 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fido2-manage: 0-unstable-2025-06-06 -> 0.2.3
-Date: Tue, 15 Dec 2026 07:23:09 +0000
-Message-ID: <598263.c7727097796@nixpkgs.nixlore.dev>
-In-Reply-To: <598263@nixpkgs.nixlore.dev>
-References: <598263@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 16:28:09 +0000
+Message-ID: <598263.rc4932873262@nixpkgs.nixlore.dev>
+In-Reply-To: <598263.patch.167cf602fc76@nixpkgs.nixlore.dev>
+References: <598263@nixpkgs.nixlore.dev> <598263.patch.167cf602fc76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598263#issuecomment-7727097796
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598263#discussion_r4932873262
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215072309.hsGumIrBeSTS6ag2P-d2cRRrDcCblMvaCObKAwvzoU8@z>
+Message-ID: <20261215162809.YVl5f8_klglWU_zQ3kMvkKB1LIo72VP5Q5LfB7n42kA@z>
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/fi/fido2-manage/package.nix b/pkgs/by-name/fi/fido2-manage/package.nix
+> @@ -2,137 +2,278 @@
+> [...]
+> +      license = lib.licenses.bsd2;
+> +      platforms = lib.platforms.linux;
+> +    };
+> +  });
+> +in
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "fido2-manage";
+> +  version = "0.2.3";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3586
+Should we not move this version number in the let in and dedupe it with fido2ManSrc ?
