@@ -1,34 +1,56 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "andrew-field" <andrew-field@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nmcli-hotspot: init at 0.1.1
-Date: Tue, 15 Dec 2026 13:06:49 +0000
-Message-ID: <602723.rc4929857832@nixpkgs.nixlore.dev>
-In-Reply-To: <602723.patch.b4901f8ee405@nixpkgs.nixlore.dev>
-References: <602723@nixpkgs.nixlore.dev> <602723.patch.b4901f8ee405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] init: quill-log_10
+Date: Tue, 15 Dec 2026 15:57:35 +0000
+Message-ID: <602827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602723#discussion_r4929857832
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602827
+X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215130649.82FFYZSNyJFDSrjUEoB3aiIoKYtyPDxKOo1lQ658PFI@z>
+Message-ID: <20261215155735.103oeevLfpKWeuStgl-Acs3MVgpKMcPXphyaNN6kFeg@z>
 
-> diff --git a/pkgs/by-name/nm/nmcli-hotspot/package.nix b/pkgs/by-name/nm/nmcli-hotspot/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  iw,
-> +  iproute2,
-> +  networkmanager,
-> +  iptables,
-> +  procps,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
+There is already the latest quill-log packaged at version 14 but I'm trying to update the iw4x-launcher package and that does not build with the latest quill-log (v14) but must use version 10.1.0. I hoping therefore that these two versions of the package can live along side each other.
 
-suggestion: please add `strictDeps = true;` and `__structuredAttrs = true;` to the derivation, see [NPV-164](https://github.com/NixOS/nixpkgs-vet/wiki/NPV-164) and [NPV-166](https://github.com/NixOS/nixpkgs-vet/wiki/NPV-166) for new packages.
+Please see #599227
 
-```suggestion
-stdenv.mkDerivation (finalAttrs: {
-  strictDeps = true;
-  __structuredAttrs = true;
-```
+Home page: https://github.com/odygrd/quill
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602827
+base-commit: b2c09c48862a3454fe0fa1912e036b5251c6687f
