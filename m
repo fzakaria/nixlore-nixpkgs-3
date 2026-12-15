@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.plant: 2026.12.0 -> 2026.12.1
-Date: Tue, 15 Dec 2026 15:53:42 +0000
-Message-ID: <602824.patch.2e95c72ad134@nixpkgs.nixlore.dev>
-In-Reply-To: <602824@nixpkgs.nixlore.dev>
-References: <602824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/facter: remove per-interface DHCP configuration
+Date: Tue, 15 Dec 2026 15:54:02 +0000
+Message-ID: <602801.c7740935182@nixpkgs.nixlore.dev>
+In-Reply-To: <602801@nixpkgs.nixlore.dev>
+References: <602801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602824/commits/2e95c72ad13474f2a1d9bd5bc3321b718792e12b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602801#issuecomment-7740935182
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/plant/package.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-components/plant/package.nix b/pkgs/servers/home-assistant/custom-components/plant/package.nix
-index cddd0257d347..1dd3b0c76bab 100644
---- a/pkgs/servers/home-assistant/custom-components/plant/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/plant/package.nix
-@@ -12,13 +12,13 @@
- buildHomeAssistantComponent rec {
-   owner = "olen";
-   domain = "plant";
--  version = "2026.12.0";
-+  version = "2026.12.1";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "homeassistant-plant";
-     tag = "v${version}";
--    hash = "sha256-nx926/6fbVfz1wuKygfGPsabfuDIufNi/xY/VMynkw8=";
-+    hash = "sha256-E7ZCw2cqhkbDEZ8v8AbwCKDtNhf0KOSYC2utXUgMpo4=";
-   };
- 
-   dependencies = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602801 --additional-package nixosTests.facter`
+Commit: `02ea1e1863d4dad3c658ee73f69425e42d32a430`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 1 test built:
+
+- nixosTests.facter
