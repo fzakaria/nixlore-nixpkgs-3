@@ -1,22 +1,15 @@
-From: "brudel" <brudel@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-desktop: init at 19.9903.1
-Date: Tue, 15 Dec 2026 19:12:11 +0000
-Message-ID: <587988.c7746705515@nixpkgs.nixlore.dev>
-In-Reply-To: <587988@nixpkgs.nixlore.dev>
-References: <587988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocq-core: propagate findlib
+Date: Tue, 15 Dec 2026 19:18:41 +0000
+Message-ID: <586268.c7746881363@nixpkgs.nixlore.dev>
+In-Reply-To: <586268@nixpkgs.nixlore.dev>
+References: <586268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#issuecomment-7746705515
-X-GitHub-Login: brudel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586268#issuecomment-7746881363
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215191211.16UyQ7XVEAWXNdmb0XPauSYMq6FchjQ7AQFo39gjD0M@z>
 
-> My only question is: is it worth it ?
-
-@Djabx, not sure actually, I'm kinda new contrubuting to nixpkgs. I just thought that bringing software for the official repo would be a good goal to make it more easily found and more trustful for the users, on the premise that the less exceptions the better.
-
-Also, more review can be useful and forces following more strictly the nix way. Numtide package uses fhs and runs Claude Code inside bubblewrap what causes some issues, while this packaging overrides hardcoded paths needing neither of those.
-
-And it has required little maintenance since I packaged, apart from the automated bumps.
+Tested in https://github.com/rocq-community/coq-nix-toolbox/pull/551
