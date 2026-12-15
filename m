@@ -1,110 +1,54 @@
-From: "repparw" <ubritos@gmail.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aw-sync: init at 0.14.2
-Date: Tue, 15 Dec 2026 15:25:15 +0000
-Message-ID: <602812.patch.f44a697feb27@nixpkgs.nixlore.dev>
-In-Reply-To: <602812@nixpkgs.nixlore.dev>
-References: <602812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build-support/dotnet: get rid of all uses of `rec`
+Date: Tue, 15 Dec 2026 15:13:01 +0000
+Message-ID: <602808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602812/commits/f44a697feb2711594d7f471405e7c11e8d6f9e57
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602808
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215151301.fes5p7rYHOGwA75kOHX-YrLUFfQlKqYb2SPPpChaqgY@z>
 
-Assisted-by: OpenAI Codex GPT-6.3-astra
+tested by building ilspycmd and rhythia, in both cases nothing but that drv rebuilt, so this causes no changes in the outputs
+
+only tested on aarch64-linux, I'm hoping that it's the same on x86_64-linux, though please test as well before merging
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../office/activitywatch/default.nix          | 60 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 61 insertions(+)
-
-diff --git a/pkgs/applications/office/activitywatch/default.nix b/pkgs/applications/office/activitywatch/default.nix
-index 4335838e8981..ba28e87d3bb1 100644
---- a/pkgs/applications/office/activitywatch/default.nix
-+++ b/pkgs/applications/office/activitywatch/default.nix
-@@ -1,6 +1,9 @@
- {
-   lib,
-   fetchFromGitHub,
-+  fetchpatch,
-+  nix-update-script,
-+  versionCheckHook,
-   rustPlatform,
-   makeWrapper,
-   pkg-config,
-@@ -232,6 +235,63 @@ rec {
-     };
-   };
- 
-+  aw-sync = rustPlatform.buildRustPackage {
-+    pname = "aw-sync";
-+    inherit version;
-+
-+    src = sources;
-+    sourceRoot = "source/aw-server-rust";
-+    inherit (aw-server-rust) cargoDeps buildInputs preCheck;
-+
-+    patches = [
-+      # Fix panics when parsing comma-separated CLI arguments.
-+      (fetchpatch {
-+        url = "https://github.com/ActivityWatch/aw-server-rust/commit/b0422a7788fb53395808dec53ed80b0661564ea4.patch";
-+        hash = "sha256-OX2PzHiGAodewrvzGs70LG4TsNVmqBJJTiA5B2Xo4EQ=";
-+      })
-+    ];
-+
-+    postPatch = ''
-+      # Avoid ambiguous workspace features in cargo-auditable.
-+      substituteInPlace aw-sync/Cargo.toml \
-+        --replace-fail '"clap", "ctrlc"' '"dep:clap", "dep:ctrlc"'
-+      substituteInPlace aw-sync/src/main.rs \
-+        --replace-fail 'version = "0.1"' 'version = "${version}"'
-+    '';
-+
-+    nativeBuildInputs = [
-+      pkg-config
-+      perl
-+    ];
-+
-+    buildAndTestSubdir = "aw-sync";
-+    cargoBuildFlags = [ "--bin=aw-sync" ];
-+
-+    nativeInstallCheckInputs = [ versionCheckHook ];
-+    doInstallCheck = true;
-+
-+    passthru = {
-+      # These packages share the ActivityWatch release and have their own dependency hashes.
-+      inherit aw-notify aw-webui;
-+      updateScript = nix-update-script {
-+        extraArgs = [
-+          "--subpackage=aw-notify"
-+          "--subpackage=aw-webui"
-+        ];
-+      };
-+    };
-+
-+    meta = {
-+      description = "Synchronize ActivityWatch data between devices";
-+      homepage = "https://github.com/ActivityWatch/aw-server-rust/tree/master/aw-sync";
-+      changelog = "https://github.com/ActivityWatch/activitywatch/releases/tag/v${version}";
-+      maintainers = [ lib.maintainers.repparw ];
-+      mainProgram = "aw-sync";
-+      platforms = lib.platforms.linux;
-+      license = lib.licenses.mpl20;
-+    };
-+  };
-+
-   aw-webui = buildNpmPackage {
-     pname = "aw-webui";
-     inherit version;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0faf80b2f067..dd60d3529f3e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7536,6 +7536,7 @@ with pkgs;
-     aw-qt
-     aw-notify
-     aw-server-rust
-+    aw-sync
-     aw-watcher-afk
-     aw-watcher-window
-     ;
+GitHub: https://github.com/NixOS/nixpkgs/pull/602808
+base-commit: f539fef59d4582a2072a378c2ceb9ee9e6d90de5
