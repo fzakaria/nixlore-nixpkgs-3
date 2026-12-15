@@ -1,71 +1,44 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] macdylibbundler: modernize
-Date: Tue, 15 Dec 2026 20:08:12 +0000
-Message-ID: <602932.patch.2a35f38bbb0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] macdylibbundler: 1.0.4 -> 1.0.5, limit platforms to darwin
+Date: Tue, 15 Dec 2026 20:20:57 +0000
+Message-ID: <602932.c7748603868@nixpkgs.nixlore.dev>
 In-Reply-To: <602932@nixpkgs.nixlore.dev>
 References: <602932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602932/commits/2a35f38bbb0ce470c676059635cd189127df2dd0
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602932#issuecomment-7748603868
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215202057.0KzdQO80gtazHE6-ThZ-kjuxvckRI4cRKwoKc_mNTrU@z>
 
-Assisted-by: Claude Code (claude-opus-5-5)
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 602932`
+Commit: [`ac70a016de01a6987c31f7861935a49d9c349679`](https://github.com/NixOS/nixpkgs/commit/ac70a016de01a6987c31f7861935a49d9c349679) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac70a016de01a6987c31f7861935a49d9c349679..pull/602932/head))
+Merge: [`002f6dc2c776d7a62ffedbc784d0423147b149fe`](https://github.com/NixOS/nixpkgs/commit/002f6dc2c776d7a62ffedbc784d0423147b149fe)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/49635794085/attempts/1
+
 ---
- pkgs/by-name/ma/macdylibbundler/package.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-diff --git a/pkgs/by-name/ma/macdylibbundler/package.nix b/pkgs/by-name/ma/macdylibbundler/package.nix
-index bfeaef9a6bbc..4457307912d5 100644
---- a/pkgs/by-name/ma/macdylibbundler/package.nix
-+++ b/pkgs/by-name/ma/macdylibbundler/package.nix
-@@ -4,19 +4,23 @@
-   makeWrapper,
-   fetchFromGitHub,
-   cctools,
-+  versionCheckHook,
-+  nix-update-script,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "macdylibbundler";
-   version = "1.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "auriamg";
-     repo = "macdylibbundler";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-bVNrgJlEHeF7XwOwg8DlOvSzn6m6dw9us8CSOJr/Ivc=";
-   };
- 
-+  strictDeps = true;
-+
-   nativeBuildInputs = [ makeWrapper ];
- 
-   makeFlags = [ "PREFIX=$(out)" ];
-@@ -26,6 +30,12 @@ stdenv.mkDerivation rec {
-       --prefix PATH ":" "${cctools}/bin"
-   '';
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--help";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Utility to ease bundling libraries into executables for OSX";
-     longDescription = ''
-@@ -40,6 +50,6 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.mit;
-     platforms = lib.platforms.darwin;
-     maintainers = [ lib.maintainers.nomeata ];
--
-+    mainProgram = "dylibbundler";
-   };
--}
-+})
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- freedv
+- macdylibbundler
