@@ -1,15 +1,15 @@
-From: "gegnep" <gegnep@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vpkmerge-cli: 0.30.1 -> 0.30.2
-Date: Tue, 15 Dec 2026 16:47:03 +0000
-Message-ID: <601754.c7742538294@nixpkgs.nixlore.dev>
-In-Reply-To: <601754@nixpkgs.nixlore.dev>
-References: <601754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] octodns-providers.bind: Fix TLSA record fixture
+Date: Tue, 15 Dec 2026 16:47:10 +0000
+Message-ID: <602844.merged.1797353230@nixpkgs.nixlore.dev>
+In-Reply-To: <602844@nixpkgs.nixlore.dev>
+References: <602844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601754#issuecomment-7742538294
-X-GitHub-Login: gegnep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602844
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.11 as 3bc7ad249147830a5b4ef080370ba274ca33de36.
