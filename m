@@ -1,27 +1,22 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "deckori" <deckori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] bun: build from source
-Date: Tue, 15 Dec 2026 18:06:58 +0000
-Message-ID: <555390.rc4934330420@nixpkgs.nixlore.dev>
-In-Reply-To: <555390.patch.45bf6775119c@nixpkgs.nixlore.dev>
-References: <555390@nixpkgs.nixlore.dev> <555390.patch.45bf6775119c@nixpkgs.nixlore.dev>
+Subject: Re: textual-dev: Whn adding in flake it doesnt use the flake python
+Date: Tue, 15 Dec 2026 18:01:07 +0000
+Message-ID: <505338.c7744725155@nixpkgs.nixlore.dev>
+In-Reply-To: <505338@nixpkgs.nixlore.dev>
+References: <505338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555390#discussion_r4934330420
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505338#issuecomment-7744725155
+X-GitHub-Login: deckori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215180107.b4TF1C9Y5c171CJ1ZJCvDwVsVMs4Cjo5gddliYbQEdY@z>
 
-> diff --git a/pkgs/by-name/bu/bun-unwrapped/package.nix b/pkgs/by-name/bu/bun-unwrapped/package.nix
-> @@ -0,0 +1,489 @@
-> [...]
-> +  nodeModulesHash =
-> +    nodeModulesHashes.${buildPlatform.system}
-> +      or (throw "Unsupported Bun node_modules platform: ${buildPlatform.system}");
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "oven-sh";
-> +    repo = "bun";
-> +    rev = revision;
+Setting the below in the bash shell:
 
-Why are we not using a tag here?
+```bash
+PYTHONPATH="$(python -c 'import site; print(":".join(site.getsitepackages()))')"
+```
+
+fixes the missing modules in textual's python environment.
