@@ -1,31 +1,27 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vnote: 3.20.1 -> 4.18.0
-Date: Tue, 15 Dec 2026 20:07:04 +0000
-Message-ID: <602929.c7748216566@nixpkgs.nixlore.dev>
-In-Reply-To: <602929@nixpkgs.nixlore.dev>
-References: <602929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cartes: init at 3-unstable-2026-12-08
+Date: Tue, 15 Dec 2026 20:07:13 +0000
+Message-ID: <602816.rc4935997546@nixpkgs.nixlore.dev>
+In-Reply-To: <602816.rc4935813151@nixpkgs.nixlore.dev>
+References: <602816@nixpkgs.nixlore.dev> <602816.rc4935813151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602929#issuecomment-7748216566
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602816#discussion_r4935997546
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ca/cartes/osmand-icons/default.nix b/pkgs/by-name/ca/cartes/osmand-icons/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +in
+> +
+> +stdenvNoCC.mkDerivation {
+> +  name = "cartes-osmand-icons";
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
+> +
+> +  src = fetchFromGitea {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `43c62f0fd449e61343d838133946b25feaad0f73`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- vnote
-
-Reviewed commit `43c62f0` was squashed into the PR head `26e6ef3` without changes; both have the same tree.
-
-Assisted by Claude Code (Claude Opus 5.5).
+They're [pretty much equivalent](https://github.com/NixOS/nixpkgs/blob/74c0a847f19c5ee611ef607db2bb680692362861/pkgs/build-support/fetchcodeberg/default.nix#L6). This said, weren't there issues with the codeberg/gitea fetcher? do you think it would be better to switch to `fetchgit`?
