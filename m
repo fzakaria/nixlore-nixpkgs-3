@@ -1,24 +1,31 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-switch-cli: 5.11.3 -> 5.11.4 and fix darwin tests
-Date: Fri, 11 Dec 2026 07:20:45 +0000
-Message-ID: <598884.rc4884456611@nixpkgs.nixlore.dev>
-In-Reply-To: <598884.patch.054e0d6e4f1b@nixpkgs.nixlore.dev>
-References: <598884@nixpkgs.nixlore.dev> <598884.patch.054e0d6e4f1b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] greenlight: 3.8.2.4 -> 3.9.3
+Date: Tue, 15 Dec 2026 08:18:57 +0000
+Message-ID: <602678.c7728356495@nixpkgs.nixlore.dev>
+In-Reply-To: <602678@nixpkgs.nixlore.dev>
+References: <602678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598884#discussion_r4884456611
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602678#issuecomment-7728356495
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211072045.o03SnfXRPzB_zsTDvUkr7mhfXcVHV34yyMOYoVbsZAA@z>
 
-> diff --git a/pkgs/by-name/cc/cc-switch-cli/package.nix b/pkgs/by-name/cc/cc-switch-cli/package.nix
-> @@ -84,14 +96,27 @@ rustPlatform.buildRustPackage (finalAttrs: {
->  
->      # flaky: concurrency bug depends on the builder cores
->      "--skip=parser_results_are_delivered_in_completion_order"
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+## `nixpkgs-review` result
 
-Why are we still explicitly disabling tests when the upstream patch is already fetched?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602678 --tests`
+Commit: `a07975760ff655ad1ea6b1814c67e8526ef7a99a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- greenlight.tests.greenlight
+
+  ✅ 1 package built:
+
+- greenlight
