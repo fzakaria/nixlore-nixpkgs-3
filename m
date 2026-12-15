@@ -1,57 +1,107 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] circuit-artist: 1.0.5-unstable-2026-07-07 -> 1.0.5-unstable-2026-12-13, add darwin support
-Date: Tue, 15 Dec 2026 12:43:33 +0000
-Message-ID: <602756@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] circuit-artist: add darwin support
+Date: Tue, 15 Dec 2026 12:43:36 +0000
+Message-ID: <602756.patch.932f3fb8d96a@nixpkgs.nixlore.dev>
+In-Reply-To: <602756@nixpkgs.nixlore.dev>
+References: <602756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602756/commits/932f3fb8d96a379e7836caa57a294c2fd4771e4d
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215124333.U9aoFx8MnbFnhsAbK5tO-d9gZvwj6Le8318zUr2Zqb0@z>
-
-Update bot log: https://nixpkgs-update-logs.nixos.org/circuit-artist/2026-12-06.log
-
-Updates to latest, fixing tinycthread build with glibc 2.44 that was stopping the update bot.
-Added darwin support, `ca_cli` as `circuit-artist-cli` and added myself as maintainer.
 
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602756
-base-commit: c9fd7f9218aadb77c61860cc1448c6430841b8c4
+ pkgs/by-name/ci/circuit-artist/package.nix | 37 +++++++++++++++++-----
+ 1 file changed, 29 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/ci/circuit-artist/package.nix b/pkgs/by-name/ci/circuit-artist/package.nix
+index 9318e17f4472..5d9deb6acc91 100644
+--- a/pkgs/by-name/ci/circuit-artist/package.nix
++++ b/pkgs/by-name/ci/circuit-artist/package.nix
+@@ -6,6 +6,7 @@
+   pkg-config,
+   rapidjson,
+   buildPackages,
++  makeShellWrapper,
+   makeDesktopItem,
+   copyDesktopItems,
+   unstableGitUpdater,
+@@ -34,26 +35,39 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+-
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
+     # override doesn't preserve splicing https://github.com/NixOS/nixpkgs/issues/132651
+     # Has to use `makeShellWrapper` from `buildPackages` even though `makeShellWrapper` from the inputs is spliced because `propagatedBuildInputs` would pick the wrong one because of a different offset.
+     (buildPackages.wrapGAppsHook3.override { makeWrapper = buildPackages.makeShellWrapper; })
+     copyDesktopItems
+-  ];
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ makeShellWrapper ];
+ 
+   buildInputs = [ rapidjson ];
+ 
++  cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    (lib.cmakeBool "MACOS_BUNDLE" true)
++  ];
++
+   installPhase = ''
+     runHook preInstall
+ 
+     cd ..
+ 
+-    install -Dm755 -T "./build/ca" "$out/bin/circuit-artist"
+     install -Dm755 -T "./build/ca_cli" "$out/bin/circuit-artist-cli"
++  ''
++  + lib.optionalString stdenv.hostPlatform.isLinux ''
++    install -Dm755 -T "./build/ca" "$out/bin/circuit-artist"
+ 
+     install -Dm444 -T "./assets/imgs/icon2.png" "$out/share/icons/hicolor/16x16/apps/circuit-artist.png"
+     install -Dm444 -T "./assets/imgs/icon32.png" "$out/share/icons/hicolor/32x32/apps/circuit-artist.png"
+-
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir -p "$out/Applications"
++    mv "./build/ca.app" "$out/Applications/Circuit Artist.app"
++  ''
++  + ''
+     mkdir -p "$out/share/circuit-artist"
+     mv "./assets" "$out/share/circuit-artist"
+ 
+@@ -64,12 +78,19 @@ stdenv.mkDerivation (finalAttrs: {
+   dontWrapGApps = true;
+ 
+   postFixup = ''
+-    wrapProgram "$out/bin/circuit-artist" \
+-      "''${gappsWrapperArgs[@]}" \
+-      --run "export CA_ASSET_DIR=\''${CA_ASSET_DIR:-"$out/share/circuit-artist/assets"}" \
++    caWrapperArgs=(
++      --run "export CA_ASSET_DIR=\''${CA_ASSET_DIR:-"$out/share/circuit-artist/assets"}"
+       --run 'export CA_DATA_DIR=''${CA_DATA_DIR:-''${XDG_DATA_HOME:-~/.local/share}/circuit-artist}'
++    )
+     wrapProgram "$out/bin/circuit-artist-cli" \
+       --set-default CA_ASSET_DIR "$out/share/circuit-artist/assets"
++  ''
++  + lib.optionalString stdenv.hostPlatform.isLinux ''
++    wrapProgram "$out/bin/circuit-artist" "''${gappsWrapperArgs[@]}" "''${caWrapperArgs[@]}"
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    wrapProgram "$out/Applications/Circuit Artist.app/Contents/MacOS/ca" "''${caWrapperArgs[@]}"
++    ln -s "$out/Applications/Circuit Artist.app/Contents/MacOS/ca" "$out/bin/circuit-artist"
+   '';
+ 
+   desktopItems = [
+@@ -91,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Digital circuit drawing and simulation game";
+     homepage = "https://github.com/lets-all-be-stupid-forever/circuit-artist";
+     license = lib.licenses.gpl3Only;
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     maintainers = with lib.maintainers; [ _0xAdk ];
+   };
+ })
