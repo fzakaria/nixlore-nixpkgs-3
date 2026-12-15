@@ -9,12 +9,18 @@ X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215055728.eNxnP7jVDgi4wTN_G1yA-3LDgRUfR-IqTO99XcH_or8@z>
+Message-ID: <20261215055728.vkOgr6xX8FUZdt9sXtFf9nEoYTUnlU_RJtgB9Q9ig6A@z>
 
 Resolves #602373
 Fix: https://nixpkgs-update-logs.nixos.org/git-cinnabar/2026-12-13.log
+
 Changelog: https://github.com/glandium/git-cinnabar/releases/tag/0.7.5
 Diff: https://github.com/glandium/git-cinnabar/compare/0.7.3...0.7.5
+
+Local verification on `aarch64-darwin`:
+- `nix-build --option sandbox true -A git-cinnabar`: passed
+- `./result/bin/git-cinnabar --version`: `git-cinnabar 0.7.5`
+- `nix-shell maintainers/scripts/update.nix --argstr package git-cinnabar --argstr skip-prompt true`: passed
 
 ## Things done
 
@@ -44,7 +50,7 @@ Diff: https://github.com/glandium/git-cinnabar/compare/0.7.3...0.7.5
 [automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
 [lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
 [maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
