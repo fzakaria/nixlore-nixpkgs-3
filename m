@@ -1,20 +1,19 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "maxskokov" <maxskokov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] nori, nori-cli: init at 1.3.5
-Date: Tue, 15 Dec 2026 21:31:26 +0000
-Message-ID: <585652.r6360318571@nixpkgs.nixlore.dev>
-In-Reply-To: <585652@nixpkgs.nixlore.dev>
-References: <585652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: rename humancalico to akshatagarwl
+Date: Tue, 15 Dec 2026 21:41:30 +0000
+Message-ID: <602956.r6360725971@nixpkgs.nixlore.dev>
+In-Reply-To: <602956@nixpkgs.nixlore.dev>
+References: <602956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#pullrequestreview-6360318571
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602956#pullrequestreview-6360725971
+X-GitHub-Login: maxskokov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215213126.LTj4GHjPkdT3yTl1xd4yxWQXB6oNdGIoCSJWEqXji04@z>
 
-Changes requested.
+Approved.
 
-Some things that instantly popped out to me, i will take another closer look later when this stuff was addressed. 
+End of an era for `humancalico` right next to `cilium-cli`.
 
-Thanks for the quick response to my earlier comment btw :3
+Reviewed-by: maxskokov <maxskokov@users.noreply.github.com>
