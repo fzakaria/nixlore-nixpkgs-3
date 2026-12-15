@@ -1,49 +1,69 @@
-From: "Superredstone" <Superredstone@users.noreply.github.com>
+From: "Superredstone" <patrickcanal3@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rufin: 0.21.0 -> 0.22.0
-Date: Tue, 15 Dec 2026 14:26:00 +0000
-Message-ID: <602792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rufin: 0.21.0 -> 0.22.0
+Date: Tue, 15 Dec 2026 14:26:01 +0000
+Message-ID: <602792.patch.2112002447d5@nixpkgs.nixlore.dev>
+In-Reply-To: <602792@nixpkgs.nixlore.dev>
+References: <602792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602792/commits/2112002447d5eb869d5b73ab6f37839ee006fc45
 X-GitHub-Login: Superredstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602792
-base-commit: c9fd7f9218aadb77c61860cc1448c6430841b8c4
+ pkgs/by-name/ru/rufin/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rufin/package.nix b/pkgs/by-name/ru/rufin/package.nix
+index d331b74fcbbd..70e8ec29f7c6 100644
+--- a/pkgs/by-name/ru/rufin/package.nix
++++ b/pkgs/by-name/ru/rufin/package.nix
+@@ -17,12 +17,15 @@
+   pkg-config,
+   rustc,
+   sqlite,
++  sysprof,
++  alsa-lib,
++  libglvnd,
+   wrapGAppsHook4,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rufin";
+-  version = "0.21.0";
++  version = "0.22.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -30,12 +33,12 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "rufin-app";
+     repo = "rufin";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-p70VUwmU2QfkA3O1OLe4auE3mgAZ0PmFPxnmyg3Jmyc=";
++    hash = "sha256-S/sPoDTqBk3/gjciLC4zOuhtgNlSSG0ht76DoAwyHt0=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-MgL/Krdf6BcOpURmBsWaKjBvp1u4ioS1t/s+YgF1THE=";
++    hash = "sha256-kJF8IzxyPRDmDocH+D19gWSERcCErXijQSaKq9vIrkw=";
+   };
+ 
+   strictDeps = true;
+@@ -53,11 +56,14 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     aws-lc
++    alsa-lib
+     glib
+     glib-networking
+     gtk4
+     libadwaita
++    libglvnd
+     sqlite
++    sysprof
+   ]
+   ++ (with gst_all_1; [
+     gstreamer
