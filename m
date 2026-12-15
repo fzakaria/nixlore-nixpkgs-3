@@ -1,42 +1,30 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] visidata: 3.5 -> 3.5.1
-Date: Tue, 15 Dec 2026 08:24:39 +0000
-Message-ID: <602682.patch.5b39f01205ad@nixpkgs.nixlore.dev>
-In-Reply-To: <602682@nixpkgs.nixlore.dev>
-References: <602682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-zigbuild: 0.23.4 -> 0.25.0
+Date: Tue, 15 Dec 2026 08:25:11 +0000
+Message-ID: <602436.c7728503260@nixpkgs.nixlore.dev>
+In-Reply-To: <602436@nixpkgs.nixlore.dev>
+References: <602436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602682/commits/5b39f01205ad06ef801a7888623166c365f4fd23
-X-GitHub-Login: jon-garmilla-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602436#issuecomment-7728503260
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/saulpw/visidata/compare/v3.5...v3.5.1
+@JarvisCraft wants to merge this PR.
 
-Changelog: https://github.com/saulpw/visidata/blob/v3.5.1/CHANGELOG.md
----
- pkgs/by-name/vi/visidata/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: JarvisCraft is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: JarvisCraft is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/vi/visidata/package.nix b/pkgs/by-name/vi/visidata/package.nix
-index d8914c8df56c..c9385ceb7b2c 100644
---- a/pkgs/by-name/vi/visidata/package.nix
-+++ b/pkgs/by-name/vi/visidata/package.nix
-@@ -20,14 +20,14 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "visidata";
--  version = "3.5";
-+  version = "3.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "saulpw";
-     repo = "visidata";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Lvs8BFgHdr51MCFtTbQVK4iFUwn5b5o/L6rmMGwA5To=";
-+    hash = "sha256-FMP6Awyti+s5C56nh/Kp5YnDOuf+WC0EPMfgB+OPIDg=";
-   };
- 
-   postPatch = ''
+:x: Pull Request could not be merged (#305350)
