@@ -1,70 +1,56 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "andrew-field" <andrew-field@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] novalist: only add ROCm libraries to the backend FHS env with rocmSupport
-Date: Wed, 16 Dec 2026 09:59:04 +0000
-Message-ID: <603128.patch.bddce476b389@nixpkgs.nixlore.dev>
-In-Reply-To: <603128@nixpkgs.nixlore.dev>
-References: <603128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quill-log: init at 10.1.0
+Date: Tue, 15 Dec 2026 15:57:35 +0000
+Message-ID: <602827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603128/commits/bddce476b389a212d3a649c80f343b72ef874554
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602827
+X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215155735.jMsYY2uGPeDJROD377JjfV7MvnWZ9t0H2cSA_3rVWU4@z>
 
-Assisted-by: Claude Code (claude-opus-5-5)
+There is already the latest quill-log packaged at version 14 but I'm trying to update the iw4x-launcher package and that does not build with the latest quill-log (v14) but must use version 10.1.0. I hoping therefore that these two versions of the package can live along side each other.
+
+Please see #599227
+
+Home page: https://github.com/odygrd/quill
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/no/novalist/package.nix | 34 ++++++++++++++++------------
- 1 file changed, 19 insertions(+), 15 deletions(-)
-
-diff --git a/pkgs/by-name/no/novalist/package.nix b/pkgs/by-name/no/novalist/package.nix
-index a7befa7e11a1..dc83f04d5730 100644
---- a/pkgs/by-name/no/novalist/package.nix
-+++ b/pkgs/by-name/no/novalist/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  config,
-   buildNpmPackage,
-   buildDotnetModule,
-   buildFHSEnv,
-@@ -128,21 +129,24 @@ buildNpmPackage (finalAttrs: {
-         pkgs.zlib
-       ]
-       # AMD's ROCm torch wheels expect these on the system instead of bundling them.
--      ++ (with pkgs.rocmPackages; [
--        clr
--        hipblas
--        hipblaslt
--        hipfft
--        hiprand
--        hipsolver
--        hipsparse
--        hipsparselt
--        miopen
--        rccl
--        rocblas
--        rocsolver
--        roctracer
--      ]);
-+      ++ lib.optionals config.rocmSupport (
-+        with pkgs.rocmPackages;
-+        [
-+          clr
-+          hipblas
-+          hipblaslt
-+          hipfft
-+          hiprand
-+          hipsolver
-+          hipsparse
-+          hipsparselt
-+          miopen
-+          rccl
-+          rocblas
-+          rocsolver
-+          roctracer
-+        ]
-+      );
-     runScript = lib.getExe finalAttrs.passthru.backend;
-     meta.mainProgram = "novalist-backend";
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/602827
+base-commit: 9164c30eb3ec7a24b0c70117f68fd8dc077ab07f
