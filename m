@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roundcubePlugins.carddav: 5.1.3 -> 5.1.5
-Date: Tue, 15 Dec 2026 07:22:10 +0000
-Message-ID: <602541.c7727076734@nixpkgs.nixlore.dev>
-In-Reply-To: <602541@nixpkgs.nixlore.dev>
-References: <602541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psmisc: enable strictDeps, enable structuredAttrs, modernize
+Date: Tue, 15 Dec 2026 07:22:19 +0000
+Message-ID: <600082.merged.1797319339@nixpkgs.nixlore.dev>
+In-Reply-To: <600082@nixpkgs.nixlore.dev>
+References: <600082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602541#issuecomment-7727076734
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600082
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #602661
+Merged into master as e1f8f868b8f88c76b37c6f70961d757fc84752a5.
