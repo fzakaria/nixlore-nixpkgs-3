@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harbor-cli: 0.0.28 -> 0.0.29
-Date: Tue, 15 Dec 2026 17:39:01 +0000
-Message-ID: <602871.patch.78cc56e96649@nixpkgs.nixlore.dev>
-In-Reply-To: <602871@nixpkgs.nixlore.dev>
-References: <602871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] yarn-berry-fetcher: 1.3.2 -> 1.3.3
+Date: Tue, 15 Dec 2026 17:39:09 +0000
+Message-ID: <602872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602871/commits/78cc56e96649d575260cecf7589f5392446ad728
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602872
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/harbor-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ha/harbor-cli/package.nix b/pkgs/by-name/ha/harbor-cli/package.nix
-index f2bd3915e4ab..a41890205828 100644
---- a/pkgs/by-name/ha/harbor-cli/package.nix
-+++ b/pkgs/by-name/ha/harbor-cli/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "harbor-cli";
--  version = "0.0.28";
-+  version = "0.0.29";
- 
-   __structuredAttrs = true;
- 
-@@ -18,7 +18,7 @@ buildGoModule (finalAttrs: {
-     owner = "goharbor";
-     repo = "harbor-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ug7j4q7CCGFFV68nPCv70TkZ5P3w2BcKtyiuOS/ze6Y=";
-+    hash = "sha256-ELXK9m6BzhUDFYNo9Uz56zZRJ0Gw+HEYE68IRrSrkPQ=";
-   };
- 
-   vendorHash = "sha256-8ANLTDYDfAAOf0c5hqVpxgVJ47PUZvIXFFdZH1XCghU=";
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602872
+base-commit: a6986cb8f741c6f26353670e0a38dff73b43cf4e
