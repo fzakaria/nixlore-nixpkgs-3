@@ -1,957 +1,368 @@
 From: "BedHedd" <BedHedd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: legcord: venmic build causes screensharing to crash
-Date: Tue, 15 Dec 2026 22:12:13 +0000
-Message-ID: <602976@nixpkgs.nixlore.dev>
+Subject: Re: legcord: venmic build causes screensharing to crash
+Date: Tue, 15 Dec 2026 22:12:48 +0000
+Message-ID: <602976.c7751560809@nixpkgs.nixlore.dev>
+In-Reply-To: <602976@nixpkgs.nixlore.dev>
+References: <602976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602976#issuecomment-7751560809
 X-GitHub-Login: BedHedd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
 
-- Unstable (27.05)
-
-### Describe the bug
-
-legcord crashes whenever I screenshare on my wayland, kde pc. It doesn't happen with Vesktop. My pi coding agent + GLM 5.3 found the issue and described it as
+if you want to read the summary of the pi session I have documented here
 <blockquote>
-Legcord crashes because nixpkgs' autoPatchelf pass corrupts the prebuilt venmic PipeWire addon — patchelf zeroes venmic's _init code during rpath rewriting, so the dlopen() triggered when the screenshare picker opens faults on wiped bytes.
-</blockquote>
 
-### Steps to reproduce
+## Question
 
-1. join a channel
-2. start screenshare
-3. select screen from kde screenshare portal
-4. legcord crashes and kde returns throws this error in the logs section
+Legcord kept crashing whenever screensharing (11 coredumps in ~20 min,
+2026-12-13 21:38–21:56). Working theory: KDE screenshare permission wasn't
+granted at startup. Reality: portal stack was fine
+(`plasma-xdg-desktop-portal-kde` running; ScreenCast prompts fresh each time
+— there are no persistent grants to lose anyway). The crash is a broken ELF
+shipped by nixpkgs' legcord package.
 
-### Minimal reproducer
-```nix
-nix-build -E 'let nixpkgs = builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/c555305170f8bdcc9d420912c04cdf3d6d61d08c.tar.gz"; pkgs = import nixpkgs { config = {}; overlays = []; }; in pkgs.legcord'
-unpacking 'https://github.com/NixOS/nixpkgs/archive/c555305170f8bdcc9d420912c04cdf3d6d61d08c.tar.gz' into the Git cache...
-warning: ignoring the client-specified setting 'auto-optimise-store', because it is a restricted setting and you are not a trusted user
-/nix/store/nrfkqzmr3k2xhn549h80zpgkdgs8vrl5-legcord-1.3.1
+Verbatim error — the grep anchors (full context in the appendix):
 ```
-### Expected behaviour
+systemd-coredump[30514]: Process 30261 (electron) of user 1000 dumped core.
+Signal: 11 (SEGV) si_code: SEGV_ACCERR
+legcord[30261]: trying to import /nix/store/03ahly...-legcord-1.3.1/share/lib/legcord/resources/app.asar/dist/venmic-x64.node
+```
+(the `trying to import` line is the app's last log entry before the
+segfault — 4 s before the core dump)
 
-screenshare should start up rather than crash the app
+Environment baseline (2026-12-13):
 
-### Screenshots
+- Host: HT-RL06-PC, NixOS 26.11.20261117.0490633 (Zokor)
+- legcord 1.3.1 (nixpkgs `pkgs/by-name/le/legcord`), electron-unwrapped
+  44.11.3 (45.3.2 also affected — see repro below)
+- patchelf 0.15.2 (the corrupting agent), `@vencord/venmic` prebuilt
+  npm 7.1.0
+- Control case: vesktop 1.6.9 — its venmic has INIT=0x147430 and
+  screenshares fine on the same machine
 
-_No response_
+## Investigation
 
-### Relevant log output
-```console
-PID: 3283041 (electron)
-           TID: 3283041 (electron)
+All 11 crashes have an identical signature (see **Relevant traces** below;
+full unelided trace in Appendix A). Reading it bottom-up: Electron's main
+loop dispatches a JS callback, Node's `binding::DLOpen` (i.e. `require()`
+of a `.node` file) calls `dlopen()` on venmic, the dynamic linker runs the
+module's ELF init code, and frame #0 is the fault itself — RIP == si_addr ==
+module+0x2cc, `_init`. The crash is *inside dlopen of the venmic addon* —
+Legcord's PipeWire screenshare-audio module. Trigger:
+`plugins/screenshare/plugin.js` calls
+`window.legcord.screenshare.venmicList()` unconditionally on Linux when the
+screenshare picker opens (`getSources` handler) → main process `require()`s
+`app.asar.unpacked/dist/venmic-x64.node` → segfault. So **any** screenshare
+attempt kills the app; settings toggles can't avoid it (venmic failure is
+handled gracefully only if the module fails to *load*, and a segfault isn't
+catchable).
+
+Isolated repro (no legcord needed):
+```bash
+ELECTRON_RUN_AS_NODE=1 electron -e 'require(".../app.asar.unpacked/dist/venmic-x64.node")'
+# → SIGSEGV under both electron-unwrapped 44.11.3 and 45.3.2
+```
+gdb: RIP = module+0x2cc, disassembling there decodes *zeros* (`add %al,(%rax)`
+repeated = 0x00 bytes; the write faults on the read-only code page →
+SEGV_ACCERR). The ELF structure is fine — `readelf -l` shows the first
+PT_LOAD is R E and covers 0x2cc — but the *bytes* of `_init` are wiped.
+
+Root cause: the nixpkgs legcord package runs `autoPatchelf ./dist` in
+buildPhase (plus the global fixup-phase `autoPatchelfHook`) over the prebuilt
+`@vencord/venmic` addon. Both go through **patchelf 0.15.2**, and its rpath
+rewrite zeroes whatever sits at DT_INIT when `_init` lives in the **first
+page of the R+X segment** (this venmic is built noseparate-code, INIT=0x2cc):
+```
+pristine npm 7.1.0 @0x2cc:  f3 0f 1e fa 48 83 ec 08 ...   (endbr64; sub rsp,8; ...)
+nixpkgs copy   @0x2cc:     00 00 00 00 24 00 00 00 ...   (wiped)
+```
+Confirmed by hand-patching a pristine copy: `patchelf --set-rpath` *and*
+`--add-rpath`, short or long, all zero 0x2cc. Conversely the pristine
+prebuilt loads fine under electron with
+`LD_LIBRARY_PATH=pipewire:libpulse:gcc-lib:libgcc` (PatchBay constructs,
+lists PipeWire nodes). `koffi.node` in the same package survives because its
+layout puts `_init` at 0x6a000 (outside the first page); vesktop 1.6.9's
+venmic likewise has INIT=0x147430 — which is why vesktop screenshares fine
+while legcord crashes. Still broken on nixpkgs master as of today (legcord
+1.3.1 + autoPatchelf + patchelf 0.15.2), so a flake update won't fix it.
+
+## Relevant traces
+
+The crash moment — journal, last app log entries (verbatim, Appendix C):
+```
+21:56:36 legcord[30261]: WebRTC Capturer detected, using native window picker.
+21:56:36 legcord[30261]: trying to import .../app.asar/dist/venmic-x64.node
+21:56:41 systemd-coredump[30514]: Process 30261 (electron) of user 1000 dumped core.
+```
+Coredump signature, main thread (PID 30261). The decisive frames,
+annotated; elided ranges marked — **full 63-frame trace in Appendix A**:
+```
+Stack trace of thread 30261 (electron):
+#0  _init (venmic-x64.node + 0x2cc)                             ← the crash: RIP == si_addr
+#1  _dl_init (ld-linux-x86-64.so.2 + 0x653d)
+#3  dl_open_worker (ld-linux-x86-64.so.2 + 0xdc99)
+#5  _dl_open (ld-linux-x86-64.so.2 + 0xe0ea)
+#6  dlopen_doit (libc.so.6 + 0x9b6d4)
+#10 dlopen@GLIBC_2.2.5 (libc.so.6 + 0x9b79b)                    ← venmic being loaded
+#11 n/a (electron + 0x3d656d1)
+#12 node::Environment::TryLoadAddon(...)                        ← require() of the .node file
+#13 node::binding::DLOpen(...)
+#14–#32  V8/builtin frames omitted (JS require chain)           ← elided, Appendix A
+#33 node::InternalMakeCallback(...)                             ← JS callback dispatch
+#48 g_main_context_dispatch_unlocked (libglib-2.0.so.0)          ← GLib main loop
+#51 n/a (electron + 0x91d301e)                                  ← Electron main loop
+#60 __libc_start_call_main (libc.so.6)
+#62 _start (electron)
+```
+A stack reads bottom-up for causality: main loop → JS callback →
+`require()` → `dlopen()` → ELF init → fault. The other 41 threads are
+Chromium idle workers (verified: none of their stacks reference
+venmic/pipewire/libpulse — Appendix B).
+
+## Resolution
+
+New feature module `modules/home/legcord.nix` (follows the vesktop/strawberry
+pattern); wired into `homeFeatures` for bedhedd and developedd (direct
+`home.packages` entries removed). The override:
+
+- Appends a **plain-file setup hook** to `nativeBuildInputs`
+  (`pkgs.writeText`). stdenv sources files in nativeBuildInputs
+  (`findInputs`: `-f $pkg` → source), and since it's appended *last* its
+  `postFixupHooks+=` entry runs **after** `autoPatchelfPostFixup`
+  (runHook order: implicit `postFixup` attr → hooks array; autoPatchelf is
+  in the array, hence a plain `postFixup` attr would run *too early* and get
+  re-corrupted).
+- The hook restores pristine `venmic-{x64,arm64}.node` into
+  `$out/.../app.asar.unpacked/dist/` from the build tree's
+  `node_modules/@vencord/venmic/prebuilds/...` (those copies are never
+  patchelf'd — electron-builder packs the *corrupted* dist copies, and the
+  global hook then also clobbers the packed prebuilds copies; the build-tree
+  ones are the only survivors).
+- venmic's NEEDED (libpipewire, libpulse, libstdc++) can't get a RUNPATH
+  (setting one is what corrupts), so the hook injects
+  `export LD_LIBRARY_PATH=...` into the shell wrapper before its `exec -a`
+  line via `sed -i "/^exec /i ..."`. sed-in-place rather than `wrapProgram`
+  because re-wrapping would rename the inner script and change `exec -a "$0"`
+  argv0 → WM_Class. A `grep` assertion makes future wrapper-format changes
+  fail the build loudly.
+
+Verified end-to-end: standalone `nix-build` of the override produced
+`/nix/store/1yccx...-legcord-1.3.1` with `_init` bytes restored
+(`f3 0f 1e fa ...`), wrapper patched, and the addon loads + lists 4 PipeWire
+nodes under electron. `nix eval .#nixosConfigurations.HT-RL06-PC...` resolves
+bedhedd's legcord to that exact path; master-of-cooling/developedd evals too.
+
+**Fix is live on HT-RL06-PC** (checked 2026-12-15): the active profile's
+legcord resolves to `/nix/store/1yccxpymj...-legcord-1.3.1`, the wrapper
+carries the `LD_LIBRARY_PATH` export, and the installed addon's bytes at
+0x2cc are `f3 0f 1e fa` (pristine) — evidence in Appendix E.
+
+Status: `resolved`. Flips to `verified_on_hardware` after one live
+screenshare completes without a new coredump (check: `coredumpctl list`
+stays empty for legcord).
+
+## All fix options considered
+
+| Option | Verdict |
+| --- | --- |
+| Restore pristine prebuilds + inject `LD_LIBRARY_PATH` into the wrapper (setup hook appended last) | ✓ **Applied** — works today, no upstream dependency |
+| Build venmic from source (napi-rs) in the override | Deferred — the *correct* long-term fix, but heavy (napi build in nixpkgs); this is what to propose upstream |
+| Grant/repair KDE portal permissions (original theory) | ✗ Not the bug — portal stack was fine; no persistent ScreenCast grants exist to lose |
+| Wait for a nixpkgs fix / flake update | ✗ Still broken on nixpkgs master as of 2026-12-13 (legcord 1.3.1 + autoPatchelf + patchelf 0.15.2) |
+| Give venmic a RUNPATH the normal NixOS way (patchelf) | ✗ Any rpath rewrite is what zeroes `_init` — confirmed by hand-patching (`--set-rpath` and `--add-rpath` both wipe 0x2cc) |
+| Plain `postFixup` attr for the restore step | ✗ Implicit attrs run before the hooks array → restore happens *before* autoPatchelf, gets re-corrupted |
+| `wrapProgram` for the env var | ✗ Re-wrapping renames the inner script, breaks `exec -a "$0"` argv0 → WM_Class |
+| Switch to vesktop | ✗ Only works by accident (its venmic INIT=0x147430 is outside the first page); different app, not a fix |
+
+## Gotchas
+
+- **New files must be `git add`ed before flake eval works** — flakes only see
+  tracked files; `attribute 'legcord' missing` until staged.
+- Applying: `sudo nixos-rebuild switch --flake .#HT-RL06-PC`. The dist file
+  loaded at runtime is `app.asar.unpacked/dist/venmic-x64.node` (asar marks
+  `**/*.node` unpacked, so only that file matters).
+- Upstream venmic has an exit-teardown race (its PipeWire listener thread
+  crashes in its logger during process teardown). Quitting while an
+  audio-screenshare is still live may occasionally core-dump at exit —
+  cosmetic, no data loss, goes away when streams end first (`venmicStop`).
+- Worth filing upstream: nixpkgs `pkgs/by-name/le/legcord` — one-line repro
+  `ELECTRON_RUN_AS_NODE=1 electron -e 'require("<venmic-x64.node>")'` →
+  SIGSEGV. Fix options there: build venmic from source (napi-rs) or replace
+  autoPatchelf on it with the restore+LD_LIBRARY_PATH trick used here.
+- The ~12 coredumps (~400 MB) from the incident age out on their own.
+
+## Appendix: raw log evidence
+
+### A. Full main-thread stack — `coredumpctl info 30261 --no-pager`
+
+Coredump metadata (verbatim; IDs kept as logged):
+```
+           PID: 30261 (electron)
+           TID: 30261 (electron)
            UID: 1000 (bedhedd)
            GID: 100 (users)
         Signal: 11 (SEGV) si_code: SEGV_ACCERR
-     Timestamp: Tue 2026-12-15 16:02:30 CST (5s ago)
-  Command Line: $'/nix/store/hcg8ri261kjjpdh11jbvdq03ca3jvks0-electron-unwrapped-44.11.5/libexec/electron/electron /nix/store/nrfkqzmr3k2xhn549h80zpgkdgs8vrl5-legcord-1.3.1/share/lib/legcord/resources/app.asar'
-    Executable: /nix/store/hcg8ri261kjjpdh11jbvdq03ca3jvks0-electron-unwrapped-44.11.5/libexec/electron/electron
- Control Group: /user.slice/user-1000.slice/user@1000.service/app.slice/app-legcord-3283041.scope
+     Timestamp: Sun 2026-12-13 21:56:36 CST
+  Command Line: $'/nix/store/z438ak0xcpjrx6mlfqh2iqx85pf3ibwi-electron-unwrapped-44.11.3/libexec/electron/electron /nix/store/03ahlyfm20n2scw5ny9dln7kagikzlds-legcord-1.3.1/share/lib/legcord/resources/app.asar'
+    Executable: /nix/store/z438ak0xcpjrx6mlfqh2iqx85pf3ibwi-electron-unwrapped-44.11.3/libexec/electron/electron
+ Control Group: /user.slice/user-1000.slice/user@1000.service/app.slice/app-legcord-30261.scope
           Unit: user@1000.service
-     User Unit: app-legcord-3283041.scope
-         Slice: user-1000.slice
+     User Unit: app-legcord-30261.scope
+          Slice: user-1000.slice
      Owner UID: 1000 (bedhedd)
-       Boot ID: ad07ce1b615442a1888bbad5ed452c31
-    Machine ID: 550f806d6fa14a63b780035511bf6171
-      Hostname: master-of-cooling
-       Storage: /var/lib/systemd/coredump/core.electron.1000.ad07ce1b615442a1888bbad5ed452c31.3283041.1797372150000000.zst (present)
-  Size on Disk: 31M
-       Message: Process 3283041 (electron) of user 1000 dumped core.
-                
-                Module libnuma.so.1 without build-id.
-                Module libopenh264.so.7 without build-id.
-                Module libx265.so.216 without build-id.
-                Module libGLX.so.0 without build-id.
-                Module libGL.so.1 without build-id.
-                Module libpciaccess.so.0 without build-id.
-                Module liblzma.so.5 without build-id.
-                Module libdrm_intel.so.1 without build-id.
-                Module libdrm_amdgpu.so.1 without build-id.
-                Module libxshmfence.so.1 without build-id.
-                Module libxcb-sync.so.1 without build-id.
-                Module libsensors.so.5 without build-id.
-                Module libzstd.so.1 without build-id.
-                Module libxcb-present.so.0 without build-id.
-                Module libxcb-dri3.so.0 without build-id.
-                Module libxcb-xfixes.so.0 without build-id.
-                Module libxcb-randr.so.0 without build-id.
-                Module libX11-xcb.so.1 without build-id.
-                Module libGLdispatch.so.0 without build-id.
-                Module libEGL.so.1 without build-id.
-                Module libspeechd.so.2 without build-id.
-                Module libnssckbi.so without build-id.
-                Module libfreeblpriv3.so without build-id.
-                Module libsoftokn3.so without build-id.
-                Module libdconfsettings.so without build-id.
-                Module libstdc++.so.6 without build-id.
-                Module libmp3lame.so.0 without build-id.
-                Module libmpg123.so.0 without build-id.
-                Module libopus.so.0 without build-id.
-                Module libvorbisenc.so.2 without build-id.
-                Module libvorbis.so.0 without build-id.
-                Module libbrotlicommon.so.1 without build-id.
-                Module libsndfile.so.1 without build-id.
-                Module libdatrie.so.1 without build-id.
-                Module libjson-glib-1.0.so.0 without build-id.
-                Module libgraphite2.so.3 without build-id.
-                Module libXinerama.so.1 without build-id.
-                Module libXcursor.so.1 without build-id.
-                Module libbrotlidec.so.1 without build-id.
-                Module libbz2.so.1 without build-id.
-                Module libgmp.so.10 without build-id.
-                Module libnettle.so.8 without build-id.
-                Module libhogweed.so.6 without build-id.
-                Module libtasn1.so.6 without build-id.
-                Module libunistring.so.5 without build-id.
-                Module libidn2.so.0 without build-id.
-                Module libp11-kit.so.0 without build-id.
-                Module libssp.so.0 without build-id.
-                Module libogg.so.0 without build-id.
-                Module libpulsecommon-17.0.so without build-id.
-                Module libXdmcp.so.6 without build-id.
-                Module libXau.so.6 without build-id.
-                Module libdrm.so.2 without build-id.
-                Module libthai.so.0 without build-id.
-                Module libtinysparql-3.0.so.0 without build-id.
-                Module libXi.so.6 without build-id.
-                Module libepoxy.so.0 without build-id.
-                Module libfribidi.so.0 without build-id.
-                Module libpangoft2-1.0.so.0 without build-id.
-                Module libharfbuzz.so.0 without build-id.
-                Module libpangocairo-1.0.so.0 without build-id.
-                Module libxcb-shm.so.0 without build-id.
-                Module libxcb-render.so.0 without build-id.
-                Module libXrender.so.1 without build-id.
-                Module libfreetype.so.6 without build-id.
-                Module libfontconfig.so.1 without build-id.
-                Module libpng16.so.16 without build-id.
-                Module libz.so.1 without build-id.
-                Module libgnutls.so.30 without build-id.
-                Module libavahi-client.so.3 without build-id.
-                Module libavahi-common.so.3 without build-id.
-                Module libplc4.so without build-id.
-                Module libplds4.so without build-id.
-                Module libselinux.so.1 without build-id.
-                Module libpcre2-8.so.0 without build-id.
-                Module libgcc_s.so.1 without build-id.
-                Module libxslt.so.1 without build-id.
-                Module libFLAC.so.14 without build-id.
-                Module libpulse.so.0 without build-id.
-                Module libasound.so.2 without build-id.
-                Module libffi.so.8 without build-id.
-                Module libxkbcommon.so.0 without build-id.
-                Module libxcb.so.1 without build-id.
-                Module libxml2.so.16 without build-id.
-                Module libexpat.so.1 without build-id.
-                Module libgbm.so.1 without build-id.
-                Module libXrandr.so.2 without build-id.
-                Module libXfixes.so.3 without build-id.
-                Module libXext.so.6 without build-id.
-                Module libXdamage.so.1 without build-id.
-                Module libXcomposite.so.1 without build-id.
-                Module libX11.so.6 without build-id.
-                Module libjpeg.so.62 without build-id.
-                Module libpango-1.0.so.0 without build-id.
-                Module libcups.so.2 without build-id.
-                Module libsmime3.so without build-id.
-                Module libnssutil3.so without build-id.
-                Module libnss3.so without build-id.
-                Module libnspr4.so without build-id.
-                Stack trace of thread 3283041:
-                #0  0x000075914b0302cc _init (venmic-x64.node + 0x2cc)
-                #1  0x00007592749e753d _dl_init (/nix/store/754mnxiiif3q5jm5qvczm0a0d50bp9zf-glibc-2.44-57/lib/ld-linux-x86-64.so.2 + 0x653d)
-                #2  0x00007592749e353f _dl_catch_exception (/nix/store/754mnxiiif3q5jm5qvczm0a0d50bp9zf-glibc-2.44-57/lib/ld-linux-x86-64.so.2 + 0x253f)
-                #3  0x00007592749eec99 dl_open_worker (/nix/store/754mnxiiif3q5jm5qvczm0a0d50bp9zf-glibc-2.44-57/lib/ld-linux-x86-64.so.2 + 0xdc99)
-                #4  0x00007592749e3489 _dl_catch_exception (/nix/store/754mnxiiif3q5jm5qvczm0a0d50bp9zf-glibc-2.44-57/lib/ld-linux-x86-64.so.2 + 0x2489)
-                #5  0x00007592749ef0ea _dl_open (/nix/store/754mnxiiif3q5jm5qvczm0a0d50bp9zf-glibc-2.44-57/lib/ld-linux-x86-64.so.2 + 0xe0ea)
-                #6  0x000075927289b6d4 dlopen_doit (libc.so.6 + 0x9b6d4)
-                #7  0x00007592749e3489 _dl_catch_exception (/nix/store/754mnxiiif3q5jm5qvczm0a0d50bp9zf-glibc-2.44-57/lib/ld-linux-x86-64.so.2 + 0x2489)
-                #8  0x00007592749e35e9 _dl_catch_error (/nix/store/754mnxiiif3q5jm5qvczm0a0d50bp9zf-glibc-2.44-57/lib/ld-linux-x86-64.so.2 + 0x25e9)
-                #9  0x000075927289b123 _dlerror_run (libc.so.6 + 0x9b123)
-                #10 0x000075927289b79b dlopen@GLIBC_2.2.5 (libc.so.6 + 0x9b79b)
-                #11 0x0000611e80fe4961 n/a (electron + 0x3d69961)
-                #12 0x0000611e80f7f975 _ZN4node11Environment12TryLoadAddonEPKciRKNSt4__Cr8functionIFbPNS_7binding4DLibEEEE (electron + 0x3d04975)
-                #13 0x0000611e80fe0157 _ZN4node7binding6DLOpenERKN2v820FunctionCallbackInfoINS1_5ValueEEE (electron + 0x3d65157)
-                #14 0x0000611e80726bd4 n/a (electron + 0x34abbd4)
-                #15 0x0000611e80725001 n/a (electron + 0x34aa001)
-                #16 0x0000611e80725001 n/a (electron + 0x34aa001)
-                #17 0x0000611e80725001 n/a (electron + 0x34aa001)
-                #18 0x0000611ee0072098 n/a (n/a + 0x0)
-                #19 0x0000611ee006ff30 n/a (n/a + 0x0)
-                #20 0x0000611ee0070cb6 n/a (n/a + 0x0)
-                #21 0x0000611e80725001 n/a (electron + 0x34aa001)
-                #22 0x0000611ee0071812 n/a (n/a + 0x0)
-                #23 0x0000611e80725001 n/a (electron + 0x34aa001)
-                #24 0x0000611e80725001 n/a (electron + 0x34aa001)
-                #25 0x0000611e80725001 n/a (electron + 0x34aa001)
-                #26 0x0000611ee00f4488 n/a (n/a + 0x0)
-                #27 0x0000611ee017b2a4 n/a (n/a + 0x0)
-                #28 0x0000611e80721c1c n/a (electron + 0x34a6c1c)
-                #29 0x0000611e8072196b n/a (electron + 0x34a696b)
-                #30 0x0000611e831009ae n/a (electron + 0x5e859ae)
-                #31 0x0000611e830ff947 n/a (electron + 0x5e84947)
-                #32 0x0000611e82fbe476 _ZN2v88Function4CallEPNS_7IsolateENS_5LocalINS_7ContextEEENS3_INS_5ValueEEEiPS7_ (electron + 0x5d43476)
-                #33 0x0000611e80eddf84 _ZN4node20InternalMakeCallbackEPNS_11EnvironmentEN2v85LocalINS2_6ObjectEEES5_NS3_INS2_8FunctionEEEiPNS3_INS2_5ValueEEENS_13async_contextES9_ (electron + 0x3c62f84)
-                #34 0x0000611e80ede4d7 _ZN4node20InternalMakeCallbackEPN2v87IsolateENS0_5LocalINS0_6ObjectEEENS3_INS0_8FunctionEEEiPNS3_INS0_5ValueEEENS_13async_contextES9_ (electron + 0x3c634d7)
-                #35 0x0000611e80df1c94 n/a (electron + 0x3b76c94)
-                #36 0x0000611e80cbe513 n/a (electron + 0x3a43513)
-                #37 0x0000611e80cbcde2 n/a (electron + 0x3a41de2)
-                #38 0x0000611e85e3154e n/a (electron + 0x8bb654e)
-                #39 0x0000611e80cbdf4b n/a (electron + 0x3a42f4b)
-                #40 0x0000611e868cd2ba n/a (electron + 0x96522ba)
-                #41 0x0000611e868d4547 n/a (electron + 0x9659547)
-                #42 0x0000611e868cf29c n/a (electron + 0x965429c)
-                #43 0x0000611e86eb61f4 n/a (electron + 0x9c3b1f4)
-                #44 0x0000611e86eb6735 n/a (electron + 0x9c3b735)
-                #45 0x0000611e863bdeeb n/a (electron + 0x9142eeb)
-                #46 0x0000611e863dfbbc n/a (electron + 0x9164bbc)
-                #47 0x0000611e86458ff7 n/a (electron + 0x91ddff7)
-                #48 0x0000611e863e0713 n/a (electron + 0x9165713)
-                #49 0x0000611e863a2000 n/a (electron + 0x9127000)
-                #50 0x0000611e8470380e n/a (electron + 0x748880e)
-                #51 0x0000611e846ff3b8 n/a (electron + 0x74843b8)
-                #52 0x0000611e8156204a n/a (electron + 0x42e704a)
-                #53 0x0000611e815616b8 n/a (electron + 0x42e66b8)
-                #54 0x0000611e8155e017 n/a (electron + 0x42e3017)
-                #55 0x0000611e80b626c5 n/a (electron + 0x38e76c5)
-                #56 0x000075927282b391 __libc_start_call_main (libc.so.6 + 0x2b391)
-                #57 0x000075927282b4a8 __libc_start_main@@GLIBC_2.34 (libc.so.6 + 0x2b4a8)
-                #58 0x0000611e80656025 _start (electron + 0x33db025)
-                
-                Stack trace of thread 3283057:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927292bfbb epoll_wait (libc.so.6 + 0x12bfbb)
-                #2  0x0000611e8644f338 n/a (electron + 0x91d4338)
-                #3  0x0000611e8644f19b n/a (electron + 0x91d419b)
-                #4  0x0000611e863e0713 n/a (electron + 0x9165713)
-                #5  0x0000611e863a2000 n/a (electron + 0x9127000)
-                #6  0x0000611e847064c3 n/a (electron + 0x748b4c3)
-                #7  0x0000611e8640a760 n/a (electron + 0x918f760)
-                #8  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #9  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #10 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283059:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927292bd1b epoll_pwait (libc.so.6 + 0x12bd1b)
-                #2  0x0000611e80b5e9b7 uv__io_poll (electron + 0x38e39b7)
-                #3  0x0000611e80b49240 uv_run (electron + 0x38ce240)
-                #4  0x0000611e810f58cb _ZZN4node23WorkerThreadsTaskRunner20DelayedTaskScheduler5StartEvENUlPvE_8__invokeES2_ (electron + 0x3e7a8cb)
-                #5  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #6  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283060:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e810f1f85 n/a (electron + 0x3e76f85)
-                #4  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #5  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283056:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289edf2 pthread_cond_timedwait@@GLIBC_2.3.2 (libc.so.6 + 0x9edf2)
-                #3  0x0000611e86420963 n/a (electron + 0x91a5963)
-                #4  0x0000611e86453dcd n/a (electron + 0x91d8dcd)
-                #5  0x0000611e863bacbe n/a (electron + 0x913fcbe)
-                #6  0x0000611e8640230a n/a (electron + 0x918730a)
-                #7  0x0000611e864030fa n/a (electron + 0x91880fa)
-                #8  0x0000611e86402efd n/a (electron + 0x9187efd)
-                #9  0x0000611e86402deb n/a (electron + 0x9187deb)
-                #10 0x0000611e8642121f n/a (electron + 0x91a621f)
-                #11 0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #12 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283046:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927291b885 __poll (libc.so.6 + 0x11b885)
-                #2  0x0000611e85062767 n/a (electron + 0x7de7767)
-                #3  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #4  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #5  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283058:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e86453d70 n/a (electron + 0x91d8d70)
-                #4  0x0000611e863bacbe n/a (electron + 0x913fcbe)
-                #5  0x0000611e86376f95 n/a (electron + 0x90fbf95)
-                #6  0x0000611e863e0713 n/a (electron + 0x9165713)
-                #7  0x0000611e863a2000 n/a (electron + 0x9127000)
-                #8  0x0000611e8640a4a8 n/a (electron + 0x918f4a8)
-                #9  0x0000611e8640a760 n/a (electron + 0x918f760)
-                #10 0x0000611e8642121f n/a (electron + 0x91a621f)
-                #11 0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #12 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283062:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e810f1f85 n/a (electron + 0x3e76f85)
-                #4  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #5  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283054:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927292bfbb epoll_wait (libc.so.6 + 0x12bfbb)
-                #2  0x0000611e8644f338 n/a (electron + 0x91d4338)
-                #3  0x0000611e8644f19b n/a (electron + 0x91d419b)
-                #4  0x0000611e863e0713 n/a (electron + 0x9165713)
-                #5  0x0000611e863a2000 n/a (electron + 0x9127000)
-                #6  0x0000611e863ef708 n/a (electron + 0x9174708)
-                #7  0x0000611e8640a760 n/a (electron + 0x918f760)
-                #8  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #9  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #10 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283052:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927290f45b wait4 (libc.so.6 + 0x10f45b)
-                #2  0x0000611e8644207d n/a (electron + 0x91c707d)
-                #3  0x0000611e8644418a n/a (electron + 0x91c918a)
-                #4  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #5  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #6  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283055:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289edf2 pthread_cond_timedwait@@GLIBC_2.3.2 (libc.so.6 + 0x9edf2)
-                #3  0x0000611e86420963 n/a (electron + 0x91a5963)
-                #4  0x0000611e86453dcd n/a (electron + 0x91d8dcd)
-                #5  0x0000611e863bacbe n/a (electron + 0x913fcbe)
-                #6  0x0000611e8640230a n/a (electron + 0x918730a)
-                #7  0x0000611e864030fa n/a (electron + 0x91880fa)
-                #8  0x0000611e86402ecd n/a (electron + 0x9187ecd)
-                #9  0x0000611e86402dbc n/a (electron + 0x9187dbc)
-                #10 0x0000611e8642121f n/a (electron + 0x91a621f)
-                #11 0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #12 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283064:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x00007592728a8368 __new_sem_wait_slow64.constprop.0 (libc.so.6 + 0xa8368)
-                #3  0x0000611e80b59142 uv_sem_wait (electron + 0x38de142)
-                #4  0x0000611e81316714 n/a (electron + 0x409b714)
-                #5  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #6  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283061:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e810f1f85 n/a (electron + 0x3e76f85)
-                #4  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #5  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283082:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e80b428b9 n/a (electron + 0x38c78b9)
-                #4  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #5  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283089:
-                #0  0x00007592729295ed syscall (libc.so.6 + 0x1295ed)
-                #1  0x0000759274906a57 g_cond_wait (libglib-2.0.so.0 + 0x9ea57)
-                #2  0x000075927489245c g_async_queue_pop_intern_unlocked (libglib-2.0.so.0 + 0x2a45c)
-                #3  0x0000759274892981 g_async_queue_pop (libglib-2.0.so.0 + 0x2a981)
-                #4  0x00007592726a0bc8 fc_thread_func (libpangoft2-1.0.so.0 + 0xebc8)
-                #5  0x000075927490720e g_thread_proxy (libglib-2.0.so.0 + 0x9f20e)
-                #6  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #7  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283080:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e80b428b9 n/a (electron + 0x38c78b9)
-                #4  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #5  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283083:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e80b428b9 n/a (electron + 0x38c78b9)
-                #4  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #5  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283093:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927291c067 ppoll (libc.so.6 + 0x11c067)
-                #2  0x00007592748d13b8 g_main_context_iterate_unlocked.isra.0 (libglib-2.0.so.0 + 0x693b8)
-                #3  0x00007592748d1bdf g_main_context_iteration (libglib-2.0.so.0 + 0x69bdf)
-                #4  0x0000759270cff38d dconf_gdbus_worker_thread (libdconfsettings.so + 0xe38d)
-                #5  0x000075927490720e g_thread_proxy (libglib-2.0.so.0 + 0x9f20e)
-                #6  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #7  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283111:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e86453d70 n/a (electron + 0x91d8d70)
-                #4  0x0000611e863bacbe n/a (electron + 0x913fcbe)
-                #5  0x0000611e86376f95 n/a (electron + 0x90fbf95)
-                #6  0x0000611e863e0713 n/a (electron + 0x9165713)
-                #7  0x0000611e863a2000 n/a (electron + 0x9127000)
-                #8  0x0000611e8640a4a8 n/a (electron + 0x918f4a8)
-                #9  0x0000611e8640a760 n/a (electron + 0x918f760)
-                #10 0x0000611e8642121f n/a (electron + 0x91a621f)
-                #11 0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #12 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283075:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927291c067 ppoll (libc.so.6 + 0x11c067)
-                #2  0x00007592748d13b8 g_main_context_iterate_unlocked.isra.0 (libglib-2.0.so.0 + 0x693b8)
-                #3  0x00007592748d1bdf g_main_context_iteration (libglib-2.0.so.0 + 0x69bdf)
-                #4  0x00007592748d1c31 glib_worker_main (libglib-2.0.so.0 + 0x69c31)
-                #5  0x000075927490720e g_thread_proxy (libglib-2.0.so.0 + 0x9f20e)
-                #6  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #7  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283106:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e86453d70 n/a (electron + 0x91d8d70)
-                #4  0x0000611e863bacbe n/a (electron + 0x913fcbe)
-                #5  0x0000611e86402379 n/a (electron + 0x9187379)
-                #6  0x0000611e864030fa n/a (electron + 0x91880fa)
-                #7  0x0000611e86402ecd n/a (electron + 0x9187ecd)
-                #8  0x0000611e86402dbc n/a (electron + 0x9187dbc)
-                #9  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #10 0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #11 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283092:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927291c067 ppoll (libc.so.6 + 0x11c067)
-                #2  0x00007592748d13b8 g_main_context_iterate_unlocked.isra.0 (libglib-2.0.so.0 + 0x693b8)
-                #3  0x00007592748d1e4f g_main_loop_run (libglib-2.0.so.0 + 0x69e4f)
-                #4  0x000075927414c4be gdbus_shared_thread_func (libgio-2.0.so.0 + 0x14c4be)
-                #5  0x000075927490720e g_thread_proxy (libglib-2.0.so.0 + 0x9f20e)
-                #6  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #7  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283116:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e86453d70 n/a (electron + 0x91d8d70)
-                #4  0x0000611e863bacbe n/a (electron + 0x913fcbe)
-                #5  0x0000611e86402379 n/a (electron + 0x9187379)
-                #6  0x0000611e864030fa n/a (electron + 0x91880fa)
-                #7  0x0000611e86402ecd n/a (electron + 0x9187ecd)
-                #8  0x0000611e86402dbc n/a (electron + 0x9187dbc)
-                #9  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #10 0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #11 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283090:
-                #0  0x00007592729295ed syscall (libc.so.6 + 0x1295ed)
-                #1  0x0000759274906a57 g_cond_wait (libglib-2.0.so.0 + 0x9ea57)
-                #2  0x000075927489245c g_async_queue_pop_intern_unlocked (libglib-2.0.so.0 + 0x2a45c)
-                #3  0x0000759274907514 g_thread_pool_spawn_thread (libglib-2.0.so.0 + 0x9f514)
-                #4  0x000075927490720e g_thread_proxy (libglib-2.0.so.0 + 0x9f20e)
-                #5  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #6  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283130:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927292bfbb epoll_wait (libc.so.6 + 0x12bfbb)
-                #2  0x0000611e8644f338 n/a (electron + 0x91d4338)
-                #3  0x0000611e8644f19b n/a (electron + 0x91d419b)
-                #4  0x0000611e863e0713 n/a (electron + 0x9165713)
-                #5  0x0000611e863a2000 n/a (electron + 0x9127000)
-                #6  0x0000611e8640a4a8 n/a (electron + 0x918f4a8)
-                #7  0x0000611e8640a760 n/a (electron + 0x918f760)
-                #8  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #9  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #10 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283105:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289edf2 pthread_cond_timedwait@@GLIBC_2.3.2 (libc.so.6 + 0x9edf2)
-                #3  0x0000611e86420963 n/a (electron + 0x91a5963)
-                #4  0x0000611e86453dcd n/a (electron + 0x91d8dcd)
-                #5  0x0000611e863bacbe n/a (electron + 0x913fcbe)
-                #6  0x0000611e8640230a n/a (electron + 0x918730a)
-                #7  0x0000611e864030fa n/a (electron + 0x91880fa)
-                #8  0x0000611e86402ecd n/a (electron + 0x9187ecd)
-                #9  0x0000611e86402dbc n/a (electron + 0x9187dbc)
-                #10 0x0000611e8642121f n/a (electron + 0x91a621f)
-                #11 0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #12 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283110:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e87f62cd8 n/a (electron + 0xace7cd8)
-                #4  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #5  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #6  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283119:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e86453d70 n/a (electron + 0x91d8d70)
-                #4  0x0000611e863bacbe n/a (electron + 0x913fcbe)
-                #5  0x0000611e86402379 n/a (electron + 0x9187379)
-                #6  0x0000611e864030fa n/a (electron + 0x91880fa)
-                #7  0x0000611e86402ecd n/a (electron + 0x9187ecd)
-                #8  0x0000611e86402dbc n/a (electron + 0x9187dbc)
-                #9  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #10 0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #11 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283263:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e86453d70 n/a (electron + 0x91d8d70)
-                #4  0x0000611e863bacbe n/a (electron + 0x913fcbe)
-                #5  0x0000611e86402379 n/a (electron + 0x9187379)
-                #6  0x0000611e864030fa n/a (electron + 0x91880fa)
-                #7  0x0000611e86402ecd n/a (electron + 0x9187ecd)
-                #8  0x0000611e86402dbc n/a (electron + 0x9187dbc)
-                #9  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #10 0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #11 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3352576:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x00007591509a37c9 cnd_wait (libgallium-26.3.1.so + 0x7a37c9)
-                #4  0x000075915095699c util_queue_thread_func (libgallium-26.3.1.so + 0x75699c)
-                #5  0x00007591509a3708 impl_thrd_routine (libgallium-26.3.1.so + 0x7a3708)
-                #6  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #7  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283265:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e86453d70 n/a (electron + 0x91d8d70)
-                #4  0x0000611e863bacbe n/a (electron + 0x913fcbe)
-                #5  0x0000611e86402379 n/a (electron + 0x9187379)
-                #6  0x0000611e864030fa n/a (electron + 0x91880fa)
-                #7  0x0000611e86402ecd n/a (electron + 0x9187ecd)
-                #8  0x0000611e86402dbc n/a (electron + 0x9187dbc)
-                #9  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #10 0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #11 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283189:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927292bd1b epoll_pwait (libc.so.6 + 0x12bd1b)
-                #2  0x0000611e80b5e9b7 uv__io_poll (electron + 0x38e39b7)
-                #3  0x0000611e80b49240 uv_run (electron + 0x38ce240)
-                #4  0x0000611e80edec35 _ZN4node21SpinEventLoopInternalEPNS_11EnvironmentE (electron + 0x3c63c35)
-                #5  0x0000611e811c8027 _ZN4node6worker6Worker3RunEv (electron + 0x3f4d027)
-                #6  0x0000611e811cf51b n/a (electron + 0x3f5451b)
-                #7  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #8  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283427:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e86453d70 n/a (electron + 0x91d8d70)
-                #4  0x0000611e863bacbe n/a (electron + 0x913fcbe)
-                #5  0x0000611e86402379 n/a (electron + 0x9187379)
-                #6  0x0000611e864030fa n/a (electron + 0x91880fa)
-                #7  0x0000611e86402ecd n/a (electron + 0x9187ecd)
-                #8  0x0000611e86402dbc n/a (electron + 0x9187dbc)
-                #9  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #10 0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #11 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283107:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927291b885 __poll (libc.so.6 + 0x11b885)
-                #2  0x0000611e86427f4b n/a (electron + 0x91acf4b)
-                #3  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #4  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #5  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283108:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289edf2 pthread_cond_timedwait@@GLIBC_2.3.2 (libc.so.6 + 0x9edf2)
-                #3  0x0000611e86420963 n/a (electron + 0x91a5963)
-                #4  0x0000611e86453dcd n/a (electron + 0x91d8dcd)
-                #5  0x0000611e863bacbe n/a (electron + 0x913fcbe)
-                #6  0x0000611e8640230a n/a (electron + 0x918730a)
-                #7  0x0000611e864030fa n/a (electron + 0x91880fa)
-                #8  0x0000611e86402f2d n/a (electron + 0x9187f2d)
-                #9  0x0000611e86402df5 n/a (electron + 0x9187df5)
-                #10 0x0000611e8642121f n/a (electron + 0x91a621f)
-                #11 0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #12 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3352572:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x00007591509a37c9 cnd_wait (libgallium-26.3.1.so + 0x7a37c9)
-                #4  0x000075915095699c util_queue_thread_func (libgallium-26.3.1.so + 0x75699c)
-                #5  0x00007591509a3708 impl_thrd_routine (libgallium-26.3.1.so + 0x7a3708)
-                #6  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #7  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283333:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927291c16a read (libc.so.6 + 0x11c16a)
-                #2  0x0000759261003a63 get_reply (libspeechd.so.2 + 0x3a63)
-                #3  0x0000759261003dc8 spd_events_handler (libspeechd.so.2 + 0x3dc8)
-                #4  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #5  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283428:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e86453d70 n/a (electron + 0x91d8d70)
-                #4  0x0000611e863bacbe n/a (electron + 0x913fcbe)
-                #5  0x0000611e86402379 n/a (electron + 0x9187379)
-                #6  0x0000611e864030fa n/a (electron + 0x91880fa)
-                #7  0x0000611e86402ecd n/a (electron + 0x9187ecd)
-                #8  0x0000611e86402dbc n/a (electron + 0x9187dbc)
-                #9  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #10 0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #11 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283264:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e86453d70 n/a (electron + 0x91d8d70)
-                #4  0x0000611e863bacbe n/a (electron + 0x913fcbe)
-                #5  0x0000611e86402379 n/a (electron + 0x9187379)
-                #6  0x0000611e864030fa n/a (electron + 0x91880fa)
-                #7  0x0000611e86402ecd n/a (electron + 0x9187ecd)
-                #8  0x0000611e86402dbc n/a (electron + 0x9187dbc)
-                #9  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #10 0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #11 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283117:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e86453d70 n/a (electron + 0x91d8d70)
-                #4  0x0000611e863bacbe n/a (electron + 0x913fcbe)
-                #5  0x0000611e86402379 n/a (electron + 0x9187379)
-                #6  0x0000611e864030fa n/a (electron + 0x91880fa)
-                #7  0x0000611e86402efd n/a (electron + 0x9187efd)
-                #8  0x0000611e86402deb n/a (electron + 0x9187deb)
-                #9  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #10 0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #11 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3352573:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x00007591509a37c9 cnd_wait (libgallium-26.3.1.so + 0x7a37c9)
-                #4  0x000075915095699c util_queue_thread_func (libgallium-26.3.1.so + 0x75699c)
-                #5  0x00007591509a3708 impl_thrd_routine (libgallium-26.3.1.so + 0x7a3708)
-                #6  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #7  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3352575:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x00007591509a37c9 cnd_wait (libgallium-26.3.1.so + 0x7a37c9)
-                #4  0x000075915095699c util_queue_thread_func (libgallium-26.3.1.so + 0x75699c)
-                #5  0x00007591509a3708 impl_thrd_routine (libgallium-26.3.1.so + 0x7a3708)
-                #6  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #7  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283118:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e86453d70 n/a (electron + 0x91d8d70)
-                #4  0x0000611e863bacbe n/a (electron + 0x913fcbe)
-                #5  0x0000611e86402379 n/a (electron + 0x9187379)
-                #6  0x0000611e864030fa n/a (electron + 0x91880fa)
-                #7  0x0000611e86402ecd n/a (electron + 0x9187ecd)
-                #8  0x0000611e86402dbc n/a (electron + 0x9187dbc)
-                #9  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #10 0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #11 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3352577:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x00007591509a37c9 cnd_wait (libgallium-26.3.1.so + 0x7a37c9)
-                #4  0x000075915095699c util_queue_thread_func (libgallium-26.3.1.so + 0x75699c)
-                #5  0x00007591509a3708 impl_thrd_routine (libgallium-26.3.1.so + 0x7a3708)
-                #6  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #7  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283426:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e86453d70 n/a (electron + 0x91d8d70)
-                #4  0x0000611e863bacbe n/a (electron + 0x913fcbe)
-                #5  0x0000611e86402379 n/a (electron + 0x9187379)
-                #6  0x0000611e864030fa n/a (electron + 0x91880fa)
-                #7  0x0000611e86402ecd n/a (electron + 0x9187ecd)
-                #8  0x0000611e86402dbc n/a (electron + 0x9187dbc)
-                #9  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #10 0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #11 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3352495:
-                #0  0x00007592729295ed syscall (libc.so.6 + 0x1295ed)
-                #1  0x0000759274906f65 g_cond_wait_until (libglib-2.0.so.0 + 0x9ef65)
-                #2  0x000075927489241d g_async_queue_pop_intern_unlocked (libglib-2.0.so.0 + 0x2a41d)
-                #3  0x0000759274892b19 g_async_queue_timeout_pop (libglib-2.0.so.0 + 0x2ab19)
-                #4  0x00007592749079c3 g_thread_pool_thread_proxy (libglib-2.0.so.0 + 0x9f9c3)
-                #5  0x000075927490720e g_thread_proxy (libglib-2.0.so.0 + 0x9f20e)
-                #6  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #7  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3352578:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x00007591509a37c9 cnd_wait (libgallium-26.3.1.so + 0x7a37c9)
-                #4  0x000075915095699c util_queue_thread_func (libgallium-26.3.1.so + 0x75699c)
-                #5  0x00007591509a3708 impl_thrd_routine (libgallium-26.3.1.so + 0x7a3708)
-                #6  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #7  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283081:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x0000611e80b428b9 n/a (electron + 0x38c78b9)
-                #4  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #5  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283053:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927292bfbb epoll_wait (libc.so.6 + 0x12bfbb)
-                #2  0x0000611e8644f338 n/a (electron + 0x91d4338)
-                #3  0x0000611e8644f09f n/a (electron + 0x91d409f)
-                #4  0x0000611e863e0713 n/a (electron + 0x9165713)
-                #5  0x0000611e863a2000 n/a (electron + 0x9127000)
-                #6  0x0000611e8640a4a8 n/a (electron + 0x918f4a8)
-                #7  0x0000611e8640a760 n/a (electron + 0x918f760)
-                #8  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #9  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #10 0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283104:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927291c16a read (libc.so.6 + 0x11c16a)
-                #2  0x0000611e80e45e5c n/a (electron + 0x3bcae5c)
-                #3  0x0000611e8642121f n/a (electron + 0x91a621f)
-                #4  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #5  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3283112:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x00007592728a8368 __new_sem_wait_slow64.constprop.0 (libc.so.6 + 0xa8368)
-                #3  0x0000611e80b59142 uv_sem_wait (electron + 0x38de142)
-                #4  0x0000611e80dfc3a5 n/a (electron + 0x3b813a5)
-                #5  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #6  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                
-                Stack trace of thread 3352574:
-                #0  0x00007592728a8472 __syscall_cancel_arch (libc.so.6 + 0xa8472)
-                #1  0x000075927289bf69 __GI___futex_abstimed_wait_cancelable64 (libc.so.6 + 0x9bf69)
-                #2  0x000075927289ebd4 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x9ebd4)
-                #3  0x00007591509a37c9 cnd_wait (libgallium-26.3.1.so + 0x7a37c9)
-                #4  0x000075915095699c util_queue_thread_func (libgallium-26.3.1.so + 0x75699c)
-                #5  0x00007591509a3708 impl_thrd_routine (libgallium-26.3.1.so + 0x7a3708)
-                #6  0x000075927289f751 start_thread (libc.so.6 + 0x9f751)
-                #7  0x000075927292ba4c __clone3 (libc.so.6 + 0x12ba4c)
-                ELF object binary architecture: AMD x86-64
-
-
-
-# legcord cli output
- legcord --version
-Legcord has been run before. Skipping setup.
-Wayland detected, using PipeWire for video capture.
-Config is fine
-Window config is fine
-[Proxy] Node fetch: no HTTP(S)_PROXY in environment
-No performance modes set
-WebRTC HW baseline enabled
-Linux VAAPI HW encode/decode flags enabled
-Registered DBus service at app.legcord.Legcord /app/legcord/Legcord
-Connected with freedesktop portal version 2
-Registered app.legcord.Legcord in freedesktop Registry.
-[Mod Loader]: shelter Cache hit!
-Setting up CSP unrestricter...
-[Proxy] Applying session proxy: {"mode":"system","proxyBypassRules":"<local>"}
-[Mod Loader]: vencord Cache hit!
-[3354658:1215/160456.628794:ERROR:ui/ozone/platform/wayland/gpu/wayland_surface_factory.cc:249] '--ozone-platform=wayland' is not compatible with Vulkan. Consider switching to '--ozone-platform=x11' or disabling Vulkan
-Venmic Node module should be on path /nix/store/nrfkqzmr3k2xhn549h80zpgkdgs8vrl5-legcord-1.3.1/share/lib/legcord/resources/app.asar/dist/venmic-x64.node
-[Detectables] Loaded 0 custom detectables
-[arRPC] process started {
-  processScanning: true,
-  windowsLegacyScanning: false,
-  scanInterval: 5000
-}
-1
-[arRPC] worker settings {
-  processScanning: true,
-  windowsLegacyScanning: false,
-  scanInterval: 5000
-}
-[arRPC > ipc] listening at /run/user/1000/discord-ipc-0
-[arRPC > websocket] listening on 6463
-[arRPC > process] started
-[Theme Manager] Loaded Quick CSS
-Setting language to en-US
-{
-  frame: WebFrameMain {
-    _events: [Object: null prototype] {},
-    _eventsCount: 0
-  },
-  securityOrigin: 'https://discord.com/',
-  userGesture: true,
-  videoRequested: true,
-  audioRequested: true
-}
-WebRTC Capturer detected, using native window picker.
-trying to import /nix/store/nrfkqzmr3k2xhn549h80zpgkdgs8vrl5-legcord-1.3.1/share/lib/legcord/resources/app.asar/dist/venmic-x64.node
-fish: Job 1, 'legcord --version' terminated by signal SIGSEGV (Address boundary error)
+       Boot ID: e32bf6c440b940c3be67d7b80d20ca06
+    Machine ID: e60f70154c9f4c7182b812622f23b3fe
+      Hostname: HT-RL06-PC
+       Storage: /var/lib/systemd/coredump/core.electron.1000.e32bf6c440b940c3be67d7b80d20ca06.30261.1797220596000000.zst (present)
+  Size on Disk: 33.6M
+       Message: Process 30261 (electron) of user 1000 dumped core.
 ```
-### Additional context
+(~107 "Module … without build-id" lines omitted — pre-crash module
+inventory: nvidia/EGL/codec/NSS libs. venmic appears in no module line;
+it was still being mapped when it faulted. `libpulse.so.0` and
+`libpulsecommon-17.0.so` are present — the host app's audio, not venmic's.)
 
-my pi coding agent wrote a patch that resolved got screen sharing to work and stop crashing the app, I built it on my system with dendritic nix and got it. If this is a hack, feel free to close this issue as I have no idea what it is doing. I just wanted to post it in case other people had the error
-```nix
-# Legcord (Discord client), carrying a fix for the nixpkgs venmic crash.
-#
-# BUG (nixpkgs legcord 1.3.1, still present on master): the package patches
-# the prebuilt venmic PipeWire addon (@vencord/venmic, used for screenshare
-# audio) with `autoPatchelf` — i.e. patchelf 0.15.2 `--set-rpath`. On this
-# particular ELF (its DT_INIT/_init sits in the first page of the R+X segment),
-# patchelf's rewrite zeroes the bytes at the _init address: the ELF still
-# declares DT_INIT=0x2cc, but the code there is wiped, so dlopen() SIGSEGVs.
-# Legcord dlopen()s venmic as soon as the screenshare picker opens on Linux
-# (`venmicList` IPC → require(venmic)), so every screenshare attempt kills
-# the whole app (SEGV_ACCERR in venmic's _init, see coredumps).
-#
-# FIX: after the build's patchelf passes run, copy the pristine prebuilt
-# addons back from the build tree (node_modules was never patchelf'd) and
-# resolve venmic's NEEDED libs (libpipewire, libpulse, libstdc++) via
-# LD_LIBRARY_PATH exported from the shell wrapper instead of an ELF RUNPATH.
-{ ... }:
-
-{
-  config.home.legcord = { pkgs, lib, ... }:
-    let
-      # Plain file in nativeBuildInputs is sourced as a setup hook by stdenv.
-      # It is appended last, so its postFixupHooks entry runs *after*
-      # autoPatchelfPostFixup (fixup phase), i.e. after the corruption.
-      venmicFixHook = pkgs.writeText "legcord-venmic-fix-hook.sh" ''
-        legcordVenmicFixHook() {
-          local unpacked="$out/share/lib/legcord/resources/app.asar.unpacked"
-
-          # Restore pristine prebuilt addons: the packed copies under $out
-          # were clobbered by `autoPatchelf ./dist` (buildPhase) and the
-          # global fixup-phase autoPatchelf; the build-tree copies were not.
-          cp ./node_modules/@vencord/venmic/prebuilds/venmic-addon-linux-x64/node-napi-v7.node \
-             "$unpacked/dist/venmic-x64.node"
-          cp ./node_modules/@vencord/venmic/prebuilds/venmic-addon-linux-arm64/node-napi-v7.node \
-             "$unpacked/dist/venmic-arm64.node"
-
-          # venmic's NEEDED libs can no longer resolve via a RUNPATH (setting
-          # one is what corrupts the binary), so export LD_LIBRARY_PATH from
-          # the shell wrapper instead: insert a line before its `exec` line
-          # (re-wrapping would clobber `exec -a "$0"` argv0/WM_CLASS).
-          local libpath="${lib.makeLibraryPath [
-            pkgs.pipewire
-            pkgs.libpulseaudio
-            pkgs.libgcc
-            (lib.getLib pkgs.stdenv.cc.cc)
-          ]}"
-          sed -i "/^exec /i export LD_LIBRARY_PATH=\"$libpath\''${LD_LIBRARY_PATH:+:\$LD_LIBRARY_PATH}\"" \
-             "$out/bin/legcord"
-          grep -q '^export LD_LIBRARY_PATH=' "$out/bin/legcord" || {
-            echo "legcord venmic fix: failed to patch $out/bin/legcord wrapper" >&2
-            return 1
-          }
-        }
-        postFixupHooks+=(legcordVenmicFixHook)
-      '';
-    in
-    {
-      home.packages = [
-        (pkgs.legcord.overrideAttrs (old: {
-          nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ venmicFixHook ];
-        }))
-      ];
-    };
-}
-
+The complete main-thread stack, unelided (the crashed trace — never trim
+this):
 ```
-### System metadata
+Stack trace of thread 30261:
+#0  0x00007c358cb6d2cc _init (venmic-x64.node + 0x2cc)
+#1  0x00007c36b9d5853d _dl_init (/nix/store/r3hvhzl5fxhrgn0rfy5g7rda17702pj4-glibc-2.44-57/lib/ld-linux-x86-64.so.2 + 0x653d)
+#2  0x00007c36b9d5453f _dl_catch_exception (/nix/store/r3hvhzl5fxhrgn0rfy5g7rda17702pj4-glibc-2.44-57/lib/ld-linux-x86-64.so.2 + 0x253f)
+#3  0x00007c36b9d5fc99 dl_open_worker (/nix/store/r3hvhzl5fxhrgn0rfy5g7rda17702pj4-glibc-2.44-57/lib/ld-linux-x86-64.so.2 + 0xdc99)
+#4  0x00007c36b9d54489 _dl_catch_exception (/nix/store/r3hvhzl5fxhrgn0rfy5g7rda17702pj4-glibc-2.44-57/lib/ld-linux-x86-64.so.2 + 0x2489)
+#5  0x00007c36b9d600ea _dl_open (/nix/store/r3hvhzl5fxhrgn0rfy5g7rda17702pj4-glibc-2.44-57/lib/ld-linux-x86-64.so.2 + 0xe0ea)
+#6  0x00007c36b7c9b6d4 dlopen_doit (libc.so.6 + 0x9b6d4)
+#7  0x00007c36b9d54489 _dl_catch_exception (/nix/store/r3hvhzl5fxhrgn0rfy5g7rda17702pj4-glibc-2.44-57/lib/ld-linux-x86-64.so.2 + 0x2489)
+#8  0x00007c36b9d545e9 _dl_catch_error (/nix/store/r3hvhzl5fxhrgn0rfy5g7rda17702pj4-glibc-2.44-57/lib/ld-linux-x86-64.so.2 + 0x25e9)
+#9  0x00007c36b7c9b123 _dlerror_run (libc.so.6 + 0x9b123)
+#10 0x00007c36b7c9b79b dlopen@GLIBC_2.2.5 (libc.so.6 + 0x9b79b)
+#11 0x0000592015b566d1 n/a (electron + 0x3d656d1)
+#12 0x0000592015af1935 _ZN4node11Environment12TryLoadAddonEPKciRKNSt4__Cr8functionIFbPNS_7binding4DLibEEEE (electron + 0x3d00935)
+#13 0x0000592015b51ec7 _ZN4node7binding6DLOpenERKN2v820FunctionCallbackInfoINS1_5ValueEEE (electron + 0x3d60ec7)
+#14 0x0000592015299bd4 n/a (electron + 0x34a8bd4)
+#15 0x0000592015298001 n/a (electron + 0x34a7001)
+#16 0x0000592015298001 n/a (electron + 0x34a7001)
+#17 0x0000592015298001 n/a (electron + 0x34a7001)
+#18 0x00005920752f2098 n/a (n/a + 0x0)
+#19 0x00005920752eff30 n/a (n/a + 0x0)
+#20 0x00005920752f0cb6 n/a (n/a + 0x0)
+#21 0x0000592015298001 n/a (electron + 0x34a7001)
+#22 0x00005920752f1812 n/a (n/a + 0x0)
+#23 0x0000592015298001 n/a (electron + 0x34a7001)
+#24 0x0000592015298001 n/a (electron + 0x34a7001)
+#25 0x0000592015298001 n/a (electron + 0x34a7001)
+#26 0x00005920755f8a88 n/a (n/a + 0x0)
+#27 0x0000592075313e98 n/a (n/a + 0x0)
+#28 0x0000592015294c1c n/a (electron + 0x34a3c1c)
+#29 0x000059201529496b n/a (electron + 0x34a396b)
+#30 0x0000592017c703be n/a (electron + 0x5e7f3be)
+#31 0x0000592017c6f357 n/a (electron + 0x5e7e357)
+#32 0x0000592017b2de56 _ZN2v88Function4CallEPNS_7IsolateENS_5LocalINS_7ContextEEENS3_INS_5ValueEEEiPS7_ (electron + 0x5d3ce56)
+#33 0x0000592015a4ff44 _ZN4node20InternalMakeCallbackEPNS_11EnvironmentEN2v85LocalINS2_6ObjectEEES5_NS3_INS2_8FunctionEEEiPNS3_INS2_5ValueEEENS_13async_contextES9_ (electron + 0x3c5ef44)
+#34 0x0000592015a50497 _ZN4node20InternalMakeCallbackEPN2v87IsolateENS0_5LocalINS0_6ObjectEEENS3_INS0_8FunctionEEEiPNS3_INS0_5ValueEEENS_13async_contextES9_ (electron + 0x3c5f497)
+#35 0x0000592015963ea4 n/a (electron + 0x3b72ea4)
+#36 0x0000592015830fa3 n/a (electron + 0x3a3ffa3)
+#37 0x000059201582f872 n/a (electron + 0x3a3e872)
+#38 0x000059201a99f6ce n/a (electron + 0x8bae6ce)
+#39 0x00005920158309db n/a (electron + 0x3a3f9db)
+#40 0x000059201b43864a n/a (electron + 0x964764a)
+#41 0x000059201b43f8d7 n/a (electron + 0x964e8d7)
+#42 0x000059201b43a62c n/a (electron + 0x964962c)
+#43 0x000059201ba20d04 n/a (electron + 0x9c2fd04)
+#44 0x000059201ba21245 n/a (electron + 0x9c30245)
+#45 0x000059201af291bb n/a (electron + 0x91381bb)
+#46 0x000059201af4ae8c n/a (electron + 0x9159e8c)
+#47 0x000059201afc353b n/a (electron + 0x91d253b)
+#48 0x00007c36b96f86b4 g_main_context_dispatch_unlocked (libglib-2.0.so.0 + 0x666b4)
+#49 0x00007c36b96fc068 g_main_context_iterate_unlocked.isra.0 (libglib-2.0.so.0 + 0x6a068)
+#50 0x00007c36b96fc91f g_main_context_iteration (libglib-2.0.so.0 + 0x6a91f)
+#51 0x000059201afc401e n/a (electron + 0x91d301e)
+#52 0x000059201af4b9e3 n/a (electron + 0x915a9e3)
+#53 0x000059201af0d2d0 n/a (electron + 0x911c2d0)
+#54 0x0000592019272e2e n/a (electron + 0x7481e2e)
+#55 0x000059201926e9d8 n/a (electron + 0x747d9d8)
+#56 0x00005920160d2c5a n/a (electron + 0x42e1c5a)
+#57 0x00005920160d22c8 n/a (electron + 0x42e12c8)
+#58 0x00005920160cec27 n/a (electron + 0x42ddc27)
+#59 0x00005920156d56b5 n/a (electron + 0x38e46b5)
+#60 0x00007c36b7c2b391 __libc_start_call_main (libc.so.6 + 0x2b391)
+#61 0x00007c36b7c2b4a8 __libc_start_main@@GLIBC_2.34 (libc.so.6 + 0x2b4a8)
+#62 0x00005920151c9025 _start (electron + 0x33d8025)
+```
+Frames #15–#32 are the V8/JS require chain the annotated excerpt elides.
+Frames #0–#10 prove the fault is *inside* `dlopen` of venmic (dynamic
+linker frames, no venmic code ran); #12–#13 prove it was Node loading an
+addon.
 
- nix-shell -p nix-info --run "nix-info -m"
-warning: ignoring the client-specified setting 'auto-optimise-store', because it is a restricted setting and you are not a trusted user
-this path will be fetched (16.7 KiB download, 60.0 KiB unpacked):
-  /nix/store/b3yx80389pp7i2f7qpl0yiqgxhj8saj3-stdenv-linux
-copying path '/nix/store/b3yx80389pp7i2f7qpl0yiqgxhj8saj3-stdenv-linux' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 7.3.1, NixOS, 27.05 (Axolotl), 27.05.20261201.c555305`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.6`
- - nixpkgs: `/nix/store/59pnz1gpkii5dk7yqicznp9b4rxcnp63-source`
+### B. Thread inventory — same coredump
 
-### Notify maintainers
+42 threads total: 30261 (the crashed main thread, above) plus 41 Chromium
+idle workers:
+```
+30262 30271 30268 30270 30269 30278 30272 30288 30297 30273 30277 30274
+30291 30280 30276 30302 30286 30298 30292 30275 30303 30304 30300 30301
+30349 30281 30287 30295 30309 30299 30289 30428 30311 30375 30474 30294
+30296 30310 30374 30376 30377
+```
+Their stack bodies are omitted (Chromium worker/idle frames —
+`futex_wait`, epoll, etc.). Omission is verified, not assumed: grepping all
+41 stacks for `venmic|pipewire|libpulse` returns zero hits, so none of them
+participated in or witnessed the fault.
 
-@wrmilling @water-sucks @@nyabinary
+### C. Journal — the crash moment — `journalctl _PID=30261 -o short-iso`
 
----
+Last app log entries before death (verbatim; startup noise above omitted):
+```
+2026-12-13T21:56:32-06:00 HT-RL06-PC legcord[30261]:   audioRequested: true
+2026-12-13T21:56:36-06:00 HT-RL06-PC legcord[30261]: WebRTC Capturer detected, using native window picker.
+2026-12-13T21:56:36-06:00 HT-RL06-PC legcord[30261]: trying to import /nix/store/03ahlyfm20n2scw5ny9dln7kagikzlds-legcord-1.3.1/share/lib/legcord/resources/app.asar/dist/venmic-x64.node
+2026-12-13T21:56:41-06:00 HT-RL06-PC systemd-coredump[30514]: Process 30261 (electron) of user 1000 dumped core.
+```
+Proves the trigger: screenshare picker opens → venmic import attempted →
+core dump 4 s later, nothing logged in between.
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+### D. Incident window — `coredumpctl list`
+```
+Sun 2026-12-13 21:38:57 CST  22916  1000  100 SIGSEGV present /nix/store/z438ak0...-electron-unwrapped-44.11.3/...  32.3M
+Sun 2026-12-13 21:39:24 CST  23990  1000  100 SIGSEGV present /nix/store/z438ak0...-electron-unwrapped-44.11.3/...  35.3M
+Sun 2026-12-13 21:39:57 CST  24232  1000  100 SIGSEGV present /nix/store/z438ak0...-electron-unwrapped-44.11.3/...  38.4M
+Sun 2026-12-13 21:40:24 CST  24472  1000  100 SIGSEGV present /nix/store/z438ak0...-electron-unwrapped-44.11.3/...    38M
+Sun 2026-12-13 21:41:37 CST  24704  1000  100 SIGSEGV present /nix/store/z438ak0...-electron-unwrapped-44.11.3/...  33.3M
+Sun 2026-12-13 21:43:27 CST  25247  1000  100 SIGSEGV present /nix/store/z438ak0...-electron-unwrapped-44.11.3/...  32.4M
+Sun 2026-12-13 21:44:20 CST  25579  1000  100 SIGSEGV present /nix/store/z438ak0...-electron-unwrapped-44.11.3/...  33.6M
+Sun 2026-12-13 21:49:31 CST  26041  1000  100 SIGSEGV present /nix/store/z438ak0...-electron-unwrapped-44.11.3/...  32.7M
+Sun 2026-12-13 21:51:27 CST  28199  1000  100 SIGSEGV present /nix/store/z438ak0...-electron-unwrapped-44.11.3/...  33.6M
+Sun 2026-12-13 21:53:16 CST  28538  1000  100 SIGSEGV present /nix/store/z438ak0...-electron-unwrapped-44.11.3/...  33.3M
+Sun 2026-12-13 21:56:41 CST  30261  1000  100 SIGSEGV present /nix/store/z438ak0...-electron-unwrapped-44.11.3/...  33.6M
+Sun 2026-12-13 22:02:03 CST  32601  1000  100 SIGSEGV present /nix/store/z438ak0...-electron-unwrapped-44.11.3/...   3.5M
+Sun 2026-12-13 22:02:03 CST  32600  1000  100 SIGSEGV present /nix/store/lq4lxq...-electron-unwrapped-45.3.2/...     3.5M
+Sun 2026-12-13 22:06:23 CST  33890  1000  100 SIGSEGV present /nix/store/z438ak0...-electron-unwrapped-44.11.3/...   3.5M
+Sun 2026-12-13 22:13:04 CST  34862  1000  100 SIGSEGV present /nix/store/z438ak0...-electron-unwrapped-44.11.3/...   2.3M
+```
+First 11 = the legcord app crashes (33 MB app coredumps). The four after
+22:02 are (inference from size + timestamps + the electron 45.3.2 entry)
+the isolated repro crashes from the Investigation — bare electron, no app.
 
-### I assert that this issue is relevant for Nixpkgs
+### E. Post-fix verification on the live system (2026-12-15)
+```bash
+$ readlink -f $(command -v legcord)
+/nix/store/1yccxpymjg0g67fj0w1ma4d9azld701w-legcord-1.3.1/bin/legcord
+# ^ the exact store path the override produced
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+$ grep -n LD_LIBRARY_PATH /nix/store/1yccx.../bin/legcord
+3:export LD_LIBRARY_PATH="/nix/store/pygxxs9...-pipewire-1.6.11/lib:/nix/store/r645g6...-libpulseaudio-17.0/lib:/nix/store/qk6cz4...-gcc-16.2.0-libgcc/lib:/nix/store/myhwfd...-gcc-16.2.0-lib/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
-### Is this issue important to you?
+$ xxd -s 0x2cc -l 16 .../app.asar.unpacked/dist/venmic-x64.node
+000002cc: f30f 1efa 4883 ec08 488b 056d 6c17 0048  ....H...H..ml..H
+```
+Proves the live install is the fixed build: `_init` starts with
+`f3 0f 1e fa` (endbr64) — the pristine bytes — and the wrapper exports the
+runtime library path. What is *not* yet proven here: a live screenshare
+(see status above).
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/602976
+</blockquote>
