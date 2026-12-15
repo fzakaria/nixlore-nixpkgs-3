@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature Request: boot.loader.systemd-boot.mirroredBoots
-Date: Tue, 15 Dec 2026 17:32:32 +0000
-Message-ID: <152155.c7743903453@nixpkgs.nixlore.dev>
-In-Reply-To: <152155@nixpkgs.nixlore.dev>
-References: <152155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhdm: 1.87 -> 1.95
+Date: Tue, 15 Dec 2026 17:32:53 +0000
+Message-ID: <589143.c7743914371@nixpkgs.nixlore.dev>
+In-Reply-To: <589143@nixpkgs.nixlore.dev>
+References: <589143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152155#issuecomment-7743903453
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589143#issuecomment-7743914371
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So we have mirroredBoots option for grub and lanzaboote. Why should we not also have it for systemd-boot?
+In #602846 I am updating both, Surelog and UHDM in tandem.
