@@ -11,9 +11,9 @@ X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215075723.J4gsM77Wh8piFOdkOlTqOJg2Inu-L9edbuOaM44Slmo@z>
+Message-ID: <20261215075723.I3WW0xgZ2lysW12lpEyTdGQI7iHwNk0sjb1Vc6X85-U@z>
 
 Changes requested.
 
-1. Your pull request title do not follow the correct nomenclature. It should be `python3Packages.mcap: init at 0.6.0; python3Packages.mcap-protobuf` or `python3Packages.{mcap, mcap-protobuff-support}:init at 0.6.0` 
+1. Your pull request title do not follow the correct nomenclature. It should be `python3Packages.mcap: init at 1.7.0; python3Packages.mcap-protobuf`. 
 2. Duplication of #520196. I'm working on `python314Packages.mcap` since May 14. This isn't just rude. That is completely off the mark.
