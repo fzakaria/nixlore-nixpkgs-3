@@ -1,25 +1,42 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayfx-unwrapped: fix build with libinput 1.32.0
-Date: Tue, 15 Dec 2026 14:00:38 +0000
-Message-ID: <601865.rc4930590175@nixpkgs.nixlore.dev>
-In-Reply-To: <601865.rc4929568806@nixpkgs.nixlore.dev>
-References: <601865@nixpkgs.nixlore.dev> <601865.rc4929568806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] litestream: 0.5.19 -> 0.5.20
+Date: Tue, 15 Dec 2026 14:01:04 +0000
+Message-ID: <602383.c7737491958@nixpkgs.nixlore.dev>
+In-Reply-To: <602383@nixpkgs.nixlore.dev>
+References: <602383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601865#discussion_r4930590175
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602383#issuecomment-7737491958
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/swayfx-unwrapped/package.nix b/pkgs/by-name/sw/swayfx-unwrapped/package.nix
-> @@ -56,6 +57,13 @@ stdenv.mkDerivation (finalAttrs: {
->    separateDebugInfo = true;
->  
->    patches = [
-> +    # remove once https://github.com/swaywm/sway/commit/1652c54b73f67df17b7b4ab0b0f7048204aa8104 lands in swayfx
-> +    (fetchpatch2 {
-> +      name = "swayfx-handle-LIBINPUT_CONFIG_SCROLL_CIRCULAR";
-> +      url = "https://github.com/swaywm/sway/commit/1652c54b73f67df17b7b4ab0b0f7048204aa8104.diff";
+## :white_check_mark: `nixpkgs-review` result
 
-I just opened a PR to cherry-pick the upstream fix: https://github.com/wlrfx/swayfx/pull/638
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 602383`
+Commit: [`c647a0f5437bd77a6bcfd9ca043dcd117a15a8d5`](https://github.com/NixOS/nixpkgs/commit/c647a0f5437bd77a6bcfd9ca043dcd117a15a8d5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c647a0f5437bd77a6bcfd9ca043dcd117a15a8d5..pull/602383/head))
+Merge: [`c63c8fc4b76b22b2575bb60ce13ff8b883b121ac`](https://github.com/NixOS/nixpkgs/commit/c63c8fc4b76b22b2575bb60ce13ff8b883b121ac)
+
+Triggered by @konradmalik (13033392)
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/49336419591/attempts/6
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- litestream
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- litestream
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- litestream
