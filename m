@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tioan" <mail@tioan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] perlPackages.TestLWPUserAgent: skip network tests
-Date: Tue, 15 Dec 2026 19:10:20 +0000
-Message-ID: <602910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.TestLWPUserAgent: skip network tests
+Date: Tue, 15 Dec 2026 19:10:21 +0000
+Message-ID: <602910.patch.0fec4db9f07e@nixpkgs.nixlore.dev>
+In-Reply-To: <602910@nixpkgs.nixlore.dev>
+References: <602910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602910/commits/0fec4db9f07e343496295ad1d8237088ffe8f72e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #591139.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit 2c3b4bf87dd9e373870a67841eaaef8e9d16c456)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602910
-base-commit: 37ef4a4cc171b2be025392d5cd1cb2a32385e178
+ pkgs/top-level/perl-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 291408ede977..e8000ceaaf63 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -34853,6 +34853,9 @@ with self;
+       TestRequiresInternet
+       TestWarnings
+     ];
++    preCheck = ''
++      export NO_NETWORK_TESTING=1
++    '';
+     meta = {
+       description = "LWP::UserAgent suitable for simulating and testing network calls";
+       homepage = "https://github.com/karenetheridge/Test-LWP-UserAgent";
