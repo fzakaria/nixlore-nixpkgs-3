@@ -1,42 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DaGenix" <DaGenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claude-agent-acp: 0.117.0 -> 0.117.1
-Date: Tue, 15 Dec 2026 04:16:26 +0000
-Message-ID: <602629.patch.e53bf73e60e1@nixpkgs.nixlore.dev>
-In-Reply-To: <602629@nixpkgs.nixlore.dev>
-References: <602629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fireperf: init at 0.3.0
+Date: Tue, 15 Dec 2026 04:17:32 +0000
+Message-ID: <594448.c7723249538@nixpkgs.nixlore.dev>
+In-Reply-To: <594448@nixpkgs.nixlore.dev>
+References: <594448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602629/commits/e53bf73e60e12c8ddd8fb6d8cf57644b80d4537b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594448#issuecomment-7723249538
+X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/claude-agent-acp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I previously opened #593361. Now that I've seen this PR, i've updated my PR with some improvements from this PR. Some comments on this PR:
 
-diff --git a/pkgs/by-name/cl/claude-agent-acp/package.nix b/pkgs/by-name/cl/claude-agent-acp/package.nix
-index a560cf825fc2..0418214856bb 100644
---- a/pkgs/by-name/cl/claude-agent-acp/package.nix
-+++ b/pkgs/by-name/cl/claude-agent-acp/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "claude-agent-acp";
--  version = "0.117.0";
-+  version = "0.117.1";
- 
-   src = fetchFromGitHub {
-     owner = "agentclientprotocol";
-     repo = "claude-agent-acp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CCNuUe7av+JAun+/i2Y5xOg2ADlFt2OLyCyBY20DNMA=";
-+    hash = "sha256-TjcMEDBRW1gcjaR7PR0O/23Xca3tp7MgCxaiQJi0I+E=";
-   };
- 
--  npmDepsHash = "sha256-H6XaPbOcodXTbynxehonY4zoyR/+Icf/3BR4cylrsco=";
-+  npmDepsHash = "sha256-gAWu0qZbMyNdBb1tTWao/wLGC6Iv5cYg8ZojypIlNAY=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+* This PR is building without liburing which means that fireperf doesn't have uring support which I think is desireable
+* `nix-update-script` doesn't seem to work to find updates since the source is hosted at a location that nix-update doesn't support.
