@@ -1,28 +1,29 @@
 From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nori, nori-cli: init at 1.3.5
-Date: Tue, 15 Dec 2026 21:25:03 +0000
-Message-ID: <585652.rc4937041333@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 21:26:11 +0000
+Message-ID: <585652.rc4937055480@nixpkgs.nixlore.dev>
 In-Reply-To: <585652.patch.9c81d9c99929@nixpkgs.nixlore.dev>
 References: <585652@nixpkgs.nixlore.dev> <585652.patch.9c81d9c99929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#discussion_r4937041333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#discussion_r4937055480
 X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215212503.CKPlFX1hTTMW5FH77eJrjVPh2G-_01SnL5-CAb51cGk@z>
+Message-ID: <20261215212611.GkOeJQvWClTc0hF5bVCA1u2TZ8fAlxIDGX0talm8-CQ@z>
 
 > diff --git a/pkgs/by-name/no/nori-cli/package.nix b/pkgs/by-name/no/nori-cli/package.nix
 > @@ -0,0 +1,90 @@
 > [...]
-> +  meta = {
-> +    description = "Terminal music player for Navidrome, Subsonic, YouTube Music, SoundCloud and local files";
-> +    homepage = "https://norifm.com";
-> +    changelog = "https://github.com/norifm/nori/blob/v${common.version}/CHANGELOG.md";
-> +    license = lib.licenses.agpl3Plus;
-> +    maintainers = with lib.maintainers; [ juanqp07 ];
-> +    mainProgram = "nori-cli";
-> +    platforms = [ "x86_64-linux" ];
+> +  preFixup = ''
+> +    gappsWrapperArgs+=(
+> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpulseaudio ]}
+> +      --prefix PATH : ${lib.makeBinPath [ xdg-utils ]}
+> +    )
+> +  '';
+> +
+> +  doCheck = false;
 
-Why only X86 Linux? This should also work fine on aarch64 im pretty sure
+Why no tests? If they all fail, a comment here would be good for why this was disabled. 
+It should be true unless not possible.
