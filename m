@@ -1,31 +1,36 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/doc: added wezterm release notes
-Date: Wed, 09 Dec 2026 10:45:50 +0000
-Message-ID: <599780.patch.b249a5edcc49@nixpkgs.nixlore.dev>
-In-Reply-To: <599780@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wezterm: init
+Date: Tue, 15 Dec 2026 15:59:19 +0000
+Message-ID: <599780.rc4932427360@nixpkgs.nixlore.dev>
+In-Reply-To: <599780.patch.19758ac500bc@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev> <599780.patch.19758ac500bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780/commits/b249a5edcc4960502c68b2d6ea887aa069079ec3
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4932427360
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215155919.ScAme3wkpFAc02fXk7vc8ZpY7KQsf0vVPI8WCGbGow4@z>
 
----
- nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +      description = description;
+> +      type = lib.types.str;
+> +    };
+> +
+> +  settings = cfg.settings // {
+> +    enable_scroll_bar = cfg.scrollBar.enable;
+> +    min_scroll_bar_height = cfg.scrollBar.minHeight;
+> +    color_scheme = cfg.colorSchme;
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 2a3ad5109485..021251ee17fa 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -20,6 +20,8 @@
- 
- - [RPCS3](https://rpcs3.net), a PlayStation 3 emulator and debugger. Available as [programs.rpcs3](#opt-programs.rpcs3.enable). It also raises the hard `memlock` limit so RPCS3 can lock the 2 GiB it requests on startup.
- 
-+- [Wezterm](https://wezterm.org/) is a powerful cross-platform terminal emulator and multiplexer written by @wez and implemented in Rust. Available as [programs.wezterm](#opt-programs.wezterm.enable).
-+
- ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+nitpick(non-blocking): this always overrides settings.color_scheme, settings.enable_scroll_bar and settings.min_scroll_bar_height, even when the dedicated options are not set. Let settings win.
+
+```suggestion
+  settings = {
+    enable_scroll_bar = cfg.scrollBar.enable;
+    min_scroll_bar_height = cfg.scrollBar.minHeight;
+    color_scheme = cfg.colorSchme;
+  } // cfg.settings;
+```
