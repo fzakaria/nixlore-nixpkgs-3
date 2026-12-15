@@ -1,17 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpa_supplicant: 2.12 -> 2.12.2
-Date: Tue, 15 Dec 2026 04:04:16 +0000
-Message-ID: <601671.r6344198749@nixpkgs.nixlore.dev>
-In-Reply-To: <601671@nixpkgs.nixlore.dev>
-References: <601671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seer: 2.8 -> 2.8.1
+Date: Tue, 15 Dec 2026 04:05:37 +0000
+Message-ID: <600972.merged.1797307537@nixpkgs.nixlore.dev>
+In-Reply-To: <600972@nixpkgs.nixlore.dev>
+References: <600972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601671#pullrequestreview-6344198749
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600972
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
+Merged into master as 6f00e79a76f2e71b4aef455077b68520cd944c70.
