@@ -1,49 +1,107 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rusty-teams: init at 0.9.0
-Date: Tue, 15 Dec 2026 09:07:23 +0000
-Message-ID: <602699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rusty-teams: init at 0.9.0
+Date: Tue, 15 Dec 2026 09:07:24 +0000
+Message-ID: <602699.patch.04a361f082ae@nixpkgs.nixlore.dev>
+In-Reply-To: <602699@nixpkgs.nixlore.dev>
+References: <602699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602699/commits/04a361f082ae7c8c7472e3b9001d45fa1ab46964
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602699
-base-commit: 50b05776ca9d0f78c2a3410b434da8d4b54a6561
+ pkgs/by-name/ru/rusty-teams/package.nix | 82 +++++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/ru/rusty-teams/package.nix
+
+diff --git a/pkgs/by-name/ru/rusty-teams/package.nix b/pkgs/by-name/ru/rusty-teams/package.nix
+new file mode 100644
+index 000000000000..8ab45d3510e3
+--- /dev/null
++++ b/pkgs/by-name/ru/rusty-teams/package.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  wrapGAppsHook3,
++  atk,
++  aws-lc,
++  cairo,
++  dbus,
++  fontconfig,
++  freetype,
++  gdk-pixbuf,
++  glib,
++  gtk3,
++  libpulseaudio,
++  libxkbcommon,
++  pango,
++  sqlite,
++  vulkan-loader,
++  stdenv,
++  alsa-lib,
++  libx11,
++  libxcb,
++  wayland,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "rusty-teams";
++  version = "0.9.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "danieldaeschle";
++    repo = "rusty-teams";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-jztwmEJ5G9Rjm7P5Da9j+4U5scy3JWdu75512jsoWZE=";
++  };
++
++  cargoHash = "sha256-+00qOx7zMWm9nVTZ8VEW97AgMPHni2DTihrdI3z+fec=";
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.bindgenHook
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    atk
++    aws-lc
++    cairo
++    dbus
++    fontconfig
++    freetype
++    gdk-pixbuf
++    glib
++    gtk3
++    libpulseaudio
++    libxkbcommon
++    pango
++    sqlite
++    vulkan-loader
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    alsa-lib
++    libx11
++    libxcb
++    wayland
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "A fast, native Microsoft Teams chat client";
++    homepage = "https://github.com/danieldaeschle/rusty-teams";
++    changelog = "https://github.com/danieldaeschle/rusty-teams/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ drupol ];
++    mainProgram = "rusty-teams";
++  };
++})
