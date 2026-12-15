@@ -1,24 +1,50 @@
-From: "vacy" <vacy@users.noreply.github.com>
+From: "varchargvg" <varchargvg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/changedetection-io: use ghcr.io/browserless/chromium (v2)
-Date: Tue, 15 Dec 2026 15:52:31 +0000
-Message-ID: <587027.c7740888075@nixpkgs.nixlore.dev>
-In-Reply-To: <587027@nixpkgs.nixlore.dev>
-References: <587027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nmcli-hotspot: init at 0.1.1
+Date: Tue, 15 Dec 2026 10:59:29 +0000
+Message-ID: <602723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587027#issuecomment-7740888075
-X-GitHub-Login: vacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602723
+X-GitHub-Login: varchargvg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215155231.PLEXK6YWxUt919iACMukzEf2C0lAP1UO8XPoyhcgpCQ@z>
+Message-ID: <20261215105929.gaibPKEo0CysWVNipaFqNYSDQYIzLcKzKH2YGAz2LW4@z>
 
-Hello there, @thanegill,
-can the merge conflict be fixed without creating a new PR?
-The issue is kinda security relevant since the browser image has not been updated in 3yrs.
+## Things done
 
-https://github.com/user-attachments/assets/535eca60-dee9-4f74-bbb8-df814ba38151
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-> https://hub.docker.com/r/browserless/chrome
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-As soon as the PR is ready to merge I would go and take the slap for asking on the review channels... but I think its worth it.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602723
+base-commit: 3cd26cac6274f40a3d0cae9816fccb45c6a42470
