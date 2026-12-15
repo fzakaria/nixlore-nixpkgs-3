@@ -1,34 +1,26 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "varchargvg" <varchargvg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] icloudpd: 1.35.0 -> 1.36.2
-Date: Sat, 12 Dec 2026 13:55:35 +0000
-Message-ID: <601362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nmcli-hotspot: init at 0.1.1
+Date: Tue, 15 Dec 2026 10:59:29 +0000
+Message-ID: <602723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601362
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602723
+X-GitHub-Login: varchargvg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212135535.TBQoNRNK3PT5tZbCv_Z9jymM8diTypYr8gSPLDgWWEg@z>
-
-Added myself to maintainers as I'm using it and interested in keeping this more up-to-date.
-
-upstream changelogs:
-
-- https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/tag/v1.36.0
-- https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/tag/v1.36.1
-- https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/tag/v1.36.2
+Message-ID: <20261215105929.kid23Ob6PTkq6jsmIRwS9xZJw7ihH7E0M10OxN8-6xk@z>
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -54,5 +46,5 @@ upstream changelogs:
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601362
-base-commit: e1967e6c8234e76b87e00fac871d20029bb6dc46
+GitHub: https://github.com/NixOS/nixpkgs/pull/602723
+base-commit: 3ba1df09c35a9a2285a30e47159f1af1a828f59b
