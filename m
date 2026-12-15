@@ -1,15 +1,21 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "brudel" <brudel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_flutter_3.50.1_=E2=86=92_3.50.2?=
-Date: Tue, 15 Dec 2026 19:11:57 +0000
-Message-ID: <599060.closed.1797361917@nixpkgs.nixlore.dev>
-In-Reply-To: <599060@nixpkgs.nixlore.dev>
-References: <599060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-desktop: init at 19.9903.1
+Date: Tue, 15 Dec 2026 19:12:11 +0000
+Message-ID: <587988.c7746705515@nixpkgs.nixlore.dev>
+In-Reply-To: <587988@nixpkgs.nixlore.dev>
+References: <587988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599060
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#issuecomment-7746705515
+X-GitHub-Login: brudel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> My only question is: is it worth it ?
+
+Not sure actually, I'm kinda new contrubuting to nixpkgs. I just thought that bringing software for the official repo would be a good goal to make it more easily found and more trustful for the users, on the premise that the less exceptions the better.
+
+Also, more review can be useful and forces following more strictly the nix way. Numtide package uses fhs and runs Claude Code inside bubblewrap what causes some issues, while this packaging override hardcoded paths needing neither of those.
+
+And it has required little maintenance since I packaged, apart from the automated bumps.
