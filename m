@@ -1,46 +1,25 @@
-From: "Vladyslav M." <dywedir@gra.red>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] broot: drop libgit2, zlib and pkg-config
-Date: Tue, 15 Dec 2026 09:21:07 +0000
-Message-ID: <602704.patch.756789daf506@nixpkgs.nixlore.dev>
-In-Reply-To: <602704@nixpkgs.nixlore.dev>
-References: <602704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] broot: 1.61.0 -> 1.63.0, drop libgit2, zlib and pkg-config
+Date: Tue, 15 Dec 2026 12:54:22 +0000
+Message-ID: <602704.rc4929691305@nixpkgs.nixlore.dev>
+In-Reply-To: <602704.patch.756789daf506@nixpkgs.nixlore.dev>
+References: <602704@nixpkgs.nixlore.dev> <602704.patch.756789daf506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602704/commits/756789daf50659323fa3ab2de5beab59c4a9048b
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602704#discussion_r4929691305
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215125422.gFTL_vKIQndXI4ArM6UgqE3uMj9-W8IvqhLxBFuiNcQ@z>
 
-broot switched from git2 to gix and no longer links any native
-library
----
- pkgs/by-name/br/broot/package.nix | 6 ------
- 1 file changed, 6 deletions(-)
+> diff --git a/pkgs/by-name/br/broot/package.nix b/pkgs/by-name/br/broot/package.nix
+> @@ -44,6 +38,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>        --replace-fail "#version" "${finalAttrs.version}"
+>    '';
+>  
+> +  preCheck = ''
+> +    # tilde_tokens test expands `~` only when $HOME exists
+> +    export HOME=$(mktemp -d)
 
-diff --git a/pkgs/by-name/br/broot/package.nix b/pkgs/by-name/br/broot/package.nix
-index 8d4ce1332e80..6ec6a212f203 100644
---- a/pkgs/by-name/br/broot/package.nix
-+++ b/pkgs/by-name/br/broot/package.nix
-@@ -5,9 +5,6 @@
-   fetchFromGitHub,
-   installShellFiles,
-   makeBinaryWrapper,
--  pkg-config,
--  libgit2,
--  zlib,
-   writableTmpDirAsHomeHook,
-   buildPackages,
-   versionCheckHook,
-@@ -31,11 +28,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeBuildInputs = [
-     installShellFiles
-     makeBinaryWrapper
--    pkg-config
-   ];
- 
--  buildInputs = [ libgit2 ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ zlib ];
--
-   buildFeatures = lib.optionals withClipboard [ "clipboard" ];
- 
-   postPatch = ''
+use `writableTmpDirAsHomeHook` in `nativeCheckInputs`
