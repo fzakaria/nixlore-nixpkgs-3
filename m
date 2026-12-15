@@ -1,15 +1,24 @@
-From: "zacharyarnaise" <zacharyarnaise@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ly: 1.5.0 -> 1.5.1
-Date: Tue, 15 Dec 2026 18:57:32 +0000
-Message-ID: <602794.c7746296373@nixpkgs.nixlore.dev>
-In-Reply-To: <602794@nixpkgs.nixlore.dev>
-References: <602794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] Firefox: 162.0 -> 162.0.1
+Date: Tue, 15 Dec 2026 18:57:36 +0000
+Message-ID: <602908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602794#issuecomment-7746296373
-X-GitHub-Login: zacharyarnaise
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602908
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-26.05`, triggered by a label in #602721.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602908
+base-commit: 5306e1a0d07cfd2193a15bc2e90cd9dee907d435
