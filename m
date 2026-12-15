@@ -1,27 +1,21 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresqlPackages.postgis: 3.6.4 -> 3.7.0
-Date: Tue, 15 Dec 2026 14:12:28 +0000
-Message-ID: <601126.rc4930760302@nixpkgs.nixlore.dev>
-In-Reply-To: <601126.patch.a090d8c6a639@nixpkgs.nixlore.dev>
-References: <601126@nixpkgs.nixlore.dev> <601126.patch.a090d8c6a639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptpad: 2025.9.0 -> 2026.10.0
+Date: Tue, 15 Dec 2026 14:12:50 +0000
+Message-ID: <511890.rc4930765432@nixpkgs.nixlore.dev>
+In-Reply-To: <511890.rc4492472255@nixpkgs.nixlore.dev>
+References: <511890@nixpkgs.nixlore.dev> <511890.rc4492472255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601126#discussion_r4930760302
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511890#discussion_r4930765432
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
-> @@ -165,6 +166,66 @@ postgresqlBuildExtension (finalAttrs: {
->      };
->    };
->  
-> +  passthru.tests.upgrade =
-> +    let
-> +      # Start with the actual bundled extensions, including their old library paths.
-> +      bundled = finalAttrs.finalPackage.overrideAttrs (
+> diff --git a/pkgs/by-name/cr/cryptpad/package.nix b/pkgs/by-name/cr/cryptpad/package.nix
+> @@ -123,12 +131,19 @@ let
+>        version = "v8.3.3.23+5";
 
-When next postgis version will come out, we may forget to update this test. What about having a `oldVersion` field next to the actual version with a comment, or just a comment near the current version pointing here?
+> That should get a comment straight above this list, otherwise people will keep asking about this.
 
-Also, how do you think this test should evolve when next version comes out? We also override the version for address_standardizer and tiger? Or we drop the test entirely?
+Yes, I agree.
