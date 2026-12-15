@@ -1,24 +1,24 @@
 From: "appsforartists" <appsforartists@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] greenlight: 3.8.2.4 -> 3.9.3
-Date: Tue, 15 Dec 2026 06:05:41 +0000
-Message-ID: <602648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jazzy: 0.15.3 -> 0.15.5
+Date: Tue, 15 Dec 2026 06:07:36 +0000
+Message-ID: <602650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602650
 X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215060541.MQbP4HtTo8ajenXLNQifisCTxwIFwAhz_lX8MLEyfA8@z>
+Message-ID: <20261215060736.CL3L5LHngdgdR0YmM7o_HJB4xksbXNxVGDToNDrHKi4@z>
 
 The presence of a Gemfile with a CVE can trigger automated security scanners, causing local copies of nixpkgs to alarm.
 
 Bumping to a version that clears the CVE.
 
-Refs #547730
-CVE-2026-126186 (GHSA-v924-7rp8-4mxh), CVE-2026-66066 (`activestorage` 7.2.3.1 -> 8.0.5.2)
+Part of #351833
+CVE-2026-130001 (`mustache` 1.1.1 -> 1.1.3)
 
-Changelog: https://github.com/bigbluebutton/greenlight/releases/tag/release-3.9.3
+Changelog: https://github.com/realm/jazzy/releases/tag/0.15.5
 Assisted-by: Google Gemini 4
 
 ## Things done
@@ -26,13 +26,13 @@ Assisted-by: Google Gemini 4
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (`./result/bin/jazzy --version` -> `jazzy version: 0.15.5`)
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`. (`nix-instantiate -A nixosTests.greenlight`; host lacks `/dev/kvm`)
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -56,5 +56,5 @@ Assisted-by: Google Gemini 4
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602648
-base-commit: da083e86715790bb8dee6daf0bb7330f803afde2
+GitHub: https://github.com/NixOS/nixpkgs/pull/602650
+base-commit: 082643466abda56ec087bdb1279e1e1777d9c5ca
