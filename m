@@ -11,6 +11,7 @@ X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215104326.Ip4ccrnVosUhV7mSIbw6V5HEIi3haMRbfKPPrG_YPNQ@z>
 
 > diff --git a/pkgs/development/python-modules/mcap/default.nix b/pkgs/development/python-modules/mcap/default.nix
 > @@ -0,0 +1,50 @@
@@ -24,4 +25,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "mcap";
 > +  version = "1.6.0";
 
-done
+done. You do realize that this cannot be a valid reason for a block, right?
