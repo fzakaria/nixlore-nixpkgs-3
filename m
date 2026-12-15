@@ -1,28 +1,23 @@
-From: "naderhaj" <naderhaj@users.noreply.github.com>
+From: "GooDAnDReaDY" <GooDAnDReaDY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankiAddons.local-audio-yomichan: fix darwin db init
+Subject: [PATCH 0/1] voicedeck: init at 0.2.6
 Date: Tue, 15 Dec 2026 13:50:29 +0000
-Message-ID: <600400.r6352374502@nixpkgs.nixlore.dev>
-In-Reply-To: <600400@nixpkgs.nixlore.dev>
-References: <600400@nixpkgs.nixlore.dev>
+Message-ID: <602780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600400#pullrequestreview-6352374502
-X-GitHub-Login: naderhaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602780
+X-GitHub-Login: GooDAnDReaDY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Adds VoiceDeck, a local-first voice-to-text desktop app for Windows and Linux, packaged from the upstream AppImage with appimageTools.wrapType2.
 
-I built on `aarch64-darwin`.
-on master I got:
-```
-FileNotFoundError: '/homeless-shelter/Library/Application Support/local-audio-yomichan/entries_version.txt
-```
+- Upstream: https://github.com/GooDAnDReaDY/VoiceDeck
+- Tested in nixos/nix with callPackage: the derivation builds the wrapped launcher, desktop file and icon
+- License: GPL-3.0-or-later
 
-On this PR, I got:
-```
-Finished initializing database!, and user_files/entries.db is created (28 KB)
-```
+The package is installed from the official SHA-256 verified AppImage release; the AppImage bundles the Tauri application and native ASR libraries.
 
-Reviewed-by: naderhaj <naderhaj@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602780
+base-commit: e6af551ea4c3305446e02a1b23a2870885343e3e
