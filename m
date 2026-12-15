@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qrcode: 0-unstable-2025-04-29 -> 0-unstable-2026-12-07
-Date: Tue, 15 Dec 2026 13:09:46 +0000
-Message-ID: <602767.patch.c450c27f26db@nixpkgs.nixlore.dev>
-In-Reply-To: <602767@nixpkgs.nixlore.dev>
-References: <602767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] horizon-launcher: init at 0.2.109
+Date: Tue, 15 Dec 2026 13:10:19 +0000
+Message-ID: <602406.rc4929903670@nixpkgs.nixlore.dev>
+In-Reply-To: <602406.patch.2106ab2c36b0@nixpkgs.nixlore.dev>
+References: <602406@nixpkgs.nixlore.dev> <602406.patch.2106ab2c36b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602767/commits/c450c27f26db083d36ef00852b99d55824e18391
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602406#discussion_r4929903670
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qr/qrcode/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ho/horizon-launcher-unwrapped/package.nix b/pkgs/by-name/ho/horizon-launcher-unwrapped/package.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +  udev,
+> +  vulkan-loader,
+> +  wayland,
+> +  versionCheckHook,
+> +  nix-update-script,
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
 
-diff --git a/pkgs/by-name/qr/qrcode/package.nix b/pkgs/by-name/qr/qrcode/package.nix
-index af015347b069..a474451754d0 100644
---- a/pkgs/by-name/qr/qrcode/package.nix
-+++ b/pkgs/by-name/qr/qrcode/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qrcode";
--  version = "0-unstable-2025-04-29";
-+  version = "0-unstable-2026-12-07";
- 
-   src = fetchFromGitHub {
-     owner = "qsantos";
-     repo = "qrcode";
--    rev = "29140c67b69b79e5c8a52911489648853fddf85f";
--    hash = "sha256-WQeZB8G9Nm68mYmLr0ksZdFDcQxF54X0yJxigJZWvMo=";
-+    rev = "936bdc9c73d06445915b069408aa9524be239b1e";
-+    hash = "sha256-0EGVvvab2nnGEOQ5IgVYwYhXO2bfa4cu8pWycVRuuPU=";
-   };
- 
-   strictDeps = true;
+suggestion: please add `__structuredAttrs = true;` to the derivation, see [NPV-166](https://github.com/NixOS/nixpkgs-vet/wiki/NPV-166) for new packages.
+
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+  __structuredAttrs = true;
+```
