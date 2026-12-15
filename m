@@ -1,32 +1,24 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] mastodon: 4.6.13 -> 4.6.15
-Date: Tue, 15 Dec 2026 15:11:56 +0000
-Message-ID: <602354.c7739617302@nixpkgs.nixlore.dev>
-In-Reply-To: <602354@nixpkgs.nixlore.dev>
-References: <602354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] solidcraft: 0.52.0 -> 0.59.0
+Date: Tue, 15 Dec 2026 15:12:08 +0000
+Message-ID: <602807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602354#issuecomment-7739617302
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602807
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #599778.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 602354 --tests`
-Commit: `cbc5bf4a65b79e48b2f24bd9b3751ead8dc4aa05`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  ✅ 2 tests built:
-
-- mastodon.tests.mastodon.standard
-- mastodon.tests.mastodon.remote-databases
-
-  ✅ 1 package built:
-
-- mastodon
+GitHub: https://github.com/NixOS/nixpkgs/pull/602807
+base-commit: bc42fb3d12df604d4b546313c7f39271481645c8
