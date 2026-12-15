@@ -1,24 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "CodedNil" <CodedNil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] broot: 1.61.0 -> 1.63.0, drop libgit2, zlib and pkg-config
-Date: Tue, 15 Dec 2026 12:54:22 +0000
-Message-ID: <602704.rc4929691305@nixpkgs.nixlore.dev>
-In-Reply-To: <602704.patch.5d7f3eb0b2bb@nixpkgs.nixlore.dev>
-References: <602704@nixpkgs.nixlore.dev> <602704.patch.5d7f3eb0b2bb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.pirate-weather: 1.9.5 -> 1.10.0
+Date: Tue, 15 Dec 2026 12:55:11 +0000
+Message-ID: <602752.r6351433116@nixpkgs.nixlore.dev>
+In-Reply-To: <602752@nixpkgs.nixlore.dev>
+References: <602752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602704#discussion_r4929691305
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602752#pullrequestreview-6351433116
+X-GitHub-Login: CodedNil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/broot/package.nix b/pkgs/by-name/br/broot/package.nix
-> @@ -44,6 +38,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
->        --replace-fail "#version" "${finalAttrs.version}"
->    '';
->  
-> +  preCheck = ''
-> +    # tilde_tokens test expands `~` only when $HOME exists
-> +    export HOME=$(mktemp -d)
+Approved.
 
-use `writableTmpDirAsHomeHook` in `nativeCheckInputs`
+Reviewed-by: CodedNil <CodedNil@users.noreply.github.com>
