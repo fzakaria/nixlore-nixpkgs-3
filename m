@@ -1,74 +1,30 @@
-From: "goodandready" <35633661+GooDAnDReaDY@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] voicedeck: init at 0.2.6
-Date: Tue, 15 Dec 2026 13:50:30 +0000
-Message-ID: <602780.patch.a285319f2f6c@nixpkgs.nixlore.dev>
-In-Reply-To: <602780@nixpkgs.nixlore.dev>
-References: <602780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpunit: 13.5.1 -> 13.5.2
+Date: Tue, 15 Dec 2026 13:50:40 +0000
+Message-ID: <602773.c7737196614@nixpkgs.nixlore.dev>
+In-Reply-To: <602773@nixpkgs.nixlore.dev>
+References: <602773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602780/commits/a285319f2f6c50bb0f4128eb6dbb65d164f5e052
-X-GitHub-Login: GooDAnDReaDY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602773#issuecomment-7737196614
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix       |  5 +++++
- pkgs/by-name/vo/voicedeck/package.nix | 32 +++++++++++++++++++++++++++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/vo/voicedeck/package.nix
+@patka-123 wants to merge this PR.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 86de3fc8b7d8..6acd66bd944d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10967,6 +10967,11 @@
-     githubId = 133613491;
-     name = "Tonii Bittersweet";
-   };
-+  GooDAnDReaDY = {
-+    github = "GooDAnDReaDY";
-+    githubId = 35633661;
-+    name = "Vadim";
-+  };
-   goodrone = {
-     email = "goodrone@gmail.com";
-     github = "goodrone";
-diff --git a/pkgs/by-name/vo/voicedeck/package.nix b/pkgs/by-name/vo/voicedeck/package.nix
-new file mode 100644
-index 000000000000..3fa60b686f3e
---- /dev/null
-+++ b/pkgs/by-name/vo/voicedeck/package.nix
-@@ -0,0 +1,32 @@
-+{ lib, appimageTools, fetchurl }:
-+
-+let
-+  pname = "voicedeck";
-+  version = "0.2.6";
-+  src = fetchurl {
-+    url = "https://github.com/GooDAnDReaDY/VoiceDeck/releases/download/v${version}/VoiceDeck_${version}_amd64.AppImage";
-+    hash = "sha256-wl75d0c05rUKCJsPCJpS3cx9zngPvNMYxreNB2XnG+k=";
-+  };
-+  appimageContents = appimageTools.extractType2 {
-+    inherit pname version src;
-+  };
-+in
-+appimageTools.wrapType2 {
-+  inherit pname version src;
-+
-+  extraInstallCommands = ''
-+    install -m 444 -D ${appimageContents}/VoiceDeck.desktop $out/share/applications/voicedeck.desktop
-+    install -m 444 -D ${appimageContents}/voicedeck.png $out/share/icons/hicolor/512x512/apps/voicedeck.png
-+    substituteInPlace $out/share/applications/voicedeck.desktop       --replace-fail 'Exec=voicedeck' "Exec=$out/bin/voicedeck"
-+  '';
-+
-+  meta = with lib; {
-+    description = "Local-first voice-to-text for Windows and Linux";
-+    homepage = "https://voicedeck.dev";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ GooDAnDReaDY ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "voicedeck";
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+  };
-+}
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
