@@ -1,30 +1,18 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] single-file-cli: 1.1.49 -> 2.32.0
-Date: Mon, 14 Dec 2026 09:30:33 +0000
-Message-ID: <597638.rc4910752850@nixpkgs.nixlore.dev>
-In-Reply-To: <597638.patch.de4d0905499f@nixpkgs.nixlore.dev>
-References: <597638@nixpkgs.nixlore.dev> <597638.patch.de4d0905499f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-desktop: init at 19.9903.1
+Date: Tue, 15 Dec 2026 14:41:20 +0000
+Message-ID: <587988.c7738687763@nixpkgs.nixlore.dev>
+In-Reply-To: <587988@nixpkgs.nixlore.dev>
+References: <587988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597638#discussion_r4910752850
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#issuecomment-7738687763
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214093033.iw0Nn2slhIevPW4Om4FaCYhCKkUEjFBRXxdiETWt1NM@z>
+Message-ID: <20261215144120.quzAwfws7mM8GlGu_gQgJptmJvlM9ApaJuxLBr69KrU@z>
 
-> diff --git a/pkgs/by-name/si/single-file-cli/package.nix b/pkgs/by-name/si/single-file-cli/package.nix
-> @@ -5,50 +5,59 @@
-> [...]
->  
-> +  passthru.updateScript = nix-update-script { };
-> +
->    meta = {
->      description = "CLI tool for saving a faithful copy of a complete web page in a single HTML file";
->      homepage = "https://github.com/gildas-lormeau/single-file-cli";
-> -    license = lib.licenses.agpl3Only;
-> +    changelog = "https://github.com/gildas-lormeau/single-file-cli/releases/tag/v${finalAttrs.version}";
+Tested this on x86_64-linux building againts 0ed4a77 and then manually bumping it for me locally to `19.9903.1` everything still matched so the `asar` patches survive the 18 -> 19 jump.  
 
-```suggestion
-    changelog = "https://github.com/gildas-lormeau/single-file-cli/releases/tag/${finalAttrs.src.tag}";
-```
+I've been using it for 3 days now and it seems to work fine 👍
