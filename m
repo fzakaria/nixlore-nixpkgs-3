@@ -1,30 +1,17 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ly: platforms.unix -> platforms.linux ++ platforms.bsd
-Date: Tue, 15 Dec 2026 14:38:48 +0000
-Message-ID: <602794.patch.23ed85447f6c@nixpkgs.nixlore.dev>
-In-Reply-To: <602794@nixpkgs.nixlore.dev>
-References: <602794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-desktop: init at 18.57950.2
+Date: Tue, 15 Dec 2026 14:41:20 +0000
+Message-ID: <587988.c7738687763@nixpkgs.nixlore.dev>
+In-Reply-To: <587988@nixpkgs.nixlore.dev>
+References: <587988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602794/commits/23ed85447f6ca130661dc829a22a1d84a138609f
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#issuecomment-7738687763
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ly/ly/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Tested this on x86_64-linux building againts 0ed4a77 and then manually bumping it for me locally to `19.9903.1` everything still matched so the `asar` patches survive the 18 -> 19 jump.  
 
-diff --git a/pkgs/by-name/ly/ly/package.nix b/pkgs/by-name/ly/ly/package.nix
-index 2545f38488e9..c5f4412215a7 100644
---- a/pkgs/by-name/ly/ly/package.nix
-+++ b/pkgs/by-name/ly/ly/package.nix
-@@ -73,6 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       zacharyarnaise
-     ];
--    platforms = lib.platforms.unix;
-+    platforms = lib.platforms.linux ++ lib.platforms.bsd;
-   };
- })
+I've been using it for 3 days now and it seems to work fine 👍
