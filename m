@@ -1,16 +1,25 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] circuit-artist: 1.0.5-unstable-2026-07-07 -> 1.0.5-unstable-2026-12-13, add darwin support
-Date: Tue, 15 Dec 2026 12:44:19 +0000
-Message-ID: <602756.c7735342703@nixpkgs.nixlore.dev>
-In-Reply-To: <602756@nixpkgs.nixlore.dev>
-References: <602756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayfx-unwrapped: fix build with libinput 1.32.0
+Date: Tue, 15 Dec 2026 12:44:50 +0000
+Message-ID: <601865.rc4929568806@nixpkgs.nixlore.dev>
+In-Reply-To: <601865.patch.849c689178fe@nixpkgs.nixlore.dev>
+References: <601865@nixpkgs.nixlore.dev> <601865.patch.849c689178fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602756#issuecomment-7735342703
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601865#discussion_r4929568806
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/b6092c79-76f5-45b4-a120-28434390d82d
-https://github.com/user-attachments/assets/0fcc08c4-e57a-4c72-8166-ab6fe27db55b
+> diff --git a/pkgs/by-name/sw/swayfx-unwrapped/package.nix b/pkgs/by-name/sw/swayfx-unwrapped/package.nix
+> @@ -56,6 +57,13 @@ stdenv.mkDerivation (finalAttrs: {
+>    separateDebugInfo = true;
+>  
+>    patches = [
+> +    # remove once https://github.com/swaywm/sway/commit/1652c54b73f67df17b7b4ab0b0f7048204aa8104 lands in swayfx
+> +    (fetchpatch2 {
+> +      name = "swayfx-handle-LIBINPUT_CONFIG_SCROLL_CIRCULAR";
+> +      url = "https://github.com/swaywm/sway/commit/1652c54b73f67df17b7b4ab0b0f7048204aa8104.diff";
+
+This patch was obtained from the sway repository; please update it to be sourced from swayfx instead.
