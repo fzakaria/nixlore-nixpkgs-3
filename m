@@ -1,126 +1,76 @@
 From: "Esteve Fernandez" <esteve@apache.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] knotless: init at 0.20.0
-Date: Tue, 15 Dec 2026 14:52:49 +0000
-Message-ID: <602799.patch.88a8d8706111@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] knotless-claude-review: init at 0.20.0
+Date: Tue, 15 Dec 2026 14:52:50 +0000
+Message-ID: <602799.patch.0d19ca542a3b@nixpkgs.nixlore.dev>
 In-Reply-To: <602799@nixpkgs.nixlore.dev>
 References: <602799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602799/commits/88a8d87061119de4435c312d6bc0520a19bc7338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602799/commits/0d19ca542a3ba29abe8dcbc3a624364d4fbea375
 X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/kn/knotless/package.nix | 101 +++++++++++++++++++++++++++
- 1 file changed, 101 insertions(+)
- create mode 100644 pkgs/by-name/kn/knotless/package.nix
+ .../kn/knotless-claude-review/package.nix     | 51 +++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/kn/knotless-claude-review/package.nix
 
-diff --git a/pkgs/by-name/kn/knotless/package.nix b/pkgs/by-name/kn/knotless/package.nix
+diff --git a/pkgs/by-name/kn/knotless-claude-review/package.nix b/pkgs/by-name/kn/knotless-claude-review/package.nix
 new file mode 100644
-index 000000000000..b33fbb3c9c6b
+index 000000000000..e8ff7fb11d18
 --- /dev/null
-+++ b/pkgs/by-name/kn/knotless/package.nix
-@@ -0,0 +1,101 @@
++++ b/pkgs/by-name/kn/knotless-claude-review/package.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
-+  fetchgit,
-+  gitMinimal,
++  stdenvNoCC,
++  knotless,
 +  makeBinaryWrapper,
-+  rustPackages_1_100,
-+  writeShellApplication,
-+  common-updater-scripts,
-+  nix-update,
-+  pkg-config,
-+  sqlite,
-+  zstd,
++  nodejs,
 +}:
 +
-+# Requires Rust 1.100, switch back to rustPlatform when it is the default
-+rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "knotless";
-+  version = "0.20.0";
-+
-+  src = fetchgit {
-+    url = "https://knotless.dev/chadtmiller.com/knotless";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-X9kKdFrj1T1v/tDKJhLvrkMaZGnWDiR7Mdt/yNixr5Q=";
-+  };
-+
-+  cargoHash = "sha256-8LcXM5zoDktRiZYwvB4YE9yr/z5m4NCMcP1LdJr8X8I=";
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "knotless-claude-review";
++  inherit (knotless) version src;
 +
 +  nativeBuildInputs = [
 +    makeBinaryWrapper
-+    pkg-config
 +  ];
 +
 +  buildInputs = [
-+    # The tests run against knotless-serve, which stores its index in sqlite
-+    sqlite
-+    zstd
++    nodejs
 +  ];
 +
-+  # The client binaries, as upstream's deploy/build-client.sh ships them
-+  cargoBuildFlags = [
-+    "--package=knotless"
-+    "--package=knotless-mcp"
-+    "--package=knotless-run"
-+    "--package=knotless-triage"
-+    "--package=knotless-agent"
-+  ];
-+  # The integration tests (tests/*.rs) each start a reference PDS through
-+  # upstream's npm harness (harness/pds.mjs), so only the unit tests run
-+  cargoTestFlags = finalAttrs.cargoBuildFlags ++ [
-+    "--lib"
-+    "--bins"
-+  ];
++  dontConfigure = true;
++  dontBuild = true;
 +
-+  checkFlags = [
-+    # Sets an overlayfs xattr, which the build directory doesn't support
-+    "--skip=caches::tests::runs_side_by_side_and_main_keeps"
-+  ];
++  # As upstream's deploy/build-client.sh ships it, with the knotless-mcp
++  # it reads pulls through from the same release
++  installPhase = ''
++    runHook preInstall
 +
-+  nativeCheckInputs = [
-+    gitMinimal
-+  ];
++    install -Dm755 crates/knotless-agent/claude-review $out/libexec/knotless-claude-review
++    patchShebangs --host $out/libexec/knotless-claude-review
++    makeWrapper $out/libexec/knotless-claude-review $out/bin/knotless-claude-review \
++      --set-default KNOTLESS_MCP ${lib.getExe' knotless "knotless-mcp"}
 +
-+  # They run git themselves, often as services; git-remote-knotless is
-+  # only ever run by git
-+  postInstall = ''
-+    for bin in knotless knotless-mcp knotless-run knotless-triage knotless-agent; do
-+      wrapProgram $out/bin/$bin --prefix PATH : ${lib.makeBinPath [ gitMinimal ]}
-+    done
++    runHook postInstall
 +  '';
-+
-+  # The unit tests serve HTTP on 127.0.0.1
-+  __darwinAllowLocalNetworking = true;
 +
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
-+  # nix-update can't list the tags of a knotless.dev repository on its own
-+  passthru.updateScript = lib.getExe (writeShellApplication {
-+    name = "knotless-update";
-+    runtimeInputs = [
-+      common-updater-scripts
-+      nix-update
-+    ];
-+    text = ''
-+      TAG=$(list-git-tags --url="${finalAttrs.src.url}" | grep '^v[0-9]' | sort -V | tail -n1)
-+      nix-update knotless --version "''${TAG#v}"
-+    '';
-+  });
-+
 +  meta = {
-+    description = "Git hosted natively in an atproto account, on any stock PDS";
-+    homepage = "https://knotless.dev/chadtmiller.com/knotless";
-+    changelog = "https://knotless.dev/chadtmiller.com/knotless/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = with lib.licenses; [
-+      mit
-+      asl20
-+    ];
++    description = "Review knotless pulls with Claude Code, for knotless-agent";
++    longDescription = ''
++      The command `knotless-agent review --command knotless-claude-review`
++      runs to review a pull with Claude Code. It needs `claude` on PATH, or
++      named by the CLAUDE environment variable.
++    '';
++    inherit (knotless.meta) homepage changelog license;
 +    maintainers = [ lib.maintainers.esteve ];
-+    mainProgram = "knotless";
++    mainProgram = "knotless-claude-review";
 +  };
 +})
