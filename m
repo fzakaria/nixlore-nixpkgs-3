@@ -1,17 +1,17 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.ppx=5Fderiving:_6.1.1_=E2=86=92_6?= =?utf-8?q?.2.0?=
-Date: Tue, 15 Dec 2026 02:28:52 +0000
-Message-ID: <602474.r6343302028@nixpkgs.nixlore.dev>
-In-Reply-To: <602474@nixpkgs.nixlore.dev>
-References: <602474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING: disallow LLMs for translations of prose
+Date: Tue, 15 Dec 2026 02:31:36 +0000
+Message-ID: <599954.c7721222140@nixpkgs.nixlore.dev>
+In-Reply-To: <599954@nixpkgs.nixlore.dev>
+References: <599954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602474#pullrequestreview-6343302028
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599954#issuecomment-7721222140
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> As it currently stands, it is simply too discriminatory to people who do not speak English at a proficient level.
 
-Reviewed-by: evanwporter <evanwporter@users.noreply.github.com>
+At least two other sub-threads suggest encouraging people to post _untranslated_ texts, without even resorting to the use of additional tools, and suggest that we explicitly set up the new expectation that "broken English" is to be welcomed and tolerated. If that's discriminatory, I'd file this under "positive discrimination"
