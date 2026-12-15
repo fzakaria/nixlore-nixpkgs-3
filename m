@@ -1,39 +1,19 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linktui: init at 2.0.0
-Date: Tue, 15 Dec 2026 09:41:06 +0000
-Message-ID: <597935.r6348195570@nixpkgs.nixlore.dev>
-In-Reply-To: <597935@nixpkgs.nixlore.dev>
-References: <597935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvm-libs: 23.20.1 -> 23.21.0
+Date: Tue, 15 Dec 2026 09:41:27 +0000
+Message-ID: <602698.r6348201801@nixpkgs.nixlore.dev>
+In-Reply-To: <602698@nixpkgs.nixlore.dev>
+References: <602698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597935#pullrequestreview-6348195570
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602698#pullrequestreview-6348201801
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please add yourself to maintainer-list.nix in a separate, first commit.
-See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions.
+Change looks good to me.
 
-> ```nix
->  version = "2.0.0";
-> ```
-
-This should probably match upstream tags.
-
-> ```nix
->  version = "2";
-> ```
-
-Also, you can then pass the tag to fetchFromGitHub dynamically:
-
-> ```nix
->  src = fetchFromGitHub {
->    owner = "stinmark";
->    repo = "linktui";
->    tag = "v${finalAttrs.version}";
->    hash = "sha256-uLZWuMT8RvXxu7lAVRYZYexRI5mRRzAlB7fPmOaWzYg=";
->  };
-> ```
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
