@@ -1,20 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/river: init, kwm: init at 0.3.0, kwim: init at 0.2.0
-Date: Mon, 14 Dec 2026 05:33:06 +0000
-Message-ID: <550395.c7688728749@nixpkgs.nixlore.dev>
-In-Reply-To: <550395@nixpkgs.nixlore.dev>
-References: <550395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] kanidm_1_12: 1.12.3 -> 1.12.4
+Date: Tue, 15 Dec 2026 14:37:50 +0000
+Message-ID: <602775.merged.1797345470@nixpkgs.nixlore.dev>
+In-Reply-To: <602775@nixpkgs.nixlore.dev>
+References: <602775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550395#issuecomment-7688728749
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602775
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214053306.0y46tgBisrCk3f-kV0YIAsIQDRtvZ62Oo1hFtzz8FTI@z>
 
-Why closing this ? 
-
-edit:
-
-Found it out: https://github.com/NixOS/moderation/commit/2d353e1b9be40ed37fb97b60309162ca200302f4
+Merged into release-26.11 as bc42fb3d12df604d4b546313c7f39271481645c8.
