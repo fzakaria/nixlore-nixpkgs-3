@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "brudel" <brudel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongosh: 2.14.3 -> 2.14.4
-Date: Tue, 15 Dec 2026 19:16:45 +0000
-Message-ID: <602912.patch.a3e116b66884@nixpkgs.nixlore.dev>
-In-Reply-To: <602912@nixpkgs.nixlore.dev>
-References: <602912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-desktop: init at 19.9903.1
+Date: Tue, 15 Dec 2026 19:12:11 +0000
+Message-ID: <587988.c7746705515@nixpkgs.nixlore.dev>
+In-Reply-To: <587988@nixpkgs.nixlore.dev>
+References: <587988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602912/commits/a3e116b66884c9d27a8074b58ebe878913c856a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#issuecomment-7746705515
+X-GitHub-Login: brudel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215191211.nA2BNc3ItrE8OPn_Yq6LNINATFRR1yz3bxQdY3cpEL4@z>
 
----
- pkgs/by-name/mo/mongosh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> My only question is: is it worth it ?
 
-diff --git a/pkgs/by-name/mo/mongosh/package.nix b/pkgs/by-name/mo/mongosh/package.nix
-index 07e351401e3c..0f27a35a9c1e 100644
---- a/pkgs/by-name/mo/mongosh/package.nix
-+++ b/pkgs/by-name/mo/mongosh/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "mongosh";
--  version = "2.14.3";
-+  version = "2.14.4";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb-js";
-     repo = "mongosh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-R0Sg/eTvGerplP13+O4vc81ShYBHk9/4EZNW37HtIPk=";
-+    hash = "sha256-/RZ5h9QYkN+wxgtzUV4CpyZJPzDaHH1XWA7nZoZDJss=";
-   };
- 
--  npmDepsHash = "sha256-+qiUNZLPu34/4wDTA6DEMtNOYxWCN3k+DMcitu+XdT0=";
-+  npmDepsHash = "sha256-/luU19c5cOIPbYwqXa64wLEIW82RWKlTQ6UMDmnD3ZU=";
- 
-   postPatch = ''
-     # Disable telemetry by default; users can still opt in via enableTelemetry().
+@Djabx, not sure actually, I'm kinda new contrubuting to nixpkgs. I just thought that bringing software for the official repo would be a good goal to make it more easily found and more trustful for the users, on the premise that the less exceptions the better.
+
+Also, more review can be useful and forces following more strictly the nix way. Numtide package uses fhs and runs Claude Code inside bubblewrap what causes some issues, while this packaging override hardcoded paths needing neither of those.
+
+And it has required little maintenance since I packaged, apart from the automated bumps.
