@@ -1,15 +1,17 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "flaviut" <flaviut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] atlauncher: 3.4.42.0 -> 3.4.43.1, fix darwin build
-Date: Tue, 15 Dec 2026 18:09:26 +0000
-Message-ID: <595266.c7744965546@nixpkgs.nixlore.dev>
-In-Reply-To: <595266@nixpkgs.nixlore.dev>
-References: <595266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clion,rider: 2026.2.* -> 2026.3.1
+Date: Tue, 15 Dec 2026 18:09:54 +0000
+Message-ID: <593357.c7744978901@nixpkgs.nixlore.dev>
+In-Reply-To: <593357@nixpkgs.nixlore.dev>
+References: <593357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266#issuecomment-7744965546
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593357#issuecomment-7744978901
+X-GitHub-Login: flaviut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot, @iedame, for working on this! It was long overdue.
+The issue is still not addressed in their release. I've re-based & updated this PR. 
+
+@Mic92 would you mind reviewing & merging?
