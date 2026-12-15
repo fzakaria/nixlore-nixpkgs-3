@@ -1,36 +1,19 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wezterm: init
-Date: Tue, 15 Dec 2026 15:59:19 +0000
-Message-ID: <599780.rc4932427360@nixpkgs.nixlore.dev>
-In-Reply-To: <599780.patch.f4b2b59232d0@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev> <599780.patch.f4b2b59232d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] guile_3_0, chicken, erlang, neovim-unwrapped and 3 more: fix shebangs and enable strictDeps
+Date: Tue, 15 Dec 2026 16:38:23 +0000
+Message-ID: <602004.c7742277034@nixpkgs.nixlore.dev>
+In-Reply-To: <602004@nixpkgs.nixlore.dev>
+References: <602004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4932427360
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602004#issuecomment-7742277034
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215155919.E4P2Kx2LlIdl0RJOJQGfz9PEAD1QM5gUxWHRitdgvfU@z>
 
-> diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +      description = description;
-> +      type = lib.types.str;
-> +    };
-> +
-> +  settings = cfg.settings // {
-> +    enable_scroll_bar = cfg.scrollBar.enable;
-> +    min_scroll_bar_height = cfg.scrollBar.minHeight;
-> +    color_scheme = cfg.colorSchme;
+Please respect our [AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy). If you have used AI, add an `Assisted-by: ...` tag
 
-nitpick(non-blocking): this always overrides settings.color_scheme, settings.enable_scroll_bar and settings.min_scroll_bar_height, even when the dedicated options are not set. Let settings win.
+Also, AI-written PR descriptions are not allowed
 
-```suggestion
-  settings = {
-    enable_scroll_bar = cfg.scrollBar.enable;
-    min_scroll_bar_height = cfg.scrollBar.minHeight;
-    color_scheme = cfg.colorSchme;
-  } // cfg.settings;
-```
+> In general, and subject to the exemptions below, prose in pull request descriptions, comments, and reviews, as well as in commit message bodies (after the first line), must not contain LLM output.
