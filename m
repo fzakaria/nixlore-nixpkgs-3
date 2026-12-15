@@ -1,49 +1,52 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] various: migrate to fetchGoModules
-Date: Tue, 15 Dec 2026 01:12:50 +0000
-Message-ID: <602594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] ktailctl: migrate to fetchGoModules
+Date: Tue, 15 Dec 2026 01:12:51 +0000
+Message-ID: <602594.patch.c9422a0c9c4d@nixpkgs.nixlore.dev>
+In-Reply-To: <602594@nixpkgs.nixlore.dev>
+References: <602594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602594/commits/c9422a0c9c4d1a6143e59126a7e00a5200a97826
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602594
-base-commit: 48ecf945996f9350430c5aa9eae65a32e91c104c
+ pkgs/by-name/kt/ktailctl/package.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/kt/ktailctl/package.nix b/pkgs/by-name/kt/ktailctl/package.nix
+index aa88c8d1218b..3d4ad6a99135 100644
+--- a/pkgs/by-name/kt/ktailctl/package.nix
++++ b/pkgs/by-name/kt/ktailctl/package.nix
+@@ -1,7 +1,7 @@
+ {
+-  buildGo127Module,
+   cmake,
+   fetchFromGitHub,
++  fetchGoModules,
+   git,
+   go_1_27,
+   lib,
+@@ -22,13 +22,12 @@ let
+     hash = "sha256-MZlzzMy1unm3xWtkJhMBy3rE7g1dAUEBPk4CA/VpchM=";
+   };
+ 
+-  goModules =
+-    (buildGo127Module {
+-      pname = "ktailctl-go-wrapper";
+-      inherit src version;
+-      modRoot = "src/tailscale/wrapper";
+-      vendorHash = "sha256-MnaVaQ2rJDH2EwiuAJms+KdMde4T/js2Q8ktvDNYExg=";
+-    }).goModules;
++  goModules = fetchGoModules {
++    pname = "ktailctl-go-wrapper";
++    inherit src version;
++    modRoot = "src/tailscale/wrapper";
++    hash = "sha256-MnaVaQ2rJDH2EwiuAJms+KdMde4T/js2Q8ktvDNYExg=";
++  };
+ in
+ stdenv.mkDerivation {
+   pname = "ktailctl";
