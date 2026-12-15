@@ -1,29 +1,29 @@
-From: "beviu" <beviu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bcachefs: run bcachefs-mount-generator in the initrd
-Date: Tue, 15 Dec 2026 03:52:48 +0000
-Message-ID: <578221.rc4923992628@nixpkgs.nixlore.dev>
-In-Reply-To: <578221.rc4524857074@nixpkgs.nixlore.dev>
-References: <578221@nixpkgs.nixlore.dev> <578221.rc4524857074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komodo: 2.3.4 -> 2.4.0
+Date: Tue, 15 Dec 2026 03:53:15 +0000
+Message-ID: <602619.c7722783653@nixpkgs.nixlore.dev>
+In-Reply-To: <602619@nixpkgs.nixlore.dev>
+References: <602619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578221#discussion_r4923992628
-X-GitHub-Login: beviu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602619#issuecomment-7722783653
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
-> @@ -215,6 +215,13 @@ in
->          ];
->  
->          boot.initrd.systemd.packages = [ cfg.package ];
-> +        # Link bcachefs-mount-generator to set TimeoutSec=infinity on mounts.
-> +        # Versions before 1.39.7 don't read $SYSTEMD_SYSROOT_FSTAB, so they
-> +        # would find no filesystems in our initrd.
-> +        boot.initrd.systemd.contents = lib.mkIf (lib.versionAtLeast cfg.package.version "1.39.7") {
+@ChanningHe wants to merge this PR.
 
-If you remove the if, would something break?
-- If the generator finds no filesystem, it's not strictly worse than the current behavior with no generator.
-- For even older versions, would that break the initrd derivation? If so, you you could probably override bcachefs-tools to add a dummy generator. If not, but it would produce a non-working generator, note that Systemd will continue even if executing the generator fails (https://github.com/systemd/systemd/blob/main/src/core/manager.c#L4480).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ChanningHe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
 
-Also nit: I would remove the "Link bcachefs-mount-generator to set TimeoutSec=infinity on mounts." comments in case the generator gains more functionality later.
+:x: Pull Request could not be merged (#305350)
