@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.CNAnorm: fix fortran compile error
-Date: Tue, 15 Dec 2026 22:17:13 +0000
-Message-ID: <601858.merged.1797373033@nixpkgs.nixlore.dev>
-In-Reply-To: <601858@nixpkgs.nixlore.dev>
-References: <601858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clion,rider: 2026.2.* -> 2026.3.1
+Date: Tue, 15 Dec 2026 22:17:30 +0000
+Message-ID: <593357.c7751677846@nixpkgs.nixlore.dev>
+In-Reply-To: <593357@nixpkgs.nixlore.dev>
+References: <593357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601858
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593357#issuecomment-7751677846
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into r-updates as 13d2fe50c92d21e5b0acfdd99ee593bd34977491.
+Upstream claims it will be released "in a couple of days" as part of 2026.3.2.
