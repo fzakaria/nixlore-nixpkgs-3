@@ -1,53 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "friedrich" <friedrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graff: 0.302.74.92 -> 0.302.74.109
-Date: Tue, 15 Dec 2026 19:17:49 +0000
-Message-ID: <602913.patch.2902e2de7480@nixpkgs.nixlore.dev>
-In-Reply-To: <602913@nixpkgs.nixlore.dev>
-References: <602913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Update nixos/hans to version 2.0.0 and harden module
+Date: Tue, 15 Dec 2026 18:48:24 +0000
+Message-ID: <602901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602913/commits/2902e2de7480eb48b582ff71e8d86c186f33a31c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901
+X-GitHub-Login: friedrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215184824.w52Llo9dOMY1NH5y56bZbGcHQ8DbE9JFQR3ImPOzyio@z>
+
+[changelog](https://github.com/friedrich/hans/blob/v2.0.0/CHANGES)
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/gr/graff/manifest.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/by-name/gr/graff/manifest.json b/pkgs/by-name/gr/graff/manifest.json
-index d66a0dc7519e..44e559dee556 100644
---- a/pkgs/by-name/gr/graff/manifest.json
-+++ b/pkgs/by-name/gr/graff/manifest.json
-@@ -1,21 +1,21 @@
- {
--  "version": "0.302.74.92",
-+  "version": "0.302.74.109",
-   "assets": {
-     "x86_64-linux": {
--      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.92/graff-x86_64-linux.tar.gz",
--      "hash": "sha256-51/AdULbfmIq11M+dx+ny9bNagsruZKv6x7mQQJrKM0="
-+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.109/graff-x86_64-linux.tar.gz",
-+      "hash": "sha256-yDwvNbYJeC3eeHTq2TIjZEYq2wQ+tgwbKtOV2XsvpeQ="
-     },
-     "aarch64-linux": {
--      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.92/graff-aarch64-linux.tar.gz",
--      "hash": "sha256-vSg+VH0RohXWcMA9Ia+5fC9s2rn0iB509vLPfeUYC3A="
-+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.109/graff-aarch64-linux.tar.gz",
-+      "hash": "sha256-ddkjRQMfvvm+ayTQ71OfmaR0if5FePljM0fWaX2Zj4A="
-     },
-     "aarch64-darwin": {
--      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.92/graff-aarch64-macos.tar.gz",
--      "hash": "sha256-ijxzxro5pIsAOvHEehxEib/gprrFR6rZPc4sI7xMN4k="
-+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.109/graff-aarch64-macos.tar.gz",
-+      "hash": "sha256-OB6G4kH0SWlF3hUtGSdoZbmWZn6i8nO41ykyDerAUxA="
-     },
-     "x86_64-darwin": {
--      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.92/graff-x86_64-macos.tar.gz",
--      "hash": "sha256-Kjibd1eVZap+I6NNuCXSg9nkYURPbFFh0aiQiY0j9m4="
-+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.109/graff-x86_64-macos.tar.gz",
-+      "hash": "sha256-O5731mYmHYejV7JR34PmIzoXOah2H3MmsdKnRvgXQ/4="
-     }
-   }
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/602901
+base-commit: c34d1ba517b5739275353136959dd58b6af44087
