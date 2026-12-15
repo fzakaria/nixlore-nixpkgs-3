@@ -1,19 +1,27 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] entroly: init at 1.0.93; python3Packages.entroly: init at 1.0.93; python3Packages.entroly-core: init at 1.0.93;
-Date: Tue, 15 Dec 2026 17:54:35 +0000
-Message-ID: <522675.r6357039571@nixpkgs.nixlore.dev>
-In-Reply-To: <522675@nixpkgs.nixlore.dev>
-References: <522675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsr: 1.0.0 -> 1.0.0-unstable-2026-05-25
+Date: Tue, 15 Dec 2026 17:54:56 +0000
+Message-ID: <602429.c7744549241@nixpkgs.nixlore.dev>
+In-Reply-To: <602429@nixpkgs.nixlore.dev>
+References: <602429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522675#pullrequestreview-6357039571
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602429#issuecomment-7744549241
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-The PR's base branch is set to `master`, but this PR causes 75991 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602429`
+Commit: `20b73af1c0330317e953fcdc4123629f60bc0777`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- lsr
