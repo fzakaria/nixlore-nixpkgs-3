@@ -1,55 +1,35 @@
-From: "stevedat" <stevedat@users.noreply.github.com>
+From: "Dat" <38579777+stevedat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nidooffice: init at 0.13.4
-Date: Tue, 15 Dec 2026 11:34:12 +0000
-Message-ID: <602736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add stevedat
+Date: Tue, 15 Dec 2026 11:34:13 +0000
+Message-ID: <602736.patch.b4a7911e7bf8@nixpkgs.nixlore.dev>
+In-Reply-To: <602736@nixpkgs.nixlore.dev>
+References: <602736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602736/commits/b4a7911e7bf814ff293d8b6f8e9e84b66ec9c154
 X-GitHub-Login: stevedat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [NidoOffice](https://office.nido-holdings.com) (`0.13.4`) — local-first desktop office suite for `.docx`, `.xlsx`, `.pptx`, `.pdf`, `.md`, and `.html` (`x86_64-linux` and `aarch64-linux` AppImage).
-
-Releases: https://github.com/stevedat/nidooffice-releases/releases/tag/v0.13.4
-
-AI disclosure: Assisted by an LLM to draft `package.nix` and verify AppImage layout/hashes; manually reviewed by `@stevedat`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602736
-base-commit: 0e38b80e89954d74990f056730ca713b6d95cdd6
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 86de3fc8b7d8..5ee5a232b448 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28868,6 +28868,12 @@
+     githubId = 417118;
+     name = "Stephen Sherratt";
+   };
++  stevedat = {
++    email = "support@nido-holdings.com";
++    github = "stevedat";
++    githubId = 38579777;
++    name = "Dat Tran";
++  };
+   steveej = {
+     email = "mail@stefanjunker.de";
+     github = "steveeJ";
