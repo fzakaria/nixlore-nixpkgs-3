@@ -1,60 +1,54 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "codelif" <codelif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.1.2.20261220 -> 1.1.2.20261224
-Date: Fri, 25 Dec 2026 09:34:14 +0000
-Message-ID: <607148.c8062404834@nixpkgs.nixlore.dev>
-In-Reply-To: <607148@nixpkgs.nixlore.dev>
-References: <607148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pawbar: init at 0.1.2
+Date: Tue, 15 Dec 2026 11:22:35 +0000
+Message-ID: <602729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607148#issuecomment-8062404834
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602729
+X-GitHub-Login: codelif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215112235.0x6UAVDNdOvrbQYkSkeLYoB0zp8C0FfbL7UVN3o4efQ@z>
 
-## `nixpkgs-review` result
+Repository link: https://github.com/nekorg/pawbar
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+pawbar is a status bar made entirely of kitty windows. It uses kitten panel functionality of kitty and hence requires kitty as a hard runtime dependency.
 
-Command: `nixpkgs-review pr 607148`
-Commit: `90c6533f64b6e2ca6f6fa72f0073b9ea337a843b`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy]: yes, commits carry Assisted-By trailers (first time) and I am writing this PR by hand
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- pretalx
-
-  ✅ 6 packages built:
-
-- python314Packages.publicsuffixlist
-- python315Packages.publicsuffixlist
-- trustymail
-- shelfmark
-- python314Packages.checkdmarc
-- parsedmarc (python314Packages.parsedmarc)
-
----
-
-pretalx
-<pre>adding &#x27;pretalx/submission/validators/track.py&#x27;
-adding &#x27;pretalx/submission/validators/type.py&#x27;
-adding &#x27;pretalx-2026.2.1.dist-info/licenses/LICENSE&#x27;
-adding &#x27;pretalx-2026.2.1.dist-info/METADATA&#x27;
-adding &#x27;pretalx-2026.2.1.dist-info/WHEEL&#x27;
-adding &#x27;pretalx-2026.2.1.dist-info/top_level.txt&#x27;
-adding &#x27;pretalx-2026.2.1.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
-Successfully built pretalx-2026.2.1-py3-none-any.whl
-Finished creating a wheel...
-~/source/dist ~/source
-Unpacking to: unpacked/pretalx-2026.2.1...OK
-Repacking wheel as ./pretalx-2026.2.1-py3-none-any.whl...OK
-~/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for pretalx-2026.2.1-py3-none-any.whl
-  - urllib3~=2.7.0 not satisfied by version 2.8.0</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/602729
+base-commit: 63a419783d5c5c899846b90c9dcdb1e2825cf652
