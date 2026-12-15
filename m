@@ -1,17 +1,55 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype-cli: 0.4.0 -> 0.5.2
-Date: Tue, 15 Dec 2026 18:52:47 +0000
-Message-ID: <584013.c7746164036@nixpkgs.nixlore.dev>
-In-Reply-To: <584013@nixpkgs.nixlore.dev>
-References: <584013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cowsql: 1.15.9 -> 1.15.10
+Date: Tue, 15 Dec 2026 18:53:18 +0000
+Message-ID: <602903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584013#issuecomment-7746164036
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602903
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah, sorry. I forgot to respond. We can mark the package as broken on aarch64-darwin for the time being (the `broken` field in `meta` attrset). We can then work on fixing this in our own time.
+Looks like it's primarily a sqlite 3.55.0 update. That's not in the pipeline yet, but let's go ahead and protect ourselves.
 
-I'm talking about linux here, I can send a patch that makes it build on the system
+Diff: https://github.com/cowsql/cowsql/compare/v1.15.9...v1.15.10
+
+Changelog: https://github.com/cowsql/cowsql/releases/tag/v1.15.10
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602903
+base-commit: dc7ce09aa3297d2a2d809f03494c40ad7e668fd4
