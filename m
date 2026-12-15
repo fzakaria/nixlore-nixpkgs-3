@@ -1,41 +1,41 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.11] ghc: 9.12.5-rc5 -> 9.12.5
-Date: Mon, 14 Dec 2026 14:25:00 +0000
-Message-ID: <602343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.duckling: 0.2.0.0 -> 0.2.0.1-unstable-2026-03-15, unbreak
+Date: Tue, 15 Dec 2026 17:47:53 +0000
+Message-ID: <602674.c7744347638@nixpkgs.nixlore.dev>
+In-Reply-To: <602674@nixpkgs.nixlore.dev>
+References: <602674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602674#issuecomment-7744347638
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214142500.fKIKwonZQs4UaS_PYQEV9tVftVfV6kF1KytwJPVdnIc@z>
 
-Manual backport of #602258.
+## `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Command: `nixpkgs-review pr 602674`
+Commit: `3cd02bf9b4716476096e57b8cce7287415bac468`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602343
-base-commit: 7d269f4a3a4bcb59eb01a9011308bb1a03affbb5
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- haskellPackages.duckling
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- haskellPackages.duckling
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- haskellPackages.duckling
