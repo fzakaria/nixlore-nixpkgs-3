@@ -1,65 +1,35 @@
-From: "friedrich" <friedrich@users.noreply.github.com>
+From: =?utf-8?q?Friedrich_Sch=C3=B6ller?= <friedrich.schoeller@spacelike.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Update hans to version 2.0.0 and harden the module
-Date: Tue, 15 Dec 2026 18:48:24 +0000
-Message-ID: <602901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] maintainers: add friedrich
+Date: Tue, 15 Dec 2026 18:48:25 +0000
+Message-ID: <602901.patch.a1183b884133@nixpkgs.nixlore.dev>
+In-Reply-To: <602901@nixpkgs.nixlore.dev>
+References: <602901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901/commits/a1183b88413345236ea5d8e252254681275e6ebe
 X-GitHub-Login: friedrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215184824.BhYGjGUWjb1597-V6KYNAnc0UrSeU2sxP9qHFQk3z_w@z>
 
-Updates [Hans](https://github.com/friedrich/hans) to the latest major version and makes several improvements to the module:
-
-* Updates Hans from version 1.1 to version 2.0.0: [CHANGES](https://github.com/friedrich/hans/blob/v2.0.0/CHANGES).
-  * Hans was rewritten in Rust, and the derivation was therefore adapted.
-  * Options `server.passwordFile`, `clients.<name>.passwordFile` are now required.
-* Cleaned up options:
-  * Added `package`.
-  * Renamed `server.ip` to `server.network`, as it refers to the allocated network, not the server IP address.
-  * Renamed `server.respondToSystemPings` to `server.respondToPings`.
-  * Moved away from taking additional command line arguments as a string in `server.extraConfig` and `clients.<name>.extraConfig`. Takes them as a list of strings in `server.extraArgs` and `clients.<name>.extraArgs` instead.
-  * The old options still work with a warning.
-* Runs the service sandboxed with only `CAP_NET_RAW` and `CAP_NET_ADMIN`.
-* Restarts the server when it exits, as the client already did.
-* Wait for the network to become online to start the client so that DNS resolution succeeds.
-* Change disabling kernel echo replies (`net.ipv4.icmp_echo_ignore_all=1`) to only be in effect while the server is running. Before it disabled replies already at boot with `boot.kernel.sysctl`.
-* Added a NixOS test.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: pi 1.10.0 (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602901
-base-commit: 90835ff4ff75a5b17e5b58be4b9348c9e7275194
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 20481581ed22..6c0c86aaabe9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10165,6 +10165,11 @@
+     githubId = 17351844;
+     name = "Christian Friedow";
+   };
++  friedrich = {
++    github = "friedrich";
++    githubId = 107749;
++    name = "Friedrich Schöller";
++  };
+   friedrichaltheide = {
+     github = "FriedrichAltheide";
+     githubId = 11352905;
