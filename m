@@ -1,10 +1,12 @@
-From: "b12f" <b12f@users.noreply.github.com>
+From: "b12f" <github@benjaminbaedorf.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] forgejo-runner: allow uuid to be null
-Date: Tue, 15 Dec 2026 22:55:01 +0000
-Message-ID: <602985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] forgejo-runner: allow uuid to be null
+Date: Tue, 15 Dec 2026 22:55:02 +0000
+Message-ID: <602985.patch.c73082e633d6@nixpkgs.nixlore.dev>
+In-Reply-To: <602985@nixpkgs.nixlore.dev>
+References: <602985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602985/commits/c73082e633d6968eddab0ef811ba3c712e38994e
 X-GitHub-Login: b12f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 This enables automatic runner registration.
 
-The UUID can be written into a file. The path of the file can then be passed to the runner via the `secrets.server.connections.$name.uuid_url` option.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+The UUID will be written into a file. The path of the file can then be passed to the runner via the `secrets.server.connections.$name.uuid_url` option.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602985
-base-commit: 58ac2f0e900fb9d4929b18f4e4c5864aeabeb978
+ .../modules/services/continuous-integration/forgejo-runner.nix  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/continuous-integration/forgejo-runner.nix b/nixos/modules/services/continuous-integration/forgejo-runner.nix
+index 271f7be14c88..715f6a49b295 100644
+--- a/nixos/modules/services/continuous-integration/forgejo-runner.nix
++++ b/nixos/modules/services/continuous-integration/forgejo-runner.nix
+@@ -283,7 +283,7 @@ in
+                                   '';
+                                 };
+                                 uuid = mkOption {
+-                                  type = types.str;
++                                  type = types.nullOr types.str;
+                                   example = "c9e50be9-a7c3-4aee-ba35-624c4ff8c519";
+                                   description = ''
+                                     UUID of this runner.
