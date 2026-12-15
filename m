@@ -1,48 +1,30 @@
 From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ly: 1.5.0 -> 1.5.1
-Date: Tue, 15 Dec 2026 14:38:47 +0000
-Message-ID: <602794.patch.e105e8784728@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ly: platforms.unix -> platforms.linux ++ platforms.bsd
+Date: Tue, 15 Dec 2026 14:38:48 +0000
+Message-ID: <602794.patch.23ed85447f6c@nixpkgs.nixlore.dev>
 In-Reply-To: <602794@nixpkgs.nixlore.dev>
 References: <602794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602794/commits/e105e8784728da0b4e2126bc1125485d6fe3fa35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602794/commits/23ed85447f6ca130661dc829a22a1d84a138609f
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215143847.U6fMPDWuQVxR1ds5Nj0ZHm7t3SGZrCt3Fyuk0ApZ2ug@z>
 
 ---
- pkgs/by-name/ly/ly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ly/ly/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ly/ly/package.nix b/pkgs/by-name/ly/ly/package.nix
-index 40e7103aaee1..2545f38488e9 100644
+index 2545f38488e9..c5f4412215a7 100644
 --- a/pkgs/by-name/ly/ly/package.nix
 +++ b/pkgs/by-name/ly/ly/package.nix
-@@ -16,13 +16,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ly";
--  version = "1.5.0";
-+  version = "1.5.1";
- 
-   src = fetchFromCodeberg {
-     owner = "fairyglade";
-     repo = "ly";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-inrfs8c9ga1IJM1xm6KVxWpp2iubHSGpEM5s5hyJdcE=";
-+    hash = "sha256-14pEoLRmJ7VkvAN3kKytMO6f94cRSTqdJeGJ6yZLQ4c=";
+@@ -73,6 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       zacharyarnaise
+     ];
+-    platforms = lib.platforms.unix;
++    platforms = lib.platforms.linux ++ lib.platforms.bsd;
    };
- 
-   nativeBuildInputs = [
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-   zigDeps = zig.fetchDeps {
-     inherit (finalAttrs) src pname version;
-     fetchAll = true;
--    hash = "sha256-ZaWJuJkQyx5eQlwOVmdz3BCrYddDNmKnP7QVYARSFp8=";
-+    hash = "sha256-c/SG2ant3x7kwE/t5FOd6NZpIY1sp/nXf1ASqfcAo0o=";
-   };
- 
-   postConfigure = ''
+ })
