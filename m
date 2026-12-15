@@ -1,30 +1,34 @@
-From: "varchargvg" <varunsaighanta@gmail.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] nmcli-hotspot: init at 0.1.1
-Date: Tue, 15 Dec 2026 10:59:39 +0000
-Message-ID: <602723.patch.ace8e370c296@nixpkgs.nixlore.dev>
-In-Reply-To: <602723@nixpkgs.nixlore.dev>
-References: <602723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nmcli-hotspot: init at 0.1.1
+Date: Tue, 15 Dec 2026 13:06:49 +0000
+Message-ID: <602723.rc4929857832@nixpkgs.nixlore.dev>
+In-Reply-To: <602723.patch.ace8e370c296@nixpkgs.nixlore.dev>
+References: <602723@nixpkgs.nixlore.dev> <602723.patch.ace8e370c296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602723/commits/ace8e370c296da45fb8a7db960387d182e8d081b
-X-GitHub-Login: varchargvg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602723#discussion_r4929857832
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215130649.J65496Mw8NZy2Nv_lq8dL4_BMxhOsryvXp7dqGS8rb8@z>
 
----
- pkgs/by-name/nm/nmcli-hotspot/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/nm/nmcli-hotspot/package.nix b/pkgs/by-name/nm/nmcli-hotspot/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  iw,
+> +  iproute2,
+> +  networkmanager,
+> +  iptables,
+> +  procps,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
 
-diff --git a/pkgs/by-name/nm/nmcli-hotspot/package.nix b/pkgs/by-name/nm/nmcli-hotspot/package.nix
-index 6901cb0a4d0f..5a384371e925 100644
---- a/pkgs/by-name/nm/nmcli-hotspot/package.nix
-+++ b/pkgs/by-name/nm/nmcli-hotspot/package.nix
-@@ -11,6 +11,7 @@
-   procps,
- }:
- 
-+
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nmcli-hotspot";
-   version = "0.1.1";
+suggestion: please add `strictDeps = true;` and `__structuredAttrs = true;` to the derivation, see [NPV-164](https://github.com/NixOS/nixpkgs-vet/wiki/NPV-164) and [NPV-166](https://github.com/NixOS/nixpkgs-vet/wiki/NPV-166) for new packages.
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+  strictDeps = true;
+  __structuredAttrs = true;
+```
