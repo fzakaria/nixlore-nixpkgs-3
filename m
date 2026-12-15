@@ -1,43 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ocrmypdf: 17.14.2 -> 17.15.1
-Date: Tue, 15 Dec 2026 00:08:50 +0000
-Message-ID: <602577.patch.2c37796b59c8@nixpkgs.nixlore.dev>
-In-Reply-To: <602577@nixpkgs.nixlore.dev>
-References: <602577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] tesseract5: 5.5.4 -> 5.5.5
+Date: Tue, 15 Dec 2026 00:09:43 +0000
+Message-ID: <602578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602577/commits/2c37796b59c8ec5a4ab1740467fcd22482b37389
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602578
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ocrmypdf/OCRmyPDF/compare/v17.14.2...v17.15.1
+Bot-based backport to `release-26.05`, triggered by a label in #594586.
 
-Changelog: https://github.com/ocrmypdf/OCRmyPDF/blob/v17.15.1/docs/releasenotes/version17.md
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/development/python-modules/ocrmypdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
-index 13667c627803..bef18ca228d1 100644
---- a/pkgs/development/python-modules/ocrmypdf/default.nix
-+++ b/pkgs/development/python-modules/ocrmypdf/default.nix
-@@ -39,7 +39,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ocrmypdf";
--  version = "17.14.2";
-+  version = "17.15.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -52,7 +52,7 @@ buildPythonPackage (finalAttrs: {
-     postFetch = ''
-       rm "$out/.git_archival.txt"
-     '';
--    hash = "sha256-5HGkwF98L7TnFP2WjJfowD4BCttMnBhCEjXWInbQwjU=";
-+    hash = "sha256-B2S8ZhECLowjdvXo+a/9buuc2kS5Hu1pJi9IWEE+NG4=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/602578
+base-commit: 3ccbf3e4b15cdf7bbb764eb211fe8d9e7545cdfc
