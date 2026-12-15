@@ -1,20 +1,19 @@
-From: "vacy" <vacy@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/changedetection-io: use ghcr.io/browserless/chromium (v2)
-Date: Tue, 15 Dec 2026 15:52:31 +0000
-Message-ID: <587027.c7740888075@nixpkgs.nixlore.dev>
-In-Reply-To: <587027@nixpkgs.nixlore.dev>
-References: <587027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-cts: 1.4.7.1 -> 1.4.7.2
+Date: Tue, 15 Dec 2026 15:52:56 +0000
+Message-ID: <601809.r6354782603@nixpkgs.nixlore.dev>
+In-Reply-To: <601809@nixpkgs.nixlore.dev>
+References: <601809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587027#issuecomment-7740888075
-X-GitHub-Login: vacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601809#pullrequestreview-6354782603
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello there,
-can the merge conflict be fixed without creating a new PR?
-The issue is kinda security relevant since the browser image has not been updated in 3yrs.
+Approved.
 
-https://github.com/user-attachments/assets/535eca60-dee9-4f74-bbb8-df814ba38151
-https://hub.docker.com/r/browserless/chrome
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
