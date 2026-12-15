@@ -1,50 +1,33 @@
 From: "Solomon Victorino" <git@solomonvictorino.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] leancrypto: fix status JSON and cert generator tests
-Date: Tue, 15 Dec 2026 03:20:44 +0000
-Message-ID: <602622.patch.bc3331258e2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] leancrypto: use TMPDIR removal fix from upstream
+Date: Tue, 15 Dec 2026 03:20:45 +0000
+Message-ID: <602622.patch.67d0dab97d71@nixpkgs.nixlore.dev>
 In-Reply-To: <602622@nixpkgs.nixlore.dev>
 References: <602622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602622/commits/bc3331258e2c8444493fe2d03f46788b0313dcaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602622/commits/67d0dab97d712015d66be8eeda2c75a27d796d9c
 X-GitHub-Login: sgvictorino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215032044.mjOtGSGTLy-RjUE19VsL6QfPE4lBdlpV9PK-AHaYMPA@z>
 
-- `status_tester_json.sh`:
-    - override `TMPDIR` so exit cleanup doesn't delete the build dir
-    - call `$JQ` instead of relying on `PATH`
-    - replace `/usr/bin/jq` in `JQ`
-- replace `/usr/bin/openssl` in cert gen tests so they aren't skipped
 ---
- ...fix-status_tester_json-tmpdir-and-jq.patch | 24 +++++++++++++++++++
- pkgs/by-name/le/leancrypto/package.nix        |  6 +++++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/le/leancrypto/fix-status_tester_json-tmpdir-and-jq.patch
+ .../fix-status_tester_json-jq.patch           | 11 +++++++++
+ ...fix-status_tester_json-tmpdir-and-jq.patch | 24 -------------------
+ pkgs/by-name/le/leancrypto/package.nix        |  7 +++++-
+ 3 files changed, 17 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/by-name/le/leancrypto/fix-status_tester_json-jq.patch
+ delete mode 100644 pkgs/by-name/le/leancrypto/fix-status_tester_json-tmpdir-and-jq.patch
 
-diff --git a/pkgs/by-name/le/leancrypto/fix-status_tester_json-tmpdir-and-jq.patch b/pkgs/by-name/le/leancrypto/fix-status_tester_json-tmpdir-and-jq.patch
+diff --git a/pkgs/by-name/le/leancrypto/fix-status_tester_json-jq.patch b/pkgs/by-name/le/leancrypto/fix-status_tester_json-jq.patch
 new file mode 100644
-index 000000000000..a83d7eccd695
+index 000000000000..3440871a7862
 --- /dev/null
-+++ b/pkgs/by-name/le/leancrypto/fix-status_tester_json-tmpdir-and-jq.patch
-@@ -0,0 +1,24 @@
++++ b/pkgs/by-name/le/leancrypto/fix-status_tester_json-jq.patch
+@@ -0,0 +1,11 @@
 +--- a/internal/tests/status_tester_json.sh
 ++++ b/internal/tests/status_tester_json.sh
-+@@ -28,9 +28,12 @@ then
-+ 	exit 77
-+ fi
-+ 
-++TMPDIR="./tmp.$$.$RANDOM"
-++
-+ global_failure_count=0
-+ 
-+ trap "rm -rf $TMPDIR" 0 1 2 3 15
-++mkdir $TMPDIR
-+ 
-+ color()
-+ {
 +@@ -89,7 +92,7 @@ report_result() {
 + }
 + 
@@ -54,34 +37,51 @@ index 000000000000..a83d7eccd695
 + 	if [ $? -ne 0 ]
 + 	then
 + 		echo_fail "Parsing JSON status was unsuccessful"
+diff --git a/pkgs/by-name/le/leancrypto/fix-status_tester_json-tmpdir-and-jq.patch b/pkgs/by-name/le/leancrypto/fix-status_tester_json-tmpdir-and-jq.patch
+deleted file mode 100644
+index a83d7eccd695..000000000000
+--- a/pkgs/by-name/le/leancrypto/fix-status_tester_json-tmpdir-and-jq.patch
++++ /dev/null
+@@ -1,24 +0,0 @@
+---- a/internal/tests/status_tester_json.sh
+-+++ b/internal/tests/status_tester_json.sh
+-@@ -28,9 +28,12 @@ then
+- 	exit 77
+- fi
+- 
+-+TMPDIR="./tmp.$$.$RANDOM"
+-+
+- global_failure_count=0
+- 
+- trap "rm -rf $TMPDIR" 0 1 2 3 15
+-+mkdir $TMPDIR
+- 
+- color()
+- {
+-@@ -89,7 +92,7 @@ report_result() {
+- }
+- 
+- test_json() {
+--	$TESTER | jq ".version"
+-+	$TESTER | $JQ ".version"
+- 	if [ $? -ne 0 ]
+- 	then
+- 		echo_fail "Parsing JSON status was unsuccessful"
 diff --git a/pkgs/by-name/le/leancrypto/package.nix b/pkgs/by-name/le/leancrypto/package.nix
-index 420db118f687..04e2703ce3e0 100644
+index 04e2703ce3e0..2706c9c9f38d 100644
 --- a/pkgs/by-name/le/leancrypto/package.nix
 +++ b/pkgs/by-name/le/leancrypto/package.nix
-@@ -6,6 +6,8 @@
-   meson,
-   ninja,
-   doxygen,
-+  jq,
-+  openssl,
-   # cert generators depend on GPL-2.0-only code, which conflicts with Apache
-   withCertGenerators ? false,
- }:
-@@ -27,6 +29,7 @@ stdenv.mkDerivation rec {
+@@ -29,7 +29,12 @@ stdenv.mkDerivation rec {
        url = "https://github.com/smuellerDD/leancrypto/commit/5daff8c2cc76c5a032ac8508a34aedaaac29f59e.diff";
        hash = "sha256-UDrfibrnN/PpYpH0a9OjF/mhoutuay2cCjWnetGWSbU=";
      })
-+    ./fix-status_tester_json-tmpdir-and-jq.patch
+-    ./fix-status_tester_json-tmpdir-and-jq.patch
++    # Fix status_tester_json.sh removing TMPDIR on exit
++    (fetchpatch {
++      url = "https://github.com/smuellerDD/leancrypto/commit/8ebd3f57d20f420285121b39cd97ef958c9a72fa.diff";
++      hash = "sha256-gsEdGpCRtscUeNSU/AkcaHpiZPczvN+9mBjbmee1qmg=";
++    })
++    ./fix-status_tester_json-jq.patch
    ];
  
    outputs = [
-@@ -37,6 +40,9 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     patchShebangs addon/*.sh apps/tests/*.sh
- 
-+    substituteInPlace internal/tests/status_tester_json.sh --replace-fail /usr/bin/jq "${lib.getExe jq}"
-+    substituteInPlace apps/tests/csr_tester.sh apps/tests/siggen_tester.sh --replace-fail /usr/bin/openssl "${lib.getExe openssl}"
-+
-     # remove GPLv2 code that shouldn't be used for userspace builds
-     # https://github.com/smuellerDD/leancrypto/blob/8920e81b57504bf7504238bcb148f4abc12ae39b/LICENSE
-     rm internal/api/errno_private.h internal/api/errno_private-base.h
