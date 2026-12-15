@@ -1,30 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aaravrav" <aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ly: 1.5.0 -> 1.5.1
-Date: Tue, 15 Dec 2026 19:04:09 +0000
-Message-ID: <602794.c7746480493@nixpkgs.nixlore.dev>
-In-Reply-To: <602794@nixpkgs.nixlore.dev>
-References: <602794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brokkr-flash: init at 2.5.0
+Date: Tue, 15 Dec 2026 18:51:50 +0000
+Message-ID: <557450.rc4934955656@nixpkgs.nixlore.dev>
+In-Reply-To: <557450.patch.420cc32e3a54@nixpkgs.nixlore.dev>
+References: <557450@nixpkgs.nixlore.dev> <557450.patch.420cc32e3a54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602794#issuecomment-7746480493
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557450#discussion_r4934955656
+X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zacharyarnaise wants to merge this PR.
+> diff --git a/pkgs/by-name/br/brokkr-flash/package.nix b/pkgs/by-name/br/brokkr-flash/package.nix
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: zacharyarnaise is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: zacharyarnaise is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+```suggestion
+  buildInputs = [
+    fmt_11
+    (spdlog.override { fmt = fmt_11; })
+```
+Let's share `fmt_11` for both Brokkr and `spdlog`
