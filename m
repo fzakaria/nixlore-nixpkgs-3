@@ -1,57 +1,43 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin.xcode: add 27.3
-Date: Tue, 15 Dec 2026 15:59:40 +0000
-Message-ID: <602829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin.xcode: add 27.3
+Date: Tue, 15 Dec 2026 15:59:41 +0000
+Message-ID: <602829.patch.9317f4b6f629@nixpkgs.nixlore.dev>
+In-Reply-To: <602829@nixpkgs.nixlore.dev>
+References: <602829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602829/commits/9317f4b6f62945489b1a05582747eaa81e61d5d7
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```console
-$ NIXPKGS_ALLOW_UNFREE=1 nix-build -A darwin.xcode_27_3
-/nix/store/1knj8xlqgj9fm1wjxaf4x9nhw2qdp3f5-Xcode.app
-```
-https://github.com/user-attachments/assets/0f1f5783-8a60-4894-9b96-50c26ed59c93
-
-https://github.com/user-attachments/assets/698387d4-b1c1-488f-a398-5c8fb8bf8252
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602829
-base-commit: 7cd98d60280a662ac98d0130c99fce38d04b3ecc
+ pkgs/os-specific/darwin/xcode/default.nix | 1 +
+ pkgs/top-level/darwin-packages.nix        | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/pkgs/os-specific/darwin/xcode/default.nix b/pkgs/os-specific/darwin/xcode/default.nix
+index e137c058134b..ff0b3c697c23 100644
+--- a/pkgs/os-specific/darwin/xcode/default.nix
++++ b/pkgs/os-specific/darwin/xcode/default.nix
+@@ -138,6 +138,7 @@ lib.makeExtensible (self: {
+   xcode_27 = requireXcode "27" "sha256-k0YuMjPbP5Adnnx6KhQXGRi8kRLPpXJN+EUxpqYHwOE=";
+   xcode_27_1 = requireXcode "27.1" "sha256-u+/q95LSsKNpUU+CxEi6+EwO6r/dCCXHbxRUOUnIfb4=";
+   xcode_27_2 = requireXcode "27.2" "sha256-zs5OMdddog5+11qHlkkDMC7liJ4qllxmF4qiVy4zdf8=";
++  xcode_27_3 = requireXcode "27.3" "sha256-Ex7jDGJNItzzT5qcP0CjFV10LEM+Xi8T5Mc49MJpRzk=";
+   xcode =
+     self."xcode_${
+       lib.replaceStrings [ "." ] [ "_" ] (
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index 4a129f499800..5c7379fdc919 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -146,6 +146,7 @@ makeScopeWithSplicing' {
+         xcode_27
+         xcode_27_1
+         xcode_27_2
++        xcode_27_3
+         xcode
+         requireXcode
+         ;
