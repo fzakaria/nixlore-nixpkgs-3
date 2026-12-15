@@ -1,37 +1,43 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zitadel: 2.71.7 -> 4.22.0
-Date: Mon, 14 Dec 2026 23:21:05 +0000
-Message-ID: <602551.c7717260166@nixpkgs.nixlore.dev>
-In-Reply-To: <602551@nixpkgs.nixlore.dev>
-References: <602551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpunit: 13.5.1 -> 13.5.2
+Date: Tue, 15 Dec 2026 13:33:07 +0000
+Message-ID: <602773.patch.1f48349d5df6@nixpkgs.nixlore.dev>
+In-Reply-To: <602773@nixpkgs.nixlore.dev>
+References: <602773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602551#issuecomment-7717260166
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602773/commits/1f48349d5df624940b6f09557f11e0eeabde814a
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214232105.4deEsBfqueGdXXBaJn7g6OKITVKOqPQ3fSiy1-8j2k0@z>
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 602551`
-Commit: `70e19bb0235fa97b8e0bd692d35f74ef57291977`
+Message-ID: <20261215133307.qsSo9KvT9DStGR7C6jH2IUwVNHZOnml-FPtoEnp-2_4@z>
 
 ---
-### `x86_64-linux`
+ pkgs/by-name/ph/phpunit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  ✅ 1 package built:
-
-- zitadel
-
----
-
-Assisted by Claude Code (Claude Opus 5.5).
+diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
+index b1af935c0d1e..5601f89208ee 100644
+--- a/pkgs/by-name/ph/phpunit/package.nix
++++ b/pkgs/by-name/ph/phpunit/package.nix
+@@ -8,16 +8,16 @@
+ 
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "phpunit";
+-  version = "13.5.1";
++  version = "13.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "sebastianbergmann";
+     repo = "phpunit";
+     tag = finalAttrs.version;
+-    hash = "sha256-Ehm8dl76b74kycG2CqhknNpfuv0jvcQs0Nca3B3ehzc=";
++    hash = "sha256-0xQXW2RohdFMniwx3ewcQ5Tm/vlvOWB+9HsrE4buo4Q=";
+   };
+ 
+-  vendorHash = "sha256-QBFP8yYCyDM6fLo1q3/y7+IOy/tYIKSVVF+veOzsQhE=";
++  vendorHash = "sha256-KmOGmtKyjK0CWUV4dDAMqxlcu2KMY0UGmrMtw1Skhj8=";
+ 
+   passthru = {
+     updateScript = nix-update-script { };
