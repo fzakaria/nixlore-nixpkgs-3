@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] xlife: 6.7.5 -> 6.7.6
-Date: Tue, 15 Dec 2026 02:52:40 +0000
-Message-ID: <602615.patch.1931a40b15a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] xlife: fall back to the fixed font
+Date: Tue, 15 Dec 2026 02:52:41 +0000
+Message-ID: <602615.patch.27ad7d7a1d3e@nixpkgs.nixlore.dev>
 In-Reply-To: <602615@nixpkgs.nixlore.dev>
 References: <602615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602615/commits/1931a40b15a8e8833b5d7cc3f16082b60807716e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602615/commits/27ad7d7a1d3e4933da8b82cee32d4087a1e0fbc3
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,98 +14,96 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/xl/xlife/package.nix | 58 +++++++++++++++++++++++++------
- 1 file changed, 48 insertions(+), 10 deletions(-)
+ .../xl/xlife/fallback-to-fixed-font.patch     | 66 +++++++++++++++++++
+ pkgs/by-name/xl/xlife/package.nix             |  5 ++
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/xl/xlife/fallback-to-fixed-font.patch
 
+diff --git a/pkgs/by-name/xl/xlife/fallback-to-fixed-font.patch b/pkgs/by-name/xl/xlife/fallback-to-fixed-font.patch
+new file mode 100644
+index 000000000000..fc2bf2b30831
+--- /dev/null
++++ b/pkgs/by-name/xl/xlife/fallback-to-fixed-font.patch
+@@ -0,0 +1,66 @@
++Fall back to the X server's built-in "fixed" font when 9x15 and courier are
++missing (Xwayland and Xvfb have no core fonts by default), and take the text
++metrics from the font that was loaded.
++
++--- a/defs.h
+++++ b/defs.h
++@@ -43,13 +43,18 @@
++ /*#define SMALLFONT*/
++ #ifndef SMALLFONT
++ #define NORMALFONT "9x15"
++-#define FONTHEIGHT 15
++-#define FONTWIDTH 9
+++#define NORMALFONTHEIGHT 15
+++#define NORMALFONTWIDTH 9
++ #else
++ #define NORMALFONT "8x13"
++-#define FONTHEIGHT 13
++-#define FONTWIDTH 8
+++#define NORMALFONTHEIGHT 13
+++#define NORMALFONTWIDTH 8
++ #endif
+++
+++/* size of the main font that was loaded */
+++#define FONTHEIGHT fontheight
+++#define FONTWIDTH fontwidth
+++extern int fontheight, fontwidth;
++ 
++ #ifndef VFREQ
++ #define VFREQ 0
++--- a/data.c
+++++ b/data.c
++@@ -60,6 +60,7 @@
++ unsigned long fcolor, bcolor;
++ XEvent event;
++ XFontStruct *nfont, *cfont;
+++int fontheight = NORMALFONTHEIGHT, fontwidth = NORMALFONTWIDTH;
++ GC ntextgc, itextgc, cellgc[MAXCOLORS], xorgc, invgc;
++ KeySym ks;
++ 
++--- a/main.c
+++++ b/main.c
++@@ -1067,10 +1067,12 @@
++    XFontStruct *f;
++    char fontspec[80];
++    if (f = XLoadQueryFont(disp, NORMALFONT)) return f;
++-   sprintf(fontspec, "-*-courier-medium-r-*--%d-*-*-*-*-*-*-*", FONTHEIGHT);
+++   sprintf(fontspec, "-*-courier-medium-r-*--%d-*-*-*-*-*-*-*", NORMALFONTHEIGHT);
++    if (f = XLoadQueryFont(disp, fontspec)) return f;
++-   sprintf(fontspec, "-*-courier-*-r-*--%d-*-*-*-*-*-*-*", FONTHEIGHT);
+++   sprintf(fontspec, "-*-courier-*-r-*--%d-*-*-*-*-*-*-*", NORMALFONTHEIGHT);
++    if (f = XLoadQueryFont(disp, fontspec)) return f;
+++   /* built into every X server */
+++   if (f = XLoadQueryFont(disp, "fixed")) return f;
++    return 0;
++ }
++ 
++@@ -1261,6 +1263,9 @@
++     xorgc = XCreateGC(disp, mainw, GCForeground | GCFunction, &xgcv);
++     if (!(nfont = selectmainfont()))
++        fatal("Can't load font\n");
+++    fontwidth = nfont->max_bounds.width;
+++    fontheight = nfont->ascent + nfont->descent;
+++    inputlength = maxwidth/FONTWIDTH;
++     XSetFont(disp, ntextgc, nfont->fid);
++     XSetFont(disp, itextgc, nfont->fid);
++     XSetFont(disp, cellgc[LOADW_BG], nfont->fid);
 diff --git a/pkgs/by-name/xl/xlife/package.nix b/pkgs/by-name/xl/xlife/package.nix
-index 40fc03671927..b2d88068415c 100644
+index b2d88068415c..aef36c276bfc 100644
 --- a/pkgs/by-name/xl/xlife/package.nix
 +++ b/pkgs/by-name/xl/xlife/package.nix
-@@ -1,39 +1,77 @@
- {
-   lib,
-   stdenv,
--  fetchsvn,
-+  fetchurl,
-   libx11,
-   imake,
-   gccmakedep,
-+  gawk,
-+  installShellFiles,
-+  directoryListingUpdater,
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "xlife";
--  version = "6.7.5";
-+  version = "6.7.6";
- 
--  src = fetchsvn {
--    url = "https://svn.code.sf.net/p/xlife-cal/xlife/trunk";
--    rev = "365";
--    sha256 = "1gadlcp32s179kd7ypxr8cymd6s060p6z4c2vnx94i8bmiw3nn8h";
-+  src = fetchurl {
-+    url = "http://litwr2.atspace.eu/xlife/xlife-${finalAttrs.version}.tar.bz2";
-+    hash = "sha256-qdQqJEG7Kw+C9Sna6skYLujLbymkB0jS7qeRrFfdCeE=";
-   };
- 
-+  sourceRoot = "xlife-6.7";
-+
-+  # The tarball holds the 6.7 sources and one patch per later release
-+  prePatch = ''
-+    patch -p1 < ../xlife6.7to6.7.1.patch
-+    patch -p1 < ../xlife6.7.1to6.7.2.patch
-+    patch -p1 < ../xlife6.7.2to6.7.3.patch
-+    patch -p1 < ../xlife6.7.3to6.7.4.patch
-+    patch -p1 < ../xlife6.7.4to6.7.5.patch
-+    patch -p1 < ../xlife6.7.5to6.7.6.patch
-+  '';
-+
-+  postPatch = ''
-+    substituteInPlace Imakefile \
-+      --replace-fail /usr/share/xlife $out/share/xlife
-+    substituteInPlace table2r \
-+      --replace-fail GAWKPATH ${lib.getExe gawk}
-+  '';
-+
-   nativeBuildInputs = [
-     imake
-     gccmakedep
-+    installShellFiles
-   ];
-   buildInputs = [ libx11 ];
- 
-   hardeningDisable = [ "format" ];
-+  # Old C with gnu89 inline semantics (fb_ins)
-+  env.NIX_CFLAGS_COMPILE = "-std=gnu89";
-+
-   installPhase = ''
--    install -Dm755 xlife -t $out/bin
--    install -Dm755 lifeconv -t $out/bin
-+    runHook preInstall
-+
-+    install -Dm755 xlife gen-multirules table2r -t $out/bin
-+    ln -s xlife $out/bin/lifeconv
-+    installManPage --name xlife.6 xlife.man
-+    ln -s xlife.6 $out/share/man/man6/lifeconv.6
-+    mkdir -p $out/share/xlife
-+    cp -R patterns $out/share/xlife
-+
-+    runHook postInstall
+@@ -31,6 +31,11 @@ stdenv.mkDerivation (finalAttrs: {
+     patch -p1 < ../xlife6.7.5to6.7.6.patch
    '';
  
-+  passthru.updateScript = directoryListingUpdater {
-+    url = "http://litwr2.atspace.eu/xlife.php";
-+  };
++  patches = [
++    # Xwayland has no core fonts by default
++    ./fallback-to-fixed-font.patch
++  ];
 +
-   meta = {
-     homepage = "http://litwr2.atspace.eu/xlife.php";
-     description = "Conway's Game of Life and other cellular automata, for X";
-     license = lib.licenses.hpndSellVariant;
-     maintainers = with lib.maintainers; [ djanatyn ];
-+    mainProgram = "xlife";
-     broken = stdenv.hostPlatform.isDarwin;
-   };
--}
-+})
+   postPatch = ''
+     substituteInPlace Imakefile \
+       --replace-fail /usr/share/xlife $out/share/xlife
