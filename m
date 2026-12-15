@@ -1,15 +1,17 @@
-From: "lucasbclarke" <lucasbclarke@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: add blender-nvim, nui-components-nvim and nvim-dap-repl-highlights
+Subject: Re: [PATCH 0/1] python3Packages.spacy: 3.8.20 -> 3.8.21
 Date: Tue, 15 Dec 2026 19:16:22 +0000
-Message-ID: <600468.closed.1797362182@nixpkgs.nixlore.dev>
-In-Reply-To: <600468@nixpkgs.nixlore.dev>
-References: <600468@nixpkgs.nixlore.dev>
+Message-ID: <602618.r6358392230@nixpkgs.nixlore.dev>
+In-Reply-To: <602618@nixpkgs.nixlore.dev>
+References: <602618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468
-X-GitHub-Login: lucasbclarke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602618#pullrequestreview-6358392230
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
