@@ -1,76 +1,54 @@
-From: "Esteve Fernandez" <esteve@apache.org>
+From: "icewind1991" <icewind1991@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] knotless-claude-review: init at 0.20.0
-Date: Tue, 15 Dec 2026 14:52:50 +0000
-Message-ID: <602799.patch.dc913e6d9fc6@nixpkgs.nixlore.dev>
-In-Reply-To: <602799@nixpkgs.nixlore.dev>
-References: <602799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nextcloud-notify_push: update to 1.5.2, don't bundle certificates
+Date: Tue, 15 Dec 2026 14:53:00 +0000
+Message-ID: <602800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602799/commits/dc913e6d9fc6e946c0bde436ef87113563473b63
-X-GitHub-Login: esteve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602800
+X-GitHub-Login: icewind1991
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../kn/knotless-claude-review/package.nix     | 51 +++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/kn/knotless-claude-review/package.nix
+- **nextcloud-notify_push: 1.4.2 -> 1.5.1**
+- **nextcloud-notify_push: don't bundle ca certificates into binary**
 
-diff --git a/pkgs/by-name/kn/knotless-claude-review/package.nix b/pkgs/by-name/kn/knotless-claude-review/package.nix
-new file mode 100644
-index 000000000000..e8ff7fb11d18
---- /dev/null
-+++ b/pkgs/by-name/kn/knotless-claude-review/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  knotless,
-+  makeBinaryWrapper,
-+  nodejs,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "knotless-claude-review";
-+  inherit (knotless) version src;
-+
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+  ];
-+
-+  buildInputs = [
-+    nodejs
-+  ];
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  # As upstream's deploy/build-client.sh ships it, with the knotless-mcp
-+  # it reads pulls through from the same release
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 crates/knotless-agent/claude-review $out/libexec/knotless-claude-review
-+    patchShebangs --host $out/libexec/knotless-claude-review
-+    makeWrapper $out/libexec/knotless-claude-review $out/bin/knotless-claude-review \
-+      --set-default KNOTLESS_MCP ${lib.getExe' knotless "knotless-mcp"}
-+
-+    runHook postInstall
-+  '';
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  meta = {
-+    description = "Review knotless pulls with Claude Code, for knotless-agent";
-+    longDescription = ''
-+      The command `knotless-agent review --command knotless-claude-review`
-+      runs to review a pull with Claude Code. It needs `claude` on PATH, or
-+      named by the CLAUDE environment variable.
-+    '';
-+    inherit (knotless.meta) homepage changelog license;
-+    maintainers = [ lib.maintainers.esteve ];
-+    mainProgram = "knotless-claude-review";
-+  };
-+})
+Update notify_push and disable the, now optional, bundling of ca certificates (https://github.com/NixOS/nixpkgs/issues/576544).
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602800
+base-commit: 6a59296c1cf00f803614f5562e958f280d9d1811
