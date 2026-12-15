@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge staging-next into staging
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.8b945a722f8a@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.certbot: 5.10.0 -> 5.12.0
+Date: Tue, 15 Dec 2026 23:22:21 +0000
+Message-ID: <602991.merged.1797376941@nixpkgs.nixlore.dev>
+In-Reply-To: <602991@nixpkgs.nixlore.dev>
+References: <602991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/8b945a722f8a5231d5e2fbbd0eeb81aea1559dfe
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602991
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8b945a722f8a5231d5e2fbbd0eeb81aea1559dfe is a merge and has no patch of its own.]
+Merged into staging-next as 85d1981cea6345fecde66a3ba3f6fea1377437e7.
