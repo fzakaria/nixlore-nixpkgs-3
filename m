@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "amz-x" <amz-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valeStyles.google: 0.7.2 -> 0.8.0
-Date: Tue, 15 Dec 2026 07:32:25 +0000
-Message-ID: <602432.merged.1797319945@nixpkgs.nixlore.dev>
-In-Reply-To: <602432@nixpkgs.nixlore.dev>
-References: <602432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.11] pantheon.xdg-desktop-portal-pantheon: 8.2.0-unstable-2026-06-04 -> 8.3.0
+Date: Tue, 15 Dec 2026 07:34:25 +0000
+Message-ID: <602359.r6346443843@nixpkgs.nixlore.dev>
+In-Reply-To: <602359@nixpkgs.nixlore.dev>
+References: <602359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602432
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602359#pullrequestreview-6346443843
+X-GitHub-Login: amz-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f2a3c631bbc45e343b3a545da047df7f8337ea0.
+Approved.
+
+Reviewed-by: amz-x <amz-x@users.noreply.github.com>
