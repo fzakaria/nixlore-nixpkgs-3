@@ -1,17 +1,15 @@
-From: "MisterKartoffel" <MisterKartoffel@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: swayfx-unrapped
-Date: Tue, 15 Dec 2026 14:42:55 +0000
-Message-ID: <602751.c7738734530@nixpkgs.nixlore.dev>
-In-Reply-To: <602751@nixpkgs.nixlore.dev>
-References: <602751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcre2: 10.49 -> 10.50
+Date: Tue, 15 Dec 2026 14:43:13 +0000
+Message-ID: <602740.c7738743520@nixpkgs.nixlore.dev>
+In-Reply-To: <602740@nixpkgs.nixlore.dev>
+References: <602740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602751#issuecomment-7738734530
-X-GitHub-Login: MisterKartoffel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602740#issuecomment-7738743520
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it was fixed for `swayfx-unwrapped` in [634ef3a](https://github.com/NixOS/nixpkgs/commit/634ef3af2c3c0ea527e2a849ff8c695f8c732ad1).
-
-That fix is for `sway-unwrapped`, different package. `swayfx-unwrapped` may need the same patch, which is a bit of work duplication, but hey.
+marking for backport. the breakage / change to api contract seems minor and we'd rather take the upstream security fixes than riskily backport them.
