@@ -1,31 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-12
-Date: Sat, 12 Dec 2026 15:19:12 +0000
-Message-ID: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-discovery: undo rebuild on Linux
+Date: Tue, 15 Dec 2026 00:18:53 +0000
+Message-ID: <602582.r6342075713@nixpkgs.nixlore.dev>
+In-Reply-To: <602582@nixpkgs.nixlore.dev>
+References: <602582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602582#pullrequestreview-6342075713
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151912.m8f1-M5XjNg6Ss5TW82fLy3yf03C07XXdG3-aPk1UnU@z>
 
-##### Helpful links
+Approved.
 
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
-
-##### Important breakages
-_nothing so far :-)_
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/601400
-base-commit: ea42f10956ba002c69be386419ffda7346b44e68
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
