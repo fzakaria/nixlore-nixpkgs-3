@@ -1,29 +1,26 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wlroots_0_20: 0.20.2 -> 0.20.3
-Date: Tue, 15 Dec 2026 10:37:07 +0000
-Message-ID: <602720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zram-generator: Remove systemd bound in pkgs
+Date: Tue, 15 Dec 2026 12:04:39 +0000
+Message-ID: <602744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602720
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602744
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215103707.0U0bHsHyUb_8tBSQfE_57mG8fcAUu_Nzih-Ld4SjNJ8@z>
-
-Changes: https://gitlab.freedesktop.org/wlroots/wlroots/-/tags/0.20.3
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -48,5 +45,5 @@ Changes: https://gitlab.freedesktop.org/wlroots/wlroots/-/tags/0.20.3
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602720
-base-commit: 077cce9178b7286dfa8b5411429fab6b428b86bc
+GitHub: https://github.com/NixOS/nixpkgs/pull/602744
+base-commit: 0e38b80e89954d74990f056730ca713b6d95cdd6
