@@ -1,17 +1,15 @@
-From: "appsforartists" <appsforartists@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gitlab: 19.5.10 -> 19.6.4
-Date: Tue, 15 Dec 2026 22:01:34 +0000
-Message-ID: <602647.c7751277666@nixpkgs.nixlore.dev>
-In-Reply-To: <602647@nixpkgs.nixlore.dev>
-References: <602647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] Firefox: 162.0 -> 162.0.1
+Date: Tue, 15 Dec 2026 22:02:10 +0000
+Message-ID: <602909.merged.1797372130@nixpkgs.nixlore.dev>
+In-Reply-To: <602909@nixpkgs.nixlore.dev>
+References: <602909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602647#issuecomment-7751277666
-X-GitHub-Login: appsforartists
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602909
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-build nixosTests.gitlab.gitlab` should pass now.
-
-`gitlab-assets` migrated to from Webpack to rspack (a Rust rewrite that goes faster).
+Merged into release-26.11 as d591a2dea694f35061d0058eddf0036abe26ee92.
