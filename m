@@ -1,51 +1,32 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kanidm_1_12: 1.12.3 -> 1.12.4
-Date: Tue, 15 Dec 2026 07:38:46 +0000
-Message-ID: <602666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kanidm_1_12: 1.12.3 -> 1.12.4
+Date: Tue, 15 Dec 2026 07:38:47 +0000
+Message-ID: <602666.patch.6906949fbeae@nixpkgs.nixlore.dev>
+In-Reply-To: <602666@nixpkgs.nixlore.dev>
+References: <602666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602666/commits/6906949fbeaee1f10cbd69fa54ead8f842c1fbb1
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/kanidm/kanidm/releases/tag/v1.12.4
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602666
-base-commit: 3f2a3c631bbc45e343b3a545da047df7f8337ea0
+ pkgs/servers/kanidm/1_12.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/kanidm/1_12.nix b/pkgs/servers/kanidm/1_12.nix
+index e7177991712c..0101b92fec6c 100644
+--- a/pkgs/servers/kanidm/1_12.nix
++++ b/pkgs/servers/kanidm/1_12.nix
+@@ -1,5 +1,5 @@
+ import ./generic.nix {
+-  version = "1.12.3";
+-  hash = "sha256-68CsQAeJn5jaujj2o33qNDN5UP6bNQp7NT8uSZO0c4c=";
+-  cargoHash = "sha256-8MbZTfZ9v7ZeYgtiInQJVyvu5Qzwwx+K4SS2BI0UJio=";
++  version = "1.12.4";
++  hash = "sha256-lxy86Y0rke572SxHh/XeShMQ2tOr/qsErKJpvnaBJbE=";
++  cargoHash = "sha256-5V1bAhfvbiyCdkeX5Ct3Fa8fSMYK0OjtLxR7GlrKw58=";
+ }
