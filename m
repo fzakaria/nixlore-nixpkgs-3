@@ -1,62 +1,105 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] excalidraw-cli: 0.2.0 -> 1.4.0
-Date: Tue, 15 Dec 2026 07:41:49 +0000
-Message-ID: <602668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] excalidraw-cli: 0.2.0 -> 1.4.0
+Date: Tue, 15 Dec 2026 07:41:50 +0000
+Message-ID: <602668.patch.47b2953f9139@nixpkgs.nixlore.dev>
+In-Reply-To: <602668@nixpkgs.nixlore.dev>
+References: <602668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602668/commits/47b2953f91397d32281f139f6517987ac512a790
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update `excalidraw-cli`: `0.2.0` -> `1.4.0`
-- Track latest version and commit via npm registry (`gitHead`) instead of GitHub releases (https://github.com/excalidraw/cli/issues/15)
+- Update excalidraw-cli: 0.2.0 -> 1.4.0
+- Track latest version and commit via npm registry (gitHead) instead of
+  GitHub releases (https://github.com/excalidraw/cli/issues/15)
 
 Fix: https://nixpkgs-update-logs.nixos.org/excalidraw-cli/2026-12-13.log
 Diff: https://github.com/excalidraw/cli/compare/v0.2.0...a17ec1f9d1ad16004acd320cf81422f7138a4a36
 
-Local verification on `aarch64-darwin`:
-- `nix-build -A excalidraw-cli`: passed (89/89 active `pnpm test` passed, 2 skipped, `versionCheckHook` passed)
-- `./result/bin/excalidraw --version` / `--help`: printed `1.4.0` and CLI usage
-- `excalidraw-cli.updateScript`: built (`ShellCheck-0.11.0` passed) and exited `0` against `https://registry.npmjs.org/@excalidraw/cli/latest`
-- `nixfmt --check pkgs/by-name/ex/excalidraw-cli/package.nix`: passed
-- `nixpkgs-review wip --no-shell`: built `excalidraw-cli` (1 built, 0 failed)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Crush (copilot/gemini-4-neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602668
-base-commit: 3f2a3c631bbc45e343b3a545da047df7f8337ea0
+ pkgs/by-name/ex/excalidraw-cli/package.nix | 44 +++++++++++++++++++---
+ 1 file changed, 38 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ex/excalidraw-cli/package.nix b/pkgs/by-name/ex/excalidraw-cli/package.nix
+index 6b2e56b5d32f..747678b06905 100644
+--- a/pkgs/by-name/ex/excalidraw-cli/package.nix
++++ b/pkgs/by-name/ex/excalidraw-cli/package.nix
+@@ -10,28 +10,37 @@
+   npmHooks,
+   util-linux,
+   versionCheckHook,
+-  nix-update-script,
++  writeShellApplication,
++  common-updater-scripts,
++  curl,
++  jq,
++  nix-update,
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "excalidraw-cli";
+-  version = "0.2.0";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "excalidraw";
+     repo = "cli";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZZu6xFh0C2GmrnKsBi08vlg9yCjNpetB81pveOKP2pE=";
++    rev = "a17ec1f9d1ad16004acd320cf81422f7138a4a36";
++    hash = "sha256-KedSpL8bxNcynfjSnWpipD82dLgMyH4Vciw1nEogZoE=";
+   };
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+ 
++  postPatch = ''
++    substituteInPlace test/oauth.test.ts \
++      --replace-fail '#!/usr/bin/env node' '#!${lib.getExe nodejs}'
++  '';
++
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_11;
+     fetcherVersion = 4;
+-    hash = "sha256-74UpK2waLl5bAt3SS8vcT/35sDZtRUhR0U9xtF9t9Wc=";
++    hash = "sha256-h0BfcuMe+B95EKdHkb2oBRxZ9GzwDQtXWEwp/G1MoTA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -62,7 +71,30 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = lib.getExe (writeShellApplication {
++    name = "${finalAttrs.pname}-update";
++    runtimeInputs = [
++      common-updater-scripts
++      curl
++      jq
++      nix-update
++    ];
++    text = ''
++      attr="''${UPDATE_NIX_ATTR_PATH:-${finalAttrs.pname}}"
++      current_version="''${UPDATE_NIX_OLD_VERSION:-${finalAttrs.version}}"
++
++      meta="$(curl -fsSL https://registry.npmjs.org/@excalidraw/cli/latest)"
++      latest_version="$(jq -er .version <<< "$meta")"
++      revision="$(jq -er .gitHead <<< "$meta")"
++
++      if [[ "$current_version" == "$latest_version" ]]; then
++        exit 0
++      fi
++
++      update-source-version "$attr" "$latest_version" "${lib.fakeHash}" --rev="$revision"
++      nix-update "$attr" --version=skip
++    '';
++  });
+ 
+   meta = {
+     description = "Manage Excalidraw workspace resources through the public API and render scenes locally as PNG";
