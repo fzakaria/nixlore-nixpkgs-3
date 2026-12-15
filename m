@@ -1,19 +1,17 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] worktrunk: 0.84.0 -> 0.85.1
-Date: Tue, 15 Dec 2026 11:16:22 +0000
-Message-ID: <602612.r6349819269@nixpkgs.nixlore.dev>
-In-Reply-To: <602612@nixpkgs.nixlore.dev>
-References: <602612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pybreaker: fix riscv64-linux build
+Date: Tue, 15 Dec 2026 11:17:26 +0000
+Message-ID: <602640.r6349836582@nixpkgs.nixlore.dev>
+In-Reply-To: <602640@nixpkgs.nixlore.dev>
+References: <602640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602612#pullrequestreview-6349819269
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602640#pullrequestreview-6349836582
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-praise: LGTM
-
-Reviewed-by: DuskyElf <DuskyElf@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
