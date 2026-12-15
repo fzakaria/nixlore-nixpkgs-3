@@ -1,19 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildNimPackage, buildNimSbom: use lib.extendMkDerivation
-Date: Tue, 15 Dec 2026 19:59:09 +0000
-Message-ID: <561257.rc4935893540@nixpkgs.nixlore.dev>
-In-Reply-To: <561257.rc4913549101@nixpkgs.nixlore.dev>
-References: <561257@nixpkgs.nixlore.dev> <561257.rc4913549101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clion,rider: 2026.2.* -> 2026.3.1
+Date: Tue, 15 Dec 2026 19:59:27 +0000
+Message-ID: <593357.c7748010019@nixpkgs.nixlore.dev>
+In-Reply-To: <593357@nixpkgs.nixlore.dev>
+References: <593357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561257#discussion_r4935893540
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593357#issuecomment-7748010019
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-nim-package.nix b/pkgs/build-support/build-nim-package.nix
-
-I second @Guelakais comment https://github.com/NixOS/nixpkgs/pull/561257#pullrequestreview-6351546383
-
-Given the complexity of `buildNim*`'s original implementation, adding test cases before and with this change helps reviewers grasp the behaviours of these build helpers.
+issue in question also isnt in the 2026.3.1 changelog from what i can see, will poke upstream
