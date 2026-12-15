@@ -1,38 +1,32 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aws-lc: 5.16.0 -> 5.18.0
-Date: Sun, 13 Dec 2026 01:29:56 +0000
-Message-ID: <601628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium,chromedriver: 159.0.8154.58 -> 159.0.8154.107
+Date: Tue, 15 Dec 2026 22:56:39 +0000
+Message-ID: <602986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601628
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602986
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213012956.-FGqryHTkeok33Kk0mv09I5xTqqD01xqSCuLtsJm-r4@z>
+Message-ID: <20261215225639.K9UtodnEcYHY0frbmVsWm_9bDqYPr9B0neT0CsoTOys@z>
 
-changelog v5.17.0: https://github.com/aws/aws-lc/releases/tag/v5.17.0
-changelog v5.18.0: https://github.com/aws/aws-lc/releases/tag/v5.18.0
-diff: https://github.com/aws/aws-lc/compare/v5.16.0...v5.18.0
-
-no api breaking changes.
-
-on x86_64-linux, built `aws-lc`, `pkgsStatic.aws-lc`, `pkgsCross.aarch64-multiplatform.aws-lc`,`s2n-tls`, `python3Packages.awscrt`, and `npins`, and all the things seem fine.
-
-also, reordered some of the mkderivation attributes just because it makes *way* more sense to me as the maintainer this way. arguably needless churn, but. it doesn't change anything and makes it nicer for me to stare at this code, so.
+https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
+	  - [ ] chromium
+	  - [x] chromedriver
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -56,5 +50,5 @@ also, reordered some of the mkderivation attributes just because it makes *way* 
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601628
-base-commit: bd9208249bf7abe56cf433cbd0e01daf2c241d12
+GitHub: https://github.com/NixOS/nixpkgs/pull/602986
+base-commit: 26b2f60646e85c8e55824018e9b14b9b94c1d18b
