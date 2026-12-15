@@ -1,23 +1,52 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Andrew Field" <27866671+andrew-field@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chiaki, chiaki-ng: run the wrapped nanopb generator directly
-Date: Tue, 15 Dec 2026 17:24:36 +0000
-Message-ID: <599542.r6356509355@nixpkgs.nixlore.dev>
-In-Reply-To: <599542@nixpkgs.nixlore.dev>
-References: <599542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libodb: 2.5 -> 2.6
+Date: Tue, 15 Dec 2026 17:21:09 +0000
+Message-ID: <602865.patch.eee1f00065de@nixpkgs.nixlore.dev>
+In-Reply-To: <602865@nixpkgs.nixlore.dev>
+References: <602865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599542#pullrequestreview-6356509355
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602865/commits/eee1f00065de4febcbfd9d6b222719b8838cbe14
+X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ pkgs/by-name/li/libodb/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Thanks! Built `chiaki` (aarch64-darwin, x86_64-linux) and `chiaki-ng` (x86_64-linux) from this branch; both generate `takion.pb.{c,h}` with the system nanopb (no bundled `protobuf-nanopb` objects are built), and `nanopb.tests` still pass.
-
-Optional nit: both packages leave `CHIAKI_USE_SYSTEM_NANOPB` at its `AUTO` default. If nanopb ever stops being found, CMake falls back to the bundled copy and the patched command would try to execute the bundled `nanopb_generator.py` directly. Pinning it, e.g. `(lib.cmakeBool "CHIAKI_USE_SYSTEM_NANOPB" true)`, would turn that into a clear configure error instead.
-
-Added `backport release-26.11`, since #599050 would otherwise break both packages on 26.11; the two backports should land together.
-
-Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
+diff --git a/pkgs/by-name/li/libodb/package.nix b/pkgs/by-name/li/libodb/package.nix
+index 90a42db2b0eb..0a699881996c 100644
+--- a/pkgs/by-name/li/libodb/package.nix
++++ b/pkgs/by-name/li/libodb/package.nix
+@@ -8,7 +8,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libodb";
+-  version = "2.5.0";
++  version = "2.6.0";
+ 
+   outputs = [
+     "out"
+@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://pkg.cppget.org/1/stable/odb/libodb-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-cAA4pzxsvq0BESmxUDC3zdP3NRC2h/LEUEgI30IwRBs=";
++    hash = "sha256-2+v3LVCzvCO22vt7JEIlLZ939Lq1Tic91JIgeASOfBo=";
+   };
+ 
+   nativeBuildInputs = [ build2 ];
+@@ -46,7 +46,10 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://www.codesynthesis.com/products/odb/";
+     changelog = "https://git.codesynthesis.com/cgit/odb/libodb/tree/NEWS";
+     license = lib.licenses.gpl2Only;
+-    maintainers = with lib.maintainers; [ r-burns ];
++    maintainers = with lib.maintainers; [
++      r-burns
++      andrewfield
++    ];
+     platforms = lib.platforms.all;
+   };
+ })
