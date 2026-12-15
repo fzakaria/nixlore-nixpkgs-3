@@ -1,31 +1,17 @@
-From: =?utf-8?q?Th=C3=A9o_Barnouin?= <theo.barnouin@protonmail.com>
+From: "tioan" <tioan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] bftools: fix java pkg hash
-Date: Tue, 15 Dec 2026 14:41:30 +0000
-Message-ID: <602796.patch.0373a66b905d@nixpkgs.nixlore.dev>
-In-Reply-To: <602796@nixpkgs.nixlore.dev>
-References: <602796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] c-blosc2: 3.5.0 -> 3.9.2, python3Packages.blosc2: 4.14.1 -> 4.17.0
+Date: Tue, 15 Dec 2026 15:17:35 +0000
+Message-ID: <591727.c7739791991@nixpkgs.nixlore.dev>
+In-Reply-To: <591727@nixpkgs.nixlore.dev>
+References: <591727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602796/commits/0373a66b905db3725c4a59c11f45f5f71fcc644f
-X-GitHub-Login: technics3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591727#issuecomment-7739791991
+X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bf/bftools/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The patch is obsolete, please have the file removed.
 
-diff --git a/pkgs/by-name/bf/bftools/package.nix b/pkgs/by-name/bf/bftools/package.nix
-index cb6aaaca3e2d..d95b8f6b6837 100644
---- a/pkgs/by-name/bf/bftools/package.nix
-+++ b/pkgs/by-name/bf/bftools/package.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchzip {
-     url = "http://downloads.openmicroscopy.org/bio-formats/${finalAttrs.version}/artifacts/bftools.zip";
--    hash = "sha256-B6O7HT3oTaOnCWVaEAjLLZsZvsxbrUrkESYzrsk4BHg=";
-+    hash = "sha256-5nFAUp9DYauYLHmVVcJ11b1wK6NumA2G4qjVMxDJSw0=";
-   };
- 
-   installPhase = ''
+(Written in German by me, translated literally with a machine translation tool.)
