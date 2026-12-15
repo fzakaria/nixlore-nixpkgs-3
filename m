@@ -1,54 +1,81 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] linux-voice-assistant: init at 2.2.1, python3Packages.pymicro-wakeword: init at 2.5.0, python3Packages.pymicro-features: init at 2.0.2
-Date: Tue, 15 Dec 2026 06:58:04 +0000
-Message-ID: <602655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.pymicro-features: init at 2.0.2
+Date: Tue, 15 Dec 2026 06:58:05 +0000
+Message-ID: <602655.patch.9f764e0ae000@nixpkgs.nixlore.dev>
+In-Reply-To: <602655@nixpkgs.nixlore.dev>
+References: <602655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602655/commits/9f764e0ae000e777b1b283f3a1148c92feaf3feb
 X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215065804.P6kUmE8fUkvnkA73vkM9E91M-3uGGejswzDIYvzkd4I@z>
-
-This adds packages for [Linux Voice Assistant](https://github.com/OHF-Voice/linux-voice-assistant/), as well as its two missing dependencies [pymicro-features](https://github.com/rhasspy/pymicro-features/) and [pymicro-wakeword](https://github.com/OHF-Voice/pymicro-wakeword/).
-
-Among other things, packaging LVA allows creating and deploying nix-defined voice satellites for Home Assistant.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261215065805.hwGzS_r2Hnm3Lf5xWheouB-WGtzF5Eh5IC9wJQZm9GI@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602655
-base-commit: 73c1996d386b609dc6feb85f27ab86e3518a3406
+ .../pymicro-features/default.nix              | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymicro-features/default.nix
+
+diff --git a/pkgs/development/python-modules/pymicro-features/default.nix b/pkgs/development/python-modules/pymicro-features/default.nix
+new file mode 100644
+index 000000000000..94c31c5677eb
+--- /dev/null
++++ b/pkgs/development/python-modules/pymicro-features/default.nix
+@@ -0,0 +1,41 @@
++{
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++  pytestCheckHook,
++  setuptools,
++  syrupy,
++  wheel,
++}:
++buildPythonPackage (finalAttrs: {
++  pname = "pymicro-features";
++  version = "2.0.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "rhasspy";
++    repo = "pymicro-features";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-bCvrsvifUxM7jfqBePmcYviZ5pIy1ZApq48Pu/5b7AM=";
++  };
++
++  build-system = [
++    setuptools
++    wheel
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    syrupy
++  ];
++
++  pythonImportsCheck = [ "pymicro_features" ];
++
++  meta = {
++    description = "Audio feature extraction for microWakeWord";
++    homepage = "https://github.com/rhasspy/pymicro-features";
++    changelog = "https://github.com/rhasspy/pymicro-features/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ charludo ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 62caea454682..c3aa20c1b500 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15880,6 +15880,8 @@ self: super: with self; {
+ 
+   pymfy = callPackage ../development/python-modules/pymfy { };
+ 
++  pymicro-features = callPackage ../development/python-modules/pymicro-features { };
++
+   pymicro-vad = callPackage ../development/python-modules/pymicro-vad { };
+ 
+   pymicrobot = callPackage ../development/python-modules/pymicrobot { };
