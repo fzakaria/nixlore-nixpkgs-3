@@ -1,51 +1,39 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aurralPlugins: expose update script only on lidarr plugin
-Date: Tue, 15 Dec 2026 01:33:06 +0000
-Message-ID: <602599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aurralPlugins: expose update script only on lidarr plugin
+Date: Tue, 15 Dec 2026 01:33:07 +0000
+Message-ID: <602599.patch.048c1852bb1a@nixpkgs.nixlore.dev>
+In-Reply-To: <602599@nixpkgs.nixlore.dev>
+References: <602599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602599/commits/048c1852bb1af91ba3004df91d1e57ed87ef7ad7
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is to avoid dup PRs like https://github.com/NixOS/nixpkgs/pull/602277
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Otherwise we get duplicate bumps from ryanm for each.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602599
-base-commit: 8d07ca9e9cf54c653aa316c70ca8e9e2252f9ee4
+ pkgs/by-name/au/aurral/plugins.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/au/aurral/plugins.nix b/pkgs/by-name/au/aurral/plugins.nix
+index 192f352f1f24..ac5ca9052d22 100644
+--- a/pkgs/by-name/au/aurral/plugins.nix
++++ b/pkgs/by-name/au/aurral/plugins.nix
+@@ -28,8 +28,13 @@ let
+         runHook postInstall
+       '';
+ 
+-      passthru.pluginId = id;
+-      passthru.updateScript = ./update-plugins.sh;
++      # The script refreshes every plugin, so only offer it on Lidarr.
++      passthru = {
++        pluginId = id;
++      }
++      // lib.optionalAttrs (id == "lidarr") {
++        updateScript = ./update-plugins.sh;
++      };
+ 
+       meta = {
+         description = "${plugin.name} plugin for Aurral";
