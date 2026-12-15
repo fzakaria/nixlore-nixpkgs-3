@@ -1,27 +1,48 @@
-From: "beviu" <beviu@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] bcachefs-tools: 1.39.7 -> 1.40.2
-Date: Tue, 15 Dec 2026 22:20:41 +0000
-Message-ID: <601905.rc4937730848@nixpkgs.nixlore.dev>
-In-Reply-To: <601905.rc4937105096@nixpkgs.nixlore.dev>
-References: <601905@nixpkgs.nixlore.dev> <601905.rc4937105096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 159.0.8154.58 -> 159.0.8154.107
+Date: Tue, 15 Dec 2026 22:50:57 +0000
+Message-ID: <602983.c7752482039@nixpkgs.nixlore.dev>
+In-Reply-To: <602983@nixpkgs.nixlore.dev>
+References: <602983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905#discussion_r4937730848
-X-GitHub-Login: beviu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602983#issuecomment-7752482039
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215222041.nWjtbzPQp5o3yW67toEdjc6kgDqT389cSdvHoNsZrBU@z>
 
-> diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-> @@ -87,7 +87,6 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    env = {
->      CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
-> -    "CARGO_TARGET_${stdenv.hostPlatform.rust.cargoEnvVarTarget}_LINKER" = "${stdenv.cc.targetPrefix}cc";
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · 0c903b320ec5a9fd16303b897e7a0b92a6b36ffd → c6c8e94ce18dd6f8e9142a793026bfc87d3ffb4e
+```sh
+npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base 0c903b320ec5a9fd16303b897e7a0b92a6b36ffd --head 0c903b320ec5a9fd16303b897e7a0b92a6b36ffd --patch 0c903b320ec5a9fd16303b897e7a0b92a6b36ffd...c6c8e94ce18dd6f8e9142a793026bfc87d3ffb4e
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-This should already be set by cargoSetupHook: https://github.com/NixOS/nixpkgs/blob/87846102f226043fb543d7b6e3d7dba847da478f/pkgs/build-support/rust/hooks/default.nix#L88 (in the form of a `.cargo/config.toml` file instead of an environment variable).
+### `x86_64-linux`
 
-I've tried to build `pkgsCross.aarch64-multiplatform.bcachefs-tools` and it succeded. I've made changes to this PR since then. I'm going to try it again.
+✅ → ✅ · 4 packages
+- `google-chrome.tests.nixos`
+- `google-chrome.tests.version`
+- `google-chrome`
+- `netflix`
 
-Note: A few hours ago, Kent Overstreet said that 1.40.2 is going to release soon, maybe today. If it releases, I'll update this PR.
+### `aarch64-linux`
+
+✅ → ✅ · 4 packages
+- `google-chrome.tests.nixos`
+- `google-chrome.tests.version`
+- `google-chrome`
+- `netflix`
+
+### `aarch64-darwin`
+
+✅ → ✅ · 3 packages
+- `google-chrome.tests.version`
+- `google-chrome`
+- `netflix`
