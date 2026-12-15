@@ -1,49 +1,47 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ly: 1.5.0 -> 1.5.1
-Date: Tue, 15 Dec 2026 14:38:46 +0000
-Message-ID: <602794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ly: 1.5.0 -> 1.5.1
+Date: Tue, 15 Dec 2026 14:38:47 +0000
+Message-ID: <602794.patch.e105e8784728@nixpkgs.nixlore.dev>
+In-Reply-To: <602794@nixpkgs.nixlore.dev>
+References: <602794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602794/commits/e105e8784728da0b4e2126bc1125485d6fe3fa35
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602794
-base-commit: 7f251c31572de82aa6e4a760a7ab2403cf7f8505
+ pkgs/by-name/ly/ly/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ly/ly/package.nix b/pkgs/by-name/ly/ly/package.nix
+index 40e7103aaee1..2545f38488e9 100644
+--- a/pkgs/by-name/ly/ly/package.nix
++++ b/pkgs/by-name/ly/ly/package.nix
+@@ -16,13 +16,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ly";
+-  version = "1.5.0";
++  version = "1.5.1";
+ 
+   src = fetchFromCodeberg {
+     owner = "fairyglade";
+     repo = "ly";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-inrfs8c9ga1IJM1xm6KVxWpp2iubHSGpEM5s5hyJdcE=";
++    hash = "sha256-14pEoLRmJ7VkvAN3kKytMO6f94cRSTqdJeGJ6yZLQ4c=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+   zigDeps = zig.fetchDeps {
+     inherit (finalAttrs) src pname version;
+     fetchAll = true;
+-    hash = "sha256-ZaWJuJkQyx5eQlwOVmdz3BCrYddDNmKnP7QVYARSFp8=";
++    hash = "sha256-c/SG2ant3x7kwE/t5FOd6NZpIY1sp/nXf1ASqfcAo0o=";
+   };
+ 
+   postConfigure = ''
