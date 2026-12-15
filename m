@@ -1,25 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "DaRacci" <DaRacci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayfx-unwrapped: fix build with libinput 1.32.0
-Date: Tue, 15 Dec 2026 12:44:50 +0000
-Message-ID: <601865.rc4929568806@nixpkgs.nixlore.dev>
-In-Reply-To: <601865.patch.849c689178fe@nixpkgs.nixlore.dev>
-References: <601865@nixpkgs.nixlore.dev> <601865.patch.849c689178fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lycheeslicer: 7.6.6 -> 8.0.7
+Date: Tue, 15 Dec 2026 12:45:05 +0000
+Message-ID: <602754.c7735362980@nixpkgs.nixlore.dev>
+In-Reply-To: <602754@nixpkgs.nixlore.dev>
+References: <602754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601865#discussion_r4929568806
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602754#issuecomment-7735362980
+X-GitHub-Login: DaRacci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/swayfx-unwrapped/package.nix b/pkgs/by-name/sw/swayfx-unwrapped/package.nix
-> @@ -56,6 +57,13 @@ stdenv.mkDerivation (finalAttrs: {
->    separateDebugInfo = true;
->  
->    patches = [
-> +    # remove once https://github.com/swaywm/sway/commit/1652c54b73f67df17b7b4ab0b0f7048204aa8104 lands in swayfx
-> +    (fetchpatch2 {
-> +      name = "swayfx-handle-LIBINPUT_CONFIG_SCROLL_CIRCULAR";
-> +      url = "https://github.com/swaywm/sway/commit/1652c54b73f67df17b7b4ab0b0f7048204aa8104.diff";
+## `nixpkgs-review` result
 
-This patch was obtained from the sway repository; please update it to be sourced from swayfx instead.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602754`
+Commit: `701610fd2ed6936742bd0b255146ba887bdfc35f`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- lycheeslicer
