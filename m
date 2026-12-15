@@ -1,52 +1,70 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [backport 26.05] nixos/discourse: tighten permission of mail-receiver service state directory
-Date: Tue, 15 Dec 2026 21:08:04 +0000
-Message-ID: <602955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/discourse: tighten permission of mail-receiver service state directory
+Date: Tue, 15 Dec 2026 21:08:05 +0000
+Message-ID: <602955.patch.8b3df632f730@nixpkgs.nixlore.dev>
+In-Reply-To: <602955@nixpkgs.nixlore.dev>
+References: <602955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602955/commits/8b3df632f7306c894a04482cd58d44d32e17845a
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport of #601956
+The permissions of /var/lib/discourse-mail-receiver
+are very open currently.
 
-## Things done
+This change also adds an additional assertion to the NixOS test to test
+exposure of the discourse-rake API key creation function to prevent later
+regressions; this is strictly speaking unrelated to this change
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-…entional commit prefixes (#544556)
-
+(cherry picked from commit 6cee712aae1988a45ffa2839ed757ab66da8cda7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602955
-base-commit: 291cb0214e35a95726da7c2305c6fe66afdacecb
+ nixos/modules/services/web-apps/discourse.nix |  2 ++
+ nixos/tests/discourse.nix                     | 11 +++++++++++
+ 2 files changed, 13 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/discourse.nix b/nixos/modules/services/web-apps/discourse.nix
+index e5e61b73bac1..9692409469e2 100644
+--- a/nixos/modules/services/web-apps/discourse.nix
++++ b/nixos/modules/services/web-apps/discourse.nix
+@@ -1078,8 +1078,10 @@ in
+           RuntimeDirectory = "discourse-mail-receiver";
+           RuntimeDirectoryMode = "0700";
+           StateDirectory = "discourse-mail-receiver";
++          StateDirectoryMode = "0700";
+           User = "discourse";
+           Group = "discourse";
++          UMask = "0077";
+         };
+       }
+     );
+diff --git a/nixos/tests/discourse.nix b/nixos/tests/discourse.nix
+index 1dd40801dfaa..ad796dd323c4 100644
+--- a/nixos/tests/discourse.nix
++++ b/nixos/tests/discourse.nix
+@@ -210,6 +210,9 @@ in
+           'curl -sS -f https://${discourseDomain}/posts -X POST -H "Content-Type: application/json" -H "Api-Key: $(<api_key)" -H "Api-Username: system" -d \'${request}\' ',
+       )
+ 
++      # Creating API keys is only possible as discourse user
++      discourse.fail("sudo -u nobody discourse-rake api_key:create_master[secondary]")
++
+       client.wait_until_succeeds("reply-to-email")
+ 
+       discourse.wait_until_succeeds(
+@@ -218,5 +221,13 @@ in
+       discourse.succeed(
+           'curl -sS -f https://${discourseDomain}/t/$(<topic_id) -H "Accept: application/json" -H "Api-Key: $(<api_key)" -H "Api-Username: system" | jq -e \'if .post_stream.posts[1].cooked == "<p>Test reply.</p>" then true else null end\' '
+       )
++
++      with subtest("Check permisisons"):
++        def get_mode(path: str) -> str:
++          return discourse.succeed(f"stat -c '%a' {path}").strip()
++
++        t.assertEqual(get_mode("/var/lib/discourse-mail-receiver/api_key"), "600")
++        t.assertEqual(get_mode("/run/discourse-mail-receiver/mail-receiver-environment.json"), "600")
++        t.assertEqual(get_mode("/run/discourse/config"), "750")
+     '';
+ }
