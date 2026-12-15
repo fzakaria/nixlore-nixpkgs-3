@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rekor-cli: 1.6.5 -> 1.6.6
-Date: Tue, 15 Dec 2026 12:26:46 +0000
-Message-ID: <602747.patch.d6117bd5c1ba@nixpkgs.nixlore.dev>
-In-Reply-To: <602747@nixpkgs.nixlore.dev>
-References: <602747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mago: 1.59.0 -> 1.66.2
+Date: Tue, 15 Dec 2026 12:27:05 +0000
+Message-ID: <588720.c7734889067@nixpkgs.nixlore.dev>
+In-Reply-To: <588720@nixpkgs.nixlore.dev>
+References: <588720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602747/commits/d6117bd5c1baff67f51ecaab48c0662073690dd5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588720#issuecomment-7734889067
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/rekor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/security/rekor/default.nix b/pkgs/tools/security/rekor/default.nix
-index c86dd48ee080..a667ee46e27b 100644
---- a/pkgs/tools/security/rekor/default.nix
-+++ b/pkgs/tools/security/rekor/default.nix
-@@ -15,13 +15,13 @@ let
-     }:
-     buildGoModule rec {
-       inherit pname;
--      version = "1.6.5";
-+      version = "1.6.6";
- 
-       src = fetchFromGitHub {
-         owner = "sigstore";
-         repo = "rekor";
-         rev = "v${version}";
--        hash = "sha256-yoS0lLT/Fy0Qwy8kDRZemrSNqUteEuraBKkB0rUCeNM=";
-+        hash = "sha256-5gusgQv9xYnft6irz+NbLxG3gsSF+2+M4GdtqU16xkc=";
-         # populate values that require us to use git. By doing this in postFetch we
-         # can delete .git afterwards and maintain better reproducibility of the src.
-         leaveDotGit = true;
-@@ -34,7 +34,7 @@ let
-         '';
-       };
- 
--      vendorHash = "sha256-ZOHOk9kccsvhGXWaH4FEt8y0MpbxI/aqGXSdyai+qzw=";
-+      vendorHash = "sha256-1Ek5JI8GcDGl5THqvgWbmimsxMK0NBaWlaDBmQh0t2Y=";
- 
-       nativeBuildInputs = [ installShellFiles ];
- 
+@Hythera I'll PR the suggestion and update to the latest patch version in a couple of minutes.
