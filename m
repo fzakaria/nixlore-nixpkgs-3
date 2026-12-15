@@ -1,12 +1,12 @@
 From: "t-monaghan" <t-monaghan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sesh: 2.34.0 -> 2.37.0
-Date: Tue, 15 Dec 2026 04:08:48 +0000
-Message-ID: <600090.r6344247370@nixpkgs.nixlore.dev>
-In-Reply-To: <600090@nixpkgs.nixlore.dev>
-References: <600090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sesh: 2.34.0 -> 2.37.0
+Date: Tue, 15 Dec 2026 04:09:13 +0000
+Message-ID: <596919.r6344250952@nixpkgs.nixlore.dev>
+In-Reply-To: <596919@nixpkgs.nixlore.dev>
+References: <596919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600090#pullrequestreview-6344247370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596919#pullrequestreview-6344250952
 X-GitHub-Login: t-monaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 Changes requested.
 
-Unfortunately blocked on breaking the macOS build, see https://github.com/NixOS/nixpkgs/pull/600090#issuecomment-7723066173
+Unfortunately blocked on breaking the macOS build https://github.com/NixOS/nixpkgs/pull/600090#issuecomment-7723066173
