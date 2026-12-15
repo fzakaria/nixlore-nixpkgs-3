@@ -1,81 +1,91 @@
 From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.pymicro-features: init at 2.0.2
-Date: Tue, 15 Dec 2026 06:58:05 +0000
-Message-ID: <602655.patch.9f764e0ae000@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.pymicro-wakeword: init at 2.5.0
+Date: Tue, 15 Dec 2026 06:58:06 +0000
+Message-ID: <602655.patch.506ba4d69f4e@nixpkgs.nixlore.dev>
 In-Reply-To: <602655@nixpkgs.nixlore.dev>
 References: <602655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602655/commits/9f764e0ae000e777b1b283f3a1148c92feaf3feb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602655/commits/506ba4d69f4e65f98af78302aa699199dcbf3d1a
 X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215065805.hwGzS_r2Hnm3Lf5xWheouB-WGtzF5Eh5IC9wJQZm9GI@z>
+Message-ID: <20261215065806.0vxdzF8jr34SENGn0aJs93EOlMQOxYbbsU5wphE2lUA@z>
 
 ---
- .../pymicro-features/default.nix              | 41 +++++++++++++++++++
+ .../pymicro-wakeword/default.nix              | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymicro-features/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymicro-wakeword/default.nix
 
-diff --git a/pkgs/development/python-modules/pymicro-features/default.nix b/pkgs/development/python-modules/pymicro-features/default.nix
+diff --git a/pkgs/development/python-modules/pymicro-wakeword/default.nix b/pkgs/development/python-modules/pymicro-wakeword/default.nix
 new file mode 100644
-index 000000000000..94c31c5677eb
+index 000000000000..fadd81ac868c
 --- /dev/null
-+++ b/pkgs/development/python-modules/pymicro-features/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/pymicro-wakeword/default.nix
+@@ -0,0 +1,51 @@
 +{
++  autoPatchelfHook,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  lib,
++  numpy,
++  pymicro-features,
 +  pytestCheckHook,
 +  setuptools,
-+  syrupy,
-+  wheel,
 +}:
 +buildPythonPackage (finalAttrs: {
-+  pname = "pymicro-features";
-+  version = "2.0.2";
++  pname = "pymicro-wakeword";
++  version = "2.5.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "rhasspy";
-+    repo = "pymicro-features";
++    owner = "OHF-Voice";
++    repo = "pymicro-wakeword";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-bCvrsvifUxM7jfqBePmcYviZ5pIy1ZApq48Pu/5b7AM=";
++    hash = "sha256-hyCH0yMUyQbAER+kvIgdlMDSbH4RVq7tFaxSprqCdRw=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    wheel
++  # Picks the vendored prebuilt libtensorflowlite_c for the build platform
++  # (same approach as pyopen-wakeword).
++  postPatch = ''
++    python ./script/copy_lib
++  '';
++
++  nativeBuildInputs = [ autoPatchelfHook ];
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    numpy
++    pymicro-features
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    syrupy
-+  ];
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "pymicro_features" ];
++  pythonImportsCheck = [ "pymicro_wakeword" ];
 +
 +  meta = {
-+    description = "Audio feature extraction for microWakeWord";
-+    homepage = "https://github.com/rhasspy/pymicro-features";
-+    changelog = "https://github.com/rhasspy/pymicro-features/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    description = "Wake word detection with microWakeWord models";
++    homepage = "https://github.com/OHF-Voice/pymicro-wakeword";
++    changelog = "https://github.com/OHF-Voice/pymicro-wakeword/blob/${finalAttrs.src.tag}/CHANGELOG.md";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ charludo ];
++    platforms = lib.platforms.linux;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 62caea454682..c3aa20c1b500 100644
+index c3aa20c1b500..1a9acfb212f7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15880,6 +15880,8 @@ self: super: with self; {
+@@ -15884,6 +15884,8 @@ self: super: with self; {
  
-   pymfy = callPackage ../development/python-modules/pymfy { };
- 
-+  pymicro-features = callPackage ../development/python-modules/pymicro-features { };
-+
    pymicro-vad = callPackage ../development/python-modules/pymicro-vad { };
  
++  pymicro-wakeword = callPackage ../development/python-modules/pymicro-wakeword { };
++
    pymicrobot = callPackage ../development/python-modules/pymicrobot { };
+ 
+   pymiele = callPackage ../development/python-modules/pymiele { };
