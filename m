@@ -1,23 +1,15 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avalanchego: 1.14.2 -> 1.15.4
-Date: Tue, 15 Dec 2026 19:25:30 +0000
-Message-ID: <563539.r6358542121@nixpkgs.nixlore.dev>
-In-Reply-To: <563539@nixpkgs.nixlore.dev>
-References: <563539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: add blender-nvim, nui-components-nvim and nvim-dap-repl-highlights
+Date: Tue, 15 Dec 2026 19:25:44 +0000
+Message-ID: <600468.c7747073309@nixpkgs.nixlore.dev>
+In-Reply-To: <600468@nixpkgs.nixlore.dev>
+References: <600468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563539#pullrequestreview-6358542121
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468#issuecomment-7747073309
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-fixes the hydra build failure, works fine on `aarch64-linux`
-
-didn't test on `x86_64-linux`
-
-https://hydra.nixos.org/build/356964893
-
-Reviewed-by: imnotpoz <imnotpoz@users.noreply.github.com>
+You can just drop one of the commits instead of closing the entire PR
