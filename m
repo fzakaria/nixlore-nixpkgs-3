@@ -1,27 +1,17 @@
 From: "bryanhonof" <bryanhonof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] isaacsim: init at 6.2.0
-Date: Tue, 15 Dec 2026 16:07:27 +0000
-Message-ID: <602107.rc4932556525@nixpkgs.nixlore.dev>
-In-Reply-To: <602107.patch.1a06787c8380@nixpkgs.nixlore.dev>
-References: <602107@nixpkgs.nixlore.dev> <602107.patch.1a06787c8380@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 16:10:15 +0000
+Message-ID: <602107.r6355065867@nixpkgs.nixlore.dev>
+In-Reply-To: <602107@nixpkgs.nixlore.dev>
+References: <602107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602107#discussion_r4932556525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602107#pullrequestreview-6355065867
 X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/is/isaacsim/package.nix b/pkgs/by-name/is/isaacsim/package.nix
-> @@ -0,0 +1,241 @@
-> [...]
-> +
-> +  # NVIDIA does not publish the source of the Kit SDK nor of the ~500 Omniverse extensions the
-> +  # build pulls from their registry, so building https://github.com/isaac-sim/IsaacSim would only
-> +  # rebuild the Isaac-specific layer on top of the same prebuilt binaries.
-> +  src = fetchurl {
-> +    url = "https://downloads.isaacsim.nvidia.com/isaac-sim-standalone-${finalAttrs.version}-linux-x86_64.zip";
-> +    hash = "sha256-qsT5Bl821W9WplI5MXEPrT6pw+XusGe3gfpTCY/PGfI=";
-> +  };
+The code itself looks fine to me. I don't have to means to test it on actual NVIDIA hardware right now. But I'm trusting you've tried launching it.
 
-Are we allowed to redistribute these binary blobs? Does their license allow this? If not, we might have to use `requireFile`.
+One question I would have, is regarding the extensions. If I understand it correctly, you just ship Isaac Sim + a bunch of extensions by default. And adding new extensions through the GUI isn't possible due to the read-only nature of the store. Correct? If so, would it make sense to package all those extensions separately in the future? That way we can have a similar interface to how Python has `python3.withPackages ...`. And it'd also allow us to build and package custom extensions using Nix.
