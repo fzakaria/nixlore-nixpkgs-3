@@ -1,54 +1,38 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libjwt: 1.18.1 -> 1.18.4
-Date: Tue, 15 Dec 2026 15:11:36 +0000
-Message-ID: <602806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libjwt: 1.18.1 -> 1.18.4
+Date: Tue, 15 Dec 2026 15:11:37 +0000
+Message-ID: <602806.patch.30c9b50f63bc@nixpkgs.nixlore.dev>
+In-Reply-To: <602806@nixpkgs.nixlore.dev>
+References: <602806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602806/commits/30c9b50f63bcc75c2eba1d8414ba6fa7154875b8
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also https://github.com/NixOS/nixpkgs/pull/505488
-
-Currently only `libjwt-1.*` is used in nixpkgs (version 3 is not compatinle).
-Update to the latest version 1. Small updates: https://github.com/benmcollins/libjwt/commits/v1.18.4
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests] (`nixosTests.slurm`).
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602806
-base-commit: 6a59296c1cf00f803614f5562e958f280d9d1811
+ pkgs/by-name/li/libjwt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libjwt/package.nix b/pkgs/by-name/li/libjwt/package.nix
+index df33c4c12703..62f053ca3c93 100644
+--- a/pkgs/by-name/li/libjwt/package.nix
++++ b/pkgs/by-name/li/libjwt/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libjwt";
+-  version = "1.18.1";
++  version = "1.18.4";
+ 
+   src = fetchFromGitHub {
+     owner = "benmcollins";
+     repo = "libjwt";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-0gFMeSW4gfbI6MUctcN8UuKhMDswaT8BzHTV2VuwZzc=";
++    sha256 = "sha256-Oy1mSJOQX4aVPp83ScbvB09N3C1ypzryZlPcn0rn2BU=";
+   };
+ 
+   buildInputs = [
