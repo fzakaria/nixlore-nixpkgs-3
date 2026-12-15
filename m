@@ -1,43 +1,24 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_rocq-core=5F9=5F2:_9.2.0_=E2=86=92_9.2.1?=
-Date: Tue, 15 Dec 2026 08:32:12 +0000
-Message-ID: <602683.patch.6e707c3b1174@nixpkgs.nixlore.dev>
-In-Reply-To: <602683@nixpkgs.nixlore.dev>
-References: <602683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] static-web-server: 2.44.2 -> 2.44.4
+Date: Tue, 15 Dec 2026 08:32:15 +0000
+Message-ID: <602684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602683/commits/6e707c3b117400da5b14dda1d778ad2e8accc337
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602684
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/coq/default.nix       | 1 +
- pkgs/applications/science/logic/rocq-core/default.nix | 1 +
- 2 files changed, 2 insertions(+)
+Bot-based backport to `release-26.11`, triggered by a label in #602676.
 
-diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-index 030fbcf69866..308311619d95 100644
---- a/pkgs/applications/science/logic/coq/default.nix
-+++ b/pkgs/applications/science/logic/coq/default.nix
-@@ -76,6 +76,7 @@ let
-     "9.1.0".sha256 = "sha256-+QL7I1/0BfT87n7lSaOmpHj2jJuDB4idWhAxwzvVQOE=";
-     "9.1.1".sha256 = "sha256-aFsGsFzexyDnOVarHPKs35HjiV8uUCpeOKSl15wXZ4s=";
-     "9.2.0".sha256 = "sha256-rVhv2GLImdVPgRwwTQ+wiWNtRUflMrES0ElIrdTIN1s=";
-+    "9.2.1".hash = "sha256-8+4c+ZeMiVbpv66A2Dd6CCMsORw0wpADFwHdk/sccFM=";
-     "9.3.0".sha256 = "sha256-Wr9+5Mq3/hS3gnyZDnzBo9aJCjeqQDGi4eaU1LinwaE=";
-   };
-   releaseRev = v: "V${v}";
-diff --git a/pkgs/applications/science/logic/rocq-core/default.nix b/pkgs/applications/science/logic/rocq-core/default.nix
-index 01d2a7385b1d..a58ad8f6a48d 100644
---- a/pkgs/applications/science/logic/rocq-core/default.nix
-+++ b/pkgs/applications/science/logic/rocq-core/default.nix
-@@ -29,6 +29,7 @@ let
-     "9.1.0".sha256 = "sha256-+QL7I1/0BfT87n7lSaOmpHj2jJuDB4idWhAxwzvVQOE=";
-     "9.1.1".sha256 = "sha256-aFsGsFzexyDnOVarHPKs35HjiV8uUCpeOKSl15wXZ4s=";
-     "9.2.0".sha256 = "sha256-rVhv2GLImdVPgRwwTQ+wiWNtRUflMrES0ElIrdTIN1s=";
-+    "9.2.1".hash = "sha256-8+4c+ZeMiVbpv66A2Dd6CCMsORw0wpADFwHdk/sccFM=";
-     "9.3.0".sha256 = "sha256-Wr9+5Mq3/hS3gnyZDnzBo9aJCjeqQDGi4eaU1LinwaE=";
-   };
-   releaseRev = v: "V${v}";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602684
+base-commit: 0113d0fad56b80561f8adcc10067841fc46fcba2
