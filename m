@@ -1,32 +1,17 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] phytool: fix version date
-Date: Thu, 21 May 2026 14:29:01 +0000
-Message-ID: <522675.patch.35ca46444b37@nixpkgs.nixlore.dev>
-In-Reply-To: <522675@nixpkgs.nixlore.dev>
-References: <522675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitlab: 19.5.10 -> 19.6.4
+Date: Tue, 15 Dec 2026 17:45:34 +0000
+Message-ID: <602647.c7744282522@nixpkgs.nixlore.dev>
+In-Reply-To: <602647@nixpkgs.nixlore.dev>
+References: <602647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522675/commits/35ca46444b37bf17fb215784b2da41985a55ab18
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602647#issuecomment-7744282522
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wkz/phytool/commit/bcf23b0261aa9f352ee4b944e30e3482158640a4 was made at 2024-06-14
----
- pkgs/by-name/ph/phytool/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+As a side note, 19.5.11 would resolve all published vulnerabilities too and we aren't affected by any of them. If 19.5.10 (until 19.5.11 / 19.6.4 was released) triggered the vuln checker then that's their problem. And we will almost always have vulnerable packages in Nixpkgs, sometimes including their lockfile, so this shouldn't be our goal.
 
-diff --git a/pkgs/by-name/ph/phytool/package.nix b/pkgs/by-name/ph/phytool/package.nix
-index 9a19b0fa398c..2504c28b76b5 100644
---- a/pkgs/by-name/ph/phytool/package.nix
-+++ b/pkgs/by-name/ph/phytool/package.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation {
-   strictDeps = true;
- 
-   pname = "phytool";
--  version = "2-unstable-2024-07-14";
-+  version = "2-unstable-2024-06-14";
- 
-   src = fetchFromGitHub {
-     owner = "wkz";
+However I'll review this soon.
