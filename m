@@ -1,15 +1,17 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhdm: 1.87 -> 1.95
-Date: Tue, 15 Dec 2026 17:32:53 +0000
-Message-ID: <589143.c7743914371@nixpkgs.nixlore.dev>
-In-Reply-To: <589143@nixpkgs.nixlore.dev>
-References: <589143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jay: init modules and add myself as maintainers list
+Date: Tue, 15 Dec 2026 17:33:30 +0000
+Message-ID: <600167.c7743933849@nixpkgs.nixlore.dev>
+In-Reply-To: <600167@nixpkgs.nixlore.dev>
+References: <600167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589143#issuecomment-7743914371
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600167#issuecomment-7743933849
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In #602846 I am updating both, Surelog and UHDM in tandem.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8193
