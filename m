@@ -1,37 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] altus: 5.8.5 -> 5.11.0
-Date: Tue, 15 Dec 2026 21:50:50 +0000
-Message-ID: <602970.patch.52e45530d866@nixpkgs.nixlore.dev>
-In-Reply-To: <602970@nixpkgs.nixlore.dev>
-References: <602970@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] jrnl: 4.2 -> 4.6
+Date: Tue, 15 Dec 2026 21:57:51 +0000
+Message-ID: <602972.patch.0d6c087b1c9e@nixpkgs.nixlore.dev>
+In-Reply-To: <602972@nixpkgs.nixlore.dev>
+References: <602972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602970/commits/52e45530d8667b35d6b8f412f2ffc9af91fd58b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602972/commits/0d6c087b1c9ec21e1ddc328b6fc04a794bed55dd
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215215050.2gJB3XtHzL3vhFQo2CKVfXKvX7H9bJjDBrSK1Ndxm1c@z>
 
+Diff: https://github.com/jrnl-org/jrnl/compare/v4.2...v4.6
+
+Changelog: https://github.com/jrnl-org/jrnl/releases/tag/v4.6
 ---
- pkgs/by-name/al/altus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/jr/jrnl/package.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/al/altus/package.nix b/pkgs/by-name/al/altus/package.nix
-index a3323cab38b8..58d3e119363a 100644
---- a/pkgs/by-name/al/altus/package.nix
-+++ b/pkgs/by-name/al/altus/package.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/by-name/jr/jrnl/package.nix b/pkgs/by-name/jr/jrnl/package.nix
+index 03cbb92be203..b2cfefdc7203 100644
+--- a/pkgs/by-name/jr/jrnl/package.nix
++++ b/pkgs/by-name/jr/jrnl/package.nix
+@@ -9,26 +9,16 @@
  
- appimageTools.wrapType2 (finalAttrs: {
-   pname = "altus";
--  version = "5.8.5";
-+  version = "5.11.0";
-   src = fetchurl {
-     name = "altus-${finalAttrs.version}.AppImage";
-     url = "https://github.com/amanharwara/altus/releases/download/${finalAttrs.version}/Altus-${finalAttrs.version}.AppImage";
--    hash = "sha256-OwkFDNpoUvlgGIuf8qIZMjGBIgbJDCS7HZqPzcK83n8=";
-+    hash = "sha256-DITaawm5zUYsv6wn1HYNvf8vJhe8Wf/uiG6z1VleDW0=";
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "jrnl";
+-  version = "4.2";
++  version = "4.6";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jrnl-org";
+     repo = "jrnl";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-x0JoYJzD6RnuHbRsQMgrhHsNW6nVEVeoDjtPop2eg+w=";
++    hash = "sha256-g75/XY5ET09z87yogI2Jd3kRvexxBxulQdus+OjT0ck=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+-  postPatch = ''
+-    # Support pytest_bdd 7.1.2 and later, https://github.com/jrnl-org/jrnl/pull/1878
+-    substituteInPlace tests/lib/when_steps.py \
+-      --replace-fail "from pytest_bdd.steps import inject_fixture" "from pytest_bdd.compat import inject_fixture"
+-  '';
+-
+-  disabledTests = [
+-    "test_override_configured_linewrap_with_a_value_of_23"
+-  ];
+-
+   build-system = with python3.pkgs; [ poetry-core ];
+ 
+   dependencies = with python3.pkgs; [
+@@ -51,7 +41,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   nativeCheckInputs = with python3.pkgs; [
+     pytest-bdd
+     pytest-xdist
+-    (pytestCheckHook.override { pytest = pytest_7; })
++    pytestCheckHook
+     toml
+     writableTmpDirAsHomeHook
+   ];
