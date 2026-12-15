@@ -1,46 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.swh-mosaic: 0.8.2 -> 0.8.3
-Date: Tue, 15 Dec 2026 21:24:33 +0000
-Message-ID: <602960.patch.b571ca5d18e2@nixpkgs.nixlore.dev>
-In-Reply-To: <602960@nixpkgs.nixlore.dev>
-References: <602960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rusty-teams: init at 0.10.0
+Date: Tue, 15 Dec 2026 21:24:51 +0000
+Message-ID: <602699.c7750327838@nixpkgs.nixlore.dev>
+In-Reply-To: <602699@nixpkgs.nixlore.dev>
+References: <602699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602960/commits/b571ca5d18e2eb21b4e2311fa9d3acc9dcfa578c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602699#issuecomment-7750327838
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/swh-mosaic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/swh-mosaic/default.nix b/pkgs/development/python-modules/swh-mosaic/default.nix
-index fb309bbabc9b..b0b63424c57a 100644
---- a/pkgs/development/python-modules/swh-mosaic/default.nix
-+++ b/pkgs/development/python-modules/swh-mosaic/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "swh-mosaic";
--  version = "0.8.2";
-+  version = "0.8.3";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-@@ -27,12 +27,12 @@ buildPythonPackage (finalAttrs: {
-     owner = "devel";
-     repo = "swh-mosaic";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-t4awnyUSwsmPR7o22oaFmV1RF8AaxqiZWc1p1PEqmdM=";
-+    hash = "sha256-bj12eJ46YwPoyrUIyX6JkjBE0QeL/q+eRN7KERDAatY=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-ZdTSPOsq2V7B2jMVjqaSKxWt98HhCuVgKakjdImdtn4=";
-+    hash = "sha256-Rc9TLY6f/Io+VlnTWnWVnsphneyv3diSIKjEKBYcm2s=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 602699`
+Commit: [`393315815e13aece1bdcc9187aa72e5b68dc3a02`](https://github.com/NixOS/nixpkgs/commit/393315815e13aece1bdcc9187aa72e5b68dc3a02) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/393315815e13aece1bdcc9187aa72e5b68dc3a02..pull/602699/head))
+Merge: [`af1df3cfbc0987faca03f7cd7c5feeabc995d8a5`](https://github.com/NixOS/nixpkgs/commit/af1df3cfbc0987faca03f7cd7c5feeabc995d8a5)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/49644892048/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rusty-teams
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rusty-teams
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
