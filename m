@@ -1,16 +1,16 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] python3Packages.pylsqpack: 0.3.24 -> 1.1.1; python3Packages.aioquic: 1.3.0 -> 1.9.0
-Date: Sun, 22 Nov 2026 22:36:03 +0000
-Message-ID: <591631.c7086938394@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 10:21:09 +0000
+Message-ID: <591631.c7731518546@nixpkgs.nixlore.dev>
 In-Reply-To: <591631@nixpkgs.nixlore.dev>
 References: <591631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591631#issuecomment-7086938394
-X-GitHub-Login: ibizaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591631#issuecomment-7731518546
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261122223603.28LWEcH4MFlKH15kc9sdhrGzGlhoLGIAM5bI1s9W7BY@z>
+Message-ID: <20261215102109.eSLAXCvw204rbgVm9PIKEuXHbLHHY-i5v82ywWpRX2s@z>
 
-Indeed. I created the PR because I thought it would lay the groundwork for the next mitmproxy release but didn't think it would break so much and end up needing to bump aioquic at the same time.
+can you please rebase the PR?
