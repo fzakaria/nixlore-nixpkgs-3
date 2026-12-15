@@ -1,21 +1,18 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/swap: allow using mkswap for swapfiles
-Date: Sun, 29 Nov 2026 17:07:26 +0000
-Message-ID: <589996.r6103896698@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 13:14:04 +0000
+Message-ID: <589996.c7736152073@nixpkgs.nixlore.dev>
 In-Reply-To: <589996@nixpkgs.nixlore.dev>
 References: <589996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#pullrequestreview-6103896698
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996#issuecomment-7736152073
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261129170726.OBwl7B71ayIzt7-MYIJgIKVitmaR7kFHY5WJFQJ1AQo@z>
+Message-ID: <20261215131404.QDx4edBvn8gV0GX3ZTdvHKjzLW5ByUtcULjMLeW5X6w@z>
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-- Diffs look good to me
-- Tested it by running the tests, I don't think I would have manually tested more. The tests check that it has the right size and that it is used as swap.
-
-Reviewed-by: mBornand <mBornand@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8189
