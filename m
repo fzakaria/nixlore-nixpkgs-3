@@ -1,27 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update hans to version 2.0.0 and harden the module
-Date: Tue, 15 Dec 2026 18:49:21 +0000
-Message-ID: <602901.r6357951077@nixpkgs.nixlore.dev>
-In-Reply-To: <602901@nixpkgs.nixlore.dev>
-References: <602901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiftool: 13.60 -> 13.68
+Date: Tue, 15 Dec 2026 20:15:33 +0000
+Message-ID: <602930.r6359366809@nixpkgs.nixlore.dev>
+In-Reply-To: <602930@nixpkgs.nixlore.dev>
+References: <602930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901#pullrequestreview-6357951077
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602930#pullrequestreview-6359366809
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215184921.NwWlMmXitOX473ETtmXrx75XsZe7Bp5b5jOZ7NeQc00@z>
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
