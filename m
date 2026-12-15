@@ -1,25 +1,20 @@
 From: "beviu" <beviu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] bcachefs-tools: 1.39.7 -> 1.40.2
-Date: Sun, 13 Dec 2026 15:57:36 +0000
-Message-ID: <601905.rc4904920949@nixpkgs.nixlore.dev>
-In-Reply-To: <601905.patch.1935fbc6caf7@nixpkgs.nixlore.dev>
-References: <601905@nixpkgs.nixlore.dev> <601905.patch.1935fbc6caf7@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 02:21:53 +0000
+Message-ID: <601905.c7721019770@nixpkgs.nixlore.dev>
+In-Reply-To: <601905@nixpkgs.nixlore.dev>
+References: <601905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905#discussion_r4904920949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905#issuecomment-7721019770
 X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213155736.GW7wLgA-3dySrgeGBWfzlrRAw25dbGGR4DgdsBLgsuo@z>
+Message-ID: <20261215022153.5wENxbU34Fu278uoMPAPG-7TgpAkd-tzFfRE4B2kllg@z>
 
-> diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-> @@ -27,48 +19,26 @@
->    versionCheckHook,
->    nixosTests,
->    installShellFiles,
-> -  fuseSupport ? false,
+I've added some other cleanup commits. I recommend reading commit by commit.
 
-There doesn't seem to be a way to disable FUSE support anymore.
+Commits after the update commit can be moved to another PR if it makes the review easier. They are not needed for the update.
 
-Should this be kept to not break users that set it?
+I've marked the module as not broken on Linux 7.4. It's not released yet, but since 7.4-rc6 works, 7.4 will probably work as well. That prevents another PR just to update that.
