@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gersemi: 0.29.2 -> 0.30.0
-Date: Tue, 15 Dec 2026 00:03:58 +0000
-Message-ID: <602574.patch.c2b5595e9f9e@nixpkgs.nixlore.dev>
-In-Reply-To: <602574@nixpkgs.nixlore.dev>
-References: <602574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {make-tarball.nix,nixos/channel}: group similar files in the tarballs
+Date: Tue, 15 Dec 2026 00:10:24 +0000
+Message-ID: <599530.c7718340793@nixpkgs.nixlore.dev>
+In-Reply-To: <599530@nixpkgs.nixlore.dev>
+References: <599530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602574/commits/c2b5595e9f9ea75a311fc6d8573706dd19340f17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599530#issuecomment-7718340793
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215000358.B7_XSyg5iB7fH5ZONYmzCVUVxy1dWumAzgeCaPBvr2c@z>
 
----
- pkgs/by-name/ge/gersemi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Making it require 16x more RAM, including while decompressing (I think?), doesn't seem like the best, but the others sound good.
 
-diff --git a/pkgs/by-name/ge/gersemi/package.nix b/pkgs/by-name/ge/gersemi/package.nix
-index 0a37a55c3c99..7ded99990231 100644
---- a/pkgs/by-name/ge/gersemi/package.nix
-+++ b/pkgs/by-name/ge/gersemi/package.nix
-@@ -10,14 +10,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "gersemi";
--  version = "0.29.2";
-+  version = "0.30.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "BlankSpruce";
-     repo = "gersemi";
-     tag = finalAttrs.version;
--    hash = "sha256-PEx5cT6jn0v4fm5ABqBvUKaJH9YS8kfZWdg5rUHSrUw=";
-+    hash = "sha256-TX+30pkF/Z7o0PWpCWq+GfFp9mHmJxP+n1rbIylGPKQ=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
+It's 16x RAM while decompressing only: I don't think 128MiB is a big ask though considering actually evaluating anything in the decompressed nixpkgs source tree will take more than that:
+
+```console
+$ \time -v nix eval '.#intel-llvm.meta.license' |& grep 'Maximum resident set size'
+	Maximum resident set size (kbytes): 449692
+$ numfmt --from-unit Ki --to-unit Mi 449692
+440
+```
