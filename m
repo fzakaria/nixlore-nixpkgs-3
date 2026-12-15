@@ -1,19 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] mago: 1.59.0 -> 1.66.2
-Date: Tue, 15 Dec 2026 09:01:52 +0000
-Message-ID: <602667.r6347559372@nixpkgs.nixlore.dev>
-In-Reply-To: <602667@nixpkgs.nixlore.dev>
-References: <602667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weather: Move wrapPython from nativeBuildInputs to buildInputs
+Date: Tue, 15 Dec 2026 09:02:03 +0000
+Message-ID: <480617.c7729390350@nixpkgs.nixlore.dev>
+In-Reply-To: <480617@nixpkgs.nixlore.dev>
+References: <480617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602667#pullrequestreview-6347559372
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480617#issuecomment-7729390350
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/NixOS/nixpkgs/issues/480392#issuecomment-3772088065 says:
+> And a workaround for each individual package can be applied as in this commit:
+> 
+> https://github.com/NixOS/nixpkgs/commit/314d9b4fa7989682742bab60c8eab5a71cde088a
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+This doesn't look to be shaped like that workaround (not using `pkgsHostTarget` in `nativeBuildInputs`).
