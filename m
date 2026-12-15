@@ -1,66 +1,52 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] unvanquished: fix for nettle_4
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.a630d0bd0423@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wlroots_0_20: 0.20.2 -> 0.20.3
+Date: Tue, 15 Dec 2026 10:37:07 +0000
+Message-ID: <602720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/a630d0bd042344857310abdb1f73bdbefe7da23a
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602720
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215103707.QETmtrFH8JwCuvXFwd5_dwWglz4rdPWXuMxkq0xGVCM@z>
+
+Changes: https://gitlab.freedesktop.org/wlroots/wlroots/-/tags/0.20.3
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/un/unvanquished/package.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/un/unvanquished/package.nix b/pkgs/by-name/un/unvanquished/package.nix
-index e907c722d4cb..36ac8a87e652 100644
---- a/pkgs/by-name/un/unvanquished/package.nix
-+++ b/pkgs/by-name/un/unvanquished/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchzip,
-   fetchFromGitHub,
-+  fetchpatch,
-   sdl3,
-   buildFHSEnv,
-   cmake,
-@@ -24,7 +25,7 @@
-   lua5_2_compat,
-   makeDesktopItem,
-   ncurses,
--  nettle,
-+  nettle_4,
-   openal,
-   opusfile,
-   zlib,
-@@ -152,6 +153,17 @@ stdenv.mkDerivation rec {
-     copyDesktopItems
-   ];
- 
-+  patches = [
-+    (fetchpatch {
-+      # nettle 4 compat
-+      # https://github.com/DaemonEngine/Daemon/pull/1973
-+      url = "https://github.com/DaemonEngine/Daemon/commit/379d88a0687995b6cb6074368fcc68c163e5242d.patch";
-+      hash = "sha256-E6Uu9k+w5FifUSE4M5LYODJwKDPWCGSfOmFvSLmAFiI=";
-+      stripLen = 1;
-+      extraPrefix = "daemon/";
-+    })
-+  ];
-+
-   buildInputs = [
-     gmp
-     libGL
-@@ -159,7 +171,7 @@ stdenv.mkDerivation rec {
-     ncurses
-     geoip
-     lua5_2_compat
--    nettle
-+    nettle_4
-     curl
-     sdl3
-     freetype
+GitHub: https://github.com/NixOS/nixpkgs/pull/602720
+base-commit: 077cce9178b7286dfa8b5411429fab6b428b86bc
