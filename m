@@ -9,7 +9,7 @@ X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215093036.znGJxdEP7ujqTxTfbidp71i80Z3Ny7L7GN_L12qJDyI@z>
+Message-ID: <20261215093036.fJG3nbl73mBdH2GtVTBlVyOsuqaBDQQzZbLWXwXA0eo@z>
 
 Fix https://nixpkgs-update-logs.nixos.org/librechat/2026-12-10.log
 
@@ -24,8 +24,8 @@ Need https://github.com/LibreChat-AI/LibreChat/tree/main/vendor/code too now -_-
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage]. [Pending]
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
