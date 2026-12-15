@@ -1,18 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] paperless-ngx: 3.5.1 -> 3.6.1
-Date: Sun, 13 Dec 2026 19:09:25 +0000
-Message-ID: <601443.c7678480761@nixpkgs.nixlore.dev>
-In-Reply-To: <601443@nixpkgs.nixlore.dev>
-References: <601443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] music-assistant: 2.10.15 -> 2.10.16
+Date: Tue, 15 Dec 2026 17:14:47 +0000
+Message-ID: <601418.merged.1797354887@nixpkgs.nixlore.dev>
+In-Reply-To: <601418@nixpkgs.nixlore.dev>
+References: <601418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601443#issuecomment-7678480761
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601418
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213190925.QnlzPNe8qQ1JRc2JlpJPGTjoajXh1ReXxX7HsXH0tJQ@z>
 
-Note:
-> Checking runtime dependencies for paperless_ngx-3.6.0-py3-none-any.whl
->   - turbohtml~=1.16.0 not satisfied by version 1.17.0
+Merged into master as cf9198d6423292826f9007e8cc0481a6e13268b3.
