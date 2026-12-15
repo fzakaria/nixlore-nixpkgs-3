@@ -1,30 +1,34 @@
-From: "varchargvg" <varunsaighanta@gmail.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] maintainers: add varchargvg
-Date: Tue, 15 Dec 2026 10:59:38 +0000
-Message-ID: <602723.patch.b8a02469b3ed@nixpkgs.nixlore.dev>
-In-Reply-To: <602723@nixpkgs.nixlore.dev>
-References: <602723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nmcli-hotspot: init at 0.1.1
+Date: Tue, 15 Dec 2026 13:06:49 +0000
+Message-ID: <602723.rc4929857832@nixpkgs.nixlore.dev>
+In-Reply-To: <602723.patch.b4901f8ee405@nixpkgs.nixlore.dev>
+References: <602723@nixpkgs.nixlore.dev> <602723.patch.b4901f8ee405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602723/commits/b8a02469b3ed0f8580c106c30b0072ff614f8e87
-X-GitHub-Login: varchargvg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602723#discussion_r4929857832
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215130649.xH2Xn0WmSf2Qu5xq0Ux2eUxNhXlMRb4gDindNEfs3cE@z>
 
----
- maintainers/maintainer-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/nm/nmcli-hotspot/package.nix b/pkgs/by-name/nm/nmcli-hotspot/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  iw,
+> +  iproute2,
+> +  networkmanager,
+> +  iptables,
+> +  procps,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index cb404dbe6a1a..813569b36f78 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -31508,6 +31508,7 @@
-     name = "Klaas van Schelven";
-   };
-   varchargvg = {
-+    email = "varunsaighanta@gmail.com";
-     name = "Ghanta Venkata Gowri Varun Sai";
-     github = "varchargvg";
-     githubId = 279515201;
+suggestion: please add `strictDeps = true;` and `__structuredAttrs = true;` to the derivation, see [NPV-164](https://github.com/NixOS/nixpkgs-vet/wiki/NPV-164) and [NPV-166](https://github.com/NixOS/nixpkgs-vet/wiki/NPV-166) for new packages.
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+  strictDeps = true;
+  __structuredAttrs = true;
+```
