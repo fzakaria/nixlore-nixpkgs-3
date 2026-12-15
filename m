@@ -1,32 +1,28 @@
-From: "0rgl" <0rgl@users.noreply.github.com>
+From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nordend: init at 0.17.0
-Date: Thu, 03 Dec 2026 13:32:38 +0000
-Message-ID: <597060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonarr: 5.0.0.2997 -> 5.0.0.3119
+Date: Tue, 15 Dec 2026 21:11:50 +0000
+Message-ID: <602958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597060
-X-GitHub-Login: 0rgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602958
+X-GitHub-Login: skyethepinkcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203133238.mFvHR2w5QMlpYqNdQXqBH3Z1LOWZGS4SaU8EV8ayPJ0@z>
+Message-ID: <20261215211150.nBtPAorbpFj4kIA-srpsvRQP8plrCYHdU38bG7qlEu4@z>
 
-[Nordend](https://github.com/0rgl/nordend) 0.17.0, a native C++23 Wayland file manager (GLES 3.00, no GTK/Qt/GLib) for photographers and large directories: raw/DNG/TIFF/JXL/WebP previews, Quick Look, an `xdg-desktop-portal` file chooser, archive browsing, split view, batch rename and a disk usage analyzer.
-
-Changes since the last review: the version is 0.17.0, the upstream repository moved from `0rgl/nordend-fm` to `0rgl/nordend`, and `sdbus-cpp_2` is gone from the inputs because Nordend now talks D-Bus with its own client.
-
-AI disclosure: the update to 0.17.0 and this summary were prepared with Claude Code (Claude Opus 5.5); the commit carries an `Assisted-by:` trailer. I reviewed the changes and the build (`nixfmt`, `nix-build` with `doCheck`, `nordend --version`) before pushing.
+Bumped sonarr to v5.0.0.3119 with the nix-update script.
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [X] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [X] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -52,5 +48,5 @@ AI disclosure: the update to 0.17.0 and this summary were prepared with Claude C
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597060
-base-commit: 59d6a4cf04cf02412c11a0ad5fad93169e33414b
+GitHub: https://github.com/NixOS/nixpkgs/pull/602958
+base-commit: bb4e12d5224f7bbb01d77f4a3486af15a6fd3eb5
