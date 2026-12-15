@@ -1,24 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf5-fortran: remove references to gcc-wrapper from runtime closure
-Date: Thu, 10 Dec 2026 17:47:12 +0000
-Message-ID: <600310.rc4876627461@nixpkgs.nixlore.dev>
-In-Reply-To: <600310.patch.d3419ee0eacd@nixpkgs.nixlore.dev>
-References: <600310@nixpkgs.nixlore.dev> <600310.patch.d3419ee0eacd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python314Packages.mcap: init at 1.7.0;python314Packages.mcap-ros2-support: init at 0.6.0; python314Packages.rosbag-resurrector: init at 0.9.0;
+Date: Tue, 15 Dec 2026 10:50:56 +0000
+Message-ID: <520196.c7732336418@nixpkgs.nixlore.dev>
+In-Reply-To: <520196@nixpkgs.nixlore.dev>
+References: <520196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600310#discussion_r4876627461
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#issuecomment-7732336418
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210174712.iNQY4uuNAeQ8flmbSe9Bu5fIq454SNba7I5nQ6iEZN8@z>
 
-> diff --git a/pkgs/by-name/hd/hdf5/package.nix b/pkgs/by-name/hd/hdf5/package.nix
-> @@ -73,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
->    strictDeps = true;
->  
->    patches = [
-> -    ./reproducible-build.patch
-> +    ./clear-buildtime-info.patch
+> #560364 may be a preferable solution
 
-Nit: I'd put that as part of the 1st & only commit.
+I’ve taken a look at it. It looks old-fashioned. As a general rule, I only use `fetchPypi` when there’s no other option. Otherwise, I always package directly from the Git repository.
