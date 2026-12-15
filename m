@@ -1,15 +1,30 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] civicrm: 6.20.1 -> 6.21.2
-Date: Sat, 05 Dec 2026 02:57:52 +0000
-Message-ID: <597772.patch.9b95fd480f64@nixpkgs.nixlore.dev>
-In-Reply-To: <597772@nixpkgs.nixlore.dev>
-References: <597772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mieru: 3.40.0 -> 3.41.0
+Date: Tue, 15 Dec 2026 16:35:25 +0000
+Message-ID: <602734.c7742188269@nixpkgs.nixlore.dev>
+In-Reply-To: <602734@nixpkgs.nixlore.dev>
+References: <602734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597772/commits/9b95fd480f643c18f72f8a41cbd37645080b1643
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602734#issuecomment-7742188269
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9b95fd480f643c18f72f8a41cbd37645080b1643 is not available, so this message has no patch.]
+@oluceps wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: oluceps is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: oluceps is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
