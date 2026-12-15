@@ -1,19 +1,17 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: use finalAttrs
-Date: Tue, 15 Dec 2026 09:30:29 +0000
-Message-ID: <602693.r6348003897@nixpkgs.nixlore.dev>
-In-Reply-To: <602693@nixpkgs.nixlore.dev>
-References: <602693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.postgis: 3.6.4 -> 3.7.0
+Date: Tue, 15 Dec 2026 09:31:32 +0000
+Message-ID: <601126.r6347897919@nixpkgs.nixlore.dev>
+In-Reply-To: <601126@nixpkgs.nixlore.dev>
+References: <601126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602693#pullrequestreview-6348003897
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601126#pullrequestreview-6347897919
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-i think this is reasonable? but i'm not very confident in my judgment here, would love a 2nd maintainer opinion
-
-Reviewed-by: w-lfchen <w-lfchen@users.noreply.github.com>
+Thanks for dealing with this! some comments below:
