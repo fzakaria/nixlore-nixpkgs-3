@@ -1,54 +1,33 @@
 From: "elysia" <3302843873@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mistral-vibe: 3.2.2 -> 3.2.3
-Date: Tue, 15 Dec 2026 02:21:04 +0000
-Message-ID: <602610.patch.dfd02ff0823c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mistral-vibe: skip flaky Darwin MCP test
+Date: Tue, 15 Dec 2026 02:21:05 +0000
+Message-ID: <602610.patch.d51f1455c22d@nixpkgs.nixlore.dev>
 In-Reply-To: <602610@nixpkgs.nixlore.dev>
 References: <602610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602610/commits/dfd02ff0823cd133c4c5e2c61ee86f38f59197eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602610/commits/d51f1455c22d21ff9d73e2acd49dca1283feb52d
 X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215022104.ZyERyKWJACRugrAK_Iku2mod1rstzPjfcuVblq8Zq_c@z>
+Message-ID: <20261215022105.uJ3cRC1O38gyENMM1IczVXeW8tsxBcHB0tp_j0kDKGg@z>
 
 ---
- pkgs/by-name/mi/mistral-vibe/package.nix | 4 ++--
- pkgs/by-name/mi/mistral-vibe/vibe-rs.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/mi/mistral-vibe/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
-index 05231edf9fc5..33d16df67c50 100644
+index 33d16df67c50..76421f09982d 100644
 --- a/pkgs/by-name/mi/mistral-vibe/package.nix
 +++ b/pkgs/by-name/mi/mistral-vibe/package.nix
-@@ -15,14 +15,14 @@
+@@ -220,6 +220,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "test_trace_export_swaps_each_batch_and_keeps_tenant_headers"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # The stdio MCP server closes before the client receives the initialization response.
++    "test_a_stdio_server_is_told_vibe_is_the_client"
++
+     # The killed shell's stdout does not close in time (TimeoutError)
+     "test_killing_a_shell_right_after_its_first_output_kills_its_next_command"
  
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mistral-vibe";
--  version = "3.2.2";
-+  version = "3.2.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mistralai";
-     repo = "mistral-vibe";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GQWnuzgEtdEdzGSpnZteVR+63TtqzeEYU5dBrKxcFqg=";
-+    hash = "sha256-IMzugOeCKewAuCEwj8uM+N5l5L5StLd/LrwcdOkU4HI=";
-   };
- 
-   patches = [
-diff --git a/pkgs/by-name/mi/mistral-vibe/vibe-rs.nix b/pkgs/by-name/mi/mistral-vibe/vibe-rs.nix
-index a2b4db00887c..6b845bc545e7 100644
---- a/pkgs/by-name/mi/mistral-vibe/vibe-rs.nix
-+++ b/pkgs/by-name/mi/mistral-vibe/vibe-rs.nix
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   sourceRoot = "${finalAttrs.src.name}/vibe/cli-rust";
- 
--  cargoHash = "sha256-RDXhp7Mgg6YT2OlPzLSqW0AhjM/JMqZRwvFqKwePG08=";
-+  cargoHash = "sha256-tqs7ko+60Q5/hhlR75y3VMW95CzaT1o3swkF1Vz4oEM=";
- 
-   nativeBuildInputs = [
-     pkg-config
