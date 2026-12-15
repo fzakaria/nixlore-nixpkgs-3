@@ -1,53 +1,46 @@
-From: "korken89" <korken89@users.noreply.github.com>
+From: "Emil Fresk" <emil.fresk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kicad: Fix addons
-Date: Tue, 15 Dec 2026 10:08:06 +0000
-Message-ID: <602712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kicad: fix addons missing from stock data path
+Date: Tue, 15 Dec 2026 10:08:07 +0000
+Message-ID: <602712.patch.86e33e866c9e@nixpkgs.nixlore.dev>
+In-Reply-To: <602712@nixpkgs.nixlore.dev>
+References: <602712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602712/commits/86e33e866c9ea64e6cca8d0404f3acc9469ef076
 X-GitHub-Login: korken89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-KiCAD addons were not picked up correctly, it was a bug from the v9 -> v10 migration when the paths changed. They also split IPC plugins into its own folder.
-
-Would be nice if someone else als
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602712
-base-commit: dc90b92234ddf162e975daac609fa5b7ad559bd2
+ pkgs/by-name/ki/kicad/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ki/kicad/package.nix b/pkgs/by-name/ki/kicad/package.nix
+index 4fc224df47ae..1aa4697a39b0 100644
+--- a/pkgs/by-name/ki/kicad/package.nix
++++ b/pkgs/by-name/ki/kicad/package.nix
+@@ -249,6 +249,8 @@ stdenv.mkDerivation rec {
+     ln -s ${template_dir} $out/template
+   '';
+ 
++  # baseWithTemplate links whole directories, which symlinkJoin cannot merge
++  # addons into, so join from base and replace template/ the same way.
+   stockDataPath =
+     if addons == [ ] then
+       baseWithTemplate
+@@ -256,9 +258,13 @@ stdenv.mkDerivation rec {
+       symlinkJoin {
+         name = "kicad_stock_data_path";
+         paths = [
+-          baseWithTemplate
++          "${base}/share/kicad"
+           "${addonsJoined}/share/kicad"
+         ];
++        postBuild = ''
++          rm -r $out/template
++          ln -s ${template_dir} $out/template
++        '';
+       };
+ 
+   # We are emulating wrapGAppsHook3, along with other variables to the wrapper
