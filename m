@@ -1,56 +1,15 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cowsql: 1.15.9 -> 1.15.10
-Date: Tue, 15 Dec 2026 18:53:19 +0000
-Message-ID: <602903.patch.8447c0976f32@nixpkgs.nixlore.dev>
-In-Reply-To: <602903@nixpkgs.nixlore.dev>
-References: <602903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype-cli: 0.4.0 -> 0.5.2
+Date: Tue, 15 Dec 2026 19:02:08 +0000
+Message-ID: <584013.c7746424766@nixpkgs.nixlore.dev>
+In-Reply-To: <584013@nixpkgs.nixlore.dev>
+References: <584013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602903/commits/8447c0976f32664814129f0e9b71939077f15be5
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584013#issuecomment-7746424766
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cowsql/cowsql/compare/v1.15.9...v1.15.10
-
-Changelog: https://github.com/cowsql/cowsql/releases/tag/v1.15.10
----
- pkgs/by-name/co/cowsql/package.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/by-name/co/cowsql/package.nix b/pkgs/by-name/co/cowsql/package.nix
-index d524cd0a16db..b790312f6429 100644
---- a/pkgs/by-name/co/cowsql/package.nix
-+++ b/pkgs/by-name/co/cowsql/package.nix
-@@ -9,28 +9,19 @@
-   sqlite,
-   incus,
-   nix-update-script,
--  fetchpatch,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cowsql";
--  version = "1.15.9";
-+  version = "1.15.10";
- 
-   src = fetchFromGitHub {
-     owner = "cowsql";
-     repo = "cowsql";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7djVcozWklI/0KhDC20df+H3YQbodUZaXBnQT4Ug8oI=";
-+    hash = "sha256-sZ0r6KwVXJtfXuY3kP8ZrSDwm2A89dgJTxKuwar+gpM=";
-   };
- 
--  patches = [
--    # fix build w/ glibc-2.44
--    (fetchpatch {
--      url = "https://github.com/cowsql/cowsql/commit/7c4d73151969ead4f81077ae243d81396ce67988.patch";
--      hash = "sha256-aJkf3egKbF23KNC0feDkxh8gIEupsyDBY3PTKuT6lcQ=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
+sorry, I mixed up this package and another in my head, I don't actually have a patch to fix this
