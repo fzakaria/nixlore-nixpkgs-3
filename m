@@ -1,55 +1,56 @@
-From: "daniellaing" <daniellaing@users.noreply.github.com>
+From: "Daniel Laing" <daniel@daniellaing.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pymysql: 1.2.0 -> 1.2.4
-Date: Tue, 15 Dec 2026 16:42:26 +0000
-Message-ID: <602850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pymysql: 1.2.0 -> 1.2.4
+Date: Tue, 15 Dec 2026 16:42:27 +0000
+Message-ID: <602850.patch.17f2f5fc758b@nixpkgs.nixlore.dev>
+In-Reply-To: <602850@nixpkgs.nixlore.dev>
+References: <602850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602850/commits/17f2f5fc758bbf493b9ba40e7d4248b64da4a323
 X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates the package.
-
-Uses `fetchFromGitHub` rather than `fetchPyPi` as per [docs](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#contributing-guidelines-contributing-guidelines).
-
-Haven't run `nixpkgs-review` yet so may break dependant packages.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602850
-base-commit: 0235db8a11ba35df15ef7b924aba752217daddc5
+ .../python-modules/pymysql/default.nix           | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymysql/default.nix b/pkgs/development/python-modules/pymysql/default.nix
+index 043be0719f4d..e8292226967e 100644
+--- a/pkgs/development/python-modules/pymysql/default.nix
++++ b/pkgs/development/python-modules/pymysql/default.nix
+@@ -1,20 +1,20 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   setuptools,
+   cryptography,
+ }:
+-
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pymysql";
+   version = "1.2.4";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    pname = "pymysql";
+-    inherit version;
+-    hash = "sha256-SRVYFluOEfNkTF+c+zDMnJER/9VOU9OqkbmgogviKU8=";
++  src = fetchFromGitHub {
++    owner = "PyMySQL";
++    repo = "PyMySQL";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-cvM8ykSu0z5QyA8YgrxSB9+HBjH9qsVV5TE36fYfjXg=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -30,4 +30,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.kalbasit ];
+   };
+-}
++})
