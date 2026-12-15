@@ -1,15 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.microsoft-kiota-serialization-text: 1.19.0 -> 1.19.1
-Date: Tue, 15 Dec 2026 09:53:02 +0000
-Message-ID: <602418.merged.1797328382@nixpkgs.nixlore.dev>
-In-Reply-To: <602418@nixpkgs.nixlore.dev>
-References: <602418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Init nmcli hotspot
+Date: Tue, 15 Dec 2026 09:53:51 +0000
+Message-ID: <602705.c7730742961@nixpkgs.nixlore.dev>
+In-Reply-To: <602705@nixpkgs.nixlore.dev>
+References: <602705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602418
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602705#issuecomment-7730742961
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9326ac14c8dbc4e264306960b33f2236aeaaa686.
+Hi, there is no need to create a new PR (https://github.com/NixOS/nixpkgs/pull/602696, https://github.com/NixOS/nixpkgs/pull/602623) every time you want to update
+some changes you made.
+
+You can just amend a commit and force push.
