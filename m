@@ -1,16 +1,17 @@
-From: "varchargvg" <varchargvg@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nmcli-hotspot: init at 0.1.4
-Date: Tue, 15 Dec 2026 21:14:18 +0000
-Message-ID: <602957.c7750032651@nixpkgs.nixlore.dev>
-In-Reply-To: <602957@nixpkgs.nixlore.dev>
-References: <602957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: add blender-nvim, nui-components-nvim and nvim-dap-repl-highlights
+Date: Tue, 15 Dec 2026 21:36:52 +0000
+Message-ID: <600468.r6360649724@nixpkgs.nixlore.dev>
+In-Reply-To: <600468@nixpkgs.nixlore.dev>
+References: <600468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602957#issuecomment-7750032651
-X-GitHub-Login: varchargvg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468#pullrequestreview-6360649724
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215211418.eqHmxQZ0nnUngxghA3YPGVaahLR05syXa9WMEnoClcQ@z>
 
-What are falling checks?
+Approved.
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
