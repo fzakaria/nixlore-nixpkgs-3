@@ -1,37 +1,15 @@
-From: "varchargvg" <varunsaighanta@gmail.com>
+From: "varchargvg" <varchargvg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add varchargvg
-Date: Tue, 15 Dec 2026 21:10:01 +0000
-Message-ID: <602957.patch.51e314a6f5a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Merge branch 'NixOS:master' into init-nmcli-hotspot
+Date: Tue, 15 Dec 2026 21:10:02 +0000
+Message-ID: <602957.patch.bd723390a5bc@nixpkgs.nixlore.dev>
 In-Reply-To: <602957@nixpkgs.nixlore.dev>
 References: <602957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602957/commits/51e314a6f5a12071bef92b619fb13f071c32a512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602957/commits/bd723390a5bc88e4b14edbd236d06bbb99c12894
 X-GitHub-Login: varchargvg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 04f5fd45c6fa..72828b2e3f89 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -31525,6 +31525,14 @@
-     githubId = 223833;
-     name = "Klaas van Schelven";
-   };
-+
-+  varchargvg = {
-+    name = "Ghanta Venkata Gowri Varun Sai";
-+    email = "varunsaighanta@gmail.com";
-+    github = "varchargvg";
-+    githubId = 279515201;
-+  };
-+
-   VarNepvius = {
-     name = "VarNepvius";
-     github = "VarNepvius";
+[nixlore: commit bd723390a5bc88e4b14edbd236d06bbb99c12894 is a merge and has no patch of its own.]
