@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gelly: 2.1.0 -> 2.2.0
-Date: Tue, 15 Dec 2026 07:25:15 +0000
-Message-ID: <602663.patch.f8bd5b02a178@nixpkgs.nixlore.dev>
-In-Reply-To: <602663@nixpkgs.nixlore.dev>
-References: <602663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pappl: fix CVE-2026-144438; 1.4.12 -> 1.4.13 & enable Darwin
+Date: Tue, 15 Dec 2026 07:25:40 +0000
+Message-ID: <599528.merged.1797319540@nixpkgs.nixlore.dev>
+In-Reply-To: <599528@nixpkgs.nixlore.dev>
+References: <599528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602663/commits/f8bd5b02a178fffcebb403e37d5271dc9624c150
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599528
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gelly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ge/gelly/package.nix b/pkgs/by-name/ge/gelly/package.nix
-index 509d5c18c4f1..e4df49e66081 100644
---- a/pkgs/by-name/ge/gelly/package.nix
-+++ b/pkgs/by-name/ge/gelly/package.nix
-@@ -20,16 +20,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gelly";
--  version = "2.1.0";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "Fingel";
-     repo = "gelly";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5Ll050YjLhAlyI3PWWcsfwFGu/sVUBuAlKTQtjnuNNI=";
-+    hash = "sha256-q5QNzux8hnQRFSAIWQMF5J8ufn5NRnigjUnGmFIkvAM=";
-   };
- 
--  cargoHash = "sha256-RriOMEaidIIY61ORys2/AQh4Nx+ri6VpQqBTEHAPpqw=";
-+  cargoHash = "sha256-l6rhqza01vOU+ioQbCvNUKaFpjN4IEHrSconRzpHurM=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Merged into master as f2599850b06782866c3e85d481e902b04761600f.
