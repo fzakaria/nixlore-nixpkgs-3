@@ -1,107 +1,53 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.system76-acpi: install module through modules_install
-Date: Sun, 20 Dec 2026 05:14:19 +0000
-Message-ID: <604942.c7881015110@nixpkgs.nixlore.dev>
-In-Reply-To: <604942@nixpkgs.nixlore.dev>
-References: <604942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyopenjtalk-plus: 0.4.1-post9 -> 0.4.1-post11
+Date: Tue, 15 Dec 2026 00:06:14 +0000
+Message-ID: <602575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604942#issuecomment-7881015110
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602575
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215000614.eX-CVNgdlRWqMpHIFwWyfLbCi-QVxY_mW2sKMWOpkhs@z>
 
-## `nixpkgs-review` result
+Release tag: https://github.com/tsukumijima/pyopenjtalk-plus/releases/tag/v0.4.1-post10 (no change message)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 604942`
-Commit: `e10218babc6e7ecc1492295a206dc1f018d5eefe`
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [x] Tested Japanese TTS with piper (main dependency)1
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 3 packages failed to build:
-
-- linuxPackages_latest.system76-acpi (linuxKernel.packages.linux_7_3.system76-acpi)
-- linuxPackages_xanmod_latest.system76-acpi (linuxKernel.packages.linux_xanmod_latest.system76-acpi, linuxPackages_xanmod_stable.system76-acpi)
-- linuxPackages_zen.system76-acpi (linuxKernel.packages.linux_zen.system76-acpi)
-
-  ✅ 5 packages built:
-
-- linuxKernel.packages.linux_6_1.system76-acpi
-- linuxKernel.packages.linux_6_12.system76-acpi
-- linuxPackages.system76-acpi (linuxKernel.packages.linux_6_18.system76-acpi)
-- linuxKernel.packages.linux_6_6.system76-acpi
-- linuxPackages_xanmod.system76-acpi (linuxKernel.packages.linux_xanmod.system76-acpi)
-
----
-
-Error logs: `x86_64-linux`
-
-linuxPackages_latest.system76-acpi
-<pre>      |                ^
-system76_acpi.c:564:16: note: (near initialization for &#x27;system76_driver&#x27;)
-system76_acpi.c:564:16: warning: excess elements in struct initializer
-system76_acpi.c:564:16: note: (near initialization for &#x27;system76_driver&#x27;)
-system76_acpi.c:570:1: warning: data definition has no type or storage class
-  570 | module_acpi_driver(system76_driver);
-      | ^~~~~~~~~~~~~~~~~~
-system76_acpi.c:570:1: error: type defaults to &#x27;int&#x27; in declaration of &#x27;module_acpi_driver&#x27; [8;;https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Warning-Options.html#index-Wimplicit-int-Wimplicit-int8;;]
-system76_acpi.c:570:1: error: parameter names (without types) in function declaration [8;;https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Warning-Options.html#index-Wdeclaration-missing-parameter-type-Wdeclaration-missing-parameter-type8;;]
-system76_acpi.c:560:27: error: storage size of &#x27;system76_driver&#x27; isn&#x27;t known
-  560 | static struct acpi_driver system76_driver = {
-      |                           ^~~~~~~~~~~~~~~
-system76_acpi.c:560:27: warning: &#x27;system76_driver&#x27; defined but not used [8;;https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Warning-Options.html#index-Wno-unused-variable-Wunused-variable8;;]
-make[4]: *** [/nix/store/pss7ygjgmg2c51cvx583bzpiijdkbicw-linux-7.3.10-dev/lib/modules/7.3.10/source/scripts/Makefile.build:290: system76_acpi.o] Error 1
-make[3]: *** [/nix/store/pss7ygjgmg2c51cvx583bzpiijdkbicw-linux-7.3.10-dev/lib/modules/7.3.10/source/Makefile:2230: .] Error 2
-make[2]: *** [/nix/store/pss7ygjgmg2c51cvx583bzpiijdkbicw-linux-7.3.10-dev/lib/modules/7.3.10/source/Makefile:248: __sub-make] Error 2
-make[2]: Leaving directory &#x27;/build/source&#x27;
-make[1]: *** [/nix/store/pss7ygjgmg2c51cvx583bzpiijdkbicw-linux-7.3.10-dev/lib/modules/7.3.10/source/Makefile:248: __sub-make] Error 2
-make[1]: Leaving directory &#x27;/nix/store/pss7ygjgmg2c51cvx583bzpiijdkbicw-linux-7.3.10-dev/lib/modules/7.3.10/build&#x27;
-make: *** [Makefile:5: all] Error 2</pre>
-
-linuxPackages_xanmod_latest.system76-acpi
-<pre>      |                ^
-system76_acpi.c:564:16: note: (near initialization for &#x27;system76_driver&#x27;)
-system76_acpi.c:564:16: warning: excess elements in struct initializer
-system76_acpi.c:564:16: note: (near initialization for &#x27;system76_driver&#x27;)
-system76_acpi.c:570:1: warning: data definition has no type or storage class
-  570 | module_acpi_driver(system76_driver);
-      | ^~~~~~~~~~~~~~~~~~
-system76_acpi.c:570:1: error: type defaults to &#x27;int&#x27; in declaration of &#x27;module_acpi_driver&#x27; [8;;https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Warning-Options.html#index-Wimplicit-int-Wimplicit-int8;;]
-system76_acpi.c:570:1: error: parameter names (without types) in function declaration [8;;https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Warning-Options.html#index-Wdeclaration-missing-parameter-type-Wdeclaration-missing-parameter-type8;;]
-system76_acpi.c:560:27: error: storage size of &#x27;system76_driver&#x27; isn&#x27;t known
-  560 | static struct acpi_driver system76_driver = {
-      |                           ^~~~~~~~~~~~~~~
-system76_acpi.c:560:27: warning: &#x27;system76_driver&#x27; defined but not used [8;;https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Warning-Options.html#index-Wno-unused-variable-Wunused-variable8;;]
-make[4]: *** [/nix/store/7gmpcgijzf37z7ls3ijbh8k11s7pwh0q-linux-xanmod-7.3.10-dev/lib/modules/7.3.10-xanmod2/source/scripts/Makefile.build:290: system76_acpi.o] Error 1
-make[3]: *** [/nix/store/7gmpcgijzf37z7ls3ijbh8k11s7pwh0q-linux-xanmod-7.3.10-dev/lib/modules/7.3.10-xanmod2/source/Makefile:2243: .] Error 2
-make[2]: *** [/nix/store/7gmpcgijzf37z7ls3ijbh8k11s7pwh0q-linux-xanmod-7.3.10-dev/lib/modules/7.3.10-xanmod2/source/Makefile:248: __sub-make] Error 2
-make[2]: Leaving directory &#x27;/build/source&#x27;
-make[1]: *** [/nix/store/7gmpcgijzf37z7ls3ijbh8k11s7pwh0q-linux-xanmod-7.3.10-dev/lib/modules/7.3.10-xanmod2/source/Makefile:248: __sub-make] Error 2
-make[1]: Leaving directory &#x27;/nix/store/7gmpcgijzf37z7ls3ijbh8k11s7pwh0q-linux-xanmod-7.3.10-dev/lib/modules/7.3.10-xanmod2/build&#x27;
-make: *** [Makefile:5: all] Error 2</pre>
-
-linuxPackages_zen.system76-acpi
-<pre>      |                ^
-system76_acpi.c:564:16: note: (near initialization for &#x27;system76_driver&#x27;)
-system76_acpi.c:564:16: warning: excess elements in struct initializer
-system76_acpi.c:564:16: note: (near initialization for &#x27;system76_driver&#x27;)
-system76_acpi.c:570:1: warning: data definition has no type or storage class
-  570 | module_acpi_driver(system76_driver);
-      | ^~~~~~~~~~~~~~~~~~
-system76_acpi.c:570:1: error: type defaults to &#x27;int&#x27; in declaration of &#x27;module_acpi_driver&#x27; [8;;https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Warning-Options.html#index-Wimplicit-int-Wimplicit-int8;;]
-system76_acpi.c:570:1: error: parameter names (without types) in function declaration [8;;https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Warning-Options.html#index-Wdeclaration-missing-parameter-type-Wdeclaration-missing-parameter-type8;;]
-system76_acpi.c:560:27: error: storage size of &#x27;system76_driver&#x27; isn&#x27;t known
-  560 | static struct acpi_driver system76_driver = {
-      |                           ^~~~~~~~~~~~~~~
-system76_acpi.c:560:27: warning: &#x27;system76_driver&#x27; defined but not used [8;;https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Warning-Options.html#index-Wno-unused-variable-Wunused-variable8;;]
-make[4]: *** [/nix/store/kzhb4lchx4ylbrzcr3xf9vpv4vsf7wjm-linux-zen-7.3.10-dev/lib/modules/7.3.10-zen1/source/scripts/Makefile.build:290: system76_acpi.o] Error 1
-make[3]: *** [/nix/store/kzhb4lchx4ylbrzcr3xf9vpv4vsf7wjm-linux-zen-7.3.10-dev/lib/modules/7.3.10-zen1/source/Makefile:2233: .] Error 2
-make[2]: *** [/nix/store/kzhb4lchx4ylbrzcr3xf9vpv4vsf7wjm-linux-zen-7.3.10-dev/lib/modules/7.3.10-zen1/source/Makefile:248: __sub-make] Error 2
-make[2]: Leaving directory &#x27;/build/source&#x27;
-make[1]: *** [/nix/store/kzhb4lchx4ylbrzcr3xf9vpv4vsf7wjm-linux-zen-7.3.10-dev/lib/modules/7.3.10-zen1/source/Makefile:248: __sub-make] Error 2
-make[1]: Leaving directory &#x27;/nix/store/kzhb4lchx4ylbrzcr3xf9vpv4vsf7wjm-linux-zen-7.3.10-dev/lib/modules/7.3.10-zen1/build&#x27;
-make: *** [Makefile:5: all] Error 2</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/602575
+base-commit: a7184fe992754623569e1ed770642884de06253d
