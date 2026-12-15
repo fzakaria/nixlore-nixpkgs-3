@@ -1,27 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clash-verge-rev: remove
-Date: Tue, 08 Dec 2026 08:45:17 +0000
-Message-ID: <595497.r6236957718@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 03:54:09 +0000
+Message-ID: <595497.c7722800210@nixpkgs.nixlore.dev>
 In-Reply-To: <595497@nixpkgs.nixlore.dev>
 References: <595497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595497#pullrequestreview-6236957718
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595497#issuecomment-7722800210
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208084517.UqqTUhJByd8TJPF3zNl8mR4Sk5Et0oVQCGtRpMXioNI@z>
+Message-ID: <20261215035409.hDEb7yZOxoKE7TLbOhhl7QZDypTtskeiXAgRCoiNspo@z>
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+As a user I'm in favor of preserving an unprivileged -bin package based on the upstream .deb. However since I'm not familiar with this I think it's okay to unmaintain and/or drop
