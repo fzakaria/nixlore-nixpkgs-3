@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] mprisence: 1.8.8 -> 1.9.2
-Date: Tue, 15 Dec 2026 22:22:48 +0000
-Message-ID: <602966.merged.1797373368@nixpkgs.nixlore.dev>
-In-Reply-To: <602966@nixpkgs.nixlore.dev>
-References: <602966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus_cplusplus: enable strictDeps, enable structuredAttrs, use sri hashes, finalAttrs
+Date: Tue, 15 Dec 2026 22:23:04 +0000
+Message-ID: <600303.merged.1797373384@nixpkgs.nixlore.dev>
+In-Reply-To: <600303@nixpkgs.nixlore.dev>
+References: <600303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602966
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600303
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 3dadd32be872ef3461bd002bb857777e20b0274a.
+Merged into staging as 736bdae50f92dfd9307735eca34135770f4e7868.
