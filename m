@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.swanstation: 0-unstable-2026-10-24 -> 0-unstable-2026-12-13
-Date: Tue, 15 Dec 2026 18:53:29 +0000
-Message-ID: <602625.c7746183463@nixpkgs.nixlore.dev>
-In-Reply-To: <602625@nixpkgs.nixlore.dev>
-References: <602625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.dosbox-pure: 0-unstable-2026-12-04 -> 0-unstable-2026-12-05
+Date: Tue, 15 Dec 2026 18:53:30 +0000
+Message-ID: <602636.c7746183937@nixpkgs.nixlore.dev>
+In-Reply-To: <602636@nixpkgs.nixlore.dev>
+References: <602636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602625#issuecomment-7746183463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602636#issuecomment-7746183937
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
