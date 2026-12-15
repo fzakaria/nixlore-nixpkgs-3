@@ -1,28 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-desktop: init at 18.57950.2
-Date: Tue, 01 Dec 2026 23:08:39 +0000
-Message-ID: <587988.rc4762330571@nixpkgs.nixlore.dev>
-In-Reply-To: <587988.patch.9a1b8050f067@nixpkgs.nixlore.dev>
-References: <587988@nixpkgs.nixlore.dev> <587988.patch.9a1b8050f067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg_25_experimental: 2.5.24 -> 2.5.25
+Date: Tue, 15 Dec 2026 17:40:00 +0000
+Message-ID: <602856.c7744124042@nixpkgs.nixlore.dev>
+In-Reply-To: <602856@nixpkgs.nixlore.dev>
+References: <602856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#discussion_r4762330571
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602856#issuecomment-7744124042
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201230839.CtdDUbOh6XI_CHBwYHIR5nMatYFCpRzvdxhSaK03_b8@z>
 
-> diff --git a/pkgs/by-name/cl/claude-desktop/package.nix b/pkgs/by-name/cl/claude-desktop/package.nix
-> @@ -0,0 +1,281 @@
-> [...]
-> +
-> +  strictDeps = true;
-> +  __structuredAttrs = true;
-> +
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +  # The upstream binaries are already stripped
-> +  dontStrip = true;
+## :white_check_mark: `nixpkgs-review` result for [#602856](https://github.com/NixOS/nixpkgs/pull/602856)
 
-Does any of these 3 options break something? if not, please keep them on
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 602856`
+Commit: [`d76e52d5f05cbfe1fb23f4173182b56a0d57aac9`](https://github.com/NixOS/nixpkgs/commit/d76e52d5f05cbfe1fb23f4173182b56a0d57aac9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d76e52d5f05cbfe1fb23f4173182b56a0d57aac9..pull/602856/head))
+Merge: [`0c34e3ef348107e9d3594c38ec34f7a5f271b503`](https://github.com/NixOS/nixpkgs/commit/0c34e3ef348107e9d3594c38ec34f7a5f271b503)
+
+Logs: https://github.com/dstremur/nixpkgs-review-gha/actions/runs/49604016250/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gnupg_25_experimental
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gnupg_25_experimental
