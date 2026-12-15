@@ -1,58 +1,27 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "0xAdk" <0xAdk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kronosnet: enable strictDeps, structuredAttrs, modernize
-Date: Tue, 15 Dec 2026 14:08:45 +0000
-Message-ID: <602789.patch.321723753e54@nixpkgs.nixlore.dev>
-In-Reply-To: <602789@nixpkgs.nixlore.dev>
-References: <602789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] circuit-artist: 1.0.5-unstable-2026-07-07 -> 1.0.5-unstable-2026-12-13, add darwin support
+Date: Tue, 15 Dec 2026 13:54:44 +0000
+Message-ID: <602756.rc4930506304@nixpkgs.nixlore.dev>
+In-Reply-To: <602756.patch.00d5c175978f@nixpkgs.nixlore.dev>
+References: <602756@nixpkgs.nixlore.dev> <602756.patch.00d5c175978f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602789/commits/321723753e5499539504db6d208e4b2d51f3c5e0
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602756#discussion_r4930506304
+X-GitHub-Login: 0xAdk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kr/kronosnet/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/pkgs/by-name/ci/circuit-artist/package.nix b/pkgs/by-name/ci/circuit-artist/package.nix
+> @@ -6,60 +6,94 @@
+> [...]
+> +  postFixup = ''
+> +    wrapProgram ${
+> +      if stdenv.hostPlatform.isDarwin then
+> +        ''"$out/Applications/Circuit Artist.app/Contents/MacOS/ca"''
+> +      else
+> +        ''"$out/bin/circuit-artist"''
+> +    } \
+> +      "''${gappsWrapperArgs[@]}" \
 
-diff --git a/pkgs/by-name/kr/kronosnet/package.nix b/pkgs/by-name/kr/kronosnet/package.nix
-index 894f45243e50..8dadaa7cc5d5 100644
---- a/pkgs/by-name/kr/kronosnet/package.nix
-+++ b/pkgs/by-name/kr/kronosnet/package.nix
-@@ -17,12 +17,16 @@
-   zlib,
-   zstd,
-   doxygen,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kronosnet";
-   version = "1.33";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "kronosnet";
-     repo = "kronosnet";
-@@ -51,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
-     zstd
-   ];
- 
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-   meta = {
-     description = "VPN on steroids";
-     homepage = "https://kronosnet.org/";
-@@ -59,5 +65,9 @@ stdenv.mkDerivation (finalAttrs: {
-       gpl2Plus
-     ];
-     maintainers = with lib.maintainers; [ ryantm ];
-+    pkgConfigModules = [
-+      "libknet"
-+      "libnozzle"
-+    ];
-   };
- })
+This is a bit messy. I think it would be better to split this into two separate `wrapProgram` calls. Also, am I correct that `gappsWrapperArgs` isn't actually used when building on darwin?
