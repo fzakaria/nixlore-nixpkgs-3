@@ -1,80 +1,22 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.opentype-sanitizer: 9.1.0 -> 9.2.0
-Date: Tue, 15 Dec 2026 22:33:56 +0000
-Message-ID: <602982.patch.a3b1efa1c78d@nixpkgs.nixlore.dev>
-In-Reply-To: <602982@nixpkgs.nixlore.dev>
-References: <602982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nmcli-hotspot: init at 0.1.4
+Date: Tue, 15 Dec 2026 22:34:02 +0000
+Message-ID: <602957.c7752084104@nixpkgs.nixlore.dev>
+In-Reply-To: <602957@nixpkgs.nixlore.dev>
+References: <602957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602982/commits/a3b1efa1c78dbbb36b25fae6e64783e96c4e298b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602957#issuecomment-7752084104
+X-GitHub-Login: Irgendeinwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/googlefonts/ots-python/compare/v9.1.0...v9.2.0
+@varchargvg Per the Nixpkgs inclusion guidelines in [`pkgs/README.md`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package):
 
-Changelog: https://github.com/googlefonts/ots-python/releases/tag/v9.2.0
----
- .../opentype-sanitizer/default.nix            | 28 +++++++++++++------
- 1 file changed, 19 insertions(+), 9 deletions(-)
+> Many upstream developers submit their own projects for inclusion in Nixpkgs. While these PRs are welcomed, this is often a sign that the package doesn't yet meet the userbase requirements. Consider waiting for another user of your project to submit it instead.
 
-diff --git a/pkgs/development/python-modules/opentype-sanitizer/default.nix b/pkgs/development/python-modules/opentype-sanitizer/default.nix
-index da37b457f48e..3f0d4a8f13d3 100644
---- a/pkgs/development/python-modules/opentype-sanitizer/default.nix
-+++ b/pkgs/development/python-modules/opentype-sanitizer/default.nix
-@@ -4,19 +4,22 @@
-   fetchPypi,
-   replaceVars,
-   opentype-sanitizer,
-+  meson,
-+  ninja,
-+  setuptools,
-   setuptools-scm,
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "opentype-sanitizer";
--  version = "9.1.0";
--  format = "setuptools";
-+  version = "9.2.0";
-+  pyproject = true;
- 
-   src = fetchPypi {
--    pname = "opentype-sanitizer";
--    inherit version;
--    hash = "sha256-1Zdd+eRECimZl8L8CCkm7pCjN0TafSsc5i2Y6/oH88I=";
-+    pname = "opentype_sanitizer";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-k7UdARGKA39dQpocNm0F2rrYTCDbFwuiuzNzYcAvZbQ=";
-   };
- 
-   patches = [
-@@ -28,15 +31,22 @@ buildPythonPackage rec {
-     })
-   ];
- 
--  propagatedBuildInputs = [ opentype-sanitizer ];
--  nativeBuildInputs = [ setuptools-scm ];
-+  build-system = [
-+    meson
-+    ninja
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  pythonImportsCheck = [ "ots" ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   meta = {
-+    changelog = "https://github.com/googlefonts/ots-python/releases/tag/${finalAttrs.src.tag}";
-     description = "Python wrapper for ots (OpenType Sanitizer)";
-     homepage = "https://github.com/googlefonts/ots-python";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ danc86 ];
-   };
--}
-+})
+Because the project was just created yesterday and doesn't have a real userbase yet, it is too early for inclusion in nixpkgs.
+Since your repo already provides the package as output of a flake, users can already easily run and install it.
+
+I'm closing this for now, but you are welcome to open a new PR once the project has matured and gained adoption by other users ^^
