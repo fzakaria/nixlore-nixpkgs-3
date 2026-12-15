@@ -1,64 +1,84 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/avahi: add /run/avahi-daemon to ReadWritePaths=
-Date: Tue, 15 Dec 2026 02:51:40 +0000
-Message-ID: <602614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] olivetin-3k: 3000.24.0 -> 3000.24.1
+Date: Tue, 15 Dec 2026 18:11:28 +0000
+Message-ID: <602851.c7745024002@nixpkgs.nixlore.dev>
+In-Reply-To: <602851@nixpkgs.nixlore.dev>
+References: <602851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602614
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602851#issuecomment-7745024002
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215025140.5S4gsVnnV4sXRsim-K9AaGggC4ZRfwl6AssSbX3ZuOw@z>
 
-systemd 263 fixes a bug in ProtectSystem=strict that kept /run writable. With that systemd bug fixed, the avahi-daemon service only has read-only access to that directory.
+## :white_check_mark: `nixpkgs-review` result
 
-The systemd bug fix [notes](https://github.com/systemd/systemd/releases/tag/v263-rc3):
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`4a3b94c`](https://github.com/Defelo/nixpkgs-review-gha/commit/4a3b94c280cebb0175f6d7e61f71aafdeeb2e95f))
 
->  * /run/ is now correctly read-only under ProtectSystem=strict. Since
-      v248, when MountAPIVFS= was in effect (which is also implied by
-      ProtectControlGroups=, ProtectKernelTunables=, ProtectProc=, and similar
-      settings), /run/ was erroneously left writable, and when the mount
-      namespace shared the host's /run/ this even left the host's /run/
-      writable. Services that relied on this and need a writable /run/ must
-      now request it explicitly via ReadWritePaths= or RuntimeDirectory=.
-      With RootDirectory=/RootImage=, /run/ remains a private writable tmpfs
-      as before.
+Command: `nixpkgs-review pr 602851 --tests`
+Commit: [`5a27d39b5430cea2874884422a2d3f02d1c270ae`](https://github.com/NixOS/nixpkgs/commit/5a27d39b5430cea2874884422a2d3f02d1c270ae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5a27d39b5430cea2874884422a2d3f02d1c270ae..pull/602851/head))
+Merge: [`d12e3e444085fd2128732afaa1d764742a59b42a`](https://github.com/NixOS/nixpkgs/commit/d12e3e444085fd2128732afaa1d764742a59b42a)
 
-## Things done
+Triggered by @Defelo (41747605)
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/49609601043/attempts/1
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Download packages from cache:
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/dv78vls6bv4mqg8mm2a6a1br8c64cyxq-olivetin-3000.24.1 \
+  /nix/store/g6rw56yr1mfw6qs8hldn2k1q12nrjny9-vm-test-run-olivetin
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/jmqn04n9wyz4qmf3jb1y71rg78cav4rb-olivetin-3000.24.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/kdmvqanlx1drmj5pv0k3r6y2wa3kpbln-olivetin-3000.24.1
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 test built:
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+- olivetin-3k.tests.olivetin
+:white_check_mark: 1 package built:
+
+- olivetin-3k
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602614
-base-commit: e9e74e83d678f04fec2496e86dda72e163c4f9d9
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- olivetin-3k
+:grey_question: 1 package not supported on this runner:
+
+- olivetin-3k.tests.olivetin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- olivetin-3k
+:grey_question: 1 package not supported on this runner:
+
+- olivetin-3k.tests.olivetin
