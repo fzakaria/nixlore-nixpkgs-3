@@ -1,30 +1,53 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searxng: 0-unstable-2026-10-25 -> 0-unstable-2026-12-12
-Date: Tue, 15 Dec 2026 17:05:59 +0000
-Message-ID: <601973.c7743104114@nixpkgs.nixlore.dev>
-In-Reply-To: <601973@nixpkgs.nixlore.dev>
-References: <601973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-components.philips-sonicare-ble: 0.38.1 -> 0.38.2
+Date: Tue, 15 Dec 2026 17:06:02 +0000
+Message-ID: <602857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601973#issuecomment-7743104114
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602857
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Diff: https://github.com/mtheli/philips_sonicare_ble/compare/v0.38.1...v0.38.2
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+Changelog: https://github.com/mtheli/philips_sonicare_ble/releases/tag/v0.38.2
 
-Command: `nixpkgs-review pr 601973`
-Commit: [`9f9199fbc3ca62948d6a809335a9bb834e3e19ba`](https://github.com/NixOS/nixpkgs/commit/9f9199fbc3ca62948d6a809335a9bb834e3e19ba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9f9199fbc3ca62948d6a809335a9bb834e3e19ba..pull/601973/head))
-Merge: [`1fabb1bc6f01a0ec1264d1dd7ae4276dce63bbb0`](https://github.com/NixOS/nixpkgs/commit/1fabb1bc6f01a0ec1264d1dd7ae4276dce63bbb0)
+## Things done
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/49597390618/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- searxng
+GitHub: https://github.com/NixOS/nixpkgs/pull/602857
+base-commit: b2c09c48862a3454fe0fa1912e036b5251c6687f
