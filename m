@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tplink-omada-client: 1.5.14 -> 1.5.15
-Date: Tue, 15 Dec 2026 14:49:48 +0000
-Message-ID: <602798.patch.ca1a4ea96511@nixpkgs.nixlore.dev>
-In-Reply-To: <602798@nixpkgs.nixlore.dev>
-References: <602798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ly: 1.5.0 -> 1.5.1
+Date: Tue, 15 Dec 2026 14:38:46 +0000
+Message-ID: <602794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602798/commits/ca1a4ea96511afb939f9d8f75c3b9bea34c9288b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602794
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215143846.2M-QKgEcTPv62sGotfuJTpsW_w028gCIJpcX7DiRBLA@z>
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../python-modules/tplink-omada-client/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tplink-omada-client/default.nix b/pkgs/development/python-modules/tplink-omada-client/default.nix
-index cb6dda01065a..3229a3d2c872 100644
---- a/pkgs/development/python-modules/tplink-omada-client/default.nix
-+++ b/pkgs/development/python-modules/tplink-omada-client/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tplink-omada-client";
--  version = "1.5.14";
-+  version = "1.5.15";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "tplink_omada_client";
-     inherit (finalAttrs) version;
--    hash = "sha256-VFQssY0Ax+GZFEoP6nSvDUk0dissJd2bpwLvBJU0v7E=";
-+    hash = "sha256-NmCBbUUnI1Cn4f3MtbBil3/L4bbc9X+lGCXo4K+B5L8=";
-   };
- 
-   build-system = [ hatchling ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/602794
+base-commit: 6a59296c1cf00f803614f5562e958f280d9d1811
