@@ -1,31 +1,33 @@
-From: "jdelStrother" <jdelStrother@users.noreply.github.com>
+From: "The-Bober" <The-Bober@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] manticoresearch: 15.1.0 -> 32.1.3
-Date: Tue, 15 Dec 2026 14:57:19 +0000
-Message-ID: <602803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jlcone: init at 1.0.74
+Date: Tue, 15 Dec 2026 15:44:53 +0000
+Message-ID: <602821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602803
-X-GitHub-Login: jdelStrother
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602821
+X-GitHub-Login: The-Bober
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215145719.aPSolEX0odhDTjRAN_Ekvj2Qa-nE15uRi8U3X2KZVus@z>
+Message-ID: <20261215154453.0Zl5k9KmvzA6_tFHozMc_llUS2DwKjvjuqr6vk8ZFXQ@z>
 
-Bumped to 32.1.3
+New package: JLCONE, the JLCPCB desktop client. https://jlcone.com/download
 
-https://manual.manticoresearch.com/Changelog
+Repackages the vendor's Electron `.deb` (unfree, x86_64-linux only).
+
+Disclosure: Claude Code (claude-sonnet-5-5) assisted with the package and this description. See the `Assisted-by:` trailer on the commit.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +52,5 @@ https://manual.manticoresearch.com/Changelog
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602803
-base-commit: 6a59296c1cf00f803614f5562e958f280d9d1811
+GitHub: https://github.com/NixOS/nixpkgs/pull/602821
+base-commit: ba399c2b97e7e38c17fa0ed33148210a2372df78
