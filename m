@@ -1,41 +1,30 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.entity-notes: 3.6.0 -> 3.8.0
-Date: Tue, 15 Dec 2026 17:07:27 +0000
-Message-ID: <602859.patch.5279bb9fff80@nixpkgs.nixlore.dev>
-In-Reply-To: <602859@nixpkgs.nixlore.dev>
-References: <602859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] music-assistant: 2.10.15 -> 2.10.16
+Date: Tue, 15 Dec 2026 17:07:34 +0000
+Message-ID: <601418.c7743152471@nixpkgs.nixlore.dev>
+In-Reply-To: <601418@nixpkgs.nixlore.dev>
+References: <601418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602859/commits/5279bb9fff8092cf8c6438f2f61d97b59433600f
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601418#issuecomment-7743152471
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/martindell/ha-entity-notes/compare/v3.6.0...v3.8.0
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/martindell/ha-entity-notes/releases/tag/v3.8.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+
+Command: `nixpkgs-review pr 601418`
+Commit: [`ecf313f61c0f232fd094837a1150cb33fc38f31b`](https://github.com/NixOS/nixpkgs/commit/ecf313f61c0f232fd094837a1150cb33fc38f31b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ecf313f61c0f232fd094837a1150cb33fc38f31b..pull/601418/head))
+Merge: [`9fc73cab95c35d577b5cffa07bde70299fdc6edf`](https://github.com/NixOS/nixpkgs/commit/9fc73cab95c35d577b5cffa07bde70299fdc6edf)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/49593058533/attempts/1
+
 ---
- .../home-assistant/custom-components/entity-notes/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/servers/home-assistant/custom-components/entity-notes/package.nix b/pkgs/servers/home-assistant/custom-components/entity-notes/package.nix
-index 0b4796750b95..cca657af1999 100644
---- a/pkgs/servers/home-assistant/custom-components/entity-notes/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/entity-notes/package.nix
-@@ -8,13 +8,13 @@
- buildHomeAssistantComponent rec {
-   owner = "martindell";
-   domain = "entity_notes";
--  version = "3.6.0";
-+  version = "3.8.0";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "ha-entity-notes";
-     tag = "v${version}";
--    hash = "sha256-HF75VN2yer+YUyTLSrlxPGTsvV9ty50eDMwJjNihLk0=";
-+    hash = "sha256-8KHX9oHkH2lWdd2a926UHJPx8OwKnfMh03QR/G9bRlc=";
-   };
- 
-   dependencies = [
+  :white_check_mark: 1 package built:
+
+- music-assistant
