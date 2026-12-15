@@ -1,41 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-discovery: undo rebuild on Linux
-Date: Tue, 15 Dec 2026 00:16:53 +0000
-Message-ID: <602582.patch.3b192323b670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-discovery: undo rebuild on Linux
+Date: Tue, 15 Dec 2026 00:19:47 +0000
+Message-ID: <602582.c7718543304@nixpkgs.nixlore.dev>
 In-Reply-To: <602582@nixpkgs.nixlore.dev>
 References: <602582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602582/commits/3b192323b670b1501406d81660dd537ab113bf04
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602582#issuecomment-7718543304
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-discovery/default.nix      | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/python-discovery/default.nix b/pkgs/development/python-modules/python-discovery/default.nix
-index 8b9a26bfe820..277cec9c7abb 100644
---- a/pkgs/development/python-modules/python-discovery/default.nix
-+++ b/pkgs/development/python-modules/python-discovery/default.nix
-@@ -50,10 +50,14 @@ buildPythonPackage (finalAttrs: {
-     vermin
-   ];
- 
--  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
--    # PermissionError: [Errno 13] Permission denied
--    "test_shim_unsearchable_directory_is_skipped"
--  ];
-+  disabledTests =
-+    if stdenv.hostPlatform.isDarwin then
-+      [
-+        # PermissionError: [Errno 13] Permission denied
-+        "test_shim_unsearchable_directory_is_skipped"
-+      ]
-+    else
-+      null;
- 
-   meta = {
-     description = "Python interpreter discovery";
+nixfmt failed
