@@ -1,31 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isaacsim: init at 6.2.0
-Date: Sun, 13 Dec 2026 22:57:49 +0000
-Message-ID: <602107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ly: 1.5.0 -> 1.5.1
+Date: Tue, 15 Dec 2026 14:38:46 +0000
+Message-ID: <602794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602107
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602794
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213225749.JJXpMsAF1SE-0lGMPqIVtDA1kug28T_jHNCp1hpTB4g@z>
+Message-ID: <20261215143846.fx6f06qJ6JjsZTSI79VDSUDXkqdZVpArxmpRWFTCu5k@z>
 
 ## Things done
 
-Add [isaacsim](https://developer.nvidia.com/isaac/sim), NVIDIA's open source reference framework for robotics simulation.
-
-cc @Takishima @bryanhonof 
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +46,5 @@ cc @Takishima @bryanhonof
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602107
-base-commit: c9fd7f9218aadb77c61860cc1448c6430841b8c4
+GitHub: https://github.com/NixOS/nixpkgs/pull/602794
+base-commit: 7f251c31572de82aa6e4a760a7ab2403cf7f8505
