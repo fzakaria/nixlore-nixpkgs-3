@@ -1,37 +1,22 @@
-From: "dfjay" <mail@dfjay.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soundsource: 6.2.0 -> 6.3.1
-Date: Tue, 15 Dec 2026 22:03:40 +0000
-Message-ID: <602973.patch.1b4401bdde48@nixpkgs.nixlore.dev>
-In-Reply-To: <602973@nixpkgs.nixlore.dev>
-References: <602973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-acp: remove
+Date: Tue, 15 Dec 2026 22:03:56 +0000
+Message-ID: <602969.rc4937532985@nixpkgs.nixlore.dev>
+In-Reply-To: <602969.patch.469a60942f22@nixpkgs.nixlore.dev>
+References: <602969@nixpkgs.nixlore.dev> <602969.patch.469a60942f22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602973/commits/1b4401bdde482d5595be49f2ecea93de70839ad5
-X-GitHub-Login: dfjay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602969#discussion_r4937532985
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/soundsource/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -331,6 +331,7 @@ mapAliases {
+>    ant-theme = throw "'ant-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+>    antibody = throw "antibody has been removed because it was deprecated and archived upstream. Consider using antidote instead"; # Added 2026-01-16
+>    antigravity = warnAlias "'antigravity' has been renamed to 'antigravity-ide'" antigravity-ide; # Added 2026-05-20
+> +  antigravity-acp = throw "antigravity-acp has been deprecated by the Google Antigravity team in favour of antigravity-cli. Use 'antigravity-cli acp --process-per-session' instead. See https://github.com/agentclientprotocol/registry/blob/main/antigravity-acp/agent.json for more info."; # Added 2026-12-16
 
-diff --git a/pkgs/by-name/so/soundsource/package.nix b/pkgs/by-name/so/soundsource/package.nix
-index df4262c74508..9ffd34841d08 100644
---- a/pkgs/by-name/so/soundsource/package.nix
-+++ b/pkgs/by-name/so/soundsource/package.nix
-@@ -5,11 +5,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "soundsource";
--  version = "6.2.0";
-+  version = "6.3.1";
- 
-   src = fetchzip {
--    url = "https://web.archive.org/web/20261112000126/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
--    hash = "sha256-eHe1RFGpFS/6woXrxbGd+88j8fXY2hmdR/gjXj8MXrw=";
-+    url = "https://web.archive.org/web/20261215220031/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
-+    hash = "sha256-kgwKfp4BqHRznOoSxhf8v1oodn8Npmnc95V5fCD4wvY=";
-   };
- 
-   dontUnpack = true;
+The link doesn't really serve much of a purpose.
