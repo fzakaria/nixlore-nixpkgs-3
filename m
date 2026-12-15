@@ -1,21 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.librosa: 1.0.1 -> 1.1.0
-Date: Mon, 14 Dec 2026 16:50:02 +0000
-Message-ID: <602394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librechat: 0.8.8 -> 0.8.9
+Date: Tue, 15 Dec 2026 09:30:36 +0000
+Message-ID: <602706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602394
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602706
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214165002.KktPABqyC7xLyknEvWnGzJTUFrnrqogKe6fzRDUH4LU@z>
+Message-ID: <20261215093036.M2KQGdC5WK4HfT4nDvRHS0lTlDj4A28rgnzcj3Px4jQ@z>
 
+Fix https://nixpkgs-update-logs.nixos.org/librechat/2026-12-10.log
 
-Diff: https://github.com/librosa/librosa/compare/1.0.1...1.1.0
-Changelog: https://github.com/librosa/librosa/releases/tag/1.1.0
-
-cc @carlthome
+Need https://github.com/LibreChat-AI/LibreChat/tree/main/vendor/code too now -_-
 
 ## Things done
 
@@ -23,10 +21,10 @@ cc @carlthome
 - [ ] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -52,5 +50,5 @@ cc @carlthome
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602394
-base-commit: d8d9f0825e5ebf02e056243fb16a4d0f2e02a446
+GitHub: https://github.com/NixOS/nixpkgs/pull/602706
+base-commit: b316ddabf1aaabec903476d98a43540ba189f955
