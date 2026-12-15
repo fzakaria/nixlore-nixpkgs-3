@@ -1,68 +1,87 @@
-From: "DOCtorActoAntohich" <doctoractoantohich@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xiu: 0.14.0 -> 0.17.0
-Date: Tue, 15 Dec 2026 12:42:28 +0000
-Message-ID: <602755.patch.f4ef1e5638c1@nixpkgs.nixlore.dev>
-In-Reply-To: <602755@nixpkgs.nixlore.dev>
-References: <602755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjfx*: enable strictDeps and structuredAttrs for all versions
+Date: Tue, 15 Dec 2026 12:37:40 +0000
+Message-ID: <597569.c7735167782@nixpkgs.nixlore.dev>
+In-Reply-To: <597569@nixpkgs.nixlore.dev>
+References: <597569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602755/commits/f4ef1e5638c1a0d5e82377c389aab9cc3a080f67
-X-GitHub-Login: DOCtorActoAntohich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597569#issuecomment-7735167782
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215123740.6gpjQgxKZDg61XsHRM3xcP5OScFlQpMPgkzG0RTD5hQ@z>
 
-added ffmpeg to nativeBuildInputs cos it's required for tests
+## `nixpkgs-review` result
 
-patched a test that relies on target dir layout
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597569`
+Commit: `294863a2cc8b2acae70eb74066efeacbc2448ee0`
+
 ---
- pkgs/by-name/xi/xiu/package.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/xi/xiu/package.nix b/pkgs/by-name/xi/xiu/package.nix
-index 0bad1a5396c1..93e2f8d82c78 100644
---- a/pkgs/by-name/xi/xiu/package.nix
-+++ b/pkgs/by-name/xi/xiu/package.nix
-@@ -7,24 +7,26 @@
-   pkg-config,
-   rustPlatform,
-   stdenv,
-+  ffmpeg-headless,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xiu";
--  version = "0.14.0";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "harlanc";
-     repo = "xiu";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-gaYXyPwiT0R6ssUWs6VPpqk39QR/gzEVROSk0UpTquY=";
-+    hash = "sha256-pRumNWKAwxOmZ88X+B5xNC/LjNqvy4xoFcPdFNt0yok=";
-   };
- 
--  cargoHash = "sha256-hJV78hHptCAu7A8A0qCvwhPOIcxjffowrtJDjKHJ588=";
-+  cargoHash = "sha256-9mQ2Uta8aZQsWUHsnjqAXseeRzzkr7ASdkLtDwhl5x0=";
- 
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-+    ffmpeg-headless
-   ];
- 
-   buildInputs = [
-@@ -34,6 +36,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     openssl
-   ];
- 
-+  # https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rust.section.md#tests-relying-on-the-structure-of-the-target-directory-tests-relying-on-the-structure-of-the-target-directory
-+  postPatch = ''
-+    substituteInPlace protocol/srt/tests/srt_tests.rs \
-+      --replace-fail "target/debug" "target/${stdenv.hostPlatform.rust.rustcTarget}/release"
-+  '';
-+
-   env.OPENSSL_NO_VENDOR = 1;
- 
-   meta = {
+  ❌ 1 package failed to build:
+
+- moneydance
+
+  ✅ 23 packages built:
+
+- ganttproject-bin
+- openjfx17 (javaPackages.openjfx17)
+- autopsy
+- greenfoot
+- bluej
+- davmail
+- mcaselector
+- maptool
+- minion
+- olvid
+- openjfx (openjfx21, javaPackages.openjfx21)
+- keyboard-layout-editor
+- pattypan
+- quark-goldleaf
+- scenebuilder
+- scenic-view
+- soapui
+- sportstracker
+- vatprism
+- openjfx25 (javaPackages.openjfx25)
+- pdfsam-basic
+- hmcl
+- jabref
+```
+error: Cannot build '/nix/store/997mvhpny162f3z6nl3hiry8p323pgb0-openjdk-25.0.5.1+2.drv'.
+       Reason: builder failed with exit code 2.
+       Output paths:
+         /nix/store/k5bnni32q6kg68dcpwgdkiqmyny1k9am-openjdk-25.0.5.1+2
+         /nix/store/y8f6a8b6k8nxz9414l8p93gqbw75fb6w-openjdk-25.0.5.1+2-debug
+       Last 25 log lines:
+       > Error occurred during initialization of boot layer
+       > java.lang.ExceptionInInitializerError
+       > Caused by: java.lang.IllegalArgumentException: duplicate element: jdk.jsobject
+       > make[3]: *** [modules/jdk.compiler/Gendata.gmk:60: /build/source/build/linux-x86_64-server-release/buildtools/create_symbols_javac/_the.COMPILE_CREATE_SYMBOLS_batch] Error 1
+       > make[2]: *** [make/Main.gmk:136: jdk.compiler-gendata] Error 2
+       > make[2]: *** Waiting for unfinished jobs....
+       >
+       > ERROR: Build failed for target 'images' in configuration 'linux-x86_64-server-release' (exit code 2)
+       > Stopping javac server
+       >
+       > === Output from failing command(s) repeated here ===
+       > * For target buildtools_create_symbols_javac__the.COMPILE_CREATE_SYMBOLS_batch:
+       > Error occurred during initialization of boot layer
+       > java.lang.ExceptionInInitializerError
+       > Caused by: java.lang.IllegalArgumentException: duplicate element: jdk.jsobject
+       >
+       > * All command lines available in /build/source/build/linux-x86_64-server-release/make-support/failure-logs.
+       > === End of repeated output ===
+       >
+       > No indication of failed target found.
+       > HELP: Try searching the build log for '] Error'.
+       > HELP: Run 'make doctor' to diagnose build problems.
+       >
+       > make[1]: *** [/build/source/make/Init.gmk:151: main] Error 2
+       > make: *** [/build/source/make/PreInit.gmk:165: images] Error 2
+```
