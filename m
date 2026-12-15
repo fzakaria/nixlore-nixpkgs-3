@@ -1,32 +1,15 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnet-sdk: add withWorkloads support
-Date: Tue, 15 Dec 2026 14:33:02 +0000
-Message-ID: <498033.c7738438424@nixpkgs.nixlore.dev>
-In-Reply-To: <498033@nixpkgs.nixlore.dev>
-References: <498033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] irori-unwrapped: enable on darwin
+Date: Tue, 15 Dec 2026 14:33:11 +0000
+Message-ID: <602633.merged.1797345191@nixpkgs.nixlore.dev>
+In-Reply-To: <602633@nixpkgs.nixlore.dev>
+References: <602633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498033#issuecomment-7738438424
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602633
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to resolve that CI issue locally with this patch:
-
-```diff
-diff --git a/doc/redirects.json b/doc/redirects.json
-index 84a24e4d9aae..71233b660425 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -3565,6 +3565,9 @@
-   "dotnet-sdk-vs-dotnetcorepackages.sdk": [
-     "index.html#dotnet-sdk-vs-dotnetcorepackages.sdk"
-   ],
-+  "dotnet-sdk-workloads": [
-+    "index.html#dotnet-sdk-workloads"
-+  ],
-   "dotnetcorepackages.sdk-vs-dotnetcorepackages.runtime-vs-dotnetcorepackages.aspnetcore": [
-     "index.html#dotnetcorepackages.sdk-vs-dotnetcorepackages.runtime-vs-dotnetcorepackages.aspnetcore"
-   ],
-```
+Merged into master as bad53252f30f06014f72ff5f69ad18b8a98c667e.
