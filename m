@@ -1,85 +1,15 @@
-From: "Wolfgang Meier" <55190123+womeier@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocqPackages.primitive: init at 9.0.0
-Date: Tue, 15 Dec 2026 20:39:46 +0000
-Message-ID: <602945.patch.6978b7c29f6f@nixpkgs.nixlore.dev>
-In-Reply-To: <602945@nixpkgs.nixlore.dev>
-References: <602945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] graphify: 0.9.91 -> 0.9.128
+Date: Tue, 15 Dec 2026 20:40:14 +0000
+Message-ID: <602658.merged.1797367214@nixpkgs.nixlore.dev>
+In-Reply-To: <602658@nixpkgs.nixlore.dev>
+References: <602658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602945/commits/6978b7c29f6f27d977fd2ea0cb54c8b5daa9f984
-X-GitHub-Login: womeier-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602658
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenCode (OpenAI GPT-6.3 Astra)
----
- .../rocq-modules/primitive/default.nix        | 46 +++++++++++++++++++
- pkgs/top-level/rocq-packages.nix              |  1 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/rocq-modules/primitive/default.nix
-
-diff --git a/pkgs/development/rocq-modules/primitive/default.nix b/pkgs/development/rocq-modules/primitive/default.nix
-new file mode 100644
-index 000000000000..c03122d78d93
---- /dev/null
-+++ b/pkgs/development/rocq-modules/primitive/default.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  mkRocqDerivation,
-+  rocq-core,
-+  version ? null,
-+}:
-+
-+mkRocqDerivation {
-+  pname = "primitive";
-+  owner = "peregrine-project";
-+  repo = "rocq-primitive";
-+
-+  inherit version;
-+  defaultVersion =
-+    let
-+      case = case: out: { inherit case out; };
-+    in
-+    lib.switch rocq-core.rocq-version [
-+      (case (lib.versions.range "9.0" "9.3") "9.0.0")
-+    ] null;
-+
-+  release."9.0.0".hash = "sha256-AGVYWIiAe/cmAffV6jDHc166yUg1zDFzUj6b1NvWyvk=";
-+  releaseRev = v: v;
-+
-+  useDune = true;
-+  doCheck = true;
-+  checkPhase = ''
-+    runHook preCheck
-+    dune runtest -p rocq-primitive
-+    runHook postCheck
-+  '';
-+
-+  # This OCaml library has no Rocq theories for the default install phase to move.
-+  installPhase = ''
-+    runHook preInstall
-+    dune install --prefix="$out" --libdir="$OCAMLFIND_DESTDIR" rocq-primitive
-+    rm "$out/bin/axioms"
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "OCaml library for primitive objects in code extracted from Rocq";
-+    maintainers = with lib.maintainers; [ womeier ];
-+    license = lib.licenses.lgpl21Only;
-+  };
-+}
-diff --git a/pkgs/top-level/rocq-packages.nix b/pkgs/top-level/rocq-packages.nix
-index 4c9ad3cefe4b..e41e422128c2 100644
---- a/pkgs/top-level/rocq-packages.nix
-+++ b/pkgs/top-level/rocq-packages.nix
-@@ -211,6 +211,7 @@ let
-       parsec = callPackage ../development/rocq-modules/parsec { };
-       parseque = callPackage ../development/rocq-modules/parseque { };
-       pocklington = callPackage ../development/rocq-modules/pocklington { };
-+      primitive = callPackage ../development/rocq-modules/primitive { };
-       QuickChick = callPackage ../development/rocq-modules/QuickChick { };
-       read-file = callPackage ../development/rocq-modules/read-file { };
-       reglang = callPackage ../development/rocq-modules/reglang { };
+Merged into release-26.11 as 62d5d5dc6b9d3f7494e625d44175144f9ed79418.
