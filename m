@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libiec61883: enable strictDeps, enable structuredAttrs, modernize
-Date: Tue, 15 Dec 2026 22:17:56 +0000
-Message-ID: <600296.merged.1797373076@nixpkgs.nixlore.dev>
-In-Reply-To: <600296@nixpkgs.nixlore.dev>
-References: <600296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.gdscloud: add missing build inputs
+Date: Tue, 15 Dec 2026 22:18:00 +0000
+Message-ID: <602494.merged.1797373080@nixpkgs.nixlore.dev>
+In-Reply-To: <602494@nixpkgs.nixlore.dev>
+References: <602494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600296
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602494
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3a475600bf9fe3dc115b505670011087100bdbea.
+Merged into r-updates as 5ec58e63b82f78af09a46176989e931e97ea6bc5.
