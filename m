@@ -1,101 +1,71 @@
 From: "Brenton Simpson" <appsforartists@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] gitlab-shell: build Go make_necessary_dirs binary
-Date: Tue, 15 Dec 2026 06:05:11 +0000
-Message-ID: <602647.patch.4e1e27297bc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixosTests.gitlab: fix sidekiq starvation and SSH key race
+Date: Tue, 15 Dec 2026 06:05:12 +0000
+Message-ID: <602647.patch.cb515143eb65@nixpkgs.nixlore.dev>
 In-Reply-To: <602647@nixpkgs.nixlore.dev>
 References: <602647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602647/commits/4e1e27297bc7e410b7c08d80480cfb3c3a81c749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602647/commits/cb515143eb65a606e80bea350dfacf5c0c2fe1af
 X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215060511.WfsYc2Nck9sF5SNRnX1HZ4W1nwZ037f5owlcIBcwu2A@z>
 
 Assisted-by: Google Gemini 4
 ---
- pkgs/by-name/gi/gitlab-shell/package.nix      |  7 ++--
- .../remove-hardcoded-locations.patch          | 37 ++++++++++++-------
- 2 files changed, 28 insertions(+), 16 deletions(-)
+ nixos/tests/gitlab/gitlab.nix | 10 +++++++---
+ nixos/tests/gitlab/runner.nix |  5 +++--
+ 2 files changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gitlab-shell/package.nix b/pkgs/by-name/gi/gitlab-shell/package.nix
-index 211222a13e83..e3d4696cb8b0 100644
---- a/pkgs/by-name/gi/gitlab-shell/package.nix
-+++ b/pkgs/by-name/gi/gitlab-shell/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   fetchFromGitLab,
-   buildGoModule,
--  ruby,
-   libkrb5,
- }:
+diff --git a/nixos/tests/gitlab/gitlab.nix b/nixos/tests/gitlab/gitlab.nix
+index 9461d8b953a6..39cfed65f842 100644
+--- a/nixos/tests/gitlab/gitlab.nix
++++ b/nixos/tests/gitlab/gitlab.nix
+@@ -128,8 +128,9 @@ in
+             externalPort = 443;
+           };
  
-@@ -19,7 +18,6 @@ buildGoModule (finalAttrs: {
-   };
+-          # reduce memory usage
+-          sidekiq.concurrency = 1;
++          # reduce memory usage (keep >= 2: Authz::ProjectAuthorizations::RefreshWorker
++          # holds one thread polling since GitLab 19.6)
++          sidekiq.concurrency = 2;
+           puma.workers = 2;
+         };
+       };
+@@ -225,7 +226,7 @@ in
+       test =
+         doSetup:
+         ''
+-          GIT_SSH_COMMAND = "ssh -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/dev/null"
++          GIT_SSH_COMMAND = "ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/dev/null"
  
-   buildInputs = [
--    ruby
-     libkrb5
-   ];
+           gitlab.succeed(
+               "curl -isSf http://gitlab | grep -i location | grep http://gitlab/users/sign_in"
+@@ -271,6 +272,9 @@ in
+                       http://gitlab/api/v4/user/keys)" = "201" ]
+                   """
+               )
++              gitlab.wait_until_succeeds(
++                  "test -s ${nodes.gitlab.services.gitlab.statePath}/home/.ssh/authorized_keys"
++              )
  
-@@ -35,10 +33,13 @@ buildGoModule (finalAttrs: {
-     "cmd/gitlab-shell-check"
-     "cmd/gitlab-shell-authorized-principals-check"
-     "cmd/gitlab-shell-authorized-keys-check"
-+    "support/make_necessary_dirs"
-   ];
+           with subtest("Create a new repository"):
+               # Alice creates a new repository
+diff --git a/nixos/tests/gitlab/runner.nix b/nixos/tests/gitlab/runner.nix
+index 86786f8e6831..7984b1f7bcb9 100644
+--- a/nixos/tests/gitlab/runner.nix
++++ b/nixos/tests/gitlab/runner.nix
+@@ -112,8 +112,9 @@ in
+             activeRecordSaltFile = pkgs.writeText "arsalt" "QkgR9CfFU3MXEWGqa7LbP24AntK5ZeYw";
+           };
  
-   postInstall = ''
--    cp -r "$NIX_BUILD_TOP/source"/{support,VERSION} $out/
-+    mkdir -p $out/support
-+    mv $out/bin/make_necessary_dirs $out/support/
-+    cp "$NIX_BUILD_TOP/source"/VERSION $out/
-   '';
-   doCheck = false;
- 
-diff --git a/pkgs/by-name/gi/gitlab-shell/remove-hardcoded-locations.patch b/pkgs/by-name/gi/gitlab-shell/remove-hardcoded-locations.patch
-index 9878b8203d0f..217d7ce9ac8d 100644
---- a/pkgs/by-name/gi/gitlab-shell/remove-hardcoded-locations.patch
-+++ b/pkgs/by-name/gi/gitlab-shell/remove-hardcoded-locations.patch
-@@ -33,16 +33,27 @@ index 6758561e42..f1aaecaf14 100644
-  
-  	return fmt.Sprintf(`command="%s",%s %s`, command, SSHOptions, k.Value)
-  }
--diff --git a/support/gitlab_config.rb b/support/gitlab_config.rb
--index 52ac5eecdb..d96baa3d1b 100644
----- a/support/gitlab_config.rb
--+++ b/support/gitlab_config.rb
--@@ -7,7 +7,7 @@
--   attr_reader :config
-- 
--   def initialize
---    @config = YAML.load_file(File.join(ROOT_PATH, 'config.yml'))
--+    @config = YAML.load_file('/run/gitlab/shell-config.yml')
--   end
-- 
--   def auth_file
-+diff --git a/support/make_necessary_dirs/main.go b/support/make_necessary_dirs/main.go
-+--- a/support/make_necessary_dirs/main.go
-++++ b/support/make_necessary_dirs/main.go
-+@@ -17,7 +17,7 @@ import (
-+ 
-+ const (
-+ 	programName    = "support/make_necessary_dirs"
-+-	configFileName = "config.yml"
-++	configFileName = "shell-config.yml"
-+ )
-+ 
-+ var chmod = os.Chmod
-+@@ -113,10 +113,7 @@ func keyDirectory(authFile string) string {
-+ }
-+ 
-+ func rootDir() (string, error) {
-+-	if root := os.Getenv("GITLAB_SHELL_DIR"); root != "" {
-+-		return root, nil
-+-	}
-+-	return os.Getwd()
-++	return "/run/gitlab", nil
-+ }
-+ 
-+ func readAuthFile(path string) (string, error) {
+-          # reduce memory usage
+-          sidekiq.concurrency = 1;
++          # reduce memory usage (keep >= 2: Authz::ProjectAuthorizations::RefreshWorker
++          # holds one thread polling since GitLab 19.6)
++          sidekiq.concurrency = 2;
+           puma.workers = 2;
+         };
+       };
