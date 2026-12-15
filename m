@@ -1,27 +1,26 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rocqPackages.rocqide-server: fix version strings
-Date: Tue, 15 Dec 2026 10:24:42 +0000
-Message-ID: <602717.patch.26db2dcea7f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rocqPackages.rocqide: fix version strings
+Date: Tue, 15 Dec 2026 10:24:43 +0000
+Message-ID: <602717.patch.9793335e2cc4@nixpkgs.nixlore.dev>
 In-Reply-To: <602717@nixpkgs.nixlore.dev>
 References: <602717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602717/commits/26db2dcea7f442715370a7100ca6ed86c942bc96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602717/commits/9793335e2cc4ffe3c576bf37ab6d40b8147918e3
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215102442.u8N5kmXbip41SknSb3s4ysFJrpeGiNSk6-_vzRu3PCA@z>
 
 ---
- pkgs/development/rocq-modules/rocqide-server/default.nix | 8 ++++----
+ pkgs/development/rocq-modules/rocqide/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/rocq-modules/rocqide-server/default.nix b/pkgs/development/rocq-modules/rocqide-server/default.nix
-index 2c25ba4b6045..73655fb11cb4 100644
---- a/pkgs/development/rocq-modules/rocqide-server/default.nix
-+++ b/pkgs/development/rocq-modules/rocqide-server/default.nix
-@@ -38,8 +38,8 @@ mkRocqDerivation rec {
+diff --git a/pkgs/development/rocq-modules/rocqide/default.nix b/pkgs/development/rocq-modules/rocqide/default.nix
+index cce313e96ab6..ea7a356a8895 100644
+--- a/pkgs/development/rocq-modules/rocqide/default.nix
++++ b/pkgs/development/rocq-modules/rocqide/default.nix
+@@ -30,8 +30,8 @@ mkRocqDerivation {
      in
      with lib.versions;
      lib.switch rocq-core.version [
@@ -32,7 +31,7 @@ index 2c25ba4b6045..73655fb11cb4 100644
        (case (isEq "9.1") "9.1.1")
        (case (isEq "9.0") "9.0.1")
      ] null;
-@@ -51,8 +51,8 @@ mkRocqDerivation rec {
+@@ -43,8 +43,8 @@ mkRocqDerivation {
    release = {
      "9.0.1".sha256 = rocqPackages_9_0.rocq-core.src.hash;
      "9.1.1".sha256 = rocqPackages_9_1.rocq-core.src.hash;
