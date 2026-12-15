@@ -1,65 +1,179 @@
-From: "friedrich" <friedrich@users.noreply.github.com>
+From: =?utf-8?q?Friedrich_Sch=C3=B6ller?= <friedrich.schoeller@spacelike.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Update hans to version 2.0.0 and harden the module
-Date: Tue, 15 Dec 2026 18:48:24 +0000
-Message-ID: <602901@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nixos/hans: sandbox the services
+Date: Tue, 15 Dec 2026 18:48:28 +0000
+Message-ID: <602901.patch.c053fb5aa16f@nixpkgs.nixlore.dev>
+In-Reply-To: <602901@nixpkgs.nixlore.dev>
+References: <602901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901/commits/c053fb5aa16f51947b6fcbd5dd3938bf3d6b64b7
 X-GitHub-Login: friedrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215184824.fijg_d070MHDP7Z_r3rN5Hq4FhvZQTD-bWKDoRyMZWE@z>
 
-Updates [Hans](https://github.com//friedrich/hans) to the latest major version and makes several improvements to the module:
-
-* Updates Hans from version 1.1 to version 2.0.0: [CHANGES](https://github.com/friedrich/hans/blob/v2.0.0/CHANGES).
-  * Hans was rewritten in Rust, and the derivation was therefore adapted.
-  * Options `server.passwordFile`, `clients.<name>.passwordFile` are now required.
-* Cleaned up options:
-  * Added `package`.
-  * Renamed `server.ip` to `server.network`, as it refers to the allocated network, not the server IP address.
-  * Renamed `server.respondToSystemPings` to `server.respondToPings`.
-  * Moved away from taking additional command line arguments as a string in `server.extraConfig` and `clients.<name>.extraConfig`. Takes them as a list of strings in `server.extraArgs` and `clients.<name>.extraArgs` instead.
-  * The old options still work with a warning.
-* Runs the service sandboxed with only `CAP_NET_RAW` and `CAP_NET_ADMIN`.
-* Restarts the server when it exists, as the client already did.
-* Wait for the network to become online to start the client so that DNS resolution succeeds.
-* Change disabling kernel echo replies (`net.ipv4.icmp_echo_ignore_all=1`) to only be in effect while the server is running. Before it disabled replies already at boot with `boot.kernel.sysctl`.
-* Added a NixOS test.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: pi 1.10.0 (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602901
-base-commit: 15fc4842d3f21c746c4e16f45ec0a99734c6bc05
+ nixos/modules/services/networking/hans.nix | 121 +++++++++++++--------
+ 1 file changed, 78 insertions(+), 43 deletions(-)
+
+diff --git a/nixos/modules/services/networking/hans.nix b/nixos/modules/services/networking/hans.nix
+index c80a5fb5933d..1c61f5930620 100644
+--- a/nixos/modules/services/networking/hans.nix
++++ b/nixos/modules/services/networking/hans.nix
+@@ -2,11 +2,11 @@
+   config,
+   lib,
+   pkgs,
++  utils,
+   ...
+ }:
+ let
+   cfg = config.services.hans;
+-  hansUser = "hans";
+ 
+   extraArgsOption = lib.mkOption {
+     type = lib.types.listOf lib.types.str;
+@@ -31,7 +31,67 @@ let
+   passwordFileOption = lib.mkOption {
+     type = lib.types.str;
+     example = "/run/secrets/hans";
+-    description = "File that contains the passphrase shared by client and server";
++    description = ''
++      File that contains the passphrase shared by client and server. It is
++      passed to the service as a systemd credential, so it only needs to be
++      readable by root.
++    '';
++  };
++
++  # Hans runs as a dynamic user with only the two capabilities it needs: the
++  # raw ICMP socket, and creating and configuring the TUN device.
++  serviceConfig = passwordFile: args: extraArgs: extraConfig: {
++    ExecStart = lib.concatStringsSep " " [
++      (utils.escapeSystemdExecArg (lib.getExe cfg.package))
++      "--passphrase-file %d/passphrase"
++      (utils.escapeSystemdExecArgs (args ++ extraArgs))
++      extraConfig
++    ];
++    LoadCredential = "passphrase:${passwordFile}";
++    Restart = "always";
++    RestartSec = "30s";
++
++    DynamicUser = true;
++    User = "hans-service";
++    AmbientCapabilities = [
++      "CAP_NET_RAW"
++      "CAP_NET_ADMIN"
++    ];
++    CapabilityBoundingSet = [
++      "CAP_NET_RAW"
++      "CAP_NET_ADMIN"
++    ];
++
++    DeviceAllow = "/dev/net/tun rw";
++    DevicePolicy = "closed";
++    LockPersonality = true;
++    MemoryDenyWriteExecute = true;
++    ProcSubset = "pid";
++    ProtectClock = true;
++    ProtectControlGroups = true;
++    ProtectHome = true;
++    ProtectHostname = true;
++    ProtectKernelLogs = true;
++    ProtectKernelModules = true;
++    ProtectKernelTunables = true;
++    ProtectProc = "invisible";
++    # AF_INET6, AF_NETLINK and AF_UNIX for name resolution: IPv6 name
++    # servers, glibc's address checks, and nscd or systemd-resolved.
++    RestrictAddressFamilies = [
++      "AF_INET"
++      "AF_INET6"
++      "AF_NETLINK"
++      "AF_UNIX"
++    ];
++    RestrictNamespaces = true;
++    RestrictRealtime = true;
++    SystemCallArchitectures = "native";
++    SystemCallFilter = [
++      "@system-service"
++      "~@privileged"
++      "~@resources"
++    ];
++    UMask = "0077";
+   };
+ 
+   deprecatedExtraConfig = path: "${path}.extraConfig is deprecated, use ${path}.extraArgs instead.";
+@@ -133,57 +193,32 @@ in
+     boot.kernelModules = [ "tun" ];
+ 
+     systemd.services =
+-      let
+-        createHansClientService = name: cfg: {
++      lib.mapAttrs' (
++        name: client:
++        lib.nameValuePair "hans-${name}" {
+           description = "Hans client - ${name}";
+           after = [ "network.target" ];
+           wantedBy = [ "multi-user.target" ];
+-          script = toString [
+-            "${lib.getExe config.services.hans.package}"
+-            "-u"
+-            hansUser
+-            cfg.extraConfig
++          serviceConfig = serviceConfig client.passwordFile [
+             "-c"
+-            cfg.server
+-            "--passphrase-file"
+-            (lib.escapeShellArg cfg.passwordFile)
+-            (lib.escapeShellArgs cfg.extraArgs)
+-          ];
+-          serviceConfig = {
+-            RestartSec = "30s";
+-            Restart = "always";
+-          };
+-        };
+-      in
+-      lib.listToAttrs (
+-        lib.mapAttrsToList (
+-          name: value: lib.nameValuePair "hans-${name}" (createHansClientService name value)
+-        ) cfg.clients
+-      )
++            client.server
++          ] client.extraArgs client.extraConfig;
++        }
++      ) cfg.clients
+       // {
+-        hans = lib.mkIf (cfg.server.enable) {
++        hans = lib.mkIf cfg.server.enable {
+           description = "Hans server";
+           after = [ "network.target" ];
+           wantedBy = [ "multi-user.target" ];
+-          script = toString [
+-            "${lib.getExe cfg.package}"
+-            "-u"
+-            hansUser
+-            cfg.server.extraConfig
+-            "-s"
+-            cfg.server.network
+-            (lib.optionalString cfg.server.respondToPings "-r")
+-            "--passphrase-file"
+-            (lib.escapeShellArg cfg.server.passwordFile)
+-            (lib.escapeShellArgs cfg.server.extraArgs)
+-          ];
++          serviceConfig = serviceConfig cfg.server.passwordFile (
++            [
++              "-s"
++              cfg.server.network
++            ]
++            ++ lib.optional cfg.server.respondToPings "-r"
++          ) cfg.server.extraArgs cfg.server.extraConfig;
+         };
+       };
+-
+-    users.users.${hansUser} = {
+-      description = "Hans daemon user";
+-      isSystemUser = true;
+-    };
+   };
+ 
+   meta.maintainers = with lib.maintainers; [ friedrich ];
