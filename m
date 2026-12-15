@@ -1,17 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcamera: enable structuredAttrs
-Date: Tue, 15 Dec 2026 01:07:05 +0000
-Message-ID: <602572.c7719525462@nixpkgs.nixlore.dev>
-In-Reply-To: <602572@nixpkgs.nixlore.dev>
-References: <602572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnet-sdk: add withWorkloads support
+Date: Tue, 15 Dec 2026 01:07:27 +0000
+Message-ID: <498033.c7719533090@nixpkgs.nixlore.dev>
+In-Reply-To: <498033@nixpkgs.nixlore.dev>
+References: <498033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602572#issuecomment-7719525462
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498033#issuecomment-7719533090
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please trigger a build of your PRs through nixpkgs-review-gha? (https://github.com/drupol/nixpkgs-review-gha)
+hey, great work! thank you for these changes
 
-This would definitely make the review process of small PR like this one much faster.
+I'm trying to get [iceshrimp.net](https://iceshrimp.dev/) working on nixos (outside of docker) and it seems like I need a change introduced to `buildDotnetModule` (the ability to override its `addNuGetDeps` and `fetchNupkg` inside of that, check `ilspycmd`) that's already been merged but this branch doesn't have it
+
+do you mind rebasing this on master?
