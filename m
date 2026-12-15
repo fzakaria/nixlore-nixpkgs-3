@@ -1,28 +1,40 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] optee: 4.7.0 -> 4.11.0, add new platforms
-Date: Mon, 14 Dec 2026 23:41:22 +0000
-Message-ID: <602133.rc4921968845@nixpkgs.nixlore.dev>
-In-Reply-To: <602133.rc4921885209@nixpkgs.nixlore.dev>
-References: <602133@nixpkgs.nixlore.dev> <602133.rc4921885209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gersemi: 0.29.2 -> 0.30.0
+Date: Tue, 15 Dec 2026 00:03:58 +0000
+Message-ID: <602574.patch.c2b5595e9f9e@nixpkgs.nixlore.dev>
+In-Reply-To: <602574@nixpkgs.nixlore.dev>
+References: <602574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4921968845
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602574/commits/c2b5595e9f9ea75a311fc6d8573706dd19340f17
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214234122.44CGi1vXEQA6MP-SupRUEFOOXuk5Le504rThbSBtOh8@z>
+Message-ID: <20261215000358.B7_XSyg5iB7fH5ZONYmzCVUVxy1dWumAzgeCaPBvr2c@z>
 
-> diff --git a/pkgs/misc/optee-os/default.nix b/pkgs/misc/optee-os/default.nix
-> @@ -24,18 +26,44 @@ let
-> [...]
->  
->      let
-> -      inherit (stdenv.hostPlatform) is32bit is64bit;
-> +      inherit (stdenv.hostPlatform)
-> +        is64bit
-> +        isAarch32
-> +        isAarch64
-> +        isRiscV
+---
+ pkgs/by-name/ge/gersemi/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-sure, uno momento
+diff --git a/pkgs/by-name/ge/gersemi/package.nix b/pkgs/by-name/ge/gersemi/package.nix
+index 0a37a55c3c99..7ded99990231 100644
+--- a/pkgs/by-name/ge/gersemi/package.nix
++++ b/pkgs/by-name/ge/gersemi/package.nix
+@@ -10,14 +10,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "gersemi";
+-  version = "0.29.2";
++  version = "0.30.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "BlankSpruce";
+     repo = "gersemi";
+     tag = finalAttrs.version;
+-    hash = "sha256-PEx5cT6jn0v4fm5ABqBvUKaJH9YS8kfZWdg5rUHSrUw=";
++    hash = "sha256-TX+30pkF/Z7o0PWpCWq+GfFp9mHmJxP+n1rbIylGPKQ=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
