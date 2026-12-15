@@ -1,174 +1,34 @@
 From: =?utf-8?q?Friedrich_Sch=C3=B6ller?= <friedrich.schoeller@spacelike.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixos/hans: sandbox the services
-Date: Tue, 15 Dec 2026 18:48:28 +0000
-Message-ID: <602901.patch.8e57c00e5138@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixos/hans: start clients once the network is online
+Date: Tue, 15 Dec 2026 18:48:29 +0000
+Message-ID: <602901.patch.2a44c01e7619@nixpkgs.nixlore.dev>
 In-Reply-To: <602901@nixpkgs.nixlore.dev>
 References: <602901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901/commits/8e57c00e513841e1b88355c945890e22cbd24d0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901/commits/2a44c01e761916e526056df94022bea6dcf09c9c
 X-GitHub-Login: friedrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215184828.pbGETd3vTlohqee4ty_bHumRqXRUo4S0AiK_jYPkx9s@z>
+Message-ID: <20261215184829.MBuilUDaCpTJ7PHBScZN5JRhkoCE1o_GFonaSiMfgzg@z>
 
 Assisted-by: pi 1.10.0 (claude-opus-5-5)
 ---
- nixos/modules/services/networking/hans.nix | 115 +++++++++++++--------
- 1 file changed, 73 insertions(+), 42 deletions(-)
+ nixos/modules/services/networking/hans.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/networking/hans.nix b/nixos/modules/services/networking/hans.nix
-index 56186a0db670..8010215932fc 100644
+index 8010215932fc..9814114a4ef7 100644
 --- a/nixos/modules/services/networking/hans.nix
 +++ b/nixos/modules/services/networking/hans.nix
-@@ -2,11 +2,11 @@
-   config,
-   lib,
-   pkgs,
-+  utils,
-   ...
- }:
- let
-   cfg = config.services.hans;
--  hansUser = "hans";
- 
-   extraArgsOption = lib.mkOption {
-     type = lib.types.listOf lib.types.str;
-@@ -34,6 +34,62 @@ let
-     description = "File that contains the passphrase shared by client and server.";
-   };
- 
-+  # Hans runs as a dynamic user with only the two capabilities it needs: the
-+  # raw ICMP socket, and creating and configuring the TUN device.
-+  serviceConfig = passwordFile: args: extraArgs: extraConfig: {
-+    ExecStart = lib.concatStringsSep " " [
-+      (utils.escapeSystemdExecArg (lib.getExe cfg.package))
-+      "--passphrase-file %d/passphrase"
-+      (utils.escapeSystemdExecArgs (args ++ extraArgs))
-+      extraConfig
-+    ];
-+    LoadCredential = "passphrase:${passwordFile}";
-+    Restart = "always";
-+    RestartSec = "30s";
-+
-+    DynamicUser = true;
-+    User = "hans-service";
-+    AmbientCapabilities = [
-+      "CAP_NET_RAW"
-+      "CAP_NET_ADMIN"
-+    ];
-+    CapabilityBoundingSet = [
-+      "CAP_NET_RAW"
-+      "CAP_NET_ADMIN"
-+    ];
-+
-+    DeviceAllow = "/dev/net/tun rw";
-+    DevicePolicy = "closed";
-+    LockPersonality = true;
-+    MemoryDenyWriteExecute = true;
-+    ProcSubset = "pid";
-+    ProtectClock = true;
-+    ProtectControlGroups = true;
-+    ProtectHome = true;
-+    ProtectHostname = true;
-+    ProtectKernelLogs = true;
-+    ProtectKernelModules = true;
-+    ProtectKernelTunables = true;
-+    ProtectProc = "invisible";
-+    # AF_INET6, AF_NETLINK and AF_UNIX for name resolution: IPv6 name
-+    # servers, glibc's address checks, and nscd or systemd-resolved.
-+    RestrictAddressFamilies = [
-+      "AF_INET"
-+      "AF_INET6"
-+      "AF_NETLINK"
-+      "AF_UNIX"
-+    ];
-+    RestrictNamespaces = true;
-+    RestrictRealtime = true;
-+    SystemCallArchitectures = "native";
-+    SystemCallFilter = [
-+      "@system-service"
-+      "~@privileged"
-+      "~@resources"
-+    ];
-+    UMask = "0077";
-+  };
-+
-   deprecatedExtraConfig = path: "${path}.extraConfig is deprecated, use ${path}.extraArgs instead.";
- in
- {
-@@ -133,57 +189,32 @@ in
-     boot.kernelModules = [ "tun" ];
- 
-     systemd.services =
--      let
--        createHansClientService = name: cfg: {
-+      lib.mapAttrs' (
-+        name: client:
-+        lib.nameValuePair "hans-${name}" {
+@@ -193,7 +193,8 @@ in
+         name: client:
+         lib.nameValuePair "hans-${name}" {
            description = "Hans client - ${name}";
-           after = [ "network.target" ];
+-          after = [ "network.target" ];
++          wants = [ "network-online.target" ];
++          after = [ "network-online.target" ];
            wantedBy = [ "multi-user.target" ];
--          script = toString [
--            "${lib.getExe config.services.hans.package}"
--            "-u"
--            hansUser
--            cfg.extraConfig
-+          serviceConfig = serviceConfig client.passwordFile [
+           serviceConfig = serviceConfig client.passwordFile [
              "-c"
--            cfg.server
--            "--passphrase-file"
--            (lib.escapeShellArg cfg.passwordFile)
--            (lib.escapeShellArgs cfg.extraArgs)
--          ];
--          serviceConfig = {
--            RestartSec = "30s";
--            Restart = "always";
--          };
--        };
--      in
--      lib.listToAttrs (
--        lib.mapAttrsToList (
--          name: value: lib.nameValuePair "hans-${name}" (createHansClientService name value)
--        ) cfg.clients
--      )
-+            client.server
-+          ] client.extraArgs client.extraConfig;
-+        }
-+      ) cfg.clients
-       // {
--        hans = lib.mkIf (cfg.server.enable) {
-+        hans = lib.mkIf cfg.server.enable {
-           description = "Hans server";
-           after = [ "network.target" ];
-           wantedBy = [ "multi-user.target" ];
--          script = toString [
--            "${lib.getExe cfg.package}"
--            "-u"
--            hansUser
--            cfg.server.extraConfig
--            "-s"
--            cfg.server.network
--            (lib.optionalString cfg.server.respondToPings "-r")
--            "--passphrase-file"
--            (lib.escapeShellArg cfg.server.passwordFile)
--            (lib.escapeShellArgs cfg.server.extraArgs)
--          ];
-+          serviceConfig = serviceConfig cfg.server.passwordFile (
-+            [
-+              "-s"
-+              cfg.server.network
-+            ]
-+            ++ lib.optional cfg.server.respondToPings "-r"
-+          ) cfg.server.extraArgs cfg.server.extraConfig;
-         };
-       };
--
--    users.users.${hansUser} = {
--      description = "Hans daemon user";
--      isSystemUser = true;
--    };
-   };
- 
-   meta.maintainers = with lib.maintainers; [
