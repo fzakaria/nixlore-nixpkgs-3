@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "varchargvg" <varchargvg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nanopb: don't wrap python script, chiaki: switch from fetchgit to fetchFromSourcehut
-Date: Tue, 15 Dec 2026 21:12:57 +0000
-Message-ID: <602947.c7749997524@nixpkgs.nixlore.dev>
-In-Reply-To: <602947@nixpkgs.nixlore.dev>
-References: <602947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nmcli-hotspot: init at 0.1.4
+Date: Tue, 15 Dec 2026 21:14:18 +0000
+Message-ID: <602957.c7750032651@nixpkgs.nixlore.dev>
+In-Reply-To: <602957@nixpkgs.nixlore.dev>
+References: <602957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602947#issuecomment-7749997524
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602957#issuecomment-7750032651
+X-GitHub-Login: varchargvg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was fixed using a different approach in https://github.com/NixOS/nixpkgs/pull/599542
+May anyone help me in passing all checks, the repo works for nix gui desktop.
