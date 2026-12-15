@@ -1,50 +1,42 @@
 From: "klea" <klea@iwnp.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zram-generator: Remove systemd bound in pkgs
-Date: Tue, 15 Dec 2026 12:04:40 +0000
-Message-ID: <602744.patch.0705d09a448d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zram-generator: Use bashNonInteractive
+Date: Tue, 15 Dec 2026 12:04:41 +0000
+Message-ID: <602744.patch.9c6d2f4f4a04@nixpkgs.nixlore.dev>
 In-Reply-To: <602744@nixpkgs.nixlore.dev>
 References: <602744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602744/commits/0705d09a448d3957ef612f6b7866993d0071a190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602744/commits/9c6d2f4f4a0413e611cfe3282c3fca3bfda30e41
 X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replacing systemd with systemdLibs, since it seems it wants it via
-meson, even though it's not required to compile.
+Given bash is being used for some kind of non interactive execution, use
+the correct one.
 ---
- pkgs/by-name/zr/zram-generator/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/zr/zram-generator/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/zr/zram-generator/package.nix b/pkgs/by-name/zr/zram-generator/package.nix
-index 9952bcf85764..5d7863514c3a 100644
+index 5d7863514c3a..a47395c3d1d8 100644
 --- a/pkgs/by-name/zr/zram-generator/package.nix
 +++ b/pkgs/by-name/zr/zram-generator/package.nix
-@@ -6,7 +6,7 @@
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   rustPlatform,
    pkg-config,
-   bash,
+-  bash,
++  bashNonInteractive,
    ronn,
--  systemd,
-+  systemdLibs,
+   systemdLibs,
    kmod,
-   nixosTests,
- }:
-@@ -31,7 +31,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     substituteInPlace Makefile \
-       --replace-fail 'target/$(BUILDTYPE)' 'target/${stdenv.hostPlatform.rust.rustcTargetSpec}/$(BUILDTYPE)'
+@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
      substituteInPlace src/generator.rs \
--      --replace-fail 'Command::new("systemd-detect-virt")' 'Command::new("${systemd}/bin/systemd-detect-virt")' \
        --replace-fail 'Command::new("modprobe")' 'Command::new("${kmod}/bin/modprobe")'
      substituteInPlace src/config.rs \
-       --replace-fail 'Command::new("/bin/sh")' 'Command::new("${bash}/bin/sh")'
-@@ -43,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
+-      --replace-fail 'Command::new("/bin/sh")' 'Command::new("${bash}/bin/sh")'
++      --replace-fail 'Command::new("/bin/sh")' 'Command::new("${bashNonInteractive}/bin/sh")'
+   '';
  
-   buildInputs = [
--    systemd
-+    systemdLibs
-   ];
- 
-   preBuild = ''
+   nativeBuildInputs = [
