@@ -1,15 +1,27 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlyre: 0.14.1 -> 0.15.0
-Date: Tue, 15 Dec 2026 21:30:47 +0000
-Message-ID: <599692.merged.1797370247@nixpkgs.nixlore.dev>
-In-Reply-To: <599692@nixpkgs.nixlore.dev>
-References: <599692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nori, nori-cli: init at 1.3.5
+Date: Tue, 15 Dec 2026 21:15:12 +0000
+Message-ID: <585652.rc4936901723@nixpkgs.nixlore.dev>
+In-Reply-To: <585652.patch.29339a31c3a9@nixpkgs.nixlore.dev>
+References: <585652@nixpkgs.nixlore.dev> <585652.patch.29339a31c3a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599692
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#discussion_r4936901723
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a6688aa10da215d10a7f5c6dd141cb25031cc99.
+> diff --git a/pkgs/by-name/no/nori-cli/package.nix b/pkgs/by-name/no/nori-cli/package.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "Terminal music player for Navidrome, Subsonic, YouTube Music, SoundCloud and local files";
+> +    homepage = "https://norifm.com";
+> +    changelog = "https://github.com/norifm/nori/blob/v${common.version}/CHANGELOG.md";
+> +    license = lib.licenses.agpl3Plus;
+> +    maintainers = with lib.maintainers; [ juanqp07 ];
+
+If you want a co-maintainer, feel free to add me to the list. I already maintain some packages.
