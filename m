@@ -1,17 +1,15 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype-cli: 0.4.0 -> 0.5.2
-Date: Tue, 15 Dec 2026 18:37:50 +0000
-Message-ID: <584013.r6357767486@nixpkgs.nixlore.dev>
-In-Reply-To: <584013@nixpkgs.nixlore.dev>
-References: <584013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jagex-launcher: 0.1.8 -> 0.2.1
+Date: Tue, 15 Dec 2026 18:38:26 +0000
+Message-ID: <602571.merged.1797359906@nixpkgs.nixlore.dev>
+In-Reply-To: <602571@nixpkgs.nixlore.dev>
+References: <602571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584013#pullrequestreview-6357767486
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602571
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-`anytype-cli` builds and runs fine on `aarch64-linux`, in the meantime [`v0.5.4`](https://github.com/anyproto/anytype-cli/releases/tag/v0.5.4) was released, would you mind updating to that?
+Merged into master as dc7ce09aa3297d2a2d809f03494c40ad7e668fd4.
