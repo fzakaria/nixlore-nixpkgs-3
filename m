@@ -1,60 +1,42 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yarn-berry_4-fetcher.yarn-berry-fetcher: fix build with clang 23
-Date: Tue, 15 Dec 2026 11:43:21 +0000
-Message-ID: <602738.patch.3d3b29a22685@nixpkgs.nixlore.dev>
-In-Reply-To: <602738@nixpkgs.nixlore.dev>
-References: <602738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] excalidraw-cli: 0.2.0 -> 1.4.0
+Date: Tue, 15 Dec 2026 11:47:38 +0000
+Message-ID: <602668.c7733789931@nixpkgs.nixlore.dev>
+In-Reply-To: <602668@nixpkgs.nixlore.dev>
+References: <602668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602738/commits/3d3b29a226854c859eab430ba1c7b2f3d4346a1f
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602668#issuecomment-7733789931
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yarn-berry/fetcher/bindgen-0.72.patch | 11 +++++++++++
- .../ya/yarn-berry/fetcher/yarn-berry-fetcher.nix      | 11 ++++++++++-
- 2 files changed, 21 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/ya/yarn-berry/fetcher/bindgen-0.72.patch
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/bindgen-0.72.patch b/pkgs/by-name/ya/yarn-berry/fetcher/bindgen-0.72.patch
-new file mode 100644
-index 000000000000..3641e40beebc
---- /dev/null
-+++ b/pkgs/by-name/ya/yarn-berry/fetcher/bindgen-0.72.patch
-@@ -0,0 +1,11 @@
-+diff --git a/Cargo.lock b/Cargo.lock
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -235,5 +235,5 @@
-+ name = "bindgen"
-+-version = "0.71.1"
-++version = "0.72.1"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "5f58bf3d7db68cfbac37cfc485a8d711e87e064c3d0fe0435b92f7a407f9d6b3"
-++checksum = "993776b509cfb49c750f11b8f07a46fa23e0a1386ffc01fb1e7d343efc387895"
-+ dependencies = [
-\ No newline at end of file
-diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-index e5d700bb7de4..ec68ca89fcb2 100644
---- a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-+++ b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-@@ -25,7 +25,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     hash = "sha256-oOlwhDLrjBMKuDnM4CVqXUi5kEDLs/fz5ktjsDVzPUQ=";
-   };
- 
--  cargoHash = "sha256-l8zTzr2y8i2ENb8iadIBz59YLmNwfDZcrbUqIUibFqg=";
-+  # Bump lockfile to bindgen 0.72 to fix build with clang 23
-+  cargoPatches = [ ./bindgen-0.72.patch ];
-+
-+  # axfive-libzip pins bindgen to 0.71, allow it to use 0.72
-+  postPatch = ''
-+    sed -i -e '/^\[build-dependencies.bindgen\]$/{n;s/^version = "0.71"$/version = "0.72"/}' \
-+      "$cargoDepsCopy"/source-registry-0/axfive-libzip-sys-*/Cargo.toml
-+  '';
-+
-+  cargoHash = "sha256-PaxS8Y97qhVAsIdohETNEyJ+6F+eOdY1CaiEWTvc34U=";
- 
-   env.YARN_ZIP_SUPPORTED_CACHE_VERSION = berryCacheVersion;
-   env.LIBZIP_SYS_USE_PKG_CONFIG = 1;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 602668`
+Commit: [`47b2953f91397d32281f139f6517987ac512a790`](https://github.com/NixOS/nixpkgs/commit/47b2953f91397d32281f139f6517987ac512a790) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/47b2953f91397d32281f139f6517987ac512a790..pull/602668/head))
+Merge: [`f5917258f71bf1bb7ca7e6a1a7c54ec979a5abe8`](https://github.com/NixOS/nixpkgs/commit/f5917258f71bf1bb7ca7e6a1a7c54ec979a5abe8)
+
+Triggered by @DaVinci42 (4347318)
+Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/49491271555/attempts/10
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- excalidraw-cli
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- excalidraw-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- excalidraw-cli
