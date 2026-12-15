@@ -1,54 +1,44 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libinput: 1.32.0 -> 1.33.0
-Date: Tue, 15 Dec 2026 11:22:35 +0000
-Message-ID: <602730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libinput: 1.32.0 -> 1.33.0
+Date: Tue, 15 Dec 2026 11:22:36 +0000
+Message-ID: <602730.patch.df4a80c852c5@nixpkgs.nixlore.dev>
+In-Reply-To: <602730@nixpkgs.nixlore.dev>
+References: <602730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602730/commits/df4a80c852c52704ef328ae9fec14f497e33a85c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215112235.7LvbRDGow62e7JOjMPhRkUrRjamjFMYmZwlr_ZdtHCs@z>
+Message-ID: <20261215112236.pgaSqeTWcj1CiSI1XpluJ59ePx7np7t1ydnPDHUlQJM@z>
 
 Diff: https://gitlab.freedesktop.org/libinput/libinput/-/compare/1.32.0...1.33.0
 
 Changelog: https://gitlab.freedesktop.org/libinput/libinput/-/releases/1.33.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602730
-base-commit: 3cd26cac6274f40a3d0cae9816fccb45c6a42470
+ pkgs/by-name/li/libinput/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libinput/package.nix b/pkgs/by-name/li/libinput/package.nix
+index ebfcd092c0a5..cc9ee381ed64 100644
+--- a/pkgs/by-name/li/libinput/package.nix
++++ b/pkgs/by-name/li/libinput/package.nix
+@@ -53,7 +53,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libinput";
+-  version = "1.32.0";
++  version = "1.33.0";
+ 
+   outputs = [
+     "bin"
+@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libinput";
+     repo = "libinput";
+     tag = finalAttrs.version;
+-    hash = "sha256-nPvnFqb/t+1IKbdDzmr5ht/BG2OAl1AJm1c24lBULoM=";
++    hash = "sha256-4LJv98JW2UUfFpukn4L47Kt+DXb3pa8uSzew8k2uo1k=";
+   };
+ 
+   nativeBuildInputs = [
