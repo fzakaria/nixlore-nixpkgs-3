@@ -1,35 +1,27 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] kanidm_1_12: 1.12.3 -> 1.12.4
-Date: Tue, 15 Dec 2026 14:27:17 +0000
-Message-ID: <602774.r6353036760@nixpkgs.nixlore.dev>
-In-Reply-To: <602774@nixpkgs.nixlore.dev>
-References: <602774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] circuit-artist: 1.0.5-unstable-2026-07-07 -> 1.0.5-unstable-2026-12-13, add darwin support
+Date: Tue, 15 Dec 2026 14:27:37 +0000
+Message-ID: <602756.rc4930990773@nixpkgs.nixlore.dev>
+In-Reply-To: <602756.rc4930506304@nixpkgs.nixlore.dev>
+References: <602756@nixpkgs.nixlore.dev> <602756.rc4930506304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602774#pullrequestreview-6353036760
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602756#discussion_r4930990773
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ci/circuit-artist/package.nix b/pkgs/by-name/ci/circuit-artist/package.nix
+> @@ -6,60 +6,94 @@
+> [...]
+> +  postFixup = ''
+> +    wrapProgram ${
+> +      if stdenv.hostPlatform.isDarwin then
+> +        ''"$out/Applications/Circuit Artist.app/Contents/MacOS/ca"''
+> +      else
+> +        ''"$out/bin/circuit-artist"''
+> +    } \
+> +      "''${gappsWrapperArgs[@]}" \
 
-```
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/602774
---------- Report for 'x86_64-linux' ---------
-3 tests built:
-kanidm_1_12.tests.kanidm kanidmWithSecretProvisioning_1_12.tests.kanidm kanidm_1_12.tests.kanidm-provisioning
-
-2 packages built:
-kanidmWithSecretProvisioning_1_12 kanidm_1_12
-
---------- Report for 'aarch64-linux' ---------
-3 tests built:
-kanidmWithSecretProvisioning_1_12.tests.kanidm kanidm_1_12.tests.kanidm kanidm_1_12.tests.kanidm-provisioning
-
-2 packages built:
-kanidmWithSecretProvisioning_1_12 kanidm_1_12
-```
-
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Yes, you are correct and I agree. I wasn't entirely happy with it either. Please take a look if this approach looks better.
