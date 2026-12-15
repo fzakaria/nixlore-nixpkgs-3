@@ -1,32 +1,17 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanidm_1_12: 1.12.3 -> 1.12.4
-Date: Tue, 15 Dec 2026 07:38:47 +0000
-Message-ID: <602666.patch.6906949fbeae@nixpkgs.nixlore.dev>
-In-Reply-To: <602666@nixpkgs.nixlore.dev>
-References: <602666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antlr3_5: make code generation reproducible
+Date: Tue, 15 Dec 2026 07:40:05 +0000
+Message-ID: <582738.c7727469861@nixpkgs.nixlore.dev>
+In-Reply-To: <582738@nixpkgs.nixlore.dev>
+References: <582738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602666/commits/6906949fbeaee1f10cbd69fa54ead8f842c1fbb1
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582738#issuecomment-7727469861
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/kanidm/kanidm/releases/tag/v1.12.4
----
- pkgs/servers/kanidm/1_12.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/servers/kanidm/1_12.nix b/pkgs/servers/kanidm/1_12.nix
-index e7177991712c..0101b92fec6c 100644
---- a/pkgs/servers/kanidm/1_12.nix
-+++ b/pkgs/servers/kanidm/1_12.nix
-@@ -1,5 +1,5 @@
- import ./generic.nix {
--  version = "1.12.3";
--  hash = "sha256-68CsQAeJn5jaujj2o33qNDN5UP6bNQp7NT8uSZO0c4c=";
--  cargoHash = "sha256-8MbZTfZ9v7ZeYgtiInQJVyvu5Qzwwx+K4SS2BI0UJio=";
-+  version = "1.12.4";
-+  hash = "sha256-lxy86Y0rke572SxHh/XeShMQ2tOr/qsErKJpvnaBJbE=";
-+  cargoHash = "sha256-5V1bAhfvbiyCdkeX5Ct3Fa8fSMYK0OjtLxR7GlrKw58=";
- }
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8186
