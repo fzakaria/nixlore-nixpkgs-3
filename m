@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.backports-zstd: 1.8.1 -> 1.9.0
-Date: Tue, 15 Dec 2026 23:34:32 +0000
-Message-ID: <602998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.backports-zstd: 1.8.1 -> 1.9.0
+Date: Tue, 15 Dec 2026 23:34:33 +0000
+Message-ID: <602998.patch.b8d40e4098d5@nixpkgs.nixlore.dev>
+In-Reply-To: <602998@nixpkgs.nixlore.dev>
+References: <602998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602998/commits/b8d40e4098d57ce1d557ec9654796d86cdbac394
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/rogdham/backports.zstd/compare/v1.8.1...v1.9.0
 
 Changelog: https://github.com/rogdham/backports.zstd/blob/v1.9.0/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602998
-base-commit: 85d1981cea6345fecde66a3ba3f6fea1377437e7
+ pkgs/development/python-modules/backports-zstd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/backports-zstd/default.nix b/pkgs/development/python-modules/backports-zstd/default.nix
+index 0e0ac05775bc..695f8e779985 100644
+--- a/pkgs/development/python-modules/backports-zstd/default.nix
++++ b/pkgs/development/python-modules/backports-zstd/default.nix
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "backports-zstd";
+-  version = "1.8.1";
++  version = "1.9.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
+     postFetch = ''
+       rm -r "$out/src/c/zstd"
+     '';
+-    hash = "sha256-X2zpyou5jPcxyPK3OSuoc6qGt1VyGx1SLGwU/p6SDho=";
++    hash = "sha256-Lv7VTaBoyvUXAYrKTlgTttYDjEVUDa6tqQio9WkPHzk=";
+   };
+ 
+   postPatch = ''
