@@ -1,94 +1,61 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "appsforartists" <appsforartists@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] openvswitch: 3.7.1 -> 3.7.2
-Date: Thu, 17 Dec 2026 03:51:49 +0000
-Message-ID: <603482.c7794434580@nixpkgs.nixlore.dev>
-In-Reply-To: <603482@nixpkgs.nixlore.dev>
-References: <603482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] gitlab: 19.5.10 -> 19.6.4
+Date: Tue, 15 Dec 2026 06:05:07 +0000
+Message-ID: <602647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603482#issuecomment-7794434580
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602647
+X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215060507.PBhfgTAX7d_Oqwy9aLKd-p93g-mSHmF0vWWZNSzI5zI@z>
 
-## `nixpkgs-review` result
+The presence of a Gemfile with a CVE can trigger automated security scanners, causing local copies of nixpkgs to alarm.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Bumping to a version that clears the CVE.
 
-Command: `nixpkgs-review pr 603482 --additional-package openvswitch.tests`
-Commit: `cbb54c26f6cbfed870855b478ecfa1ceec18b8db`
+Part of #351833, Refs #547730
+CVE-2026-126186 (GHSA-v924-7rp8-4mxh), CVE-2026-66066 (`activestorage` 7.2.3.1 -> 8.0.5.2)
+Sibling updates: `gitaly`, `gitlab-workhorse`, `gitlab-pages`, `gitlab-kas` -> `19.6.4`; `gitlab-shell` -> `14.61.0`; `gitlab-elasticsearch-indexer` -> `5.15.0`
 
----
-### `x86_64-linux`
+Changelog: https://gitlab.com/gitlab-org/gitlab/-/blob/v19.6.4-ee/CHANGELOG.md
+Assisted-by: Google Gemini 4
 
-  ❌ 40 packages failed to build:
+## Things done
 
-- appvm
-- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
-- openvswitch
-- minikube
-- kraft
-- libvirt-glib
-- perlPackages.SysVirt (perl5Packages.SysVirt)
-- mgmt
-- prometheus-libvirt-exporter
-- podman-bootc
-- python313Packages.libvirt
-- pipework
-- xen (python313Packages.xen)
-- libvmi
-- python314Packages.libvirt
-- python314Packages.xen
-- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
-- rubyPackages_3_3.ruby-libvirt
-- ovn
-- libvirt-dbus
-- libvirt
-- virt-top
-- collectd
-- rubyPackages_4_0.ruby-libvirt
-- virt-viewer
-- xen-guest-agent
-- librenms
-- virtnbdbackup
-- libguestfs (python313Packages.guestfs)
-- qemu_xen
-- virt-manager
-- python314Packages.guestfs
-- vagrant
-- gnome-boxes
-- field-monitor
-- fdroidserver
-- virt-v2v
-- diffoscope
-- openvswitch.tests.incus
-- openvswitch.tests.default
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux (`nix-build -A gitlab -A gitaly -A gitlab-workhorse -A gitlab-shell -A gitlab-pages -A gitlab-kas -A gitlab-elasticsearch-indexer`; `nix-instantiate` for `gitlab-ee`)
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`. (`nix-instantiate -A nixosTests.gitlab`; host lacks `/dev/kvm`)
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-  ✅ 1 package built:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- openvswitch-dpdk
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-
-openvswitch
-<pre>a633fa1f-1902-4080-afda-b5bd93f3bdae zero  2
-==== Contents of tests/testsuite.dir/2117/output ====
-[{&quot;uuid&quot;:[&quot;uuid&quot;,&quot;a633fa1f-1902-4080-afda-b5bd93f3bdae&quot;]}]
-[{&quot;uuid&quot;:[&quot;uuid&quot;,&quot;61140ca8-1277-49da-9197-7bb20d36bb86&quot;]}]
-[{&quot;count&quot;:1}]
-[{&quot;uuid&quot;:[&quot;uuid&quot;,&quot;f6ed7133-55e9-4655-b0c9-2db910454d9e&quot;]}]
-[{&quot;uuid&quot;:[&quot;uuid&quot;,&quot;27b80b63-4bdf-4d63-835c-35f090408e0a&quot;]}]
-[{&quot;rows&quot;:[]}]
-[{&quot;rows&quot;:[{&quot;_uuid&quot;:[&quot;uuid&quot;,&quot;27b80b63-4bdf-4d63-835c-35f090408e0a&quot;],&quot;_version&quot;:[&quot;uuid&quot;,&quot;dc9016a8-70fc-4dc1-9f6a-1b08066a00f3&quot;],&quot;name&quot;:&quot;three&quot;,&quot;number&quot;:3}]}]
-[{&quot;rows&quot;:[{&quot;_uuid&quot;:[&quot;uuid&quot;,&quot;f6ed7133-55e9-4655-b0c9-2db910454d9e&quot;],&quot;_version&quot;:[&quot;uuid&quot;,&quot;1176be27-e56c-4fca-a054-1ed6f4dd006b&quot;],&quot;name&quot;:&quot;two&quot;,&quot;number&quot;:2}]}]
-[{&quot;count&quot;:1},{&quot;rows&quot;:[]}]
-[{&quot;count&quot;:1},{&quot;rows&quot;:[]},{&quot;rows&quot;:[{&quot;_uuid&quot;:[&quot;uuid&quot;,&quot;a633fa1f-1902-4080-afda-b5bd93f3bdae&quot;],&quot;_version&quot;:[&quot;uuid&quot;,&quot;87d57594-ff6b-452f-a5fc-060d841af4aa&quot;],&quot;name&quot;:&quot;zero&quot;,&quot;number&quot;:2}]}]
-==== Contents of tests/testsuite.dir/2117/run ====
-#! /bin/sh
-cd &#x27;/build/source/tests&#x27;
-case $# in
-  0) exec ${CONFIG_SHELL-/nix/store/8favl12dxjfxwzgqq5jh53k2kjn19nn9-bash-5.3p9/bin/bash} &quot;/build/source/./tests/testsuite&quot; -v -d  AUTOTEST_PATH=&#x27;utilities:vswitchd:ovsdb:vtep:tests:ipsec::&#x27; 2117 ;;
-  *) exec ${CONFIG_SHELL-/nix/store/8favl12dxjfxwzgqq5jh53k2kjn19nn9-bash-5.3p9/bin/bash} &quot;/build/source/./tests/testsuite&quot; -v -d  AUTOTEST_PATH=&#x27;utilities:vswitchd:ovsdb:vtep:tests:ipsec::&#x27; 2117 &quot;$@&quot; ;;
-esac
-exit 1</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/602647
+base-commit: a7c2154d870124554730f7aa94ae4ffe0cd0a0a3
