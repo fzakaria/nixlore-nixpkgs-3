@@ -1,153 +1,28 @@
-From: "Tristin Stagg" <tristinstagg@gmail.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.agent-shell-py: init at 0.6.0
-Date: Thu, 19 Nov 2026 17:31:04 +0000
-Message-ID: <590529.patch.955aadbbc030@nixpkgs.nixlore.dev>
-In-Reply-To: <590529@nixpkgs.nixlore.dev>
-References: <590529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komodo: 2.3.4 -> 2.4.0
+Date: Tue, 15 Dec 2026 04:01:31 +0000
+Message-ID: <602619.rc4924052326@nixpkgs.nixlore.dev>
+In-Reply-To: <602619.patch.e0dd59ff16d2@nixpkgs.nixlore.dev>
+References: <602619@nixpkgs.nixlore.dev> <602619.patch.e0dd59ff16d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590529/commits/955aadbbc0306514497779e02e6bea0579f04112
-X-GitHub-Login: twstagg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602619#discussion_r4924052326
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: pi:qwen-3.8-flash-next
----
- .../python-modules/agent-shell-py/default.nix | 113 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 115 insertions(+)
- create mode 100644 pkgs/development/python-modules/agent-shell-py/default.nix
+> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+> @@ -40,6 +40,8 @@
+>  
+>  - `shellhub-agent` was updated to 0.32.0. The agent now refuses a plain `http://` value for [](#opt-services.shellhub-agent.server) on a host that is not loopback. To keep a plain HTTP server, set `systemd.services.shellhub-agent.environment.SHELLHUB_ALLOW_INSECURE_SERVER = "true"`. SFTP for accounts with a restricted shell (for example `nologin` or `git-shell`) now needs `SHELLHUB_SFTP_ALLOW_RESTRICTED_SHELLS = "true"` in the same place.
+>  
+> +- `komodo` is now 2.4.0. Komodo 2.4.0 removes Periphery passkey authentication, and `services.komodo-periphery.passkeyFiles` no longer has any effect. Configure `services.komodo-periphery.auth.corePublicKeys` instead. On first start, Core encrypts the data it stores in its database, and Core and Periphery add a post-quantum key to their private key files. Komodo 2.3 cannot read either change. Back up the database and the private key files before upgrading. To roll back to Komodo 2.3, restore both backups. See the [upstream release notes](https://github.com/moghtech/komodo/releases/tag/v2.4.0) for all breaking changes.
 
-diff --git a/pkgs/development/python-modules/agent-shell-py/default.nix b/pkgs/development/python-modules/agent-shell-py/default.nix
-new file mode 100644
-index 000000000000..40c741b77692
---- /dev/null
-+++ b/pkgs/development/python-modules/agent-shell-py/default.nix
-@@ -0,0 +1,113 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  python,
-+  pythonOlder,
-+  coreutils,
-+  procps,
-+  runCommand,
-+
-+  # build-system
-+  hatch-vcs,
-+  hatchling,
-+
-+  # tests
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  tmux,
-+  util-linux,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "agent-shell-py";
-+  version = "0.6.0";
-+  pyproject = true;
-+
-+  # Upstream declares requires-python >=3.12, and nixpkgs does not enforce that
-+  # metadata, so without this the attribute exists for 3.11 and a build is
-+  # attempted there.
-+  disabled = pythonOlder "3.12";
-+
-+  src = fetchPypi {
-+    pname = "agent_shell_py";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-h5+GFWfcMUz5o2YRtVLL0uiL855FJK5OhvhKs1/3jI4=";
-+  };
-+
-+  # The sdist carries no .git and hatch-vcs resolves the version from git
-+  # metadata, so the build hook has to be told which version this is.
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
-+
-+  build-system = [
-+    hatch-vcs
-+    hatchling
-+  ];
-+
-+  # No runtime dependencies, which upstream asserts with a dedicated check.
-+  dependencies = [ ];
-+
-+  # The PID-namespace tests skip unless `unshare` and `pkill` are on PATH, which
-+  # the build sandbox does not provide. Adding them makes those tests run.
-+  # coreutils supplies `true`, which the immediate-exit test looks up on PATH.
-+  nativeCheckInputs = [
-+    coreutils
-+    procps
-+    pytest-asyncio
-+    pytestCheckHook
-+    tmux
-+    util-linux
-+  ];
-+
-+  disabledTestPaths = [
-+    # Drives real CLI agents, needs credentials, and is excluded upstream too.
-+    "tests/e2e"
-+    # Architecture contracts: these shell out to `lint-imports` and assert the
-+    # repository's own module layering against the source tree. import-linter
-+    # and its grimp dependency are not packaged in nixpkgs.
-+    "tests/integration/test_architecture.py"
-+    # Spawns `python -m agent_shell.terminal_worker` with a filtered environment
-+    # (desktop variables only), so the worker can only import this package from
-+    # the interpreter's own site-packages. Covered by passthru.tests instead.
-+    "tests/integration/test_terminal_window_execution_host.py"
-+  ];
-+
-+  # The interactive-terminal tests spawn tmux, which wants a writable HOME.
-+  preCheck = ''
-+    export HOME="$TMPDIR"
-+  '';
-+
-+  pythonImportsCheck = [ "agent_shell" ];
-+
-+  passthru.tests.terminal-window =
-+    runCommand "agent-shell-py-terminal-window-tests"
-+      {
-+        nativeBuildInputs = [
-+          (python.withPackages (ps: [
-+            finalAttrs.finalPackage
-+            ps.pytest
-+            ps.pytest-asyncio
-+          ]))
-+          tmux
-+        ];
-+      }
-+      ''
-+        export HOME="$TMPDIR"
-+        tar xzf ${finalAttrs.src}
-+        cd agent_shell_py-${finalAttrs.version}
-+
-+        pytest tests/integration/test_terminal_window_execution_host.py -m "not e2e" -q
-+        touch $out
-+      '';
-+
-+  meta = {
-+    description = "Lightweight abstraction for executing CLI coding agents headlessly";
-+    homepage = "https://github.com/scottrbk/agent-shell";
-+    changelog = "https://github.com/scottrbk/agent-shell/releases/tag/v${finalAttrs.version}";
-+    # The library imports fcntl at module level and uses asyncio unix sockets, so
-+    # it needs a POSIX platform. Only x86_64-linux has been built.
-+    platforms = lib.platforms.unix;
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ twstagg ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 02eb2203c948..fba3dc3b15e3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -160,6 +160,8 @@ self: super: with self; {
- 
-   agent-py = callPackage ../development/python-modules/agent-py { };
- 
-+  agent-shell-py = callPackage ../development/python-modules/agent-shell-py { };
-+
-   agentic-threat-hunting-framework =
-     callPackage ../development/python-modules/agentic-threat-hunting-framework
-       { };
+> `services.komodo-periphery.passkeyFiles` no longer has any effect
+
+Should be a `lib.mkRemovedOptionModule` in the corresponding NixOS module.
+
+---
+
+I don't know what to do about the key migration, but ... maybe it's fine. You're the maintainer so I'm deferring this to you.
