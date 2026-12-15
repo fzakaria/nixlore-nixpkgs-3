@@ -1,135 +1,55 @@
-From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
+From: "varchargvg" <varchargvg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnat{,13,14,15,16}Packages: add sempiternal-aurora as maintainer
-Date: Wed, 28 Oct 2026 03:19:33 +0000
-Message-ID: <579911.patch.29d2363b87cd@nixpkgs.nixlore.dev>
-In-Reply-To: <579911@nixpkgs.nixlore.dev>
-References: <579911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Init nmcli hotspot
+Date: Tue, 15 Dec 2026 03:20:49 +0000
+Message-ID: <602623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579911/commits/29d2363b87cd00b46cc60b5e58250a650c06b535
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602623
+X-GitHub-Login: varchargvg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215032049.iSHBvsTtlbjcHHqBrVOBzI9WxZLjx_Jkx6ZvSVh9EGI@z>
+
+Add `nmcli-hotspot` (`0.1.0`), a lightweight NetworkManager-native CLI written in POSIX C for creating and managing a virtual Wi-Fi AP hotspot on a single wireless card without standalone `hostapd` or `dnsmasq` daemons. Also adds `varchargvg` to `maintainers/maintainer-list.nix`.
+
+- **Homepage:** https://github.com/varchargvg/nmcli-hotspot
+- **License:** MIT
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/ada-modules/gnatcoll/bindings.nix | 5 ++++-
- pkgs/development/ada-modules/gnatcoll/core.nix     | 5 ++++-
- pkgs/development/ada-modules/gnatcoll/db.nix       | 5 ++++-
- pkgs/development/ada-modules/gnatprove/default.nix | 5 ++++-
- pkgs/development/ada-modules/gpr2/default.nix      | 5 ++++-
- pkgs/development/ada-modules/gprbuild/boot.nix     | 5 ++++-
- pkgs/development/ada-modules/xmlada/default.nix    | 5 ++++-
- 7 files changed, 28 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/development/ada-modules/gnatcoll/bindings.nix b/pkgs/development/ada-modules/gnatcoll/bindings.nix
-index 40b570d3ac3f..8bbf943a42d5 100644
---- a/pkgs/development/ada-modules/gnatcoll/bindings.nix
-+++ b/pkgs/development/ada-modules/gnatcoll/bindings.nix
-@@ -97,6 +97,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/AdaCore/gnatcoll-bindings";
-     license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.all;
--    maintainers = [ lib.maintainers.sternenseemann ];
-+    maintainers = with lib.maintainers; [
-+      sternenseemann
-+      sempiternal-aurora
-+    ];
-   };
- })
-diff --git a/pkgs/development/ada-modules/gnatcoll/core.nix b/pkgs/development/ada-modules/gnatcoll/core.nix
-index 717bb9b1b706..7070fe2ff937 100644
---- a/pkgs/development/ada-modules/gnatcoll/core.nix
-+++ b/pkgs/development/ada-modules/gnatcoll/core.nix
-@@ -72,7 +72,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/AdaCore/gnatcoll-core";
-     description = "GNAT Components Collection - Core packages";
-     license = lib.licenses.gpl3Plus;
--    maintainers = [ lib.maintainers.sternenseemann ];
-+    maintainers = with lib.maintainers; [
-+      sternenseemann
-+      sempiternal-aurora
-+    ];
-     platforms = lib.platforms.all;
-   };
- })
-diff --git a/pkgs/development/ada-modules/gnatcoll/db.nix b/pkgs/development/ada-modules/gnatcoll/db.nix
-index 3222e15739e0..e08ade43f3b8 100644
---- a/pkgs/development/ada-modules/gnatcoll/db.nix
-+++ b/pkgs/development/ada-modules/gnatcoll/db.nix
-@@ -105,7 +105,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "GNAT Components Collection - Database packages";
-     homepage = "https://github.com/AdaCore/gnatcoll-db";
-     license = lib.licenses.gpl3Plus;
--    maintainers = [ lib.maintainers.sternenseemann ];
-+    maintainers = with lib.maintainers; [
-+      sternenseemann
-+      sempiternal-aurora
-+    ];
-     platforms = lib.platforms.all;
-   };
- })
-diff --git a/pkgs/development/ada-modules/gnatprove/default.nix b/pkgs/development/ada-modules/gnatprove/default.nix
-index ad583b2bb027..a07346854593 100644
---- a/pkgs/development/ada-modules/gnatprove/default.nix
-+++ b/pkgs/development/ada-modules/gnatprove/default.nix
-@@ -258,7 +258,10 @@ stdenvNoCC.mkDerivation {
-   meta = {
-     description = "Software development technology specifically designed for engineering high-reliability applications";
-     homepage = "https://github.com/AdaCore/spark2014";
--    maintainers = [ lib.maintainers.jiegec ];
-+    maintainers = with lib.maintainers; [
-+      jiegec
-+      sempiternal-aurora
-+    ];
-     license = lib.licenses.gpl3;
-     platforms = lib.platforms.all;
-   };
-diff --git a/pkgs/development/ada-modules/gpr2/default.nix b/pkgs/development/ada-modules/gpr2/default.nix
-index bf52e028f521..c9338a142afc 100644
---- a/pkgs/development/ada-modules/gpr2/default.nix
-+++ b/pkgs/development/ada-modules/gpr2/default.nix
-@@ -82,7 +82,10 @@ stdenv.mkDerivation (finalAttrs: {
-       llvm-exception
-       gpl3Only
-     ];
--    maintainers = with lib.maintainers; [ heijligen ];
-+    maintainers = with lib.maintainers; [
-+      heijligen
-+      sempiternal-aurora
-+    ];
-     platforms = lib.platforms.all;
-   };
- })
-diff --git a/pkgs/development/ada-modules/gprbuild/boot.nix b/pkgs/development/ada-modules/gprbuild/boot.nix
-index d9796db66bd6..c4c0f893d5c2 100644
---- a/pkgs/development/ada-modules/gprbuild/boot.nix
-+++ b/pkgs/development/ada-modules/gprbuild/boot.nix
-@@ -116,7 +116,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Multi-language extensible build tool";
-     homepage = "https://github.com/AdaCore/gprbuild";
-     license = lib.licenses.gpl3Plus;
--    maintainers = [ lib.maintainers.sternenseemann ];
-+    maintainers = with lib.maintainers; [
-+      sternenseemann
-+      sempiternal-aurora
-+    ];
-     platforms = lib.platforms.all;
-   };
- })
-diff --git a/pkgs/development/ada-modules/xmlada/default.nix b/pkgs/development/ada-modules/xmlada/default.nix
-index 242a865b69c5..c539113dd0be 100644
---- a/pkgs/development/ada-modules/xmlada/default.nix
-+++ b/pkgs/development/ada-modules/xmlada/default.nix
-@@ -34,7 +34,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   meta = {
-     description = "XML/Ada: An XML parser for Ada";
-     homepage = "https://github.com/AdaCore/xmlada";
--    maintainers = [ lib.maintainers.sternenseemann ];
-+    maintainers = with lib.maintainers; [
-+      sternenseemann
-+      sempiternal-aurora
-+    ];
-     license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.all;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/602623
+base-commit: 910fa07e7041f9d99b49f64dfee3e304d0a51b32
