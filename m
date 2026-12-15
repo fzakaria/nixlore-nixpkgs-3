@@ -1,24 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] olivetin-3k: 3000.24.0 -> 3000.24.1
-Date: Tue, 15 Dec 2026 16:46:38 +0000
-Message-ID: <602851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] olivetin-3k: 3000.24.0 -> 3000.24.1
+Date: Tue, 15 Dec 2026 16:46:39 +0000
+Message-ID: <602851.patch.5a27d39b5430@nixpkgs.nixlore.dev>
+In-Reply-To: <602851@nixpkgs.nixlore.dev>
+References: <602851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602851/commits/5a27d39b5430cea2874884422a2d3f02d1c270ae
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #602825.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 189dce85d162484b455db50f4074692abe38a85b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602851
-base-commit: 0acc86d8dcfddc248d77769a586172440c8c7554
+ pkgs/by-name/ol/olivetin-3k/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ol/olivetin-3k/package.nix b/pkgs/by-name/ol/olivetin-3k/package.nix
+index 25d5a594840b..96a1bf4dce04 100644
+--- a/pkgs/by-name/ol/olivetin-3k/package.nix
++++ b/pkgs/by-name/ol/olivetin-3k/package.nix
+@@ -16,18 +16,18 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "olivetin";
+-  version = "3000.24.0";
++  version = "3000.24.1";
+ 
+   src = fetchFromGitHub {
+     owner = "OliveTin";
+     repo = "OliveTin";
+     tag = finalAttrs.version;
+-    hash = "sha256-bJoYVlHC4b78XDOkuX5DSV1UboeNZwPV0hQ4OQRkt2k=";
++    hash = "sha256-kK+PuDE15QcdZyokJPTNHhD3w9b90ML7JYu73xnuEB4=";
+   };
+ 
+   modRoot = "service";
+ 
+-  vendorHash = "sha256-1M2n3pQpSH9lw93iTOMN5vh0aVZgXn34QLHzAaQE/Wk=";
++  vendorHash = "sha256-qAMjz8vXR512/NAIKYRAhCQbnF+Mnq9fW/mSvyyk0oo=";
+ 
+   subPackages = [ "." ];
+ 
+@@ -82,7 +82,7 @@ buildGoModule (finalAttrs: {
+     pname = "olivetin-webui";
+     inherit (finalAttrs) version src;
+ 
+-    npmDepsHash = "sha256-cQv6XPJDzcLhvWpvFi8JUwrprenRX1hpQ2FMVzRu4GI=";
++    npmDepsHash = "sha256-E0vtAmbdZmkPDOf6dExLHDmy57IMBjOh0mxq1kwubfg=";
+ 
+     sourceRoot = "${finalAttrs.src.name}/frontend";
+ 
