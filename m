@@ -1,40 +1,23 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitlab: 19.5.10 -> 19.6.4
-Date: Tue, 15 Dec 2026 18:45:04 +0000
-Message-ID: <602647.r6357883763@nixpkgs.nixlore.dev>
-In-Reply-To: <602647@nixpkgs.nixlore.dev>
-References: <602647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] entroly: init at 1.0.93; python3Packages.entroly: init at 1.0.93; python3Packages.entroly-core: init at 1.0.93;
+Date: Tue, 15 Dec 2026 17:46:28 +0000
+Message-ID: <522675.r6356900095@nixpkgs.nixlore.dev>
+In-Reply-To: <522675@nixpkgs.nixlore.dev>
+References: <522675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602647#pullrequestreview-6357883763
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522675#pullrequestreview-6356900095
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215174628.-hAT_D_KwryBLdR2fLpsAFyojiWrVP71G1FW6KbWeiA@z>
 
-Changes requested.
-
-This doesn't work. `nix-build nixosTests.gitlab.gitlab`:
-```
-vm-test-run-gitlab> gitlab # [    5.345961] a1f3fwijj8ygbwa0wvx3ll30n4m5vdy6-gitlab-config[1155]: /nix/store/a1f3fwijj8ygbwa0wvx3ll30n4m5vdy6-gitlab-config: line 17: /nix/store/jmb420zsyfl6ckk82cc5ladr31rd5sii-gitlab-shell-14.61.0/support/make_necessary_dirs: Is a directory
-vm-test-run-gitlab> gitlab # [    5.346307] systemd[1]: gitlab-config.service: Main process exited, code=exited, status=126/n/a
-vm-test-run-gitlab> gitlab # [    5.346565] systemd[1]: gitlab-config.service: Failed with result 'exit-code'.
-vm-test-run-gitlab> gitlab # [    5.346782] systemd[1]: Failed to start gitlab-config.service.
-vm-test-run-gitlab> gitlab # [    5.347024] systemd[1]: Dependency failed for gitaly.service.
-vm-test-run-gitlab> gitlab # [    5.347195] systemd[1]: gitaly.service: Job gitaly.service/start failed with result 'dependency'.
-vm-test-run-gitlab> gitlab # [    5.347393] systemd[1]: Dependency failed for gitlab.service.
-vm-test-run-gitlab> gitlab # [    5.347585] systemd[1]: Dependency failed for Common target for all GitLab services..
-vm-test-run-gitlab> gitlab # [    5.347782] systemd[1]: gitlab.target: Job gitlab.target/start failed with result 'dependency'.
-vm-test-run-gitlab> gitlab # [    5.347992] systemd[1]: Dependency failed for GitLab static pages daemon.
-vm-test-run-gitlab> gitlab # [    5.348242] systemd[1]: gitlab-pages.service: Job gitlab-pages.service/start failed with result 'dependency'.
-vm-test-run-gitlab> gitlab # [    5.348600] systemd[1]: gitlab.service: Job gitlab.service/start failed with result 'dependency'.
-vm-test-run-gitlab> gitlab # [    5.348859] systemd[1]: Dependency failed for gitlab-db-config.service.
-vm-test-run-gitlab> gitlab # [    5.349176] systemd[1]: Dependency failed for gitlab-sidekiq.service.
-vm-test-run-gitlab> gitlab # [    5.349435] systemd[1]: gitlab-sidekiq.service: Job gitlab-sidekiq.service/start failed with result 'dependency'.
-vm-test-run-gitlab> gitlab # [    5.349615] systemd[1]: gitlab-db-config.service: Job gitlab-db-config.service/start failed with result 'dependency'.
-vm-test-run-gitlab> gitlab # [    5.349798] systemd[1]: Dependency failed for GitLab incoming mail daemon.
-vm-test-run-gitlab> gitlab # [    5.349992] systemd[1]: gitlab-mailroom.service: Job gitlab-mailroom.service/start failed with result 'dependency'.
-vm-test-run-gitlab> gitlab # [    5.350220] systemd[1]: gitlab-config.service: Consumed 503ms CPU time over 903ms wall clock time, 196.9M memory peak, 17.3M read from disk.
-```
-
-I'm also quite suprised how fast `gitlab-assets` now builds and want to investigate further if this an optimization of GitLab or if we miss something.
+The PR's base branch is set to `master`, but 2345 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 0e38b80e89954d74990f056730ca713b6d95cdd6 0235db8a11ba35df15ef7b924aba752217daddc5
+  git push --force-with-lease
+  ```
