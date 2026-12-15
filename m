@@ -1,53 +1,37 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Harsh Sharma" <harsh@codelif.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libinput: 1.32.0 -> 1.33.0
-Date: Tue, 15 Dec 2026 11:22:35 +0000
-Message-ID: <602730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add codelif
+Date: Tue, 15 Dec 2026 11:22:36 +0000
+Message-ID: <602729.patch.1aad2d07c459@nixpkgs.nixlore.dev>
+In-Reply-To: <602729@nixpkgs.nixlore.dev>
+References: <602729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602730
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602729/commits/1aad2d07c45927e5c44bb02611fa7d6eb8a6be93
+X-GitHub-Login: codelif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.freedesktop.org/libinput/libinput/-/compare/1.32.0...1.33.0
-
-Changelog: https://gitlab.freedesktop.org/libinput/libinput/-/releases/1.33.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602730
-base-commit: 3cd26cac6274f40a3d0cae9816fccb45c6a42470
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 86de3fc8b7d8..422148b7ea87 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5825,6 +5825,13 @@
+     email = "jupiter@m.rdis.dev";
+     name = "Scott Little";
+   };
++  codelif = {
++    email = "harsh@codelif.in";
++    name = "Harsh Sharma";
++    github = "codelif";
++    githubId = 68972644;
++    keys = [ { fingerprint = "E676 2761 4BDD A9C0 1076  F211 F558 B2A2 512E 1295"; } ];
++  };
+   coderofsalvation = {
+     github = "coderofsalvation";
+     githubId = 180068;
