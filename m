@@ -1,27 +1,25 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {make-tarball.nix,nixos/channel}: group similar files in the tarballs
-Date: Tue, 15 Dec 2026 14:00:26 +0000
-Message-ID: <599530.rc4930587303@nixpkgs.nixlore.dev>
-In-Reply-To: <599530.rc4925823128@nixpkgs.nixlore.dev>
-References: <599530@nixpkgs.nixlore.dev> <599530.rc4925823128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayfx-unwrapped: fix build with libinput 1.32.0
+Date: Tue, 15 Dec 2026 14:00:38 +0000
+Message-ID: <601865.rc4930590175@nixpkgs.nixlore.dev>
+In-Reply-To: <601865.rc4929568806@nixpkgs.nixlore.dev>
+References: <601865@nixpkgs.nixlore.dev> <601865.rc4929568806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599530#discussion_r4930587303
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601865#discussion_r4930590175
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/tarball-file-list.py b/pkgs/top-level/tarball-file-list.py
-> @@ -0,0 +1,48 @@
-> [...]
-> +    return (False, ext, name, path)
-> +
-> +
-> +def main() -> None:
-> +    dirs: list[str] = []
-> +    files: list[str] = []
-> +    for arg in sys.argv[1:]:
-> +        walk(arg, dirs, files)
+> diff --git a/pkgs/by-name/sw/swayfx-unwrapped/package.nix b/pkgs/by-name/sw/swayfx-unwrapped/package.nix
+> @@ -56,6 +57,13 @@ stdenv.mkDerivation (finalAttrs: {
+>    separateDebugInfo = true;
+>  
+>    patches = [
+> +    # remove once https://github.com/swaywm/sway/commit/1652c54b73f67df17b7b4ab0b0f7048204aa8104 lands in swayfx
+> +    (fetchpatch2 {
+> +      name = "swayfx-handle-LIBINPUT_CONFIG_SCROLL_CIRCULAR";
+> +      url = "https://github.com/swaywm/sway/commit/1652c54b73f67df17b7b4ab0b0f7048204aa8104.diff";
 
-`os.walk()` doesn't handle symlinks to directories -- the issue is [this](https://github.com/Skyb0rg007/nixpkgs/blob/8499084dffab4a5fade539b771222840754e4e2b/nixos/lib/make-channel.nix#L34) symlink. But I can handle that within an `os.walk()` loop.
+I just opened a PR to cherry-pick the upstream fix: https://github.com/wlrfx/swayfx/pull/638
