@@ -1,17 +1,34 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiftool: 13.60 -> 13.68
-Date: Tue, 15 Dec 2026 20:15:33 +0000
-Message-ID: <602930.r6359366809@nixpkgs.nixlore.dev>
-In-Reply-To: <602930@nixpkgs.nixlore.dev>
-References: <602930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtklock: 4.0.0 -> 5.0.0
+Date: Tue, 15 Dec 2026 20:16:32 +0000
+Message-ID: <579887.c7748483183@nixpkgs.nixlore.dev>
+In-Reply-To: <579887@nixpkgs.nixlore.dev>
+References: <579887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602930#pullrequestreview-6359366809
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579887#issuecomment-7748483183
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@sachin-sankar wants to merge this PR.
 
-Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: sachin-sankar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :x: sachin-sankar is a maintainer of all touched packages on the master branch.
+
+> [!TIP]
+> Maintainers eligible to merge are:
+> - Aleksanaa
+
+:x: Pull Request could not be merged (#305350)
