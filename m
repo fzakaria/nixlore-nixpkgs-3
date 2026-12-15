@@ -1,27 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] bcachefs-tools: 1.39.7 -> 1.40.1
-Date: Tue, 15 Dec 2026 21:26:26 +0000
-Message-ID: <601905.rc4937058560@nixpkgs.nixlore.dev>
-In-Reply-To: <601905.patch.6c1915dba7d3@nixpkgs.nixlore.dev>
-References: <601905@nixpkgs.nixlore.dev> <601905.patch.6c1915dba7d3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 162.0-1 -> 162.0.1-1
+Date: Tue, 15 Dec 2026 21:27:20 +0000
+Message-ID: <602933.c7750392907@nixpkgs.nixlore.dev>
+In-Reply-To: <602933@nixpkgs.nixlore.dev>
+References: <602933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601905#discussion_r4937058560
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602933#issuecomment-7750392907
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-> @@ -86,19 +57,12 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    libuuid
-> +    util-linuxMinimal
->      zstd
->      zlib
-> -    attr
-> -    udev
-> -  ]
-> -  ++ lib.optional fuseSupport fuse3;
+## `nixpkgs-review` result
 
-You sure we don't need fuse3 in runtime env?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602933`
+Commit: `8958987b5a362ef21de4a870f88b34b2b8296562`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- librewolf-unwrapped
