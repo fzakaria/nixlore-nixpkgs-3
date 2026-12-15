@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: replace fetchpatch with fetchpatch2
-Date: Tue, 15 Dec 2026 02:05:38 +0000
-Message-ID: <406131.c7720689570@nixpkgs.nixlore.dev>
-In-Reply-To: <406131@nixpkgs.nixlore.dev>
-References: <406131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-26.05] openssl_3_6: backport security patches for 2026-12-01
+Date: Tue, 15 Dec 2026 02:07:44 +0000
+Message-ID: <596169.merged.1797300464@nixpkgs.nixlore.dev>
+In-Reply-To: <596169@nixpkgs.nixlore.dev>
+References: <596169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406131#issuecomment-7720689570
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596169
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, #602592 aims to revert the default back to `fetchpatch`.
+Merged into staging-26.05 as 0b1d316d84cf4f4f5189bd865344d127ce38ed69.
