@@ -1,43 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.backports-zstd: 1.8.1 -> 1.9.0
-Date: Tue, 15 Dec 2026 23:34:33 +0000
-Message-ID: <602998.patch.b8d40e4098d5@nixpkgs.nixlore.dev>
-In-Reply-To: <602998@nixpkgs.nixlore.dev>
-References: <602998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] rpiboot: 20261103-150646 -> 20261202-080006
+Date: Tue, 15 Dec 2026 23:35:53 +0000
+Message-ID: <602894.merged.1797377753@nixpkgs.nixlore.dev>
+In-Reply-To: <602894@nixpkgs.nixlore.dev>
+References: <602894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602998/commits/b8d40e4098d57ce1d557ec9654796d86cdbac394
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602894
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rogdham/backports.zstd/compare/v1.8.1...v1.9.0
-
-Changelog: https://github.com/rogdham/backports.zstd/blob/v1.9.0/CHANGELOG.md
----
- pkgs/development/python-modules/backports-zstd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/backports-zstd/default.nix b/pkgs/development/python-modules/backports-zstd/default.nix
-index 0e0ac05775bc..695f8e779985 100644
---- a/pkgs/development/python-modules/backports-zstd/default.nix
-+++ b/pkgs/development/python-modules/backports-zstd/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "backports-zstd";
--  version = "1.8.1";
-+  version = "1.9.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
-     postFetch = ''
-       rm -r "$out/src/c/zstd"
-     '';
--    hash = "sha256-X2zpyou5jPcxyPK3OSuoc6qGt1VyGx1SLGwU/p6SDho=";
-+    hash = "sha256-Lv7VTaBoyvUXAYrKTlgTttYDjEVUDa6tqQio9WkPHzk=";
-   };
- 
-   postPatch = ''
+Merged into release-26.11 as 341ea7175def6301b0f9fa31b69388aa1097e306.
