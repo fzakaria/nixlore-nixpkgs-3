@@ -1,15 +1,15 @@
 From: "appsforartists" <appsforartists@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docuseal: 3.2.0 -> 3.4.3
-Date: Tue, 15 Dec 2026 05:59:14 +0000
-Message-ID: <602644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sure: 0.7.5-hotfix.2 -> 2026.12.9
+Date: Tue, 15 Dec 2026 06:00:25 +0000
+Message-ID: <602645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602645
 X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215055914.ePw-FVBvhjcr5mxSZzRJzpe_r3QM7AUQWU500dtIGqM@z>
+Message-ID: <20261215060025.wU4eeHyL1-bIiIgbcn_5DFnBBpaykJq0OcSFE1CNMnA@z>
 
 The presence of a Gemfile with a CVE can trigger automated security scanners, causing local copies of nixpkgs to alarm.
 
@@ -17,7 +17,7 @@ Bumping to a version that clears the CVE.
 
 CVE-2026-126186 (GHSA-v924-7rp8-4mxh) (`activestorage` 8.1.3.1 -> 8.1.4.1)
 
-Changelog: https://github.com/docusealco/docuseal/compare/3.2.0...3.4.3
+Changelog: https://github.com/we-promise/sure/releases/tag/v2026.12.9
 Assisted-by: Google Gemini 4
 
 ## Things done
@@ -29,9 +29,9 @@ Assisted-by: Google Gemini 4
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (`./result/bin/rails --version` -> `Rails 8.1.4.1`; `./result/bin/bundle info activestorage` -> `8.1.4.1`)
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (`./result/bin/rails --version` -> `Rails 8.1.4.1`; `Calver.new(File.read(".sure-version").strip).to_release_tag` -> `v2026.12.9`)
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`. (`nix-instantiate -A nixosTests.docuseal-sqlite -A nixosTests.docuseal-psql`; host lacks `/dev/kvm`)
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -55,5 +55,5 @@ Assisted-by: Google Gemini 4
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602644
+GitHub: https://github.com/NixOS/nixpkgs/pull/602645
 base-commit: da083e86715790bb8dee6daf0bb7330f803afde2
