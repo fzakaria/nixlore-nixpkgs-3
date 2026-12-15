@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.btsocket: migrate to pyproject (#527311)
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.c99a459a7e9f@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.icalevents: unpin python-dateutil
+Date: Tue, 15 Dec 2026 22:09:46 +0000
+Message-ID: <602875.merged.1797372586@nixpkgs.nixlore.dev>
+In-Reply-To: <602875@nixpkgs.nixlore.dev>
+References: <602875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c99a459a7e9fcc470aad4abb88c9ad5c00691dcb
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602875
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c99a459a7e9fcc470aad4abb88c9ad5c00691dcb is a merge and has no patch of its own.]
+Merged into staging-next as 60c39186dd82562efe93ef3c2cb21b240cad201f.
