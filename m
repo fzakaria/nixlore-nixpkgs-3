@@ -1,15 +1,29 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages_xanmod_latest.kernel: `mtime` is not preserved so `KBUILD_BUILD_TIMESTAMP` gets a default value of Jan 1, 1980
-Date: Tue, 15 Dec 2026 01:32:22 +0000
-Message-ID: <599982.c7720035335@nixpkgs.nixlore.dev>
-In-Reply-To: <599982@nixpkgs.nixlore.dev>
-References: <599982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vertical-canvas: 1.6.8 -> 1.6.9
+Date: Tue, 15 Dec 2026 01:32:39 +0000
+Message-ID: <602485.c7720040723@nixpkgs.nixlore.dev>
+In-Reply-To: <602485@nixpkgs.nixlore.dev>
+References: <602485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599982#issuecomment-7720035335
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602485#issuecomment-7720040723
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose I personally don't really care since I don't care about the value or results from `uname`, but it's definitely inconsistent from how the other kernel sets this variable. Couldn't an easy solution just be to download a tarball from GitLab, so the `mtime` is detected automatically? That's not much of a maintenance issue at all. Otherwise, not too invested, it's okay to close as WONTFIX.
+@Mistyttm wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Mistyttm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+
+:x: Pull Request could not be merged (#305350)
