@@ -1,17 +1,15 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode: copilot refuses to run because it cannot find OpenSSL 3
-Date: Tue, 15 Dec 2026 18:49:39 +0000
-Message-ID: <602843.c7746079010@nixpkgs.nixlore.dev>
-In-Reply-To: <602843@nixpkgs.nixlore.dev>
-References: <602843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype-cli: 0.4.0 -> 0.5.2
+Date: Tue, 15 Dec 2026 18:49:52 +0000
+Message-ID: <584013.c7746084967@nixpkgs.nixlore.dev>
+In-Reply-To: <584013@nixpkgs.nixlore.dev>
+References: <584013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602843#issuecomment-7746079010
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584013#issuecomment-7746084967
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I unfortunately don't have the compute to make the PR rn, but I feel the solution is something akin to adding
-`LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [ pkgs.openssl ];`
-I see that the openssl package is added to the package.nix but I guess vscode cant find it
+Ah, sorry. I forgot to respond. We can mark the package as broken on aarch64-darwin for the time being (the `broken` field in `meta` attrset). We can then work on fixing this in our own time.
