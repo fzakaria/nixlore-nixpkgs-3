@@ -1,17 +1,17 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/wezterm: init
-Date: Tue, 15 Dec 2026 15:59:19 +0000
-Message-ID: <599780.rc4932427360@nixpkgs.nixlore.dev>
-In-Reply-To: <599780.patch.3b6e229d9322@nixpkgs.nixlore.dev>
-References: <599780@nixpkgs.nixlore.dev> <599780.patch.3b6e229d9322@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 16:42:04 +0000
+Message-ID: <599780.rc4933088870@nixpkgs.nixlore.dev>
+In-Reply-To: <599780.rc4932427360@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev> <599780.rc4932427360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4932427360
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4933088870
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215155919.kQ5gLAHFOhg1FGfs_YOE5yM0Sc8ZhjsTG_6L7y_6mCM@z>
+Message-ID: <20261215164204.P3JAHD0fIRZQzQvywezh9NjRZ6Q5dZ8mJohRvTp6ZfQ@z>
 
 > diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
 > @@ -0,0 +1,110 @@
@@ -25,12 +25,4 @@ Message-ID: <20261215155919.kQ5gLAHFOhg1FGfs_YOE5yM0Sc8ZhjsTG_6L7y_6mCM@z>
 > +    min_scroll_bar_height = cfg.scrollBar.minHeight;
 > +    color_scheme = cfg.colorSchme;
 
-nitpick(non-blocking): this always overrides settings.color_scheme, settings.enable_scroll_bar and settings.min_scroll_bar_height, even when the dedicated options are not set. Let settings win.
-
-```suggestion
-  settings = {
-    enable_scroll_bar = cfg.scrollBar.enable;
-    min_scroll_bar_height = cfg.scrollBar.minHeight;
-    color_scheme = cfg.colorSchme;
-  } // cfg.settings;
-```
+done
