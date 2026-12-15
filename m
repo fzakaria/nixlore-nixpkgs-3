@@ -1,50 +1,65 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M." <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] broot: 1.61.0 -> 1.63.0, drop libgit2, zlib and pkg-config
-Date: Tue, 15 Dec 2026 09:21:05 +0000
-Message-ID: <602704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] broot: 1.61.0 -> 1.63.0
+Date: Tue, 15 Dec 2026 09:21:06 +0000
+Message-ID: <602704.patch.823b048325ec@nixpkgs.nixlore.dev>
+In-Reply-To: <602704@nixpkgs.nixlore.dev>
+References: <602704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602704/commits/823b048325ec64f3e1eaa3162af552f0bfd4dbc2
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215092105.J31LlZPtXfr0Ci7Eykod15YYqNVHRglorAyO1TZaUpY@z>
 
-## Things done
+Changelog: https://github.com/Canop/broot/releases/tag/v1.63.0
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Add writableTmpDirAsHomeHook to nativeCheckInputs: the new
+tilde_tokens test expands `~` only when $HOME exists, which
+/homeless-shelter does not.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602704
-base-commit: 5f5d0433c910fa94faba4405701d3313f6ea6277
+ pkgs/by-name/br/broot/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/br/broot/package.nix b/pkgs/by-name/br/broot/package.nix
+index 9980ebd6db12..8d4ce1332e80 100644
+--- a/pkgs/by-name/br/broot/package.nix
++++ b/pkgs/by-name/br/broot/package.nix
+@@ -8,6 +8,7 @@
+   pkg-config,
+   libgit2,
+   zlib,
++  writableTmpDirAsHomeHook,
+   buildPackages,
+   versionCheckHook,
+   nix-update-script,
+@@ -16,16 +17,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "broot";
+-  version = "1.61.0";
++  version = "1.63.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Canop";
+     repo = "broot";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-RZc2ZCXXvjc+AmLu6TzHNX4UvmL4U/Ds7kP+OfXHfaU=";
++    hash = "sha256-2fwZV2dxcsSon8jBEKSTXbYlsio4Zz1/JahfYwK2CDE=";
+   };
+ 
+-  cargoHash = "sha256-Bci3ITSD2PFzZ50Ej6tedGBkopYDcQ4Yj8EuZFhIObo=";
++  cargoHash = "sha256-s9RsLVDBgnzlkUSKhCjXoqWBNuwzunh/hpHVtE1koG0=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+@@ -44,6 +45,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail "#version" "${finalAttrs.version}"
+   '';
+ 
++  # tilde_tokens test expands `~` only when $HOME exists
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
++
+   postInstall =
+     lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
+       # Install shell function for bash.
