@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typesetter: 0.16.8 -> 0.17.0
-Date: Tue, 15 Dec 2026 09:25:59 +0000
-Message-ID: <602697.merged.1797326759@nixpkgs.nixlore.dev>
-In-Reply-To: <602697@nixpkgs.nixlore.dev>
-References: <602697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 11.6.8 -> 11.7.3
+Date: Tue, 15 Dec 2026 09:26:20 +0000
+Message-ID: <602687.c7730013746@nixpkgs.nixlore.dev>
+In-Reply-To: <602687@nixpkgs.nixlore.dev>
+References: <602687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602697
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602687#issuecomment-7730013746
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2261540b1549f1d6abc6740565e0a41eaca6323.
+Oh, I will check it! I am still new to adding and helping, so I try to push some updates every day. I will check all of that tomorrow so I can be more helpful. I appreciate your help! :)
