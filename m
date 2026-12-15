@@ -1,23 +1,46 @@
-From: "joe-saronic" <joe-saronic@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{mcap,mcap-protobuf-support}: init
-Date: Tue, 15 Dec 2026 11:33:01 +0000
-Message-ID: <560364.c7733436574@nixpkgs.nixlore.dev>
-In-Reply-To: <560364@nixpkgs.nixlore.dev>
-References: <560364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neothesia: 0.4.0 -> 0.5.1, add darwin support
+Date: Tue, 15 Dec 2026 11:33:27 +0000
+Message-ID: <602727.c7733447568@nixpkgs.nixlore.dev>
+In-Reply-To: <602727@nixpkgs.nixlore.dev>
+References: <602727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364#issuecomment-7733436574
-X-GitHub-Login: joe-saronic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602727#issuecomment-7733447568
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Guelakais I was unaware of your work when I made this. This PR was meant to contribute something I was packaging locally back to the community, not to deliberately offend you.
+## :white_check_mark: `nixpkgs-review` result
 
-1. The title format you are suggesting is not documented well in `pkgs/README.md`. I've found plenty of PRs matching both of our styles. For example: #582900. "Correct nomenclature" appears to be a matter of personal preference among some reasonable choices here. I chose my style based on line 211 of the README.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-2. The work is not exactly duplicated. For one thing, I am not cloning the entire monorepo to get `mcap` built. My entire source is <40KiB, while yours is about 14MB. Not huge, but a significant difference.
+Command: `nixpkgs-review pr 602727`
+Commit: [`a8d6ac22afb9e53071486defd895f14af0f818dd`](https://github.com/NixOS/nixpkgs/commit/a8d6ac22afb9e53071486defd895f14af0f818dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a8d6ac22afb9e53071486defd895f14af0f818dd..pull/602727/head))
+Merge: [`3d6416cf97136f1a5e592e46c434206760b46bf3`](https://github.com/NixOS/nixpkgs/commit/3d6416cf97136f1a5e592e46c434206760b46bf3)
 
-3. I appreciate that your acknowledgement of the work I put into this. Our overlap is only one package. We are both contributing useful things to the community. Let's direct our passions to making this useful for ourselves and our colleagues.
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/49528000030/attempts/1
 
-I'm happy to modify my code if you have concrete suggestions.
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- neothesia
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- neothesia
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- neothesia
