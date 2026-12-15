@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "t-monaghan" <t-monaghan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.gambatte: 0-unstable-2026-11-27 -> 0-unstable-2026-12-15
-Date: Tue, 15 Dec 2026 03:52:10 +0000
-Message-ID: <602627.patch.71d87067d149@nixpkgs.nixlore.dev>
-In-Reply-To: <602627@nixpkgs.nixlore.dev>
-References: <602627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sesh: 2.34.0 -> 2.37.0
+Date: Tue, 15 Dec 2026 03:52:13 +0000
+Message-ID: <600090.c7722764866@nixpkgs.nixlore.dev>
+In-Reply-To: <600090@nixpkgs.nixlore.dev>
+References: <600090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602627/commits/71d87067d1493eb9f828866f7b7e90590bbd9084
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600090#issuecomment-7722764866
+X-GitHub-Login: t-monaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215035210.GlmldSXQwSIKu59neziyJhxTEClICGlvx1vsoqsc2ko@z>
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600090`
+Commit: `d2664bf502d8b355120f24d5ff85a0d5d4190782`
 
 ---
- pkgs/by-name/li/libretroPackages/cores/gambatte.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/gambatte.nix b/pkgs/by-name/li/libretroPackages/cores/gambatte.nix
-index 00290fdfbc86..46cfd20b3d7e 100644
---- a/pkgs/by-name/li/libretroPackages/cores/gambatte.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/gambatte.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "gambatte";
--  version = "0-unstable-2026-11-27";
-+  version = "0-unstable-2026-12-15";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "gambatte-libretro";
--    rev = "b14881d382d251c75dcf465ccc9e0f1e1bb39ca9";
--    hash = "sha256-Yv6mnNRooUbvj48AoOEA5hHkossgWiDLhbQKCko28AY=";
-+    rev = "c29be25df4e65241cb91830f138e2ef93a4cbdbd";
-+    hash = "sha256-Q6Gaj9KsAs2CKGozUOyvAx3JraN59lyEVnbmQzbBo3Q=";
-   };
- 
-   meta = {
+  ❌ 1 package failed to build:
+
+- sesh
+
+---
+
+sesh
+<pre>testing.tRunner.func1.2({0x101475768, 0xca1fce45400})
+	/nix/store/kv03fz2kv2wg3g3829mqrihds313qysg-go-1.27.4/share/go/src/testing/testing.go:2125 +0x1a0
+testing.tRunner.func1()
+	/nix/store/kv03fz2kv2wg3g3829mqrihds313qysg-go-1.27.4/share/go/src/testing/testing.go:2128 +0x2c8
+panic({0x101475768?, 0xca1fce45400?})
+	/nix/store/kv03fz2kv2wg3g3829mqrihds313qysg-go-1.27.4/share/go/src/runtime/panic.go:859 +0x120
+net/http/httptest.newLocalListener()
+	/nix/store/kv03fz2kv2wg3g3829mqrihds313qysg-go-1.27.4/share/go/src/net/http/httptest/server.go:226 +0xd4
+net/http/httptest.NewUnstartedServer(...)
+	/nix/store/kv03fz2kv2wg3g3829mqrihds313qysg-go-1.27.4/share/go/src/net/http/httptest/server.go:284
+net/http/httptest.NewServer({0x1014d14c0, 0x1014d6660})
+	/nix/store/kv03fz2kv2wg3g3829mqrihds313qysg-go-1.27.4/share/go/src/net/http/httptest/server.go:267 +0x28
+github.com/joshmedeski/sesh/v2/links.TestMarkdown(0xca1fcefd688)
+	/nix/var/nix/builds/nix-76361-1496633792/source/links/markdown_test.go:13 +0x3c
+testing.tRunner(0xca1fcefd688, 0x1014d65c8)
+	/nix/store/kv03fz2kv2wg3g3829mqrihds313qysg-go-1.27.4/share/go/src/testing/testing.go:2195 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/nix/store/kv03fz2kv2wg3g3829mqrihds313qysg-go-1.27.4/share/go/src/testing/testing.go:2260 +0x3b8
+FAIL	github.com/joshmedeski/sesh/v2/links	0.731s
+FAIL</pre>
