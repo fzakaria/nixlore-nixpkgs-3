@@ -1,66 +1,57 @@
-From: "Dan Xin" <davinci42.cn@gmail.com>
+From: "appsforartists" <appsforartists@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-cinnabar: 0.7.3 -> 0.7.5
-Date: Tue, 15 Dec 2026 05:57:29 +0000
-Message-ID: <602643.patch.050d95578fcf@nixpkgs.nixlore.dev>
-In-Reply-To: <602643@nixpkgs.nixlore.dev>
-References: <602643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docuseal: 3.2.0 -> 3.4.3
+Date: Tue, 15 Dec 2026 05:59:14 +0000
+Message-ID: <602644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602643/commits/050d95578fcf42b0ad6d3c293d7e037ed20db014
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602644
+X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix: https://nixpkgs-update-logs.nixos.org/git-cinnabar/2026-12-13.log
-Changelog: https://github.com/glandium/git-cinnabar/releases/tag/0.7.5
-Diff: https://github.com/glandium/git-cinnabar/compare/0.7.3...0.7.5
+The presence of a Gemfile with a CVE can trigger automated security scanners, causing local copies of nixpkgs to alarm.
 
-Assisted-by: Crush (copilot/gemini-4-neon)
+Bumping to a version that clears the CVE.
+
+- CVE-2026-126186 (GHSA-v924-7rp8-4mxh), CVE-2026-66066 (`activestorage` 8.1.3.1 -> 8.1.4.1)
+- Changelog: https://github.com/docusealco/docuseal/compare/3.2.0...3.4.3
+- Assisted-by: Google Gemini 4
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (`./result/bin/rails --version` -> `Rails 8.1.4.1`; `./result/bin/bundle info activestorage` -> `8.1.4.1`)
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`. (`nix-instantiate -A nixosTests.docuseal-sqlite -A nixosTests.docuseal-psql`; host lacks `/dev/kvm`)
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/gi/git-cinnabar/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gi/git-cinnabar/package.nix b/pkgs/by-name/gi/git-cinnabar/package.nix
-index 9ed8b400561e..14b026fc2b89 100644
---- a/pkgs/by-name/gi/git-cinnabar/package.nix
-+++ b/pkgs/by-name/gi/git-cinnabar/package.nix
-@@ -9,17 +9,18 @@
-   curl,
-   zlib,
-   zstd,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "git-cinnabar";
--  version = "0.7.3";
-+  version = "0.7.5";
- 
-   src = fetchFromGitHub {
-     owner = "glandium";
-     repo = "git-cinnabar";
-     tag = finalAttrs.version;
--    hash = "sha256-qE9LvOX2n+ylQry79CsmRCUzUEgwYZne3tbNDCoynzk=";
-+    hash = "sha256-ZZJWP4MXmkA/tTACvPYwL8UDw/s14R/FYjBWZPzbCUE=";
-     fetchSubmodules = true;
-   };
- 
-@@ -38,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-IVizzc2dKZ83dz3KBMDDiaFNdnS40cS++k8AywyvakQ=";
-+    hash = "sha256-Kg5bcvobsOQT8Fhe0hIM4WPCXsykoYAe0Nn/f1dlgcs=";
-   };
- 
-   env.ZSTD_SYS_USE_PKG_CONFIG = true;
-@@ -58,6 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Git remote helper to interact with mercurial repositories";
-     homepage = "https://github.com/glandium/git-cinnabar";
+GitHub: https://github.com/NixOS/nixpkgs/pull/602644
+base-commit: da083e86715790bb8dee6daf0bb7330f803afde2
