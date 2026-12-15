@@ -1,44 +1,45 @@
-From: "Pierre Roux" <pierre.roux@onera.fr>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rocq-core: 9.3.0 -> 9.3.1
-Date: Tue, 15 Dec 2026 10:24:41 +0000
-Message-ID: <602717.patch.77bb04a186c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rocqPackages.rocqide-server: fix version strings
+Date: Tue, 15 Dec 2026 10:24:42 +0000
+Message-ID: <602717.patch.26db2dcea7f4@nixpkgs.nixlore.dev>
 In-Reply-To: <602717@nixpkgs.nixlore.dev>
 References: <602717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602717/commits/77bb04a186c5433ea14473fef8a088f873691ba7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602717/commits/26db2dcea7f442715370a7100ca6ed86c942bc96
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215102441.7UzzqPCydWOw-mP_VT8i94AP1PGgEjHTBQ5J7-t6Y4E@z>
+Message-ID: <20261215102442.u8N5kmXbip41SknSb3s4ysFJrpeGiNSk6-_vzRu3PCA@z>
 
 ---
- pkgs/applications/science/logic/coq/default.nix       | 1 +
- pkgs/applications/science/logic/rocq-core/default.nix | 1 +
- 2 files changed, 2 insertions(+)
+ pkgs/development/rocq-modules/rocqide-server/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-index 308311619d95..de1ebbbe92ce 100644
---- a/pkgs/applications/science/logic/coq/default.nix
-+++ b/pkgs/applications/science/logic/coq/default.nix
-@@ -78,6 +78,7 @@ let
-     "9.2.0".sha256 = "sha256-rVhv2GLImdVPgRwwTQ+wiWNtRUflMrES0ElIrdTIN1s=";
-     "9.2.1".hash = "sha256-8+4c+ZeMiVbpv66A2Dd6CCMsORw0wpADFwHdk/sccFM=";
-     "9.3.0".sha256 = "sha256-Wr9+5Mq3/hS3gnyZDnzBo9aJCjeqQDGi4eaU1LinwaE=";
-+    "9.3.1".hash = "sha256-DAzL+STWQdL+rMZILta57CML77gS3Jzj/0eYI1qLJeQ=";
+diff --git a/pkgs/development/rocq-modules/rocqide-server/default.nix b/pkgs/development/rocq-modules/rocqide-server/default.nix
+index 2c25ba4b6045..73655fb11cb4 100644
+--- a/pkgs/development/rocq-modules/rocqide-server/default.nix
++++ b/pkgs/development/rocq-modules/rocqide-server/default.nix
+@@ -38,8 +38,8 @@ mkRocqDerivation rec {
+     in
+     with lib.versions;
+     lib.switch rocq-core.version [
+-      (case (isEq "9.3") "9.3.0")
+-      (case (isEq "9.2") "9.2.0")
++      (case (isEq "9.3") "9.3.1")
++      (case (isEq "9.2") "9.2.1")
+       (case (isEq "9.1") "9.1.1")
+       (case (isEq "9.0") "9.0.1")
+     ] null;
+@@ -51,8 +51,8 @@ mkRocqDerivation rec {
+   release = {
+     "9.0.1".sha256 = rocqPackages_9_0.rocq-core.src.hash;
+     "9.1.1".sha256 = rocqPackages_9_1.rocq-core.src.hash;
+-    "9.2.0".sha256 = rocqPackages_9_2.rocq-core.src.hash;
+-    "9.3.0".sha256 = rocqPackages_9_3.rocq-core.src.hash;
++    "9.2.1".sha256 = rocqPackages_9_2.rocq-core.src.hash;
++    "9.3.1".sha256 = rocqPackages_9_3.rocq-core.src.hash;
    };
-   releaseRev = v: "V${v}";
-   fetched =
-diff --git a/pkgs/applications/science/logic/rocq-core/default.nix b/pkgs/applications/science/logic/rocq-core/default.nix
-index a58ad8f6a48d..d09d8eb0d038 100644
---- a/pkgs/applications/science/logic/rocq-core/default.nix
-+++ b/pkgs/applications/science/logic/rocq-core/default.nix
-@@ -31,6 +31,7 @@ let
-     "9.2.0".sha256 = "sha256-rVhv2GLImdVPgRwwTQ+wiWNtRUflMrES0ElIrdTIN1s=";
-     "9.2.1".hash = "sha256-8+4c+ZeMiVbpv66A2Dd6CCMsORw0wpADFwHdk/sccFM=";
-     "9.3.0".sha256 = "sha256-Wr9+5Mq3/hS3gnyZDnzBo9aJCjeqQDGi4eaU1LinwaE=";
-+    "9.3.1".hash = "sha256-DAzL+STWQdL+rMZILta57CML77gS3Jzj/0eYI1qLJeQ=";
-   };
-   releaseRev = v: "V${v}";
-   fetched =
+ 
+   postPatch = ''
