@@ -1,17 +1,17 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smithy-cli: 1.75.0 -> 1.75.1
-Date: Tue, 15 Dec 2026 22:06:55 +0000
-Message-ID: <593598.r6361088069@nixpkgs.nixlore.dev>
-In-Reply-To: <593598@nixpkgs.nixlore.dev>
-References: <593598@nixpkgs.nixlore.dev>
+Subject: Re: Current state of teleport - How to proceed?
+Date: Tue, 15 Dec 2026 22:07:05 +0000
+Message-ID: <579289.c7751417557@nixpkgs.nixlore.dev>
+In-Reply-To: <579289@nixpkgs.nixlore.dev>
+References: <579289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593598#pullrequestreview-6361088069
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579289#issuecomment-7751417557
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Current v19 is 19.0.3, v17 is even worse with the latest tag being 18.11.10 and newest release 18.11.18.
 
-Reviewed-by: commiterate <commiterate@users.noreply.github.com>
+I'm looking here for the latest versions: https://goteleport.com/download/client-tools/
