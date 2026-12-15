@@ -1,141 +1,52 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stencila: init at 2.19.0
-Date: Mon, 21 Dec 2026 15:14:23 +0000
-Message-ID: <605578.patch.e49403e38023@nixpkgs.nixlore.dev>
-In-Reply-To: <605578@nixpkgs.nixlore.dev>
-References: <605578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonarr: 5.0.0.2997 -> 5.0.0.3190
+Date: Tue, 15 Dec 2026 21:11:50 +0000
+Message-ID: <602958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605578/commits/e49403e38023f78a7183192cf0b421f3763d651e
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602958
+X-GitHub-Login: skyethepinkcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215211150.gE1OoqdEZKNSY65xYI9iy9Szd4cf6K_h33BT-exK8wg@z>
 
-Assisted-By: `DeepSeek V4.1 Flash 1214`
+Bumped sonarr to v5.0.0.3119 with the nix-update script.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/st/stencila/package.nix | 115 +++++++++++++++++++++++++++
- 1 file changed, 115 insertions(+)
- create mode 100644 pkgs/by-name/st/stencila/package.nix
-
-diff --git a/pkgs/by-name/st/stencila/package.nix b/pkgs/by-name/st/stencila/package.nix
-new file mode 100644
-index 000000000000..fa7a00c4d8ec
---- /dev/null
-+++ b/pkgs/by-name/st/stencila/package.nix
-@@ -0,0 +1,115 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  buildNpmPackage,
-+  nodejs_26,
-+  nix-update-script,
-+
-+  # build-time
-+  cmake,
-+  mold,
-+  pkg-config,
-+  rustfmt,
-+
-+  # run-time
-+  dbus,
-+  oniguruma,
-+  openssl,
-+  sqlite,
-+  zstd,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "stencila";
-+  version = "2.19.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "stencila";
-+    repo = "stencila";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-/q9bwnMIuaPZJNSGHnFEsIJ+SPn25Y3GH/E2bVZNfxw=";
-+  };
-+
-+  cargoHash = "sha256-gL5JwcUWRqtxCHlk+vocq39qdb6QKUFS8DfylJ8tqDo=";
-+  cargoBuildFlags = [
-+    "--package=stencila-cli"
-+    "--bin=stencila"
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    rustfmt # required by headless_chrome's build script
-+    rustPlatform.bindgenHook
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ mold ];
-+
-+  buildInputs = [
-+    dbus
-+    oniguruma
-+    openssl
-+    sqlite
-+    zstd
-+  ];
-+
-+  preBuild = ''
-+    mkdir -p web/dist
-+    cp -r ${finalAttrs.passthru.webDist}/. web/dist/
-+  '';
-+
-+  # requires language kernels, uv and network access
-+  doCheck = false;
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    HOME=$TMPDIR $out/bin/stencila --version
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+
-+    webDist = buildNpmPackage {
-+      pname = "stencila-web-dist";
-+
-+      inherit (finalAttrs)
-+        version
-+        src
-+        ;
-+
-+      nodejs = nodejs_26;
-+
-+      npmDepsFetcherVersion = 2;
-+      npmDepsHash = "sha256-YQEoEvtHw9WfD5WnNAH0YEBSmuCelvK3yqxR2ExhWUE=";
-+
-+      dontNpmBuild = true;
-+      dontNpmInstall = true;
-+
-+      buildPhase = ''
-+        runHook preBuild
-+        npm run build --workspace=@stencila/types
-+        npm run build --workspace=@stencila/web
-+        runHook postBuild
-+      '';
-+
-+      installPhase = ''
-+        runHook preInstall
-+        mkdir -p $out
-+        cp -r web/dist/. $out/
-+        runHook postInstall
-+      '';
-+    };
-+  };
-+
-+  meta = {
-+    description = "CLI tool to create and publish data-driven documents";
-+    homepage = "https://stencila.io";
-+    mainProgram = "stencila";
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ eljamm ];
-+    teams = with lib.teams; [ ngi ];
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/602958
+base-commit: b7fab90695cb7ca742787284b05345c3d627b51e
