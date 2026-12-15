@@ -1,45 +1,52 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "Bailey-Moir" <Bailey-Moir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypy: 7.3.19 -> 8.0.1
-Date: Tue, 29 Dec 2026 00:05:24 +0000
-Message-ID: <584977.c8168632019@nixpkgs.nixlore.dev>
-In-Reply-To: <584977@nixpkgs.nixlore.dev>
-References: <584977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obsidian: use finalAttrs
+Date: Tue, 15 Dec 2026 08:48:15 +0000
+Message-ID: <602693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584977#issuecomment-8168632019
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602693
+X-GitHub-Login: Bailey-Moir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215084815.N2N1z_sUzVAUQm6Mu9xEE-U93vxUC-GwOc1Sfhpr4gA@z>
 
-## `nixpkgs-review` result
+Use finalAttrs for `src`, `version`, `desktopItem`, `icon`, and much less importantly `meta.platforms` and `appname`, to allow `overrideAttrs` to work as expected.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 584977`
-Commit: `468fcbeea6d80879fb6e9dccfc4c5cb57019f711`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin`
-
-  ⏩ 1 package marked as broken and skipped:
-
-- cvs2svn
-
-  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
-
-- pypy310
-
-  ⏩ 1 package blacklisted:
-
-- tests.writers.simple.pypy3NoLibs
-
-  ❌ 3 packages failed to build:
-
-- pypy (pypy27, pypy2)
-- pypy3 (pypy312)
-- pypy311
-
-  ✅ 1 package built:
-
-- nixpkgs-manual
+GitHub: https://github.com/NixOS/nixpkgs/pull/602693
+base-commit: bdbafcd543caa80b3093dd1a93b5ee76d5f8fb86
