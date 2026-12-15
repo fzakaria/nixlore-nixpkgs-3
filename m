@@ -1,24 +1,25 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] various: migrate to fetchGoModules
-Date: Tue, 15 Dec 2026 01:12:50 +0000
-Message-ID: <602594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aurralPlugins: expose update script only on lidarr plugin
+Date: Tue, 15 Dec 2026 01:33:06 +0000
+Message-ID: <602599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602594
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602599
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215011250.VcCwGSO_YV-R8ncjFiXoKtgL5eJiJFJ-N8tB_G55u0E@z>
+
+This is to avoid dup PRs like https://github.com/NixOS/nixpkgs/pull/602277
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -46,5 +47,5 @@ Message-ID: <20261215011250.VcCwGSO_YV-R8ncjFiXoKtgL5eJiJFJ-N8tB_G55u0E@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602594
-base-commit: 48ecf945996f9350430c5aa9eae65a32e91c104c
+GitHub: https://github.com/NixOS/nixpkgs/pull/602599
+base-commit: 8d07ca9e9cf54c653aa316c70ca8e9e2252f9ee4
