@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixinsight: 1.9.6-20261119 -> 1.9.6-20261207
-Date: Tue, 15 Dec 2026 15:23:24 +0000
-Message-ID: <600196.merged.1797348204@nixpkgs.nixlore.dev>
-In-Reply-To: <600196@nixpkgs.nixlore.dev>
-References: <600196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: only refresh hashes in nix-update update step
+Date: Tue, 15 Dec 2026 15:23:25 +0000
+Message-ID: <601543.c7739971158@nixpkgs.nixlore.dev>
+In-Reply-To: <601543@nixpkgs.nixlore.dev>
+References: <601543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600196
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601543#issuecomment-7739971158
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f539fef59d4582a2072a378c2ceb9ee9e6d90de5.
+Restored the full PR template. The only changes to it are the checked boxes that apply and two added test entries under Tested, as the template allows. Also rebased onto current master (now codex 0.177.4) and retitled to match the new commit.
+
+Assisted-by: OpenCode (Muse Ember 1.1 Free)
