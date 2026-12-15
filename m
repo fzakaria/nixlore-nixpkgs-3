@@ -1,52 +1,126 @@
-From: "esteve" <esteve@users.noreply.github.com>
+From: "Esteve Fernandez" <esteve@apache.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] knotless, knotless-claude-review: init at 0.20.0
-Date: Tue, 15 Dec 2026 14:52:48 +0000
-Message-ID: <602799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] knotless: init at 0.20.0
+Date: Tue, 15 Dec 2026 14:52:49 +0000
+Message-ID: <602799.patch.88a8d8706111@nixpkgs.nixlore.dev>
+In-Reply-To: <602799@nixpkgs.nixlore.dev>
+References: <602799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602799/commits/88a8d87061119de4435c312d6bc0520a19bc7338
 X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215145248.3Vpn5Mi0wkVv1nOFooin2uIjSMRfsUEfne0gyzKLv7E@z>
-
-Git remote helper for interacting with [knotless](https://knotless.dev/) repositories over the AT Protocol.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602799
-base-commit: c8515d7e2e0dad6b3a2afef9a1d550e219368f71
+ pkgs/by-name/kn/knotless/package.nix | 101 +++++++++++++++++++++++++++
+ 1 file changed, 101 insertions(+)
+ create mode 100644 pkgs/by-name/kn/knotless/package.nix
+
+diff --git a/pkgs/by-name/kn/knotless/package.nix b/pkgs/by-name/kn/knotless/package.nix
+new file mode 100644
+index 000000000000..b33fbb3c9c6b
+--- /dev/null
++++ b/pkgs/by-name/kn/knotless/package.nix
+@@ -0,0 +1,101 @@
++{
++  lib,
++  fetchgit,
++  gitMinimal,
++  makeBinaryWrapper,
++  rustPackages_1_100,
++  writeShellApplication,
++  common-updater-scripts,
++  nix-update,
++  pkg-config,
++  sqlite,
++  zstd,
++}:
++
++# Requires Rust 1.100, switch back to rustPlatform when it is the default
++rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "knotless";
++  version = "0.20.0";
++
++  src = fetchgit {
++    url = "https://knotless.dev/chadtmiller.com/knotless";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-X9kKdFrj1T1v/tDKJhLvrkMaZGnWDiR7Mdt/yNixr5Q=";
++  };
++
++  cargoHash = "sha256-8LcXM5zoDktRiZYwvB4YE9yr/z5m4NCMcP1LdJr8X8I=";
++
++  nativeBuildInputs = [
++    makeBinaryWrapper
++    pkg-config
++  ];
++
++  buildInputs = [
++    # The tests run against knotless-serve, which stores its index in sqlite
++    sqlite
++    zstd
++  ];
++
++  # The client binaries, as upstream's deploy/build-client.sh ships them
++  cargoBuildFlags = [
++    "--package=knotless"
++    "--package=knotless-mcp"
++    "--package=knotless-run"
++    "--package=knotless-triage"
++    "--package=knotless-agent"
++  ];
++  # The integration tests (tests/*.rs) each start a reference PDS through
++  # upstream's npm harness (harness/pds.mjs), so only the unit tests run
++  cargoTestFlags = finalAttrs.cargoBuildFlags ++ [
++    "--lib"
++    "--bins"
++  ];
++
++  checkFlags = [
++    # Sets an overlayfs xattr, which the build directory doesn't support
++    "--skip=caches::tests::runs_side_by_side_and_main_keeps"
++  ];
++
++  nativeCheckInputs = [
++    gitMinimal
++  ];
++
++  # They run git themselves, often as services; git-remote-knotless is
++  # only ever run by git
++  postInstall = ''
++    for bin in knotless knotless-mcp knotless-run knotless-triage knotless-agent; do
++      wrapProgram $out/bin/$bin --prefix PATH : ${lib.makeBinPath [ gitMinimal ]}
++    done
++  '';
++
++  # The unit tests serve HTTP on 127.0.0.1
++  __darwinAllowLocalNetworking = true;
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  # nix-update can't list the tags of a knotless.dev repository on its own
++  passthru.updateScript = lib.getExe (writeShellApplication {
++    name = "knotless-update";
++    runtimeInputs = [
++      common-updater-scripts
++      nix-update
++    ];
++    text = ''
++      TAG=$(list-git-tags --url="${finalAttrs.src.url}" | grep '^v[0-9]' | sort -V | tail -n1)
++      nix-update knotless --version "''${TAG#v}"
++    '';
++  });
++
++  meta = {
++    description = "Git hosted natively in an atproto account, on any stock PDS";
++    homepage = "https://knotless.dev/chadtmiller.com/knotless";
++    changelog = "https://knotless.dev/chadtmiller.com/knotless/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = with lib.licenses; [
++      mit
++      asl20
++    ];
++    maintainers = [ lib.maintainers.esteve ];
++    mainProgram = "knotless";
++  };
++})
