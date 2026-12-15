@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-alloy: 1.22.0 -> 1.22.1
+Subject: Re: [PATCH 0/1] localsend: 1.19.0 -> 1.19.1
 Date: Tue, 15 Dec 2026 17:40:12 +0000
-Message-ID: <601101.merged.1797356412@nixpkgs.nixlore.dev>
-In-Reply-To: <601101@nixpkgs.nixlore.dev>
-References: <601101@nixpkgs.nixlore.dev>
+Message-ID: <602422.merged.1797356412@nixpkgs.nixlore.dev>
+In-Reply-To: <602422@nixpkgs.nixlore.dev>
+References: <602422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601101
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602422
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 937b126cf1d48739e612e3e296e017fbe1a6b63c.
+Merged into master as e3e30ab36e9ec6a781c8c73c22c964a0dcf6bdfe.
