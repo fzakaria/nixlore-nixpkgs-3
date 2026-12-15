@@ -1,15 +1,24 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlroots_0_20: 0.20.2 -> 0.20.3
-Date: Tue, 15 Dec 2026 12:52:26 +0000
-Message-ID: <602720.merged.1797339146@nixpkgs.nixlore.dev>
-In-Reply-To: <602720@nixpkgs.nixlore.dev>
-References: <602720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] wlroots_0_20: 0.20.2 -> 0.20.3
+Date: Tue, 15 Dec 2026 12:54:05 +0000
+Message-ID: <602759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602720
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602759
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b7b9da7c52ae4437cfbe70695074eca1c5dd84a.
+Bot-based backport to `release-26.05`, triggered by a label in #602720.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602759
+base-commit: f2793a31fc3436ac5294116272d8a9c4e726fa9a
