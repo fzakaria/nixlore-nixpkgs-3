@@ -1,17 +1,23 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-hack: 0.6.47 -> 0.6.48
-Date: Tue, 15 Dec 2026 19:24:12 +0000
-Message-ID: <602893.r6358522248@nixpkgs.nixlore.dev>
-In-Reply-To: <602893@nixpkgs.nixlore.dev>
-References: <602893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avalanchego: 1.14.2 -> 1.15.4
+Date: Tue, 15 Dec 2026 19:25:30 +0000
+Message-ID: <563539.r6358542121@nixpkgs.nixlore.dev>
+In-Reply-To: <563539@nixpkgs.nixlore.dev>
+References: <563539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602893#pullrequestreview-6358522248
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563539#pullrequestreview-6358542121
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+fixes the hydra build failure, works fine on `aarch64-linux`
+
+didn't test on `x86_64-linux`
+
+https://hydra.nixos.org/build/356964893
+
+Reviewed-by: imnotpoz <imnotpoz@users.noreply.github.com>
