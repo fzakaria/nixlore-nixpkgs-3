@@ -1,15 +1,17 @@
-From: "juanqp07" <juanqp07@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nori, nori-cli: init at 1.3.5
-Date: Tue, 15 Dec 2026 09:36:04 +0000
-Message-ID: <585652.c7730269138@nixpkgs.nixlore.dev>
-In-Reply-To: <585652@nixpkgs.nixlore.dev>
-References: <585652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: use finalAttrs
+Date: Tue, 15 Dec 2026 09:37:08 +0000
+Message-ID: <602693.r6348122781@nixpkgs.nixlore.dev>
+In-Reply-To: <602693@nixpkgs.nixlore.dev>
+References: <602693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#issuecomment-7730269138
-X-GitHub-Login: juanqp07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602693#pullrequestreview-6348122781
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nori nori-cli
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
