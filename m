@@ -1,15 +1,17 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solo5: 0.13.1 -> 0.14.0
-Date: Tue, 15 Dec 2026 03:13:41 +0000
-Message-ID: <601997.merged.1797304421@nixpkgs.nixlore.dev>
-In-Reply-To: <601997@nixpkgs.nixlore.dev>
-References: <601997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peertube: 8.3.2 -> 9.0.0
+Date: Tue, 15 Dec 2026 03:14:09 +0000
+Message-ID: <602237.r6343782341@nixpkgs.nixlore.dev>
+In-Reply-To: <602237@nixpkgs.nixlore.dev>
+References: <602237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601997
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602237#pullrequestreview-6343782341
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 703a79b116d007152aa2d4c1c1233c359d8a87cb.
+Approved.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
