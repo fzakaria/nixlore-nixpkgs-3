@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] rpiboot: relax platforms
-Date: Tue, 15 Dec 2026 18:10:47 +0000
-Message-ID: <602890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rpiboot: add riscv64-linux support
+Date: Tue, 15 Dec 2026 18:10:48 +0000
+Message-ID: <602890.patch.5e04ac642e79@nixpkgs.nixlore.dev>
+In-Reply-To: <602890@nixpkgs.nixlore.dev>
+References: <602890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602890/commits/5e04ac642e7955fdcbbc8448ef475d6607019d02
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #599226.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3649952363b0b83f6e85f2e45ffb0fbfe8138aab)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602890
-base-commit: ac824da5c29437637336784b1df4342a1fa9f28c
+ pkgs/by-name/rp/rpiboot/package.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/rp/rpiboot/package.nix b/pkgs/by-name/rp/rpiboot/package.nix
+index 6d8a7e5055a8..1dc1c03b2c0b 100644
+--- a/pkgs/by-name/rp/rpiboot/package.nix
++++ b/pkgs/by-name/rp/rpiboot/package.nix
+@@ -40,12 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
+       flokli
+       stv0g
+     ];
+-    platforms = [
+-      "aarch64-linux"
+-      "aarch64-darwin"
+-      "armv7l-linux"
+-      "armv6l-linux"
+-      "x86_64-linux"
+-    ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+ })
