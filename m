@@ -1,30 +1,36 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "appsforartists" <appsforartists@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] musl: add patch for CVE-2026-107891 & OVE-20261229-0001
-Date: Thu, 31 Dec 2026 03:59:58 +0000
-Message-ID: <609704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jazzy: 0.15.3 -> 0.15.5
+Date: Tue, 15 Dec 2026 06:07:36 +0000
+Message-ID: <602650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609704
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602650
+X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261231035958.iUIUjhJp4yWRGQU8EXyX1Ytmy0VMKIeHKoawXHA3b88@z>
+Message-ID: <20261215060736.B695KVe_DMRRkwA6bo0-KxWteAPA0U5CKmJNCP2fF80@z>
 
-The patch for `CVE-2026-107891` is an extension to the original patch added in #576916. I guess it was missed the first time around. Same vulnerability, just one more patch.
+The presence of a Gemfile with a CVE can trigger automated security scanners, causing local copies of nixpkgs to alarm.
 
-The second patch is for OVE-20261229-0001.
+Bumping to a version that clears the CVE.
+
+Part of #351833
+CVE-2026-130001 (`mustache` 1.1.1 -> 1.1.3)
+
+Changelog: https://github.com/realm/jazzy/releases/tag/v0.15.5
+Assisted-by: Google Gemini 4
 
 ## Things done
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [X] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (`./result/bin/jazzy --version` -> `jazzy version: 0.15.5`)
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -50,5 +56,5 @@ The second patch is for OVE-20261229-0001.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/609704
-base-commit: 7049159d32b132bf6108466467509a6f581a7785
+GitHub: https://github.com/NixOS/nixpkgs/pull/602650
+base-commit: 082643466abda56ec087bdb1279e1e1777d9c5ca
