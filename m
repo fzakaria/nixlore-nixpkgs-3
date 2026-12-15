@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.11] xen: 4.22.0 -> 4.22.1 + two XSAs
-Date: Tue, 15 Dec 2026 01:28:46 +0000
-Message-ID: <602595.merged.1797298126@nixpkgs.nixlore.dev>
-In-Reply-To: <602595@nixpkgs.nixlore.dev>
-References: <602595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio{,-plugins}: move to by-name
+Date: Tue, 15 Dec 2026 01:29:12 +0000
+Message-ID: <601677.c7719972789@nixpkgs.nixlore.dev>
+In-Reply-To: <601677@nixpkgs.nixlore.dev>
+References: <601677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602595
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601677#issuecomment-7719972789
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as d942ebe0f41467790d65b3f4f6d627a3e1075cc1.
+Swapped the team to OBS :)
