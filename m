@@ -1,42 +1,18 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.syrupy: 6.1.1 -> 7.0.4
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.58c2419b462c@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rift-wm: 0.8.5 -> 0.9.1
+Date: Tue, 15 Dec 2026 15:30:28 +0000
+Message-ID: <595960.r6354332874@nixpkgs.nixlore.dev>
+In-Reply-To: <595960@nixpkgs.nixlore.dev>
+References: <595960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/58c2419b462c9428c459616b636fad22a4d0add9
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595960#pullrequestreview-6354332874
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215153028.fwAirDbKL6cMPIf1nR2Djqx5FafqB9NjTOLCmaem3qI@z>
 
-Diff: https://github.com/syrupy-project/syrupy/compare/v6.1.1...v7.0.4
+Changes requested.
 
-Changelog: https://github.com/syrupy-project/syrupy/blob/v7.0.4/CHANGELOG.md
----
- pkgs/development/python-modules/syrupy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/syrupy/default.nix b/pkgs/development/python-modules/syrupy/default.nix
-index d9ff97878d31..5238973d9854 100644
---- a/pkgs/development/python-modules/syrupy/default.nix
-+++ b/pkgs/development/python-modules/syrupy/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "syrupy";
--  version = "6.1.1";
-+  version = "7.0.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "syrupy-project";
-     repo = "syrupy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+WuG0UDxbAIVci+/IfRqvKr4YM3ewzvEAtk6PEiBcpw=";
-+    hash = "sha256-JGMT3YZATFmO+QUg+ZHmRfYAPmTc00ptSLtIWGMA+xU=";
-   };
- 
-   build-system = [ hatchling ];
+0.9.1 is now released, which fixes some problems. Link: https://github.com/acsandmann/rift/releases/tag/v0.9.1
