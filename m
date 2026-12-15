@@ -1,17 +1,19 @@
-From: "Azd325" <Azd325@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2026.98.0 -> 2026.100.0
-Date: Tue, 15 Dec 2026 08:02:55 +0000
-Message-ID: <602613.r6346768714@nixpkgs.nixlore.dev>
-In-Reply-To: <602613@nixpkgs.nixlore.dev>
-References: <602613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{mcap,mcap-protobuf-support}: init
+Date: Tue, 15 Dec 2026 07:57:23 +0000
+Message-ID: <560364.r6346702349@nixpkgs.nixlore.dev>
+In-Reply-To: <560364@nixpkgs.nixlore.dev>
+References: <560364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602613#pullrequestreview-6346768714
-X-GitHub-Login: Azd325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364#pullrequestreview-6346702349
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215075723.J4gsM77Wh8piFOdkOlTqOJg2Inu-L9edbuOaM44Slmo@z>
 
-Approved.
+Changes requested.
 
-Reviewed-by: Azd325 <Azd325@users.noreply.github.com>
+1. Your pull request title do not follow the correct nomenclature. It should be `python3Packages.mcap: init at 0.6.0; python3Packages.mcap-protobuf` or `python3Packages.{mcap, mcap-protobuff-support}:init at 0.6.0` 
+2. Duplication of #520196. I'm working on `python314Packages.mcap` since May 14. This isn't just rude. That is completely off the mark.
