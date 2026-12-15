@@ -1,34 +1,22 @@
-From: "Polyfloyd" <floyd@polyfloyd.nl>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] zitadel: Drop nrabulinski as maintainer
-Date: Mon, 14 Dec 2026 23:16:06 +0000
-Message-ID: <602551.patch.67940fbacdf9@nixpkgs.nixlore.dev>
-In-Reply-To: <602551@nixpkgs.nixlore.dev>
-References: <602551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zitadel: mark as insecure
+Date: Tue, 15 Dec 2026 16:31:07 +0000
+Message-ID: <602813.r6355504889@nixpkgs.nixlore.dev>
+In-Reply-To: <602813@nixpkgs.nixlore.dev>
+References: <602813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602551/commits/67940fbacdf9a46d66bfa67aa06488b9f31ee22f
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602813#pullrequestreview-6355504889
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215163107.rEXyhSDG4hFrUuE3irL0IjKE30YqB7KcnQfcl7gXOOk@z>
 
----
- pkgs/by-name/zi/zitadel/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/zi/zitadel/package.nix b/pkgs/by-name/zi/zitadel/package.nix
-index 493e2a1e7e22..e39149d28dda 100644
---- a/pkgs/by-name/zi/zitadel/package.nix
-+++ b/pkgs/by-name/zi/zitadel/package.nix
-@@ -187,7 +187,10 @@ buildGoModule rec {
-       lib.licenses.mit
-     ];
-     sourceProvenance = [ lib.sourceTypes.fromSource ];
--    maintainers = [ lib.maintainers.nrabulinski ];
-+    maintainers = [ ];
-+    knownVulnerabilities = [
-+      "Zitadel has no active maintainer in nixpkgs and is not keeping up with the many reported vulnerabilities"
-+    ];
-     mainProgram = "zitadel";
-   };
- }
+Thanks :)
+
+JFTR, there is an proposed update at #602551 but we don't know when/if thats going to be reviewed and we still don't have one or multiple active maintainers for it.
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
