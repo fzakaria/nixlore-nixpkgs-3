@@ -1,42 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] greenmask: 0.3.0 -> 0.3.2
-Date: Wed, 16 Dec 2026 08:30:00 +0000
-Message-ID: <603104.patch.7debfc800cf5@nixpkgs.nixlore.dev>
-In-Reply-To: <603104@nixpkgs.nixlore.dev>
-References: <603104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cartes: init at 3-unstable-2026-12-15
+Date: Tue, 15 Dec 2026 15:35:57 +0000
+Message-ID: <602816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603104/commits/7debfc800cf5746334db2be0a5c0ca21595871bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602816
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215153557.Go5Phl-WPDeWuiHFv1QmiY8j2w2chj65sZ83cKVeToE@z>
+
+[Cartes](https://codeberg.org/cartes/web) is a web mapping application with transit support.
+
+Based on the work by @Prince213 in https://github.com/ngi-nix/ngipkgs/pull/1894.
+Assisted-By: `DeepSeek V4.1 Flash 1214`
+
+Closes: https://github.com/ngi-nix/projects/issues/2453
+Tracking: https://github.com/ngi-nix/projects/issues/149
+
+> [!NOTE]
+> Work done as part of the [Nix@NGI](https://nixos.org/community/teams/ngi/) packaging effort for [Cartes](https://nlnet.nl/project/Cartes/)
+
+https://github.com/user-attachments/assets/6e47cea2-0957-4631-ba27-ef0dcdedcf23
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/gr/greenmask/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gr/greenmask/package.nix b/pkgs/by-name/gr/greenmask/package.nix
-index 9999dc85aa61..9e9fe7249c30 100644
---- a/pkgs/by-name/gr/greenmask/package.nix
-+++ b/pkgs/by-name/gr/greenmask/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "greenmask";
--  version = "0.3.0";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "GreenmaskIO";
-     repo = "greenmask";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9ZJnwzgOliS/nRAMHoyzkD0ub/yyVsLYVPlpyvjPCpk=";
-+    hash = "sha256-pmlBaXTswJK8x9BZG9Ds83+SpKwtOsxjobCiXHMaMbU=";
-   };
- 
--  vendorHash = "sha256-Ypf5xqLGcIK2AyRFIywGXGnc0CZd2DkDdVa854+yS0Y=";
-+  vendorHash = "sha256-6Ysn9v8wXzhjQ/oj/w+mp4kafsU/KVjWBVWEBbQSSYM=";
- 
-   subPackages = [ "cmd/greenmask/" ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/602816
+base-commit: cb6ffb23de256a0219abbd7ddd0324b44c2d41f5
