@@ -1,28 +1,27 @@
-From: "0xAdk" <0xAdk@users.noreply.github.com>
+From: "nolith" <nolith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] circuit-artist: 1.0.5-unstable-2026-07-07 -> 1.0.5-unstable-2026-12-13, add darwin support
-Date: Tue, 15 Dec 2026 13:56:05 +0000
-Message-ID: <602756.rc4930525338@nixpkgs.nixlore.dev>
-In-Reply-To: <602756.patch.e5a64b828a72@nixpkgs.nixlore.dev>
-References: <602756@nixpkgs.nixlore.dev> <602756.patch.e5a64b828a72@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] framework-settings: 1.0.0 -> 1.1.0
+Date: Tue, 15 Dec 2026 14:25:17 +0000
+Message-ID: <598296.c7738208806@nixpkgs.nixlore.dev>
+In-Reply-To: <598296@nixpkgs.nixlore.dev>
+References: <598296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602756#discussion_r4930525338
-X-GitHub-Login: 0xAdk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598296#issuecomment-7738208806
+X-GitHub-Login: nolith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215135605.5S-0LblcWw36LG_nh1wMb28_cCQXBgC1mwxMVV6Ueg0@z>
 
-> diff --git a/pkgs/by-name/ci/circuit-artist/package.nix b/pkgs/by-name/ci/circuit-artist/package.nix
-> @@ -6,60 +6,94 @@
-> [...]
-> +      "''${gappsWrapperArgs[@]}" \
-> +      --run "export CA_ASSET_DIR=\''${CA_ASSET_DIR:-"$out/share/circuit-artist/assets"}" \
-> +      --run 'export CA_DATA_DIR=''${CA_DATA_DIR:-''${XDG_DATA_HOME:-~/.local/share}/circuit-artist}'
-> +    wrapProgram "$out/bin/circuit-artist-cli" \
-> +      --set-default CA_ASSET_DIR "$out/share/circuit-artist/assets"
-> +  ''
-> +  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    makeWrapper "$out/Applications/Circuit Artist.app/Contents/MacOS/ca" "$out/bin/circuit-artist"
+## `nixpkgs-review` result
 
-How is this different from creating a symlink?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 598296`
+Commit: `754fd85a5f1f84d72ce2cc5fb139fb93a16acd8a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- framework-settings
