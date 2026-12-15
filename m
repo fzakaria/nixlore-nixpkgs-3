@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.colcon: modernizing, enabled now working tests, added changelog; python3Packages.colcon-argcomplete: modernizing, enabled now working tests, added changelog
-Date: Tue, 15 Dec 2026 17:17:26 +0000
-Message-ID: <600364.c7743447936@nixpkgs.nixlore.dev>
-In-Reply-To: <600364@nixpkgs.nixlore.dev>
-References: <600364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuze: init at 0.5.2
+Date: Tue, 15 Dec 2026 17:17:27 +0000
+Message-ID: <599378.c7743448711@nixpkgs.nixlore.dev>
+In-Reply-To: <599378@nixpkgs.nixlore.dev>
+References: <599378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600364#issuecomment-7743447936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599378#issuecomment-7743448711
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
