@@ -1,21 +1,18 @@
-From: "brudel" <brudel@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-desktop: init at 19.9903.1
-Date: Tue, 15 Dec 2026 19:12:11 +0000
-Message-ID: <587988.c7746705515@nixpkgs.nixlore.dev>
-In-Reply-To: <587988@nixpkgs.nixlore.dev>
-References: <587988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] paperless-ngx: 3.5.1 -> 3.6.1
+Date: Tue, 15 Dec 2026 19:13:37 +0000
+Message-ID: <601443.c7746744404@nixpkgs.nixlore.dev>
+In-Reply-To: <601443@nixpkgs.nixlore.dev>
+References: <601443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#issuecomment-7746705515
-X-GitHub-Login: brudel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601443#issuecomment-7746744404
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My only question is: is it worth it ?
+> Checking runtime dependencies for paperless_ngx-3.6.0-py3-none-any.whl
+>   - turbohtml~=1.16.0 not satisfied by version 1.17.0**
 
-Not sure actually, I'm kinda new contrubuting to nixpkgs. I just thought that bringing software for the official repo would be a good goal to make it more easily found and more trustful for the users, on the premise that the less exceptions the better.
-
-Also, more review can be useful and forces following more strictly the nix way. Numtide package uses fhs and runs Claude Code inside bubblewrap what causes some issues, while this packaging override hardcoded paths needing neither of those.
-
-And it has required little maintenance since I packaged, apart from the automated bumps.
+I wonder why `pytestRelaxDeps` is failing on this one case.
