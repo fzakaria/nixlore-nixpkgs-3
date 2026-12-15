@@ -1,24 +1,24 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] entroly: init at 1.0.93; python3Packages.entroly: init at 1.0.93; python3Packages.entroly-core: init at 1.0.93;
-Date: Tue, 15 Dec 2026 17:46:28 +0000
-Message-ID: <522675.r6356900095@nixpkgs.nixlore.dev>
-In-Reply-To: <522675@nixpkgs.nixlore.dev>
-References: <522675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] chiaki, chiaki-ng: run the wrapped nanopb generator directly
+Date: Tue, 15 Dec 2026 17:46:38 +0000
+Message-ID: <602878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522675#pullrequestreview-6356900095
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602878
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-26.11`, triggered by a label in #599542.
 
-The PR's base branch is set to `master`, but 2345 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto 0e38b80e89954d74990f056730ca713b6d95cdd6 0235db8a11ba35df15ef7b924aba752217daddc5
-  git push --force-with-lease
-  ```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602878
+base-commit: ab3e331760e13d3b52fc9ae20a843e49c140948d
