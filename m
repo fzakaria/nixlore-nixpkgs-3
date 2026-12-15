@@ -1,16 +1,15 @@
-From: "benmccann" <benmccann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python314Packages.rosbag-resurrector: init at 0.9.0; python314Packages.mcap: init at 0.6.0; python314Packages.mcap-ros2-support: init at 1.7.0
-Date: Mon, 14 Dec 2026 21:43:34 +0000
-Message-ID: <520196.c7714877627@nixpkgs.nixlore.dev>
-In-Reply-To: <520196@nixpkgs.nixlore.dev>
-References: <520196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolt: 2.7.8 -> 2.8.3
+Date: Tue, 15 Dec 2026 08:31:52 +0000
+Message-ID: <601605.merged.1797323512@nixpkgs.nixlore.dev>
+In-Reply-To: <601605@nixpkgs.nixlore.dev>
+References: <601605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#issuecomment-7714877627
-X-GitHub-Login: benmccann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601605
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214214334.8G8BTeY-7UJLvcllSueg6Iu8_lLmmEeiKCRCaDbzjnw@z>
 
-https://github.com/NixOS/nixpkgs/pull/560364 may be a preferable solution
+Merged into master as 467f96bbf11fae00976e80889f87d32a93632161.
