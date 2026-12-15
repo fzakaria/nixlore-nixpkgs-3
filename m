@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] libfabric: fix build with cuda 12
-Date: Tue, 15 Dec 2026 01:23:29 +0000
-Message-ID: <602597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libfabric: fix build with cuda 12
+Date: Tue, 15 Dec 2026 01:23:30 +0000
+Message-ID: <602597.patch.bb43ba209d0d@nixpkgs.nixlore.dev>
+In-Reply-To: <602597@nixpkgs.nixlore.dev>
+References: <602597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602597/commits/bb43ba209d0de0a5e5d8bdc62394b3b3be189208
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #594899.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+(cherry picked from commit 57decd394a400b27bfae2c3a3bd439d561311405)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602597
-base-commit: b8af91b1c8c6a502ff407d3faef90cc809394a87
+ pkgs/by-name/li/libfabric/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/li/libfabric/package.nix b/pkgs/by-name/li/libfabric/package.nix
+index 6f469ef8de6a..27711ab4f69e 100644
+--- a/pkgs/by-name/li/libfabric/package.nix
++++ b/pkgs/by-name/li/libfabric/package.nix
+@@ -57,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+         cuda_cudart
+         cuda_nvml_dev
+       ]
++      ++ lib.optionals (cudaOlder "13.0") [ (lib.getInclude cuda_nvcc) ]
+     );
+ 
+   configureFlags = [
