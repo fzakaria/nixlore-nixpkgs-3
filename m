@@ -1,52 +1,81 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] subversion: enable structuredAttrs, modernize
-Date: Tue, 15 Dec 2026 23:53:46 +0000
-Message-ID: <603001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] subversion: enable structuredAttrs, modernize
+Date: Tue, 15 Dec 2026 23:53:47 +0000
+Message-ID: <603001.patch.6baaeb8804fe@nixpkgs.nixlore.dev>
+In-Reply-To: <603001@nixpkgs.nixlore.dev>
+References: <603001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603001/commits/6baaeb8804fe27b11c88384f73a9acb17621afc4
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215235346.krTskjtEkwg7KeTO5NR1nasEIbNDBCfG0gxvXzhaKkI@z>
-
-No change in CA hashes of the outputs.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603001
-base-commit: 46481044e2bdde8602f1f59ff4aa653c87e84afd
+ .../version-management/subversion/default.nix | 31 ++++++++++++++++---
+ 1 file changed, 27 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
+index 79c096c0944a..88475643756e 100644
+--- a/pkgs/applications/version-management/subversion/default.nix
++++ b/pkgs/applications/version-management/subversion/default.nix
+@@ -29,6 +29,7 @@
+   sasl ? null,
+   serf ? null,
+   nixosTests,
++  testers,
+ }:
+ 
+ assert bdbSupport -> aprutil.bdbSupport;
+@@ -142,9 +143,9 @@ let
+         "--with-jdk=${jdk}"
+       ];
+ 
+-      preBuild = ''
+-        makeFlagsArray=(APACHE_LIBEXECDIR=$out/modules)
+-      '';
++      makeFlags = [
++        "APACHE_LIBEXECDIR=${placeholder "out"}/modules"
++      ];
+ 
+       postInstall =
+         lib.optionalString pythonBindings ''
+@@ -178,7 +179,12 @@ let
+       nativeCheckInputs = [ python3 ];
+       doCheck = false; # fails 10 out of ~2300 tests
+ 
+-      passthru.tests = { inherit (nixosTests) svnserve; };
++      passthru.tests = {
++        inherit (nixosTests) svnserve;
++        pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++      };
++
++      __structuredAttrs = true;
+ 
+       meta = {
+         description = "Version control system intended to be a compelling replacement for CVS in the open source community";
+@@ -187,6 +193,23 @@ let
+         mainProgram = "svn";
+         maintainers = [ ];
+         platforms = lib.platforms.linux ++ lib.platforms.darwin;
++        pkgConfigModules = [
++          "libsvn_delta"
++          "libsvn_ra_serf"
++          "libsvn_fs_fs"
++          "libsvn_ra"
++          "libsvn_fs_util"
++          "libsvn_fs"
++          "libsvn_subr"
++          "libsvn_fs_base"
++          "libsvn_diff"
++          "libsvn_client"
++          "libsvn_ra_svn"
++          "libsvn_fs_x"
++          "libsvn_wc"
++          "libsvn_repos"
++          "libsvn_ra_local"
++        ];
+       };
+     });
+ 
