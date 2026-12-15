@@ -1,43 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypdf: 7.3.1 -> 7.4.0
-Date: Tue, 15 Dec 2026 00:13:05 +0000
-Message-ID: <602580.patch.fa209fd1b2d0@nixpkgs.nixlore.dev>
-In-Reply-To: <602580@nixpkgs.nixlore.dev>
-References: <602580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensplat: 1.1.4 -> 1.1.5
+Date: Tue, 15 Dec 2026 00:13:26 +0000
+Message-ID: <553190.c7718406535@nixpkgs.nixlore.dev>
+In-Reply-To: <553190@nixpkgs.nixlore.dev>
+References: <553190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602580/commits/fa209fd1b2d05e92ced9e489a8062931b17e9823
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553190#issuecomment-7718406535
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/py-pdf/pypdf/compare/7.3.1...7.4.0
-
-Changelog: https://github.com/py-pdf/pypdf/blob/7.4.0/CHANGELOG.md
----
- pkgs/development/python-modules/pypdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index b940bcca2cc1..b3be6960a98a 100644
---- a/pkgs/development/python-modules/pypdf/default.nix
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -26,7 +26,7 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "pypdf";
--  version = "7.3.1";
-+  version = "7.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
-     tag = finalAttrs.version;
-     # fetch sample files used in tests
-     fetchSubmodules = true;
--    hash = "sha256-vOxOAF+U5I0xUosaOom9nQxO4qqjVLy4uyzRH9trh08=";
-+    hash = "sha256-Ps+dbIDkloQbt84XnCN77AvBz0G8164stRE8lociELE=";
-   };
- 
-   outputs = [
+Done in #594367
