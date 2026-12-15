@@ -1,28 +1,28 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] app-manager: init at 4.0.2
-Date: Sat, 28 Nov 2026 03:34:56 +0000
-Message-ID: <594228.c7233191366@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 07:19:44 +0000
+Message-ID: <594228.c7727024352@nixpkgs.nixlore.dev>
 In-Reply-To: <594228@nixpkgs.nixlore.dev>
 References: <594228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594228#issuecomment-7233191366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594228#issuecomment-7727024352
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261128033456.74z7I3tR6Ao3BievqX_zflzZu45YMIxj4l5q2OV5ePA@z>
+Message-ID: <20261215071944.N6N9GgDZJSquM5GaDNphnas7XgUdpNjCL__e2o25PiE@z>
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
 Command: `nixpkgs-review pr 594228 --tests`
-Commit: [`cd2760f8717481d38678e5db5f942de9f2da20f4`](https://github.com/NixOS/nixpkgs/commit/cd2760f8717481d38678e5db5f942de9f2da20f4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cd2760f8717481d38678e5db5f942de9f2da20f4..pull/594228/head))
-Merge: [`e30d670bcc7053b70ff4ce936f13dd3b384593a7`](https://github.com/NixOS/nixpkgs/commit/e30d670bcc7053b70ff4ce936f13dd3b384593a7)
+Commit: [`26df35baa43f87f6204fd819a7f5409fa3e2addb`](https://github.com/NixOS/nixpkgs/commit/26df35baa43f87f6204fd819a7f5409fa3e2addb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/26df35baa43f87f6204fd819a7f5409fa3e2addb..pull/594228/head))
+Merge: [`995732cbe27c66752a48599c91e8c0380c54c3d9`](https://github.com/NixOS/nixpkgs/commit/995732cbe27c66752a48599c91e8c0380c54c3d9)
 
 Triggered by @MuntasirSZN (161931072)
-Logs: https://github.com/MuntasirSZN/nixpkgs-review-gha/actions/runs/46102914585/attempts/1
+Logs: https://github.com/MuntasirSZN/nixpkgs-review-gha/actions/runs/49483564339/attempts/2
 
 ---
 ### `x86_64-linux`
