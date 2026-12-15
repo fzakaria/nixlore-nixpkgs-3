@@ -1,19 +1,22 @@
 From: "aaravrav" <aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brokkr-flash: init at 2.5.0
-Date: Tue, 15 Dec 2026 18:56:17 +0000
-Message-ID: <557450.rc4935016293@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 18:56:51 +0000
+Message-ID: <557450.rc4935023890@nixpkgs.nixlore.dev>
 In-Reply-To: <557450.patch.b6f8da6d0d39@nixpkgs.nixlore.dev>
 References: <557450@nixpkgs.nixlore.dev> <557450.patch.b6f8da6d0d39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557450#discussion_r4935016293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557450#discussion_r4935023890
 X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215185617.vrgLH-LzrcyK5JdtmSJj_HgtolXB1_e8Ju339SNm-UE@z>
+Message-ID: <20261215185651.u6CNjqacjsfyzh2MBBJU4YwLdQmd0Ld5_eqXkkRoa-E@z>
 
 > diff --git a/pkgs/by-name/br/brokkr-flash/package.nix b/pkgs/by-name/br/brokkr-flash/package.nix
 
 ```suggestion
+  cmake,
+  ctestCheckHook,
 ```
+Let’s run the upstream CTest suite
