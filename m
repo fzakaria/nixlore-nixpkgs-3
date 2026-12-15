@@ -1,31 +1,30 @@
 From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ly: platforms.unix -> platforms.linux ++ platforms.bsd
-Date: Tue, 15 Dec 2026 14:38:48 +0000
-Message-ID: <602794.patch.23ed85447f6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ly: add maintainer evanwporter
+Date: Tue, 15 Dec 2026 14:38:49 +0000
+Message-ID: <602794.patch.840a3c17cec0@nixpkgs.nixlore.dev>
 In-Reply-To: <602794@nixpkgs.nixlore.dev>
 References: <602794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602794/commits/23ed85447f6ca130661dc829a22a1d84a138609f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602794/commits/840a3c17cec0167f9179153402ca8f269e6525a9
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215143848.OKeSBwVSJBtErAVVEuM8qJKrWd39qut5hfVAsgpMo2Q@z>
 
 ---
- pkgs/by-name/ly/ly/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ly/ly/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ly/ly/package.nix b/pkgs/by-name/ly/ly/package.nix
-index 2545f38488e9..c5f4412215a7 100644
+index c5f4412215a7..be4d8f44c56c 100644
 --- a/pkgs/by-name/ly/ly/package.nix
 +++ b/pkgs/by-name/ly/ly/package.nix
-@@ -73,6 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -72,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "ly";
      maintainers = with lib.maintainers; [
        zacharyarnaise
++      evanwporter
      ];
--    platforms = lib.platforms.unix;
-+    platforms = lib.platforms.linux ++ lib.platforms.bsd;
+     platforms = lib.platforms.linux ++ lib.platforms.bsd;
    };
- })
