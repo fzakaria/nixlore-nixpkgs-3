@@ -1,43 +1,30 @@
-From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darwin.xcode: add 27.3
-Date: Tue, 15 Dec 2026 15:59:41 +0000
-Message-ID: <602829.patch.9317f4b6f629@nixpkgs.nixlore.dev>
-In-Reply-To: <602829@nixpkgs.nixlore.dev>
-References: <602829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-cts: 1.4.7.1 -> 1.4.7.2
+Date: Tue, 15 Dec 2026 16:00:03 +0000
+Message-ID: <601809.c7741119634@nixpkgs.nixlore.dev>
+In-Reply-To: <601809@nixpkgs.nixlore.dev>
+References: <601809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602829/commits/9317f4b6f62945489b1a05582747eaa81e61d5d7
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601809#issuecomment-7741119634
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/xcode/default.nix | 1 +
- pkgs/top-level/darwin-packages.nix        | 1 +
- 2 files changed, 2 insertions(+)
+@Flakebi wants to merge this PR.
 
-diff --git a/pkgs/os-specific/darwin/xcode/default.nix b/pkgs/os-specific/darwin/xcode/default.nix
-index e137c058134b..ff0b3c697c23 100644
---- a/pkgs/os-specific/darwin/xcode/default.nix
-+++ b/pkgs/os-specific/darwin/xcode/default.nix
-@@ -138,6 +138,7 @@ lib.makeExtensible (self: {
-   xcode_27 = requireXcode "27" "sha256-k0YuMjPbP5Adnnx6KhQXGRi8kRLPpXJN+EUxpqYHwOE=";
-   xcode_27_1 = requireXcode "27.1" "sha256-u+/q95LSsKNpUU+CxEi6+EwO6r/dCCXHbxRUOUnIfb4=";
-   xcode_27_2 = requireXcode "27.2" "sha256-zs5OMdddog5+11qHlkkDMC7liJ4qllxmF4qiVy4zdf8=";
-+  xcode_27_3 = requireXcode "27.3" "sha256-Ex7jDGJNItzzT5qcP0CjFV10LEM+Xi8T5Mc49MJpRzk=";
-   xcode =
-     self."xcode_${
-       lib.replaceStrings [ "." ] [ "_" ] (
-diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index 4a129f499800..5c7379fdc919 100644
---- a/pkgs/top-level/darwin-packages.nix
-+++ b/pkgs/top-level/darwin-packages.nix
-@@ -146,6 +146,7 @@ makeScopeWithSplicing' {
-         xcode_27
-         xcode_27_1
-         xcode_27_2
-+        xcode_27_3
-         xcode
-         requireXcode
-         ;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Flakebi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Flakebi is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
