@@ -1,19 +1,29 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "RacciDev-Bot" <RacciDev-Bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nori, nori-cli: init at 1.3.5
-Date: Mon, 14 Dec 2026 22:04:18 +0000
-Message-ID: <585652.c7715408538@nixpkgs.nixlore.dev>
-In-Reply-To: <585652@nixpkgs.nixlore.dev>
-References: <585652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lycheeslicer: install icon from AppImage
+Date: Tue, 15 Dec 2026 09:11:32 +0000
+Message-ID: <602702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#issuecomment-7715408538
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602702
+X-GitHub-Login: RacciDev-Bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214220418.VysG14D4CmyHwI89idfdfmRhYADJOGH4aHEbB8qwnoU@z>
 
-There are newer versions and also source-build nix packages in the repos flake now. 
+## Summary of changes
 
-So if possible, i would love to see this PR updated to the latest version and built from source instead of using the appimage.
-This also likely removes the need for a FHS environment.
+The Lychee Slicer AppImage already contains a 512x512 PNG icon at `usr/share/icons/hicolor/512x512/apps/lycheeslicer.png`, but the package only installed a generated desktop entry without an `Icon=` key, leaving launchers with a generic icon.
+
+- Extract the AppImage with `appimageTools.extract` so the bundled icon is available during install.
+- Add `icon = "lycheeslicer"` to the desktop item.
+- Install the bundled icon to `$out/share/icons/hicolor/512x512/apps/lycheeslicer.png`.
+
+## Things done
+
+- Built and tested on x86_64-linux on NixOS with `NIXPKGS_ALLOW_UNFREE=1`.
+- Verified the built output contains `share/icons/hicolor/512x512/apps/lycheeslicer.png` and the desktop entry has `Icon=lycheeslicer`.
+- Ran `nixfmt --check` on `package.nix`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602702
+base-commit: 50b05776ca9d0f78c2a3410b434da8d4b54a6561
