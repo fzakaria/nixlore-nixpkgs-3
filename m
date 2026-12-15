@@ -1,29 +1,19 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] nori, nori-cli: init at 1.3.5
-Date: Tue, 15 Dec 2026 21:30:00 +0000
-Message-ID: <585652.rc4937101487@nixpkgs.nixlore.dev>
-In-Reply-To: <585652.patch.6c3a35f775fa@nixpkgs.nixlore.dev>
-References: <585652@nixpkgs.nixlore.dev> <585652.patch.6c3a35f775fa@nixpkgs.nixlore.dev>
+Subject: Re: Current state of teleport - How to proceed?
+Date: Tue, 15 Dec 2026 21:43:30 +0000
+Message-ID: <579289.c7750820031@nixpkgs.nixlore.dev>
+In-Reply-To: <579289@nixpkgs.nixlore.dev>
+References: <579289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#discussion_r4937101487
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579289#issuecomment-7750820031
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215213000.3-ICk0QFHFqi64H1qiUVVQkD_AC9EFBSCMcvtB2jiGY@z>
 
-> diff --git a/pkgs/by-name/no/nori/package.nix b/pkgs/by-name/no/nori/package.nix
-> @@ -0,0 +1,157 @@
-> [...]
-> +    description = "Desktop music player for Navidrome, Subsonic, YouTube Music, SoundCloud and local files";
-> +    homepage = "https://norifm.com";
-> +    changelog = "https://github.com/norifm/nori/blob/v${common.version}/CHANGELOG.md";
-> +    license = lib.licenses.agpl3Plus;
-> +    maintainers = with lib.maintainers; [ juanqp07 ];
-> +    mainProgram = "nori";
-> +    platforms = [ "x86_64-linux" ];
-> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+It's not marked in the "Releases", but is tagged: https://github.com/gravitational/teleport/tree/v19.0.2
 
-I assume this was added for the Skia part that gets pulled in, if thats the case thats fine, but it also need the from source equivalent since the program itself is compiled by the package.
-Making a little comment behind each of these for what they apply to is good practice
+https://github.com/gravitational/teleport/commit/41751c46b0ccf21393641ecaf8cd0207078b0d2a
+
+Maybe they changed from using explicit GitHub Releases to just tagging.
