@@ -1,16 +1,31 @@
-From: "tioan" <tioan@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] c-blosc2: 3.5.0 -> 3.9.2, python3Packages.blosc2: 4.14.1 -> 4.17.0
-Date: Tue, 15 Dec 2026 15:17:35 +0000
-Message-ID: <591727.c7739791991@nixpkgs.nixlore.dev>
-In-Reply-To: <591727@nixpkgs.nixlore.dev>
-References: <591727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gollum: update gems (mustache 1.1.2 -> 1.1.3)
+Date: Tue, 15 Dec 2026 15:18:33 +0000
+Message-ID: <602649.c7739822063@nixpkgs.nixlore.dev>
+In-Reply-To: <602649@nixpkgs.nixlore.dev>
+References: <602649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591727#issuecomment-7739791991
-X-GitHub-Login: tioan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602649#issuecomment-7739822063
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215151735.YRt0alV7Sh-4uZyXfnuDiHEsljNzX9NwKXSKi1cnqF8@z>
 
-The patch is obsolete, please have the file removed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602649 --tests`
+Commit: `2611d281827183c26f1e70e945f8885ea2e91d87`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 test built:
+
+- gollum.tests.gollum
+
+  ✅ 1 package built:
+
+- gollum
