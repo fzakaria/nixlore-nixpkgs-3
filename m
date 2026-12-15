@@ -1,30 +1,28 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbus_cplusplus: enable strictDeps, enable structuredAttrs, use sri hashes, finalAttrs
-Date: Thu, 10 Dec 2026 11:39:25 +0000
-Message-ID: <600303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beadwork: fix tests on aarch64-linux
+Date: Tue, 15 Dec 2026 19:50:41 +0000
+Message-ID: <602925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600303
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602925
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210113925.cgfyIpjdTwlc8UBpcJGHBIPcOO8vHcnQd45MuE6s03Q@z>
+Message-ID: <20261215195041.IJZQqlfXDdJyJwm6-yhQFEN6Lgm88_hclMPU_30O52A@z>
 
-No change in CA hash of the output (when cherry-picked onto master).
-
-#178468
+fixes https://hydra.nixos.org/build/356966386
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -50,5 +48,5 @@ No change in CA hash of the output (when cherry-picked onto master).
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600303
-base-commit: aef211d9db14aa7edb6a06a55c61148967d78280
+GitHub: https://github.com/NixOS/nixpkgs/pull/602925
+base-commit: e57e20f27c4eb9780e885e28fddffd5deeddc31b
