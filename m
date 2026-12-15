@@ -1,69 +1,35 @@
-From: "Superredstone" <patrickcanal3@gmail.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rufin: 0.21.0 -> 0.22.0
-Date: Tue, 15 Dec 2026 14:26:01 +0000
-Message-ID: <602792.patch.2112002447d5@nixpkgs.nixlore.dev>
-In-Reply-To: <602792@nixpkgs.nixlore.dev>
-References: <602792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] kanidm_1_12: 1.12.3 -> 1.12.4
+Date: Tue, 15 Dec 2026 14:27:17 +0000
+Message-ID: <602774.r6353036760@nixpkgs.nixlore.dev>
+In-Reply-To: <602774@nixpkgs.nixlore.dev>
+References: <602774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602792/commits/2112002447d5eb869d5b73ab6f37839ee006fc45
-X-GitHub-Login: Superredstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602774#pullrequestreview-6353036760
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rufin/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ru/rufin/package.nix b/pkgs/by-name/ru/rufin/package.nix
-index d331b74fcbbd..70e8ec29f7c6 100644
---- a/pkgs/by-name/ru/rufin/package.nix
-+++ b/pkgs/by-name/ru/rufin/package.nix
-@@ -17,12 +17,15 @@
-   pkg-config,
-   rustc,
-   sqlite,
-+  sysprof,
-+  alsa-lib,
-+  libglvnd,
-   wrapGAppsHook4,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rufin";
--  version = "0.21.0";
-+  version = "0.22.0";
- 
-   __structuredAttrs = true;
- 
-@@ -30,12 +33,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "rufin-app";
-     repo = "rufin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-p70VUwmU2QfkA3O1OLe4auE3mgAZ0PmFPxnmyg3Jmyc=";
-+    hash = "sha256-S/sPoDTqBk3/gjciLC4zOuhtgNlSSG0ht76DoAwyHt0=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-MgL/Krdf6BcOpURmBsWaKjBvp1u4ioS1t/s+YgF1THE=";
-+    hash = "sha256-kJF8IzxyPRDmDocH+D19gWSERcCErXijQSaKq9vIrkw=";
-   };
- 
-   strictDeps = true;
-@@ -53,11 +56,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     aws-lc
-+    alsa-lib
-     glib
-     glib-networking
-     gtk4
-     libadwaita
-+    libglvnd
-     sqlite
-+    sysprof
-   ]
-   ++ (with gst_all_1; [
-     gstreamer
+```
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/602774
+--------- Report for 'x86_64-linux' ---------
+3 tests built:
+kanidm_1_12.tests.kanidm kanidmWithSecretProvisioning_1_12.tests.kanidm kanidm_1_12.tests.kanidm-provisioning
+
+2 packages built:
+kanidmWithSecretProvisioning_1_12 kanidm_1_12
+
+--------- Report for 'aarch64-linux' ---------
+3 tests built:
+kanidmWithSecretProvisioning_1_12.tests.kanidm kanidm_1_12.tests.kanidm kanidm_1_12.tests.kanidm-provisioning
+
+2 packages built:
+kanidmWithSecretProvisioning_1_12 kanidm_1_12
+```
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
