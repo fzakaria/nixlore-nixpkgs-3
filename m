@@ -1,19 +1,31 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapfast: add dbus to runtime libraries
-Date: Tue, 15 Dec 2026 00:00:57 +0000
-Message-ID: <602487.r6341886806@nixpkgs.nixlore.dev>
-In-Reply-To: <602487@nixpkgs.nixlore.dev>
-References: <602487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lidarr: fix connections to Jellyfin 12+
+Date: Tue, 15 Dec 2026 00:01:14 +0000
+Message-ID: <602548.c7718137213@nixpkgs.nixlore.dev>
+In-Reply-To: <602548@nixpkgs.nixlore.dev>
+References: <602548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602487#pullrequestreview-6341886806
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602548#issuecomment-7718137213
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM, thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Command: `nixpkgs-review pr 602548 --tests`
+Commit: `394b1bf7d70de41cc7976b5716671f2640b02039`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- lidarr.tests.lidarr
+
+  ✅ 1 package built:
+
+- lidarr
