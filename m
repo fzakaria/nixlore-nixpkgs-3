@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-hass-agent: 14.19.0 -> 14.19.1
-Date: Tue, 15 Dec 2026 03:16:23 +0000
-Message-ID: <602620.patch.d734fe9f69e0@nixpkgs.nixlore.dev>
-In-Reply-To: <602620@nixpkgs.nixlore.dev>
-References: <602620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] upower: 1.91.5 -> 1.91.6
+Date: Tue, 15 Dec 2026 03:16:25 +0000
+Message-ID: <602621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602620/commits/d734fe9f69e026ce2b37e920322eb7b3414560b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602621
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-hass-agent/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #602314.
 
-diff --git a/pkgs/by-name/go/go-hass-agent/package.nix b/pkgs/by-name/go/go-hass-agent/package.nix
-index 75f49f2aaef6..58517e82f720 100644
---- a/pkgs/by-name/go/go-hass-agent/package.nix
-+++ b/pkgs/by-name/go/go-hass-agent/package.nix
-@@ -9,20 +9,20 @@
- }:
- buildGo127Module (finalAttrs: {
-   pname = "go-hass-agent";
--  version = "14.19.0";
-+  version = "14.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "joshuar";
-     repo = "go-hass-agent";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ApaNeScISB3qVUZ7aDAjL/ufNvm7VhB/NhdmPBB3cS0=";
-+    hash = "sha256-P9GBeVkxEmZmF0V38zAry/jytUGOI67GIdzGCApR6zc=";
-   };
- 
--  vendorHash = "sha256-+JCAolvTS/gkHZg9x1aLg6x9b6NJoXT/FY9V96ojFq8=";
-+  vendorHash = "sha256-pFpOQP9lIVtAQzcQFRJxQkT+f8EEROa1I/+/TYBjNxw=";
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-PZt7yIqAN/5UkKwZhAD4ZXaZvAbA6aeBsoacCzsJpeE=";
-+    hash = "sha256-hTA8YeUWJwUFX5E5lpk8GaQVsCmpOSGOErZAmQRB8ic=";
-   };
- 
-   overrideModAttrs = oldAttrs: {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602621
+base-commit: 268a774b261b88046c8e95f0d4b916c0705fb012
