@@ -1,23 +1,39 @@
-From: "juanqp07" <juanqp07@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nori, nori-cli: init at 1.3.5
-Date: Tue, 15 Dec 2026 09:40:45 +0000
-Message-ID: <585652.c7730392653@nixpkgs.nixlore.dev>
-In-Reply-To: <585652@nixpkgs.nixlore.dev>
-References: <585652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linktui: init at 2.0.0
+Date: Tue, 15 Dec 2026 09:41:06 +0000
+Message-ID: <597935.r6348195570@nixpkgs.nixlore.dev>
+In-Reply-To: <597935@nixpkgs.nixlore.dev>
+References: <597935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#issuecomment-7730392653
-X-GitHub-Login: juanqp07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597935#pullrequestreview-6348195570
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the suggestion @ToasterUwU!
+Changes requested.
 
-I've updated both packages to upstream v1.3.5 and switched them to `rustPlatform.buildRustPackage`, building from the upstream Rust workspace instead of using the AppImage or an FHS environment.
+Please add yourself to maintainer-list.nix in a separate, first commit.
+See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions.
 
-The desktop package still uses the pinned prebuilt Skia binary archive for x86_64-linux, while the Nori application itself is built from source. `nori-cli` is also built from source.
+> ```nix
+>  version = "2.0.0";
+> ```
 
-I've requested OfBorg builds for both packages. The jobs have been queued, and I'll update the PR once the build results are available.
+This should probably match upstream tags.
 
-Thanks again for the feedback!
+> ```nix
+>  version = "2";
+> ```
+
+Also, you can then pass the tag to fetchFromGitHub dynamically:
+
+> ```nix
+>  src = fetchFromGitHub {
+>    owner = "stinmark";
+>    repo = "linktui";
+>    tag = "v${finalAttrs.version}";
+>    hash = "sha256-uLZWuMT8RvXxu7lAVRYZYexRI5mRRzAlB7fPmOaWzYg=";
+>  };
+> ```
