@@ -1,53 +1,82 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build-support/dotnet: get rid of all uses of `rec`
-Date: Tue, 15 Dec 2026 15:13:01 +0000
-Message-ID: <602808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-support/dotnet: get rid of all uses of `rec`
+Date: Tue, 15 Dec 2026 15:13:02 +0000
+Message-ID: <602808.patch.1bae99e0dfda@nixpkgs.nixlore.dev>
+In-Reply-To: <602808@nixpkgs.nixlore.dev>
+References: <602808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602808/commits/1bae99e0dfdaaea1f6d182e528c66e6f30b9d90e
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested by building ilspycmd and rhythia, in both cases nothing but that drv rebuilt, so this causes no changes in the outputs
-
-only tested on aarch64-linux, I'm hoping that it's the same on x86_64-linux, though please test as well before merging
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602808
-base-commit: 6a59296c1cf00f803614f5562e958f280d9d1811
+ pkgs/build-support/dotnet/add-nuget-deps/default.nix      | 6 +++---
+ pkgs/build-support/dotnet/build-dotnet-module/default.nix | 6 +++---
+ pkgs/build-support/dotnet/fetch-nupkg/default.nix         | 2 +-
+ 3 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
+index 468c8c4565c7..1a68d0c50410 100644
+--- a/pkgs/build-support/dotnet/add-nuget-deps/default.nix
++++ b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
+@@ -63,7 +63,7 @@ attrs
+     // {
+       nugetDeps = deps;
+     }
+-    // lib.optionalAttrs (nugetDeps == null || lib.isPath nugetDeps) rec {
++    // lib.optionalAttrs (nugetDeps == null || lib.isPath nugetDeps) (lib.fix (self: {
+       fetch-drv =
+         let
+           pkg' = finalPackage.overrideAttrs (old: {
+@@ -81,7 +81,7 @@ attrs
+         pkg'.overrideAttrs overrideFetchAttrs;
+       fetch-deps =
+         let
+-          drv = builtins.unsafeDiscardOutputDependency fetch-drv.drvPath;
++          drv = builtins.unsafeDiscardOutputDependency self.fetch-drv.drvPath;
+ 
+           innerScript = replaceVarsWith {
+             src = ./fetch-deps.sh;
+@@ -130,5 +130,5 @@ attrs
+           NIX_BUILD_SHELL=${lib.escapeShellArg runtimeShell} ${nix}/bin/nix-shell \
+             --pure --keep NUGET_HTTP_CACHE_PATH --run 'source '${lib.escapeShellArg innerScript}' '"''${depsFile@Q}" "${drv}"
+         '';
+-    };
++    }));
+ }
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+index 352140e80311..43d97ab14350 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
++++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+@@ -230,12 +230,12 @@ stdenvNoCC.mkDerivation (
+       inherit nugetDeps;
+       overrideFetchAttrs =
+         old:
+-        lib.optionalAttrs ((args'.runtimeId or null) == null) rec {
++        lib.optionalAttrs ((args'.runtimeId or null) == null) (lib.fix (self: {
+           dotnetRuntimeIds = map (system: dotnetCorePackages.systemToDotnetRid system) meta.platforms;
+           buildInputs =
+             old.buildInputs
+-            ++ lib.concatLists (lib.attrValues (lib.getAttrs dotnetRuntimeIds dotnet-sdk.targetPackages));
+-        };
++            ++ lib.concatLists (lib.attrValues (lib.getAttrs self.dotnetRuntimeIds dotnet-sdk.targetPackages));
++        }));
+     } args'' finalAttrs
+   else
+     args''
+diff --git a/pkgs/build-support/dotnet/fetch-nupkg/default.nix b/pkgs/build-support/dotnet/fetch-nupkg/default.nix
+index f0e53ccc751e..e7fceeea082f 100644
+--- a/pkgs/build-support/dotnet/fetch-nupkg/default.nix
++++ b/pkgs/build-support/dotnet/fetch-nupkg/default.nix
+@@ -20,7 +20,7 @@ lib.makeOverridable (
+     installable ? false,
+   }:
+   let
+-    package = stdenvNoCC.mkDerivation rec {
++    package = stdenvNoCC.mkDerivation {
+       inherit pname version;
+ 
+       src = fetchurl {
