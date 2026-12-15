@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rebizzz" <rebizzz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-gammu: 3.5.1 -> 3.5.2
-Date: Tue, 15 Dec 2026 09:44:49 +0000
-Message-ID: <602344.r6348262588@nixpkgs.nixlore.dev>
-In-Reply-To: <602344@nixpkgs.nixlore.dev>
-References: <602344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pake: init at 3.17.2
+Date: Tue, 15 Dec 2026 09:44:50 +0000
+Message-ID: <568899.closed.1797327890@nixpkgs.nixlore.dev>
+In-Reply-To: <568899@nixpkgs.nixlore.dev>
+References: <568899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602344#pullrequestreview-6348262588
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568899
+X-GitHub-Login: rebizzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Closed without merging.
