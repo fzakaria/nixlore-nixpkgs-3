@@ -1,35 +1,33 @@
 From: "varchargvg" <varunsaighanta@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] maintainers: add varchargvg
-Date: Tue, 15 Dec 2026 10:59:31 +0000
-Message-ID: <602723.patch.42f6a7fb5b25@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nmcli-hotspot: enable strictDeps and __structuredAttrs
+Date: Tue, 15 Dec 2026 10:59:32 +0000
+Message-ID: <602723.patch.435e6bb15408@nixpkgs.nixlore.dev>
 In-Reply-To: <602723@nixpkgs.nixlore.dev>
 References: <602723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602723/commits/42f6a7fb5b250b743b39630cc3f26acdfc19d9e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602723/commits/435e6bb154080c6054fd7eb02bb0b6370630aff1
 X-GitHub-Login: varchargvg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215105931.A9-koKnvDcdUygx0c_KETxZSMGp0OEjCjLVpwHmCkow@z>
+Message-ID: <20261215105932.WI1TTi8Taf8uecPfF2JKnACv6WR-lPHS2l6-lzIP_74@z>
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/nm/nmcli-hotspot/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 86de3fc8b7d8..cb404dbe6a1a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -31507,6 +31507,11 @@
-     githubId = 223833;
-     name = "Klaas van Schelven";
-   };
-+  varchargvg = {
-+    name = "Ghanta Venkata Gowri Varun Sai";
-+    github = "varchargvg";
-+    githubId = 279515201;
-+  };
-   VarNepvius = {
-     name = "VarNepvius";
-     github = "VarNepvius";
+diff --git a/pkgs/by-name/nm/nmcli-hotspot/package.nix b/pkgs/by-name/nm/nmcli-hotspot/package.nix
+index 13d60c3abae3..22457d5eb321 100644
+--- a/pkgs/by-name/nm/nmcli-hotspot/package.nix
++++ b/pkgs/by-name/nm/nmcli-hotspot/package.nix
+@@ -24,6 +24,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   makeFlags = [ "PREFIX=${placeholder "out"}" ];
+ 
+   postInstall = ''
