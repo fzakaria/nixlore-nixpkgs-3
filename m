@@ -1,28 +1,24 @@
-From: "smolsheep" <smolsheep@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wang-fonts: init at 1.3.0
-Date: Thu, 10 Dec 2026 09:21:53 +0000
-Message-ID: <600243.c7581268564@nixpkgs.nixlore.dev>
-In-Reply-To: <600243@nixpkgs.nixlore.dev>
-References: <600243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.11] xen: 4.22.0 -> 4.22.1 + two XSAs
+Date: Tue, 15 Dec 2026 01:15:33 +0000
+Message-ID: <602595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600243#issuecomment-7581268564
-X-GitHub-Login: smolsheep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602595
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210092153.40DTtaN5OEw03qE7LftOS2qW56O7BkcbSLOaviFiO-M@z>
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #597887.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 600243`
-Commit: `eeec4cba08bec5dc8839c9138af591163455fb95`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- wang-fonts
+GitHub: https://github.com/NixOS/nixpkgs/pull/602595
+base-commit: b8af91b1c8c6a502ff407d3faef90cc809394a87
