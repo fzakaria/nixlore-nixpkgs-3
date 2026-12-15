@@ -1,29 +1,25 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] komodo: 2.3.4 -> 2.4.0, nixos/komodo-periphery: remove passkeyFiles
-Date: Tue, 15 Dec 2026 04:01:31 +0000
-Message-ID: <602619.rc4924052326@nixpkgs.nixlore.dev>
-In-Reply-To: <602619.patch.222af3b1b932@nixpkgs.nixlore.dev>
-References: <602619@nixpkgs.nixlore.dev> <602619.patch.222af3b1b932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] buildEnv: enable strictDeps
+Date: Tue, 15 Dec 2026 04:46:39 +0000
+Message-ID: <555734.c7723856655@nixpkgs.nixlore.dev>
+In-Reply-To: <555734@nixpkgs.nixlore.dev>
+References: <555734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602619#discussion_r4924052326
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555734#issuecomment-7723856655
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215040131.Cm-6B8_kNB7TKVqXqieWla2EH8e5MaTYM4fu5BwidTU@z>
+Message-ID: <20261215044639.WUGLl4ruqesiAAACLz08m4ku2gHVyBmURfVfHNUdq-4@z>
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-> @@ -40,6 +40,8 @@
->  
->  - `shellhub-agent` was updated to 0.32.0. The agent now refuses a plain `http://` value for [](#opt-services.shellhub-agent.server) on a host that is not loopback. To keep a plain HTTP server, set `systemd.services.shellhub-agent.environment.SHELLHUB_ALLOW_INSECURE_SERVER = "true"`. SFTP for accounts with a restricted shell (for example `nologin` or `git-shell`) now needs `SHELLHUB_SFTP_ALLOW_RESTRICTED_SHELLS = "true"` in the same place.
->  
-> +- `komodo` is now 2.4.0. Komodo 2.4.0 removes Periphery passkey authentication, and `services.komodo-periphery.passkeyFiles` no longer has any effect. Configure `services.komodo-periphery.auth.corePublicKeys` instead. On first start, Core encrypts the data it stores in its database, and Core and Periphery add a post-quantum key to their private key files. Komodo 2.3 cannot read either change. Back up the database and the private key files before upgrading. To roll back to Komodo 2.3, restore both backups. See the [upstream release notes](https://github.com/moghtech/komodo/releases/tag/v2.4.0) for all breaking changes.
+I'm only suggesting that this part be removed entirely for the package that I maintain, `flatpak-builder-tools`, since it only uses `strictDeps` and there's no other reason to use `derivationArgs` here:
 
-> `services.komodo-periphery.passkeyFiles` no longer has any effect
+```nix
+  derivationArgs = {
+    inherit src;
+    strictDeps = true;
+  };
+```
 
-Should be a `lib.mkRemovedOptionModule` in the corresponding NixOS module.
-
----
-
-I don't know what to do about the key migration, but ... maybe it's fine. You're the maintainer so I'm deferring this to you.
+If you don't want to that's perfectly fine. Just something that I might cleanup later if I ever have to update it manually.
