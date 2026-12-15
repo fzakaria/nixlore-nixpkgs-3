@@ -1,16 +1,19 @@
-From: "lucasbclarke" <lucasbclarke@users.noreply.github.com>
+From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: add blender-nvim, nui-components-nvim and nvim-dap-repl-highlights
-Date: Tue, 15 Dec 2026 19:38:10 +0000
-Message-ID: <600468.reopened.1797363490@nixpkgs.nixlore.dev>
-In-Reply-To: <600468@nixpkgs.nixlore.dev>
-References: <600468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-mcp: init at 0.7.1
+Date: Tue, 15 Dec 2026 19:41:32 +0000
+Message-ID: <596104.c7747517926@nixpkgs.nixlore.dev>
+In-Reply-To: <596104@nixpkgs.nixlore.dev>
+References: <596104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468
-X-GitHub-Login: lucasbclarke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596104#issuecomment-7747517926
+X-GitHub-Login: sachin-sankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215193810.I0QlAu4kKqY4oiQuk4kw0z4wQVy8urbZsC0QoY1KWoI@z>
 
-Reopened.
+> > I am curious if we can somehow get the deps.json file dynamically? [@Guelakais](https://github.com/Guelakais)
+> 
+> As far as I know, the package should already handle that. The internal NixOS NuGet framework includes a corresponding update script that is already integrated.
+
+So do we have to update the hashes in `pkgs/by-name/pa/paperless-mcp/paperlessMCP-deps.json` file  on each package update?
