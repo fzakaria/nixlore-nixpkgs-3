@@ -1,40 +1,15 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] dcpomatic: nettle -> nettle_4
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.5d7b8fb8e689@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] libvpx: fix loongarch64-linux build
+Date: Tue, 15 Dec 2026 11:14:28 +0000
+Message-ID: <601759.merged.1797333268@nixpkgs.nixlore.dev>
+In-Reply-To: <601759@nixpkgs.nixlore.dev>
+References: <601759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/5d7b8fb8e689500fd151b6abe62f16edc421c948
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601759
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dc/dcpomatic/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/dc/dcpomatic/package.nix b/pkgs/by-name/dc/dcpomatic/package.nix
-index 06f9bfe249c6..db54f97f9737 100644
---- a/pkgs/by-name/dc/dcpomatic/package.nix
-+++ b/pkgs/by-name/dc/dcpomatic/package.nix
-@@ -26,7 +26,7 @@
-   xercesc,
-   ffmpeg-headless,
-   fmt,
--  nettle,
-+  nettle_4,
-   libjpeg,
-   sqlite,
-   wxwidgets_3_2,
-@@ -87,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ffmpeg-headless
-     fmt
-     libsub
--    nettle
-+    nettle_4
-     libjpeg
-     sqlite
-     wxwidgets_3_2
+Merged into staging-next as fe263dde9e399404bc1337fbb647af7755e037a5.
