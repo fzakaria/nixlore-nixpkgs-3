@@ -1,54 +1,44 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ocrmypdf: 17.14.2 -> 17.15.1
-Date: Tue, 15 Dec 2026 00:08:49 +0000
-Message-ID: <602577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ocrmypdf: 17.14.2 -> 17.15.1
+Date: Tue, 15 Dec 2026 00:08:50 +0000
+Message-ID: <602577.patch.8c8c9075cab7@nixpkgs.nixlore.dev>
+In-Reply-To: <602577@nixpkgs.nixlore.dev>
+References: <602577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602577/commits/8c8c9075cab745d527e804ee1d56b99cbd052827
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215000849.UujLLxI72egGRNVPtStR5CdRB29DGWGSB8spXKWUUUQ@z>
+Message-ID: <20261215000850.myelyLfm9B-SihiMT6HKBJot4fWOetYZ7hnHcUfuPwc@z>
 
 Diff: https://github.com/ocrmypdf/OCRmyPDF/compare/v17.14.2...v17.15.1
 
 Changelog: https://github.com/ocrmypdf/OCRmyPDF/blob/v17.15.1/docs/releasenotes/version17.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602577
-base-commit: 5f22a9c3ef4d59bc22adf0812afa7b6b2128ba6c
+ pkgs/development/python-modules/ocrmypdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
+index 13667c627803..bef18ca228d1 100644
+--- a/pkgs/development/python-modules/ocrmypdf/default.nix
++++ b/pkgs/development/python-modules/ocrmypdf/default.nix
+@@ -39,7 +39,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "ocrmypdf";
+-  version = "17.14.2";
++  version = "17.15.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -52,7 +52,7 @@ buildPythonPackage (finalAttrs: {
+     postFetch = ''
+       rm "$out/.git_archival.txt"
+     '';
+-    hash = "sha256-5HGkwF98L7TnFP2WjJfowD4BCttMnBhCEjXWInbQwjU=";
++    hash = "sha256-B2S8ZhECLowjdvXo+a/9buuc2kS5Hu1pJi9IWEE+NG4=";
+   };
+ 
+   patches = [
