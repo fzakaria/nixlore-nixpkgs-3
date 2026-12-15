@@ -1,28 +1,34 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] optee: 4.7.0 -> 4.11.0, add riscv support
-Date: Tue, 15 Dec 2026 00:21:04 +0000
-Message-ID: <602133.rc4922349746@nixpkgs.nixlore.dev>
-In-Reply-To: <602133.rc4921885209@nixpkgs.nixlore.dev>
-References: <602133@nixpkgs.nixlore.dev> <602133.rc4921885209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgschema: 1.15.0 -> 2.0.2
+Date: Tue, 15 Dec 2026 00:29:27 +0000
+Message-ID: <602584.c7718746508@nixpkgs.nixlore.dev>
+In-Reply-To: <602584@nixpkgs.nixlore.dev>
+References: <602584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602133#discussion_r4922349746
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602584#issuecomment-7718746508
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215002104.OsE5kz-tXjjOT-t3N6GYvELtPZJh77ci2mSkQ5JJurA@z>
 
-> diff --git a/pkgs/misc/optee-os/default.nix b/pkgs/misc/optee-os/default.nix
-> @@ -24,18 +26,44 @@ let
-> [...]
->  
->      let
-> -      inherit (stdenv.hostPlatform) is32bit is64bit;
-> +      inherit (stdenv.hostPlatform)
-> +        is64bit
-> +        isAarch32
-> +        isAarch64
-> +        isRiscV
+## `nixpkgs-review` result
 
-This will require us to use custom kernel (RISE/riscv-optee) which will require additional maintenance. I'd prefer to postpone riscv qemu tests until riscv optee driver gets merged into pkgs.linuxPackages_latest
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602584`
+Commit: `5380974f85f1625669372594b1ad59ee3f7d3aa7`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- pgschema
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- pgschema
