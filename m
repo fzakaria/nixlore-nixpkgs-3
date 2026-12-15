@@ -1,128 +1,104 @@
 From: =?utf-8?q?Dyego_Aur=C3=A9lio?= <dyegoaurelio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ai-usagebar: init at 1.59.0
-Date: Tue, 15 Dec 2026 19:41:09 +0000
-Message-ID: <602920.patch.88f4dcf3c109@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnomeExtensions.ai-usagebar: init at 1.59.0
+Date: Tue, 15 Dec 2026 19:41:10 +0000
+Message-ID: <602920.patch.c129217807a0@nixpkgs.nixlore.dev>
 In-Reply-To: <602920@nixpkgs.nixlore.dev>
 References: <602920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602920/commits/88f4dcf3c10969d443e672bf0a6c1434719242f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602920/commits/c129217807a0962a408181a1c691298b426c96a4
 X-GitHub-Login: dyegoaurelio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on upstream's nix/package.nix:
-https://github.com/akitaonrails/ai-usagebar/blob/v1.59.0/nix/package.nix
-
 Assisted-by: OpenCode (GPT-6.1 Sol)
 ---
- pkgs/by-name/ai/ai-usagebar/package.nix | 99 +++++++++++++++++++++++++
- 1 file changed, 99 insertions(+)
- create mode 100644 pkgs/by-name/ai/ai-usagebar/package.nix
+ .../gnome/extensions/ai-usagebar/default.nix  | 66 +++++++++++++++++++
+ .../gnome/extensions/manuallyPackaged.nix     |  1 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/desktops/gnome/extensions/ai-usagebar/default.nix
 
-diff --git a/pkgs/by-name/ai/ai-usagebar/package.nix b/pkgs/by-name/ai/ai-usagebar/package.nix
+diff --git a/pkgs/desktops/gnome/extensions/ai-usagebar/default.nix b/pkgs/desktops/gnome/extensions/ai-usagebar/default.nix
 new file mode 100644
-index 000000000000..ff09b48f7637
+index 000000000000..8bc1478aeddd
 --- /dev/null
-+++ b/pkgs/by-name/ai/ai-usagebar/package.nix
-@@ -0,0 +1,99 @@
++++ b/pkgs/desktops/gnome/extensions/ai-usagebar/default.nix
+@@ -0,0 +1,66 @@
 +{
 +  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  gnutar,
-+  jq,
-+  makeWrapper,
-+  nasm,
-+  nix-update-script,
-+  pkg-config,
-+  procps,
-+  runCommand,
-+  sqlite,
-+  versionCheckHook,
-+  xdg-utils,
++  stdenvNoCC,
++  ai-usagebar,
++  glib,
++  nodejs,
 +}:
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "ai-usagebar";
-+  version = "1.59.0";
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "gnome-shell-extension-ai-usagebar";
++  inherit (ai-usagebar) version src;
 +
 +  __structuredAttrs = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "akitaonrails";
-+    repo = "ai-usagebar";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-g3k/0mmsgBNwD0MotEWY43hxhEs0cunvo+jsYmAG4jc=";
-+  };
++  sourceRoot = "${finalAttrs.src.name}/gnome-extension";
 +
-+  cargoHash = "sha256-2CQzNBCkqC2m+DjeFuzdxycYfSTG127kvsf032OWT+s=";
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    pkg-config
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isx86_64 [ nasm ];
-+
-+  # cargoSetupHook disables libsqlite3-sys' bundled SQLite.
-+  buildInputs = [ sqlite ];
++  nativeBuildInputs = [ glib ];
++  nativeCheckInputs = [ nodejs ];
 +
 +  postPatch = ''
-+    # The cross-platform Claude Desktop archive tests invoke tar directly.
-+    substituteInPlace src/claude_desktop/app.rs \
-+      --replace-fail '"/usr/bin/tar"' '"${lib.getExe gnutar}"'
++    substituteInPlace command.js prefs.js \
++      --replace-fail "GLib.find_program_in_path('ai-usagebar')" \
++                     "'${lib.getExe ai-usagebar}'"
++    substituteInPlace extension.js prefs.js \
++      --replace-fail "GLib.find_program_in_path('ai-usagebar-tui')" \
++                     "'${lib.getExe' ai-usagebar "ai-usagebar-tui"}'"
 +  '';
 +
-+  postInstall = ''
-+    # Without the optional Linux tray feature, this binary is only a stub.
-+    rm "$out/bin/ai-usagebar-tray"
-+
-+    install -Dm644 config.example.toml "$out/share/ai-usagebar/config.example.toml"
-+
-+    for program in ai-usagebar ai-usagebar-tui; do
-+      wrapProgram "$out/bin/$program" \
-+        --prefix PATH : "${
-+          lib.makeBinPath [
-+            procps
-+            xdg-utils
-+          ]
-+        }"
-+    done
++  buildPhase = ''
++    runHook preBuild
++    glib-compile-schemas --strict schemas
++    runHook postBuild
 +  '';
 +
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
++  doCheck = true;
++  checkPhase = ''
++    runHook preCheck
++    node --test *.test.mjs
++    runHook postCheck
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    dest="$out/share/gnome-shell/extensions/${finalAttrs.passthru.extensionUuid}"
++    install -Dm644 -t "$dest" metadata.json stylesheet.css
++    find . -maxdepth 1 -name '*.js' -exec install -Dm644 -t "$dest" {} +
++    install -Dm644 -t "$dest/icons" icons/*.svg
++    install -Dm644 -t "$dest/schemas" schemas/*
++
++    runHook postInstall
++  '';
 +
 +  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.smoke =
-+      runCommand "ai-usagebar-smoke-test"
-+        {
-+          nativeBuildInputs = [
-+            finalAttrs.finalPackage
-+            jq
-+          ];
-+        }
-+        ''
-+          export HOME="$TMPDIR/home"
-+          mkdir -p "$HOME"
-+
-+          ai-usagebar --help > /dev/null
-+          ai-usagebar-tui --help > /dev/null
-+          ai-usagebar vendors --json | jq -e '.vendors | type == "array" and length > 0'
-+          touch "$out"
-+        '';
++    extensionUuid = "ai-usagebar@akitaonrails.github.io";
++    extensionPortalSlug = "ai-usagebar";
 +  };
 +
 +  meta = {
-+    description = "CLI and TUI for tracking AI plan usage, with Waybar integration";
-+    homepage = "https://github.com/akitaonrails/ai-usagebar";
-+    changelog = "https://github.com/akitaonrails/ai-usagebar/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
++    description = "AI plan usage indicator and desktop widget for GNOME Shell";
++    homepage = "https://github.com/akitaonrails/ai-usagebar/tree/main/gnome-extension";
++    inherit (ai-usagebar.meta) changelog license;
 +    maintainers = with lib.maintainers; [ dyegoaurelio ];
-+    mainProgram = "ai-usagebar";
 +    platforms = lib.platforms.linux;
 +  };
 +})
+diff --git a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
+index c815bf760c39..0fc253651b78 100644
+--- a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
++++ b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
+@@ -1,5 +1,6 @@
+ { callPackage }:
+ {
++  "ai-usagebar@akitaonrails.github.io" = callPackage ./ai-usagebar { };
+   "arcmenu@arcmenu.com" = callPackage ./arcmenu { };
+   "argos@pew.worldwidemann.com" = callPackage ./argos { };
+   "EasyScreenCast@iacopodeenosee.gmail.com" = callPackage ./EasyScreenCast { };
