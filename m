@@ -1,16 +1,15 @@
-From: "benular" <benular@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust-anything: init at 6.0.0
-Date: Mon, 14 Dec 2026 19:47:13 +0000
-Message-ID: <602302.c7711758529@nixpkgs.nixlore.dev>
-In-Reply-To: <602302@nixpkgs.nixlore.dev>
-References: <602302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokieli: simpilfy update script
+Date: Tue, 15 Dec 2026 08:44:39 +0000
+Message-ID: <600212.merged.1797324279@nixpkgs.nixlore.dev>
+In-Reply-To: <600212@nixpkgs.nixlore.dev>
+References: <600212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602302#issuecomment-7711758529
-X-GitHub-Login: benular
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600212
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214194713.Q_7yVOLpUM4ZZ5XJLw3cTXtV64Hy1ijwMs0fiw74sfM@z>
 
-lgtm
+Merged into master as 71c2c6c8dbea8d4f9f81088465770d3e75b147b3.
