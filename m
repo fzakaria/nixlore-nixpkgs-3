@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazyworktree: 1.52.0 -> 1.53.0
-Date: Tue, 15 Dec 2026 18:05:50 +0000
-Message-ID: <602888.patch.d5dcac2f99c1@nixpkgs.nixlore.dev>
-In-Reply-To: <602888@nixpkgs.nixlore.dev>
-References: <602888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vulkan-volk: hardcode libvulkan path
+Date: Tue, 15 Dec 2026 18:06:22 +0000
+Message-ID: <599872.c7744875843@nixpkgs.nixlore.dev>
+In-Reply-To: <599872@nixpkgs.nixlore.dev>
+References: <599872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602888/commits/d5dcac2f99c1b1ece7fcdd6d430cea564b057ae2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599872#issuecomment-7744875843
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lazyworktree/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Should probably check for other things that add libvulkan to rpath because of this?
 
-diff --git a/pkgs/by-name/la/lazyworktree/package.nix b/pkgs/by-name/la/lazyworktree/package.nix
-index 8ab59f4244e1..4ccc9818a9d1 100644
---- a/pkgs/by-name/la/lazyworktree/package.nix
-+++ b/pkgs/by-name/la/lazyworktree/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "lazyworktree";
--  version = "1.52.0";
-+  version = "1.53.0";
- 
-   src = fetchFromGitHub {
-     owner = "chmouel";
-     repo = "lazyworktree";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JQaZgWSEiSFKl8UUSErBnyXezCk1rS4aB9ohtYDJVYs=";
-+    hash = "sha256-KYyzWULGg9RLSvM3p1UUz01wGLHtDLEAAKY4LINV4w0=";
-   };
- 
--  vendorHash = "sha256-9VP6ZIzEm62Rpzt11X01Ni48aANo4NAHF4TCCpGyWN0=";
-+  vendorHash = "sha256-BvXQh8Gf4ltuxSGuB4KueXmgPBAtCzck+X/klJoVO58=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+`bb-launcher`, `vulkan-tools` and `webkitgtk_6_0` are the only in-tree consumers of `vulkan-volk`. Apart from `bb-launcher`, there is nothing to clean up.
+
+`vulkan-tools` does put `vulkan-loader` on its rpath, but that seems to be for its own `dlopen`:
+https://github.com/search?q=repo%3AKhronosGroup%2FVulkan-Tools+dlopen%28%22libvulkan.&type=code
+
+because it doesn't use `volk` anymore:  https://github.com/KhronosGroup/Vulkan-Tools/commit/682e42f7ae70a8fadf374199c02de737daa5c70d as @kilyanni mentioned. I will drop `vulkan-volk` from its inputs in a separate PR.
