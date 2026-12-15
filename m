@@ -1,49 +1,17 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] phosh: add many new programs
-Date: Mon, 14 Dec 2026 21:43:10 +0000
-Message-ID: <602501.c7714866978@nixpkgs.nixlore.dev>
-In-Reply-To: <602501@nixpkgs.nixlore.dev>
-References: <602501@nixpkgs.nixlore.dev>
+Subject: Re: nixos/noctalia-greeter: greeter finds no sessions (session dirs not passed via XDG_DATA_DIRS)
+Date: Tue, 15 Dec 2026 20:09:41 +0000
+Message-ID: <582861.c7748292630@nixpkgs.nixlore.dev>
+In-Reply-To: <582861@nixpkgs.nixlore.dev>
+References: <582861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602501#issuecomment-7714866978
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582861#issuecomment-7748292630
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214214310.gUCPZnm4Irscc-9c0tkn37xuQ9g92DOr7S3_bOhiJqc@z>
 
-## :white_check_mark: `nixpkgs-review` result
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
-
-Command: `nixpkgs-review pr 602501`
-Commit: [`09b0f9337ec95e1530d2ada12752cb23ba45d949`](https://github.com/NixOS/nixpkgs/commit/09b0f9337ec95e1530d2ada12752cb23ba45d949) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/09b0f9337ec95e1530d2ada12752cb23ba45d949..pull/602501/head))
-Merge: [`ee9f2830723b54dd63c2599c78f8a53a91b93a2c`](https://github.com/NixOS/nixpkgs/commit/ee9f2830723b54dd63c2599c78f8a53a91b93a2c)
-
-Triggered by @ungeskriptet (40729975)
-Logs: https://github.com/ungeskriptet/nixpkgs-review-gha/actions/runs/49397577885/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 7 packages built:
-
-- cellbroadcastd
-- phosh-session-services
-- phosh-file-selector
-- vvmd
-- phosh-antispam
-- phosh-wifi-qr-connect
-- vvmplayer
-
----
-### `aarch64-linux`
-:white_check_mark: 7 packages built:
-
-- cellbroadcastd
-- phosh-session-services
-- phosh-file-selector
-- vvmd
-- phosh-antispam
-- phosh-wifi-qr-connect
-- vvmplayer
+https://discourse.nixos.org/t/noctalia-greeter-does-not-see-hm-declared-sessions/81768/6
