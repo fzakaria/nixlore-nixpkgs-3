@@ -1,27 +1,29 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "naderhaj" <naderhaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] circuit-artist: 1.0.5-unstable-2026-07-07 -> 1.0.5-unstable-2026-12-13, add darwin support
-Date: Tue, 15 Dec 2026 14:29:31 +0000
-Message-ID: <602756.rc4931018733@nixpkgs.nixlore.dev>
-In-Reply-To: <602756.rc4930525338@nixpkgs.nixlore.dev>
-References: <602756@nixpkgs.nixlore.dev> <602756.rc4930525338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] localsend: 1.19.0 -> 1.19.1
+Date: Tue, 15 Dec 2026 14:30:03 +0000
+Message-ID: <602422.r6353097394@nixpkgs.nixlore.dev>
+In-Reply-To: <602422@nixpkgs.nixlore.dev>
+References: <602422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602756#discussion_r4931018733
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602422#pullrequestreview-6353097394
+X-GitHub-Login: naderhaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ci/circuit-artist/package.nix b/pkgs/by-name/ci/circuit-artist/package.nix
-> @@ -6,60 +6,94 @@
-> [...]
-> +      "''${gappsWrapperArgs[@]}" \
-> +      --run "export CA_ASSET_DIR=\''${CA_ASSET_DIR:-"$out/share/circuit-artist/assets"}" \
-> +      --run 'export CA_DATA_DIR=''${CA_DATA_DIR:-''${XDG_DATA_HOME:-~/.local/share}/circuit-artist}'
-> +    wrapProgram "$out/bin/circuit-artist-cli" \
-> +      --set-default CA_ASSET_DIR "$out/share/circuit-artist/assets"
-> +  ''
-> +  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    makeWrapper "$out/Applications/Circuit Artist.app/Contents/MacOS/ca" "$out/bin/circuit-artist"
+Approved.
 
-Here it isn't, for some packages it is needed because a symlink straight to a bundle's real binary would lose the Dock icon. Tested and changed it, please take a look.
+I built on `aarch64-darwin`.
+I ran:
+```bash
+> APP=results/localsend-aarch64-darwin/Applications/LocalSend.app
+> defaults read "$PWD/$APP/Contents/Info.plist" CFBundleShortVersionString
+1.19.1
+
+> open "$APP" # it opened the app
+```
+
+I transfered a file successfully. ✅
+
+Reviewed-by: naderhaj <naderhaj@users.noreply.github.com>
