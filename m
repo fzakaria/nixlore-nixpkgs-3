@@ -1,30 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] mprisence: 1.9.2 -> 1.10.0
-Date: Tue, 15 Dec 2026 22:51:23 +0000
-Message-ID: <602981.c7752491764@nixpkgs.nixlore.dev>
-In-Reply-To: <602981@nixpkgs.nixlore.dev>
-References: <602981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.opentype-sanitizer: rename from ots-python, 9.1.0 -> 9.2.0
+Date: Tue, 15 Dec 2026 22:51:38 +0000
+Message-ID: <602982.c7752497623@nixpkgs.nixlore.dev>
+In-Reply-To: <602982@nixpkgs.nixlore.dev>
+References: <602982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602981#issuecomment-7752491764
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602982#issuecomment-7752497623
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ToasterUwU wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: ToasterUwU is a maintainer of all touched packages on the release-26.11 branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
+Command: `nixpkgs-review pr 602982`
+Commit: `a7f247f0be8b442d9777df36203c6a7a1cdd6217`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages present in ofBorg's evaluation, but not found in the checkout:
+
+- python314Packages.ots-python
+- python315Packages.ots-python
+
+  ✅ 9 packages built:
+
+- bricolage-grotesque
+- gftools (python314Packages.gftools)
+- karakeep
+- python314Packages.opentype-sanitizer
+- martian-mono
+- jetbrains-mono
+- python315Packages.opentype-sanitizer
+- fontbakery (python314Packages.fontbakery)
+- python314Packages.notobuilder
