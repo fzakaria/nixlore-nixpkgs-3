@@ -1,44 +1,50 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rocqPackages.rocqide-server: fix version strings
-Date: Tue, 15 Dec 2026 10:24:42 +0000
-Message-ID: <602717.patch.26db2dcea7f4@nixpkgs.nixlore.dev>
-In-Reply-To: <602717@nixpkgs.nixlore.dev>
-References: <602717@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/4]_syncthingtray:_2.1.7_=E2=86=92_2.1.10?=
+Date: Tue, 15 Dec 2026 13:05:57 +0000
+Message-ID: <602766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602717/commits/26db2dcea7f442715370a7100ca6ed86c942bc96
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602766
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/rocq-modules/rocqide-server/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/rocq-modules/rocqide-server/default.nix b/pkgs/development/rocq-modules/rocqide-server/default.nix
-index 2c25ba4b6045..73655fb11cb4 100644
---- a/pkgs/development/rocq-modules/rocqide-server/default.nix
-+++ b/pkgs/development/rocq-modules/rocqide-server/default.nix
-@@ -38,8 +38,8 @@ mkRocqDerivation rec {
-     in
-     with lib.versions;
-     lib.switch rocq-core.version [
--      (case (isEq "9.3") "9.3.0")
--      (case (isEq "9.2") "9.2.0")
-+      (case (isEq "9.3") "9.3.1")
-+      (case (isEq "9.2") "9.2.1")
-       (case (isEq "9.1") "9.1.1")
-       (case (isEq "9.0") "9.0.1")
-     ] null;
-@@ -51,8 +51,8 @@ mkRocqDerivation rec {
-   release = {
-     "9.0.1".sha256 = rocqPackages_9_0.rocq-core.src.hash;
-     "9.1.1".sha256 = rocqPackages_9_1.rocq-core.src.hash;
--    "9.2.0".sha256 = rocqPackages_9_2.rocq-core.src.hash;
--    "9.3.0".sha256 = rocqPackages_9_3.rocq-core.src.hash;
-+    "9.2.1".sha256 = rocqPackages_9_2.rocq-core.src.hash;
-+    "9.3.1".sha256 = rocqPackages_9_3.rocq-core.src.hash;
-   };
- 
-   postPatch = ''
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602766
+base-commit: 14d4af170a8e85bc9734b08c8776bbd734f5db70
