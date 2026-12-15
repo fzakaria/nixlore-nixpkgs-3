@@ -11,7 +11,6 @@ X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215151735.YRt0alV7Sh-4uZyXfnuDiHEsljNzX9NwKXSKi1cnqF8@z>
 
 The patch is obsolete, please have the file removed.
-
-(Written in German by me, translated literally with a machine translation tool.)
