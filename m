@@ -1,36 +1,65 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "friedrich" <friedrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf4qt: 1.5.2.0 -> 1.7.2.0
-Date: Wed, 16 Dec 2026 20:38:47 +0000
-Message-ID: <603294.c7785043957@nixpkgs.nixlore.dev>
-In-Reply-To: <603294@nixpkgs.nixlore.dev>
-References: <603294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] Update hans to version 2.0.0 and harden the module
+Date: Tue, 15 Dec 2026 18:48:24 +0000
+Message-ID: <602901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603294#issuecomment-7785043957
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901
+X-GitHub-Login: friedrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215184824.3QkxK5PLI0-GwYaZd0_ai0GBFGEyl63GTJt738qFLI0@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Updates [Hans](https://github.com/friedrich/hans) to the latest major version and makes several improvements to the module:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+* Updates Hans from version 1.1 to version 2.0.0: [CHANGES](https://github.com/friedrich/hans/blob/v2.0.0/CHANGES).
+  * Hans was rewritten in Rust, and the derivation was therefore adapted.
+  * Options `server.passwordFile`, `clients.<name>.passwordFile` are now required.
+* Cleaned up options:
+  * Added `package`.
+  * Renamed `server.ip` to `server.network`, as it refers to the allocated network, not the server IP address.
+  * Renamed `server.respondToSystemPings` to `server.respondToPings`.
+  * Moved away from taking additional command line arguments as a string in `server.extraConfig` and `clients.<name>.extraConfig`. Takes them as a list of strings in `server.extraArgs` and `clients.<name>.extraArgs` instead.
+  * The old options still work with a warning.
+* Runs the service sandboxed with only `CAP_NET_RAW` and `CAP_NET_ADMIN`.
+* Restarts the server when it exits, as the client already did.
+* Wait for the network to become online to start the client so that DNS resolution succeeds.
+* Change disabling kernel echo replies (`net.ipv4.icmp_echo_ignore_all=1`) to only be in effect while the server is running. Before it disabled replies already at boot with `boot.kernel.sysctl`.
+* Added a NixOS test.
 
-Command: `nixpkgs-review pr 603294`
-Commit: [`5968645bb95c6433eecea4e9be39d49183801e1c`](https://github.com/NixOS/nixpkgs/commit/5968645bb95c6433eecea4e9be39d49183801e1c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5968645bb95c6433eecea4e9be39d49183801e1c..pull/603294/head))
-Merge: [`04aaadb5dcbd955dbcfd1e9e6d1f101166c96671`](https://github.com/NixOS/nixpkgs/commit/04aaadb5dcbd955dbcfd1e9e6d1f101166c96671)
+## Things done
 
-Triggered by @Irgendeinwer (175053643)
-Logs: https://github.com/Irgendeinwer/nixpkgs-review-gha/actions/runs/49896274974/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- pdf4qt
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- pdf4qt
+GitHub: https://github.com/NixOS/nixpkgs/pull/602901
+base-commit: 8a7fb3bc7c62b0b5a1df5d8b2a231a44bc9c6d48
