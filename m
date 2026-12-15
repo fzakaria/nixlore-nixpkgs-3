@@ -1,25 +1,17 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "bivsk" <bivsk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] proxsuite: 0.8.2 -> 0.8.4
-Date: Mon, 14 Dec 2026 23:35:03 +0000
-Message-ID: <602566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireguard-tools: fix freebsd cross compilation
+Date: Tue, 15 Dec 2026 06:47:56 +0000
+Message-ID: <602654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602566
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602654
+X-GitHub-Login: bivsk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214233503._YViIsbiluUiWDNrN8_LMsCoR6irvfwWBzvcIke7owU@z>
-
-Diff: https://github.com/simple-robotics/proxsuite/compare/v0.8.2...v0.8.4
-
-Changelog: https://github.com/Simple-Robotics/proxsuite/blob/v0.8.4/CHANGELOG.md
-
-the bot somehow failed this, not sure why: https://nixpkgs-update-logs.nixos.org/proxsuite/2026-12-14.log
-
-while here, add testers.hasCmakeConfigModules.
 
 ## Things done
+`wireguard-tools`' makefile references `uname -s`, which makes builds depend on the build system, not the target when cross-compiling.  Add `freebsd.libnv` to build inputs.
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
@@ -28,9 +20,9 @@ while here, add testers.hasCmakeConfigModules.
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -54,5 +46,5 @@ while here, add testers.hasCmakeConfigModules.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602566
-base-commit: 4ff744ffbf5fd38975f48773e0830365847eaa71
+GitHub: https://github.com/NixOS/nixpkgs/pull/602654
+base-commit: 082643466abda56ec087bdb1279e1e1777d9c5ca
