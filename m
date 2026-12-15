@@ -1,67 +1,19 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/tests: added fcron modularServices tes
-Date: Sun, 13 Dec 2026 11:35:15 +0000
-Message-ID: <601807.patch.26d1cf4e41da@nixpkgs.nixlore.dev>
-In-Reply-To: <601807@nixpkgs.nixlore.dev>
-References: <601807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.mypy-boto3-*: updates
+Date: Tue, 15 Dec 2026 10:15:00 +0000
+Message-ID: <602713.r6348816797@nixpkgs.nixlore.dev>
+In-Reply-To: <602713@nixpkgs.nixlore.dev>
+References: <602713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601807/commits/26d1cf4e41da24e4a66df0c5721588702df314a1
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602713#pullrequestreview-6348816797
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215101500.RJ6frnLr3SfLs35RbKrGHwlpITtW_sYTxQLbjYH6Qjs@z>
 
----
- nixos/tests/all-tests.nix     |  1 +
- nixos/tests/fcron-modular.nix | 29 +++++++++++++++++++++++++++++
- 2 files changed, 30 insertions(+)
- create mode 100644 nixos/tests/fcron-modular.nix
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 9e98eafb580d..f5b773181c6b 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -647,6 +647,7 @@ in
-   fastnetmon-advanced = runTest ./fastnetmon-advanced.nix;
-   fcitx5 = runTest ./fcitx5;
-   fcron = runTest ./fcron.nix;
-+  fcron-modular = runTest ./fcron-modular.nix;
-   fedimintd = runTest ./fedimintd.nix;
-   feishin = handleTest ./feishin { };
-   ferm = runTest ./ferm.nix;
-diff --git a/nixos/tests/fcron-modular.nix b/nixos/tests/fcron-modular.nix
-new file mode 100644
-index 000000000000..8709ba3742c7
---- /dev/null
-+++ b/nixos/tests/fcron-modular.nix
-@@ -0,0 +1,29 @@
-+{ lib, ... }:
-+{
-+  _class = "nixosTest";
-+  name = "fcron-modular";
-+  meta.maintainers = [ lib.maintainers.guelakais ];
-+
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      users.users.fcron = {
-+        isSystemUser = true;
-+        group = "fcron";
-+        home = "/var/spool/fcron";
-+      };
-+      users.groups.fcron = { };
-+
-+      system.services.fcron = {
-+        imports = [ pkgs.fcron.services.default ];
-+        fcron.systab = ''
-+          @ 5s touch /tmp/fcron-executed
-+        '';
-+      };
-+    };
-+
-+  testScript = ''
-+    machine.wait_for_unit("fcron.service")
-+    machine.wait_until_succeeds("test -e /tmp/fcron-executed")
-+  '';
-+}
+The PR's base branch is set to `master`, and this PR causes 619 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
