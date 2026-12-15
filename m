@@ -1,17 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywebpush: 2.4.0 -> 2.5.0
-Date: Tue, 15 Dec 2026 10:21:31 +0000
-Message-ID: <551643.r6348927394@nixpkgs.nixlore.dev>
-In-Reply-To: <551643@nixpkgs.nixlore.dev>
-References: <551643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {make-tarball.nix,nixos/channel}: group similar files in the tarballs
+Date: Tue, 15 Dec 2026 10:24:36 +0000
+Message-ID: <599530.c7731612174@nixpkgs.nixlore.dev>
+In-Reply-To: <599530@nixpkgs.nixlore.dev>
+References: <599530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551643#pullrequestreview-6348927394
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599530#issuecomment-7731612174
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+This is sadly not the final time we pack the tarball, see https://github.com/NixOS/infra/blob/4c650710ea4b47cca710c5a0dc2c1fcf2010b6df/pkgs/nixos-channel-scripts/mirror-nixos-branch.pl#L277-L346
