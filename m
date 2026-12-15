@@ -1,16 +1,23 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qaic: init at 01.00.51
-Date: Mon, 14 Dec 2026 13:11:11 +0000
-Message-ID: <601539.r6331188503@nixpkgs.nixlore.dev>
-In-Reply-To: <601539@nixpkgs.nixlore.dev>
-References: <601539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skytemple: Make it compatible with pillow 13.0.0
+Date: Tue, 15 Dec 2026 17:52:30 +0000
+Message-ID: <590094.c7744480704@nixpkgs.nixlore.dev>
+In-Reply-To: <590094@nixpkgs.nixlore.dev>
+References: <590094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601539#pullrequestreview-6331188503
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590094#issuecomment-7744480704
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214131111.jJVTFkSSADDNp61EFpuLU3xp_dCtOAGbuqQNNVbaHoc@z>
 
-Please do not alter `haskellPackages.mkDerivation`. We can ignore CI for this addition, manually.
+> your upstream PR [SkyTemple/skytemple#854](https://github.com/SkyTemple/skytemple/pull/854) is failing their checks and is still in draft. I don't think this PR should be marked as ready until at least their CI passes. Further, once the code quality issues are addressed, you should include these patch files directly since they're from your fork.
+
+Hi.
+
+CI fail due to CI having issue. I’ll try to fix that, but that will need adding (official) support for python 3.14, needing a new release of skytemple-rust before hand. I’ll try to work on that, but that’s irrelevant to nixpkgs.
+
+My changes worked fine, I tested the relevant part. (it also does actually work fine on python 3.14 if well configured. Which it is in Nixpkgs).
+
+That being said, I included the patch in the PR directly.
