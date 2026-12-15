@@ -1,20 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] music-assistant: 2.10.16 -> 2.11.0rc10
-Date: Wed, 30 Sep 2026 16:42:39 +0000
-Message-ID: <568727.r5369241638@nixpkgs.nixlore.dev>
-In-Reply-To: <568727@nixpkgs.nixlore.dev>
-References: <568727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.748 -> 0.750
+Date: Tue, 15 Dec 2026 18:29:50 +0000
+Message-ID: <602659.r6357634475@nixpkgs.nixlore.dev>
+In-Reply-To: <602659@nixpkgs.nixlore.dev>
+References: <602659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568727#pullrequestreview-5369241638
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602659#pullrequestreview-6357634475
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260930164239.O9gYdDwGbUMwOWsDcnWmTjOe4TaNTI_L8YqxJc8KlFU@z>
 
-Changes requested.
+Approved.
 
-The PR's base branch is set to `master`, but this PR causes 4802 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
