@@ -1,17 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.thunderbird: init
-Date: Tue, 15 Dec 2026 02:28:21 +0000
-Message-ID: <596874.c7721158435@nixpkgs.nixlore.dev>
-In-Reply-To: <596874@nixpkgs.nixlore.dev>
-References: <596874@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.ppx=5Fderiving:_6.1.1_=E2=86=92_6?= =?utf-8?q?.2.0?=
+Date: Tue, 15 Dec 2026 02:28:52 +0000
+Message-ID: <602474.r6343302028@nixpkgs.nixlore.dev>
+In-Reply-To: <602474@nixpkgs.nixlore.dev>
+References: <602474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596874#issuecomment-7721158435
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602474#pullrequestreview-6343302028
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I do try to start it, too. But 1) I don't have aarch64-linux; 2) it's always a question of whether your environment is clean enough to (solely) rely on it. Right now test-driver is x11, I am about to send wayland support for it, which will allow us to run multiple backends.
+Approved.
 
-I will wire it to the package and add maintainers (through the package maintainers, not explicitly).
+Reviewed-by: evanwporter <evanwporter@users.noreply.github.com>
