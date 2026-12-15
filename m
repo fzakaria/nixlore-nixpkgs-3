@@ -1,128 +1,15 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stremio-linux-shell: 1.3.0 -> 1.3.1
-Date: Tue, 15 Dec 2026 00:50:30 +0000
-Message-ID: <602591.patch.2781bbf67a28@nixpkgs.nixlore.dev>
-In-Reply-To: <602591@nixpkgs.nixlore.dev>
-References: <602591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozcdic-ut-jawiki: 0-unstable-2026-11-03 -> 0-unstable-2026-12-10
+Date: Tue, 15 Dec 2026 00:51:11 +0000
+Message-ID: <602331.merged.1797295871@nixpkgs.nixlore.dev>
+In-Reply-To: <602331@nixpkgs.nixlore.dev>
+References: <602331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602591/commits/2781bbf67a28a0edf044f92863eab129399b9f63
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602331
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Stremio/stremio-linux-shell/compare/v1.3.0...v1.3.1
-Changelog: https://github.com/Stremio/stremio-linux-shell/releases/tag/v1.3.1
----
- .../st/stremio-linux-shell/out-path.patch     | 12 +++++-----
- .../st/stremio-linux-shell/package.nix        | 22 ++++++++++++++-----
- 2 files changed, 23 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/by-name/st/stremio-linux-shell/out-path.patch b/pkgs/by-name/st/stremio-linux-shell/out-path.patch
-index 681509f6190b..74de23fddb4c 100644
---- a/pkgs/by-name/st/stremio-linux-shell/out-path.patch
-+++ b/pkgs/by-name/st/stremio-linux-shell/out-path.patch
-@@ -1,11 +1,11 @@
- diff --git a/.cargo/config.toml b/.cargo/config.toml
--index 9d595e5..28d39ff 100644
-+index bdebbac..49b8c5c 100644
- --- a/.cargo/config.toml
- +++ b/.cargo/config.toml
--@@ -1,5 +1,5 @@
-- [env]
-- SERVER_PATH = "data/server.js"
-+@@ -2,5 +2,5 @@
-+ SERVER_PATH = "target/server/server.js"
-  ANV_DEBUG = "video-decode,video-encode" # Video acceleration with Vulkan for Intel
-+ GSK_RENDERER = "opengl" # https://github.com/Stremio/stremio-linux-shell/pull/108
- -GSETTINGS_SCHEMA_DIR = "target/schemas"
- -GETTEXT_DIR = "target/locale"
- \ No newline at end of file
-@@ -21,10 +21,10 @@ index 7cfb139..7491969 100644
- -Exec=/app/bin/stremio --gapplication-service
- +Exec=@out@/bin/stremio --gapplication-service
- diff --git a/data/stremio.sh b/data/stremio.sh
--index 8fa5689..d034ad9 100644
-+index 381a0e2..20c1aa7 100644
- --- a/data/stremio.sh
- +++ b/data/stremio.sh
--@@ -10,4 +10,4 @@ if [ -f /app/etc/fonts/stremio.conf ]; then
-+@@ -8,4 +8,4 @@ if [ -f /app/etc/fonts/stremio.conf ]; then
-      export FONTCONFIG_FILE=/app/etc/fonts/stremio.conf
-  fi
-  
-diff --git a/pkgs/by-name/st/stremio-linux-shell/package.nix b/pkgs/by-name/st/stremio-linux-shell/package.nix
-index 45a1b706f004..7a937be5aa53 100644
---- a/pkgs/by-name/st/stremio-linux-shell/package.nix
-+++ b/pkgs/by-name/st/stremio-linux-shell/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  fetchurl,
-   rustPlatform,
-   fetchFromGitHub,
-   versionCheckHook,
-@@ -25,9 +26,18 @@
-   nodejs,
- }:
- 
-+let
-+  # Version should match `package.metadata.server.version` in `Cargo.toml`
-+  serverJs = fetchurl (finalAttrs: {
-+    pname = "stremio-server";
-+    version = "4.23.0";
-+    url = "https://dl.strem.io/server/v${finalAttrs.version}/desktop/server.js";
-+    hash = "sha256-Cmnf2sbgiEW6w8M/6Jwl8UyMKZ2PK7J0RXZJWmDcQ+g=";
-+  });
-+in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stremio-linux-shell";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   __structuredAttrs = true;
- 
-@@ -35,10 +45,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "Stremio";
-     repo = "stremio-linux-shell";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+LVpDLb5hhOvwluuywQXTm9IH79+bgOAsFd/oZZsdAg=";
-+    hash = "sha256-Yl1drUvBNkW8Wrqf222Mt+IX+ID56pxAmTOJLOEibXk=";
-   };
- 
--  cargoHash = "sha256-LA9nfAG4dROlfvjYvkyQZap5L/HVVq/Kvl/0D8NvNzI=";
-+  cargoHash = "sha256-YeC1yrYQNnpIQt5iKX+Vr83BBY9Ff1TQ50AlchALqwY=";
- 
-   patches = [
-     ./out-path.patch
-@@ -66,17 +76,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     webkitgtk_6_0
-   ];
- 
-+  buildFeatures = [ "offline-build" ];
-+
-   postInstall = ''
-     install -Dm644 data/icons/com.stremio.Stremio.svg $out/share/icons/hicolor/scalable/apps/com.stremio.Stremio.svg
-     install -Dm644 data/com.stremio.Stremio.desktop $out/share/applications/com.stremio.Stremio.desktop
-     install -Dm644 data/com.stremio.Stremio.metainfo.xml $out/share/metainfo/com.stremio.Stremio.metainfo.xml
-     install -Dm644 data/com.stremio.Stremio.service $out/share/dbus-1/services/com.stremio.Stremio.service
--    install -Dm644 data/server.js $out/libexec/stremio/server.js
-     install -Dm755 data/stremio.sh $out/bin/stremio
-     install -Dm644 LICENSE $out/share/licenses/stremio/LICENSE
- 
-     installManPage data/stremio.1
- 
-+    mkdir -p $out/libexec/stremio
-     mv $out/bin/stremio-linux-shell $out/libexec/stremio/stremio
-   '';
- 
-@@ -90,7 +102,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ addDriverRunpath.driverLink ]}" \
-       --prefix PATH : "${lib.makeBinPath [ nodejs ]}" \
-       --prefix ANV_DEBUG : "video-decode,video-encode" \
--      --prefix SERVER_PATH : "$out/libexec/stremio/server.js"
-+      --prefix SERVER_PATH : "${serverJs}"
-   '';
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
+Merged into master as 48ecf945996f9350430c5aa9eae65a32e91c104c.
