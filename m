@@ -1,17 +1,19 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: use finalAttrs
-Date: Tue, 15 Dec 2026 09:37:08 +0000
-Message-ID: <602693.r6348122781@nixpkgs.nixlore.dev>
-In-Reply-To: <602693@nixpkgs.nixlore.dev>
-References: <602693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysigma-backend-opensearch: 2.0.3 -> 2.1.0
+Date: Tue, 15 Dec 2026 09:39:23 +0000
+Message-ID: <602692.r6348164590@nixpkgs.nixlore.dev>
+In-Reply-To: <602692@nixpkgs.nixlore.dev>
+References: <602692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602693#pullrequestreview-6348122781
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602692#pullrequestreview-6348164590
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
