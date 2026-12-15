@@ -1,15 +1,17 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus: fix build of installedTests
-Date: Tue, 15 Dec 2026 11:27:47 +0000
-Message-ID: <586247.closed.1797334067@nixpkgs.nixlore.dev>
-In-Reply-To: <586247@nixpkgs.nixlore.dev>
-References: <586247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rockstarlang: 2.0.52 -> 2.0.52
+Date: Tue, 15 Dec 2026 11:28:55 +0000
+Message-ID: <602535.r6350014100@nixpkgs.nixlore.dev>
+In-Reply-To: <602535@nixpkgs.nixlore.dev>
+References: <602535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586247
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602535#pullrequestreview-6350014100
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+suggestion(blocking): fix the commit title to 2.0.31 -> 2.0.52 and add the upstream compare link to the empty commit body. https://github.com/NixOS/nixpkgs/commit/b455abdea91326396438f03331a9ba32bbb353db
