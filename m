@@ -1,15 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-discovery: undo rebuild on Linux
-Date: Tue, 15 Dec 2026 00:40:11 +0000
-Message-ID: <602582.merged.1797295211@nixpkgs.nixlore.dev>
-In-Reply-To: <602582@nixpkgs.nixlore.dev>
-References: <602582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bridge-utils: drop; xen: drop bridge-utils dependency
+Date: Tue, 15 Dec 2026 00:40:26 +0000
+Message-ID: <602587.r6342286697@nixpkgs.nixlore.dev>
+In-Reply-To: <602587@nixpkgs.nixlore.dev>
+References: <602587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602582
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602587#pullrequestreview-6342286697
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 564cb27a97196dc6e7a8105c1181cfdd4a60e94e.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
