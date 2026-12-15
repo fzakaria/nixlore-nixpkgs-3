@@ -1,95 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pytest-bdd: 7.1.2 -> 9.0.1
-Date: Tue, 15 Dec 2026 21:57:50 +0000
-Message-ID: <602972.patch.04794133e45f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] jrnl: 4.2 -> 4.6
+Date: Tue, 15 Dec 2026 21:57:51 +0000
+Message-ID: <602972.patch.4a0ad9a904d0@nixpkgs.nixlore.dev>
 In-Reply-To: <602972@nixpkgs.nixlore.dev>
 References: <602972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602972/commits/04794133e45fafd5cc68781ecc8a16ffbd61ff05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602972/commits/4a0ad9a904d08ed8a36392382c3c07afe3a12a03
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytest-dev/pytest-bdd/compare/7.1.2...9.0.1
+Diff: https://github.com/jrnl-org/jrnl/compare/v4.2...v4.6
 
-Changelog: https://github.com/pytest-dev/pytest-bdd/blob/9.0.1/CHANGES.rst
+Changelog: https://github.com/jrnl-org/jrnl/releases/tag/v4.6
 ---
- .../gherkin-official/default.nix              |  2 +-
- .../python-modules/pytest-bdd/default.nix     | 22 +++++++++++++------
- 2 files changed, 16 insertions(+), 8 deletions(-)
+ pkgs/by-name/jr/jrnl/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gherkin-official/default.nix b/pkgs/development/python-modules/gherkin-official/default.nix
-index 71415a570d5f..7366008faee7 100644
---- a/pkgs/development/python-modules/gherkin-official/default.nix
-+++ b/pkgs/development/python-modules/gherkin-official/default.nix
-@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
-   ];
+diff --git a/pkgs/by-name/jr/jrnl/package.nix b/pkgs/by-name/jr/jrnl/package.nix
+index 03cbb92be203..1e213e25558a 100644
+--- a/pkgs/by-name/jr/jrnl/package.nix
++++ b/pkgs/by-name/jr/jrnl/package.nix
+@@ -9,14 +9,14 @@
  
-   meta = {
--    changelog = "https://github.com/cucumber/gherkin/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/cucumber/gherkin/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     description = "Parser and compiler for the Gherkin language";
-     homepage = "https://github.com/cucumber/gherkin/tree/main/python";
-     license = lib.licenses.mit;
-diff --git a/pkgs/development/python-modules/pytest-bdd/default.nix b/pkgs/development/python-modules/pytest-bdd/default.nix
-index 4f4c743ba154..67be1a65a5f3 100644
---- a/pkgs/development/python-modules/pytest-bdd/default.nix
-+++ b/pkgs/development/python-modules/pytest-bdd/default.nix
-@@ -2,40 +2,48 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  gherkin-official,
-   mako,
-+  packaging,
-   parse,
-   parse-type,
--  poetry-core,
-   pytest,
--  pytest7CheckHook,
-+  pytestCheckHook,
-   typing-extensions,
-+  uv-build,
- }:
- 
- buildPythonPackage rec {
-   pname = "pytest-bdd";
--  version = "7.1.2";
-+  version = "9.0.1";
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "jrnl";
+-  version = "4.2";
++  version = "4.6";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "pytest-dev";
-     repo = "pytest-bdd";
-     tag = version;
--    hash = "sha256-PC4VSsUU5qEFp/C/7OTgHINo8wmOo0w2d1Hpe0EnFzE=";
-+    hash = "sha256-/Pl3xaomdl5CnvWLZVT0NOgocDuzpeI1jJBQO9i2G5A=";
+     owner = "jrnl-org";
+     repo = "jrnl";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-x0JoYJzD6RnuHbRsQMgrhHsNW6nVEVeoDjtPop2eg+w=";
++    hash = "sha256-g75/XY5ET09z87yogI2Jd3kRvexxBxulQdus+OjT0ck=";
    };
  
--  build-system = [ poetry-core ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'uv_build>=0.12.13,<0.13.0' uv_build
-+  '';
-+
-+  build-system = [ uv-build ];
- 
-   buildInputs = [ pytest ];
- 
-   dependencies = [
-+    gherkin-official
-     mako
-+    packaging
-     parse
-     parse-type
-     typing-extensions
-   ];
- 
--  # requires an update for pytest 8.4 compat
--  nativeCheckInputs = [ pytest7CheckHook ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   preCheck = ''
-     export PATH=$PATH:$out/bin
+   postPatch = ''
