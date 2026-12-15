@@ -1,27 +1,28 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ly: 1.5.0 -> 1.5.1
-Date: Tue, 15 Dec 2026 14:38:46 +0000
-Message-ID: <602794@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/5]_syncthingtray:_2.1.7_=E2=86=92_2.1.10?=
+Date: Tue, 15 Dec 2026 13:05:57 +0000
+Message-ID: <602766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602794
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602766
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215143846.2M-QKgEcTPv62sGotfuJTpsW_w028gCIJpcX7DiRBLA@z>
+Message-ID: <20261215130557.tQdmAUU9740oRX9LJe9nVZUDeQ40dOlFnmFnVqffTMk@z>
+
 
 ## Things done
 
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -46,5 +47,5 @@ Message-ID: <20261215143846.2M-QKgEcTPv62sGotfuJTpsW_w028gCIJpcX7DiRBLA@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602794
-base-commit: 6a59296c1cf00f803614f5562e958f280d9d1811
+GitHub: https://github.com/NixOS/nixpkgs/pull/602766
+base-commit: 14d4af170a8e85bc9734b08c8776bbd734f5db70
