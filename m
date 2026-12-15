@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] circuit-artist: 1.0.5-unstable-2026-07-07 -> 1.0.5-unstable-2026-12-13
-Date: Tue, 15 Dec 2026 12:43:34 +0000
-Message-ID: <602756.patch.cef802e8ec28@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] circuit-artist: install ca_cli as circuit-artist-cli
+Date: Tue, 15 Dec 2026 12:43:35 +0000
+Message-ID: <602756.patch.c31742070bbf@nixpkgs.nixlore.dev>
 In-Reply-To: <602756@nixpkgs.nixlore.dev>
 References: <602756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602756/commits/cef802e8ec281f1dc3dade9aa3562361461346d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602756/commits/c31742070bbf2619c55de560467f52748da5cad8
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,71 +14,50 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../fix-tinycthread-glibc.patch               | 27 +++++++++++++++++++
- pkgs/by-name/ci/circuit-artist/package.nix    | 12 ++++++---
- 2 files changed, 36 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/ci/circuit-artist/fix-tinycthread-glibc.patch
+ pkgs/by-name/ci/circuit-artist/package.nix | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ci/circuit-artist/fix-tinycthread-glibc.patch b/pkgs/by-name/ci/circuit-artist/fix-tinycthread-glibc.patch
-new file mode 100644
-index 000000000000..7799934913cd
---- /dev/null
-+++ b/pkgs/by-name/ci/circuit-artist/fix-tinycthread-glibc.patch
-@@ -0,0 +1,27 @@
-+From 2c94aea943e522935cfd89482101435042dbaad4 Mon Sep 17 00:00:00 2001
-+From: Rafael Ieda <git@ieda.me>
-+Date: Tue, 15 Dec 2026 09:08:37 -0300
-+Subject: [PATCH] Fix tinycthread build with glibc 2.44
-+
-+Assisted-by: Claude Code (claude-opus-5-5)
-+---
-+ third_party/tinycthread/tinycthread.h | 3 +++
-+ 1 file changed, 3 insertions(+)
-+
-+diff --git a/third_party/tinycthread/tinycthread.h b/third_party/tinycthread/tinycthread.h
-+index 2fc7f62..c24da8d 100644
-+--- a/third_party/tinycthread/tinycthread.h
-++++ b/third_party/tinycthread/tinycthread.h
-+@@ -80,6 +80,9 @@ extern "C" {
-+ #endif
-+ 
-+ /* Generic includes */
-++/* stdlib.h must come before the once_flag/call_once defines below: with
-++   _GNU_SOURCE, glibc declares C23 once_flag and call_once in it. */
-++#include <stdlib.h>
-+ #include <time.h>
-+ 
-+ /* Platform specific includes */
-+-- 
-+2.56.1
-+
 diff --git a/pkgs/by-name/ci/circuit-artist/package.nix b/pkgs/by-name/ci/circuit-artist/package.nix
-index f9a04a845edd..6aef9a43ee43 100644
+index 6aef9a43ee43..9318e17f4472 100644
 --- a/pkgs/by-name/ci/circuit-artist/package.nix
 +++ b/pkgs/by-name/ci/circuit-artist/package.nix
-@@ -12,16 +12,22 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "circuit-artist";
--  version = "1.0.5-unstable-2026-07-07";
-+  version = "1.0.5-unstable-2026-12-13";
+@@ -43,19 +43,13 @@ stdenv.mkDerivation (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "lets-all-be-stupid-forever";
-     repo = "circuit-artist";
-     fetchSubmodules = true;
--    rev = "abfbbcaea303b457c9fe7e4750096b262f0b9038";
--    hash = "sha256-LZL4yO4vN2QJb23LEj8kQ5zavnCqc3TMMZ9vm3dv5dM=";
-+    rev = "9e10bf0f7c7dceed1f2ead21cc2e3ba43b07affc";
-+    hash = "sha256-bz1v3lZB/CgHlGpA/1i3WJlDAZNHGx4F5suL/PDt5pQ=";
-   };
+   buildInputs = [ rapidjson ];
  
-+  patches = [
-+    # Fix build with glibc 2.44
-+    # https://github.com/lets-all-be-stupid-forever/circuit-artist/pull/23
-+    ./fix-tinycthread-glibc.patch
-+  ];
+-  preFixup = ''
+-    gappsWrapperArgs+=(
+-      --run "export CA_ASSET_DIR=\''${CA_ASSET_DIR:-"$out/share/circuit-artist/assets"}"
+-      --run 'export CA_DATA_DIR=''${CA_DATA_DIR:-''${XDG_DATA_HOME:-~/.local/share}/circuit-artist}'
+-    )
+-  '';
+-
+   installPhase = ''
+     runHook preInstall
+ 
+     cd ..
+ 
+     install -Dm755 -T "./build/ca" "$out/bin/circuit-artist"
++    install -Dm755 -T "./build/ca_cli" "$out/bin/circuit-artist-cli"
+ 
+     install -Dm444 -T "./assets/imgs/icon2.png" "$out/share/icons/hicolor/16x16/apps/circuit-artist.png"
+     install -Dm444 -T "./assets/imgs/icon32.png" "$out/share/icons/hicolor/32x32/apps/circuit-artist.png"
+@@ -66,6 +60,18 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  # The CLI keeps its own data dir default (a temp dir), so wrap each binary
++  dontWrapGApps = true;
 +
-   __structuredAttrs = true;
-   strictDeps = true;
- 
++  postFixup = ''
++    wrapProgram "$out/bin/circuit-artist" \
++      "''${gappsWrapperArgs[@]}" \
++      --run "export CA_ASSET_DIR=\''${CA_ASSET_DIR:-"$out/share/circuit-artist/assets"}" \
++      --run 'export CA_DATA_DIR=''${CA_DATA_DIR:-''${XDG_DATA_HOME:-~/.local/share}/circuit-artist}'
++    wrapProgram "$out/bin/circuit-artist-cli" \
++      --set-default CA_ASSET_DIR "$out/share/circuit-artist/assets"
++  '';
++
+   desktopItems = [
+     (makeDesktopItem {
+       name = "circuit-artist";
