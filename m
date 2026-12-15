@@ -1,49 +1,66 @@
 From: "whispers" <vcs@whispers.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] servo: use writableTmpDirAsHomeHook
-Date: Tue, 15 Dec 2026 18:30:49 +0000
-Message-ID: <602897.patch.b43d97920239@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] servo: 0.8.0 -> 0.9.0
+Date: Tue, 15 Dec 2026 18:30:50 +0000
+Message-ID: <602897.patch.f21b475c6e82@nixpkgs.nixlore.dev>
 In-Reply-To: <602897@nixpkgs.nixlore.dev>
 References: <602897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602897/commits/b43d9792023962085de440d6d17b5fb9fd167957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602897/commits/f21b475c6e828643adae5d3a9704e3e1ede67e48
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+blog: https://servo.org/blog/2026/12/11/servo-0.9.0-release/
+changelog: https://github.com/servo/servo/releases/tag/v0.9.0
+diff: https://github.com/servo/servo/releases/tag/v0.9.0
 ---
- pkgs/by-name/se/servo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/se/servo/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-index 3b5cbddc92a5..6cf0d9929c8a 100644
+index 6cf0d9929c8a..bbe77bb6b697 100644
 --- a/pkgs/by-name/se/servo/package.nix
 +++ b/pkgs/by-name/se/servo/package.nix
-@@ -21,6 +21,7 @@
-   taplo,
-   uv,
-   which,
-+  writableTmpDirAsHomeHook,
-   yasm,
+@@ -29,7 +29,6 @@
+   fontconfig,
+   freetype,
+   gst_all_1,
+-  harfbuzz,
+   libGL,
+   libunwind,
+   libxkbcommon,
+@@ -74,13 +73,13 @@ in
  
-   # runtime deps
-@@ -120,10 +121,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '"--target={clang_target}"' '"--target=${stdenv.hostPlatform.config}"'
-   '';
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "servo";
+-  version = "0.8.0";
++  version = "0.9.0";
  
--  # set `HOME` to a temp dir for write access
-   # Fix invalid option errors during linking (https://github.com/mozilla/nixpkgs-mozilla/commit/c72ff151a3e25f14182569679ed4cd22ef352328)
-   preConfigure = ''
--    export HOME=$TMPDIR
-     unset AS
-   '';
+   src = fetchFromGitHub {
+     owner = "servo";
+     repo = "servo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZoYk5aXHuYSxXjeRfqugMeLSP1vcqm/fNqY67wJSWqI=";
++    hash = "sha256-kDjJcAWQqTle/lBoZwNAjg+q1ack1NlJLdwPuUeTucU=";
+     # Breaks reproducibility depending on whether the picked commit
+     # has other ref-names or not, which may change over time, i.e. with
+     # "ref-names: HEAD -> main" as long this commit is the branch HEAD
+@@ -90,7 +89,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     '';
+   };
  
-@@ -144,6 +143,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     taplo
-     uv
-     which
-+    writableTmpDirAsHomeHook
-     yasm
-   ];
+-  cargoHash = "sha256-jkRafwC8BLJ/H9Rx3y0kvocf2MM0oKz6xNhyAdPSBgg=";
++  cargoHash = "sha256-LrtUGdDrO10t2+puY/EiZ687iADXjavKxFQstRNF7RU=";
  
+   postPatch = ''
+     # The mozjs crates all use cbindgen with `cargo metadata` invocations,
+@@ -156,7 +155,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     gst_all_1.gst-plugins-good
+     gst_all_1.gst-plugins-bad
+     gst_all_1.gst-plugins-ugly
+-    harfbuzz
+     libunwind
+     libGL
+     rust-jemalloc-sys
