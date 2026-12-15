@@ -1,34 +1,29 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nmcli-hotspot: init at 0.1.1
-Date: Tue, 15 Dec 2026 13:06:49 +0000
-Message-ID: <602723.rc4929857832@nixpkgs.nixlore.dev>
-In-Reply-To: <602723.patch.6f0f79b35b19@nixpkgs.nixlore.dev>
-References: <602723@nixpkgs.nixlore.dev> <602723.patch.6f0f79b35b19@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {make-tarball.nix,nixos/channel}: group similar files in the tarballs
+Date: Tue, 15 Dec 2026 16:18:14 +0000
+Message-ID: <599530.rc4932721575@nixpkgs.nixlore.dev>
+In-Reply-To: <599530.rc4925823128@nixpkgs.nixlore.dev>
+References: <599530@nixpkgs.nixlore.dev> <599530.rc4925823128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602723#discussion_r4929857832
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599530#discussion_r4932721575
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215130649.wsUcjXByzeqYiWlyPdcInEj_2kFvVuev_Cg05dw4jLw@z>
 
-> diff --git a/pkgs/by-name/nm/nmcli-hotspot/package.nix b/pkgs/by-name/nm/nmcli-hotspot/package.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/top-level/tarball-file-list.py b/pkgs/top-level/tarball-file-list.py
+> @@ -0,0 +1,48 @@
 > [...]
-> +  iw,
-> +  iproute2,
-> +  networkmanager,
-> +  iptables,
-> +  procps,
-> +}:
+> +    return (False, ext, name, path)
 > +
-> +stdenv.mkDerivation (finalAttrs: {
+> +
+> +def main() -> None:
+> +    dirs: list[str] = []
+> +    files: list[str] = []
+> +    for arg in sys.argv[1:]:
+> +        walk(arg, dirs, files)
 
-suggestion: please add `strictDeps = true;` and `__structuredAttrs = true;` to the derivation, see [NPV-164](https://github.com/NixOS/nixpkgs-vet/wiki/NPV-164) and [NPV-166](https://github.com/NixOS/nixpkgs-vet/wiki/NPV-166) for new packages.
+> even with `followlinks=True` ?
 
-```suggestion
-stdenv.mkDerivation (finalAttrs: {
-  strictDeps = true;
-  __structuredAttrs = true;
-```
+You can't set that because then you'd visit the same files twice: once normally and once through the symlink (it may even be an infinite loop, didn't check)
