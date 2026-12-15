@@ -1,15 +1,24 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_rocq-core=5F9=5F2:_9.2.0_=E2=86=92_9.2.1?=
-Date: Tue, 15 Dec 2026 10:53:03 +0000
-Message-ID: <602683.merged.1797331983@nixpkgs.nixlore.dev>
-In-Reply-To: <602683@nixpkgs.nixlore.dev>
-References: <602683@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.11]_rocq-core=5F9=5F2:_9.2.0_?= =?utf-8?q?=E2=86=92_9.2.1?=
+Date: Tue, 15 Dec 2026 10:53:29 +0000
+Message-ID: <602722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602683
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602722
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cafdf3c383cccbbbc7b3fc14cd91b8ffe57c1f9a.
+Bot-based backport to `release-26.11`, triggered by a label in #602683.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602722
+base-commit: 1a164748c5d5451df848db85587cb879247d700a
