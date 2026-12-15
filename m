@@ -1,54 +1,37 @@
-From: "codelif" <codelif@users.noreply.github.com>
+From: "Harsh Sharma" <harsh@codelif.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pawbar: init at 0.2.1
-Date: Tue, 15 Dec 2026 11:22:35 +0000
-Message-ID: <602729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add codelif
+Date: Tue, 15 Dec 2026 11:22:36 +0000
+Message-ID: <602729.patch.af1e099e7166@nixpkgs.nixlore.dev>
+In-Reply-To: <602729@nixpkgs.nixlore.dev>
+References: <602729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602729/commits/af1e099e71666ef082fe9866dc5cb2b7eb48f10b
 X-GitHub-Login: codelif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215112235.FPtTvikbGLkaWdRGdJZjEg-VxBqtSBFFBYtLy3yGulg@z>
 
-Repository link: https://github.com/nekorg/pawbar
-
-pawbar is a status bar made entirely of kitty windows. It uses kitten panel functionality of kitty and hence requires kitty as a hard runtime dependency.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]: yes, commits carry Assisted-By trailers (first time) and I am writing this PR by hand
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602729
-base-commit: 49defeb20ceffa82c0e96a08afde5429b67a9674
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b5c9c5fc406b..ff3f416409b6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5857,6 +5857,13 @@
+     email = "codenil@proton.me";
+     name = "Dan Lock";
+   };
++  codelif = {
++    email = "harsh@codelif.in";
++    name = "Harsh Sharma";
++    github = "codelif";
++    githubId = 68972644;
++    keys = [ { fingerprint = "E676 2761 4BDD A9C0 1076  F211 F558 B2A2 512E 1295"; } ];
++  };
+   CodeLongAndProsper90 = {
+     github = "CodeLongAndProsper90";
+     githubId = 50145141;
