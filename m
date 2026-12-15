@@ -1,195 +1,164 @@
-From: "appsforartists" <appsforartists@users.noreply.github.com>
+From: "Brenton Simpson" <appsforartists@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ronn: update gems (mustache 1.1.1 -> 1.1.3)
-Date: Tue, 15 Dec 2026 15:56:14 +0000
-Message-ID: <602826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ronn: update gems (mustache 1.1.1 -> 1.1.3)
+Date: Tue, 15 Dec 2026 15:56:15 +0000
+Message-ID: <602826.patch.0e087f96fb76@nixpkgs.nixlore.dev>
+In-Reply-To: <602826@nixpkgs.nixlore.dev>
+References: <602826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602826/commits/0e087f96fb764e12067beaa584d82938ca1cff99
 X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The presence of a Gemfile with a CVE can trigger automated security scanners, causing local copies of nixpkgs to alarm.
-
-Bumping to a version that clears the CVE.
-
-Part of #351833
-CVE-2026-130001 (`mustache` 1.1.1 -> 1.1.3)
-
 Assisted-by: Google Gemini 4
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (`./result/bin/ronn --version` -> `ronn v0.10.1 (Ronn-NG)`)
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`. (`nix-build -A ronn.tests.reproducible-html-manpage`)
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
+ pkgs/by-name/ro/ronn/Gemfile.lock | 16 ++++++++--------
+ pkgs/by-name/ro/ronn/gemset.nix   | 24 ++++++++++++------------
+ pkgs/by-name/ro/ronn/package.nix  | 11 +++++++++++
+ 3 files changed, 31 insertions(+), 20 deletions(-)
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `0e087f96fb764e12067beaa584d82938ca1cff99`
-
----
-### `x86_64-linux`
-
-  ⏩ 5 packages marked as broken and skipped:
-
-- local-ai
-- python313Packages.txtai
-- python314Packages.crawl4ai
-- python313Packages.crawl4ai
-- python314Packages.txtai
-
-  ❌ 29 packages failed to build:
-
-- calibre-no-speech
-- calibre
-- aider-chat-with-help
-- aider-chat-full
-- jogger
-- headroom
-- planetblupi
-- open-webui
-- convertx
-- paperless-ngx
-- python313Packages.langchain-huggingface
-- python313Packages.llm-sentence-transformers
-- python313Packages.manifest-ml
-- python313Packages.piper-phonemize
-- python313Packages.sentence-transformers
-- python314Packages.daft
-- python314Packages.langchain-huggingface
-- python314Packages.llama-index-embeddings-huggingface
-- python313Packages.daft
-- python314Packages.manifest-ml
-- python314Packages.piper-phonemize
-- python314Packages.sentence-transformers
-- python314Packages.llm-sentence-transformers
-- python313Packages.llama-index-embeddings-huggingface
-- unbook
-- scap-security-guide
-- zram-generator
-- vectorcode
-- vimPlugins.vectorcode-nvim
-
- All 29 failed builds were triaged and unrelated to ronn: zram-generator (Rust checkPhase host kernel / glibc _dl_get_origin before ronn runs), planetblupi (parallel CMake msgmerge .pot race), python3.{13,14}-piper-phonemize (pre-existing metadata version mismatch), and transitive espeak-ng dependents (sentence-transformers x18, calibre x4, jogger, openscap, ocrmypdf).
-
-  ✅ 80 packages built:
-
-- alttab
-- actionlint
-- arcan
-- arcan-wrapped
-- arcan-all-wrapped
-- asn
-- atinout
-- automirror
-- bash-preexec
-- bats
-- blogc
-- bupstash
-- cached-nix-shell
-- astroid
-- cargo-update
-- cat9-wrapped
-- chatgpt
-- chickenPackages_5.chickenEggs.espeak
-- chickenPackages_6.chickenEggs.espeak
-- cpcfs
-- crypt4gh
-- durden-wrapped
-- dwarfs
-- ekho
-- emacspeak
-- enroot
-- espeak (espeak-ng)
-- espeakup
-- flock
-- focus-stack
-- gearlever
-- geteltorito
-- git-identity
-- google-guest-agent
-- google-guest-configs
-- gruut
-- gruut-ipa (python314Packages.gruut-ipa)
-- ipcalc
-- ipp-usb
-- klavaro
-- kloak
-- linux-router
-- linux-router-without-wifi
-- linux-wifi-hotspot
-- mob
-- ocserv
-- packcc
-- locate-dominating-file
-- phonemizer
-- piper-phonemize
-- piper-tts
-- pipeworld-wrapped
-- prio-wrapped
-- alpaca
-- python313Packages.crypt4gh
-- python313Packages.espeak-phonemizer
-- python313Packages.gruut
-- python313Packages.gruut-ipa
-- python313Packages.misaki
-- python313Packages.phonemizer
-- python314Packages.crypt4gh
-- python314Packages.espeak-phonemizer
-- python314Packages.gruut
-- python314Packages.misaki
-- python314Packages.phonemizer
-- ronn
-- python313Packages.kokoro
-- python314Packages.kokoro
-- roundup
-- sycl-info
-- termimage
-- speechd
-- sbomnix
-- vulnix
-- tts
-- wyoming-piper
-- zerotierone
-- xarcan
-- zmx
-- windmill
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/602826
-base-commit: 5f5d0433c910fa94faba4405701d3313f6ea6277
+diff --git a/pkgs/by-name/ro/ronn/Gemfile.lock b/pkgs/by-name/ro/ronn/Gemfile.lock
+index c0366bb17338..a50ea66b072d 100644
+--- a/pkgs/by-name/ro/ronn/Gemfile.lock
++++ b/pkgs/by-name/ro/ronn/Gemfile.lock
+@@ -1,17 +1,17 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
+-    kramdown (2.4.0)
+-      rexml
++    kramdown (2.6.1)
++      rexml (>= 3.4.4)
+     kramdown-parser-gfm (1.1.0)
+       kramdown (~> 2.0)
+-    mini_portile2 (2.8.5)
+-    mustache (1.1.1)
+-    nokogiri (1.16.0)
++    mini_portile2 (2.8.9)
++    mustache (1.1.3)
++    nokogiri (1.19.7)
+       mini_portile2 (~> 2.8.2)
+       racc (~> 1.4)
+-    racc (1.7.3)
+-    rexml (3.2.6)
++    racc (1.8.1)
++    rexml (3.4.8)
+     ronn-ng (0.10.1)
+       kramdown (~> 2, >= 2.1)
+       kramdown-parser-gfm (~> 1, >= 1.0.1)
+@@ -25,4 +25,4 @@ DEPENDENCIES
+   ronn-ng
+ 
+ BUNDLED WITH
+-   2.5.3
++   2.7.2
+diff --git a/pkgs/by-name/ro/ronn/gemset.nix b/pkgs/by-name/ro/ronn/gemset.nix
+index eb829046e9bc..7a6563275d2c 100644
+--- a/pkgs/by-name/ro/ronn/gemset.nix
++++ b/pkgs/by-name/ro/ronn/gemset.nix
+@@ -5,10 +5,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1ic14hdcqxn821dvzki99zhmcy130yhv5fqfffkcf87asv5mnbmn";
++      sha256 = "0h962hnykygkqfj0bmf1wa8kmk6n81xfgp8qn6n5m1wwnrwk9vzv";
+       type = "gem";
+     };
+-    version = "2.4.0";
++    version = "2.6.1";
+   };
+   kramdown-parser-gfm = {
+     dependencies = [ "kramdown" ];
+@@ -26,20 +26,20 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1kl9c3kdchjabrihdqfmcplk3lq4cw1rr9f378y6q22qwy5dndvs";
++      sha256 = "12f2830x7pq3kj0v8nz0zjvaw02sv01bqs1zwdrc04704kwcgmqc";
+       type = "gem";
+     };
+-    version = "2.8.5";
++    version = "2.8.9";
+   };
+   mustache = {
+     groups = [ "default" ];
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1l0p4wx15mi3wnamfv92ipkia4nsx8qi132c6g51jfdma3fiz2ch";
++      sha256 = "1hlks2kkf3drbjb811cxyfp8f84rn9kjh9icms7idbz42ymgxgbm";
+       type = "gem";
+     };
+-    version = "1.1.1";
++    version = "1.1.3";
+   };
+   nokogiri = {
+     dependencies = [
+@@ -50,30 +50,30 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1l8b0i24h4irivyhwy9xmkjbggw86cxkzkiqdqg0jpcp9qc8h4rl";
++      sha256 = "1f4jz6yhzj7i8gl2zif4pld2plxalkf6pcbp4y3qzcacql3lbsdb";
+       type = "gem";
+     };
+-    version = "1.16.0";
++    version = "1.19.7";
+   };
+   racc = {
+     groups = [ "default" ];
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "01b9662zd2x9bp4rdjfid07h09zxj7kvn7f5fghbqhzc625ap1dp";
++      sha256 = "0byn0c9nkahsl93y9ln5bysq4j31q8xkf2ws42swighxd4lnjzsa";
+       type = "gem";
+     };
+-    version = "1.7.3";
++    version = "1.8.1";
+   };
+   rexml = {
+     groups = [ "default" ];
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "05i8518ay14kjbma550mv0jm8a6di8yp5phzrd8rj44z9qnrlrp0";
++      sha256 = "1vnm59i71nkf1gji0yrnw5f44ky0vw59qf4dr27bdlh391b3b85y";
+       type = "gem";
+     };
+-    version = "3.2.6";
++    version = "3.4.8";
+   };
+   ronn-ng = {
+     dependencies = [
+diff --git a/pkgs/by-name/ro/ronn/package.nix b/pkgs/by-name/ro/ronn/package.nix
+index 86c1660e8bb7..afbade7680ce 100644
+--- a/pkgs/by-name/ro/ronn/package.nix
++++ b/pkgs/by-name/ro/ronn/package.nix
+@@ -3,6 +3,7 @@
+   lib,
+   bundlerEnv,
+   bundlerUpdateScript,
++  defaultGemConfig,
+   makeWrapper,
+   groff,
+   callPackage,
+@@ -11,6 +12,16 @@ let
+   rubyEnv = bundlerEnv {
+     name = "ronn-gems";
+     gemdir = ./.;
++    gemConfig = defaultGemConfig // {
++      ronn-ng = attrs: {
++        # mustache >= 1.1.3 returns an Array from Mustache.template_path
++        dontBuild = false;
++        postPatch = ''
++          substituteInPlace lib/ronn/template.rb \
++            --replace-fail "[Template.template_path]" "Array(Template.template_path)"
++        '';
++      };
++    };
+   };
+ in
+ stdenv.mkDerivation {
