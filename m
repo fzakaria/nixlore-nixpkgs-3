@@ -1,17 +1,15 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiki-go: 1.9.7 -> 1.10.0
-Date: Tue, 15 Dec 2026 13:18:41 +0000
-Message-ID: <602749.r6351833865@nixpkgs.nixlore.dev>
-In-Reply-To: <602749@nixpkgs.nixlore.dev>
-References: <602749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] wlroots_0_20: 0.20.2 -> 0.20.3
+Date: Tue, 15 Dec 2026 13:19:04 +0000
+Message-ID: <602760.merged.1797340744@nixpkgs.nixlore.dev>
+In-Reply-To: <602760@nixpkgs.nixlore.dev>
+References: <602760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602749#pullrequestreview-6351833865
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602760
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: paepckehh <paepckehh@users.noreply.github.com>
+Merged into release-26.11 as 92499890eefc7e645adb40a187371900f98b2e8a.
