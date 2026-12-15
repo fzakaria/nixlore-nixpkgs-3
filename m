@@ -11,9 +11,12 @@ X-GitHub-Login: zacharyarnaise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215185545.tQzCTl04u2gbtGLYQLjpKBed5qpTlx9NOxCyRgi7pEo@z>
 
 Approved.
 
 Tested on my systems and works fine, thanks for the PR!
+
+Also thanks for adding yourself to the maintainers!
 
 Reviewed-by: zacharyarnaise <zacharyarnaise@users.noreply.github.com>
