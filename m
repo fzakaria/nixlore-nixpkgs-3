@@ -1,76 +1,164 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/facter: remove per-interface DHCP configuration
-Date: Tue, 15 Dec 2026 14:55:53 +0000
-Message-ID: <602801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/facter: remove per-interface DHCP configuration
+Date: Tue, 15 Dec 2026 14:55:54 +0000
+Message-ID: <602801.patch.f2c68fe78746@nixpkgs.nixlore.dev>
+In-Reply-To: <602801@nixpkgs.nixlore.dev>
+References: <602801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602801/commits/f2c68fe78746dae99bba8a07ec44e146c6927f58
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Facter networking module sets `networking.interfaces.<name>.useDHCP = lib.mkDefault true` for each network interface in the report. NixOS implements its networking options with scripted networking or systemd-networkd. With the default `networking.useDHCP = true`, both already enable DHCP on Ethernet and Wi-Fi interfaces, so the entries add nothing there. They also cause problems:
+The Facter networking module set networking.interfaces.<name>.useDHCP =
+lib.mkDefault true for each network interface in the report. NixOS
+implements its networking options with scripted networking or
+systemd-networkd. With the default networking.useDHCP = true, both
+already enable DHCP on Ethernet and Wi-Fi interfaces, so the entries
+added nothing there. They also caused problems:
 
-- With systemd-networkd, each entry creates a `40-<name>` network that takes precedence over the generic `99-ethernet-default-dhcp` and `99-wireless-client-dhcp` networks. Wi-Fi therefore loses the route metric of 1025 that makes Ethernet preferred (#495271).
-- NetworkManager and ConnMan set `networking.useDHCP = false`. dhcpcd still starts for every interface whose `useDHCP` is true, so it runs next to them on every detected interface.
-- The module's `networking.useDHCP = lib.mkDefault true` conflicts with the `lib.mkDefault false` that `networking.ifstate` sets, so enabling IfState alongside facter fails evaluation.
-- Like any `networking.interfaces` entry, they add `proxy_arp` and `use_tempaddr` sysctls for each interface. If systemd-sysctl runs before an interface appears, it logs a warning for each of them.
+- With systemd-networkd, their 40-<name> networks took precedence over
+  the generic DHCP networks, so Wi-Fi lost the route metric of 1025 that
+  makes Ethernet preferred.
+- NetworkManager and ConnMan set networking.useDHCP to false, but dhcpcd
+  still started next to them for the detected interfaces.
+- The module's networking.useDHCP = lib.mkDefault true conflicted with
+  the mkDefault false that networking.ifstate sets, so enabling both
+  failed evaluation.
+- Like any networking.interfaces entry, they added per-interface
+  proxy_arp and use_tempaddr sysctls. systemd-sysctl logged a warning
+  for each one when it ran before the interface appeared.
 
-nix-community/nixos-facter-modules@cb2d8603ea added the entries to follow `nixos-generate-config`. From 22.05 to 25.05, that tool set only `networking.useDHCP = lib.mkDefault true` and wrote the per-interface options as comments. Since 25.11 it writes no DHCP settings.
+Remove the networking.interfaces entries and the networking.useDHCP
+default together with hardware.facter.detected.dhcp.{enable,interfaces}.
 
-This PR removes the `networking.interfaces` entries and the `networking.useDHCP` default together with `hardware.facter.detected.dhcp.enable` and `hardware.facter.detected.dhcp.interfaces`. Setting either option now fails evaluation with a pointer to `networking.interfaces.<name>.useDHCP`.
-
-Systems that set `networking.useDHCP = false` but want DHCP on some detected interfaces now have to enable it per interface. Under systemd-networkd, interfaces that are neither Ethernet nor Wi-Fi, such as WWAN modems, need this even with `networking.useDHCP = true`. The release note explains how.
-
-I evaluated a configuration with a facter report listing `enp0s31f6` and `wlan0`:
-
-| Configuration | Before | After |
-| --- | --- | --- |
-| Scripted networking | dhcpcd on all interfaces | dhcpcd on all interfaces |
-| Scripted networking, `useDHCP = false` | dhcpcd on `enp0s31f6` and `wlan0` | no dhcpcd |
-| NetworkManager | dhcpcd on `enp0s31f6` and `wlan0` | no dhcpcd |
-| ConnMan | dhcpcd on `enp0s31f6` and `wlan0` | no dhcpcd |
-| systemd-networkd | `40-enp0s31f6`, `40-wlan0` and the generic `99-*` networks | generic `99-*` networks only |
-| systemd-networkd, `useDHCP = false` | `40-enp0s31f6` and `40-wlan0` | no networks |
-| IfState | evaluation error | evaluates |
+Systems that set networking.useDHCP = false but want DHCP on some
+detected interfaces now have to enable it per interface. Under
+systemd-networkd, interfaces that are neither Ethernet nor Wi-Fi need
+this even with networking.useDHCP = true.
 
 Closes: #495271
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602801
-base-commit: 6a59296c1cf00f803614f5562e958f280d9d1811
+ .../manual/release-notes/rl-2705.section.md   |  2 +
+ nixos/modules/hardware/facter/facter.md       |  2 +-
+ .../hardware/facter/networking/default.nix    | 77 ++++---------------
+ 3 files changed, 19 insertions(+), 62 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index f32619527df7..96bd06d1e205 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -24,6 +24,8 @@
+ 
+ - The `boot.loader.refind` module and the `refind` package have been removed because upstream rEFInd was unmaintained.
+ 
++- `hardware.facter.detected.dhcp.enable` and `hardware.facter.detected.dhcp.interfaces` have been removed. Facter no longer sets `networking.interfaces.<name>.useDHCP` for the interfaces in its report, so DHCP follows [](#opt-networking.useDHCP) as on systems without Facter. If you set `networking.useDHCP = false` but want DHCP on some of those interfaces, set [](#opt-networking.interfaces._name_.useDHCP) to `true` for them. Under systemd-networkd, interfaces that are neither Ethernet nor Wi-Fi, such as WWAN modems, need this even with `networking.useDHCP = true`.
++
+ - `runc` was removed from the default runtime list of `podman`. To keep the previous behavior, set `virtualisation.podman.extraRuntimes = [ pkgs.runc ]`.
+ 
+ - `services.prosody.muc.*.roomDefaultPublic` now defaults to `false` instead of `true` to match the upstream Prosody default (`muc_room_default_public`).
+diff --git a/nixos/modules/hardware/facter/facter.md b/nixos/modules/hardware/facter/facter.md
+index fac440d64970..d42bfdf2e898 100644
+--- a/nixos/modules/hardware/facter/facter.md
++++ b/nixos/modules/hardware/facter/facter.md
+@@ -51,7 +51,7 @@ Based on the hardware report, NixOS Facter automatically configures:
+ - **Boot**: Configures UEFI support and loads initrd modules for storage controllers, disks, and input devices
+ - **Virtualization**: Detects VMs (QEMU/KVM, VirtualBox, Hyper-V, Parallels) and enables appropriate guest support
+ - **Graphics**: Enables [](#opt-hardware.graphics.enable) and loads GPU kernel modules
+-- **Networking**: Configures DHCP on detected interfaces and enables WiFi firmware
++- **Networking**: Enables WiFi firmware
+ - **Bluetooth**: Enables [](#opt-hardware.bluetooth.enable) when hardware is detected
+ - **Fingerprint**: Enables [](#opt-services.fprintd.enable) for supported readers
+ - **Cameras**: Enables [](#opt-hardware.ipu6.enable) for Intel IPU6 webcams
+diff --git a/nixos/modules/hardware/facter/networking/default.nix b/nixos/modules/hardware/facter/networking/default.nix
+index 1ad1229cb44e..e67e7b868ebf 100644
+--- a/nixos/modules/hardware/facter/networking/default.nix
++++ b/nixos/modules/hardware/facter/networking/default.nix
+@@ -1,69 +1,24 @@
+-{ config, lib, ... }:
++{ lib, ... }:
+ let
+-  # Filter network interfaces from facter report to only those suitable for DHCP
+-  physicalInterfaces = lib.filter (
+-    iface:
+-    # Only include network interfaces suitable for DHCP:
+-    # - Ethernet (most common)
+-    # - WLAN (WiFi)
+-    # - USB-Link (USB network adapters, tethering)
+-    # - Network Interface (generic/unknown type)
+-    # This implicitly excludes: Loopback, mainframe-specific interfaces (CTC, IUCV, HSI, ESCON)
+-    # See: https://github.com/numtide/hwinfo/blob/ea251a74b88dcd53aebdd381194ab43d10fbbd79/src/ids/src/class#L817-L874
+-    let
+-      validTypes = [
+-        "Ethernet"
+-        "WLAN"
+-        "USB-Link"
+-        "Network Interface"
+-      ];
+-    in
+-    lib.elem (iface.sub_class.name or "") validTypes
+-  ) (config.hardware.facter.report.hardware.network_interface or [ ]);
+-
+-  # Extract interface names from unix_device_names
+-  detectedInterfaceNames = lib.concatMap (iface: iface.unix_device_names or [ ]) physicalInterfaces;
+-
+-  # Get the interface names from the configuration (which defaults to detectedInterfaceNames)
+-  interfaceNames = config.hardware.facter.detected.dhcp.interfaces;
+-
+-  # Generate per-interface DHCP config
+-  perInterfaceConfig = lib.listToAttrs (
+-    lib.map (name: {
+-      inherit name;
+-      value = {
+-        useDHCP = lib.mkDefault true;
+-      };
+-    }) interfaceNames
+-  );
++  removalReason = "Facter no longer sets `networking.interfaces.<name>.useDHCP` for the interfaces in its report, so DHCP follows `networking.useDHCP` as on systems without Facter. To enable DHCP on specific interfaces, set `networking.interfaces.<name>.useDHCP` to `true`.";
+ in
+ {
+   imports = [
+     ./initrd.nix
+     ./intel.nix
++    (lib.mkRemovedOptionModule [
++      "hardware"
++      "facter"
++      "detected"
++      "dhcp"
++      "enable"
++    ] removalReason)
++    (lib.mkRemovedOptionModule [
++      "hardware"
++      "facter"
++      "detected"
++      "dhcp"
++      "interfaces"
++    ] removalReason)
+   ];
+-
+-  options.hardware.facter.detected.dhcp = {
+-    enable = lib.mkEnableOption "Facter dhcp module" // {
+-      default = builtins.length config.hardware.facter.report.hardware.network_interface or [ ] > 0;
+-      defaultText = "hardware dependent";
+-    };
+-
+-    interfaces = lib.mkOption {
+-      type = lib.types.listOf lib.types.str;
+-      default = detectedInterfaceNames;
+-      defaultText = lib.literalExpression "automatically detected from facter report";
+-      description = "List of network interface names to configure with DHCP. Defaults to auto-detected physical interfaces.";
+-      example = [
+-        "eth0"
+-        "wlan0"
+-      ];
+-    };
+-  };
+-  config = lib.mkIf (config.hardware.facter.enable && config.hardware.facter.detected.dhcp.enable) {
+-    networking.useDHCP = lib.mkDefault true;
+-
+-    # Per-interface DHCP configuration
+-    networking.interfaces = perInterfaceConfig;
+-  };
+ }
