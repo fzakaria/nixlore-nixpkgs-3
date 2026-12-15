@@ -1,27 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hensoko" <hensoko@gssws.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/77] Nixos/system: make tmpfiles generation backend switchable; Nixos/system: added tmpfiles generator seedfiles; nixos/tests: tmpfiles switchable behaviour test; seedfiles: added passthru tests to verify tmpfiles generation behaviour
-Date: Mon, 07 Dec 2026 13:31:47 +0000
-Message-ID: <598753.r6222144788@nixpkgs.nixlore.dev>
-In-Reply-To: <598753@nixpkgs.nixlore.dev>
-References: <598753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.solixble: init at 3.9.0
+Date: Tue, 15 Dec 2026 20:23:10 +0000
+Message-ID: <602938.patch.b5e837112a7c@nixpkgs.nixlore.dev>
+In-Reply-To: <602938@nixpkgs.nixlore.dev>
+References: <602938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753#pullrequestreview-6222144788
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602938/commits/b5e837112a7cbeecbff77c9de33043a400b74cc3
+X-GitHub-Login: hensoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207133147.D3wPEJjKEEyA2QDdp-H_DMaFwEF4hfYE2ybfeXoZFs4@z>
 
-Thanks for contributing to the documentation.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+---
+[nixlore: this commit changes 56328 files, too many to show as a patch.]
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+The whole patch: https://github.com/NixOS/nixpkgs/commit/b5e837112a7cbeecbff77c9de33043a400b74cc3.patch
