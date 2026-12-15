@@ -1,24 +1,26 @@
 From: "sebsgent" <sebsgent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clightning: 26.06.10 -> 26.12
-Date: Tue, 15 Dec 2026 16:24:49 +0000
-Message-ID: <602840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.11] clightning: 26.06.10 -> 26.06.11
+Date: Tue, 15 Dec 2026 16:24:52 +0000
+Message-ID: <602841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602841
 X-GitHub-Login: sebsgent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215162449.QdODCnzSBt6Plc2kRUpop-PBi8KpNHb7W6JTAFcq2O4@z>
+Message-ID: <20261215162452.4KonRe8PD2ExjbYar-YHr004rr7FRdRAPG4NAKdiRsE@z>
 
-https://github.com/ElementsProject/lightning/releases/tag/v26.12
-https://github.com/ElementsProject/lightning/blob/v26.12/CHANGELOG.md
+https://github.com/ElementsProject/lightning/releases/tag/v26.06.11
+https://github.com/ElementsProject/lightning/blob/v26.06.11/CHANGELOG.md
 
 Upstream (v26.06.11 release notes):
 > This 26.06.11 point release includes fixes for vulnerabilities responsibly reported by a number of sources, alongside a set of bug fixes. It ships together with v26.12 and carries the same security fixes, so users who stay on the 26.06 line are covered without upgrading to 26.12.
 
-Stable: #602841
-
+Commit trailer:
+```
+Not-cherry-picked-because: master moves to the 26.12 major release instead (#602840); 26.06.11 is the upstream security release for the 26.06 line
+```
 AI disclosure: prepared with Claude Code (Claude Opus 5.5); see `Assisted-by:` trailer.
 
 ## Things done
@@ -56,5 +58,5 @@ AI disclosure: prepared with Claude Code (Claude Opus 5.5); see `Assisted-by:` t
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602840
-base-commit: 3ba1df09c35a9a2285a30e47159f1af1a828f59b
+GitHub: https://github.com/NixOS/nixpkgs/pull/602841
+base-commit: 50228e699fc7185bab0ad2daa6e7ec00156d0e7a
