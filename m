@@ -1,58 +1,37 @@
-From: "appsforartists" <appsforartists@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docuseal: 3.2.0 -> 3.4.3
-Date: Tue, 15 Dec 2026 05:59:14 +0000
-Message-ID: <602644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] texlyre: 0.14.1 -> 0.15.0
+Date: Tue, 15 Dec 2026 21:54:18 +0000
+Message-ID: <602963.c7751094739@nixpkgs.nixlore.dev>
+In-Reply-To: <602963@nixpkgs.nixlore.dev>
+References: <602963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602644
-X-GitHub-Login: appsforartists
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602963#issuecomment-7751094739
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215055914.FEKplop18Es9dxjzcHHBQZmD04-FkxpJNpcI8NdyuAk@z>
 
-The presence of a Gemfile with a CVE can trigger automated security scanners, causing local copies of nixpkgs to alarm.
+## :white_check_mark: `nixpkgs-review` result
 
-Bumping to a version that clears the CVE.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f69e9dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/f69e9dd3a835f490ecfe1c2a41b936d5c637113c))
 
-CVE-2026-126186 / GHSA-v924-7rp8-4mxh (`activestorage` 8.1.3.1 -> 8.1.4.1)
+Command: `nixpkgs-review pr 602963`
+Commit: [`ccfcd48ee4a19413616a3c9b437c71d7455aa8d1`](https://github.com/NixOS/nixpkgs/commit/ccfcd48ee4a19413616a3c9b437c71d7455aa8d1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ccfcd48ee4a19413616a3c9b437c71d7455aa8d1..pull/602963/head))
+Merge: [`3e888a4228fb62463180ce9a063314d17746f412`](https://github.com/NixOS/nixpkgs/commit/3e888a4228fb62463180ce9a063314d17746f412)
 
-Assisted-by: Google Gemini 4
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (`bin/rails runner` eager-load + `Pdfium` load + live `bin/rails server` `GET /setup` returning DocuSeal setup page)
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/49656197178/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602644
-base-commit: a7c2154d870124554730f7aa94ae4ffe0cd0a0a3
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- texlyre
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- texlyre
