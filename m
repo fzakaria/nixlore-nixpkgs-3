@@ -1,35 +1,35 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] app-manager: init at 4.0.2
-Date: Tue, 15 Dec 2026 16:01:17 +0000
-Message-ID: <594228.c7741157238@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 16:45:55 +0000
+Message-ID: <594228.c7742504291@nixpkgs.nixlore.dev>
 In-Reply-To: <594228@nixpkgs.nixlore.dev>
 References: <594228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594228#issuecomment-7741157238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594228#issuecomment-7742504291
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215160117.GPZiNsrasYs6p9EPzirF9VysaqUcwSE7K5e4ryvgS7g@z>
+Message-ID: <20261215164555.7v8QLjCbbk_FM2K0bTmksEAXBgCOOiOkeMdS4VNtX4s@z>
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
 Command: `nixpkgs-review pr 594228 --tests`
-Commit: [`aeb7add9dc33abc60d291109035d24cc7da7e50f`](https://github.com/NixOS/nixpkgs/commit/aeb7add9dc33abc60d291109035d24cc7da7e50f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aeb7add9dc33abc60d291109035d24cc7da7e50f..pull/594228/head))
-Merge: [`9e8406a4ffa747a0755c5076e8344b085dda51a3`](https://github.com/NixOS/nixpkgs/commit/9e8406a4ffa747a0755c5076e8344b085dda51a3)
+Commit: [`bc1d1626664b169104f8e671edfa46fc48b2e1d1`](https://github.com/NixOS/nixpkgs/commit/bc1d1626664b169104f8e671edfa46fc48b2e1d1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bc1d1626664b169104f8e671edfa46fc48b2e1d1..pull/594228/head))
+Merge: [`f89babbab4ec826effddc83767422a8ea704c4ab`](https://github.com/NixOS/nixpkgs/commit/f89babbab4ec826effddc83767422a8ea704c4ab)
 
 Triggered by @MuntasirSZN (161931072)
-Logs: https://github.com/MuntasirSZN/nixpkgs-review-gha/actions/runs/49580846468/attempts/1
+Logs: https://github.com/MuntasirSZN/nixpkgs-review-gha/actions/runs/49592019602/attempts/1
 
 ---
 ### `x86_64-linux`
 :white_check_mark: 3 packages built:
 
-- zsync-rs
 - appimage-thumbnailer
+- zsync-rs
 - app-manager
 
 ---
@@ -39,13 +39,3 @@ Logs: https://github.com/MuntasirSZN/nixpkgs-review-gha/actions/runs/49580846468
 - appimage-thumbnailer
 - zsync-rs
 - app-manager
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- zsync-rs
