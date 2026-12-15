@@ -1,17 +1,15 @@
-From: "Amronos" <Amronos@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.colcon: modernizing, enabled now working tests, added changelog; python3Packages.colcon-argcomplete: modernizing, enabled now working tests, added changelog
-Date: Tue, 15 Dec 2026 14:23:17 +0000
-Message-ID: <600364.r6352962912@nixpkgs.nixlore.dev>
-In-Reply-To: <600364@nixpkgs.nixlore.dev>
-References: <600364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openal: 1.24.3 -> 1.25.2
+Date: Tue, 15 Dec 2026 14:23:37 +0000
+Message-ID: <474739.closed.1797344617@nixpkgs.nixlore.dev>
+In-Reply-To: <474739@nixpkgs.nixlore.dev>
+References: <474739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600364#pullrequestreview-6352962912
-X-GitHub-Login: Amronos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474739
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Amronos <Amronos@users.noreply.github.com>
+Closed without merging.
