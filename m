@@ -1,24 +1,60 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.lightgbm: fix package imports
-Date: Tue, 15 Dec 2026 16:19:32 +0000
-Message-ID: <602836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.lightgbm: fix package imports
+Date: Tue, 15 Dec 2026 16:19:33 +0000
+Message-ID: <602836.patch.ebbaca91cb57@nixpkgs.nixlore.dev>
+In-Reply-To: <602836@nixpkgs.nixlore.dev>
+References: <602836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602836/commits/ebbaca91cb573d29eb03e04163b427f91e95bbc0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #602360.
+In https://github.com/NixOS/nixpkgs/pull/564546 we switched to using
+lightgbm.src for sources instead of the pypi sdist, but forgot to also
+move the python sources into the right place for them to be picked up.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Also move them into place, and extend pythonImportsCheck to try
+importing lightgbm.basic, to serve as a regression test.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Fixes #601368
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7f129496609ed9405df595271e291426ed858310)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602836
-base-commit: 50228e699fc7185bab0ad2daa6e7ec00156d0e7a
+ pkgs/development/python-modules/lightgbm/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/lightgbm/default.nix b/pkgs/development/python-modules/lightgbm/default.nix
+index cac358823843..faa68c2c07f1 100644
+--- a/pkgs/development/python-modules/lightgbm/default.nix
++++ b/pkgs/development/python-modules/lightgbm/default.nix
+@@ -54,10 +54,13 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+     ;
+   pyproject = true;
+ 
+-  # These need to be in the root for the build to work.
+-  # The tarballs on PyPi are structured the same.
++  # These need to be in the root for the build to work,
++  # and the python sources to be present in the output.
+   postUnpack = ''
+     mv source/python-package/{pyproject.toml,README.rst} source/
++    mv source/python-package/lightgbm source/
++    mv source/VERSION.txt source/lightgbm/
++    rm source/.gitignore
+   '';
+ 
+   build-system = [
+@@ -126,7 +129,10 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+     scikit-learn = [ scikit-learn ];
+   };
+ 
+-  pythonImportsCheck = [ "lightgbm" ];
++  pythonImportsCheck = [
++    "lightgbm"
++    "lightgbm.basic"
++  ];
+ 
+   meta = {
+     description = "Fast, distributed, high performance gradient boosting (GBDT, GBRT, GBM or MART) framework";
