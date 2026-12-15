@@ -1,27 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/wezterm: init
-Date: Wed, 09 Dec 2026 10:54:33 +0000
-Message-ID: <599780.r6258792634@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 12:58:35 +0000
+Message-ID: <599780.r6351488149@nixpkgs.nixlore.dev>
 In-Reply-To: <599780@nixpkgs.nixlore.dev>
 References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#pullrequestreview-6258792634
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#pullrequestreview-6351488149
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209105433.kJdWB5GiXV3epqV66fVR_rdjzua10YDLnRKaskUFl6c@z>
+Message-ID: <20261215125835.xHdbGf4nx4UkxL0eb6QU7KKT_kprZBcBrvNAvcq3fL8@z>
 
-Thanks for contributing to the documentation.
+Changes requested.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+suggestion(blocking): first commit 8af9b90 says 'nixos/wetzterm: init', should be 'nixos/wezterm: init'
