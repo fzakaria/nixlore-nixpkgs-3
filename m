@@ -1,15 +1,15 @@
 From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] localsend: 1.19.0 -> 1.19.1
-Date: Mon, 14 Dec 2026 18:34:24 +0000
-Message-ID: <602422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] limusic: init at 1.5.0
+Date: Tue, 15 Dec 2026 17:12:20 +0000
+Message-ID: <602861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602861
 X-GitHub-Login: sachin-sankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214183424.f5e-WnaotHsNBz__MO4_SVSX0srSfegjcjadbsBSIng@z>
+Message-ID: <20261215171220.wAPDEeT3rdZMhOp3EqKct33b3JXBrNpN0GLegkgSRNQ@z>
 
 ## Things done
 
@@ -21,7 +21,7 @@ Message-ID: <20261214183424.f5e-WnaotHsNBz__MO4_SVSX0srSfegjcjadbsBSIng@z>
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -46,5 +46,5 @@ Message-ID: <20261214183424.f5e-WnaotHsNBz__MO4_SVSX0srSfegjcjadbsBSIng@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602422
-base-commit: da7a4d3b2a32465ec6f76b61a6a2f6df30fcd616
+GitHub: https://github.com/NixOS/nixpkgs/pull/602861
+base-commit: 07abb17d9114847c449ff761dabdbafc8623059a
