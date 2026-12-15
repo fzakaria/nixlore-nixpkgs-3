@@ -1,15 +1,19 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightpanda: init at 1.0.8
-Date: Tue, 15 Dec 2026 06:39:06 +0000
-Message-ID: <602651.patch.9e55cfa49ef8@nixpkgs.nixlore.dev>
-In-Reply-To: <602651@nixpkgs.nixlore.dev>
-References: <602651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvmPackages.graalvm-ce-musl: limit platforms to linux x86_64
+Date: Tue, 15 Dec 2026 06:49:06 +0000
+Message-ID: <600616.r6345953539@nixpkgs.nixlore.dev>
+In-Reply-To: <600616@nixpkgs.nixlore.dev>
+References: <600616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602651/commits/9e55cfa49ef8977b174d6d75edf62e576bd09586
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600616#pullrequestreview-6345953539
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9e55cfa49ef8977b174d6d75edf62e576bd09586 is not available, so this message has no patch.]
+Approved.
+
+Consistent with https://www.graalvm.org/22.0/reference-manual/native-image/ARM64/
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
