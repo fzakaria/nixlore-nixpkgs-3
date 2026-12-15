@@ -1,19 +1,22 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "brudel" <brudel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anko: fix reproducibility, enable structuredAttrs
-Date: Mon, 21 Dec 2026 19:49:45 +0000
-Message-ID: <582289.r6447417803@nixpkgs.nixlore.dev>
-In-Reply-To: <582289@nixpkgs.nixlore.dev>
-References: <582289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-desktop: init at 19.39161.4
+Date: Tue, 15 Dec 2026 19:12:11 +0000
+Message-ID: <587988.c7746705515@nixpkgs.nixlore.dev>
+In-Reply-To: <587988@nixpkgs.nixlore.dev>
+References: <587988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582289#pullrequestreview-6447417803
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#issuecomment-7746705515
+X-GitHub-Login: brudel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215191211.KM6kpgEprRjwhnx6Ncsi2w1f0hzgC-OryJWgBeeu66A@z>
 
-Approved.
+> My only question is: is it worth it ?
 
-Approved automatically following the successful run of `nixpkgs-review`.
+@Djabx, not sure actually, I'm kinda new contributing to nixpkgs. I just thought that bringing software for the official repo would be a good goal to make it more easily found and more trustful for the users, on the premise that the less exceptions the better.
 
-Reviewed-by: sheeeng <sheeeng@users.noreply.github.com>
+Also, more review can be useful and forces following more strictly the nix way. Numtide package uses fhs and runs Claude Code inside bubblewrap what causes some issues, while this packaging overrides hardcoded paths needing neither of those.
+
+And it has required little maintenance since I packaged, apart from the automated bumps.
