@@ -1,32 +1,54 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Jonas Rembser" <jonas.rembser@cern.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docuseal: update gems (rails 8.1.3.1 -> 8.1.4.1)
+Subject: [PATCH 1/1] root: 6.42.00 -> 6.42.02
 Date: Tue, 15 Dec 2026 22:56:55 +0000
-Message-ID: <602644.c7752617937@nixpkgs.nixlore.dev>
-In-Reply-To: <602644@nixpkgs.nixlore.dev>
-References: <602644@nixpkgs.nixlore.dev>
+Message-ID: <602988.patch.bfc342b4e62e@nixpkgs.nixlore.dev>
+In-Reply-To: <602988@nixpkgs.nixlore.dev>
+References: <602988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602644#issuecomment-7752617937
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602988/commits/bfc342b4e62e5af3a55c43f07fc70ae26611aa66
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 602644 --tests`
-Commit: `c5d69b86cb115d183f72e089dc053df25be6f0d8`
-
+Update ROOT, and also set the C++ standard to C++20 explicitly. That's
+because of ROOT also being a C++ interpreter, and downstream project
+that use the interpreter need to use a consistent C++ version. And right
+now, because ROOT takes the default C++ version of the compiler, the
+ROOT C++ version is inconsistent between Linux and Nix Darwin (C++20 vs.
+C++17), which makes things unnecessarily complicated.
 ---
-### `x86_64-linux`
+ pkgs/by-name/ro/root/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-  ✅ 2 tests built:
-
-- docuseal.tests.docuseal-psql
-- docuseal.tests.docuseal-sqlite
-
-  ✅ 1 package built:
-
-- docuseal
+diff --git a/pkgs/by-name/ro/root/package.nix b/pkgs/by-name/ro/root/package.nix
+index ffb111267fe9..fef6f9c372fa 100644
+--- a/pkgs/by-name/ro/root/package.nix
++++ b/pkgs/by-name/ro/root/package.nix
+@@ -58,7 +58,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "root";
+-  version = "6.42.00";
++  version = "6.42.02";
+ 
+   passthru = {
+     tests = import ./tests { inherit callPackage; } // {
+@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://root.cern.ch/download/root_v${finalAttrs.version}.source.tar.gz";
+-    hash = "sha256-lkmtFtV3O9BRmetePMoVgIR6MMlZ4+aMNxe0ccFUxLI=";
++    hash = "sha256-hNUEGUpg4SYe8miiit4DuHuiVJJpW3gfkaOi9e8VIr0=";
+   };
+ 
+   # Hashes are checked at ROOT build time, so wrong downloads will not be silently accepted
+@@ -182,6 +182,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   cmakeFlags = [
++    "-DCMAKE_CXX_STANDARD=20"
+     "-DClang_DIR=${finalAttrs.clang}/lib/cmake/clang"
+     "-Dbuiltin_clang=OFF"
+     "-Dbuiltin_llvm=OFF"
