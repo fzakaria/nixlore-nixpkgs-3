@@ -1,15 +1,19 @@
-From: "rebizzz" <rebizzz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pake: init at 3.17.2
-Date: Tue, 15 Dec 2026 09:44:50 +0000
-Message-ID: <568899.closed.1797327890@nixpkgs.nixlore.dev>
-In-Reply-To: <568899@nixpkgs.nixlore.dev>
-References: <568899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiowebostv: 2.0.1 -> 2.0.3
+Date: Tue, 15 Dec 2026 09:45:05 +0000
+Message-ID: <602270.r6348267638@nixpkgs.nixlore.dev>
+In-Reply-To: <602270@nixpkgs.nixlore.dev>
+References: <602270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568899
-X-GitHub-Login: rebizzz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602270#pullrequestreview-6348267638
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
