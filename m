@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchcodec: fix tests with FFmpeg 9.1
-Date: Tue, 15 Dec 2026 16:26:06 +0000
-Message-ID: <602589.closed.1797351966@nixpkgs.nixlore.dev>
-In-Reply-To: <602589@nixpkgs.nixlore.dev>
-References: <602589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octodns-providers.bind: Fix TLSA record fixture
+Date: Tue, 15 Dec 2026 16:26:22 +0000
+Message-ID: <601192.merged.1797351982@nixpkgs.nixlore.dev>
+In-Reply-To: <601192@nixpkgs.nixlore.dev>
+References: <601192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602589
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601192
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 8951be14c771aa1bb4e272037eec24e5a1fdb4ec.
