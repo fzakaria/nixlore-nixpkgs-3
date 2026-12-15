@@ -1,15 +1,31 @@
-From: "kaezrr" <kaezrr@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ytm-rs: init at 0-unstable-2026-12-07
-Date: Sun, 13 Dec 2026 09:15:46 +0000
-Message-ID: <598827.c7669590973@nixpkgs.nixlore.dev>
-In-Reply-To: <598827@nixpkgs.nixlore.dev>
-References: <598827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-discovery: skip failing test on darwin
+Date: Tue, 15 Dec 2026 00:05:06 +0000
+Message-ID: <602444.rc4922210497@nixpkgs.nixlore.dev>
+In-Reply-To: <602444.patch.52bdb634e61f@nixpkgs.nixlore.dev>
+References: <602444@nixpkgs.nixlore.dev> <602444.patch.52bdb634e61f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598827#issuecomment-7669590973
-X-GitHub-Login: kaezrr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602444#discussion_r4922210497
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FireBall82 the ytm-rs repo already provides a [package.nix](https://github.com/grapedjuice/ytm-rs/blob/main/linux/package.nix) why not use that? Also the project has a GPL 3.0 license, not MIT license and their own website would be a better homepage url.
+> diff --git a/pkgs/development/python-modules/python-discovery/default.nix b/pkgs/development/python-modules/python-discovery/default.nix
+> @@ -49,6 +50,11 @@ buildPythonPackage (finalAttrs: {
+>      vermin
+>    ];
+>  
+> +  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+> +    # PermissionError: [Errno 13] Permission denied
+> +    "test_shim_unsearchable_directory_is_skipped"
+> +  ];
+
+It would have been nice to avoid all of those rebuilds on Linux.
+```suggestion
+  disabledTests = if stdenv.hostPlatform.isDarwin then [
+    # PermissionError: [Errno 13] Permission denied
+    "test_shim_unsearchable_directory_is_skipped"
+  ] else null;
+```
