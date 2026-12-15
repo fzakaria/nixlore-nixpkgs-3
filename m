@@ -1,34 +1,15 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lume: init at 0.11.0
-Date: Tue, 15 Dec 2026 13:03:06 +0000
-Message-ID: <602366.rc4929809602@nixpkgs.nixlore.dev>
-In-Reply-To: <602366.patch.793c14be6230@nixpkgs.nixlore.dev>
-References: <602366@nixpkgs.nixlore.dev> <602366.patch.793c14be6230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjfx*: enable strictDeps and structuredAttrs for all versions
+Date: Tue, 15 Dec 2026 13:31:05 +0000
+Message-ID: <597569.c7736644452@nixpkgs.nixlore.dev>
+In-Reply-To: <597569@nixpkgs.nixlore.dev>
+References: <597569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602366#discussion_r4929809602
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597569#issuecomment-7736644452
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215130306.7LQojWHjqPQPDMAlLIJFpSOdUtlByMZbfgkgmLOZigc@z>
 
-> diff --git a/pkgs/by-name/lu/lume/package.nix b/pkgs/by-name/lu/lume/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  lib,
-> +  stdenvNoCC,
-> +  fetchurl,
-> +  makeWrapper,
-> +  nix-update-script,
-> +}:
-> +
-> +stdenvNoCC.mkDerivation (finalAttrs: {
-
-suggestion: please add `strictDeps = true;` and `__structuredAttrs = true;` to the derivation, see [NPV-164](https://github.com/NixOS/nixpkgs-vet/wiki/NPV-164) and [NPV-166](https://github.com/NixOS/nixpkgs-vet/wiki/NPV-166) for new packages.
-
-```suggestion
-stdenvNoCC.mkDerivation (finalAttrs: {
-  strictDeps = true;
-  __structuredAttrs = true;
-```
+I'm seeing the same failure on master, so that oughtn't be a blocker.
