@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 159.0.8154.58 -> 159.0.8154.107
-Date: Tue, 15 Dec 2026 23:45:12 +0000
-Message-ID: <602989.merged.1797378312@nixpkgs.nixlore.dev>
-In-Reply-To: <602989@nixpkgs.nixlore.dev>
-References: <602989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-initrd: make less optional
+Date: Tue, 15 Dec 2026 23:45:54 +0000
+Message-ID: <599996.merged.1797378354@nixpkgs.nixlore.dev>
+In-Reply-To: <599996@nixpkgs.nixlore.dev>
+References: <599996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602989
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599996
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 1051872b4cda28b0bc81284b1811076b37ef45e0.
+Merged into master as 46481044e2bdde8602f1f59ff4aa653c87e84afd.
