@@ -1,32 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ocrmypdf: 17.14.2 -> 17.15.1
-Date: Tue, 15 Dec 2026 00:58:38 +0000
-Message-ID: <602577.c7719349628@nixpkgs.nixlore.dev>
-In-Reply-To: <602577@nixpkgs.nixlore.dev>
-References: <602577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-26.05] krb5: 1.22.2 -> 1.22.3
+Date: Tue, 15 Dec 2026 01:00:15 +0000
+Message-ID: <588691.merged.1797296415@nixpkgs.nixlore.dev>
+In-Reply-To: <588691@nixpkgs.nixlore.dev>
+References: <588691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602577#issuecomment-7719349628
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588691
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 602577`
-Commit: `4a0fd66bf3bb49ed6b0dba7841ca6653ebaf54c9`
-
----
-### `x86_64-linux`
-
-  ❌ 2 packages failed to build:
-
-- scantpaper
-- paperless-ngx
-
-  ✅ 1 package built:
-
-- ocrmypdf (python314Packages.ocrmypdf)
+Merged into staging-26.05 as 98dd403bf63a73135f71d1ace12af52458f358dd.
