@@ -1,78 +1,54 @@
-From: "varchargvg" <varunsaighanta@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nmcli-hotspot: init at 0.1.4
-Date: Tue, 15 Dec 2026 21:10:03 +0000
-Message-ID: <602957.patch.dbfca544976e@nixpkgs.nixlore.dev>
-In-Reply-To: <602957@nixpkgs.nixlore.dev>
-References: <602957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rusty-teams: init at 0.10.0
+Date: Tue, 15 Dec 2026 09:07:23 +0000
+Message-ID: <602699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602957/commits/dbfca544976e8f4b652d41c3ca46954bd2c396f2
-X-GitHub-Login: varchargvg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602699
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215090723.zMAFX4MxXDNR3d9eu01AqzqWRL9Qoa6mbIfXV7RTS6U@z>
+
+Got it working successfully!
+
+https://github.com/user-attachments/assets/cd80da46-1aad-4378-8a8f-a9fb5f383d34
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/nm/nmcli-hotspot/package.nix | 53 +++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/nm/nmcli-hotspot/package.nix
-
-diff --git a/pkgs/by-name/nm/nmcli-hotspot/package.nix b/pkgs/by-name/nm/nmcli-hotspot/package.nix
-new file mode 100644
-index 000000000000..34637ee96b6e
---- /dev/null
-+++ b/pkgs/by-name/nm/nmcli-hotspot/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  versionCheckHook,
-+  iw,
-+  iproute2,
-+  networkmanager,
-+  iptables,
-+  procps,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "nmcli-hotspot";
-+  version = "0.1.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "varchargvg";
-+    repo = "nmcli-hotspot";
-+    tag = finalAttrs.version;
-+    hash = "sha256-T+81GeJCd6m+rt2OO8XVW9wWVPlTHISNfLdS9r+i3zo=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/nmcli-hotspot \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          iw
-+          iproute2
-+          networkmanager
-+          iptables
-+          procps
-+        ]
-+      }
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  meta = {
-+    description = "NetworkManager-native virtual Wi-Fi AP manager for single-card hotspot sharing";
-+    homepage = "https://github.com/varchargvg/nmcli-hotspot";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ varchargvg ];
-+    mainProgram = "nmcli-hotspot";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/602699
+base-commit: 6206beac1651aa69ff1aa14af568d46ae38c9a5b
