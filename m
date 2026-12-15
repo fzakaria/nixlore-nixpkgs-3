@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] static-web-server: 2.44.2 -> 2.44.4
-Date: Tue, 15 Dec 2026 08:02:07 +0000
-Message-ID: <602676.patch.ced8e97e8ff0@nixpkgs.nixlore.dev>
-In-Reply-To: <602676@nixpkgs.nixlore.dev>
-References: <602676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] greenlight: 3.8.2.4 -> 3.9.3
+Date: Tue, 15 Dec 2026 08:02:32 +0000
+Message-ID: <602648.c7727973253@nixpkgs.nixlore.dev>
+In-Reply-To: <602648@nixpkgs.nixlore.dev>
+References: <602648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602676/commits/ced8e97e8ff0aa9231b5d63e381dc298125792b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602648#issuecomment-7727973253
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/static-web-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/static-web-server/package.nix b/pkgs/by-name/st/static-web-server/package.nix
-index 9c1ff9afbfed..5cb767c77bd3 100644
---- a/pkgs/by-name/st/static-web-server/package.nix
-+++ b/pkgs/by-name/st/static-web-server/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "static-web-server";
--  version = "2.44.2";
-+  version = "2.44.4";
- 
-   src = fetchFromGitHub {
-     owner = "static-web-server";
-     repo = "static-web-server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jCIYDYB/6Kc+kksArEcHi3WmknqMiN7SRrdXlYQVewY=";
-+    hash = "sha256-R8XTmbsYF11JGoIOOp575hy0J/mD/1Ou5eYLSyVfcL0=";
-   };
- 
--  cargoHash = "sha256-+JRqpgNk53aITS1hEMnmSIet1Lga3rUBK5IQbAyuNZg=";
-+  cargoHash = "sha256-Inu6B415lHVfzv7pW3bfRSx3QXJoKnZ7HWpXXPrCS5o=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 602648 --tests`
+Commit: `41156607e4ef38627e7b496d133f5b29d4d5b6e6`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- greenlight.tests.greenlight
+
+  ✅ 1 package built:
+
+- greenlight
