@@ -1,37 +1,43 @@
-From: "Harsh Sharma" <harsh@codelif.in>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add codelif
+Subject: [PATCH 1/1] libinput: 1.32.0 -> 1.33.0
 Date: Tue, 15 Dec 2026 11:22:36 +0000
-Message-ID: <602729.patch.1aad2d07c459@nixpkgs.nixlore.dev>
-In-Reply-To: <602729@nixpkgs.nixlore.dev>
-References: <602729@nixpkgs.nixlore.dev>
+Message-ID: <602730.patch.df4a80c852c5@nixpkgs.nixlore.dev>
+In-Reply-To: <602730@nixpkgs.nixlore.dev>
+References: <602730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602729/commits/1aad2d07c45927e5c44bb02611fa7d6eb8a6be93
-X-GitHub-Login: codelif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602730/commits/df4a80c852c52704ef328ae9fec14f497e33a85c
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Diff: https://gitlab.freedesktop.org/libinput/libinput/-/compare/1.32.0...1.33.0
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 86de3fc8b7d8..422148b7ea87 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5825,6 +5825,13 @@
-     email = "jupiter@m.rdis.dev";
-     name = "Scott Little";
+Changelog: https://gitlab.freedesktop.org/libinput/libinput/-/releases/1.33.0
+---
+ pkgs/by-name/li/libinput/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libinput/package.nix b/pkgs/by-name/li/libinput/package.nix
+index ebfcd092c0a5..cc9ee381ed64 100644
+--- a/pkgs/by-name/li/libinput/package.nix
++++ b/pkgs/by-name/li/libinput/package.nix
+@@ -53,7 +53,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libinput";
+-  version = "1.32.0";
++  version = "1.33.0";
+ 
+   outputs = [
+     "bin"
+@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libinput";
+     repo = "libinput";
+     tag = finalAttrs.version;
+-    hash = "sha256-nPvnFqb/t+1IKbdDzmr5ht/BG2OAl1AJm1c24lBULoM=";
++    hash = "sha256-4LJv98JW2UUfFpukn4L47Kt+DXb3pa8uSzew8k2uo1k=";
    };
-+  codelif = {
-+    email = "harsh@codelif.in";
-+    name = "Harsh Sharma";
-+    github = "codelif";
-+    githubId = 68972644;
-+    keys = [ { fingerprint = "E676 2761 4BDD A9C0 1076  F211 F558 B2A2 512E 1295"; } ];
-+  };
-   coderofsalvation = {
-     github = "coderofsalvation";
-     githubId = 180068;
+ 
+   nativeBuildInputs = [
