@@ -1,55 +1,24 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "giomf" <giomf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libjwt: 1.18.1 -> 1.18.4
-Date: Tue, 15 Dec 2026 15:11:36 +0000
-Message-ID: <602806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitos: init at 0.3.0
+Date: Tue, 15 Dec 2026 20:57:33 +0000
+Message-ID: <576743.c7749580315@nixpkgs.nixlore.dev>
+In-Reply-To: <576743@nixpkgs.nixlore.dev>
+References: <576743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602806
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-7749580315
+X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215151136.lLJsDUgRAira7rcusp-ZiMuX_4nro6oWI25wTX4onA8@z>
+Message-ID: <20261215205733.oaXHpIuAL4H9WsuH-RhxMBjtOvWASdDTsyY01YAQGPA@z>
 
-See also https://github.com/NixOS/nixpkgs/pull/505488
+How should we proceed here?
 
-Currently only `libjwt-1.*` is used in nixpkgs (version 3 is not compatible).
-Update to the latest version 1. Small updates: https://github.com/benmcollins/libjwt/commits/v1.18.4
+The PR is at 0.3.0, the latest stable release, and CI is green. It has two approvals from earlier versions, one of them from @aciceri which maintains helix.
 
-## Things done
+@teto suggested that the helix/mitos ecosystem should have its own maintainers with commit rights. I think thats a good idea. I willing to help by maintaining mitos.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests] (`nixosTests.slurm`).
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+That will probably take a while, so I would prefer not to block this PR on it. The open point here is the cost of the grammars: about 300, with only about 45 shared/pinned with helix. I would like to keep them, since mitos has no syntax highlighting without them and helix ships its grammars the same way.
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/602806
-base-commit: 6a59296c1cf00f803614f5562e958f280d9d1811
+@Prince213 @teto, would one of you be willing to merge it like this? If not, what would need to change?
