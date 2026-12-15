@@ -1,15 +1,18 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "Amronos" <Amronos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python3Packages.colcon-common-extensions: init at 0.3.0
-Date: Thu, 10 Dec 2026 14:44:45 +0000
-Message-ID: <600364.patch.3143287b14af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.colcon: modernizing, enabled now working tests, added changelog; python3Packages.colcon-argcomplete: modernizing, enabled now working tests, added changelog
+Date: Tue, 15 Dec 2026 14:23:17 +0000
+Message-ID: <600364.r6352962912@nixpkgs.nixlore.dev>
 In-Reply-To: <600364@nixpkgs.nixlore.dev>
 References: <600364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600364/commits/3143287b14afae6287f18c8537a7a0745fb1130c
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600364#pullrequestreview-6352962912
+X-GitHub-Login: Amronos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215142317.N2W48T5ouhmxzUwSb4sHIXohXmQOOSAuQ3rhVe0X6_0@z>
 
-[nixlore: commit 3143287b14afae6287f18c8537a7a0745fb1130c is not available, so this message has no patch.]
+Approved.
+
+Reviewed-by: Amronos <Amronos@users.noreply.github.com>
