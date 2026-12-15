@@ -1,18 +1,18 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python314Packages.mcap-ros2-support: init at 0.6.0; python314Packages.rosbag-resurrector: init at 0.9.0;
-Date: Tue, 15 Dec 2026 10:50:56 +0000
-Message-ID: <520196.c7732336418@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 13:07:31 +0000
+Message-ID: <520196.c7735971966@nixpkgs.nixlore.dev>
 In-Reply-To: <520196@nixpkgs.nixlore.dev>
 References: <520196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#issuecomment-7732336418
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196#issuecomment-7735971966
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215105056.esjGk30PVDJKivVNy1KiuZG5lyCQQSGtqtchOouXoIk@z>
+Message-ID: <20261215130731.g9XuN5OWj2GCpS2bksAwF0HUBkAtpjm8ey6eo_4yAJ4@z>
 
-> #560364 may be a preferable solution
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I’ve taken a look at it. It looks old-fashioned. As a general rule, I only use `fetchPypi` when there’s no other option. Otherwise, I always package directly from the Git repository.
+https://discourse.nixos.org/t/prs-in-distress/3604/150
