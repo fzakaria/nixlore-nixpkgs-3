@@ -1,78 +1,22 @@
-From: "InnocentZero" <1nn0c3n7z3r0@proton.me>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ratune: init at 0.17.1
-Date: Tue, 15 Dec 2026 16:00:08 +0000
-Message-ID: <602830.patch.c4afb2122e7d@nixpkgs.nixlore.dev>
-In-Reply-To: <602830@nixpkgs.nixlore.dev>
-References: <602830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wezterm: init
+Date: Tue, 15 Dec 2026 15:59:19 +0000
+Message-ID: <599780.r6354910402@nixpkgs.nixlore.dev>
+In-Reply-To: <599780@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602830/commits/c4afb2122e7dec157c951c2dd90770cdc749b3d8
-X-GitHub-Login: InnocentZero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#pullrequestreview-6354910402
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215155919.tQ0S7jOP6bR8MblI4aOas3cafP6GKL4n_EZuWMQqFWU@z>
 
----
- pkgs/by-name/ra/ratune/package.nix | 53 ++++++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/ra/ratune/package.nix
+Changes requested.
 
-diff --git a/pkgs/by-name/ra/ratune/package.nix b/pkgs/by-name/ra/ratune/package.nix
-new file mode 100644
-index 000000000000..112f58874911
---- /dev/null
-+++ b/pkgs/by-name/ra/ratune/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  pkg-config,
-+  alsa-lib,
-+  dbus,
-+  openssl,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "ratune";
-+  version = "0.17.1";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "acmagn";
-+    repo = "ratune";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-vEJyqRPsA3ExbugKpMcOp8+D1TCHfBjzXM+zil6LRDo=";
-+  };
-+
-+  cargoHash = "sha256-4PZWG7wdTDXnrOsPHPrOJnAOc6vWm8JkS7z5enfNlTg=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    alsa-lib
-+    dbus
-+    openssl
-+  ];
-+
-+  # The player tests use a loopback HTTP server to serve audio fixtures.
-+  __darwinAllowLocalNetworking = true;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Terminal music player for Subsonic-compatible servers";
-+    homepage = "https://github.com/acmagn/ratune";
-+    changelog = "https://github.com/acmagn/ratune/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ InnocentZero ];
-+    platforms = with lib.platforms; linux ++ darwin;
-+    mainProgram = "ratune";
-+  };
-+})
+> Is that all? This is the first time I'm submitting a program module that's actually fully functional. Is my title appropriate? Are my commits in order?
+
+suggestion(blocking): drop [8af1aa9](https://github.com/NixOS/nixpkgs/commit/8af1aa97d811b4e8fc77861c61760a22039290c0), it is the plymouth change already merged in [#583386](https://github.com/NixOS/nixpkgs/pull/583386). Rebase on master and this is 3 commits again
+
+typo(blocking): `colorSchme` at https://github.com/NixOS/nixpkgs/blob/3559344de619676f1eb03cf9f3b19fe5ea4873a3/nixos/modules/programs/wezterm.nix#L35 should be `colorScheme`
