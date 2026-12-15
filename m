@@ -1,17 +1,17 @@
 From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] postgresqlPackages.postgis: 3.6.4 -> 3.7.0
-Date: Tue, 15 Dec 2026 09:25:12 +0000
-Message-ID: <601126.rc4926963075@nixpkgs.nixlore.dev>
-In-Reply-To: <601126.patch.af3c2afc8412@nixpkgs.nixlore.dev>
-References: <601126@nixpkgs.nixlore.dev> <601126.patch.af3c2afc8412@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 09:27:22 +0000
+Message-ID: <601126.rc4926988957@nixpkgs.nixlore.dev>
+In-Reply-To: <601126.rc4926963075@nixpkgs.nixlore.dev>
+References: <601126@nixpkgs.nixlore.dev> <601126.rc4926963075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601126#discussion_r4926963075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601126#discussion_r4926988957
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215092512.O7pHej2IMa99TTz5qsNFv_4hVloo__SkBGI150GEXHY@z>
+Message-ID: <20261215092722.UbWsoG8uDXmpK7X_SyBTYicj_8SwlA5lJR5FizEkD38@z>
 
 > diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
 > @@ -19,6 +19,12 @@
@@ -21,4 +21,4 @@ Message-ID: <20261215092512.O7pHej2IMa99TTz5qsNFv_4hVloo__SkBGI150GEXHY@z>
 > +- `postgresqlPackages.postgis` has been updated from 3.6.4 to [3.7.0](https://postgis.net/2026/10/PostGIS-3.7.0/).
 > +  PostGIS no longer bundles `address_standardizer`, `address_standardizer_data_us` or `postgis_tiger_geocoder`.
 
-Then we need to package those extensions in nixpks, otherwise people won't be able to do that :-)
+Please let me know if you can or cannot do that.
