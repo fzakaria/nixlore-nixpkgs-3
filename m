@@ -2,11 +2,11 @@ From: "Andrew Field" <27866671+andrew-field@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: [PATCH 1/1] libodb: 2.5 -> 2.6
 Date: Tue, 15 Dec 2026 17:21:09 +0000
-Message-ID: <602865.patch.1794d7d14868@nixpkgs.nixlore.dev>
+Message-ID: <602865.patch.95d470d7b853@nixpkgs.nixlore.dev>
 In-Reply-To: <602865@nixpkgs.nixlore.dev>
 References: <602865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602865/commits/1794d7d1486867c6dff959a58bc5cb01cd9aa767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602865/commits/95d470d7b853233d76fbf64ca048bc0a9474d790
 X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,9 +15,9 @@ Content-Transfer-Encoding: 8bit
 ---
  pkgs/by-name/bd/bdep/package.nix       |  4 +-
  pkgs/by-name/bp/bpkg/package.nix       |  4 +-
- pkgs/by-name/li/libodb/package.nix     |  4 +-
+ pkgs/by-name/li/libodb/package.nix     |  6 +--
  pkgs/by-name/li/libodb_2_5/package.nix | 55 ++++++++++++++++++++++++++
- 4 files changed, 61 insertions(+), 6 deletions(-)
+ 4 files changed, 62 insertions(+), 7 deletions(-)
  create mode 100644 pkgs/by-name/li/libodb_2_5/package.nix
 
 diff --git a/pkgs/by-name/bd/bdep/package.nix b/pkgs/by-name/bd/bdep/package.nix
@@ -65,7 +65,7 @@ index cf4f45450711..4d9a7cf9878a 100644
    ];
    nativeCheckInputs = [
 diff --git a/pkgs/by-name/li/libodb/package.nix b/pkgs/by-name/li/libodb/package.nix
-index 90a42db2b0eb..726b422b62d7 100644
+index 90a42db2b0eb..693dedb33ef3 100644
 --- a/pkgs/by-name/li/libodb/package.nix
 +++ b/pkgs/by-name/li/libodb/package.nix
 @@ -8,7 +8,7 @@
@@ -86,9 +86,18 @@ index 90a42db2b0eb..726b422b62d7 100644
    };
  
    nativeBuildInputs = [ build2 ];
+@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://www.codesynthesis.com/products/odb/";
+     changelog = "https://git.codesynthesis.com/cgit/odb/libodb/tree/NEWS";
+     license = lib.licenses.gpl2Only;
+-    maintainers = with lib.maintainers; [ r-burns ];
++    maintainers = with lib.maintainers; [ r-burns andrewfield ];
+     platforms = lib.platforms.all;
+   };
+ })
 diff --git a/pkgs/by-name/li/libodb_2_5/package.nix b/pkgs/by-name/li/libodb_2_5/package.nix
 new file mode 100644
-index 000000000000..82d83a5f0119
+index 000000000000..71885964525a
 --- /dev/null
 +++ b/pkgs/by-name/li/libodb_2_5/package.nix
 @@ -0,0 +1,55 @@
@@ -143,7 +152,7 @@ index 000000000000..82d83a5f0119
 +    homepage = "https://www.codesynthesis.com/products/odb/";
 +    changelog = "https://git.codesynthesis.com/cgit/odb/libodb/tree/NEWS";
 +    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ r-burns ];
++    maintainers = with lib.maintainers; [ r-burns andrewfield ];
 +    platforms = lib.platforms.all;
 +  };
 +})
