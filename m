@@ -1,52 +1,85 @@
-From: "hensoko" <hensoko@users.noreply.github.com>
+From: "Wolfgang Meier" <55190123+womeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.solixble: init at 3.9.0
-Date: Tue, 15 Dec 2026 20:23:09 +0000
-Message-ID: <602938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocqPackages.primitive: init at 9.0.0
+Date: Tue, 15 Dec 2026 20:39:46 +0000
+Message-ID: <602945.patch.6978b7c29f6f@nixpkgs.nixlore.dev>
+In-Reply-To: <602945@nixpkgs.nixlore.dev>
+References: <602945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602938
-X-GitHub-Login: hensoko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602945/commits/6978b7c29f6f27d977fd2ea0cb54c8b5daa9f984
+X-GitHub-Login: womeier-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215202309.d-yuycIeqSoFKQB8urkdzxcOcWtIfH9NgI4nvMENWzY@z>
 
-python3Packages.solixble: init at 3.9.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: OpenCode (OpenAI GPT-6.3 Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602938
-base-commit: 254ee68c13b71df0e3b729f727430d87a3b57574
+ .../rocq-modules/primitive/default.nix        | 46 +++++++++++++++++++
+ pkgs/top-level/rocq-packages.nix              |  1 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/rocq-modules/primitive/default.nix
+
+diff --git a/pkgs/development/rocq-modules/primitive/default.nix b/pkgs/development/rocq-modules/primitive/default.nix
+new file mode 100644
+index 000000000000..c03122d78d93
+--- /dev/null
++++ b/pkgs/development/rocq-modules/primitive/default.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  mkRocqDerivation,
++  rocq-core,
++  version ? null,
++}:
++
++mkRocqDerivation {
++  pname = "primitive";
++  owner = "peregrine-project";
++  repo = "rocq-primitive";
++
++  inherit version;
++  defaultVersion =
++    let
++      case = case: out: { inherit case out; };
++    in
++    lib.switch rocq-core.rocq-version [
++      (case (lib.versions.range "9.0" "9.3") "9.0.0")
++    ] null;
++
++  release."9.0.0".hash = "sha256-AGVYWIiAe/cmAffV6jDHc166yUg1zDFzUj6b1NvWyvk=";
++  releaseRev = v: v;
++
++  useDune = true;
++  doCheck = true;
++  checkPhase = ''
++    runHook preCheck
++    dune runtest -p rocq-primitive
++    runHook postCheck
++  '';
++
++  # This OCaml library has no Rocq theories for the default install phase to move.
++  installPhase = ''
++    runHook preInstall
++    dune install --prefix="$out" --libdir="$OCAMLFIND_DESTDIR" rocq-primitive
++    rm "$out/bin/axioms"
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "OCaml library for primitive objects in code extracted from Rocq";
++    maintainers = with lib.maintainers; [ womeier ];
++    license = lib.licenses.lgpl21Only;
++  };
++}
+diff --git a/pkgs/top-level/rocq-packages.nix b/pkgs/top-level/rocq-packages.nix
+index 4c9ad3cefe4b..e41e422128c2 100644
+--- a/pkgs/top-level/rocq-packages.nix
++++ b/pkgs/top-level/rocq-packages.nix
+@@ -211,6 +211,7 @@ let
+       parsec = callPackage ../development/rocq-modules/parsec { };
+       parseque = callPackage ../development/rocq-modules/parseque { };
+       pocklington = callPackage ../development/rocq-modules/pocklington { };
++      primitive = callPackage ../development/rocq-modules/primitive { };
+       QuickChick = callPackage ../development/rocq-modules/QuickChick { };
+       read-file = callPackage ../development/rocq-modules/read-file { };
+       reglang = callPackage ../development/rocq-modules/reglang { };
