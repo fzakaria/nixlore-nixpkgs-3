@@ -1,24 +1,19 @@
-From: "nolith" <nolith@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-settings: add LRFLEW as maintainer
-Date: Tue, 15 Dec 2026 14:10:21 +0000
-Message-ID: <588455.rc4930729650@nixpkgs.nixlore.dev>
-In-Reply-To: <588455.patch.d8e2b505cfaa@nixpkgs.nixlore.dev>
-References: <588455@nixpkgs.nixlore.dev> <588455.patch.d8e2b505cfaa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aggregateModules: include certificates for modules overriding in-tree drivers
+Date: Tue, 15 Dec 2026 14:10:46 +0000
+Message-ID: <602787.r6352730394@nixpkgs.nixlore.dev>
+In-Reply-To: <602787@nixpkgs.nixlore.dev>
+References: <602787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588455#discussion_r4930729650
-X-GitHub-Login: nolith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602787#pullrequestreview-6352730394
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/framework-settings/package.nix b/pkgs/by-name/fr/framework-settings/package.nix
-> @@ -81,6 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
->      description = "Framework Laptop settings GUI, KDE module, and system service";
->      homepage = "https://github.com/flamingspaz/framework-settings";
->      license = lib.licenses.gpl3Plus;
-> +    maintainers = with lib.maintainers; [ LRFLEW ];
+Changes requested.
 
-@LRFLEW if you want I can help with this as I now own a framework laptop, and I am using this piece of software.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-I am already in the maintainer list as `nolith`.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
