@@ -1,17 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] irori-unwrapped: enable on darwin
-Date: Tue, 15 Dec 2026 14:25:50 +0000
-Message-ID: <602633.r6353009479@nixpkgs.nixlore.dev>
-In-Reply-To: <602633@nixpkgs.nixlore.dev>
-References: <602633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] solidcraft: 0.51.2 -> 0.52.0
+Date: Tue, 15 Dec 2026 14:25:59 +0000
+Message-ID: <602778.merged.1797344759@nixpkgs.nixlore.dev>
+In-Reply-To: <602778@nixpkgs.nixlore.dev>
+References: <602778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602633#pullrequestreview-6353009479
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602778
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Merged into release-26.11 as 1102a585d489b663a782618b8693d73897740d91.
