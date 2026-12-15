@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm_1_12: 1.12.3 -> 1.12.4
-Date: Tue, 15 Dec 2026 13:33:58 +0000
-Message-ID: <602666.c7736726014@nixpkgs.nixlore.dev>
-In-Reply-To: <602666@nixpkgs.nixlore.dev>
-References: <602666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skytemple: Make it compatible with pillow 13.0.0
+Date: Tue, 15 Dec 2026 13:36:13 +0000
+Message-ID: <590094.r6352129706@nixpkgs.nixlore.dev>
+In-Reply-To: <590094@nixpkgs.nixlore.dev>
+References: <590094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602666#issuecomment-7736726014
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590094#pullrequestreview-6352129706
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #602775
+Changes requested.
+
+your upstream PR https://github.com/SkyTemple/skytemple/pull/854 is failing their checks and is still in draft. I don't think this PR should be marked as ready until at least their CI passes. Further, once the code quality issues are addressed, you should include these patch files directly since they're from your fork.
