@@ -1,55 +1,51 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "friedrich" <friedrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cowsql: 1.15.9 -> 1.15.10
-Date: Tue, 15 Dec 2026 19:00:06 +0000
-Message-ID: <602903.c7746367503@nixpkgs.nixlore.dev>
-In-Reply-To: <602903@nixpkgs.nixlore.dev>
-References: <602903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Hans 2.0
+Date: Tue, 15 Dec 2026 18:48:24 +0000
+Message-ID: <602901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602903#issuecomment-7746367503
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901
+X-GitHub-Login: friedrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215184824.YnGCgZJGINc4FYAe1zeke7eeIkdOJPc_3tm_GfUPhpM@z>
 
-## `nixpkgs-review` result
+[changelog](https://github.com/friedrich/hans/blob/v2.0.0/CHANGES)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 602903 --additional-package incus.tests --additional-package incus-lts.tests`
-Commit: `9986eb9a6d35d456b1fc26935c913570f5b708d3`
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 5 packages failed to build:
-
-- cowsql
-- incus-lts
-- incus
-- incus-lts.tests
-- incus.tests
-
----
-
-cowsql
-<pre>https://rustfs.junco.dev/cache-v6/4c2vij9gq1b9b2slrsv8j29q1d878f85.narinfo
-https://cache.nixos.org/4c2vij9gq1b9b2slrsv8j29q1d878f85.narinfo
-https://cache.nixos.org/ik5l346iay8iwy2jig678qrb9d0qvf6i.narinfo
-https://cache.nixos.org/dxkyqn6a1xhgphm5lyivby8lw6rikjrh.narinfo
-https://gradient.junco.dev/cache/gr1/4c2vij9gq1b9b2slrsv8j29q1d878f85.narinfo
-https://cache.nixos.org/nar/11ycrh0azqjkbjskkgd2dcadk2gih8x1m9hxcp01jp384a92pipg.nar.zst
-https://cache.nixos.org/nar/1prcpvbxyv409zb5cc8a6wz2554a6icbx0gzbx8aj3isnqk94mhz.nar.zst
-https://gradient.junco.dev/cache/gr1/2bdm7i7670i4a96bk52n95v5f27cpdlj.narinfo
-Running phase: unpackPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;unpackPhase&quot;}
-unpacking source archive /nix/store/4c2vij9gq1b9b2slrsv8j29q1d878f85-source
-source root is source
-Running phase: patchPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;patchPhase&quot;}
-applying patch /nix/store/ik5l346iay8iwy2jig678qrb9d0qvf6i-7c4d73151969ead4f81077ae243d81396ce67988.patch
-patching file src/server.c
-Reversed (or previously applied) patch detected!  Assume -R? [n]
-Apply anyway? [n]
-Skipping patch.
-2 out of 2 hunks ignored -- saving rejects to file src/server.c.rej</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/602901
+base-commit: c34d1ba517b5739275353136959dd58b6af44087
