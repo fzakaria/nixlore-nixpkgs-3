@@ -1,48 +1,34 @@
-From: =?utf-8?q?Th=C3=A9o_Barnouin?= <theo.barnouin@protonmail.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bftools: add default maintainer
-Date: Tue, 15 Dec 2026 14:41:29 +0000
-Message-ID: <602796.patch.4ef5184aba3d@nixpkgs.nixlore.dev>
-In-Reply-To: <602796@nixpkgs.nixlore.dev>
-References: <602796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fastflowlm: init at 1.0.16
+Date: Tue, 15 Dec 2026 14:55:05 +0000
+Message-ID: <513841.rc4931406612@nixpkgs.nixlore.dev>
+In-Reply-To: <513841.rc3708084847@nixpkgs.nixlore.dev>
+References: <513841@nixpkgs.nixlore.dev> <513841.rc3708084847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602796/commits/4ef5184aba3de7233a3bcde1900edeb43b1ee604
-X-GitHub-Login: technics3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#discussion_r4931406612
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix     | 6 ++++++
- pkgs/by-name/bf/bftools/package.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/xr/xrt/xdna.nix b/pkgs/by-name/xr/xrt/xdna.nix
+> @@ -0,0 +1,143 @@
+> [...]
+> +
+> +    __structuredAttrs = true;
+> +    strictDeps = true;
+> +
+> +    src = fetchFromGitHub {
+> +      owner = "amd";
+> +      repo = "xdna-driver";
+> +      tag = xrt.version;
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 86de3fc8b7d8..c5a397efdd69 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -29632,6 +29632,12 @@
-     githubId = 164197;
-     name = "techknowlogick";
-   };
-+  technics3 = {
-+    email = "theo.barnouin@france-bioimaging.org";
-+    name = "technics3";
-+    github = "technics3";
-+    githubId = 62108509;
-+  };
-   technobaboo = {
-     github = "technobaboo";
-     githubId = 4541968;
-diff --git a/pkgs/by-name/bf/bftools/package.nix b/pkgs/by-name/bf/bftools/package.nix
-index 67a5485652a2..cb6aaaca3e2d 100644
---- a/pkgs/by-name/bf/bftools/package.nix
-+++ b/pkgs/by-name/bf/bftools/package.nix
-@@ -44,6 +44,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl2;
-     platforms = lib.platforms.all;
-     homepage = "https://www.openmicroscopy.org/bio-formats/";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ technics3 ];
-   };
- })
+Added the nixpkgs-update skip comment to xrt and xrt-plugin-amdxdna:
+
+```
+# nixpkgs-update: no auto update
+# updated together with xrt-plugin-amdxdna, which reuses this version as its source tag
+```
+
+Also removed `passthru.skipBulkUpdate` because it is Python only.
