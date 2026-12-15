@@ -1,58 +1,20 @@
-From: "Jasper Chan" <jasperchan515@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zerocool-font: init at 1.0
-Date: Fri, 13 Jun 2025 04:36:35 +0000
-Message-ID: <416336.patch.51bb850e2911@nixpkgs.nixlore.dev>
-In-Reply-To: <416336@nixpkgs.nixlore.dev>
-References: <416336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] atlauncher: 3.4.42.0 -> 3.4.43.1, fix darwin build
+Date: Tue, 15 Dec 2026 04:10:06 +0000
+Message-ID: <595266.c7723099763@nixpkgs.nixlore.dev>
+In-Reply-To: <595266@nixpkgs.nixlore.dev>
+References: <595266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416336/commits/51bb850e291114486868f7fd7ebba3311219f2b4
-X-GitHub-Login: Gigahawk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595266#issuecomment-7723099763
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215041006.ullMthpFSsJOP-zb9-13R2-YK1rCMa9soT9jkYFl_24@z>
 
-Co-authored-by: emaryn <197520219+emaryn@users.noreply.github.com>
-Co-authored-by: Kenichi Kamiya <kachick1@gmail.com>
----
- pkgs/by-name/ze/zerocool-font/package.nix | 31 +++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/ze/zerocool-font/package.nix
+Upstream merged my fix, so now our jar matches the official one and our 403 days should be over. :)
 
-diff --git a/pkgs/by-name/ze/zerocool-font/package.nix b/pkgs/by-name/ze/zerocool-font/package.nix
-new file mode 100644
-index 000000000000..c24e8c02bad9
---- /dev/null
-+++ b/pkgs/by-name/ze/zerocool-font/package.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchzip,
-+  installFonts,
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "zerocool-font";
-+  version = "1.0";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchzip {
-+    url = "https://web.archive.org/web/20250619041906/https://dl.dafont.com/dl/?f=zero_cool";
-+    hash = "sha256-w9RNgO+kxhoO3HxK+ESrSA6FGljDwJfxo8TIUZzlzpA=";
-+    extension = "zip";
-+    stripRoot = false;
-+  };
-+
-+  nativeBuildInputs = [ installFonts ];
-+
-+  meta = {
-+    description = "Playful bold display typeface";
-+    homepage = "https://ggbot.itch.io/zero-cool-font";
-+    license = lib.licenses.ofl;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ gigahawk ];
-+  };
-+}
+I'm doing some final testing and then I will bump this PR to the release that includes the fix.
+
+Edit: done! I added myself as maintainer too.
