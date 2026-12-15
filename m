@@ -1,21 +1,36 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "hensoko" <hensoko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmtpd: start service after network-online.target, not just network.target
-Date: Tue, 15 Dec 2026 20:40:54 +0000
-Message-ID: <401533.r6359775464@nixpkgs.nixlore.dev>
-In-Reply-To: <401533@nixpkgs.nixlore.dev>
-References: <401533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.solixble: init at 3.9.0
+Date: Tue, 15 Dec 2026 20:40:57 +0000
+Message-ID: <602938.c7749139984@nixpkgs.nixlore.dev>
+In-Reply-To: <602938@nixpkgs.nixlore.dev>
+References: <602938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401533#pullrequestreview-6359775464
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602938#issuecomment-7749139984
+X-GitHub-Login: hensoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thank you & sorry for the wait!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I had all but forgotten that I had worked around this exact issue in my config a while ago. While the concept of being "online" is a bit messy when considered private interfaces and such, that target is already there and it's at least a pragmatic step forward :)
+Command: `nixpkgs-review pr 602938`
+Commit: `87b8e34dcbd95277449d063678f4085358c1b54a`
 
-Reviewed-by: phaer <phaer@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.solixble
+- python314Packages.solixble
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.solixble
+- python314Packages.solixble
