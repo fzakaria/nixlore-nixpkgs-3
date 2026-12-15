@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NikoPit" <NikoPit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfswitch: 1.21.0 -> 1.22.0
-Date: Sat, 19 Dec 2026 12:57:49 +0000
-Message-ID: <604639.patch.cf9f775ad520@nixpkgs.nixlore.dev>
-In-Reply-To: <604639@nixpkgs.nixlore.dev>
-References: <604639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] mistral-vibe: 3.2.2 -> 3.2.7
+Date: Tue, 15 Dec 2026 02:21:03 +0000
+Message-ID: <602610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/604639/commits/cf9f775ad520655d5bce6329abf3c1addbf4fda5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602610
+X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215022103.dAPTNF0y5gWFEEzxz_JZBtGXtz_6hcDdgJ0VyinoatM@z>
+
+Update `mistral-vibe` from 3.2.2 to 3.2.7.
+
+Diff: https://github.com/mistralai/mistral-vibe/compare/v3.2.2...v3.2.7
+Changelog: https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.7
+
+The package builds and its import and version checks pass on aarch64-darwin. The Rust test suite passed (4,609 tests). The Python suite reported 13,234 passed, 63 skipped, 6 xfailed, and one failure in `tests/tools/test_mcp.py::test_a_stdio_server_is_told_vibe_is_the_client`. The same test fails with the current 3.2.2 package, so it is present on the base version as well.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/tf/tfswitch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/tf/tfswitch/package.nix b/pkgs/by-name/tf/tfswitch/package.nix
-index d38c46148450..45b7984d54c7 100644
---- a/pkgs/by-name/tf/tfswitch/package.nix
-+++ b/pkgs/by-name/tf/tfswitch/package.nix
-@@ -5,16 +5,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "tfswitch";
--  version = "1.21.0";
-+  version = "1.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "warrensbox";
-     repo = "terraform-switcher";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-gMn2weXa0qZxqaEKOfSey9vNUifYyhFUvulegQT54lE=";
-+    sha256 = "sha256-8G34C3Vd8Jc3i/dYBdcEsx5cvJVyBQa8YcGOo4nvvzk=";
-   };
- 
--  vendorHash = "sha256-hzZub1Clo+VKLFktLce0shSmp6J9fBWP+DiyBjOTYps=";
-+  vendorHash = "sha256-ksCqKLylW8v/errJHNinUJYEYF/oemylibdf995GCtk=";
- 
-   # Disable tests since it requires network access and relies on the
-   # presence of release.hashicorp.com
+GitHub: https://github.com/NixOS/nixpkgs/pull/602610
+base-commit: fab0da15808428209555a4a35d0641fe800adce6
