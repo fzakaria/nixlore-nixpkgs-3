@@ -1,12 +1,12 @@
 From: =?utf-8?q?Friedrich_Sch=C3=B6ller?= <friedrich.schoeller@spacelike.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] nixosTests.hans: init
-Date: Tue, 15 Dec 2026 18:48:31 +0000
-Message-ID: <602901.patch.a18b93dd46d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] hans, nixos/hans: add release notes
+Date: Tue, 15 Dec 2026 18:48:32 +0000
+Message-ID: <602901.patch.3a99cdbd6e15@nixpkgs.nixlore.dev>
 In-Reply-To: <602901@nixpkgs.nixlore.dev>
 References: <602901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901/commits/a18b93dd46d281e8d628ad8dd3307373cbbef153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602901/commits/3a99cdbd6e151c58beb89eea06644137bc0c7745
 X-GitHub-Login: friedrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,123 +14,40 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: pi 1.10.0 (claude-opus-5-5)
 ---
- nixos/tests/all-tests.nix        |  1 +
- nixos/tests/hans.nix             | 70 ++++++++++++++++++++++++++++++++
- pkgs/by-name/ha/hans/package.nix |  8 +++-
- 3 files changed, 78 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/hans.nix
+ doc/release-notes/rl-2705.section.md              | 5 +++++
+ nixos/doc/manual/release-notes/rl-2705.section.md | 6 ++++++
+ 2 files changed, 11 insertions(+)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 116a2a863933..2f787094173b 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -845,6 +845,7 @@ in
-     inherit handleTestOn;
-     package = pkgs.hadoop_3_3;
-   };
-+  hans = runTest ./hans.nix;
-   haproxy = runTest ./haproxy.nix;
-   harmonia = runTest ./harmonia.nix;
-   harmonia-gc = runTest ./harmonia-gc.nix;
-diff --git a/nixos/tests/hans.nix b/nixos/tests/hans.nix
-new file mode 100644
-index 000000000000..dafb529fd1cb
---- /dev/null
-+++ b/nixos/tests/hans.nix
-@@ -0,0 +1,70 @@
-+{ lib, ... }:
-+let
-+  passwordFile = builtins.toFile "hans-passphrase" "secret";
-+in
-+{
-+  name = "hans";
-+  meta.maintainers = with lib.maintainers; [
-+    friedrich
-+    paumr
-+  ];
-+
-+  nodes = {
-+    server = {
-+      services.hans.server = {
-+        enable = true;
-+        network = "10.1.2.0";
-+        respondToPings = true;
-+        inherit passwordFile;
-+      };
-+      services.nginx = {
-+        enable = true;
-+        virtualHosts.default = {
-+          default = true;
-+          locations."/".return = "200";
-+        };
-+      };
-+      networking.firewall.allowedTCPPorts = [ 80 ];
-+    };
-+
-+    client = {
-+      services.hans.clients.test = {
-+        server = "server";
-+        inherit passwordFile;
-+      };
-+    };
-+
-+    client2 = {
-+      services.hans.clients.test = {
-+        server = "server";
-+        inherit passwordFile;
-+      };
-+    };
-+  };
-+
-+  testScript = ''
-+    server.start()
-+    client.start()
-+    server.wait_for_unit("hans.service")
-+    client.wait_for_unit("hans-test.service")
-+
-+    with subtest("the client gets an address and is reachable through the tunnel"):
-+        client.wait_until_succeeds("ip -4 addr show | grep -q 'inet 10.1.2.100/'", timeout=60)
-+        # The server's kernel ignores pings, so the server pings the client.
-+        server.succeed("ping -c 3 -W 2 10.1.2.100")
-+
-+    with subtest("the client reaches a web server through the tunnel"):
-+        server.wait_for_open_port(80)
-+        client.succeed("curl -sf --max-time 10 http://10.1.2.1/")
-+
-+    with subtest("Hans answers pings in place of the kernel"):
-+        server.succeed("test $(sysctl -n net.ipv4.icmp_echo_ignore_all) = 1")
-+        client.succeed("ping -c 3 -W 2 server")
-+
-+    with subtest("a second client gets the next address"):
-+        client2.start()
-+        client2.wait_until_succeeds("ip -4 addr show | grep -q 'inet 10.1.2.101/'", timeout=60)
-+        server.succeed("ping -c 3 -W 2 10.1.2.101")
-+        server.succeed("ping -c 3 -W 2 10.1.2.100")
-+  '';
-+}
-diff --git a/pkgs/by-name/ha/hans/package.nix b/pkgs/by-name/ha/hans/package.nix
-index 60377ff53a48..681cf0468962 100644
---- a/pkgs/by-name/ha/hans/package.nix
-+++ b/pkgs/by-name/ha/hans/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   versionCheckHook,
-   nix-update-script,
-+  nixosTests,
- }:
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index 0325004f6add..69343f1afd0b 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -19,6 +19,11 @@
+   It drops the configuration wizard, renames the per-second hook `on-<cycle>-running` to `on-<cycle>-tick`, and changes the JSON-RPC wire, so a running server must be restarted after upgrading.
+   See the [release notes](https://github.com/pimalaya/comodoro/releases/tag/v3.0.0) and the [migration guide](https://github.com/pimalaya/comodoro/blob/v3.0.0/MIGRATION.md).
  
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -22,7 +23,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
++- `hans` has been updated from 1.1 to 2.0.0, a rewrite in Rust that stays compatible with 1.1 clients and servers.
++  A passphrase is now required. It is now passed with `--passphrase-file` or the `HANS_PASSPHRASE` environment variable instead of `-p`.
++  `-s` now requires a network address ending in `.0`.
++  See the [changelog](https://github.com/friedrich/hans/blob/v2.0.0/CHANGES).
++
+ - `dotnet-{sdk,runtime,aspnetcore}` have been updated from version 8 to 10, to match the current LTS release.
  
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    tests = {
-+      inherit (nixosTests) hans;
-+    };
-+    updateScript = nix-update-script { };
-+  };
+ - `mangohud` now names its Vulkan layers as upstream does, `VK_LAYER_MANGOHUD_overlay_x86_64` and `VK_LAYER_MANGOHUD_overlay_x86`, instead of `VK_LAYER_MANGOHUD_overlay_64_x86_64` and `VK_LAYER_MANGOHUD_overlay_32_x86`.
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 6eb169281d8c..6f4627d82b55 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -72,6 +72,12 @@
+   `PLAYWRIGHT_DRIVER_URL` requests stealth and ad blocking, and no longer passes `--disable-web-security`.
+   If you override `virtualisation.oci-containers.containers.changedetection-io-playwright.image` or its `environment`, check your overrides against the [browserless 2 migration guide](https://github.com/browserless/browserless/blob/main/MIGRATION-2.0.md#docker).
  
-   meta = {
-     description = "IP over ICMP tunnel";
++- `hans` was updated to 2.0.0, a rewrite in Rust. The `services.hans` module changed with it:
++
++  - [](#opt-services.hans.server.passwordFile) and [](#opt-services.hans.clients._name_.passwordFile) are now required, since Hans 2.0.0 needs a passphrase.
++  - `server.ip` is renamed to `server.network`, which must now end in `.0`, and `server.respondToSystemPings` to `server.respondToPings`.
++  - `extraArgs`, a list of command-line arguments, replaces the string `extraConfig`.
++
+ - `shellhub-agent` was updated to 0.32.0. The agent now refuses a plain `http://` value for [](#opt-services.shellhub-agent.server) on a host that is not loopback. To keep a plain HTTP server, set `systemd.services.shellhub-agent.environment.SHELLHUB_ALLOW_INSECURE_SERVER = "true"`. SFTP for accounts with a restricted shell (for example `nologin` or `git-shell`) now needs `SHELLHUB_SFTP_ALLOW_RESTRICTED_SHELLS = "true"` in the same place.
+ 
+ - `komodo` is now 2.4.0. Komodo 2.4.0 removes Periphery passkey authentication, and `services.komodo-periphery.passkeyFiles` is removed. Set [](#opt-services.komodo-periphery.auth.corePublicKeys) before upgrading: without it, Periphery trusts the first Core that connects. Back up the Core database and the private key files before upgrading, because Komodo 2.3 cannot read them after the first start of 2.4. See the [upstream release notes](https://github.com/moghtech/komodo/releases/tag/v2.4.0) for all breaking changes.
