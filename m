@@ -1,30 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] komodo: 2.3.4 -> 2.4.0, nixos/komodo-periphery: remove passkeyFiles
-Date: Tue, 15 Dec 2026 03:53:15 +0000
-Message-ID: <602619.c7722783653@nixpkgs.nixlore.dev>
-In-Reply-To: <602619@nixpkgs.nixlore.dev>
-References: <602619@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 04:01:31 +0000
+Message-ID: <602619.rc4924052326@nixpkgs.nixlore.dev>
+In-Reply-To: <602619.patch.d5b05ce1926d@nixpkgs.nixlore.dev>
+References: <602619@nixpkgs.nixlore.dev> <602619.patch.d5b05ce1926d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602619#issuecomment-7722783653
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602619#discussion_r4924052326
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215035315.caMyD_I5z1zZ87AkdeJ7DavbNOVRQCPGShKbwys453g@z>
+Message-ID: <20261215040131.bPrzvIjXyG7nL66XWzwFX5rzrMWj9omFb9QlMAL4iYY@z>
 
-@ChanningHe wants to merge this PR.
+> diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+> @@ -40,6 +40,8 @@
+>  
+>  - `shellhub-agent` was updated to 0.32.0. The agent now refuses a plain `http://` value for [](#opt-services.shellhub-agent.server) on a host that is not loopback. To keep a plain HTTP server, set `systemd.services.shellhub-agent.environment.SHELLHUB_ALLOW_INSECURE_SERVER = "true"`. SFTP for accounts with a restricted shell (for example `nologin` or `git-shell`) now needs `SHELLHUB_SFTP_ALLOW_RESTRICTED_SHELLS = "true"` in the same place.
+>  
+> +- `komodo` is now 2.4.0. Komodo 2.4.0 removes Periphery passkey authentication, and `services.komodo-periphery.passkeyFiles` no longer has any effect. Configure `services.komodo-periphery.auth.corePublicKeys` instead. On first start, Core encrypts the data it stores in its database, and Core and Periphery add a post-quantum key to their private key files. Komodo 2.3 cannot read either change. Back up the database and the private key files before upgrading. To roll back to Komodo 2.3, restore both backups. See the [upstream release notes](https://github.com/moghtech/komodo/releases/tag/v2.4.0) for all breaking changes.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ChanningHe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+> `services.komodo-periphery.passkeyFiles` no longer has any effect
 
-:x: Pull Request could not be merged (#305350)
+Should be a `lib.mkRemovedOptionModule` in the corresponding NixOS module.
+
+---
+
+I don't know what to do about the key migration, but ... maybe it's fine. You're the maintainer so I'm deferring this to you.
