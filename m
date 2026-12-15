@@ -1,34 +1,36 @@
 From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nmcli-hotspot: init at 0.1.1
-Date: Tue, 15 Dec 2026 13:06:49 +0000
-Message-ID: <602723.rc4929857832@nixpkgs.nixlore.dev>
-In-Reply-To: <602723.patch.b4901f8ee405@nixpkgs.nixlore.dev>
-References: <602723@nixpkgs.nixlore.dev> <602723.patch.b4901f8ee405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wezterm: init
+Date: Tue, 15 Dec 2026 15:59:19 +0000
+Message-ID: <599780.rc4932427360@nixpkgs.nixlore.dev>
+In-Reply-To: <599780.patch.f4b2b59232d0@nixpkgs.nixlore.dev>
+References: <599780@nixpkgs.nixlore.dev> <599780.patch.f4b2b59232d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602723#discussion_r4929857832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599780#discussion_r4932427360
 X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215130649.cu6ytRiDqqil9aWHTlUiLxciY7sXRHyEWpQQbcD5Db8@z>
+Message-ID: <20261215155919.E4P2Kx2LlIdl0RJOJQGfz9PEAD1QM5gUxWHRitdgvfU@z>
 
-> diff --git a/pkgs/by-name/nm/nmcli-hotspot/package.nix b/pkgs/by-name/nm/nmcli-hotspot/package.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/nixos/modules/programs/wezterm.nix b/nixos/modules/programs/wezterm.nix
+> @@ -0,0 +1,110 @@
 > [...]
-> +  iw,
-> +  iproute2,
-> +  networkmanager,
-> +  iptables,
-> +  procps,
-> +}:
+> +      description = description;
+> +      type = lib.types.str;
+> +    };
 > +
-> +stdenv.mkDerivation (finalAttrs: {
+> +  settings = cfg.settings // {
+> +    enable_scroll_bar = cfg.scrollBar.enable;
+> +    min_scroll_bar_height = cfg.scrollBar.minHeight;
+> +    color_scheme = cfg.colorSchme;
 
-suggestion: please add `strictDeps = true;` and `__structuredAttrs = true;` to the derivation, see [NPV-164](https://github.com/NixOS/nixpkgs-vet/wiki/NPV-164) and [NPV-166](https://github.com/NixOS/nixpkgs-vet/wiki/NPV-166) for new packages.
+nitpick(non-blocking): this always overrides settings.color_scheme, settings.enable_scroll_bar and settings.min_scroll_bar_height, even when the dedicated options are not set. Let settings win.
 
 ```suggestion
-stdenv.mkDerivation (finalAttrs: {
-  strictDeps = true;
-  __structuredAttrs = true;
+  settings = {
+    enable_scroll_bar = cfg.scrollBar.enable;
+    min_scroll_bar_height = cfg.scrollBar.minHeight;
+    color_scheme = cfg.colorSchme;
+  } // cfg.settings;
 ```
