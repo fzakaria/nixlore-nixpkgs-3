@@ -1,27 +1,17 @@
-From: "0xAdk" <0xAdk@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] circuit-artist: 1.0.5-unstable-2026-07-07 -> 1.0.5-unstable-2026-12-13, add darwin support
-Date: Tue, 15 Dec 2026 14:19:25 +0000
-Message-ID: <602756.c7738033778@nixpkgs.nixlore.dev>
-In-Reply-To: <602756@nixpkgs.nixlore.dev>
-References: <602756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {make-tarball.nix,nixos/channel}: group similar files in the tarballs
+Date: Tue, 15 Dec 2026 14:19:32 +0000
+Message-ID: <599530.c7738037269@nixpkgs.nixlore.dev>
+In-Reply-To: <599530@nixpkgs.nixlore.dev>
+References: <599530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602756#issuecomment-7738033778
-X-GitHub-Login: 0xAdk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599530#issuecomment-7738037269
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> This is sadly not the final time we pack the tarball, see https://github.com/NixOS/infra/blob/4c650710ea4b47cca710c5a0dc2c1fcf2010b6df/pkgs/nixos-channel-scripts/mirror-nixos-branch.pl#L277-L346
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 602756`
-Commit: `00d5c175978f0adbed78e6f81ad52b139e557127`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- circuit-artist
+Maybe I should put `tarball-files` in `$out/nix-support` so that the later phases can reuse it?
