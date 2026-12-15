@@ -1,145 +1,55 @@
-From: "Harsh Sharma" <harsh@codelif.in>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pawbar: init at 0.1.2
-Date: Tue, 15 Dec 2026 11:22:37 +0000
-Message-ID: <602729.patch.ad8349f5dd68@nixpkgs.nixlore.dev>
-In-Reply-To: <602729@nixpkgs.nixlore.dev>
-References: <602729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] libvpx: avoid spaces in configureFlags for darwin/cygwin
+Date: Tue, 15 Dec 2026 11:22:41 +0000
+Message-ID: <602731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602729/commits/ad8349f5dd689715768eebd072be33a0f97aadfc
-X-GitHub-Login: codelif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602731
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/pa/pawbar/package.nix | 119 +++++++++++++++++++++++++++++
- 1 file changed, 119 insertions(+)
- create mode 100644 pkgs/by-name/pa/pawbar/package.nix
+Surprisingly, this didn't break the (Darwin) build, but
+```
+configureFlags: ... --enable-static\ --disable-shared ...
+...
+./configure: line 450: __disable_shared: command not found
+```
+## Things done
 
-diff --git a/pkgs/by-name/pa/pawbar/package.nix b/pkgs/by-name/pa/pawbar/package.nix
-new file mode 100644
-index 000000000000..b920cc797bcd
---- /dev/null
-+++ b/pkgs/by-name/pa/pawbar/package.nix
-@@ -0,0 +1,119 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  cargo,
-+  rustc,
-+  makeWrapper,
-+  patchelf,
-+  freetype,
-+  fontconfig,
-+  harfbuzz,
-+  makeFontsConf,
-+  dejavu_fonts,
-+  kitty,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+let
-+  # dlopened at runtime, so nothing records them in the rpath
-+  fontLibs = [
-+    freetype
-+    fontconfig
-+    harfbuzz
-+  ];
-+in
-+buildGoModule (finalAttrs: {
-+  pname = "pawbar";
-+  version = "0.1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "nekorg";
-+    repo = "pawbar";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-sVkRc0xHou6vPYFei+Kxvg4en7EbW9r4ZTq3vfHaBEU=";
-+    fetchSubmodules = true;
-+  };
-+
-+  vendorHash = "sha256-zgJQQPk+xSja1r3LvdcTFJF4GKM7TNqYyXFQy3d3SCI=";
-+
-+  cargoRoot = "native/resvg";
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      cargoRoot
-+      ;
-+    hash = "sha256-RYk+iCtWJLG5oxWVXv8j1tXVWZW5nzvNxC+VBpk5BIY=";
-+  };
-+
-+  overrideModAttrs = oa: {
-+    nativeBuildInputs = lib.subtractLists [ rustPlatform.cargoSetupHook ] oa.nativeBuildInputs;
-+    preBuild = "";
-+  };
-+
-+  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    cargo
-+    rustc
-+    makeWrapper
-+    patchelf
-+  ];
-+
-+  # the freestanding panel holder has no libc to back a stack protector
-+  hardeningDisable = [ "stackprotector" ];
-+
-+  # its own module, built through the replace in go.mod
-+  excludedPackages = [ "vaxis" ];
-+  tags = [
-+    "kittyonly"
-+    "netgo"
-+  ];
-+  ldflags = [ "-X github.com/nekorg/pawbar/cmd.version=v${finalAttrs.version}" ];
-+  env.GOFLAGS = "-buildmode=pie";
-+
-+  preBuild = ''
-+    make resvg hold
-+    export CGO_LDFLAGS="$PWD/native/resvg/target/release/libpawbar_resvg.a"
-+  '';
-+
-+  preCheck = ''
-+    export LD_LIBRARY_PATH=${lib.makeLibraryPath fontLibs}
-+    export FONTCONFIG_FILE=${makeFontsConf { fontDirectories = [ dejavu_fonts ]; }}
-+  '';
-+
-+  postInstall = ''
-+    install -Dm644 docs/examples/pawbar.yaml -t $out/share/doc/pawbar/examples
-+  '';
-+
-+  # after fixup's rpath shrinking, which would drop the dlopened libs
-+  postFixup = ''
-+    patchelf --add-rpath ${lib.makeLibraryPath fontLibs} $out/bin/.pawbar-wrapped
-+  '';
-+
-+  # a kitty already on PATH wins, nixpkgs' one is the fallback
-+  preFixup = ''
-+    wrapProgram $out/bin/pawbar --suffix PATH : ${lib.makeBinPath [ kitty ]}
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Status bar made of kitty windows";
-+    homepage = "https://github.com/nekorg/pawbar";
-+    changelog = "https://github.com/nekorg/pawbar/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ codelif ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-+    mainProgram = "pawbar";
-+  };
-+})
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/602731
+base-commit: 3c583a305f4710c5a2f640334ad2d27727c0a88b
