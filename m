@@ -1,30 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunk: 0.25.0 -> 0.26.0
-Date: Tue, 15 Dec 2026 06:00:07 +0000
-Message-ID: <602628.c7725269004@nixpkgs.nixlore.dev>
-In-Reply-To: <602628@nixpkgs.nixlore.dev>
-References: <602628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] far2l: Enable precise plugins selection
+Date: Tue, 15 Dec 2026 06:00:23 +0000
+Message-ID: <576158.c7725274806@nixpkgs.nixlore.dev>
+In-Reply-To: <576158@nixpkgs.nixlore.dev>
+References: <576158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602628#issuecomment-7725269004
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576158#issuecomment-7725274806
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kaynetik wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kaynetik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: kaynetik is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 576158 --tests`
+Commit: [`94e0b8f4615ccffc0ac59cee1564cc782ac6b5e7`](https://github.com/NixOS/nixpkgs/commit/94e0b8f4615ccffc0ac59cee1564cc782ac6b5e7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/94e0b8f4615ccffc0ac59cee1564cc782ac6b5e7..pull/576158/head))
+Merge: [`a969a92332f1904206ed5eeca4c47273ff2ad047`](https://github.com/NixOS/nixpkgs/commit/a969a92332f1904206ed5eeca4c47273ff2ad047)
+
+Triggered by @SeTSeR (12733495)
+Logs: https://github.com/SeTSeR/nixpkgs-review-gha/actions/runs/49474580296/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- far2l
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- far2l
