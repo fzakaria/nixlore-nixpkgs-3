@@ -1,36 +1,27 @@
-From: "stevelr" <stevelr.git@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] update release notes to more clearly address what breaks and how to fix
-Date: Tue, 15 Dec 2026 03:23:10 +0000
-Message-ID: <602624.patch.86c6020406f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] extra-container: 1.0.1 -> 1.1.0 (security fix)
+Date: Tue, 15 Dec 2026 03:23:48 +0000
+Message-ID: <602624.r6343868864@nixpkgs.nixlore.dev>
 In-Reply-To: <602624@nixpkgs.nixlore.dev>
 References: <602624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602624/commits/86c6020406f1a0b93976b7108676d7538eff3130
-X-GitHub-Login: stevelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602624#pullrequestreview-6343868864
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261215032348.yc4sbP7RRbni7-i-zz0wa5EngP3vMacQg92ogavCSv4@z>
 
----
- nixos/doc/manual/release-notes/rl-2705.section.md | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index e5c767858f69..1a5f5c8a03be 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -27,7 +27,12 @@
- - `bridge-utils` has been removed. Replace calls to the deprecated `brctl` command with `ip` and `bridge` from `iproute2`.
-   For example, use `ip link add name br0 type bridge` instead of `brctl addbr br0`.
- 
--- `extra-container` fixes a security issue: a local user could get their public key authorized for root SSH login to a container.
-+- `extra-container` has been updated to 1.1.0, which changes how containers with `extra.enableSSH = true` get their authorized SSH key. The previous key location in `/tmp` allowed a local user to authorize their own key for root login to the container.
-+
-+  - Containers with `extra.enableSSH = true` require a public key. Build them with `extra-container --ssh`, or set the environment variable `extraContainerSSHPubKey` to the path of a public key file and build with `--impure`.
-+  - `extra-container --ssh` stores its key in `$XDG_RUNTIME_DIR/extra-container/ssh` if root owns `$XDG_RUNTIME_DIR`, otherwise in `/run/extra-container/ssh`.
-+  - Rebuild existing containers with `--ssh` to authorize the new key, and update scripts that read the key from the old path `/tmp/extra-container-ssh`.
-+  - Before rebuilding a container that set `extra.enableSSH = true` and was built without `--ssh`, check it for unknown keys as described in the [changelog](https://github.com/extra-container/extra-container/blob/v1.1.0/CHANGELOG.md).
- 
- - `runc` was removed from the default runtime list of `podman`. To keep the previous behavior, set `virtualisation.podman.extraRuntimes = [ pkgs.runc ]`.
- 
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
