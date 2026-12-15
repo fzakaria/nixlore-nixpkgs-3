@@ -1,29 +1,28 @@
 From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] nori, nori-cli: init at 1.3.5
-Date: Tue, 15 Dec 2026 21:26:11 +0000
-Message-ID: <585652.rc4937055480@nixpkgs.nixlore.dev>
-In-Reply-To: <585652.patch.6c3a35f775fa@nixpkgs.nixlore.dev>
-References: <585652@nixpkgs.nixlore.dev> <585652.patch.6c3a35f775fa@nixpkgs.nixlore.dev>
+Date: Tue, 15 Dec 2026 21:27:13 +0000
+Message-ID: <585652.rc4937067925@nixpkgs.nixlore.dev>
+In-Reply-To: <585652.patch.f1e44a73986a@nixpkgs.nixlore.dev>
+References: <585652@nixpkgs.nixlore.dev> <585652.patch.f1e44a73986a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#discussion_r4937055480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652#discussion_r4937067925
 X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215212611.63CVBCowDIQKrLTXMUMkahGYCzwThKPcH1eaykfm3Z0@z>
+Message-ID: <20261215212713.K9Db8JC71nsYmiR7tMFgmRnbSzMCnqUqEWI6xUbtkRc@z>
 
-> diff --git a/pkgs/by-name/no/nori-cli/package.nix b/pkgs/by-name/no/nori-cli/package.nix
-> @@ -0,0 +1,90 @@
+> diff --git a/pkgs/by-name/no/nori/package.nix b/pkgs/by-name/no/nori/package.nix
+> @@ -0,0 +1,157 @@
 > [...]
 > +  preFixup = ''
 > +    gappsWrapperArgs+=(
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpulseaudio ]}
+> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs}
 > +      --prefix PATH : ${lib.makeBinPath [ xdg-utils ]}
 > +    )
 > +  '';
 > +
 > +  doCheck = false;
 
-Why no tests? If they all fail, a comment here would be good for why this was disabled. 
-It should be true unless not possible.
+Another comment or change here for the check.
