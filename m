@@ -1,18 +1,21 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] irori-unwrapped: enable on darwin
-Date: Tue, 15 Dec 2026 04:54:34 +0000
-Message-ID: <602633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] xlife: 6.7.5 -> 6.7.6, fix fonts, unbreak darwin, adopt
+Date: Tue, 15 Dec 2026 02:52:39 +0000
+Message-ID: <602615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602615
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215045434.al1wvrXpsPGZP6iw3mFT3NxoPl0pbwOeKxg-SimymTs@z>
+Message-ID: <20261215025239.EOWzbL6vWJimtV17y0_Vb9sXlZ_gd9fIiG968vhryS0@z>
 
-This PR enables `irori` on darwin and adds myself as maintainer.
-Tested on darwin by installing daggerfall-unity via the recomp store with my gog copy and playing it.
+closes #479263
+
+- https://github.com/NixOS/nixpkgs/issues/576945
+
+Updates to latest, fixes fonts, unbreak darwin and adopt it.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 
@@ -21,8 +24,8 @@ Assisted-by: Claude Code (claude-opus-5-5)
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] x86_64-linux
+  - [x] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
@@ -51,5 +54,5 @@ Assisted-by: Claude Code (claude-opus-5-5)
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/602633
-base-commit: 5ba3ffc2b75f7fcc4a31b0ef563fe08363bf3cd3
+GitHub: https://github.com/NixOS/nixpkgs/pull/602615
+base-commit: e9e74e83d678f04fec2496e86dda72e163c4f9d9
