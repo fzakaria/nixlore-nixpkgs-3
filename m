@@ -1,27 +1,17 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edhm-ui: 3.0.75 -> 3.0.76
-Date: Wed, 16 Dec 2026 20:10:02 +0000
-Message-ID: <603023.c7784192416@nixpkgs.nixlore.dev>
-In-Reply-To: <603023@nixpkgs.nixlore.dev>
-References: <603023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/installer/cd-dvd/iso-image: Move config out of bash code
+Date: Wed, 16 Dec 2026 20:11:22 +0000
+Message-ID: <567389.c7784229169@nixpkgs.nixlore.dev>
+In-Reply-To: <567389@nixpkgs.nixlore.dev>
+References: <567389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603023#issuecomment-7784192416
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567389#issuecomment-7784229169
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I'm just trying to understand your code.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 603023`
-Commit: `064f3098ef8c68263630a0e8aa9c3e613f7e0ab9`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- edhm-ui
+The code had not changed since https://github.com/NixOS/nixpkgs/pull/567389#pullrequestreview-6240040129.
