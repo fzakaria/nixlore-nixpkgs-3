@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sql-formatter: 15.10.0 -> 15.10.1
-Date: Wed, 16 Dec 2026 04:25:21 +0000
-Message-ID: <603050.patch.c9f0b3d470e9@nixpkgs.nixlore.dev>
-In-Reply-To: <603050@nixpkgs.nixlore.dev>
-References: <603050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] context7-mcp: 4.9.4 -> 4.9.9
+Date: Wed, 16 Dec 2026 04:29:58 +0000
+Message-ID: <602831.c7759264222@nixpkgs.nixlore.dev>
+In-Reply-To: <602831@nixpkgs.nixlore.dev>
+References: <602831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603050/commits/c9f0b3d470e96ca74ff94409f72673e646918f95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602831#issuecomment-7759264222
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sql-formatter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sq/sql-formatter/package.nix b/pkgs/by-name/sq/sql-formatter/package.nix
-index fb2c962aaee2..0223595284c5 100644
---- a/pkgs/by-name/sq/sql-formatter/package.nix
-+++ b/pkgs/by-name/sq/sql-formatter/package.nix
-@@ -14,13 +14,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sql-formatter";
--  version = "15.10.0";
-+  version = "15.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "sql-formatter-org";
-     repo = "sql-formatter";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-QNTA0UfbE7aVoDXuFj5RheaLkbjjWc923OXjO/JR4vU=";
-+    hash = "sha256-gPGZ+SM/caGYyOyPevkCaGF76cnOHmN6s/zT9ONbOBo=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`9c29f46`](https://github.com/Defelo/nixpkgs-review-gha/commit/9c29f460f89e04c9a60a8b9fcb6e314367fa291f))
+
+Command: `nixpkgs-review pr 602831`
+Commit: [`0261719c980c3214b5e8202a67a1403ad2b58fec`](https://github.com/NixOS/nixpkgs/commit/0261719c980c3214b5e8202a67a1403ad2b58fec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0261719c980c3214b5e8202a67a1403ad2b58fec..pull/602831/head))
+Merge: [`e234df766115fb87b1895bcfe122da68218a3416`](https://github.com/NixOS/nixpkgs/commit/e234df766115fb87b1895bcfe122da68218a3416)
+
+Triggered by @github-actions[bot] (41898282)
+Logs: https://github.com/arunoruto/nixpkgs-review-gha/actions/runs/49717559441/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- context7-mcp
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- context7-mcp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- context7-mcp
