@@ -1,16 +1,19 @@
-From: "gamebeaker" <gamebeaker@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `buildMavenPackage` with `buildOffline` and `manualMvnArtifacts` introduces unreproducibility
-Date: Wed, 16 Dec 2026 18:37:17 +0000
-Message-ID: <596041.c7781621521@nixpkgs.nixlore.dev>
-In-Reply-To: <596041@nixpkgs.nixlore.dev>
-References: <596041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] godot_4_8: init at 4.8-stable
+Date: Wed, 16 Dec 2026 18:37:49 +0000
+Message-ID: <601314.r6377797616@nixpkgs.nixlore.dev>
+In-Reply-To: <601314@nixpkgs.nixlore.dev>
+References: <601314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/596041#issuecomment-7781621521
-X-GitHub-Login: gamebeaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601314#pullrequestreview-6377797616
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe i have the same issue: https://discourse.nixos.org/t/mvnhash-missmatch-after-a-while-in-nixpkgs/80096
-I was still unable to reproduce the mvnHash mismatch until now. When it happens i will write what changed in the maven-deps.
+Approved.
+
+thanks.  looks good!
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>
