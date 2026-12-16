@@ -1,26 +1,24 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] json-glib: fix CVE-2026-120194
-Date: Wed, 16 Dec 2026 16:32:52 +0000
-Message-ID: <601359.r6375641480@nixpkgs.nixlore.dev>
-In-Reply-To: <601359@nixpkgs.nixlore.dev>
-References: <601359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] syncthing-discovery: 2.1.7 -> 2.2.0
+Date: Wed, 16 Dec 2026 20:42:10 +0000
+Message-ID: <603402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601359#pullrequestreview-6375641480
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603402
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216163252.LRewrPleHY16n_jWsA9TwuObQgzCv7v68u8pAtvOpbs@z>
 
-Approved.
+Bot-based backport to `release-26.11`, triggered by a label in #599197.
 
-- Change should be acceptable for the release
-- After rebasing on the merge base between `release-26.05` and `staging-26.05` (1051872b4cda28b0bc81284b1811076b37ef45e0 at the time of writing), built on platform:
-  - `x86_64-linux` — `json-glib`, `json-glib.tests`, `ibus`
-  - `aarch64-linux` — `json-glib`, `json-glib.tests`, `ibus`
-  - `aarch64-darwin` — `json-glib`
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Security tracker issue: https://github.com/NixOS/nixpkgs/issues/581718
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603402
+base-commit: 5d38a5e3aedf0568074e4d78ffa8a63b54c7c7bb
