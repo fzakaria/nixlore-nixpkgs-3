@@ -1,52 +1,34 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "ginkogruen" <jasper@wolter-koeln.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cook-cli: remove myself from maintainers
-Date: Wed, 16 Dec 2026 16:06:17 +0000
-Message-ID: <603249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cook-cli: remove myself from maintainers
+Date: Wed, 16 Dec 2026 16:06:18 +0000
+Message-ID: <603249.patch.45108b119c46@nixpkgs.nixlore.dev>
+In-Reply-To: <603249@nixpkgs.nixlore.dev>
+References: <603249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603249/commits/45108b119c46b82362865b105e4fd0c55f72bb48
 X-GitHub-Login: ginkogruen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm no longer using it myself and can't test it as well because of that.
-Thanks to my co-maintainers for the experience of maintaining my first package in nixpkgs!
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+I'm no longer using it myself and can't test it
+as well because of that.
+Thanks to my co-maintainers for the experience of
+maintaining my first package in nixpkgs!
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603249
-base-commit: a89e5eeed9ab276527f0ce1976f5dbb4ff2a6264
+ pkgs/by-name/co/cook-cli/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/co/cook-cli/package.nix b/pkgs/by-name/co/cook-cli/package.nix
+index c7038e02b8f9..48ea0f050fc3 100644
+--- a/pkgs/by-name/co/cook-cli/package.nix
++++ b/pkgs/by-name/co/cook-cli/package.nix
+@@ -66,7 +66,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     mainProgram = "cook";
+     maintainers = [
+       lib.maintainers.emilioziniades
+-      lib.maintainers.ginkogruen
+       lib.maintainers.pinage404
+     ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
