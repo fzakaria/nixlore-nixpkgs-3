@@ -1,54 +1,55 @@
-From: "Ross Carter" <rcarter@anduril.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] suitesparse-graphblas: Remove gcc-wrapper when not compiling with Jit
-Date: Wed, 16 Dec 2026 18:31:50 +0000
-Message-ID: <603331.patch.68e07b5986d8@nixpkgs.nixlore.dev>
-In-Reply-To: <603331@nixpkgs.nixlore.dev>
-References: <603331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mautrix-meta: 26.11 -> 26.12, use goolm by default
+Date: Wed, 16 Dec 2026 18:32:10 +0000
+Message-ID: <603332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603331/commits/68e07b5986d8d3b7fdaa21ae78eba4e2e2dbdca0
-X-GitHub-Login: rosscarter154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603332
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/suitesparse-graphblas/package.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+[Release post](https://mau.fi/blog/2026-12-mautrix-release/)
+[Release notes](https://github.com/mautrix/meta/releases/tag/v0.2612.0)
+[Diff](https://github.com/mautrix/meta/compare/v0.2611.0...v0.2612.0)
 
-diff --git a/pkgs/by-name/su/suitesparse-graphblas/package.nix b/pkgs/by-name/su/suitesparse-graphblas/package.nix
-index b4e6bb8fedfb..c4da456259cf 100644
---- a/pkgs/by-name/su/suitesparse-graphblas/package.nix
-+++ b/pkgs/by-name/su/suitesparse-graphblas/package.nix
-@@ -5,8 +5,9 @@
-   cmake,
-   gnum4,
-   writableTmpDirAsHomeHook,
-+  removeReferencesTo,
-+  useJit ? !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64),
- }:
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "suitesparse-graphblas";
-   version = "10.5.3";
-@@ -27,12 +28,16 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-     gnum4
-     writableTmpDirAsHomeHook
--  ];
-+  ]
-+  ++ lib.optional (!useJit) removeReferencesTo;
-+
-+  postFixup = lib.optionalString (!useJit) ''
-+    remove-references-to -t ${stdenv.cc} $out/lib/libgraphblas${stdenv.hostPlatform.extensions.sharedLibrary}.${finalAttrs.version}
-+  '';
- 
-+  disallowedReferences = lib.optional (!useJit) stdenv.cc;
-   cmakeFlags = [
--    (lib.cmakeBool "GRAPHBLAS_USE_JIT" (
--      !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64)
--    ))
-+    (lib.cmakeBool "GRAPHBLAS_USE_JIT" useJit)
-   ];
- 
-   meta = {
+goolm is now the default for the mautrix ecosystem. I believe the best route is to enable it by default in nixos-unstable, and leave libolm as default for 26.11.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603332
+base-commit: 0eaefd06b1b3411033e58547c5b82f078c37547f
