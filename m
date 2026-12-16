@@ -1,25 +1,30 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discord-phoenix{,-canary,-development,-ptb,-stable}: init
-Date: Wed, 16 Dec 2026 18:42:02 +0000
-Message-ID: <600743.c7781755418@nixpkgs.nixlore.dev>
-In-Reply-To: <600743@nixpkgs.nixlore.dev>
-References: <600743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-cli: 0.14.10 -> 0.14.11
+Date: Wed, 16 Dec 2026 18:44:57 +0000
+Message-ID: <602835.c7781837840@nixpkgs.nixlore.dev>
+In-Reply-To: <602835@nixpkgs.nixlore.dev>
+References: <602835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7781755418
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602835#issuecomment-7781837840
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sophiebsw
+@notklea wants to merge this PR.
 
-> I am willing to help maintain it, though I've been busy at the moment so I don't know if I could make meaningful contributions at present. But I would be interested in helping resolve issues in the future assuming I do have time.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: notklea is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: notklea is a maintainer of all touched packages on the master branch.
 
-No worries, I'll add you to the maintainer list and you can just jump in whenever you have time
-
-> I support your plan to make it the main `discord` package and move the electron app to an alternate name (would you include an evaluation warning of the change in advance? I'm not super familiar with this). Would you introduce the `discord-electron` (or whatever you decide on) alias in advance and eventually just change the main discord package to be an alias of `discord-phoenix`?
-
-I've been thinking between `discord-electron` and `discord-legacy`, and I'm _leaning_ towards `discord-electron` since it makes it clear which client it is and we don't really know ***for sure*** what will happen to the Electron version yet (most likely it'll get deprecated later in 2027)
-
-After this PR gets merged, I'm thinking of opening a follow up PR to introduce `discord-electron` and make `pkgs.discord` an alias to it, while leaving `discord-phoenix` as is for now. Then, once Discord officially makes Phoenix the main download, I'll open a PR to switch `pkgs.discord` over to Phoenix, and yeah, I'll definitely include an eval warning for the change
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
