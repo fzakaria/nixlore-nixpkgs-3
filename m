@@ -1,136 +1,38 @@
 From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] obs-studio-plugins: remove redundant `LINUX_PORTABLE` flag
-Date: Wed, 16 Dec 2026 13:14:06 +0000
-Message-ID: <603195.patch.f2ff5dc3f210@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] obs-studio-plugins.obs-freeze-filter: replace postInstall with `LINUX_PORTABLE` flag
+Date: Wed, 16 Dec 2026 13:14:07 +0000
+Message-ID: <603195.patch.9096d9135c55@nixpkgs.nixlore.dev>
 In-Reply-To: <603195@nixpkgs.nixlore.dev>
 References: <603195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603195/commits/f2ff5dc3f210d924ec4414bfe15c468d41764c65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603195/commits/9096d9135c550ed0cd556f22a824ab9bb34ec624
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/obs-aitum-stream-suite/package.nix                | 1 -
- .../plugins/obs-media-controls/package.nix                    | 4 ----
- .../plugins/obs-move-transition/package.nix                   | 4 ----
- .../plugins/obs-plugin-countdown/package.nix                  | 4 ----
- .../plugins/obs-scene-as-transition/package.nix               | 4 ----
- .../plugins/obs-source-clone/package.nix                      | 1 -
- .../plugins/obs-transition-table/package.nix                  | 4 ----
- .../plugins/obs-vertical-canvas/package.nix                   | 1 -
- 8 files changed, 23 deletions(-)
+ .../plugins/obs-freeze-filter/package.nix                | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-stream-suite/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-stream-suite/package.nix
-index 35bbef983e11..831d5947ea5f 100644
---- a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-stream-suite/package.nix
-+++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-aitum-stream-suite/package.nix
-@@ -35,7 +35,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cmakeFlags = [
-     (lib.cmakeBool "BUILD_OUT_OF_TREE" true)
--    (lib.cmakeBool "LINUX_PORTABLE" false)
+diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-freeze-filter/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-freeze-filter/package.nix
+index f554c23a74e2..5da4f447e96a 100644
+--- a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-freeze-filter/package.nix
++++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-freeze-filter/package.nix
+@@ -29,12 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
+     qt6.qtbase
    ];
  
-   passthru.updateScript = nix-update-script { };
-diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-media-controls/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-media-controls/package.nix
-index 946967a1c1a6..172441f82c4c 100644
---- a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-media-controls/package.nix
-+++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-media-controls/package.nix
-@@ -36,10 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   dontWrapQtApps = true;
- 
--  cmakeFlags = [
--    (lib.cmakeBool "LINUX_PORTABLE" false)
--  ];
--
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
-diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-move-transition/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-move-transition/package.nix
-index 349206ac1143..47a36c1a9545 100644
---- a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-move-transition/package.nix
-+++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-move-transition/package.nix
-@@ -24,10 +24,6 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ obs-studio ];
- 
--  cmakeFlags = [
--    (lib.cmakeBool "LINUX_PORTABLE" false)
--  ];
--
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
-diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-plugin-countdown/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-plugin-countdown/package.nix
-index b24993ca3591..c0ee9b09e472 100644
---- a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-plugin-countdown/package.nix
-+++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-plugin-countdown/package.nix
-@@ -32,10 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-   ];
- 
--  postInstall = ''
+-  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+-    rm -rf "$out/share"
+-    mkdir -p "$out/share/obs"
+-    mv "$out/data/obs-plugins" "$out/share/obs"
 -    rm -rf "$out/obs-plugins" "$out/data"
 -  '';
--
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
-diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-scene-as-transition/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-scene-as-transition/package.nix
-index ec3bc7b94425..95eca79ae4a1 100644
---- a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-scene-as-transition/package.nix
-+++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-scene-as-transition/package.nix
-@@ -24,10 +24,6 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ obs-studio ];
- 
--  postInstall = ''
--    rm -rf $out/obs-plugins $out/data
--  '';
--
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
-diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-source-clone/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-source-clone/package.nix
-index a4d68965635e..29a3b48ddbc0 100644
---- a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-source-clone/package.nix
-+++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-source-clone/package.nix
-@@ -27,7 +27,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cmakeFlags = [
-     (lib.cmakeBool "BUILD_OUT_OF_TREE" true)
--    (lib.cmakeBool "LINUX_PORTABLE" false)
-   ];
- 
-   passthru.updateScript = nix-update-script { };
-diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-transition-table/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-transition-table/package.nix
-index 86f6f789a754..4306f57aa5c9 100644
---- a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-transition-table/package.nix
-+++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-transition-table/package.nix
-@@ -39,10 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
++  cmakeFlags = [
++    (lib.cmakeBool "LINUX_PORTABLE" false)
++  ];
  
    dontWrapQtApps = true;
  
--  cmakeFlags = [
--    (lib.cmakeBool "LINUX_PORTABLE" false)
--  ];
--
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
-diff --git a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-vertical-canvas/package.nix b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-vertical-canvas/package.nix
-index ba9d41fbee6f..e48912e78916 100644
---- a/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-vertical-canvas/package.nix
-+++ b/pkgs/by-name/ob/obs-studio-plugin-set/plugins/obs-vertical-canvas/package.nix
-@@ -34,7 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     (lib.cmakeBool "BUILD_OUT_OF_TREE" true)
-     (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-Wno-error=deprecated-declarations")
--    (lib.cmakeBool "LINUX_PORTABLE" false)
-   ];
- 
-   dontWrapQtApps = true;
