@@ -1,54 +1,149 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] trek: init at 5.3.0, nixos/trek: init module
-Date: Wed, 16 Dec 2026 09:46:28 +0000
-Message-ID: <603125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] trek: init at 5.3.0
+Date: Wed, 16 Dec 2026 09:46:29 +0000
+Message-ID: <603125.patch.ff81666d8100@nixpkgs.nixlore.dev>
+In-Reply-To: <603125@nixpkgs.nixlore.dev>
+References: <603125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603125/commits/ff81666d8100867698d635f44c9f8d66b0cc2706
 X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216094628.BkyDjnEiuMSrA1oFgj4wro8ZpugTKZRy-bXdHeIP0fQ@z>
-
-Add [TREK](https://github.com/liketrek/TREK), a selfhosted collaborative travel planner.
-
-Packaging is a bit tedious, but I've had this package in my private repo for a while now incl. a major version jump, and both maintaining the package itself and migrations of the deployment have been hassle-free.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603125
-base-commit: 9164c30eb3ec7a24b0c70117f68fd8dc077ab07f
+ pkgs/by-name/tr/trek/package.nix | 124 +++++++++++++++++++++++++++++++
+ 1 file changed, 124 insertions(+)
+ create mode 100644 pkgs/by-name/tr/trek/package.nix
+
+diff --git a/pkgs/by-name/tr/trek/package.nix b/pkgs/by-name/tr/trek/package.nix
+new file mode 100644
+index 000000000000..beec0ae12e37
+--- /dev/null
++++ b/pkgs/by-name/tr/trek/package.nix
+@@ -0,0 +1,124 @@
++{
++  lib,
++  stdenv,
++  buildNpmPackage,
++  fetchFromGitHub,
++  nodejs_24,
++  autoPatchelfHook,
++  python3,
++  makeWrapper,
++  nix-update-script,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "trek";
++  version = "5.3.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "liketrek";
++    repo = "TREK";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-v738Jcs3QPdHDzj3rUif1qvOQhgFormIgZJ971TsjBM=";
++  };
++
++  npmDepsHash = "sha256-/7wAykDQVhV3af6Ua8SngkY6MI8kHLjdVwwotGUMaUw=";
++
++  nodejs = nodejs_24;
++
++  nativeBuildInputs = [
++    makeWrapper
++    autoPatchelfHook
++    python3
++  ];
++
++  buildInputs = [ stdenv.cc.cc.lib ];
++
++  # The install script of plyr, a client dependency, needs network access.
++  npmRebuildFlags = [ "--ignore-scripts" ];
++
++  # The data and uploads symlinks point at the state directory, which only exists at runtime.
++  dontCheckForBrokenSymlinks = true;
++
++  buildPhase = ''
++    runHook preBuild
++
++    patchShebangs {client,server,shared}/node_modules
++
++    npm run build --workspace=shared
++    npm run build --workspace=server
++    npm run build --workspace=client
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    app=$out/share/trek
++    mkdir -p $app/server
++
++    npm ci --workspace=server --omit=dev --ignore-scripts
++
++    # Musl builds and Bare-runtime addons can never be loaded by Node on glibc.
++    rm -rf node_modules/@*/*-musl node_modules/bare-*/prebuilds
++
++    pushd node_modules/better-sqlite3
++    rm -rf prebuilds
++    npm run build-release --offline
++    find build -mindepth 1 -not -path build/Release -not -path build/Release/better_sqlite3.node -delete
++    popd
++
++    cp -a node_modules $app/node_modules
++    cp package.json $app/
++
++    mkdir -p $app/shared
++    cp -a shared/dist $app/shared/dist
++    cp shared/package.json $app/shared/
++
++    cp -a server/node_modules server/dist server/assets $app/server/
++    cp server/package.json server/tsconfig.json $app/server/
++
++    mkdir -p $app/server/scripts
++    cp server/scripts/migrate-encryption.ts server/scripts/migrate-encryption-stores.ts $app/server/scripts/
++    cp server/reset-admin.js $app/server/
++
++    cp -a client/dist $app/server/public
++    cp -a client/public/fonts $app/server/public/fonts
++
++    cp -a wiki $app/wiki
++
++    ln -s ../../data $app/server/data
++    ln -s ../../uploads $app/server/uploads
++
++    makeWrapper ${lib.getExe finalAttrs.nodejs} $out/bin/trek \
++      --add-flags "--require tsconfig-paths/register" \
++      --add-flags "dist/index.js"
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^v([0-9.]+)$"
++    ];
++  };
++
++  meta = {
++    description = "Self-hosted collaborative travel and trip planner";
++    longDescription = "A self-hosted travel/trip planner with real-time collaboration, interactive maps, PWA support, SSO, budgets, packing lists, and more.";
++    homepage = "https://liketrek.com";
++    downloadPage = "https://github.com/liketrek/TREK";
++    changelog = "https://github.com/liketrek/TREK/releases/tag/v${finalAttrs.version}";
++    sourceProvenance = with lib.sourceTypes; [
++      fromSource
++      binaryNativeCode
++    ];
++    license = lib.licenses.agpl3Only;
++    mainProgram = "trek";
++    maintainers = with lib.maintainers; [ charludo ];
++    platforms = lib.platforms.linux;
++  };
++})
