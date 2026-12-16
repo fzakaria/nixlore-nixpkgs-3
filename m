@@ -11,5 +11,6 @@ X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216081453.g0LepWOY2EXVKCuV7Z4c9NspZcG7OypC6TOaEJI-MpY@z>
 
-There is v1.23.0 already https://github.com/bulwarkmail/webmail/releases/tag/1.23.0
+There is v1.23.0 already https://github.com/bulwarkmail/webmail/releases/tag/1.23.0 which includes a few security fixes.
