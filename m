@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] rhash: 1.4.6 -> 1.4.7
-Date: Wed, 16 Dec 2026 21:15:42 +0000
-Message-ID: <603409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rhash: 1.4.6 -> 1.4.7
+Date: Wed, 16 Dec 2026 21:15:43 +0000
+Message-ID: <603409.patch.c66d04f7ca62@nixpkgs.nixlore.dev>
+In-Reply-To: <603409@nixpkgs.nixlore.dev>
+References: <603409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603409/commits/c66d04f7ca624fad1962a01ca4ec0a50dd3a46db
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #602530.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 847ad949f16002f9ba021b7fde3aeaf92f882010)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603409
-base-commit: bfa34cf595b49e7eb08a3c6ac8d649e9f27db699
+ pkgs/by-name/rh/rhash/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/rh/rhash/package.nix b/pkgs/by-name/rh/rhash/package.nix
+index 0f37c334af04..4b39a40113a3 100644
+--- a/pkgs/by-name/rh/rhash/package.nix
++++ b/pkgs/by-name/rh/rhash/package.nix
+@@ -8,14 +8,14 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.4.6";
++  version = "1.4.7";
+   pname = "rhash";
+ 
+   src = fetchFromGitHub {
+     owner = "rhash";
+     repo = "RHash";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-9/kFI38PG3AKsdDqEV/wEzSel9IlQQ/pvOyhU/N/aV0=";
++    hash = "sha256-zTU5cPl6VCRP2cb9ZPQLb/Nm6UwKEuwTsZSIbKHm5yY=";
+   };
+ 
+   nativeBuildInputs = [ which ];
