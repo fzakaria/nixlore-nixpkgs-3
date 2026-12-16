@@ -1,15 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 3.4.2 -> 3.4.3
-Date: Wed, 16 Dec 2026 18:01:56 +0000
-Message-ID: <603295.merged.1797444116@nixpkgs.nixlore.dev>
-In-Reply-To: <603295@nixpkgs.nixlore.dev>
-References: <603295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lidarr: 3.1.6.5079 -> 4.0.0.5292
+Date: Wed, 16 Dec 2026 17:48:26 +0000
+Message-ID: <603185.rc4950527351@nixpkgs.nixlore.dev>
+In-Reply-To: <603185.patch.90b52dd405b4@nixpkgs.nixlore.dev>
+References: <603185@nixpkgs.nixlore.dev> <603185.patch.90b52dd405b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603295
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603185#discussion_r4950527351
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3d234610b4b5505380ea0b3774f5953793c0831.
+> diff --git a/pkgs/by-name/li/lidarr/package.nix b/pkgs/by-name/li/lidarr/package.nix
+> @@ -9,7 +9,7 @@
+>    fetchYarnDeps,
+>    yarnConfigHook,
+>    yarnBuildHook,
+> -  nodejs-slim_24,
+> +  nodejs-slim,
+
+This change should probably be a separate commit.
