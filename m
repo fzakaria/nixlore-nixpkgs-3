@@ -1,70 +1,24 @@
-From: "juanqp07" <juanqp07@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] nori, nori-cli: init at 1.3.5
-Date: Mon, 09 Nov 2026 19:16:50 +0000
-Message-ID: <585652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] librewolf-bin-unwrapped: 161.0.1-1 -> 162.0-1
+Date: Wed, 16 Dec 2026 06:48:51 +0000
+Message-ID: <603084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652
-X-GitHub-Login: juanqp07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603084
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261109191650.nt3coKxPiURI7udOkEicbxzN_jgDVwu24HBNW0x1ZZg@z>
 
-Adds two packages for [Nori](https://github.com/norifm/nori), a music player for Navidrome, Subsonic-compatible servers, YouTube Music, SoundCloud and local files.
+Bot-based backport to `release-26.05`, triggered by a label in #601983.
 
-Both packages target upstream **v1.3.5** and are built from the upstream Rust workspace using `rustPlatform.buildRustPackage`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-### Packages
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-- **`nori`**: Desktop application, built from the `nori-desktop` Cargo workspace package. It uses pinned prebuilt Skia v0.157.0 binary archives for x86_64 and aarch64 Linux, avoiding the need to compile Skia from source. GTK3, WebKitGTK 4.1 and the other runtime dependencies are declared explicitly. The package installs its desktop entry, AppStream metadata and icon.
-- **`nori-cli`**: Terminal client, built from the `nori-cli` Cargo workspace package. It is compiled from source and does not rely on an upstream release binary or an FHS environment.
-
-### Packaging details
-
-- Upstream source pinned to v1.3.5.
-- Cargo dependencies locked through `Cargo.lock`.
-- Required UniFFI Git dependency hash pinned.
-- Native dependencies declared through Nixpkgs.
-- Both packages include installation checks.
-- Supported platforms: `x86_64-linux` and `aarch64-linux`.
-- The desktop package uses prebuilt Skia archives and declares `binaryNativeCode` source provenance.
-
-### Checks
-
-Both packages disable the upstream Cargo test phase (`doCheck = false`) for now.
-
-Nix installation checks are enabled:
-
-- `nori-cli`: checks the `--help` output.
-- `nori`: checks the `--help` output and validates the installed desktop file.
-
-The package-specific build results will be reported by OfBorg. The regular GitHub Actions checks have already passed parsing, nixpkgs-vet and evaluation, but those checks do not independently build these two package derivations.
-
-I'm adding myself (`juanqp07`) to the maintainer list and intend to maintain both packages.
-
-**AI disclosure:** ChatGPT (OpenAI GPT-6) assisted with the package expressions. I reviewed the resulting changes and will take responsibility for addressing review feedback.
-
-## Things done
-
-- Built on platforms:
-
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-
-- Tested, as applicable:
-
-  - [ ] Basic functionality of all binary files.
-  - [ ] Ran nixpkgs-review on this PR. See [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage).
-  - [ ] [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at `passthru.tests`.
-  - [ ] [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) in [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests).
-  - [ ] Tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test) for functions and core functionality.
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
-
-- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585652
-base-commit: a7c2154d870124554730f7aa94ae4ffe0cd0a0a3
+GitHub: https://github.com/NixOS/nixpkgs/pull/603084
+base-commit: 1051872b4cda28b0bc81284b1811076b37ef45e0
