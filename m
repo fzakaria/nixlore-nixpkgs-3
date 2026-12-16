@@ -1,51 +1,40 @@
-From: "OldUser101" <OldUser101@users.noreply.github.com>
+From: "Nathan Gill" <n@ngill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unnethack: 6.0.16 -> 6.0.17
-Date: Wed, 16 Dec 2026 18:03:14 +0000
-Message-ID: <603313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unnethack: 6.0.16 -> 6.0.17
+Date: Wed, 16 Dec 2026 18:03:15 +0000
+Message-ID: <603313.patch.e9ae849ecd78@nixpkgs.nixlore.dev>
+In-Reply-To: <603313@nixpkgs.nixlore.dev>
+References: <603313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603313/commits/e9ae849ecd78deaee251df5ead584237b5bac5a6
 X-GitHub-Login: OldUser101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update `unnethack` to [6.0.17](https://github.com/UnNetHack/UnNetHack/commit/ab5f063956edb23056fc4778b70f624cdd321163)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603313
-base-commit: 5199583a620fc581a918b15a8aa4c6c95c0748da
+ pkgs/by-name/un/unnethack/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/un/unnethack/package.nix b/pkgs/by-name/un/unnethack/package.nix
+index 0e1596765400..53c6c2708475 100644
+--- a/pkgs/by-name/un/unnethack/package.nix
++++ b/pkgs/by-name/un/unnethack/package.nix
+@@ -11,14 +11,14 @@
+ 
+ stdenv.mkDerivation {
+   pname = "unnethack";
+-  version = "6.0.16";
++  version = "6.0.17";
+ 
+   src = fetchFromGitHub {
+     owner = "UnNetHack";
+     repo = "UnNetHack";
+     # releases are not tagged
+-    rev = "7618459ee32b62004efb492ab7ac1b47c6852a80";
+-    hash = "sha256-MZdwdjP9J+ZGz44eiMdAdMcBW9RW1HWiiZQ1x4dGyPE=";
++    rev = "ab5f063956edb23056fc4778b70f624cdd321163";
++    hash = "sha256-JEpSoxT5h+4xh9W745KSS4oxI18X5A0SShw2HyfeDMk=";
+   };
+ 
+   patches = [
