@@ -1,16 +1,15 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomuks-web: 26.11.1 -> 26.12
-Date: Wed, 16 Dec 2026 17:26:41 +0000
-Message-ID: <603265.r6376600566@nixpkgs.nixlore.dev>
-In-Reply-To: <603265@nixpkgs.nixlore.dev>
-References: <603265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.11] k3s: update all packages
+Date: Wed, 16 Dec 2026 21:35:34 +0000
+Message-ID: <601924.merged.1797456934@nixpkgs.nixlore.dev>
+In-Reply-To: <601924@nixpkgs.nixlore.dev>
+References: <601924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603265#pullrequestreview-6376600566
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601924
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216172641.q79jwg3KJV6FXGrEGcjoWu4LyoZVSBze-hLPfb5Zw_c@z>
 
-Changes requested.
+Merged into release-26.11 as 6bec1019023f112bd9c94601c1b7409ecac0f6fc.
