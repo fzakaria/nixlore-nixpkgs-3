@@ -1,29 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cartes: init at 3-unstable-2026-12-15
-Date: Wed, 16 Dec 2026 06:22:30 +0000
-Message-ID: <602816.rc4941653143@nixpkgs.nixlore.dev>
-In-Reply-To: <602816.rc4935813151@nixpkgs.nixlore.dev>
-References: <602816@nixpkgs.nixlore.dev> <602816.rc4935813151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luarocks-packages-updater: format output with the checkout's treefmt
+Date: Wed, 16 Dec 2026 06:22:36 +0000
+Message-ID: <601907.rc4941653818@nixpkgs.nixlore.dev>
+In-Reply-To: <601907.patch.a183fd9d8244@nixpkgs.nixlore.dev>
+References: <601907@nixpkgs.nixlore.dev> <601907.patch.a183fd9d8244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602816#discussion_r4941653143
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601907#discussion_r4941653818
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cartes/osmand-icons/default.nix b/pkgs/by-name/ca/cartes/osmand-icons/default.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/pkgs/by-name/lu/luarocks-packages-updater/updater.py b/pkgs/by-name/lu/luarocks-packages-updater/updater.py
+> @@ -257,35 +266,19 @@ def update(self, args):
 > [...]
-> +in
-> +
-> +stdenvNoCC.mkDerivation {
-> +  name = "cartes-osmand-icons";
-> +  __structuredAttrs = true;
-> +  strictDeps = true;
-> +
-> +  src = fetchFromGitea {
+> -            f.write(FOOTER)
+> -            f.flush()
+> -
+> -            subprocess.run(["nixfmt", f.name], check=True)
+> +    def _nix_formatter(self, outfile: str | Path) -> list[str]:
+> +        assert self.nixpkgs_repo is not None
+> +        assert self.nixpkgs_repo.working_tree_dir is not None
+> +        return nix_formatter(Path(self.nixpkgs_repo.working_tree_dir), Path(outfile))
 
-> We should probably switch back to using fechFromCodeberg for those derivations, then.
-
-Good point.
+maybe use ROOT instead so one doesn't have to be in a nixpkgs_repo to run the tool
