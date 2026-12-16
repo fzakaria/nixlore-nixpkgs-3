@@ -1,15 +1,74 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "trespaul" <trespaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver/options-doc-regression: make test less expensive
-Date: Wed, 23 Dec 2026 12:46:05 +0000
-Message-ID: <605077.c7993087029@nixpkgs.nixlore.dev>
-In-Reply-To: <605077@nixpkgs.nixlore.dev>
-References: <605077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: normalise markdown formatting
+Date: Wed, 16 Dec 2026 21:41:18 +0000
+Message-ID: <603420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/605077#issuecomment-7993087029
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603420
+X-GitHub-Login: trespaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216214118.1cJd839NjD71slpAnp_lizg69YA9w9bPnJSxYHPULQ8@z>
 
-Sending now since it's a low-impact change for end-users, but a very high-impact change for my DX as maintainer. Especially when travelling throughout the holidays :D
+## Things done
+
+- use one sentence per line max
+- separate lists with blank lines
+- use hyphens for unordered lists
+- remove extra blank lines
+- use ASCII quotes
+- use asterisks for emphasis
+- separate code blocks by blank lines
+- fix blank lines after headings
+- remove punctuation after headings
+- add missing code block languages (and correct nix code formatting)
+- don't use `shellsession` language where superfluous
+- fix spaces after list markers
+- use fenced code blocks
+- fix multiple spaces after `#` in heading
+- use `**` for strong emphasis
+- fix skipped numbers in numbered lists
+- fix heading hierarchies
+- fix multiple consecutive spaces
+- fix bare URLs
+
+Please let me know if and how I should squash or split into different PRs.
+
+---
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/603420
+base-commit: 8c8f075fd98f1176ed692b7d60eefc9e3b7af5d2
