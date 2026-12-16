@@ -1,44 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glab: 1.138.0 -> 1.140.0
-Date: Wed, 16 Dec 2026 21:31:24 +0000
-Message-ID: <603417.patch.2424c316610a@nixpkgs.nixlore.dev>
-In-Reply-To: <603417@nixpkgs.nixlore.dev>
-References: <603417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] Nixos/system: make tmpfiles generation backend switchable; Nixos/system: added tmpfiles generator seedfiles; nixos/tests: tmpfiles switchable behaviour test; seedfiles: added passthru tests to verify tmpfiles generation behaviour
+Date: Wed, 16 Dec 2026 21:23:47 +0000
+Message-ID: <598753.r6380670359@nixpkgs.nixlore.dev>
+In-Reply-To: <598753@nixpkgs.nixlore.dev>
+References: <598753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603417/commits/2424c316610a3ce11dbdee99a4b907c35ff95d6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598753#pullrequestreview-6380670359
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216212347.YMd4pNuEd5dE1RUjzIJ3_23Gr-1PQ2bXKLeevcoVXvM@z>
 
----
- pkgs/by-name/gl/glab/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gl/glab/package.nix b/pkgs/by-name/gl/glab/package.nix
-index 339582053721..555502b683d7 100644
---- a/pkgs/by-name/gl/glab/package.nix
-+++ b/pkgs/by-name/gl/glab/package.nix
-@@ -13,7 +13,7 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "glab";
--  version = "1.138.0";
-+  version = "1.140.0";
- 
-   __structuredAttrs = true;
- 
-@@ -21,10 +21,10 @@ buildGo127Module (finalAttrs: {
-     owner = "gitlab-org";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zM2vdouF4Dsk6qF0BduXSz6G8QAqlRlATFTvhZ6LCeg=";
-+    hash = "sha256-ig9ywRoOcC/aohEETfJcsfpt7a/KYQWZHRlZPipJtgM=";
-   };
- 
--  vendorHash = "sha256-aJYUqHgLA5a7dGPxHHCKEnvzrMG2x3sU3Qikn61N58A=";
-+  vendorHash = "sha256-ytUdDONslF/rI276VStE0SpOS7goEvKSE5GNDMhF98s=";
- 
-   ldflags = [
-     "-s"
+The PR's base branch is set to `staging-nixos`, but 69 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 1880f3cdae30e7917dc1c1358470125111b7214b bbdc3f0704df23ff7e523a4bbb1ae7dbc204d8af
+  git push --force-with-lease
+  ```
