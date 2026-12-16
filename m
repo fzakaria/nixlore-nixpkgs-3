@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "sotormd" <sotormd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] thunderbird-esr-bin-unwrapped: 153.8.0esr -> 153.9.0esr
-Date: Wed, 16 Dec 2026 11:29:51 +0000
-Message-ID: <602732.merged.1797420591@nixpkgs.nixlore.dev>
-In-Reply-To: <602732@nixpkgs.nixlore.dev>
-References: <602732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libinput: 1.32.0 -> 1.33.0
+Date: Wed, 16 Dec 2026 11:29:59 +0000
+Message-ID: <602730.c7769060480@nixpkgs.nixlore.dev>
+In-Reply-To: <602730@nixpkgs.nixlore.dev>
+References: <602730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602732
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602730#issuecomment-7769060480
+X-GitHub-Login: sotormd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 9857698856dfd762c75e08243c00be128ed86a2e.
+If we're disabling `-Werror` for sway-unwrapped then we can revert https://github.com/NixOS/nixpkgs/commit/3584e7fe41e00d8de92772dde2fd18ea69eb3696 (from https://github.com/NixOS/nixpkgs/pull/601729) which adds a patch to handle a new enum value introduced in libinput 1.32
