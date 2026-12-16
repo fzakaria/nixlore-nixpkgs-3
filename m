@@ -1,50 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apptainer: 1.6.0 -> 1.6.1
-Date: Wed, 16 Dec 2026 10:50:36 +0000
-Message-ID: <603140.c7768021187@nixpkgs.nixlore.dev>
-In-Reply-To: <603140@nixpkgs.nixlore.dev>
-References: <603140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] phpExtensions.protobuf: 5.36.2 -> 5.37.0
+Date: Wed, 16 Dec 2026 10:51:00 +0000
+Message-ID: <603148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603140#issuecomment-7768021187
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603148
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #602108.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 603140 --tests`
-Commit: `d7a606d127816a20bf11c1dc04701d880c47ad27`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  ✅ 3 tests built:
-
-- udocker.tests.version
-- apptainer.tests.image-hello-cowsay
-- apptainer-overriden-nixos.tests.image-hello-cowsay
-
-  ✅ 3 packages built:
-
-- apptainer
-- apptainer-overriden-nixos
-- udocker
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  ✅ 3 tests built:
-
-- udocker.tests.version
-- apptainer-overriden-nixos.tests.image-hello-cowsay
-- apptainer.tests.image-hello-cowsay
-
-  ✅ 3 packages built:
-
-- apptainer
-- apptainer-overriden-nixos
-- udocker
+GitHub: https://github.com/NixOS/nixpkgs/pull/603148
+base-commit: d283c830013c0eab40131a58161990c15a15fec1
