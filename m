@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nvidia-ml-py: 13.615.71 -> 13.620.70
-Date: Wed, 16 Dec 2026 00:07:02 +0000
-Message-ID: <603005.patch.c63b7b99b355@nixpkgs.nixlore.dev>
-In-Reply-To: <603005@nixpkgs.nixlore.dev>
-References: <603005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] lean4: 4.35.0 -> 4.37.0, unify with `leanPackages.lean4`
+Date: Wed, 16 Dec 2026 00:08:08 +0000
+Message-ID: <587419.c7754156748@nixpkgs.nixlore.dev>
+In-Reply-To: <587419@nixpkgs.nixlore.dev>
+References: <587419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603005/commits/c63b7b99b3555665afde8ad539d9858c1bfdcb5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587419#issuecomment-7754156748
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nvidia-ml-py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/nvidia-ml-py/default.nix b/pkgs/development/python-modules/nvidia-ml-py/default.nix
-index 29f5d399fcdf..62f57a67eeb6 100644
---- a/pkgs/development/python-modules/nvidia-ml-py/default.nix
-+++ b/pkgs/development/python-modules/nvidia-ml-py/default.nix
-@@ -11,13 +11,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "nvidia-ml-py";
--  version = "13.615.71";
-+  version = "13.620.70";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "nvidia_ml_py";
-     inherit (finalAttrs) version;
--    hash = "sha256-vr5OSPUbHcdQKMCBXLe/oUoxpbuAvnDJ2YDGA2lT/D0=";
-+    hash = "sha256-R77Gc97ZOb4CoBnaRND74kGvLyV2eefb4VtWn7FUf/s=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587419`
+Commit: `65d2f21feb3b5b10039b9df963481a86b81e06ab`
+
+---
+### `x86_64-linux`
+
+  ✅ 13 packages built:
+
+- leanPackages.Cli
+- leanPackages.Qq
+- lean (lean4)
+- leanPackages.aesop
+- leanPackages.importGraph
+- leanPackages.batteries
+- leanPackages.plausible
+- leangz
+- leanPackages.LeanSearchClient
+- leanPackages.mathlib__archive
+- leanPackages.proofwidgets
+- tests.lake.weak-minimax
+- nixpkgs-manual
