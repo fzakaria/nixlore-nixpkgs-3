@@ -1,15 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.urllib3: 2.8.0 -> 2.8.1
-Date: Wed, 16 Dec 2026 16:59:10 +0000
-Message-ID: <603273.patch.914896d39378@nixpkgs.nixlore.dev>
-In-Reply-To: <603273@nixpkgs.nixlore.dev>
-References: <603273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] pixelfed: fix CVE-2026-144668
+Date: Wed, 16 Dec 2026 16:59:14 +0000
+Message-ID: <603212.r6376133695@nixpkgs.nixlore.dev>
+In-Reply-To: <603212@nixpkgs.nixlore.dev>
+References: <603212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603273/commits/914896d393783b4c4f2b84dcfc195d247fe8b4d7
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603212#pullrequestreview-6376133695
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 914896d393783b4c4f2b84dcfc195d247fe8b4d7 is not available, so this message has no patch.]
+Approved.
+
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 603212 --tests`
+Commit: `379366391bed5504073313c13fa7c4f73d9e2a56`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 test built:
+
+- pixelfed.tests.standard
+
+  ✅ 1 package built:
+
+- pixelfed
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
