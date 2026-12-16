@@ -1,48 +1,51 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] djvulibre: fix version
-Date: Wed, 16 Dec 2026 11:04:56 +0000
-Message-ID: <603150.patch.c8a52c9c7300@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] djvulibre: add versionCheckHook/testMetaPkgConfig
+Date: Wed, 16 Dec 2026 11:04:57 +0000
+Message-ID: <603150.patch.b7b6c8b644a2@nixpkgs.nixlore.dev>
 In-Reply-To: <603150@nixpkgs.nixlore.dev>
 References: <603150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603150/commits/c8a52c9c7300bbe5d9f3ca989512c2da798c887d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603150/commits/b7b6c8b644a2be8ac185f55c913dcc05ccf4a8a0
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dj/djvulibre/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/dj/djvulibre/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/by-name/dj/djvulibre/package.nix b/pkgs/by-name/dj/djvulibre/package.nix
-index 75ecc8e3130d..ca015cbb497b 100644
+index ca015cbb497b..20a500955528 100644
 --- a/pkgs/by-name/dj/djvulibre/package.nix
 +++ b/pkgs/by-name/dj/djvulibre/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  autoreconfHook,
-   libjpeg,
-   libtiff,
+@@ -8,6 +8,8 @@
    librsvg,
-@@ -26,8 +27,17 @@ stdenv.mkDerivation (finalAttrs: {
-     "man"
-   ];
+   libiconv,
+   bash,
++  versionCheckHook,
++  testers,
+ }:
  
-+  postPatch = ''
-+    # As in https://sourceforge.net/p/djvu/djvulibre-git/ci/af7431e5b024cc24eb04f8609c271ae68542fd5e/
-+    substituteInPlace configure.ac \
-+      --replace-fail 'm4_define([v_mic], [29])' 'm4_define([v_mic], [30])'
-+    substituteInPlace djvulibre.spec \
-+      --replace-fail '%define version 3.5.29' '%define version 3.5.30'
-+  '';
+ stdenv.mkDerivation (finalAttrs: {
+@@ -50,6 +52,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++  versionCheckProgram = "${placeholder "bin"}/bin/djvumake";
 +
-   strictDeps = true;
-   nativeBuildInputs = [
-+    autoreconfHook # because we modify configure.ac
-     librsvg
-   ];
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
+   __structuredAttrs = true;
  
+   meta = {
+@@ -58,5 +66,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ Anton-Latukha ];
+     platforms = lib.platforms.all;
++    pkgConfigModules = [ "ddjvuapi" ];
+   };
+ })
