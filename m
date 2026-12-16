@@ -1,12 +1,12 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos-test-driver: support Wayland in nspawn
-Date: Wed, 16 Dec 2026 04:36:27 +0000
-Message-ID: <603052.patch.73e04e96f481@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos-test-driver: show Wayland sessions in TigerVNC
+Date: Wed, 16 Dec 2026 04:36:28 +0000
+Message-ID: <603052.patch.d237e68fb598@nixpkgs.nixlore.dev>
 In-Reply-To: <603052@nixpkgs.nixlore.dev>
 References: <603052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603052/commits/73e04e96f481c62003fef66e26bf36d6649c3dc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603052/commits/d237e68fb5984b6b2908400b96c04add71c5a2ee
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,376 +14,329 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex, GPT-6.3-Astra medium
 ---
- .../writing-nixos-tests.section.md            |  4 ++
- .../lib/test-driver/src/test_driver/driver.py |  4 +-
- .../src/test_driver/machine/__init__.py       |  7 ++-
- .../src/test_driver/machine/nspawn_display.py | 56 ++++++++++++++++++-
- nixos/lib/testing/driver-configuration.nix    |  8 +++
- .../modules/testing/test-instrumentation.nix  | 36 +++++++++---
- nixos/tests/all-tests.nix                     |  7 +++
- nixos/tests/common/wayland.nix                | 44 +++++++++++++++
- nixos/tests/firefox.nix                       | 27 ++++++++-
- 9 files changed, 180 insertions(+), 13 deletions(-)
- create mode 100644 nixos/tests/common/wayland.nix
+ ...nning-nixos-tests-interactively.section.md |  8 +--
+ nixos/lib/test-driver/default.nix             |  1 +
+ .../src/test_driver/machine/nspawn_display.py | 69 ++++++++++++-------
+ nixos/lib/testing/driver-configuration.nix    |  4 +-
+ nixos/lib/testing/interactive.nix             | 19 +++--
+ nixos/tests/all-tests.nix                     |  4 ++
+ .../nixos-test-driver/nspawn-interactive.nix  | 46 ++++++++-----
+ 7 files changed, 95 insertions(+), 56 deletions(-)
 
-diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
-index cbe6454008cd..7fb134a8cac0 100644
---- a/nixos/doc/manual/development/writing-nixos-tests.section.md
-+++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
-@@ -178,6 +178,10 @@ machines in a NixOS test, whether they are virtual machines or containers:
+diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+index 7dc6a6ce7a19..e38539d1bc16 100644
+--- a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
++++ b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+@@ -43,11 +43,9 @@ test script).
  
- #### Configuring `systemd-nspawn` containers {#ssec-nixos-test-nspawn-containers}
+ ## Graphical tests {#sec-nixos-test-interactive-graphical}
  
-+For graphical containers, import `nixos/tests/common/x11.nix` or
-+`nixos/tests/common/wayland.nix` (headless Sway). Use `machine.wait_for_display()`
-+to wait for either session. See `nixos/tests/firefox.nix` for an example.
-+
- Some options are specific to `systemd-nspawn` containers:
+-For `systemd-nspawn` containers with X11 enabled, `.driverInteractive` opens
+-TigerVNC once the X server is ready. It connects to the container's default
+-X11 display through an x11vnc Unix socket in the shared directory and accepts
+-keyboard and mouse input.
+-Closing the viewer leaves the container running.
++For graphical `systemd-nspawn` containers, `.driverInteractive` opens TigerVNC
++once the X11 or Wayland session is ready. Closing the viewer leaves the
++container running.
  
- `virtualisation.systemd-nspawn.options`
-diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
-index 47ed6c1c0715..60a4ec8de1d4 100644
---- a/nixos/lib/test-driver/src/test_driver/driver.py
-+++ b/nixos/lib/test-driver/src/test_driver/driver.py
-@@ -30,7 +30,7 @@ from test_driver.machine import (
-     QemuMachine,
-     retry,
- )
--from test_driver.machine.nspawn_display import NspawnVncConfiguration
-+from test_driver.machine.nspawn_display import DisplayBackend, NspawnVncConfiguration
- from test_driver.polling_condition import PollingCondition
- from test_driver.vlan import VLan
+ Because the nspawn driver runs as root, preserve the host graphical-session
+ variables when starting it. For X11, use:
+diff --git a/nixos/lib/test-driver/default.nix b/nixos/lib/test-driver/default.nix
+index f3f2eb6212af..59a2fdffc9b5 100644
+--- a/nixos/lib/test-driver/default.nix
++++ b/nixos/lib/test-driver/default.nix
+@@ -77,6 +77,7 @@ buildPythonApplication {
+     tests = removeAttrs nixosTests.nixos-test-driver [
+       "containers"
+       "nspawn-interactive"
++      "nspawn-interactive-wayland"
+     ];
  
-@@ -39,6 +39,7 @@ class NodeConfiguration(BaseModel):
-     name: str
-     start_script: Path
-     vnc: NspawnVncConfiguration | None = None
-+    display_backend: DisplayBackend = "x11"
- 
- 
- class DriverConfiguration(BaseModel):
-@@ -243,6 +244,7 @@ class Driver:
-                 name=name,
-                 start_command=container_config.start_script.as_posix(),
-                 vnc=container_config.vnc if self.interactive else None,
-+                display_backend=container_config.display_backend,
-                 tmp_dir=tmp_dir,
-                 logger=self.logger,
-                 keep_machine_state=self.keep_machine_state,
-diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-index 4ec66dba54f6..c00f37adb5f7 100644
---- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-+++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-@@ -33,8 +33,10 @@ from test_driver.efi import EfiVariable, EfiVars
- from test_driver.errors import MachineError, RequestedAssertionFailed
- from test_driver.logger import AbstractLogger
- from test_driver.machine.nspawn_display import (
-+    DisplayBackend,
-     NspawnVnc,
-     NspawnVncConfiguration,
-+    WaylandDisplay,
-     X11Display,
-     x11_window_names,
- )
-@@ -1754,6 +1756,7 @@ class NspawnMachine(BaseMachine):
-         callbacks: list[Callable] | None = None,
-         keep_machine_state: bool = False,
-         vnc: NspawnVncConfiguration | None = None,
-+        display_backend: DisplayBackend = "x11",
-     ):
-         # TODO: don't compute `name` from `start_command` path, instead thread it down explicitly.
-         # See analogous TODO in `QemuStartCommand::machine_name`.
-@@ -1767,7 +1770,9 @@ class NspawnMachine(BaseMachine):
-         )
- 
-         self.start_command = start_command
--        self.display = X11Display(self)
-+        self.display = (
-+            WaylandDisplay(self) if display_backend == "wayland" else X11Display(self)
-+        )
-         self.vnc_configuration = vnc
-         self.vnc = None
-         self.process = None
+     # Not only test-driver specific things, but also tests verifying
 diff --git a/nixos/lib/test-driver/src/test_driver/machine/nspawn_display.py b/nixos/lib/test-driver/src/test_driver/machine/nspawn_display.py
-index 382f9612d84c..92eb52a2704e 100644
+index 92eb52a2704e..e9641c92f5e8 100644
 --- a/nixos/lib/test-driver/src/test_driver/machine/nspawn_display.py
 +++ b/nixos/lib/test-driver/src/test_driver/machine/nspawn_display.py
-@@ -1,4 +1,5 @@
- import datetime as dt
-+import json
- import re
- import shlex
- import socket
-@@ -8,7 +9,7 @@ import threading
- import time
- from dataclasses import dataclass
- from pathlib import Path
--from typing import TYPE_CHECKING, Self
-+from typing import TYPE_CHECKING, Any, Literal, Self
- 
- from pydantic import BaseModel
- 
-@@ -18,6 +19,9 @@ from test_driver.errors import MachineError
- if TYPE_CHECKING:
-     from test_driver.machine import BaseMachine, NspawnMachine
- 
-+
-+DisplayBackend = Literal["x11", "wayland"]
-+
- # send_key uses QEMU key names, with "\n" as a driver alias for Return.
- # QEMU names: https://www.qemu.org/docs/master/interop/qemu-qmp-ref.html#enum-QKeyCode
- # xdotool names: https://github.com/jordansissel/xdotool/blob/main/xdotool.pod#keyboard-commands
-@@ -130,6 +134,56 @@ class X11Display:
+@@ -133,6 +133,26 @@ class X11Display:
+             )
          return ppm
  
++    def vnc_command(self, server_executable: Path, socket_path: Path) -> list[str]:
++        return [
++            str(server_executable),
++            "-display",
++            ":0",
++            "-auth",
++            "/root/.Xauthority",
++            "-unixsock",
++            str(socket_path),
++            "-desktop",
++            f"{self.machine.name} (nspawn)",
++            # Suppress the password warning for our private Unix socket.
++            "-nopw",
++            # Disable IPv4 and IPv6 TCP listeners; use only the Unix socket.
++            "-rfbport",
++            "0",
++            "-rfbportv6",
++            "0",
++        ]
++
  
-+@dataclass
-+class WaylandDisplay:
-+    machine: "NspawnMachine"
+ @dataclass
+ class WaylandDisplay:
+@@ -183,10 +203,24 @@ class WaylandDisplay:
+         self.machine.succeed(shlex.join(["grim", "-t", "ppm", str(target)]))
+         return ppm
+ 
++    def vnc_command(self, server_executable: Path, socket_path: Path) -> list[str]:
++        # Forward the test shell's session to the transient service.
++        return [
++            "--setenv=XDG_RUNTIME_DIR",
++            "--setenv=WAYLAND_DISPLAY",
++            str(server_executable),
++            "--config=/dev/null",
++            "--unix-socket",
++            "--disable-resizing",
++            "--name",
++            f"{self.machine.name} (nspawn)",
++            str(socket_path),
++        ]
 +
-+    def wait_ready(self, timeout: Duration) -> None:
-+        self.machine.wait_until_succeeds(
-+            'test -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" && '
-+            "swaymsg -t get_inputs -p | grep -q 'Type: Keyboard'",
-+            timeout=timeout,
-+        )
-+
-+    def window_names(self) -> list[str]:
-+        def walk(node: dict[str, Any]) -> list[str]:
-+            names = []
-+            if node.get("pid") is not None and node.get("name"):
-+                names.append(node["name"])
-+
-+            for child in node.get("nodes", []) + node.get("floating_nodes", []):
-+                names.extend(walk(child))
-+            return names
-+
-+        return walk(json.loads(self.machine.succeed("swaymsg -t get_tree -r")))
-+
-+    def send_chars(self, chars: str, delay: Duration | None) -> None:
-+        milliseconds = round(as_seconds(delay) * 1000) if delay is not None else 0
-+        options = ["-d", str(milliseconds)] if milliseconds else []
-+        self.machine.succeed(shlex.join(["wtype", *options, "--", chars]))
-+
-+    def send_key(self, key: str) -> None:
-+        if len(key) == 1 and key.isprintable():
-+            self.send_chars(key, None)
-+            return
-+
-+        modifiers, keysym = parse_key(key)
-+        modifiers = ["logo" if name == "super" else name for name in modifiers]
-+        command = ["wtype"]
-+        for modifier in modifiers:
-+            command.extend(["-M", modifier])
-+        command.extend(["-k", keysym])
-+        for modifier in reversed(modifiers):
-+            command.extend(["-m", modifier])
-+        self.machine.succeed(shlex.join(command))
-+
-+    def screenshot(self, directory: Path) -> Path:
-+        ppm = directory / "screen.ppm"
-+        target = Path("/tmp/shared") / directory.name / ppm.name
-+        self.machine.succeed(shlex.join(["grim", "-t", "ppm", str(target)]))
-+        return ppm
-+
-+
+ 
  class NspawnVncConfiguration(BaseModel):
-     x11vnc: Path
-     tigervnc: Path
+-    x11vnc: Path
+-    tigervnc: Path
++    server: Path
++    viewer: Path
+ 
+ 
+ def _container_running(machine: "NspawnMachine") -> bool:
+@@ -200,12 +234,12 @@ class VncServer:
+     def __init__(
+         self,
+         machine: "NspawnMachine",
+-        x11vnc_executable: Path,
++        server_executable: Path,
+         socket_path: Path,
+         stop_event: threading.Event,
+     ) -> None:
+         self.machine = machine
+-        self.x11vnc_executable = x11vnc_executable
++        self.server_executable = server_executable
+         self.socket_path = socket_path
+         self.stop_event = stop_event
+ 
+@@ -213,24 +247,9 @@ class VncServer:
+         container_socket = Path("/tmp/shared") / self.socket_path.relative_to(
+             self.machine.shared_dir
+         )
+-        return [
+-            str(self.x11vnc_executable),
+-            "-display",
+-            ":0",
+-            "-auth",
+-            "/root/.Xauthority",
+-            "-unixsock",
+-            str(container_socket),
+-            "-desktop",
+-            f"{self.machine.name} (nspawn)",
+-            # Suppress the password warning for our private Unix socket.
+-            "-nopw",
+-            # Disable IPv4 and IPv6 TCP listeners; use only the Unix socket.
+-            "-rfbport",
+-            "0",
+-            "-rfbportv6",
+-            "0",
+-        ]
++        return self.machine.display.vnc_command(
++            self.server_executable, container_socket
++        )
+ 
+     def __enter__(self) -> Self:
+         command = shlex.join(
+@@ -324,7 +343,7 @@ class VncViewer:
+ 
+ 
+ class NspawnVnc:
+-    """Show a container's default X11 display in TigerVNC."""
++    """Show a container's configured graphical display in TigerVNC."""
+ 
+     def __init__(
+         self, machine: "NspawnMachine", configuration: NspawnVncConfiguration
+@@ -353,7 +372,7 @@ class NspawnVnc:
+                 host_socket = Path(directory) / "vnc.sock"
+                 with VncServer(
+                     self.machine,
+-                    self.configuration.x11vnc,
++                    self.configuration.server,
+                     host_socket,
+                     self.stop_event,
+                 ) as server:
+@@ -362,7 +381,7 @@ class NspawnVnc:
+ 
+                     with VncViewer(
+                         self.machine,
+-                        self.configuration.tigervnc,
++                        self.configuration.viewer,
+                         host_socket,
+                         self.stop_event,
+                     ) as viewer:
 diff --git a/nixos/lib/testing/driver-configuration.nix b/nixos/lib/testing/driver-configuration.nix
-index 2f30ec0e95db..52ee03f5dac3 100644
+index 52ee03f5dac3..cc1efab7e1e3 100644
 --- a/nixos/lib/testing/driver-configuration.nix
 +++ b/nixos/lib/testing/driver-configuration.nix
-@@ -37,6 +37,13 @@ in
-         options = {
-           vms = nodeConfigurationAttrs { };
-           containers = nodeConfigurationAttrs {
-+            display_backend = lib.mkOption {
-+              internal = true;
-+              type = types.enum [
-+                "x11"
-+                "wayland"
-+              ];
-+            };
-             vnc = lib.mkOption {
-               internal = true;
-               default = null;
-@@ -90,6 +97,7 @@ in
-       containers = lib.mapAttrs (name: value: {
-         inherit name;
-         start_script = lib.getExe value.system.build.nspawn;
-+        display_backend = lib.defaultTo "x11" value.test-support.displayBackend;
-       }) config.containers;
-       vlans = lib.unique (
-         lib.concatMap (
-diff --git a/nixos/modules/testing/test-instrumentation.nix b/nixos/modules/testing/test-instrumentation.nix
-index bfb0c647b062..8a1ecea49043 100644
---- a/nixos/modules/testing/test-instrumentation.nix
-+++ b/nixos/modules/testing/test-instrumentation.nix
-@@ -86,6 +86,22 @@ in
- 
- {
- 
-+  options.test-support.displayBackend = mkOption {
-+    type = types.nullOr (
-+      types.enum [
-+        "x11"
-+        "wayland"
-+      ]
-+    );
-+    default = if config.services.xserver.enable then "x11" else null;
-+    defaultText = lib.literalExpression ''if config.services.xserver.enable then "x11" else null'';
-+    description = ''
-+      Graphical session for nspawn tests, or null for no interactive display.
-+      Wayland requires Sway and WAYLAND_DISPLAY, XDG_RUNTIME_DIR, and SWAYSOCK
-+      in the test shell environment.
-+    '';
-+  };
-+
-   options.testing = {
-     backdoor = lib.mkEnableOption "backdoor service in stage 2" // {
-       # See assertion below for why the backdoor doesn't work with containers.
-@@ -227,13 +243,19 @@ in
-     environment.systemPackages = [
-       pkgs.xwininfo
-     ]
--    ++ lib.optionals config.boot.isNspawnContainer [
--      # Unlike a QEMU machine, an nspawn container has no monitor that can
--      # capture its display or inject keyboard input, so the test driver uses
--      # `xwd' and `xdotool' inside the container instead.
--      pkgs.xdotool
--      pkgs.xwd
--    ];
-+    # Containers need guest tools for keyboard input and screenshots.
-+    ++ lib.optionals config.boot.isNspawnContainer (
-+      if config.test-support.displayBackend == "wayland" then
-+        [
-+          pkgs.wtype
-+          pkgs.grim
-+        ]
-+      else
-+        [
-+          pkgs.xdotool
-+          pkgs.xwd
-+        ]
-+    );
- 
-     # Log everything to the serial console.
-     services.journald.settings.Journal = {
+@@ -50,11 +50,11 @@ in
+               type = types.nullOr (
+                 types.submodule {
+                   options = {
+-                    x11vnc = lib.mkOption {
++                    server = lib.mkOption {
+                       internal = true;
+                       type = types.path;
+                     };
+-                    tigervnc = lib.mkOption {
++                    viewer = lib.mkOption {
+                       internal = true;
+                       type = types.path;
+                     };
+diff --git a/nixos/lib/testing/interactive.nix b/nixos/lib/testing/interactive.nix
+index 49958010c7c4..e7d898585880 100644
+--- a/nixos/lib/testing/interactive.nix
++++ b/nixos/lib/testing/interactive.nix
+@@ -46,12 +46,19 @@ in
+   config = {
+     interactive.qemu.package = hostPkgs.qemu;
+     interactive.extraDriverArgs = [ "--interactive" ];
+-    interactive.driverConfiguration.containers = lib.mapAttrs (_: machine: {
+-      vnc = lib.mkIf machine.services.xserver.enable {
+-        x11vnc = lib.getExe hostPkgs.x11vnc;
+-        tigervnc = lib.getExe' hostPkgs.tigervnc "vncviewer";
+-      };
+-    }) config.containers;
++    interactive.driverConfiguration.containers = lib.mapAttrs (
++      _: machine:
++      let
++        backend = machine.test-support.displayBackend;
++        pkgs = machine.nixpkgs.pkgs;
++      in
++      {
++        vnc = lib.mkIf (backend != null) {
++          server = lib.getExe (if backend == "wayland" then pkgs.wayvnc else pkgs.x11vnc);
++          viewer = lib.getExe' hostPkgs.tigervnc "vncviewer";
++        };
++      }
++    ) config.containers;
+     passthru.driverInteractive = config.interactive.driver;
+   };
+ }
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 5a752dc1ff57..30fed8276856 100644
+index 30fed8276856..a21a9a4be488 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -675,6 +675,13 @@ in
-     _module.args.firefoxPackage = pkgs.firefox-esr-153;
-   };
-   firefox-syncserver = discoverTests (import ./firefox-syncserver.nix);
-+  firefox-wayland = runTest {
-+    imports = [ ./firefox.nix ];
-+    _module.args = {
-+      firefoxPackage = pkgs.firefox;
-+      wayland = true;
+@@ -199,6 +199,10 @@ in
+     console-log = runTest ./nixos-test-driver/console-log.nix;
+     containers = runTest ./nixos-test-driver/containers.nix;
+     nspawn-interactive = runTest ./nixos-test-driver/nspawn-interactive.nix;
++    nspawn-interactive-wayland = runTest {
++      imports = [ ./nixos-test-driver/nspawn-interactive.nix ];
++      _module.args.wayland = true;
 +    };
-+  };
-   firefox_decrypt = runTest ./firefox_decrypt.nix;
-   firefoxpwa = runTest ./firefoxpwa.nix;
-   firejail = runTest ./firejail.nix;
-diff --git a/nixos/tests/common/wayland.nix b/nixos/tests/common/wayland.nix
-new file mode 100644
-index 000000000000..3a61b977aa0f
---- /dev/null
-+++ b/nixos/tests/common/wayland.nix
-@@ -0,0 +1,44 @@
-+{ lib, pkgs, ... }:
-+let
-+  sway = pkgs.sway.override { dbusSupport = false; };
-+  runtimeDir = "nixos-test-wayland";
-+  session = {
-+    XDG_RUNTIME_DIR = "/run/${runtimeDir}";
-+    SWAYSOCK = "/run/${runtimeDir}/sway-ipc.sock";
-+  };
-+  swayConfig = pkgs.writeText "test-sway.conf" ''
-+    xwayland disable
-+    output HEADLESS-1 mode 1024x768
-+
-+    # Keep an idle keyboard on the seat between driver commands. Otherwise
-+    # clients can miss the first key press while binding a new wl_keyboard.
-+    # wtype keeps its keyboard until stdin reaches EOF.
-+    exec ${lib.getExe' pkgs.coreutils "sleep"} infinity | ${lib.getExe pkgs.wtype} -
-+  '';
-+in
-+{
-+  test-support.displayBackend = "wayland";
-+
-+  environment.systemPackages = [ sway ];
-+  environment.variables = session // {
-+    WAYLAND_DISPLAY = "wayland-1";
-+  };
-+
-+  fonts.enableDefaultPackages = true;
-+
-+  systemd.services.test-wayland = {
-+    wantedBy = [ "multi-user.target" ];
-+    # Sway runs exec commands through sh.
-+    path = [ pkgs.bash ];
-+    environment = session // {
-+      WLR_BACKENDS = "headless";
-+      WLR_RENDERER = "pixman";
-+    };
-+    serviceConfig = {
-+      ExecStart = "${lib.getExe sway} --config ${swayConfig}";
-+      RuntimeDirectory = runtimeDir;
-+      RuntimeDirectoryMode = "0700";
-+      Restart = "on-failure";
-+    };
-+  };
-+}
-diff --git a/nixos/tests/firefox.nix b/nixos/tests/firefox.nix
-index b54399a30b49..59683bedb60b 100644
---- a/nixos/tests/firefox.nix
-+++ b/nixos/tests/firefox.nix
-@@ -2,10 +2,13 @@
+     nspawn-daemon-reexec-dbus = runTest ./nspawn-daemon-reexec-dbus.nix;
+     multi-arch-test = runTest ./nixos-test-driver/multi-arch-test.nix;
+     skip-typecheck = runTest ./nixos-test-driver/skip-typecheck.nix;
+diff --git a/nixos/tests/nixos-test-driver/nspawn-interactive.nix b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
+index f37faf5bb4b8..c981794b0fe1 100644
+--- a/nixos/tests/nixos-test-driver/nspawn-interactive.nix
++++ b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
+@@ -2,9 +2,13 @@
+   config,
+   hostPkgs,
    lib,
-   pkgs,
-   firefoxPackage,
 +  wayland,
    ...
  }:
+ let
++  terminal = if wayland then "foot --title=input-test" else "xterm -title input-test -e";
++  vncServer = if wayland then "wayvnc" else "x11vnc";
++
+   # This test script loads the nested driver's configuration.
+   # Give that driver an empty script to avoid a circular store reference.
+   interactiveConfig = hostPkgs.writers.writeJSON "interactive-driver-config.json" (
+@@ -12,13 +16,18 @@ let
+   );
+ in
  {
--  name = firefoxPackage.pname;
+-  name = "nspawn-interactive";
 +  _module.args.wayland = lib.mkDefault false;
 +
-+  name = firefoxPackage.pname + lib.optionalString wayland "-wayland";
++  name = "nspawn-interactive" + lib.optionalString wayland "-wayland";
+   meta.teams = [ lib.teams.test-driver ];
  
-   meta = with pkgs.lib.maintainers; {
-     maintainers = [ shlevy ];
-@@ -13,9 +16,27 @@
+-  containers.machine = {
+-    imports = [ ../common/x11.nix ];
+-    virtualisation.vlans = [ ];
+-  };
++  containers.machine =
++    { pkgs, ... }:
++    {
++      imports = [ (if wayland then ../common/wayland.nix else ../common/x11.nix) ];
++      environment.systemPackages = lib.optional wayland pkgs.foot;
++      virtualisation.vlans = [ ];
++    };
  
-   containers.machine =
-     { ... }:
+   # Run a nested interactive driver under Xvfb, type into the container through
+   # TigerVNC, and check that closing the viewer leaves the container running.
+@@ -53,23 +62,15 @@ in
+ 
+     def open_guest_terminal(machine: NspawnMachine) -> None:
+         # Keep the shell prompt from replacing the terminal's window title.
+-        machine.execute("xterm -title input-test -e bash --noprofile --norc >&2 &")
++        machine.execute("${terminal} bash --noprofile --norc >&2 &")
+         machine.wait_for_window("input-test")
+ 
+-    def focus_terminal_in_viewer(machine: NspawnMachine, window: str) -> None:
++    def run_command_in_terminal(window: str, command: str) -> None:
+         xdotool("windowraise", window)
+         xdotool("windowfocus", "--sync", window)
+         xdotool("mousemove", "--window", window, "150", "200")
+         xdotool("click", "1")
+ 
+-        machine.wait_until_succeeds(
+-            'test "$(xdotool getwindowfocus getwindowname)" = input-test'
+-        )
 -
-+    let
-+      busAddress = "unix:path=/run/firefox/bus";
-+    in
-     {
--      imports = [ ./common/x11.nix ];
-+      imports = [ (if wayland then ./common/wayland.nix else ./common/x11.nix) ];
-+
-+      environment.variables = lib.mkIf wayland {
-+        MOZ_ENABLE_WAYLAND = "1";
-+        DBUS_SESSION_BUS_ADDRESS = busAddress;
-+      };
-+
-+      # The second Firefox invocation uses D-Bus to open a tab in the first.
-+      systemd.services.firefox-session-bus = lib.mkIf wayland {
-+        wantedBy = [ "multi-user.target" ];
-+        before = [ "test-wayland.service" ];
-+        serviceConfig = {
-+          RuntimeDirectory = "firefox";
-+          Type = "forking";
-+          ExecStart = "${lib.getExe' pkgs.dbus "dbus-daemon"} --session --fork --address=${busAddress}";
-+        };
-+      };
+-    def run_command_in_terminal(
+-        machine: NspawnMachine, window: str, command: str
+-    ) -> None:
+-        focus_terminal_in_viewer(machine, window)
+         xdotool("type", "--delay", "50", command)
+         xdotool("key", "Return")
  
-       programs.firefox = {
-         enable = true;
+@@ -108,14 +109,23 @@ in
+ 
+             with subtest("type through the viewer"):
+                 window = wait_for_viewer()
+-                machine.fail("ss -H -lntp | grep -w x11vnc")
++                machine.fail("ss -H -lntp | grep -w ${vncServer}")
+                 open_guest_terminal(machine)
+-                run_command_in_terminal(machine, window, "echo viewer-input > /tmp/viewer-input")
++                run_command_in_terminal(window, "echo viewer-input > /tmp/viewer-input")
+                 machine.wait_until_succeeds("grep -qx viewer-input /tmp/viewer-input")
+ 
++            with subtest("driver input and screenshots use the same display"):
++                machine.send_chars("discard this")
++                machine.send_key("ctrl-u")
++                machine.send_chars("printf '%s' 'Mixed +_-!? text' > /tmp/driver-input\n")
++                machine.wait_until_succeeds(
++                    "test \"$(cat /tmp/driver-input)\" = 'Mixed +_-!? text'"
++                )
++                machine.screenshot("guest")
++
+             with subtest("closing the viewer leaves the container running"):
+                 xdotool("windowclose", window)
+-                machine.wait_until_fails("pgrep -x x11vnc")
++                machine.wait_until_fails("pgrep -x ${vncServer}")
+                 machine.succeed("test -s /tmp/viewer-input")
+   '';
+ }
