@@ -1,31 +1,28 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] qt5.qtModule: enable strictDeps
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.2483aef408b3@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zasper: init at 2.3.1
+Date: Wed, 16 Dec 2026 15:01:32 +0000
+Message-ID: <598685.rc4947988661@nixpkgs.nixlore.dev>
+In-Reply-To: <598685.patch.527feca0c4c5@nixpkgs.nixlore.dev>
+References: <598685@nixpkgs.nixlore.dev> <598685.patch.527feca0c4c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/2483aef408b36af8c09661f1219ac6c59d46bd59
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598685#discussion_r4947988661
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261216150132.2Nl7L48LXci4LHAgE5uhJxhY-JpmD8dLS-6S52s__us@z>
 
----
- pkgs/development/libraries/qt-5/qtModule.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/za/zasper/package.nix b/pkgs/by-name/za/zasper/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +  ];
+> +
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = "--version";
+> +
+> +  passthru = {
+> +    inherit (finalAttrs) ui;
 
-diff --git a/pkgs/development/libraries/qt-5/qtModule.nix b/pkgs/development/libraries/qt-5/qtModule.nix
-index db3519cdda51..38cf377e6e22 100644
---- a/pkgs/development/libraries/qt-5/qtModule.nix
-+++ b/pkgs/development/libraries/qt-5/qtModule.nix
-@@ -30,6 +30,8 @@ mkDerivation (
- 
-     buildInputs = args.buildInputs or [ ];
- 
-+    strictDeps = true;
-+
-     nativeBuildInputs =
-       (args.nativeBuildInputs or [ ])
-       ++ [
+for what do you use the ui in this case?
