@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.odp-dpdk: 1.51.0.0_DPDK_24.11 -> 1.52.0.0_DPDK_24.11
-Date: Wed, 16 Dec 2026 13:04:57 +0000
-Message-ID: <603165.merged.1797426297@nixpkgs.nixlore.dev>
-In-Reply-To: <603165@nixpkgs.nixlore.dev>
-References: <603165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon-translations: 6.8.2 -> 6.8.3
+Date: Wed, 16 Dec 2026 13:06:24 +0000
+Message-ID: <602762.merged.1797426384@nixpkgs.nixlore.dev>
+In-Reply-To: <602762@nixpkgs.nixlore.dev>
+References: <602762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603165
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602762
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f06ff8d05725246350844d665db90ac60d01f62.
+Merged into master as 1806e24255398e3d4673de1af48f5578aa9bdc28.
