@@ -1,58 +1,60 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mautrix-whatsapp: 26.11 -> 26.12, use goolm by default
-Date: Wed, 16 Dec 2026 17:55:24 +0000
-Message-ID: <603306@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mautrix-whatsapp: use goolm, drop libolm support
+Date: Wed, 16 Dec 2026 17:55:26 +0000
+Message-ID: <603306.patch.41ee2c3e9f25@nixpkgs.nixlore.dev>
+In-Reply-To: <603306@nixpkgs.nixlore.dev>
+References: <603306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603306/commits/41ee2c3e9f250f118780a0708ff815b0422b2ccb
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261216175524.7-PJhhHhZqu51Mo6nHP-SZ2rOiLKD4ZA8A_GTwrzDxg@z>
-
-[Release post](https://mau.fi/blog/2026-12-mautrix-release/)
-[Release notes](https://github.com/mautrix/whatsapp/releases/tag/v0.2612.0)
-[Diff](https://github.com/mautrix/whatsapp/compare/v0.2611.0...v0.2612.0)
-
-goolm is now the default for the mautrix ecosystem. I believe the best route is to enable it by default in nixos-unstable, and leave libolm as default for 26.11.
-
-- 26.11: #603308
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/603306
-base-commit: 6033c09f241bd3c4260a83a546c3a84f7f2e06ca
+ doc/release-notes/rl-2705.section.md         |  2 ++
+ pkgs/by-name/ma/mautrix-whatsapp/package.nix | 10 ----------
+ 2 files changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index 0325004f6add..486070536abb 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -70,6 +70,8 @@
+   CLI interface has changed, and coverage files generated before may be rejected.
+   See the [upstream changelog](https://github.com/gcovr/gcovr/blob/8.9/CHANGELOG.rst) for details.
+ 
++- `mautrix-whatsapp` has been updated to 26.12, which now builds with goolm by default, and the `withGoolm` argument was removed.
++
+ - `gpaste` has been updated from 45.5 to [51.3](https://github.com/Keruspe/GPaste/blob/v51.3/NEWS).
+   It is now a GTK 4 and libadwaita application, which drops the GTK 3 `libgpaste-gtk3` library, and its D-Bus interface moved to `org.gnome.GPaste3`, so third-party clients need updating.
+   The GNOME Shell extension requires GNOME Shell 51.
+diff --git a/pkgs/by-name/ma/mautrix-whatsapp/package.nix b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
+index 6ae92a9bcf5f..f8e06b3b4c51 100644
+--- a/pkgs/by-name/ma/mautrix-whatsapp/package.nix
++++ b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
+@@ -5,13 +5,6 @@
+   fetchFromGitHub,
+   testers,
+   mautrix-whatsapp,
+-  olm,
+-  # This option enables the use of an experimental pure-Go implementation of
+-  # the Olm protocol instead of libolm for end-to-end encryption. Using goolm
+-  # is not recommended by the mautrix developers, but they are interested in
+-  # people trying it out in non-production-critical environments and reporting
+-  # any issues they run into.
+-  withGoolm ? false,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+@@ -26,9 +19,6 @@ buildGoModule (finalAttrs: {
+     hash = "sha256-9876F5g9mVCOjRGOjGDE73aDvyhf3BoPBFOnKpjor5M=";
+   };
+ 
+-  buildInputs = lib.optional (!withGoolm) olm;
+-  tags = lib.optional (!withGoolm) "libolm";
+-
+   vendorHash = "sha256-wKhwwUMlRWqz2snzlfqp2EwabQuus3ZhHpzIf3g2Mes=";
+ 
+   ldflags = [
